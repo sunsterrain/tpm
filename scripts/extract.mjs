@@ -734,11 +734,18 @@ export async function extractFile(dir, rel, options = {}) {
   const posix = rel.split(path.sep).join("/");
   const split = splitDeclarations(original);
   stats.declarations = split.changed;
-  const s = extractSections(split.code, posix, options);
+  // A file an earlier pass left in the hook or section folder is a name in use: a new file of the same
+  // name would replace it, and whoever imports the old one would then call the new one.
+  const existing = (folder) => {
+    const at = path.join(dir, path.dirname(rel), folder);
+    return fs.existsSync(at) ? fs.readdirSync(at).filter((x) => x.endsWith(".jsx")).map((x) => x.slice(0, -4)) : [];
+  };
+  const baseName = path.basename(rel, ".jsx");
+  const s = extractSections(split.code, posix, { ...options, used: new Set([...(options.used || []), ...existing(`${baseName}Sections`)]) });
   stats.sections = s.created.length;
   stats.skipped = s.skipped;
   files.push(...s.created);
-  stats.taken = new Set();
+  stats.taken = new Set(existing(`${baseName}Hooks`));
   const h = await extractHooks(s.code, posix, { ...options, taken: stats.taken });
   files.push(...h.created);
   stats.hooks = h.created.length;

@@ -37,7 +37,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Field } from "../../components/ui/Field.jsx";
-export function renderSidebarBeginningPart({
+export function SidebarBeginningPart({
   eb: eb2,
   eJ: eJ2,
   ev: ev2,

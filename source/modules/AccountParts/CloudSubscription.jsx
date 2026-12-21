@@ -1,4 +1,4 @@
-import { renderCloudSyncPaddleSubscriptionItem } from "./CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx";
+import { CloudSyncPaddleSubscriptionItem } from "./CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx";
 import {
   resolveI18nLocale,
   handleI18nInterval,
@@ -283,48 +283,50 @@ export function CloudSubscription({ subscription }) {
           }}
         />
       ));
-  return renderCloudSyncPaddleSubscriptionItem({
-    subscription,
-    Q: matches3,
-    V: matches2,
-    i18n,
-    K: status,
-    u: setFlag2,
-    m: setText2,
-    f: setState,
-    I: callback,
-    y: setState2,
-    j: setText3,
-    ea: helper,
-    r: flag,
-    W: items,
-    es: currencyCode,
-    ee: total,
-    X: handleI18nIntervalResult,
-    i: i18nLocale,
-    c: flag2,
-    x: text2,
-    divRef,
-    $: filtered,
-    h: state,
-    O: setText4,
-    q: id,
-    F: quantity2,
-    _,
-    ei: helper2,
-    J: matches4,
-    H: setCount2,
-    el,
-    p: flag3,
-    B: count2,
-    g: text3,
-    v: state2,
-    em: value2,
-    en: helper3,
-    w: flag4,
-    C: text4,
-    d: text,
-    U: state3,
-    z: setState3,
-  });
+  return (
+    <CloudSyncPaddleSubscriptionItem
+      subscription={subscription}
+      Q={matches3}
+      V={matches2}
+      i18n={i18n}
+      K={status}
+      u={setFlag2}
+      m={setText2}
+      f={setState}
+      I={callback}
+      y={setState2}
+      j={setText3}
+      ea={helper}
+      r={flag}
+      W={items}
+      es={currencyCode}
+      ee={total}
+      X={handleI18nIntervalResult}
+      i={i18nLocale}
+      c={flag2}
+      x={text2}
+      divRef={divRef}
+      $={filtered}
+      h={state}
+      O={setText4}
+      q={id}
+      F={quantity2}
+      _={_}
+      ei={helper2}
+      J={matches4}
+      H={setCount2}
+      el={el}
+      p={flag3}
+      B={count2}
+      g={text3}
+      v={state2}
+      em={value2}
+      en={helper3}
+      w={flag4}
+      C={text4}
+      d={text}
+      U={state3}
+      z={setState3}
+    />
+  );
 }

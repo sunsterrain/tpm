@@ -44,7 +44,7 @@ export function AgentEditorStack({
         indicator: () => {
           if (enabled2)
             return callback11(
-              items2?.find((value) => value?.id === state11)?.title,
+              items2?.find((item) => item?.id === state11)?.title,
             );
         },
         children: (

@@ -46,7 +46,7 @@ export function chatComposerMountEffect({
         defaultModel &&
         orgModelSettings &&
         !orgModelSettings[defaultModel] &&
-        !customModels2?.find((value6) => value6.id === defaultModel) &&
+        !customModels2?.find((item) => item.id === defaultModel) &&
         setDefaultModel(orgDefaultModel)
       ),
   );

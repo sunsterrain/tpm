@@ -260,9 +260,9 @@ export function createChatController() {
               message.pluginResponse.data.cards.filter(
                 (card) => !callback(card),
               ));
-          message.threads?.forEach((value3) => {
-            Array.isArray(value3.userMessageContent) &&
-              (value3.userMessageContent = value3.userMessageContent.filter(
+          message.threads?.forEach((thread) => {
+            Array.isArray(thread.userMessageContent) &&
+              (thread.userMessageContent = thread.userMessageContent.filter(
                 (item) => !callback(item),
               ));
           });

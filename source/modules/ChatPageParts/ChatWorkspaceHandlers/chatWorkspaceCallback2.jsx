@@ -20,7 +20,7 @@ export async function chatWorkspaceCallback2(
         setIsOpen12(true);
       }, 150);
       let found = value3.messages[value]?.responses?.find(
-        (value4) => value4.id === responseID,
+        (item) => item.id === responseID,
       );
       if (responseID && !found)
         throw Error("Multi-model response not found while forking chat");

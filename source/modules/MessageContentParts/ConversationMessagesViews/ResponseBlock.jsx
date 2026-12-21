@@ -32,7 +32,7 @@ import { ResponseCitationsToggleButtonView } from "../ResponseCitationsToggleBut
 import { WebsearchSourcesButtonView } from "../WebsearchSourcesButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
-export function renderResponseBlock({
+export function ResponseBlock({
   message,
   showAvatar,
   selectMode,

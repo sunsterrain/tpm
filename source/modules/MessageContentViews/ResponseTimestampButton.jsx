@@ -20,7 +20,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import * as React from "react";
 import { Button } from "../components/ui/Button.jsx";
-export function renderResponseTimestampButton({
+export function ResponseTimestampButton({
   J: J10,
   showTimestamp,
   message,

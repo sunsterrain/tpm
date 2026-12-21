@@ -17,7 +17,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
-export function renderChatInfoPanel({
+export function ChatInfoPanel({
   el,
   selectedTab,
   setSelectedTab,

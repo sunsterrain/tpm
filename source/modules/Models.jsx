@@ -1,6 +1,6 @@
 import { SunIcon } from "./icons/SunIcon.jsx";
 import { SlidersIcon } from "./icons/SlidersIcon.jsx";
-import { renderModelsTabContent } from "./ModelsViews/ModelsTabContent.jsx";
+import { ModelsTabContent } from "./ModelsViews/ModelsTabContent.jsx";
 import "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
@@ -599,43 +599,45 @@ function Models({}) {
         },
       }));
     };
-  return renderModelsTabContent({
-    H: isChatFeatureEnabledResult,
-    _: setFlag,
-    b: value,
-    selectedTab,
-    setSelectedTab,
-    selectedModelID,
-    setSelectedModelID,
-    i: managed,
-    $: value7,
-    selectedProviderID,
-    setSelectedProviderID,
-    Q: value5,
-    X: value6,
-    providerSettings,
-    checkProviderConfigured,
-    et: helper,
-    ee: callback,
-    defaultModel2,
-    q: record,
-    setUserInstalledModelIDs,
-    setCustomModels,
-    G: mapped,
-    setCustomModel,
-    customModels,
-    setDefaultModel2,
-    modelsSettings2,
-    setModelsSettings2,
-    allModels,
-    J: isMissing,
-    V: isChatFeatureEnabledResult2,
-    ModelInfoView,
-    getModelInfo,
-    serverHostConfig,
-    U: flag,
-    customModel,
-  });
+  return (
+    <ModelsTabContent
+      H={isChatFeatureEnabledResult}
+      _={setFlag}
+      b={value}
+      selectedTab={selectedTab}
+      setSelectedTab={setSelectedTab}
+      selectedModelID={selectedModelID}
+      setSelectedModelID={setSelectedModelID}
+      i={managed}
+      $={value7}
+      selectedProviderID={selectedProviderID}
+      setSelectedProviderID={setSelectedProviderID}
+      Q={value5}
+      X={value6}
+      providerSettings={providerSettings}
+      checkProviderConfigured={checkProviderConfigured}
+      et={helper}
+      ee={callback}
+      defaultModel2={defaultModel2}
+      q={record}
+      setUserInstalledModelIDs={setUserInstalledModelIDs}
+      setCustomModels={setCustomModels}
+      G={mapped}
+      setCustomModel={setCustomModel}
+      customModels={customModels}
+      setDefaultModel2={setDefaultModel2}
+      modelsSettings2={modelsSettings2}
+      setModelsSettings2={setModelsSettings2}
+      allModels={allModels}
+      J={isMissing}
+      V={isChatFeatureEnabledResult2}
+      ModelInfoView={ModelInfoView}
+      getModelInfo={getModelInfo}
+      serverHostConfig={serverHostConfig}
+      U={flag}
+      customModel={customModel}
+    />
+  );
 }
 ModelsApi = {
   default: Models,

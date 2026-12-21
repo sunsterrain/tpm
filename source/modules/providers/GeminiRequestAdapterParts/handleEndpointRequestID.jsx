@@ -33,20 +33,20 @@ export const handleEndpointRequestID = async ({
     return {
       status: "pending",
     };
-  let callback = (value2) => {
-    if ("access_denied" === value2)
+  let callback = (error) => {
+    if ("access_denied" === error)
       return {
         status: "failed",
         error:
           "Access denied. Please try to reopen the app. If the issue persists, please contact support.",
       };
-    if (value2?.type === "insufficient_quota")
+    if (error?.type === "insufficient_quota")
       return {
         status: "failed",
         error:
           "Your OpenAI API key has run out of quota. Please go to your OpenAI Dashboard to fix this: https://platform.openai.com/account/billing/overview",
       };
-    if ("invalid_api_key" === value2.code) {
+    if ("invalid_api_key" === error.code) {
       let Authorization = headers?.Authorization || headers?.authorization;
       return Authorization && Authorization.includes("encrypted-")
         ? {
@@ -58,14 +58,14 @@ export const handleEndpointRequestID = async ({
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    if ("context_length_exceeded" === value2.code)
+    if ("context_length_exceeded" === error.code)
       return {
         status: "failed",
         code: "context_length_exceeded",
-        error: value2?.message,
+        error: error?.message,
       };
-    if (value2.message) {
-      let message = value2.message;
+    if (error.message) {
+      let message = error.message;
       message.match(/The model: `(.*)` does not exist/) &&
         (message += `. You are using ${model} model. Please change the model in the setting and try again.`);
       return {
@@ -75,8 +75,8 @@ export const handleEndpointRequestID = async ({
           message,
       };
     }
-    console.error("Unknown error from OpenAI API:", value2);
-    captureException(value2);
+    console.error("Unknown error from OpenAI API:", error);
+    captureException(error);
     return {
       status: "failed",
       error: geminiNetworkErrorMessage + " Technical details: Not OK.",

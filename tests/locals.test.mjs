@@ -87,3 +87,28 @@ test("alpha-check fails when anything but a name changed", () => {
   fs.writeFileSync(path.join(dir, "b/x.jsx"), "function f(value){ return value + 1; }\n");
   assert.deepEqual(alphaCheck(path.join(dir, "a"), path.join(dir, "b")).differ, []);
 });
+
+test("a parameter takes the name every caller passes for it", () => {
+  const out = rename("function show(e){ return e * 2; }\nexport function a(items){ return show(items); }\nexport function b(){ const items = []; return show(items); }");
+  assert.match(out, /function show\(items\)/);
+});
+
+test("callers that disagree leave the parameter on the neutral name", () => {
+  const out = rename("function show(e){ return e * 2; }\nexport function a(items){ return show(items); }\nexport function b(rows){ return show(rows); }");
+  assert.match(out, /function show\(value\)/);
+});
+
+test("an exported function is not named from its in-file callers", () => {
+  const out = rename("export function show(e){ return e * 2; }\nexport function a(items){ return show(items); }");
+  assert.match(out, /function show\(value\)/);
+});
+
+test("a function that is also used as a value is not named from its calls", () => {
+  const out = rename("function show(e){ return e * 2; }\nexport function a(items){ return [show(items), list.map(show)]; }");
+  assert.match(out, /function show\(value\)/);
+});
+
+test("an optional-call callback gets its name from the method it is passed to", () => {
+  const out = rename("function f(tags){ return tags?.map(e => e.id); }");
+  assert.match(out, /tag => tag\.id/);
+});

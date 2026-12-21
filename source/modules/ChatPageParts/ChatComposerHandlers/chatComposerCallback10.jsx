@@ -33,19 +33,19 @@ export function chatComposerCallback10(
   if (!items) return;
   let found = messages
     .find((message) => message.uuid === messageUUID)
-    ?.responses.find((value6) => value6.id === responseID);
+    ?.responses.find((item) => item.id === responseID);
   if (!found) return;
   chatController.setLoading(true);
   let mapped = messages.map((message) =>
     message.uuid === messageUUID
       ? {
           ...message,
-          responses: message.responses?.map((value6) =>
-            value6.id === responseID
+          responses: message.responses?.map((response2) =>
+            response2.id === responseID
               ? {
-                  ...value6,
+                  ...response2,
                   messages: [
-                    ...(value6.messages || []),
+                    ...(response2.messages || []),
                     {
                       role: "user",
                       content: items,
@@ -55,7 +55,7 @@ export function chatComposerCallback10(
                     },
                   ],
                 }
-              : value6,
+              : response2,
           ),
         }
       : message,
@@ -82,7 +82,7 @@ export function chatComposerCallback10(
   for (let item of mapped) {
     if (item.uuid === messageUUID) {
       items2.push(
-        ...(item.responses?.find((value6) => value6.id === responseID)
+        ...(item.responses?.find((response2) => response2.id === responseID)
           ?.messages || []),
       );
       break;

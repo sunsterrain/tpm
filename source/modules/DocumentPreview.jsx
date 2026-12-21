@@ -1,4 +1,4 @@
-import { renderAttachmentViewerPanel } from "./DocumentPreviewViews/AttachmentViewerPanel.jsx";
+import { AttachmentViewerPanel } from "./DocumentPreviewViews/AttachmentViewerPanel.jsx";
 import "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
@@ -288,48 +288,50 @@ function DocumentPreview({ attachment, onClose }) {
       value11 && URL.revokeObjectURL(value11);
     };
   }, [isMissing2, value, matches]);
-  return renderAttachmentViewerPanel({
-    el,
-    ea: fileTypeLabel,
-    et: isImageAttachmentResult,
-    es: metadata,
-    Q: matches,
-    er: value2,
-    ee: matches2,
-    V: count2,
-    W: count,
-    _ViewxRef,
-    eu: isMissing3,
-    I: text,
-    G: setFlag3,
-    Y: flag3,
-    href,
-    en: isMissing,
-    ev: helper,
-    q: flag2,
-    onClose,
-    B: flag,
-    loading,
-    ed: matches3,
-    c: value,
-    ei: value3,
-    H: setFlag,
-    $: classifyPreviewFormatResult,
-    ew: value9,
-    eh: value6,
-    blob,
-    ex: matches5,
-    eb: value7,
-    eg: value10,
-    ef: matches4,
-    BlobNameView,
-    eo: value4,
-    h: state,
-    DocumentPreviewView,
-    ep: value8,
-    X: setCount,
-    attachment,
-  });
+  return (
+    <AttachmentViewerPanel
+      el={el}
+      ea={fileTypeLabel}
+      et={isImageAttachmentResult}
+      es={metadata}
+      Q={matches}
+      er={value2}
+      ee={matches2}
+      V={count2}
+      W={count}
+      _ViewxRef={_ViewxRef}
+      eu={isMissing3}
+      I={text}
+      G={setFlag3}
+      Y={flag3}
+      href={href}
+      en={isMissing}
+      ev={helper}
+      q={flag2}
+      onClose={onClose}
+      B={flag}
+      loading={loading}
+      ed={matches3}
+      c={value}
+      ei={value3}
+      H={setFlag}
+      $={classifyPreviewFormatResult}
+      ew={value9}
+      eh={value6}
+      blob={blob}
+      ex={matches5}
+      eb={value7}
+      eg={value10}
+      ef={matches4}
+      BlobNameView={BlobNameView}
+      eo={value4}
+      h={state}
+      DocumentPreviewView={DocumentPreviewView}
+      ep={value8}
+      X={setCount}
+      attachment={attachment}
+    />
+  );
 }
 DocumentPreviewApi = {
   default: DocumentPreview,

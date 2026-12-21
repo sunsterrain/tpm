@@ -1,7 +1,7 @@
 import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { renderPricingPlanItem } from "./LicensePricingViews/PricingPlanItem.jsx";
+import { PricingPlanItem } from "./LicensePricingViews/PricingPlanItem.jsx";
 import {
   useLicenseKey2,
   licensePlans,
@@ -230,18 +230,18 @@ export function LicensePricing({
           </ThemedButton>
         </section>
       ) : (
-        renderPricingPlanItem({
-          showBranding,
-          n: _,
-          w: ActivePromotionHookResult,
-          v: mapped,
-          i18n,
-          j: activePromotion,
-          N: callback4,
-          onChangeLicenseKey,
-          u: flag2,
-          m: setFlag2,
-        })
+        <PricingPlanItem
+          showBranding={showBranding}
+          n={_}
+          w={ActivePromotionHookResult}
+          v={mapped}
+          i18n={i18n}
+          j={activePromotion}
+          N={callback4}
+          onChangeLicenseKey={onChangeLicenseKey}
+          u={flag2}
+          m={setFlag2}
+        />
       )}
       <section className="mt-12 relative -mx-4 sm:-mx-6 overflow-hidden">
         <div

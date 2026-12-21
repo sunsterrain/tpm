@@ -17,7 +17,7 @@ import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderImportDataDialog({
+export function ImportDataDialogView({
   open,
   setOpen,
   ev: ev2,
@@ -142,19 +142,19 @@ export function renderImportDataDialog({
               />
             </summary>
             <Stack space="4" fullWidth className="mt-4">
-              {data?.fail.map((value, value2) => (
+              {data?.fail.map((item, index) => (
                 <details
                   data-element-id="import-data-skipped-chat-item"
-                  data-element-key={value.id}
+                  data-element-key={item.id}
                   className={""}
-                  key={value.id}
+                  key={item.id}
                 >
                   <summary
                     data-element-id="import-data-skipped-chat-toggle-button"
                     className="max-w-[300px] mx-auto  hover:underline cursor-pointer"
                   >
-                    {value.title ||
-                      value.id ||
+                    {item.title ||
+                      item.id ||
                       CoreI18n._({
                         id: "e43Ana",
                       })}
@@ -165,7 +165,7 @@ export function renderImportDataDialog({
                         language="json"
                         className="h-[200px] overflow-auto"
                       >
-                        {JSON.stringify(value, null, 2)}
+                        {JSON.stringify(item, null, 2)}
                       </Highlight.U>
                     </div>
                   </LazyRenderContainer>

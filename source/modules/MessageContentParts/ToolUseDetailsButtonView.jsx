@@ -50,11 +50,11 @@ export function ToolUseDetailsButtonView({
       });
     })(),
     found2 = items?.find(
-      (value2) =>
-        "mcp" === value2.implementationType ||
-        "mcp_http" === value2.implementationType,
+      (item) =>
+        "mcp" === item.implementationType ||
+        "mcp_http" === item.implementationType,
     ),
-    value3 = (() => {
+    value2 = (() => {
       let tryParseJsonResult =
         tryParseJson(toolCall?.function?.arguments) || {};
       switch (
@@ -127,10 +127,10 @@ export function ToolUseDetailsButtonView({
     })(),
     tryParseJsonResult2 = tryParseJson(toolCall.function.arguments),
     task_description = tryParseJsonResult2?.task_description,
-    detail = value3
-      ? value3.detail
+    detail = value2
+      ? value2.detail
       : tryParseJsonResult2?.[EXPLANATION_ARG_KEY] || value;
-  !value3 &&
+  !value2 &&
     "string" == typeof task_description &&
     task_description.trim() &&
     (detail = task_description.trim());
@@ -155,9 +155,9 @@ export function ToolUseDetailsButtonView({
         textSize="xs"
         className="text-slate-600 dark:text-slate-400 truncate"
       >
-        {value3 ? (
+        {value2 ? (
           <Text as="span" weight="semibold" className="flex-none">
-            {value3.label}
+            {value2.label}
           </Text>
         ) : matches ? (
           <Text as="span" weight="semibold">

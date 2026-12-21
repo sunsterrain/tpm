@@ -1,4 +1,4 @@
-import { renderPluginsNavMenuButton } from "./EnabledPluginsViews/PluginsNavMenuButton.jsx";
+import { PluginsNavMenuButton } from "./EnabledPluginsViews/PluginsNavMenuButton.jsx";
 import {
   useKeyboardShortcuts5,
   usePluginPresets,
@@ -76,8 +76,8 @@ export function EnabledPlugins({
         ),
       [availableProviderToolIDs],
     ),
-    callback = (value4) =>
-      selectedMultimodelIDs?.length && getModelInfo && value4
+    callback = (providerToolID) =>
+      selectedMultimodelIDs?.length && getModelInfo && providerToolID
         ? selectedMultimodelIDs
             .map((selectedMultimodelID) => getModelInfo(selectedMultimodelID))
             .filter(Boolean)
@@ -85,7 +85,7 @@ export function EnabledPlugins({
               (item) =>
                 !(
                   Array.isArray(item.providerTools) ? item.providerTools : []
-                ).includes(value4),
+                ).includes(providerToolID),
             )
             .map((item) => item.title || item.id)
         : [],
@@ -335,40 +335,42 @@ export function EnabledPlugins({
     )
       .filter(Boolean)
       .filter((item) => item.id);
-  return renderPluginsNavMenuButton({
-    hidePluginsOnMobile,
-    preset,
-    setPreset,
-    allPlugins,
-    savePreset,
-    deletePreset,
-    activatePlugins,
-    Z: filtered2,
-    Y: Component,
-    readyToUsePlugins,
-    w: setState,
-    enabledPluginsMap,
-    y: ref,
-    allowModifyPlugins,
-    b: text,
-    j: setText,
-    enabledPluginUUIDs,
-    disableAllPlugins,
-    q: helper,
-    pluginPresets,
-    W: value8,
-    getPresetState,
-    applyPreset,
-    O: value,
-    J: Component2,
-    K: value11,
-    H: value9,
-    G: value10,
-    L: value2,
-    _,
-    inactive,
-    onOpenPluginSettings,
-    V: options,
-    setActivatePlugins,
-  });
+  return (
+    <PluginsNavMenuButton
+      hidePluginsOnMobile={hidePluginsOnMobile}
+      preset={preset}
+      setPreset={setPreset}
+      allPlugins={allPlugins}
+      savePreset={savePreset}
+      deletePreset={deletePreset}
+      activatePlugins={activatePlugins}
+      Z={filtered2}
+      Y={Component}
+      readyToUsePlugins={readyToUsePlugins}
+      w={setState}
+      enabledPluginsMap={enabledPluginsMap}
+      y={ref}
+      allowModifyPlugins={allowModifyPlugins}
+      b={text}
+      j={setText}
+      enabledPluginUUIDs={enabledPluginUUIDs}
+      disableAllPlugins={disableAllPlugins}
+      q={helper}
+      pluginPresets={pluginPresets}
+      W={value8}
+      getPresetState={getPresetState}
+      applyPreset={applyPreset}
+      O={value}
+      J={Component2}
+      K={value11}
+      H={value9}
+      G={value10}
+      L={value2}
+      _={_}
+      inactive={inactive}
+      onOpenPluginSettings={onOpenPluginSettings}
+      V={options}
+      setActivatePlugins={setActivatePlugins}
+    />
+  );
 }

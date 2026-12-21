@@ -23,7 +23,7 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { toast } from "react-hot-toast";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-export function renderAddPromptButton({
+export function AddPromptButton({
   promptItem,
   show,
   em: em2,

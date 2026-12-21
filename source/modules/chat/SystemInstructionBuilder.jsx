@@ -203,7 +203,7 @@ let SystemInstructionBuilderView = async (
     let attachmentsPrompt = buildAttachmentsPrompt({
       attachments: chatAttachments,
       isAttachmentCmdAvailable: !!plugins?.some(
-        (value2) => value2?.uuid === ATTACHMENTS_PLUGIN.uuid,
+        (plugin) => plugin?.uuid === ATTACHMENTS_PLUGIN.uuid,
       ),
     });
     attachmentsPrompt && (text += ["", attachmentsPrompt, ""].join("\n"));

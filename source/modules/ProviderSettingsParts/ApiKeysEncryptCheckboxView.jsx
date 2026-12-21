@@ -47,27 +47,30 @@ export function ApiKeysEncryptCheckboxView({
         ({ providerID, name }) => providerSettings?.[providerID]?.[name] || "",
       )
       .filter(Boolean),
-    callback = (value) =>
+    callback = (providerSettings2) =>
       items
-        .map(({ providerID, name }) => value?.[providerID]?.[name] || "")
+        .map(
+          ({ providerID, name }) =>
+            providerSettings2?.[providerID]?.[name] || "",
+        )
         .filter(Boolean),
     items2 = selectedProfile ? callback(selectedProfile.providerSettings) : [],
     [text, setText] = React.useState(""),
-    value2 = React.useId(),
+    value = React.useId(),
     [isChecked, setIsChecked] = React.useState(() => {
-      let value = filtered.some(
+      let value2 = filtered.some(
           (item) => "string" == typeof item && item.startsWith("encrypted-"),
         ),
         value3 = items2.some(
           (item) => "string" == typeof item && item.startsWith("encrypted-"),
         );
-      return value || value3;
+      return value2 || value3;
     }),
     [value4, setValue4] = React.useState(""),
     matches = selectedProfile
       ? items2.filter(Boolean).length > 0
       : filtered.length > 0,
-    callback2 = (value) => encryptSecret(value, value4),
+    callback2 = (value2) => encryptSecret(value2, value4),
     handleClick = async () => {
       setText("");
       let items3 = [...filtered];
@@ -83,9 +86,9 @@ export function ApiKeysEncryptCheckboxView({
           )
           .some(
             (item) =>
-              !((value, value3) => {
+              !((value2, value3) => {
                 try {
-                  return decryptPayload(value, value3);
+                  return decryptPayload(value2, value3);
                 } catch (error) {
                   console.error(error);
                   return false;
@@ -100,22 +103,22 @@ export function ApiKeysEncryptCheckboxView({
         );
       if (selectedProfile) {
         let id = selectedProfile.id,
-          selectedProfile2 = (value) => {
-            if (!value || value.id !== id) return value;
+          selectedProfile2 = (value2) => {
+            if (!value2 || value2.id !== id) return value2;
             let options = {
-              ...(value.providerSettings || {}),
+              ...(value2.providerSettings || {}),
             };
             items.forEach(({ providerID, name }) => {
-              let value3 = value.providerSettings?.[providerID]?.[name];
-              value3 &&
-                !value3.startsWith("encrypted-") &&
+              let value22 = value2.providerSettings?.[providerID]?.[name];
+              value22 &&
+                !value22.startsWith("encrypted-") &&
                 (options[providerID] = {
                   ...(options[providerID] || {}),
-                  [name]: callback2(value3),
+                  [name]: callback2(value22),
                 });
             });
             return {
-              ...value,
+              ...value2,
               providerSettings: options,
             };
           };
@@ -132,12 +135,12 @@ export function ApiKeysEncryptCheckboxView({
           };
           items.forEach(({ providerID, name }) => {
             let resultEntry = result[providerID] || {},
-              value = resultEntry[name];
-            value &&
-              !value.startsWith("encrypted-") &&
+              value2 = resultEntry[name];
+            value2 &&
+              !value2.startsWith("encrypted-") &&
               (result[providerID] = {
                 ...resultEntry,
-                [name]: callback2(value),
+                [name]: callback2(value2),
               });
           });
           return result;
@@ -205,7 +208,7 @@ export function ApiKeysEncryptCheckboxView({
         {isChecked ? (
           <Stack space="2">
             <div>
-              <label className={FIELD_LABEL_CLASS} htmlFor={value2}>
+              <label className={FIELD_LABEL_CLASS} htmlFor={value}>
                 <Trans id="f7sXvi" />
               </label>
               <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
@@ -214,7 +217,7 @@ export function ApiKeysEncryptCheckboxView({
             </div>
             <StyledTextInput
               data-element-id="api-keys-encrypt-password-input"
-              id={value2}
+              id={value}
               type="password"
               placeholder={i18n._({
                 id: "f7sXvi",

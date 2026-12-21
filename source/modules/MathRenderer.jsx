@@ -62,9 +62,9 @@ const MathRenderer = (props) => {
               remarkPlugins: remarkPlugins2,
             },
           };
-          result.options.rehypePlugins = rehypePlugins2?.map((value4) =>
-            value4 !== MarkdownMathDetector
-              ? value4
+          result.options.rehypePlugins = rehypePlugins2?.map((item) =>
+            item !== MarkdownMathDetector
+              ? item
               : state || [
                   MarkdownMathDetector,
                   {

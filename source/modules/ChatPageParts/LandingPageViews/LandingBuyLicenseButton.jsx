@@ -12,11 +12,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { PillBadge } from "../../components/common/PillBadge.jsx";
 import { GradientDot } from "../../components/common/GradientDot.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderLandingBuyLicenseButton({
-  p: value,
-  ctaText,
-  m: callback,
-}) {
+export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
   return (
     <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
       <Stack layout="column" align="center" gap="4" className="mx-auto">

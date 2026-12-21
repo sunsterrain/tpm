@@ -26,7 +26,7 @@ import * as React from "react";
 import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderSidebarMiddlePart({
+export function SidebarMiddlePart({
   chatsLoaded,
   K: K10,
   viewArchivedChats,

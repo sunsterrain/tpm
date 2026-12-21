@@ -216,15 +216,15 @@ Measured on the promoted tree (regeneration `v`, digest `7676f954e8572c0fa85baa2
 
 Order of the remaining work: (1) extract the view sections of `ChatComposer`, `ModelResponseGenerator`, `ChatWorkspace` into components with explicit props, one extraction per regeneration check; (2) replace placeholder names file by file where a reading of the code gives evidence; (3) shrink the 191-file import cycle. Each step is accepted only after check-tree, orphans strict, unit tests, build, parity and a repeat run with the same digest.
 
-## 12. Status after the big-file split (2026-12-21, regeneration `ac`)
+## 12. Status after the big-file split and the render conversion (2026-12-21, regenerations `ac` and `ae`)
 
-Measured on the promoted tree (digest `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387`, 1384 module files, 129 unit tests passing). This section supersedes the file-size rows in sections 10 and 11.
+Measured on the promoted tree (digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02`, regeneration `ak`, 1385 module files, 163 unit tests passing). This section supersedes the file-size rows in sections 10 and 11.
 
 | Item | Now | State |
 | --- | --- | --- |
-| Files over 1500 formatted lines | 0. `ChatComposer` 1359 (was 5106). Others: ChatPage 1365, ChatWorkspace 1036, ModelResponseGenerator 703, PageMetadata 443, CustomModelEditor 407, Session 194, builtInModels 27 | 8 of 8 done. `ChatComposer` needed the `objectify` pass (hook results read as one object) plus a second extract |
-| Placeholder names | about 13,600 uses of `value`, `helper`, `Component` | open |
-| Import cycle | 234 files (was 191), grew because moved module-level bindings are imported back from the parent | open |
-| Native React/Next analysis | `docs/NATIVE-ANALYSIS.md`, findings only | done; no code changed |
+| Files over 1500 formatted lines | 0. `ChatComposer` 1189 (was 5106). Others: ChatPage 1364, ChatWorkspace 922, ModelResponseGenerator 703, PageMetadata 443, CustomModelEditor 407, Session 194, builtInModels 27 | 8 of 8 done. `ChatComposer` needed the `objectify` pass (hook results read as one object) plus a second extract |
+| Placeholder names | about 13,600 uses of `value`, `helper`, `Component` (counted before the call-site rule, not re-counted) | partly done: fallback renames 3153 to 3036 after a call-site rule (HANDOFF section 17); names are inferred |
+| Import cycle | 236 files (was 191), grew because moved module-level bindings are imported back from the parent | open |
+| Native React/Next analysis | `docs/NATIVE-ANALYSIS.md` | done. Its top item (`render*` helpers) was then implemented: 44 of 44 helpers are components; the 4 local `render*` render props are kept on purpose (HANDOFF section 17) |
 
-Next, if requested: convert the 43 exported `render*` helpers to components; replace `history.replaceState` with the router after adding a reload test; narrow the very wide hook interfaces of `ChatComposer` and `ChatPage`.
+Done in section 17 of the handoff: last helper, narrower hub reads, call-site names. `history.replaceState` was left as is on purpose. Still open: the hook parameter objects are wide, the import cycle, inferred names, and everything in the unverified list.

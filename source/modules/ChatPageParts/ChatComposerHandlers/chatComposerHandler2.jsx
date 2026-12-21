@@ -30,9 +30,9 @@ export async function chatComposerHandler2(
     let items2 = [],
       mapped = attachmentFiles.map((attachmentFile) => {
         let found = item.content?.find?.(
-          (value6) =>
-            value6 === attachmentFile ||
-            (attachmentFile.id && value6.id === attachmentFile.id),
+          (item2) =>
+            item2 === attachmentFile ||
+            (attachmentFile.id && item2.id === attachmentFile.id),
         );
         if (found)
           return found.type === ATTACHMENT_REF_TYPE ? found : attachmentFile;

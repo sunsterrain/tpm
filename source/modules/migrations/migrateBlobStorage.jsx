@@ -48,7 +48,7 @@ export const migrateBlobStorage = async () => {
                   type: mimeType,
                 };
                 let found = message.pluginResponse?.data?.content?.find(
-                  (value2) => value2?.image_url?.url === url,
+                  (item3) => item3?.image_url?.url === url,
                 );
                 if (found) {
                   found.image_url = void 0;
@@ -274,9 +274,9 @@ export const migrateBlobStorage = async () => {
             });
           }
       items5.length > 0 && (await chatStorage.bulkUpdateAgents(items5));
-      let value3 = tryParseJson(getLocalStorage().getItem("TM_useFolderList"));
-      if (value3 && Array.isArray(value3))
-        for (let item of value3) {
+      let value2 = tryParseJson(getLocalStorage().getItem("TM_useFolderList"));
+      if (value2 && Array.isArray(value2))
+        for (let item of value2) {
           let files = item?.settings?.files || [],
             items3 = [];
           for (let file of files)

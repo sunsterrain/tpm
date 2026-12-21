@@ -21,10 +21,10 @@ let messageE4hqYD = {
   id: "E4hqYD",
 };
 let items = ["firstName", "lastName", "aboutMe"];
-let callback = (value) => ({
-  firstName: value?.firstName || "",
-  lastName: value?.lastName || "",
-  aboutMe: value?.aboutMe || "",
+let callback = (profile) => ({
+  firstName: profile?.firstName || "",
+  lastName: profile?.lastName || "",
+  aboutMe: profile?.aboutMe || "",
 });
 function AccountProfileSection() {
   let { i18n, _: _10 } = useLingui(),

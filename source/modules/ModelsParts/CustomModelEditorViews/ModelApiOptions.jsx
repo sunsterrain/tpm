@@ -9,7 +9,7 @@ import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderModelApiOptions({
+export function ModelApiOptions({
   eg: eg2,
   eM: eM2,
   eI: eI2,

@@ -12,7 +12,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { FieldLabel } from "../../components/ui/FieldLabel.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
-export function renderMcpSetupLearnMoreLink({
+export function McpSetupLearnMoreLink({
   savedMCPConnectorDetails,
   handleConnectorURLAuthToken,
   N: N10,

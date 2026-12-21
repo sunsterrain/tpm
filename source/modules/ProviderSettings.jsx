@@ -224,19 +224,22 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
     providers2 = React.useMemo(
       () =>
         providers.filter((provider) =>
-          provider.settingDefinitions?.some((value) => value.required),
+          provider.settingDefinitions?.some(
+            (settingDefinition) => settingDefinition.required,
+          ),
         ),
       [providers],
     ),
-    value2 = React.useMemo(
+    value = React.useMemo(
       () =>
         providers2.some((item) => {
           let providerSettingsByID = getProviderSettingsByID(item.id);
           return (
             !!providerSettingsByID &&
             item.settingDefinitions?.some?.(
-              (value) =>
-                "apiKey" === value.name && !!providerSettingsByID?.[value.name],
+              (settingDefinition) =>
+                "apiKey" === settingDefinition.name &&
+                !!providerSettingsByID?.[settingDefinition.name],
             )
           );
         }),
@@ -256,10 +259,10 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
             }),
           }),
           generator = createGenerator({
-            getProviderWithSettingsByID: (value) =>
-              value === providerID
+            getProviderWithSettingsByID: (value2) =>
+              value2 === providerID
                 ? providerEndpoints
-                : getProviderWithSettingsByID(value),
+                : getProviderWithSettingsByID(value2),
           });
         await handleProviderInfoWithSettingsTestModel({
           providerInfoWithSettings: providerEndpoints,
@@ -324,7 +327,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
       <div className="my-4">
         <ApiKeysEncryptCheckboxView />
       </div>
-      {value2 ? null : (
+      {value ? null : (
         <ReactJsxRuntime.Fragment>
           <Stack
             layout="row"

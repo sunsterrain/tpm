@@ -9,7 +9,7 @@ export const handleMessagesCacheController2 = async ({
 }) => {
   let callback = async (value) => {
     let found = value.metaBlobs?.find(
-      (value2) => value2.id === value.reasoning_details.metaBlobID,
+      (metaBlob) => metaBlob.id === value.reasoning_details.metaBlobID,
     );
     if (!found) return null;
     try {

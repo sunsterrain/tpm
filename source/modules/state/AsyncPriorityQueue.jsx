@@ -48,12 +48,12 @@ let callback = (value28) =>
   void 0 === globalThis.DOMException
     ? new value29(value28)
     : new DOMException(value28);
-let callback2 = (value28) => {
-  let value282 =
-    void 0 === value28.reason
+let callback2 = (signal) => {
+  let value28 =
+    void 0 === signal.reason
       ? callback("This operation was aborted.")
-      : value28.reason;
-  return value282 instanceof Error ? value282 : callback(value282);
+      : signal.reason;
+  return value28 instanceof Error ? value28 : callback(value28);
 };
 var callback3 = function (value28, callback4, value30, value31) {
   if ("a" === value30 && !value31)

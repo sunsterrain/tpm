@@ -13,7 +13,7 @@ import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderImageViewerDialog({
+export function ImageViewerDialogView({
   show,
   onClose,
   X: X10,

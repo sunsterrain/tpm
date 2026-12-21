@@ -27,7 +27,7 @@ import { PluginsListItemView } from "../PluginsListItemView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-export function renderPluginsManagerStoreTab({
+export function PluginsManagerStoreTab({
   selectedUUID,
   preSelectedPlugin,
   isEditMode,

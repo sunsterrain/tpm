@@ -1,5 +1,5 @@
 import { NanoIdAndIcon } from "../icons/NanoIdAndIcon.jsx";
-import { renderMcpSetupLearnMoreLink } from "./McpSetupPanelViews/McpSetupLearnMoreLink.jsx";
+import { McpSetupLearnMoreLink } from "./McpSetupPanelViews/McpSetupLearnMoreLink.jsx";
 import "react/jsx-runtime";
 import "../ui/ConfirmationButton.jsx";
 import "../ChatUtilities.jsx";
@@ -202,36 +202,38 @@ function McpSetupPanel({ onDoneClick }) {
       : "",
     text8 = `npx @typingmind/mcp ${_}`,
     text9 = `PORT=8080 npx @typingmind/mcp ${_}`;
-  return renderMcpSetupLearnMoreLink({
-    savedMCPConnectorDetails,
-    handleConnectorURLAuthToken,
-    N: flag2,
-    W: callback2,
-    lastConnectorChecked,
-    P: text6,
-    X: DateTimeFormattingResult,
-    setSavedMCPConnectorDetails,
-    C: setText,
-    L: callback,
-    $: setText2,
-    M: setText3,
-    I: callback3,
-    onDoneClick,
-    S: text,
-    b: _10,
-    y: flag,
-    v: setFlag,
-    V: helper3,
-    H: helper2,
-    Y: text9,
-    D: text4,
-    R: setText4,
-    _,
-    T: text2,
-    J: helper,
-    E: text3,
-    K: text8,
-    z: text5,
-  });
+  return (
+    <McpSetupLearnMoreLink
+      savedMCPConnectorDetails={savedMCPConnectorDetails}
+      handleConnectorURLAuthToken={handleConnectorURLAuthToken}
+      N={flag2}
+      W={callback2}
+      lastConnectorChecked={lastConnectorChecked}
+      P={text6}
+      X={DateTimeFormattingResult}
+      setSavedMCPConnectorDetails={setSavedMCPConnectorDetails}
+      C={setText}
+      L={callback}
+      $={setText2}
+      M={setText3}
+      I={callback3}
+      onDoneClick={onDoneClick}
+      S={text}
+      b={_10}
+      y={flag}
+      v={setFlag}
+      V={helper3}
+      H={helper2}
+      Y={text9}
+      D={text4}
+      R={setText4}
+      _={_}
+      T={text2}
+      J={helper}
+      E={text3}
+      K={text8}
+      z={text5}
+    />
+  );
 }
 export { McpSetupPanel };

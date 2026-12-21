@@ -181,7 +181,7 @@ export function chatWorkspaceMountEffect({
   exec(
     () =>
       void (
-        serverHostConfig?.plugins?.some((value) => value.turnedOnByDefault) &&
+        serverHostConfig?.plugins?.some((item) => item.turnedOnByDefault) &&
         (setActivatePlugins2(true),
         setEnabledPluginsMap5((previousEnabledPluginsMap5 = {}) => ({
           ...previousEnabledPluginsMap5,

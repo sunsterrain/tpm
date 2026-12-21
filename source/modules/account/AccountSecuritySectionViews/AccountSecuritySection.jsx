@@ -22,7 +22,7 @@ import { UserSecurityPasskeyNameFormView } from "../MfaProofForm.jsx";
 import { MfaProofCancelButtonView } from "../MfaProofForm.jsx";
 import { MfaRecoveryCodesPanel } from "../MfaRecoveryCodesPanel.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-export function renderAccountSecuritySection({
+export function AccountSecuritySectionView({
   sectionRef,
   divRef,
   e8: value,

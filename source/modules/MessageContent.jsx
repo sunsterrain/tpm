@@ -5,7 +5,7 @@ import { PlayIcon } from "./icons/PlayIcon.jsx";
 import { CodeFileIcon } from "./icons/CodeFileIcon.jsx";
 import { TrashIcon } from "./icons/TrashIcon.jsx";
 import { PinOutlineIcon } from "./icons/PinOutlineIcon.jsx";
-import { renderResponseTimestampButton } from "./MessageContentViews/ResponseTimestampButton.jsx";
+import { ResponseTimestampButton } from "./MessageContentViews/ResponseTimestampButton.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { ImageContentBlock } from "./chat/ImageContentBlock.jsx";
@@ -307,28 +307,30 @@ let MessageItem = React.memo(function ({
             "dd MMM yyyy, HH:mm:ss",
           )
         : null;
-  return renderResponseTimestampButton({
-    J: _,
-    showTimestamp,
-    message,
-    ei: formatLocalizedDateResult,
-    el,
-    pinMessageToUrl,
-    chatFeatures,
-    showRegenerate,
-    onlyShowActions,
-    onRegenerateMessage,
-    showEdit,
-    editDisabled,
-    onEditMessage,
-    index,
-    showCopy,
-    ee: flag,
-    textContent,
-    et: setFlag,
-    ea: filtered,
-    inlineStartPlace,
-  });
+  return (
+    <ResponseTimestampButton
+      J={_}
+      showTimestamp={showTimestamp}
+      message={message}
+      ei={formatLocalizedDateResult}
+      el={el}
+      pinMessageToUrl={pinMessageToUrl}
+      chatFeatures={chatFeatures}
+      showRegenerate={showRegenerate}
+      onlyShowActions={onlyShowActions}
+      onRegenerateMessage={onRegenerateMessage}
+      showEdit={showEdit}
+      editDisabled={editDisabled}
+      onEditMessage={onEditMessage}
+      index={index}
+      showCopy={showCopy}
+      ee={flag}
+      textContent={textContent}
+      et={setFlag}
+      ea={filtered}
+      inlineStartPlace={inlineStartPlace}
+    />
+  );
 });
 import "./MessageContentParts/ThinkingBlockView.jsx";
 function BlockView({ block }) {

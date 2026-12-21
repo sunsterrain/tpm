@@ -16,7 +16,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { MutedCaptionBlock } from "../../components/common/MutedCaptionBlock.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-export function renderCloudSyncPaddleSubscriptionItem({
+export function CloudSyncPaddleSubscriptionItem({
   subscription,
   Q: Q10,
   V: V10,
@@ -431,19 +431,19 @@ export function renderCloudSyncPaddleSubscriptionItem({
                         <Trans id="2qsVHx" />
                       </p>
                       {value9.immediateTransaction.lineItems?.map(
-                        (value12, value13) => (
-                          <Stack layout="row" justify="between" key={value13}>
+                        (lineItem, index) => (
+                          <Stack layout="row" justify="between" key={index}>
                             <span>
-                              {value12.productName}
-                              {value12.quantity > 1
-                                ? ` x ${value12.quantity}`
+                              {lineItem.productName}
+                              {lineItem.quantity > 1
+                                ? ` x ${lineItem.quantity}`
                                 : null}
-                              {value12.proration ? (
+                              {lineItem.proration ? (
                                 <Text as="span" tone="faint">
                                   {" "}
                                   {"("}
-                                  {value12.proration.billingPeriod ? (
-                                    `${new Date(value12.proration.billingPeriod.startsAt).toLocaleDateString(value2)} – ${new Date(value12.proration.billingPeriod.endsAt).toLocaleDateString(value2)}`
+                                  {lineItem.proration.billingPeriod ? (
+                                    `${new Date(lineItem.proration.billingPeriod.startsAt).toLocaleDateString(value2)} – ${new Date(lineItem.proration.billingPeriod.endsAt).toLocaleDateString(value2)}`
                                   ) : (
                                     <Trans id="ZqIqFk" />
                                   )}
@@ -453,8 +453,8 @@ export function renderCloudSyncPaddleSubscriptionItem({
                             </span>
                             <span>
                               {formatPaddleAmount(
-                                value12.totals.total,
-                                value12.totals.currencyCode,
+                                lineItem.totals.total,
+                                lineItem.totals.currencyCode,
                               )}
                             </span>
                           </Stack>
@@ -468,18 +468,18 @@ export function renderCloudSyncPaddleSubscriptionItem({
                         <Trans id="sgT9iy" />
                       </p>
                       {value9.recurringTransactionDetails.lineItems?.map(
-                        (value12, value13) => (
-                          <Stack layout="row" justify="between" key={value13}>
+                        (lineItem, index) => (
+                          <Stack layout="row" justify="between" key={index}>
                             <span>
-                              {value12.productName}
-                              {value12.quantity > 1
-                                ? ` x ${value12.quantity}`
+                              {lineItem.productName}
+                              {lineItem.quantity > 1
+                                ? ` x ${lineItem.quantity}`
                                 : null}
                             </span>
                             <span>
                               {formatPaddleAmount(
-                                value12.totals.subtotal,
-                                value12.totals.currencyCode,
+                                lineItem.totals.subtotal,
+                                lineItem.totals.currencyCode,
                               )}
                             </span>
                           </Stack>

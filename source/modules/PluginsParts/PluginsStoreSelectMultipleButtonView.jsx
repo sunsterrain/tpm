@@ -195,11 +195,11 @@ export function PluginsStoreSelectMultipleButtonView({
               <PluginUserSettingsForm
                 entries={{}}
                 onSave={() => {}}
-                userSettings={plugin.userSettings?.map((value4) =>
+                userSettings={plugin.userSettings?.map((userSetting) =>
                   PluginSettingTranslations({
                     i18n,
                     pluginID: plugin.id,
-                    setting: value4,
+                    setting: userSetting,
                   }),
                 )}
                 readOnly={true}

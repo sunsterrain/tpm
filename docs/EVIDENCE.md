@@ -24,7 +24,10 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 | Regeneration `x` (components rework; `y` repeated it) | `4236b12f3872db36e7e295f9a370b02ec9291769df1b8d9f0eb41cbcd18584f6` |
 | Regeneration `z` (extract-big and extract passes; superseded; `z2` repeated it, trees identical) | `a172161a1dab40862be0b086e886913eb9b3b71fa04e95cb3cd0bc86eeb2fabd` |
 | Regeneration `aa` (adds objectify; produced a chain of wrapper hook files; discarded; `ab` repeated it) | `aaf674f03e804d8f89100491124594aba310731067bb6eccd5be8ba9d85c2374` |
-| Regeneration `ac` (objectify and the nested-hook guard; **active**; `ad` repeated it, same digest) | `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387` |
+| Regeneration `ac` (objectify and the nested-hook guard; superseded; `ad` repeated it, same digest) | `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387` |
+| Regeneration `ak` (second objectify round, extract name guard, call-site names, 44 of 44 render helpers; **active**; `al` repeated it, same digest) | `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02` |
+| Regeneration `ag` (render-components round 2; superseded; `ah` repeated it, same digest) | `48c7842aac5f4580e7f8e5be3ccd3e889dd9f01ea2816f5e10f239ab97d31bc4` |
+| Regeneration `ae` (render-components round 1; `af` repeated it) | `b4c55c697c10ea9010cd28b1e2574c129cd8c62f2c3f135da9f4d79e8a9ef0e4` |
 
 ## Matched
 
@@ -157,3 +160,40 @@ These are documented in HANDOFF section 9 for a follow-up that can inspect each 
 
 **Unverified.**
 - Same as the `z` addendum: the logged-in app, sending a chat, storage migrations and live services are not exercised in a browser. `ChatComposer` behaviour beyond the landing and trial composer is covered by unit fixtures, static checks and the build only.
+
+## Addendum: render helpers as components (regenerations `ae`, `af`, `ag`, `ah`)
+
+Round 2 (`ag`, `ah`): the pass was widened (returns from any sync function, `ref` prop, `XView` name fallback). `ag` gave digest `48c7842aac5f4580e7f8e5be3ccd3e889dd9f01ea2816f5e10f239ab97d31bc4`, `ah` repeated it. 43 of 44 helpers converted. check-tree 0 issues, orphans strict 0, build, parity (49, 33, 296), `npm run test-start` and 152 of 152 unit tests passed on the promoted tree. 11 module files changed against `ae`. The round 1 figures below are historical (`ae`).
+
+**Matched.**
+- `ae` ran the whole pipeline from `../src`, exited 0 and gave digest `b4c55c697c10ea9010cd28b1e2574c129cd8c62f2c3f135da9f4d79e8a9ef0e4`. `af`, a second run from the same input, gave the same digest. 1384 module files (1390 in the audit).
+- check-tree 0 issues, orphans strict 0, `next build source` compiled, browser parity matched (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft, reload restore, mobile viewport, 404), `npm run test-start` passed on the promoted tree.
+- Unit tests 149 of 149. New: 20 in `tests/render-components.test.mjs`. Three of them render the page before and after the pass and compare the markup (props, aliased import, no-parameter helper); one more covers a returned call with an async callback. The others check that the pass refuses: a call outside a child slot, the helper passed as a value, a call in an array, `key` or `ref`, computed keys, name collisions (file, nested scope, declaring file), re-export, namespace import, a hook, `this`, a helper-level `await`, a non-object argument, and a lower-case caller.
+- 37 of 44 candidate helpers became components, with 37 call sites (`<X ... />`). All eight big files are still under 1500 lines.
+
+**Not matched or changed on purpose.**
+- Each converted helper now has its own render, so its markup is produced one level deeper (a new component boundary). The markup is the same in the exercised pages and the fixtures.
+- 7 exported `render*` functions stay (6 with a use that is not a plain child call, 1 re-exported) and the 4 local `render*` props are untouched.
+- Prop names are the neutral ones the helpers already had (for example `$`, `_`, `H`); they were not renamed.
+
+**Unverified.**
+- The logged-in app, sending a chat, storage migrations and live services are not exercised in a browser. The converted components on those screens are covered by the fixtures, static checks and the build only.
+
+## Addendum: last open items (regenerations `ai`, `aj`, `ak`, `al`)
+
+`ak` gave digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02`; `al`, a second run from the same input, gave the same digest. `ai` (first objectify round only, 44 of 44 helpers, digest `3f7af2de5aba2a6d62a2a0e8620326db5d814771e083c2e31057259e37abb9eb`) also verified but was superseded. `aj` failed parity and was discarded (see below).
+
+**Matched.**
+- `ak` ran the whole pipeline from `../src`. On the promoted tree: check-tree 0 issues (1391 audit files), orphans strict 0, `next build source` compiled, browser parity matched (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft), `npm run test-start` passed, 163 of 163 unit tests passed. `diff -r` of `ak` and `al` module trees is empty.
+- 44 of 44 render helpers are components (47 call sites). Fallback placeholder renames 3153 to 3036.
+- `ChatComposer` 1359 to 1189 lines, `ChatWorkspace` 1036 to 922. ChatPage 1364 (an export hub).
+- Tests added: 5 in `tests/locals.test.mjs` (call-site naming), 1 in `tests/extract.test.mjs` (name collision). The collision test fails when the fix is removed (checked).
+
+**Not matched or changed on purpose.**
+- `aj` failed parity with a runtime error (`Cannot read properties of undefined (reading 'allPlugins')`): a new hook file overwrote an existing one of the same name. Real generator bug, fixed in `extractFile` and tested. It shows that the parity run is the only check that catches this kind of fault; the import and tree checks passed on `aj`.
+- `history.replaceState` (13 uses, 8 files) kept. 4 local `render*` render props kept.
+- Hook parameter objects are still wide; only the hub's destructures got narrower. Import cycle 236 files (was 234). Names are inferred.
+
+**Unverified.**
+- Logged-in app, sending chats, storage migrations, billing, licence flows and live services are not exercised. Behaviour of the moved `ChatComposer` and `ChatWorkspace` code beyond the landing and trial composer is covered only by the build, the fixtures and the parity run.
+

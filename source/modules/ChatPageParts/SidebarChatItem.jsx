@@ -1,4 +1,4 @@
-import { renderChatItemSelectPanel } from "./SidebarChatItemViews/ChatItemSelectPanel.jsx";
+import { ChatItemSelectPanel } from "./SidebarChatItemViews/ChatItemSelectPanel.jsx";
 import * as React from "react";
 import { DepthView } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
@@ -95,40 +95,40 @@ export function createSidebarChatItem() {
           }}
         >
           <DepthView depth={depth} />
-          {renderChatItemSelectPanel({
-            selected,
-            chat,
-            S: flag,
-            onSelect,
-            z: value,
-            thin,
-            loading,
-            onCheck,
-            checked,
-            overrideBotAvatarURL,
-            fallbackAvatarURL,
-            A: ref,
-            M: state,
-            R: helper4,
-            U: helper3,
-            I: setState,
-            highlightedTitle,
-            syncFailureReason,
-            F: helper5,
-            onDelete,
-            P: helper,
-            onUnarchive,
-            D: helper2,
-            onOpenTagsPopup,
-            onMoveToFolder,
-            onDuplicate,
-            onArchive,
-            onExport,
-            showShareMenu,
-            onOpenShareChatPopup,
-            onSelectTag,
-            highlightedPreview,
-          })}
+          <ChatItemSelectPanel
+            selected={selected}
+            chat={chat}
+            S={flag}
+            onSelect={onSelect}
+            z={value}
+            thin={thin}
+            loading={loading}
+            onCheck={onCheck}
+            checked={checked}
+            overrideBotAvatarURL={overrideBotAvatarURL}
+            fallbackAvatarURL={fallbackAvatarURL}
+            A={ref}
+            M={state}
+            R={helper4}
+            U={helper3}
+            I={setState}
+            highlightedTitle={highlightedTitle}
+            syncFailureReason={syncFailureReason}
+            F={helper5}
+            onDelete={onDelete}
+            P={helper}
+            onUnarchive={onUnarchive}
+            D={helper2}
+            onOpenTagsPopup={onOpenTagsPopup}
+            onMoveToFolder={onMoveToFolder}
+            onDuplicate={onDuplicate}
+            onArchive={onArchive}
+            onExport={onExport}
+            showShareMenu={showShareMenu}
+            onOpenShareChatPopup={onOpenShareChatPopup}
+            onSelectTag={onSelectTag}
+            highlightedPreview={highlightedPreview}
+          />
         </div>
       </ReactJsxRuntime.Fragment>
     );

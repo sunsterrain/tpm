@@ -1,8 +1,8 @@
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { renderImageViewerDialog } from "./AttachmentAndImageViewerViews/ImageViewerDialog.jsx";
-import { renderAttachmentItem } from "./AttachmentAndImageViewerViews/AttachmentItem.jsx";
+import { ImageViewerDialogView } from "./AttachmentAndImageViewerViews/ImageViewerDialog.jsx";
+import { AttachmentItem } from "./AttachmentAndImageViewerViews/AttachmentItem.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
@@ -423,44 +423,46 @@ function ImageViewerDialog({
           tap: tap2,
         });
     };
-  return renderImageViewerDialog({
-    show,
-    onClose,
-    X: callback7,
-    Y: value3,
-    d: _10,
-    ee: callback10,
-    V: text2,
-    Q: matches,
-    N: VIEWER_BUTTON_CLASS,
-    C: VIEWER_ICON_SIZE_CLASS,
-    _,
-    et: callback11,
-    WidthHeightView: CollapseDiagonalIcon,
-    K: setFlag3,
-    handleSrcName,
-    z: value2,
-    name,
-    F: flag3,
-    divRef,
-    q: callback8,
-    S: ref,
-    er: callback12,
-    I: ref2,
-    imgRef,
-    R: callback4,
-    P: setFlag2,
-    J: callback9,
-    U: callback5,
-    v: callback2,
-    ea: helper,
-    B: isMissing,
-    alt,
-    $: setText2,
-    O: flag,
-    imageClassName,
-    H: flag2,
-  });
+  return (
+    <ImageViewerDialogView
+      show={show}
+      onClose={onClose}
+      X={callback7}
+      Y={value3}
+      d={_10}
+      ee={callback10}
+      V={text2}
+      Q={matches}
+      N={VIEWER_BUTTON_CLASS}
+      C={VIEWER_ICON_SIZE_CLASS}
+      _={_}
+      et={callback11}
+      WidthHeightView={CollapseDiagonalIcon}
+      K={setFlag3}
+      handleSrcName={handleSrcName}
+      z={value2}
+      name={name}
+      F={flag3}
+      divRef={divRef}
+      q={callback8}
+      S={ref}
+      er={callback12}
+      I={ref2}
+      imgRef={imgRef}
+      R={callback4}
+      P={setFlag2}
+      J={callback9}
+      U={callback5}
+      v={callback2}
+      ea={helper}
+      B={isMissing}
+      alt={alt}
+      $={setText2}
+      O={flag}
+      imageClassName={imageClassName}
+      H={flag2}
+    />
+  );
 }
 function AttachmentAndImageViewer({
   attachmentFile,
@@ -645,41 +647,43 @@ function AttachmentAndImageViewer({
             : _10({
                 id: "LF5Gc3",
               });
-      return renderAttachmentItem({
-        attachmentFile,
-        $: metadata,
-        fullWidth,
-        C: isMissing2,
-        loading,
-        F: value2,
-        ProgressNameView,
-        uploadProgress,
-        V: name,
-        R: _10,
-        onViewAttachment,
-        error,
-        j: isMissing,
-        P: isImageAttachmentResult,
-        D: flag,
-        inputRef,
-        T: text2,
-        O: setText2,
-        G: callback6,
-        Z: helper2,
-        onRename,
-        K: helper,
-        showDownload,
-        X: helper3,
-        blobURL,
-        showPasteAsText,
-        onPasteAsText,
-        z: _10Result,
-        H: fileTypeLabel,
-        showEstimatedCost,
-        Y: value3,
-        showError,
-        onRemove,
-      });
+      return (
+        <AttachmentItem
+          attachmentFile={attachmentFile}
+          $={metadata}
+          fullWidth={fullWidth}
+          C={isMissing2}
+          loading={loading}
+          F={value2}
+          ProgressNameView={ProgressNameView}
+          uploadProgress={uploadProgress}
+          V={name}
+          R={_10}
+          onViewAttachment={onViewAttachment}
+          error={error}
+          j={isMissing}
+          P={isImageAttachmentResult}
+          D={flag}
+          inputRef={inputRef}
+          T={text2}
+          O={setText2}
+          G={callback6}
+          Z={helper2}
+          onRename={onRename}
+          K={helper}
+          showDownload={showDownload}
+          X={helper3}
+          blobURL={blobURL}
+          showPasteAsText={showPasteAsText}
+          onPasteAsText={onPasteAsText}
+          z={_10Result}
+          H={fileTypeLabel}
+          showEstimatedCost={showEstimatedCost}
+          Y={value3}
+          showError={showError}
+          onRemove={onRemove}
+        />
+      );
     };
   return "image_url" === attachmentFile.type ? (
     callback7({

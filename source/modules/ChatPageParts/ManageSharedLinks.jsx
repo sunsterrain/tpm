@@ -82,10 +82,10 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         ),
       );
     },
-    callback3 = (value) => {
+    callback3 = (id) => {
       setRecord2({
         ...record2,
-        [value]: !record2[value],
+        [id]: !record2[id],
       });
     },
     _ = async ({ ids, isDeleteAll }) => {

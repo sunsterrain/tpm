@@ -21,7 +21,7 @@ import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-export function renderAgentHeader({
+export function AgentHeader({
   editorHeaderClassName,
   H: H10,
   F: F10,

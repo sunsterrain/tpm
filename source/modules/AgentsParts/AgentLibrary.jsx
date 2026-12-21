@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
-import { renderStaticCategoryNavigation } from "./AgentLibraryViews/StaticCategoryNavigation.jsx";
+import { StaticCategoryNavigation } from "./AgentLibraryViews/StaticCategoryNavigation.jsx";
 import {
   useDeletedCharacterIDs,
   useCharacterSettings,
@@ -133,10 +133,10 @@ export function AgentLibrary({
     }),
     historyVersions = React.useMemo(
       () =>
-        items4?.map((value3) => ({
-          id: value3.id,
-          createdAt: value3.createdAt,
-          revertedFromID: value3.revertedFromID,
+        items4?.map((item) => ({
+          id: item.id,
+          createdAt: item.createdAt,
+          revertedFromID: item.revertedFromID,
         })) || [],
       [items4],
     );
@@ -671,36 +671,36 @@ export function AgentLibrary({
               />
             )}
           </div>
-          {renderStaticCategoryNavigation({
-            em: value5,
-            F: flag,
-            ej: items7,
-            eu: handleClick,
-            selectedCategory,
-            setCharacterListLayout,
-            characterListLayout,
-            characterListSortBy,
-            setCharacterListSortBy,
-            setEditingCharacter,
-            eo: value4,
-            ey: Component,
-            S: callback,
-            O: items,
-            scheduleSync,
-            onShare,
-            setDeletedCharacterIDs,
-            deleteAllCharacterVersions,
-            characterSettings,
-            setCharacterSettings,
-            eb: handleUpdate,
-            pinnedCharacterOrder,
-            setPinnedCharacterOrder,
-            onCharacterSelected,
-            allowEditCreate,
-            k: debouncedValue,
-            eh: isChatFeatureEnabledResult,
-            setShowAddCharacter,
-          })}
+          <StaticCategoryNavigation
+            em={value5}
+            F={flag}
+            ej={items7}
+            eu={handleClick}
+            selectedCategory={selectedCategory}
+            setCharacterListLayout={setCharacterListLayout}
+            characterListLayout={characterListLayout}
+            characterListSortBy={characterListSortBy}
+            setCharacterListSortBy={setCharacterListSortBy}
+            setEditingCharacter={setEditingCharacter}
+            eo={value4}
+            ey={Component}
+            S={callback}
+            O={items}
+            scheduleSync={scheduleSync}
+            onShare={onShare}
+            setDeletedCharacterIDs={setDeletedCharacterIDs}
+            deleteAllCharacterVersions={deleteAllCharacterVersions}
+            characterSettings={characterSettings}
+            setCharacterSettings={setCharacterSettings}
+            eb={handleUpdate}
+            pinnedCharacterOrder={pinnedCharacterOrder}
+            setPinnedCharacterOrder={setPinnedCharacterOrder}
+            onCharacterSelected={onCharacterSelected}
+            allowEditCreate={allowEditCreate}
+            k={debouncedValue}
+            eh={isChatFeatureEnabledResult}
+            setShowAddCharacter={setShowAddCharacter}
+          />
         </div>
       )}
       {isChatFeatureEnabledResult2 ? (
@@ -740,7 +740,7 @@ export function AgentLibrary({
           }}
           installedIDs={
             items5
-              ?.flatMap((value3) => [value3.id, value3.sourceID])
+              ?.flatMap((item) => [item.id, item.sourceID])
               .filter(Boolean) || []
           }
         />

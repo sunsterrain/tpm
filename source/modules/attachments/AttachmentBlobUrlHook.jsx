@@ -74,16 +74,16 @@ function useAttachmentBlobUrl(value) {
         setFlag2(true);
       }
     },
-    callback2 = async (value2) => {
-      if (value2)
+    callback2 = async (localBlobID) => {
+      if (localBlobID)
         try {
-          let blobObjectURL = await getBlobObjectURL(value2);
+          let blobObjectURL = await getBlobObjectURL(localBlobID);
           blobObjectURL
             ? setState(blobObjectURL)
-            : setFlag(`Blob with ID ${value2} not found.`);
+            : setFlag(`Blob with ID ${localBlobID} not found.`);
         } catch (error) {
-          console.error(`Error loading blob ${value2}:`, error);
-          setFlag(`Error loading blob ${value2}: ${error?.message}`);
+          console.error(`Error loading blob ${localBlobID}:`, error);
+          setFlag(`Error loading blob ${localBlobID}: ${error?.message}`);
         }
       setFlag2(true);
     };

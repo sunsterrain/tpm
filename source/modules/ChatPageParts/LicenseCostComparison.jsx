@@ -2,7 +2,7 @@ import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import {
   WidthHeightView2,
   licenseComparisonRows,
-  renderFeatureDescription,
+  FeatureDescription,
 } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -81,10 +81,10 @@ export function LicenseCostComparison() {
                 >
                   <span className="sm:mt-0.5">{value}</span>
                   <span>
-                    {renderFeatureDescription(
-                      licenseComparisonRow.typingmind,
-                      i18n,
-                    )}
+                    <FeatureDescription
+                      features={licenseComparisonRow.typingmind}
+                      i18n={i18n}
+                    />
                   </span>
                 </div>
                 <div
@@ -95,7 +95,10 @@ export function LicenseCostComparison() {
                 >
                   <span className="sm:mt-0.5">{value2}</span>
                   <span>
-                    {renderFeatureDescription(licenseComparisonRow.subs, i18n)}
+                    <FeatureDescription
+                      features={licenseComparisonRow.subs}
+                      i18n={i18n}
+                    />
                   </span>
                 </div>
               </div>
@@ -136,10 +139,10 @@ export function LicenseCostComparison() {
                   </Text>
                 </Stack>
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
-                  {renderFeatureDescription(
-                    licenseComparisonRow.typingmind,
-                    i18n,
-                  )}
+                  <FeatureDescription
+                    features={licenseComparisonRow.typingmind}
+                    i18n={i18n}
+                  />
                 </p>
               </div>
               <Stack space="2" rounded="xl" className="px-3">
@@ -148,7 +151,10 @@ export function LicenseCostComparison() {
                   <span>ChatGPT Plus / Claude Pro</span>
                 </div>
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
-                  {renderFeatureDescription(licenseComparisonRow.subs, i18n)}
+                  <FeatureDescription
+                    features={licenseComparisonRow.subs}
+                    i18n={i18n}
+                  />
                 </p>
               </Stack>
             </li>

@@ -9,8 +9,8 @@ import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 export function UserProfileImageView({ className }) {
   let [flag, setFlag] = React.useState(false),
     [userProfiles4] = useUserProfiles4([]),
-    found = userProfiles4?.find?.((value) => value.isCurrent),
-    [value2] = SidebarThemeHook(FOLLOW_APP_THEME),
+    found = userProfiles4?.find?.((item) => item.isCurrent),
+    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
     { cloudTokenPayload } = useHostedUser(),
     chatRuntimeContext = useChatRuntimeContext(),
     currentUser = chatRuntimeContext?.serverHostConfig?.currentUser;
@@ -55,7 +55,7 @@ export function UserProfileImageView({ className }) {
   ) : (
     <div
       className={joinClassNames(
-        "always-dark" === value2
+        "always-dark" === value
           ? "bg-[#e5e7eb] text-[#9ca3af]"
           : "bg-gray-300 text-slate-900 dark:bg-[#e5e7eb] dark:text-[#9ca3af]",
         className || "shrink-0 h-9 w-9 md:w-10 md:h-10",

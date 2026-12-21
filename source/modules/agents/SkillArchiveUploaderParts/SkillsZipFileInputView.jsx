@@ -16,8 +16,8 @@ export function SkillsZipFileInputView({ file, setFile, disabled }) {
     handleClick = () => {
       disabled || inputRef.current?.click();
     },
-    callback = (value) => {
-      let file2 = value?.[0];
+    callback = (files) => {
+      let file2 = files?.[0];
       file2 &&
         (file2.name.toLowerCase().endsWith(".zip") ||
         file2.name.toLowerCase().endsWith(".skill") ||

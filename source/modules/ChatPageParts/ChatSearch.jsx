@@ -1,4 +1,4 @@
-import { renderSearchInput } from "./ChatSearchViews/SearchInput.jsx";
+import { SearchInput } from "./ChatSearchViews/SearchInput.jsx";
 import { useCustomModels } from "../ChatPage.jsx";
 import { isChatFeatureEnabled, SIDEBAR_NAV_ITEMS } from "../ChatUtilities.jsx";
 import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
@@ -177,25 +177,27 @@ export function ChatSearch({
   React.useEffect(() => {
     ref.current?.focus();
   }, []);
-  return renderSearchInput({
-    G: helper,
-    onSelected,
-    N: text,
-    C: setText,
-    k: OrganizationUsageMetricsHookResult,
-    chatFeatures,
-    S: ref,
-    z: record,
-    q: value3,
-    R: value2,
-    W: value4,
-    i18n,
-    hasOutputEffect,
-    renderShortcut,
-    hiddenInputActions,
-    setHiddenInputActions,
-    H: value5,
-    toggleActions,
-    showFooter,
-  });
+  return (
+    <SearchInput
+      G={helper}
+      onSelected={onSelected}
+      N={text}
+      C={setText}
+      k={OrganizationUsageMetricsHookResult}
+      chatFeatures={chatFeatures}
+      S={ref}
+      z={record}
+      q={value3}
+      R={value2}
+      W={value4}
+      i18n={i18n}
+      hasOutputEffect={hasOutputEffect}
+      renderShortcut={renderShortcut}
+      hiddenInputActions={hiddenInputActions}
+      setHiddenInputActions={setHiddenInputActions}
+      H={value5}
+      toggleActions={toggleActions}
+      showFooter={showFooter}
+    />
+  );
 }

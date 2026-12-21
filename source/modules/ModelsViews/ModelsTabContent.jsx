@@ -17,7 +17,7 @@ import { ProviderSettings } from "../ProviderSettings.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-export function renderModelsTabContent({
+export function ModelsTabContent({
   H: H10,
   _,
   b: value,

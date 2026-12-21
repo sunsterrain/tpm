@@ -29,7 +29,7 @@ import { Button } from "../../components/ui/Button.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { Field } from "../../components/ui/Field.jsx";
-export function renderSettingsDataCalculateButton({
+export function SettingsDataCalculateButton({
   title,
   x: value,
   eP: eP2,

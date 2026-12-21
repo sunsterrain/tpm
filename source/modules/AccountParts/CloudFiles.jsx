@@ -2,8 +2,8 @@ import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { renderCloudFilesClearSelectionButton } from "./CloudFilesViews/CloudFilesClearSelectionButton.jsx";
-import { renderCloudFilesSelectAllCheckbox } from "./CloudFilesViews/CloudFilesSelectAllCheckbox.jsx";
+import { CloudFilesClearSelectionButton } from "./CloudFilesViews/CloudFilesClearSelectionButton.jsx";
+import { CloudFilesSelectAllCheckbox } from "./CloudFilesViews/CloudFilesSelectAllCheckbox.jsx";
 import { defaultCloudFilesSection, messageFWsBTs } from "../Account.jsx";
 import {
   DATA_TYPE_LABELS,
@@ -612,27 +612,27 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       ) : null}
       {count2 > 0 && !isDisabled ? (
         <Stack layout="column" className="gap-y-4">
-          {renderCloudFilesClearSelectionButton({
-            eb: matches,
-            eL: length,
-            T: count3,
-            syncStats,
-            x: value,
-            E: count2,
-            eg: helper,
-            eC: helper7,
-            H: items,
-            C: record,
-            h: flag,
-            g: state2,
-            y: state3,
-            eN: helper6,
-            ew: helper5,
-            p: state,
-            eA: matches2,
-            ex: flag3,
-            eo: setFlag2,
-          })}
+          <CloudFilesClearSelectionButton
+            eb={matches}
+            eL={length}
+            T={count3}
+            syncStats={syncStats}
+            x={value}
+            E={count2}
+            eg={helper}
+            eC={helper7}
+            H={items}
+            C={record}
+            h={flag}
+            g={state2}
+            y={state3}
+            eN={helper6}
+            ew={helper5}
+            p={state}
+            eA={matches2}
+            ex={flag3}
+            eo={setFlag2}
+          />
           {dataType === resourceTypes.BLOB ? (
             <div className="w-full text-slate-700 dark:text-slate-300 p-3 bg-slate-100 dark:bg-slate-800 rounded-lg flex gap-2 text-xs">
               <InfoCircleIcon className="w-5 h-5 flex-shrink-0 text-slate-500" />
@@ -641,31 +641,31 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               </span>
             </div>
           ) : null}
-          {renderCloudFilesSelectAllCheckbox({
-            h: flag,
-            eL: length,
-            H: items,
-            eg: helper,
-            dataType,
-            ev: helper3,
-            S: record2,
-            eb: matches,
-            C: record,
-            ej: helper2,
-            g: state2,
-            j: setState2,
-            eC: helper7,
-            y: state3,
-            w: setState3,
-            eN: helper6,
-            p: state,
-            b: setState,
-            ew: helper5,
-            L: count,
-            E: count2,
-            ey: helper4,
-            eE: amount,
-          })}
+          <CloudFilesSelectAllCheckbox
+            h={flag}
+            eL={length}
+            H={items}
+            eg={helper}
+            dataType={dataType}
+            ev={helper3}
+            S={record2}
+            eb={matches}
+            C={record}
+            ej={helper2}
+            g={state2}
+            j={setState2}
+            eC={helper7}
+            y={state3}
+            w={setState3}
+            eN={helper6}
+            p={state}
+            b={setState}
+            ew={helper5}
+            L={count}
+            E={count2}
+            ey={helper4}
+            eE={amount}
+          />
         </Stack>
       ) : isDisabled || state4 ? (
         state4 ? null : (

@@ -17,8 +17,8 @@ export async function handleClick2({
       selectedOrModels.map((selectedOrModel) => ({
         ...selectedOrModel,
         id: uuidv4(),
-        bodyRows: selectedOrModel.bodyRows?.map((value) => ({
-          ...value,
+        bodyRows: selectedOrModel.bodyRows?.map((bodyRow) => ({
+          ...bodyRow,
           id: uuidv4(),
         })),
         headerRows: [

@@ -19,7 +19,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as LodashRange from "lodash/range";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-export function renderCloudFilesSelectAllCheckbox({
+export function CloudFilesSelectAllCheckbox({
   h: value,
   eL: eL2,
   H: H10,

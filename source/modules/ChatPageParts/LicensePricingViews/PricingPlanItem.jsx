@@ -23,7 +23,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { MobileOnlyText } from "../../components/common/MobileOnlyText.jsx";
 import { DesktopOnlyText } from "../../components/common/DesktopOnlyText.jsx";
-export function renderPricingPlanItem({
+export function PricingPlanItem({
   showBranding,
   n: callback,
   w: value,

@@ -1,8 +1,8 @@
 import { ShareIcon } from "../icons/ShareIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { renderLandingBuyLicenseButton } from "./LandingPageViews/LandingBuyLicenseButton.jsx";
-import { renderLandingTrustpilotReviewLink } from "./LandingPageViews/LandingTrustpilotReviewLink.jsx";
+import { LandingBuyLicenseButton } from "./LandingPageViews/LandingBuyLicenseButton.jsx";
+import { LandingTrustpilotReviewLink } from "./LandingPageViews/LandingTrustpilotReviewLink.jsx";
 import {
   featureGroups,
   GradientBackdrop,
@@ -439,11 +439,7 @@ export function LandingPage({
           <LandingSectionSpacer />
         </ReactJsxRuntime.Fragment>
       ) : null}
-      {renderLandingBuyLicenseButton({
-        p: helper,
-        ctaText,
-        m: _,
-      })}
+      <LandingBuyLicenseButton p={helper} ctaText={ctaText} m={_} />
       <LandingSectionSpacer />
       <section className="bg-neutral-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-16 text-white">
         <Stack layout="column" gap="1" space="3" className="mx-auto max-w-2xl">
@@ -735,11 +731,7 @@ export function LandingPage({
         </ThemedButton>
       </div>
       <LandingSectionSpacer />
-      {renderLandingTrustpilotReviewLink({
-        m: _,
-        p: helper,
-        ctaText,
-      })}
+      <LandingTrustpilotReviewLink m={_} p={helper} ctaText={ctaText} />
       <LandingSectionSpacer />
       <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-8">
         <div className="mx-auto w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">

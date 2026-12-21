@@ -17,7 +17,7 @@ import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { OneTrainingExampleBlock } from "../../components/common/OneTrainingExampleBlock.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-export function renderAgentMemory({
+export function AgentMemory({
   showMemorySection,
   se: se2,
   D: D10,
@@ -254,9 +254,9 @@ export function renderAgentMemory({
                           setTags2(tags22);
                         }}
                         allowNew={false}
-                        suggestions={knowledgeBaseTags?.data?.map((value2) => ({
-                          id: value2,
-                          name: value2,
+                        suggestions={knowledgeBaseTags?.data?.map((item) => ({
+                          id: item,
+                          name: item,
                         }))}
                         placeholder={
                           knowledgeBaseTags?.loading

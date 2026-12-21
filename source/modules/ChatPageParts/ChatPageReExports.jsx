@@ -22,7 +22,7 @@ export { getOrAssignAbVariant } from "./helpers/getOrAssignAbVariant.jsx";
 export {
   PRICING_TOOLTIP_ID,
   PricingTooltip,
-  renderFeatureDescription,
+  FeatureDescription,
 } from "./views/PricingTooltip.jsx";
 export { licensePrice } from "./data/licensePrice.jsx";
 export { discountPercentage } from "./helpers/discountPercentage.jsx";

@@ -54,7 +54,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
     providers2 = React.useMemo(
       () =>
         providers.filter((provider) =>
-          provider.settingDefinitions?.some((value) => value.required),
+          provider.settingDefinitions?.some(
+            (settingDefinition) => settingDefinition.required,
+          ),
         ),
       [providers],
     ),
@@ -63,9 +65,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
     [isDisabled, setIsDisabled] = React.useState(false),
     ref = React.useRef(null),
     divRef = React.useRef(null),
+    value = React.useId(),
     value2 = React.useId(),
     value3 = React.useId(),
-    value4 = React.useId(),
     id = selectedProfile?.id ?? null,
     _ = React.useRef(id),
     isMissing = !!(
@@ -85,27 +87,27 @@ export function ProfileSettings({ hostConfig, onDone }) {
       ? element.focus()
       : divRef.current?.querySelector("button")?.focus();
   }, [id]);
-  let callback = (value, callback2) => {
+  let callback = (value4, callback2) => {
       setUserProfiles5((previousUserProfiles5) =>
         Array.isArray(previousUserProfiles5)
           ? previousUserProfiles5.map(callback2)
           : previousUserProfiles5,
       );
       setSelectedProfile((previousSelectedProfile) =>
-        previousSelectedProfile && previousSelectedProfile.id === value
+        previousSelectedProfile && previousSelectedProfile.id === value4
           ? callback2(previousSelectedProfile)
           : previousSelectedProfile,
       );
     },
-    callback3 = (value, value5) => {
-      let value6 = selectedProfile?.id;
-      value6 &&
-        callback(value6, (value7) =>
-          value7.id !== value6
-            ? value7
+    callback3 = (value4, value5) => {
+      let value42 = selectedProfile?.id;
+      value42 &&
+        callback(value42, (value6) =>
+          value6.id !== value42
+            ? value6
             : {
-                ...value7,
-                [value]: value5,
+                ...value6,
+                [value4]: value5,
               },
         );
     },
@@ -123,10 +125,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
             }),
           }),
           generator = createGenerator({
-            getProviderWithSettingsByID: (value) =>
-              value === providerID
+            getProviderWithSettingsByID: (value4) =>
+              value4 === providerID
                 ? providerEndpoints
-                : getProviderWithSettingsByID(value),
+                : getProviderWithSettingsByID(value4),
           });
         await handleProviderInfoWithSettingsTestModel({
           providerInfoWithSettings: providerEndpoints,
@@ -156,10 +158,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
           providerID,
           settings,
         }));
-      let value = selectedProfile?.id;
-      value &&
-        callback(value, (value5) =>
-          value5.id !== value
+      let value4 = selectedProfile?.id;
+      value4 &&
+        callback(value4, (value5) =>
+          value5.id !== value4
             ? value5
             : {
                 ...value5,
@@ -173,8 +175,8 @@ export function ProfileSettings({ hostConfig, onDone }) {
               },
         );
     },
-    callback4 = (value) =>
-      Object.values(value.providerSettings || {}).some((item) =>
+    callback4 = (value4) =>
+      Object.values(value4.providerSettings || {}).some((item) =>
         Object.values(item || {}).some(Boolean),
       ),
     handleClick = () => {
@@ -235,13 +237,13 @@ export function ProfileSettings({ hostConfig, onDone }) {
               <label
                 data-element-id="profile-setting-name"
                 className={FIELD_LABEL_CLASS}
-                htmlFor={value2}
+                htmlFor={value}
               >
                 <Trans id="q8yluz" />
               </label>
               <StyledTextInput
                 data-element-id="profile-setting-name-input"
-                id={value2}
+                id={value}
                 ref={ref}
                 name="name"
                 value={selectedProfile.name || ""}
@@ -304,7 +306,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 <label
                   data-element-id="profile-setting-information"
                   className={FIELD_LABEL_CLASS}
-                  htmlFor={value3}
+                  htmlFor={value2}
                 >
                   <Trans id="4B4RQ4" />
                 </label>
@@ -314,7 +316,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </div>
               <StyledTextarea
                 data-element-id="profile-setting-information-input"
-                id={value3}
+                id={value2}
                 rows={5}
                 name="information"
                 value={selectedProfile.information || ""}
@@ -331,7 +333,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 <label
                   data-element-id="profile-setting-custom-instruction"
                   className={FIELD_LABEL_CLASS}
-                  htmlFor={value4}
+                  htmlFor={value3}
                 >
                   <Trans id="_VY1tU" />
                 </label>
@@ -341,7 +343,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </div>
               <StyledTextarea
                 data-element-id="profile-setting-custom-instruction-input"
-                id={value4}
+                id={value3}
                 rows={3}
                 name="custom-instruction"
                 value={selectedProfile.customInstruction || ""}
@@ -368,10 +370,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   })}
                   enabled={!!selectedProfile.providerSettings}
                   setEnabled={() => {
-                    let value = selectedProfile?.id;
-                    value &&
-                      callback(value, (value5) =>
-                        value5.id !== value
+                    let value4 = selectedProfile?.id;
+                    value4 &&
+                      callback(value4, (value5) =>
+                        value5.id !== value4
                           ? value5
                           : {
                               ...value5,

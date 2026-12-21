@@ -246,14 +246,14 @@ let splitProviderSettings = (value) => {
   };
 };
 let callback2 = (text) => ("string" == typeof text ? text.trim() : text);
-async function callback3(value) {
+async function callback3(providerInfoWithSettings) {
   let fetchResult;
-  if (!value.testAPIKeyEndpoint)
+  if (!providerInfoWithSettings.testAPIKeyEndpoint)
     throw Error("No test endpoint defined for this provider");
-  let origin = new URL(value.testAPIKeyEndpoint).origin;
+  let origin = new URL(providerInfoWithSettings.testAPIKeyEndpoint).origin;
   if (
     null != origin &&
-    (value?.apiTypes || []).some((item) => {
+    (providerInfoWithSettings?.apiTypes || []).some((item) => {
       try {
         return item?.endpoint && new URL(item.endpoint).origin !== origin;
       } catch {
@@ -262,23 +262,27 @@ async function callback3(value) {
     })
   )
     return true;
-  let total2 = value?.headerRows?.reduce((value2, value3) => {
-    value2[value3.key] = value3.value;
-    return value2;
-  }, {});
+  let total2 = providerInfoWithSettings?.headerRows?.reduce(
+    (accumulator, item) => {
+      accumulator[item.key] = item.value;
+      return accumulator;
+    },
+    {},
+  );
   try {
-    fetchResult = await fetchUrl(value.testAPIKeyEndpoint, {
+    fetchResult = await fetchUrl(providerInfoWithSettings.testAPIKeyEndpoint, {
       method: "GET",
       headers: total2,
     });
   } catch (error) {
-    if (!isKnownProviderApiUrl(value.testAPIKeyEndpoint)) throw error;
+    if (!isKnownProviderApiUrl(providerInfoWithSettings.testAPIKeyEndpoint))
+      throw error;
     let corsProxyPath = getCorsProxyPath();
     fetchResult = await fetch(corsProxyPath, {
       method: "GET",
       headers: {
         ...total2,
-        "x-target-endpoint": value.testAPIKeyEndpoint,
+        "x-target-endpoint": providerInfoWithSettings.testAPIKeyEndpoint,
       },
     });
   }
@@ -1028,7 +1032,7 @@ const getProvidedRequiredSettings = ({ provider, draftSettings }) =>
   );
 const getProviderApiType = ({ providerInfo, apiType }) =>
   apiType
-    ? providerInfo?.apiTypes?.find((value) => value.type === apiType)
+    ? providerInfo?.apiTypes?.find((item) => item.type === apiType)
     : providerInfo?.apiTypes?.[0];
 const normalizeDraftSettings = ({ provider, draftSettings }) =>
   Object.fromEntries(
@@ -1036,7 +1040,7 @@ const normalizeDraftSettings = ({ provider, draftSettings }) =>
       .map(([value, text]) => [value, callback2(text)])
       .filter(([value, value2]) => {
         let found = provider?.settingDefinitions?.find(
-          (value3) => value3.name === value,
+          (item) => item.name === value,
         );
         return found?.type !== "password" || !!value2;
       }),
@@ -1069,11 +1073,11 @@ const getDefaultProviderSettings = ({
 };
 const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
   if (!providerInfo) return null;
-  let mapped = providerInfo.apiTypes?.map((value) => ({
-    ...value,
-    endpoint: value.endpoint
-      ? replaceWithVariables(value.endpoint, settingValues)
-      : value.endpoint,
+  let mapped = providerInfo.apiTypes?.map((apiType) => ({
+    ...apiType,
+    endpoint: apiType.endpoint
+      ? replaceWithVariables(apiType.endpoint, settingValues)
+      : apiType.endpoint,
   }));
   return {
     ...providerInfo,
@@ -1094,28 +1098,28 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
       ? replaceWithVariables(providerInfo.testAPIKeyEndpoint, settingValues)
       : null,
     headerRows: providerInfo.headerRows
-      ?.map((value) => {
+      ?.map((headerRow) => {
         let replaceWithVariablesResult = replaceWithVariables(
-          value.value,
+          headerRow.value,
           settingValues,
         );
-        return replaceWithVariablesResult || value.required
+        return replaceWithVariablesResult || headerRow.required
           ? {
-              ...value,
+              ...headerRow,
               value: replaceWithVariablesResult,
             }
           : null;
       })
       .filter(Boolean),
     bodyRows: providerInfo.bodyRows
-      ?.map((value) => {
+      ?.map((bodyRow) => {
         let flag =
-          "string" == typeof value.value
-            ? replaceWithVariables(value.value, settingValues)
-            : value.value;
-        return "boolean" == typeof flag || flag || value.required
+          "string" == typeof bodyRow.value
+            ? replaceWithVariables(bodyRow.value, settingValues)
+            : bodyRow.value;
+        return "boolean" == typeof flag || flag || bodyRow.required
           ? {
-              ...value,
+              ...bodyRow,
               value: flag,
             }
           : null;

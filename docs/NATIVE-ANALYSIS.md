@@ -1,6 +1,6 @@
 # Native React / Next.js analysis
 
-Findings only. No code was changed because of this analysis. Re-run on the final tree from regeneration `ac` (digest `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387`, all eight big files under 1500 lines) with `node scripts/native-report.mjs source/modules source/pages out.json`, which reads the AST and changes nothing. Counts are sites in the recovered source, not runtime behaviour. Nothing here was run against live services.
+Findings only. The first version of this analysis changed no code. Its top item was done afterwards by `scripts/render-components.mjs` (see item 13). Re-run on the final tree from regeneration `ak` (digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02`, all eight big files under 1500 lines) with `node scripts/native-report.mjs source/modules source/pages out.json`, which reads the AST and changes nothing. Counts are sites in the recovered source, not runtime behaviour. Nothing here was run against live services.
 
 Compared with the first run on `z`, every count is the same except `next/router` (14 to 15 files) and `<link>` elements in `PageMetadata` (52 to 53). The split did not add or remove any pattern listed here.
 
@@ -28,7 +28,7 @@ The project exports a static site (`output: "export"` in `next.config.mjs`). Tha
 | 10 | `classList.add/remove/contains` | 6 | `className` state | Low | Small candidate. |
 | 11 | `MutationObserver` | 2 (`ModelResponse`, `StaleVersionReloadDialog`) | No React equivalent. | None | Keep. |
 | 12 | `<style>` tags | 3 (2 in `PageMetadata`, 1 in `AssistantTypingIcon`) | CSS file or `styled-jsx` | Needs class-name care. | Low value. |
-| 13 | `render*` functions | 47. 43 are exported helpers called from another file as `renderX({...})`. 4 are local functions passed as props (for example `renderHeader` in `ChatSidebar`). None uses a hook. | Rename to `<X />` components with a props object | Safe where no hook runs inside and the call site is the only caller. The parameter list is positional in the 4 local ones. | Good candidate. Mechanical for the 43 exported ones. |
+| 13 | `render*` functions | 4 local left (was 47). All 44 exported helpers became components (37 in `ae`, 6 in `ag`, the re-exported `renderFeatureDescription` in `ak`). The 4 left are local render-prop callbacks (`renderHeader` in `ChatSidebar`, `renderMessage` x2, `renderTextContent`) called by a child with positional values. | Keep | A render prop is a normal React pattern. | Done. |
 | 14 | `<img>` | 120 (72 static `src`, 48 dynamic) | `next/image` | With `output: "export"` it needs `images.unoptimized`, so it gives no resizing. Most images are user uploads and data URLs. | Low value. Leave. |
 | 15 | `<a>` | 6 internal, 14 external, 34 dynamic, 2 hash, 4 with no href | `next/link` | The 6 "internal" hrefs (`/privacy`, `/terms`, `/apps`, `/plugins-docs`, `/admin/audit-logs`) are paths on the marketing or admin site, not routes of this app. A `Link` would try client navigation to routes that do not exist here. | Leave as `<a>`. |
 | 16 | `<iframe>` | 10 | Keep. | None | Fine. |
@@ -38,9 +38,9 @@ The project exports a static site (`output: "export"` in `next.config.mjs`). Tha
 
 ## What I would do next, if asked
 
-1. Convert the 43 exported `render*` helpers to components (item 13). Mechanical, testable by rendering before and after.
+1. Done in `ak`: 44 of 44 helpers are components; the 4 local render props stay (item 13).
 2. Move the recorder script load to `next/script` or a hook (item 1).
-3. Replace `replaceState` with the router, after adding a reload-restore test (item 3).
+3. Replace `replaceState` with the router, after adding a reload-restore test (item 3). Considered in `ak` and left unchanged on purpose (HANDOFF section 17).
 4. Take the imperative DOM sites one file at a time (items 5, 7, 8, 10).
 
 ## What this analysis does not show

@@ -2,7 +2,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
-import { renderMcpsStoreDetailBreadcrumbButton } from "./McpStoreViews/McpsStoreDetailBreadcrumbButton.jsx";
+import { McpsStoreDetailBreadcrumbButton } from "./McpStoreViews/McpsStoreDetailBreadcrumbButton.jsx";
 import {
   getPluginIconUrl,
   LeadingHiddenView,
@@ -169,22 +169,24 @@ export function McpStore({
   if (state) {
     let { name } = state,
       length = state.toolNames?.length || 0;
-    return renderMcpsStoreDetailBreadcrumbButton({
-      headerLeading,
-      k: setState,
-      onDetailChange,
-      O: callback,
-      w: state,
-      F: callback3,
-      y: isDisabled,
-      S: setFlag,
-      C: flag,
-      name,
-      oauthCallbackURL,
-      f: _10,
-      l: length,
-      _,
-    });
+    return (
+      <McpsStoreDetailBreadcrumbButton
+        headerLeading={headerLeading}
+        k={setState}
+        onDetailChange={onDetailChange}
+        O={callback}
+        w={state}
+        F={callback3}
+        y={isDisabled}
+        S={setFlag}
+        C={flag}
+        name={name}
+        oauthCallbackURL={oauthCallbackURL}
+        f={_10}
+        l={length}
+        _={_}
+      />
+    );
   }
   let length2 = items.length;
   return (

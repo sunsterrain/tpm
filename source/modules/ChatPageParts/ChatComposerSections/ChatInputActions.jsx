@@ -1,6 +1,6 @@
 import { joinClassNames4 } from "../../ChatPage.jsx";
-import { renderComposerActions } from "../ChatComposerViews/ComposerActions.jsx";
-import { renderSendControls } from "../ChatComposerViews/SendControls.jsx";
+import { ComposerActions } from "../ChatComposerViews/ComposerActions.jsx";
+import { SendControls } from "../ChatComposerViews/SendControls.jsx";
 export function ChatInputActions({
   allowChangeModel,
   allowToShowCostEstimation,
@@ -75,83 +75,83 @@ export function ChatInputActions({
       )}
       data-element-id="chat-input-actions"
     >
-      {renderComposerActions({
-        inert,
-        edittingIndex,
-        rS: isChatFeatureEnabledResult3,
-        dk: helper7,
-        sJ: setFlag3,
-        systemCharacters,
-        orgPrompts,
-        orgModelSettings,
-        systemModels,
-        rf: callback16,
-        chatFeatures,
-        orgForcedCharacter,
-        allowChangeModel,
-        fallbackCharacter,
-        hiddenInputActions,
-        buttonRef2,
-        sX: setFlag4,
-        buttonRef,
-        av: setFlag6,
-        sr: setIsOpen,
-        sC: isMissing2,
-        rr: ref5,
-        dj: helper6,
-        messages,
-        az: ref2,
-        content,
-        voiceAutoSend,
-        loading,
-        rt: handleMessageContentUpdate,
-        rw: ref6,
-        rL: callback17,
-        l1: callback33,
-        l9: appendReplyAndSubmit,
-        iy: setFlag12,
-        iw: flag12,
-        renderShortcut,
-        rA: isMissing6,
-        enableKB,
-        d0: helper8,
-        lp: isMissing8,
-        nZ: state9,
-        modelParameters,
-        lx: items4,
-        lg: value24,
-        t_: modelInfo,
-        enableBackgroundMode,
-        setEnableBackgroundMode,
-        aV: isMissing3,
-        ng: callback7,
-        setOpenEditorClicked,
-        openEditorClicked,
-        fallbackModel,
-        allowToShowCostEstimation,
-        showEstimatedCost2,
-      })}
-      {renderSendControls({
-        loading,
-        edittingIndex,
-        dF: isMissing10,
-        oi: helper5,
-        inert,
-        aD: value11,
-        aF: callback5,
-        rL: callback17,
-        lF: value32,
-        l6: callback38,
-        messages,
-        enterToSend,
-        setEnterToSend,
-        rt: handleMessageContentUpdate,
-        rw: ref6,
-        l3: callback37,
-        content,
-        a_: state3,
-        on: helper4,
-      })}
+      <ComposerActions
+        inert={inert}
+        edittingIndex={edittingIndex}
+        rS={isChatFeatureEnabledResult3}
+        dk={helper7}
+        sJ={setFlag3}
+        systemCharacters={systemCharacters}
+        orgPrompts={orgPrompts}
+        orgModelSettings={orgModelSettings}
+        systemModels={systemModels}
+        rf={callback16}
+        chatFeatures={chatFeatures}
+        orgForcedCharacter={orgForcedCharacter}
+        allowChangeModel={allowChangeModel}
+        fallbackCharacter={fallbackCharacter}
+        hiddenInputActions={hiddenInputActions}
+        buttonRef2={buttonRef2}
+        sX={setFlag4}
+        buttonRef={buttonRef}
+        av={setFlag6}
+        sr={setIsOpen}
+        sC={isMissing2}
+        rr={ref5}
+        dj={helper6}
+        messages={messages}
+        az={ref2}
+        content={content}
+        voiceAutoSend={voiceAutoSend}
+        loading={loading}
+        rt={handleMessageContentUpdate}
+        rw={ref6}
+        rL={callback17}
+        l1={callback33}
+        l9={appendReplyAndSubmit}
+        iy={setFlag12}
+        iw={flag12}
+        renderShortcut={renderShortcut}
+        rA={isMissing6}
+        enableKB={enableKB}
+        d0={helper8}
+        lp={isMissing8}
+        nZ={state9}
+        modelParameters={modelParameters}
+        lx={items4}
+        lg={value24}
+        t_={modelInfo}
+        enableBackgroundMode={enableBackgroundMode}
+        setEnableBackgroundMode={setEnableBackgroundMode}
+        aV={isMissing3}
+        ng={callback7}
+        setOpenEditorClicked={setOpenEditorClicked}
+        openEditorClicked={openEditorClicked}
+        fallbackModel={fallbackModel}
+        allowToShowCostEstimation={allowToShowCostEstimation}
+        showEstimatedCost2={showEstimatedCost2}
+      />
+      <SendControls
+        loading={loading}
+        edittingIndex={edittingIndex}
+        dF={isMissing10}
+        oi={helper5}
+        inert={inert}
+        aD={value11}
+        aF={callback5}
+        rL={callback17}
+        lF={value32}
+        l6={callback38}
+        messages={messages}
+        enterToSend={enterToSend}
+        setEnterToSend={setEnterToSend}
+        rt={handleMessageContentUpdate}
+        rw={ref6}
+        l3={callback37}
+        content={content}
+        a_={state3}
+        on={helper4}
+      />
     </div>
   );
 }

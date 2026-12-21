@@ -1,8 +1,8 @@
 import { SparkleHexagonIcon } from "../icons/SparkleHexagonIcon.jsx";
 import { ModelContextProtocolIcon } from "../icons/ModelContextProtocolIcon.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { renderPluginsManagerStoreTab } from "./PluginManagerViews/PluginsManagerStoreTab.jsx";
-import { renderPluginsManagerBackButton } from "./PluginManagerViews/PluginsManagerBackButton.jsx";
+import { PluginsManagerStoreTab } from "./PluginManagerViews/PluginsManagerStoreTab.jsx";
+import { PluginsManagerBackButton } from "./PluginManagerViews/PluginsManagerBackButton.jsx";
 import {
   useEnabledPluginsMap,
   useDeletedPluginIDs,
@@ -366,65 +366,65 @@ export function PluginManager({
     ];
   return (
     <div className="flex items-start justify-start gap-6 flex-col sm:flex-row sm:flex-1 sm:min-h-0">
-      {renderPluginsManagerStoreTab({
-        selectedUUID,
-        preSelectedPlugin,
-        isEditMode,
-        showPluginsStore,
-        ek: items4,
-        setSelectedUUID,
-        Y: text,
-        H: setText,
-        setIsBulkActionMode,
-        isBulkActionMode,
-        ef: filtered,
-        G: state,
-        B: setState,
-        allPlugins,
-        setEnabledPluginsMap,
-        ew: callback4,
-        scheduleSync,
-        z: managed,
-        W: flag2,
-        ej: helper4,
-        ee: items2,
-        el,
-        enabledPluginsMap,
-        ec: helper2,
-        userPluginSettings,
-        eu: helper3,
-        es: value3,
-        ea: value4,
-        et: value2,
-      })}
-      {renderPluginsManagerBackButton({
-        selectedUUID,
-        isEditMode,
-        preSelectedPlugin,
-        ed: callback3,
-        showPluginsStore,
-        er: Component,
-        allPlugins,
-        setSelectedUUID,
-        onCreatePlugin,
-        onImportPlugin,
-        X: setIsOpen,
-        onLoginCloudSync,
-        h: callback,
-        en: found,
-        f: callback2,
-        setIsEditMode,
-        scheduleSync,
-        enabledPluginsMap,
-        E: chatRuntimeContext,
-        V: setFlag,
-        setEnabledPluginsMap,
-        chatFeatures,
-        onShare,
-        W: flag2,
-        ei: helper,
-        q: flag,
-      })}
+      <PluginsManagerStoreTab
+        selectedUUID={selectedUUID}
+        preSelectedPlugin={preSelectedPlugin}
+        isEditMode={isEditMode}
+        showPluginsStore={showPluginsStore}
+        ek={items4}
+        setSelectedUUID={setSelectedUUID}
+        Y={text}
+        H={setText}
+        setIsBulkActionMode={setIsBulkActionMode}
+        isBulkActionMode={isBulkActionMode}
+        ef={filtered}
+        G={state}
+        B={setState}
+        allPlugins={allPlugins}
+        setEnabledPluginsMap={setEnabledPluginsMap}
+        ew={callback4}
+        scheduleSync={scheduleSync}
+        z={managed}
+        W={flag2}
+        ej={helper4}
+        ee={items2}
+        el={el}
+        enabledPluginsMap={enabledPluginsMap}
+        ec={helper2}
+        userPluginSettings={userPluginSettings}
+        eu={helper3}
+        es={value3}
+        ea={value4}
+        et={value2}
+      />
+      <PluginsManagerBackButton
+        selectedUUID={selectedUUID}
+        isEditMode={isEditMode}
+        preSelectedPlugin={preSelectedPlugin}
+        ed={callback3}
+        showPluginsStore={showPluginsStore}
+        er={Component}
+        allPlugins={allPlugins}
+        setSelectedUUID={setSelectedUUID}
+        onCreatePlugin={onCreatePlugin}
+        onImportPlugin={onImportPlugin}
+        X={setIsOpen}
+        onLoginCloudSync={onLoginCloudSync}
+        h={callback}
+        en={found}
+        f={callback2}
+        setIsEditMode={setIsEditMode}
+        scheduleSync={scheduleSync}
+        enabledPluginsMap={enabledPluginsMap}
+        E={chatRuntimeContext}
+        V={setFlag}
+        setEnabledPluginsMap={setEnabledPluginsMap}
+        chatFeatures={chatFeatures}
+        onShare={onShare}
+        W={flag2}
+        ei={helper}
+        q={flag}
+      />
       <SkillArchiveUploader
         open={isOpen}
         setOpen={setIsOpen}

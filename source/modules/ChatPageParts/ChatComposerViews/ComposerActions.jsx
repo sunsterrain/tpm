@@ -19,7 +19,7 @@ import { ToggleKbButtonView } from "../ToggleKbButtonView.jsx";
 import { ThinkingEffortButton } from "../ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../BackgroundModeButton.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderComposerActions({
+export function ComposerActions({
   inert,
   edittingIndex,
   rS: rS2,

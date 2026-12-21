@@ -25,7 +25,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { DividerLine } from "../../components/common/DividerLine.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderOrgLoginPanel({
+export function OrgLoginPanel({
   b: value,
   hostConfig,
   eo: eo2,

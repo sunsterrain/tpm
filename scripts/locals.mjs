@@ -308,6 +308,38 @@ export function renameLocals(code) {
     return unique[0];
   };
 
+
+  // A parameter of a function that stays in this file is named by what every caller passes for it:
+  // when all direct calls hand over the same plain name (or the same property name), that is the evidence.
+  const callSiteNames = (b) => {
+    const fn = b.scope.path;
+    if (!fn.isFunction() || fn.node.params.some((x) => t.isRestElement(x))) return [];
+    const index = fn.node.params.findIndex((x) => x === b.identifier || (t.isAssignmentPattern(x) && x.left === b.identifier));
+    if (index < 0) return [];
+    let fb = null;
+    if (fn.isFunctionDeclaration() && fn.node.id) {
+      if (fn.parentPath.isExportNamedDeclaration() || fn.parentPath.isExportDefaultDeclaration()) return [];
+      fb = fn.parentPath.scope.getBinding(fn.node.id.name);
+    } else if (fn.parentPath?.isVariableDeclarator({ init: fn.node }) && t.isIdentifier(fn.parentPath.node.id)) {
+      if (fn.parentPath.parentPath.parentPath?.isExportNamedDeclaration()) return [];
+      fb = fn.parentPath.scope.getBinding(fn.parentPath.node.id.name);
+    }
+    if (!fb || fb.constantViolations.length || !fb.referencePaths.length) return [];
+    const names = new Set();
+    for (const r of fb.referencePaths) {
+      const call = r.parentPath;
+      if (!(call.isCallExpression() || call.isOptionalCallExpression()) || call.node.callee !== r.node) return [];
+      if (call.node.arguments.some((a) => t.isSpreadElement(a))) return [];
+      const arg = call.node.arguments[index];
+      let name = null;
+      if (t.isIdentifier(arg) && goodName(arg.name)) name = arg.name;
+      else if ((t.isMemberExpression(arg) || t.isOptionalMemberExpression(arg)) && memberName(arg) && memberName(arg).length > 1) name = memberName(arg);
+      if (!name) return [];
+      names.add(name);
+    }
+    return names.size === 1 ? [...names] : [];
+  };
+
   const done = new Set();
   for (const b of bindings) {
     if (done.has(b) || frozen.has(b.scope)) continue;
@@ -325,7 +357,7 @@ export function renameLocals(code) {
       const isRest = paramIndex >= 0 && t.isRestElement(params[paramIndex]);
       const members = b.referencePaths.map((r) => (r.parentPath.isMemberExpression({ object: r.node }) ? memberName(r.parent) : null)).filter(Boolean);
       const callParent = fn.parentPath;
-      const asArg = callParent?.isCallExpression() && callParent.node.arguments.includes(fn.node);
+      const asArg = (callParent?.isCallExpression() || callParent?.isOptionalCallExpression()) && callParent.node.arguments.includes(fn.node);
       const argAt = asArg ? callParent.node.arguments.indexOf(fn.node) : -1;
       const c = asArg ? calleeParts(callParent.node) : null;
       const attr = callParent?.isJSXExpressionContainer() && callParent.parentPath.isJSXAttribute() && t.isJSXIdentifier(callParent.parentPath.node.name) ? callParent.parentPath.node.name.name : null;
@@ -443,6 +475,7 @@ export function renameLocals(code) {
     const expand = (list) => list.filter(Boolean).flatMap((name) => (name === "error" || name === "event" || name === "props" || name === "ref" ? variants(name) : variants(name)));
     let named = tryRename(b, expand(cands));
     if (!named) named = tryRename(b, expand(usageNames(b)));
+    if (!named && b.kind === "param") named = tryRename(b, expand(callSiteNames(b)));
     if (!named) {
       let inits = [];
       if (idPath.parentPath?.isVariableDeclarator({ id }) && idPath.parentPath.node.init) inits = [idPath.parentPath.node.init];

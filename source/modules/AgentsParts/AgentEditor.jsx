@@ -1,10 +1,10 @@
 import "../icons/LoadingSpinner.jsx";
 import "../ui/ConfirmationButton.jsx";
 import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
-import { renderAgentHeader } from "./AgentEditorViews/AgentHeader.jsx";
-import { renderAgentIdentity } from "./AgentEditorViews/AgentIdentity.jsx";
-import { renderAgentsEditorAssignPluginsCheckbox } from "./AgentEditorViews/AgentsEditorAssignPluginsCheckbox.jsx";
-import { renderAgentMemory } from "./AgentEditorViews/AgentMemory.jsx";
+import { AgentHeader } from "./AgentEditorViews/AgentHeader.jsx";
+import { AgentIdentity } from "./AgentEditorViews/AgentIdentity.jsx";
+import { AgentsEditorAssignPluginsCheckbox } from "./AgentEditorViews/AgentsEditorAssignPluginsCheckbox.jsx";
+import { AgentMemory } from "./AgentEditorViews/AgentMemory.jsx";
 import "../Agents.jsx";
 import "../providers/UsageLimitUtilities.jsx";
 import "../providers/ModelParametersEditor.jsx";
@@ -219,58 +219,58 @@ export function AgentEditor({
           "h-full bg-white dark:bg-transparent",
         )}
       >
-        {renderAgentHeader({
-          editorHeaderClassName,
-          H: state2,
-          F: state,
-          D: _,
-          ty: setState14,
-          tj: state14,
-          B: isMissing,
-          showUpdateHistory,
-          historyVersions,
-          onSelectHistoryVersion,
-          tJ: callback5,
-          en: flag,
-          isUpdating,
-          ec: flag2,
-          tP: flag4,
-          tq: callback4,
-          t2: callback8,
-        })}
+        <AgentHeader
+          editorHeaderClassName={editorHeaderClassName}
+          H={state2}
+          F={state}
+          D={_}
+          ty={setState14}
+          tj={state14}
+          B={isMissing}
+          showUpdateHistory={showUpdateHistory}
+          historyVersions={historyVersions}
+          onSelectHistoryVersion={onSelectHistoryVersion}
+          tJ={callback5}
+          en={flag}
+          isUpdating={isUpdating}
+          ec={flag2}
+          tP={flag4}
+          tq={callback4}
+          t2={callback8}
+        />
         <div className="@container">
           <div className="grid @[700px]:grid-cols-2 @[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0">
-            {renderAgentIdentity({
-              se: callback12,
-              inputRef,
-              D: _,
-              tZ: handleKeyDown,
-              F: state,
-              U: setState,
-              en: flag,
-              isUpdating,
-              t6: callback9,
-              Q: state3,
-              W: setState3,
-              tags,
-              setTags,
-              t4: mapped,
-              H: state2,
-              ec: flag2,
-              tS: flag3,
-              tC: setFlag3,
-              V: setState2,
-              eu: setFlag2,
-              uploadAvatarAsPublic,
-              textareaRef,
-              Y: state4,
-              t3: callback11,
-              showOrgUserVisibilityLabel,
-              K: setState4,
-              isOrgAdmin,
-              enabled,
-              setEnabled,
-            })}
+            <AgentIdentity
+              se={callback12}
+              inputRef={inputRef}
+              D={_}
+              tZ={handleKeyDown}
+              F={state}
+              U={setState}
+              en={flag}
+              isUpdating={isUpdating}
+              t6={callback9}
+              Q={state3}
+              W={setState3}
+              tags={tags}
+              setTags={setTags}
+              t4={mapped}
+              H={state2}
+              ec={flag2}
+              tS={flag3}
+              tC={setFlag3}
+              V={setState2}
+              eu={setFlag2}
+              uploadAvatarAsPublic={uploadAvatarAsPublic}
+              textareaRef={textareaRef}
+              Y={state4}
+              t3={callback11}
+              showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
+              K={setState4}
+              isOrgAdmin={isOrgAdmin}
+              enabled={enabled}
+              setEnabled={setEnabled}
+            />
             <section className="h-full py-3">
               <Stack layout="column" gap="3" className="m-3">
                 {showModelSection ? (
@@ -293,58 +293,58 @@ export function AgentEditor({
                     {callback10()}
                   </ReactJsxRuntime.Fragment>
                 ) : null}
-                {renderAgentsEditorAssignPluginsCheckbox({
-                  se: callback12,
-                  D: _,
-                  enabled3,
-                  t3: callback11,
-                  eN: state12,
-                  setEnabled3,
-                  ew: setState12,
-                  eC: value3,
-                  allPlugins,
-                  t9: Component2,
-                  eQ: value4,
-                  enabled4,
-                  speechSettings,
-                  setEnabled4,
-                  isOrgAdmin,
-                  setSpeechSettings,
-                })}
+                <AgentsEditorAssignPluginsCheckbox
+                  se={callback12}
+                  D={_}
+                  enabled3={enabled3}
+                  t3={callback11}
+                  eN={state12}
+                  setEnabled3={setEnabled3}
+                  ew={setState12}
+                  eC={value3}
+                  allPlugins={allPlugins}
+                  t9={Component2}
+                  eQ={value4}
+                  enabled4={enabled4}
+                  speechSettings={speechSettings}
+                  setEnabled4={setEnabled4}
+                  isOrgAdmin={isOrgAdmin}
+                  setSpeechSettings={setSpeechSettings}
+                />
                 {callback10()}
-                {renderAgentMemory({
-                  showMemorySection,
-                  se: callback12,
-                  D: _,
-                  enabled6,
-                  t3: callback11,
-                  setEnabled6,
-                  showMemoryDisabledWarning,
-                  tW: value8,
-                  es: state7,
-                  showOrgUserVisibilityLabel,
-                  eb: state11,
-                  enabled2,
-                  shouldSyncTrainingFiles,
-                  t1: amount,
-                  ei: setState7,
-                  tG: callback3,
-                  knowledgeBaseTags,
-                  showKnowledgeBaseSection,
-                  tg: state13,
-                  tf: setState13,
-                  setTags2,
-                  tags2,
-                  showDynamicContextSection,
-                  dynamicContextEndpoints,
-                  setDynamicContextEndpoints,
-                  isUpdating,
-                  isOrgAdmin,
-                  J: state5,
-                  Z: setState5,
-                  en: flag,
-                  tZ: handleKeyDown,
-                })}
+                <AgentMemory
+                  showMemorySection={showMemorySection}
+                  se={callback12}
+                  D={_}
+                  enabled6={enabled6}
+                  t3={callback11}
+                  setEnabled6={setEnabled6}
+                  showMemoryDisabledWarning={showMemoryDisabledWarning}
+                  tW={value8}
+                  es={state7}
+                  showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
+                  eb={state11}
+                  enabled2={enabled2}
+                  shouldSyncTrainingFiles={shouldSyncTrainingFiles}
+                  t1={amount}
+                  ei={setState7}
+                  tG={callback3}
+                  knowledgeBaseTags={knowledgeBaseTags}
+                  showKnowledgeBaseSection={showKnowledgeBaseSection}
+                  tg={state13}
+                  tf={setState13}
+                  setTags2={setTags2}
+                  tags2={tags2}
+                  showDynamicContextSection={showDynamicContextSection}
+                  dynamicContextEndpoints={dynamicContextEndpoints}
+                  setDynamicContextEndpoints={setDynamicContextEndpoints}
+                  isUpdating={isUpdating}
+                  isOrgAdmin={isOrgAdmin}
+                  J={state5}
+                  Z={setState5}
+                  en={flag}
+                  tZ={handleKeyDown}
+                />
                 {callback10()}
                 <Stack layout="column" gap="1">
                   <Text

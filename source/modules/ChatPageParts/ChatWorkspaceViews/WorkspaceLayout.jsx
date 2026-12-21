@@ -51,7 +51,7 @@ import { SidebarColorDialogView } from "../SidebarColorDialogView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
-export function renderWorkspaceLayout({
+export function WorkspaceLayout({
   hostConfig,
   showNotification,
   m: value,

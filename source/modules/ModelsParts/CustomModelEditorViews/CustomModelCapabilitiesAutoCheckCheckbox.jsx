@@ -4,7 +4,7 @@ import { HelpCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-export function renderCustomModelCapabilitiesAutoCheckCheckbox({
+export function CustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,
   locked,

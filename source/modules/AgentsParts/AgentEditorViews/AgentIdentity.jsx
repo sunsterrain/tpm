@@ -15,7 +15,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { AiCharactersDescription } from "../../components/AiCharacters/AiCharactersDescription.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
-export function renderAgentIdentity({
+export function AgentIdentity({
   se: se2,
   inputRef,
   D: D10,

@@ -30,7 +30,7 @@ export const TrainingExamples = ({
   if (!character) return null;
   let mapped = (character.appliedLimits || [])
       .filter((item) =>
-        limitGroups?.find((value) => value.id === item.limitGroupID),
+        limitGroups?.find((limitGroup) => limitGroup.id === item.limitGroupID),
       )
       .map((item) => {
         let name =
@@ -249,14 +249,14 @@ export const TrainingExamples = ({
             {Object.values(character?.assignedPlugins || {})?.length ? (
               <ol className="list-decimal space-y-2">
                 {Object.values(character?.assignedPlugins || {})?.map(
-                  (value, value2) => (
+                  (item, index) => (
                     <li
                       className="whitespace-pre-line flex items-center gap-2"
-                      key={value2}
+                      key={index}
                     >
-                      <span>{value2 + 1}.</span>
-                      <PluginIcon plugin={value} />
-                      <span>{value.title}</span>
+                      <span>{index + 1}.</span>
+                      <PluginIcon plugin={item} />
+                      <span>{item.title}</span>
                     </li>
                   ),
                 )}
@@ -314,11 +314,8 @@ export const TrainingExamples = ({
         content: (
           <Stack layout="wrap" gap="2" className="pb-5">
             {character?.trainingFiles?.length ? (
-              character?.trainingFiles.map((value) => (
-                <AttachmentAndImageViewer
-                  attachmentFile={value}
-                  key={value.id}
-                />
+              character?.trainingFiles.map((item) => (
+                <AttachmentAndImageViewer attachmentFile={item} key={item.id} />
               ))
             ) : (
               <ItalicGrayBlock>

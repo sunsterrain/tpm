@@ -99,8 +99,8 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       }
       setFlag3(false);
     },
-    callback2 = async (value) => {
-      if (await verifyLicenseKey(value)) {
+    callback2 = async (licenseKey) => {
+      if (await verifyLicenseKey(licenseKey)) {
         setFlag4(true);
         setFlag(true);
       } else

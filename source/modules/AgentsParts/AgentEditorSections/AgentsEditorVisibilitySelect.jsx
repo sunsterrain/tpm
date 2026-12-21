@@ -58,9 +58,9 @@ export function AgentsEditorVisibilitySelect({
               })}
               setTags={setState9}
               allowNew={false}
-              suggestions={orgUserGroups?.map((value) => ({
-                id: value.id,
-                name: value.title,
+              suggestions={orgUserGroups?.map((orgUserGroup) => ({
+                id: orgUserGroup.id,
+                name: orgUserGroup.title,
               }))}
               placeholder={_({
                 id: "H7uKqh",

@@ -1,4 +1,4 @@
-import { renderChatInfoPanel } from "./ChatFilesPanelViews/ChatInfoPanel.jsx";
+import { ChatInfoPanel } from "./ChatFilesPanelViews/ChatInfoPanel.jsx";
 import "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
@@ -335,48 +335,50 @@ function ChatFilesPanel({
         setDownloading(false);
       }
     };
-  return renderChatInfoPanel({
-    el,
-    selectedTab,
-    setSelectedTab,
-    onClose,
-    chatID,
-    onRequestCloudLogin,
-    onViewSnapshot,
-    attachments,
-    internalDataSize,
-    downloading,
-    eu: helper2,
-    onDeleteAttachment,
-    messages,
-    onMessageSelected,
-    i18n,
-    chatTitle,
-    onRegenerateTitleClicked,
-    currentFolder,
-    U: createdAt,
-    lastAssistantMessage,
-    selectedMultimodelIDs,
-    showContextLengthIndicator,
-    contextLengthImage,
-    currentContextLength,
-    currentContextLengthPercent,
-    ex: items,
-    es: helper,
-    B: totalTokens,
-    estimatedCost,
-    modelInfo,
-    promptCachingEnabled,
-    isTemporaryChat,
-    ec: count,
-    showCostEstimation,
-    em: value,
-    setShowContextLengthIndicator,
-    showNextMessageContentTokens,
-    setShowNextMessageContentTokens,
-    enabled,
-    setEnabled,
-  });
+  return (
+    <ChatInfoPanel
+      el={el}
+      selectedTab={selectedTab}
+      setSelectedTab={setSelectedTab}
+      onClose={onClose}
+      chatID={chatID}
+      onRequestCloudLogin={onRequestCloudLogin}
+      onViewSnapshot={onViewSnapshot}
+      attachments={attachments}
+      internalDataSize={internalDataSize}
+      downloading={downloading}
+      eu={helper2}
+      onDeleteAttachment={onDeleteAttachment}
+      messages={messages}
+      onMessageSelected={onMessageSelected}
+      i18n={i18n}
+      chatTitle={chatTitle}
+      onRegenerateTitleClicked={onRegenerateTitleClicked}
+      currentFolder={currentFolder}
+      U={createdAt}
+      lastAssistantMessage={lastAssistantMessage}
+      selectedMultimodelIDs={selectedMultimodelIDs}
+      showContextLengthIndicator={showContextLengthIndicator}
+      contextLengthImage={contextLengthImage}
+      currentContextLength={currentContextLength}
+      currentContextLengthPercent={currentContextLengthPercent}
+      ex={items}
+      es={helper}
+      B={totalTokens}
+      estimatedCost={estimatedCost}
+      modelInfo={modelInfo}
+      promptCachingEnabled={promptCachingEnabled}
+      isTemporaryChat={isTemporaryChat}
+      ec={count}
+      showCostEstimation={showCostEstimation}
+      em={value}
+      setShowContextLengthIndicator={setShowContextLengthIndicator}
+      showNextMessageContentTokens={showNextMessageContentTokens}
+      setShowNextMessageContentTokens={setShowNextMessageContentTokens}
+      enabled={enabled}
+      setEnabled={setEnabled}
+    />
+  );
 }
 ChatFilesPanelApi = {
   default: ChatFilesPanel,

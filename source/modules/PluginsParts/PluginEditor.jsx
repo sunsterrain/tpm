@@ -5,7 +5,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { OpenBookIcon } from "../icons/OpenBookIcon.jsx";
-import { renderPluginsEditorModeTab } from "./PluginEditorViews/PluginsEditorModeTab.jsx";
+import { PluginsEditorModeTab } from "./PluginEditorViews/PluginsEditorModeTab.jsx";
 import { authTypeOptions, PluginValidationError } from "../Plugins.jsx";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
@@ -451,51 +451,51 @@ export function PluginEditor({
         )}
       </Stack>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-        {renderPluginsEditorModeTab({
-          isSystemPlugin,
-          plugin,
-          G: items,
-          q: text,
-          V: setText,
-          loading,
-          readOnly,
-          U: _,
-          ex: state3,
-          ep: setState3,
-          eh: state4,
-          eg: setState4,
-          ef: state5,
-          ej: setState5,
-          eb: state6,
-          links,
-          ev: setState6,
-          D: mapped,
-          ey: state7,
-          eN: setState7,
-          oauthConfig,
-          setOauthConfig,
-          setSharedOAuthConnectionID,
-          sharedOAuthConnectionID,
-          sharedOAuthConnections,
-          isAdmin,
-          showTypingMindCustomAds,
-          permissions,
-          setPermissions,
-          dynamicContextEndpoints,
-          setDynamicContextEndpoints,
-          ez: items2,
-          eM: value4,
-          eD: helper,
-          eA: state8,
-          Q: state2,
-          X: setState2,
-          eE: setState8,
-          eL: state9,
-          eI: setState9,
-          error,
-          setError,
-          extraHTTPActionVariables,
-        })}
+        <PluginsEditorModeTab
+          isSystemPlugin={isSystemPlugin}
+          plugin={plugin}
+          G={items}
+          q={text}
+          V={setText}
+          loading={loading}
+          readOnly={readOnly}
+          U={_}
+          ex={state3}
+          ep={setState3}
+          eh={state4}
+          eg={setState4}
+          ef={state5}
+          ej={setState5}
+          eb={state6}
+          links={links}
+          ev={setState6}
+          D={mapped}
+          ey={state7}
+          eN={setState7}
+          oauthConfig={oauthConfig}
+          setOauthConfig={setOauthConfig}
+          setSharedOAuthConnectionID={setSharedOAuthConnectionID}
+          sharedOAuthConnectionID={sharedOAuthConnectionID}
+          sharedOAuthConnections={sharedOAuthConnections}
+          isAdmin={isAdmin}
+          showTypingMindCustomAds={showTypingMindCustomAds}
+          permissions={permissions}
+          setPermissions={setPermissions}
+          dynamicContextEndpoints={dynamicContextEndpoints}
+          setDynamicContextEndpoints={setDynamicContextEndpoints}
+          ez={items2}
+          eM={value4}
+          eD={helper}
+          eA={state8}
+          Q={state2}
+          X={setState2}
+          eE={setState8}
+          eL={state9}
+          eI={setState9}
+          error={error}
+          setError={setError}
+          extraHTTPActionVariables={extraHTTPActionVariables}
+        />
         <div className="w-full min-h-[calc(100vh-50px)] pb-2">
           <Stack layout="column" gap="4" className="h-full">
             <div className="text-base font-semibold text-slate-900 dark:text-white">

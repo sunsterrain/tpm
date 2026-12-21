@@ -12,7 +12,7 @@ import { Button } from "../../components/ui/Button.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
-export function renderAttachmentItem({
+export function AttachmentItem({
   attachmentFile,
   $: $10,
   fullWidth,

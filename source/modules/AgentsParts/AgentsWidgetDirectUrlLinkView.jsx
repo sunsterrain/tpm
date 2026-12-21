@@ -27,9 +27,9 @@ export function AgentsWidgetDirectUrlLinkView({
     ]
   }'`,
     [text2, setText2] = React.useState("idle"),
-    callback = async (value) => {
+    callback = async (text3) => {
       try {
-        await navigator.clipboard.writeText(value);
+        await navigator.clipboard.writeText(text3);
         setText2("copied");
         setTimeout(() => {
           setText2("idle");

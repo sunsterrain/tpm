@@ -149,19 +149,19 @@ let EndpointsVariablesView = async ({
       },
     });
   },
-  callback2 = (text, value) =>
+  callback2 = (text, variables) =>
     text
-      ? text.replace(/{(.+?)}/g, (value2, value3) => {
+      ? text.replace(/{(.+?)}/g, (value, value2) => {
           let escapeJsonStringResult =
-            "string" == typeof value[value3]
-              ? escapeJsonString(value[value3])
-              : "object" == typeof value[value3] ||
-                  "array" == typeof value[value3]
-                ? JSON.stringify(value[value3])
-                : value[value3];
+            "string" == typeof variables[value2]
+              ? escapeJsonString(variables[value2])
+              : "object" == typeof variables[value2] ||
+                  "array" == typeof variables[value2]
+                ? JSON.stringify(variables[value2])
+                : variables[value2];
           return void 0 !== escapeJsonStringResult
             ? escapeJsonStringResult
-            : value2;
+            : value;
         })
       : text;
 const MAX_DYNAMIC_CONTEXT_ENDPOINTS = 10;

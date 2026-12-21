@@ -7,7 +7,7 @@ import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpe
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
-export function renderAgentsEditorAssignPluginsCheckbox({
+export function AgentsEditorAssignPluginsCheckbox({
   se: se2,
   D: D10,
   enabled3,

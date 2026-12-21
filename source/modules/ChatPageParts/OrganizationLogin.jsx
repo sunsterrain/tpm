@@ -1,4 +1,4 @@
-import { renderOrgLoginPanel } from "./OrganizationLoginViews/OrgLoginPanel.jsx";
+import { OrgLoginPanel } from "./OrganizationLoginViews/OrgLoginPanel.jsx";
 import * as React from "react";
 import {
   CONNECTION_TRUST_DESTINATION_KEY,
@@ -522,46 +522,46 @@ export function OrganizationLogin({
       />
     </div>
   ) : (
-    renderOrgLoginPanel({
-      b: flag4,
-      hostConfig,
-      eo: isMissing3,
-      el,
-      o: flag,
-      r: state2,
-      J: ref,
-      m: flag2,
-      c: text,
-      u: setText,
-      er: helper2,
-      p: flag3,
-      f: setFlag3,
-      d: setFlag,
-      n: state,
-      Z: ref2,
-      ec: value4,
-      eg: value6,
-      allowChangeEmail,
-      l: setState2,
-      cancelQueuedSend,
-      ep: helper3,
-      D: isMissing,
-      V: value2,
-      K: value,
-      ef: value5,
-      refreshKey,
-      y: state3,
-      ei: helper,
-      N: flag6,
-      ev: value8,
-      isQueued,
-      W: flag8,
-      ej: value7,
-      v: flag5,
-      w: setFlag5,
-      i: setState,
-      j: setFlag4,
-      ed: isMissing4,
-    })
+    <OrgLoginPanel
+      b={flag4}
+      hostConfig={hostConfig}
+      eo={isMissing3}
+      el={el}
+      o={flag}
+      r={state2}
+      J={ref}
+      m={flag2}
+      c={text}
+      u={setText}
+      er={helper2}
+      p={flag3}
+      f={setFlag3}
+      d={setFlag}
+      n={state}
+      Z={ref2}
+      ec={value4}
+      eg={value6}
+      allowChangeEmail={allowChangeEmail}
+      l={setState2}
+      cancelQueuedSend={cancelQueuedSend}
+      ep={helper3}
+      D={isMissing}
+      V={value2}
+      K={value}
+      ef={value5}
+      refreshKey={refreshKey}
+      y={state3}
+      ei={helper}
+      N={flag6}
+      ev={value8}
+      isQueued={isQueued}
+      W={flag8}
+      ej={value7}
+      v={flag5}
+      w={setFlag5}
+      i={setState}
+      j={setFlag4}
+      ed={isMissing4}
+    />
   );
 }

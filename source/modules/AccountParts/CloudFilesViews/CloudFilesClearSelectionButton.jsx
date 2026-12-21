@@ -13,7 +13,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-export function renderCloudFilesClearSelectionButton({
+export function CloudFilesClearSelectionButton({
   eb: eb2,
   eL: eL2,
   T: T10,

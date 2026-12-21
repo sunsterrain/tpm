@@ -25,7 +25,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderStaticCategoryNavigation({
+export function StaticCategoryNavigation({
   em: em2,
   F: F10,
   ej: ej2,

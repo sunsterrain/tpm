@@ -158,7 +158,8 @@ let resolveProviderTools = ({
   Array.isArray(providerTools)
     ? providerTools.flatMap((providerTool) => {
         let found = providerToolDefinitions?.find(
-          (value) => value.name === providerTool,
+          (providerToolDefinition) =>
+            providerToolDefinition.name === providerTool,
         );
         return found?.definition
           ? found.definition

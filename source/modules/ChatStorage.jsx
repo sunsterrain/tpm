@@ -426,24 +426,24 @@ let callback9 = async (value) => {
 let listMessageEntries = (value, { includeHistory = false } = {}) => {
   if (!value?.messages?.length) return [];
   let items = [],
-    callback7 = (value2, items2, value3, items3) => {
-      for (let index = 0; index < value2.length; index++) {
-        let value2Entry = value2[index];
-        if (!value2Entry) continue;
+    callback7 = (messages, items2, messages2, items3) => {
+      for (let index = 0; index < messages.length; index++) {
+        let message = messages[index];
+        if (!message) continue;
         let items4 = [...items2, index],
           items5 = includeHistory
-            ? [...items3, ...value2.slice(0, index + 1)]
+            ? [...items3, ...messages.slice(0, index + 1)]
             : void 0;
         items.push({
-          message: value2Entry,
-          parentArray: value3,
+          message: message,
+          parentArray: messages2,
           path: items4,
           ...(includeHistory && {
             history: items5,
           }),
         });
-        Array.isArray(value2Entry.threads) &&
-          value2Entry.threads.forEach((thread, index2) => {
+        Array.isArray(message.threads) &&
+          message.threads.forEach((thread, index2) => {
             Array.isArray(thread.messages) &&
               callback7(
                 thread.messages,
@@ -452,11 +452,11 @@ let listMessageEntries = (value, { includeHistory = false } = {}) => {
                 items5,
               );
           });
-        if (Array.isArray(value2Entry.responses)) {
+        if (Array.isArray(message.responses)) {
           let items6 = includeHistory
-            ? [...items3, ...value2.slice(0, index)]
+            ? [...items3, ...messages.slice(0, index)]
             : void 0;
-          value2Entry.responses.forEach((response, index2) => {
+          message.responses.forEach((response, index2) => {
             Array.isArray(response.messages) &&
               callback7(
                 response.messages,
@@ -557,18 +557,18 @@ let collectLocalBlobAttachments = (value) => {
   return items2;
 };
 class value7 extends Error {}
-let callback11 = (value, value2) => {
-  let value3 = value;
-  for (let index = 0; index < value2.length; index++) {
-    let value2Entry = value2[index];
-    if (!value3?.[value2Entry])
+let callback11 = (chat, value) => {
+  let value2 = chat;
+  for (let index = 0; index < value.length; index++) {
+    let valueEntry = value[index];
+    if (!value2?.[valueEntry])
       throw new value7(
         "Invalid blobPath, cannot find target at path:" +
-          value2.slice(0, index + 1),
+          value.slice(0, index + 1),
       );
-    value3 = value3[value2Entry];
+    value2 = value2[valueEntry];
   }
-  return value3;
+  return value2;
 };
 const recordBlobUploadOnChat = ({
   chat,

@@ -7,7 +7,7 @@ import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { PuzzlePieceIcon } from "../icons/PuzzlePieceIcon.jsx";
 import { HistoryRefreshIcon } from "../icons/HistoryRefreshIcon.jsx";
 import { ArrowUpIcon } from "../icons/ArrowUpIcon.jsx";
-import { renderModelsDetailEditButton } from "./ModelDetailsViews/ModelsDetailEditButton.jsx";
+import { ModelsDetailEditButton } from "./ModelDetailsViews/ModelsDetailEditButton.jsx";
 import { WidthHeightView2, AddCircleDashedIcon } from "../Models.jsx";
 import { joinClassNames, providerToolDefinitions } from "../ChatUtilities.jsx";
 import { modelPricing } from "../ProviderCatalog.jsx";
@@ -149,32 +149,34 @@ export function ModelDetails({
       </Stack>
     );
   let isMissing = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
-  return renderModelsDetailEditButton({
-    modelInfo,
-    isDefault,
-    onEdit,
-    b: _,
-    O: flag3,
-    updateModelSettingLoading,
-    T: helper,
-    onDelete,
-    U: isMissing,
-    onSetDefault,
-    showAddMultipleModelsAsDefault,
-    multiModelsSelected,
-    onToggleMultiDefault,
-    v: items,
-    selectedTab,
-    setSelectedTab,
-    showModelPricing,
-    D: modelPricingEntry,
-    P: Component,
-    E: items2,
-    L: filtered,
-    M: setFlag2,
-    A: flag2,
-    S: setFlag,
-    N: flag,
-    extraTabs,
-  });
+  return (
+    <ModelsDetailEditButton
+      modelInfo={modelInfo}
+      isDefault={isDefault}
+      onEdit={onEdit}
+      b={_}
+      O={flag3}
+      updateModelSettingLoading={updateModelSettingLoading}
+      T={helper}
+      onDelete={onDelete}
+      U={isMissing}
+      onSetDefault={onSetDefault}
+      showAddMultipleModelsAsDefault={showAddMultipleModelsAsDefault}
+      multiModelsSelected={multiModelsSelected}
+      onToggleMultiDefault={onToggleMultiDefault}
+      v={items}
+      selectedTab={selectedTab}
+      setSelectedTab={setSelectedTab}
+      showModelPricing={showModelPricing}
+      D={modelPricingEntry}
+      P={Component}
+      E={items2}
+      L={filtered}
+      M={setFlag2}
+      A={flag2}
+      S={setFlag}
+      N={flag}
+      extraTabs={extraTabs}
+    />
+  );
 }

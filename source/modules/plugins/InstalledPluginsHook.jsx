@@ -21,17 +21,17 @@ const InstalledPluginsHook = (value = []) => {
         serialQueue(async () => {
           let items = await getAppStorage().get(text),
             mapped =
-              items?.map((value3) => {
-                if (isSkillPlugin(value3)) return value3;
-                let value2Entry = value2[value3.sourceUUID || value3.uuid];
+              items?.map((item) => {
+                if (isSkillPlugin(item)) return item;
+                let value2Entry = value2[item.sourceUUID || item.uuid];
                 return value2Entry
                   ? {
-                      ...value3,
+                      ...item,
                       ...value2Entry,
-                      uuid: value3.uuid,
-                      createdAt: value3.createdAt,
+                      uuid: item.uuid,
+                      createdAt: item.createdAt,
                     }
-                  : value3;
+                  : item;
               }) || [];
           setState((previousState) =>
             (0, ChatUtilitiesApi.aj)(previousState, mapped)

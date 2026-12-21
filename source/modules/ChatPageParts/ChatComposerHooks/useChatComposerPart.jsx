@@ -82,16 +82,15 @@ export function useChatComposerPart({
                   setContent(value6Entry.content);
                 else {
                   setContent(
-                    value6Entry.content?.find?.(
-                      (value14) => "text" === value14.type,
-                    )?.text || "",
+                    value6Entry.content?.find?.((item) => "text" === item.type)
+                      ?.text || "",
                   );
                   "assistant" !== value6Entry.role &&
                     setState3(
                       handleContentAttachments({
                         content: value6Entry.content,
                         attachments: attachmentRegistry,
-                      })?.filter?.((value14) => "text" !== value14.type) || [],
+                      })?.filter?.((item) => "text" !== item.type) || [],
                     );
                 }
                 callback17(true);

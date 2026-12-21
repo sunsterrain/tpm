@@ -15,11 +15,11 @@ var defineProperty = Object.defineProperty,
   weakMap = new WeakMap(),
   number = 0,
   value4 = void 0;
-function callback2(value, callback3, value2 = {}, value3 = value4) {
-  if (void 0 === window.IntersectionObserver && void 0 !== value3) {
+function callback2(value, callback3, value2 = {}, fallbackInView = value4) {
+  if (void 0 === window.IntersectionObserver && void 0 !== fallbackInView) {
     let rect = value.getBoundingClientRect();
-    callback3(value3, {
-      isIntersecting: value3,
+    callback3(fallbackInView, {
+      isIntersecting: fallbackInView,
       target: value,
       intersectionRatio:
         "number" == typeof value2.threshold ? value2.threshold : 0,
@@ -35,7 +35,7 @@ function callback2(value, callback3, value2 = {}, value3 = value4) {
       observer,
       elements,
     } = (function (record) {
-      let value5 = Object.keys(record)
+      let value3 = Object.keys(record)
           .sort()
           .filter((item) => void 0 !== record[item])
           .map((item) => {
@@ -43,8 +43,8 @@ function callback2(value, callback3, value2 = {}, value3 = value4) {
             return `${item}_${"root" === item ? (!(root = record.root) ? "0" : (weakMap.has(root) || ((number += 1), weakMap.set(root, number.toString())), weakMap.get(root))) : record[item]}`;
           })
           .toString(),
-        value6 = map.get(value5);
-      if (!value6) {
+        value5 = map.get(value3);
+      if (!value5) {
         let items,
           map2 = new Map(),
           intersectionObserver = new IntersectionObserver((items2) => {
@@ -67,14 +67,14 @@ function callback2(value, callback3, value2 = {}, value3 = value4) {
           (Array.isArray(record.threshold)
             ? record.threshold
             : [record.threshold || 0]);
-        value6 = {
-          id: value5,
+        value5 = {
+          id: value3,
           observer: intersectionObserver,
           elements: map2,
         };
-        map.set(value5, value6);
+        map.set(value3, value5);
       }
-      return value6;
+      return value5;
     })(value2),
     items4 = elements.get(value) || [];
   elements.has(value) || elements.set(value, items4);

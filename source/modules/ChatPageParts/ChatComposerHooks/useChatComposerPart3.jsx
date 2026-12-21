@@ -52,13 +52,11 @@ export function useChatComposerPart3({
     () =>
       chatController
         .getActiveGenerators()
-        ?.filter(
-          (value6) => value6.getMetadata()?.type === "GEN_MULTI_RESPONSE",
-        )
-        .reduce((value6, value14) => {
-          let responseID = value14.getMetadata()?.responseID;
-          responseID && (value6[responseID] = value14);
-          return value6;
+        ?.filter((item) => item.getMetadata()?.type === "GEN_MULTI_RESPONSE")
+        .reduce((accumulator, item) => {
+          let responseID = item.getMetadata()?.responseID;
+          responseID && (accumulator[responseID] = item);
+          return accumulator;
         }, {}),
     [chatController],
   );

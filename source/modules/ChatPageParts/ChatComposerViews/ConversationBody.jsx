@@ -39,7 +39,7 @@ import * as Lodash from "lodash";
 import { CorsErrorEnableProxyButtonView } from "../CorsErrorEnableProxyButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-export function renderConversationBody({
+export function ConversationBody({
   divRef3,
   isTemporaryChat,
   fallbackCharacter,
@@ -436,56 +436,54 @@ export function renderConversationBody({
               gap="2"
               className="px-4"
             >
-              {messages[messages.length - 1]?.keywords?.map(
-                (value5, value6) => (
-                  <Button
-                    data-element-id="chat-search-keyword-button"
-                    data-element-key={value5}
-                    onClick={(event) => {
-                      let uRL = new URL(
-                        "ddg" === searchEngine
-                          ? "https://duckduckgo.com"
-                          : "bing" === searchEngine
-                            ? "https://www.bing.com/search"
-                            : "brave" === searchEngine
-                              ? "https://search.brave.com/search"
-                              : "google" === searchEngine
-                                ? "https://www.google.com/search"
-                                : searchEngine,
-                      );
-                      uRL.searchParams.append("q", value5);
-                      let screenX = event.screenX,
-                        screenY = event.screenY;
-                      window.open(
-                        uRL,
-                        "_blank",
-                        `width=800,height=600,left=${screenX},top=${screenY}`,
-                      );
-                    }}
-                    rounded="full"
-                    layout="rowCenter"
-                    gap="2"
-                    scale="xs"
-                    padding="cozy"
-                    border
-                    className="border-gray-300 hover:bg-gray-50 dark:border-gray-500 dark:hover:bg-zinc-700"
-                    key={value6}
-                  >
-                    {"google" === searchEngine ? (
-                      <GoogleSearchIcon className="w-4 h-4" />
-                    ) : "ddg" === searchEngine ? (
-                      <DuckDuckGoSearchIcon className="w-4 h-4" />
-                    ) : "bing" === searchEngine ? (
-                      <BingSearchIcon className="w-4 h-4" />
-                    ) : "brave" === searchEngine ? (
-                      <BraveSearchIcon className="w-4 h-4" />
-                    ) : (
-                      <FallbackSearchIcon className="w-4 h-4" />
-                    )}
-                    <span>{value5}</span>
-                  </Button>
-                ),
-              )}
+              {messages[messages.length - 1]?.keywords?.map((item, index) => (
+                <Button
+                  data-element-id="chat-search-keyword-button"
+                  data-element-key={item}
+                  onClick={(event) => {
+                    let uRL = new URL(
+                      "ddg" === searchEngine
+                        ? "https://duckduckgo.com"
+                        : "bing" === searchEngine
+                          ? "https://www.bing.com/search"
+                          : "brave" === searchEngine
+                            ? "https://search.brave.com/search"
+                            : "google" === searchEngine
+                              ? "https://www.google.com/search"
+                              : searchEngine,
+                    );
+                    uRL.searchParams.append("q", item);
+                    let screenX = event.screenX,
+                      screenY = event.screenY;
+                    window.open(
+                      uRL,
+                      "_blank",
+                      `width=800,height=600,left=${screenX},top=${screenY}`,
+                    );
+                  }}
+                  rounded="full"
+                  layout="rowCenter"
+                  gap="2"
+                  scale="xs"
+                  padding="cozy"
+                  border
+                  className="border-gray-300 hover:bg-gray-50 dark:border-gray-500 dark:hover:bg-zinc-700"
+                  key={index}
+                >
+                  {"google" === searchEngine ? (
+                    <GoogleSearchIcon className="w-4 h-4" />
+                  ) : "ddg" === searchEngine ? (
+                    <DuckDuckGoSearchIcon className="w-4 h-4" />
+                  ) : "bing" === searchEngine ? (
+                    <BingSearchIcon className="w-4 h-4" />
+                  ) : "brave" === searchEngine ? (
+                    <BraveSearchIcon className="w-4 h-4" />
+                  ) : (
+                    <FallbackSearchIcon className="w-4 h-4" />
+                  )}
+                  <span>{item}</span>
+                </Button>
+              ))}
             </Stack>
           </div>
         ) : null}

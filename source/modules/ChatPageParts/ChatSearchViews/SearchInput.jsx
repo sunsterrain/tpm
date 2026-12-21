@@ -22,7 +22,7 @@ import { StickyListHeader } from "../../components/common/StickyListHeader.jsx";
 import { OrangeDot } from "../../components/common/OrangeDot.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { KeyboardKey } from "../../components/common/KeyboardKey.jsx";
-export function renderSearchInput({
+export function SearchInput({
   G: G10,
   onSelected,
   N: N10,

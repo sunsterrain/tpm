@@ -200,7 +200,7 @@ export function CharacterSummary({
                 showAvatar = true,
               }) => {
                 let found2 = message.responses?.find(
-                    (value3) => value3?.id === responseID,
+                    (response) => response?.id === responseID,
                   ),
                   model = message2.model || found2?.model || chat.model,
                   modelInfo = found2?.modelInfo || getModelInfo(model),

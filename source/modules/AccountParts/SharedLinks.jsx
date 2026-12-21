@@ -103,10 +103,10 @@ export function SharedLinks({ onBackButtonClicked }) {
         ),
       );
     },
-    callback2 = (value) => {
+    callback2 = (id) => {
       setRecord2({
         ...record2,
-        [value]: !record2[value],
+        [id]: !record2[id],
       });
     },
     _ = async ({ ids, isDeleteAll }) => {

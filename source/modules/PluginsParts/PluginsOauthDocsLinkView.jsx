@@ -37,7 +37,9 @@ export function PluginsOauthDocsLinkView({
     isDisabled = !matches,
     value7 = React.useMemo(() => {
       null !== state &&
-        sharedOAuthConnections?.find((value8) => value8.id === state);
+        sharedOAuthConnections?.find(
+          (sharedOAuthConnection) => sharedOAuthConnection.id === state,
+        );
     }, [state, sharedOAuthConnections]);
   React.useEffect(() => {
     if (value7) {

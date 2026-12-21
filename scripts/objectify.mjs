@@ -1,6 +1,6 @@
 // Keeps the result of a moved hook as one object instead of listing every returned name again.
 //
-//   node scripts/objectify.mjs <modules dir> [min file lines=1500]
+//   node scripts/objectify.mjs <modules dir> [min file lines=1000]
 //
 // extract.mjs and extract-big.mjs move code out of a god component into hooks. The component
 // still has to name every value such a hook returns:
@@ -9,7 +9,7 @@
 //   ... a ... b ...
 //   <View a={a} b={b} c={c} />
 //
-// For a file that is still 1500 lines or more after those passes, this pass rewrites each
+// For a file that is still 1000 lines or more after those passes, this pass rewrites each
 // such call so the object is kept whole and uses read from it (`part.a`). Then it passes
 // whole objects on: a group of `a={part.a}` attributes (or `a: part.a` properties of a hook
 // argument) becomes `{...part}`.
@@ -286,7 +286,7 @@ export function objectifyCode(code, file, read, options = {}) {
   return { code: print(ast), stats };
 }
 
-export async function objectifyDir(dir, minLines = 1500, options = {}) {
+export async function objectifyDir(dir, minLines = 1000, options = {}) {
   const total = { files: 0, calls: 0, names: 0, kept: 0, jsxSpreads: 0, argSpreads: 0 };
   const read = (f) => {
     try {
@@ -309,5 +309,5 @@ export async function objectifyDir(dir, minLines = 1500, options = {}) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  console.log("objectify:", JSON.stringify(await objectifyDir(process.argv[2], Number(process.argv[3]) || 1500)));
+  console.log("objectify:", JSON.stringify(await objectifyDir(process.argv[2], Number(process.argv[3]) || 1000)));
 }

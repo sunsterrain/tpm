@@ -1,6 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
-import { renderChatHeader } from "../ChatComposerViews/ChatHeader.jsx";
-import { renderConversationBody } from "../ChatComposerViews/ConversationBody.jsx";
+import { ChatHeader } from "../ChatComposerViews/ChatHeader.jsx";
+import { ConversationBody } from "../ChatComposerViews/ConversationBody.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { BulkChatActions } from "../BulkChatActions.jsx";
@@ -255,165 +255,165 @@ export function ChatComposerStack({
 }) {
   return (
     <Stack layout="column" grow minZero className="h-full">
-      {renderChatHeader({
-        chatFeatures,
-        onSidebarMenuClick,
-        sidebarOpen,
-        e8: currentFolder,
-        i6: isChatFeatureEnabledResult2,
-        tc: findCharacterByID,
-        onOpenProjectSettings,
-        onCreateNewChatInFolder,
-        e3: isNewChat,
-        persisted,
-        chatTitle,
-        eQ: setFlag,
-        onDeleteChat,
-        chatID,
-        onOpenShareChatPopup,
-        onExportChat,
-        eX: flag,
-        setChatTitle,
-        preloadChatData,
-        onEditChatTitle,
-        e2: flag2,
-        e5: setFlag2,
-        oe: callback40,
-        messages,
-        showBuyButton,
-        eS: ActivePromotionHookResult,
-        setOpenBuy,
-        ag: setFlag5,
-        af: flag5,
-        percentOff,
-        endDateShort,
-        showNavBar,
-        ny: matches5,
-        nk: value12,
-        dV: handleRegenerateTitleClicked,
-        t_: modelInfo,
-        allowToShowCostEstimation,
-        dK: value53,
-        d$: value54,
-        estimatedCost,
-        dG: handleMessageSelected,
-        st: value10,
-        selectedMultimodelIDs,
-        dY: value55,
-        dn: value39,
-        or: value34,
-        isTemporaryChat,
-        dZ: value57,
-        ni: canUseTemporaryChats,
-        selectMode,
-        iA: matches6,
-        dm: handleExit,
-      })}
-      {renderConversationBody({
-        divRef3,
-        isTemporaryChat,
-        fallbackCharacter,
-        e3: isNewChat,
-        customBrandSection,
-        td: text4,
-        welcomeMessage,
-        showWelcomeMessage,
-        contentWidth3,
-        chatFeatures,
-        orgForcedCharacter,
-        systemCharacters,
-        persisted,
-        onNewChatRequested,
-        rp: callback15,
-        setOpenCharacterList,
-        messages,
-        allowResetCharacter,
-        r_: text6,
-        l2: callback34,
-        allPlugins,
-        dq: responseModels,
-        i7: memories,
-        setModel,
-        fallbackModel,
-        initialChatSystemMessage,
-        sI: setIsOpen2,
-        results,
-        lA: callback21,
-        dM: renderAvatar,
-        t_: modelInfo,
-        dH: handleWebSearchSourcesClick,
-        dy,
-        fontSize2,
-        iM: showOpenInCodePen,
-        _ViewlSRef,
-        loading,
-        deltaMessage,
-        installedModels,
-        edittingIndex,
-        rz: messageIndex,
-        searchTarget,
-        showPlayButton,
-        pinArtifacts,
-        artifactVersions,
-        showKnowledgeBaseResults,
-        assistantTitle,
-        selectMode,
-        selectedMessageUUIDs,
-        setSelectedMessageUUIDs,
-        iA: matches6,
-        dm: handleExit,
-        dR: value51,
-        getModelInfo,
-        tc: findCharacterByID,
-        dL: lookupPluginByCallParam,
-        od: value35,
-        op: callback45,
-        du: callback46,
-        dU: value50,
-        dP: value46,
-        dE: value47,
-        dT: value48,
-        dW: value52,
-        onSpeechSettingClick,
-        ou: value36,
-        dD: value49,
-        oh: value38,
-        om: value37,
-        dr: value40,
-        dc: getToolResultMessage,
-        dl: value41,
-        iI: isChatFeatureEnabledResult,
-        dA: value45,
-        selectArtifact,
-        setPinArtifacts,
-        ah: matches3,
-        dJ: value56,
-        divRef6,
-        plugin,
-        setPlugin,
-        lX: callback32,
-        skippedMessagesCount,
-        searchEngine,
-        dv: callback47,
-        useClientSideModel,
-        dw: value43,
-        dC: content3,
-        d_: value44,
-        l1: callback33,
-        l5: callback35,
-        rE: message2,
-        l9: appendReplyAndSubmit,
-        eP: text,
-        l0: value33,
-        aS: flag7,
-        rI: isMissing5,
-        i0: state11,
-        eT: text2,
-        os,
-        oa: handleRegenerate,
-        setOpenBuy,
-        aM: count,
-      })}
+      <ChatHeader
+        chatFeatures={chatFeatures}
+        onSidebarMenuClick={onSidebarMenuClick}
+        sidebarOpen={sidebarOpen}
+        e8={currentFolder}
+        i6={isChatFeatureEnabledResult2}
+        tc={findCharacterByID}
+        onOpenProjectSettings={onOpenProjectSettings}
+        onCreateNewChatInFolder={onCreateNewChatInFolder}
+        e3={isNewChat}
+        persisted={persisted}
+        chatTitle={chatTitle}
+        eQ={setFlag}
+        onDeleteChat={onDeleteChat}
+        chatID={chatID}
+        onOpenShareChatPopup={onOpenShareChatPopup}
+        onExportChat={onExportChat}
+        eX={flag}
+        setChatTitle={setChatTitle}
+        preloadChatData={preloadChatData}
+        onEditChatTitle={onEditChatTitle}
+        e2={flag2}
+        e5={setFlag2}
+        oe={callback40}
+        messages={messages}
+        showBuyButton={showBuyButton}
+        eS={ActivePromotionHookResult}
+        setOpenBuy={setOpenBuy}
+        ag={setFlag5}
+        af={flag5}
+        percentOff={percentOff}
+        endDateShort={endDateShort}
+        showNavBar={showNavBar}
+        ny={matches5}
+        nk={value12}
+        dV={handleRegenerateTitleClicked}
+        t_={modelInfo}
+        allowToShowCostEstimation={allowToShowCostEstimation}
+        dK={value53}
+        d$={value54}
+        estimatedCost={estimatedCost}
+        dG={handleMessageSelected}
+        st={value10}
+        selectedMultimodelIDs={selectedMultimodelIDs}
+        dY={value55}
+        dn={value39}
+        or={value34}
+        isTemporaryChat={isTemporaryChat}
+        dZ={value57}
+        ni={canUseTemporaryChats}
+        selectMode={selectMode}
+        iA={matches6}
+        dm={handleExit}
+      />
+      <ConversationBody
+        divRef3={divRef3}
+        isTemporaryChat={isTemporaryChat}
+        fallbackCharacter={fallbackCharacter}
+        e3={isNewChat}
+        customBrandSection={customBrandSection}
+        td={text4}
+        welcomeMessage={welcomeMessage}
+        showWelcomeMessage={showWelcomeMessage}
+        contentWidth3={contentWidth3}
+        chatFeatures={chatFeatures}
+        orgForcedCharacter={orgForcedCharacter}
+        systemCharacters={systemCharacters}
+        persisted={persisted}
+        onNewChatRequested={onNewChatRequested}
+        rp={callback15}
+        setOpenCharacterList={setOpenCharacterList}
+        messages={messages}
+        allowResetCharacter={allowResetCharacter}
+        r_={text6}
+        l2={callback34}
+        allPlugins={allPlugins}
+        dq={responseModels}
+        i7={memories}
+        setModel={setModel}
+        fallbackModel={fallbackModel}
+        initialChatSystemMessage={initialChatSystemMessage}
+        sI={setIsOpen2}
+        results={results}
+        lA={callback21}
+        dM={renderAvatar}
+        t_={modelInfo}
+        dH={handleWebSearchSourcesClick}
+        dy={dy}
+        fontSize2={fontSize2}
+        iM={showOpenInCodePen}
+        _ViewlSRef={_ViewlSRef}
+        loading={loading}
+        deltaMessage={deltaMessage}
+        installedModels={installedModels}
+        edittingIndex={edittingIndex}
+        rz={messageIndex}
+        searchTarget={searchTarget}
+        showPlayButton={showPlayButton}
+        pinArtifacts={pinArtifacts}
+        artifactVersions={artifactVersions}
+        showKnowledgeBaseResults={showKnowledgeBaseResults}
+        assistantTitle={assistantTitle}
+        selectMode={selectMode}
+        selectedMessageUUIDs={selectedMessageUUIDs}
+        setSelectedMessageUUIDs={setSelectedMessageUUIDs}
+        iA={matches6}
+        dm={handleExit}
+        dR={value51}
+        getModelInfo={getModelInfo}
+        tc={findCharacterByID}
+        dL={lookupPluginByCallParam}
+        od={value35}
+        op={callback45}
+        du={callback46}
+        dU={value50}
+        dP={value46}
+        dE={value47}
+        dT={value48}
+        dW={value52}
+        onSpeechSettingClick={onSpeechSettingClick}
+        ou={value36}
+        dD={value49}
+        oh={value38}
+        om={value37}
+        dr={value40}
+        dc={getToolResultMessage}
+        dl={value41}
+        iI={isChatFeatureEnabledResult}
+        dA={value45}
+        selectArtifact={selectArtifact}
+        setPinArtifacts={setPinArtifacts}
+        ah={matches3}
+        dJ={value56}
+        divRef6={divRef6}
+        plugin={plugin}
+        setPlugin={setPlugin}
+        lX={callback32}
+        skippedMessagesCount={skippedMessagesCount}
+        searchEngine={searchEngine}
+        dv={callback47}
+        useClientSideModel={useClientSideModel}
+        dw={value43}
+        dC={content3}
+        d_={value44}
+        l1={callback33}
+        l5={callback35}
+        rE={message2}
+        l9={appendReplyAndSubmit}
+        eP={text}
+        l0={value33}
+        aS={flag7}
+        rI={isMissing5}
+        i0={state11}
+        eT={text2}
+        os={os}
+        oa={handleRegenerate}
+        setOpenBuy={setOpenBuy}
+        aM={count}
+      />
       {requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat ? (
         <div
           className={joinClassNames4("z-30 w-full transition-all duration-300")}

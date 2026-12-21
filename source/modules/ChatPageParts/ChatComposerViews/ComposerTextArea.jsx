@@ -14,7 +14,7 @@ import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-export function renderComposerTextArea({
+export function ComposerTextArea({
   inert,
   character,
   setCharacter,
@@ -194,7 +194,7 @@ export function renderComposerTextArea({
                   "toggle-thinking": {
                     enabled: nZ2?.enabled || false,
                     setEnabled: function (value4) {
-                      let found = lx2?.find((value5) => "none" !== value5);
+                      let found = lx2?.find((item) => "none" !== item);
                       lg2(
                         value4 && found
                           ? {

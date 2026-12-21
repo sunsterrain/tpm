@@ -197,8 +197,8 @@ let handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
     return {
       ...options,
       name:
-        orgUserGroups?.find((value5) => value5.id === options.id)?.title ||
-        "(Deleted Group)",
+        orgUserGroups?.find((orgUserGroup) => orgUserGroup.id === options.id)
+          ?.title || "(Deleted Group)",
     };
   });
 let isRuleMissingUserTags = (value5) =>

@@ -178,11 +178,11 @@ function PluginDetailsAndSettings({ plugin }) {
                 [plugin.id]: event,
               }));
             }}
-            userSettings={plugin.userSettings?.map((value2) =>
+            userSettings={plugin.userSettings?.map((userSetting) =>
               PluginSettingTranslations({
                 i18n,
                 pluginID: plugin.id,
-                setting: value2,
+                setting: userSetting,
               }),
             )}
           />

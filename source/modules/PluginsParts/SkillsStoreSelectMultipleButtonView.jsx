@@ -293,9 +293,9 @@ export function SkillsStoreSelectMultipleButtonView({
                       let value2;
                       if (
                         (value2 = allPlugins?.find(
-                          (value5) =>
-                            value5.sourceUUID === item.uuid ||
-                            value5.uuid === item.uuid,
+                          (allPlugin) =>
+                            allPlugin.sourceUUID === item.uuid ||
+                            allPlugin.uuid === item.uuid,
                         ))
                       )
                         onSelectSingleUUID(value2.uuid);

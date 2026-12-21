@@ -1,7 +1,7 @@
 import { FolderIcon } from "../icons/FolderIcon.jsx";
 import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
-import { renderImportDataDialog } from "./ImportDataDialogViews/ImportDataDialog.jsx";
+import { ImportDataDialogView } from "./ImportDataDialogViews/ImportDataDialog.jsx";
 import * as React from "react";
 import {
   useFolderList3,
@@ -112,23 +112,25 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           map4 = new Map(),
           map5 = new Map(),
           map6 = new Map(),
-          callback4 = (value, map7) => {
-            if (!map7.has(value)) {
+          callback4 = (localBlobID, map7) => {
+            if (!map7.has(localBlobID)) {
               let uuidv4Result = uuidv4();
-              map7.set(value, uuidv4Result);
-              let items6 = map6.get(value) || [];
+              map7.set(localBlobID, uuidv4Result);
+              let items6 = map6.get(localBlobID) || [];
               items6.push(uuidv4Result);
-              map6.set(value, items6);
+              map6.set(localBlobID, items6);
             }
-            return map7.get(value);
+            return map7.get(localBlobID);
           };
-        for (let [value, value2] of (record.userPrompts?.forEach((value3) => {
-          let text2 = "pr-" + uuidv4();
-          map.set(value3.id, text2);
-          value3.id = text2;
-          value3.syncedAt = null;
-          delete value3.deletedAt;
-        }),
+        for (let [value, value2] of (record.userPrompts?.forEach(
+          (userPrompt) => {
+            let text2 = "pr-" + uuidv4();
+            map.set(userPrompt.id, text2);
+            userPrompt.id = text2;
+            userPrompt.syncedAt = null;
+            delete userPrompt.deletedAt;
+          },
+        ),
         (record.userCharacters || []).forEach((item) => {
           let text2 = "a-" + uuidv4();
           map2.set(item.id, text2);
@@ -136,60 +138,62 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           item.syncedAt = null;
           delete item.deletedAt;
         }),
-        record.folders?.forEach((value3) => {
+        record.folders?.forEach((folder) => {
           let uuidv4Result = uuidv4();
-          map3.set(value3.id, uuidv4Result);
-          value3.id = uuidv4Result;
-          value3.syncedAt = null;
-          delete value3.deletedAt;
+          map3.set(folder.id, uuidv4Result);
+          folder.id = uuidv4Result;
+          folder.syncedAt = null;
+          delete folder.deletedAt;
         }),
-        record.installedPlugins?.forEach((value3) => {
+        record.installedPlugins?.forEach((installedPlugin) => {
           let uuidv4Result = uuidv4();
-          map4.set(value3.uuid, uuidv4Result);
-          map5.set(value3.id, uuidv4Result);
-          !value3.sourceUUID &&
-            BuiltInPluginCatalog.some((item) => item.uuid === value3.uuid) &&
-            (value3.sourceUUID = value3.uuid);
-          value3.uuid = uuidv4Result;
-          value3.syncedAt = null;
-          delete value3.deletedAt;
-          if (data?.attachmentsFile && value3.skill?.localBlobID) {
-            value3.skill.localBlobID = callback4(
-              value3.skill.localBlobID,
+          map4.set(installedPlugin.uuid, uuidv4Result);
+          map5.set(installedPlugin.id, uuidv4Result);
+          !installedPlugin.sourceUUID &&
+            BuiltInPluginCatalog.some(
+              (item) => item.uuid === installedPlugin.uuid,
+            ) &&
+            (installedPlugin.sourceUUID = installedPlugin.uuid);
+          installedPlugin.uuid = uuidv4Result;
+          installedPlugin.syncedAt = null;
+          delete installedPlugin.deletedAt;
+          if (data?.attachmentsFile && installedPlugin.skill?.localBlobID) {
+            installedPlugin.skill.localBlobID = callback4(
+              installedPlugin.skill.localBlobID,
               new Map(),
             );
-            delete value3.skill.sync;
+            delete installedPlugin.skill.sync;
           }
         }),
-        record.userCharacters?.forEach((value3) => {
-          Object.values(value3.assignedPlugins || {}).forEach((item) => {
+        record.userCharacters?.forEach((userCharacter) => {
+          Object.values(userCharacter.assignedPlugins || {}).forEach((item) => {
             if (!item) return;
-            let value4 = item.uuid ? map4.get(item.uuid) : map5.get(item.id);
-            value4 && (item.uuid = value4);
+            let value3 = item.uuid ? map4.get(item.uuid) : map5.get(item.id);
+            value3 && (item.uuid = value3);
           });
           if (data?.attachmentsFile) {
             let map7 = new Map();
-            value3.trainingFiles?.forEach((value4) => {
-              value4.metadata?.localBlobID &&
-                (value4.metadata.localBlobID = callback4(
-                  value4.metadata.localBlobID,
+            userCharacter.trainingFiles?.forEach((trainingFile) => {
+              trainingFile.metadata?.localBlobID &&
+                (trainingFile.metadata.localBlobID = callback4(
+                  trainingFile.metadata.localBlobID,
                   map7,
                 ));
             });
           }
         }),
-        record.folders?.forEach((value3) => {
-          value3.parentID = map3.get(value3.parentID) || value3.parentID;
-          value3.settings?.assignedAgentID &&
-            (value3.settings.assignedAgentID =
-              map2.get(value3.settings.assignedAgentID) ||
-              value3.settings.assignedAgentID);
+        record.folders?.forEach((folder) => {
+          folder.parentID = map3.get(folder.parentID) || folder.parentID;
+          folder.settings?.assignedAgentID &&
+            (folder.settings.assignedAgentID =
+              map2.get(folder.settings.assignedAgentID) ||
+              folder.settings.assignedAgentID);
           if (data?.attachmentsFile) {
             let map7 = new Map();
-            value3.settings?.files?.forEach((value4) => {
-              value4.metadata?.localBlobID &&
-                (value4.metadata.localBlobID = callback4(
-                  value4.metadata.localBlobID,
+            folder.settings?.files?.forEach((item) => {
+              item.metadata?.localBlobID &&
+                (item.metadata.localBlobID = callback4(
+                  item.metadata.localBlobID,
                   map7,
                 ));
             });
@@ -210,25 +214,26 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           record.pluginPresets.forEach((pluginPreset) => {
             pluginPreset.id = uuidv4();
             pluginPreset.pluginUUIDs = pluginPreset.pluginUUIDs?.map(
-              (value) => map4.get(value) || value,
+              (pluginUUID) => map4.get(pluginUUID) || pluginUUID,
             );
           });
-        record.chats?.forEach((value) => {
+        record.chats?.forEach((chat) => {
           let shortId = createShortId();
-          value.id = shortId;
-          value.chatID = shortId;
-          value.syncedAt = null;
-          delete value.deletedAt;
-          delete value.syncMetadata;
-          delete value.savedControllerState;
-          value.folderID = map3.get(value.folderID) || value.folderID;
-          value.character &&
-            (value.character.id =
-              map2.get(value.character.id) || value.character.id);
-          value.linkedPlugins?.forEach((value2) => {
-            value2.uuid = map4.get(value2.uuid) || value2.uuid;
+          chat.id = shortId;
+          chat.chatID = shortId;
+          chat.syncedAt = null;
+          delete chat.deletedAt;
+          delete chat.syncMetadata;
+          delete chat.savedControllerState;
+          chat.folderID = map3.get(chat.folderID) || chat.folderID;
+          chat.character &&
+            (chat.character.id =
+              map2.get(chat.character.id) || chat.character.id);
+          chat.linkedPlugins?.forEach((linkedPlugin) => {
+            linkedPlugin.uuid =
+              map4.get(linkedPlugin.uuid) || linkedPlugin.uuid;
           });
-          listMessageEntries(value).forEach(({ message }) => {
+          listMessageEntries(chat).forEach(({ message }) => {
             message.inlineCharacterInfo &&
               (message.inlineCharacterInfo.id =
                 map2.get(message.inlineCharacterInfo.id) ||
@@ -236,10 +241,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
             message.pluginUUID &&
               (message.pluginUUID =
                 map4.get(message.pluginUUID) || message.pluginUUID);
-            message.tool_calls?.forEach((value2) => {
-              value2.pluginUUID &&
-                (value2.pluginUUID =
-                  map4.get(value2.pluginUUID) || value2.pluginUUID);
+            message.tool_calls?.forEach((tool_call) => {
+              tool_call.pluginUUID &&
+                (tool_call.pluginUUID =
+                  map4.get(tool_call.pluginUUID) || tool_call.pluginUUID);
             });
             Array.isArray(message.content) &&
               message.content.forEach((item) => {
@@ -248,25 +253,25 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
                   (item.skillUUID = map4.get(item.skillUUID) || item.skillUUID);
               });
           });
-          Object.values(value.attachmentRegistry || {}).forEach((item) => {
+          Object.values(chat.attachmentRegistry || {}).forEach((item) => {
             item?.source?.pluginUUID &&
               (item.source.pluginUUID =
                 map4.get(item.source.pluginUUID) || item.source.pluginUUID);
           });
           if (data?.attachmentsFile) {
             let map7 = new Map();
-            for (let item of collectLocalBlobAttachments(value)) {
+            for (let item of collectLocalBlobAttachments(chat)) {
               let callback4Result = callback4(item.localBlobID, map7);
               for (let item2 of [item.path, item.duplicateBlobPath].filter(
                 Boolean,
               ))
                 if (
                   !ObjectPathPatcher({
-                    object: value,
+                    object: chat,
                     path: item2,
-                    patch: (value2) => ({
+                    patch: (value) => ({
                       metadata: {
-                        ...value2.metadata,
+                        ...value.metadata,
                         localBlobID: callback4Result,
                       },
                     }),
@@ -714,19 +719,21 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
     text3 = "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
     text4 = "w-full sm:w-auto",
     matches = state === IMPORT_STEP_CONFIRM;
-  return renderImportDataDialog({
-    open,
-    setOpen,
-    ev: matches,
-    ec: state,
-    ex: flag2,
-    er: text,
-    eo: items5,
-    i18n,
-    data,
-    em: flag,
-    eb: text3,
-    ej: text4,
-    ef: helper,
-  });
+  return (
+    <ImportDataDialogView
+      open={open}
+      setOpen={setOpen}
+      ev={matches}
+      ec={state}
+      ex={flag2}
+      er={text}
+      eo={items5}
+      i18n={i18n}
+      data={data}
+      em={flag}
+      eb={text3}
+      ej={text4}
+      ef={helper}
+    />
+  );
 }

@@ -96,10 +96,16 @@ step("split", "source/modules");
 // handlers, hub re-exports (extract-big), then JSX sections and hook runs (extract).
 step("extract-big", "source/modules", "1000");
 step("extract", "source/modules", "1000");
-// Hubs still over 1500 lines read hook results as one object (scripts/objectify.mjs); the narrower
+// Hubs still over a thousand lines read hook results as one object (scripts/objectify.mjs); the narrower
 // interfaces let a second extract pass move more out.
-step("objectify", "source/modules", "1500");
+step("objectify", "source/modules", "1000");
 step("extract", "source/modules", "1000");
+// The second extract returns new hook results to the hubs, so they are read as objects too.
+step("objectify", "source/modules", "1000");
+step("extract", "source/modules", "1000");
+// `renderX({ ... })` helpers made by the views pass become `<X ... />` components
+// (scripts/render-components.mjs); uses that do not qualify keep the call.
+step("render-components", "source/modules");
 run(
   "node_modules/prettier/bin/prettier.cjs",
   "--write",

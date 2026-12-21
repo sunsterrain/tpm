@@ -3,7 +3,7 @@ export let getResponsesOutputItemId = (value) => {
   return (
     value?.output_item_id ||
     value?.id ||
-    items2?.find((value3) => value3.output_item_id)?.output_item_id ||
-    items2?.find((value3) => value3.id)?.id
+    items2?.find((item) => item.output_item_id)?.output_item_id ||
+    items2?.find((item) => item.id)?.id
   );
 };

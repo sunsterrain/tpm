@@ -546,11 +546,11 @@ let skillPluginNeedsBlobHydration = async (value) => {
   let localBlobID = value.skill?.localBlobID;
   return !localBlobID || !(await (0, undefinedBinding18.W)(localBlobID));
 };
-let getFetchableSkillSyncUrl = async (value) => {
-  if (!value?.url) return value?.url || null;
+let getFetchableSkillSyncUrl = async (sync) => {
+  if (!sync?.url) return sync?.url || null;
   try {
-    if (new URL(value.url).origin === window.location.origin) return value.url;
-    let blobPresignTokens = await getBlobPresignTokens([value]);
+    if (new URL(sync.url).origin === window.location.origin) return sync.url;
+    let blobPresignTokens = await getBlobPresignTokens([sync]);
     return blobPresignTokens?.[0]?.url || null;
   } catch (error2) {
     console.error("Failed to resolve skill sync URL for fetch:", error2);

@@ -1,65 +1,75 @@
 import * as React from "react";
-import { parameterGroups, joinClassNames } from "../../ChatUtilities.jsx";
-import {
-  messageFWsBTs,
-  mapOpenRouterModel,
-  formLabelClasses,
-  modelInputClasses,
-} from "../../Models.jsx";
+import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { parameterGroups } from "../../ChatUtilities.jsx";
+import { messageFWsBTs, mapOpenRouterModel } from "../../Models.jsx";
 import "../../providers/GeminiRequestAdapter.jsx";
 import "../CustomModelEditorHandlers/customModelEditorHandler.jsx";
 import "../CustomModelEditorHandlers/customModelEditorHandler2.jsx";
 import { customModelEditorHandler3 } from "../CustomModelEditorHandlers/customModelEditorHandler3.jsx";
 import { customModelEditorHandler4 } from "../CustomModelEditorHandlers/customModelEditorHandler4.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
-import { Trans } from "@lingui/react";
 import { useCustomModelEditorHandleClickFiltered2 } from "./useCustomModelEditorHandleClickFiltered2.jsx";
 export function useCustomModelEditorHandleClick({
   _,
-  callback2,
   customModel,
-  el,
   error,
   i18n,
   items,
-  locked,
   onAdd,
   onClose,
   onUpdate,
   runTestFromServer,
   setLocked,
-  setSrc,
-  setState,
-  setState10,
-  setState11,
-  setState2,
-  setState3,
-  setState4,
-  setState5,
-  setState6,
-  setState9,
-  setText,
-  setValue2,
-  setValue3,
-  setValue4,
   showPricingInput,
   showProxyOptions,
-  src,
-  state,
-  state10,
-  state11,
-  state2,
-  state3,
-  state5,
-  state6,
-  state7,
-  state8,
-  state9,
-  value2,
-  value3,
-  value4,
 }) {
+  let [state, setState] = React.useState(customModel?.id || uuidv4());
+  let [el, callback2] = React.useState(customModel?.title || "");
+  let [value2, setValue2] = React.useState(customModel?.description || "");
+  let [src, setSrc] = React.useState(customModel?.iconUrl || "");
+  let [state2, setState2] = React.useState(customModel?.endpoint || "");
+  let [value3, setValue3] = React.useState(customModel?.contextLength || 128e3);
+  let [value4, setValue4] = React.useState(customModel?.modelID || "");
+  let [state3, setState3] = React.useState(customModel?.apiType || "openai");
+  let [state4, setState4] = React.useState(customModel?.useProxy ?? false);
+  let [text, setText] = React.useState("");
+  let filtered =
+    customModel?.headerRows?.filter((item) => true === item.isAuthHeader) || [];
+  let [state5, setState5] = React.useState(
+    customModel?.headerRows?.filter((item) => true !== item.isAuthHeader) || [],
+  );
+  let [state6, setState6] = React.useState(customModel?.bodyRows || []);
+  let [state7, setState7] = React.useState(
+    0 === filtered.length
+      ? "no-auth"
+      : filtered.some(
+            (item) =>
+              "awsAccessKey" === item.key ||
+              "awsSecretKey" === item.key ||
+              "awsRegion" === item.key,
+          )
+        ? "aws-credentials"
+        : "api-key-header",
+  );
+  let [state8, setState8] = React.useState(
+    filtered.length > 0
+      ? filtered
+      : [
+          {
+            id: uuidv4(),
+            key: "Authorization",
+            value: "",
+          },
+        ],
+  );
+  let [state9, setState9] = React.useState(
+    customModel?.pluginSupported ?? false,
+  );
+  let [state10, setState10] = React.useState(
+    customModel?.visionSupported ?? false,
+  );
+  let [state11, setState11] = React.useState(
+    customModel?.pdfSupported ?? false,
+  );
   let [state12, setState12] = React.useState(
     customModel?.externalImageURLSupported ?? true,
   );
@@ -280,77 +290,35 @@ export function useCustomModelEditorHandleClick({
       setIsDisabled(false);
     }
   };
-  let handleClick2 = () =>
-    handleClick2({
-      i18n,
-      onAdd,
-      onClose,
-      selectedOrModels,
-      setFlag2,
-      setText,
-      showPricingInput,
-      value6,
-    });
-  let callback15 = ({ id: id, label: label2 }) => (
-    <div>
-      <label className={formLabelClasses}>{label2}</label>
-      <Stack position="relative">
-        <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
-          <Text as="span" tone="captionGray">
-            $
-          </Text>
-        </div>
-        <input
-          data-element-id="custom-model-pricing-input"
-          data-element-key={id}
-          type="text"
-          placeholder="0.00"
-          className={joinClassNames(
-            modelInputClasses,
-            "!ps-7 !pe-[112px] min-w-[80px]",
-          )}
-          autoComplete="off"
-          value={record[id]}
-          onChange={(event) =>
-            setRecord((previousRecord) => ({
-              ...previousRecord,
-              [id]: event.target.value,
-            }))
-          }
-          disabled={locked}
-        />
-        <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3">
-          <Text as="span" tone="captionGray" scale="xs">
-            <Trans id="Ks7fJG" />
-          </Text>
-        </div>
-      </Stack>
-    </div>
-  );
   return {
     callback11,
     callback14,
-    callback15,
+    callback2,
     callback3,
     divRef,
+    el,
     enabled,
     enabled2,
     enabled22,
     filtered2,
     flag2,
     handleClick,
-    handleClick2,
     isDisabled,
     isMissing,
     models,
+    record,
     record2,
     selectedOrModels,
     setEnabled,
     setEnabled2,
+    setFlag2,
     setModels,
     setRecord,
     setRecord2,
     setSelectedOrModels,
+    setSrc,
+    setState10,
+    setState11,
     setState12,
     setState13,
     setState14,
@@ -359,10 +327,25 @@ export function useCustomModelEditorHandleClick({
     setState17,
     setState18,
     setState19,
+    setState2,
     setState20,
+    setState3,
+    setState4,
+    setState5,
+    setState6,
+    setState7,
+    setState8,
+    setState9,
+    setText,
     setText2,
+    setValue2,
+    setValue3,
+    setValue4,
     setValue5,
     setValue6,
+    src,
+    state10,
+    state11,
     state12,
     state13,
     state14,
@@ -371,8 +354,19 @@ export function useCustomModelEditorHandleClick({
     state17,
     state18,
     state19,
+    state2,
     state20,
+    state3,
+    state5,
+    state6,
+    state7,
+    state8,
+    state9,
+    text,
     text2,
+    value2,
+    value3,
+    value4,
     value5,
     value6,
   };

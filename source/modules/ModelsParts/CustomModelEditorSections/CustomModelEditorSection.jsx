@@ -1,6 +1,6 @@
-import { renderModelApiOptions } from "../CustomModelEditorViews/ModelApiOptions.jsx";
-import { renderCustomModelCapabilitiesAutoCheckCheckbox } from "../CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx";
-import { renderModelHeaders } from "../CustomModelEditorViews/ModelHeaders.jsx";
+import { ModelApiOptions } from "../CustomModelEditorViews/ModelApiOptions.jsx";
+import { CustomModelCapabilitiesAutoCheckCheckbox } from "../CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx";
+import { ModelHeaders } from "../CustomModelEditorViews/ModelHeaders.jsx";
 export function CustomModelEditorSection({
   Component,
   _,
@@ -55,54 +55,54 @@ export function CustomModelEditorSection({
   return (
     <div className="pt-4">
       {"authentication" === text2 ? (
-        renderModelApiOptions({
-          eg: state3,
-          eM: setState7,
-          eI: setState8,
-          ef: setState3,
-          tc: setState20,
-          ti: callback3,
-          locked,
-          showClaudeBedrockOption,
-          G: callback,
-          ec: state2,
-          ep: setState2,
-          eC: state7,
-          Z: _,
-          eO: state8,
-        })
+        <ModelApiOptions
+          eg={state3}
+          eM={setState7}
+          eI={setState8}
+          ef={setState3}
+          tc={setState20}
+          ti={callback3}
+          locked={locked}
+          showClaudeBedrockOption={showClaudeBedrockOption}
+          G={callback}
+          ec={state2}
+          ep={setState2}
+          eC={state7}
+          Z={_}
+          eO={state8}
+        />
       ) : "capabilities" === text2 ? (
-        renderCustomModelCapabilitiesAutoCheckCheckbox({
-          enabled2,
-          setEnabled2,
-          locked,
-          Z: _,
-          tD: Component,
-          eR: state13,
-          ez: setState13,
-          tu: record2,
-          eB: state14,
-          eW: setState14,
-          eT: state9,
-          eD: setState9,
-          eP: state10,
-          eE: setState10,
-          eL: state11,
-          eU: setState11,
-          eK: state12,
-          e_: setState12,
-          eY: state15,
-          eF: setState15,
-          eH: state16,
-          eV: setState16,
-          eJ: state17,
-          eZ: setState17,
-          Q: items2,
-          ti: callback3,
-          eg: state3,
-          to: state20,
-          tc: setState20,
-        })
+        <CustomModelCapabilitiesAutoCheckCheckbox
+          enabled2={enabled2}
+          setEnabled2={setEnabled2}
+          locked={locked}
+          Z={_}
+          tD={Component}
+          eR={state13}
+          ez={setState13}
+          tu={record2}
+          eB={state14}
+          eW={setState14}
+          eT={state9}
+          eD={setState9}
+          eP={state10}
+          eE={setState10}
+          eL={state11}
+          eU={setState11}
+          eK={state12}
+          e_={setState12}
+          eY={state15}
+          eF={setState15}
+          eH={state16}
+          eV={setState16}
+          eJ={state17}
+          eZ={setState17}
+          Q={items2}
+          ti={callback3}
+          eg={state3}
+          to={state20}
+          tc={setState20}
+        />
       ) : "pricing" === text2 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 gap-x-3">
           {callback15({
@@ -131,19 +131,19 @@ export function CustomModelEditorSection({
           })}
         </div>
       ) : "advanced" === text2 ? (
-        renderModelHeaders({
-          ek: state5,
-          Z: _,
-          locked,
-          eN: setState5,
-          eS: state6,
-          eA: setState6,
-          showProxyOptions,
-          enabled,
-          setEnabled,
-          eQ: state18,
-          eX: setState18,
-        })
+        <ModelHeaders
+          ek={state5}
+          Z={_}
+          locked={locked}
+          eN={setState5}
+          eS={state6}
+          eA={setState6}
+          showProxyOptions={showProxyOptions}
+          enabled={enabled}
+          setEnabled={setEnabled}
+          eQ={state18}
+          eX={setState18}
+        />
       ) : (
         void 0
       )}

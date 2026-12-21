@@ -193,7 +193,7 @@ let resolveMetaBlobText = async (
   if (!text) return null;
   if ("string" == typeof text) return text;
   if ("object" != typeof text || !text.metaBlobID) return null;
-  let found = items?.find((value) => value.id === text.metaBlobID);
+  let found = items?.find((item) => item.id === text.metaBlobID);
   if (!found) return null;
   let { rawText } = await parseAttachmentWithCache(found, {
     cacheController,
@@ -581,7 +581,7 @@ const parseGeminiCandidates = (value) => {
     cachedContentTokenCount = value.usageMetadata?.cachedContentTokenCount || 0,
     tokenCount =
       value.usageMetadata?.candidatesTokensDetails?.find(
-        (value2) => "IMAGE" === value2.modality,
+        (item) => "IMAGE" === item.modality,
       )?.tokenCount || 0;
   return {
     content: items5,

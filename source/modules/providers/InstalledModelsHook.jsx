@@ -23,7 +23,7 @@ const InstalledModelsHook = () => {
       () =>
         managed
           ? installedModelIDs.concat(
-              customModels?.map((value2) => value2.id) || [],
+              customModels?.map((customModel) => customModel.id) || [],
             )
           : managed2 &&
               JSON.stringify(userInstalledModelIDs) ===
@@ -40,7 +40,7 @@ const InstalledModelsHook = () => {
         customModels,
       ],
     ),
-    value3 = React.useMemo(() => new Set(value), [value]),
+    value2 = React.useMemo(() => new Set(value), [value]),
     items = React.useMemo(() => {
       let items2 = managed
           ? (systemModels || []).map((item) => ({
@@ -54,11 +54,11 @@ const InstalledModelsHook = () => {
               }))
             : [],
         combined = MODEL_CATALOG.concat(items2),
-        value2 = Object.fromEntries(combined.map((item) => [item.id, item]));
+        value3 = Object.fromEntries(combined.map((item) => [item.id, item]));
       return (
         managed
           ? installedModelIDs
-              .map((installedModelID) => value2[installedModelID])
+              .map((installedModelID) => value3[installedModelID])
               .filter((item) => item)
           : combined
       ).sort((left, right) =>
@@ -76,7 +76,7 @@ const InstalledModelsHook = () => {
         [...items, ...customModels]
           .map((item) => ({
             ...item,
-            installed: value3.has(item.id),
+            installed: value2.has(item.id),
           }))
           .sort((left, right) =>
             left.installed !== right.installed
@@ -85,14 +85,14 @@ const InstalledModelsHook = () => {
                 : 1
               : value.indexOf(left.id) - value.indexOf(right.id),
           ),
-      [items, customModels, value, value3],
+      [items, customModels, value, value2],
     ),
     value4 = React.useMemo(
-      () => items3.filter((item) => value3.has(item.id)),
-      [items3, value3],
+      () => items3.filter((item) => value2.has(item.id)),
+      [items3, value2],
     ),
     callback = React.useCallback(
-      (value2) => items3.find((item) => item.id === value2),
+      (value3) => items3.find((item) => item.id === value3),
       [items3],
     ),
     value5 = React.useCallback(() => {

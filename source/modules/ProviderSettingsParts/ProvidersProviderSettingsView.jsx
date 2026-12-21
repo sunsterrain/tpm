@@ -25,7 +25,9 @@ export function ProvidersProviderSettingsView({
     items = React.useMemo(
       () =>
         (providers || []).filter((item) =>
-          item.settingDefinitions?.some((value) => value.required),
+          item.settingDefinitions?.some(
+            (settingDefinition) => settingDefinition.required,
+          ),
         ),
       [providers],
     ),

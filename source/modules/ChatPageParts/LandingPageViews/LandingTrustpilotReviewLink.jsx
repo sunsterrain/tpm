@@ -14,7 +14,7 @@ import { AlternatingArrows } from "../AlternatingArrows.jsx";
 import { DeepResearchDemo } from "../DeepResearchDemo.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderLandingTrustpilotReviewLink({
+export function LandingTrustpilotReviewLink({
   m: callback,
   p: value,
   ctaText,

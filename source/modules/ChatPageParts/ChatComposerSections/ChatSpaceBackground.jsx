@@ -739,7 +739,7 @@ export function ChatSpaceBackground({
           setOpen={setIsOpen4}
           modelID={fallbackModel}
           characterID={fallbackCharacter?.id}
-          pluginUUIDs={items5?.map((value6) => value6.uuid)}
+          pluginUUIDs={items5?.map((item) => item.uuid)}
         />
       )}
       {inputQueue?.length ? (

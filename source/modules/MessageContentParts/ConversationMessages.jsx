@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { renderResponseBlock } from "./ConversationMessagesViews/ResponseBlock.jsx";
+import { ResponseBlock } from "./ConversationMessagesViews/ResponseBlock.jsx";
 import * as React from "react";
 import {
   eb,
@@ -698,80 +698,82 @@ export function createConversationMessages() {
               new Date(thread.createdAt) <= new Date(message.createdAt),
           ) + 1
         : 0;
-    return renderResponseBlock({
-      message,
-      showAvatar,
-      selectMode,
-      isPinned,
-      renderOnlyPart,
-      responseSelected,
-      contentWidth,
-      onResponseSelected,
-      invisibleAvatar,
-      renderAvatar,
-      isEditting,
-      showActions,
-      inView,
-      index,
-      tn: text2,
-      tx: isMissing7,
-      onRegenerateMessage,
-      tp: matches2,
-      audioEnabled,
-      ts: isMissing5,
-      showRaw,
-      setShowRaw,
-      onDeleteMessage,
-      onEditMessage,
-      e0: setState,
-      setPlayOnMount,
-      te: ref2,
-      onPinMessage,
-      onForkChat,
-      showTimestamp,
-      tr: value9,
-      disabled,
-      onlyShowActions,
-      changeExcludeContextStatus,
-      onToggleSelectMode,
-      ref,
-      fontSize,
-      generalInstructions,
-      eV: isMissing3,
-      th: name,
-      divRef,
-      eq: isMissing2,
-      showThinkingBlock,
-      tu: renderTextContent,
-      showPinArtifact,
-      artifactsPinned,
-      td: plugin,
-      artifactVersion,
-      onArtifactSelect,
-      tl: components,
-      ti: value8,
-      onShareArtifact,
-      eK: isMissing4,
-      ez: isMissing,
-      tt: value6,
-      tm: Component,
-      functionInfo,
-      ta: value7,
-      to: callback,
-      getToolResultMessage,
-      lookupPluginByCallParam,
-      onToolCallClick,
-      eQ: state,
-      onSpeechSettingClick,
-      playOnMount,
-      speechSettings,
-      e7: value3,
-      onWebSearchSourcesClick,
-      onSetMessageThreadIndex,
-      tf: amount2,
-      eW: value2,
-      eG: value,
-      e8: value4,
-    });
+    return (
+      <ResponseBlock
+        message={message}
+        showAvatar={showAvatar}
+        selectMode={selectMode}
+        isPinned={isPinned}
+        renderOnlyPart={renderOnlyPart}
+        responseSelected={responseSelected}
+        contentWidth={contentWidth}
+        onResponseSelected={onResponseSelected}
+        invisibleAvatar={invisibleAvatar}
+        renderAvatar={renderAvatar}
+        isEditting={isEditting}
+        showActions={showActions}
+        inView={inView}
+        index={index}
+        tn={text2}
+        tx={isMissing7}
+        onRegenerateMessage={onRegenerateMessage}
+        tp={matches2}
+        audioEnabled={audioEnabled}
+        ts={isMissing5}
+        showRaw={showRaw}
+        setShowRaw={setShowRaw}
+        onDeleteMessage={onDeleteMessage}
+        onEditMessage={onEditMessage}
+        e0={setState}
+        setPlayOnMount={setPlayOnMount}
+        te={ref2}
+        onPinMessage={onPinMessage}
+        onForkChat={onForkChat}
+        showTimestamp={showTimestamp}
+        tr={value9}
+        disabled={disabled}
+        onlyShowActions={onlyShowActions}
+        changeExcludeContextStatus={changeExcludeContextStatus}
+        onToggleSelectMode={onToggleSelectMode}
+        ref={ref}
+        fontSize={fontSize}
+        generalInstructions={generalInstructions}
+        eV={isMissing3}
+        th={name}
+        divRef={divRef}
+        eq={isMissing2}
+        showThinkingBlock={showThinkingBlock}
+        tu={renderTextContent}
+        showPinArtifact={showPinArtifact}
+        artifactsPinned={artifactsPinned}
+        td={plugin}
+        artifactVersion={artifactVersion}
+        onArtifactSelect={onArtifactSelect}
+        tl={components}
+        ti={value8}
+        onShareArtifact={onShareArtifact}
+        eK={isMissing4}
+        ez={isMissing}
+        tt={value6}
+        tm={Component}
+        functionInfo={functionInfo}
+        ta={value7}
+        to={callback}
+        getToolResultMessage={getToolResultMessage}
+        lookupPluginByCallParam={lookupPluginByCallParam}
+        onToolCallClick={onToolCallClick}
+        eQ={state}
+        onSpeechSettingClick={onSpeechSettingClick}
+        playOnMount={playOnMount}
+        speechSettings={speechSettings}
+        e7={value3}
+        onWebSearchSourcesClick={onWebSearchSourcesClick}
+        onSetMessageThreadIndex={onSetMessageThreadIndex}
+        tf={amount2}
+        eW={value2}
+        eG={value}
+        e8={value4}
+      />
+    );
   });
 }

@@ -28,7 +28,7 @@ import * as React from "react";
 import { PluginPresetMenuItemView } from "../PluginPresetMenuItemView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderPluginsNavMenuButton({
+export function PluginsNavMenuButton({
   hidePluginsOnMobile,
   preset,
   setPreset,

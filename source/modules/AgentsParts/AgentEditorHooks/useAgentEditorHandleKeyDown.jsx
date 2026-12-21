@@ -76,14 +76,14 @@ export function useAgentEditorHandleKeyDown({
   );
   let [flag2, setFlag2] = React.useState(false);
   let [state9, setState9] = React.useState(
-    character?.userTags?.map((value) => ({
-      id: value,
+    character?.userTags?.map((item) => ({
+      id: item,
     })) || emptyAgentDefaults.userTags,
   );
   let [tags, setTags] = React.useState(
-    character?.categories?.map?.((value) => ({
-      id: value,
-      name: value,
+    character?.categories?.map?.((item) => ({
+      id: item,
+      name: item,
     })) || emptyAgentDefaults.categories,
   );
   let [state10, setState10] = React.useState(
@@ -168,9 +168,9 @@ export function useAgentEditorHandleKeyDown({
       : emptyAgentDefaults.trainingDataAcessibility,
   );
   let [tags2, setTags2] = React.useState(
-    character?.trainingDataTags?.map((value) => ({
-      id: value,
-      name: value,
+    character?.trainingDataTags?.map((item) => ({
+      id: item,
+      name: item,
     })) || emptyAgentDefaults.trainingDataTags,
   );
   let [state14, setState14] = React.useState(

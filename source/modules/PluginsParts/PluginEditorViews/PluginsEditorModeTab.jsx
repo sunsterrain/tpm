@@ -32,7 +32,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { PluginsEditorSectionItem } from "../../components/Plugins/PluginsEditorSectionItem.jsx";
 import { PluginsEditorSectionToggleButton } from "../../components/Plugins/PluginsEditorSectionToggleButton.jsx";
-export function renderPluginsEditorModeTab({
+export function PluginsEditorModeTab({
   isSystemPlugin,
   plugin,
   G: G10,

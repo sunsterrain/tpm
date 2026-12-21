@@ -308,3 +308,29 @@ test("a hook file is not split again when the new hook would be as long as what 
   const again = await extractHooks(code, "A/useBig.jsx", { sameFolder: true, minFunctionLines: 100 });
   assert.equal(again.created.length, 0);
 });
+
+test("a hook or section file already on disk is never overwritten by a new extraction", async () => {
+  const probe = write({ "Page.jsx": PAGE });
+  await extractFile(probe, "Page.jsx", { minBytes: 200 });
+  const made = [];
+  for (const folder of ["PageSections", "PageHooks"]) {
+    const at = path.join(probe, folder);
+    if (fs.existsSync(at)) for (const f of fs.readdirSync(at)) made.push(path.join(folder, f));
+  }
+  assert.ok(made.length >= 1, "the probe run produces at least one file");
+  const dir = write({ "Page.jsx": PAGE });
+  for (const f of made) {
+    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+    fs.writeFileSync(path.join(dir, f), `// earlier ${f}\nexport {};\n`);
+  }
+  await extractFile(dir, "Page.jsx", { minBytes: 200 });
+  for (const f of made) {
+    assert.equal(fs.readFileSync(path.join(dir, f), "utf8"), `// earlier ${f}\nexport {};\n`, `${f} was kept`);
+  }
+  const now = [];
+  for (const folder of ["PageSections", "PageHooks"]) {
+    const at = path.join(dir, folder);
+    if (fs.existsSync(at)) for (const f of fs.readdirSync(at)) now.push(path.join(folder, f));
+  }
+  assert.ok(now.length > made.length, "the new extraction picked other names");
+});

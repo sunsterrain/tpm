@@ -43,7 +43,7 @@ const ProviderSettingsHook = () => {
       (value2) => {
         let settingDefinitions = value[value2]?.settingDefinitions || [],
           providerSettings2 = userProfiles?.find?.(
-            (value3) => value3.isCurrent,
+            (userProfile) => userProfile.isCurrent,
           )?.providerSettings,
           providerSettings2Entry = providerSettings2?.[value2] || {};
         return providerSettings2 &&
@@ -57,7 +57,7 @@ const ProviderSettingsHook = () => {
       },
       [value, userProfiles],
     ),
-    value4 = React.useCallback(
+    value3 = React.useCallback(
       (value2) => Object.keys(callback(value2)).length > 0,
       [callback],
     ),
@@ -68,7 +68,7 @@ const ProviderSettingsHook = () => {
           providerSetting = providerSettings[value2] || {},
           record = callback(value2),
           matches = Object.keys(record).length > 0,
-          value3 = settingDefinitions.some(
+          value4 = settingDefinitions.some(
             (settingDefinition) =>
               "useTypingMindProxy" === settingDefinition.name &&
               true !== settingDefinition.defaultValue,
@@ -76,7 +76,7 @@ const ProviderSettingsHook = () => {
           { useTypingMindProxy, ...value5 } = providerSetting,
           value6 = Object.fromEntries(
             Object.entries({
-              ...(matches && value3 ? value5 : providerSetting),
+              ...(matches && value4 ? value5 : providerSetting),
               ...record,
             }).map(([value7, text]) =>
               text &&
@@ -110,7 +110,7 @@ const ProviderSettingsHook = () => {
     ),
     _ = React.useCallback((value2) => value[value2], [value]),
     value9 = React.useCallback(
-      (value2, value3 = {}) => {
+      (value2, value4 = {}) => {
         let value5 = _(value2);
         if (!value5) return null;
         let callback2Result = callback2(value2);
@@ -118,7 +118,7 @@ const ProviderSettingsHook = () => {
           providerInfo: value5,
           settingValues: {
             ...callback2Result,
-            ...value3,
+            ...value4,
           },
         });
       },
@@ -181,7 +181,7 @@ const ProviderSettingsHook = () => {
     hasValidActiveProvider: value10,
     resetPasswordSettings: value11,
     getProviderWithSettingsByID: value9,
-    isProviderOverriddenByProfile: value4,
+    isProviderOverriddenByProfile: value3,
   };
 };
 export { ProviderSettingsHook };

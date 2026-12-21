@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { renderAccountSecuritySection } from "./AccountSecuritySectionViews/AccountSecuritySection.jsx";
+import { AccountSecuritySectionView } from "./AccountSecuritySectionViews/AccountSecuritySection.jsx";
 import "react/jsx-runtime";
 import { AccountProfileSection } from "./AccountProfileSection.jsx";
 import { Trans, useLingui } from "@lingui/react";
@@ -100,8 +100,8 @@ let value4 = null;
 let number = 0;
 let number2 = 0;
 let callback4 = () => (number += 1);
-let callback5 = (value) => {
-  let parentElement = value?.parentElement;
+let callback5 = (current) => {
+  let parentElement = current?.parentElement;
   for (; parentElement; ) {
     let { overflowY } = window.getComputedStyle(parentElement);
     if (
@@ -527,67 +527,67 @@ function AccountSecurity({
     text2 = matches3 || isMissing10 ? state : "overview";
   return ((state4 || flag2) && (!state4 || isMissing9)) ||
     showLoadingPlaceholder ||
-    matches3
-    ? renderAccountSecuritySection({
-        sectionRef,
-        divRef,
-        e8: text2,
-        Z: state2,
-        ep: state5,
-        e_: callback9,
-        eh: state4,
-        e7: isMissing9,
-        EnabledView,
-        eF: isMissing3,
-        eK: isMissing4,
-        e6: value9,
-        eQ: isMissing5,
-        eV: matches4,
-        I: _10,
-        eC: setFlag4,
-        e0: isMissing7,
-        eT: callback10,
-        eZ: items3,
-        canUsePasskeysHere,
-        eB: helper4,
-        e4: isMissing8,
-        e2: remaining,
-        e3: matches6,
-        e5: total,
-        Q: isMissing,
-        eJ: isMissing6,
-        e1: value8,
-        eY: domainHere,
-        e$: matches5,
-        eG: helper9,
-        eW: helper8,
-        R: callback3,
-        G: value5,
-        ea: setFlag,
-        eH: callback11,
-        ek: setFlag3,
-        F: ref2,
-        B: callback4,
-        ev: state6,
-        loading,
-        error,
-        eD: helper5,
-        eN: flag4,
-        eU: helper6,
-        ez: helper7,
-        eA: matches3,
-        codes,
-        eL: matches2,
-        entryName,
-        finishing,
-        eq: helper10,
-        eI: helper2,
-        eP: helper3,
-        eX: joined,
-        z: state,
-        divRef2,
-      })
-    : null;
+    matches3 ? (
+    <AccountSecuritySectionView
+      sectionRef={sectionRef}
+      divRef={divRef}
+      e8={text2}
+      Z={state2}
+      ep={state5}
+      e_={callback9}
+      eh={state4}
+      e7={isMissing9}
+      EnabledView={EnabledView}
+      eF={isMissing3}
+      eK={isMissing4}
+      e6={value9}
+      eQ={isMissing5}
+      eV={matches4}
+      I={_10}
+      eC={setFlag4}
+      e0={isMissing7}
+      eT={callback10}
+      eZ={items3}
+      canUsePasskeysHere={canUsePasskeysHere}
+      eB={helper4}
+      e4={isMissing8}
+      e2={remaining}
+      e3={matches6}
+      e5={total}
+      Q={isMissing}
+      eJ={isMissing6}
+      e1={value8}
+      eY={domainHere}
+      e$={matches5}
+      eG={helper9}
+      eW={helper8}
+      R={callback3}
+      G={value5}
+      ea={setFlag}
+      eH={callback11}
+      ek={setFlag3}
+      F={ref2}
+      B={callback4}
+      ev={state6}
+      loading={loading}
+      error={error}
+      eD={helper5}
+      eN={flag4}
+      eU={helper6}
+      ez={helper7}
+      eA={matches3}
+      codes={codes}
+      eL={matches2}
+      entryName={entryName}
+      finishing={finishing}
+      eq={helper10}
+      eI={helper2}
+      eP={helper3}
+      eX={joined}
+      z={state}
+      divRef2={divRef2}
+    />
+  ) : null;
 }
 function AccountSecuritySection({
   showSecurity,

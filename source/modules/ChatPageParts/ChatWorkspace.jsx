@@ -1,26 +1,10 @@
 import "../icons/CheckCircleFilledIcon.jsx";
-import "../icons/LoadingSpinner.jsx";
-import "../ui/ThemedButton.jsx";
+import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
+import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "../ui/MountEffectHook.jsx";
 import "../ui/ObjectPathPatcher.jsx";
-import { renderWorkspaceLayout } from "./ChatWorkspaceViews/WorkspaceLayout.jsx";
+import { WorkspaceLayout } from "./ChatWorkspaceViews/WorkspaceLayout.jsx";
 import {
-  chatControllers,
-  useLastOpenedChatID,
-  useReopenPreviousChat,
-  useLicenseKey4,
-  useDeletedChatIDs,
-  useLastVerifiedToken,
-  useDeletedMemoryIDs,
-  useEnabledPluginsMap5,
-  useActivatePlugins2,
-  useChatUniqeTags2,
-  useExtensionURLs,
-  useAutoArchiveOldChats,
-  useAutoDeleteArchivedChats,
-  useRemindBackupDone2,
-  useSyncInitiatedOnDevice,
-  useSentFirstMessage2,
   ReloadAfterDelay,
   DescriptionIntroView,
   ShareChatDialogView,
@@ -49,18 +33,18 @@ import "../state/UuidUtilities.jsx";
 import "../ChatStorage.jsx";
 import "../ChatStorage.jsx";
 import "../agents/MemoryCommandRuntime.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
-import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { Theme } from "../Theme.jsx";
-import { useUserMemories } from "../Session.jsx";
-import { useSession } from "../Session.jsx";
-import { ScreenWakeLockAndIcon } from "../state/ScreenWakeLockAndIcon.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
-import { useGenerator } from "../ModelResponse.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
-import { chatStorage } from "../ChatStorage.jsx";
-import { createShortId, isChatFeatureEnabled } from "../ChatUtilities.jsx";
-import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
+import "../agents/UserCharactersHook.jsx";
+import "../account/HostedUserProvider.jsx";
+import "../Theme.jsx";
+import "../Session.jsx";
+import "../Session.jsx";
+import "../state/ScreenWakeLockAndIcon.jsx";
+import "../providers/InstalledModelsHook.jsx";
+import "../ModelResponse.jsx";
+import "../providers/ProviderSettingsHook.jsx";
+import "../ChatStorage.jsx";
+import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
+import "../state/ServerHostConfigContext.jsx";
 import "@sentry/browser";
 import "js-cookie";
 import { i18n } from "@lingui/core";
@@ -68,8 +52,8 @@ import "react-hot-toast";
 import { Trans } from "@lingui/react";
 import "date-fns";
 import { Tooltip } from "react-tooltip";
-import * as React from "react";
-import * as NextRouter from "next/router";
+import "react";
+import "next/router";
 import { PageMetadata } from "./PageMetadata.jsx";
 import { MfaRequired } from "./MfaRequired.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -119,7 +103,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import "../components/ui/TextLink.jsx";
-import { chatWorkspaceHandler } from "./ChatWorkspaceHandlers/chatWorkspaceHandler.jsx";
+import "./ChatWorkspaceHandlers/chatWorkspaceHandler.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceCallback.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceCallback2.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceCallback3.jsx";
@@ -131,339 +115,144 @@ import { SetappReloadButton } from "./ChatWorkspaceSections/SetappReloadButton.j
 import { CloudLoginPrivacyLink } from "./ChatWorkspaceSections/CloudLoginPrivacyLink.jsx";
 import "./ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequested.jsx";
 import "./ChatWorkspaceHooks/useChatWorkspaceRecord.jsx";
-import { useChatWorkspacePart } from "./ChatWorkspaceHooks/useChatWorkspacePart.jsx";
-import { useChatWorkspaceHandleExportChats } from "./ChatWorkspaceHooks/useChatWorkspaceHandleExportChats.jsx";
-import { CloseModalButton } from "./ChatWorkspaceSections/CloseModalButton.jsx";
-import { useChatWorkspaceHandleNewChatRequested2 } from "./ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequested2.jsx";
+import "./ChatWorkspaceHooks/useChatWorkspacePart.jsx";
+import "./ChatWorkspaceHooks/useChatWorkspaceHandleExportChats.jsx";
+import "./ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequestedResult.jsx";
+import { useChatWorkspaceHandleNewChatRequestedResultResult } from "./ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequestedResultResult.jsx";
 export function ChatWorkspace({ fatalError = false }) {
-  let serverHostConfig = useServerHostConfig();
-  let initialChatIdRef = React.useRef(createShortId());
-  let chatStoreRef = React.useRef(chatStorage);
-  let chatControllersRef = React.useRef(chatControllers);
-  let getChatController = (value) =>
-    chatControllersRef.current.has(value)
-      ? chatControllersRef.current
-      : chatStoreRef.current;
-  let requiresManagedProvider =
-    serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
-  let { hasValidActiveProvider } = ProviderSettingsHook();
-  let { createGenerator } = useGenerator();
-  let { getModelInfo } = InstalledModelsHook();
-  let [flag, setFlag] = React.useState(false);
-  let [text, setText] = React.useState("");
-  let [lastOpenedChatID, setLastOpenedChatID] = useLastOpenedChatID();
-  let [reopenPreviousChat] = useReopenPreviousChat(false);
-  let [chatID, setChatID] = React.useState(initialChatIdRef.current);
-  let [chats, setChats] = React.useState([]);
-  let [licenseKey4, setLicenseKey4] = useLicenseKey4("");
-  let [licenseVerified, setLicenseVerified] = React.useState(
-    (!!serverHostConfig.managed && !!serverHostConfig.licenseToken) || null,
-  );
-  let [flag2, setFlag2] = React.useState(false);
-  let [flag3, setFlag3] = React.useState(false);
-  let [flag4, setFlag4] = React.useState(false);
-  let [flag5, setFlag5] = React.useState(false);
-  let [initialType, setInitialType] = React.useState(null);
-  let [count, setCount] = React.useState(0);
-  let [flag6, setFlag6] = React.useState(false);
-  let [count2, setCount2] = React.useState(0);
-  let [hostConfig, setHostConfig] = React.useState(
-    serverHostConfig || {
-      hosted: false,
-    },
-  );
-  let [showNotification, setShowNotification] = React.useState(false);
-  let [licensePayload, setLicensePayload] = React.useState(null);
-  let [licenseError, setLicenseError] = React.useState(null);
-  let [flag7, setFlag7] = React.useState(false);
-  let [data, setData] = React.useState(null);
-  let [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
-  let [defaultEdittingIndex, setDefaultEdittingIndex] = React.useState(-1);
-  let [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null);
-  let [flag8, setFlag8] = React.useState(false);
-  let [flag9, setFlag9] = React.useState(false);
-  let [globalLoading, setGlobalLoading] = React.useState({});
-  ScreenWakeLockAndIcon(Object.keys(globalLoading).length > 0);
-  let [flag10, setFlag10] = React.useState(false);
-  let [flag11, setFlag11] = React.useState(false);
-  let { scheduleSync, syncEventRef, syncDetails, syncStats } = useSession();
-  let unsyncedChats = syncDetails?.unsyncedChats;
-  let value2 = React.useMemo(
-    () =>
-      new Map(
-        (unsyncedChats || []).map(({ chatID: chatID3, reason }) => [
-          chatID3,
-          reason,
-        ]),
-      ),
-    [unsyncedChats],
-  );
-  let { setUserMemories } = useUserMemories();
-  let [, callback] = useDeletedMemoryIDs([]);
-  let ref = React.useRef({});
-  let [flag12, setFlag12] = React.useState(false);
-  let [flag13, setFlag13] = React.useState(false);
-  let [initialGithubUrl, setInitialGithubUrl] = React.useState(null);
-  let [flag14, setFlag14] = React.useState(false);
-  let list = (0, NextRouter.useRouter)();
-  let query = list.query;
-  let [data2, setData2] = React.useState(null);
-  let [flag15, setFlag15] = React.useState(false);
-  let { registerHandler, unsubscribe } = ((...args) =>
-    chatWorkspaceHandler(...args))();
-  let { isDarkMode, setThemeMode } = Theme("system");
-  let {
-    user,
-    loadUser,
-    cloudTokenPayload,
-    loadCloudSyncTokenFromCookie,
-    logout,
-  } = useHostedUser();
-  let text2 = cloudTokenPayload?.user
-    ? `${cloudTokenPayload.user.id}:${cloudTokenPayload.iat}`
-    : null;
-  let [enabledPluginsMap5, setEnabledPluginsMap5] = useEnabledPluginsMap5({});
-  let [activatePlugins2, setActivatePlugins2] = useActivatePlugins2(true);
-  let [flag18, setFlag18] = React.useState(false);
-  let [chatsLoaded, setChatsLoaded] = React.useState(false);
-  let [chatUniqeTags2, setChatUniqeTags2] = useChatUniqeTags2([]);
-  let [flag19, setFlag19] = React.useState(false);
-  let [flag20, setFlag20] = React.useState(false);
-  let [flag21, setFlag21] = React.useState(false);
-  let [isOpen, setIsOpen] = React.useState(false);
-  let [plugin, setPlugin] = React.useState(null);
-  let [flag22, setFlag22] = React.useState(false);
-  let [extensionURLs] = useExtensionURLs([]);
-  let [state2, setState2] = React.useState(null);
-  let value8 = React.useCallback(
-    (value) => setState2(value ? "security" : null),
-    [],
-  );
-  let [autoArchiveOldChats] = useAutoArchiveOldChats("");
-  let [autoDeleteArchivedChats] = useAutoDeleteArchivedChats("");
-  let [isOpen2, setIsOpen2] = React.useState(false);
-  let [remindBackupDone2] = useRemindBackupDone2(false);
-  let [flag23, setFlag23] = React.useState(false);
-  let [shouldScrollToMessage, setShouldScrollToMessage] = React.useState("");
-  let [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
-    useSyncInitiatedOnDevice(false);
-  let [value9] = React.useState(() => !!syncStats?.lastSyncAt);
-  let [flag24, setFlag24] = React.useState(false);
-  let isMissing = !!(
-    serverHostConfig.managed &&
-    user &&
-    "anonymous" !== user.externalUserID
-  );
-  let isOpen3 = isMissing && !!cloudTokenPayload?.user && !value9 && !flag24;
-  let [text3, setText3] = React.useState("");
-  let [character, setCharacter] = React.useState(null);
-  let [value10] = UserCharactersHook(null);
-  let items2 = React.useMemo(
-    () => hostConfig.systemCharacters || [],
-    [hostConfig.systemCharacters],
-  );
-  let [currentTab, setCurrentTab] = React.useState("chat");
-  let [isOpen4, setIsOpen4] = React.useState(false);
-  let [isOpen5, setIsOpen5] = React.useState(false);
-  let [isOpen6, setIsOpen6] = React.useState(false);
-  let [isOpen7, setIsOpen7] = React.useState(false);
-  let [sentFirstMessage2, setSentFirstMessage2] = useSentFirstMessage2(false);
-  let [isOpen8, setIsOpen8] = React.useState(false);
-  let [isOpen9, setIsOpen9] = React.useState(false);
-  let [currentOpenProjectSettingsPopup, setCurrentOpenProjectSettingsPopup] =
-    React.useState(null);
-  let [chatID2, setChatID2] = React.useState(null);
-  let findCharacterByID = React.useCallback(
-    (value) =>
-      [...(value10 || []), ...(items2 || [])].find((item) => item.id === value),
-    [value10, items2],
-  );
-  let [state3, setState3] = React.useState(
-    query?.agent ? findCharacterByID(query.agent) : null,
-  );
-  let [viewArchivedChats, setViewArchivedChats] = React.useState(false);
-  let [showFirstMsgTooltip, setShowFirstMsgTooltip] = React.useState(false);
-  let [flag25, setFlag25] = React.useState(false);
-  let [isOpen10, setIsOpen10] = React.useState(false);
-  let [initialChatSystemMessage, setInitialChatSystemMessage] =
-    React.useState("");
-  let [isOpen11, setIsOpen11] = React.useState(false);
-  let [isOpen12, setIsOpen12] = React.useState(false);
-  let [state4, setState4] = React.useState(null);
   const {
-    callback10,
-    callback11,
-    callback15,
-    callback16,
-    callback19,
-    callback21,
-    callback3,
-    callback4,
-    callback5,
-    callback7,
-    callback8,
-    callback9,
-    handleNewChatRequested,
-    isMissing2,
-    isOpen13,
-    value12,
-    value13,
-    value14,
-    value15,
-    value16,
-    value17,
-    value18,
-  } = useChatWorkspaceHandleNewChatRequested2({
-    autoArchiveOldChats,
-    autoDeleteArchivedChats,
-    callback,
+    character,
     chatControllersRef,
     chatID,
+    chatID2,
     chatStoreRef,
+    chats,
+    chatsLoaded,
     cloudTokenPayload,
+    count,
+    createGenerator,
+    currentOpenProjectSettingsPopup,
     currentTab,
-    extensionURLs,
+    data,
+    data2,
+    defaultEdittingIndex,
     findCharacterByID,
+    flag,
+    flag10,
+    flag11,
+    flag13,
+    flag14,
+    flag15,
+    flag18,
+    flag19,
+    flag2,
+    flag20,
+    flag21,
     flag22,
+    flag23,
+    flag25,
+    flag3,
+    flag4,
+    flag5,
+    flag6,
+    flag7,
+    flag8,
+    flag9,
     getChatController,
+    getModelInfo,
+    globalLoading,
+    handleExportChatsResult,
+    handleNewChatRequestedResultResult,
     hasValidActiveProvider,
     hostConfig,
-    initialChatIdRef,
-    isDarkMode,
-    isMissing,
-    lastOpenedChatID,
+    initialChatSystemMessage,
+    initialGithubUrl,
+    initialType,
+    isOpen,
+    isOpen10,
+    isOpen11,
+    isOpen12,
+    isOpen2,
+    isOpen3,
+    isOpen4,
+    isOpen5,
+    isOpen6,
+    isOpen7,
+    isOpen8,
+    isOpen9,
     lastVerifiedToken,
+    licenseError,
     licenseKey4,
     licensePayload,
     licenseVerified,
     list,
-    loadUser,
-    query,
+    loadCloudSyncTokenFromCookie,
+    logout,
+    part,
+    plugin,
     ref,
-    registerHandler,
-    remindBackupDone2,
-    reopenPreviousChat,
     requiresManagedProvider,
     scheduleSync,
+    sentFirstMessage2,
     serverHostConfig,
-    setActivatePlugins2,
-    setChatID,
-    setChatUniqeTags2,
-    setChats,
-    setChatsLoaded,
-    setCurrentTab,
-    setDefaultEdittingIndex,
-    setDeletedChatIDs,
-    setEnabledPluginsMap5,
-    setFlag,
+    setCharacter,
+    setChatID2,
+    setCurrentOpenProjectSettingsPopup,
+    setData,
+    setData2,
+    setFlag10,
+    setFlag11,
     setFlag13,
     setFlag14,
-    setFlag15,
-    setFlag19,
+    setFlag18,
     setFlag2,
-    setFlag20,
+    setFlag21,
     setFlag22,
     setFlag23,
-    setFlag24,
-    setFlag3,
-    setHostConfig,
-    setInitialGithubUrl,
-    setIsOpen10,
-    setIsOpen12,
-    setIsOpen2,
-    setIsOpen8,
-    setIsOpen9,
-    setLastOpenedChatID,
-    setLastVerifiedToken,
-    setLicenseError,
-    setLicenseKey4,
-    setLicensePayload,
-    setLicenseVerified,
-    setSentFirstMessage2,
-    setShouldScrollToMessage,
-    setShowFirstMsgTooltip,
-    setShowNotification,
-    setState3,
-    setState4,
-    setText,
-    setThemeMode,
-    setUserMemories,
-    setViewArchivedChats,
-    state3,
-    syncEventRef,
-    syncInitiatedOnDevice,
-    unsubscribe,
-    user,
-    value9,
-    viewArchivedChats,
-  });
-  const {
-    value19,
-    value20,
-    value21,
-    value22,
-    value23,
-    value24,
-    value25,
-    value26,
-    value27,
-    value28,
-  } = useChatWorkspacePart({
-    callback11,
-    callback21,
-    callback3,
-    callback4,
-    chatID,
-    chatStoreRef,
-    chats,
-    flag12,
-    handleNewChatRequested,
-    ref,
-    scheduleSync,
-    setFlag12,
-    setFlag18,
-    setIsOpen10,
-  });
-  const {
-    handleExportChats,
-    handleOpenManageSharedLinks,
-    helper,
-    isChatFeatureEnabledResult,
-    value29,
-    value30,
-    value31,
-    value32,
-    value33,
-    value34,
-    value36,
-    value37,
-  } = useChatWorkspaceHandleExportChats({
-    callback15,
-    callback16,
-    callback3,
-    callback8,
-    chatStoreRef,
-    count2,
-    hostConfig,
-    items2,
-    lastVerifiedToken,
-    licensePayload,
-    licenseVerified,
-    scheduleSync,
-    serverHostConfig,
-    setChatID2,
-    setCount,
-    setCount2,
-    setFlag10,
     setFlag25,
+    setFlag3,
+    setFlag4,
     setFlag5,
     setFlag6,
+    setFlag7,
     setFlag8,
-    setInitialType,
+    setFlag9,
+    setGlobalLoading,
+    setInitialChatSystemMessage,
+    setInitialGithubUrl,
     setIsOpen,
-    setPlugin,
-    text3,
-  });
+    setIsOpen10,
+    setIsOpen11,
+    setIsOpen12,
+    setIsOpen2,
+    setIsOpen4,
+    setIsOpen5,
+    setIsOpen6,
+    setIsOpen7,
+    setIsOpen8,
+    setIsOpen9,
+    setShowFirstMsgTooltip,
+    setShowNotification,
+    setState2,
+    setState4,
+    setSyncInitiatedOnDevice,
+    setText,
+    setText3,
+    setViewArchivedChats,
+    shouldScrollToMessage,
+    showFirstMsgTooltip,
+    showNotification,
+    state2,
+    state3,
+    state4,
+    text,
+    text2,
+    user,
+    value10,
+    value2,
+    value8,
+    viewArchivedChats,
+  } = useChatWorkspaceHandleNewChatRequestedResultResult();
   if (fatalError) return <ReloadAfterDelay />;
   if (hostConfig.externalAuthError) {
     let type =
@@ -657,146 +446,182 @@ export function ChatWorkspace({ fatalError = false }) {
       ) : null}
     </ReactJsxRuntime.Fragment>
   ) : (
-    <ChatRuntimeContextProvider value={value37}>
+    <ChatRuntimeContextProvider value={handleExportChatsResult.value37}>
       <InitialContextErrorDialogView
         findCharacterByID={findCharacterByID}
         userCharactersLoaded={null !== value10}
         onInitialSystemMessageLoaded={setInitialChatSystemMessage}
-        onNewChatRequested={handleNewChatRequested}
+        onNewChatRequested={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .handleNewChatRequested
+        }
       />
       <noscript>
         <DescriptionIntroView />
       </noscript>
-      {renderWorkspaceLayout({
-        hostConfig,
-        showNotification,
-        m: text,
-        currentTab,
-        aF: isChatFeatureEnabledResult,
-        c: flag,
-        s6: handleNewChatRequested,
-        s3: callback8,
-        chatID,
-        ex: setFlag7,
-        so: setIsOpen7,
-        tD: setState2,
-        z: setFlag2,
-        licensePayload,
-        ss: setIsOpen4,
-        sn: setIsOpen5,
-        hasValidActiveProvider,
-        az: value36,
-        tU: value8,
-        chats,
-        eH: value2,
-        aE: value31,
-        aU: value34,
-        chatsLoaded,
-        a_: value28,
-        s8: callback10,
-        aN: value26,
-        aC: value27,
-        s9: callback9,
-        aj: value21,
-        av: value22,
-        ai: value17,
-        s7: value14,
-        ap: callback21,
-        ak: value25,
-        globalLoading,
-        ay: value24,
-        aP: handleExportChats,
-        eM: setFlag9,
-        licenseVerified,
-        setCurrentOpenProjectSettingsPopup,
-        aA: value30,
-        s$: isMissing2,
-        viewArchivedChats,
-        setViewArchivedChats,
-        cloudTokenPayload,
-        aw: value23,
-        sv: findCharacterByID,
-        e6: flag15,
-        a: chatStoreRef,
-        t: serverHostConfig,
-        shouldScrollToMessage,
-        sw: state3,
-        al: value18,
-        lastVerifiedToken,
-        aM: helper,
-        aL: value29,
-        s5: value13,
-        s4: callback7,
-        r: requiresManagedProvider,
-        setShowNotification,
-        defaultEdittingIndex,
-        user,
-        eV: ref,
-        ae: callback11,
-        i: getChatController,
-        createGenerator,
-        getModelInfo,
-        sJ: value12,
-        n: chatControllersRef,
-        b: setText,
-        setGlobalLoading,
-        aT: value32,
-        ag: value20,
-        aD: value33,
-        aa: value15,
-        aI: handleOpenManageSharedLinks,
-        showFirstMsgTooltip,
-        setShowFirstMsgTooltip,
-        initialChatSystemMessage,
-        sT: setIsOpen11,
-        an: value16,
-        setData,
-        af: value19,
-        setCharacter,
-        G: flag4,
-        K: setFlag4,
-        setData2,
-        tO: setFlag21,
-        licenseError,
-        am: callback19,
-        s1: callback5,
-        e2: list,
-        sO: flag25,
-        sS: setFlag25,
-        tA: flag22,
-        tP: setFlag22,
-        e1: setFlag14,
-        sr: setIsOpen6,
-        q: setFlag3,
-        I: flag2,
-        B: flag3,
-        et: flag6,
-        es: setFlag6,
-        V: flag5,
-        Y: setFlag5,
-        initialType,
-        Q: count,
-        data2,
-        eh: flag7,
-        data,
-        eP: flag10,
-        eE: setFlag10,
-        eL: flag9,
-        t4: setText3,
-        eO: flag8,
-        eS: setFlag8,
-        initialGithubUrl,
-        e0: flag14,
-        setInitialGithubUrl,
-        tl: text2,
-        eJ: flag13,
-        eZ: setFlag13,
-        eT: flag11,
-        eU: setFlag11,
-        tm: flag18,
-        th: setFlag18,
-        t_: flag21,
-      })}
+      <WorkspaceLayout
+        hostConfig={hostConfig}
+        showNotification={showNotification}
+        m={text}
+        currentTab={currentTab}
+        aF={handleExportChatsResult.isChatFeatureEnabledResult}
+        c={flag}
+        s6={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .handleNewChatRequested
+        }
+        s3={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .callback8
+        }
+        chatID={chatID}
+        ex={setFlag7}
+        so={setIsOpen7}
+        tD={setState2}
+        z={setFlag2}
+        licensePayload={licensePayload}
+        ss={setIsOpen4}
+        sn={setIsOpen5}
+        hasValidActiveProvider={hasValidActiveProvider}
+        az={handleExportChatsResult.value36}
+        tU={value8}
+        chats={chats}
+        eH={value2}
+        aE={handleExportChatsResult.value31}
+        aU={handleExportChatsResult.value34}
+        chatsLoaded={chatsLoaded}
+        a_={part.value28}
+        s8={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .callback10
+        }
+        aN={part.value26}
+        aC={part.value27}
+        s9={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .callback9
+        }
+        aj={part.value21}
+        av={part.value22}
+        ai={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .value17
+        }
+        s7={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .value14
+        }
+        ap={handleNewChatRequestedResultResult.callback21}
+        ak={part.value25}
+        globalLoading={globalLoading}
+        ay={part.value24}
+        aP={handleExportChatsResult.handleExportChats}
+        eM={setFlag9}
+        licenseVerified={licenseVerified}
+        setCurrentOpenProjectSettingsPopup={setCurrentOpenProjectSettingsPopup}
+        aA={handleExportChatsResult.value30}
+        s$={handleNewChatRequestedResultResult.isMissing2}
+        viewArchivedChats={viewArchivedChats}
+        setViewArchivedChats={setViewArchivedChats}
+        cloudTokenPayload={cloudTokenPayload}
+        aw={part.value23}
+        sv={findCharacterByID}
+        e6={flag15}
+        a={chatStoreRef}
+        t={serverHostConfig}
+        shouldScrollToMessage={shouldScrollToMessage}
+        sw={state3}
+        al={handleNewChatRequestedResultResult.value18}
+        lastVerifiedToken={lastVerifiedToken}
+        aM={handleExportChatsResult.helper}
+        aL={handleExportChatsResult.value29}
+        s5={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .value13
+        }
+        s4={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .callback7
+        }
+        r={requiresManagedProvider}
+        setShowNotification={setShowNotification}
+        defaultEdittingIndex={defaultEdittingIndex}
+        user={user}
+        eV={ref}
+        ae={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .callback11
+        }
+        i={getChatController}
+        createGenerator={createGenerator}
+        getModelInfo={getModelInfo}
+        sJ={handleNewChatRequestedResultResult.recordResult.value12}
+        n={chatControllersRef}
+        b={setText}
+        setGlobalLoading={setGlobalLoading}
+        aT={handleExportChatsResult.value32}
+        ag={part.value20}
+        aD={handleExportChatsResult.value33}
+        aa={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .value15
+        }
+        aI={handleExportChatsResult.handleOpenManageSharedLinks}
+        showFirstMsgTooltip={showFirstMsgTooltip}
+        setShowFirstMsgTooltip={setShowFirstMsgTooltip}
+        initialChatSystemMessage={initialChatSystemMessage}
+        sT={setIsOpen11}
+        an={
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult
+            .value16
+        }
+        setData={setData}
+        af={part.value19}
+        setCharacter={setCharacter}
+        G={flag4}
+        K={setFlag4}
+        setData2={setData2}
+        tO={setFlag21}
+        licenseError={licenseError}
+        am={handleNewChatRequestedResultResult.callback19}
+        s1={handleNewChatRequestedResultResult.recordResult.callback5}
+        e2={list}
+        sO={flag25}
+        sS={setFlag25}
+        tA={flag22}
+        tP={setFlag22}
+        e1={setFlag14}
+        sr={setIsOpen6}
+        q={setFlag3}
+        I={flag2}
+        B={flag3}
+        et={flag6}
+        es={setFlag6}
+        V={flag5}
+        Y={setFlag5}
+        initialType={initialType}
+        Q={count}
+        data2={data2}
+        eh={flag7}
+        data={data}
+        eP={flag10}
+        eE={setFlag10}
+        eL={flag9}
+        t4={setText3}
+        eO={flag8}
+        eS={setFlag8}
+        initialGithubUrl={initialGithubUrl}
+        e0={flag14}
+        setInitialGithubUrl={setInitialGithubUrl}
+        tl={text2}
+        eJ={flag13}
+        eZ={setFlag13}
+        eT={flag11}
+        eU={setFlag11}
+        tm={flag18}
+        th={setFlag18}
+        t_={flag21}
+      />
       {hostConfig.customCode?.bodyCode ? (
         <div
           dangerouslySetInnerHTML={{
@@ -835,11 +660,61 @@ export function ChatWorkspace({ fatalError = false }) {
         wide={true}
         showCloseButton={false}
       >
-        <CloseModalButton
-          setIsOpen12={setIsOpen12}
-          setState4={setState4}
-          state4={state4}
-        />
+        <Stack textAlign="center">
+          {state4 ? (
+            <ReactJsxRuntime.Fragment>
+              <div className="text-xl font-semibold mb-4 text-center">
+                <Trans id="jlkjMY" />
+              </div>
+              <div>
+                <Trans
+                  id="ofDolX"
+                  components={{
+                    0: <br />,
+                  }}
+                />
+              </div>
+              <div className="mt-5 sm:mt-6">
+                <ThemedButton
+                  data-element-id="close-modal-button"
+                  type="button"
+                  theme="slate"
+                  onClick={() => {
+                    setIsOpen12(false);
+                    setState4(null);
+                  }}
+                >
+                  <Trans id="yz7wBu" />
+                </ThemedButton>
+              </div>
+            </ReactJsxRuntime.Fragment>
+          ) : (
+            <ReactJsxRuntime.Fragment>
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                gap="4"
+                textAlign="center"
+                weight="semibold"
+                className="text-xl mb-4"
+              >
+                <LoadingSpinner />
+                <span>
+                  <Trans id="WG6tc6" />
+                </span>
+              </Stack>
+              <div>
+                <Trans
+                  id="8jBuvz"
+                  components={{
+                    0: <br />,
+                  }}
+                />
+              </div>
+            </ReactJsxRuntime.Fragment>
+          )}
+        </Stack>
       </AppDialog>
       <FirstSyncDialogView
         open={flag23 && user?.externalUserID !== "anonymous" && !isOpen3}
@@ -871,9 +746,11 @@ export function ChatWorkspace({ fatalError = false }) {
           character={character}
           onOpenManageSharedLinks={() => {
             setCharacter(null);
-            handleOpenManageSharedLinks();
+            handleExportChatsResult.handleOpenManageSharedLinks();
           }}
-          showManageSharedLinks={!!handleOpenManageSharedLinks}
+          showManageSharedLinks={
+            !!handleExportChatsResult.handleOpenManageSharedLinks
+          }
         />
       </AppDialog>
       <AppDialog
@@ -972,9 +849,11 @@ export function ChatWorkspace({ fatalError = false }) {
         open={isOpen8}
         setOpen={setIsOpen8}
         selectCharacter={(value) =>
-          handleNewChatRequested({
-            character: value,
-          })
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult.handleNewChatRequested(
+            {
+              character: value,
+            },
+          )
         }
       />
       <OauthCallbackDialogView />
@@ -987,21 +866,29 @@ export function ChatWorkspace({ fatalError = false }) {
         chatID={chatID2}
         open={!!chatID2}
         setOpen={() => setChatID2(null)}
-        onOpenManageSharedLinks={handleOpenManageSharedLinks}
+        onOpenManageSharedLinks={
+          handleExportChatsResult.handleOpenManageSharedLinks
+        }
       />
       <UnsyncedChatsDialog
         open={isOpen10}
         setOpen={setIsOpen10}
         onChatSelected={(event) => {
-          callback8("chat");
-          callback21(event);
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult.callback8(
+            "chat",
+          );
+          handleNewChatRequestedResultResult.callback21(event);
         }}
-        onExportChats={handleExportChats}
+        onExportChats={handleExportChatsResult.handleExportChats}
       />
       <KbWelcomeDialogView
         open={isOpen11}
         setOpen={setIsOpen11}
-        onGotoKBClicked={() => callback8("files")}
+        onGotoKBClicked={() =>
+          handleNewChatRequestedResultResult.handleNewChatRequestedResult.callback8(
+            "files",
+          )
+        }
       />
       <SyncErrorDialogView
         onOpenSync={() => {
@@ -1010,7 +897,7 @@ export function ChatWorkspace({ fatalError = false }) {
       />
       {requiresManagedProvider ? (
         <AdminSessionExpiredDialogView
-          open={isOpen13}
+          open={handleNewChatRequestedResultResult.isOpen13}
           setOpen={() => {}}
           email={cloudTokenPayload?.user?.email}
         />

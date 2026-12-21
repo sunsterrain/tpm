@@ -60,10 +60,10 @@ export function PromptEditor({
       promptItem?.isExcludedForUserTags || false,
     ),
     [tags2, setTags2] = React.useState(
-      promptItem?.userTags?.map((value) => ({
-        id: value,
+      promptItem?.userTags?.map((item) => ({
+        id: item,
         name:
-          value2[value]?.title ||
+          value2[item]?.title ||
           _10({
             id: "cMI3m3",
           }),
@@ -457,9 +457,9 @@ export function PromptEditor({
                     tags={tags2}
                     setTags={setTags2}
                     allowNew={false}
-                    suggestions={orgUserGroups?.map((value) => ({
-                      id: value.id,
-                      name: value.title,
+                    suggestions={orgUserGroups?.map((orgUserGroup) => ({
+                      id: orgUserGroup.id,
+                      name: orgUserGroup.title,
                     }))}
                     placeholder={_10({
                       id: "H7uKqh",

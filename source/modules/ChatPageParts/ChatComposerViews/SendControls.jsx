@@ -15,7 +15,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-export function renderSendControls({
+export function SendControls({
   loading,
   edittingIndex,
   dF: dF2,

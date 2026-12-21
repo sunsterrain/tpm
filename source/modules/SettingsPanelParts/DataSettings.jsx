@@ -1,4 +1,4 @@
-import { renderSettingsDataCalculateButton } from "./DataSettingsViews/SettingsDataCalculateButton.jsx";
+import { SettingsDataCalculateButton } from "./DataSettingsViews/SettingsDataCalculateButton.jsx";
 import {
   useFolderList,
   useKeyboardShortcuts,
@@ -205,41 +205,43 @@ export const DataSettings = ({
       },
     }),
   );
-  return renderSettingsDataCalculateButton({
-    title,
-    x: state,
-    eP: items3,
-    g: setFlag,
-    eD: helper,
-    p: flag,
-    eg: setFlag3,
-    eC: flag6,
-    eS: setFlag6,
-    eM: setText2,
-    onImportData,
-    i18n,
-    eu: setFlag2,
-    allowImportFromOpenAI,
-    ej: setFlag4,
-    eb: flag4,
-    eL: text3,
-    ef: flag3,
-    exportSelections,
-    setExportSelections,
-    eA: setItems,
-    eI: setText3,
-    eT: callback,
-    ew: setState2,
-    d: chatRuntimeContext,
-    ev: state2,
-    eO: setFlag5,
-    ek: flag5,
-    e_: items,
-    ec: flag2,
-    ex: text,
-    em: setText,
-    clearAllLocalData,
-    eE: text2,
-    onViewArchivedChats,
-  });
+  return (
+    <SettingsDataCalculateButton
+      title={title}
+      x={state}
+      eP={items3}
+      g={setFlag}
+      eD={helper}
+      p={flag}
+      eg={setFlag3}
+      eC={flag6}
+      eS={setFlag6}
+      eM={setText2}
+      onImportData={onImportData}
+      i18n={i18n}
+      eu={setFlag2}
+      allowImportFromOpenAI={allowImportFromOpenAI}
+      ej={setFlag4}
+      eb={flag4}
+      eL={text3}
+      ef={flag3}
+      exportSelections={exportSelections}
+      setExportSelections={setExportSelections}
+      eA={setItems}
+      eI={setText3}
+      eT={callback}
+      ew={setState2}
+      d={chatRuntimeContext}
+      ev={state2}
+      eO={setFlag5}
+      ek={flag5}
+      e_={items}
+      ec={flag2}
+      ex={text}
+      em={setText}
+      clearAllLocalData={clearAllLocalData}
+      eE={text2}
+      onViewArchivedChats={onViewArchivedChats}
+    />
+  );
 };

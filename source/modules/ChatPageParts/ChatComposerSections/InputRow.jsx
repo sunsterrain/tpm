@@ -1,7 +1,7 @@
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
-import { renderComposerTextArea } from "../ChatComposerViews/ComposerTextArea.jsx";
+import { ComposerTextArea } from "../ChatComposerViews/ComposerTextArea.jsx";
 import { ChatInputActions } from "./ChatInputActions.jsx";
 export function InputRow({
   allowChangeModel,
@@ -111,74 +111,74 @@ export function InputRow({
           </div>
         </div>
       ) : null}
-      {renderComposerTextArea({
-        inert,
-        character,
-        setCharacter,
-        edittingIndex,
-        sY: flag3,
-        divRef,
-        sJ: setFlag3,
-        rt: handleMessageContentUpdate,
-        rL: callback17,
-        dk: helper7,
-        systemCharacters,
-        orgPrompts,
-        systemModels,
-        orgModelSettings,
-        allowChangeModel,
-        fallbackCharacter,
-        chatFeatures,
-        orgForcedCharacter,
-        sC: isMissing2,
-        hiddenInputActions,
-        setHiddenInputActions,
-        rA: isMissing6,
-        lp: isMissing8,
-        t_: modelInfo,
-        enableKB,
-        d0: helper8,
-        nZ: state9,
-        lx: items4,
-        lg: value24,
-        enableBackgroundMode,
-        setEnableBackgroundMode,
-        renderShortcut,
-        sZ: flag4,
-        divRef2,
-        sX: setFlag4,
-        aj: flag6,
-        divRef4,
-        ol: callback42,
-        av: setFlag6,
-        iB: setState10,
-        iR: setIsOpen6,
-        rw: ref6,
-        aK: setFlag9,
-        onNotification,
-        aH: setFlag8,
-        dj: helper6,
-        aO: setState3,
-        a_: state3,
-        l6: callback38,
-        l3: callback37,
-        content,
-        enterToSend,
-        dF: isMissing10,
-        loading,
-        op: callback45,
-        messages,
-        on: helper4,
-        e3: isNewChat,
-        onNewChatRequested,
-        oi: helper5,
-        oo: callback43,
-        sidebarOpen,
-        dz: isChatFeatureEnabledResult4,
-        aW: flag8,
-        fontSize2,
-        r5: maxLength,
-      })}
+      <ComposerTextArea
+        inert={inert}
+        character={character}
+        setCharacter={setCharacter}
+        edittingIndex={edittingIndex}
+        sY={flag3}
+        divRef={divRef}
+        sJ={setFlag3}
+        rt={handleMessageContentUpdate}
+        rL={callback17}
+        dk={helper7}
+        systemCharacters={systemCharacters}
+        orgPrompts={orgPrompts}
+        systemModels={systemModels}
+        orgModelSettings={orgModelSettings}
+        allowChangeModel={allowChangeModel}
+        fallbackCharacter={fallbackCharacter}
+        chatFeatures={chatFeatures}
+        orgForcedCharacter={orgForcedCharacter}
+        sC={isMissing2}
+        hiddenInputActions={hiddenInputActions}
+        setHiddenInputActions={setHiddenInputActions}
+        rA={isMissing6}
+        lp={isMissing8}
+        t_={modelInfo}
+        enableKB={enableKB}
+        d0={helper8}
+        nZ={state9}
+        lx={items4}
+        lg={value24}
+        enableBackgroundMode={enableBackgroundMode}
+        setEnableBackgroundMode={setEnableBackgroundMode}
+        renderShortcut={renderShortcut}
+        sZ={flag4}
+        divRef2={divRef2}
+        sX={setFlag4}
+        aj={flag6}
+        divRef4={divRef4}
+        ol={callback42}
+        av={setFlag6}
+        iB={setState10}
+        iR={setIsOpen6}
+        rw={ref6}
+        aK={setFlag9}
+        onNotification={onNotification}
+        aH={setFlag8}
+        dj={helper6}
+        aO={setState3}
+        a_={state3}
+        l6={callback38}
+        l3={callback37}
+        content={content}
+        enterToSend={enterToSend}
+        dF={isMissing10}
+        loading={loading}
+        op={callback45}
+        messages={messages}
+        on={helper4}
+        e3={isNewChat}
+        onNewChatRequested={onNewChatRequested}
+        oi={helper5}
+        oo={callback43}
+        sidebarOpen={sidebarOpen}
+        dz={isChatFeatureEnabledResult4}
+        aW={flag8}
+        fontSize2={fontSize2}
+        r5={maxLength}
+      />
       <ChatInputActions
         allowChangeModel={allowChangeModel}
         allowToShowCostEstimation={allowToShowCostEstimation}

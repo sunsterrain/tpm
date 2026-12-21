@@ -1,6 +1,6 @@
 import { LazyRenderContainer } from "../ui/LazyRenderContainer.jsx";
-import { renderSidebarBeginningPart } from "./ChatSidebarViews/SidebarBeginningPart.jsx";
-import { renderSidebarMiddlePart } from "./ChatSidebarViews/SidebarMiddlePart.jsx";
+import { SidebarBeginningPart } from "./ChatSidebarViews/SidebarBeginningPart.jsx";
+import { SidebarMiddlePart } from "./ChatSidebarViews/SidebarMiddlePart.jsx";
 import * as React from "react";
 import {
   useFolderCategoryExpanded,
@@ -172,11 +172,9 @@ export function createChatSidebar() {
       ),
       handleMoveToFolder2 = React.useCallback(
         (value2) => {
-          let callback2 = (value3, items) => {
+          let callback2 = (id, items) => {
               let items2 = [];
-              for (let item of items.filter(
-                (item2) => item2.parentID === value3,
-              )) {
+              for (let item of items.filter((item2) => item2.parentID === id)) {
                 items2.push(item.id);
                 items2.push(...callback2(item.id, items));
               }
@@ -433,9 +431,7 @@ export function createChatSidebar() {
           filtered = record.filteredChats.filter((filteredChat) => {
             let isMissing =
                 !mapped.length ||
-                filteredChat.tags?.find((value2) =>
-                  mapped.includes(value2.name),
-                ),
+                filteredChat.tags?.find((tag) => mapped.includes(tag.name)),
               isMissing2 =
                 !selectedModelIDs.length ||
                 getChatModelIds(filteredChat).some((item) =>
@@ -530,7 +526,7 @@ export function createChatSidebar() {
       let folderID =
           value8.folderID && value7[value8.folderID] ? value8.folderID : "ROOT",
         index = (value7[folderID] || [])?.findIndex(
-          (value2) => value2.id === value8.id,
+          (item) => item.id === value8.id,
         );
       if (index < 0) return;
       let { start = 0, end = 19 } = record2[folderID] || {};
@@ -855,59 +851,59 @@ export function createChatSidebar() {
               ) || "")
             }
           >
-            {renderSidebarBeginningPart({
-              eb: value,
-              eJ: helper,
-              ev: sidebarColorHue2,
-              hostConfig,
-              onProfileClick,
-              th: isMissing3,
-              setSidebarOpen,
-              K: text,
-              V: setText,
-              eF: flag2,
-              e1: helper2,
-              eB: setFlag2,
-              tags,
-              setTags,
-              eU: value6,
-              selectedModelIDs,
-              setSelectedModelIDs,
-              selectedChatSortOption,
-              setSelectedChatSortOption,
-              eq: items5,
-              filteredChats,
-              eW: setItems5,
-              ew: callback3,
-              moveChatsToFolder,
-              viewArchivedChats,
-              onUnarchiveMultipleChats,
-              onArchiveMultipleChats,
-              onExportChats,
-              e$: flag3,
-              onDeleteChats,
-              eY: setFlag3,
-            })}
-            {renderSidebarMiddlePart({
-              chatsLoaded,
-              K: text,
-              viewArchivedChats,
-              setViewArchivedChats,
-              eb: value,
-              eO: value4,
-              tr: items7,
-              setFolderCategoryExpanded,
-              folderCategoryExpanded,
-              Q: callback,
-              eg: setState5,
-              folderList4,
-              setSavedFolderOpenState,
-              filteredChats,
-              moveChatsToFolder,
-              tm: Component,
-              compactSidebarLine,
-              tc: callback9,
-            })}
+            <SidebarBeginningPart
+              eb={value}
+              eJ={helper}
+              ev={sidebarColorHue2}
+              hostConfig={hostConfig}
+              onProfileClick={onProfileClick}
+              th={isMissing3}
+              setSidebarOpen={setSidebarOpen}
+              K={text}
+              V={setText}
+              eF={flag2}
+              e1={helper2}
+              eB={setFlag2}
+              tags={tags}
+              setTags={setTags}
+              eU={value6}
+              selectedModelIDs={selectedModelIDs}
+              setSelectedModelIDs={setSelectedModelIDs}
+              selectedChatSortOption={selectedChatSortOption}
+              setSelectedChatSortOption={setSelectedChatSortOption}
+              eq={items5}
+              filteredChats={filteredChats}
+              eW={setItems5}
+              ew={callback3}
+              moveChatsToFolder={moveChatsToFolder}
+              viewArchivedChats={viewArchivedChats}
+              onUnarchiveMultipleChats={onUnarchiveMultipleChats}
+              onArchiveMultipleChats={onArchiveMultipleChats}
+              onExportChats={onExportChats}
+              e$={flag3}
+              onDeleteChats={onDeleteChats}
+              eY={setFlag3}
+            />
+            <SidebarMiddlePart
+              chatsLoaded={chatsLoaded}
+              K={text}
+              viewArchivedChats={viewArchivedChats}
+              setViewArchivedChats={setViewArchivedChats}
+              eb={value}
+              eO={value4}
+              tr={items7}
+              setFolderCategoryExpanded={setFolderCategoryExpanded}
+              folderCategoryExpanded={folderCategoryExpanded}
+              Q={callback}
+              eg={setState5}
+              folderList4={folderList4}
+              setSavedFolderOpenState={setSavedFolderOpenState}
+              filteredChats={filteredChats}
+              moveChatsToFolder={moveChatsToFolder}
+              tm={Component}
+              compactSidebarLine={compactSidebarLine}
+              tc={callback9}
+            />
             <div className="jsx-7078ffb922cb3c38 flex-shrink-0">
               <RemindUnsyncedChatsReviewButtonView
                 cloudTokenPayload={cloudTokenPayload}

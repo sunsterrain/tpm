@@ -11,7 +11,7 @@ export async function createPresignedURLsForAgentTrainingFiles(value) {
         value2.sync?.url &&
         !value2.sync?.blobID &&
         value2.blobID,
-      callback2 = (value2) => value2?.includes("/hosted/blobs/"),
+      callback2 = (url) => url?.includes("/hosted/blobs/"),
       filtered = (value.trainingFiles || []).filter(callback);
     items2 = filtered
       .filter((item) => callback2(item.sync.url))

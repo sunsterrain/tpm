@@ -29,7 +29,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-export function renderPluginsManagerBackButton({
+export function PluginsManagerBackButton({
   selectedUUID,
   isEditMode,
   preSelectedPlugin,

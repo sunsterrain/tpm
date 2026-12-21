@@ -15,21 +15,21 @@ export function PricingTooltip() {
     />
   );
 }
-export function renderFeatureDescription(value, value2) {
-  return Array.isArray(value)
-    ? value.map((item, index) =>
+export function FeatureDescription({ features, i18n }) {
+  return Array.isArray(features)
+    ? features.map((item, index) =>
         item.text ? (
           <span
             data-tooltip-id={PRICING_TOOLTIP_ID}
-            data-tooltip-content={value2._(item.tooltip)}
+            data-tooltip-content={i18n._(item.tooltip)}
             className="underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
             key={index}
           >
-            {value2._(item.text)}
+            {i18n._(item.text)}
           </span>
         ) : (
-          <span key={index}>{value2._(item)}</span>
+          <span key={index}>{i18n._(item)}</span>
         ),
       )
-    : value2._(value);
+    : i18n._(features);
 }

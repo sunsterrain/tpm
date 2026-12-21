@@ -124,8 +124,8 @@ export function ShareChatLink({
             if ("tm_multi_responses" === message.type) {
               let found2 =
                 message.responses?.find(
-                  (value) =>
-                    value.id ===
+                  (response) =>
+                    response.id ===
                     (message.primaryResponseID || message.responses[0]?.id),
                 ) || message.responses?.[0];
               return (found2?.messages || []).filter(Boolean);

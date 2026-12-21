@@ -9,7 +9,7 @@ export let sortChatsBySelectedOption = (items, value) => {
         : value2 && !value3
           ? -1
           : new Date(value3).getTime() - new Date(value2).getTime(),
-    callback3 = (value2, value3) => (value2 || "").localeCompare(value3 || "");
+    callback3 = (title, title2) => (title || "").localeCompare(title2 || "");
   return [...items].sort((left, right) => {
     if (!left.favoritedAt && right.favoritedAt) return 1;
     if (left.favoritedAt && !right.favoritedAt) return -1;

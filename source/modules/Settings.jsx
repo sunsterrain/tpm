@@ -5,7 +5,7 @@ import { CopyIcon } from "./icons/CopyIcon.jsx";
 import { StarFilledIcon } from "./icons/StarFilledIcon.jsx";
 import { TagIcon } from "./icons/TagIcon.jsx";
 import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
-import { renderAddPromptButton } from "./SettingsViews/AddPromptButton.jsx";
+import { AddPromptButton } from "./SettingsViews/AddPromptButton.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
@@ -486,8 +486,8 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         0 === items2.length
           ? items3
           : items3.filter((item) =>
-              item.tags?.some((value2) =>
-                items2.find((item2) => item2.id === value2.id),
+              item.tags?.some((tag) =>
+                items2.find((item2) => item2.id === tag.id),
               ),
             ),
       [items3, items2],
@@ -676,44 +676,46 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         </span>
       </Stack>
     );
-  return renderAddPromptButton({
-    promptItem,
-    show,
-    em: flag2,
-    ef: items3,
-    eN: Component3,
-    setShow,
-    canUseCommunityPrompts,
-    eu: setFlag,
-    v: value,
-    eb: value3,
-    eh: setItems2,
-    ep: items2,
-    promptLibrarySortBy,
-    setPromptLibrarySortBy,
-    setPromptListLayout,
-    promptListLayout,
-    ex: value5,
-    user,
-    er: helper,
-    ev: value4,
-    setPromptItem,
-    i18n,
-    WidthHeightView2: HexagonCircleIcon,
-    WidthHeightView3,
-    ek: callback3,
-    ew: helper2,
-    ej: helper3,
-    eA: helper4,
-    eM: Component2,
-    eI: Component,
-    m: callback2,
-    scheduleSync,
-    h: items,
-    PromptStoreDialogView,
-    ed: flag,
-    ey: localePromptStore,
-  });
+  return (
+    <AddPromptButton
+      promptItem={promptItem}
+      show={show}
+      em={flag2}
+      ef={items3}
+      eN={Component3}
+      setShow={setShow}
+      canUseCommunityPrompts={canUseCommunityPrompts}
+      eu={setFlag}
+      v={value}
+      eb={value3}
+      eh={setItems2}
+      ep={items2}
+      promptLibrarySortBy={promptLibrarySortBy}
+      setPromptLibrarySortBy={setPromptLibrarySortBy}
+      setPromptListLayout={setPromptListLayout}
+      promptListLayout={promptListLayout}
+      ex={value5}
+      user={user}
+      er={helper}
+      ev={value4}
+      setPromptItem={setPromptItem}
+      i18n={i18n}
+      WidthHeightView2={HexagonCircleIcon}
+      WidthHeightView3={WidthHeightView3}
+      ek={callback3}
+      ew={helper2}
+      ej={helper3}
+      eA={helper4}
+      eM={Component2}
+      eI={Component}
+      m={callback2}
+      scheduleSync={scheduleSync}
+      h={items}
+      PromptStoreDialogView={PromptStoreDialogView}
+      ed={flag}
+      ey={localePromptStore}
+    />
+  );
 }
 SettingsApi = {
   default: Settings,

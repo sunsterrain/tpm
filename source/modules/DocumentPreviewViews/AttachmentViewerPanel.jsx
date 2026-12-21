@@ -20,7 +20,7 @@ import { FILE_FORMAT } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentTypeIcon } from "../attachments/AttachmentTypeIcon.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-export function renderAttachmentViewerPanel({
+export function AttachmentViewerPanel({
   el,
   ea: ea2,
   et: et2,

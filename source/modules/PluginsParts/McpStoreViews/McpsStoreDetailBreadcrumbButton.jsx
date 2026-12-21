@@ -12,7 +12,7 @@ import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
-export function renderMcpsStoreDetailBreadcrumbButton({
+export function McpsStoreDetailBreadcrumbButton({
   headerLeading,
   k: callback,
   onDetailChange,
