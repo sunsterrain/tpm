@@ -2,85 +2,161 @@ import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { useMemorySettings } from "../Memories.jsx";
-import { WidthHeightView } from "../agents/MemoryDetailDialog.jsx";
-import { MemoryCommandRuntime_l } from "../agents/MemoryCommandRuntime.jsx";
+import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
+import { DEFAULT_MEMORY_SETTINGS } from "../agents/MemoryCommandRuntime.jsx";
 import { i18n } from "@lingui/core";
 export function SettingsMemoryGlobalToggleView() {
   let [memorySettings, setMemorySettings] = useMemorySettings({
-      ...MemoryCommandRuntime_l
+      ...DEFAULT_MEMORY_SETTINGS,
     }),
     m = {
-      ...MemoryCommandRuntime_l,
-      ...(memorySettings || {})
+      ...DEFAULT_MEMORY_SETTINGS,
+      ...(memorySettings || {}),
     },
-    c = e => {
-      setMemorySettings(s => ({
-        ...MemoryCommandRuntime_l,
+    c = (e) => {
+      setMemorySettings((s) => ({
+        ...DEFAULT_MEMORY_SETTINGS,
         ...(s || {}),
-        ...e
+        ...e,
       }));
     };
-  return <div className={"space-y-4"}>
-      {[<div className={"rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5"}>
-          {<div className={"grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]"}>
-              {[<div className={"min-w-0 self-start"}>
-                  {[<ConfigurableToggleSwitch data-element-id={"settings-memory-global-toggle"} className={"w-fit"} allowShrink={true} size={"small"} labelClassName={"text-base font-semibold min-w-[220px]"} label={<div className={"flex items-center gap-x-2 pe-2"}>
-                          {[<GlobeIcon className={"h-6 w-6 shrink-0 text-green-500"} aria-hidden={"true"} />, <div>
-                              {i18n._({
-                id: "MqHdML"
+  return (
+    <div className="space-y-4">
+      <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
+          <div className="min-w-0 self-start">
+            <ConfigurableToggleSwitch
+              data-element-id="settings-memory-global-toggle"
+              className="w-fit"
+              allowShrink={true}
+              size="small"
+              labelClassName="text-base font-semibold min-w-[220px]"
+              label={
+                <div className="flex items-center gap-x-2 pe-2">
+                  <GlobeIcon
+                    className="h-6 w-6 shrink-0 text-green-500"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    {i18n._({
+                      id: "MqHdML",
+                    })}
+                  </div>
+                </div>
+              }
+              enabled={m.enableGlobal}
+              setEnabled={(e) =>
+                c({
+                  enableGlobal: e,
+                })
+              }
+            />
+            <div className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400">
+              {i18n._({
+                id: "Rx6gcY",
               })}
-                            </div>]}
-                        </div>} enabled={m.enableGlobal} setEnabled={e => c({
-            enableGlobal: e
-          })} />, <div className={"mt-2 text-sm font-normal text-slate-600 dark:text-slate-400"}>
-                      {i18n._({
-              id: "Rx6gcY"
-            })}
-                    </div>]}
-                </div>, <div className={"mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-blue-50/70 px-2 dark:bg-blue-500/10"}>
-                  {<img src={"/assets/memory/global-memory.svg"} alt={""} className={"h-full w-full object-contain"} aria-hidden={"true"} />}
-                </div>]}
-            </div>}
-        </div>, <div className={"rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5"}>
-          {<div className={"grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]"}>
-              {[<div className={"min-w-0 self-start"}>
-                  {[<ConfigurableToggleSwitch data-element-id={"settings-memory-agent-toggle"} className={"w-fit"} allowShrink={true} size={"small"} labelClassName={"text-base font-semibold min-w-[220px]"} label={<div className={"flex items-center gap-x-2 pe-2"}>
-                          {[<ChatbotIcon className={"h-6 w-6 shrink-0 text-purple-600 dark:text-purple-400"} aria-hidden={"true"} />, <div>
-                              {i18n._({
-                id: "Ly46Ke"
+            </div>
+          </div>
+          <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-blue-50/70 px-2 dark:bg-blue-500/10">
+            <img
+              src="/assets/memory/global-memory.svg"
+              alt={""}
+              className="h-full w-full object-contain"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+      <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
+          <div className="min-w-0 self-start">
+            <ConfigurableToggleSwitch
+              data-element-id="settings-memory-agent-toggle"
+              className="w-fit"
+              allowShrink={true}
+              size="small"
+              labelClassName="text-base font-semibold min-w-[220px]"
+              label={
+                <div className="flex items-center gap-x-2 pe-2">
+                  <ChatbotIcon
+                    className="h-6 w-6 shrink-0 text-purple-600 dark:text-purple-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    {i18n._({
+                      id: "Ly46Ke",
+                    })}
+                  </div>
+                </div>
+              }
+              enabled={m.enableAgent}
+              setEnabled={(e) =>
+                c({
+                  enableAgent: e,
+                })
+              }
+            />
+            <div className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400">
+              {i18n._({
+                id: "Ha1Lvj",
               })}
-                            </div>]}
-                        </div>} enabled={m.enableAgent} setEnabled={e => c({
-            enableAgent: e
-          })} />, <div className={"mt-2 text-sm font-normal text-slate-600 dark:text-slate-400"}>
-                      {i18n._({
-              id: "Ha1Lvj"
-            })}
-                    </div>]}
-                </div>, <div className={"mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-purple-50/70 px-2 dark:bg-purple-500/10"}>
-                  {<img src={"/assets/memory/agent-memory.svg"} alt={""} className={"h-full w-full object-contain"} aria-hidden={"true"} />}
-                </div>]}
-            </div>}
-        </div>, <div className={"rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5"}>
-          {<div className={"grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]"}>
-              {[<div className={"min-w-0 self-start"}>
-                  {[<ConfigurableToggleSwitch data-element-id={"settings-memory-project-toggle"} className={"w-fit"} allowShrink={true} size={"small"} labelClassName={"text-base font-semibold min-w-[220px]"} label={<div className={"flex items-center gap-x-2 pe-2"}>
-                          {[<WidthHeightView className={"h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400"} aria-hidden={"true"} />, <div>
-                              {i18n._({
-                id: "S57Hbx"
+            </div>
+          </div>
+          <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-purple-50/70 px-2 dark:bg-purple-500/10">
+            <img
+              src="/assets/memory/agent-memory.svg"
+              alt={""}
+              className="h-full w-full object-contain"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+      <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
+          <div className="min-w-0 self-start">
+            <ConfigurableToggleSwitch
+              data-element-id="settings-memory-project-toggle"
+              className="w-fit"
+              allowShrink={true}
+              size="small"
+              labelClassName="text-base font-semibold min-w-[220px]"
+              label={
+                <div className="flex items-center gap-x-2 pe-2">
+                  <FolderFilledIcon
+                    className="h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    {i18n._({
+                      id: "S57Hbx",
+                    })}
+                  </div>
+                </div>
+              }
+              enabled={m.enableProject}
+              setEnabled={(e) =>
+                c({
+                  enableProject: e,
+                })
+              }
+            />
+            <div className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400">
+              {i18n._({
+                id: "EN3KdA",
               })}
-                            </div>]}
-                        </div>} enabled={m.enableProject} setEnabled={e => c({
-            enableProject: e
-          })} />, <div className={"mt-2 text-sm font-normal text-slate-600 dark:text-slate-400"}>
-                      {i18n._({
-              id: "EN3KdA"
-            })}
-                    </div>]}
-                </div>, <div className={"mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-amber-50/70 px-2 dark:bg-amber-500/10"}>
-                  {<img src={"/assets/memory/project-memory.svg"} alt={""} className={"h-full w-full object-contain"} aria-hidden={"true"} />}
-                </div>]}
-            </div>}
-        </div>]}
-    </div>;
+            </div>
+          </div>
+          <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-amber-50/70 px-2 dark:bg-amber-500/10">
+            <img
+              src="/assets/memory/project-memory.svg"
+              alt={""}
+              className="h-full w-full object-contain"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

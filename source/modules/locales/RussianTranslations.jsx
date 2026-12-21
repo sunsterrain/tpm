@@ -1,14 +1,14 @@
 import catalogData from "../catalogs/RussianTranslations.json";
 const n = {
-  exports: {}
+  exports: {},
 };
 const exports = n.exports;
 n.exports = {
-  messages: catalogData
+  messages: catalogData,
 };
 const RussianTranslations = n.exports;
 const RussianTranslationsApi = {
   ...n.exports,
-  default: RussianTranslations
+  default: RussianTranslations,
 };
 export { RussianTranslationsApi };

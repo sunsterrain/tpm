@@ -1,26 +1,30 @@
 import "../SkillArchiveUtilities.jsx";
-import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
+import { uuidv4 } from "../../state/UuidUtilities.jsx";
 export const handleMetadataSourceUUID = ({
   metadata,
   sourceUUID,
   localBlobID,
-  resourcesIndex
+  resourcesIndex,
 }) => {
-  let o = UuidUtilities_f2();
+  let o = uuidv4();
   return {
     ...metadata,
     id: o,
     uuid: o,
-    ...(sourceUUID ? {
-      sourceUUID
-    } : {}),
+    ...(sourceUUID
+      ? {
+          sourceUUID,
+        }
+      : {}),
     createdAt: new Date(),
     skill: {
       ...(metadata?.skill || {}),
       resourcesIndex,
-      ...(localBlobID ? {
-        localBlobID
-      } : {})
-    }
+      ...(localBlobID
+        ? {
+            localBlobID,
+          }
+        : {}),
+    },
   };
 };

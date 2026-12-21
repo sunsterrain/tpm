@@ -11,7 +11,7 @@ The objective is an independent, editable Next.js app, not a wrapper or a decomp
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
-| Active application | `source/` | 857 JSX modules, 862 files in the audited tree, 0 audit issues. Equals the output of regeneration `h` (digest `c8a5c69ae57613358aab9df27ac97915ddb3b51bdaefa880155ba0f1c94203a1`; earlier: `e` was `3c983228…`, `c` was `c9cbd468…`). See section 12. |
+| Active application | `source/` | 857 JSX modules, 862 files in the audited tree, 0 audit issues. Equals the output of regeneration `s` (digest `dddc5b91ccb17da973395acc29f8c91cdc729951d89e0870722f8f67527c9d41`; earlier `q` was `40053f06…`, `l` was `0bc84a7f…`, `h` was `c8a5c69a…`; earlier: `e` was `3c983228…`, `c` was `c9cbd468…`). See section 12. |
 | Verified candidate | none pending | Candidate `c` is now the active source. Earlier `pass1` is superseded. |
 | Latest tools | `scripts/` | New role names, auth-header mapping and the extended tidy step are all used by the active source. |
 
@@ -159,7 +159,7 @@ Full evidence, with matched, mismatched and unverified items kept apart, is in `
 - **xlsx.** Now `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` (the version in the bundle; 0.18.5 has advisories and 0.20.3 is not on npm). Installs need access to cdn.sheetjs.com. `@xmldom/xmldom` was added as a dev dependency for the PowerPoint fixture.
 - **Rollback rehearsal.** Done: `git checkout a761f57 -- source/modules source/recovery.json` gave digest `5071cf96…`; restoring gave `3c983228…`. The old tree was not rebuilt.
 - **Clean install** without `../src` passed earlier on candidate `c` (build, start, smoke test, dev edit). The committed tree `e` was then cloned fresh and re-checked: install, build, start, 49 landing buttons, audit 0 issues, unit tests 26 passed and 4 skipped (they need `../src`).
-- **Not done.** Splitting `ChatPage`, `ChatComposer`, `ChatUtilities`, `ModelResponseGenerator` and `ChatWorkspace` by ownership. Reasons are in `docs/EVIDENCE.md`. Naming of the other generic `WidthHeightView*`, `View#` files and the Account/Models local icons remains. The toolbox payloads are kept as assets pending an owner decision.
+- **Not done.** Splitting `ChatPage`, `ChatComposer`, `ChatUtilities`, `ModelResponseGenerator` and `ChatWorkspace` by ownership. Reasons are in `docs/EVIDENCE.md`. Naming of the other generic `WidthHeightView*`, `View#` files and the Account/Models local icons remains. The toolbox payloads are kept as opaque assets (owner decision: they are not webpacked code).
 - **Open dependency checks.** react-draggable and idb-keyval versions, and live-service behaviour, are unverified.
 
 ## 12. Native-code passes, 2026-12-21 (night)
@@ -173,4 +173,14 @@ Three generator passes now run after `check-tags` and before the final tidy. The
 - **Repeatability.** A second full run (`i`) gave the same digest as `h`. Regeneration `h` ran the whole pipeline (including these passes) from `../src` and passed build, audit, orphans and parity. Its tree was copied into `source/modules` and `source/recovery.json`. The previous live tree was an incremental application of the passes and differed (192 files, mostly import order and local names), so it was replaced rather than kept.
 - **Vendors fix.** `@dnd-kit/utilities` `CSS` is now imported as `r:CSS` in `scripts/vendors.mjs` and `SortableItem.jsx`. This was a latent defect in the earlier reconstruction, not in the original export.
 - **Tests.** `npm run test-unit`: 46 pass.
-- **Still open.** Splitting `ChatPage` and the other large files by ownership; row-level dispositions for the 114 not-emitted ledger rows and extra seeds for the 278 unreachable rows; live-service behaviour; the owner decision on the 28 toolbox payloads (kept as opaque assets).
+- **Still open.** Splitting `ChatPage` and the other large files by ownership; row-level dispositions for the 114 not-emitted ledger rows and extra seeds for the 278 unreachable rows; live-service behaviour; the 28 toolbox payloads (owner decided they are not webpacked code, kept as opaque assets).
+
+## 13. Hand-reversed export names, statements and natural JSX (2026-12-21, late)
+
+- **New passes** in `scripts/regenerate.mjs`: `export-names` (after `named-exports`), then `statements` and `jsx-natural` (each with tests in `tests/`), then prettier and check-tree. `check-tags` still runs before all native passes.
+- **Hand naming.** `scripts/export-names.json` holds 828 names in 115 files (478 in the first round, 275 for short-key exports in the second, plus 75 added in between), chosen by reading each definition and call sites. `scripts/icon-names.json` holds 84 icon names in 27 files, chosen by rendering the SVGs. These are behavioural names, not the original author's names. Details, the unnamed list (81 rows) and the full table are in `docs/EXPORT-NAMES.md`.
+- **Regeneration `s`** passed check-tree (862 files, 0 issues), orphans strict, build, parity and the start check. A second run `t` gave the same digest `dddc5b91ccb17da973395acc29f8c91cdc729951d89e0870722f8f67527c9d41` and identical files. `source/modules` and `source/recovery.json` were replaced by it (no overlay). Rollback: the previous committed tree is the parent commit, plus local branch `local-backup-3e17aac`.
+- **Tests.** `npm run test-unit`: 70 pass, 0 skipped.
+- **Deviations.** Function and class exports are now declared, so they are hoisted: an export that was a `const` alias becomes available earlier, never later (faithful in practice, noted). Guarded unwrapping of text and attribute expressions in jsx-natural. Importer aliases `import { New as Old }` stay where `New` was already taken.
+- **Not done.** About 81 exported or module-level generated names that were left on purpose (39 translation descriptors, uncertain ones, key-versus-local aliases; see `docs/EXPORT-NAMES.md`), minified function locals, the 52 `Api` or `SectionN` member uses, `(0, obj.fn)()` indirect callees, the 187-file import cycle, splitting the large files, ledger row dispositions. The 28 toolbox payloads stay opaque assets: the owner decided they do not count as webpacked code. Nothing was pushed to GitHub.
+- **Still unverified.** Live services, Paddle and licence flows against real servers, react-draggable and idb-keyval versions.

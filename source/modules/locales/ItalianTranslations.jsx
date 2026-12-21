@@ -1,14 +1,14 @@
 import catalogData from "../catalogs/ItalianTranslations.json";
 const e = {
-  exports: {}
+  exports: {},
 };
 const exports = e.exports;
 e.exports = {
-  messages: catalogData
+  messages: catalogData,
 };
 const ItalianTranslations = e.exports;
 const ItalianTranslationsApi = {
   ...e.exports,
-  default: ItalianTranslations
+  default: ItalianTranslations,
 };
 export { ItalianTranslationsApi };

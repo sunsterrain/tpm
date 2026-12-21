@@ -1,47 +1,57 @@
-import { b, y, _, w, S, x, v } from "../ContextWindowTruncation.jsx";
-export const handleTextStart = ({
-  text,
-  start,
-  end
-}) => {
+import {
+  CHAR_SYMBOL,
+  CHAR_DIGIT,
+  _,
+  CHAR_SPACE,
+  CHAR_NEWLINE,
+  TOKEN_PER_CHARACTER,
+  classifyCharCode,
+} from "../ContextWindowTruncation.jsx";
+export const handleTextStart = ({ text, start, end }) => {
   let u = 0,
     c = null,
     d = 0,
     p = !0,
     m = () => {
-      c && (u += c === b && p ? Math.ceil(d / 8) : (({
-        segmentClass,
-        length
-      }) => {
-        switch (segmentClass) {
-          case y:
-            return Math.ceil(length / 3);
-          case _:
-            return Math.max(1, length / 4);
-          case b:
-            return Math.ceil(length / 2);
-          case w:
-            return +(1 !== length);
-          case S:
-            return 1;
-          case x:
-            return length;
-          default:
-            return length / 2;
-        }
-      })({
-        segmentClass: c,
-        length: d
-      }));
+      c &&
+        (u +=
+          c === CHAR_SYMBOL && p
+            ? Math.ceil(d / 8)
+            : (({ segmentClass, length }) => {
+                switch (segmentClass) {
+                  case CHAR_DIGIT:
+                    return Math.ceil(length / 3);
+                  case _:
+                    return Math.max(1, length / 4);
+                  case CHAR_SYMBOL:
+                    return Math.ceil(length / 2);
+                  case CHAR_SPACE:
+                    return +(1 !== length);
+                  case CHAR_NEWLINE:
+                    return 1;
+                  case TOKEN_PER_CHARACTER:
+                    return length;
+                  default:
+                    return length / 2;
+                }
+              })({
+                segmentClass: c,
+                length: d,
+              }));
     };
   for (let u = start; u < end; u++) {
     let s = text.charCodeAt(u),
-      l = v(s);
+      l = classifyCharCode(s);
     if (l === c) {
-      d++, p = p && s === text.charCodeAt(u - 1);
+      d++;
+      p = p && s === text.charCodeAt(u - 1);
       continue;
     }
-    m(), c = l, d = 1, p = !0;
+    m();
+    c = l;
+    d = 1;
+    p = !0;
   }
-  return m(), u;
+  m();
+  return u;
 };

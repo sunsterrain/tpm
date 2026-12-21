@@ -1,12 +1,19 @@
-const WebSearchActionLabels_e = /^Find "(.*)" in (\S+)$/s;
-const WebSearchActionLabels_q = /^Open (\S+)$/;
-const WebSearchActionLabels_J = /^Read page (\S+)$/;
-const WebSearchActionLabels_G = /^Search "(.*)"$/s;
-const WebSearchActionLabels_X = ({
-  pattern,
-  url
-}) => `Find "${pattern}" in ${url}`;
-const WebSearchActionLabels_w = o => `Open ${o}`;
-const WebSearchActionLabels_L = o => `Read page ${o}`;
-const WebSearchActionLabels_s = o => `Search "${o}"`;
-export { WebSearchActionLabels_G, WebSearchActionLabels_e, WebSearchActionLabels_q, WebSearchActionLabels_J, WebSearchActionLabels_s, WebSearchActionLabels_L, WebSearchActionLabels_w, WebSearchActionLabels_X };
+const FIND_IN_PAGE_PATTERN = /^Find "(.*)" in (\S+)$/s;
+const OPEN_ACTION_PATTERN = /^Open (\S+)$/;
+const READ_PAGE_PATTERN = /^Read page (\S+)$/;
+const SEARCH_ACTION_PATTERN = /^Search "(.*)"$/s;
+const formatFindInPageLabel = ({ pattern, url }) =>
+  `Find "${pattern}" in ${url}`;
+const formatOpenLabel = (o) => `Open ${o}`;
+const formatReadPageLabel = (o) => `Read page ${o}`;
+const formatSearchLabel = (o) => `Search "${o}"`;
+export {
+  SEARCH_ACTION_PATTERN,
+  FIND_IN_PAGE_PATTERN,
+  OPEN_ACTION_PATTERN,
+  READ_PAGE_PATTERN,
+  formatSearchLabel,
+  formatReadPageLabel,
+  formatOpenLabel,
+  formatFindInPageLabel,
+};

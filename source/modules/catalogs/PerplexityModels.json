@@ -17,11 +17,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.003,
@@ -31,9 +27,7 @@
     "releaseDate": "2026-11-18",
     "knowledgeCutoffDate": "2026-03",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-6.2-astra",
@@ -53,11 +47,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.008,
@@ -67,9 +57,7 @@
     "releaseDate": "2026-11-17",
     "knowledgeCutoffDate": "2026-05-18",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-6.2-sol",
@@ -89,11 +77,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.002,
@@ -103,9 +87,7 @@
     "releaseDate": "2026-11-17",
     "knowledgeCutoffDate": "2026-06-01",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-4-hydrogen",
@@ -125,11 +107,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0015,
@@ -139,9 +117,7 @@
     "releaseDate": "2026-11-12",
     "knowledgeCutoffDate": "2026-03",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-4-carbon",
@@ -161,11 +137,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.004,
@@ -175,9 +147,7 @@
     "releaseDate": "2026-11-10",
     "knowledgeCutoffDate": "2026-03",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-6.1-terra",
@@ -213,9 +183,7 @@
     "releaseDate": "2026-10-26",
     "knowledgeCutoffDate": "2026-06-01",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/perplexity/nemotron-3.5-super-120b-a12b",
@@ -250,9 +218,7 @@
     },
     "releaseDate": "2026-10-15",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-4-argon",
@@ -272,11 +238,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.004,
@@ -286,9 +248,7 @@
     "releaseDate": "2026-10-13",
     "knowledgeCutoffDate": "2026-03",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-haiku-5-5",
@@ -308,11 +268,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0001,
@@ -322,9 +278,7 @@
     "releaseDate": "2026-10-07",
     "knowledgeCutoffDate": "2026-06",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-6.1-sol",
@@ -344,11 +298,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.002,
@@ -358,9 +308,7 @@
     "releaseDate": "2026-09-29",
     "knowledgeCutoffDate": "2026-04-30",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-sonnet-5-5",
@@ -380,11 +328,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.002,
@@ -394,9 +338,7 @@
     "releaseDate": "2026-09-28",
     "knowledgeCutoffDate": "2026-06",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-opus-5-5",
@@ -416,11 +358,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.004,
@@ -430,9 +368,7 @@
     "releaseDate": "2026-09-22",
     "knowledgeCutoffDate": "2026-06",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-6-luna",
@@ -468,9 +404,7 @@
     "releaseDate": "2026-09-22",
     "knowledgeCutoffDate": "2026-05-18",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-6-sol",
@@ -506,9 +440,7 @@
     "releaseDate": "2026-09-22",
     "knowledgeCutoffDate": "2026-04-20",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4.7",
@@ -544,9 +476,7 @@
     "releaseDate": "2026-09-21",
     "knowledgeCutoffDate": "2026-05",
     "maxOutputTokens": 500000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-6-astra",
@@ -566,11 +496,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.01,
@@ -580,9 +506,7 @@
     "releaseDate": "2026-09-04",
     "knowledgeCutoffDate": "2026-04-30",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-3.8-flash",
@@ -617,9 +541,7 @@
     },
     "releaseDate": "2026-09-02",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-fable-5-1",
@@ -639,11 +561,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.01,
@@ -653,9 +571,7 @@
     "releaseDate": "2026-09-01",
     "knowledgeCutoffDate": "2026-06",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/perplexity/glm-5.3-flash",
@@ -690,9 +606,7 @@
     },
     "releaseDate": "2026-08-26",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/perplexity/glm-5.3",
@@ -727,9 +641,7 @@
     },
     "releaseDate": "2026-08-14",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/perplexity/deepseek-v4-pro-0813",
@@ -764,9 +676,7 @@
     },
     "releaseDate": "2026-08-13",
     "maxOutputTokens": 384000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-3.7-flash",
@@ -802,9 +712,7 @@
     "releaseDate": "2026-08-13",
     "knowledgeCutoffDate": "2026-03",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4.6",
@@ -840,9 +748,7 @@
     "releaseDate": "2026-08-12",
     "knowledgeCutoffDate": "2026-02-01",
     "maxOutputTokens": 500000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-opus-5",
@@ -862,11 +768,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.005,
@@ -876,9 +778,7 @@
     "releaseDate": "2026-07-24",
     "knowledgeCutoffDate": "2026-05",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-3.5-flash-lite",
@@ -914,9 +814,7 @@
     "releaseDate": "2026-07-21",
     "knowledgeCutoffDate": "2026-03",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-3.6-flash",
@@ -952,9 +850,7 @@
     "releaseDate": "2026-07-21",
     "knowledgeCutoffDate": "2026-03",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/perplexity/kimi-k3",
@@ -974,11 +870,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.003,
@@ -987,9 +879,7 @@
     },
     "releaseDate": "2026-07-16",
     "maxOutputTokens": 1048576,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5.6-luna",
@@ -1025,9 +915,7 @@
     "releaseDate": "2026-07-09",
     "knowledgeCutoffDate": "2026-02-16",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5.6-sol",
@@ -1063,9 +951,7 @@
     "releaseDate": "2026-07-09",
     "knowledgeCutoffDate": "2026-02-16",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5.6-terra",
@@ -1101,9 +987,7 @@
     "releaseDate": "2026-07-09",
     "knowledgeCutoffDate": "2026-02-16",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4.5",
@@ -1138,9 +1022,7 @@
     },
     "releaseDate": "2026-07-08",
     "maxOutputTokens": 500000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-sonnet-5",
@@ -1160,11 +1042,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.002,
@@ -1174,9 +1052,7 @@
     "releaseDate": "2026-06-30",
     "knowledgeCutoffDate": "2026-01-31",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-fable-5",
@@ -1196,11 +1072,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.01,
@@ -1210,9 +1082,7 @@
     "releaseDate": "2026-06-09",
     "knowledgeCutoffDate": "2026-01-31",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-opus-4-8",
@@ -1232,11 +1102,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.005,
@@ -1246,9 +1112,7 @@
     "releaseDate": "2026-05-28",
     "knowledgeCutoffDate": "2026-01",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5.5",
@@ -1284,9 +1148,7 @@
     "releaseDate": "2026-04-23",
     "knowledgeCutoffDate": "2025-12-01",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4.3",
@@ -1321,9 +1183,7 @@
     },
     "releaseDate": "2026-04-17",
     "maxOutputTokens": 30000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-opus-4-7",
@@ -1343,11 +1203,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.005,
@@ -1357,9 +1213,7 @@
     "releaseDate": "2026-04-16",
     "knowledgeCutoffDate": "2026-01-31",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4.20-non-reasoning",
@@ -1379,12 +1233,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00125,
@@ -1393,9 +1242,7 @@
     },
     "releaseDate": "2026-03-09",
     "maxOutputTokens": 30000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4.20-reasoning",
@@ -1430,9 +1277,7 @@
     },
     "releaseDate": "2026-03-09",
     "maxOutputTokens": 30000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4.20-multi-agent",
@@ -1502,9 +1347,7 @@
     "releaseDate": "2026-02-19",
     "knowledgeCutoffDate": "2025-01",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-sonnet-4-6",
@@ -1540,9 +1383,7 @@
     "releaseDate": "2026-02-17",
     "knowledgeCutoffDate": "2025-08-31",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-opus-4-6",
@@ -1578,9 +1419,7 @@
     "releaseDate": "2026-02-05",
     "knowledgeCutoffDate": "2025-05-31",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-3-flash-preview",
@@ -1616,9 +1455,7 @@
     "releaseDate": "2025-12-17",
     "knowledgeCutoffDate": "2025-01",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-opus-4-5",
@@ -1654,9 +1491,7 @@
     "releaseDate": "2025-11-24",
     "knowledgeCutoffDate": "2025-03-31",
     "maxOutputTokens": 64000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-haiku-4-5",
@@ -1692,9 +1527,7 @@
     "releaseDate": "2025-10-15",
     "knowledgeCutoffDate": "2025-02-28",
     "maxOutputTokens": 64000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/anthropic/claude-sonnet-4-5",
@@ -1730,9 +1563,7 @@
     "releaseDate": "2025-09-29",
     "knowledgeCutoffDate": "2025-01-31",
     "maxOutputTokens": 64000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/sonar-deep-research",
@@ -1752,11 +1583,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "releaseDate": "2025-02-01",
     "bodyRows": [
@@ -1771,9 +1598,7 @@
       }
     ],
     "details": "For expert-level reasoning and exhaustive source coverage, it is the most accurate tier for demanding expert-level and deep-research work, often at a lower per-request cost.",
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/perplexity/sonar",
@@ -1793,12 +1618,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00025,
@@ -1808,9 +1628,7 @@
     "releaseDate": "2024-01-01",
     "knowledgeCutoffDate": "2025-09-01",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/sonar-pro",
@@ -1830,12 +1648,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "releaseDate": "2024-01-01",
     "bodyRows": [
@@ -1850,9 +1663,7 @@
       }
     ],
     "details": "For everyday research questions and light multi-step lookups with current information, it delivers much greater accuracy and enables real multi-step, agentic research.",
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/sonar-reasoning-pro",
@@ -1893,9 +1704,7 @@
       }
     ],
     "details": "For multi-hop browsing and wide aggregation across many sources, it is far stronger at step-by-step reasoning and chaining evidence across several rounds of search.",
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/deepseek/deepseek-v4-flash-0731",
@@ -1931,9 +1740,7 @@
     "releaseDate": "2026-07-31",
     "knowledgeCutoffDate": "2025-05",
     "maxOutputTokens": 384000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/moonshot-ai/kimi-k3",
@@ -1953,11 +1760,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.003,
@@ -1966,9 +1769,7 @@
     },
     "releaseDate": "2026-07-16",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/moonshot-ai/kimi-k2.7-code",
@@ -1988,11 +1789,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00095,
@@ -2002,9 +1799,7 @@
     "releaseDate": "2026-06-12",
     "knowledgeCutoffDate": "2025-01",
     "maxOutputTokens": 262144,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/nvidia/nemotron-3-super-120b-a12b",
@@ -2039,9 +1834,7 @@
     "releaseDate": "2026-03-11",
     "knowledgeCutoffDate": "2026-02",
     "maxOutputTokens": 32000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5.4",
@@ -2061,11 +1854,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0025,
@@ -2075,9 +1864,7 @@
     "releaseDate": "2026-03-05",
     "knowledgeCutoffDate": "2025-08-31",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5.2",
@@ -2097,11 +1884,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00175,
@@ -2111,9 +1894,7 @@
     "releaseDate": "2025-12-11",
     "knowledgeCutoffDate": "2025-08-31",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/xai/grok-4-1-fast-non-reasoning",
@@ -2133,12 +1914,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0002,
@@ -2148,9 +1924,7 @@
     "releaseDate": "2025-11-19",
     "knowledgeCutoffDate": "2025-07",
     "maxOutputTokens": 30000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5.1",
@@ -2170,11 +1944,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00125,
@@ -2184,9 +1954,7 @@
     "releaseDate": "2025-11-13",
     "knowledgeCutoffDate": "2024-09-30",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/openai/gpt-5-mini",
@@ -2206,11 +1974,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00025,
@@ -2220,9 +1984,7 @@
     "releaseDate": "2025-08-07",
     "knowledgeCutoffDate": "2024-05-30",
     "maxOutputTokens": 128000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-2.5-flash",
@@ -2258,9 +2020,7 @@
     "releaseDate": "2025-03-20",
     "knowledgeCutoffDate": "2025-01",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   },
   {
     "id": "perplexity/google/gemini-2.5-pro",
@@ -2296,8 +2056,6 @@
     "releaseDate": "2025-03-20",
     "knowledgeCutoffDate": "2025-01",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH"]
   }
 ]

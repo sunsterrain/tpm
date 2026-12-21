@@ -38,9 +38,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Sales"
-    ]
+    "categories": ["Sales"]
   },
   {
     "id": "character-c2b16d47-65e8-475e-97ec-0da829297d29",
@@ -76,9 +74,7 @@
     ],
     "isEnforceAssignedPlugins": true,
     "overrideSystemInstruction": false,
-    "categories": [
-      "Sales"
-    ]
+    "categories": ["Sales"]
   },
   {
     "title": "Sales Follow-Up Email",
@@ -112,9 +108,7 @@
     "createdAt": "2024-06-19T04:11:43.387Z",
     "lastUsedAt": "2024-06-19T04:11:49.482Z",
     "syncedAt": null,
-    "categories": [
-      "Sales"
-    ]
+    "categories": ["Sales"]
   },
   {
     "title": "Product Description Generator",
@@ -148,9 +142,7 @@
     "createdAt": "2024-06-19T04:21:30.773Z",
     "lastUsedAt": "2024-06-19T04:22:55.960Z",
     "syncedAt": null,
-    "categories": [
-      "Sales"
-    ]
+    "categories": ["Sales"]
   },
   {
     "id": "character-6cdcb1ca-25cb-462b-84df-031ee9192bc5",
@@ -164,8 +156,6 @@
     "deletedAt": null,
     "trainingExamples": [],
     "welcomeMessage": "Hello, I'm a professional salesperson. How can I assist you with your purchasing decisions today?",
-    "categories": [
-      "Sales"
-    ]
+    "categories": ["Sales"]
   }
 ]

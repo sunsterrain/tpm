@@ -26,14 +26,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -73,14 +66,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -120,14 +106,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -167,14 +146,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -214,14 +186,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -259,14 +224,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -304,14 +262,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -349,14 +300,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -394,14 +338,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -441,14 +378,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -488,14 +418,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -536,14 +459,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -584,14 +500,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -632,14 +541,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -680,14 +582,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -728,14 +623,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -776,14 +664,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -824,14 +705,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -871,14 +745,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -919,14 +786,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -967,14 +827,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1015,14 +868,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1062,14 +908,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1109,14 +948,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1156,14 +988,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1203,14 +1028,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1250,14 +1068,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1297,14 +1108,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1344,14 +1148,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1391,14 +1188,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1438,14 +1228,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1485,14 +1268,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1532,14 +1308,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1579,14 +1348,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1624,14 +1386,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1669,14 +1424,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1714,14 +1462,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1759,14 +1500,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1804,14 +1538,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1851,14 +1578,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1898,14 +1618,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -1945,14 +1658,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -1992,14 +1698,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2039,14 +1738,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2086,14 +1778,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2134,14 +1819,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2182,14 +1860,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2230,14 +1901,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2277,14 +1941,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2324,14 +1981,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2371,14 +2021,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2418,14 +2061,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2465,14 +2101,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2512,14 +2141,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2560,14 +2182,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2608,14 +2223,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2656,14 +2264,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2703,14 +2304,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2750,14 +2344,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2797,14 +2384,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2843,14 +2423,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2890,14 +2463,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2937,14 +2503,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -2984,14 +2543,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -3030,14 +2582,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -3077,14 +2622,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,
@@ -3125,14 +2663,7 @@
         "name": "reasoningEffort",
         "keyName": "reasoning_effort",
         "type": "enum",
-        "options": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["none", "low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": true,

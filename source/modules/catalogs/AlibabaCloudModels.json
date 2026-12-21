@@ -32,10 +32,7 @@
     },
     "releaseDate": "2026-11-16",
     "maxOutputTokens": 262144,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/kimi-k3.1-pro",
@@ -55,11 +52,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.002,
@@ -68,10 +61,7 @@
     },
     "releaseDate": "2026-10-23",
     "maxOutputTokens": 1048576,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/kimi-k3.1-pro-prime",
@@ -91,11 +81,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.004,
@@ -104,10 +90,7 @@
     },
     "releaseDate": "2026-10-23",
     "maxOutputTokens": 1048576,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/mindlab/macaron-v1.1-coding-venti",
@@ -142,10 +125,7 @@
     },
     "releaseDate": "2026-09-22",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/mindlab/macaron-v1.1-venti",
@@ -180,10 +160,7 @@
     },
     "releaseDate": "2026-09-22",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/mindlab/macaron-v1.1-venti-pro",
@@ -218,10 +195,7 @@
     },
     "releaseDate": "2026-09-22",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.8-omni-flash",
@@ -256,10 +230,7 @@
     },
     "releaseDate": "2026-09-17",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.8-flash",
@@ -294,10 +265,7 @@
     },
     "releaseDate": "2026-08-26",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/ZHIPU/GLM-5.3",
@@ -332,10 +300,7 @@
     },
     "releaseDate": "2026-08-14",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/glm-5.3-prime",
@@ -370,10 +335,7 @@
     },
     "releaseDate": "2026-08-14",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.8-max",
@@ -408,10 +370,7 @@
     },
     "releaseDate": "2026-08-03",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/deepseek-v4-flash-0731",
@@ -447,10 +406,7 @@
     "releaseDate": "2026-07-31",
     "knowledgeCutoffDate": "2025-05",
     "maxOutputTokens": 393216,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/mindlab/macaron-v1-tall",
@@ -485,10 +441,7 @@
     },
     "releaseDate": "2026-07-21",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/kimi-k3",
@@ -508,11 +461,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.003,
@@ -521,10 +470,7 @@
     },
     "releaseDate": "2026-07-16",
     "maxOutputTokens": 1048576,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/kimi/kimi-k3",
@@ -544,11 +490,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.003,
@@ -557,10 +499,7 @@
     },
     "releaseDate": "2026-07-16",
     "maxOutputTokens": 1048576,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.7-flash",
@@ -595,10 +534,7 @@
     },
     "releaseDate": "2026-07-15",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/glm-5.2",
@@ -633,10 +569,7 @@
     },
     "releaseDate": "2026-06-13",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/ZHIPU/GLM-5.2",
@@ -671,10 +604,7 @@
     },
     "releaseDate": "2026-06-13",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.7-plus",
@@ -709,10 +639,7 @@
     },
     "releaseDate": "2026-06-02",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.7-max",
@@ -747,10 +674,7 @@
     },
     "releaseDate": "2026-05-21",
     "maxOutputTokens": 131072,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.6-flash",
@@ -785,10 +709,7 @@
     },
     "releaseDate": "2026-04-27",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.6-27b",
@@ -822,10 +743,7 @@
     },
     "releaseDate": "2026-04-22",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.6-35b-a3b",
@@ -859,10 +777,7 @@
     },
     "releaseDate": "2026-04-17",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.6-plus",
@@ -897,10 +812,7 @@
     },
     "releaseDate": "2026-04-02",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-omni-flash",
@@ -920,12 +832,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0004,
@@ -933,10 +840,7 @@
     },
     "releaseDate": "2026-03-30",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-omni-plus",
@@ -956,12 +860,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0014,
@@ -969,10 +868,7 @@
     },
     "releaseDate": "2026-03-30",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-122b-a10b",
@@ -1006,10 +902,7 @@
     },
     "releaseDate": "2026-02-23",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-27b",
@@ -1043,10 +936,7 @@
     },
     "releaseDate": "2026-02-23",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-35b-a3b",
@@ -1080,10 +970,7 @@
     },
     "releaseDate": "2026-02-23",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-flash",
@@ -1118,10 +1005,7 @@
     },
     "releaseDate": "2026-02-23",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-plus-character",
@@ -1141,12 +1025,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0005,
@@ -1174,12 +1053,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00005,
@@ -1207,12 +1081,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00012,
@@ -1239,12 +1108,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00016,
@@ -1286,10 +1150,7 @@
     },
     "releaseDate": "2025-09-23",
     "maxOutputTokens": 32768,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-omni-flash",
@@ -1324,10 +1185,7 @@
     "releaseDate": "2025-09-15",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 16384,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-flash",
@@ -1363,10 +1221,7 @@
     "releaseDate": "2025-07-28",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 32768,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-coder-flash",
@@ -1386,12 +1241,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0003,
@@ -1400,10 +1250,7 @@
     },
     "releaseDate": "2025-07-28",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-mt-plus",
@@ -1423,12 +1270,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00246,
@@ -1456,12 +1298,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00007,
@@ -1489,12 +1326,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0016,
@@ -1504,10 +1336,7 @@
     "releaseDate": "2024-04-03",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-plus",
@@ -1543,10 +1372,7 @@
     "releaseDate": "2024-01-25",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 32768,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-plus-character-ja",
@@ -1566,12 +1392,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0005,
@@ -1616,10 +1437,7 @@
     "releaseDate": "2026-04-20",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-plus",
@@ -1653,10 +1471,7 @@
     },
     "releaseDate": "2026-02-16",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3.5-397b-a17b",
@@ -1690,10 +1505,7 @@
     },
     "releaseDate": "2026-02-15",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-max",
@@ -1713,12 +1525,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0012,
@@ -1727,10 +1534,7 @@
     "releaseDate": "2025-09-23",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-livetranslate-flash-realtime",
@@ -1750,12 +1554,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.01,
@@ -1783,12 +1582,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00052,
@@ -1797,10 +1591,7 @@
     "releaseDate": "2025-09-15",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 16384,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-next-80b-a3b-thinking",
@@ -1835,10 +1626,7 @@
     "releaseDate": "2025-09",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 32768,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-next-80b-a3b-instruct",
@@ -1858,12 +1646,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0005,
@@ -1872,10 +1655,7 @@
     "releaseDate": "2025-09",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 32768,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-coder-plus",
@@ -1895,12 +1675,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.001,
@@ -1909,10 +1684,7 @@
     "releaseDate": "2025-07-23",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-omni-turbo-realtime",
@@ -1932,12 +1704,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00027,
@@ -1946,10 +1713,7 @@
     "releaseDate": "2025-05-08",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 2048,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-14b",
@@ -1984,10 +1748,7 @@
     "releaseDate": "2025-04",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-235b-a22b",
@@ -2022,10 +1783,7 @@
     "releaseDate": "2025-04",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 16384,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-32b",
@@ -2060,10 +1818,7 @@
     "releaseDate": "2025-04",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 16384,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-8b",
@@ -2098,10 +1853,7 @@
     "releaseDate": "2025-04",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-coder-30b-a3b-instruct",
@@ -2121,12 +1873,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00045,
@@ -2135,10 +1882,7 @@
     "releaseDate": "2025-04",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-coder-480b-a35b-instruct",
@@ -2158,12 +1902,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0015,
@@ -2172,10 +1911,7 @@
     "releaseDate": "2025-04",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 65536,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-vl-235b-a22b",
@@ -2210,10 +1946,7 @@
     "releaseDate": "2025-04",
     "knowledgeCutoffDate": "2025-04",
     "maxOutputTokens": 32768,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen3-vl-30b-a3b",
@@ -2247,10 +1980,7 @@
     },
     "releaseDate": "2025-04",
     "maxOutputTokens": 32768,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qvq-max",
@@ -2285,10 +2015,7 @@
     "releaseDate": "2025-03-25",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwq-plus",
@@ -2323,10 +2050,7 @@
     "releaseDate": "2025-03-05",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-omni-turbo",
@@ -2346,12 +2070,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00007,
@@ -2360,10 +2079,7 @@
     "releaseDate": "2025-01-19",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 2048,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-mt-turbo",
@@ -2383,12 +2099,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00016,
@@ -2416,12 +2127,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0001,
@@ -2430,10 +2136,7 @@
     "releaseDate": "2024-12",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 2048,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-turbo",
@@ -2468,10 +2171,7 @@
     "releaseDate": "2024-11-01",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 16384,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen2-5-14b-instruct",
@@ -2491,12 +2191,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00035,
@@ -2505,10 +2200,7 @@
     "releaseDate": "2024-09",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen2-5-32b-instruct",
@@ -2528,12 +2220,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0007,
@@ -2542,10 +2229,7 @@
     "releaseDate": "2024-09",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen2-5-72b-instruct",
@@ -2565,12 +2249,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0014,
@@ -2579,10 +2258,7 @@
     "releaseDate": "2024-09",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen2-5-7b-instruct",
@@ -2602,12 +2278,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.000175,
@@ -2616,10 +2287,7 @@
     "releaseDate": "2024-09",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen2-5-vl-72b-instruct",
@@ -2639,12 +2307,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0028,
@@ -2653,10 +2316,7 @@
     "releaseDate": "2024-09",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen2-5-vl-7b-instruct",
@@ -2676,12 +2336,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00035,
@@ -2690,10 +2345,7 @@
     "releaseDate": "2024-09",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-vl-max",
@@ -2713,12 +2365,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0008,
@@ -2727,10 +2374,7 @@
     "releaseDate": "2024-04-08",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "alibaba/qwen-vl-plus",
@@ -2750,12 +2394,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00021,
@@ -2764,9 +2403,6 @@
     "releaseDate": "2024-01-25",
     "knowledgeCutoffDate": "2024-04",
     "maxOutputTokens": 8192,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   }
 ]

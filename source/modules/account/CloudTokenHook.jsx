@@ -2,11 +2,15 @@ import * as React from "react";
 import JsCookieJsCookie from "js-cookie";
 import { ToolboxSection4 as ToolboxSection4Import } from "../Toolbox.jsx";
 var ToolboxSection4 = ToolboxSection4Import;
-const CloudTokenHook_f = () => {
+const CloudTokenHook = () => {
   let [e, r] = React.useState(null);
-  React.useEffect(() => (i(), window.addEventListener("typingmindcloud_token_changed", i), () => {
-    window.removeEventListener("typingmindcloud_token_changed", i);
-  }), []);
+  React.useEffect(() => {
+    i();
+    window.addEventListener("typingmindcloud_token_changed", i);
+    return () => {
+      window.removeEventListener("typingmindcloud_token_changed", i);
+    };
+  }, []);
   let i = () => {
     try {
       let e = JsCookieJsCookie.get("typingmindcloud_token"),
@@ -20,7 +24,7 @@ const CloudTokenHook_f = () => {
     cloudTokenPayload: e,
     notifyTokenChanged: () => {
       window.dispatchEvent(new Event("typingmindcloud_token_changed"));
-    }
+    },
   };
 };
-export { CloudTokenHook_f };
+export { CloudTokenHook };

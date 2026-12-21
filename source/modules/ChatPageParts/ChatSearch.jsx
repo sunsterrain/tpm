@@ -1,12 +1,12 @@
 import { renderSearchInput } from "./ChatSearchViews/SearchInput.jsx";
 import { useCustomModels } from "../ChatPage.jsx";
-import { isChatFeatureEnabled, aq as ChatUtilities_aq } from "../ChatUtilities.jsx";
-import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
-import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
-import { InteractionHooks_k } from "../ui/InteractionHooks.jsx";
-import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
-import { SyncResponseParser_f } from "../state/SyncResponseParser.jsx";
-import { OrganizationUsageMetricsHook_f } from "../account/OrganizationUsageMetricsHook.jsx";
+import { isChatFeatureEnabled, SIDEBAR_NAV_ITEMS } from "../ChatUtilities.jsx";
+import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
+import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
+import { SyncResponseParser } from "../state/SyncResponseParser.jsx";
+import { OrganizationUsageMetricsHook } from "../account/OrganizationUsageMetricsHook.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { filterAndHighlightResults } from "./filterAndHighlightResults.jsx";
@@ -31,89 +31,150 @@ export function ChatSearch({
   showThinkingToggle,
   showBackgroundModeToggle,
   toggleActions,
-  renderShortcut
+  renderShortcut,
 }) {
-  let k = OrganizationUsageMetricsHook_f(),
+  let k = OrganizationUsageMetricsHook(),
     [N, C] = React.useState(""),
-    [_] = SyncResponseParser_f([]),
-    [O] = UserCharactersHook_f(null),
+    [_] = SyncResponseParser([]),
+    [O] = UserCharactersHook(null),
     S = React.useRef(),
-    L = InteractionHooks_k(N, 500),
-    M = ChatRuntimeContext_s(),
-    {
-      chatFeatures
-    } = M.serverHostConfig,
-    {
-      installedModels
-    } = InstalledModelsHook_f(),
+    L = useDebouncedValue(N, 500),
+    M = useChatRuntimeContext(),
+    { chatFeatures } = M.serverHostConfig,
+    { installedModels } = InstalledModelsHook(),
     [customModels, setCustomModels] = useCustomModels([]),
     userDataStoreRef = M.userDataStoreRef,
-    U = React.useMemo(() => allowChangeModel && showModel ? installedModels.map(e => ({
-      formattedTitle: e.title.toLowerCase() + " " + e.title.split("-").join(" ").toLowerCase(),
-      ...e,
-      type: "model"
-    })) : [], [installedModels, allowChangeModel, showModel]),
-    R = React.useMemo(() => N.length < 2 ? [] : U.filter(e => e.formattedTitle.includes(N.toLowerCase())), [U, N]),
+    U = React.useMemo(
+      () =>
+        allowChangeModel && showModel
+          ? installedModels.map((e) => ({
+              formattedTitle:
+                e.title.toLowerCase() +
+                " " +
+                e.title.split("-").join(" ").toLowerCase(),
+              ...e,
+              type: "model",
+            }))
+          : [],
+      [installedModels, allowChangeModel, showModel],
+    ),
+    R = React.useMemo(
+      () =>
+        N.length < 2
+          ? []
+          : U.filter((e) => e.formattedTitle.includes(N.toLowerCase())),
+      [U, N],
+    ),
     [z, F] = React.useState({
       filteredChats: [],
-      highlighted: {}
+      highlighted: {},
     }),
-    {
-      i18n
-    } = useLingui(),
+    { i18n } = useLingui(),
     q = React.useMemo(() => {
       let e = [],
         t = {};
       if (showPromptsLibrary) {
-        let {
-          filteredList,
-          highlighted
-        } = filterAndHighlightResults([..._, ...(orgPrompts || []).map(e => ({
-          ...e,
-          isFromOrg: true
-        }))], N);
-        e = filteredList, t = highlighted;
+        let { filteredList, highlighted } = filterAndHighlightResults(
+          [
+            ..._,
+            ...(orgPrompts || []).map((e) => ({
+              ...e,
+              isFromOrg: true,
+            })),
+          ],
+          N,
+        );
+        e = filteredList;
+        t = highlighted;
       }
       let s = [],
         i = {};
       if (showCharacters) {
-        let {
-          filteredList,
-          highlighted
-        } = filterAndHighlightResults([...(isChatFeatureEnabled("defaultCharacters", chatFeatures) ? O || [] : (O || []).filter(e => "system" !== e.type)), ...(systemCharacters || []).map(e => ({
-          ...e,
-          isFromOrg: true
-        }))], N);
-        s = filteredList, i = highlighted;
+        let { filteredList, highlighted } = filterAndHighlightResults(
+          [
+            ...(isChatFeatureEnabled("defaultCharacters", chatFeatures)
+              ? O || []
+              : (O || []).filter((e) => "system" !== e.type)),
+            ...(systemCharacters || []).map((e) => ({
+              ...e,
+              isFromOrg: true,
+            })),
+          ],
+          N,
+        );
+        s = filteredList;
+        i = highlighted;
       }
       return {
         prompts: e,
         characters: s,
         highlighted: {
           ...t,
-          ...i
-        }
+          ...i,
+        },
       };
-    }, [_, O, N, systemCharacters, orgPrompts, chatFeatures, showPromptsLibrary, showCharacters]),
-    W = React.useMemo(() => ChatUtilities_aq.filter(e => !e.isToggle && ("open-prompt-library" !== e.id || !!showPromptsLibrary) && ("open-ai-characters" !== e.id || !!showCharacters) && ("open-output-settings" !== e.id || !!showOutputSettings) && ("upload-files" !== e.id || !!showFileUpload) && ("voice-input" !== e.id || !!showVoiceInput) && true), [showPromptsLibrary, showCharacters, showOutputSettings, showFileUpload, showVoiceInput]),
-    H = React.useMemo(() => ChatUtilities_aq.filter(e => !!e.isToggle && ("toggle-kb" !== e.id || !!showKBToggle) && ("toggle-thinking" !== e.id || !!showThinkingToggle) && ("toggle-background-mode" !== e.id || !!showBackgroundModeToggle)), [showKBToggle, showThinkingToggle, showBackgroundModeToggle]);
-  function G({
-    reset
-  } = {}) {
-    C(""), onEscape && onEscape({
-      reset
-    });
-  }
-  return React.useEffect(() => {
-    (async () => {
-      N.length >= 2 ? F(await userDataStoreRef.current.searchChats(N)) : F({
-        filteredChats: [],
-        highlighted: {}
+    }, [
+      _,
+      O,
+      N,
+      systemCharacters,
+      orgPrompts,
+      chatFeatures,
+      showPromptsLibrary,
+      showCharacters,
+    ]),
+    W = React.useMemo(
+      () =>
+        SIDEBAR_NAV_ITEMS.filter(
+          (e) =>
+            !e.isToggle &&
+            ("open-prompt-library" !== e.id || !!showPromptsLibrary) &&
+            ("open-ai-characters" !== e.id || !!showCharacters) &&
+            ("open-output-settings" !== e.id || !!showOutputSettings) &&
+            ("upload-files" !== e.id || !!showFileUpload) &&
+            ("voice-input" !== e.id || !!showVoiceInput) &&
+            true,
+        ),
+      [
+        showPromptsLibrary,
+        showCharacters,
+        showOutputSettings,
+        showFileUpload,
+        showVoiceInput,
+      ],
+    ),
+    H = React.useMemo(
+      () =>
+        SIDEBAR_NAV_ITEMS.filter(
+          (e) =>
+            !!e.isToggle &&
+            ("toggle-kb" !== e.id || !!showKBToggle) &&
+            ("toggle-thinking" !== e.id || !!showThinkingToggle) &&
+            ("toggle-background-mode" !== e.id || !!showBackgroundModeToggle),
+        ),
+      [showKBToggle, showThinkingToggle, showBackgroundModeToggle],
+    );
+  function G({ reset } = {}) {
+    C("");
+    onEscape &&
+      onEscape({
+        reset,
       });
+  }
+  React.useEffect(() => {
+    (async () => {
+      N.length >= 2
+        ? F(await userDataStoreRef.current.searchChats(N))
+        : F({
+            filteredChats: [],
+            highlighted: {},
+          });
     })();
-  }, [L]), React.useEffect(() => {
+  }, [L]);
+  React.useEffect(() => {
     S.current?.focus();
-  }, []), renderSearchInput({
+  }, []);
+  return renderSearchInput({
     G,
     onSelected,
     N,
@@ -132,6 +193,6 @@ export function ChatSearch({
     setHiddenInputActions,
     H,
     toggleActions,
-    showFooter
+    showFooter,
   });
 }

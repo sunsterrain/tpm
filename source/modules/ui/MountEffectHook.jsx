@@ -1,5 +1,4 @@
 import * as React from "react";
-function MountEffectHook_f(e) {
+export function MountEffectHook(e) {
   React.useEffect(e, []);
 }
-export const MountEffectHook = MountEffectHook_f;

@@ -7,11 +7,11 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "react/jsx-runtime";
 import { Trans, useLingui } from "@lingui/react";
-import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { PlusIcon } from "../ChatStorage.jsx";
 import "react";
 import "../icons/ReactIconsLargeSolidPack.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
-function SkillInstallationDialog_f({
+function SkillInstallationDialog({
   hasPreviews,
   canSubmit,
   validating,
@@ -21,186 +21,370 @@ function SkillInstallationDialog_f({
   completedCount,
   onCancel,
   onInstall,
-  onSignIn
+  onSignIn,
 }) {
   let f = totalCount > 1,
     h = Math.min((completedCount || 0) + 1, installCount);
-  return <div className={"flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-4 border-t border-slate-200 dark:border-white/10"}>
-        {[<ThemedButton data-element-id={"add-skill-cancel-button"} type={"button"} theme={"transparent"} onClick={onCancel} disabled={installing}>
-            {<Trans id={"dEgA5A"} />}
-          </ThemedButton>, onSignIn ? <ThemedButton data-element-id={"add-skill-sign-in-button"} type={"button"} theme={"blue"} onClick={onSignIn}>
-              {<span className={"whitespace-nowrap"}>
-                  {<Trans id={"5lWFkC"} />}
-                </span>}
-            </ThemedButton> : hasPreviews ? <ThemedButton data-element-id={"add-skill-install-button"} type={"button"} theme={"green"} onClick={onInstall} disabled={installing || 0 === installCount}>
-              {[installing ? <LoadingSpinner className={"text-white"} /> : <ChatStorage_f4 className={"w-4 h-4 shrink-0"} />, <span className={"whitespace-nowrap"}>
-                  {installing ? f ? <Trans id={"3yMqUG"} values={{
-          installCurrent: h,
-          installCount
-        }} /> : <Trans id={"ETSnTt"} /> : f ? <Trans id={"nGrYXR"} values={{
-          installCount
-        }} /> : <Trans id={"3qDsdf"} />}
-                </span>]}
-            </ThemedButton> : <ThemedButton data-element-id={"add-skill-continue-button"} type={"submit"} theme={"blue"} disabled={!canSubmit}>
-              {[validating ? <LoadingSpinner className={"text-white"} /> : null, <span className={"whitespace-nowrap"}>
-                  {<Trans id={"xGVfLh"} />}
-                </span>]}
-            </ThemedButton>]}
-      </div>;
+  return (
+    <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-4 border-t border-slate-200 dark:border-white/10">
+      <ThemedButton
+        data-element-id="add-skill-cancel-button"
+        type="button"
+        theme="transparent"
+        onClick={onCancel}
+        disabled={installing}
+      >
+        <Trans id="dEgA5A" />
+      </ThemedButton>
+      {onSignIn ? (
+        <ThemedButton
+          data-element-id="add-skill-sign-in-button"
+          type="button"
+          theme="blue"
+          onClick={onSignIn}
+        >
+          <span className="whitespace-nowrap">
+            <Trans id="5lWFkC" />
+          </span>
+        </ThemedButton>
+      ) : hasPreviews ? (
+        <ThemedButton
+          data-element-id="add-skill-install-button"
+          type="button"
+          theme="green"
+          onClick={onInstall}
+          disabled={installing || 0 === installCount}
+        >
+          {installing ? (
+            <LoadingSpinner className="text-white" />
+          ) : (
+            <PlusIcon className="w-4 h-4 shrink-0" />
+          )}
+          <span className="whitespace-nowrap">
+            {installing ? (
+              f ? (
+                <Trans
+                  id="3yMqUG"
+                  values={{
+                    installCurrent: h,
+                    installCount,
+                  }}
+                />
+              ) : (
+                <Trans id="ETSnTt" />
+              )
+            ) : f ? (
+              <Trans
+                id="nGrYXR"
+                values={{
+                  installCount,
+                }}
+              />
+            ) : (
+              <Trans id="3qDsdf" />
+            )}
+          </span>
+        </ThemedButton>
+      ) : (
+        <ThemedButton
+          data-element-id="add-skill-continue-button"
+          type="submit"
+          theme="blue"
+          disabled={!canSubmit}
+        >
+          {validating ? <LoadingSpinner className="text-white" /> : null}
+          <span className="whitespace-nowrap">
+            <Trans id="xGVfLh" />
+          </span>
+        </ThemedButton>
+      )}
+    </div>
+  );
 }
-function SkillInstallationDialogView({
-  children
-}) {
-  return <span className={"inline-flex items-center text-xs px-2 py-0.5 rounded-full bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10"}>
+function SkillInstallationDialogView({ children }) {
+  return (
+    <span className="inline-flex items-center text-xs px-2 py-0.5 rounded-full bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10">
       {children}
-    </span>;
+    </span>
+  );
 }
-function SkillInstallationDialog_f2({
-  url,
-  setUrl,
-  disabled
-}) {
-  let {
-    _: n
-  } = useLingui();
-  return <div className={"flex flex-col gap-1.5"}>
-        {[<label htmlFor={"add-skill-github-url"} className={"text-sm font-medium text-slate-800 dark:text-slate-200"}>
-            {<Trans id={"tVCa6I"} />}
-          </label>, <StyledTextInput data-element-id={"skills-add-github-url-input"} id={"add-skill-github-url"} type={"text"} required={true} value={url} onChange={e => setUrl(e.target.value)} disabled={disabled} placeholder={n({
-      id: "AN14Dp"
-    })} autoComplete={"off"} autoFocus={true} />, <p className={"text-xs text-slate-500 dark:text-slate-400"}>
-            {<Trans id={"6KNVO8"} components={{
-        0: <code />,
-        1: <code />
-      }} />}
-          </p>]}
-      </div>;
+function SkillUrlInput({ url, setUrl, disabled }) {
+  let { _: n } = useLingui();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label
+        htmlFor="add-skill-github-url"
+        className="text-sm font-medium text-slate-800 dark:text-slate-200"
+      >
+        <Trans id="tVCa6I" />
+      </label>
+      <StyledTextInput
+        data-element-id="skills-add-github-url-input"
+        id="add-skill-github-url"
+        type="text"
+        required={true}
+        value={url}
+        onChange={(e) => setUrl(e.target.value)}
+        disabled={disabled}
+        placeholder={n({
+          id: "AN14Dp",
+        })}
+        autoComplete="off"
+        autoFocus={true}
+      />
+      <p className="text-xs text-slate-500 dark:text-slate-400">
+        <Trans
+          id="6KNVO8"
+          components={{
+            0: <code />,
+            1: <code />,
+          }}
+        />
+      </p>
+    </div>
+  );
 }
 import { SkillsSourceLinkView } from "./SkillInstallationDialogParts/SkillsSourceLinkView.jsx";
-function SkillInstallationDialog_f3({
-  preview
-}) {
-  let {
-      catalogueEntry,
-      repackagedBlob,
-      resourceZipSize
-    } = preview,
+function SkillPreview({ preview }) {
+  let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
     i = catalogueEntry?.skill || {},
-    o = Number.isFinite(resourceZipSize) ? resourceZipSize : repackagedBlob?.size;
-  return <div className={"rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4"}>
-        {[<div className={"flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400 mb-3"}>
-            {[<SidebarIconButton className={"w-4 h-4"} />, <Trans id={"33bEjA"} />]}
-          </div>, <div className={"flex gap-3"}>
-            {[<SparkleHexagonIcon className={"w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5"} />, <div className={"min-w-0 flex-1 space-y-1.5"}>
-                {[<div className={"flex items-baseline gap-2 flex-wrap"}>
-                    {[<span className={"font-semibold text-slate-900 dark:text-white truncate"}>
-                        {catalogueEntry.title}
-                      </span>, i.name ? <span className={"text-xs text-slate-500 dark:text-slate-400 font-mono"}>
-                          {i.name}
-                        </span> : null]}
-                  </div>, i.description ? <p className={"text-sm text-slate-700 dark:text-slate-300 break-words"}>
-                      {i.description}
-                    </p> : null, o ? <div className={"flex flex-wrap gap-1.5 pt-1"}>
-                      {<SkillInstallationDialogView>
-                          {[<Trans id={"7zcrGU"} />, " ", formatBytes(o)]}
-                        </SkillInstallationDialogView>}
-                    </div> : null, i.sourceURL ? <div className={"pt-0.5 text-xs"}>
-                      {<SkillsSourceLinkView sourceURL={i.sourceURL} />}
-                    </div> : null]}
-              </div>]}
-          </div>]}
-      </div>;
+    o = Number.isFinite(resourceZipSize)
+      ? resourceZipSize
+      : repackagedBlob?.size;
+  return (
+    <div className="rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4">
+      <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400 mb-3">
+        <SidebarIconButton className="w-4 h-4" />
+        <Trans id="33bEjA" />
+      </div>
+      <div className="flex gap-3">
+        <SparkleHexagonIcon className="w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <span className="font-semibold text-slate-900 dark:text-white truncate">
+              {catalogueEntry.title}
+            </span>
+            {i.name ? (
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                {i.name}
+              </span>
+            ) : null}
+          </div>
+          {i.description ? (
+            <p className="text-sm text-slate-700 dark:text-slate-300 break-words">
+              {i.description}
+            </p>
+          ) : null}
+          {o ? (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <SkillInstallationDialogView>
+                <Trans id="7zcrGU" /> {formatBytes(o)}
+              </SkillInstallationDialogView>
+            </div>
+          ) : null}
+          {i.sourceURL ? (
+            <div className="pt-0.5 text-xs">
+              <SkillsSourceLinkView sourceURL={i.sourceURL} />
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
 }
-function SkillInstallationDialog_f4({
+function SkillPreviewList({
   previews,
   selectedNames,
   setSelectedNames,
   disabled,
   installingName,
   completedNames,
-  failedName
+  failedName,
 }) {
-  let {
-      _: h
-    } = useLingui(),
+  let { _: h } = useLingui(),
     g = completedNames || new Set(),
-    b = previews.map(e => e.catalogueEntry?.skill?.name).filter(Boolean),
-    j = b.length > 0 && b.every(e => selectedNames.has(e)),
-    v = b.every(e => !selectedNames.has(e));
-  return <div className={"rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4"}>
-        {[<div className={"flex items-center justify-between gap-3 mb-3"}>
-            {[<div className={"flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400"}>
-                {[<SidebarIconButton className={"w-4 h-4"} />, <Trans id={"cydPNE"} values={{
-          0: previews.length
-        }} />]}
-              </div>, <button data-element-id={"skills-selection-toggle-all-button"} type={"button"} onClick={() => {
-        j ? setSelectedNames(new Set()) : setSelectedNames(new Set(b));
-      }} disabled={disabled} className={"text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50 shrink-0"}>
-                {j ? <Trans id={"U-R4tW"} /> : <Trans id={"wgNoIs"} />}
-              </button>]}
-          </div>, <ul className={"flex flex-col gap-2"}>
-            {previews.map(e => {
-        let {
-            catalogueEntry,
-            repackagedBlob,
-            resourceZipSize
-          } = e,
-          v = catalogueEntry?.skill || {},
-          y = Number.isFinite(resourceZipSize) ? resourceZipSize : repackagedBlob?.size,
-          w = selectedNames.has(v.name),
-          k = v.name && installingName === v.name,
-          _ = v.name && g.has(v.name),
-          N = v.name && failedName === v.name;
-        return <li data-element-id={"skills-selection-item"} data-element-key={v.name} className={"rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] p-3 flex items-start gap-3"} key={v.name || catalogueEntry.id}>
-                  {[<div className={"pt-0.5 w-6 h-6 flex items-center justify-center shrink-0"}>
-                      {_ ? <SidebarIconButton className={"w-5 h-5 text-green-600 dark:text-green-400"} data-tooltip-id={"global"} data-tooltip-content={h({
-              id: "eQkgKV"
-            })} /> : k ? <LoadingSpinner className={"text-blue-600 dark:text-blue-400"} /> : N ? <AlertCircleIcon className={"w-5 h-5 text-red-600 dark:text-red-400"} data-tooltip-id={"global"} data-tooltip-content={h({
-              id: "Eje-qh"
-            })} /> : <LabeledCheckbox data-element-id={"skills-selection-item-checkbox"} checked={w} onChange={() => {
-              var e;
-              return e = v.name, void setSelectedNames(t => {
-                let s = new Set(t);
-                return s.has(e) ? s.delete(e) : s.add(e), s;
-              });
-            }} disabled={disabled} />}
-                    </div>, <SparkleHexagonIcon className={"w-7 h-7 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5"} />, <div className={"min-w-0 flex-1 space-y-1"}>
-                      {[<div className={"flex items-baseline gap-2 flex-wrap"}>
-                          {[<span className={"font-semibold text-sm text-slate-900 dark:text-white truncate"}>
-                              {catalogueEntry.title}
-                            </span>, v.name ? <span className={"text-xs text-slate-500 dark:text-slate-400 font-mono"}>
-                                {v.name}
-                              </span> : null]}
-                        </div>, v.description ? <p className={"text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words"}>
-                            {v.description}
-                          </p> : null, y ? <div className={"flex flex-wrap gap-1.5 pt-0.5"}>
-                            {<SkillInstallationDialogView>
-                                {[<Trans id={"7zcrGU"} />, " ", formatBytes(y)]}
-                              </SkillInstallationDialogView>}
-                          </div> : null]}
-                    </div>]}
-                </li>;
-      })}
-          </ul>, v ? <p className={"mt-3 text-xs text-slate-500 dark:text-slate-400 italic"}>
-              {<Trans id={"Ff_C9G"} />}
-            </p> : null]}
-      </div>;
+    b = previews.map((e) => e.catalogueEntry?.skill?.name).filter(Boolean),
+    j = b.length > 0 && b.every((e) => selectedNames.has(e)),
+    v = b.every((e) => !selectedNames.has(e));
+  return (
+    <div className="rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">
+          <SidebarIconButton className="w-4 h-4" />
+          <Trans
+            id="cydPNE"
+            values={{
+              0: previews.length,
+            }}
+          />
+        </div>
+        <button
+          data-element-id="skills-selection-toggle-all-button"
+          type="button"
+          onClick={() => {
+            j ? setSelectedNames(new Set()) : setSelectedNames(new Set(b));
+          }}
+          disabled={disabled}
+          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50 shrink-0"
+        >
+          {j ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
+        </button>
+      </div>
+      <ul className="flex flex-col gap-2">
+        {previews.map((e) => {
+          let { catalogueEntry, repackagedBlob, resourceZipSize } = e,
+            v = catalogueEntry?.skill || {},
+            y = Number.isFinite(resourceZipSize)
+              ? resourceZipSize
+              : repackagedBlob?.size,
+            w = selectedNames.has(v.name),
+            k = v.name && installingName === v.name,
+            _ = v.name && g.has(v.name),
+            N = v.name && failedName === v.name;
+          return (
+            <li
+              data-element-id="skills-selection-item"
+              data-element-key={v.name}
+              className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] p-3 flex items-start gap-3"
+              key={v.name || catalogueEntry.id}
+            >
+              <div className="pt-0.5 w-6 h-6 flex items-center justify-center shrink-0">
+                {_ ? (
+                  <SidebarIconButton
+                    className="w-5 h-5 text-green-600 dark:text-green-400"
+                    data-tooltip-id="global"
+                    data-tooltip-content={h({
+                      id: "eQkgKV",
+                    })}
+                  />
+                ) : k ? (
+                  <LoadingSpinner className="text-blue-600 dark:text-blue-400" />
+                ) : N ? (
+                  <AlertCircleIcon
+                    className="w-5 h-5 text-red-600 dark:text-red-400"
+                    data-tooltip-id="global"
+                    data-tooltip-content={h({
+                      id: "Eje-qh",
+                    })}
+                  />
+                ) : (
+                  <LabeledCheckbox
+                    data-element-id="skills-selection-item-checkbox"
+                    checked={w}
+                    onChange={() => {
+                      var e;
+                      e = v.name;
+                      return void setSelectedNames((t) => {
+                        let s = new Set(t);
+                        s.has(e) ? s.delete(e) : s.add(e);
+                        return s;
+                      });
+                    }}
+                    disabled={disabled}
+                  />
+                )}
+              </div>
+              <SparkleHexagonIcon className="w-7 h-7 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                    {catalogueEntry.title}
+                  </span>
+                  {v.name ? (
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                      {v.name}
+                    </span>
+                  ) : null}
+                </div>
+                {v.description ? (
+                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words">
+                    {v.description}
+                  </p>
+                ) : null}
+                {y ? (
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    <SkillInstallationDialogView>
+                      <Trans id="7zcrGU" /> {formatBytes(y)}
+                    </SkillInstallationDialogView>
+                  </div>
+                ) : null}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {v ? (
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 italic">
+          <Trans id="Ff_C9G" />
+        </p>
+      ) : null}
+    </div>
+  );
 }
-function SkillInstallationDialog_f5({
+function ArchiveDownloadIcon({
   className = "",
   width = "18px",
   height = "18px",
   ...r
 }) {
-  return <svg className={className} width={width} height={height} viewBox={"0 0 18 18"} xmlns={"http://www.w3.org/2000/svg"} {...r}>
-          {<g fill={"currentColor"}>
-              {[<path d={"m14.75,6.75v6.5c0,1.105-.895,2-2,2h-7.5c-1.105,0-2-.895-2-2v-7"} fill={"none"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} />, <rect height={"3.5"} width={"14.5"} fill={"none"} rx={"1"} ry={"1"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} transform={"translate(-.4164 1.3332) rotate(-8.6003)"} x={"1.4068"} y={"1.6855"} />, <polyline fill={"none"} points={"11.25 10 9 12.25 6.75 10"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} />, <line fill={"none"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} x1={"9"} x2={"9"} y1={"12"} y2={"7.75"} />]}
-            </g>}
-        </svg>;
+  return (
+    <svg
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      xmlns="http://www.w3.org/2000/svg"
+      {...r}
+    >
+      <g fill="currentColor">
+        <path
+          d="m14.75,6.75v6.5c0,1.105-.895,2-2,2h-7.5c-1.105,0-2-.895-2-2v-7"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+        <rect
+          height="3.5"
+          width="14.5"
+          fill="none"
+          rx="1"
+          ry="1"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          transform="translate(-.4164 1.3332) rotate(-8.6003)"
+          x="1.4068"
+          y="1.6855"
+        />
+        <polyline
+          fill="none"
+          points="11.25 10 9 12.25 6.75 10"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+        <line
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          x1="9"
+          x2="9"
+          y1="12"
+          y2="7.75"
+        />
+      </g>
+    </svg>
+  );
 }
-export { SkillInstallationDialog_f };
-export { SkillInstallationDialog_f2 };
+export { SkillInstallationDialog };
+export { SkillUrlInput };
 export { SkillsSourceLinkView };
-export { SkillInstallationDialog_f3 };
-export { SkillInstallationDialog_f4 };
-export { SkillInstallationDialog_f5 };
+export { SkillPreview };
+export { SkillPreviewList };
+export { ArchiveDownloadIcon };

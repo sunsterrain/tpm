@@ -8,17 +8,36 @@ export function ReversePauseOnHoverView({
   repeat = 4,
   ...r
 }) {
-  return <div {...r} className={(0, Classnames.default)("group flex overflow-hidden p-2 marquee-container", {
-    "flex-row": !vertical,
-    "flex-col": vertical
-  }, className)}>
-      {Array(repeat).fill(0).map((e, i) => <div className={(0, Classnames.default)("flex shrink-0 justify-around marquee-content", {
-      "marquee-horizontal": !vertical,
-      "marquee-vertical": vertical,
-      "hover-pause": pauseOnHover,
-      "marquee-reverse": reverse
-    })} key={i}>
+  return (
+    <div
+      {...r}
+      className={(0, Classnames.default)(
+        "group flex overflow-hidden p-2 marquee-container",
+        {
+          "flex-row": !vertical,
+          "flex-col": vertical,
+        },
+        className,
+      )}
+    >
+      {Array(repeat)
+        .fill(0)
+        .map((e, i) => (
+          <div
+            className={(0, Classnames.default)(
+              "flex shrink-0 justify-around marquee-content",
+              {
+                "marquee-horizontal": !vertical,
+                "marquee-vertical": vertical,
+                "hover-pause": pauseOnHover,
+                "marquee-reverse": reverse,
+              },
+            )}
+            key={i}
+          >
             {children}
-          </div>)}
-    </div>;
+          </div>
+        ))}
+    </div>
+  );
 }

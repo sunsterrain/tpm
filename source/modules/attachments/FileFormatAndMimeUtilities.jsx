@@ -64,68 +64,101 @@ let e = {
     ini: "ini",
     diff: "diff",
     patch: "diff",
-    tex: "latex"
+    tex: "latex",
   },
-  r = t => e[t] || null,
-  n = Object.freeze({
+  r = (t) => e[t] || null,
+  DOCUMENT_FILE_FORMAT = Object.freeze({
     TEXT: "text",
     PDF: "pdf",
     DOCX: "docx",
     XLSX: "xlsx",
-    PPTX: "pptx"
+    PPTX: "pptx",
   }),
   i = ["text/"],
-  o = new Set(["application/json", "application/yaml", "application/x-yaml", "application/x-python", "application/javascript", "application/x-shellscript", "application/sql", "image/svg+xml"]),
-  a = [{
-    fileFormat: n.PPTX,
-    mimeTypes: new Set(["application/vnd.openxmlformats-officedocument.presentationml.presentation"]),
-    extensions: new Set(["pptx"])
-  }, {
-    fileFormat: n.PDF,
-    mimeTypes: new Set(["application/pdf"]),
-    extensions: new Set(["pdf"])
-  }, {
-    fileFormat: n.DOCX,
-    mimeTypes: new Set(["application/vnd.openxmlformats-officedocument.wordprocessingml.document"]),
-    extensions: new Set(["docx"])
-  }, {
-    fileFormat: n.XLSX,
-    mimeTypes: new Set(["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel", "application/vnd.ms-excel.sheet.macroenabled.12", "application/vnd.ms-excel.sheet.binary.macroenabled.12"]),
-    extensions: new Set(["xlsx", "xlsm", "xlsb", "xls"])
-  }, {
-    fileFormat: n.TEXT,
-    matchMime: t => i.some(e => t.startsWith(e)) || o.has(t),
-    extensions: new Set(["txt", "md", "markdown", "csv", "tsv", "json", "log", "svg"])
-  }],
-  s = t => "string" == typeof t ? t.toLowerCase() : "",
-  f = t => {
+  o = new Set([
+    "application/json",
+    "application/yaml",
+    "application/x-yaml",
+    "application/x-python",
+    "application/javascript",
+    "application/x-shellscript",
+    "application/sql",
+    "image/svg+xml",
+  ]),
+  a = [
+    {
+      fileFormat: DOCUMENT_FILE_FORMAT.PPTX,
+      mimeTypes: new Set([
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      ]),
+      extensions: new Set(["pptx"]),
+    },
+    {
+      fileFormat: DOCUMENT_FILE_FORMAT.PDF,
+      mimeTypes: new Set(["application/pdf"]),
+      extensions: new Set(["pdf"]),
+    },
+    {
+      fileFormat: DOCUMENT_FILE_FORMAT.DOCX,
+      mimeTypes: new Set([
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      ]),
+      extensions: new Set(["docx"]),
+    },
+    {
+      fileFormat: DOCUMENT_FILE_FORMAT.XLSX,
+      mimeTypes: new Set([
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.ms-excel",
+        "application/vnd.ms-excel.sheet.macroenabled.12",
+        "application/vnd.ms-excel.sheet.binary.macroenabled.12",
+      ]),
+      extensions: new Set(["xlsx", "xlsm", "xlsb", "xls"]),
+    },
+    {
+      fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
+      matchMime: (t) => i.some((e) => t.startsWith(e)) || o.has(t),
+      extensions: new Set([
+        "txt",
+        "md",
+        "markdown",
+        "csv",
+        "tsv",
+        "json",
+        "log",
+        "svg",
+      ]),
+    },
+  ],
+  s = (t) => ("string" == typeof t ? t.toLowerCase() : ""),
+  getFileFormatFromMimeType = (t) => {
     let e = s(t);
     if (!e) return null;
-    for (let t of a) if (t.mimeTypes?.has(e) || t.matchMime?.(e)) return t.fileFormat;
+    for (let t of a)
+      if (t.mimeTypes?.has(e) || t.matchMime?.(e)) return t.fileFormat;
     return null;
   },
-  l = t => ("string" == typeof t ? t.match(/\.([a-z0-9]{1,12})$/i)?.[1]?.toLowerCase() : null) || null,
-  u = ({
-    mimeType,
-    name
-  }) => {
-    let r = f(mimeType);
+  getFileExtension = (t) =>
+    ("string" == typeof t
+      ? t.match(/\.([a-z0-9]{1,12})$/i)?.[1]?.toLowerCase()
+      : null) || null,
+  detectFileFormat = ({ mimeType, name }) => {
+    let r = getFileFormatFromMimeType(mimeType);
     if (r) return r;
-    let n = l(name);
-    return a.find(t => t.extensions?.has(n))?.fileFormat || null;
+    let n = getFileExtension(name);
+    return a.find((t) => t.extensions?.has(n))?.fileFormat || null;
   },
-  h = t => {
-    let {
-      fileFormat,
-      type,
-      name
-    } = t.metadata || {};
-    return Object.values(n).includes(fileFormat) && fileFormat !== n.TEXT ? fileFormat : u({
-      mimeType: type,
-      name
-    }) || fileFormat;
+  getFileFormat = (t) => {
+    let { fileFormat, type, name } = t.metadata || {};
+    return Object.values(DOCUMENT_FILE_FORMAT).includes(fileFormat) &&
+      fileFormat !== DOCUMENT_FILE_FORMAT.TEXT
+      ? fileFormat
+      : detectFileFormat({
+          mimeType: type,
+          name,
+        }) || fileFormat;
   },
-  c = Object.freeze({
+  FILE_FORMAT = Object.freeze({
     PDF: "pdf",
     DOCX: "docx",
     PPTX: "pptx",
@@ -135,13 +168,13 @@ let e = {
     CODE: "code",
     TEXT: "text",
     AUDIO: "audio",
-    VIDEO: "video"
+    VIDEO: "video",
   }),
   p = {
-    [n.PDF]: c.PDF,
-    [n.DOCX]: c.DOCX,
-    [n.PPTX]: c.PPTX,
-    [n.XLSX]: c.SPREADSHEET
+    [DOCUMENT_FILE_FORMAT.PDF]: FILE_FORMAT.PDF,
+    [DOCUMENT_FILE_FORMAT.DOCX]: FILE_FORMAT.DOCX,
+    [DOCUMENT_FILE_FORMAT.PPTX]: FILE_FORMAT.PPTX,
+    [DOCUMENT_FILE_FORMAT.XLSX]: FILE_FORMAT.SPREADSHEET,
   },
   g = new Set(["csv", "tsv"]),
   y = new Set(["text/csv", "text/tab-separated-values"]),
@@ -149,37 +182,83 @@ let e = {
   m = new Set(["text/markdown", "text/x-markdown"]),
   w = new Set(["html", "htm", "svg"]),
   b = new Set(["text/html", "image/svg+xml"]),
-  v = new Set(["mp3", "wav", "m4a", "aac", "ogg", "oga", "opus", "flac", "weba"]),
+  v = new Set([
+    "mp3",
+    "wav",
+    "m4a",
+    "aac",
+    "ogg",
+    "oga",
+    "opus",
+    "flac",
+    "weba",
+  ]),
   x = new Set(["mp4", "m4v", "webm", "mov", "ogv"]),
   E = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif"]),
-  A = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif"]);
-const FileFormatAndMimeUtilities_q = t => r(l(t.metadata?.name));
-const FileFormatAndMimeUtilities_o = t => {
-  let e = h(t),
-    {
-      type,
-      name
-    } = t.metadata || {},
+  A = new Set([
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "image/webp",
+    "image/avif",
+  ]);
+const hasCodeExtension = (t) => r(getFileExtension(t.metadata?.name));
+const classifyPreviewFormat = (t) => {
+  let e = getFileFormat(t),
+    { type, name } = t.metadata || {},
     a = {
-      extension: l(name),
-      mimeType: s(type)
+      extension: getFileExtension(name),
+      mimeType: s(type),
     };
-  return "tm_text_file" === t.type || e === n.TEXT ? (({
-    extension,
-    mimeType
-  }) => g.has(extension) || y.has(mimeType) ? c.SPREADSHEET : d.has(extension) || m.has(mimeType) ? c.MARKDOWN : w.has(extension) || b.has(mimeType) ? c.HTML : r(extension) ? c.CODE : c.TEXT)(a) : p[e] || (({
-    extension,
-    mimeType
-  }) => mimeType.startsWith("audio/") ? c.AUDIO : mimeType.startsWith("video/") ? c.VIDEO : mimeType && "application/octet-stream" !== mimeType ? null : v.has(extension) ? c.AUDIO : x.has(extension) ? c.VIDEO : null)(a) || null;
+  return "tm_text_file" === t.type || e === DOCUMENT_FILE_FORMAT.TEXT
+    ? (({ extension, mimeType }) =>
+        g.has(extension) || y.has(mimeType)
+          ? FILE_FORMAT.SPREADSHEET
+          : d.has(extension) || m.has(mimeType)
+            ? FILE_FORMAT.MARKDOWN
+            : w.has(extension) || b.has(mimeType)
+              ? FILE_FORMAT.HTML
+              : r(extension)
+                ? FILE_FORMAT.CODE
+                : FILE_FORMAT.TEXT)(a)
+    : p[e] ||
+        (({ extension, mimeType }) =>
+          mimeType.startsWith("audio/")
+            ? FILE_FORMAT.AUDIO
+            : mimeType.startsWith("video/")
+              ? FILE_FORMAT.VIDEO
+              : mimeType && "application/octet-stream" !== mimeType
+                ? null
+                : v.has(extension)
+                  ? FILE_FORMAT.AUDIO
+                  : x.has(extension)
+                    ? FILE_FORMAT.VIDEO
+                    : null)(a) ||
+        null;
 };
-const FileFormatAndMimeUtilities_F = t => {
-  let e = h(t),
-    r = l(t.metadata?.name) || (e && "unknown" !== e ? e : null);
+const getFileTypeLabel = (t) => {
+  let e = getFileFormat(t),
+    r = getFileExtension(t.metadata?.name) || (e && "unknown" !== e ? e : null);
   return r?.toUpperCase() || null;
 };
-const FileFormatAndMimeUtilities_E = t => {
+const isImageAttachment = (t) => {
   if ("tm_image_file" === t.type || "image_url" === t.type) return true;
   let e = s(t.metadata?.type);
-  return !!A.has(e) || (!e || "application/octet-stream" === e) && E.has(l(t.metadata?.name));
+  return (
+    !!A.has(e) ||
+    ((!e || "application/octet-stream" === e) &&
+      E.has(getFileExtension(t.metadata?.name)))
+  );
 };
-export { n as M, f as S, c as k, FileFormatAndMimeUtilities_o, FileFormatAndMimeUtilities_E, FileFormatAndMimeUtilities_F, FileFormatAndMimeUtilities_q, h as d, u as T, l as D };
+export {
+  DOCUMENT_FILE_FORMAT,
+  getFileFormatFromMimeType,
+  FILE_FORMAT,
+  classifyPreviewFormat,
+  isImageAttachment,
+  getFileTypeLabel,
+  hasCodeExtension,
+  getFileFormat,
+  detectFileFormat,
+  getFileExtension,
+};

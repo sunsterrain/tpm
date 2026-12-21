@@ -33,9 +33,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   },
   {
     "id": "character-6873ab27-7a64-4671-aabe-f4b03aa837f9",
@@ -71,9 +69,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   },
   {
     "id": "character-846215fb-86bc-4bda-8d87-6e05412051c2",
@@ -109,9 +105,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   },
   {
     "id": "character-9cbecdea-38c1-442c-b179-db8e8f5f1f45",
@@ -153,9 +147,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   },
   {
     "id": "character-421d3f1f-dbb6-4995-8925-9b955e6d61af",
@@ -205,9 +197,7 @@
     ],
     "isEnforceAssignedPlugins": true,
     "overrideSystemInstruction": false,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   },
   {
     "title": "YouTube Content Writer",
@@ -240,9 +230,7 @@
     "createdAt": "2024-06-19T03:02:09.257Z",
     "lastUsedAt": "2024-06-19T03:10:27.069Z",
     "syncedAt": null,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   },
   {
     "id": "character-6763c59a-9df9-4da8-a0e0-3c930c04a34b",
@@ -278,9 +266,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   },
   {
     "id": "character-32514b2c-92d1-4961-b317-6e4ae67d2909",
@@ -315,8 +301,6 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Marketing"
-    ]
+    "categories": ["Marketing"]
   }
 ]

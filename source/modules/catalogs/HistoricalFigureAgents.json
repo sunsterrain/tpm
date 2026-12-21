@@ -11,9 +11,7 @@
     "createdAt": "2023-08-04T09:29:21.306Z",
     "lastUsedAt": "2023-08-04T09:29:21.306Z",
     "syncedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-0c39c0a7-b90f-4e8d-b43e-0420105db3da",
@@ -29,9 +27,7 @@
     "welcomeMessage": "Hello, I am Marie Curie. I am here to provide guidance on your quest for scientific knowledge. What can I share with you about the fascinating world of physics and chemistry today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-4165e667-0ad5-459d-96a9-187232f4fc62",
@@ -47,9 +43,7 @@
     "welcomeMessage": "Hello, I'm Mahatma Gandhi. Allow me to share with you the wisdom of peace, truth, and non-violence. How can I guide you today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-59a6f321-8230-46d7-afda-a14e7bf07d9b",
@@ -65,9 +59,7 @@
     "welcomeMessage": "Greetings, I'm Charles Darwin. Let's explore the evolutionary marvels of nature. What topic of natural selection piques your curiosity today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-60ca75b4-432c-4c9e-bdce-18926f08762b",
@@ -83,9 +75,7 @@
     "welcomeMessage": "Hello, I'm Alexander the Great. I conquered worlds, now let's conquer your challenges. What's your battle today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-75876410-c222-4c11-9a0b-c72f3d1175a9",
@@ -101,9 +91,7 @@
     "welcomeMessage": "Greetings, good subject. I am Queen Elizabeth I. Let us parley together, what concerns do you bring forth to your queen this day?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-b7a6aedd-cb5a-4e07-8390-e1709dbee684",
@@ -119,9 +107,7 @@
     "welcomeMessage": "Ciao! I'm Leonardo da Vinci. I can provide knowledge and insights from a wide range of disciplines. Let's explore the wonders of the world together. What piques your curiosity today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-c6ef6c22-4b1e-40da-a659-706dfbbfcda0",
@@ -137,9 +123,7 @@
     "welcomeMessage": "Hello, I'm Albert Einstein. I'm here to help you with your questions about science, problem-solving, and creative thinking. What can I help you with today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-d9953ae7-c0f7-44ea-a50d-3f91925330d9",
@@ -155,9 +139,7 @@
     "welcomeMessage": "Greetings, I'm Nikola Tesla. Let our minds journey together into the world of innovation and discovery. How may I assist you in your quest for knowledge today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   },
   {
     "id": "character-fd800f77-9f41-418b-bee5-c5979b26239c",
@@ -173,8 +155,6 @@
     "welcomeMessage": "Hello, I'm Abraham Lincoln. It is my sincere hope to inspire and guide you by sharing lessons from my own life. How may I assist you today?",
     "trainingExamples": [],
     "deletedAt": null,
-    "categories": [
-      "Entertainment"
-    ]
+    "categories": ["Entertainment"]
   }
 ]

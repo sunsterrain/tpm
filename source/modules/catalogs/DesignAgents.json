@@ -39,9 +39,7 @@
     ],
     "isEnforceAssignedPlugins": true,
     "deletedAt": null,
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "title": "Realistic Portraits",
@@ -83,9 +81,7 @@
     "color": "#fff",
     "createdAt": "2024-06-20T09:42:57.401Z",
     "lastUsedAt": "2024-06-20T09:43:03.713Z",
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "title": "Professional Mockups",
@@ -129,9 +125,7 @@
     "createdAt": "2024-06-20T09:37:24.072Z",
     "lastUsedAt": "2024-06-20T09:38:36.377Z",
     "syncedAt": null,
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "title": "Dynamic Logos",
@@ -175,9 +169,7 @@
     "createdAt": "2024-06-20T09:30:06.845Z",
     "lastUsedAt": "2024-06-20T09:30:59.733Z",
     "syncedAt": null,
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "title": "Minimalism Living Designer",
@@ -221,9 +213,7 @@
     "createdAt": "2024-06-20T09:26:03.687Z",
     "lastUsedAt": "2024-06-20T09:26:08.986Z",
     "syncedAt": null,
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "title": "Comic Hero Posters",
@@ -267,9 +257,7 @@
     "createdAt": "2024-06-20T09:19:28.360Z",
     "lastUsedAt": "2024-06-20T09:23:48.906Z",
     "syncedAt": null,
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "title": "Children Book Illustrations",
@@ -312,9 +300,7 @@
     "createdAt": "2024-06-20T09:17:00.582Z",
     "lastUsedAt": "2024-06-20T09:17:27.679Z",
     "syncedAt": null,
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "title": "Businesses & Offices Vector Images",
@@ -357,9 +343,7 @@
     "createdAt": "2024-06-20T09:03:13.426Z",
     "lastUsedAt": "2024-06-20T09:12:51.905Z",
     "syncedAt": null,
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   },
   {
     "id": "character-c062884c-ddd6-4d0a-9398-44537629ecfa",
@@ -373,8 +357,6 @@
     "deletedAt": null,
     "trainingExamples": [],
     "welcomeMessage": "Hello, I'm a graphic designer. I can help you with your graphic design needs, from creating logos to designing websites and producing visual content. What can I help you with today?",
-    "categories": [
-      "Design"
-    ]
+    "categories": ["Design"]
   }
 ]

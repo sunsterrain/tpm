@@ -11,14 +11,29 @@ export function DelayEnterView({
   leave,
   leaveFrom,
   leaveTo,
-  children
+  children,
 }) {
   let [show, setShow] = React.useState(false);
-  return MountEffectHook(() => {
+  MountEffectHook(() => {
     setTimeout(() => {
       setShow(true);
     }, delay);
-  }), <Transition as={"div"} className={className} style={style2} appear={true} show={show} enter={enter} enterFrom={enterFrom} enterTo={enterTo} leave={leave} leaveFrom={leaveFrom} leaveTo={leaveTo}>
-        {children}
-      </Transition>;
+  });
+  return (
+    <Transition
+      as="div"
+      className={className}
+      style={style2}
+      appear={true}
+      show={show}
+      enter={enter}
+      enterFrom={enterFrom}
+      enterTo={enterTo}
+      leave={leave}
+      leaveFrom={leaveFrom}
+      leaveTo={leaveTo}
+    >
+      {children}
+    </Transition>
+  );
 }

@@ -6,29 +6,31 @@ export async function runUntrustedCode({
   name,
   untrustedCode,
   networkAccess,
-  timeout
+  timeout,
 }) {
   let d = createPluginSandbox({
     name: `${name} — call ${String(o).slice(0, 8)}`,
-    networkAccess
+    networkAccess,
   });
   try {
     let s = await d.execute({
       id: o,
       untrustedCode,
-      timeout
+      timeout,
     });
-    if (s.errorDetails?.name === "SyntaxError") try {
-      let o = await handleCodeFunctionBody({
-        code: untrustedCode
-      });
-      o && (s.errorDetails = {
-        ...o,
-        source: "plugin wrapper"
-      });
-    } catch (error2) {
-      console.error("Unable to locate plugin syntax error:", error2);
-    }
+    if (s.errorDetails?.name === "SyntaxError")
+      try {
+        let o = await handleCodeFunctionBody({
+          code: untrustedCode,
+        });
+        o &&
+          (s.errorDetails = {
+            ...o,
+            source: "plugin wrapper",
+          });
+      } catch (error2) {
+        console.error("Unable to locate plugin syntax error:", error2);
+      }
     return s;
   } finally {
     d.destroy();

@@ -694,12 +694,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0001,

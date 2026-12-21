@@ -1,3 +1,3 @@
 export default {
-  className: "zJqqjq_className"
+  className: "zJqqjq_className",
 };

@@ -3,21 +3,29 @@ import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
 import { BookIcon } from "../icons/BookIcon.jsx";
 import { ModularGridIcon } from "../icons/ModularGridIcon.jsx";
 import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
-import { hw, MirrorInRtlWidthView2, WidthHeightView25, WidthHeightView26, FillSecondaryfillView, FillSecondaryfillView9, WidthHeightView27 } from "../ChatPage.jsx";
-import { TrainingDataFileUploader_f } from "../attachments/TrainingDataFileUploader.jsx";
-import { BookmarkRibbonIcon_f } from "../icons/BookmarkRibbonIcon.jsx";
+import {
+  workspaceTabTextOverrides,
+  MirrorInRtlWidthView2,
+  BlocksIcon,
+  ProcessorChipIcon,
+  FillSecondaryfillView,
+  FillSecondaryfillView9,
+  UserGroupIcon as WidthHeightView27,
+} from "../ChatPage.jsx";
+import { GearIcon } from "../attachments/TrainingDataFileUploader.jsx";
+import { BookmarkRibbonIcon } from "../icons/BookmarkRibbonIcon.jsx";
 import { ChipIcon } from "../providers/ModelAndProviderIcons.jsx";
-import { WidthHeightView4 } from "../Account.jsx";
-import { ChatStorage_f } from "../ChatStorage.jsx";
-import { WidthHeightView } from "../Account.jsx";
-import { WidthHeightView3 } from "../Account.jsx";
-import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { BookmarkBookIcon } from "../Account.jsx";
+import { BookmarkBookIcon as ChatStorage_f } from "../ChatStorage.jsx";
+import { RobotChatIcon } from "../Account.jsx";
+import { ChatBubbleDotsIcon } from "../Account.jsx";
+import { PlusIcon } from "../ChatStorage.jsx";
 import { FillSecondaryfillView as Account_FillSecondaryfillView } from "../Account.jsx";
-import { Theme_f } from "../Theme.jsx";
-import { ApplicationConstants_$ } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook_f } from "../state/SidebarThemeHook.jsx";
+import { Theme } from "../Theme.jsx";
+import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
+import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { isChatFeatureEnabled, joinClassNames } from "../ChatUtilities.jsx";
-import { TextDirectionHook_f } from "../i18n/TextDirectionHook.jsx";
+import { TextDirectionHook } from "../i18n/TextDirectionHook.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -49,21 +57,15 @@ export function WorkspaceBar({
   hasAPIKey,
   showAgentsTab,
   setOpenPrompts,
-  onExpand
+  onExpand,
 }) {
-  let {
-      inlineEndPlace
-    } = TextDirectionHook_f(),
-    {
-      i18n
-    } = useLingui(),
-    M = hw[i18n.locale] || {},
+  let { inlineEndPlace } = TextDirectionHook(),
+    { i18n } = useLingui(),
+    M = workspaceTabTextOverrides[i18n.locale] || {},
     I = isChatFeatureEnabled("useMemory", hostConfig.chatFeatures),
     A = !hostConfig.hosted && !hostConfig.managed,
-    [P] = SidebarThemeHook_f(ApplicationConstants_$),
-    {
-      isDarkMode
-    } = Theme_f(),
+    [P] = SidebarThemeHook(FOLLOW_APP_THEME),
+    { isDarkMode } = Theme(),
     T = ({
       icon: icon2,
       activeIcon,
@@ -73,131 +75,288 @@ export function WorkspaceBar({
       active,
       hidden,
       className,
-      iconClassName
-    }) => <button data-element-id={elementID} data-tooltip-id={"global"} data-tooltip-content={expandedMode ? void 0 : label2} data-tooltip-place={inlineEndPlace} aria-label={expandedMode ? void 0 : label2} className={joinClassNames(className, "always-dark" === P ? active ? "text-white bg-white/20" : "text-white/70 sm:hover:bg-white/20" : active ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20" : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20", expandedMode ? "inline-flex rounded-xl px-0.5 py-1.5 flex-col justify-start items-center gap-1 md:gap-1.5 flex-1 md:flex-none md:w-full min-w-[62px] md:min-w-0 h-12 md:min-h-[50px] md:h-fit" : "flex rounded-[10px] w-9 h-9 items-center justify-center", "shrink-0 transition-colors cursor-default focus:outline-0", hidden ? "hidden" : "")} onClick={onClick}>
-        {[(0, ReactJsxRuntime.jsx)(active && activeIcon || icon2, {
-        className: joinClassNames(iconClassName || (expandedMode ? "w-4 h-4" : "w-[18px] h-[18px]"), "flex-shrink-0")
-      }), expandedMode ? <span className={joinClassNames(active ? "font-semibold" : "font-normal", M[elementID] || "text-xs", "mx-auto shrink-0 self-stretch text-center leading-4 whitespace-nowrap overflow-hidden text-ellipsis w-full md:w-[58px]")}>
-              {label2}
-            </span> : null]}
-      </button>;
-  return <div data-element-id={"workspace-bar"} onClick={e => {
-    let s = e.currentTarget.contains(e.target);
-    expandedMode || !s || e.target.closest("button") || e.target.closest('[role="button"]') || onExpand?.();
-  }} className={joinClassNames("always-dark" === P ? "bg-[--workspace-color]" : expandedMode ? "bg-slate-100 dark:bg-[--workspace-color]" : "border-e border-slate-100 dark:border-white/10 bg-white dark:bg-[--main-dark-color] hover:bg-slate-50 dark:hover:bg-[--workspace-color] transition-colors", "group absolute start-0 bottom-0 w-screen h-[var(--workspace-height)] pb-safe md:h-svh md:top-0 md:w-[--workspace-width] md:flex-col gap-x-3 md:gap-x-4 justify-between z-[70] pt-0 ps-1 pe-2 md:px-1 hide-when-print bg-[var(--workspace-color)]", expandedMode ? "flex md:py-2 " : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ")}>
-      {[<div style={{
-      msOverflowStyle: "none",
-      scrollbarWidth: "none"
-    }} className={"fade-right-edge flex-1 overflow-x-auto scrollbar-hide flex items-center justify-start sm:block"}>
-          {<div className={joinClassNames(expandedMode ? "gap-1 md:gap-2" : "gap-1", "min-w-max h-full w-full flex items-center justify-start md:flex-col pe-5 sm:pe-0")}>
-              {[expandedMode ? null : <button data-element-id={"workspace-logo-button-compact"} onClick={() => {
-          "chat" !== currentTab ? onClickChat?.() : onOpenSidebar?.();
-        }} className={joinClassNames("always-dark" === P ? "sm:hover:bg-white/20" : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20", "flex rounded-[10px] w-9 h-9 items-center justify-center mb-4 shrink-0 transition-colors cursor-default focus:outline-0")}>
-                    {["chat" === currentTab ? <span className={"rounded-lg overflow-hidden w-7 h-7 flex-shrink-0 group-hover:hidden"}>
-                          {hostConfig.logoURL ? <img src={isDarkMode && hostConfig.darkLogoURL || hostConfig.logoURL || "/favicon-192x192.png"} alt={hostConfig.brand} data-element-id={"brand-icon"} className={"w-full h-full object-cover"} /> : <img src={"/logo.png"} alt={"TypingMind"} className={"w-full h-full object-cover"} />}
-                        </span> : null, "chat" === currentTab ? <MirrorInRtlWidthView2 className={joinClassNames("always-dark" === P ? "text-white/70" : "text-slate-900/70 dark:text-white/70", "w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block")} /> : <Account_FillSecondaryfillView className={joinClassNames("always-dark" === P ? "text-white/70" : "text-slate-900/70 dark:text-white/70", "w-[18px] h-[18px] flex-shrink-0")} />]}
-                  </button>, T({
-          icon: ChatStorage_f4,
-          label: CoreI18n._({
-            id: "hIQkLb"
-          }),
-          onClick: onNewChatRequested,
-          elementID: "new-chat-button-in-side-bar",
-          hidden: expandedMode
-        }), T({
-          icon: ChatBubbleIcon,
-          label: CoreI18n._({
-            id: "yMBvq0"
-          }),
-          onClick: () => {
-            onClickChat?.(), onOpenSidebar?.();
-          },
-          elementID: "workspace-tab-search-chats",
-          hidden: expandedMode
-        }), T({
-          icon: ChatBubbleIcon,
-          activeIcon: WidthHeightView3,
-          label: CoreI18n._({
-            id: "yMBvq0"
-          }),
-          onClick: onClickChat,
-          active: "chat" === currentTab,
-          elementID: "workspace-tab-chat",
-          hidden: !expandedMode
-        }), showAgentsTab ? T({
-          icon: ChatbotIcon,
-          activeIcon: WidthHeightView,
-          label: CoreI18n._({
-            id: "Wl6dAR"
-          }),
-          onClick: () => setOpenCharacterList(true),
-          active: "agents" === currentTab,
-          elementID: "workspace-tab-agents"
-        }) : null, isChatFeatureEnabled("promptLibrary", hostConfig.chatFeatures) ? T({
-          icon: ChatStorage_f,
-          activeIcon: WidthHeightView4,
-          label: CoreI18n._({
-            id: "h90C1s"
-          }),
-          onClick: () => setOpenPrompts(true),
-          active: "prompts" === currentTab,
-          elementID: "workspace-tab-prompts"
-        }) : null, isChatFeatureEnabled("usePlugins", hostConfig.chatFeatures) ? T({
-          icon: WidthHeightView25,
-          activeIcon: ModularGridIcon,
-          label: CoreI18n._({
-            id: "LsrvRK"
-          }),
-          onClick: () => openPluginsSettings(true),
-          active: "plugins" === currentTab,
-          elementID: "workspace-tab-plugins"
-        }) : null, isChatFeatureEnabled("modelSettings", hostConfig.chatFeatures) ? T({
-          icon: ChipIcon,
-          activeIcon: WidthHeightView26,
-          label: CoreI18n._({
-            id: "7ztXIW"
-          }),
-          onClick: () => setOpenGlobalModelSettings(true),
-          active: "models" === currentTab,
-          elementID: "workspace-tab-models"
-        }) : null, hostConfig.managed && !hostConfig.allowUserAPIKey ? null : T({
-          icon: FillSecondaryfillView,
-          activeIcon: FillSecondaryfillView9,
-          label: CoreI18n._({
-            id: "qAtAKZ"
-          }),
-          onClick: onClickFiles,
-          active: "files" === currentTab
-        }), I ? T({
-          icon: BookIcon,
-          activeIcon: BookmarkRibbonIcon_f,
-          label: CoreI18n._({
-            id: "RZ3eLt"
-          }),
-          onClick: onClickMemories,
-          active: "memories" === currentTab
-        }) : null, hostConfig.managed || hostConfig?.hosted ? null : T({
-          icon: UserGroupIcon,
-          activeIcon: WidthHeightView27,
-          label: CoreI18n._({
-            id: "h7XMSb"
-          }),
-          onClick: onClickTeams,
-          active: "teams" === currentTab,
-          elementID: "workspace-tab-teams"
-        }), null, T({
-          icon: SettingsGearIcon,
-          activeIcon: TrainingDataFileUploader_f,
-          label: CoreI18n._({
-            id: "Ip8Za6"
-          }),
-          onClick: onClickSettings,
-          active: "settings" === currentTab,
-          elementID: "workspace-tab-settings"
-        })]}
-            </div>}
-        </div>, <div className={"flex shrink-0 items-center gap-1 md:flex-col"}>
-          {[<ChangelogButton showChangelog={A} currentVersion={hostConfig.vercelGitSHA} small={!expandedMode} />, <WorkspaceProfileButtonView hostConfig={hostConfig} setOpenBackupSync={setOpenBackupSync} setOpenCloudLoginPopup={setOpenCloudLoginPopup} setOpenAccountPopup={setOpenAccountPopup} setOpenBuy={setOpenBuy} licensePayload={licensePayload} setOpenSupportPopup={setOpenSupportPopup} setOpenAPIKeysPopup={setOpenAPIKeysPopup} hasAPIKey={hasAPIKey} small={!expandedMode} />]}
-        </div>]}
-    </div>;
+      iconClassName,
+    }) => (
+      <button
+        data-element-id={elementID}
+        data-tooltip-id="global"
+        data-tooltip-content={expandedMode ? void 0 : label2}
+        data-tooltip-place={inlineEndPlace}
+        aria-label={expandedMode ? void 0 : label2}
+        className={joinClassNames(
+          className,
+          "always-dark" === P
+            ? active
+              ? "text-white bg-white/20"
+              : "text-white/70 sm:hover:bg-white/20"
+            : active
+              ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
+              : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20",
+          expandedMode
+            ? "inline-flex rounded-xl px-0.5 py-1.5 flex-col justify-start items-center gap-1 md:gap-1.5 flex-1 md:flex-none md:w-full min-w-[62px] md:min-w-0 h-12 md:min-h-[50px] md:h-fit"
+            : "flex rounded-[10px] w-9 h-9 items-center justify-center",
+          "shrink-0 transition-colors cursor-default focus:outline-0",
+          hidden ? "hidden" : "",
+        )}
+        onClick={onClick}
+      >
+        {(0, ReactJsxRuntime.jsx)((active && activeIcon) || icon2, {
+          className: joinClassNames(
+            iconClassName || (expandedMode ? "w-4 h-4" : "w-[18px] h-[18px]"),
+            "flex-shrink-0",
+          ),
+        })}
+        {expandedMode ? (
+          <span
+            className={joinClassNames(
+              active ? "font-semibold" : "font-normal",
+              M[elementID] || "text-xs",
+              "mx-auto shrink-0 self-stretch text-center leading-4 whitespace-nowrap overflow-hidden text-ellipsis w-full md:w-[58px]",
+            )}
+          >
+            {label2}
+          </span>
+        ) : null}
+      </button>
+    );
+  return (
+    <div
+      data-element-id="workspace-bar"
+      onClick={(e) => {
+        let s = e.currentTarget.contains(e.target);
+        expandedMode ||
+          !s ||
+          e.target.closest("button") ||
+          e.target.closest('[role="button"]') ||
+          onExpand?.();
+      }}
+      className={joinClassNames(
+        "always-dark" === P
+          ? "bg-[--workspace-color]"
+          : expandedMode
+            ? "bg-slate-100 dark:bg-[--workspace-color]"
+            : "border-e border-slate-100 dark:border-white/10 bg-white dark:bg-[--main-dark-color] hover:bg-slate-50 dark:hover:bg-[--workspace-color] transition-colors",
+        "group absolute start-0 bottom-0 w-screen h-[var(--workspace-height)] pb-safe md:h-svh md:top-0 md:w-[--workspace-width] md:flex-col gap-x-3 md:gap-x-4 justify-between z-[70] pt-0 ps-1 pe-2 md:px-1 hide-when-print bg-[var(--workspace-color)]",
+        expandedMode
+          ? "flex md:py-2 "
+          : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
+      )}
+    >
+      <div
+        style={{
+          msOverflowStyle: "none",
+          scrollbarWidth: "none",
+        }}
+        className="fade-right-edge flex-1 overflow-x-auto scrollbar-hide flex items-center justify-start sm:block"
+      >
+        <div
+          className={joinClassNames(
+            expandedMode ? "gap-1 md:gap-2" : "gap-1",
+            "min-w-max h-full w-full flex items-center justify-start md:flex-col pe-5 sm:pe-0",
+          )}
+        >
+          {expandedMode ? null : (
+            <button
+              data-element-id="workspace-logo-button-compact"
+              onClick={() => {
+                "chat" !== currentTab ? onClickChat?.() : onOpenSidebar?.();
+              }}
+              className={joinClassNames(
+                "always-dark" === P
+                  ? "sm:hover:bg-white/20"
+                  : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20",
+                "flex rounded-[10px] w-9 h-9 items-center justify-center mb-4 shrink-0 transition-colors cursor-default focus:outline-0",
+              )}
+            >
+              {"chat" === currentTab ? (
+                <span className="rounded-lg overflow-hidden w-7 h-7 flex-shrink-0 group-hover:hidden">
+                  {hostConfig.logoURL ? (
+                    <img
+                      src={
+                        (isDarkMode && hostConfig.darkLogoURL) ||
+                        hostConfig.logoURL ||
+                        "/favicon-192x192.png"
+                      }
+                      alt={hostConfig.brand}
+                      data-element-id="brand-icon"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src="/logo.png"
+                      alt="TypingMind"
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                </span>
+              ) : null}
+              {"chat" === currentTab ? (
+                <MirrorInRtlWidthView2
+                  className={joinClassNames(
+                    "always-dark" === P
+                      ? "text-white/70"
+                      : "text-slate-900/70 dark:text-white/70",
+                    "w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block",
+                  )}
+                />
+              ) : (
+                <Account_FillSecondaryfillView
+                  className={joinClassNames(
+                    "always-dark" === P
+                      ? "text-white/70"
+                      : "text-slate-900/70 dark:text-white/70",
+                    "w-[18px] h-[18px] flex-shrink-0",
+                  )}
+                />
+              )}
+            </button>
+          )}
+          {T({
+            icon: PlusIcon,
+            label: CoreI18n._({
+              id: "hIQkLb",
+            }),
+            onClick: onNewChatRequested,
+            elementID: "new-chat-button-in-side-bar",
+            hidden: expandedMode,
+          })}
+          {T({
+            icon: ChatBubbleIcon,
+            label: CoreI18n._({
+              id: "yMBvq0",
+            }),
+            onClick: () => {
+              onClickChat?.();
+              onOpenSidebar?.();
+            },
+            elementID: "workspace-tab-search-chats",
+            hidden: expandedMode,
+          })}
+          {T({
+            icon: ChatBubbleIcon,
+            activeIcon: ChatBubbleDotsIcon,
+            label: CoreI18n._({
+              id: "yMBvq0",
+            }),
+            onClick: onClickChat,
+            active: "chat" === currentTab,
+            elementID: "workspace-tab-chat",
+            hidden: !expandedMode,
+          })}
+          {showAgentsTab
+            ? T({
+                icon: ChatbotIcon,
+                activeIcon: RobotChatIcon,
+                label: CoreI18n._({
+                  id: "Wl6dAR",
+                }),
+                onClick: () => setOpenCharacterList(true),
+                active: "agents" === currentTab,
+                elementID: "workspace-tab-agents",
+              })
+            : null}
+          {isChatFeatureEnabled("promptLibrary", hostConfig.chatFeatures)
+            ? T({
+                icon: ChatStorage_f,
+                activeIcon: BookmarkBookIcon,
+                label: CoreI18n._({
+                  id: "h90C1s",
+                }),
+                onClick: () => setOpenPrompts(true),
+                active: "prompts" === currentTab,
+                elementID: "workspace-tab-prompts",
+              })
+            : null}
+          {isChatFeatureEnabled("usePlugins", hostConfig.chatFeatures)
+            ? T({
+                icon: BlocksIcon,
+                activeIcon: ModularGridIcon,
+                label: CoreI18n._({
+                  id: "LsrvRK",
+                }),
+                onClick: () => openPluginsSettings(true),
+                active: "plugins" === currentTab,
+                elementID: "workspace-tab-plugins",
+              })
+            : null}
+          {isChatFeatureEnabled("modelSettings", hostConfig.chatFeatures)
+            ? T({
+                icon: ChipIcon,
+                activeIcon: ProcessorChipIcon,
+                label: CoreI18n._({
+                  id: "7ztXIW",
+                }),
+                onClick: () => setOpenGlobalModelSettings(true),
+                active: "models" === currentTab,
+                elementID: "workspace-tab-models",
+              })
+            : null}
+          {hostConfig.managed && !hostConfig.allowUserAPIKey
+            ? null
+            : T({
+                icon: FillSecondaryfillView,
+                activeIcon: FillSecondaryfillView9,
+                label: CoreI18n._({
+                  id: "qAtAKZ",
+                }),
+                onClick: onClickFiles,
+                active: "files" === currentTab,
+              })}
+          {I
+            ? T({
+                icon: BookIcon,
+                activeIcon: BookmarkRibbonIcon,
+                label: CoreI18n._({
+                  id: "RZ3eLt",
+                }),
+                onClick: onClickMemories,
+                active: "memories" === currentTab,
+              })
+            : null}
+          {hostConfig.managed || hostConfig?.hosted
+            ? null
+            : T({
+                icon: UserGroupIcon,
+                activeIcon: WidthHeightView27,
+                label: CoreI18n._({
+                  id: "h7XMSb",
+                }),
+                onClick: onClickTeams,
+                active: "teams" === currentTab,
+                elementID: "workspace-tab-teams",
+              })}
+          {null}
+          {T({
+            icon: SettingsGearIcon,
+            activeIcon: GearIcon,
+            label: CoreI18n._({
+              id: "Ip8Za6",
+            }),
+            onClick: onClickSettings,
+            active: "settings" === currentTab,
+            elementID: "workspace-tab-settings",
+          })}
+        </div>
+      </div>
+      <div className="flex shrink-0 items-center gap-1 md:flex-col">
+        <ChangelogButton
+          showChangelog={A}
+          currentVersion={hostConfig.vercelGitSHA}
+          small={!expandedMode}
+        />
+        <WorkspaceProfileButtonView
+          hostConfig={hostConfig}
+          setOpenBackupSync={setOpenBackupSync}
+          setOpenCloudLoginPopup={setOpenCloudLoginPopup}
+          setOpenAccountPopup={setOpenAccountPopup}
+          setOpenBuy={setOpenBuy}
+          licensePayload={licensePayload}
+          setOpenSupportPopup={setOpenSupportPopup}
+          setOpenAPIKeysPopup={setOpenAPIKeysPopup}
+          hasAPIKey={hasAPIKey}
+          small={!expandedMode}
+        />
+      </div>
+    </div>
+  );
 }

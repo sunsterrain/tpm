@@ -1,69 +1,74 @@
-import { PendingCallDeduplication_f } from "./PendingCallDeduplication.jsx";
-import { Storage_T } from "../Storage.jsx";
+import { PendingCallDeduplication } from "./PendingCallDeduplication.jsx";
+import { getAppStorage } from "../Storage.jsx";
 let n = "CLIENT_CACHE_",
   i = new Map(),
-  o = async t => {
-    let e = await Storage_T().get(n + t);
+  getCachedValue = async (t) => {
+    let e = await getAppStorage().get(n + t);
     if (!e) return null;
-    let {
-      expireAt,
-      value
-    } = e;
-    return !expireAt || expireAt < Date.now() ? (await Storage_T().del(n + t), null) : e;
+    let { expireAt, value } = e;
+    return !expireAt || expireAt < Date.now()
+      ? (await getAppStorage().del(n + t), null)
+      : e;
   };
-async function a() {
-  let t = Storage_T(),
-    e = (await t.keys()).filter(t => t.startsWith(n));
-  if (0 === e.length) return {
-    deleted: 0,
-    total: 0
-  };
+async function purgeExpiredClientCache() {
+  let t = getAppStorage(),
+    e = (await t.keys()).filter((t) => t.startsWith(n));
+  if (0 === e.length)
+    return {
+      deleted: 0,
+      total: 0,
+    };
   let i = await t.getMany(e),
     o = Date.now(),
     a = [];
   for (let t = 0; t < e.length; t++) {
     let r = i[t];
-    r && r.expireAt && !(r.expireAt < o) || a.push(e[t]);
+    (r && r.expireAt && !(r.expireAt < o)) || a.push(e[t]);
   }
-  return a.length > 0 && (await t.delMany(a)), {
+  a.length > 0 && (await t.delMany(a));
+  return {
     deleted: a.length,
-    total: e.length
+    total: e.length,
   };
 }
 let handleCacheKeyCacheGroup = async ({
   cacheKey,
   cacheGroup,
   expireInSeconds,
-  value
+  value,
 }) => {
   let a = Date.now() + 1e3 * expireInSeconds;
-  await Storage_T().set(n + cacheKey, {
+  await getAppStorage().set(n + cacheKey, {
     expireAt: a,
     value,
-    cacheGroup
+    cacheGroup,
   });
 };
 async function handleCacheKeyCacheGroup2({
   cacheKey,
   cacheGroup,
   expireInSeconds,
-  fn: a
+  fn: a,
 }) {
   if (!cacheKey) throw Error("cacheKey is required");
-  if (cacheKey.length > 1e3) throw Error("cacheKey cannot be longer than 1000 characters");
-  let l = await o(cacheKey);
-  return l ? l.value : await PendingCallDeduplication_f({
-    pendingCalls: i,
-    key: cacheKey,
-    fn: async () => {
-      let e = await a();
-      return await handleCacheKeyCacheGroup({
-        cacheKey,
-        cacheGroup,
-        expireInSeconds,
-        value: e
-      }), e;
-    }
-  });
+  if (cacheKey.length > 1e3)
+    throw Error("cacheKey cannot be longer than 1000 characters");
+  let l = await getCachedValue(cacheKey);
+  return l
+    ? l.value
+    : await PendingCallDeduplication({
+        pendingCalls: i,
+        key: cacheKey,
+        fn: async () => {
+          let e = await a();
+          await handleCacheKeyCacheGroup({
+            cacheKey,
+            cacheGroup,
+            expireInSeconds,
+            value: e,
+          });
+          return e;
+        },
+      });
 }
-export { handleCacheKeyCacheGroup2, a as K, o as m };
+export { handleCacheKeyCacheGroup2, purgeExpiredClientCache, getCachedValue };

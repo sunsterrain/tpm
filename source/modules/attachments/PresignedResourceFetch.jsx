@@ -1,85 +1,115 @@
 import * as ProcessImport from "process";
-import { handleCacheKeyCacheGroup2, m as ClientCache_m } from "../state/ClientCache.jsx";
-import { PublicNetworkAddressValidation_C, PublicNetworkAddressValidation_A } from "../state/PublicNetworkAddressValidation.jsx";
+import {
+  handleCacheKeyCacheGroup2,
+  getCachedValue,
+} from "../state/ClientCache.jsx";
+import {
+  fetchUrl,
+  BlockedAddressError,
+} from "../state/PublicNetworkAddressValidation.jsx";
 let PresignedResourceFetchApi;
 ProcessImport;
 let n = {
-    "Cache-Control": "no-cache"
+    "Cache-Control": "no-cache",
   },
   i = false,
-  o = t => {
+  o = (t) => {
     let uRL = new URL(t);
-    return uRL.searchParams.delete("presign_token"), "file-blob-" + uRL.toString();
+    uRL.searchParams.delete("presign_token");
+    return "file-blob-" + uRL.toString();
   },
-  handleUrlBlob = async ({
-    url,
-    blob
-  }) => {
-    if (url && blob instanceof Blob) try {
-      await handleCacheKeyCacheGroup2({
-        cacheKey: o(url),
-        cacheGroup: "file_blobs",
-        expireInSeconds: 604800,
-        fn: async () => blob
-      });
-    } catch (error) {
-      console.warn("Unable to cache uploaded file:", error);
-    }
+  handleUrlBlob = async ({ url, blob }) => {
+    if (url && blob instanceof Blob)
+      try {
+        await handleCacheKeyCacheGroup2({
+          cacheKey: o(url),
+          cacheGroup: "file_blobs",
+          expireInSeconds: 604800,
+          fn: async () => blob,
+        });
+      } catch (error) {
+        console.warn("Unable to cache uploaded file:", error);
+      }
   },
-  s = async t => {
+  readCachedFileBlob = async (t) => {
     if (!t) return null;
     try {
-      let r = await ClientCache_m(o(t));
+      let r = await getCachedValue(o(t));
       return r?.value instanceof Blob ? r.value : null;
     } catch (error) {
-      return console.warn("Unable to read cached file:", error), null;
+      console.warn("Unable to read cached file:", error);
+      return null;
     }
   },
   f = async (t, e) => {
-    if ((!e.redirect || "follow" === e.redirect) && !i) try {
-      let r,
-        n = await fetch(((r = new URL(t, window.location.href)).searchParams.set("cors", "1"), r.toString()), e);
-      if (!(n.redirected && !n.ok)) return n;
-    } catch (error) {
-      if ("AbortError" === error.name) throw error;
-      i = true;
-    }
+    if ((!e.redirect || "follow" === e.redirect) && !i)
+      try {
+        let r,
+          n = await fetch(
+            ((r = new URL(t, window.location.href)).searchParams.set(
+              "cors",
+              "1",
+            ),
+            r.toString()),
+            e,
+          );
+        if (!(n.redirected && !n.ok)) return n;
+      } catch (error) {
+        if ("AbortError" === error.name) throw error;
+        i = true;
+      }
     return fetch(t, {
       ...e,
-      headers: n
+      headers: n,
     });
   },
   l = async (t, e = {}) => {
     e.signal?.throwIfAborted();
-    let i = await s(t);
-    return (e.signal?.throwIfAborted(), i) ? new Response(i) : String(t).startsWith("data:") ? fetch(t, e) : (t => {
-      try {
-        return new URL(t, window.location.href).pathname.includes("/api/sync-v2/blobs/");
-      } catch {
-        return false;
-      }
-    })(t) ? f(t, e) : PublicNetworkAddressValidation_C(t, {
-      ...e,
-      headers: n
-    });
+    let i = await readCachedFileBlob(t);
+    return (e.signal?.throwIfAborted(), i)
+      ? new Response(i)
+      : String(t).startsWith("data:")
+        ? fetch(t, e)
+        : ((t) => {
+              try {
+                return new URL(t, window.location.href).pathname.includes(
+                  "/api/sync-v2/blobs/",
+                );
+              } catch {
+                return false;
+              }
+            })(t)
+          ? f(t, e)
+          : fetchUrl(t, {
+              ...e,
+              headers: n,
+            });
   },
-  u = t => new Promise(e => setTimeout(e, t)),
+  u = (t) => new Promise((e) => setTimeout(e, t)),
   h = async (t, e = 3, n = 2e3) => {
-    for (let i = 0; i < e; i++) try {
-      return await t();
-    } catch (error) {
-      if ("AbortError" === error.name || error instanceof PublicNetworkAddressValidation_A || i === e - 1) throw error;
-      let t = i * n;
-      console.warn(`Attempt ${i + 1} failed, retrying in ${t}ms...`, error), await u(t);
-    }
+    for (let i = 0; i < e; i++)
+      try {
+        return await t();
+      } catch (error) {
+        if (
+          "AbortError" === error.name ||
+          error instanceof BlockedAddressError ||
+          i === e - 1
+        )
+          throw error;
+        let t = i * n;
+        console.warn(`Attempt ${i + 1} failed, retrying in ${t}ms...`, error);
+        await u(t);
+      }
   },
-  c = t => {
+  c = (t) => {
     let e = new Map();
     return async (...r) => {
       let n = JSON.stringify(r);
       if (e.has(n)) return e.get(n);
       let i = await t(...r);
-      return e.set(n, i), i;
+      e.set(n, i);
+      return i;
     };
   },
   p = async function (t, e = {}) {
@@ -92,34 +122,42 @@ let n = {
       return new Promise((t, e) => {
         fileReader.onload = function (e) {
           t(e.target.result);
-        }, fileReader.onerror = function (t) {
+        };
+        fileReader.onerror = function (t) {
           e(t);
-        }, fileReader.readAsDataURL(n);
+        };
+        fileReader.readAsDataURL(n);
       });
     });
   },
   g = c(p),
-  y = c(async function (t) {
+  fetchPresignedText = c(async function (t) {
     return await h(async () => {
       let e = await l(t);
       if (!e.ok) throw Error(`HTTP error! status: ${e.status}`);
       return await e.text();
     });
   }),
-  d = c(async function (t) {
+  fetchPresignedBlob = c(async function (t) {
     return await h(async () => {
       let e = await l(t);
       if (!e.ok) throw Error(`HTTP error! status: ${e.status}`);
       return await e.blob();
     });
   });
-const PresignedResourceFetch_D = (t, e) => e ? p(t, e) : g(t);
+const fetchResourceBlob = (t, e) => (e ? p(t, e) : g(t));
 PresignedResourceFetchApi = {
   J: handleUrlBlob,
-  D: PresignedResourceFetch_D,
-  p: d,
-  E: y,
-  U: s
+  D: fetchResourceBlob,
+  p: fetchPresignedBlob,
+  E: fetchPresignedText,
+  U: readCachedFileBlob,
 };
 export { PresignedResourceFetchApi };
-export { d as p, y as E, handleUrlBlob, PresignedResourceFetch_D, s as U };
+export {
+  fetchPresignedBlob,
+  fetchPresignedText,
+  handleUrlBlob,
+  fetchResourceBlob,
+  readCachedFileBlob,
+};

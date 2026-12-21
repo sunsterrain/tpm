@@ -33,10 +33,7 @@
     "releaseDate": "2026-09-21",
     "knowledgeCutoffDate": "2026-05",
     "maxOutputTokens": 500000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "xai/grok-4.6",
@@ -72,10 +69,7 @@
     "releaseDate": "2026-08-12",
     "knowledgeCutoffDate": "2026-02-01",
     "maxOutputTokens": 500000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "xai/grok-4.5",
@@ -110,10 +104,7 @@
     },
     "releaseDate": "2026-07-08",
     "maxOutputTokens": 500000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "xai/grok-4.3",
@@ -148,10 +139,7 @@
     },
     "releaseDate": "2026-04-17",
     "maxOutputTokens": 30000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "xai/grok-build-0.1",
@@ -186,10 +174,7 @@
     },
     "releaseDate": "2026-04-16",
     "maxOutputTokens": 256000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "xai/grok-4.20-0309-non-reasoning",
@@ -209,12 +194,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": false,
     "cost": {
       "prompt": 0.00125,
@@ -223,10 +203,7 @@
     },
     "releaseDate": "2026-03-09",
     "maxOutputTokens": 30000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "xai/grok-4.20-0309-reasoning",
@@ -261,10 +238,7 @@
     },
     "releaseDate": "2026-03-09",
     "maxOutputTokens": 30000,
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH",
-      "PROVIDER_CODE_EXECUTION"
-    ]
+    "providerTools": ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
   },
   {
     "id": "xai/grok-4.20-multi-agent-0309",
@@ -318,12 +292,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0002,
@@ -352,12 +321,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0002,
@@ -386,12 +350,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0002,
@@ -420,12 +379,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0002,
@@ -454,12 +408,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0002,
@@ -488,12 +437,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.003,
@@ -522,12 +466,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.003,
@@ -556,12 +495,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.005,
@@ -590,12 +524,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.005,
@@ -624,12 +553,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.003,
@@ -658,12 +582,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0003,
@@ -692,12 +611,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0006,
@@ -726,12 +640,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0006,
@@ -760,12 +669,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.0003,
@@ -794,12 +698,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.002,
@@ -828,12 +727,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.005,
@@ -862,12 +756,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.005,
@@ -896,12 +785,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.002,
@@ -930,12 +814,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.002,
@@ -964,12 +843,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.002,
@@ -998,12 +872,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.002,
@@ -1032,12 +901,7 @@
     "reasoningSupported": false,
     "thinkingSupported": false,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "deprecated": true,
     "cost": {
       "prompt": 0.002,

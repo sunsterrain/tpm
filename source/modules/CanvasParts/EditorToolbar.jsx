@@ -1,12 +1,32 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { ReplyIcon } from "../icons/ReplyIcon.jsx";
-import { useLexicalComposerContext, $getSelection, $isRangeSelection, $convertToMarkdownString, um, $convertFromMarkdownString, $createRangeSelection, $setSelection, LabelActiveView, UNDO_COMMAND, REDO_COMMAND, $getRoot, $generateHtmlFromNodes } from "../Canvas.jsx";
+import {
+  useLexicalComposerContext,
+  $getSelection,
+  $isRangeSelection,
+  $convertToMarkdownString,
+  canvasMarkdownTransformers,
+  $convertFromMarkdownString,
+  $createRangeSelection,
+  $setSelection,
+  LabelActiveView,
+  UNDO_COMMAND,
+  REDO_COMMAND,
+  $getRoot,
+  $generateHtmlFromNodes,
+} from "../Canvas.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Menu, MenuButton, MenuItems, MenuItem, Transition } from "@headlessui/react";
+import {
+  Menu,
+  MenuButton,
+  MenuItems,
+  MenuItem,
+  Transition,
+} from "@headlessui/react";
 import * as React from "react";
 import { EditorRefView } from "./EditorRefView.jsx";
 import { LoadingOnRewriteView } from "./LoadingOnRewriteView.jsx";
@@ -21,14 +41,11 @@ export function EditorToolbar({
   rawContent,
   onRawUndo,
   onRawRedo,
-  editorRef
+  editorRef,
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
     [loading, setLoading] = React.useState(false),
-    f = ({
-      prompt,
-      fullyRewrite = true
-    } = {}) => {
+    f = ({ prompt, fullyRewrite = true } = {}) => {
       lexicalComposerContext.update(async () => {
         let n = $getSelection();
         if ($isRangeSelection(n)) {
@@ -36,210 +53,372 @@ export function EditorToolbar({
           try {
             let anchor = n.anchor,
               focus = n.focus;
-            setLoading(true), lexicalComposerContext.setEditable(false);
+            setLoading(true);
+            lexicalComposerContext.setEditable(false);
             let s = await onRewrite({
               prompt,
               selectedText: fullyRewrite ? void 0 : i,
-              content: $convertToMarkdownString(um)
+              content: $convertToMarkdownString(canvasMarkdownTransformers),
             });
-            fullyRewrite ? lexicalComposerContext.update(() => {
-              $convertFromMarkdownString(s, um);
-            }) : lexicalComposerContext.update(() => {
-              let e = $createRangeSelection();
-              e.anchor.set(anchor.key, anchor.offset, anchor.type), e.focus.set(focus.key, focus.offset, focus.type), $setSelection(e), $getSelection().insertText(s);
-            });
+            fullyRewrite
+              ? lexicalComposerContext.update(() => {
+                  $convertFromMarkdownString(s, canvasMarkdownTransformers);
+                })
+              : lexicalComposerContext.update(() => {
+                  let e = $createRangeSelection();
+                  e.anchor.set(anchor.key, anchor.offset, anchor.type);
+                  e.focus.set(focus.key, focus.offset, focus.type);
+                  $setSelection(e);
+                  $getSelection().insertText(s);
+                });
           } catch (error) {
-            toast.error(i18n._({
-              id: "DIdVXY"
-            })), console.error(error);
+            toast.error(
+              i18n._({
+                id: "DIdVXY",
+              }),
+            );
+            console.error(error);
           } finally {
-            setLoading(false), lexicalComposerContext.setEditable(true);
+            setLoading(false);
+            lexicalComposerContext.setEditable(true);
           }
         }
       });
     },
-    h = () => isRaw ? rawContent : lexicalComposerContext.getEditorState().read(() => $convertToMarkdownString(um)),
+    h = () =>
+      isRaw
+        ? rawContent
+        : lexicalComposerContext
+            .getEditorState()
+            .read(() => $convertToMarkdownString(canvasMarkdownTransformers)),
     [p, m] = React.useState(null),
-    _ = [{
-      label: i18n._({
-        id: "xTY2A5"
-      }),
-      prompt: "Make it shorter"
-    }, {
-      label: i18n._({
-        id: "rRLXT4"
-      }),
-      prompt: "Make it longer"
-    }, {
-      label: i18n._({
-        id: "mk1nRo"
-      }),
-      prompt: "Make it friendlier"
-    }, {
-      label: i18n._({
-        id: "a0DzB4"
-      }),
-      prompt: "Make it more professional"
-    }];
-  return <fieldset disabled={loading} className={"sticky top-0 start-0 z-20 min-w-0"}>
-      {[!onRewrite || isRaw || p ? null : <EditorRefView editorRef={editorRef}>
-            {loading ? null : <LoadingOnRewriteView variant={"black"} loading={loading} onRewrite={e => f({
-        prompt: e,
-        fullyRewrite: false
-      })} onEnterCustomPrompt={() => m({
-        fullyRewrite: false
-      })} actions={[{
+    _ = [
+      {
         label: i18n._({
-          id: "ebxFoX"
+          id: "xTY2A5",
         }),
-        prompt: "Make it shorter"
-      }, {
+        prompt: "Make it shorter",
+      },
+      {
         label: i18n._({
-          id: "rt3dUx"
+          id: "rRLXT4",
         }),
-        prompt: "Make it longer"
-      }, {
+        prompt: "Make it longer",
+      },
+      {
         label: i18n._({
-          id: "gCwTrH"
+          id: "mk1nRo",
         }),
-        prompt: "Make it friendlier"
-      }, {
+        prompt: "Make it friendlier",
+      },
+      {
         label: i18n._({
-          id: "XckBJl"
+          id: "a0DzB4",
         }),
-        prompt: "Make it more professional"
-      }]} />}
-          </EditorRefView>, <div className={"relative min-h-[44px] flex flex-col justify-center bg-white dark:bg-zinc-900 border-b border-gray-200"}>
-          {[<div className={p ? "invisible" : void 0}>
-              {<ExtraFormattingRewriteActionsView disabled={loading || isRaw} rewriteActions={onRewrite ? [{
-          label: i18n._({
-            id: "HLaotW"
-          }),
-          onClick: () => f()
-        }, ..._.map(e => ({
-          label: e.label,
-          onClick: () => f({
-            prompt: e.prompt
-          })
-        })), {
-          label: i18n._({
-            id: "9oAIYm"
-          }),
-          onClick: () => m({
-            fullyRewrite: true
-          })
-        }] : []} extraFormatting={onRewrite ? <ReactJsxRuntime.Fragment>
-                        {<LoadingOnRewriteView loading={loading || isRaw} onRewrite={e => f({
-            prompt: e
-          })} onEnterCustomPrompt={() => m({
-            fullyRewrite: true
-          })} actions={_} />}
-                      </ReactJsxRuntime.Fragment> : null}>
-                  {[<div className={"flex shrink-0 items-center"}>
-                      {[<LabelActiveView label={i18n._({
-              id: "hgNOt7"
-            })} disabled={loading} onClick={() => {
-              isRaw ? onRawUndo() : lexicalComposerContext.dispatchCommand(UNDO_COMMAND);
-            }}>
-                          {<ReplyIcon className={"h-4 w-4"} />}
-                        </LabelActiveView>, <LabelActiveView label={i18n._({
-              id: "lJLwnC"
-            })} disabled={loading} onClick={() => {
-              isRaw ? onRawRedo() : lexicalComposerContext.dispatchCommand(REDO_COMMAND);
-            }}>
-                          {<ReplyIcon className={"h-4 w-4 -scale-x-100"} />}
-                        </LabelActiveView>]}
-                    </div>, <div className={"ms-auto h-9 shrink-0 flex border border-gray-300 dark:border-gray-500 rounded-md overflow-hidden"}>
-                      {[<button type={"button"} onClick={onToggleEditor} disabled={loading} className={"px-2 text-xs whitespace-nowrap enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 font-semibold disabled:opacity-50"}>
-                          {isRaw ? <Trans id={"31U9gv"} /> : <Trans id={"-VGsS5"} />}
-                        </button>, <div className={"w-[1px] self-stretch bg-gray-300 dark:bg-gray-500"} />, <Menu as={"div"} className={"relative flex text-start ms-auto z-10"}>
-                          {[<MenuButton disabled={loading} aria-label={i18n._({
-                id: "xAKWtG"
-              })} className={"px-2 enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 disabled:opacity-50"}>
-                              {<MoreVerticalIcon className={"w-4 h-4"} />}
-                            </MenuButton>, <Transition as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
-                              {<MenuItems modal={false} portal={true} anchor={"bottom center"} className={"overflow-hidden z-[70] mt-2 origin-top-right divide-y divide-gray-100 dark:divide-gray-700 rounded-md bg-white dark:bg-zinc-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"}>
-                                  {<div className={"inline-flex flex-col"}>
-                                      {[{
+        prompt: "Make it more professional",
+      },
+    ];
+  return (
+    <fieldset disabled={loading} className="sticky top-0 start-0 z-20 min-w-0">
+      {!onRewrite || isRaw || p ? null : (
+        <EditorRefView editorRef={editorRef}>
+          {loading ? null : (
+            <LoadingOnRewriteView
+              variant="black"
+              loading={loading}
+              onRewrite={(e) =>
+                f({
+                  prompt: e,
+                  fullyRewrite: false,
+                })
+              }
+              onEnterCustomPrompt={() =>
+                m({
+                  fullyRewrite: false,
+                })
+              }
+              actions={[
+                {
+                  label: i18n._({
+                    id: "ebxFoX",
+                  }),
+                  prompt: "Make it shorter",
+                },
+                {
+                  label: i18n._({
+                    id: "rt3dUx",
+                  }),
+                  prompt: "Make it longer",
+                },
+                {
+                  label: i18n._({
+                    id: "gCwTrH",
+                  }),
+                  prompt: "Make it friendlier",
+                },
+                {
+                  label: i18n._({
+                    id: "XckBJl",
+                  }),
+                  prompt: "Make it more professional",
+                },
+              ]}
+            />
+          )}
+        </EditorRefView>
+      )}
+      <div className="relative min-h-[44px] flex flex-col justify-center bg-white dark:bg-zinc-900 border-b border-gray-200">
+        <div className={p ? "invisible" : void 0}>
+          <ExtraFormattingRewriteActionsView
+            disabled={loading || isRaw}
+            rewriteActions={
+              onRewrite
+                ? [
+                    {
                       label: i18n._({
-                        id: "p3ndmE"
+                        id: "HLaotW",
                       }),
-                      onClick: () => {
-                        let e = h();
-                        navigator.clipboard.writeText(e).then(() => {
-                          toast.success(i18n._({
-                            id: "s4b7mG"
-                          }));
-                        }).catch(e => {
-                          console.error(e), toast.error(i18n._({
-                            id: "Lgnubj"
-                          }));
-                        });
-                      }
-                    }, {
+                      onClick: () => f(),
+                    },
+                    ..._.map((e) => ({
+                      label: e.label,
+                      onClick: () =>
+                        f({
+                          prompt: e.prompt,
+                        }),
+                    })),
+                    {
                       label: i18n._({
-                        id: "XH5xdq"
+                        id: "9oAIYm",
                       }),
-                      onClick: () => {
-                        lexicalComposerContext.read(() => {
-                          let e = $getRoot(),
-                            t = $generateHtmlFromNodes(lexicalComposerContext),
-                            n = e.getTextContent(),
-                            r = new ClipboardItem({
-                              "text/html": new Blob([t], {
-                                type: "text/html"
-                              }),
-                              "text/plain": new Blob([n], {
-                                type: "text/plain"
-                              })
-                            });
-                          navigator.clipboard.write([r]).then(() => {
-                            toast.success(i18n._({
-                              id: "1KhOvx"
-                            }));
-                          }).catch(e => {
-                            console.error(e), toast.error(i18n._({
-                              id: "bUwdFY"
-                            }));
-                          });
-                        });
-                      },
-                      disabled: isRaw
-                    }, {
-                      label: i18n._({
-                        id: "Lp1xU1"
-                      }),
-                      onClick: () => {
-                        let e = new Blob([h()], {
-                            type: "text/markdown"
+                      onClick: () =>
+                        m({
+                          fullyRewrite: true,
+                        }),
+                    },
+                  ]
+                : []
+            }
+            extraFormatting={
+              onRewrite ? (
+                <ReactJsxRuntime.Fragment>
+                  <LoadingOnRewriteView
+                    loading={loading || isRaw}
+                    onRewrite={(e) =>
+                      f({
+                        prompt: e,
+                      })
+                    }
+                    onEnterCustomPrompt={() =>
+                      m({
+                        fullyRewrite: true,
+                      })
+                    }
+                    actions={_}
+                  />
+                </ReactJsxRuntime.Fragment>
+              ) : null
+            }
+          >
+            <div className="flex shrink-0 items-center">
+              <LabelActiveView
+                label={i18n._({
+                  id: "hgNOt7",
+                })}
+                disabled={loading}
+                onClick={() => {
+                  isRaw
+                    ? onRawUndo()
+                    : lexicalComposerContext.dispatchCommand(UNDO_COMMAND);
+                }}
+              >
+                <ReplyIcon className="h-4 w-4" />
+              </LabelActiveView>
+              <LabelActiveView
+                label={i18n._({
+                  id: "lJLwnC",
+                })}
+                disabled={loading}
+                onClick={() => {
+                  isRaw
+                    ? onRawRedo()
+                    : lexicalComposerContext.dispatchCommand(REDO_COMMAND);
+                }}
+              >
+                <ReplyIcon className="h-4 w-4 -scale-x-100" />
+              </LabelActiveView>
+            </div>
+            <div className="ms-auto h-9 shrink-0 flex border border-gray-300 dark:border-gray-500 rounded-md overflow-hidden">
+              <button
+                type="button"
+                onClick={onToggleEditor}
+                disabled={loading}
+                className="px-2 text-xs whitespace-nowrap enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 font-semibold disabled:opacity-50"
+              >
+                {isRaw ? <Trans id="31U9gv" /> : <Trans id="-VGsS5" />}
+              </button>
+              <div className="w-[1px] self-stretch bg-gray-300 dark:bg-gray-500" />
+              <Menu as="div" className="relative flex text-start ms-auto z-10">
+                <MenuButton
+                  disabled={loading}
+                  aria-label={i18n._({
+                    id: "xAKWtG",
+                  })}
+                  className="px-2 enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 disabled:opacity-50"
+                >
+                  <MoreVerticalIcon className="w-4 h-4" />
+                </MenuButton>
+                <Transition
+                  as={React.Fragment}
+                  enter="transition ease-out duration-100"
+                  enterFrom="transform opacity-0 scale-95"
+                  enterTo="transform opacity-100 scale-100"
+                  leave="transition ease-in duration-75"
+                  leaveFrom="transform opacity-100 scale-100"
+                  leaveTo="transform opacity-0 scale-95"
+                >
+                  <MenuItems
+                    modal={false}
+                    portal={true}
+                    anchor="bottom center"
+                    className="overflow-hidden z-[70] mt-2 origin-top-right divide-y divide-gray-100 dark:divide-gray-700 rounded-md bg-white dark:bg-zinc-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                  >
+                    <div className="inline-flex flex-col">
+                      {[
+                        {
+                          label: i18n._({
+                            id: "p3ndmE",
                           }),
-                          t = URL.createObjectURL(e),
-                          n = document.createElement("a");
-                        n.href = t, n.download = `message-${Date.now()}.md`, n.click(), URL.revokeObjectURL(t);
-                      }
-                    }].map(e => <MenuItem disabled={e.disabled} key={e.label}>
-                                          {<button onClick={e.onClick} disabled={e.disabled} className={joinClassNames("w-full px-3 py-2 text-sm font-normal cursor-pointer gap-2", "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700", "whitespace-nowrap text-start disabled:opacity-50 disabled:cursor-default", e.className)} key={e.label}>
-                                              {e.label}
-                                            </button>}
-                                        </MenuItem>)}
-                                    </div>}
-                                </MenuItems>}
-                            </Transition>]}
-                        </Menu>, <div className={"w-[1px] self-stretch bg-gray-300 dark:bg-gray-500"} />, loading ? <div className={"px-2 flex items-center"}>
-                            {<LoadingSpinner />}
-                          </div> : <button type={"button"} onClick={onClose} className={"px-3 text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700"}>
-                            {<Trans id={"DPfwMq"} />}
-                          </button>]}
-                    </div>]}
-                </ExtraFormattingRewriteActionsView>}
-            </div>, p ? <div className={"absolute inset-0 flex items-center py-2"}>
-                {<OnSubmitOnCancelView onSubmit={e => {
-          f({
-            prompt: e,
-            fullyRewrite: p.fullyRewrite
-          }), m(null);
-        }} onCancel={() => m(null)} />}
-              </div> : null]}
-        </div>]}
-    </fieldset>;
+                          onClick: () => {
+                            let e = h();
+                            navigator.clipboard
+                              .writeText(e)
+                              .then(() => {
+                                toast.success(
+                                  i18n._({
+                                    id: "s4b7mG",
+                                  }),
+                                );
+                              })
+                              .catch((e) => {
+                                console.error(e);
+                                toast.error(
+                                  i18n._({
+                                    id: "Lgnubj",
+                                  }),
+                                );
+                              });
+                          },
+                        },
+                        {
+                          label: i18n._({
+                            id: "XH5xdq",
+                          }),
+                          onClick: () => {
+                            lexicalComposerContext.read(() => {
+                              let e = $getRoot(),
+                                t = $generateHtmlFromNodes(
+                                  lexicalComposerContext,
+                                ),
+                                n = e.getTextContent(),
+                                r = new ClipboardItem({
+                                  "text/html": new Blob([t], {
+                                    type: "text/html",
+                                  }),
+                                  "text/plain": new Blob([n], {
+                                    type: "text/plain",
+                                  }),
+                                });
+                              navigator.clipboard
+                                .write([r])
+                                .then(() => {
+                                  toast.success(
+                                    i18n._({
+                                      id: "1KhOvx",
+                                    }),
+                                  );
+                                })
+                                .catch((e) => {
+                                  console.error(e);
+                                  toast.error(
+                                    i18n._({
+                                      id: "bUwdFY",
+                                    }),
+                                  );
+                                });
+                            });
+                          },
+                          disabled: isRaw,
+                        },
+                        {
+                          label: i18n._({
+                            id: "Lp1xU1",
+                          }),
+                          onClick: () => {
+                            let e = new Blob([h()], {
+                                type: "text/markdown",
+                              }),
+                              t = URL.createObjectURL(e),
+                              n = document.createElement("a");
+                            n.href = t;
+                            n.download = `message-${Date.now()}.md`;
+                            n.click();
+                            URL.revokeObjectURL(t);
+                          },
+                        },
+                      ].map((e) => (
+                        <MenuItem disabled={e.disabled} key={e.label}>
+                          <button
+                            onClick={e.onClick}
+                            disabled={e.disabled}
+                            className={joinClassNames(
+                              "w-full px-3 py-2 text-sm font-normal cursor-pointer gap-2",
+                              "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
+                              "whitespace-nowrap text-start disabled:opacity-50 disabled:cursor-default",
+                              e.className,
+                            )}
+                            key={e.label}
+                          >
+                            {e.label}
+                          </button>
+                        </MenuItem>
+                      ))}
+                    </div>
+                  </MenuItems>
+                </Transition>
+              </Menu>
+              <div className="w-[1px] self-stretch bg-gray-300 dark:bg-gray-500" />
+              {loading ? (
+                <div className="px-2 flex items-center">
+                  <LoadingSpinner />
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-3 text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700"
+                >
+                  <Trans id="DPfwMq" />
+                </button>
+              )}
+            </div>
+          </ExtraFormattingRewriteActionsView>
+        </div>
+        {p ? (
+          <div className="absolute inset-0 flex items-center py-2">
+            <OnSubmitOnCancelView
+              onSubmit={(e) => {
+                f({
+                  prompt: e,
+                  fullyRewrite: p.fullyRewrite,
+                });
+                m(null);
+              }}
+              onCancel={() => m(null)}
+            />
+          </div>
+        ) : null}
+      </div>
+    </fieldset>
+  );
 }

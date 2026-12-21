@@ -2,11 +2,8 @@ import * as React from "react";
 import "react/jsx-runtime";
 let DirectionProviderApi;
 var i = React.createContext(void 0);
-const Provider = e => {
-  let {
-    dir,
-    children
-  } = e;
+const Provider = (e) => {
+  let { dir, children } = e;
   return <i.Provider value={dir}>{children}</i.Provider>;
 };
 function useDirection(e) {
@@ -15,6 +12,6 @@ function useDirection(e) {
 }
 DirectionProviderApi = {
   Provider,
-  useDirection
+  useDirection,
 };
 export { DirectionProviderApi };

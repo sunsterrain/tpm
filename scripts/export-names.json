@@ -1,0 +1,1060 @@
+{
+ "Account.jsx": {
+  "f": "trackVercelEvent",
+  "Account_$": "XSocialIcon",
+  "Account_e": "CheckCircleIcon",
+  "Account_i": "KeyIcon",
+  "T": "resolveI18nLocale",
+  "ea": "defaultCloudFilesSection",
+  "ek": "formatPaddleAmount",
+  "S": "billingIntervalLabels",
+  "R": "translateSubscriptionStatus",
+  "L": "planIntervalLabels",
+  "A": "planIntervalPerLabels",
+  "eS": "getCloudStoragePlanName",
+  "eL": "getSubscriptionItemAmount",
+  "eA": "getSubscriptionItemCurrency",
+  "eO": "formatStripeAmount",
+  "eM": "syncOptionSections",
+  "ta": "referralBonusHardCapGB"
+ },
+ "ChatStorage.jsx": {
+  "A": "getBlobAsFile",
+  "ChatStorage_a": "appendRandomHexSuffix",
+  "ChatStorage_A": "fetchPublicUrl",
+  "ChatStorage_f9": "getPluginFunctions",
+  "ChatStorage_K": "createMessageBlock",
+  "ChatStorage_r": "hashMessages",
+  "ChatStorage_U": "collectSyncedBlobs",
+  "ChatStorage_Y2": "resolveElevenModelID",
+  "E": "getBlobObjectURL",
+  "G": "getAllBlobIDs",
+  "I": "deleteBlob",
+  "k": "createSearchRegex",
+  "n": "findSearchMatchInChat",
+  "O": "collectLocalBlobAttachments",
+  "T": "chatStorage",
+  "v": "getBlobAsDataURL",
+  "W": "getBlob",
+  "y": "saveBlob",
+  "z": "BLOCK_SOURCE",
+  "ChatStorage_f6": "EqualsIcon",
+  "ChatStorage_f8": "APP_VERSION",
+  "ChatStorage_o": "recordBlobUploadOnChat",
+  "ChatStorage_S": "buildChatPatch",
+  "ChatStorage_Y": "isRevisionDerivedFrom",
+  "ChatStorage_C": "MAX_CHATS_PER_DELTA_UPLOAD",
+  "ChatStorage_P": "MAX_PATCHES_PER_EPOCH",
+  "ChatStorage_$": "MAX_DELTA_UPLOADS_BEFORE_FULL",
+  "d": "withChatLock",
+  "q": "listMessageEntries"
+ },
+ "ChatUtilities.jsx": {
+  "A$": "createNewPlugin",
+  "Al": "isPluginAllowed",
+  "aq": "SIDEBAR_NAV_ITEMS",
+  "B5": "isHtmlOrMarkdownToolMessage",
+  "C": "readZipEntryAsString",
+  "ca": "isInIframe",
+  "CE": "DATA_TYPE_LABELS",
+  "ChatUtilities_$": "buildSkillCatalogueEntry",
+  "ChatUtilities_c": "validateSkillFrontmatter",
+  "ChatUtilities_d": "SKILLS_PLUGIN",
+  "ChatUtilities_I": "MAX_SKILL_RESOURCE_BYTES",
+  "ChatUtilities_m": "parseSkillFrontmatter",
+  "ChatUtilities_O": "buildSkillsPrompt",
+  "ChatUtilities_P": "isInvalidSkillPathSegment",
+  "ChatUtilities_U": "isValidSkillResourcePath",
+  "ChatUtilities_v": "buildSkillPluginFunctions",
+  "eN": "validateUserSettings",
+  "Ev": "EXAMPLE_USER_SETTINGS",
+  "f7": "getHueBackgroundColor",
+  "ff": "clearAllStorageEntries",
+  "fi": "polyfillFindLastIndex",
+  "g0": "migrateUserPromptsToIndexedDB",
+  "h7": "parseChatHash",
+  "hc": "estimatePromptCostUSD",
+  "hq": "registerPasskey",
+  "hV": "DEFAULT_HIDDEN_INPUT_ACTIONS",
+  "iB": "createNewFunction",
+  "Ic": "migrateInstalledPluginsToIndexedDB",
+  "iE": "mapServerPlugins",
+  "iy": "IS_TYPINGMIND_MAC_APP",
+  "Jc": "buildFolderTree",
+  "jH": "toPlainChatMessages",
+  "ju": "mcpConnectFetch",
+  "JU": "escapeJsonString",
+  "K": "getMimeTypeForPath",
+  "Lk": "hasRequiredPluginSettings",
+  "LT": "REVIEW_SITE_BADGES",
+  "Ms": "removeLegacyTokenUsage",
+  "mt": "countUserChats",
+  "nG": "isTouchDevice",
+  "O7": "capitalize",
+  "o8": "encryptSecret",
+  "ON": "getToolCallsFromMessage",
+  "ow": "OPENAI_SPEECH_VOICES",
+  "pz": "DEFAULT_FUNCTION_SPEC",
+  "q$": "formatMessagesAsTranscript",
+  "q0": "isAgentPinned",
+  "Qg": "filterByTitleSearch",
+  "qk": "migrateUserProfileAPIKeys",
+  "QS": "formatTokenCount",
+  "r": "PLUGIN_TYPE_SKILL",
+  "r1": "appendTextToMessage",
+  "rg": "DEFAULT_SPEECH_SETTINGS",
+  "RW": "isSafariBrowser",
+  "rZ": "DATA_TYPE_LABEL_MESSAGES",
+  "s": "SKILL_RUNTIME_ID",
+  "s1": "migrateUserCharactersToIndexedDB",
+  "S1": "pipeAsync",
+  "sz": "getOAuthCallbackURL",
+  "t5": "getOAuthClientMetadata",
+  "tc": "getOutputCustomInstructions",
+  "tf": "migrateDarkThemeToThemeMode",
+  "TP": "accumulateTokenUsage",
+  "uN": "getApiKeyButtonVisibility",
+  "w": "loadExportArchive",
+  "W": "ATTACHMENT_FORMAT",
+  "w0": "roundTokenUsage",
+  "wP": "createImageThumbnail",
+  "wq": "uploadAttachment",
+  "Xl": "getTrainingDataQuery",
+  "xP": "uniqueTagsByName",
+  "Xp": "computeTokenExpiryDate",
+  "XP": "summarizeAttachmentSizes",
+  "y": "loadJSZip",
+  "Y": "getAttachmentFormatFromMime",
+  "Z": "isSkillPlugin",
+  "ZI": "haveChatsChanged",
+  "ZL": "filterByTitleOrDescription",
+  "ChatUtilities_i": "MAX_SKILL_RESOURCE_FILES",
+  "ChatUtilities_A": "filterSkillPlugins",
+  "$N": "TRAINING_DATA_ACCESSIBILITY",
+  "VI": "DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD",
+  "FA": "DEFAULT_QUEUE_DELAY_SECONDS",
+  "zB": "DEFAULT_SIDEBAR_COLOR_HUE",
+  "V": "SYNC_SECTIONS",
+  "T4": "RESOURCE_TYPE_LABEL_MESSAGES",
+  "JV": "hasPlanFeature",
+  "Uj": "countOutputSettingsChars",
+  "pC": "pickOutputSettings",
+  "u7": "createSyncExecutor",
+  "T8": "extractPluginInput",
+  "aF": "nameToHexColor",
+  "eZ": "getLastMessageDate",
+  "eY": "latestDate",
+  "tC": "getDeviceInstanceName",
+  "eA": "jose"
+ },
+ "Dialog.jsx": {
+  "Dialog_f": "AppDialog",
+  "Dialog_C": "MoreVerticalIcon",
+  "Dialog_D": "DownloadIcon",
+  "Dialog_J": "DevicesIcon",
+  "Dialog_o": "InstallDesktopIcon",
+  "Dialog_u": "FeedbackIcon"
+ },
+ "LocalState.jsx": {
+  "f": "useEventListener"
+ },
+ "LocaleCookie.jsx": {
+  "LocaleCookie_D": "resolveStoredLocale",
+  "LocaleCookie_K": "setLocaleCookies",
+  "LocaleCookie_v": "detectBrowserLocale",
+  "t": "setSharedLocaleCookie",
+  "V": "syncSiteLocaleCookie"
+ },
+ "Localization.jsx": {
+  "f": "resolveLocaleAlias",
+  "Localization_K": "getAttributionParams",
+  "Localization_p": "captureAttributionFromUrl"
+ },
+ "MermaidView.jsx": {
+  "MermaidView_f2": "MermaidDiagram"
+ },
+ "MessageContent.jsx": {
+  "F": "hasTextContent",
+  "I": "hasVisibleContent",
+  "j": "hasReasoningContent",
+  "k": "getToolCalls",
+  "K": "isMessageIncomplete",
+  "MessageContent_d": "appendDeltaToDisplayPlan",
+  "es": "joinClassNames",
+  "ey": "getTruncationReason",
+  "em": "createPrefixedUrlKey",
+  "eH": "wrapJsonInCodeFence",
+  "eF": "joinClassNames2",
+  "U": "MessageItem"
+ },
+ "MessageRendering.jsx": {
+  "a": "REMARK_PLUGINS",
+  "u": "REHYPE_PLUGINS",
+  "Z": "MARKDOWN_COMPONENTS"
+ },
+ "ProviderCatalog.jsx": {
+  "b": "splitProviderSettings",
+  "ProviderCatalog_C": "maskSecret",
+  "ProviderCatalog_D": "getProviderApiType",
+  "ProviderCatalog_M": "SETAPP_HOSTED_MODELS",
+  "ProviderCatalog_N": "getDefaultProviderSettings",
+  "ProviderCatalog_R": "SETAPP_PROVIDER",
+  "ProviderCatalog_T": "CUSTOM_PROVIDER",
+  "ProviderCatalog_P": "findProviderInfo",
+  "ProviderCatalog_y": "getProvidedRequiredSettings",
+  "ProviderCatalog_Z": "normalizeDraftSettings",
+  "ProviderCatalog_e": "resolveProviderEndpoints",
+  "Q": "MODEL_CATALOG"
+ },
+ "Session.jsx": {
+  "Session_S": "useSession",
+  "Session_U": "SessionProvider",
+  "f": "useUserMemories",
+  "N": "getChatId",
+  "q": "getUnackedPatchChatIds"
+ },
+ "Storage.jsx": {
+  "Storage_o": "getLocalStorage",
+  "Storage_T": "getAppStorage",
+  "y": "isIndexedDbAvailable",
+  "a": "isUsingLocalStorageFallback"
+ },
+ "Toolbox.jsx": {
+  "f": "TOOLBOX_BUILTIN_LIBRARIES",
+  "H": "TOOLBOX_RUN_PYTHON_SOURCE",
+  "i": "TOOLBOX_RUN_JS_SOURCE",
+  "j": "TOOLBOX_RUN_PYTHON_TOOL",
+  "Toolbox_H": "getPasswordVariableNames",
+  "Toolbox_t": "wrapToolboxSession",
+  "V": "isAnonymousCloudUser",
+  "Toolbox_w": "describeToolboxSession",
+  "Toolbox_M": "resolveVariableDefaults",
+  "Toolbox_r": "getOverrideSyncEndpoint",
+  "c": "truncateTextsToBudget",
+  "U": "readCloudUserFromCookie",
+  "M": "clampPercent"
+ },
+ "ToolboxPayloads.jsx": {
+  "ToolboxPayloads_d": "getMaxInlinePayloadLength",
+  "ToolboxPayloads_K": "estimateBase64Length",
+  "ToolboxPayloads_Q": "estimateExecutionPayloadLength",
+  "ToolboxPayloads_Z": "assertInlineContentFits"
+ },
+ "account/AccountSecuritySection.jsx": {
+  "AccountSecuritySection_C": "formatMfaRequirementDate",
+  "AccountSecuritySection_H": "getMfaBannerDismissedKey",
+  "AccountSecuritySection_N": "isMfaRequirementBannerState"
+ },
+ "account/HostedUserProvider.jsx": {
+  "HostedUserProvider_U": "HostedUserProvider",
+  "HostedUserProvider_y": "useHostedUser"
+ },
+ "account/MfaRecoveryCodesPanel.jsx": {
+  "MfaRecoveryCodesPanel_f2": "MfaRecoveryCodesSetupPanel"
+ },
+ "account/MfaVerificationForm.jsx": {
+  "L": "authenticateWithPasskey",
+  "MfaVerificationForm_C": "formatRecoveryCodesText",
+  "MfaVerificationForm_f2": "MfaCodeForm",
+  "MfaVerificationForm_G": "getMfaErrorMessage",
+  "MfaVerificationForm_h": "isPasskeySupported",
+  "MfaVerificationForm_i": "getPasskeyDomains",
+  "MfaVerificationForm_I": "MFA_STATUS_CHANGED_EVENT",
+  "MfaVerificationForm_J": "MFA_OPEN_SECURITY_SESSION_KEY",
+  "MfaVerificationForm_q": "detectBrowserName",
+  "MfaVerificationForm_V": "PASSKEY_NAME_MAX_LENGTH",
+  "Y": "getPasskeyErrorCode",
+  "MfaVerificationForm_p": "LOW_RECOVERY_CODES_THRESHOLD",
+  "MfaVerificationForm_b": "setMfaVerificationState"
+ },
+ "account/WebCryptoUtilities.jsx": {
+  "WebCryptoUtilities_L": "isCryptoKey",
+  "WebCryptoUtilities_U": "encodeUint64BE",
+  "WebCryptoUtilities_F": "lengthPrefixed",
+  "WebCryptoUtilities_r": "joinLabelAndBytes"
+ },
+ "agents/BuiltInAgentRegistry.jsx": {
+  "BuiltInAgentRegistry_d": "UNCATEGORIZED_CATEGORY",
+  "BuiltInAgentRegistry_D": "filterAgentsBySearch",
+  "BuiltInAgentRegistry_e": "sortAgents",
+  "BuiltInAgentRegistry_h": "sortAgentCategories",
+  "BuiltInAgentRegistry_K": "getBuiltInAgents",
+  "L": "AGENT_CATEGORY_ORDER"
+ },
+ "agents/DynamicContextEndpointEditor.jsx": {
+  "DynamicContextEndpointEditor_b": "LinkIcon",
+  "DynamicContextEndpointEditor_L": "CodeBracketsIcon",
+  "DynamicContextEndpointEditor_o": "ChevronDownIcon",
+  "DynamicContextEndpointEditor_t": "ArrowRightIcon",
+  "DynamicContextEndpointEditor_z": "JsonFileIcon",
+  "g": "endpointMethodOptions"
+ },
+ "agents/MemoryCommandRuntime.jsx": {
+  "$": "filterMemoriesByScopes",
+  "h": "MEMORY_COMMAND_FUNCTION_ID",
+  "i": "getMemoryTitleAndDescription",
+  "j": "MEMORY_PLUGIN_UUID",
+  "MemoryCommandRuntime_C": "upsertMemory",
+  "MemoryCommandRuntime_e": "createMemoryPlugin",
+  "MemoryCommandRuntime_g": "getMemoryScopes",
+  "MemoryCommandRuntime_l": "DEFAULT_MEMORY_SETTINGS",
+  "MemoryCommandRuntime_n": "buildMemoryScopesPrompt",
+  "MemoryCommandRuntime_S": "runMemoryCommand",
+  "N": "MEMORY_PLUGIN",
+  "V": "MEMORY_RUNTIME_ID",
+  "MemoryCommandRuntime_u": "EMPTY_MEMORIES",
+  "MemoryCommandRuntime_N": "MEMORY_PAGE_MAX_CHARS",
+  "l": "parseMemoryPage",
+  "u": "cloneMemoryList",
+  "p": "matchesMemoryScope",
+  "n": "DEFAULT_MEMORY_QUERY_LIMIT"
+ },
+ "agents/SkillArchiveUtilities.jsx": {
+  "h": "SIGN_IN_REQUIRED_CODE",
+  "p": "readSkillZip",
+  "m": "readSkillManifest",
+  "x": "applyManifestOverrides",
+  "j": "readResponseUserMessage",
+  "S": "saveBlobAndGetID",
+  "f": "indexResourcesFromZipBlob"
+ },
+ "agents/SkillInstallationDialog.jsx": {
+  "SkillInstallationDialog_f2": "SkillUrlInput",
+  "SkillInstallationDialog_f3": "SkillPreview",
+  "SkillInstallationDialog_f4": "SkillPreviewList"
+ },
+ "attachments/AttachmentBlobUrlHook.jsx": {
+  "f": "useAttachmentBlobUrl"
+ },
+ "attachments/AttachmentCommandRuntime.jsx": {
+  "AttachmentCommandRuntime_g": "describeAttachmentCommand",
+  "v": "AttachmentCommandError"
+ },
+ "attachments/AttachmentContentBuilders.jsx": {
+  "AttachmentContentBuilders_C": "getMimeTypeFromExtension",
+  "AttachmentContentBuilders_e": "textToBase64",
+  "AttachmentContentBuilders_F": "dataUrlToFile",
+  "AttachmentContentBuilders_l": "arrayBufferToBase64",
+  "D": "filesToAttachments",
+  "E": "readFileContent",
+  "i": "fileToAttachment",
+  "L": "readFileAsDataURL",
+  "U": "getExtensionFromMimeType"
+ },
+ "attachments/AttachmentPromptFormatter.jsx": {
+  "AttachmentPromptFormatter_Y": "buildAttachmentsPrompt",
+  "s": "formatAttachmentDescription"
+ },
+ "attachments/DocumentUploadAndTextInput.jsx": {
+  "f": "DocumentUploadAndTextInput"
+ },
+ "attachments/FileFormatAndMimeUtilities.jsx": {
+  "d": "getFileFormat",
+  "D": "getFileExtension",
+  "FileFormatAndMimeUtilities_E": "isImageAttachment",
+  "FileFormatAndMimeUtilities_F": "getFileTypeLabel",
+  "k": "FILE_FORMAT",
+  "M": "DOCUMENT_FILE_FORMAT",
+  "S": "getFileFormatFromMimeType",
+  "T": "detectFileFormat",
+  "FileFormatAndMimeUtilities_q": "hasCodeExtension",
+  "FileFormatAndMimeUtilities_o": "classifyPreviewFormat"
+ },
+ "attachments/PdfTextExtraction.jsx": {
+  "f": "extractPdfText"
+ },
+ "attachments/PresignedResourceFetch.jsx": {
+  "E": "fetchPresignedText",
+  "p": "fetchPresignedBlob",
+  "U": "readCachedFileBlob",
+  "PresignedResourceFetch_D": "fetchResourceBlob"
+ },
+ "attachments/SyncBlobPresigning.jsx": {
+  "f": "getBlobPresignTokens"
+ },
+ "attachments/TextRangeExtractor.jsx": {
+  "c": "MAX_TEXT_RANGE_CHARACTERS",
+  "D": "MAX_TEXT_RANGE_LINES",
+  "R": "estimateTokenCount",
+  "S": "splitLines",
+  "TextRangeExtractor_I": "extractTextRange",
+  "v": "estimateTokenCountMemoized"
+ },
+ "attachments/TrainingDataFileUploader.jsx": {
+  "f": "TrainingDataFileUploader"
+ },
+ "audio/SpeechPlayer.jsx": {
+  "f": "SpeechPlayer",
+  "SpeechPlayer_Z": "DEFAULT_SPEECH_VOLUME",
+  "U": "useClampedSpeechVolume",
+  "i": "speechRequestQueue"
+ },
+ "chat/ArtifactCardsAndSearchSources.jsx": {
+  "ArtifactCardsAndSearchSources_f2": "ResponseTruncatedNotice",
+  "ArtifactCardsAndSearchSources_f3": "SearchSourcesPopover",
+  "ArtifactCardsAndSearchSources_f4": "ArtifactCards",
+  "ArtifactCardsAndSearchSources_f5": "ToolCodeBlock",
+  "f": "ArtifactErrorBoundary",
+  "m": "getHostname"
+ },
+ "chat/AttachmentAndImageViewer.jsx": {
+  "AttachmentAndImageViewer_U": "AttachmentViewerProvider",
+  "AttachmentAndImageViewer_U2": "ImageViewerDialog",
+  "B": "useAttachmentViewer",
+  "f": "useViewableImageProps",
+  "H": "VIEWER_BUTTON_CLASS",
+  "Q": "VIEWER_ICON_SIZE_CLASS"
+ },
+ "chat/AttachmentReferenceResolver.jsx": {
+  "AttachmentReferenceResolver_L": "toAttachmentReference",
+  "AttachmentReferenceResolver_Y": "replaceAttachmentReferences",
+  "f": "collectReferencedAttachmentIds",
+  "U": "ATTACHMENT_REF_TYPE",
+  "X": "extractAttachmentRefIds"
+ },
+ "chat/ChatGenerationEvents.jsx": {
+  "ChatGenerationEvents_A": "hasActiveGenerations",
+  "ChatGenerationEvents_i": "emitStaleVersionBanner",
+  "ChatGenerationEvents_T": "isStaleVersion",
+  "ChatGenerationEvents_V": "setChatGenerating",
+  "ChatGenerationEvents_w": "onStaleVersionBanner"
+ },
+ "chat/ChatRuntimeContext.jsx": {
+  "ChatRuntimeContext_s": "useChatRuntimeContext",
+  "ChatRuntimeContext_U": "ChatRuntimeContextProvider"
+ },
+ "chat/ContextWindowTruncation.jsx": {
+  "ContextWindowTruncation_e": "joinTextParts",
+  "ContextWindowTruncation_N": "mergeAdjacentTextParts",
+  "ContextWindowTruncation_o": "truncateMessagesToContext",
+  "ContextWindowTruncation_x": "reserveContextHeadroom",
+  "c": "getTextParts",
+  "s": "isToolMessage",
+  "b": "CHAR_SYMBOL",
+  "y": "CHAR_DIGIT",
+  "w": "CHAR_SPACE",
+  "S": "CHAR_NEWLINE",
+  "x": "TOKEN_PER_CHARACTER",
+  "v": "classifyCharCode"
+ },
+ "chat/ExamplesFolderLocalization.jsx": {
+  "ExamplesFolderLocalization_b": "localizeExamplesFolderTitle",
+  "o": "EXAMPLES_FOLDER_TITLE"
+ },
+ "chat/WebSearchActionLabels.jsx": {
+  "WebSearchActionLabels_e": "FIND_IN_PAGE_PATTERN",
+  "WebSearchActionLabels_G": "SEARCH_ACTION_PATTERN",
+  "WebSearchActionLabels_J": "READ_PAGE_PATTERN",
+  "WebSearchActionLabels_L": "formatReadPageLabel",
+  "WebSearchActionLabels_q": "OPEN_ACTION_PATTERN",
+  "WebSearchActionLabels_s": "formatSearchLabel",
+  "WebSearchActionLabels_w": "formatOpenLabel",
+  "WebSearchActionLabels_X": "formatFindInPageLabel"
+ },
+ "i18n/AccountLocaleAndAuthIcons.jsx": {
+  "e": "setLocaleCookie",
+  "n": "changeLocale"
+ },
+ "i18n/MarketingRouteCatalog.jsx": {
+  "MarketingRouteCatalog_A": "getSaleBannerDismissedKey",
+  "MarketingRouteCatalog_d": "BUY_PATH",
+  "MarketingRouteCatalog_Q": "isMarketingRoute"
+ },
+ "i18n/RightToLeftLayoutUtilities.jsx": {
+  "b": "getTextDirection",
+  "i": "isRtlDocument",
+  "RightToLeftLayoutUtilities_a": "getDirectionalClientX",
+  "RightToLeftLayoutUtilities_N": "getAbsoluteScrollLeft",
+  "RightToLeftLayoutUtilities_O": "applyLocaleToDocument"
+ },
+ "i18n/SiteLocaleHook.jsx": {
+  "SiteLocaleHook_f2": "SpriteImage"
+ },
+ "icons/ClockSearchAndUtilityIcons.jsx": {
+  "ClockSearchAndUtilityIcons_f2": "ShareIcon",
+  "ClockSearchAndUtilityIcons_f7": "SearchIcon"
+ },
+ "icons/CloudOffAndGridIcons.jsx": {
+  "CloudOffAndGridIcons_f2": "WidgetsIcon"
+ },
+ "icons/NanoIdAndIcon.jsx": {
+  "NanoIdAndIcon_f": "nanoid"
+ },
+ "icons/ProhibitedAndGridIcons.jsx": {
+  "ProhibitedAndGridIcons_f2": "AppsIcon"
+ },
+ "icons/ReactIconsFiveGlyphPack.jsx": {
+  "ReactIconsFiveGlyphPack_K": "InfoCircleIcon",
+  "ReactIconsFiveGlyphPack_l": "SmallCloseIcon",
+  "ReactIconsFiveGlyphPack_m": "YouTubeIcon",
+  "ReactIconsFiveGlyphPack_t": "CloseIcon",
+  "ReactIconsFiveGlyphPack_u": "WarningTriangleIcon"
+ },
+ "icons/ReactIconsLargeSolidPack.jsx": {
+  "ReactIconsLargeSolidPack_$": "SaveIcon",
+  "ReactIconsLargeSolidPack_a": "CopyIcon",
+  "ReactIconsLargeSolidPack_A": "DatabaseIcon",
+  "ReactIconsLargeSolidPack_B": "PlusIcon",
+  "ReactIconsLargeSolidPack_C": "UserEditIcon",
+  "ReactIconsLargeSolidPack_E": "ArchiveIcon",
+  "ReactIconsLargeSolidPack_F": "MicrophoneIcon",
+  "ReactIconsLargeSolidPack_G": "UserIcon",
+  "ReactIconsLargeSolidPack_h": "CloudIcon",
+  "ReactIconsLargeSolidPack_H": "StarIcon",
+  "ReactIconsLargeSolidPack_i": "DocumentTextIcon",
+  "ReactIconsLargeSolidPack_I": "UnlockIcon",
+  "ReactIconsLargeSolidPack_J": "PauseIcon",
+  "ReactIconsLargeSolidPack_k": "FacebookIcon",
+  "ReactIconsLargeSolidPack_l": "ShieldHalfIcon",
+  "ReactIconsLargeSolidPack_M": "GitHubIcon",
+  "ReactIconsLargeSolidPack_N": "PowerIcon",
+  "ReactIconsLargeSolidPack_O": "AccountIcon",
+  "ReactIconsLargeSolidPack_P": "PdfFileIcon",
+  "ReactIconsLargeSolidPack_q": "TrashIcon",
+  "ReactIconsLargeSolidPack_S": "DownloadTrayIcon",
+  "ReactIconsLargeSolidPack_u": "LinkedInIcon",
+  "ReactIconsLargeSolidPack_v": "CloseBoldIcon",
+  "ReactIconsLargeSolidPack_y": "PlayIcon",
+  "ReactIconsLargeSolidPack_Z": "HelpCircleOutlineIcon"
+ },
+ "icons/ReactIconsMediumPack.jsx": {
+  "ReactIconsMediumPack_b": "CheckIcon",
+  "ReactIconsMediumPack_c": "CloseCircleIcon",
+  "ReactIconsMediumPack_C": "ImportIcon",
+  "ReactIconsMediumPack_D": "HelpCircleIcon",
+  "ReactIconsMediumPack_i": "CaretDownIcon",
+  "ReactIconsMediumPack_I": "WarningIcon",
+  "ReactIconsMediumPack_n": "ShareOutlineIcon",
+  "ReactIconsMediumPack_N": "SmileIcon",
+  "ReactIconsMediumPack_P": "OpenInNewIcon",
+  "ReactIconsMediumPack_q": "CloseThinIcon",
+  "ReactIconsMediumPack_Q": "EyeIcon",
+  "ReactIconsMediumPack_R": "ServerIcon",
+  "ReactIconsMediumPack_v": "GiftIcon",
+  "ReactIconsMediumPack_y": "FrownIcon",
+  "ReactIconsMediumPack_Y": "SaveDownloadIcon"
+ },
+ "icons/ReactIconsPair.jsx": {
+  "ReactIconsPair_Y": "SyncIcon"
+ },
+ "icons/ReactIconsSevenGlyphPack.jsx": {
+  "ReactIconsSevenGlyphPack_a": "SunIcon",
+  "ReactIconsSevenGlyphPack_e": "ChevronRightIcon",
+  "ReactIconsSevenGlyphPack_G": "DoubleChevronDownIcon",
+  "ReactIconsSevenGlyphPack_H": "MoonIcon",
+  "ReactIconsSevenGlyphPack_N": "DoubleChevronUpIcon",
+  "ReactIconsSevenGlyphPack_O": "RefreshIcon",
+  "ReactIconsSevenGlyphPack_V": "ExternalLinkIcon"
+ },
+ "icons/ReactIconsSingleGlyph.jsx": {
+  "ReactIconsSingleGlyph_f2": "RawContentPreview"
+ },
+ "icons/ReactIconsStrokePack.jsx": {
+  "ReactIconsStrokePack_b": "SignInIcon",
+  "ReactIconsStrokePack_l": "MessagePauseIcon",
+  "ReactIconsStrokePack_m": "MessageCheckIcon",
+  "ReactIconsStrokePack_Q": "SpinnerIcon"
+ },
+ "icons/ReactIconsThreeGlyphPack.jsx": {
+  "ReactIconsThreeGlyphPack_b": "KeyAngledIcon",
+  "ReactIconsThreeGlyphPack_P": "CodeSlashIcon",
+  "ReactIconsThreeGlyphPack_W": "AlertTriangleIcon"
+ },
+ "icons/VideoAndSpreadsheetIcons.jsx": {
+  "VideoAndSpreadsheetIcons_f2": "TableIcon"
+ },
+ "marketing/PromotionPricingRules.jsx": {
+  "h": "CYBER_MONDAY_PHASE_ID",
+  "P": "getPromotionEnd",
+  "PromotionPricingRules_i": "formatPrice",
+  "PromotionPricingRules_L": "getPromotionUpgradePrice",
+  "PromotionPricingRules_t": "getNextPromotionChangeTime",
+  "Z": "getActivePromotion",
+  "PromotionPricingRules_B": "getNextWeeklyPromotionDate"
+ },
+ "marketing/SaleCouponButton.jsx": {
+  "SaleCouponButton_f2": "CouponCodeCopyButton"
+ },
+ "plugins/AttachmentParameterUtilities.jsx": {
+  "AttachmentParameterUtilities_j": "collectAttachmentParameterIDs",
+  "AttachmentParameterUtilities_M": "annotateAttachmentParameters",
+  "AttachmentParameterUtilities_Z": "resolveAttachmentParameters",
+  "c": "getAttachmentParameterNames"
+ },
+ "plugins/McpConnectorClient.jsx": {
+  "f": "McpConnectorFetchError",
+  "G": "McpConnectorUpgradeRequiredError",
+  "McpConnectorClient_U": "McpConnectorClient"
+ },
+ "plugins/McpConnectorProvider.jsx": {
+  "G": "McpConnectorClientNotInitializedError",
+  "McpConnectorProvider_U": "McpConnectorProvider",
+  "McpConnectorProvider_x": "useMcpConnector"
+ },
+ "plugins/McpConnectorSettings.jsx": {
+  "McpConnectorSettings_f2": "McpConnectorCredentialsForm"
+ },
+ "plugins/OAuthClient.jsx": {
+  "G": "OAuthClientRequiredError",
+  "k": "OAuthClientRegistrationError",
+  "OAuthClient_D": "needsOAuthAuthorization",
+  "v": "OAuthRefreshTokenError",
+  "h": "OAuthFlowClient",
+  "b": "pendingOAuthCalls"
+ },
+ "plugins/PluginDetailsAndSettings.jsx": {
+  "PluginDetailsAndSettings_f2": "PluginSkillInstructions",
+  "PluginDetailsAndSettings_f3": "PluginSkillOverview"
+ },
+ "providers/ClaudeRequestAdapter.jsx": {
+  "ClaudeRequestAdapter_Y": "parseGeminiCandidates",
+  "ClaudeRequestAdapter_G": "sortToolDefinitions",
+  "x": "claudeParameterDefinitions",
+  "S": "claudeNetworkErrorMessage",
+  "E": "transformAnthropicCodeExecution",
+  "N": "resolveMetaBlobText",
+  "U": "documentMimeTypes",
+  "M": "mediaMimePrefixes",
+  "H": "normalizeToolParametersSchema"
+ },
+ "providers/EndpointReachabilityCheck.jsx": {
+  "f": "checkEndpointReachability"
+ },
+ "providers/ModelImageMimeSupport.jsx": {
+  "ModelImageMimeSupport_U": "isImageMimeTypeSupported",
+  "u": "isGemini3OrNewer"
+ },
+ "providers/OpenAIChatCompletionsAdapter.jsx": {
+  "m": "getToolNames",
+  "OpenAIChatCompletionsAdapter_$": "pickAllowedParameters",
+  "v": "resolveProviderTools",
+  "W": "mergeByName",
+  "OpenAIChatCompletionsAdapter_J": "hasProviderTools",
+  "f": "omitAnimatedGifImage",
+  "b": "chatContentTypesByRole",
+  "w": "chatContentPartFields",
+  "R": "openAIChatParameterDefinitions",
+  "U": "formatProviderError",
+  "O": "openAIChatNetworkErrorMessage",
+  "M": "mergeImagesIntoContent"
+ },
+ "providers/ProviderToolConstants.jsx": {
+  "m": "PROVIDER_TOOL_CALL_TYPE",
+  "ProviderToolConstants_$": "PROVIDER_TOOL_IDS",
+  "ProviderToolConstants_e": "PROVIDER_TOOL_CALL_RESULT_TYPE",
+  "ProviderToolConstants_o": "hasProviderToolCalls"
+ },
+ "providers/UsageLimitUtilities.jsx": {
+  "Q": "isNamedLimitGroup",
+  "UsageLimitUtilities_$": "UsageLimitReachedError",
+  "UsageLimitUtilities_A": "buildLimitGroupOptions",
+  "UsageLimitUtilities_k": "TWO_WEEKS_MS",
+  "UsageLimitUtilities_k2": "getNextRulesetName",
+  "UsageLimitUtilities_N": "LIMIT_TIME_UNIT",
+  "UsageLimitUtilities_o": "LIMIT_CHECK_IN",
+  "UsageLimitUtilities_p": "LIMIT_BY",
+  "UsageLimitUtilities_P": "MAX_TIME_VALUE_BY_UNIT",
+  "UsageLimitUtilities_s": "normalizeRuleNumbers",
+  "UsageLimitUtilities_V2": "createLimitRule",
+  "UsageLimitUtilities_W": "maskEmail",
+  "W": "LIMIT_RULE_TYPE",
+  "UsageLimitUtilities_m": "roundToBillions",
+  "UsageLimitUtilities_V": "REFERRAL_FRIENDS_PURCHASED_THRESHOLD"
+ },
+ "state/ApplicationConstants.jsx": {
+  "ApplicationConstants_$": "FOLLOW_APP_THEME",
+  "ApplicationConstants_A": "HORIZONTAL_RULE_SPLIT_REGEX",
+  "ApplicationConstants_b": "BRAND_HUE",
+  "ApplicationConstants_B": "TYPINGMIND_ATTACHMENT_TYPE",
+  "ApplicationConstants_C": "MENTION_REGEX",
+  "ApplicationConstants_D": "EXPLANATION_ARG_KEY",
+  "ApplicationConstants_g": "TEMPLATE_VARIABLE_REGEX",
+  "ApplicationConstants_h": "FINALIZE_RESPONSES_PROMPT",
+  "ApplicationConstants_I": "COMPLIANCE_BADGES",
+  "ApplicationConstants_K": "READ_KB_DOCUMENT_PLUGIN",
+  "ApplicationConstants_l": "REASONING_EFFORT_RATIOS",
+  "ApplicationConstants_L": "TM_ATTACHMENT_HASH_PREFIX",
+  "ApplicationConstants_m": "TM_PLUGIN_OUTPUT_TYPE",
+  "ApplicationConstants_M": "BRAND_COLOR",
+  "ApplicationConstants_N": "TM_ATTACHMENT_URL_PREFIX",
+  "ApplicationConstants_o": "SKILL_RESOURCE_TYPE",
+  "ApplicationConstants_r": "DEFAULT_PROMPT_CATEGORIES",
+  "ApplicationConstants_R": "SYNC_FALLBACK_HEADER",
+  "ApplicationConstants_S": "PLUGIN_PERMISSION_OPTIONS",
+  "ApplicationConstants_t": "PLUGIN_OUTPUT_TYPE",
+  "ApplicationConstants_U": "SEARCH_KB_PLUGIN_ID",
+  "ApplicationConstants_V": "SEARCH_KB_PLUGIN",
+  "ApplicationConstants_x": "DEFAULT_FAVICON_URL",
+  "ApplicationConstants_z": "SYNC_CONTENT_ENCODING_HEADER",
+  "d": "READ_KB_DOCUMENT_PLUGIN_ID",
+  "F": "CLOUD_STORAGE_ADDON_OPTIONS",
+  "H": "ATTACHMENTS_PLUGIN",
+  "J": "CONTEXT_LIMIT_SUMMARY_PROMPT",
+  "k": "ATTACHMENT_COMMANDS",
+  "q": "ATTACHMENT_FILE_TYPES",
+  "w": "ATTACHMENT_CMD_TYPE",
+  "ApplicationConstants_O": "isKnownProviderApiUrl",
+  "p": "SYNCABLE_BLOCK_TYPES",
+  "P": "ATTACHMENT_BLOCK_TYPES",
+  "y": "OPENAI_COMPLETION_ENDPOINTS",
+  "ApplicationConstants_j": "DEFAULT_CONTENT_WIDTH",
+  "ApplicationConstants_Q": "GEMINI_MAX_THINKING_BUDGET",
+  "ApplicationConstants_E": "GEMINI_MIN_THINKING_BUDGET",
+  "ApplicationConstants_n": "CLAUDE_MIN_THINKING_BUDGET",
+  "ApplicationConstants_e": "CLAUDE_STREAMING_REQUIRED_MAX_TOKENS",
+  "ApplicationConstants_s": "CLOUD_STORAGE_1GB_PRODUCT_IDS",
+  "ApplicationConstants_T": "CLOUD_STORAGE_5GB_PRODUCT_IDS"
+ },
+ "state/AsyncPriorityQueue.jsx": {
+  "f": "AsyncPriorityQueue"
+ },
+ "state/ClientCache.jsx": {
+  "K": "purgeExpiredClientCache",
+  "m": "getCachedValue"
+ },
+ "state/EventEmitterAdapter.jsx": {
+  "f": "EventEmitter"
+ },
+ "state/EventStreamParser.jsx": {
+  "f": "EventStreamParser"
+ },
+ "state/PopupStackContext.jsx": {
+  "PopupStackContext_D": "usePopupStack",
+  "PopupStackContext_U": "PopupStackProvider"
+ },
+ "state/PublicNetworkAddressValidation.jsx": {
+  "PublicNetworkAddressValidation_A": "BlockedAddressError",
+  "PublicNetworkAddressValidation_V": "publicAddressLookup",
+  "PublicNetworkAddressValidation_C": "fetchUrl",
+  "Z": "isPublicUrl"
+ },
+ "state/RuntimeEnvironment.jsx": {
+  "C": "isProduction",
+  "H": "getCloudUrl",
+  "o": "isDevelopment",
+  "RuntimeEnvironment_l": "getInstanceBaseHostname",
+  "RuntimeEnvironment_o": "getTrackingApiOrigin",
+  "RuntimeEnvironment_u": "getMcpConnectOrigin",
+  "RuntimeEnvironment_v": "getLicenseFallbackUrl",
+  "RuntimeEnvironment_V": "getBillingEnvironment",
+  "RuntimeEnvironment_Z": "getCorsProxyPath",
+  "T": "getIndividualAppUrl",
+  "RuntimeEnvironment_V2": "getNormalizedIndividualAppUrl",
+  "RuntimeEnvironment_x": "getIndividualAppBaseUrl",
+  "RuntimeEnvironment_m": "isOwnAppUrl"
+ },
+ "state/ServerHostConfigContext.jsx": {
+  "ServerHostConfigContext_H": "useServerHostConfig",
+  "ServerHostConfigContext_U": "ServerHostConfigProvider"
+ },
+ "state/SiteLocationContext.jsx": {
+  "e": "useSiteLocale",
+  "SiteLocationContext_D": "useLocalizedPath",
+  "SiteLocationContext_G": "buildLocalizedUrl",
+  "SiteLocationContext_U": "SiteLocationProvider"
+ },
+ "state/SyncResponseParser.jsx": {
+  "b": "SYNC_PHASE",
+  "f": "parseSyncResponse",
+  "SyncResponseParser_a": "appendProgressSample",
+  "SyncResponseParser_D": "createSyncProgressReporter",
+  "SyncResponseParser_F": "estimateSyncEta"
+ },
+ "state/UuidUtilities.jsx": {
+  "UuidUtilities_f": "isUuid",
+  "UuidUtilities_f2": "uuidv4"
+ },
+ "ui/AccountFormStyles.jsx": {
+  "AccountFormStyles_a": "DANGER_LINK_CLASS",
+  "AccountFormStyles_A": "DANGER_BUTTON_CLASS",
+  "AccountFormStyles_E": "WARNING_NOTICE_CLASS",
+  "AccountFormStyles_g": "INLINE_CODE_CLASS",
+  "AccountFormStyles_k": "MUTED_TEXT_CLASS",
+  "AccountFormStyles_K": "FIELD_TITLE_CLASS",
+  "AccountFormStyles_P": "FIELD_LABEL_CLASS",
+  "AccountFormStyles_r": "LINK_BUTTON_CLASS",
+  "AccountFormStyles_T": "NEUTRAL_BUTTON_CLASS",
+  "AccountFormStyles_w": "ERROR_NOTICE_CLASS",
+  "AccountFormStyles_x": "DISABLED_FIELDS_CLASS",
+  "AccountFormStyles_y": "CARD_BORDER_CLASS",
+  "AccountFormStyles_Y": "INLINE_LINK_CLASS"
+ },
+ "ui/InteractionHooks.jsx": {
+  "InteractionHooks_k": "useDebouncedValue",
+  "InteractionHooks_l": "useIsFirstRender",
+  "InteractionHooks_m": "useClickOutside"
+ },
+ "ui/IntersectionObserverUtilities.jsx": {
+  "IntersectionObserverUtilities_E": "useInView",
+  "z": "InView"
+ },
+ "ui/TabButtonStyles.jsx": {
+  "TabButtonStyles_h": "TAB_BUTTON_HOVER_CLASS",
+  "TabButtonStyles_L": "TAB_BUTTON_ACTIVE_CLASS",
+  "TabButtonStyles_o": "MENU_ITEM_CLASS",
+  "TabButtonStyles_w": "BUTTON_BASE_CLASS"
+ },
+ "ui/LazyRenderContainer.jsx": {
+  "LazyRenderContainer_f": "LazyInViewContainer"
+ },
+ "ui/ObjectPathPatcher.jsx": {
+  "ObjectPathPatcher_f": "patchObjectAtPath"
+ },
+ "ui/SidebarIconButton.jsx": {
+  "SidebarIconButton_f2": "SidebarThemedIconButton"
+ },
+ "providers/ProviderToolMessageConversion.jsx": {
+  "ProviderToolMessageConversion_Y": "convertAnthropicCodeExecutionContent",
+  "S": "buildClaudeFileContentUrl",
+  "E": "claudeMessageFields",
+  "C": "sanitizeClaudeContentBlocks",
+  "w": "getAnthropicCodeExecutionOriginalCall"
+ },
+ "plugins/DynamicContextManager.jsx": {
+  "DynamicContextManager_S": "MAX_DYNAMIC_CONTEXT_ENDPOINTS"
+ },
+ "plugins/PluginOAuthCredentialsForm.jsx": {
+  "PluginOAuthCredentialsForm_f2": "PluginOverview",
+  "b": "documentFormatFeatures"
+ },
+ "Agents.jsx": {
+  "tw": "limitRuleTypeOptions",
+  "tN": "limitTimeUnits",
+  "e9": "resetEmptyExcludeRule",
+  "e8": "isRuleMissingUserTags",
+  "tR": "emptyAgentDefaults",
+  "tM": "pickRandomAvatarUrl",
+  "t3": "emptyCreateButtonOptions",
+  "tT": "ADD_NEW_LIMIT_GROUP_OPTION"
+ },
+ "AppProviders.jsx": {
+  "q": "registerLocaleMessages",
+  "el": "isStorageQuotaError"
+ },
+ "Canvas.jsx": {
+  "uu": "convertMarkdownImage",
+  "um": "canvasMarkdownTransformers",
+  "uz": "getBlockTypeOptions",
+  "uK": "toolbarCollapseClasses",
+  "uG": "$createCustomBlockNode",
+  "uV": "emptyCustomBlockData",
+  "uZ": "editorTheme",
+  "u0": "logEditorError"
+ },
+ "ChatPage.jsx": {
+  "er": "reviewRatings",
+  "eA": "testimonialBadgeSources",
+  "eP": "testimonialSourceColorClasses",
+  "eI": "testimonialSourceLogos",
+  "tf": "AB_LANDING_CTA_KEY",
+  "tb": "readStoredAbVariant",
+  "tg": "AB_PRICING_TIERS_KEY",
+  "tj": "getOrAssignAbVariant",
+  "es": "pricingLocaleMap",
+  "tM": "paidLicensePlans",
+  "tN": "PRICING_TOOLTIP_ID",
+  "tS": "licenseComparisonRows",
+  "si": "smallLabelClasses",
+  "sr": "iconButtonClasses",
+  "sE": "joinClassNames2",
+  "ah": "TRUST_CONNECTION_EXPIRED_ERRORS",
+  "av": "MFA_EXPIRED_ERRORS",
+  "ak": "GOOGLE_LOGIN_ERROR_PARAM",
+  "ay": "loginFailedMessage",
+  "aF": "CONNECTION_TRUST_DESTINATION_KEY",
+  "az": "organizationLoginFailedMessage",
+  "aE": "getLoginErrorMessage",
+  "aP": "requestLoginOptions",
+  "aT": "isUserCancelledError",
+  "aV": "keyCodeToKey",
+  "ne": "EMPTY_PINNED_MESSAGES",
+  "nt": "emptyEstimatedCost",
+  "aJ": "useShortcutRenderer",
+  "nr": "conversationStartActions",
+  "a2": "messageActionLabels",
+  "nu": "dynamicContextSourceLabels",
+  "np": "joinClassNames3",
+  "nR": "formatTokenCount",
+  "iy": "closestKatexElement",
+  "iA": "thinkingEffortOptions",
+  "r5": "ChatUploadError",
+  "lJ": "compactMessageActions",
+  "l9": "EMPTY_MODEL_IDS",
+  "ol": "getEnabledPlugins",
+  "or": "getPresetPlugins",
+  "de": "getAttachmentFiles",
+  "iK": "hasRoomForSidePanel",
+  "dt": "mergeIntoMessageField",
+  "lo": "replaceFirstTextPart",
+  "ow": "joinClassNames4",
+  "ds": "composerActionButtonClasses",
+  "dj": "skeletonBlockClasses",
+  "dC": "feedbackSupportItems",
+  "dD": "initialSyncProgress",
+  "dU": "syncPhaseOrder",
+  "dR": "visibleSyncPhases",
+  "cc": "IMPORT_STEP_PREPARING",
+  "cd": "isEmptyImportData",
+  "cm": "IMPORT_STEP_COMPLETED",
+  "ch": "IMPORT_STEP_ERROR",
+  "cu": "IMPORT_STEP_CONFIRM",
+  "cN": "useSavedSidebarOpen",
+  "cP": "normalizeFolderOrder",
+  "cA": "folderCollisionDetection",
+  "c9": "joinClassNames5",
+  "uc": "SORT_RECENT_FIRST",
+  "uf": "chatFilterSectionHeaderClasses",
+  "up": "chatFilterRowClasses",
+  "ux": "chatSortOptions",
+  "ug": "chatFilterButtonClasses",
+  "uE": "sortChatsBySelectedOption",
+  "uT": "getChatModelIds",
+  "uV": "joinClassNames6",
+  "uX": "revokeBlobUrls",
+  "ml": "guidePagePatterns",
+  "md": "splitRouteSegments",
+  "mo": "DYNAMIC_ROUTE_SEGMENT_PATTERN",
+  "mI": "changelogLabelMessages",
+  "mM": "changelogLabelClasses",
+  "mP": "changelogSkeletonRows",
+  "mZ": "LAST_VERSION_DATE_KEY",
+  "mY": "fetchChangelogFeed",
+  "mz": "CHANGELOG_URL",
+  "hn": "localeNativeNames",
+  "m8": "getLocaleFlag",
+  "hw": "workspaceTabTextOverrides",
+  "hH": "toPositiveNumber",
+  "h1": "languageSwitcherToneClasses",
+  "h2": "dropdownAnchorClasses",
+  "xa": "socialLinks",
+  "xn": "footerCompanyLinks",
+  "h9": "footerBlogLinks",
+  "xi": "footerLegalLinks",
+  "xs": "footerCaseStudyLinks",
+  "h8": "footerToolLinks",
+  "xl": "currentYear",
+  "xP": "landingCustomerLogos",
+  "xW": "DATA_URL_PATTERN",
+  "xH": "TEXT_MIME_PATTERN",
+  "xK": "PERCENT_ENCODED_SPLIT_PATTERN",
+  "xG": "PERCENT_ENCODED_BYTE_PATTERN",
+  "pl": "hiddenToolCallStates",
+  "pp": "landingHeroGradient",
+  "pf": "landingBenefitMessages",
+  "py": "sleep",
+  "hK": "chatControllers",
+  "hE": "exitIntentSettings",
+  "hM": "runContextualHandler",
+  "hS": "isMobileDevice",
+  "hP": "createDebouncedTrigger",
+  "hA": "removeActivityListeners",
+  "hI": "addActivityListeners",
+  "hL": "isDesktopDevice",
+  "cg": "INSTALL_SKILL_PARAM",
+  "cj": "parseGithubSkillUrl",
+  "cv": "PENDING_INSTALL_SKILL_URL_KEY",
+  "cw": "setPendingInstallSkillUrl",
+  "U": "TipSlot"
+ },
+ "DocumentPreview.jsx": {
+  "h": "postMessageToIframe",
+  "n": "VIEWER_READY_EVENT",
+  "d": "VIEWER_ERROR_EVENT",
+  "i": "VIEWER_LOADED_EVENT",
+  "c": "toPositivePageCount",
+  "o": "VIEWER_PAGE_EVENT",
+  "m": "renderCountFormatCache",
+  "u": "COUNT_VALUE_PLACEHOLDER"
+ },
+ "Memories.jsx": {
+  "C": "MEMORY_SCOPE_GLOBAL",
+  "D": "MEMORY_SCOPE_AGENT",
+  "S": "MEMORY_SCOPE_PROJECT",
+  "T": "getMemoryScopeLabel",
+  "I": "memoryScopeStyles"
+ },
+ "Models.jsx": {
+  "I": "SAMPLE_PDF_DATA_URL",
+  "L": "mapOpenRouterModel",
+  "P": "formLabelClasses",
+  "D": "modelInputClasses",
+  "T": "defaultApiEndpoints",
+  "E": "modelSectionHeadingClasses",
+  "U": "customParamTypeOptions",
+  "ej": "detailEditButtonClasses"
+ },
+ "Plugins.jsx": {
+  "f": "httpMethodOptions",
+  "j": "requestBodyFormatOptions",
+  "b": "responseTransformOptions",
+  "A": "MCP_CONFIG_EXAMPLE",
+  "z": "pluginFunctionTypeOptions",
+  "H": "oauthBodyFormatOptions",
+  "ec": "authTypeOptions",
+  "eP": "getPluginIconUrl",
+  "eD": "skillCatalog",
+  "eH": "pluginCatalog",
+  "eu": "PluginValidationError"
+ },
+ "ProviderSettings.jsx": {
+  "M": "secretEditButtonClasses",
+  "P": "apiSettingTextMessages",
+  "R": "API_KEY_USED_FOR_PATTERN",
+  "T": "API_ENDPOINT_USED_FOR_PATTERN",
+  "I": "ROUTE_THROUGH_TYPINGMIND_PATTERN"
+ },
+ "Settings.jsx": {
+  "v": "EMPTY_TAGS",
+  "x": "EMPTY_USER_TAGS",
+  "I": "promptEditorExamples",
+  "H": "getLocalePromptStore",
+  "et": "promptLibraryEmptyActions"
+ },
+ "SettingsPanel.jsx": {
+  "et": "mcpServersConfigExample",
+  "tj": "exportSectionOptions",
+  "tv": "exportSectionDataGroups",
+  "eQ": "ZipBatchWriter",
+  "ty": "collectBlobEntries",
+  "e3": "DELETE_ALL_CONFIRM_TEXT",
+  "tk": "KEYBOARD_SHORTCUT_LETTERS",
+  "tE": "adminTableHeaderClasses"
+ },
+ "providers/GeminiRequestAdapter.jsx": {
+  "M": "responsesItemAllowedFields",
+  "U": "responsesMessageAllowedFields",
+  "B": "filterResponsesContentParts",
+  "N": "responsesContentTypesByRole",
+  "L": "getResponsesOutputItemId",
+  "G": "geminiNetworkErrorMessage",
+  "F": "parseResponsesApiOutput",
+  "k": "requestGeminiCompletion",
+  "K": "requestOpenAIResponsesCompletion",
+  "et": "corsProxyPath",
+  "X": "reasoningFieldNames",
+  "Z": "omitKeysDeep",
+  "Q": "signatureFieldNames",
+  "er": "reasoningEffortParamPaths",
+  "en": "reasoningEffortLevels"
+ },
+ "marketing/TeamPromotionPanel.jsx": {
+  "f": "trustedBrandLogos"
+ },
+ "agents/SkillArchiveUploader.jsx": {
+  "w": "SOURCE_GITHUB"
+ },
+ "chat/ChatFilesPanel.jsx": {
+  "D": "FILE_FILTER",
+  "C": "VIEW_LIST",
+  "I": "isMediaMimeType",
+  "S": "toTimestamp",
+  "L": "VIEW_GRID"
+ },
+ "chat/TableViewerDialog.jsx": {
+  "d": "useCopyTable"
+ },
+ "account/CloudLoginForm.jsx": {
+  "y": "LOGIN_EVENT_REQUEST",
+  "v": "LOGIN_EVENT_TOKEN_CHANGED"
+ }
+}

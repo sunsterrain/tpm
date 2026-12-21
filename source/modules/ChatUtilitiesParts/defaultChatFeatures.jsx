@@ -29,7 +29,7 @@ export function createDefaultChatFeatures() {
     externalShare: !0,
     showUsageLimitsMessage: !1,
     showNewChatDescription: !0,
-    actionButtons: Object.fromEntries(messageActions.map(e => [e.id, !0])),
+    actionButtons: Object.fromEntries(messageActions.map((e) => [e.id, !0])),
     useOpenAIWhisper: !1,
     showChatInfo: !0,
     showMultiResponseInfo: !0,
@@ -37,31 +37,42 @@ export function createDefaultChatFeatures() {
     hideWelcomeMessageForLoggedInUsers: !1,
     useOpenAITextToSpeech: !0,
     useElevenLabsTextToSpeech: !0,
-    messageActions: Object.fromEntries([{
-      id: "edit",
-      title: "Edit"
-    }, {
-      id: "copy",
-      title: "Copy"
-    }, {
-      id: "pin",
-      title: "Pin"
-    }, {
-      id: "delete",
-      title: "Delete"
-    }, {
-      id: "show-raw",
-      title: "Show Raw"
-    }, {
-      id: "play",
-      title: "Play"
-    }, {
-      id: "fork",
-      title: "Fork Chat"
-    }, {
-      id: "exclude-context",
-      title: "Exclude from context"
-    }].map(e => [e.id, !0])),
+    messageActions: Object.fromEntries(
+      [
+        {
+          id: "edit",
+          title: "Edit",
+        },
+        {
+          id: "copy",
+          title: "Copy",
+        },
+        {
+          id: "pin",
+          title: "Pin",
+        },
+        {
+          id: "delete",
+          title: "Delete",
+        },
+        {
+          id: "show-raw",
+          title: "Show Raw",
+        },
+        {
+          id: "play",
+          title: "Play",
+        },
+        {
+          id: "fork",
+          title: "Fork Chat",
+        },
+        {
+          id: "exclude-context",
+          title: "Exclude from context",
+        },
+      ].map((e) => [e.id, !0]),
+    ),
     downloadTextToSpeech: !0,
     loginRequiredToViewChatInterface: !1,
     showWorkspaceBar: !0,
@@ -77,6 +88,6 @@ export function createDefaultChatFeatures() {
     useContextSummary: !0,
     showContextSummary: !0,
     showSideChatModel: !0,
-    useMemory: !0
+    useMemory: !0,
   };
 }

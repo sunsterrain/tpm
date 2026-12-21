@@ -1,8 +1,4 @@
-const PendingCallDeduplication_f = ({
-  pendingCalls,
-  key,
-  fn: r
-}) => {
+const PendingCallDeduplication = ({ pendingCalls, key, fn: r }) => {
   if (!pendingCalls.has(key)) {
     let n = (async () => r())();
     pendingCalls.set(key, n);
@@ -11,4 +7,4 @@ const PendingCallDeduplication_f = ({
   }
   return pendingCalls.get(key);
 };
-export { PendingCallDeduplication_f };
+export { PendingCallDeduplication };

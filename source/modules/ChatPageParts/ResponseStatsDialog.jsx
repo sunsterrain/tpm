@@ -1,7 +1,7 @@
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { nR } from "../ChatPage.jsx";
+import { formatTokenCount } from "../ChatPage.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
-import { Dialog_f } from "../Dialog.jsx";
+import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 export function ResponseStatsDialog({
@@ -9,79 +9,122 @@ export function ResponseStatsDialog({
   setOpen,
   response,
   modelInfo,
-  showCostEstimation
+  showCostEstimation,
 }) {
   let i = response?.tokenUsage || {},
     r = response?.messages || [],
-    l = r.filter(e => "user" === e.role)[0]?.createdAt || r[0]?.createdAt,
-    o = r.filter(e => "assistant" === e.role).slice(-1)[0],
+    l = r.filter((e) => "user" === e.role)[0]?.createdAt || r[0]?.createdAt,
+    o = r.filter((e) => "assistant" === e.role).slice(-1)[0],
     d = o?.createdAt || r[r.length - 1]?.createdAt,
-    c = response?.combined ? i18n._({
-      id: "C5ATQG"
-    }) : modelInfo?.title || response?.model;
-  return <Dialog_f data-element-id={"multi-response-stats-dialog"} open={open} setOpen={setOpen} wide2={true} position={"top"}>
-      {<div className={"space-y-4"}>
-          {[<h1 className={"text-xl font-bold"}>{c}</h1>, <div className={"flex items-start justify-center gap-8 flex-col"}>
-              {[<div className={"flex flex-col gap-2"}>
-                  {[l ? <div className={"text-slate-500 dark:text-slate-400 flex items-center gap-2"}>
-                        {[<span>{[<Trans id={"YeUQpx"} />, ":"]}</span>, <span className={"font-medium text-slate-900 dark:text-white"}>
-                            {new Date(l).toLocaleString()}
-                          </span>]}
-                      </div> : null, d ? <div className={"text-slate-500 dark:text-slate-400 flex items-center gap-2"}>
-                        {[<span className={"min-w-[71px]"}>
-                            {[<Trans id={"JGvwnU"} />, ":"]}
-                          </span>, <span className={"font-medium text-slate-900 dark:text-white"}>
-                            {new Date(d).toLocaleString()}
-                          </span>]}
-                      </div> : null]}
-                </div>, <div className={"w-full space-y-2"}>
-                  {[<h2 className={"tracking-tight font-medium"}>
-                      {<Trans id={"2NbyY_"} />}
-                    </h2>, <div className={"grid grid-cols-2 md:grid-cols-3 gap-2"}>
-                      {[<div className={"gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl"}>
-                          {[<p className={"text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"}>
-                              {<Trans id={"X4STYl"} />}
-                            </p>, <p className={"text-slate-900 dark:text-white font-semibold text-base"}>
-                              {r.filter(e => e && "system" !== e.role).length}
-                            </p>]}
-                        </div>, <div className={"gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl"}>
-                          {[<p className={"text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"}>
-                              {<Trans id={"vXYLWC"} />}
-                            </p>, <p className={"text-slate-900 dark:text-white font-semibold text-base"}>
-                              {[nR(i.totalTokens), " ", <span className={"text-xs font-normal text-slate-500 dark:text-slate-400"}>
-                                  {<Trans id={"RMz1kh"} />}
-                                </span>]}
-                            </p>]}
-                        </div>, <div className={"gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl"}>
-                          {[<p className={"text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"}>
-                              {<Trans id={"22YcmH"} />}
-                            </p>, <p className={"text-slate-900 dark:text-white font-semibold text-base"}>
-                              {nR(i.totalCachedTokens)}
-                            </p>]}
-                        </div>, i.totalReasoningTokens ? <div className={"gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl"}>
-                            {[<p className={"text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"}>
-                                {<Trans id={"uv692r"} />}
-                              </p>, <p className={"text-slate-900 dark:text-white font-semibold text-base"}>
-                                {nR(i.totalReasoningTokens)}
-                              </p>]}
-                          </div> : null, <div className={"gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl"}>
-                          {[<p className={"text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"}>
-                              {<Trans id={"ytTeWV"} />}
-                            </p>, <p className={"text-slate-900 dark:text-white font-semibold text-base"}>
-                              {formatBytes(JSON.stringify(response || {}).length)}
-                            </p>]}
-                        </div>, showCostEstimation && i.totalCostUSD > 0 ? <div className={"gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl"}>
-                            {[<p className={"text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"}>
-                                {<Trans id={"OPndva"} />}
-                              </p>, <div data-tooltip-id={"global"} data-tooltip-content={i18n._({
-                id: "8MKAc9"
-              })} className={"flex items-center gap-1 w-fit cursor-default font-semibold text-base"}>
-                                {[<span className={"text-slate-900 dark:text-white"}>{`$${(i.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span>, <AlertCircleIcon className={"sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400"} />]}
-                              </div>]}
-                          </div> : null]}
-                    </div>]}
-                </div>]}
-            </div>]}
-        </div>}
-    </Dialog_f>;
+    c = response?.combined
+      ? i18n._({
+          id: "C5ATQG",
+        })
+      : modelInfo?.title || response?.model;
+  return (
+    <AppDialog
+      data-element-id="multi-response-stats-dialog"
+      open={open}
+      setOpen={setOpen}
+      wide2={true}
+      position="top"
+    >
+      <div className="space-y-4">
+        <h1 className="text-xl font-bold">{c}</h1>
+        <div className="flex items-start justify-center gap-8 flex-col">
+          <div className="flex flex-col gap-2">
+            {l ? (
+              <div className="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                <span>
+                  <Trans id="YeUQpx" />:
+                </span>
+                <span className="font-medium text-slate-900 dark:text-white">
+                  {new Date(l).toLocaleString()}
+                </span>
+              </div>
+            ) : null}
+            {d ? (
+              <div className="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                <span className="min-w-[71px]">
+                  <Trans id="JGvwnU" />:
+                </span>
+                <span className="font-medium text-slate-900 dark:text-white">
+                  {new Date(d).toLocaleString()}
+                </span>
+              </div>
+            ) : null}
+          </div>
+          <div className="w-full space-y-2">
+            <h2 className="tracking-tight font-medium">
+              <Trans id="2NbyY_" />
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  <Trans id="X4STYl" />
+                </p>
+                <p className="text-slate-900 dark:text-white font-semibold text-base">
+                  {r.filter((e) => e && "system" !== e.role).length}
+                </p>
+              </div>
+              <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  <Trans id="vXYLWC" />
+                </p>
+                <p className="text-slate-900 dark:text-white font-semibold text-base">
+                  {formatTokenCount(i.totalTokens)}{" "}
+                  <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                    <Trans id="RMz1kh" />
+                  </span>
+                </p>
+              </div>
+              <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  <Trans id="22YcmH" />
+                </p>
+                <p className="text-slate-900 dark:text-white font-semibold text-base">
+                  {formatTokenCount(i.totalCachedTokens)}
+                </p>
+              </div>
+              {i.totalReasoningTokens ? (
+                <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <Trans id="uv692r" />
+                  </p>
+                  <p className="text-slate-900 dark:text-white font-semibold text-base">
+                    {formatTokenCount(i.totalReasoningTokens)}
+                  </p>
+                </div>
+              ) : null}
+              <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  <Trans id="ytTeWV" />
+                </p>
+                <p className="text-slate-900 dark:text-white font-semibold text-base">
+                  {formatBytes(JSON.stringify(response || {}).length)}
+                </p>
+              </div>
+              {showCostEstimation && i.totalCostUSD > 0 ? (
+                <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
+                  <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <Trans id="OPndva" />
+                  </p>
+                  <div
+                    data-tooltip-id="global"
+                    data-tooltip-content={i18n._({
+                      id: "8MKAc9",
+                    })}
+                    className="flex items-center gap-1 w-fit cursor-default font-semibold text-base"
+                  >
+                    <span className="text-slate-900 dark:text-white">{`$${(i.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span>
+                    <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    </AppDialog>
+  );
 }

@@ -1,10 +1,10 @@
 import { UserFilledIcon } from "../icons/UserFilledIcon.jsx";
-import { WidthHeightView7 } from "../ChatPage.jsx";
-import { ApplicationConstants_x } from "../state/ApplicationConstants.jsx";
-import { ModelAndProviderIcons_f } from "../providers/ModelAndProviderIcons.jsx";
+import { ImageIcon } from "../ChatPage.jsx";
+import { DEFAULT_FAVICON_URL } from "../state/ApplicationConstants.jsx";
+import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { SrcView } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
-import { ResolvedImageAndCharacterAvatar_f } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { PluginIcon } from "../plugins/PluginIcon.jsx";
+import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { useLingui } from "@lingui/react";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -20,50 +20,125 @@ export function MessageUserAvatarButtonView({
   onUserProfileClick,
   onCharacterAvatarClick,
   onBotAvatarClick,
-  onPluginClick
+  onPluginClick,
 }) {
-  let {
-    _: m
-  } = useLingui();
+  let { _: m } = useLingui();
   if ("system" === message.role) return null;
-  let x = message.inlineCharacterInfo ? findCharacterByID?.(message.inlineCharacterInfo.id) : null;
+  let x = message.inlineCharacterInfo
+    ? findCharacterByID?.(message.inlineCharacterInfo.id)
+    : null;
   if ("user" === message.role) {
     let e = x ? x.avatarURL || "" : void 0;
-    return <button data-element-id={"message-user-avatar-button"} type={"button"} onClick={onUserProfileClick} className={(0, Classnames.default)("bg-gray-200 text-gray-500 hover:bg-gray-300 focus-visible:outline-slate-500 w-8 h-8 rounded-full flex-none flex items-center justify-center hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 group active:bg-slate-900/25 overflow-hidden transition-all", onUserProfileClick ? "" : "pointer-events-none")}>
-        {[userProfilePicURL ? <img className={"w-8 h-8 user-avatar object-cover error-fallback-gray"} src={userProfilePicURL} alt={m({
-        id: "fVja9T"
-      })} /> : <ReactJsxRuntime.Fragment>
-              {[<UserFilledIcon className={(0, Classnames.default)("w-4 h-4 inline-block", onUserProfileClick ? "group-hover:hidden" : "")} />, <WidthHeightView7 className={(0, Classnames.default)("w-4 h-4 hidden", onUserProfileClick ? "group-hover:inline-block" : "")} />]}
-            </ReactJsxRuntime.Fragment>, void 0 !== e ? <div className={"absolute -bottom-1 -end-1 w-5 h-5 rounded-full flex items-center justify-center overflow-hidden"}>
-              {<ResolvedImageAndCharacterAvatar_f size={"small"} character={{
-          avatarURL: e
-        }} />}
-            </div> : null]}
-      </button>;
+    return (
+      <button
+        data-element-id="message-user-avatar-button"
+        type="button"
+        onClick={onUserProfileClick}
+        className={(0, Classnames.default)(
+          "bg-gray-200 text-gray-500 hover:bg-gray-300 focus-visible:outline-slate-500 w-8 h-8 rounded-full flex-none flex items-center justify-center hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 group active:bg-slate-900/25 overflow-hidden transition-all",
+          onUserProfileClick ? "" : "pointer-events-none",
+        )}
+      >
+        {userProfilePicURL ? (
+          <img
+            className="w-8 h-8 user-avatar object-cover error-fallback-gray"
+            src={userProfilePicURL}
+            alt={m({
+              id: "fVja9T",
+            })}
+          />
+        ) : (
+          <ReactJsxRuntime.Fragment>
+            <UserFilledIcon
+              className={(0, Classnames.default)(
+                "w-4 h-4 inline-block",
+                onUserProfileClick ? "group-hover:hidden" : "",
+              )}
+            />
+            <ImageIcon
+              className={(0, Classnames.default)(
+                "w-4 h-4 hidden",
+                onUserProfileClick ? "group-hover:inline-block" : "",
+              )}
+            />
+          </ReactJsxRuntime.Fragment>
+        )}
+        {void 0 !== e ? (
+          <div className="absolute -bottom-1 -end-1 w-5 h-5 rounded-full flex items-center justify-center overflow-hidden">
+            <ResolvedImageAndCharacterAvatar
+              size="small"
+              character={{
+                avatarURL: e,
+              }}
+            />
+          </div>
+        ) : null}
+      </button>
+    );
   }
   if ("tool" === message.role || "function" === message.role) {
     let t = lookupPluginByCallParam?.({
       pluginUUID: message.pluginUUID,
       function: {
-        name: message.name
-      }
+        name: message.name,
+      },
     });
-    if ("function" === message.role) return <div className={"w-8 h-8 bg-gray-200 rounded-full flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"}>
-          {<PluginIcon_f size={"extra-small"} plugin={t} />}
-        </div>;
-    if (!t?.hideUsageInUserConversation) return <button data-element-id={"message-plugin-avatar-button"} type={"button"} onClick={() => onPluginClick?.(t)} className={"flex w-8 h-8 bg-gray-200 rounded-full flex-none items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"}>
-          {<PluginIcon_f size={"extra-small"} plugin={t} />}
-        </button>;
+    if ("function" === message.role)
+      return (
+        <div className="w-8 h-8 bg-gray-200 rounded-full flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden">
+          <PluginIcon size="extra-small" plugin={t} />
+        </div>
+      );
+    if (!t?.hideUsageInUserConversation)
+      return (
+        <button
+          data-element-id="message-plugin-avatar-button"
+          type="button"
+          onClick={() => onPluginClick?.(t)}
+          className="flex w-8 h-8 bg-gray-200 rounded-full flex-none items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"
+        >
+          <PluginIcon size="extra-small" plugin={t} />
+        </button>
+      );
   }
   let p = x || fallbackCharacter,
     f = message.model || fallbackModel,
     b = getModelInfo?.(f),
     j = fallbackAvatarURL;
-  return p ? j = p.avatarURL : b && (j = b.iconUrl), <button data-element-id={"message-assistant-avatar-button"} type={"button"} aria-label={m({
-    id: "aOB_1b"
-  })} onClick={() => message.inlineCharacterInfo ? onCharacterAvatarClick?.(message.inlineCharacterInfo) : onBotAvatarClick?.(f)} className={"relative w-8 h-8 flex"}>
-        {message.inlineCharacterInfo ? <ResolvedImageAndCharacterAvatar_f size={"rounded-medium"} character={{
-      avatarURL: j
-    }} /> : j ? <SrcView src={j} className={"w-8 h-8 rounded-full flex-none object-cover error-fallback-gray"} /> : <ModelAndProviderIcons_f size={"rounded-medium"} model={f} defaultURL={ApplicationConstants_x} />}
-      </button>;
+  p ? (j = p.avatarURL) : b && (j = b.iconUrl);
+  return (
+    <button
+      data-element-id="message-assistant-avatar-button"
+      type="button"
+      aria-label={m({
+        id: "aOB_1b",
+      })}
+      onClick={() =>
+        message.inlineCharacterInfo
+          ? onCharacterAvatarClick?.(message.inlineCharacterInfo)
+          : onBotAvatarClick?.(f)
+      }
+      className="relative w-8 h-8 flex"
+    >
+      {message.inlineCharacterInfo ? (
+        <ResolvedImageAndCharacterAvatar
+          size="rounded-medium"
+          character={{
+            avatarURL: j,
+          }}
+        />
+      ) : j ? (
+        <SrcView
+          src={j}
+          className="w-8 h-8 rounded-full flex-none object-cover error-fallback-gray"
+        />
+      ) : (
+        <ModelAndProviderIcons
+          size="rounded-medium"
+          model={f}
+          defaultURL={DEFAULT_FAVICON_URL}
+        />
+      )}
+    </button>
+  );
 }

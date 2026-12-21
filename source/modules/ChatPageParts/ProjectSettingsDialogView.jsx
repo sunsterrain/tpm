@@ -1,29 +1,51 @@
 import { useFolderList5 } from "../ChatPage.jsx";
 import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
-import { Dialog_f } from "../Dialog.jsx";
-import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { AppDialog } from "../Dialog.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { ProjectSettings } from "./ProjectSettings.jsx";
 export function ProjectSettingsDialogView({
   currentOpenProjectSettingsPopup,
-  setCurrentOpenProjectSettingsPopup
+  setCurrentOpenProjectSettingsPopup,
 }) {
   let [folderList5, setFolderList5] = useFolderList5([]),
-    n = currentOpenProjectSettingsPopup && folderList5.find(t => t.id === currentOpenProjectSettingsPopup),
-    {
-      chatFeatures
-    } = ChatRuntimeContext_s().serverHostConfig;
-  return <Dialog_f data-element-id={"project-settings-dialog"} open={null !== currentOpenProjectSettingsPopup} setOpen={() => setCurrentOpenProjectSettingsPopup(null)} max2={true} showCloseButton={false}>
-      {currentOpenProjectSettingsPopup ? <ProjectSettings folder={n} onSaved={({
-      title: title2,
-      settings
-    }) => {
-      setFolderList5(t => t.map(t => t.id === n.id ? {
-        ...t,
-        title: title2,
-        settings,
-        updatedAt: new Date(),
-        syncedAt: null
-      } : t)), setCurrentOpenProjectSettingsPopup(null);
-    }} showDynamicContextSection={isChatFeatureEnabled("allowDynamicContext", chatFeatures)} showMemorySection={isChatFeatureEnabled("useMemory", chatFeatures)} /> : null}
-    </Dialog_f>;
+    n =
+      currentOpenProjectSettingsPopup &&
+      folderList5.find((t) => t.id === currentOpenProjectSettingsPopup),
+    { chatFeatures } = useChatRuntimeContext().serverHostConfig;
+  return (
+    <AppDialog
+      data-element-id="project-settings-dialog"
+      open={null !== currentOpenProjectSettingsPopup}
+      setOpen={() => setCurrentOpenProjectSettingsPopup(null)}
+      max2={true}
+      showCloseButton={false}
+    >
+      {currentOpenProjectSettingsPopup ? (
+        <ProjectSettings
+          folder={n}
+          onSaved={({ title: title2, settings }) => {
+            setFolderList5((t) =>
+              t.map((t) =>
+                t.id === n.id
+                  ? {
+                      ...t,
+                      title: title2,
+                      settings,
+                      updatedAt: new Date(),
+                      syncedAt: null,
+                    }
+                  : t,
+              ),
+            );
+            setCurrentOpenProjectSettingsPopup(null);
+          }}
+          showDynamicContextSection={isChatFeatureEnabled(
+            "allowDynamicContext",
+            chatFeatures,
+          )}
+          showMemorySection={isChatFeatureEnabled("useMemory", chatFeatures)}
+        />
+      ) : null}
+    </AppDialog>
+  );
 }

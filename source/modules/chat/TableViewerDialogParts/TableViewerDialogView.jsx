@@ -1,57 +1,95 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { OverlappingSquaresIcon } from "../../icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import { d } from "../TableViewerDialog.jsx";
-import { H as AttachmentAndImageViewer_H, Q as AttachmentAndImageViewer_Q } from "../AttachmentAndImageViewer.jsx";
+import { useCopyTable } from "../TableViewerDialog.jsx";
+import {
+  VIEWER_BUTTON_CLASS,
+  VIEWER_ICON_SIZE_CLASS,
+} from "../AttachmentAndImageViewer.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Transition, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import {
+  Transition,
+  Dialog,
+  DialogPanel,
+  DialogTitle,
+} from "@headlessui/react";
 import * as React from "react";
-export function TableViewerDialogView({
-  children,
-  onClose
-}) {
-  let {
-      _: l
-    } = useLingui(),
+export function TableViewerDialogView({ children, onClose }) {
+  let { _: l } = useLingui(),
     tableRef = React.useRef(null),
     u = React.useRef(false),
-    {
-      copied,
-      copyTable
-    } = d(),
+    { copied, copyTable } = useCopyTable(),
     [show, setShow] = React.useState(true),
     S = React.useCallback(() => setShow(false), []);
-  return <Transition appear={true} show={show} afterLeave={onClose}>
-      {<Dialog onClose={S} className={"relative z-[90]"}>
-          {<DialogPanel data-element-id={"table-viewer-dialog"} transition={true} className={"group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"}>
-              {[<div className={"flex shrink-0 items-center gap-2 px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:gap-3 sm:px-4"}>
-                  {[<DialogTitle className={"min-w-0 flex-1 truncate px-1 text-sm font-medium"}>
-                      {<Trans id={"4hJhzz"} />}
-                    </DialogTitle>, <div className={"flex shrink-0 items-center gap-1"}>
-                      {[<button data-element-id={"table-viewer-copy-button"} type={"button"} onClick={() => copyTable(tableRef.current)} aria-label={l(copied ? {
-              id: "PiH3UR"
-            } : {
-              id: "Q-T9qu"
-            })} className={AttachmentAndImageViewer_H}>
-                          {copied ? <CheckIcon className={AttachmentAndImageViewer_Q} /> : <OverlappingSquaresIcon className={AttachmentAndImageViewer_Q} />}
-                        </button>, <button data-element-id={"table-viewer-close-button"} type={"button"} onClick={S} aria-label={l({
-              id: "f3PdaA"
-            })} data-autofocus={true} className={AttachmentAndImageViewer_H}>
-                          {<CloseIcon className={AttachmentAndImageViewer_Q} />}
-                        </button>]}
-                    </div>]}
-                </div>, <div data-element-id={"table-viewer-backdrop-panel"} onPointerDown={e => {
-          u.current = e.target === e.currentTarget;
-        }} onClick={e => {
-          e.target === e.currentTarget && u.current && S();
-        }} className={"flex min-h-0 flex-1 p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"}>
-                  {<div dir={"auto"} className={"prose tm-table m-auto max-h-full max-w-full overflow-auto rounded-lg bg-white p-4 dark:prose-invert dark:bg-slate-900 sm:p-6"}>
-                      {<table ref={tableRef} className={"my-0"}>
-                          {children}
-                        </table>}
-                    </div>}
-                </div>]}
-            </DialogPanel>}
-        </Dialog>}
-    </Transition>;
+  return (
+    <Transition appear={true} show={show} afterLeave={onClose}>
+      <Dialog onClose={S} className="relative z-[90]">
+        <DialogPanel
+          data-element-id="table-viewer-dialog"
+          transition={true}
+          className="group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"
+        >
+          <div className="flex shrink-0 items-center gap-2 px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:gap-3 sm:px-4">
+            <DialogTitle className="min-w-0 flex-1 truncate px-1 text-sm font-medium">
+              <Trans id="4hJhzz" />
+            </DialogTitle>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                data-element-id="table-viewer-copy-button"
+                type="button"
+                onClick={() => copyTable(tableRef.current)}
+                aria-label={l(
+                  copied
+                    ? {
+                        id: "PiH3UR",
+                      }
+                    : {
+                        id: "Q-T9qu",
+                      },
+                )}
+                className={VIEWER_BUTTON_CLASS}
+              >
+                {copied ? (
+                  <CheckIcon className={VIEWER_ICON_SIZE_CLASS} />
+                ) : (
+                  <OverlappingSquaresIcon className={VIEWER_ICON_SIZE_CLASS} />
+                )}
+              </button>
+              <button
+                data-element-id="table-viewer-close-button"
+                type="button"
+                onClick={S}
+                aria-label={l({
+                  id: "f3PdaA",
+                })}
+                data-autofocus={true}
+                className={VIEWER_BUTTON_CLASS}
+              >
+                <CloseIcon className={VIEWER_ICON_SIZE_CLASS} />
+              </button>
+            </div>
+          </div>
+          <div
+            data-element-id="table-viewer-backdrop-panel"
+            onPointerDown={(e) => {
+              u.current = e.target === e.currentTarget;
+            }}
+            onClick={(e) => {
+              e.target === e.currentTarget && u.current && S();
+            }}
+            className="flex min-h-0 flex-1 p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
+          >
+            <div
+              dir="auto"
+              className="prose tm-table m-auto max-h-full max-w-full overflow-auto rounded-lg bg-white p-4 dark:prose-invert dark:bg-slate-900 sm:p-6"
+            >
+              <table ref={tableRef} className="my-0">
+                {children}
+              </table>
+            </div>
+          </div>
+        </DialogPanel>
+      </Dialog>
+    </Transition>
+  );
 }

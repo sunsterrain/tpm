@@ -1,29 +1,34 @@
 import * as React from "react";
-function InteractionHooks_k(e, r) {
+function useDebouncedValue(e, r) {
   let [n, l] = React.useState(e);
-  return React.useEffect(() => {
+  React.useEffect(() => {
     let t = setTimeout(() => {
       l(e);
     }, r);
     return () => {
       clearTimeout(t);
     };
-  }, [e, r]), n;
+  }, [e, r]);
+  return n;
 }
-const InteractionHooks_l = () => {
+const useIsFirstRender = () => {
   let e = React.useRef(true);
-  return React.useEffect(() => {
-    e.current = false;
-  }, []), e.current;
-};
-function InteractionHooks_m(e, r) {
   React.useEffect(() => {
-    let t = t => {
+    e.current = false;
+  }, []);
+  return e.current;
+};
+function useClickOutside(e, r) {
+  React.useEffect(() => {
+    let t = (t) => {
       !e.current || e.current.contains(t.target) || r(t);
     };
-    return document.addEventListener("mousedown", t), document.addEventListener("touchstart", t), () => {
-      document.removeEventListener("mousedown", t), document.removeEventListener("touchstart", t);
+    document.addEventListener("mousedown", t);
+    document.addEventListener("touchstart", t);
+    return () => {
+      document.removeEventListener("mousedown", t);
+      document.removeEventListener("touchstart", t);
     };
   }, [e, r]);
 }
-export { InteractionHooks_k, InteractionHooks_m, InteractionHooks_l };
+export { useDebouncedValue, useClickOutside, useIsFirstRender };

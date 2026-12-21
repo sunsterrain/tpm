@@ -1,6 +1,6 @@
 import catalogData from "../catalogs/LegalAgents.json";
 const t = {
-  exports: {}
+  exports: {},
 };
 const exports = t.exports;
 t.exports = catalogData;

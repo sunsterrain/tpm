@@ -78,7 +78,19 @@ step("check-tags", "flat", "source/modules");
 step("unbag", "source/modules");
 step("native-imports", "source/modules");
 step("named-exports", "source/modules");
+step("export-names", "source/modules");
 step("tidy", "source/modules");
+// Readability passes: statements instead of comma chains, JSX written the way a person writes it,
+// then one formatting pass over the whole tree (prettier keeps JSX whitespace meaning).
+step("statements", "source/modules");
+step("jsx-natural", "source/modules");
+run(
+  "node_modules/prettier/bin/prettier.cjs",
+  "--write",
+  "--log-level",
+  "warn",
+  "source/modules",
+);
 step("check-tree", "source/modules");
 step("orphans", "source", "--strict");
 rename("source/modules/index.json", "source/recovery.json");

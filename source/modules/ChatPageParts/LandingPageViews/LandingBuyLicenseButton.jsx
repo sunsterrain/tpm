@@ -1,113 +1,247 @@
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, DelayView } from "../../ChatPage.jsx";
-import { SiteLocaleHook_f2 } from "../../i18n/SiteLocaleHook.jsx";
+import {
+  FeatureGrid,
+  ContentSectionClassNameTitleSectionClassNameView,
+  DelayView,
+} from "../../ChatPage.jsx";
+import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 import { ReverseDurationView } from "../ReverseDurationView.jsx";
-export function renderLandingBuyLicenseButton({
-  p,
-  ctaText,
-  m
-}) {
-  return <div className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16"}>
-          {[<div className={"items-center mx-auto flex flex-col gap-4"}>
-              {[<div className={"w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium"}>
-                  {[<div className={"h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]"} />, <Trans id={"8ZThxJ"} />]}
-                </div>, <h2 className={"text-3xl sm:text-5xl font-semibold text-center"}>
-                  {<Trans id={"AQ-gYl"} components={{
-          0: <span className={"inline-block"} />
-        }} />}
-                </h2>, <p className={"text-slate-700 text-base"}>
-                  {<Trans id={"T3k0W8"} />}
-                </p>, <ThemedButton data-element-id={"landing-buy-license-button"} data-element-key={"customer-count"} onClick={p} className={"group w-fit"}>
-                  {[ctaText || m({
-          id: "Wc4YZZ"
-        }), <ArrowRightIcon className={"group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0"} />]}
-                </ThemedButton>]}
-            </div>, <FeatureGrid>
-              {[<ContentSectionClassNameTitleSectionClassNameView title={m({
-        id: "hOiMDD"
-      })} description={m({
-        id: "8EPs3C"
-      })} contentSectionClassName={"flex items-center justify-center mx-auto overflow-hidden w-full h-full"} className={"col-span-1 overflow-hidden"}>
-                  {<div className={"relative w-[400px] aspect-square flex items-center justify-center"}>
-                      {[<img loading={"lazy"} decoding={"async"} className={"absolute self-center mx-auto inset-0 w-[300px] aspect-square -z-0 opacity-30"} src={"/assets/landing-page/MnchKmmaK.webp"} />, <span className={"w-8 h-8 rounded-lg overflow-hidden relative z-10"}>
-                          {<img loading={"lazy"} decoding={"async"} src={"/logo.png"} />}
-                        </span>, <ReverseDurationView radius={50} duration={20}>
-                          {[<div className={"w-[20px] aspect-square"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/openrouter-logo.webp"} className={"block w-full h-full"} />}
-                            </div>, <div className={"w-[20px] aspect-square"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/mistra-logo.webp"} className={"block w-full h-full"} />}
-                            </div>, <div className={"w-[20px] aspect-square"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/meta-logo.webp"} className={"block w-full h-full"} />}
-                            </div>]}
-                        </ReverseDurationView>, <ReverseDurationView radius={100} duration={10} orbitClassName={"border-slate-200"}>
-                          {[<div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/openai-gpt-logo.webp"} className={"block w-full h-full"} />}
-                            </div>, <div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/google-gemini-logo.webp"} className={"block w-full h-full"} />}
-                            </div>, <div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/claude-logo.webp"} className={"block w-full h-full"} />}
-                            </div>, <div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/deepseek-logo.webp"} className={"block w-full h-full"} />}
-                            </div>]}
-                        </ReverseDurationView>, <ReverseDurationView radius={150} duration={25} orbitClassName={"border-slate-100"}>
-                          {[<div className={"w-[20px] aspect-square rounded-md overflow-hidden"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/replit-logo.webp"} className={"block w-full h-full"} />}
-                            </div>, <div className={"w-[20px] aspect-square rounded-md overflow-hidden"}>
-                              {<SiteLocaleHook_f2 src={"/assets/landing-page/qwen-logo.webp"} className={"block w-full h-full"} />}
-                            </div>]}
-                        </ReverseDurationView>]}
-                    </div>}
-                </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
-        id: "VKHfTO"
-      })} className={"col-span-1"} description={m({
-        id: "3uPmxM"
-      })} contentSectionClassName={"overflow-hidden h-fit"}>
-                  {<div className={"w-2/3 aspect-square overflow-hidden mx-auto"}>
-                      {<img loading={"lazy"} decoding={"async"} src={"/assets/landing-page/no-monthly-fee.webp"} />}
-                    </div>}
-                </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
-        id: "AqvbUg"
-      })} className={"col-span-1"} description={m({
-        id: "iz6kHk"
-      })} contentSectionClassName={"overflow-hidden flex items-center justify-center h-fit w-fit mx-auto"}>
-                  {<div className={"h-full aspect-square"}>
-                      {<img loading={"lazy"} decoding={"async"} src={"/assets/landing-page/privacy-first-local-storage-chat.webp"} alt={m({
-            id: "895Ba6"
-          })} />}
-                    </div>}
-                </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
-        id: "Q9JgY7"
-      })} className={"col-span-1"} description={m({
-        id: "7K1Yjn"
-      })} contentSectionClassName={"overflow-hidden mx-auto w-fit"}>
-                  {<div className={"h-full aspect-square"}>
-                      {<img loading={"lazy"} decoding={"async"} src={"/assets/landing-page/many-powerful-features.webp"} alt={m({
-            id: "Q9JgY7"
-          })} />}
-                    </div>}
-                </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
-        id: "lMdUc4"
-      })} className={"col-span-1"} description={m({
-        id: "qdbGgI"
-      })} contentSectionClassName={"overflow-hidden flex items-center justify-center"}>
-                  {<div className={"h-full aspect-square"}>
-                      {<img loading={"lazy"} decoding={"async"} src={"/assets/landing-page/smart-ai-agents.webp"} alt={m({
-            id: "vCiOeW"
-          })} />}
-                    </div>}
-                </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
-        id: "cEQHs-"
-      })} className={"col-span-1"} contentSectionClassName={"h-full overflow-hidden flex justify-center mx-auto my-6 mx-4"} description={m({
-        id: "cGrG-3"
-      })}>
-                  {<DelayView>
-                      {["web-search", "perplexity", "stable-diffusion", "dall-e", "mermaid-diagram", "interactive-canvas"].map((e, t) => <div className={"w-[250px] aspect-[1158/280]"} key={t}>
-                          {<img loading={"lazy"} decoding={"async"} src={`/assets/landing-page/${e}.webp`} />}
-                        </div>)}
-                    </DelayView>}
-                </ContentSectionClassNameTitleSectionClassNameView>]}
-            </FeatureGrid>]}
-        </div>;
+export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
+  return (
+    <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
+      <div className="items-center mx-auto flex flex-col gap-4">
+        <div className="w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">
+          <div className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
+          <Trans id="8ZThxJ" />
+        </div>
+        <h2 className="text-3xl sm:text-5xl font-semibold text-center">
+          <Trans
+            id="AQ-gYl"
+            components={{
+              0: <span className="inline-block" />,
+            }}
+          />
+        </h2>
+        <p className="text-slate-700 text-base">
+          <Trans id="T3k0W8" />
+        </p>
+        <ThemedButton
+          data-element-id="landing-buy-license-button"
+          data-element-key="customer-count"
+          onClick={p}
+          className="group w-fit"
+        >
+          {ctaText ||
+            m({
+              id: "Wc4YZZ",
+            })}
+          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+        </ThemedButton>
+      </div>
+      <FeatureGrid>
+        <ContentSectionClassNameTitleSectionClassNameView
+          title={m({
+            id: "hOiMDD",
+          })}
+          description={m({
+            id: "8EPs3C",
+          })}
+          contentSectionClassName="flex items-center justify-center mx-auto overflow-hidden w-full h-full"
+          className="col-span-1 overflow-hidden"
+        >
+          <div className="relative w-[400px] aspect-square flex items-center justify-center">
+            <img
+              loading="lazy"
+              decoding="async"
+              className="absolute self-center mx-auto inset-0 w-[300px] aspect-square -z-0 opacity-30"
+              src="/assets/landing-page/MnchKmmaK.webp"
+            />
+            <span className="w-8 h-8 rounded-lg overflow-hidden relative z-10">
+              <img loading="lazy" decoding="async" src="/logo.png" />
+            </span>
+            <ReverseDurationView radius={50} duration={20}>
+              <div className="w-[20px] aspect-square">
+                <SpriteImage
+                  src="/assets/landing-page/openrouter-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+              <div className="w-[20px] aspect-square">
+                <SpriteImage
+                  src="/assets/landing-page/mistra-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+              <div className="w-[20px] aspect-square">
+                <SpriteImage
+                  src="/assets/landing-page/meta-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+            </ReverseDurationView>
+            <ReverseDurationView
+              radius={100}
+              duration={10}
+              orbitClassName="border-slate-200"
+            >
+              <div className="w-[40px] aspect-square">
+                <SpriteImage
+                  src="/assets/landing-page/openai-gpt-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+              <div className="w-[40px] aspect-square">
+                <SpriteImage
+                  src="/assets/landing-page/google-gemini-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+              <div className="w-[40px] aspect-square">
+                <SpriteImage
+                  src="/assets/landing-page/claude-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+              <div className="w-[40px] aspect-square">
+                <SpriteImage
+                  src="/assets/landing-page/deepseek-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+            </ReverseDurationView>
+            <ReverseDurationView
+              radius={150}
+              duration={25}
+              orbitClassName="border-slate-100"
+            >
+              <div className="w-[20px] aspect-square rounded-md overflow-hidden">
+                <SpriteImage
+                  src="/assets/landing-page/replit-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+              <div className="w-[20px] aspect-square rounded-md overflow-hidden">
+                <SpriteImage
+                  src="/assets/landing-page/qwen-logo.webp"
+                  className="block w-full h-full"
+                />
+              </div>
+            </ReverseDurationView>
+          </div>
+        </ContentSectionClassNameTitleSectionClassNameView>
+        <ContentSectionClassNameTitleSectionClassNameView
+          title={m({
+            id: "VKHfTO",
+          })}
+          className="col-span-1"
+          description={m({
+            id: "3uPmxM",
+          })}
+          contentSectionClassName="overflow-hidden h-fit"
+        >
+          <div className="w-2/3 aspect-square overflow-hidden mx-auto">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/assets/landing-page/no-monthly-fee.webp"
+            />
+          </div>
+        </ContentSectionClassNameTitleSectionClassNameView>
+        <ContentSectionClassNameTitleSectionClassNameView
+          title={m({
+            id: "AqvbUg",
+          })}
+          className="col-span-1"
+          description={m({
+            id: "iz6kHk",
+          })}
+          contentSectionClassName="overflow-hidden flex items-center justify-center h-fit w-fit mx-auto"
+        >
+          <div className="h-full aspect-square">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/assets/landing-page/privacy-first-local-storage-chat.webp"
+              alt={m({
+                id: "895Ba6",
+              })}
+            />
+          </div>
+        </ContentSectionClassNameTitleSectionClassNameView>
+        <ContentSectionClassNameTitleSectionClassNameView
+          title={m({
+            id: "Q9JgY7",
+          })}
+          className="col-span-1"
+          description={m({
+            id: "7K1Yjn",
+          })}
+          contentSectionClassName="overflow-hidden mx-auto w-fit"
+        >
+          <div className="h-full aspect-square">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/assets/landing-page/many-powerful-features.webp"
+              alt={m({
+                id: "Q9JgY7",
+              })}
+            />
+          </div>
+        </ContentSectionClassNameTitleSectionClassNameView>
+        <ContentSectionClassNameTitleSectionClassNameView
+          title={m({
+            id: "lMdUc4",
+          })}
+          className="col-span-1"
+          description={m({
+            id: "qdbGgI",
+          })}
+          contentSectionClassName="overflow-hidden flex items-center justify-center"
+        >
+          <div className="h-full aspect-square">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/assets/landing-page/smart-ai-agents.webp"
+              alt={m({
+                id: "vCiOeW",
+              })}
+            />
+          </div>
+        </ContentSectionClassNameTitleSectionClassNameView>
+        <ContentSectionClassNameTitleSectionClassNameView
+          title={m({
+            id: "cEQHs-",
+          })}
+          className="col-span-1"
+          contentSectionClassName="h-full overflow-hidden flex justify-center mx-auto my-6 mx-4"
+          description={m({
+            id: "cGrG-3",
+          })}
+        >
+          <DelayView>
+            {[
+              "web-search",
+              "perplexity",
+              "stable-diffusion",
+              "dall-e",
+              "mermaid-diagram",
+              "interactive-canvas",
+            ].map((e, t) => (
+              <div className="w-[250px] aspect-[1158/280]" key={t}>
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={`/assets/landing-page/${e}.webp`}
+                />
+              </div>
+            ))}
+          </DelayView>
+        </ContentSectionClassNameTitleSectionClassNameView>
+      </FeatureGrid>
+    </div>
+  );
 }

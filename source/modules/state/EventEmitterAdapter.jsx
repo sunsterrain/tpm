@@ -1,8 +1,8 @@
 import * as Eventemitter3Import from "eventemitter3";
 let EventEmitterAdapterApi;
-let t = Eventemitter3Import.default;
+let EventEmitter = Eventemitter3Import.default;
 EventEmitterAdapterApi = {
-  f: t
+  f: EventEmitter,
 };
 export { EventEmitterAdapterApi };
-export { t as f };
+export { EventEmitter };

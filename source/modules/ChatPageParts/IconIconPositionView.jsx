@@ -17,10 +17,81 @@ export function IconIconPositionView({
 }) {
   let m = isDisabled || loading,
     x = "small" === size ? "w-4 h-4" : "medium" === size ? "w-5 h-5" : "",
-    p = _Viewe5 && text && "medium" === size ? "first" === iconPosition ? "ps-3 pe-4" : "ps-4 pe-3" : "";
-  return <button disabled={m} className={(0, JoinClassNames)("justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors overflow-hidden relative px-2", className, "small" === size ? "h-9 rounded-md" : "medium" === size ? "h-11 rounded-xl" : "", p, isActive ? "bg-blue-700 text-white" : loading ? "bg-blue-600 text-white" : m ? "text-neutral-400 bg-gray-200" : "bg-blue-600 text-white")} onClick={onClick} {...u}>
-      {[<span className={(0, JoinClassNames)("absolute inset-0 w-full transition-opacity -z-0", loading ? "bg-white opacity-25" : "opacity-0 sm:hover:opacity-100 sm:hover:bg-white/20 active:bg-white/25")} />, _Viewe5 && "first" === iconPosition && (loading ? <RadialSpinnerIcon className={(0, JoinClassNames)(x, "flex-shrink-0")} /> : <_Viewe5 className={(0, JoinClassNames)(x, "flex-shrink-0")} aria-hidden={"true"} />), text && <span className={(0, JoinClassNames)("text-center text-white font-semibold sm:leading-normal leading-tight", "medium" === size ? "text-sm sm:text-base" : "", _Viewe5 && "medium" === size && ("first" === iconPosition ? "ms-2" : "me-2"), textClassName)}>
-            {text}
-          </span>, _Viewe5 && "last" === iconPosition && (loading ? <RadialSpinnerIcon className={(0, JoinClassNames)(x, "flex-shrink-0")} /> : <_Viewe5 className={(0, JoinClassNames)(x, "flex-shrink-0")} aria-hidden={"true"} />)]}
-    </button>;
+    p =
+      _Viewe5 && text && "medium" === size
+        ? "first" === iconPosition
+          ? "ps-3 pe-4"
+          : "ps-4 pe-3"
+        : "";
+  return (
+    <button
+      disabled={m}
+      className={(0, JoinClassNames)(
+        "justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors overflow-hidden relative px-2",
+        className,
+        "small" === size
+          ? "h-9 rounded-md"
+          : "medium" === size
+            ? "h-11 rounded-xl"
+            : "",
+        p,
+        isActive
+          ? "bg-blue-700 text-white"
+          : loading
+            ? "bg-blue-600 text-white"
+            : m
+              ? "text-neutral-400 bg-gray-200"
+              : "bg-blue-600 text-white",
+      )}
+      onClick={onClick}
+      {...u}
+    >
+      <span
+        className={(0, JoinClassNames)(
+          "absolute inset-0 w-full transition-opacity -z-0",
+          loading
+            ? "bg-white opacity-25"
+            : "opacity-0 sm:hover:opacity-100 sm:hover:bg-white/20 active:bg-white/25",
+        )}
+      />
+      {_Viewe5 &&
+        "first" === iconPosition &&
+        (loading ? (
+          <RadialSpinnerIcon
+            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+          />
+        ) : (
+          <_Viewe5
+            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+            aria-hidden="true"
+          />
+        ))}
+      {text && (
+        <span
+          className={(0, JoinClassNames)(
+            "text-center text-white font-semibold sm:leading-normal leading-tight",
+            "medium" === size ? "text-sm sm:text-base" : "",
+            _Viewe5 &&
+              "medium" === size &&
+              ("first" === iconPosition ? "ms-2" : "me-2"),
+            textClassName,
+          )}
+        >
+          {text}
+        </span>
+      )}
+      {_Viewe5 &&
+        "last" === iconPosition &&
+        (loading ? (
+          <RadialSpinnerIcon
+            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+          />
+        ) : (
+          <_Viewe5
+            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+            aria-hidden="true"
+          />
+        ))}
+    </button>
+  );
 }

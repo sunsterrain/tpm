@@ -1,15 +1,15 @@
 let t = {
   "Snapshot not found": {
-    id: "AFXviJ"
+    id: "AFXviJ",
   },
   "Not authorized": {
-    id: "M2Ly4m"
+    id: "M2Ly4m",
   },
   "Session expired": {
-    id: "4-sAss"
-  }
+    id: "4-sAss",
+  },
 };
-function SnapshotErrorTranslations_f(e) {
+function SnapshotErrorTranslations(e) {
   return t[e] || null;
 }
-export { SnapshotErrorTranslations_f };
+export { SnapshotErrorTranslations };

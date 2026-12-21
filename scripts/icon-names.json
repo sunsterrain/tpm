@@ -1,0 +1,140 @@
+{
+  "Account.jsx": {
+    "WidthHeightView": "RobotChatIcon",
+    "WidthHeightView2": "StackedDocumentsIcon",
+    "WidthHeightView3": "ChatBubbleDotsIcon",
+    "WidthHeightView4": "BookmarkBookIcon",
+    "WidthHeightView5": "WarningTriangleIcon",
+    "MirrorInRtlWidthView": "DoubleChevronLeftIcon",
+    "MirrorInRtlWidthView2": "DoubleChevronRightIcon",
+    "WidthHeightView6": "SignOutIcon",
+    "WidthHeightView7": "RocketIcon",
+    "WidthHeightView8": "MailIcon",
+    "WidthHeightView9": "GiftIcon"
+  },
+  "Agents.jsx": {
+    "WidthHeightView": "FolderSearchIcon",
+    "WidthHeightView2": "LockFilledIcon"
+  },
+  "Canvas.jsx": {
+    "CanvasView": "BoldIcon",
+    "CanvasView2": "ItalicIcon",
+    "CanvasView3": "UnderlineIcon",
+    "CanvasView4": "StrikethroughIcon",
+    "CanvasView5": "NumberedListIcon",
+    "CanvasView6": "BlockQuoteIcon",
+    "CanvasView7": "CodeBlockIcon"
+  },
+  "ChatPage.jsx": {
+    "WidthHeightView": "HalfStarIcon",
+    "WidthHeightView4": "KeyIcon",
+    "WidthHeightView6": "SpeakerWavesIcon",
+    "WidthHeightView7": "ImageIcon",
+    "WidthHeightView8": "ExclamationIcon",
+    "WidthHeightView9": "InfoIcon",
+    "WidthHeightView10": "CommentAlertIcon",
+    "WidthHeightView11": "ChatVerifiedIcon",
+    "WidthHeightView12": "PinIcon",
+    "WidthHeightView13": "FolderOpenIcon",
+    "WidthHeightView14": "PencilFilledIcon",
+    "WidthHeightView15": "DocumentExportIcon",
+    "WidthHeightView17": "ChatSearchIcon",
+    "WidthHeightView18": "FolderPlusIcon",
+    "WidthHeightView19": "FolderMoveIcon",
+    "WidthHeightView20": "GemIcon",
+    "WidthHeightView22": "ProfileLeafIcon",
+    "WidthHeightView23": "ArrowUpRightIcon",
+    "WidthHeightView24": "NewspaperIcon",
+    "WidthHeightView25": "BlocksIcon",
+    "WidthHeightView26": "ProcessorChipIcon",
+    "WidthHeightView27": "UserGroupIcon",
+    "WidthHeightView28": "DatabaseKeyIcon",
+    "WidthHeightView29": "SparkleQuillIcon",
+    "WidthHeightView30": "DocumentBlockedIcon",
+    "WidthHeightView31": "PasswordFieldIcon",
+    "WidthHeightView32": "SparkleIcon"
+  },
+  "ChatStorage.jsx": {
+    "ChatStorage_f": "BookmarkBookIcon",
+    "ChatStorage_f2": "PaperclipIcon",
+    "ChatStorage_f3": "PencilLineIcon",
+    "ChatStorage_f4": "PlusIcon",
+    "ChatStorage_f5": "RefreshIcon",
+    "ChatStorage_f7": "MagicWandIcon"
+  },
+  "MermaidView.jsx": {
+    "WidthHeightView": "ExpandDiagonalIcon"
+  },
+  "Models.jsx": {
+    "WidthHeightView": "AddCircleDashedIcon",
+    "WidthHeightView3": "SortDescendingIcon"
+  },
+  "ProviderSettings.jsx": {
+    "WidthHeightView": "LockIcon"
+  },
+  "Settings.jsx": {
+    "WidthHeightView": "PencilSparkleIcon",
+    "WidthHeightView2": "HexagonCircleIcon"
+  },
+  "SettingsPanel.jsx": {
+    "WidthHeightView": "DocumentSpeakerIcon"
+  },
+  "agents/MemoryDetailDialog.jsx": {
+    "WidthHeightView": "FolderFilledIcon"
+  },
+  "agents/SkillInstallationDialog.jsx": {
+    "SkillInstallationDialog_f5": "ArchiveDownloadIcon"
+  },
+  "attachments/DocumentUploadAndTextInput.jsx": {
+    "WidthHeightView": "RepeatIcon"
+  },
+  "attachments/ImageUploader.jsx": {
+    "WidthHeightView": "UploadIcon"
+  },
+  "attachments/TrainingDataFileUploader.jsx": {
+    "TrainingDataFileUploader_f": "GearIcon"
+  },
+  "chat/AttachmentAndImageViewer.jsx": {
+    "WidthHeightView": "CollapseDiagonalIcon"
+  },
+  "chat/ChatFilesPanel.jsx": {
+    "WidthHeightView": "ChatBubbleIcon"
+  },
+  "i18n/AccountLocaleAndAuthIcons.jsx": {
+    "AccountLocaleAndAuthIcons_f2": "KeyVerticalIcon"
+  },
+  "icons/ClockSearchAndUtilityIcons.jsx": {
+    "ClockSearchAndUtilityIcons_f3": "EraserIcon",
+    "ClockSearchAndUtilityIcons_f4": "StackedCopyIcon",
+    "ClockSearchAndUtilityIcons_f6": "ChecklistIcon",
+    "ClockSearchAndUtilityIcons_f5": "LightbulbIcon"
+  },
+  "icons/CloudOffAndGridIcons.jsx": {
+    "CloudOffAndGridIcons": "CloudOffIcon"
+  },
+  "icons/EditChatAndExternalLinkIcons.jsx": {
+    "EditChatAndExternalLinkIcons": "ChatEditIcon",
+    "EditChatAndExternalLinkIcons_f2": "BranchSplitIcon"
+  },
+  "icons/NanoIdAndIcon.jsx": {
+    "NanoIdAndIcon_f2": "ReturnArrowIcon"
+  },
+  "icons/QuotationAndChatIcons.jsx": {
+    "QuotationAndChatIcons_f2": "ChatSparkleIcon"
+  },
+  "icons/VideoAndSpreadsheetIcons.jsx": {
+    "VideoAndSpreadsheetIcons": "VideoCameraIcon"
+  },
+  "providers/ModelCapabilityIndicators.jsx": {
+    "WidthHeightView": "EyeOffIcon",
+    "WidthHeightView2": "PuzzleOffIcon"
+  },
+  "state/ScreenWakeLockAndIcon.jsx": {
+    "ScreenWakeLockAndIcon_f2": "BroomIcon"
+  },
+  "icons/ReactIconsLargeSolidPack.jsx": {
+    "ReactIconsLargeSolidPack_t": "CircleSolidIcon",
+    "ReactIconsLargeSolidPack_W": "StopSquareIcon",
+    "ReactIconsLargeSolidPack_T": "SquareSolidIcon"
+  }
+}

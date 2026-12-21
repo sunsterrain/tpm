@@ -1,6 +1,6 @@
 import * as Process from "process";
 const t = {
-    exports: {}
+    exports: {},
   },
   exports = t.exports;
 t.exports = {
@@ -51,7 +51,8 @@ t.exports = {
       return "https://cloud.typingmind.com";
     },
     get NEXT_PUBLIC_CLOUD_LOGIN_CLOUDFLARE_TURNSTILE_SITE_KEY() {
-      return Process.default.env.NEXT_PUBLIC_CLOUD_LOGIN_CLOUDFLARE_TURNSTILE_SITE_KEY;
+      return Process.default.env
+        .NEXT_PUBLIC_CLOUD_LOGIN_CLOUDFLARE_TURNSTILE_SITE_KEY;
     },
     get NEXT_PUBLIC_CLOUD_URL() {
       return Process.default.env.NEXT_PUBLIC_CLOUD_URL;
@@ -87,22 +88,27 @@ t.exports = {
       return Process.default.env.NEXT_PUBLIC_MCP_CONNECT_URL;
     },
     get NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY() {
-      return Process.default.env.NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY;
+      return Process.default.env
+        .NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY;
     },
     get NEXT_PUBLIC_ORG_SYNC_ROLLOUT_PERCENT() {
       return Process.default.env.NEXT_PUBLIC_ORG_SYNC_ROLLOUT_PERCENT;
     },
     get NEXT_PUBLIC_PADDLE_ADD_1GB_CLOUD_STORAGE_PRICE_ID() {
-      return Process.default.env.NEXT_PUBLIC_PADDLE_ADD_1GB_CLOUD_STORAGE_PRICE_ID;
+      return Process.default.env
+        .NEXT_PUBLIC_PADDLE_ADD_1GB_CLOUD_STORAGE_PRICE_ID;
     },
     get NEXT_PUBLIC_PADDLE_ADD_1GB_YEARLY_CLOUD_STORAGE_PRICE_ID() {
-      return Process.default.env.NEXT_PUBLIC_PADDLE_ADD_1GB_YEARLY_CLOUD_STORAGE_PRICE_ID;
+      return Process.default.env
+        .NEXT_PUBLIC_PADDLE_ADD_1GB_YEARLY_CLOUD_STORAGE_PRICE_ID;
     },
     get NEXT_PUBLIC_PADDLE_ADD_5GB_CLOUD_STORAGE_PRICE_ID() {
-      return Process.default.env.NEXT_PUBLIC_PADDLE_ADD_5GB_CLOUD_STORAGE_PRICE_ID;
+      return Process.default.env
+        .NEXT_PUBLIC_PADDLE_ADD_5GB_CLOUD_STORAGE_PRICE_ID;
     },
     get NEXT_PUBLIC_PADDLE_ADD_5GB_YEARLY_CLOUD_STORAGE_PRICE_ID() {
-      return Process.default.env.NEXT_PUBLIC_PADDLE_ADD_5GB_YEARLY_CLOUD_STORAGE_PRICE_ID;
+      return Process.default.env
+        .NEXT_PUBLIC_PADDLE_ADD_5GB_YEARLY_CLOUD_STORAGE_PRICE_ID;
     },
     get NEXT_PUBLIC_PADDLE_BULK_PRICE_ID() {
       return Process.default.env.NEXT_PUBLIC_PADDLE_BULK_PRICE_ID;
@@ -133,13 +139,13 @@ t.exports = {
     },
     get NODE_ENV() {
       return "production";
-    }
-  }
+    },
+  },
 };
 const SharedEnvironment = t.exports;
 const SharedEnvironmentApi = {
   ...t.exports,
-  default: SharedEnvironment
+  default: SharedEnvironment,
 };
 export { SharedEnvironmentApi };
 export { SharedEnvironment as default };

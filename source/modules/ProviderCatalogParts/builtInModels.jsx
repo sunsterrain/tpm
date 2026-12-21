@@ -9,7 +9,8 @@ export function createBuiltInModels() {
       title: "O1 Pro",
       contextLength: 2e5,
       source: "OpenAI",
-      details: "Version of o1 with more compute for better responses. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "Version of o1 with more compute for better responses. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -25,7 +26,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-06-01",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "codex-mini-latest": {
       id: "codex-mini-latest",
@@ -35,7 +36,8 @@ export function createBuiltInModels() {
       title: "Codex Mini",
       contextLength: 2e5,
       source: "OpenAI",
-      details: "Fast reasoning model optimized for the Codex CLI. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "Fast reasoning model optimized for the Codex CLI. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -52,7 +54,7 @@ export function createBuiltInModels() {
       thinkingSupported: !0,
       backgroundSupported: !0,
       old: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4o-search-preview": {
       id: "gpt-4o-search-preview",
@@ -62,7 +64,8 @@ export function createBuiltInModels() {
       title: "GPT-4o Search Preview",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "A preview version of GPT-4o optimized for real-time web search capabilities, providing up-to-date information retrieval.",
+      details:
+        "A preview version of GPT-4o optimized for real-time web search capabilities, providing up-to-date information retrieval.",
       apiType: "openai",
       pluginSupported: !1,
       visionSupported: !1,
@@ -72,7 +75,7 @@ export function createBuiltInModels() {
       supportedParameters: ["maxTokens", "contextLimit"],
       releaseDate: "2025-03-11",
       knowledgeCutoffDate: "2023-10-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4o-mini-search-preview": {
       id: "gpt-4o-mini-search-preview",
@@ -82,7 +85,8 @@ export function createBuiltInModels() {
       title: "GPT-4o Mini Search Preview",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "A cost-effective, smaller version of GPT-4o optimized for real-time web search, balancing performance and efficiency.",
+      details:
+        "A cost-effective, smaller version of GPT-4o optimized for real-time web search, balancing performance and efficiency.",
       apiType: "openai",
       pluginSupported: !1,
       visionSupported: !1,
@@ -92,7 +96,7 @@ export function createBuiltInModels() {
       supportedParameters: ["maxTokens", "contextLimit"],
       releaseDate: "2025-03-11",
       knowledgeCutoffDate: "2023-10-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "o3-mini": {
       id: "o3-mini",
@@ -102,7 +106,8 @@ export function createBuiltInModels() {
       title: "O3 Mini",
       contextLength: 2e5,
       source: "OpenAI",
-      details: "The new cost-efficient reasoning model that’s optimized for coding, math, and science. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "The new cost-efficient reasoning model that’s optimized for coding, math, and science. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -118,7 +123,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2023-10-01",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     o1: {
       id: "o1",
@@ -128,7 +133,8 @@ export function createBuiltInModels() {
       title: "O1",
       contextLength: 2e5,
       source: "OpenAI",
-      details: "The new reasoning model for complex tasks that require broad general knowledge. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "The new reasoning model for complex tasks that require broad general knowledge. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -145,7 +151,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2023-10-01",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "o1-preview": {
       id: "o1-preview",
@@ -155,7 +161,8 @@ export function createBuiltInModels() {
       title: "O1 Preview",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "The new reasoning model for complex tasks that require broad general knowledge. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "The new reasoning model for complex tasks that require broad general knowledge. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !1,
@@ -172,7 +179,7 @@ export function createBuiltInModels() {
       old: !0,
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "o1-mini": {
       id: "o1-mini",
@@ -182,7 +189,8 @@ export function createBuiltInModels() {
       title: "O1 Mini",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "A fast, cost-efficient reasoning model tailored to coding, math, and science use cases. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "A fast, cost-efficient reasoning model tailored to coding, math, and science use cases. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai",
       pluginSupported: !1,
       visionSupported: !1,
@@ -195,7 +203,7 @@ export function createBuiltInModels() {
       releaseDate: "2024-09-12",
       knowledgeCutoffDate: "2023-10-01",
       thinkingSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "o4-mini": {
       id: "o4-mini",
@@ -205,7 +213,8 @@ export function createBuiltInModels() {
       title: "O4 Mini",
       contextLength: 2e5,
       source: "OpenAI",
-      details: "A faster, more affordable reasoning model with exceptionally efficient performance in coding and visual tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "A faster, more affordable reasoning model with exceptionally efficient performance in coding and visual tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -222,7 +231,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-06-01",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     o3: {
       id: "o3",
@@ -232,7 +241,8 @@ export function createBuiltInModels() {
       title: "O3",
       contextLength: 2e5,
       source: "OpenAI",
-      details: "A powerful model for math, science, coding, and visual reasoning, excelling in technical writing and multi-step analytical problems. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "A powerful model for math, science, coding, and visual reasoning, excelling in technical writing and multi-step analytical problems. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -246,7 +256,7 @@ export function createBuiltInModels() {
       reasoningSupported: !0,
       supportedParameters: ["maxTokens", "contextLimit", "reasoningEffort"],
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "o3-pro": {
       id: "o3-pro",
@@ -256,7 +266,8 @@ export function createBuiltInModels() {
       title: "O3 Pro",
       contextLength: 2e5,
       source: "OpenAI",
-      details: "Version of o3 with more compute for better responses. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "Version of o3 with more compute for better responses. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -272,7 +283,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-04-16",
       knowledgeCutoffDate: "2024-06-01",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5": {
       id: "gpt-5",
@@ -282,7 +293,8 @@ export function createBuiltInModels() {
       title: "GPT-5",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -298,7 +310,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-08-07",
       knowledgeCutoffDate: "2024-09-30",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5-mini": {
       id: "gpt-5-mini",
@@ -308,7 +320,8 @@ export function createBuiltInModels() {
       title: "GPT-5 Mini",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "The faster, more cost-efficient version of GPT-5. It's great for well-defined tasks and precise prompts. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "The faster, more cost-efficient version of GPT-5. It's great for well-defined tasks and precise prompts. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -324,7 +337,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-08-07",
       knowledgeCutoffDate: "2024-05-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5-nano": {
       id: "gpt-5-nano",
@@ -334,7 +347,8 @@ export function createBuiltInModels() {
       title: "GPT-5 Nano",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "The fastest, cheapest version of GPT-5. It's great for summarization and classification tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "The fastest, cheapest version of GPT-5. It's great for summarization and classification tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -350,7 +364,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-08-07",
       knowledgeCutoffDate: "2024-05-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5-chat-latest": {
       id: "gpt-5-chat-latest",
@@ -360,7 +374,8 @@ export function createBuiltInModels() {
       title: "GPT-5 Chat",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "GPT-5 Chat points to the GPT-5 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "GPT-5 Chat points to the GPT-5 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -377,7 +392,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-09-30",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5-codex": {
       id: "gpt-5-codex",
@@ -387,7 +402,8 @@ export function createBuiltInModels() {
       title: "GPT-5 Codex",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "A version of GPT-5 optimized for agentic coding tasks in Codex or similar environments.",
+      details:
+        "A version of GPT-5 optimized for agentic coding tasks in Codex or similar environments.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -404,7 +420,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-10-01",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5-pro": {
       id: "gpt-5-pro",
@@ -414,7 +430,8 @@ export function createBuiltInModels() {
       title: "GPT-5 Pro",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "A version of GPT-5 that produces smarter and more precise responses.",
+      details:
+        "A version of GPT-5 that produces smarter and more precise responses.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -431,7 +448,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-09-30",
       thinkingSupported: !0,
       reasoningSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.1-codex": {
       id: "gpt-5.1-codex",
@@ -441,7 +458,8 @@ export function createBuiltInModels() {
       title: "GPT-5.1 Codex",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "A version of GPT-5.1 optimized for agentic coding tasks in Codex or similar environments.",
+      details:
+        "A version of GPT-5.1 optimized for agentic coding tasks in Codex or similar environments.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -458,7 +476,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-09-30",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5.2-codex": {
       id: "gpt-5.2-codex",
@@ -468,7 +486,8 @@ export function createBuiltInModels() {
       title: "GPT-5.2 Codex",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "An upgraded version of GPT-5.2 optimized for agentic coding tasks in Codex or similar environments.",
+      details:
+        "An upgraded version of GPT-5.2 optimized for agentic coding tasks in Codex or similar environments.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -480,17 +499,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-01-14",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5.3-codex": {
       id: "gpt-5.3-codex",
@@ -500,7 +523,8 @@ export function createBuiltInModels() {
       title: "GPT-5.3 Codex",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "OpenAI's Most capable agentic coding model to date, combining frontier coding performance with stronger reasoning and professional knowledge capabilities.",
+      details:
+        "OpenAI's Most capable agentic coding model to date, combining frontier coding performance with stronger reasoning and professional knowledge capabilities.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -512,17 +536,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-02-06",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      availableSoon: !0
+      availableSoon: !0,
     },
     "gpt-5.3-chat-latest": {
       id: "gpt-5.3-chat-latest",
@@ -533,7 +561,8 @@ export function createBuiltInModels() {
       contextLength: 128e3,
       maxOutputTokens: 16384,
       source: "OpenAI",
-      details: "GPT-5.3 Chat points to the GPT-5.3 Instant snapshot currently used in ChatGPT.",
+      details:
+        "GPT-5.3 Chat points to the GPT-5.3 Instant snapshot currently used in ChatGPT.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -550,7 +579,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5.1": {
       id: "gpt-5.1",
@@ -560,7 +589,8 @@ export function createBuiltInModels() {
       title: "GPT-5.1",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -576,7 +606,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-11-13",
       knowledgeCutoffDate: "2024-09-30",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.1-chat-latest": {
       id: "gpt-5.1-chat-latest",
@@ -586,7 +616,8 @@ export function createBuiltInModels() {
       title: "GPT-5.1 Chat",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "GPT-5.1 Chat points to the GPT-5.1 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "GPT-5.1 Chat points to the GPT-5.1 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -603,7 +634,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-09-30",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5.1-codex-max": {
       id: "gpt-5.1-codex-max",
@@ -613,7 +644,8 @@ export function createBuiltInModels() {
       title: "GPT-5.1 Codex Max",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "A version of GPT-5.1 optimized for agentic coding tasks in Codex or similar environments.",
+      details:
+        "A version of GPT-5.1 optimized for agentic coding tasks in Codex or similar environments.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -630,7 +662,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-09-30",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5.2": {
       id: "gpt-5.2",
@@ -640,7 +672,8 @@ export function createBuiltInModels() {
       title: "GPT-5.2",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "OpenAI's flagship model for coding and agentic tasks across industries. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "OpenAI's flagship model for coding and agentic tasks across industries. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -652,16 +685,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2025-12-11",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.2-chat-latest": {
       id: "gpt-5.2-chat-latest",
@@ -671,7 +708,8 @@ export function createBuiltInModels() {
       title: "GPT-5.2 Chat",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "GPT-5.2 Chat points to the GPT-5.2 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
+      details:
+        "GPT-5.2 Chat points to the GPT-5.2 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -688,7 +726,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-5.2-pro": {
       id: "gpt-5.2-pro",
@@ -698,7 +736,8 @@ export function createBuiltInModels() {
       title: "GPT-5.2 Pro",
       contextLength: 4e5,
       source: "OpenAI",
-      details: "A version of GPT-5.2 that produces smarter and more precise responses.",
+      details:
+        "A version of GPT-5.2 that produces smarter and more precise responses.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -710,16 +749,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2025-12-11",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-6.2-astra": {
       id: "gpt-6.2-astra",
@@ -730,7 +773,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "OpenAI's most capable model for the hardest projects, from start to finish.",
+      details:
+        "OpenAI's most capable model for the hardest projects, from start to finish.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -742,17 +786,22 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-11-17",
       knowledgeCutoffDate: "2026-05-18",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      new: !0
+      new: !0,
     },
     "gpt-6.2-sol": {
       id: "gpt-6.2-sol",
@@ -763,7 +812,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "OpenAI's go-to model for everyday work, from coding to powering agents at scale.",
+      details:
+        "OpenAI's go-to model for everyday work, from coding to powering agents at scale.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -775,17 +825,22 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-11-17",
       knowledgeCutoffDate: "2026-06-01",
       thinkingSupported: !0,
       backgroundSupported: !0,
-      new: !0
+      new: !0,
     },
     "gpt-6-astra": {
       id: "gpt-6-astra",
@@ -796,7 +851,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "OpenAI's most capable model, built for the hardest end-to-end work.",
+      details:
+        "OpenAI's most capable model, built for the hardest end-to-end work.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -808,16 +864,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-09-03",
       knowledgeCutoffDate: "2026-04-30",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-6-astra-pro": {
       id: "gpt-6-astra-pro",
@@ -832,8 +893,8 @@ export function createBuiltInModels() {
       apiType: "openai-response-api",
       bodyParams: {
         reasoning: {
-          mode: "pro"
-        }
+          mode: "pro",
+        },
       },
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -845,16 +906,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-09-03",
       knowledgeCutoffDate: "2026-04-30",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-6.1-sol": {
       id: "gpt-6.1-sol",
@@ -865,7 +931,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "GPT-6.1 Sol delivers near-Astra performance for complex coding and professional work at a lower cost.",
+      details:
+        "GPT-6.1 Sol delivers near-Astra performance for complex coding and professional work at a lower cost.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -877,16 +944,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-09-29",
       knowledgeCutoffDate: "2026-04-30",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-6.1-sol-pro": {
       id: "gpt-6.1-sol-pro",
@@ -901,8 +973,8 @@ export function createBuiltInModels() {
       apiType: "openai-response-api",
       bodyParams: {
         reasoning: {
-          mode: "pro"
-        }
+          mode: "pro",
+        },
       },
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -914,16 +986,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-09-29",
       knowledgeCutoffDate: "2026-04-30",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-6.1-terra": {
       id: "gpt-6.1-terra",
@@ -934,7 +1011,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "A fast, efficient GPT-6.1 model for visual reasoning, precise computer use, and clear, natural writing.",
+      details:
+        "A fast, efficient GPT-6.1 model for visual reasoning, precise computer use, and clear, natural writing.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -946,16 +1024,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-10-26",
       knowledgeCutoffDate: "2026-06-01",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-6-sol": {
       id: "gpt-6-sol",
@@ -978,16 +1061,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-09-22",
       knowledgeCutoffDate: "2026-04-20",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-6-luna": {
       id: "gpt-6-luna",
@@ -1010,16 +1098,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-09-22",
       knowledgeCutoffDate: "2026-05-18",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.6-sol": {
       id: "gpt-5.6-sol",
@@ -1030,7 +1123,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "The frontier model in the GPT-5.6 family for complex professional work.",
+      details:
+        "The frontier model in the GPT-5.6 family for complex professional work.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -1042,16 +1136,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-07-09",
       knowledgeCutoffDate: "2026-02-16",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.6-sol-fast": {
       id: "gpt-5.6-sol-fast",
@@ -1062,10 +1161,11 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "The frontier model in the GPT-5.6 family with priority processing for faster responses.",
+      details:
+        "The frontier model in the GPT-5.6 family with priority processing for faster responses.",
       apiType: "openai-response-api",
       bodyParams: {
-        service_tier: "priority"
+        service_tier: "priority",
       },
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -1077,16 +1177,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-07-09",
       knowledgeCutoffDate: "2026-02-16",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.6-terra": {
       id: "gpt-5.6-terra",
@@ -1109,16 +1214,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-07-09",
       knowledgeCutoffDate: "2026-02-16",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.6-luna": {
       id: "gpt-5.6-luna",
@@ -1129,7 +1239,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "GPT-5.6 model optimized for cost-sensitive, high-volume workloads.",
+      details:
+        "GPT-5.6 model optimized for cost-sensitive, high-volume workloads.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -1141,16 +1252,21 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh", "max"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh", "max"],
+        },
+      ],
       releaseDate: "2026-07-09",
       knowledgeCutoffDate: "2026-02-16",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.5": {
       id: "gpt-5.5",
@@ -1173,16 +1289,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-04-24",
       knowledgeCutoffDate: "2025-12-01",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.5-pro": {
       id: "gpt-5.5-pro",
@@ -1193,7 +1313,8 @@ export function createBuiltInModels() {
       contextLength: 105e4,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "Version of GPT-5.5 that produces smarter and more precise responses.",
+      details:
+        "Version of GPT-5.5 that produces smarter and more precise responses.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -1205,16 +1326,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !1,
       promptCachingSupported: !1,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-04-24",
       knowledgeCutoffDate: "2025-12-01",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.4-2026-03-05": {
       id: "gpt-5.4-2026-03-05",
@@ -1236,16 +1361,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-03-05",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.4-mini": {
       id: "gpt-5.4-mini",
@@ -1256,7 +1385,8 @@ export function createBuiltInModels() {
       contextLength: 4e5,
       maxOutputTokens: 128e3,
       source: "OpenAI",
-      details: "The faster, more efficient version of GPT-5.4 designed for coding, computer use, and subagents.",
+      details:
+        "The faster, more efficient version of GPT-5.4 designed for coding, computer use, and subagents.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -1268,16 +1398,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-03-17",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.4-nano": {
       id: "gpt-5.4-nano",
@@ -1300,16 +1434,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["none", "low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["none", "low", "medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-03-17",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "gpt-5.4-pro-2026-03-05": {
       id: "gpt-5.4-pro-2026-03-05",
@@ -1319,7 +1457,8 @@ export function createBuiltInModels() {
       title: "GPT-5.4 Pro",
       contextLength: 105e4,
       source: "OpenAI",
-      details: "Version of GPT-5.4 that produces smarter and more precise responses.",
+      details:
+        "Version of GPT-5.4 that produces smarter and more precise responses.",
       apiType: "openai-response-api",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -1331,16 +1470,20 @@ export function createBuiltInModels() {
       streamOutputSupported: !0,
       promptCachingSupported: !1,
       reasoningSupported: !0,
-      supportedParameters: ["maxTokens", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "reasoning.effort",
-        type: "enum",
-        options: ["medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "reasoning.effort",
+          type: "enum",
+          options: ["medium", "high", "xhigh"],
+        },
+      ],
       releaseDate: "2026-03-05",
       knowledgeCutoffDate: "2025-08-31",
       thinkingSupported: !0,
-      backgroundSupported: !0
+      backgroundSupported: !0,
     },
     "claude-fable-5-2": {
       id: "claude-fable-5-2",
@@ -1350,7 +1493,8 @@ export function createBuiltInModels() {
       title: "Claude Fable 5.2",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's model for demanding reasoning and long-horizon agentic work. Adaptive thinking is always on for this model.",
+      details:
+        "Anthropic's model for demanding reasoning and long-horizon agentic work. Adaptive thinking is always on for this model.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1365,11 +1509,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-06-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-fable-5-1": {
       id: "claude-fable-5-1",
@@ -1379,7 +1528,8 @@ export function createBuiltInModels() {
       title: "Claude Fable 5.1",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most capable generally available model, built for demanding reasoning and long-horizon agentic work. Adaptive thinking is always on for this model.",
+      details:
+        "Anthropic's most capable generally available model, built for demanding reasoning and long-horizon agentic work. Adaptive thinking is always on for this model.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1394,11 +1544,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-06-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-fable-5": {
       id: "claude-fable-5",
@@ -1408,7 +1563,8 @@ export function createBuiltInModels() {
       title: "Claude Fable 5",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most capable widely released model, built for the most demanding reasoning and long-horizon agentic work. Adaptive thinking is always on for this model.",
+      details:
+        "Anthropic's most capable widely released model, built for the most demanding reasoning and long-horizon agentic work. Adaptive thinking is always on for this model.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1422,11 +1578,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-01-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-opus-5-5": {
       id: "claude-opus-5-5",
@@ -1436,7 +1597,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 5.5",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's Opus model for long-running agentic coding and knowledge work. Adaptive thinking is always on for this model.",
+      details:
+        "Anthropic's Opus model for long-running agentic coding and knowledge work. Adaptive thinking is always on for this model.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1451,11 +1613,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-06-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-opus-5": {
       id: "claude-opus-5",
@@ -1465,7 +1632,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 5",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's Opus model for complex agentic coding and enterprise work. Adaptive thinking is always on for this model.",
+      details:
+        "Anthropic's Opus model for complex agentic coding and enterprise work. Adaptive thinking is always on for this model.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1479,11 +1647,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-05-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-opus-4-8": {
       id: "claude-opus-4-8",
@@ -1493,7 +1666,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 4.8",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most capable model for complex reasoning, long-horizon agentic coding, and high-autonomy work.",
+      details:
+        "Anthropic's most capable model for complex reasoning, long-horizon agentic coding, and high-autonomy work.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1507,11 +1681,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-01-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-sonnet-5-5": {
       id: "claude-sonnet-5-5",
@@ -1521,7 +1700,8 @@ export function createBuiltInModels() {
       title: "Claude Sonnet 5.5",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's latest Sonnet model, with the best combination of speed and intelligence.",
+      details:
+        "Anthropic's latest Sonnet model, with the best combination of speed and intelligence.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1536,11 +1716,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-06-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-sonnet-5": {
       id: "claude-sonnet-5",
@@ -1550,7 +1735,8 @@ export function createBuiltInModels() {
       title: "Claude Sonnet 5",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's Sonnet model with the best combination of speed and intelligence. Adaptive thinking is always on for this model.",
+      details:
+        "Anthropic's Sonnet model with the best combination of speed and intelligence. Adaptive thinking is always on for this model.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1564,11 +1750,16 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-01-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-opus-4-7": {
       id: "claude-opus-4-7",
@@ -1578,7 +1769,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 4.7",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most capable generally available model for complex reasoning and agentic coding.",
+      details:
+        "Anthropic's most capable generally available model for complex reasoning and agentic coding.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1592,11 +1784,18 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-01-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["topP", "topK", "maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }]
+      supportedParameters: [
+        "topP",
+        "topK",
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
     },
     "claude-opus-4-5-20251101": {
       id: "claude-opus-4-5-20251101",
@@ -1606,7 +1805,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 4.5",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's premium model combining maximum intelligence with practical performance.",
+      details:
+        "Anthropic's premium model combining maximum intelligence with practical performance.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1619,7 +1819,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-11-24",
       knowledgeCutoffDate: "2025-08-01",
       maxOutputTokens: 64e3,
-      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
+      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
     },
     "claude-opus-4-6": {
       id: "claude-opus-4-6",
@@ -1629,7 +1829,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 4.6",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most intelligent model for building agents and coding.",
+      details:
+        "Anthropic's most intelligent model for building agents and coding.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1643,11 +1844,19 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-08-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "max"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "max"],
+        },
+      ],
     },
     "claude-opus-4-6-1m": {
       id: "claude-opus-4-6-1m",
@@ -1657,7 +1866,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 4.6 (1M)",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most intelligent model for building agents and coding.",
+      details:
+        "Anthropic's most intelligent model for building agents and coding.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1671,11 +1881,19 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-08-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "max"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "max"],
+        },
+      ],
     },
     "claude-3-7-sonnet-latest": {
       id: "claude-3-7-sonnet-latest",
@@ -1699,7 +1917,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-11-01",
       anthropicBetaHeaders: ["output-128k-2025-02-19"],
       maxOutputTokens: 64e3,
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-opus-4-1": {
       id: "claude-opus-4-1",
@@ -1709,7 +1927,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 4.1",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's drop-in replacement for Opus 4 that delivers superior performance and precision for real-world coding and agentic tasks.",
+      details:
+        "Anthropic's drop-in replacement for Opus 4 that delivers superior performance and precision for real-world coding and agentic tasks.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1722,7 +1941,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-08-05",
       knowledgeCutoffDate: "2025-03-01",
       maxOutputTokens: 32e3,
-      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
+      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
     },
     "claude-opus-4-0": {
       id: "claude-opus-4-0",
@@ -1732,7 +1951,8 @@ export function createBuiltInModels() {
       title: "Claude Opus 4",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's most powerful and capable model with thinking capability (May 14, 2025).",
+      details:
+        "Anthropic's most powerful and capable model with thinking capability (May 14, 2025).",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1746,7 +1966,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-03-01",
       maxOutputTokens: 32e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-sonnet-4-0": {
       id: "claude-sonnet-4-0",
@@ -1756,7 +1976,8 @@ export function createBuiltInModels() {
       title: "Claude Sonnet 4",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's high-performance model with exceptional reasoning and efficiency (May 14, 2025)",
+      details:
+        "Anthropic's high-performance model with exceptional reasoning and efficiency (May 14, 2025)",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1770,7 +1991,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-01-01",
       maxOutputTokens: 64e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-sonnet-4-6": {
       id: "claude-sonnet-4-6",
@@ -1780,7 +2001,8 @@ export function createBuiltInModels() {
       title: "Claude Sonnet 4.6",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most capable Sonnet model for coding, agents, and long-context reasoning.",
+      details:
+        "Anthropic's most capable Sonnet model for coding, agents, and long-context reasoning.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1794,11 +2016,19 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-08-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "max"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "max"],
+        },
+      ],
     },
     "claude-sonnet-4-6-1m": {
       id: "claude-sonnet-4-6-1m",
@@ -1808,7 +2038,8 @@ export function createBuiltInModels() {
       title: "Claude Sonnet 4.6 (1M)",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's most capable Sonnet model for coding, agents, and long-context reasoning with 1M token context window.",
+      details:
+        "Anthropic's most capable Sonnet model for coding, agents, and long-context reasoning with 1M token context window.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1822,11 +2053,19 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-08-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "max"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "max"],
+        },
+      ],
     },
     "claude-sonnet-4-5": {
       id: "claude-sonnet-4-5",
@@ -1836,7 +2075,8 @@ export function createBuiltInModels() {
       title: "Claude Sonnet 4.5",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's latest best model for complex agents and coding (Sep 30, 2025)",
+      details:
+        "Anthropic's latest best model for complex agents and coding (Sep 30, 2025)",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1849,7 +2089,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-05-22",
       knowledgeCutoffDate: "2025-03-01",
       maxOutputTokens: 64e3,
-      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
+      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
     },
     "claude-sonnet-4-5-1m": {
       id: "claude-sonnet-4-5-1m",
@@ -1859,7 +2099,8 @@ export function createBuiltInModels() {
       title: "Claude Sonnet 4.5 (1M)",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's latest best model for complex agents and coding (Sep 30, 2025) with 1M token context window.",
+      details:
+        "Anthropic's latest best model for complex agents and coding (Sep 30, 2025) with 1M token context window.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1873,7 +2114,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2025-03-01",
       anthropicBetaHeaders: ["context-1m-2025-08-07"],
       maxOutputTokens: 64e3,
-      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
+      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
     },
     "claude-sonnet-4-0-1m": {
       id: "claude-sonnet-4-0-1m",
@@ -1898,7 +2139,7 @@ export function createBuiltInModels() {
       anthropicBetaHeaders: ["context-1m-2025-08-07"],
       maxOutputTokens: 64e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-3-5-sonnet-20240620": {
       id: "claude-3-5-sonnet-20240620",
@@ -1920,7 +2161,7 @@ export function createBuiltInModels() {
       releaseDate: "2024-06-20",
       knowledgeCutoffDate: "2024-04-01",
       anthropicBetaHeaders: ["max-tokens-3-5-sonnet-2024-07-15"],
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-3-5-sonnet-20241022": {
       id: "claude-3-5-sonnet-20241022",
@@ -1942,7 +2183,7 @@ export function createBuiltInModels() {
       releaseDate: "2024-10-22",
       knowledgeCutoffDate: "2024-04-01",
       anthropicBetaHeaders: ["max-tokens-3-5-sonnet-2024-07-15"],
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-3-5-haiku-20241022": {
       id: "claude-3-5-haiku-20241022",
@@ -1960,7 +2201,7 @@ export function createBuiltInModels() {
       new: !1,
       releaseDate: "2024-10-22",
       knowledgeCutoffDate: "2024-07-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-haiku-5-5": {
       id: "claude-haiku-5-5",
@@ -1970,7 +2211,8 @@ export function createBuiltInModels() {
       title: "Claude Haiku 5.5",
       contextLength: 1e6,
       source: "Anthropic",
-      details: "Anthropic's fastest model for high-volume tasks such as classification, extraction, and routing.",
+      details:
+        "Anthropic's fastest model for high-volume tasks such as classification, extraction, and routing.",
       apiType: "claude",
       pluginSupported: !0,
       visionSupported: !0,
@@ -1985,12 +2227,17 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2026-06-01",
       maxOutputTokens: 128e3,
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
-      supportedParameters: ["maxTokens", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        transformer: "claudeThinkingAdaptive",
-        options: ["low", "medium", "high", "xhigh", "max"]
-      }],
-      new: !1
+      supportedParameters: [
+        "maxTokens",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          transformer: "claudeThinkingAdaptive",
+          options: ["low", "medium", "high", "xhigh", "max"],
+        },
+      ],
+      new: !1,
     },
     "claude-haiku-4-5-20251001": {
       id: "claude-haiku-4-5-20251001",
@@ -2011,7 +2258,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-10-15",
       knowledgeCutoffDate: "2025-02-01",
       maxOutputTokens: 64e3,
-      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"]
+      providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
     },
     "gpt-4o": {
       id: "gpt-4o",
@@ -2021,7 +2268,8 @@ export function createBuiltInModels() {
       title: "GPT-4o",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "OpenAI's new flagship model that can reason across audio, vision, and text in real time.",
+      details:
+        "OpenAI's new flagship model that can reason across audio, vision, and text in real time.",
       apiType: "openai",
       pluginSupported: !0,
       visionSupported: !0,
@@ -2030,7 +2278,7 @@ export function createBuiltInModels() {
       hasStreamUsageReport: !0,
       promptCachingSupported: !0,
       releaseDate: "2024-11-20",
-      knowledgeCutoffDate: "2023-10-01"
+      knowledgeCutoffDate: "2023-10-01",
     },
     "gpt-4.5-preview": {
       id: "gpt-4.5-preview",
@@ -2040,7 +2288,8 @@ export function createBuiltInModels() {
       title: "GPT-4.5 Preview",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "Largest GPT model designed for creative tasks and agentic planning, currently available in a research preview. 128k context length",
+      details:
+        "Largest GPT model designed for creative tasks and agentic planning, currently available in a research preview. 128k context length",
       apiType: "openai",
       pluginSupported: !0,
       visionSupported: !0,
@@ -2051,7 +2300,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2025-02-27",
       knowledgeCutoffDate: "2023-10-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4.1": {
       id: "gpt-4.1",
@@ -2070,7 +2319,7 @@ export function createBuiltInModels() {
       hasStreamUsageReport: !0,
       promptCachingSupported: !0,
       releaseDate: "2025-04-14",
-      knowledgeCutoffDate: "2024-06-01"
+      knowledgeCutoffDate: "2024-06-01",
     },
     "gpt-4.1-mini": {
       id: "gpt-4.1-mini",
@@ -2089,7 +2338,7 @@ export function createBuiltInModels() {
       hasStreamUsageReport: !0,
       promptCachingSupported: !0,
       releaseDate: "2025-04-14",
-      knowledgeCutoffDate: "2024-06-01"
+      knowledgeCutoffDate: "2024-06-01",
     },
     "gpt-4.1-nano": {
       id: "gpt-4.1-nano",
@@ -2109,7 +2358,7 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       releaseDate: "2025-04-14",
       knowledgeCutoffDate: "2024-06-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "chatgpt-4o-latest": {
       id: "chatgpt-4o-latest",
@@ -2119,7 +2368,8 @@ export function createBuiltInModels() {
       title: "ChatGPT-4o",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "Dynamic model continuously updated to the current version of GPT-4o in ChatGPT",
+      details:
+        "Dynamic model continuously updated to the current version of GPT-4o in ChatGPT",
       apiType: "openai",
       pluginSupported: !1,
       visionSupported: !0,
@@ -2129,7 +2379,7 @@ export function createBuiltInModels() {
       new: !1,
       releaseDate: "2025-03-27",
       knowledgeCutoffDate: "2023-10-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4o-mini": {
       id: "gpt-4o-mini",
@@ -2139,7 +2389,8 @@ export function createBuiltInModels() {
       title: "GPT-4o Mini",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "OpenAI's most cost-efficient small model that’s smarter and cheaper than GPT-3.5 Turbo, and has vision capabilities.",
+      details:
+        "OpenAI's most cost-efficient small model that’s smarter and cheaper than GPT-3.5 Turbo, and has vision capabilities.",
       apiType: "openai",
       pluginSupported: !0,
       visionSupported: !0,
@@ -2149,7 +2400,7 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       new: !1,
       releaseDate: "2024-07-18",
-      knowledgeCutoffDate: "2023-10-01"
+      knowledgeCutoffDate: "2023-10-01",
     },
     "gpt-4o-2024-11-20": {
       id: "gpt-4o-2024-11-20",
@@ -2167,7 +2418,7 @@ export function createBuiltInModels() {
       userIdentitySupported: !0,
       hasStreamUsageReport: !0,
       releaseDate: "2024-11-20",
-      knowledgeCutoffDate: "2023-10-01"
+      knowledgeCutoffDate: "2023-10-01",
     },
     "gpt-4o-2024-08-06": {
       id: "gpt-4o-2024-08-06",
@@ -2187,7 +2438,7 @@ export function createBuiltInModels() {
       new: !1,
       old: !0,
       releaseDate: "2024-08-06",
-      knowledgeCutoffDate: "2023-10-01"
+      knowledgeCutoffDate: "2023-10-01",
     },
     "gpt-4o-2024-05-13": {
       id: "gpt-4o-2024-05-13",
@@ -2207,7 +2458,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-05-13",
       knowledgeCutoffDate: "2023-10-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4-turbo": {
       id: "gpt-4-turbo",
@@ -2227,7 +2478,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-04-09",
       knowledgeCutoffDate: "2023-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4-turbo-preview": {
       id: "gpt-4-turbo-preview",
@@ -2237,7 +2488,8 @@ export function createBuiltInModels() {
       title: "GPT-4 Turbo (Preview)",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "GPT-4 Turbo Preview model, smarter than GPT-4 and comes with 128K context limit.",
+      details:
+        "GPT-4 Turbo Preview model, smarter than GPT-4 and comes with 128K context limit.",
       apiType: "openai",
       pluginSupported: !0,
       hasStreamUsageReport: !0,
@@ -2245,7 +2497,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-01-25",
       knowledgeCutoffDate: "2023-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4-1106-preview": {
       id: "gpt-4-1106-preview",
@@ -2256,14 +2508,15 @@ export function createBuiltInModels() {
       title: "GPT-4 Turbo (1106)",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "OpenAI's latest model, smarter than GPT-4 and comes with 128K context limit.",
+      details:
+        "OpenAI's latest model, smarter than GPT-4 and comes with 128K context limit.",
       apiType: "openai",
       pluginSupported: !0,
       userIdentitySupported: !0,
       old: !0,
       releaseDate: "2023-11-06",
       knowledgeCutoffDate: "2023-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4-0125-preview": {
       id: "gpt-4-0125-preview",
@@ -2274,7 +2527,8 @@ export function createBuiltInModels() {
       title: "GPT-4 Turbo (0125)",
       contextLength: 128e3,
       source: "OpenAI",
-      details: "OpenAI's latest model, smarter than GPT-4 and comes with 128K context limit.",
+      details:
+        "OpenAI's latest model, smarter than GPT-4 and comes with 128K context limit.",
       apiType: "openai",
       pluginSupported: !0,
       userIdentitySupported: !0,
@@ -2282,7 +2536,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-01-25",
       knowledgeCutoffDate: "2023-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-4-neon": {
       id: "gemini-4-neon",
@@ -2292,7 +2546,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's frontier-level reasoning model for fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+      details:
+        "Google's frontier-level reasoning model for fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2303,14 +2558,20 @@ export function createBuiltInModels() {
       thinkingSupported: !0,
       releaseDate: "2026-11-19",
       promptCachingSupported: !0,
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh"],
+        },
+      ],
       mixedToolsSupported: !0,
-      new: !0
+      new: !0,
     },
     "gemini-4-hydrogen": {
       id: "gemini-4-hydrogen",
@@ -2320,7 +2581,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's fast, efficient reasoning model for everyday coding, agentic workflows, and multimodal understanding.",
+      details:
+        "Google's fast, efficient reasoning model for everyday coding, agentic workflows, and multimodal understanding.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2331,14 +2593,20 @@ export function createBuiltInModels() {
       thinkingSupported: !0,
       releaseDate: "2026-11-12",
       promptCachingSupported: !0,
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["low", "medium", "high", "xhigh"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["low", "medium", "high", "xhigh"],
+        },
+      ],
       mixedToolsSupported: !0,
-      new: !0
+      new: !0,
     },
     "gemini-4-carbon": {
       id: "gemini-4-carbon",
@@ -2348,7 +2616,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 1048576,
       source: "Google",
-      details: "Google's most capable reasoning model for complex software engineering, scientific problem solving, and long-running autonomous agents.",
+      details:
+        "Google's most capable reasoning model for complex software engineering, scientific problem solving, and long-running autonomous agents.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2360,13 +2629,19 @@ export function createBuiltInModels() {
       releaseDate: "2026-11-10",
       knowledgeCutoffDate: "2026-03-01",
       promptCachingSupported: !0,
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["low", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["low", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-4-argon": {
       id: "gemini-4-argon",
@@ -2376,7 +2651,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 1048576,
       source: "Google",
-      details: "Google's flagship reasoning model for complex software engineering, scientific problem solving, and long-running autonomous agents.",
+      details:
+        "Google's flagship reasoning model for complex software engineering, scientific problem solving, and long-running autonomous agents.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2388,14 +2664,20 @@ export function createBuiltInModels() {
       releaseDate: "2026-10-13",
       knowledgeCutoffDate: "2026-03-01",
       promptCachingSupported: !0,
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["low", "medium", "high"]
-      }],
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["low", "medium", "high"],
+        },
+      ],
       mixedToolsSupported: !0,
-      new: !1
+      new: !1,
     },
     "gemini-nano-banana-2.1": {
       id: "gemini-nano-banana-2.1",
@@ -2405,7 +2687,8 @@ export function createBuiltInModels() {
       contextLength: 131072,
       maxOutputTokens: 32768,
       source: "Google",
-      details: "Google's high-efficiency image generation and conversational editing model with improved visual quality, character consistency, text rendering, and search-grounded generation.",
+      details:
+        "Google's high-efficiency image generation and conversational editing model with improved visual quality, character consistency, text rendering, and search-grounded generation.",
       apiType: "gemini",
       pluginSupported: !1,
       visionSupported: !0,
@@ -2414,18 +2697,24 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       streamOutputSupported: !1,
       releaseDate: "2026-10-06",
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "medium", "high"]
-      }, {
-        name: "imageSize",
-        keyName: "generationConfig.imageConfig.imageSize",
-        type: "enum",
-        options: ["1K", "2K", "4K"]
-      }],
-      new: !1
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "medium", "high"],
+        },
+        {
+          name: "imageSize",
+          keyName: "generationConfig.imageConfig.imageSize",
+          type: "enum",
+          options: ["1K", "2K", "4K"],
+        },
+      ],
+      new: !1,
     },
     "gemini-3.1-flash-image": {
       id: "gemini-3.1-flash-image",
@@ -2435,7 +2724,8 @@ export function createBuiltInModels() {
       contextLength: 65536,
       maxOutputTokens: 32768,
       source: "Google",
-      details: "Designed for speed and efficiency, the Gemini 3.1 Flash Image generation model is effective for quick, interactive responses and high throughput",
+      details:
+        "Designed for speed and efficiency, the Gemini 3.1 Flash Image generation model is effective for quick, interactive responses and high throughput",
       apiType: "gemini",
       pluginSupported: !1,
       visionSupported: !0,
@@ -2445,17 +2735,27 @@ export function createBuiltInModels() {
       streamOutputSupported: !1,
       releaseDate: "2026-02-27",
       knowledgeCutoffDate: "2025-01-01",
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "high"]
-      }, {
-        name: "imageSize",
-        keyName: "generationConfig.imageConfig.imageSize",
-        type: "enum",
-        options: ["512", "1K", "2K", "4K"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "high"],
+        },
+        {
+          name: "imageSize",
+          keyName: "generationConfig.imageConfig.imageSize",
+          type: "enum",
+          options: ["512", "1K", "2K", "4K"],
+        },
+      ],
     },
     "gemini-3.1-flash-image-preview": {
       id: "gemini-3.1-flash-image-preview",
@@ -2465,7 +2765,8 @@ export function createBuiltInModels() {
       contextLength: 65536,
       maxOutputTokens: 32768,
       source: "Google",
-      details: "Designed for speed and efficiency, the Gemini 3.1 Flash Image generation model is effective for quick, interactive responses and high throughput",
+      details:
+        "Designed for speed and efficiency, the Gemini 3.1 Flash Image generation model is effective for quick, interactive responses and high throughput",
       apiType: "gemini",
       pluginSupported: !1,
       visionSupported: !0,
@@ -2475,18 +2776,28 @@ export function createBuiltInModels() {
       streamOutputSupported: !1,
       releaseDate: "2026-02-27",
       knowledgeCutoffDate: "2025-01-01",
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "high"]
-      }, {
-        name: "imageSize",
-        keyName: "generationConfig.imageConfig.imageSize",
-        type: "enum",
-        options: ["512", "1K", "2K", "4K"]
-      }],
-      deprecated: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "high"],
+        },
+        {
+          name: "imageSize",
+          keyName: "generationConfig.imageConfig.imageSize",
+          type: "enum",
+          options: ["512", "1K", "2K", "4K"],
+        },
+      ],
+      deprecated: !0,
     },
     "gemini-3.1-flash-lite-image": {
       id: "gemini-3.1-flash-lite-image",
@@ -2496,7 +2807,8 @@ export function createBuiltInModels() {
       contextLength: 65536,
       maxOutputTokens: 4096,
       source: "Google",
-      details: "The efficiency specialist of the image generation family, offering sub-2 second latency and cost-effective image generation and editing optimized for 1K resolution.",
+      details:
+        "The efficiency specialist of the image generation family, offering sub-2 second latency and cost-effective image generation and editing optimized for 1K resolution.",
       apiType: "gemini",
       pluginSupported: !1,
       visionSupported: !0,
@@ -2506,17 +2818,27 @@ export function createBuiltInModels() {
       streamOutputSupported: !1,
       releaseDate: "2026-06-01",
       knowledgeCutoffDate: "2025-01-01",
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "high"]
-      }, {
-        name: "imageSize",
-        keyName: "generationConfig.imageConfig.imageSize",
-        type: "enum",
-        options: ["1K"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "high"],
+        },
+        {
+          name: "imageSize",
+          keyName: "generationConfig.imageConfig.imageSize",
+          type: "enum",
+          options: ["1K"],
+        },
+      ],
     },
     "gemini-3.7-flash": {
       id: "gemini-3.7-flash",
@@ -2526,7 +2848,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's most capable Flash model for coding, agentic workflows, and multimodal reasoning.",
+      details:
+        "Google's most capable Flash model for coding, agentic workflows, and multimodal reasoning.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2538,13 +2861,19 @@ export function createBuiltInModels() {
       releaseDate: "2026-08-13",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["low", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["low", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3.8-flash": {
       id: "gemini-3.8-flash",
@@ -2554,7 +2883,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's high-efficiency Flash model for coding, agentic workflows, and multimodal reasoning.",
+      details:
+        "Google's high-efficiency Flash model for coding, agentic workflows, and multimodal reasoning.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2566,13 +2896,19 @@ export function createBuiltInModels() {
       releaseDate: "2026-09-02",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["low", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["low", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3.6-flash": {
       id: "gemini-3.6-flash",
@@ -2582,7 +2918,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's frontier-level model optimized for fast agentic execution, code generation, and multimodal reasoning.",
+      details:
+        "Google's frontier-level model optimized for fast agentic execution, code generation, and multimodal reasoning.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2594,13 +2931,19 @@ export function createBuiltInModels() {
       releaseDate: "2026-07-21",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3.5-flash-lite": {
       id: "gemini-3.5-flash-lite",
@@ -2610,7 +2953,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's fastest, most cost-efficient Gemini 3.5 model for high-throughput agentic tasks, document parsing, and data extraction.",
+      details:
+        "Google's fastest, most cost-efficient Gemini 3.5 model for high-throughput agentic tasks, document parsing, and data extraction.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2622,13 +2966,22 @@ export function createBuiltInModels() {
       releaseDate: "2026-07-21",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3.5-flash": {
       id: "gemini-3.5-flash",
@@ -2638,7 +2991,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's most intelligent model built for speed, combining frontier intelligence with superior search and grounding.",
+      details:
+        "Google's most intelligent model built for speed, combining frontier intelligence with superior search and grounding.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2650,13 +3004,22 @@ export function createBuiltInModels() {
       releaseDate: "2026-05-19",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "low", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "low", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3.1-flash-lite": {
       id: "gemini-3.1-flash-lite",
@@ -2666,7 +3029,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's most cost-efficient multimodal model, designed for high-volume, low-latency tasks where budget and speed are primary constraints.",
+      details:
+        "Google's most cost-efficient multimodal model, designed for high-volume, low-latency tasks where budget and speed are primary constraints.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2678,13 +3042,22 @@ export function createBuiltInModels() {
       releaseDate: "2026-03-01",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "low", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "low", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3.1-flash-lite-preview": {
       id: "gemini-3.1-flash-lite-preview",
@@ -2694,7 +3067,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's most cost-efficient multimodal model, designed for high-volume, low-latency tasks where budget and speed are primary constraints.",
+      details:
+        "Google's most cost-efficient multimodal model, designed for high-volume, low-latency tasks where budget and speed are primary constraints.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2706,14 +3080,23 @@ export function createBuiltInModels() {
       releaseDate: "2026-03-01",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "low", "medium", "high"]
-      }],
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "low", "medium", "high"],
+        },
+      ],
       mixedToolsSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-3-flash-preview": {
       id: "gemini-3-flash-preview",
@@ -2723,7 +3106,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's most intelligent model built for speed, combining frontier intelligence with superior search and grounding.",
+      details:
+        "Google's most intelligent model built for speed, combining frontier intelligence with superior search and grounding.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2735,13 +3119,22 @@ export function createBuiltInModels() {
       releaseDate: "2025-11-17",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "low", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "low", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3.1-pro-preview": {
       id: "gemini-3.1-pro-preview",
@@ -2751,7 +3144,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's best model for complex multimodal understanding, is optimized for software engineering behavior and usability, as well as agentic workflows requiring precise tool usage and reliable multi-step execution across real-world domains",
+      details:
+        "Google's best model for complex multimodal understanding, is optimized for software engineering behavior and usability, as well as agentic workflows requiring precise tool usage and reliable multi-step execution across real-world domains",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2763,13 +3157,22 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       thinkingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["low", "medium", "high"]
-      }],
-      mixedToolsSupported: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["low", "medium", "high"],
+        },
+      ],
+      mixedToolsSupported: !0,
     },
     "gemini-3-pro-preview": {
       id: "gemini-3-pro-preview",
@@ -2779,7 +3182,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Google's best model for complex multimodal understanding, is designed to tackle the most challenging agentic problems with strong coding and state-of-the-art reasoning capabilities.",
+      details:
+        "Google's best model for complex multimodal understanding, is designed to tackle the most challenging agentic problems with strong coding and state-of-the-art reasoning capabilities.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -2791,9 +3195,18 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       thinkingSupported: !0,
       reasoningSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", "reasoningEffort"],
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        "reasoningEffort",
+      ],
       mixedToolsSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemma-4-31b-it": {
       id: "gemma-4-31b-it",
@@ -2802,7 +3215,8 @@ export function createBuiltInModels() {
       title: "Gemma 4 31B",
       contextLength: 262144,
       source: "Google",
-      details: "Google's largest open model in the Gemma 4 family, a dense 31B model with text and image input, configurable thinking, and native function calling.",
+      details:
+        "Google's largest open model in the Gemma 4 family, a dense 31B model with text and image input, configurable thinking, and native function calling.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -2812,12 +3226,20 @@ export function createBuiltInModels() {
       thinkingSupported: !0,
       releaseDate: "2026-04-02",
       knowledgeCutoffDate: "2025-01-01",
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "high"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "high"],
+        },
+      ],
     },
     "gemma-4-26b-a4b-it": {
       id: "gemma-4-26b-a4b-it",
@@ -2826,7 +3248,8 @@ export function createBuiltInModels() {
       title: "Gemma 4 26B A4B",
       contextLength: 262144,
       source: "Google",
-      details: "Google's efficient Mixture-of-Experts open model in the Gemma 4 family, with text and image input, configurable thinking, and native function calling.",
+      details:
+        "Google's efficient Mixture-of-Experts open model in the Gemma 4 family, with text and image input, configurable thinking, and native function calling.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH"],
       pluginSupported: !0,
@@ -2836,12 +3259,20 @@ export function createBuiltInModels() {
       thinkingSupported: !0,
       releaseDate: "2026-04-02",
       knowledgeCutoffDate: "2025-01-01",
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingLevel",
-        type: "enum",
-        options: ["minimal", "high"]
-      }]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingLevel",
+          type: "enum",
+          options: ["minimal", "high"],
+        },
+      ],
     },
     "gemini-exp-1114": {
       id: "gemini-exp-1114",
@@ -2859,7 +3290,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       old: !0,
       releaseDate: "2024-11-14",
-      knowledgeCutoffDate: "2024-04-01"
+      knowledgeCutoffDate: "2024-04-01",
     },
     "gemini-exp-1121": {
       id: "gemini-exp-1121",
@@ -2877,7 +3308,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       old: !0,
       releaseDate: "2024-11-21",
-      knowledgeCutoffDate: "2024-04-01"
+      knowledgeCutoffDate: "2024-04-01",
     },
     "gemini-exp-1206": {
       id: "gemini-exp-1206",
@@ -2894,7 +3325,7 @@ export function createBuiltInModels() {
       pdfSupported: !0,
       systemMessageSupported: !0,
       releaseDate: "2024-12-06",
-      knowledgeCutoffDate: "2024-04-01"
+      knowledgeCutoffDate: "2024-04-01",
     },
     "gemini-2.0-flash-exp": {
       id: "gemini-2.0-flash-exp",
@@ -2913,7 +3344,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !1,
       new: !1,
       releaseDate: "2024-12-11",
-      knowledgeCutoffDate: "2024-04-01"
+      knowledgeCutoffDate: "2024-04-01",
     },
     "gemini-2.5-flash-image-preview": {
       id: "gemini-2.5-flash-image-preview",
@@ -2922,7 +3353,8 @@ export function createBuiltInModels() {
       title: "Gemini 2.5 Flash Image",
       contextLength: 32768,
       source: "Google",
-      details: "Google's native image generation model, optimized for speed, flexibility, and contextual understanding",
+      details:
+        "Google's native image generation model, optimized for speed, flexibility, and contextual understanding",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !1,
@@ -2932,7 +3364,7 @@ export function createBuiltInModels() {
       streamOutputSupported: !1,
       releaseDate: "2025-08-26",
       knowledgeCutoffDate: "2025-06-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-3-pro-image": {
       id: "gemini-3-pro-image",
@@ -2942,7 +3374,8 @@ export function createBuiltInModels() {
       contextLength: 65536,
       maxOutputTokens: 32768,
       source: "Google",
-      details: "Gemini 3 Pro Image (Nano Banana Pro) is designed for professional asset production and complex instructions",
+      details:
+        "Gemini 3 Pro Image (Nano Banana Pro) is designed for professional asset production and complex instructions",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !1,
@@ -2952,7 +3385,16 @@ export function createBuiltInModels() {
       streamOutputSupported: !1,
       releaseDate: "2025-11-20",
       knowledgeCutoffDate: "2025-01-01",
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", "imageSize"]
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        "imageSize",
+      ],
     },
     "gemini-3-pro-image-preview": {
       id: "gemini-3-pro-image-preview",
@@ -2962,7 +3404,8 @@ export function createBuiltInModels() {
       contextLength: 65536,
       maxOutputTokens: 32768,
       source: "Google",
-      details: "Gemini 3 Pro Image Preview (Nano Banana Pro Preview) is designed for professional asset production and complex instructions",
+      details:
+        "Gemini 3 Pro Image Preview (Nano Banana Pro Preview) is designed for professional asset production and complex instructions",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !1,
@@ -2972,8 +3415,17 @@ export function createBuiltInModels() {
       streamOutputSupported: !1,
       releaseDate: "2025-11-20",
       knowledgeCutoffDate: "2025-01-01",
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", "imageSize"],
-      deprecated: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        "imageSize",
+      ],
+      deprecated: !0,
     },
     "gemini-2.0-flash": {
       id: "gemini-2.0-flash",
@@ -2983,7 +3435,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Fast and versatile multimodal model for scaling across diverse tasks, released in January of 2025",
+      details:
+        "Fast and versatile multimodal model for scaling across diverse tasks, released in January of 2025",
       apiType: "gemini",
       pluginSupported: !0,
       visionSupported: !0,
@@ -2991,7 +3444,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       releaseDate: "2025-01-15",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.0-flash-lite-preview": {
       id: "gemini-2.0-flash-lite-preview",
@@ -3010,7 +3463,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2025-02-05",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.0-flash-lite": {
       id: "gemini-2.0-flash-lite",
@@ -3028,7 +3481,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       releaseDate: "2025-02-05",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.0-pro-exp-02-05": {
       id: "gemini-2.0-pro-exp-02-05",
@@ -3044,7 +3497,7 @@ export function createBuiltInModels() {
       pdfSupported: !0,
       systemMessageSupported: !0,
       releaseDate: "2025-02-05",
-      knowledgeCutoffDate: "2024-04-01"
+      knowledgeCutoffDate: "2024-04-01",
     },
     "gemini-2.0-flash-thinking-exp": {
       id: "gemini-2.0-flash-thinking-exp",
@@ -3061,7 +3514,7 @@ export function createBuiltInModels() {
       pdfSupported: !0,
       systemMessageSupported: !0,
       releaseDate: "2025-01-21",
-      knowledgeCutoffDate: "2024-04-01"
+      knowledgeCutoffDate: "2024-04-01",
     },
     "gemini-2.5-pro-exp-03-25": {
       id: "gemini-2.5-pro-exp-03-25",
@@ -3082,7 +3535,7 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2024-04-01",
       promptCachingSupported: !0,
       thinkingSupported: !0,
-      old: !0
+      old: !0,
     },
     "gemini-2.5-pro-preview-03-25": {
       id: "gemini-2.5-pro-preview-03-25",
@@ -3092,7 +3545,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Preview release (March 25th, 2025) of Gemini 2.5 Pro with higher rate limit",
+      details:
+        "Preview release (March 25th, 2025) of Gemini 2.5 Pro with higher rate limit",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3103,7 +3557,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-03-25",
       knowledgeCutoffDate: "2024-04-01",
       thinkingSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.5-pro-preview-05-06": {
       id: "gemini-2.5-pro-preview-05-06",
@@ -3113,7 +3567,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Preview release (May 6th, 2025) of Gemini 2.5 Pro with higher rate limit",
+      details:
+        "Preview release (May 6th, 2025) of Gemini 2.5 Pro with higher rate limit",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3122,7 +3577,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       thinkingSupported: !0,
       old: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.5-pro-preview-06-05": {
       id: "gemini-2.5-pro-preview-06-05",
@@ -3141,7 +3596,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       thinkingSupported: !0,
       old: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.5-pro": {
       id: "gemini-2.5-pro",
@@ -3163,7 +3618,7 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       thinkingSupported: !0,
       reasoningSupported: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.5-flash-preview-04-17": {
       id: "gemini-2.5-flash-preview-04-17",
@@ -3183,7 +3638,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2025-04-17",
       knowledgeCutoffDate: "2024-04-01",
-      promptCachingSupported: !0
+      promptCachingSupported: !0,
     },
     "gemini-2.5-flash-preview-05-20": {
       id: "gemini-2.5-flash-preview-05-20",
@@ -3201,7 +3656,7 @@ export function createBuiltInModels() {
       pdfSupported: !0,
       systemMessageSupported: !0,
       old: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-2.5-flash": {
       id: "gemini-2.5-flash",
@@ -3211,7 +3666,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Stable version of Gemini 2.5 Flash, Google's mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.",
+      details:
+        "Stable version of Gemini 2.5 Flash, Google's mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3223,12 +3679,21 @@ export function createBuiltInModels() {
       releaseDate: "2025-06-17",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingBudget",
-        transformer: "geminiThinkingBugdet"
-      }],
-      deprecated: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingBudget",
+          transformer: "geminiThinkingBugdet",
+        },
+      ],
+      deprecated: !0,
     },
     "gemini-2.5-flash-preview-09-2025": {
       id: "gemini-2.5-flash-preview-09-2025",
@@ -3250,12 +3715,21 @@ export function createBuiltInModels() {
       releaseDate: "2025-09-25",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingBudget",
-        transformer: "geminiThinkingBugdet"
-      }],
-      deprecated: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingBudget",
+          transformer: "geminiThinkingBugdet",
+        },
+      ],
+      deprecated: !0,
     },
     "gemini-2.5-flash-lite-preview-06-17": {
       id: "gemini-2.5-flash-lite-preview-06-17",
@@ -3275,7 +3749,7 @@ export function createBuiltInModels() {
       releaseDate: "2025-06-17",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      old: !0
+      old: !0,
     },
     "gemini-2.5-flash-lite-preview-09-2025": {
       id: "gemini-2.5-flash-lite-preview-09-2025",
@@ -3297,12 +3771,21 @@ export function createBuiltInModels() {
       releaseDate: "2025-09-25",
       knowledgeCutoffDate: "2025-01-01",
       promptCachingSupported: !0,
-      supportedParameters: ["temperature", "topP", "topK", "maxTokens", "safetySettings", "contextLimit", "promptCachingEnabled", {
-        name: "reasoningEffort",
-        keyName: "generationConfig.thinkingConfig.thinkingBudget",
-        transformer: "geminiThinkingBugdet"
-      }],
-      deprecated: !0
+      supportedParameters: [
+        "temperature",
+        "topP",
+        "topK",
+        "maxTokens",
+        "safetySettings",
+        "contextLimit",
+        "promptCachingEnabled",
+        {
+          name: "reasoningEffort",
+          keyName: "generationConfig.thinkingConfig.thinkingBudget",
+          transformer: "geminiThinkingBugdet",
+        },
+      ],
+      deprecated: !0,
     },
     "gemini-1.5-pro": {
       id: "gemini-1.5-pro",
@@ -3320,7 +3803,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       releaseDate: "2024-02-15",
       knowledgeCutoffDate: "2023-11-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-flash-latest": {
       id: "gemini-1.5-flash-latest",
@@ -3330,7 +3813,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Fast and versatile multimodal model for scaling across diverse tasks",
+      details:
+        "Fast and versatile multimodal model for scaling across diverse tasks",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3340,7 +3824,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-05-14",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-pro-exp-0801": {
       id: "gemini-1.5-pro-exp-0801",
@@ -3359,7 +3843,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-08-01",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-pro-exp-0827": {
       id: "gemini-1.5-pro-exp-0827",
@@ -3378,7 +3862,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-08-27",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-flash-exp-0827": {
       id: "gemini-1.5-flash-exp-0827",
@@ -3388,7 +3872,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Fast and versatile multimodal model for scaling across diverse tasks",
+      details:
+        "Fast and versatile multimodal model for scaling across diverse tasks",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3398,7 +3883,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-08-27",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-flash-8b-exp-0827": {
       id: "gemini-1.5-flash-8b-exp-0827",
@@ -3408,7 +3893,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Fast and versatile multimodal model for scaling across diverse tasks",
+      details:
+        "Fast and versatile multimodal model for scaling across diverse tasks",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3416,7 +3902,7 @@ export function createBuiltInModels() {
       pdfSupported: !0,
       systemMessageSupported: !0,
       old: !0,
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-pro-002": {
       id: "gemini-1.5-pro-002",
@@ -3435,7 +3921,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       releaseDate: "2024-09-24",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-flash-002": {
       id: "gemini-1.5-flash-002",
@@ -3444,7 +3930,8 @@ export function createBuiltInModels() {
       title: "Gemini 1.5 Flash 002",
       contextLength: 1e6,
       source: "Google",
-      details: "Fast and versatile multimodal model for scaling across diverse tasks",
+      details:
+        "Fast and versatile multimodal model for scaling across diverse tasks",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3454,7 +3941,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       releaseDate: "2024-09-24",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-1.5-flash-8b-exp-0924": {
       id: "gemini-1.5-flash-8b-exp-0924",
@@ -3464,7 +3951,8 @@ export function createBuiltInModels() {
       contextLength: 1048576,
       maxOutputTokens: 65536,
       source: "Google",
-      details: "Fast and versatile multimodal model for scaling across diverse tasks",
+      details:
+        "Fast and versatile multimodal model for scaling across diverse tasks",
       apiType: "gemini",
       providerTools: ["PROVIDER_WEB_SEARCH", "PROVIDER_CODE_EXECUTION"],
       pluginSupported: !0,
@@ -3474,7 +3962,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2024-09-24",
       knowledgeCutoffDate: "2024-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gemini-ultra": {
       id: "gemini-ultra",
@@ -3490,7 +3978,7 @@ export function createBuiltInModels() {
       systemMessageSupported: !0,
       old: !0,
       releaseDate: "2023-12-06",
-      knowledgeCutoffDate: "2023-04-01"
+      knowledgeCutoffDate: "2023-04-01",
     },
     "gemini-pro": {
       id: "gemini-pro",
@@ -3504,7 +3992,7 @@ export function createBuiltInModels() {
       pluginSupported: !0,
       visionSupported: !1,
       systemMessageSupported: !1,
-      old: !0
+      old: !0,
     },
     "gpt-3.5-turbo-1106": {
       id: "gpt-3.5-turbo-1106",
@@ -3514,7 +4002,8 @@ export function createBuiltInModels() {
       title: "GPT-3.5 (1106)",
       contextLength: 16e3,
       source: "OpenAI",
-      details: "The new 3.5 Turbo model with improved instruction following, JSON mode, and parallel function calling.",
+      details:
+        "The new 3.5 Turbo model with improved instruction following, JSON mode, and parallel function calling.",
       apiType: "openai",
       pluginSupported: !0,
       userIdentitySupported: !0,
@@ -3522,7 +4011,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-11-06",
       knowledgeCutoffDate: "2023-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-3.5-turbo-0125": {
       id: "gpt-3.5-turbo-0125",
@@ -3532,7 +4021,8 @@ export function createBuiltInModels() {
       title: "GPT-3.5 (0125)",
       contextLength: 16e3,
       source: "OpenAI",
-      details: "The new 3.5 Turbo model, cheaper, with improved instruction following, JSON mode, and parallel function calling.",
+      details:
+        "The new 3.5 Turbo model, cheaper, with improved instruction following, JSON mode, and parallel function calling.",
       apiType: "openai",
       pluginSupported: !0,
       userIdentitySupported: !0,
@@ -3540,7 +4030,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-01-25",
       knowledgeCutoffDate: "2021-09-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-3.5-turbo": {
       id: "gpt-3.5-turbo",
@@ -3557,7 +4047,7 @@ export function createBuiltInModels() {
       hasStreamUsageReport: !0,
       old: !0,
       releaseDate: "2023-03-01",
-      knowledgeCutoffDate: "2021-09-01"
+      knowledgeCutoffDate: "2021-09-01",
     },
     "gpt-3.5-turbo-16k": {
       id: "gpt-3.5-turbo-16k",
@@ -3567,14 +4057,15 @@ export function createBuiltInModels() {
       title: "GPT-3.5 16K",
       contextLength: 16384,
       source: "OpenAI",
-      details: "The 16k context length version of GPT-3.5 model at twice the price.",
+      details:
+        "The 16k context length version of GPT-3.5 model at twice the price.",
       apiType: "openai",
       pluginSupported: !0,
       userIdentitySupported: !0,
       hasStreamUsageReport: !0,
       old: !0,
       releaseDate: "2023-06-13",
-      knowledgeCutoffDate: "2021-09-01"
+      knowledgeCutoffDate: "2021-09-01",
     },
     "gpt-4": {
       id: "gpt-4",
@@ -3584,14 +4075,15 @@ export function createBuiltInModels() {
       title: "GPT-4",
       contextLength: 8192,
       source: "OpenAI",
-      details: "OpenAI's most capable model, great for tasks that require creativity and advanced reasoning.",
+      details:
+        "OpenAI's most capable model, great for tasks that require creativity and advanced reasoning.",
       apiType: "openai",
       pluginSupported: !0,
       userIdentitySupported: !0,
       hasStreamUsageReport: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2021-09-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "gpt-4-0613": {
       id: "gpt-4-0613",
@@ -3609,7 +4101,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-06-13",
       knowledgeCutoffDate: "2021-09-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-v1": {
       id: "claude-v1",
@@ -3624,7 +4116,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2022-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-1": {
       id: "claude-1",
@@ -3639,7 +4131,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2022-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-2.1": {
       id: "claude-2.1",
@@ -3654,7 +4146,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-11-21",
       knowledgeCutoffDate: "2023-04-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-3-opus-20240229": {
       id: "claude-3-opus-20240229",
@@ -3664,7 +4156,8 @@ export function createBuiltInModels() {
       title: "Claude 3 Opus",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's most powerful model for highly complex tasks. Top-level performance, intelligence, fluency, and understanding.",
+      details:
+        "Anthropic's most powerful model for highly complex tasks. Top-level performance, intelligence, fluency, and understanding.",
       apiType: "claude",
       visionSupported: !0,
       pdfSupported: !0,
@@ -3672,7 +4165,7 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       releaseDate: "2024-02-29",
       knowledgeCutoffDate: "2023-08-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-3-sonnet-20240229": {
       id: "claude-3-sonnet-20240229",
@@ -3682,7 +4175,8 @@ export function createBuiltInModels() {
       title: "Claude 3 Sonnet",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's new model with ideal balance of intelligence and speed for enterprise workloads.",
+      details:
+        "Anthropic's new model with ideal balance of intelligence and speed for enterprise workloads.",
       apiType: "claude",
       visionSupported: !0,
       pdfSupported: !0,
@@ -3690,7 +4184,7 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       releaseDate: "2024-02-29",
       knowledgeCutoffDate: "2023-08-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-3-haiku-20240307": {
       id: "claude-3-haiku-20240307",
@@ -3700,7 +4194,8 @@ export function createBuiltInModels() {
       title: "Claude 3 Haiku",
       contextLength: 2e5,
       source: "Anthropic",
-      details: "Anthropic's fastest and most affordable model in its intelligence class",
+      details:
+        "Anthropic's fastest and most affordable model in its intelligence class",
       apiType: "claude",
       visionSupported: !0,
       pdfSupported: !0,
@@ -3708,7 +4203,7 @@ export function createBuiltInModels() {
       promptCachingSupported: !0,
       releaseDate: "2024-03-07",
       knowledgeCutoffDate: "2023-08-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-v1-100k": {
       id: "claude-v1-100k",
@@ -3723,7 +4218,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2022-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-1-100k": {
       id: "claude-1-100k",
@@ -3733,12 +4228,13 @@ export function createBuiltInModels() {
       title: "Claude 100K",
       contextLength: 1e5,
       source: "Anthropic",
-      details: "An enhanced version of Claude V1 with a 100,000 token (roughly 75,000 word) context window. Ideal for summarizing, analyzing, and querying long documents and conversations for nuanced understanding of complex topics and relationships across very long spans of text.",
+      details:
+        "An enhanced version of Claude V1 with a 100,000 token (roughly 75,000 word) context window. Ideal for summarizing, analyzing, and querying long documents and conversations for nuanced understanding of complex topics and relationships across very long spans of text.",
       apiType: "claude",
       old: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2022-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-instant-v1": {
       id: "claude-instant-v1",
@@ -3753,7 +4249,7 @@ export function createBuiltInModels() {
       old: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2022-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-instant-v1-100k": {
       id: "claude-instant-v1-100k",
@@ -3763,12 +4259,13 @@ export function createBuiltInModels() {
       title: "Claude Instant 100K",
       contextLength: 1e5,
       source: "Anthropic",
-      details: "An enhanced version of claude-instant-v1 with a 100,000 token context window that retains its performance.",
+      details:
+        "An enhanced version of claude-instant-v1 with a 100,000 token context window that retains its performance.",
       apiType: "claude",
       old: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2022-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
     "claude-instant-1-100k": {
       id: "claude-instant-1-100k",
@@ -3778,13 +4275,14 @@ export function createBuiltInModels() {
       title: "Claude Instant 100K",
       contextLength: 1e5,
       source: "Anthropic",
-      details: "An enhanced version of claude-instant-v1 with a 100,000 token context window that retains its performance.",
+      details:
+        "An enhanced version of claude-instant-v1 with a 100,000 token context window that retains its performance.",
       apiType: "claude",
       old: !0,
       releaseDate: "2023-03-14",
       knowledgeCutoffDate: "2022-12-01",
-      deprecated: !0
+      deprecated: !0,
     },
-    ...Object.fromEntries(providerModels.map(e => [e.id, e]))
+    ...Object.fromEntries(providerModels.map((e) => [e.id, e])),
   };
 }

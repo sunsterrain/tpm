@@ -1,14 +1,14 @@
 import catalogData from "../catalogs/GermanInformalTranslations.json";
 const n = {
-  exports: {}
+  exports: {},
 };
 const exports = n.exports;
 n.exports = {
-  messages: catalogData
+  messages: catalogData,
 };
 const GermanInformalTranslations = n.exports;
 const GermanInformalTranslationsApi = {
   ...n.exports,
-  default: GermanInformalTranslations
+  default: GermanInformalTranslations,
 };
 export { GermanInformalTranslationsApi };

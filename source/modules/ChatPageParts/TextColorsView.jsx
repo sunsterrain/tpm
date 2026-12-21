@@ -4,14 +4,14 @@ export function TextColorsView({
   text,
   colors = {
     first: "#9E7AFF",
-    second: "#FE8BBB"
+    second: "#FE8BBB",
   },
   className = "",
   sparklesCount = 10,
   ...n
 }) {
   let [i, r] = React.useState([]);
-  return React.useEffect(() => {
+  React.useEffect(() => {
     let e = () => {
       let e = `${100 * Math.random()}%`,
         s = `${100 * Math.random()}%`,
@@ -26,25 +26,46 @@ export function TextColorsView({
         color: a,
         delay: n,
         scale: i,
-        lifespan: r
+        lifespan: r,
       };
     };
-    r(Array.from({
-      length: sparklesCount
-    }, e));
+    r(
+      Array.from(
+        {
+          length: sparklesCount,
+        },
+        e,
+      ),
+    );
     let s = setInterval(() => {
-      r(t => t.map(t => t.lifespan <= 0 ? e() : {
-        ...t,
-        lifespan: t.lifespan - 0.1
-      }));
+      r((t) =>
+        t.map((t) =>
+          t.lifespan <= 0
+            ? e()
+            : {
+                ...t,
+                lifespan: t.lifespan - 0.1,
+              },
+        ),
+      );
     }, 100);
     return () => clearInterval(s);
-  }, [colors.first, colors.second, sparklesCount]), <div className={`text-6xl font-bold ${className}`} {...n} style={{
-    "--sparkles-first-color": `${colors.first}`,
-    "--sparkles-second-color": `${colors.second}`
-  }}>
-        {<span className={"relative inline-block"}>
-            {[i.map(e => <XYView {...e} key={e.id} />), <strong>{text}</strong>]}
-          </span>}
-      </div>;
+  }, [colors.first, colors.second, sparklesCount]);
+  return (
+    <div
+      className={`text-6xl font-bold ${className}`}
+      {...n}
+      style={{
+        "--sparkles-first-color": `${colors.first}`,
+        "--sparkles-second-color": `${colors.second}`,
+      }}
+    >
+      <span className="relative inline-block">
+        {i.map((e) => (
+          <XYView {...e} key={e.id} />
+        ))}
+        <strong>{text}</strong>
+      </span>
+    </div>
+  );
 }

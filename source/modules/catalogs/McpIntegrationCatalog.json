@@ -133,9 +133,7 @@
     "name": "Mermaid Chart",
     "oneLiner": "Validates & renders Mermaid diagrams as PNG images",
     "description": "Validates Mermaid diagram syntax and renders high-quality PNG images. Creates shareable playground URLs and provides comprehensive error handling with detailed feedback. Features AI-optimized workflow guidance for reliable diagram generation workflows.",
-    "toolNames": [
-      "validate_and_render_mermaid_diagram"
-    ],
+    "toolNames": ["validate_and_render_mermaid_diagram"],
     "author": {
       "name": "Mermaid Chart Inc",
       "url": "https://www.mermaidchart.com"

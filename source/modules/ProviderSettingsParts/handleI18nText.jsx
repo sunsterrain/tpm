@@ -1,39 +1,41 @@
-import { P, R, T, I } from "../ProviderSettings.jsx";
-export function handleI18nText({
-  i18n,
-  text
-}) {
+import {
+  apiSettingTextMessages,
+  API_KEY_USED_FOR_PATTERN,
+  API_ENDPOINT_USED_FOR_PATTERN,
+  ROUTE_THROUGH_TYPINGMIND_PATTERN,
+} from "../ProviderSettings.jsx";
+export function handleI18nText({ i18n, text }) {
   if ("string" != typeof text) return text;
-  let n = P.get(text);
+  let n = apiSettingTextMessages.get(text);
   if (n) return i18n._(n);
-  let r = text.match(R);
+  let r = text.match(API_KEY_USED_FOR_PATTERN);
   if (r) {
     let [, t] = r;
     return i18n._({
       id: "py22SY",
       values: {
-        service: t
-      }
+        service: t,
+      },
     });
   }
-  let i = text.match(T);
+  let i = text.match(API_ENDPOINT_USED_FOR_PATTERN);
   if (i) {
     let [, t] = i;
     return i18n._({
       id: "5GTzet",
       values: {
-        service: t
-      }
+        service: t,
+      },
     });
   }
-  let l = text.match(I);
+  let l = text.match(ROUTE_THROUGH_TYPINGMIND_PATTERN);
   if (l) {
     let [, t] = l;
     return i18n._({
       id: "D7tACg",
       values: {
-        providerName: t
-      }
+        providerName: t,
+      },
     });
   }
   return text;

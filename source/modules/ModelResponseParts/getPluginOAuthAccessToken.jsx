@@ -3,7 +3,7 @@ export const getPluginOAuthAccessToken = async ({
   oauthCredentials,
   oauthConfig,
   pluginCredentials,
-  onPluginOAuthTokenRefreshed
+  onPluginOAuthTokenRefreshed,
 }) => {
   if (!pluginCredentials) return;
   let {
@@ -11,25 +11,31 @@ export const getPluginOAuthAccessToken = async ({
     accessToken,
     refreshToken,
     refreshTokenExpiresIn,
-    createdAtUnixTime
+    createdAtUnixTime,
   } = pluginCredentials;
   if (!accessToken) return;
   let g = Math.floor(Date.now() / 1e3);
   if (g > createdAtUnixTime + expiresIn) {
-    if (!refreshToken || refreshTokenExpiresIn && createdAtUnixTime + refreshTokenExpiresIn < g) return;
+    if (
+      !refreshToken ||
+      (refreshTokenExpiresIn && createdAtUnixTime + refreshTokenExpiresIn < g)
+    )
+      return;
     let l = await refreshOAuthAccessToken({
       oauthCredentials: {
         clientID: oauthCredentials.PLUGIN_OAUTH_CLIENT_ID,
-        clientSecret: oauthCredentials.PLUGIN_OAUTH_CLIENT_SECRET
+        clientSecret: oauthCredentials.PLUGIN_OAUTH_CLIENT_SECRET,
       },
       oauthConfig,
-      refreshToken
+      refreshToken,
     });
     if (!l?.access_token) return;
-    return onPluginOAuthTokenRefreshed && (await onPluginOAuthTokenRefreshed({
-      ...l,
-      createdAtUnixTime: g
-    })), l.access_token;
+    onPluginOAuthTokenRefreshed &&
+      (await onPluginOAuthTokenRefreshed({
+        ...l,
+        createdAtUnixTime: g,
+      }));
+    return l.access_token;
   }
   return accessToken;
 };

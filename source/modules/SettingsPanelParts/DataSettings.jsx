@@ -1,13 +1,41 @@
 import { renderSettingsDataCalculateButton } from "./DataSettingsViews/SettingsDataCalculateButton.jsx";
-import { useFolderList, useKeyboardShortcuts, useDefaultModel, useDefaultSystemMessage, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles, useCustomModels, useLatestSeenUpdate, useHiddenButtons, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings, usePluginPresets, useCharacterSettings, usePromptSettings, useUserInstalledModelIDs, useExportSelections } from "../SettingsPanel.jsx";
-import { T as ChatStorage_T } from "../ChatStorage.jsx";
-import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
-import { DefaultModelParametersHook_f } from "../providers/DefaultModelParametersHook.jsx";
-import { keyboardShortcuts as ChatUtilities_keyboardShortcuts, defaultModelId, defaultSystemPrompt, defaultUnpinnedActions, suggestedModelIds } from "../ChatUtilities.jsx";
-import { InstalledPluginsHook_f } from "../plugins/InstalledPluginsHook.jsx";
-import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
-import { SyncResponseParser_f } from "../state/SyncResponseParser.jsx";
-import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import {
+  useFolderList,
+  useKeyboardShortcuts,
+  useDefaultModel,
+  useDefaultSystemMessage,
+  useStreaming2,
+  useAutomaticTitle2,
+  useSuggestKeywords,
+  useSearchEngine2,
+  useUserProfiles,
+  useCustomModels,
+  useLatestSeenUpdate,
+  useHiddenButtons,
+  useActionButtonsLabel,
+  useCustomSearchEngineID,
+  useCustomSearchAPIKey,
+  useUserPluginSettings,
+  usePluginPresets,
+  useCharacterSettings,
+  usePromptSettings,
+  useUserInstalledModelIDs,
+  useExportSelections,
+} from "../SettingsPanel.jsx";
+import { chatStorage } from "../ChatStorage.jsx";
+import { useHostedUser } from "../account/HostedUserProvider.jsx";
+import { DefaultModelParametersHook } from "../providers/DefaultModelParametersHook.jsx";
+import {
+  keyboardShortcuts as ChatUtilities_keyboardShortcuts,
+  defaultModelId,
+  defaultSystemPrompt,
+  defaultUnpinnedActions,
+  suggestedModelIds,
+} from "../ChatUtilities.jsx";
+import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
+import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
+import { SyncResponseParser } from "../state/SyncResponseParser.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
@@ -16,34 +44,33 @@ import "fast-json-stable-stringify";
 export const DataSettings = ({
   userDataStoreRef,
   title = CoreI18n._({
-    id: "dPIVSq"
+    id: "dPIVSq",
   }),
   onImportData,
   allowImportFromOpenAI,
-  onViewArchivedChats
+  onViewArchivedChats,
 }) => {
-  let d = ChatRuntimeContext_s(),
-    {
-      i18n
-    } = useLingui(),
-    [c, u] = SyncResponseParser_f([]),
+  let d = useChatRuntimeContext(),
+    { i18n } = useLingui(),
+    [c, u] = SyncResponseParser([]),
     [x, m] = React.useState(null),
     [p, g] = React.useState(false),
     [b, j] = React.useState({
       chats: [],
       folders: [],
       userPrompts: [],
-      userCharacters: []
+      userCharacters: [],
     }),
-    [v, y] = UserCharactersHook_f(null),
+    [v, y] = UserCharactersHook(null),
     [folderList, setFolderList] = useFolderList([]),
-    [k, O] = InstalledPluginsHook_f(null),
-    [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(ChatUtilities_keyboardShortcuts),
+    [k, O] = InstalledPluginsHook(null),
+    [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
+      ChatUtilities_keyboardShortcuts,
+    ),
     [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
-    [defaultSystemMessage, setDefaultSystemMessage] = useDefaultSystemMessage(defaultSystemPrompt),
-    {
-      defaultModelParameters
-    } = DefaultModelParametersHook_f(),
+    [defaultSystemMessage, setDefaultSystemMessage] =
+      useDefaultSystemMessage(defaultSystemPrompt),
+    { defaultModelParameters } = DefaultModelParametersHook(),
     [streaming2, setStreaming2] = useStreaming2(true),
     [automaticTitle2, setAutomaticTitle2] = useAutomaticTitle2(true),
     [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),
@@ -51,9 +78,12 @@ export const DataSettings = ({
     [userProfiles, setUserProfiles] = useUserProfiles([]),
     [customModels, setCustomModels] = useCustomModels([]),
     [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate(),
-    [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions),
+    [hiddenButtons, setHiddenButtons] = useHiddenButtons(
+      defaultUnpinnedActions,
+    ),
     [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true),
-    [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID(""),
+    [customSearchEngineID, setCustomSearchEngineID] =
+      useCustomSearchEngineID(""),
     [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey(""),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
     [pluginPresets] = usePluginPresets([]),
@@ -67,7 +97,7 @@ export const DataSettings = ({
       folders: true,
       characters: true,
       prompts: true,
-      attachments: true
+      attachments: true,
     }),
     [ef, eg] = React.useState(false),
     [eb, ej] = React.useState(false),
@@ -77,15 +107,13 @@ export const DataSettings = ({
     [e_, eA] = React.useState([]),
     [eE, eM] = React.useState(""),
     [eL, eI] = React.useState(""),
-    {
-      clearAllLocalData
-    } = HostedUserProvider_y(),
+    { clearAllLocalData } = useHostedUser(),
     eT = async () => {
       let t = await userDataStoreRef.current.getAllChats({
-        withArchived: true
+        withArchived: true,
       });
       return {
-        chats: await ChatStorage_T.getChatsByIDs(t.map(e => e.id)),
+        chats: await chatStorage.getChatsByIDs(t.map((e) => e.id)),
         folders: folderList,
         userPrompts: c,
         userCharacters: v,
@@ -109,47 +137,72 @@ export const DataSettings = ({
         customModels,
         characterSettings,
         promptSettings,
-        userInstalledModelIDs
+        userInstalledModelIDs,
       };
     },
     eD = async () => {
-      j(await eT()), m(true), g(false);
+      j(await eT());
+      m(true);
+      g(false);
     },
     eF = b.chats.reduce((e, t) => e + (t?.messages?.length || 0), 0),
     eP = [];
-  return c.length > 0 && eP.push(`<b>${CoreI18n._({
-    id: "YVY9Iw",
-    values: {
-      0: c.length
-    }
-  })}</b>`), k?.length > 0 && eP.push(`<b>${CoreI18n._({
-    id: "yxF19Y",
-    values: {
-      0: k.length
-    }
-  })}</b>`), customModels.length > 0 && eP.push(`<b>${CoreI18n._({
-    id: "ao4ihU",
-    values: {
-      0: customModels.length
-    }
-  })}</b>`), v?.length > 0 && eP.push(`<b>${CoreI18n._({
-    id: "WOnzNW",
-    values: {
-      0: v.length
-    }
-  })}</b>`), folderList.length > 0 && eP.push(`<b>${CoreI18n._({
-    id: "Ftz_t9",
-    values: {
-      0: folderList.length
-    }
-  })}</b>`), eP.push(CoreI18n._({
-    id: "FFdlNU",
-    values: {
-      0: b.chats.length,
-      1: b.chats.filter(e => e.archivedAt).length,
-      messagesCount: eF
-    }
-  })), renderSettingsDataCalculateButton({
+  c.length > 0 &&
+    eP.push(
+      `<b>${CoreI18n._({
+        id: "YVY9Iw",
+        values: {
+          0: c.length,
+        },
+      })}</b>`,
+    );
+  k?.length > 0 &&
+    eP.push(
+      `<b>${CoreI18n._({
+        id: "yxF19Y",
+        values: {
+          0: k.length,
+        },
+      })}</b>`,
+    );
+  customModels.length > 0 &&
+    eP.push(
+      `<b>${CoreI18n._({
+        id: "ao4ihU",
+        values: {
+          0: customModels.length,
+        },
+      })}</b>`,
+    );
+  v?.length > 0 &&
+    eP.push(
+      `<b>${CoreI18n._({
+        id: "WOnzNW",
+        values: {
+          0: v.length,
+        },
+      })}</b>`,
+    );
+  folderList.length > 0 &&
+    eP.push(
+      `<b>${CoreI18n._({
+        id: "Ftz_t9",
+        values: {
+          0: folderList.length,
+        },
+      })}</b>`,
+    );
+  eP.push(
+    CoreI18n._({
+      id: "FFdlNU",
+      values: {
+        0: b.chats.length,
+        1: b.chats.filter((e) => e.archivedAt).length,
+        messagesCount: eF,
+      },
+    }),
+  );
+  return renderSettingsDataCalculateButton({
     title,
     x,
     eP,
@@ -184,6 +237,6 @@ export const DataSettings = ({
     em,
     clearAllLocalData,
     eE,
-    onViewArchivedChats
+    onViewArchivedChats,
   });
 };

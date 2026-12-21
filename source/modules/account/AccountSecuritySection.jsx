@@ -1,7 +1,7 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import { renderAccountSecuritySection } from "./AccountSecuritySectionViews/AccountSecuritySection.jsx";
 import "react/jsx-runtime";
-import { AccountProfileSection_f } from "./AccountProfileSection.jsx";
+import { AccountProfileSection } from "./AccountProfileSection.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import "../icons/LoadingSpinner.jsx";
 import "./MfaMethodChooser.jsx";
@@ -15,24 +15,46 @@ import { toast } from "react-hot-toast";
 import "../ui/ThemedButton.jsx";
 import "../icons/WarningTriangleIcon.jsx";
 import "../ui/AccountFormStyles.jsx";
-import { HostedUserProvider_y } from "./HostedUserProvider.jsx";
-import { MfaVerificationForm_f, handlePathBody, MfaVerificationForm_b, MfaVerificationForm_I, MfaVerificationForm_G, MfaVerificationForm_h, MfaVerificationForm__, MfaVerificationForm_i, MfaVerificationForm_p } from "./MfaVerificationForm.jsx";
-let m = "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";
-function EnabledView({
-  enabled
-}) {
-  return enabled ? <span className={joinClassNames(m, "bg-green-50 text-green-700 ring-green-200 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-400/30")}>
-      {[<span className={"w-1.5 h-1.5 rounded-full bg-green-600"} />, <Trans id={"Z5HWHd"} />]}
-    </span> : <span className={joinClassNames(m, "bg-slate-900/5 text-slate-600 ring-slate-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10")}>
-      {[<span className={"w-1.5 h-1.5 rounded-full bg-slate-400"} />, <Trans id={"az8lvo"} />]}
-    </span>;
+import { useHostedUser } from "./HostedUserProvider.jsx";
+import {
+  MfaVerificationForm,
+  handlePathBody,
+  setMfaVerificationState,
+  MFA_STATUS_CHANGED_EVENT,
+  getMfaErrorMessage,
+  isPasskeySupported,
+  MfaVerificationForm__,
+  getPasskeyDomains,
+  LOW_RECOVERY_CODES_THRESHOLD,
+} from "./MfaVerificationForm.jsx";
+let m =
+  "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";
+function EnabledView({ enabled }) {
+  return enabled ? (
+    <span
+      className={joinClassNames(
+        m,
+        "bg-green-50 text-green-700 ring-green-200 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-400/30",
+      )}
+    >
+      <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
+      <Trans id="Z5HWHd" />
+    </span>
+  ) : (
+    <span
+      className={joinClassNames(
+        m,
+        "bg-slate-900/5 text-slate-600 ring-slate-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10",
+      )}
+    >
+      <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+      <Trans id="az8lvo" />
+    </span>
+  );
 }
 let N = ["setup_required", "verify_required"];
 let C = ["met", "verify_required"];
-function AccountSecuritySection_C({
-  i18n,
-  requiredFrom
-}) {
+function formatMfaRequirementDate({ i18n, requiredFrom }) {
   if (!requiredFrom) return null;
   let date = new Date(requiredFrom);
   if (!Number.isFinite(date.getTime())) return null;
@@ -40,43 +62,47 @@ function AccountSecuritySection_C({
   return i18n.date(date, {
     month: "short",
     day: "numeric",
-    ...(a ? {} : {
-      year: "numeric"
-    })
+    ...(a
+      ? {}
+      : {
+          year: "numeric",
+        }),
   });
 }
-function AccountSecuritySection_H({
-  orgID,
-  userID,
-  requiredFrom
-}) {
+function getMfaBannerDismissedKey({ orgID, userID, requiredFrom }) {
   return `TM_ORG_MFA_BANNER_DISMISSED:${orgID || ""}:${userID || ""}:${requiredFrom || ""}`;
 }
-function AccountSecuritySection_N(e) {
+function isMfaRequirementBannerState(e) {
   return N.includes(e?.state);
 }
 let O = null;
-let S = e => O ? e && O.userID === e ? O : (e && (O = null), null) : null;
+let S = (e) => (O ? (e && O.userID === e ? O : (e && (O = null), null)) : null);
 let _ = new Set();
 let L = new Set();
 let A = null;
-let E = e => {
-  A = e, L.forEach(e => e(A));
+let E = (e) => {
+  A = e;
+  L.forEach((e) => e(A));
 };
-let R = e => {
-  A === e && (A = null, L.forEach(e => e(A)));
+let R = (e) => {
+  if (A === e) {
+    A = null;
+    L.forEach((e) => e(A));
+  }
 };
 let T = null;
 let I = 0;
 let P = 0;
-let B = () => I += 1;
-let H = e => {
+let B = () => (I += 1);
+let H = (e) => {
   let t = e?.parentElement;
-  for (; t;) {
-    let {
-      overflowY
-    } = window.getComputedStyle(t);
-    if (("auto" === overflowY || "scroll" === overflowY) && t.scrollHeight > t.clientHeight) return t;
+  for (; t; ) {
+    let { overflowY } = window.getComputedStyle(t);
+    if (
+      ("auto" === overflowY || "scroll" === overflowY) &&
+      t.scrollHeight > t.clientHeight
+    )
+      return t;
     t = t.parentElement;
   }
   return document.scrollingElement;
@@ -84,59 +110,69 @@ let H = e => {
 function AccountSecurity({
   initialView = "overview",
   showLoadingPlaceholder = false,
-  onBusyChange
+  onBusyChange,
 }) {
-  let {
-      i18n,
-      _: I
-    } = useLingui(),
-    {
-      user
-    } = HostedUserProvider_y(),
+  let { i18n, _: I } = useLingui(),
+    { user } = useHostedUser(),
     U = user?.id || null,
-    [z, W] = React.useState(() => S(U) ? "codes" : "newCodes" === initialView ? "newCodes" : "overview"),
+    [z, W] = React.useState(() =>
+      S(U) ? "codes" : "newCodes" === initialView ? "newCodes" : "overview",
+    ),
     [G] = React.useState(U),
     q = React.useRef(true);
-  React.useEffect(() => (q.current = true, () => {
-    q.current = false;
-  }), []), React.useEffect(() => {
+  React.useEffect(() => {
+    q.current = true;
+    return () => {
+      q.current = false;
+    };
+  }, []);
+  React.useEffect(() => {
     U && (T = U);
   }, [U]);
   let F = React.useRef(0),
-    K = ({
-      requestID,
-      codes: t,
-      entryName: s
-    }) => (({
-      userID,
-      requestID: t,
-      codes: s,
-      entryName: a
-    }) => {
-      let l = t <= P;
-      return !!userID && userID === T && !l && (P = t, O = {
-        userID,
-        codes: s,
-        entryName: a
-      }, _.forEach(e => e(O)), true);
-    })({
-      userID: G,
-      requestID,
-      codes: t,
-      entryName: s
-    }),
+    K = ({ requestID, codes: t, entryName: s }) =>
+      (({ userID, requestID: t, codes: s, entryName: a }) => {
+        let l = t <= P;
+        return (
+          !!userID &&
+          userID === T &&
+          !l &&
+          ((P = t),
+          (O = {
+            userID,
+            codes: s,
+            entryName: a,
+          }),
+          _.forEach((e) => e(O)),
+          true)
+        );
+      })({
+        userID: G,
+        requestID,
+        codes: t,
+        entryName: s,
+      }),
     [Z, V] = React.useState(() => !!U && A === U),
     Q = !!G && G === U && !Z;
   React.useEffect(() => {
-    let e = e => V(!!U && e === U);
-    return L.add(e), e(A), () => {
+    let e = (e) => V(!!U && e === U);
+    L.add(e);
+    e(A);
+    return () => {
       L.delete(e);
     };
-  }, [U]), React.useEffect(() => {
-    let e = e => {
-      e.userID === G && e.userID === U && (setCodes(e.codes), setEntryName(e.entryName), ea(false), em("codes"));
+  }, [U]);
+  React.useEffect(() => {
+    let e = (e) => {
+      if (e.userID === G && e.userID === U) {
+        setCodes(e.codes);
+        setEntryName(e.entryName);
+        ea(false);
+        em("codes");
+      }
     };
-    return _.add(e), () => {
+    _.add(e);
+    return () => {
       _.delete(e);
     };
   }, [G, U]);
@@ -151,10 +187,11 @@ function AccountSecurity({
     sectionRef = React.useRef(null),
     divRef2 = React.useRef(null),
     ex = React.useRef(null),
-    em = e => {
-      ex.current = sectionRef.current?.getBoundingClientRect().top ?? null, W(e);
+    em = (e) => {
+      ex.current = sectionRef.current?.getBoundingClientRect().top ?? null;
+      W(e);
     },
-    [eh, ef] = React.useState(MfaVerificationForm_f),
+    [eh, ef] = React.useState(MfaVerificationForm),
     [ep, eb] = React.useState(null),
     [eg, ej] = React.useState(false),
     [ev, ey] = React.useState(null),
@@ -163,32 +200,44 @@ function AccountSecurity({
     [canUsePasskeysHere, setCanUsePasskeysHere] = React.useState(false),
     e_ = async () => {
       eb(null);
-      let {
-        ok: e,
-        json
-      } = await handlePathBody({
+      let { ok: e, json } = await handlePathBody({
         path: "",
-        method: "GET"
+        method: "GET",
       });
-      (ej(true), e) ? q.current && (ef(json), MfaVerificationForm_b(json), window.dispatchEvent(new CustomEvent(MfaVerificationForm_I, {
-        detail: json
-      }))) : eb(MfaVerificationForm_G({
-        json
-      }));
+      ej(true);
+      if (e) {
+        if (q.current) {
+          ef(json);
+          setMfaVerificationState(json);
+          window.dispatchEvent(
+            new CustomEvent(MFA_STATUS_CHANGED_EVENT, {
+              detail: json,
+            }),
+          );
+        }
+      } else
+        eb(
+          getMfaErrorMessage({
+            json,
+          }),
+        );
     };
   MountEffectHook(() => {
-    setCanUsePasskeysHere(MfaVerificationForm_h()), e_();
+    setCanUsePasskeysHere(isPasskeySupported());
+    e_();
   });
   let eL = G === U,
     eA = "codes" === z && eL,
     eE = eA || loading || es || ew || finishing;
   React.useEffect(() => {
     onBusyChange?.(eE);
-  }, [eE, onBusyChange]), React.useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
+  }, [eE, onBusyChange]);
+  React.useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
   let eR = !!eh;
   React.useLayoutEffect(() => {
     let e = ex.current;
-    if (ex.current = null, null === e || !sectionRef.current) return;
+    ex.current = null;
+    if (null === e || !sectionRef.current) return;
     let t = divRef2.current,
       s = H(sectionRef.current);
     t && (t.style.height = "0px");
@@ -196,8 +245,10 @@ function AccountSecurity({
     if (1 > Math.abs(a)) return;
     let l = s.scrollTop + a,
       i = s.scrollHeight - s.clientHeight;
-    t && l > i && (t.style.height = `${Math.ceil(l - i)}px`), s.scrollTop = l;
-  }, [z]), React.useEffect(() => {
+    t && l > i && (t.style.height = `${Math.ceil(l - i)}px`);
+    s.scrollTop = l;
+  }, [z]);
+  React.useEffect(() => {
     if (!eR) return;
     if (!eo.current) {
       eo.current = true;
@@ -205,7 +256,7 @@ function AccountSecurity({
     }
     let e = divRef.current?.querySelector("[data-step-heading]");
     e?.focus({
-      preventScroll: true
+      preventScroll: true,
     });
     let t = divRef.current?.getBoundingClientRect();
     if (!t) return;
@@ -214,162 +265,212 @@ function AccountSecurity({
       l = a ? 0 : s.getBoundingClientRect().top,
       i = a ? window.innerHeight : s.getBoundingClientRect().bottom,
       r = Math.min(t.bottom + 16 - i, t.top - l - 16);
-    r > 0 && s.scrollBy({
-      top: r,
-      behavior: "smooth"
-    });
+    r > 0 &&
+      s.scrollBy({
+        top: r,
+        behavior: "smooth",
+      });
   }, [z, eR]);
-  let eT = e => {
-      setError(null), em(e);
+  let eT = (e) => {
+      setError(null);
+      em(e);
     },
-    eI = async ({
-      confirmRotation,
-      ...t
-    }) => {
+    eI = async ({ confirmRotation, ...t }) => {
       if (!Q) return;
-      setLoading(true), setError(null);
+      setLoading(true);
+      setError(null);
       let s = B();
       E(G);
-      let {
-        ok: a,
-        json
-      } = await handlePathBody({
+      let { ok: a, json } = await handlePathBody({
         path: "/recovery-codes",
         body: {
           ...t,
-          confirmRotation
-        }
+          confirmRotation,
+        },
       });
-      if (R(G), setLoading(false), !a) {
-        setError(MfaVerificationForm_G({
-          json,
-          method: t.method
-        })), t.method || (await e_());
+      R(G);
+      setLoading(false);
+      if (!a) {
+        setError(
+          getMfaErrorMessage({
+            json,
+            method: t.method,
+          }),
+        );
+        t.method || (await e_());
         return;
       }
-      K({
-        requestID: s,
-        codes: json.recoveryCodes,
-        entryName
-      }) && (setCodes(json.recoveryCodes), em("codes"));
+      if (
+        K({
+          requestID: s,
+          codes: json.recoveryCodes,
+          entryName,
+        })
+      ) {
+        setCodes(json.recoveryCodes);
+        em("codes");
+      }
     },
-    eP = async e => {
-      setLoading(true), setError(null);
-      let {
-        ok: t,
-        json
-      } = await handlePathBody({
+    eP = async (e) => {
+      setLoading(true);
+      setError(null);
+      let { ok: t, json } = await handlePathBody({
         path: "/disable",
-        body: e
+        body: e,
       });
-      (setLoading(false), t) ? (toast.success(I({
-        id: "2uXa5J"
-      })), await e_(), eT("overview")) : setError(MfaVerificationForm_G({
-        json,
-        method: e.method
-      }));
+      setLoading(false);
+      if (t) {
+        toast.success(
+          I({
+            id: "2uXa5J",
+          }),
+        );
+        await e_();
+        eT("overview");
+      } else
+        setError(
+          getMfaErrorMessage({
+            json,
+            method: e.method,
+          }),
+        );
     },
-    eB = ({
-      nextView,
-      passkey
-    }) => {
-      ey(passkey || null), eC(!eh?.canChangePasskeysWithoutCode), eT(nextView);
+    eB = ({ nextView, passkey }) => {
+      ey(passkey || null);
+      eC(!eh?.canChangePasskeysWithoutCode);
+      eT(nextView);
     },
-    eH = async ({
-      message
-    }) => {
-      toast.success(message), setLoading(true), await e_(), setLoading(false), eT("overview"), ey(null);
+    eH = async ({ message }) => {
+      toast.success(message);
+      setLoading(true);
+      await e_();
+      setLoading(false);
+      eT("overview");
+      ey(null);
     },
-    eM = async ({
-      json
-    }) => json?.error === "passkey_not_found" && (toast.error(MfaVerificationForm_G({
-      json
-    })), setLoading(true), await e_(), setLoading(false), eT("overview"), ey(null), true),
-    eD = async ({
-      name
-    }) => {
-      setLoading(true), setError(null);
-      let {
-        ok: t,
-        json
-      } = await handlePathBody({
+    eM = async ({ json }) =>
+      json?.error === "passkey_not_found" &&
+      (toast.error(
+        getMfaErrorMessage({
+          json,
+        }),
+      ),
+      setLoading(true),
+      await e_(),
+      setLoading(false),
+      eT("overview"),
+      ey(null),
+      true),
+    eD = async ({ name }) => {
+      setLoading(true);
+      setError(null);
+      let { ok: t, json } = await handlePathBody({
         path: "/passkeys/rename",
         body: {
           passkeyID: ev.id,
-          name
-        }
+          name,
+        },
       });
-      if (setLoading(false), !t) {
-        if (await eM({
-          json
-        })) return;
-        setError(MfaVerificationForm_G({
-          json
-        }));
+      setLoading(false);
+      if (!t) {
+        if (
+          await eM({
+            json,
+          })
+        )
+          return;
+        setError(
+          getMfaErrorMessage({
+            json,
+          }),
+        );
         return;
       }
       await eH({
         message: I({
-          id: "E14hKK"
-        })
+          id: "E14hKK",
+        }),
       });
     },
-    eU = async e => {
-      setLoading(true), setError(null);
-      let {
-        ok: t,
-        json
-      } = await handlePathBody({
+    eU = async (e) => {
+      setLoading(true);
+      setError(null);
+      let { ok: t, json } = await handlePathBody({
         path: "/passkeys/remove",
         body: {
           passkeyID: ev.id,
-          ...e
-        }
+          ...e,
+        },
       });
-      (setLoading(false), t) ? await eH({
-        message: I({
-          id: "fdadZs"
-        })
-      }) : (await eM({
-        json
-      })) || (json?.error === "code_required" ? eC(true) : setError(MfaVerificationForm_G({
-        json,
-        method: e?.method
-      })));
+      (setLoading(false), t)
+        ? await eH({
+            message: I({
+              id: "fdadZs",
+            }),
+          })
+        : (await eM({
+            json,
+          })) ||
+          (json?.error === "code_required"
+            ? eC(true)
+            : setError(
+                getMfaErrorMessage({
+                  json,
+                  method: e?.method,
+                }),
+              ));
     },
-    ez = async e => {
-      setLoading(true), setError(null);
-      let {
-        ok: t,
-        json
-      } = await handlePathBody({
+    ez = async (e) => {
+      setLoading(true);
+      setError(null);
+      let { ok: t, json } = await handlePathBody({
         path: "/totp/remove",
-        body: e || {}
+        body: e || {},
       });
-      (setLoading(false), t) ? await eH({
-        message: I({
-          id: "OBswWE"
+      (setLoading(false), t)
+        ? await eH({
+            message: I({
+              id: "OBswWE",
+            }),
+          })
+        : json?.error === "code_required"
+          ? eC(true)
+          : setError(
+              getMfaErrorMessage({
+                json,
+                method: e?.method,
+              }),
+            );
+    },
+    eW = ({ codes: e, name }) => {
+      R(G);
+      ea(false);
+      if (
+        K({
+          requestID: F.current,
+          codes: e,
+          entryName: name,
         })
-      }) : json?.error === "code_required" ? eC(true) : setError(MfaVerificationForm_G({
-        json,
-        method: e?.method
-      }));
+      ) {
+        setEntryName(name);
+        setCodes(e);
+        em("codes");
+      }
     },
-    eW = ({
-      codes: e,
-      name
-    }) => {
-      R(G), ea(false), K({
-        requestID: F.current,
-        codes: e,
-        entryName: name
-      }) && (setEntryName(name), setCodes(e), em("codes"));
-    },
-    eG = e => {
-      e ? (F.current = B(), E(G)) : R(G), ea(e);
+    eG = (e) => {
+      if (e) {
+        F.current = B();
+        E(G);
+      } else R(G);
+      ea(e);
     },
     eq = async () => {
-      setFinishing(true), await e_(), setFinishing(false), O?.userID === G && (O = null), setCodes(null), eT("overview");
+      setFinishing(true);
+      await e_();
+      setFinishing(false);
+      O?.userID === G && (O = null);
+      setCodes(null);
+      eT("overview");
     },
     eF = !!eh?.enabled,
     eK = !!eh?.totp,
@@ -379,109 +480,135 @@ function AccountSecurity({
     e$ = canUsePasskeysHere && MfaVerificationForm__(eh).length > 0,
     eJ = canUsePasskeysHere && !!eh?.passkeys?.canAddHere,
     eY = eh?.passkeys?.domainHere,
-    eX = MfaVerificationForm_i(eh).join(I({
-      id: "qEue6Q"
-    })),
+    eX = getPasskeyDomains(eh).join(
+      I({
+        id: "qEue6Q",
+      }),
+    ),
     e0 = !eh?.recentlyVerified,
     e1 = C.includes(eh?.requirement?.state),
     e2 = eh?.recoveryCodes?.remaining ?? 0,
     e5 = eh?.recoveryCodes?.total ?? 10,
     e4 = !!eh?.recoveryCodes,
-    e3 = e2 > 0 && e2 <= MfaVerificationForm_p,
-    e6 = eh?.totp?.createdAt ? i18n.date(new Date(eh.totp.createdAt), {
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    }) : null,
+    e3 = e2 > 0 && e2 <= LOW_RECOVERY_CODES_THRESHOLD,
+    e6 = eh?.totp?.createdAt
+      ? i18n.date(new Date(eh.totp.createdAt), {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        })
+      : null,
     e7 = !!(eh?.available || eh?.enabled),
     e9 = !!eh && !ep && e7,
     e8 = eA || e9 ? z : "overview";
-  return (eh || eg) && (!eh || e7) || showLoadingPlaceholder || eA ? renderAccountSecuritySection({
-    sectionRef,
-    divRef,
-    e8,
-    Z,
-    ep,
-    e_,
-    eh,
-    e7,
-    EnabledView,
-    eF,
-    eK,
-    e6,
-    eQ,
-    eV,
-    I,
-    eC,
-    e0,
-    eT,
-    eZ,
-    canUsePasskeysHere,
-    eB,
-    e4,
-    e2,
-    e3,
-    e5,
-    Q,
-    eJ,
-    e1,
-    eY,
-    e$,
-    eG,
-    eW,
-    R,
-    G,
-    ea,
-    eH,
-    ek,
-    F,
-    B,
-    ev,
-    loading,
-    error,
-    eD,
-    eN,
-    eU,
-    ez,
-    eA,
-    codes,
-    eL,
-    entryName,
-    finishing,
-    eq,
-    eI,
-    eP,
-    eX,
-    z,
-    divRef2
-  }) : null;
+  return ((eh || eg) && (!eh || e7)) || showLoadingPlaceholder || eA
+    ? renderAccountSecuritySection({
+        sectionRef,
+        divRef,
+        e8,
+        Z,
+        ep,
+        e_,
+        eh,
+        e7,
+        EnabledView,
+        eF,
+        eK,
+        e6,
+        eQ,
+        eV,
+        I,
+        eC,
+        e0,
+        eT,
+        eZ,
+        canUsePasskeysHere,
+        eB,
+        e4,
+        e2,
+        e3,
+        e5,
+        Q,
+        eJ,
+        e1,
+        eY,
+        e$,
+        eG,
+        eW,
+        R,
+        G,
+        ea,
+        eH,
+        ek,
+        F,
+        B,
+        ev,
+        loading,
+        error,
+        eD,
+        eN,
+        eU,
+        ez,
+        eA,
+        codes,
+        eL,
+        entryName,
+        finishing,
+        eq,
+        eI,
+        eP,
+        eX,
+        z,
+        divRef2,
+      })
+    : null;
 }
-function AccountSecuritySection_f({
+function AccountSecuritySection({
   showSecurity,
   focusSection = "profile",
   initialSecurityView = "overview",
-  onBusyChange
+  onBusyChange,
 }) {
   let divRef = React.useRef(null),
-    {
-      user
-    } = HostedUserProvider_y(),
+    { user } = useHostedUser(),
     d = user?.id || "unknown-member",
     o = showSecurity && "security" === focusSection;
-  return React.useEffect(() => {
+  React.useEffect(() => {
     if (!o) return;
     let e = setTimeout(() => {
-      let e = divRef.current?.querySelector('[data-element-id="account-security-section"]');
+      let e = divRef.current?.querySelector(
+        '[data-element-id="account-security-section"]',
+      );
       e?.scrollIntoView({
-        block: "start"
-      }), e?.querySelector("#account-security-title")?.focus({
-        preventScroll: true
+        block: "start",
+      });
+      e?.querySelector("#account-security-title")?.focus({
+        preventScroll: true,
       });
     }, 50);
     return () => clearTimeout(e);
-  }, [o]), <div ref={divRef} data-element-id={"account-settings"} className={"flex flex-col gap-6"}>
-          {[<AccountProfileSection_f key={`profile-${d}`} />, showSecurity ? <AccountSecurity initialView={initialSecurityView} showLoadingPlaceholder={o} onBusyChange={onBusyChange} key={`security-${d}`} /> : null]}
-        </div>;
+  }, [o]);
+  return (
+    <div
+      ref={divRef}
+      data-element-id="account-settings"
+      className="flex flex-col gap-6"
+    >
+      <AccountProfileSection key={`profile-${d}`} />
+      {showSecurity ? (
+        <AccountSecurity
+          initialView={initialSecurityView}
+          showLoadingPlaceholder={o}
+          onBusyChange={onBusyChange}
+          key={`security-${d}`}
+        />
+      ) : null}
+    </div>
+  );
 }
-export { AccountSecuritySection_N, AccountSecuritySection_H, AccountSecuritySection_C };
-export { AccountSecuritySection_f };
+export {
+  isMfaRequirementBannerState,
+  getMfaBannerDismissedKey,
+  formatMfaRequirementDate,
+};
+export { AccountSecuritySection };

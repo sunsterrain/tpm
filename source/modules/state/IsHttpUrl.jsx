@@ -1,5 +1,5 @@
 let e = ["http:", "https:"];
-function IsHttpUrl_f(t) {
+function IsHttpUrl(t) {
   if ("string" != typeof t) return false;
   try {
     return e.includes(new URL(t).protocol);
@@ -7,4 +7,4 @@ function IsHttpUrl_f(t) {
     return false;
   }
 }
-export { IsHttpUrl_f };
+export { IsHttpUrl };

@@ -2,8 +2,8 @@ import { renderChatItemSelectPanel } from "./SidebarChatItemViews/ChatItemSelect
 import * as React from "react";
 import { DepthView } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { ApplicationConstants_$ } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook_f } from "../state/SidebarThemeHook.jsx";
+import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
+import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function createSidebarChatItem() {
@@ -32,77 +32,105 @@ export function createSidebarChatItem() {
     onOpenShareChatPopup,
     onOpenTagsPopup,
     showShareMenu = true,
-    depth = 0
+    depth = 0,
   }) {
     let [S, L] = React.useState(false),
-      [M, I] = React.useState(chat.title || i18n._({
-        id: "q2-WzE"
-      })),
+      [M, I] = React.useState(
+        chat.title ||
+          i18n._({
+            id: "q2-WzE",
+          }),
+      ),
       A = React.useRef(null);
     React.useEffect(() => {
-      I(chat.title || i18n._({
-        id: "q2-WzE"
-      }));
+      I(
+        chat.title ||
+          i18n._({
+            id: "q2-WzE",
+          }),
+      );
     }, [chat.title]);
-    let P = t => {
-        onToggleFavorite?.(chat), t.preventDefault(), t.stopPropagation();
+    let P = (t) => {
+        onToggleFavorite?.(chat);
+        t.preventDefault();
+        t.stopPropagation();
       },
       D = () => {
-        L(true), setTimeout(() => {
-          A.current.focus(), A.current.setSelectionRange(M?.length || 0, M?.length || 0);
+        L(true);
+        setTimeout(() => {
+          A.current.focus();
+          A.current.setSelectionRange(M?.length || 0, M?.length || 0);
         }, 100);
       },
       U = () => {
-        L(false), I(chat.title);
+        L(false);
+        I(chat.title);
       },
       R = () => {
-        M && (L(false), onEditName(chat.id, M));
+        if (M) {
+          L(false);
+          onEditName(chat.id, M);
+        }
       },
-      [z] = SidebarThemeHook_f(ApplicationConstants_$),
-      F = () => "too_large" === syncFailureReason ? i18n._({
-        id: "JaOTT3"
-      }) : i18n._({
-        id: "PagRX_"
-      });
-    return <ReactJsxRuntime.Fragment>
-        {<div data-element-id={"sidebar-chat-item"} data-element-key={chat.id} className={joinClassNames("relative justify-start items-start gap-x-2 inline-flex transition-colors group text-sm font-medium w-full select-none min-h-full", thin ? "rounded-lg" : "rounded-xl")} style={{
-        paddingInlineStart: `calc(${16 * depth}px)`
-      }}>
-            {[<DepthView depth={depth} />, renderChatItemSelectPanel({
-          selected,
-          chat,
-          S,
-          onSelect,
-          z,
-          thin,
-          loading,
-          onCheck,
-          checked,
-          overrideBotAvatarURL,
-          fallbackAvatarURL,
-          A,
-          M,
-          R,
-          U,
-          I,
-          highlightedTitle,
-          syncFailureReason,
-          F,
-          onDelete,
-          P,
-          onUnarchive,
-          D,
-          onOpenTagsPopup,
-          onMoveToFolder,
-          onDuplicate,
-          onArchive,
-          onExport,
-          showShareMenu,
-          onOpenShareChatPopup,
-          onSelectTag,
-          highlightedPreview
-        })]}
-          </div>}
-      </ReactJsxRuntime.Fragment>;
+      [z] = SidebarThemeHook(FOLLOW_APP_THEME),
+      F = () =>
+        "too_large" === syncFailureReason
+          ? i18n._({
+              id: "JaOTT3",
+            })
+          : i18n._({
+              id: "PagRX_",
+            });
+    return (
+      <ReactJsxRuntime.Fragment>
+        <div
+          data-element-id="sidebar-chat-item"
+          data-element-key={chat.id}
+          className={joinClassNames(
+            "relative justify-start items-start gap-x-2 inline-flex transition-colors group text-sm font-medium w-full select-none min-h-full",
+            thin ? "rounded-lg" : "rounded-xl",
+          )}
+          style={{
+            paddingInlineStart: `calc(${16 * depth}px)`,
+          }}
+        >
+          <DepthView depth={depth} />
+          {renderChatItemSelectPanel({
+            selected,
+            chat,
+            S,
+            onSelect,
+            z,
+            thin,
+            loading,
+            onCheck,
+            checked,
+            overrideBotAvatarURL,
+            fallbackAvatarURL,
+            A,
+            M,
+            R,
+            U,
+            I,
+            highlightedTitle,
+            syncFailureReason,
+            F,
+            onDelete,
+            P,
+            onUnarchive,
+            D,
+            onOpenTagsPopup,
+            onMoveToFolder,
+            onDuplicate,
+            onArchive,
+            onExport,
+            showShareMenu,
+            onOpenShareChatPopup,
+            onSelectTag,
+            highlightedPreview,
+          })}
+        </div>
+      </ReactJsxRuntime.Fragment>
+    );
   });
 }

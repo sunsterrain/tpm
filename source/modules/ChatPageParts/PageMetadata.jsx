@@ -1,9 +1,16 @@
-import { ml, md, mo } from "../ChatPage.jsx";
-import { RuntimeEnvironment_l } from "../state/RuntimeEnvironment.jsx";
+import {
+  guidePagePatterns,
+  splitRouteSegments,
+  DYNAMIC_ROUTE_SEGMENT_PATTERN,
+} from "../ChatPage.jsx";
+import { getInstanceBaseHostname } from "../state/RuntimeEnvironment.jsx";
 import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.jsx";
 import PublicSiteRouting from "../i18n/PublicSiteRouting.jsx";
-import { e as SiteLocationContext_e, SiteLocationContext_G } from "../state/SiteLocationContext.jsx";
-import { Theme_f } from "../Theme.jsx";
+import {
+  useSiteLocale,
+  buildLocalizedUrl,
+} from "../state/SiteLocationContext.jsx";
+import { Theme } from "../Theme.jsx";
 import { useLingui } from "@lingui/react";
 import * as NextRouter from "next/router";
 import * as NextHead from "next/head";
@@ -15,98 +22,448 @@ export function PageMetadata({
   hostConfig,
   overridePosterURL,
   canonicalURL,
-  darkMode = null
+  darkMode = null,
 }) {
-  let {
-      _: l
-    } = useLingui(),
-    {
-      isDarkMode
-    } = Theme_f(),
+  let { _: l } = useLingui(),
+    { isDarkMode } = Theme(),
     d = (0, NextRouter.useRouter)(),
-    c = SiteLocationContext_e(),
-    u = c && !hostConfig ? (({
-      path: path2,
-      canonicalURL: t,
-      siteLocale
-    }) => {
-      var a;
-      let n = t || PublicSiteRouting.FIRST_PARTY_URL + (e => {
-          let {
-              pathname,
-              searchParams
-            } = new URL(e, PublicSiteRouting.FIRST_PARTY_URL),
-            a = Number(searchParams.get("page"));
-          return a > 1 ? `${pathname}?page=${a}` : pathname;
-        })(path2),
-        i = SiteLocationContext_G(n, siteLocale),
-        r = (a = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(path2)) && ml.some(e => function ({
-          route,
-          path: t
-        }) {
-          let s = md(route),
-            a = md(t);
-          return s.length === a.length && s.every((e, t) => e === a[t] || mo.test(e));
-        }({
-          route: e,
-          path: a
-        })) ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(e => e === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE) : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES,
-        l = r.map(e => <link rel={"alternate"} hrefLang={e} href={SiteLocationContext_G(i, e)} key={`alternate-${e}`} />);
-      return {
-        selfURL: i,
-        tags: [<link rel={"canonical"} href={i} key={"canonical"} />, ...l, <link rel={"alternate"} hrefLang={"x-default"} href={SiteLocationContext_G(i, SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE)} key={"alternate-x-default"} />, r.includes(siteLocale) ? null : <meta name={"robots"} content={"noindex, follow"} key={"site-locale-robots"} />]
-      };
-    })({
-      path: d.asPath,
-      canonicalURL,
-      siteLocale: c
-    }) : null,
-    m = hostConfig ? hostConfig.brand + " – " + (hostConfig.tagline || l({
-      id: "w5Zke5"
-    })) : l({
-      id: "dHGVsO"
-    }),
+    c = useSiteLocale(),
+    u =
+      c && !hostConfig
+        ? (({ path: path2, canonicalURL: t, siteLocale }) => {
+            var a;
+            let n =
+                t ||
+                PublicSiteRouting.FIRST_PARTY_URL +
+                  ((e) => {
+                    let { pathname, searchParams } = new URL(
+                        e,
+                        PublicSiteRouting.FIRST_PARTY_URL,
+                      ),
+                      a = Number(searchParams.get("page"));
+                    return a > 1 ? `${pathname}?page=${a}` : pathname;
+                  })(path2),
+              i = buildLocalizedUrl(n, siteLocale),
+              r =
+                (a = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(
+                  path2,
+                )) &&
+                guidePagePatterns.some((e) =>
+                  (function ({ route, path: t }) {
+                    let s = splitRouteSegments(route),
+                      a = splitRouteSegments(t);
+                    return (
+                      s.length === a.length &&
+                      s.every(
+                        (e, t) =>
+                          e === a[t] || DYNAMIC_ROUTE_SEGMENT_PATTERN.test(e),
+                      )
+                    );
+                  })({
+                    route: e,
+                    path: a,
+                  }),
+                )
+                  ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(
+                      (e) =>
+                        e === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
+                    )
+                  : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES,
+              l = r.map((e) => (
+                <link
+                  rel="alternate"
+                  hrefLang={e}
+                  href={buildLocalizedUrl(i, e)}
+                  key={`alternate-${e}`}
+                />
+              ));
+            return {
+              selfURL: i,
+              tags: [
+                <link rel="canonical" href={i} key="canonical" />,
+                ...l,
+                <link
+                  rel="alternate"
+                  hrefLang="x-default"
+                  href={buildLocalizedUrl(
+                    i,
+                    SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
+                  )}
+                  key="alternate-x-default"
+                />,
+                r.includes(siteLocale) ? null : (
+                  <meta
+                    name="robots"
+                    content="noindex, follow"
+                    key="site-locale-robots"
+                  />
+                ),
+              ],
+            };
+          })({
+            path: d.asPath,
+            canonicalURL,
+            siteLocale: c,
+          })
+        : null,
+    m = hostConfig
+      ? hostConfig.brand +
+        " – " +
+        (hostConfig.tagline ||
+          l({
+            id: "w5Zke5",
+          }))
+      : l({
+          id: "dHGVsO",
+        }),
     x = (showNotification ? "(*) " : "") + (title2 || m),
-    p = hostConfig ? hostConfig.hostname ? "https://" + hostConfig.hostname + "/" : `https://${hostConfig.subdomain}.${RuntimeEnvironment_l()}/` : u?.selfURL || "https://www.typingmind.com",
-    f = hostConfig && `${p}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`,
-    b = overridePosterURL || hostConfig?.posterURL || f || "https://image.social/get?url=typingmind.com",
+    p = hostConfig
+      ? hostConfig.hostname
+        ? "https://" + hostConfig.hostname + "/"
+        : `https://${hostConfig.subdomain}.${getInstanceBaseHostname()}/`
+      : u?.selfURL || "https://www.typingmind.com",
+    f =
+      hostConfig &&
+      `${p}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`,
+    b =
+      overridePosterURL ||
+      hostConfig?.posterURL ||
+      f ||
+      "https://image.social/get?url=typingmind.com",
     j = l({
-      id: "_hh0en"
+      id: "_hh0en",
     }),
     v = hostConfig?.description || (void 0 === description ? j : description),
     w = hostConfig ? "/api/manifest" : "/manifest.json",
     y = hostConfig?.logoURL;
-  return <NextHead.default>
-      {[<title>{x}</title>, <meta name={"title"} content={x} />, <meta name={"description"} content={v} />, <meta property={"og:type"} content={"website"} />, <meta property={"og:url"} content={p} key={"og:url"} />, <meta property={"og:title"} content={x} />, <meta property={"og:description"} content={v} />, <meta property={"og:image"} content={b} />, <meta property={"twitter:card"} content={"summary_large_image"} />, <meta property={"twitter:url"} content={p} />, <meta property={"twitter:title"} content={x} />, <meta property={"twitter:description"} content={v} />, <meta property={"twitter:image"} content={b} />, <meta name={"viewport"} content={"initial-scale=1, viewport-fit=cover"} />, u ? u.tags : null, <meta name={"mobile-web-app-capable"} content={"yes"} />, <meta name={"apple-mobile-web-app-capable"} content={"yes"} />, <meta name={"apple-mobile-web-app-status-bar-style"} content={"black"} />, <link rel={"apple-touch-icon"} sizes={"152x152"} href={y || "/apple-icon-152x152.png"} />, <link rel={"apple-touch-icon"} sizes={"180x180"} href={y || "/apple-icon-180x180.png"} />, <link rel={"icon"} type={"image/png"} sizes={"192x192"} href={y || "/android-icon-192x192.png"} />, <link rel={"icon"} type={"image/png"} sizes={"32x32"} href={y || "/favicon-32x32.png"} />, <link rel={"icon"} type={"image/png"} sizes={"96x96"} href={y || "/favicon-96x96.png"} />, <link rel={"icon"} type={"image/png"} sizes={"16x16"} href={y || "/favicon-16x16.png"} />, <link rel={"manifest"} href={w} />, <meta name={"msapplication-TileImage"} content={y || "/ms-icon-144x144.png"} />, hostConfig?.hosted ? null : <ReactJsxRuntime.Fragment>
-            {[<link rel={"apple-touch-startup-image"} media={"screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/iPhone_11__iPhone_XR_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"} href={"splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/13__iPad_Pro_M4_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/12.9__iPad_Pro_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/11__iPad_Pro_M4_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/11__iPad_Pro__10.5__iPad_Pro_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/10.9__iPad_Air_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/10.5__iPad_Air_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/10.2__iPad_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"} href={"splash_screens/8.3__iPad_Mini_landscape.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/iPhone_11__iPhone_XR_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"} href={"splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/13__iPad_Pro_M4_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/12.9__iPad_Pro_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/11__iPad_Pro_M4_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/11__iPad_Pro__10.5__iPad_Pro_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/10.9__iPad_Air_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/10.5__iPad_Air_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/10.2__iPad_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_portrait.png"} />, <link rel={"apple-touch-startup-image"} media={"screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"} href={"splash_screens/8.3__iPad_Mini_portrait.png"} />]}
-          </ReactJsxRuntime.Fragment>, (null === darkMode ? isDarkMode : darkMode) ? <ReactJsxRuntime.Fragment>
-            {[<meta name={"msapplication-TileColor"} content={"#27272a"} />, <meta name={"theme-color"} content={"#27272a"} />, <style>{`
+  return (
+    <NextHead.default>
+      <title>{x}</title>
+      <meta name="title" content={x} />
+      <meta name="description" content={v} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={p} key="og:url" />
+      <meta property="og:title" content={x} />
+      <meta property="og:description" content={v} />
+      <meta property="og:image" content={b} />
+      <meta property="twitter:card" content="summary_large_image" />
+      <meta property="twitter:url" content={p} />
+      <meta property="twitter:title" content={x} />
+      <meta property="twitter:description" content={v} />
+      <meta property="twitter:image" content={b} />
+      <meta name="viewport" content="initial-scale=1, viewport-fit=cover" />
+      {u ? u.tags : null}
+      <meta name="mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+      <link
+        rel="apple-touch-icon"
+        sizes="152x152"
+        href={y || "/apple-icon-152x152.png"}
+      />
+      <link
+        rel="apple-touch-icon"
+        sizes="180x180"
+        href={y || "/apple-icon-180x180.png"}
+      />
+      <link
+        rel="icon"
+        type="image/png"
+        sizes="192x192"
+        href={y || "/android-icon-192x192.png"}
+      />
+      <link
+        rel="icon"
+        type="image/png"
+        sizes="32x32"
+        href={y || "/favicon-32x32.png"}
+      />
+      <link
+        rel="icon"
+        type="image/png"
+        sizes="96x96"
+        href={y || "/favicon-96x96.png"}
+      />
+      <link
+        rel="icon"
+        type="image/png"
+        sizes="16x16"
+        href={y || "/favicon-16x16.png"}
+      />
+      <link rel="manifest" href={w} />
+      <meta
+        name="msapplication-TileImage"
+        content={y || "/ms-icon-144x144.png"}
+      />
+      {hostConfig?.hosted ? null : (
+        <ReactJsxRuntime.Fragment>
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/iPhone_11__iPhone_XR_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+            href="splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/13__iPad_Pro_M4_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/12.9__iPad_Pro_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/11__iPad_Pro_M4_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/11__iPad_Pro__10.5__iPad_Pro_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/10.9__iPad_Air_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/10.5__iPad_Air_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/10.2__iPad_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+            href="splash_screens/8.3__iPad_Mini_landscape.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/iPhone_11__iPhone_XR_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+            href="splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/13__iPad_Pro_M4_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/12.9__iPad_Pro_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/11__iPad_Pro_M4_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/11__iPad_Pro__10.5__iPad_Pro_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/10.9__iPad_Air_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/10.5__iPad_Air_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/10.2__iPad_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_portrait.png"
+          />
+          <link
+            rel="apple-touch-startup-image"
+            media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+            href="splash_screens/8.3__iPad_Mini_portrait.png"
+          />
+        </ReactJsxRuntime.Fragment>
+      )}
+      {(null === darkMode ? isDarkMode : darkMode) ? (
+        <ReactJsxRuntime.Fragment>
+          <meta name="msapplication-TileColor" content="#27272a" />
+          <meta name="theme-color" content="#27272a" />
+          <style>{`
               html {
                 color-scheme: dark;
               }
-            `}</style>]}
-          </ReactJsxRuntime.Fragment> : <ReactJsxRuntime.Fragment>
-            {[<meta name={"msapplication-TileColor"} content={"#ffffff"} />, <meta name={"theme-color"} content={"#ffffff"} />]}
-          </ReactJsxRuntime.Fragment>, hostConfig?.themeSettings ? <style>
-            {"custom" !== hostConfig.themeSettings.selected ? function (e) {
-        if (!e || "default" === e) return "";
-        if (["green", "purple"].includes(e)) {
-          let t = "#190728",
-            s = "#160E1F",
-            a = "#373244",
-            n = "#8c63f7",
-            i = "#9067f812",
-            r = "rgb(126, 34, 206)",
-            l = "#2f2e33",
-            o = "#84838d",
-            d = "#260840",
-            c = "rgb(168, 85, 247)",
-            u = "#795bc7",
-            m = "#f8f6fb",
-            h = "#e59dfe",
-            x = "#5b02cd",
-            p = "rgba(117, 89, 197, 0.6)";
-          return "green" === e && (t = "#1C2C0B", s = "#131B09", a = "#37402f", n = "#7fba02", i = "#9dfb5514", r = "#66950A", l = "#2f2e33", o = "#84838d", d = "#263B0C", c = "rgb(101 163 13)", u = "#6EAF41", m = "#f8f6fb", h = "#FBD46B", x = "#43672D", p = "rgba(125, 200, 69, 0.35)"), `:root {
+            `}</style>
+        </ReactJsxRuntime.Fragment>
+      ) : (
+        <ReactJsxRuntime.Fragment>
+          <meta name="msapplication-TileColor" content="#ffffff" />
+          <meta name="theme-color" content="#ffffff" />
+        </ReactJsxRuntime.Fragment>
+      )}
+      {hostConfig?.themeSettings ? (
+        <style>
+          {"custom" !== hostConfig.themeSettings.selected
+            ? (function (e) {
+                if (!e || "default" === e) return "";
+                if (["green", "purple"].includes(e)) {
+                  let t = "#190728",
+                    s = "#160E1F",
+                    a = "#373244",
+                    n = "#8c63f7",
+                    i = "#9067f812",
+                    r = "rgb(126, 34, 206)",
+                    l = "#2f2e33",
+                    o = "#84838d",
+                    d = "#260840",
+                    c = "rgb(168, 85, 247)",
+                    u = "#795bc7",
+                    m = "#f8f6fb",
+                    h = "#e59dfe",
+                    x = "#5b02cd",
+                    p = "rgba(117, 89, 197, 0.6)";
+                  if ("green" === e) {
+                    t = "#1C2C0B";
+                    s = "#131B09";
+                    a = "#37402f";
+                    n = "#7fba02";
+                    i = "#9dfb5514";
+                    r = "#66950A";
+                    l = "#2f2e33";
+                    o = "#84838d";
+                    d = "#263B0C";
+                    c = "rgb(101 163 13)";
+                    u = "#6EAF41";
+                    m = "#f8f6fb";
+                    h = "#FBD46B";
+                    x = "#43672D";
+                    p = "rgba(125, 200, 69, 0.35)";
+                  }
+                  return `:root {
     --dark-bg-workspace: ${t};
     --dark-bg: ${s};
     --dark-hover: ${a};
@@ -935,8 +1292,9 @@ color: var(--side-bar-btn);
     background: var(--hover-overlay); 
 }
   `;
-        }
-        if ("citrus-sunset" === e) return `:root {
+                }
+                if ("citrus-sunset" === e)
+                  return `:root {
         --light-bg: #f2f2fc;
         --border-color: #d1d5db;
         --main-accent-color: #ed6126;
@@ -1457,7 +1815,10 @@ color: var(--side-bar-btn);
         background: var(--pale-highlight-color);
       }
   `;
-      }(hostConfig.themeSettings.selected) : hostConfig.themeSettings.css}
-          </style> : null]}
-    </NextHead.default>;
+              })(hostConfig.themeSettings.selected)
+            : hostConfig.themeSettings.css}
+        </style>
+      ) : null}
+    </NextHead.default>
+  );
 }

@@ -10,7 +10,7 @@ export async function runPlugin({
   authorizedResources,
   networkAccess = !0,
   session,
-  timeout
+  timeout,
 }) {
   let g = o || name,
     f = `
@@ -21,18 +21,20 @@ export async function runPlugin({
       window.parent.postMessage(JSON.stringify({ response, id: ${JSON.stringify(g)} }, null, 2), "*")
     })()
   `;
-  return session ? await runPluginSession({
-    id: g,
-    name,
-    untrustedCode: f,
-    networkAccess,
-    session,
-    timeout
-  }) : await runUntrustedCode({
-    id: g,
-    name,
-    untrustedCode: f,
-    networkAccess,
-    timeout
-  });
+  return session
+    ? await runPluginSession({
+        id: g,
+        name,
+        untrustedCode: f,
+        networkAccess,
+        session,
+        timeout,
+      })
+    : await runUntrustedCode({
+        id: g,
+        name,
+        untrustedCode: f,
+        networkAccess,
+        timeout,
+      });
 }

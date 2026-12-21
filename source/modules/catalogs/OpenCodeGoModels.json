@@ -82,11 +82,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.001,
@@ -182,11 +178,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.0003,
@@ -214,11 +206,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {},
     "releaseDate": "2026-10-24",
@@ -242,11 +230,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.002,
@@ -350,11 +334,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.004,
@@ -390,13 +370,7 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ]
+        "options": ["low", "medium", "high", "xhigh", "max"]
       }
     ],
     "deprecated": false,
@@ -804,11 +778,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": false,
     "cost": {
       "prompt": 0.003,
@@ -1016,11 +986,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {},
     "releaseDate": "2026-11-24",
@@ -1104,11 +1070,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {},
     "releaseDate": "2026-11-02",
@@ -1169,11 +1131,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.004,
@@ -1263,11 +1221,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {},
     "releaseDate": "2026-09-25",
@@ -1291,11 +1245,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00015,
@@ -1323,11 +1273,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {},
     "releaseDate": "2026-09-23",
@@ -1415,11 +1361,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {},
     "releaseDate": "2026-09-16",
@@ -1782,11 +1724,7 @@
     "reasoningSupported": true,
     "thinkingSupported": true,
     "streamOutputSupported": true,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "deprecated": true,
     "cost": {
       "prompt": 0.00095,

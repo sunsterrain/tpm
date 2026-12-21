@@ -1,5 +1,5 @@
 const t = {
-    exports: {}
+    exports: {},
   },
   exports = t.exports;
 exports.__esModule = true;
@@ -11,7 +11,11 @@ exports.default = function (e, t) {
       i = n.replace(/\/.*$/, "");
     return s.some(function (e) {
       var t = e.trim().toLowerCase();
-      return "." === t.charAt(0) ? a.toLowerCase().endsWith(t) : t.endsWith("/*") ? i === t.replace(/\/.*$/, "") : n === t;
+      return "." === t.charAt(0)
+        ? a.toLowerCase().endsWith(t)
+        : t.endsWith("/*")
+          ? i === t.replace(/\/.*$/, "")
+          : n === t;
     });
   }
   return true;
@@ -19,6 +23,6 @@ exports.default = function (e, t) {
 const FileAcceptMatcher = t.exports;
 const FileAcceptMatcherApi = {
   ...t.exports,
-  default: FileAcceptMatcher
+  default: FileAcceptMatcher,
 };
 export { FileAcceptMatcherApi };

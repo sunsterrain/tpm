@@ -5,7 +5,7 @@ export const useFileUploader = () => {
     uploadFileToCurrentUserStorage: async ({
       file,
       temporary = !1,
-      isPublic = !1
+      isPublic = !1,
     }) => {
       let c;
       o.isAdminPanel && !temporary && (c = "/api/hosted/blobs");
@@ -13,19 +13,19 @@ export const useFileUploader = () => {
         blobURL,
         errorMessage,
         error: error2,
-        blobID
+        blobID,
       } = await (0, undefinedBinding22.mC)({
         file,
         uploadEndpoint: c,
         temporary,
-        isPublic
+        isPublic,
       });
       return {
         blobURL,
         errorMessage,
         error: error2,
-        blobID
+        blobID,
       };
-    }
+    },
   };
 };

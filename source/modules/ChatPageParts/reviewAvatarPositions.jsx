@@ -76,6 +76,6 @@ export function createReviewAvatarPositions() {
     tiebbes: [1, 8],
     tobiastalltorp: [2, 8],
     tonydinh: [3, 8],
-    yampolsky: [4, 8]
+    yampolsky: [4, 8],
   };
 }

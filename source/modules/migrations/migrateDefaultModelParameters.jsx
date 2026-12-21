@@ -1,7 +1,8 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
-import { Storage_o } from "../Storage.jsx";
+import { getLocalStorage } from "../Storage.jsx";
 export const migrateDefaultModelParameters = async () => {
-  if (tryParseJson(Storage_o().getItem("TM_useDefaultModelParameters"))) return;
+  if (tryParseJson(getLocalStorage().getItem("TM_useDefaultModelParameters")))
+    return;
   let e = {};
   Object.entries({
     temperature: "TM_useDefaultTemperatureV2",
@@ -13,9 +14,12 @@ export const migrateDefaultModelParameters = async () => {
     safetySettings: "TM_useDefaultSafetySettings",
     promptCachingEnabled: "TM_useDefaultPromptCachingEnabled",
     reasoningEffort: "TM_useDefaultReasoningEffort",
-    contextLimit: "TM_useDefaultContextLimit"
+    contextLimit: "TM_useDefaultContextLimit",
   }).forEach(([t, r]) => {
-    let o = Storage_o().getItem(r) ? tryParseJson(Storage_o().getItem(r)) : void 0;
+    let o = getLocalStorage().getItem(r)
+      ? tryParseJson(getLocalStorage().getItem(r))
+      : void 0;
     void 0 !== o && (e[t] = o);
-  }), Storage_o().setItem("TM_useDefaultModelParameters", JSON.stringify(e));
+  });
+  getLocalStorage().setItem("TM_useDefaultModelParameters", JSON.stringify(e));
 };

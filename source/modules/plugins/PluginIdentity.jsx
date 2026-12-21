@@ -1,2 +1,2 @@
-const PluginIdentity_f = e => e?.pluginUUID || e?.name;
-export { PluginIdentity_f };
+const PluginIdentity = (e) => e?.pluginUUID || e?.name;
+export { PluginIdentity };

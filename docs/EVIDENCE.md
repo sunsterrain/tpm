@@ -17,7 +17,10 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 | Initial commit `a761f57` (rollback target) | `5071cf96fea71bbfeb68536e43d7415b0701ee0896fe14c68fd9099badff94c3` |
 | Candidate `c` (corrected generator, commit `dff6025`) | `c9cbd46875b4e63661e549df8378f4b16a49cb592bb76449272e294a3b417bd4` |
 | Candidate `e` (generic views named through `scripts/roles.json`) | `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c` |
-| Regeneration `h` (adds unbag, native-imports and named-exports; **active**) | `c8a5c69ae57613358aab9df27ac97915ddb3b51bdaefa880155ba0f1c94203a1` |
+| Regeneration `h` (adds unbag, native-imports and named-exports) | `c8a5c69ae57613358aab9df27ac97915ddb3b51bdaefa880155ba0f1c94203a1` |
+| Regeneration `l` (478 hand names and 80 icon names; superseded by `q`; `m` repeated it) | `0bc84a7f371da7b770ca680bf7c1c5233c990b243d47527a56b2e69c4f1b42ed` |
+| Regeneration `q` (822 hand names; superseded by `s`; `r` repeated it) | `40053f06108cbeeb5ab2a871bf50d36e7e01cd53a307da847dfb746172889a54` |
+| Regeneration `s` (828 hand names and 84 icon names, statements, jsx-natural; **active**; `t` repeated it, trees identical) | `dddc5b91ccb17da973395acc29f8c91cdc729951d89e0870722f8f67527c9d41` |
 
 ## Matched
 

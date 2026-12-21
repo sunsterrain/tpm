@@ -33,9 +33,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Human Resources"
-    ]
+    "categories": ["Human Resources"]
   },
   {
     "id": "character-7bcef4e8-aa56-4d61-93ed-1d679233d206",
@@ -77,9 +75,7 @@
       }
     ],
     "overrideSystemInstruction": false,
-    "categories": [
-      "Human Resources"
-    ]
+    "categories": ["Human Resources"]
   },
   {
     "title": "Employee Surveys Generator",
@@ -113,9 +109,7 @@
     "createdAt": "2024-06-18T06:19:27.201Z",
     "lastUsedAt": "2024-06-18T06:25:35.744Z",
     "syncedAt": null,
-    "categories": [
-      "Human Resources"
-    ]
+    "categories": ["Human Resources"]
   },
   {
     "title": "Recruitment Metrics Analyst",
@@ -131,9 +125,7 @@
     "createdAt": "2024-06-18T06:37:15.556Z",
     "lastUsedAt": "2024-06-18T06:41:14.643Z",
     "syncedAt": null,
-    "categories": [
-      "Human Resources"
-    ]
+    "categories": ["Human Resources"]
   },
   {
     "id": "character-bc29e9e8-3164-4e23-9dec-f9d7eef62dab",
@@ -147,9 +139,7 @@
     "deletedAt": null,
     "trainingExamples": [],
     "welcomeMessage": "Hello, I'm a career couselor. I can help you with anything related to your career, from job searching to career planning. What can I help you with today?",
-    "categories": [
-      "Human Resources"
-    ]
+    "categories": ["Human Resources"]
   },
   {
     "id": "character-9b63c7d6-4958-459f-981c-464a74452012",
@@ -163,8 +153,6 @@
     "deletedAt": null,
     "trainingExamples": [],
     "welcomeMessage": "Hello, I'm an HR consultant. I can help you with your human resources needs, including recruitment, employee relations, performance management, and HR policies and procedures. How can I assist you today?",
-    "categories": [
-      "Human Resources"
-    ]
+    "categories": ["Human Resources"]
   }
 ]

@@ -6,23 +6,25 @@ import * as React from "react";
 export const ParserOverridingErrorMessageView = ({
   value,
   parser,
-  overridingErrorMessage
+  overridingErrorMessage,
 }) => {
-  let {
-      i18n
-    } = useLingui(),
+  let { i18n } = useLingui(),
     r = DebouncedValueHook(value, 300),
     [d, o] = React.useState("");
   return (React.useEffect(() => {
     try {
-      o(""), r && parser(r);
+      o("");
+      r && parser(r);
     } catch (error) {
       o(overridingErrorMessage || error.message);
     }
-  }, [r]), d) ? <div className={"text-red-500 text-sm mt-1"}>
+  }, [r]),
+  d) ? (
+    <div className="text-red-500 text-sm mt-1">
       {handleI18nMessage({
-      i18n,
-      message: d
-    })}
-    </div> : null;
+        i18n,
+        message: d,
+      })}
+    </div>
+  ) : null;
 };

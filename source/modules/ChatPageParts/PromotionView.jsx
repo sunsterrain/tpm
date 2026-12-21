@@ -1,51 +1,63 @@
 import "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { P as PromotionPricingRules_P, PromotionPricingRules_B } from "../marketing/PromotionPricingRules.jsx";
+import {
+  getPromotionEnd,
+  getNextWeeklyPromotionDate,
+} from "../marketing/PromotionPricingRules.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-export function PromotionView({
-  className,
-  promotion = null
-}) {
+export function PromotionView({ className, promotion = null }) {
   let s,
     a,
-    {
-      _: n
-    } = useLingui(),
+    { _: n } = useLingui(),
     [i, r] = React.useState(null),
     l = promotion?.endsAt,
     o = promotion?.advertisedEndDate;
-  if (React.useEffect(() => {
-    let e = () => r((l ? new Date(PromotionPricingRules_P({
-      endsAt: l,
-      advertisedEndDate: o
-    })) : PromotionPricingRules_B()).getTime() - Date.now());
+  React.useEffect(() => {
+    let e = () =>
+      r(
+        (l
+          ? new Date(
+              getPromotionEnd({
+                endsAt: l,
+                advertisedEndDate: o,
+              }),
+            )
+          : getNextWeeklyPromotionDate()
+        ).getTime() - Date.now(),
+      );
     e();
     let t = setInterval(e, 1e3);
     return () => clearInterval(t);
-  }, [l, o]), null === i) return null;
-  let {
-    days,
-    hours,
-    minutes,
-    seconds
-  } = {
+  }, [l, o]);
+  if (null === i) return null;
+  let { days, hours, minutes, seconds } = {
     days: Math.floor((s = Math.max(0, Math.floor(i / 1e3))) / 86400),
-    hours: (a = e => String(e).padStart(2, "0"))(Math.floor(s % 86400 / 3600)),
-    minutes: a(Math.floor(s % 3600 / 60)),
-    seconds: a(s % 60)
+    hours: (a = (e) => String(e).padStart(2, "0"))(
+      Math.floor((s % 86400) / 3600),
+    ),
+    minutes: a(Math.floor((s % 3600) / 60)),
+    seconds: a(s % 60),
   };
-  return <div className={joinClassNames(className, "whitespace-nowrap text-pink-600 dark:text-pink-400")}>
-      {[<Trans id={"NuXUDA"} />, " ", <span className={"font-semibold tabular-nums"}>
-          {n({
-        id: "88vBQO",
-        values: {
-          days,
-          hours,
-          minutes,
-          seconds
-        }
-      })}
-        </span>]}
-    </div>;
+  return (
+    <div
+      className={joinClassNames(
+        className,
+        "whitespace-nowrap text-pink-600 dark:text-pink-400",
+      )}
+    >
+      <Trans id="NuXUDA" />{" "}
+      <span className="font-semibold tabular-nums">
+        {n({
+          id: "88vBQO",
+          values: {
+            days,
+            hours,
+            minutes,
+            seconds,
+          },
+        })}
+      </span>
+    </div>
+  );
 }

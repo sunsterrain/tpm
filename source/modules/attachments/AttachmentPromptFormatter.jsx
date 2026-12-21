@@ -1,10 +1,11 @@
-import { w as ApplicationConstants_w, k as ApplicationConstants_k, ApplicationConstants_L } from "../state/ApplicationConstants.jsx";
+import {
+  ATTACHMENT_CMD_TYPE,
+  ATTACHMENT_COMMANDS,
+  TM_ATTACHMENT_HASH_PREFIX,
+} from "../state/ApplicationConstants.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
-let u = o => {
-  let {
-      id: s,
-      metadata = {}
-    } = o,
+let formatAttachmentDescription = (o) => {
+  let { id: s, metadata = {} } = o,
     c = Object.entries({
       id: s,
       name: metadata.name,
@@ -13,12 +14,31 @@ let u = o => {
       size: metadata.size ? formatBytes(metadata.size) : void 0,
       totalLines: metadata.totalLines,
       width: metadata.width,
-      height: metadata.height
-    }).filter(([, o]) => null != o).map(([o, s]) => `${o}="${String(s).replace(/"/g, "&quot;")}"`).join(" ");
+      height: metadata.height,
+    })
+      .filter(([, o]) => null != o)
+      .map(([o, s]) => `${o}="${String(s).replace(/"/g, "&quot;")}"`)
+      .join(" ");
   return `<FILE ${c} />`;
 };
-const AttachmentPromptFormatter_Y = ({
-  attachments,
-  isAttachmentCmdAvailable
-}) => attachments?.length ? ["<CHAT_ATTACHMENTS>", "Files in this conversation: uploaded by the user, or produced by a plugin or by you (see the source attribute). Refer to a file by its id.", ...(isAttachmentCmdAvailable ? [`To read an existing file, use "${ApplicationConstants_w}" with its id. Search with "${ApplicationConstants_k.GREP}", then read relevant ranges with "${ApplicationConstants_k.READ_LINES}". "${ApplicationConstants_k.READ}" returns a preview; "${ApplicationConstants_k.GET_URL}" returns a download URL.`] : []), `To mention an attachment inline in your reply, write a markdown link with its id: [file name](${ApplicationConstants_L}<id>). This renders a compact clickable badge that opens the attachment viewer.`, "When showing images or videos to the user, prefer a fenced attachment block. This displays images directly and videos with playback controls. Use the language attachment and only the attachment URL inside, with one block per file:", "```attachment", `${ApplicationConstants_L}<id>`, "```", "Replace <id> with the file's id. Use inline links when only mentioning a file rather than displaying it.", ...attachments.map(u), "</CHAT_ATTACHMENTS>"].join("\n") : "";
-export { u as s, AttachmentPromptFormatter_Y };
+const buildAttachmentsPrompt = ({ attachments, isAttachmentCmdAvailable }) =>
+  attachments?.length
+    ? [
+        "<CHAT_ATTACHMENTS>",
+        "Files in this conversation: uploaded by the user, or produced by a plugin or by you (see the source attribute). Refer to a file by its id.",
+        ...(isAttachmentCmdAvailable
+          ? [
+              `To read an existing file, use "${ATTACHMENT_CMD_TYPE}" with its id. Search with "${ATTACHMENT_COMMANDS.GREP}", then read relevant ranges with "${ATTACHMENT_COMMANDS.READ_LINES}". "${ATTACHMENT_COMMANDS.READ}" returns a preview; "${ATTACHMENT_COMMANDS.GET_URL}" returns a download URL.`,
+            ]
+          : []),
+        `To mention an attachment inline in your reply, write a markdown link with its id: [file name](${TM_ATTACHMENT_HASH_PREFIX}<id>). This renders a compact clickable badge that opens the attachment viewer.`,
+        "When showing images or videos to the user, prefer a fenced attachment block. This displays images directly and videos with playback controls. Use the language attachment and only the attachment URL inside, with one block per file:",
+        "```attachment",
+        `${TM_ATTACHMENT_HASH_PREFIX}<id>`,
+        "```",
+        "Replace <id> with the file's id. Use inline links when only mentioning a file rather than displaying it.",
+        ...attachments.map(formatAttachmentDescription),
+        "</CHAT_ATTACHMENTS>",
+      ].join("\n")
+    : "";
+export { formatAttachmentDescription, buildAttachmentsPrompt };

@@ -1,4 +1,11 @@
-import { ElementNode, uG, uV, addClassNamesToElement, removeClassNamesFromElement, $isRangeSelection } from "../Canvas.jsx";
+import {
+  ElementNode,
+  $createCustomBlockNode,
+  emptyCustomBlockData,
+  addClassNamesToElement,
+  removeClassNamesFromElement,
+  $isRangeSelection,
+} from "../Canvas.jsx";
 export function createCustomBlockNode() {
   return class CustomBlockNode extends ElementNode {
     static getType() {
@@ -11,7 +18,7 @@ export function createCustomBlockNode() {
       return null;
     }
     static importJSON(e) {
-      return uG().updateFromJSON(e);
+      return $createCustomBlockNode().updateFromJSON(e);
     }
     updateFromJSON(e) {
       return super.updateFromJSON(e).setIDs(e.ids);
@@ -19,15 +26,18 @@ export function createCustomBlockNode() {
     exportJSON() {
       return {
         ...super.exportJSON(),
-        ids: this.getIDs()
+        ids: this.getIDs(),
       };
     }
-    constructor(e = uV, t) {
-      super(t), this.__ids = e;
+    constructor(e = emptyCustomBlockData, t) {
+      super(t);
+      this.__ids = e;
     }
     createDOM(e) {
       let t = document.createElement("mark");
-      return addClassNamesToElement(t, e.theme.mark), this.__ids.length > 1 && addClassNamesToElement(t, e.theme.markOverlap), t;
+      addClassNamesToElement(t, e.theme.mark);
+      this.__ids.length > 1 && addClassNamesToElement(t, e.theme.markOverlap);
+      return t;
     }
     updateDOM(e, t, n) {
       let __ids = e.__ids,
@@ -35,7 +45,11 @@ export function createCustomBlockNode() {
         l = __ids.length,
         o = __ids2.length,
         markOverlap = n.theme.markOverlap;
-      return l !== o && (1 === l ? 2 === o && addClassNamesToElement(t, markOverlap) : 1 === o && removeClassNamesFromElement(t, markOverlap)), !1;
+      l !== o &&
+        (1 === l
+          ? 2 === o && addClassNamesToElement(t, markOverlap)
+          : 1 === o && removeClassNamesFromElement(t, markOverlap));
+      return !1;
     }
     hasID(e) {
       return this.getIDs().includes(e);
@@ -45,7 +59,8 @@ export function createCustomBlockNode() {
     }
     setIDs(e) {
       let t = this.getWritable();
-      return t.__ids = e, t;
+      t.__ids = e;
+      return t;
     }
     addID(e) {
       let t = this.getWritable();
@@ -56,11 +71,13 @@ export function createCustomBlockNode() {
         n = t.__ids.indexOf(e);
       if (-1 === n) return t;
       let r = Array.from(t.__ids);
-      return r.splice(n, 1), t.setIDs(r);
+      r.splice(n, 1);
+      return t.setIDs(r);
     }
     insertNewAfter(e, t = !0) {
-      let n = uG(this.__ids);
-      return this.insertAfter(n, t), n;
+      let n = $createCustomBlockNode(this.__ids);
+      this.insertAfter(n, t);
+      return n;
     }
     canInsertTextBefore() {
       return !1;
@@ -80,8 +97,14 @@ export function createCustomBlockNode() {
         focus = t.focus,
         l = anchor.getNode(),
         o = focus.getNode(),
-        s = t.isBackward() ? anchor.offset - focus.offset : focus.offset - anchor.offset;
-      return this.isParentOf(l) && this.isParentOf(o) && this.getTextContent().length === s;
+        s = t.isBackward()
+          ? anchor.offset - focus.offset
+          : focus.offset - anchor.offset;
+      return (
+        this.isParentOf(l) &&
+        this.isParentOf(o) &&
+        this.getTextContent().length === s
+      );
     }
     excludeFromCopy(e) {
       return "clone" !== e;

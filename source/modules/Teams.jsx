@@ -1,10 +1,14 @@
 import "react/jsx-runtime";
-import { TeamPromotionPanel_f } from "./marketing/TeamPromotionPanel.jsx";
+import { TeamPromotionPanel } from "./marketing/TeamPromotionPanel.jsx";
 let TeamsApi;
 function Teams({}) {
-  return <div className={"h-screen overflow-y-auto"}>{<TeamPromotionPanel_f inApp={true} />}</div>;
+  return (
+    <div className="h-screen overflow-y-auto">
+      <TeamPromotionPanel inApp={true} />
+    </div>
+  );
 }
 TeamsApi = {
-  default: Teams
+  default: Teams,
 };
 export { TeamsApi };

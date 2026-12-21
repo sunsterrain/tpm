@@ -1,7 +1,7 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
 import { ClearOutputSettingsButtonView } from "../ChatPage.jsx";
-import { Dialog_f } from "../Dialog.jsx";
+import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { OutputFormatSettings } from "./OutputFormatSettings.jsx";
@@ -22,26 +22,72 @@ export function OutputSettingsDialogView({
   setOutputLanguage,
   outputCustomInstructions,
   setOutputCustomInstructions,
-  customInstructionsMaxLength
+  customInstructionsMaxLength,
 }) {
-  let [outputCustomInstructions2, setOutputCustomInstructions2] = React.useState(outputCustomInstructions);
+  let [outputCustomInstructions2, setOutputCustomInstructions2] =
+    React.useState(outputCustomInstructions);
   React.useEffect(() => {
     open && setOutputCustomInstructions2(outputCustomInstructions);
   }, [open, outputCustomInstructions]);
-  let b = e => {
-    e || setOutputCustomInstructions(outputCustomInstructions2.trim()), setOpen(e);
+  let b = (e) => {
+    e || setOutputCustomInstructions(outputCustomInstructions2.trim());
+    setOpen(e);
   };
-  return <Dialog_f data-element-id={"output-settings-dialog"} open={open} setOpen={b} title={i18n._({
-    id: "WKm6XW"
-  })} showCloseButton={false}>
-      {<div className={"space-y-4 my-4"}>
-          {[<div className={"text-gray-500 text-sm"}>
-              {<Trans id={"Ns55mB"} components={{
-          0: <b />
-        }} />}
-            </div>, <OutputFormatSettings outputFormat={outputFormat} setOutputFormat={setOutputFormat} />, <OutputToneSettingContainerView outputTone={outputTone} setOutputTone={setOutputTone} />, <OutputWritingSettingContainerView outputStyle={outputStyle} setOutputStyle={setOutputStyle} />, <OutputLanguageSettings outputLanguage={outputLanguage} setOutputLanguage={setOutputLanguage} />, <OutputCustomInstructionsSettingContainerView outputCustomInstructions={outputCustomInstructions2} setOutputCustomInstructions={setOutputCustomInstructions2} maxLength={customInstructionsMaxLength} />, <ClearOutputSettingsButtonView setOutputTone={setOutputTone} setOutputLanguage={setOutputLanguage} setOutputStyle={setOutputStyle} setOutputFormat={setOutputFormat} setOutputCustomInstructions={setOutputCustomInstructions2} />, <ThemedButton data-element-id={"output-settings-done-button"} className={"w-full"} onClick={() => b(false)}>
-              {<Trans id={"DPfwMq"} />}
-            </ThemedButton>]}
-        </div>}
-    </Dialog_f>;
+  return (
+    <AppDialog
+      data-element-id="output-settings-dialog"
+      open={open}
+      setOpen={b}
+      title={i18n._({
+        id: "WKm6XW",
+      })}
+      showCloseButton={false}
+    >
+      <div className="space-y-4 my-4">
+        <div className="text-gray-500 text-sm">
+          <Trans
+            id="Ns55mB"
+            components={{
+              0: <b />,
+            }}
+          />
+        </div>
+        <OutputFormatSettings
+          outputFormat={outputFormat}
+          setOutputFormat={setOutputFormat}
+        />
+        <OutputToneSettingContainerView
+          outputTone={outputTone}
+          setOutputTone={setOutputTone}
+        />
+        <OutputWritingSettingContainerView
+          outputStyle={outputStyle}
+          setOutputStyle={setOutputStyle}
+        />
+        <OutputLanguageSettings
+          outputLanguage={outputLanguage}
+          setOutputLanguage={setOutputLanguage}
+        />
+        <OutputCustomInstructionsSettingContainerView
+          outputCustomInstructions={outputCustomInstructions2}
+          setOutputCustomInstructions={setOutputCustomInstructions2}
+          maxLength={customInstructionsMaxLength}
+        />
+        <ClearOutputSettingsButtonView
+          setOutputTone={setOutputTone}
+          setOutputLanguage={setOutputLanguage}
+          setOutputStyle={setOutputStyle}
+          setOutputFormat={setOutputFormat}
+          setOutputCustomInstructions={setOutputCustomInstructions2}
+        />
+        <ThemedButton
+          data-element-id="output-settings-done-button"
+          className="w-full"
+          onClick={() => b(false)}
+        >
+          <Trans id="DPfwMq" />
+        </ThemedButton>
+      </div>
+    </AppDialog>
+  );
 }

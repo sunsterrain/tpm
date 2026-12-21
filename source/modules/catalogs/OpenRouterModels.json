@@ -29,9 +29,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-12-02",
     "cost": {
@@ -69,9 +67,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-12-02",
     "cost": {
@@ -111,9 +107,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-12-02",
     "cost": {
@@ -154,9 +148,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-12-01",
     "cost": {
@@ -189,9 +181,7 @@
     "knowledgeCutoffDate": null,
     "supportedParameters": [],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 900000,
     "releaseDate": "2026-12-01",
     "cost": {
@@ -229,9 +219,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-11-30",
     "cost": {
@@ -271,9 +259,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-11-30",
     "cost": {
@@ -313,9 +299,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-11-30",
     "cost": {
@@ -357,9 +341,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-11-30",
     "cost": {
@@ -399,9 +381,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2026-11-30",
     "cost": {
@@ -442,9 +422,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-11-26",
     "cost": {
@@ -485,9 +463,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-11-25",
     "cost": {
@@ -528,9 +504,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-11-24",
     "cost": {
@@ -571,9 +545,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-11-24",
     "cost": {
@@ -614,9 +586,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-11-23",
     "cost": {
@@ -657,9 +627,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-11-21",
     "cost": {
@@ -700,9 +668,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-11-21",
     "cost": {
@@ -733,12 +699,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 102400,
     "releaseDate": "2026-11-20",
@@ -777,9 +738,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-11-18",
     "cost": {
@@ -811,15 +770,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-11-17",
     "cost": {
@@ -851,15 +804,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-11-17",
     "cost": {
@@ -891,15 +838,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-11-17",
     "cost": {
@@ -931,15 +872,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-11-17",
     "cost": {
@@ -981,9 +916,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-11-16",
     "cost": {
@@ -1025,9 +958,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-11-16",
     "cost": {
@@ -1066,9 +997,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-11-12",
     "cost": {
@@ -1108,9 +1037,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 921600,
     "releaseDate": "2026-11-10",
     "cost": {
@@ -1148,9 +1075,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-11-10",
     "cost": {
@@ -1189,9 +1114,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-11-10",
     "cost": {
@@ -1229,18 +1152,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-11-09",
     "cost": {
@@ -1280,9 +1197,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 524288,
     "releaseDate": "2026-11-09",
     "cost": {
@@ -1323,9 +1238,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-11-09",
     "cost": {
@@ -1366,9 +1279,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-11-06",
     "cost": {
@@ -1409,9 +1320,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-11-06",
     "cost": {
@@ -1457,9 +1366,7 @@
         "type": "object"
       }
     ],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-11-05"
   },
@@ -1495,9 +1402,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2026-11-05"
   },
   {
@@ -1569,9 +1474,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235615,
     "releaseDate": "2026-11-05",
     "cost": {
@@ -1649,9 +1552,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-11-04",
     "cost": {
@@ -1692,9 +1593,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-11-04",
     "cost": {
@@ -1735,9 +1634,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-11-02",
     "cost": {
@@ -1776,9 +1673,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-11-02",
     "cost": {
@@ -1819,9 +1714,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-28",
     "cost": {
@@ -1852,15 +1745,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-10-26",
     "cost": {
@@ -1892,15 +1779,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-10-26",
     "cost": {
@@ -1942,9 +1823,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-23",
     "cost": {
@@ -1985,9 +1864,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 524288,
     "releaseDate": "2026-10-19",
     "cost": {
@@ -2028,9 +1905,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 384000,
     "releaseDate": "2026-10-17",
     "cost": {
@@ -2061,15 +1936,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-17",
     "cost": {
@@ -2110,9 +1979,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 256000,
     "releaseDate": "2026-10-17",
     "cost": {
@@ -2153,9 +2020,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-10-16",
     "cost": {
@@ -2196,9 +2061,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-10-16",
     "cost": {
@@ -2239,9 +2102,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-15",
     "cost": {
@@ -2282,9 +2143,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-15",
     "cost": {
@@ -2323,9 +2182,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-10-15",
     "cost": {
@@ -2363,9 +2220,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-13",
     "cost": {
@@ -2407,9 +2262,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-10-13",
     "cost": {
@@ -2466,10 +2319,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 900000,
     "releaseDate": "2026-10-13",
@@ -2500,10 +2350,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 4000,
     "releaseDate": "2026-10-13",
@@ -2542,9 +2389,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-12",
     "cost": {
@@ -2585,9 +2430,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-10-08",
     "cost": {
@@ -2624,18 +2467,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-10-07",
     "cost": {
@@ -2681,9 +2518,7 @@
         "type": "object"
       }
     ],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 58982,
     "releaseDate": "2026-10-06",
     "cost": {
@@ -2723,9 +2558,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-10-06",
     "cost": {
@@ -2766,9 +2599,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-10-02",
     "cost": {
@@ -2799,15 +2630,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-29",
     "cost": {
@@ -2839,15 +2664,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-29",
     "cost": {
@@ -2885,18 +2704,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-28",
     "cost": {
@@ -2938,9 +2751,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-09-25",
     "cost": {
@@ -2980,9 +2791,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-25"
   },
@@ -3018,9 +2827,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-09-24",
     "cost": {
@@ -3059,9 +2866,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-09-23",
     "cost": {
@@ -3100,9 +2905,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-09-23",
     "cost": {
@@ -3143,9 +2946,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-23",
     "cost": {
@@ -3186,9 +2987,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-23",
     "cost": {
@@ -3225,18 +3024,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-22",
     "cost": {
@@ -3278,9 +3071,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2026-09-22",
     "cost": {
@@ -3311,15 +3102,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-22",
     "cost": {
@@ -3351,15 +3136,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-22",
     "cost": {
@@ -3391,15 +3170,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-22",
     "cost": {
@@ -3431,15 +3204,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-22",
     "cost": {
@@ -3507,9 +3274,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-21",
     "cost": {
@@ -3548,9 +3313,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 450000,
     "releaseDate": "2026-09-21",
     "cost": {
@@ -3591,9 +3354,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-21",
     "cost": {
@@ -3634,9 +3395,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-21",
     "cost": {
@@ -3677,9 +3436,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-21",
     "cost": {
@@ -3720,9 +3477,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-09-18",
     "cost": {
@@ -3761,9 +3516,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-18",
     "cost": {
@@ -3804,9 +3557,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 384000,
     "releaseDate": "2026-09-14",
     "cost": {
@@ -3837,15 +3588,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-09-14",
     "cost": {
@@ -3886,9 +3631,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 393216,
     "releaseDate": "2026-09-14",
     "cost": {
@@ -3997,15 +3740,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-11",
     "cost": {
@@ -4037,15 +3774,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-11",
     "cost": {
@@ -4077,15 +3808,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-11",
     "cost": {
@@ -4117,15 +3842,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-11",
     "cost": {
@@ -4157,13 +3876,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-11",
     "cost": {
@@ -4194,13 +3909,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2026-08-28",
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-11",
     "cost": {
@@ -4241,9 +3952,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-09-10",
     "cost": {
@@ -4284,9 +3993,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-09-10",
     "cost": {
@@ -4317,15 +4024,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-04",
     "cost": {
@@ -4357,15 +4058,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-04",
     "cost": {
@@ -4407,9 +4102,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-03",
     "cost": {
@@ -4448,9 +4141,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-09-02",
     "cost": {
@@ -4490,9 +4181,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-09-02",
     "cost": {
@@ -4531,9 +4220,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-09-02",
     "cost": {
@@ -4570,18 +4257,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-09-01",
     "cost": {
@@ -4623,9 +4304,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2026-08-31",
     "cost": {
@@ -4665,9 +4344,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2026-08-28",
     "cost": {
@@ -4708,9 +4385,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-08-27",
     "cost": {
@@ -4751,9 +4426,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-27",
     "cost": {
@@ -4794,9 +4467,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-08-26",
     "cost": {
@@ -4837,9 +4508,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-26",
     "cost": {
@@ -4880,9 +4549,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-26",
     "cost": {
@@ -4923,9 +4590,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-08-21",
     "cost": {
@@ -4964,9 +4629,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-21",
     "cost": {
@@ -4997,11 +4660,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 4096,
     "releaseDate": "2026-08-20",
@@ -5032,11 +4691,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 4096,
     "releaseDate": "2026-08-20",
@@ -5067,11 +4722,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 4096,
     "releaseDate": "2026-08-19",
@@ -5112,9 +4763,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-08-19",
     "cost": {
@@ -5155,9 +4804,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-18",
     "cost": {
@@ -5198,9 +4845,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-08-14",
     "cost": {
@@ -5239,9 +4884,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-08-13",
     "cost": {
@@ -5282,9 +4925,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-08-12",
     "cost": {
@@ -5324,9 +4965,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-12",
     "cost": {
@@ -5367,9 +5006,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 900000,
     "releaseDate": "2026-08-12",
     "cost": {
@@ -5408,9 +5045,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 450000,
     "releaseDate": "2026-08-12",
     "cost": {
@@ -5451,9 +5086,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-11",
     "cost": {
@@ -5492,9 +5125,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-08-11",
     "cost": {
@@ -5524,13 +5155,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-08-11",
     "cost": {
@@ -5571,9 +5198,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-08-10",
     "cost": {
@@ -5614,9 +5239,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2026-08-09",
     "cost": {
@@ -5655,9 +5278,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-08-05",
     "cost": {
@@ -5698,9 +5319,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 384000,
     "releaseDate": "2026-08-01",
     "cost": {
@@ -5741,9 +5360,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-07-31",
     "cost": {
@@ -5784,9 +5401,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-07-30",
     "cost": {
@@ -5826,9 +5441,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-07-27",
     "cost": {
@@ -5866,18 +5479,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-24",
     "cost": {
@@ -5919,9 +5526,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-07-23",
     "cost": {
@@ -5960,9 +5565,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-07-21",
     "cost": {
@@ -6002,9 +5605,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-07-21",
     "cost": {
@@ -6052,9 +5653,7 @@
         "type": "object"
       }
     ],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-17"
   },
@@ -6090,9 +5689,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 471859,
     "releaseDate": "2026-07-17",
     "cost": {
@@ -6131,9 +5728,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-07-16",
     "cost": {
@@ -6174,9 +5769,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-07-16",
     "cost": {
@@ -6207,15 +5800,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2026-02-16",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-09",
     "cost": {
@@ -6247,15 +5834,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2026-02-16",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-09",
     "cost": {
@@ -6287,15 +5868,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2026-02-16",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-09",
     "cost": {
@@ -6327,15 +5902,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2026-02-16",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-09",
     "cost": {
@@ -6367,15 +5936,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2026-02-16",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-09",
     "cost": {
@@ -6407,15 +5970,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2026-02-16",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-09",
     "cost": {
@@ -6455,9 +6012,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 450000,
     "releaseDate": "2026-07-08",
     "cost": {
@@ -6496,9 +6051,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 450000,
     "releaseDate": "2026-07-08",
     "cost": {
@@ -6538,9 +6091,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-07-07",
     "cost": {
@@ -6579,9 +6130,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-07-07",
     "cost": {
@@ -6619,9 +6168,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-06",
     "cost": {
@@ -6658,18 +6205,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-06-30",
     "cost": {
@@ -6744,13 +6285,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-06-24",
     "cost": {
@@ -6838,9 +6375,7 @@
         "type": "object"
       }
     ],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-06-18",
     "cost": {
@@ -6882,9 +6417,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-06-16",
     "cost": {
@@ -6951,9 +6484,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-06-12",
     "cost": {
@@ -6990,18 +6521,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-06-09",
     "cost": {
@@ -7039,18 +6564,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-06-09",
     "cost": {
@@ -7092,9 +6611,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-06-04",
     "cost": {
@@ -7133,9 +6650,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-06-04",
     "cost": {
@@ -7175,9 +6690,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-06-03",
     "cost": {
@@ -7219,9 +6732,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 512000,
     "releaseDate": "2026-05-31",
     "cost": {
@@ -7261,9 +6772,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 230400,
     "releaseDate": "2026-05-28",
     "cost": {
@@ -7300,18 +6809,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-05-27",
     "cost": {
@@ -7353,9 +6856,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-05-21",
     "cost": {
@@ -7395,9 +6896,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-05-19",
     "cost": {
@@ -7476,9 +6975,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-05-07",
     "cost": {
@@ -7510,14 +7007,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-05-05",
     "cost": {
@@ -7558,9 +7050,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 209715,
     "releaseDate": "2026-04-30",
     "cost": {
@@ -7598,9 +7088,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 900000,
     "releaseDate": "2026-04-30",
     "cost": {
@@ -7639,9 +7127,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-28",
     "cost": {
@@ -7677,18 +7163,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -7726,18 +7206,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -7777,9 +7251,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -7819,9 +7291,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -7863,9 +7333,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -7896,15 +7364,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2025-08-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -7945,9 +7407,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -7988,9 +7448,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -8031,9 +7489,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -8074,9 +7530,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -8117,9 +7571,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 393216,
     "releaseDate": "2026-04-24",
     "cost": {
@@ -8160,9 +7612,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 393216,
     "releaseDate": "2026-04-24",
     "cost": {
@@ -8193,15 +7643,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2025-12-01",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-24",
     "cost": {
@@ -8232,15 +7676,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2025-12-01",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-24",
     "cost": {
@@ -8276,18 +7714,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-21",
     "cost": {
@@ -8319,11 +7751,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [
       {
         "key": "modalities",
@@ -8371,9 +7799,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2026-04-21"
   },
   {
@@ -8408,9 +7834,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-04-20",
     "cost": {
@@ -8447,18 +7871,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-16",
     "cost": {
@@ -8500,9 +7918,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-04-07",
     "cost": {
@@ -8543,9 +7959,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-04-03",
     "cost": {
@@ -8584,9 +7998,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-03",
     "cost": {
@@ -8626,9 +8038,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2026-04-02",
     "cost": {
@@ -8666,9 +8076,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-02",
     "cost": {
@@ -8708,9 +8116,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-02",
     "cost": {
@@ -8749,9 +8155,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-04-01",
     "cost": {
@@ -8790,9 +8194,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 1800000,
     "releaseDate": "2026-03-31",
     "cost": {
@@ -8861,12 +8263,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-03-30",
@@ -8897,12 +8294,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-03-30",
@@ -8942,9 +8334,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 14745,
     "releaseDate": "2026-03-20",
     "cost": {
@@ -8982,9 +8372,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-03-18",
     "cost": {
@@ -9014,15 +8402,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2025-08-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-03-17",
     "cost": {
@@ -9053,15 +8435,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2025-08-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-03-17",
     "cost": {
@@ -9102,9 +8478,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 209715,
     "releaseDate": "2026-03-16",
     "cost": {
@@ -9143,9 +8517,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-03-15",
     "cost": {
@@ -9186,9 +8558,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2026-03-11",
     "cost": {
@@ -9227,9 +8597,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-03-10",
     "cost": {
@@ -9269,9 +8637,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 40960,
     "releaseDate": "2026-03-10",
     "cost": {
@@ -9302,15 +8668,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-03-05",
     "cost": {
@@ -9341,15 +8701,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-03-05",
     "cost": {
@@ -9387,9 +8741,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-03-03",
     "cost": {
@@ -9430,9 +8782,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-02-26",
     "cost": {
@@ -9513,9 +8863,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-02-25",
     "cost": {
@@ -9557,9 +8905,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-02-25",
     "cost": {
@@ -9599,9 +8945,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 81920,
     "releaseDate": "2026-02-25",
     "cost": {
@@ -9641,9 +8985,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 81920,
     "releaseDate": "2026-02-25",
     "cost": {
@@ -9684,9 +9026,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-02-25",
     "cost": {
@@ -9716,15 +9056,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-02-24",
     "cost": {
@@ -9763,9 +9097,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-02-23",
     "cost": {
@@ -9804,9 +9136,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-02-19",
     "cost": {
@@ -9846,18 +9176,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-02-17",
     "cost": {
@@ -9899,9 +9223,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-02-16",
     "cost": {
@@ -9942,9 +9264,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-02-16",
     "cost": {
@@ -9982,9 +9302,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 58982,
     "releaseDate": "2026-02-12",
     "cost": {
@@ -10025,9 +9343,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-02-11",
     "cost": {
@@ -10066,18 +9382,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-02-04",
     "cost": {
@@ -10118,9 +9428,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-02-04",
     "cost": {
@@ -10161,9 +9469,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2026-02-01",
     "cost": {
       "prompt": 0,
@@ -10201,9 +9507,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-01-27",
     "cost": {
@@ -10234,12 +9538,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-01-21",
@@ -10279,9 +9578,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2026-01-19",
     "cost": {
@@ -10320,9 +9617,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2026-01-19",
     "cost": {
@@ -10362,9 +9657,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2026-01-19",
     "cost": {
@@ -10394,13 +9687,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-01-14",
     "cost": {
@@ -10441,9 +9730,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-12-22",
     "cost": {
@@ -10482,9 +9769,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-12-17",
     "cost": {
@@ -10526,9 +9811,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2025-12-14",
     "cost": {
@@ -10559,15 +9842,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-12-10",
     "cost": {
@@ -10600,9 +9877,7 @@
     "knowledgeCutoffDate": null,
     "supportedParameters": [],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32000,
     "releaseDate": "2025-12-10",
     "cost": {
@@ -10633,15 +9908,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-12-10",
     "cost": {
@@ -10680,9 +9949,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 209715,
     "releaseDate": "2025-12-09",
     "cost": {
@@ -10713,16 +9980,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-12-08",
     "cost": {
@@ -10760,9 +10020,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-12-08",
     "cost": {
@@ -10819,13 +10077,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-12-04",
     "cost": {
@@ -10864,9 +10118,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65535,
     "releaseDate": "2025-12-02",
     "cost": {
@@ -10905,9 +10157,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 209715,
     "releaseDate": "2025-12-02",
     "cost": {
@@ -10947,9 +10197,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 104857,
     "releaseDate": "2025-12-02",
     "cost": {
@@ -10989,9 +10237,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 209715,
     "releaseDate": "2025-12-02",
     "cost": {
@@ -11032,9 +10278,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 147456,
     "releaseDate": "2025-12-01",
     "cost": {
@@ -11074,9 +10318,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 209715,
     "releaseDate": "2025-12-01",
     "cost": {
@@ -11114,18 +10356,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2025-11-24",
     "cost": {
@@ -11202,15 +10438,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-11-13",
     "cost": {
@@ -11241,13 +10471,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-11-13",
     "cost": {
@@ -11278,13 +10504,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-11-13",
     "cost": {
@@ -11315,16 +10537,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32000,
     "releaseDate": "2025-10-31",
     "cost": {
@@ -11364,9 +10579,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 26214,
     "releaseDate": "2025-10-30",
     "cost": {
@@ -11444,9 +10657,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-10-29",
     "cost": {
@@ -11485,18 +10696,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2025-10-15",
     "cost": {
@@ -11581,9 +10786,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2025-10-14",
     "cost": {
@@ -11614,12 +10817,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2025-01-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [
       {
         "key": "modalities",
@@ -11658,15 +10856,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-09-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-10-06",
     "cost": {
@@ -11705,9 +10897,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-10-06",
     "cost": {
@@ -11747,9 +10937,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-09-30",
     "cost": {
@@ -11788,18 +10976,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2025-09-29",
     "cost": {
@@ -11840,9 +11022,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 147456,
     "releaseDate": "2025-09-29",
     "cost": {
@@ -11911,10 +11091,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-09-26",
@@ -11954,9 +11131,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-09-23",
     "cost": {
@@ -11996,9 +11171,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 147456,
     "releaseDate": "2025-09-22",
     "cost": {
@@ -12037,9 +11210,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-09-17",
     "cost": {
@@ -12080,9 +11251,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2025-09-11",
     "cost": {
@@ -12163,9 +11332,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 147456,
     "releaseDate": "2025-08-21",
     "cost": {
@@ -12204,9 +11371,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-08-11",
     "cost": {
@@ -12237,15 +11402,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-09-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-08-07",
     "cost": {
@@ -12276,15 +11435,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-05-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-08-07",
     "cost": {
@@ -12315,15 +11468,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-05-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-08-07",
     "cost": {
@@ -12362,18 +11509,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32000,
     "releaseDate": "2025-08-05",
     "cost": {
@@ -12415,9 +11556,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2025-08-05",
     "cost": {
@@ -12458,9 +11597,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-08-05",
     "cost": {
@@ -12500,9 +11637,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 204800,
     "releaseDate": "2025-08-01",
     "cost": {
@@ -12541,9 +11676,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2025-07-31",
     "cost": {
@@ -12582,9 +11715,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2025-07-29",
     "cost": {
@@ -12623,9 +11754,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 98304,
     "releaseDate": "2025-07-25",
     "cost": {
@@ -12665,9 +11794,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 98304,
     "releaseDate": "2025-07-25",
     "cost": {
@@ -12707,9 +11834,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-07-23",
     "cost": {
@@ -12787,9 +11912,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65535,
     "releaseDate": "2025-07-22",
     "cost": {
@@ -12830,9 +11953,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2025-07-21",
     "cost": {
@@ -12941,11 +12062,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-07-07",
@@ -12976,11 +12093,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-07-07",
@@ -13020,9 +12133,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-06-20",
     "cost": {
@@ -13052,15 +12163,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-06-10",
     "cost": {
@@ -13098,9 +12203,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-06-05",
     "cost": {
@@ -13142,9 +12245,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-05-28",
     "cost": {
@@ -13223,9 +12324,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-04-28",
     "cost": {
@@ -13265,9 +12364,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-04-28",
     "cost": {
@@ -13307,9 +12404,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-04-28",
     "cost": {
@@ -13339,15 +12434,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-04-16",
     "cost": {
@@ -13378,16 +12467,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-04-14",
     "cost": {
@@ -13418,16 +12500,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-04-14",
     "cost": {
@@ -13458,14 +12533,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "temperature",
-      "topP"
-    ],
+    "supportedParameters": ["temperature", "topP"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 942818,
     "releaseDate": "2025-04-14",
     "cost": {
@@ -13505,9 +12575,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-04-05",
     "cost": {
@@ -13547,9 +12615,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-04-05",
     "cost": {
@@ -13588,9 +12654,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 147456,
     "releaseDate": "2025-03-24",
     "cost": {
@@ -13629,9 +12693,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 102400,
     "releaseDate": "2025-03-17",
     "cost": {
@@ -13670,9 +12732,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2025-03-13",
     "cost": {
@@ -13711,9 +12771,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-03-13",
     "cost": {
@@ -13790,9 +12848,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2025-03-12",
     "cost": {
@@ -14026,9 +13082,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 26214,
     "releaseDate": "2025-02-17",
     "cost": {
@@ -14059,12 +13113,7 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2023-12-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 29491,
     "releaseDate": "2025-02-04",
@@ -14104,9 +13153,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-02-01",
     "cost": {
@@ -14300,9 +13347,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16000,
     "releaseDate": "2024-12-26",
     "cost": {
@@ -14341,9 +13386,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4000,
     "releaseDate": "2024-12-14",
     "cost": {
@@ -14382,9 +13425,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2024-12-06",
     "cost": {
@@ -14415,16 +13456,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-10-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 5120,
     "releaseDate": "2024-12-05",
     "cost": {
@@ -14454,16 +13488,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-10-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 5120,
     "releaseDate": "2024-12-05",
     "cost": {
@@ -14493,16 +13520,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2024-10-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 5120,
     "releaseDate": "2024-12-05",
     "cost": {
@@ -14541,9 +13561,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2024-11-20",
     "cost": {
@@ -14583,9 +13601,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 104857,
     "releaseDate": "2024-11-19",
     "cost": {
@@ -14778,9 +13794,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2024-09-19",
     "cost": {
@@ -14819,9 +13833,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4000,
     "releaseDate": "2024-08-30",
     "cost": {
@@ -14860,9 +13872,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4000,
     "releaseDate": "2024-08-30",
     "cost": {
@@ -14939,9 +13949,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2024-08-06",
     "cost": {
@@ -14972,16 +13980,9 @@
     "streamOutputSupported": true,
     "deprecated": false,
     "knowledgeCutoffDate": "2023-12-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2024-07-23",
     "cost": {
@@ -15020,9 +14021,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2024-07-23",
     "cost": {
@@ -15062,9 +14061,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2024-07-19",
     "cost": {
@@ -15103,9 +14100,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2024-07-18",
     "cost": {
@@ -15145,9 +14140,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2024-07-18",
     "cost": {
@@ -15225,9 +14218,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2024-05-13",
     "cost": {
@@ -15265,9 +14256,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2024-05-13",
     "cost": {
@@ -15306,9 +14295,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 52428,
     "releaseDate": "2024-04-17",
     "cost": {
@@ -15348,9 +14335,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 102400,
     "releaseDate": "2024-02-26",
     "cost": {
@@ -15388,9 +14373,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 3685,
     "releaseDate": "2024-01-25",
     "cost": {
@@ -15427,9 +14410,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2023-08-28",
     "cost": {
@@ -15583,9 +14564,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2023-05-28",
     "cost": {
@@ -15625,9 +14604,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-11-13",
     "cost": {
@@ -15668,9 +14645,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-11-13",
     "cost": {
@@ -15708,9 +14683,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 921600,
     "releaseDate": "2026-11-10",
     "cost": {
@@ -15749,9 +14722,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-11-10",
     "cost": {
@@ -15790,9 +14761,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-11-09",
     "cost": {
@@ -15832,9 +14801,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-10-28",
     "cost": {
@@ -15872,9 +14839,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-10-21",
     "cost": {
@@ -15912,9 +14877,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 524288,
     "releaseDate": "2026-10-19",
     "cost": {
@@ -15951,9 +14914,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-10-16",
     "cost": {
@@ -15994,9 +14955,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-10-16",
     "cost": {
@@ -16100,16 +15059,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-10-15",
     "cost": {
@@ -16140,16 +15092,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-10-13",
     "cost": {
@@ -16190,9 +15135,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-10-01",
     "cost": {
@@ -16222,16 +15165,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-10-01",
     "cost": {
@@ -16270,9 +15206,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 524288,
     "releaseDate": "2026-09-23",
     "cost": {
@@ -16312,9 +15246,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-23",
     "cost": {
@@ -16345,16 +15277,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-17",
     "cost": {
@@ -16385,16 +15310,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-09-16",
     "cost": {
@@ -16434,9 +15352,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-09-10",
     "cost": {
@@ -16473,9 +15389,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-09-08",
     "cost": {
@@ -16552,9 +15466,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-09-08",
     "cost": {
@@ -16592,9 +15504,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-09-08",
     "cost": {
@@ -16633,9 +15543,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-09-08",
     "cost": {
@@ -16675,9 +15583,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-09-04",
     "cost": {
@@ -16718,9 +15624,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-09-04",
     "cost": {
@@ -16757,9 +15661,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-08-31",
     "cost": {
@@ -16800,9 +15702,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-08-27",
     "cost": {
@@ -16843,9 +15743,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-08-27",
     "cost": {
@@ -16883,9 +15781,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-08-20",
     "cost": {
@@ -16923,9 +15819,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 460800,
     "releaseDate": "2026-08-14",
     "cost": {
@@ -16965,9 +15859,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-08-14",
     "cost": {
@@ -17006,9 +15898,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-08-12",
     "cost": {
@@ -17048,9 +15938,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-08-11",
     "cost": {
@@ -17091,9 +15979,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-08-11",
     "cost": {
@@ -17133,9 +16019,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 250000,
     "releaseDate": "2026-08-06",
     "cost": {
@@ -17176,9 +16060,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-08-06",
     "cost": {
@@ -17218,9 +16100,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-08-03",
     "cost": {
@@ -17262,9 +16142,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 393216,
     "releaseDate": "2026-07-31",
     "cost": {
@@ -17304,9 +16182,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-07-30",
     "cost": {
@@ -17342,18 +16218,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-07-24",
     "cost": {
@@ -17395,9 +16265,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-07-23",
     "cost": {
@@ -17434,9 +16302,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-07-21",
     "cost": {
@@ -17474,9 +16340,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-07-21",
     "cost": {
@@ -17516,9 +16380,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-07-20",
     "cost": {
@@ -17559,9 +16421,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-07-17",
     "cost": {
@@ -17599,9 +16459,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 80000,
     "releaseDate": "2026-07-10",
     "cost": {
@@ -17641,9 +16499,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-07-10",
     "cost": {
@@ -17683,9 +16539,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-07-06",
     "cost": {
@@ -17722,9 +16576,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-07-02",
     "cost": {
@@ -17762,9 +16614,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-07-02",
     "cost": {
@@ -17802,9 +16652,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-06-24",
     "cost": {
@@ -17845,9 +16693,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2026-06-17",
     "cost": {
@@ -17925,9 +16771,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-06-08",
     "cost": {
@@ -17966,9 +16810,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-06-08",
     "cost": {
@@ -18082,9 +16924,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 943718,
     "releaseDate": "2026-05-31",
     "cost": {
@@ -18120,18 +16960,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-05-27",
     "cost": {
@@ -18171,9 +17005,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 230400,
     "releaseDate": "2026-05-20",
     "cost": {
@@ -18210,18 +17042,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-05-12",
     "cost": {
@@ -18263,9 +17089,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-05-08",
     "cost": {
@@ -18305,9 +17129,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-05-08",
     "cost": {
@@ -18338,15 +17160,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-05-06",
     "cost": {
@@ -18387,9 +17203,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2026-04-30",
     "cost": {
@@ -18428,9 +17242,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262144,
     "releaseDate": "2026-04-28",
     "cost": {
@@ -18466,9 +17278,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-28",
     "cost": {
@@ -18505,9 +17315,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-28",
     "cost": {
@@ -18543,9 +17351,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-28",
     "cost": {
@@ -18582,9 +17388,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-28",
     "cost": {
@@ -18614,15 +17418,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2026-02-16",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -18664,9 +17462,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-27",
     "cost": {
@@ -18696,13 +17492,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 384000,
     "releaseDate": "2026-04-24",
     "cost": {
@@ -18743,9 +17535,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-23",
     "cost": {
@@ -18784,9 +17574,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-04-22",
     "cost": {
@@ -18827,9 +17615,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-04-22",
     "cost": {
@@ -18868,9 +17654,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-04-22",
     "cost": {
@@ -18910,9 +17694,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2026-04-21",
     "cost": {
@@ -19022,13 +17804,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2026-04-20",
     "cost": {
       "prompt": 0,
@@ -19066,18 +17844,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2026-04-07",
     "cost": {
@@ -19117,9 +17889,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 80000,
     "releaseDate": "2026-04-01",
     "cost": {
@@ -19157,9 +17927,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 80000,
     "releaseDate": "2026-04-01",
     "cost": {
@@ -19200,9 +17968,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 144000,
     "releaseDate": "2026-03-27",
     "cost": {
@@ -19241,9 +18007,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 176947,
     "releaseDate": "2026-03-18",
     "cost": {
@@ -19282,9 +18046,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-03-18",
     "cost": {
@@ -19325,9 +18087,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2026-03-18",
     "cost": {
@@ -19367,9 +18127,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2026-03-11",
     "cost": {
@@ -19406,9 +18164,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 50000,
     "releaseDate": "2026-03-04",
     "cost": {
@@ -19439,14 +18195,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2026-03-03",
     "cost": {
@@ -19519,9 +18270,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2026-02-12",
     "cost": {
@@ -19563,9 +18312,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-02-09",
     "cost": {
@@ -19604,9 +18351,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2026-01-29",
     "cost": {
@@ -19635,16 +18380,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2026-01-27",
     "cost": {
       "prompt": 0.00015,
@@ -19685,9 +18423,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 117964,
     "releaseDate": "2026-01-27",
     "cost": {
@@ -19718,12 +18454,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": null,
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 2048,
     "releaseDate": "2026-01-23",
@@ -19800,9 +18531,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2026-01-20",
     "cost": {
       "prompt": 0,
@@ -19840,9 +18569,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-12-23",
     "cost": {
@@ -19881,9 +18608,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-12-23",
     "cost": {
@@ -19921,9 +18646,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-12-23",
     "cost": {
@@ -19962,9 +18685,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-12-14",
     "cost": {
       "prompt": 0,
@@ -20002,9 +18723,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-12-14",
     "cost": {
@@ -20042,9 +18761,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 163840,
     "releaseDate": "2025-12-08",
     "cost": {
@@ -20084,9 +18801,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-12-07",
     "cost": {
       "prompt": 0.00015,
@@ -20122,9 +18837,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-12-01",
     "cost": {
@@ -20203,9 +18916,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-11-27",
     "cost": {
@@ -20281,9 +18992,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 30000,
     "releaseDate": "2025-11-19",
     "cost": {
@@ -20355,9 +19064,7 @@
     "knowledgeCutoffDate": null,
     "supportedParameters": [],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32000,
     "releaseDate": "2025-11-13",
     "cost": {
@@ -20398,9 +19105,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 98304,
     "releaseDate": "2025-11-06",
     "cost": {
@@ -20439,9 +19144,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-10-28",
     "cost": {
@@ -20481,9 +19184,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-10-23",
     "cost": {
@@ -20522,9 +19223,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-10-23",
     "cost": {
@@ -20684,9 +19383,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-10-14",
     "cost": {
@@ -20725,9 +19422,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-10-10",
     "cost": {
@@ -20767,9 +19462,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-10-10",
     "cost": {
@@ -20810,9 +19503,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-10-10",
     "cost": {
@@ -20892,9 +19583,7 @@
       "frequencyPenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2025-10-06",
     "cost": {
@@ -20931,9 +19620,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65535,
     "releaseDate": "2025-09-25",
     "cost": {
@@ -20965,15 +19652,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-09-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 128000,
     "releaseDate": "2025-09-23",
     "cost": {
@@ -21013,9 +19694,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-09-23",
     "cost": {
@@ -21056,9 +19735,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-09-23",
     "cost": {
@@ -21100,9 +19777,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-09-23",
     "cost": {
@@ -21139,9 +19814,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 30000,
     "releaseDate": "2025-09-19",
     "cost": {
@@ -21182,9 +19855,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-09-18",
     "cost": {
@@ -21224,9 +19895,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-09-11",
     "cost": {
       "prompt": 0,
@@ -21265,9 +19934,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 235929,
     "releaseDate": "2025-09-11",
     "cost": {
@@ -21306,9 +19973,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-09-08",
     "cost": {
@@ -21348,9 +20013,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-09-08",
     "cost": {
@@ -21389,9 +20052,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-09-05",
     "cost": {
@@ -21431,9 +20092,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-09-05",
     "cost": {
       "prompt": 0,
@@ -21471,9 +20130,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 98304,
     "releaseDate": "2025-09-04",
     "cost": {
@@ -21513,9 +20170,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-08-28",
     "cost": {
@@ -21591,9 +20246,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 10000,
     "releaseDate": "2025-08-26",
     "cost": {
@@ -21633,9 +20286,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-08-15",
     "cost": {
@@ -21676,9 +20327,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 104857,
     "releaseDate": "2025-08-13",
     "cost": {
@@ -21717,9 +20366,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8000,
     "releaseDate": "2025-08-12",
     "cost": {
@@ -21760,9 +20407,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8000,
     "releaseDate": "2025-08-12",
     "cost": {
@@ -21794,16 +20439,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-08-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2025-08-08",
     "cost": {
@@ -21832,10 +20470,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-09-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-08-07",
@@ -21874,9 +20509,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 131072,
     "releaseDate": "2025-08-05",
     "cost": {
@@ -21916,9 +20549,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-08-05",
     "cost": {
@@ -21958,9 +20589,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-07-25",
     "cost": {
@@ -21997,9 +20626,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 96000,
     "releaseDate": "2025-07-25",
     "cost": {
@@ -22030,16 +20657,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-07-24",
     "cost": {
       "prompt": 0.0001,
@@ -22078,9 +20698,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 262000,
     "releaseDate": "2025-07-23",
     "cost": {
@@ -22119,9 +20737,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 98304,
     "releaseDate": "2025-07-11",
     "cost": {
@@ -22194,9 +20810,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-07-10",
     "cost": {
       "prompt": 0.0004,
@@ -22235,9 +20849,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-07-10",
     "cost": {
       "prompt": 0.0001,
@@ -22311,9 +20923,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-07-09",
     "cost": {
       "prompt": 0.003,
@@ -22468,9 +21078,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65535,
     "releaseDate": "2025-06-17",
     "cost": {
@@ -22510,9 +21118,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65536,
     "releaseDate": "2025-06-17",
     "cost": {
@@ -22554,9 +21160,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 40000,
     "releaseDate": "2025-06-17",
     "cost": {
@@ -22594,9 +21198,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-06-10",
     "cost": {
       "prompt": 0.003,
@@ -22634,9 +21236,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-06-10",
     "cost": {
       "prompt": 0.0003,
@@ -22675,18 +21275,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32000,
     "releaseDate": "2025-05-22",
     "cost": {
@@ -22726,18 +21320,12 @@
       {
         "name": "reasoningEffort",
         "transformer": "claudeThinkingAdaptive",
-        "options": [
-          "low",
-          "medium",
-          "high"
-        ]
+        "options": ["low", "medium", "high"]
       },
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2025-05-22",
     "cost": {
@@ -22814,9 +21402,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 65535,
     "releaseDate": "2025-05-07",
     "cost": {
@@ -22857,9 +21443,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 104857,
     "releaseDate": "2025-05-07",
     "cost": {
@@ -23013,9 +21597,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 64000,
     "releaseDate": "2025-05-05",
     "cost": {
@@ -23055,9 +21637,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2025-04-28",
     "cost": {
@@ -23097,9 +21677,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2025-04-28",
     "cost": {
@@ -23129,15 +21707,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-04-16",
     "cost": {
@@ -23168,15 +21740,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-06-30",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-04-16",
     "cost": {
@@ -23254,9 +21820,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-04-09",
     "cost": {
       "prompt": 0.003,
@@ -23294,9 +21858,7 @@
       "reasoningEffort"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2025-04-09",
     "cost": {
       "prompt": 0.0003,
@@ -23327,11 +21889,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2023-10-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-03-19",
@@ -23361,10 +21919,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2023-10-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-03-12",
@@ -23394,10 +21949,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2023-10-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 16384,
     "releaseDate": "2025-03-12",
@@ -23427,16 +21979,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-08-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2025-02-25",
     "cost": {
@@ -23507,15 +22052,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2023-10-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-02-12",
     "cost": {
@@ -23545,16 +22084,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-08-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2025-02-05",
     "cost": {
@@ -23703,9 +22235,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 32768,
     "releaseDate": "2025-02-01",
     "cost": {
@@ -23744,9 +22274,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2025-02-01",
     "cost": {
@@ -23785,9 +22313,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2025-02-01",
     "cost": {
@@ -23819,15 +22345,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2023-10-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2025-01-31",
     "cost": {
@@ -23945,9 +22465,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 16000,
     "releaseDate": "2025-01-20",
     "cost": {
@@ -23977,12 +22495,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-03-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 900172,
     "releaseDate": "2025-01-15",
@@ -24087,15 +22600,9 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2023-10-31",
-    "supportedParameters": [
-      "maxTokens",
-      "contextLimit",
-      "reasoningEffort"
-    ],
+    "supportedParameters": ["maxTokens", "contextLimit", "reasoningEffort"],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 100000,
     "releaseDate": "2024-12-17",
     "cost": {
@@ -24134,9 +22641,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2024-12-06",
     "cost": {
       "prompt": 0,
@@ -24173,9 +22678,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2024-11-19",
     "cost": {
       "prompt": 0.002,
@@ -24214,9 +22717,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "releaseDate": "2024-11-19",
     "cost": {
       "prompt": 0.002,
@@ -24254,9 +22755,7 @@
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2024-11-04",
     "cost": {
@@ -24335,9 +22834,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 29491,
     "releaseDate": "2024-10-16",
     "cost": {
@@ -24366,12 +22863,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-10-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 1024,
     "releaseDate": "2024-10-11",
@@ -24401,12 +22893,7 @@
     "streamOutputSupported": true,
     "deprecated": true,
     "knowledgeCutoffDate": "2024-10-31",
-    "supportedParameters": [
-      "temperature",
-      "topP",
-      "maxTokens",
-      "contextLimit"
-    ],
+    "supportedParameters": ["temperature", "topP", "maxTokens", "contextLimit"],
     "bodyRows": [],
     "maxOutputTokens": 1024,
     "releaseDate": "2024-10-11",
@@ -24744,9 +23231,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 8192,
     "releaseDate": "2024-06-18",
     "cost": {
@@ -24937,9 +23422,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2024-04-09",
     "cost": {
@@ -24977,9 +23460,7 @@
       "promptCachingEnabled"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2024-03-13",
     "cost": {
@@ -25020,9 +23501,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2024-01-25",
     "cost": {
@@ -25060,9 +23539,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2023-11-06",
     "cost": {
@@ -25180,9 +23657,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2023-05-28",
     "cost": {
@@ -25220,9 +23695,7 @@
       "presencePenalty"
     ],
     "bodyRows": [],
-    "providerTools": [
-      "PROVIDER_WEB_SEARCH"
-    ],
+    "providerTools": ["PROVIDER_WEB_SEARCH"],
     "maxOutputTokens": 4096,
     "releaseDate": "2023-05-28",
     "cost": {

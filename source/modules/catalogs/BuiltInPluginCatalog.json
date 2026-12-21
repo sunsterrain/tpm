@@ -17,9 +17,7 @@
             "description": "A valid JavaScript math expression for the calculation."
           }
         },
-        "required": [
-          "expression"
-        ]
+        "required": ["expression"]
       }
     },
     "implementationType": "javascript",
@@ -47,9 +45,7 @@
           "name": "render_web_app",
           "parameters": {
             "type": "object",
-            "required": [
-              "htmlSource"
-            ],
+            "required": ["htmlSource"],
             "properties": {
               "htmlSource": {
                 "type": "string",
@@ -70,9 +66,7 @@
           "name": "update_web_app",
           "parameters": {
             "type": "object",
-            "required": [
-              "edits"
-            ],
+            "required": ["edits"],
             "properties": {
               "edits": {
                 "type": "array",
@@ -80,10 +74,7 @@
                 "description": "An ordered list of search-and-replace edits to apply to the most recently rendered web app HTML. Edits are applied sequentially: each edit operates on the result of the previous one. Each `oldText` must appear EXACTLY ONCE in the current HTML — include enough surrounding context (whitespace and neighbouring tags) to make the match unique. To insert new content, set `oldText` to a unique anchor that already exists and put both that anchor and the new content into `newText`. To delete content, set `newText` to an empty string.",
                 "items": {
                   "type": "object",
-                  "required": [
-                    "oldText",
-                    "newText"
-                  ],
+                  "required": ["oldText", "newText"],
                   "properties": {
                     "oldText": {
                       "type": "string",
@@ -126,9 +117,7 @@
           "name": "search_web_app_source",
           "parameters": {
             "type": "object",
-            "required": [
-              "keyword"
-            ],
+            "required": ["keyword"],
             "properties": {
               "keyword": {
                 "type": "string",
@@ -157,10 +146,7 @@
           "name": "read_web_app_lines",
           "parameters": {
             "type": "object",
-            "required": [
-              "startLine",
-              "endLine"
-            ],
+            "required": ["startLine", "endLine"],
             "properties": {
               "startLine": {
                 "type": "integer",
@@ -194,12 +180,7 @@
       "name": "render_chart",
       "parameters": {
         "type": "object",
-        "required": [
-          "title",
-          "chartType",
-          "data",
-          "options"
-        ],
+        "required": ["title", "chartType", "data", "options"],
         "properties": {
           "title": {
             "type": "string",
@@ -221,10 +202,7 @@
           },
           "data": {
             "type": "object",
-            "required": [
-              "labels",
-              "datasets"
-            ],
+            "required": ["labels", "datasets"],
             "properties": {
               "labels": {
                 "type": "array",
@@ -237,10 +215,7 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": [
-                    "label",
-                    "data"
-                  ],
+                  "required": ["label", "data"],
                   "properties": {
                     "data": {
                       "type": "array",
@@ -287,13 +262,7 @@
                     },
                     "stepped": {
                       "type": "string",
-                      "enum": [
-                        "false",
-                        "true",
-                        "before",
-                        "after",
-                        "middle"
-                      ],
+                      "enum": ["false", "true", "before", "after", "middle"],
                       "description": "false: No Step Interpolation (default); true: Step-before Interpolation (eq. before); 'before': Step-before Interpolation; 'after': Step-after Interpolation; 'middle': Step-middle.\n InterpolationIf the stepped value is set to anything other than false, tension will be ignored."
                     },
                     "tension": {
@@ -357,13 +326,7 @@
                       },
                       "position": {
                         "type": "string",
-                        "enum": [
-                          "top",
-                          "left",
-                          "right",
-                          "bottom",
-                          "chartArea"
-                        ],
+                        "enum": ["top", "left", "right", "bottom", "chartArea"],
                         "description": "Position of the legend. When using the 'chartArea' option the legend position is at the moment not configurable, it will always be on the left side of the chart in the middle."
                       }
                     }
@@ -418,11 +381,7 @@
         "name": "researchMode",
         "type": "enum",
         "label": "Research Mode",
-        "values": [
-          "Lightweight mode",
-          "Comprehensive mode",
-          "Dynamic mode"
-        ],
+        "values": ["Lightweight mode", "Comprehensive mode", "Dynamic mode"],
         "description": "Select \"Comprehensive mode\" if you prefer to have more accurate result (consume more tokens). Default: \"Lightweight mode\".",
         "defaultValue": "Lightweight mode"
       }
@@ -436,19 +395,13 @@
           "name": "update_research_plan",
           "parameters": {
             "type": "object",
-            "required": [
-              "todos"
-            ],
+            "required": ["todos"],
             "properties": {
               "todos": {
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": [
-                    "content",
-                    "status",
-                    "id"
-                  ],
+                  "required": ["content", "status", "id"],
                   "properties": {
                     "id": {
                       "type": "string",
@@ -498,9 +451,7 @@
           "name": "research_tool_search_web",
           "parameters": {
             "type": "object",
-            "required": [
-              "query"
-            ],
+            "required": ["query"],
             "properties": {
               "query": {
                 "type": "string",
@@ -535,9 +486,7 @@
           "name": "extract_web_page",
           "parameters": {
             "type": "object",
-            "required": [
-              "pageUrl"
-            ],
+            "required": ["pageUrl"],
             "properties": {
               "pageUrl": {
                 "type": "string",
@@ -562,9 +511,7 @@
           "name": "read_full_web_page_content",
           "parameters": {
             "type": "object",
-            "required": [
-              "pageUrl"
-            ],
+            "required": ["pageUrl"],
             "properties": {
               "pageUrl": {
                 "type": "string",
@@ -609,9 +556,7 @@
       "name": "gpt_image_2_5",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -619,13 +564,7 @@
           },
           "output_format": {
             "type": "string",
-            "enum": [
-              "png",
-              "jpeg",
-              "webp",
-              "gif",
-              "svg"
-            ],
+            "enum": ["png", "jpeg", "webp", "gif", "svg"],
             "description": "Choose the output format based on the user's request: gif for animated images, svg for vector graphics, or png, jpeg, or webp for raster images. Defaults to png when omitted. GIF and SVG require GPT Image 2.6."
           },
           "images": {
@@ -684,14 +623,7 @@
         "name": "quality",
         "type": "enum",
         "label": "Quality",
-        "values": [
-          "auto",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
+        "values": ["auto", "low", "medium", "high", "xhigh", "max"],
         "description": "Optional, default: \"auto\""
       },
       {
@@ -705,9 +637,7 @@
     "authenticationType": "AUTH_TYPE_NONE",
     "implementationType": "javascript",
     "dynamicContextEndpoints": [],
-    "permissions": [
-      "read_chat_attachments"
-    ],
+    "permissions": ["read_chat_attachments"],
     "overviewMarkdown": "## GPT Image 2.6\n\nGenerate or edit an image with OpenAI's GPT Image models. Select [GPT Image 2.6 Flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare), GPT Image 2.6 Sunburst, GPT Image 2.5 Flare, or GPT Image 2.5 Sunburst in the plugin settings. The default is GPT Image 2.6 Flare.\n\nMake sure you’ve entered your OpenAI API key in settings.\n\nThe model selects PNG (default), JPEG, WebP, GIF, or SVG for each request using the `output_format` parameter. GIF and SVG require GPT Image 2.6. For animated GIFs, describe the motion and desired loop in your prompt.\n\nSet **SVG Model** in plugin settings to an SVG-authoring model ID available to your account. For SVG output, the plugin sends this as `svg.model`, separately from the image model selected in **Model**. Leave it blank when SVG model selection is disabled for your account; the plugin will omit the `svg` options.\n\nExample usage:\n\n> Generate a picture of a cat\n\n> [Image Attachment] Add a hat to this cat\n",
     "code": "async function gpt_image_2_5(params, userSettings, authorizedResources) {\n  const prompt = params.prompt;\n  const openaikey = userSettings.openaikey;\n  const quality = userSettings.quality || 'auto';\n  const resolution = userSettings.resolution || 'auto';\n  const background = userSettings.background || 'auto';\n  const model = userSettings.model || 'gpt-image-2.6-flare';\n  const svgModel = (userSettings.svg_model || '').trim();\n  const outputFormat = params.output_format || 'png';\n\n  if (!openaikey) {\n    throw new Error(\n      'No OpenAI key provided to the GPT Image plugin. Please enter your OpenAI key in the plugin settings and try again.',\n    );\n  }\n\n  if (!['png', 'jpeg', 'webp', 'gif', 'svg'].includes(outputFormat)) {\n    throw new Error('Output format must be png, jpeg, webp, gif, or svg.');\n  }\n\n  let attachedImages;\n  if (params.images === undefined) {\n    const cards = authorizedResources?.previousRunOutput?.cards;\n    attachedImages = (Array.isArray(cards) ? cards : [])\n      .filter((card) => card.type === 'image' && card.image?.url)\n      .map((card) => ({\n        url: card.image.url,\n        name: card.image.filename || 'output.png',\n      }));\n  } else {\n    if (!Array.isArray(params.images)) {\n      throw new Error('images must be an array of attachment ids.');\n    }\n    attachedImages = params.images.map((id) => {\n      const attachment = (authorizedResources?.attachments || []).find(\n        (item) => item.id === id,\n      );\n      if (!attachment?.type?.startsWith('image/') || !attachment.url) {\n        throw new Error(`Image attachment is not available: ${id}`);\n      }\n      return { url: attachment.url, name: attachment.name };\n    });\n  }\n\n  const mode = attachedImages.length ? 'edit' : 'create';\n  if (outputFormat === 'gif' || outputFormat === 'svg') {\n    if (!model.startsWith('gpt-image-2.6-')) {\n      throw new Error(\n        `${outputFormat.toUpperCase()} output requires a GPT Image 2.6 model. Please update the model in the plugin settings.`,\n      );\n    }\n  }\n  let resultBase64;\n\n  if (mode === 'create') {\n    const response = await fetch(\n      'https://api.openai.com/v1/images/generations',\n      {\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: 'Bearer ' + openaikey,\n        },\n        body: JSON.stringify({\n          model,\n          prompt,\n          n: 1,\n          size: resolution,\n          quality,\n          output_format: outputFormat,\n          ...(outputFormat === 'svg' && svgModel\n            ? { svg: { model: svgModel } }\n            : {}),\n          background,\n        }),\n      },\n    );\n\n    if (response.status === 401) {\n      throw new Error('Invalid OpenAI API Key. Please check your settings.');\n    }\n    if (!response.ok) {\n      throw new Error(await response.text());\n    }\n\n    const data = await response.json();\n    resultBase64 = data.data[0].b64_json;\n  } else {\n    const formData = new FormData();\n    formData.append('model', model);\n    formData.append('prompt', prompt);\n    formData.append('n', 1);\n    formData.append('size', resolution);\n    formData.append('quality', quality);\n    formData.append('output_format', outputFormat);\n    if (outputFormat === 'svg' && svgModel) {\n      formData.append('svg[model]', svgModel);\n    }\n    formData.append('background', background);\n\n    for (const image of attachedImages) {\n      const { blob, name } = await loadImageForEdit(image);\n      formData.append('image[]', blob, name);\n    }\n\n    const response = await fetch('https://api.openai.com/v1/images/edits', {\n      method: 'POST',\n      headers: { Authorization: `Bearer ${openaikey}` },\n      body: formData,\n    });\n\n    if (response.status === 401) {\n      throw new Error('Invalid OpenAI API Key. Please check your settings.');\n    }\n    if (!response.ok) {\n      throw new Error(`OpenAI API error: ${await response.text()}`);\n    }\n\n    const result = await response.json();\n    resultBase64 = result.data[0].b64_json;\n  }\n\n  return {\n    cards: [\n      {\n        type: 'image',\n        image: {\n          url:\n            `data:image/${outputFormat === 'svg' ? 'svg+xml' : outputFormat};base64,` +\n            resultBase64,\n          alt: prompt.replace(/[[]]/, ''),\n          filename:\n            typeof params.filename === 'string' && params.filename.trim()\n              ? params.filename.trim()\n              : undefined,\n          sync: true,\n        },\n      },\n    ],\n  };\n}\n\n// Re-encodes the image to sRGB PNG/JPEG under the API size limit. Runs for\n// every input: user uploads may carry color profiles or HDR gain maps, and\n// re-encoding an already-clean PNG is harmless.\nasync function loadImageForEdit({ url, name }) {\n  const response = await fetch(url);\n  if (!response.ok) {\n    throw new Error(`Failed to load image: ${response.status}`);\n  }\n\n  const source = await response.blob();\n\n  const image = new Image();\n  const canvas = document.createElement('canvas');\n  const imageUrl = URL.createObjectURL(source);\n  try {\n    image.src = imageUrl;\n    await image.decode();\n\n    // Bound both canvas edges before allocating pixels for large photos (iOS).\n    const initialScale = Math.min(\n      1,\n      4096 / Math.max(image.naturalWidth, image.naturalHeight),\n    );\n    canvas.width = Math.max(1, Math.floor(image.naturalWidth * initialScale));\n    canvas.height = Math.max(1, Math.floor(image.naturalHeight * initialScale));\n    // Re-encode sRGB pixels instead of forwarding source profiles and HDR gain maps.\n    const context = canvas.getContext('2d', {\n      colorSpace: 'srgb',\n      colorType: 'unorm8',\n    });\n    if (!context) {\n      throw new Error('Unable to prepare image: canvas is unavailable.');\n    }\n    // JPEG is opaque; keep PNG for other inputs so transparency is preserved.\n    const type = source.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';\n    const extension = type === 'image/jpeg' ? '.jpg' : '.png';\n    const maxBytes = 50_000_000;\n    while (true) {\n      context.imageSmoothingQuality = 'high';\n      context.drawImage(image, 0, 0, canvas.width, canvas.height);\n      const blob = await new Promise((resolve) =>\n        canvas.toBlob(resolve, type, 0.92),\n      );\n      if (!blob) {\n        throw new Error('Unable to encode image.');\n      }\n      if (blob.size < maxBytes) {\n        return {\n          blob,\n          name: (name || 'image').replace(/\\.[^.]+$/, '') + extension,\n        };\n      }\n      if (canvas.width === 1 && canvas.height === 1) {\n        throw new Error('Unable to reduce image below 50 MB.');\n      }\n      const scale = Math.min(0.8, Math.sqrt(maxBytes / blob.size) * 0.9);\n      canvas.width = Math.max(1, Math.floor(canvas.width * scale));\n      canvas.height = Math.max(1, Math.floor(canvas.height * scale));\n    }\n  } finally {\n    canvas.width = canvas.height = 0;\n    image.removeAttribute('src');\n    URL.revokeObjectURL(imageUrl);\n  }\n}\n",
     "system": true,
@@ -726,9 +656,7 @@
       "name": "gemini_nano_banana_2_1",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -786,23 +714,14 @@
         "name": "imageSize",
         "type": "enum",
         "label": "Image size",
-        "values": [
-          "auto",
-          "1K",
-          "2K",
-          "4K"
-        ],
+        "values": ["auto", "1K", "2K", "4K"],
         "defaultValue": "auto"
       },
       {
         "name": "thinkingLevel",
         "type": "enum",
         "label": "Thinking level",
-        "values": [
-          "minimal",
-          "medium",
-          "high"
-        ],
+        "values": ["minimal", "medium", "high"],
         "defaultValue": "medium",
         "description": "Controls Gemini reasoning effort and latency."
       }
@@ -810,9 +729,7 @@
     "authenticationType": "AUTH_TYPE_NONE",
     "implementationType": "javascript",
     "dynamicContextEndpoints": [],
-    "permissions": [
-      "read_chat_attachments"
-    ],
+    "permissions": ["read_chat_attachments"],
     "overviewMarkdown": "## Gemini Nano Banana 2.1\n\nGenerate or edit images with Gemini Nano Banana 2.1.\n\nAdd a Gemini API key in the plugin settings, then use prompts such as:\n\n> Generate a picture of a cat\n\n> [Image Attachment] Add a hat to this cat\n\nThe plugin supports new images, edits from selected attachments, edits from the\nprevious plugin output, aspect ratio, 1K/2K/4K output size, and Gemini thinking\nlevel (`minimal`, `medium`, or `high`).\n",
     "code": "async function gemini_nano_banana_2_1(\n  params,\n  userSettings,\n  authorizedResources,\n) {\n  const prompt = params.prompt;\n  const geminikey = userSettings.geminikey;\n  const model = \"gemini-nano-banana-2.1\";\n  const aspectRatio = userSettings.aspectRatio || \"auto\";\n  const imageSize = userSettings.imageSize || \"auto\";\n  const thinkingLevel = userSettings.thinkingLevel || \"medium\";\n\n  if (!geminikey) {\n    throw new Error(\n      \"No Gemini API key provided. Please enter your Gemini API key in the plugin settings and try again.\",\n    );\n  }\n\n  let attachedImages;\n  if (params.images === undefined) {\n    const cards = authorizedResources?.previousRunOutput?.cards;\n    attachedImages = (Array.isArray(cards) ? cards : [])\n      .filter((card) => card.type === \"image\" && card.image?.url)\n      .map((card) => card.image.url);\n  } else {\n    if (!Array.isArray(params.images)) {\n      throw new Error(\"images must be an array of attachment ids.\");\n    }\n\n    attachedImages = params.images.map((id) => {\n      const attachment = (authorizedResources?.attachments || []).find(\n        (item) => item.id === id,\n      );\n      if (!attachment?.type?.startsWith(\"image/\") || !attachment.url) {\n        throw new Error(`Image attachment is not available: ${id}`);\n      }\n      return attachment.url;\n    });\n  }\n\n  if (attachedImages.length > 14) {\n    throw new Error(\"Gemini Nano Banana 2.1 supports up to 14 reference images.\");\n  }\n\n  const input = [{ type: \"text\", text: prompt }];\n  const maxInlineBase64Chars = 18_000_000;\n  const maxBase64Chars = Math.floor(\n    maxInlineBase64Chars / Math.max(1, attachedImages.length),\n  );\n  for (const imageUrl of attachedImages) {\n    const image = await loadImageForGemini(imageUrl, maxBase64Chars);\n    input.push(image);\n  }\n\n  const responseFormat = { type: \"image\" };\n  if (aspectRatio !== \"auto\") responseFormat.aspect_ratio = aspectRatio;\n  if (imageSize !== \"auto\") responseFormat.image_size = imageSize;\n\n  const response = await fetch(\n    \"https://generativelanguage.googleapis.com/v1beta/interactions\",\n    {\n      method: \"POST\",\n      headers: {\n        \"Content-Type\": \"application/json\",\n        \"x-goog-api-key\": geminikey,\n      },\n      body: JSON.stringify({\n        model,\n        input,\n        response_format: responseFormat,\n        generation_config: {\n          thinking_level: thinkingLevel,\n        },\n      }),\n    },\n  );\n\n  if (response.status === 401 || response.status === 403) {\n    throw new Error(\"Invalid Gemini API key or insufficient API permissions.\");\n  }\n  if (!response.ok) {\n    throw new Error(`Gemini API error (${response.status}): ${await response.text()}`);\n  }\n\n  const data = await response.json();\n  const outputImage = getOutputImage(data);\n  if (!outputImage?.data) {\n    throw new Error(\"Gemini response did not contain an output image.\");\n  }\n\n  return {\n    cards: [\n      {\n        type: \"image\",\n        image: {\n          url: `data:${outputImage.mime_type || \"image/png\"};base64,${outputImage.data}`,\n          alt: prompt.replace(/[\\[\\]]/g, \"\"),\n          filename:\n            typeof params.filename === \"string\" && params.filename.trim()\n              ? params.filename.trim()\n              : undefined,\n          sync: true,\n        },\n      },\n    ],\n  };\n}\n\nfunction getOutputImage(data) {\n  if (data.output_image?.data) {\n    return data.output_image;\n  }\n\n  for (const step of data.steps || []) {\n    if (step.type !== \"model_output\") continue;\n    for (const content of step.content || []) {\n      if (content.type === \"image\" && content.data) return content;\n    }\n  }\n\n  return null;\n}\n\nasync function loadImageForGemini(url, maxBase64Chars) {\n  const maxImageEdge = 4096;\n  const supportedImageTypes = [\n    \"image/png\",\n    \"image/jpeg\",\n    \"image/webp\",\n    \"image/heic\",\n    \"image/heif\",\n  ];\n  const response = await fetch(url);\n  if (!response.ok) {\n    throw new Error(`Failed to load image: ${response.status}`);\n  }\n\n  const blob = await response.blob();\n  const mimeType = blob.type.toLowerCase();\n  if (!supportedImageTypes.includes(mimeType)) {\n    throw new Error(`Unsupported image type: ${mimeType}`);\n  }\n\n  if (mimeType === \"image/heic\" || mimeType === \"image/heif\") {\n    return inlineImage(mimeType, await blobToBase64(blob), maxBase64Chars);\n  }\n\n  const image = new Image();\n  const canvas = document.createElement(\"canvas\");\n  const imageUrl = URL.createObjectURL(blob);\n  try {\n    image.src = imageUrl;\n    await image.decode();\n\n    const initialScale = Math.min(\n      1,\n      maxImageEdge / Math.max(image.naturalWidth, image.naturalHeight),\n    );\n    canvas.width = Math.max(1, Math.floor(image.naturalWidth * initialScale));\n    canvas.height = Math.max(1, Math.floor(image.naturalHeight * initialScale));\n\n    const context = canvas.getContext(\"2d\", {\n      colorSpace: \"srgb\",\n      colorType: \"unorm8\",\n    });\n    if (!context) {\n      throw new Error(\"Unable to prepare image: canvas is unavailable.\");\n    }\n\n    const outputType = mimeType === \"image/jpeg\" ? \"image/jpeg\" : \"image/png\";\n    while (true) {\n      context.imageSmoothingQuality = \"high\";\n      context.drawImage(image, 0, 0, canvas.width, canvas.height);\n\n      const encoded = await new Promise((resolve) =>\n        canvas.toBlob(resolve, outputType, 0.92),\n      );\n      if (!encoded) {\n        throw new Error(\"Unable to encode image.\");\n      }\n\n      const data = await blobToBase64(encoded);\n      if (data.length <= maxBase64Chars) {\n        return inlineImage(outputType, data, maxBase64Chars);\n      }\n      if (canvas.width === 1 && canvas.height === 1) {\n        throw new Error(\n          \"Image is too large for Gemini's inline request limit.\",\n        );\n      }\n\n      const scale = Math.min(0.8, Math.sqrt(maxBase64Chars / data.length) * 0.9);\n      canvas.width = Math.max(1, Math.floor(canvas.width * scale));\n      canvas.height = Math.max(1, Math.floor(canvas.height * scale));\n    }\n  } finally {\n    canvas.width = canvas.height = 0;\n    image.removeAttribute(\"src\");\n    URL.revokeObjectURL(imageUrl);\n  }\n}\n\nfunction inlineImage(mimeType, data, maxBase64Chars) {\n  if (data.length > maxBase64Chars) {\n    throw new Error(\"Image is too large for Gemini's inline request limit.\");\n  }\n\n  return {\n    type: \"image\",\n    mime_type: mimeType,\n    data,\n  };\n}\n\nfunction blobToBase64(blob) {\n  return new Promise((resolve, reject) => {\n    const reader = new FileReader();\n    reader.onload = () => resolve(String(reader.result).split(\",\", 2)[1]);\n    reader.onerror = () => reject(new Error(\"Unable to read image data.\"));\n    reader.readAsDataURL(blob);\n  });\n}\n",
     "system": true,
@@ -830,9 +747,7 @@
       "name": "gemini_nano_banana_pro",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -886,21 +801,14 @@
         "name": "imageSize",
         "type": "enum",
         "label": "Image size",
-        "values": [
-          "auto",
-          "1K",
-          "2K",
-          "4K"
-        ],
+        "values": ["auto", "1K", "2K", "4K"],
         "defaultValue": "auto"
       }
     ],
     "authenticationType": "AUTH_TYPE_NONE",
     "implementationType": "javascript",
     "dynamicContextEndpoints": [],
-    "permissions": [
-      "read_chat_attachments"
-    ],
+    "permissions": ["read_chat_attachments"],
     "overviewMarkdown": "## Gemini Nano Banana Pro\n\nGenerate or edit images with Gemini Nano Banana Pro (Gemini 3 Pro Image,\n`gemini-3-pro-image`), Google's image model for complex instructions,\nbrand consistency and high-fidelity text.\n\nAdd a Gemini API key in the plugin settings, then use prompts such as:\n\n> Generate a poster for a jazz night, with the title \"Blue Hour\"\n\n> [Image Attachment] Turn this sketch into a product photo\n\nThe plugin supports new images, edits from selected attachments (up to 14\nreference images), edits from the previous plugin output, aspect ratio (1:1,\n2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9) and 1K/2K/4K output size.\n",
     "code": "async function gemini_nano_banana_pro(\n  params,\n  userSettings,\n  authorizedResources,\n) {\n  const prompt = params.prompt;\n  const geminikey = userSettings.geminikey;\n  const model = \"gemini-3-pro-image\";\n  const aspectRatio = userSettings.aspectRatio || \"auto\";\n  const imageSize = userSettings.imageSize || \"auto\";\n\n  if (!geminikey) {\n    throw new Error(\n      \"No Gemini API key provided. Please enter your Gemini API key in the plugin settings and try again.\",\n    );\n  }\n\n  let attachedImages;\n  if (params.images === undefined) {\n    const cards = authorizedResources?.previousRunOutput?.cards;\n    attachedImages = (Array.isArray(cards) ? cards : [])\n      .filter((card) => card.type === \"image\" && card.image?.url)\n      .map((card) => card.image.url);\n  } else {\n    if (!Array.isArray(params.images)) {\n      throw new Error(\"images must be an array of attachment ids.\");\n    }\n\n    attachedImages = params.images.map((id) => {\n      const attachment = (authorizedResources?.attachments || []).find(\n        (item) => item.id === id,\n      );\n      if (!attachment?.type?.startsWith(\"image/\") || !attachment.url) {\n        throw new Error(`Image attachment is not available: ${id}`);\n      }\n      return attachment.url;\n    });\n  }\n\n  if (attachedImages.length > 14) {\n    throw new Error(\"Gemini Nano Banana Pro supports up to 14 reference images.\");\n  }\n\n  const input = [{ type: \"text\", text: prompt }];\n  const maxInlineBase64Chars = 18_000_000;\n  const maxBase64Chars = Math.floor(\n    maxInlineBase64Chars / Math.max(1, attachedImages.length),\n  );\n  for (const imageUrl of attachedImages) {\n    const image = await loadImageForGemini(imageUrl, maxBase64Chars);\n    input.push(image);\n  }\n\n  const responseFormat = { type: \"image\" };\n  if (aspectRatio !== \"auto\") responseFormat.aspect_ratio = aspectRatio;\n  if (imageSize !== \"auto\") responseFormat.image_size = imageSize;\n\n  const response = await fetch(\n    \"https://generativelanguage.googleapis.com/v1beta/interactions\",\n    {\n      method: \"POST\",\n      headers: {\n        \"Content-Type\": \"application/json\",\n        \"x-goog-api-key\": geminikey,\n      },\n      body: JSON.stringify({\n        model,\n        input,\n        response_format: responseFormat,\n      }),\n    },\n  );\n\n  if (response.status === 401 || response.status === 403) {\n    throw new Error(\"Invalid Gemini API key or insufficient API permissions.\");\n  }\n  if (!response.ok) {\n    throw new Error(`Gemini API error (${response.status}): ${await response.text()}`);\n  }\n\n  const data = await response.json();\n  const outputImage = getOutputImage(data);\n  if (!outputImage?.data) {\n    throw new Error(\"Gemini response did not contain an output image.\");\n  }\n\n  return {\n    cards: [\n      {\n        type: \"image\",\n        image: {\n          url: `data:${outputImage.mime_type || \"image/png\"};base64,${outputImage.data}`,\n          alt: prompt.replace(/[\\[\\]]/g, \"\"),\n          filename:\n            typeof params.filename === \"string\" && params.filename.trim()\n              ? params.filename.trim()\n              : undefined,\n          sync: true,\n        },\n      },\n    ],\n  };\n}\n\nfunction getOutputImage(data) {\n  if (data.output_image?.data) {\n    return data.output_image;\n  }\n\n  for (const step of data.steps || []) {\n    if (step.type !== \"model_output\") continue;\n    for (const content of step.content || []) {\n      if (content.type === \"image\" && content.data) return content;\n    }\n  }\n\n  return null;\n}\n\nasync function loadImageForGemini(url, maxBase64Chars) {\n  const maxImageEdge = 4096;\n  const supportedImageTypes = [\n    \"image/png\",\n    \"image/jpeg\",\n    \"image/webp\",\n    \"image/heic\",\n    \"image/heif\",\n  ];\n  const response = await fetch(url);\n  if (!response.ok) {\n    throw new Error(`Failed to load image: ${response.status}`);\n  }\n\n  const blob = await response.blob();\n  const mimeType = blob.type.toLowerCase();\n  if (!supportedImageTypes.includes(mimeType)) {\n    throw new Error(`Unsupported image type: ${mimeType}`);\n  }\n\n  if (mimeType === \"image/heic\" || mimeType === \"image/heif\") {\n    return inlineImage(mimeType, await blobToBase64(blob), maxBase64Chars);\n  }\n\n  const image = new Image();\n  const canvas = document.createElement(\"canvas\");\n  const imageUrl = URL.createObjectURL(blob);\n  try {\n    image.src = imageUrl;\n    await image.decode();\n\n    const initialScale = Math.min(\n      1,\n      maxImageEdge / Math.max(image.naturalWidth, image.naturalHeight),\n    );\n    canvas.width = Math.max(1, Math.floor(image.naturalWidth * initialScale));\n    canvas.height = Math.max(1, Math.floor(image.naturalHeight * initialScale));\n\n    const context = canvas.getContext(\"2d\", {\n      colorSpace: \"srgb\",\n      colorType: \"unorm8\",\n    });\n    if (!context) {\n      throw new Error(\"Unable to prepare image: canvas is unavailable.\");\n    }\n\n    const outputType = mimeType === \"image/jpeg\" ? \"image/jpeg\" : \"image/png\";\n    while (true) {\n      context.imageSmoothingQuality = \"high\";\n      context.drawImage(image, 0, 0, canvas.width, canvas.height);\n\n      const encoded = await new Promise((resolve) =>\n        canvas.toBlob(resolve, outputType, 0.92),\n      );\n      if (!encoded) {\n        throw new Error(\"Unable to encode image.\");\n      }\n\n      const data = await blobToBase64(encoded);\n      if (data.length <= maxBase64Chars) {\n        return inlineImage(outputType, data, maxBase64Chars);\n      }\n      if (canvas.width === 1 && canvas.height === 1) {\n        throw new Error(\n          \"Image is too large for Gemini's inline request limit.\",\n        );\n      }\n\n      const scale = Math.min(0.8, Math.sqrt(maxBase64Chars / data.length) * 0.9);\n      canvas.width = Math.max(1, Math.floor(canvas.width * scale));\n      canvas.height = Math.max(1, Math.floor(canvas.height * scale));\n    }\n  } finally {\n    canvas.width = canvas.height = 0;\n    image.removeAttribute(\"src\");\n    URL.revokeObjectURL(imageUrl);\n  }\n}\n\nfunction inlineImage(mimeType, data, maxBase64Chars) {\n  if (data.length > maxBase64Chars) {\n    throw new Error(\"Image is too large for Gemini's inline request limit.\");\n  }\n\n  return {\n    type: \"image\",\n    mime_type: mimeType,\n    data,\n  };\n}\n\nfunction blobToBase64(blob) {\n  return new Promise((resolve, reject) => {\n    const reader = new FileReader();\n    reader.onload = () => resolve(String(reader.result).split(\",\", 2)[1]);\n    reader.onerror = () => reject(new Error(\"Unable to read image data.\"));\n    reader.readAsDataURL(blob);\n  });\n}\n",
     "system": true,
@@ -918,9 +826,7 @@
       "name": "gpt_image_editor",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -958,33 +864,21 @@
         "name": "resolution",
         "type": "enum",
         "label": "Resolution",
-        "values": [
-          "auto",
-          "1024x1024",
-          "1536x1024",
-          "1024x1536"
-        ],
+        "values": ["auto", "1024x1024", "1536x1024", "1024x1536"],
         "description": "Optional, default: \"auto\""
       },
       {
         "name": "quality",
         "type": "enum",
         "label": "Quality",
-        "values": [
-          "auto",
-          "high",
-          "medium",
-          "low"
-        ],
+        "values": ["auto", "high", "medium", "low"],
         "description": "Optional, default: \"auto\""
       }
     ],
     "authenticationType": "AUTH_TYPE_NONE",
     "implementationType": "javascript",
     "dynamicContextEndpoints": [],
-    "permissions": [
-      "read_user_message"
-    ],
+    "permissions": ["read_user_message"],
     "overviewMarkdown": "## GPT Image Editor\n\nGenerate or edit an image with OpenAI's state-of-the-art image generation model GPT Image.\n\nMake sure you’ve entered your OpenAI API key in settings.\n\nExample usage:\n\n> Generate a picture of a cat\n\n> [Image Attachment] Add a hat to this cat\n",
     "code": "async function gpt_image_editor(params, userSettings, authorizedResources) {\n  const prompt = params.prompt;\n  const openaikey = userSettings.openaikey;\n  const quality = userSettings.quality || 'auto';\n  const resolution = userSettings.resolution || 'auto';\n  const background = userSettings.background || 'auto';\n  const model = userSettings.model || 'gpt-image-2.5-flare';\n\n  if (!openaikey) {\n    throw new Error(\n      'No OpenAI key provided to the DALL-3 plugin. Please enter your OpenAI key in the plugin settings separately and try again.',\n    );\n  }\n\n  let resultBase64;\n\n  let attachedImages = (authorizedResources?.userMessage?.attachments || [])\n    .filter((item) => item.type?.startsWith('image/'))\n    .map((c) => ({\n      url: c.url,\n      name: c.name,\n    }));\n\n  const hasUserAttachments = attachedImages.length > 0;\n  const lastToolCallCards = authorizedResources?.previousRunOutput?.cards;\n\n  if (!attachedImages.length && Array.isArray(lastToolCallCards)) {\n    attachedImages = lastToolCallCards\n      .filter((c) => c.type === 'image')\n      .map((c) => ({\n        url: c.image.url,\n        name: 'output.png', // no name provided for tool output\n      }));\n  }\n\n  const mode = attachedImages.length ? 'edit' : 'create';\n\n  if (mode === 'create') {\n    const body = {\n      model: model,\n      prompt: prompt,\n      n: 1,\n      size: resolution,\n      quality: quality,\n      output_format: 'png',\n      background: background,\n    };\n\n    const requestOptions = {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: 'Bearer ' + openaikey,\n      },\n      body: JSON.stringify(body),\n    };\n\n    let response = await fetch(\n      'https://api.openai.com/v1/images/generations',\n      requestOptions,\n    );\n    if (response.status === 401) {\n      throw new Error('Invalid OpenAI API Key. Please check your settings.');\n    }\n\n    if (!response.ok) {\n      const errorText = await response.text();\n      throw new Error(errorText);\n    }\n\n    let data = await response.json();\n\n    resultBase64 = data.data[0].b64_json;\n  } else if (mode === 'edit') {\n    const formData = new FormData();\n\n    // Model and prompt are simple\n    formData.append('model', model);\n    formData.append('prompt', prompt);\n    formData.append('n', 1);\n    formData.append('size', resolution);\n    formData.append('quality', quality);\n    formData.append('output_format', 'png');\n    formData.append('background', background);\n\n    // Load images (from URLs) and append as Blobs\n    for (const image of attachedImages) {\n      const { blob, name } = await loadImageForEdit({\n        ...image,\n        normalize: hasUserAttachments,\n      });\n      formData.append('image[]', blob, name);\n    }\n\n    // Call the API\n    const response = await fetch('https://api.openai.com/v1/images/edits', {\n      method: 'POST',\n      headers: {\n        Authorization: `Bearer ${openaikey}`,\n      },\n      body: formData,\n    });\n\n    if (!response.ok) {\n      const err = await response.text();\n      throw new Error(`OpenAI API error: ${err}`);\n    }\n\n    const result = await response.json();\n\n    // Decode base64 and save as image (browser code varies; see below)\n    resultBase64 = result.data[0].b64_json;\n  } else {\n    throw new Error('Invalid mode. Please use \"create\" or \"edit\".');\n  }\n\n  return {\n    cards: [\n      {\n        type: 'image',\n        image: {\n          url: 'data:image/png;base64,' + resultBase64,\n          alt: prompt.replace(/[[]]/, ''),\n          sync: true,\n        },\n      },\n    ],\n  };\n}\n\nasync function loadImageForEdit({ url, name, normalize }) {\n  const response = await fetch(url);\n  if (!response.ok) {\n    throw new Error(`Failed to load image: ${response.status}`);\n  }\n\n  const source = await response.blob();\n  if (!normalize) return { blob: source, name };\n\n  const image = new Image();\n  const canvas = document.createElement('canvas');\n  const imageUrl = URL.createObjectURL(source);\n  try {\n    image.src = imageUrl;\n    await image.decode();\n\n    // Bound both canvas edges before allocating pixels for large photos (iOS).\n    const initialScale = Math.min(\n      1,\n      4096 / Math.max(image.naturalWidth, image.naturalHeight),\n    );\n    canvas.width = Math.max(1, Math.floor(image.naturalWidth * initialScale));\n    canvas.height = Math.max(1, Math.floor(image.naturalHeight * initialScale));\n    // Re-encode sRGB pixels instead of forwarding source profiles and HDR gain maps.\n    const context = canvas.getContext('2d', {\n      colorSpace: 'srgb',\n      colorType: 'unorm8',\n    });\n    if (!context) {\n      throw new Error('Unable to prepare image: canvas is unavailable.');\n    }\n    // JPEG is opaque; keep PNG for other inputs so transparency is preserved.\n    const type = source.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';\n    const extension = type === 'image/jpeg' ? '.jpg' : '.png';\n    const maxBytes = 50_000_000;\n    while (true) {\n      context.imageSmoothingQuality = 'high';\n      context.drawImage(image, 0, 0, canvas.width, canvas.height);\n      const blob = await new Promise((resolve) =>\n        canvas.toBlob(resolve, type, 0.92),\n      );\n      if (!blob) {\n        throw new Error('Unable to encode image.');\n      }\n      if (blob.size < maxBytes) {\n        return {\n          blob,\n          name: (name || 'image').replace(/\\.[^.]+$/, '') + extension,\n        };\n      }\n      if (canvas.width === 1 && canvas.height === 1) {\n        throw new Error('Unable to reduce image below 50 MB.');\n      }\n      const scale = Math.min(0.8, Math.sqrt(maxBytes / blob.size) * 0.9);\n      canvas.width = Math.max(1, Math.floor(canvas.width * scale));\n      canvas.height = Math.max(1, Math.floor(canvas.height * scale));\n    }\n  } finally {\n    canvas.width = canvas.height = 0;\n    image.removeAttribute('src');\n    URL.revokeObjectURL(imageUrl);\n  }\n}\n",
     "system": true,
@@ -1035,9 +929,7 @@
             "description": "The search keyword"
           }
         },
-        "required": [
-          "keyword"
-        ]
+        "required": ["keyword"]
       }
     },
     "httpAction": {
@@ -1079,9 +971,7 @@
           "name": "render_interactive_canvas",
           "parameters": {
             "type": "object",
-            "required": [
-              "htmlSource"
-            ],
+            "required": ["htmlSource"],
             "properties": {
               "htmlSource": {
                 "type": "string",
@@ -1106,9 +996,7 @@
           "name": "update_interactive_canvas",
           "parameters": {
             "type": "object",
-            "required": [
-              "edits"
-            ],
+            "required": ["edits"],
             "properties": {
               "edits": {
                 "type": "array",
@@ -1116,10 +1004,7 @@
                 "description": "An ordered list of search-and-replace edits to apply to the most recently rendered interactive canvas HTML. Edits are applied sequentially: each edit operates on the result of the previous one. Each `oldText` must appear EXACTLY ONCE in the current HTML — include enough surrounding context (whitespace and neighbouring tags) to make the match unique. To insert new content, set `oldText` to a unique anchor that already exists and put both that anchor and the new content into `newText`. To delete content, set `newText` to an empty string.",
                 "items": {
                   "type": "object",
-                  "required": [
-                    "oldText",
-                    "newText"
-                  ],
+                  "required": ["oldText", "newText"],
                   "properties": {
                     "oldText": {
                       "type": "string",
@@ -1162,9 +1047,7 @@
           "name": "search_interactive_canvas_source",
           "parameters": {
             "type": "object",
-            "required": [
-              "keyword"
-            ],
+            "required": ["keyword"],
             "properties": {
               "keyword": {
                 "type": "string",
@@ -1193,10 +1076,7 @@
           "name": "read_interactive_canvas_lines",
           "parameters": {
             "type": "object",
-            "required": [
-              "startLine",
-              "endLine"
-            ],
+            "required": ["startLine", "endLine"],
             "properties": {
               "startLine": {
                 "type": "integer",
@@ -1255,9 +1135,7 @@
       "name": "image_generation_via_stable_diffusion",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -1306,10 +1184,7 @@
         "label": "Format of the generated image",
         "description": "Optional, default: \"png\"",
         "type": "enum",
-        "values": [
-          "png",
-          "jpeg"
-        ],
+        "values": ["png", "jpeg"],
         "defaultValue": "png"
       },
       {
@@ -1335,11 +1210,7 @@
         "label": "Model to use for generation",
         "description": "Optional, default: \"sd3-large\"",
         "type": "enum",
-        "values": [
-          "sd3-medium",
-          "sd3-large",
-          "sd3-large-turbo"
-        ],
+        "values": ["sd3-medium", "sd3-large", "sd3-large-turbo"],
         "defaultValue": "sd3-large"
       },
       {
@@ -1355,9 +1226,7 @@
       "name": "image_generation_via_stable_diffusion_3",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -1421,9 +1290,7 @@
             "description": "The search keyword"
           }
         },
-        "required": [
-          "keyword"
-        ]
+        "required": ["keyword"]
       }
     },
     "httpAction": {
@@ -1476,10 +1343,7 @@
             "description": "Start date and time of news range (YYYYMMDDTHHMM format)"
           },
           "searchMode": {
-            "enum": [
-              "tickers",
-              "topics"
-            ],
+            "enum": ["tickers", "topics"],
             "type": "string",
             "description": "Choose whether to search by tickers or topics."
           },
@@ -1517,9 +1381,7 @@
             "description": "A valid JavaScript code snippet to be executed on the browser."
           }
         },
-        "required": [
-          "code"
-        ]
+        "required": ["code"]
       }
     },
     "implementationType": "javascript",
@@ -1539,10 +1401,7 @@
       "name": "render_mermaid_diagram",
       "parameters": {
         "type": "object",
-        "required": [
-          "title",
-          "source"
-        ],
+        "required": ["title", "source"],
         "properties": {
           "title": {
             "type": "string",
@@ -1602,9 +1461,7 @@
       "name": "query_training_data",
       "parameters": {
         "type": "object",
-        "required": [
-          "query"
-        ],
+        "required": ["query"],
         "properties": {
           "query": {
             "type": "string",
@@ -1642,9 +1499,7 @@
       "name": "render_html",
       "parameters": {
         "type": "object",
-        "required": [
-          "htmlSource"
-        ],
+        "required": ["htmlSource"],
         "properties": {
           "htmlSource": {
             "type": "string",
@@ -1685,10 +1540,7 @@
       "name": "send_message_to_slack_channel_via_http_action",
       "parameters": {
         "type": "object",
-        "required": [
-          "channel",
-          "message"
-        ],
+        "required": ["channel", "message"],
         "properties": {
           "channel": {
             "type": "string",
@@ -1737,10 +1589,7 @@
       "name": "get_google_calendar_events",
       "parameters": {
         "type": "object",
-        "required": [
-          "timeMin",
-          "timeMax"
-        ],
+        "required": ["timeMin", "timeMax"],
         "properties": {
           "timeMax": {
             "type": "string",
@@ -1795,9 +1644,7 @@
             "description": "This parameter represents the message that a user wants to send to the Slack channel"
           }
         },
-        "required": [
-          "message"
-        ]
+        "required": ["message"]
       }
     },
     "iconURL": "https://custom.typingmind.com/assets/plugins/slack.webp",
@@ -1841,9 +1688,7 @@
       "name": "get_web_page_content_scraped_by_firecrawl",
       "parameters": {
         "type": "object",
-        "required": [
-          "pageUrl"
-        ],
+        "required": ["pageUrl"],
         "properties": {
           "pageUrl": {
             "type": "string",
@@ -1867,10 +1712,7 @@
         "name": "onlyMainContent",
         "type": "enum",
         "label": "Only Main Content",
-        "values": [
-          "true",
-          "false"
-        ],
+        "values": ["true", "false"],
         "description": "Indicates whether to scrape only the main content. Optional, default value is true.",
         "defaultValue": "true"
       },
@@ -1878,13 +1720,7 @@
         "name": "responseFormat",
         "type": "enum",
         "label": "Response Format",
-        "values": [
-          "markdown",
-          "html",
-          "rawHtml",
-          "links",
-          "screenshot"
-        ],
+        "values": ["markdown", "html", "rawHtml", "links", "screenshot"],
         "description": "Specifies the format of the response from Firecrawl. Optional, default value is markdown.",
         "defaultValue": "markdown"
       }
@@ -1922,11 +1758,7 @@
       "name": "send_email_with_zapier",
       "parameters": {
         "type": "object",
-        "required": [
-          "email",
-          "subject",
-          "content"
-        ],
+        "required": ["email", "subject", "content"],
         "properties": {
           "email": {
             "type": "string",
@@ -1990,9 +1822,7 @@
       "name": "openai_file_search",
       "parameters": {
         "type": "object",
-        "required": [
-          "query"
-        ],
+        "required": ["query"],
         "properties": {
           "query": {
             "type": "string",
@@ -2057,9 +1887,7 @@
       "name": "search_web",
       "parameters": {
         "type": "object",
-        "required": [
-          "query"
-        ],
+        "required": ["query"],
         "properties": {
           "query": {
             "type": "string",
@@ -2104,10 +1932,7 @@
       "name": "todo_write",
       "parameters": {
         "type": "object",
-        "required": [
-          "merge",
-          "todos"
-        ],
+        "required": ["merge", "todos"],
         "properties": {
           "merge": {
             "type": "boolean",
@@ -2117,23 +1942,14 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": [
-                "content",
-                "status",
-                "id"
-              ],
+              "required": ["content", "status", "id"],
               "properties": {
                 "id": {
                   "type": "string",
                   "description": "Unique identifier for the TODO item"
                 },
                 "status": {
-                  "enum": [
-                    "pending",
-                    "in_progress",
-                    "completed",
-                    "cancelled"
-                  ],
+                  "enum": ["pending", "in_progress", "completed", "cancelled"],
                   "type": "string",
                   "description": "The current status of the TODO item"
                 },
@@ -2178,10 +1994,7 @@
       "name": "extract_info_from_web_page",
       "parameters": {
         "type": "object",
-        "required": [
-          "url",
-          "question"
-        ],
+        "required": ["url", "question"],
         "properties": {
           "url": {
             "type": "string",
@@ -2244,9 +2057,7 @@
             "description": "The search keyword"
           }
         },
-        "required": [
-          "keyword"
-        ]
+        "required": ["keyword"]
       }
     },
     "httpAction": {
@@ -2298,9 +2109,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "keyword"
-        ],
+        "required": ["keyword"],
         "type": "object"
       }
     },
@@ -2342,21 +2151,14 @@
         "label": "Resolution",
         "description": "Optional, default: \"1024x1024\"",
         "type": "enum",
-        "values": [
-          "1024x1024",
-          "1024x1792",
-          "1792x1024"
-        ]
+        "values": ["1024x1024", "1024x1792", "1792x1024"]
       },
       {
         "name": "quality",
         "label": "Quality",
         "description": "Optional, default: \"standard\"",
         "type": "enum",
-        "values": [
-          "standard",
-          "hd"
-        ]
+        "values": ["standard", "hd"]
       }
     ],
     "emoji": "✨",
@@ -2365,9 +2167,7 @@
       "name": "server_generate_image_via_dalle_3",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -2444,9 +2244,7 @@
             "description": "The search keyword"
           }
         },
-        "required": [
-          "keyword"
-        ]
+        "required": ["keyword"]
       }
     },
     "httpAction": {
@@ -2507,9 +2305,7 @@
       "name": "server_image_generation_via_stable_diffusion",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -2560,10 +2356,7 @@
         "label": "Format of the generated image",
         "description": "Optional, default: \"png\"",
         "type": "enum",
-        "values": [
-          "png",
-          "jpeg"
-        ],
+        "values": ["png", "jpeg"],
         "defaultValue": "png"
       },
       {
@@ -2589,10 +2382,7 @@
         "label": "Model to use for generation",
         "description": "Optional, default: \"sd3\"",
         "type": "enum",
-        "values": [
-          "sd3",
-          "sd3-turbo"
-        ],
+        "values": ["sd3", "sd3-turbo"],
         "defaultValue": "sd3"
       },
       {
@@ -2609,9 +2399,7 @@
       "name": "server_image_generation_via_stable_diffusion_3",
       "parameters": {
         "type": "object",
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "properties": {
           "prompt": {
             "type": "string",
@@ -2682,9 +2470,7 @@
       "name": "query_training_data",
       "parameters": {
         "type": "object",
-        "required": [
-          "query"
-        ],
+        "required": ["query"],
         "properties": {
           "query": {
             "type": "string",
@@ -2725,9 +2511,7 @@
       "name": "search_training_data",
       "parameters": {
         "type": "object",
-        "required": [
-          "query"
-        ],
+        "required": ["query"],
         "properties": {
           "query": {
             "type": "string",

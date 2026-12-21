@@ -3,52 +3,86 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
 import { useInstallMobileTipDismissed } from "../ChatPage.jsx";
-import { f as Account_f } from "../Account.jsx";
-import { mt as ChatUtilities_mt, isWideViewport, joinClassNames } from "../ChatUtilities.jsx";
-import { ServerHostConfigContext_H } from "../state/ServerHostConfigContext.jsx";
+import { trackVercelEvent } from "../Account.jsx";
+import {
+  countUserChats,
+  isWideViewport,
+  joinClassNames,
+} from "../ChatUtilities.jsx";
+import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-export function MobileAppTipDismissButtonView({
-  requestShowTip
-}) {
+export function MobileAppTipDismissButtonView({ requestShowTip }) {
   let [show, setShow] = React.useState(false),
-    [installMobileTipDismissed, setInstallMobileTipDismissed] = useInstallMobileTipDismissed(false),
-    i = ServerHostConfigContext_H(),
+    [installMobileTipDismissed, setInstallMobileTipDismissed] =
+      useInstallMobileTipDismissed(false),
+    i = useServerHostConfig(),
     r = i.managed && !i.allowUserAPIKey;
   MountEffectHook(() => {
     l();
   });
   let l = async () => {
-    installMobileTipDismissed || r || (await ChatUtilities_mt()) < 2 || isWideViewport() && setTimeout(() => {
-      requestShowTip("TIP_INSTALL_MOBILE_APP") && (Account_f("tip_install_mobile_app_shown"), setShow(true));
-    }, 15e3);
+    installMobileTipDismissed ||
+      r ||
+      (await countUserChats()) < 2 ||
+      (isWideViewport() &&
+        setTimeout(() => {
+          if (requestShowTip("TIP_INSTALL_MOBILE_APP")) {
+            trackVercelEvent("tip_install_mobile_app_shown");
+            setShow(true);
+          }
+        }, 15e3));
   };
-  return installMobileTipDismissed || r ? null : <Transition show={show}>
-      {<div className={joinClassNames("transition duration-300", "fixed bottom-10 end-10 bg-white p-4 rounded-xl shadow-lg border border-gray-200 z-[100] max-w-md", "data-[closed]:opacity-0", "data-[enter]:data-[closed]:translate-y-[calc(100%+100px)]", "data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]")}>
-          {<div className={""}>
-              {[<div className={"flex items-center justify-between mb-2"}>
-                  {[<div className={"font-semibold text-gray-800"}>
-                      {<Trans id={"eWFzVe"} />}
-                    </div>, <button data-element-id={"mobile-app-tip-dismiss-button"} onClick={() => {
-            setShow(false), Account_f("tip_install_mobile_app_dismissed"), setTimeout(() => {
-              setInstallMobileTipDismissed(true);
-            }, 1e3);
-          }}>
-                      {<CloseIcon className={"w-5 h-5 text-gray-500 hover:text-gray-700"} />}
-                    </button>]}
-                </div>, <div className={"flex items-center justify-center gap-2 w-full"}>
-                  {[<img src={"/assets/mobile-qr.webp"} alt={i18n._({
-            id: "toutGW"
-          })} className={"w-24 h-24 mx-auto shrink-0"} />, <div className={"space-y-2"}>
-                      {[<div className={"text-sm text-gray-800"}>
-                          {<Trans id={"VIBRY9"} />}
-                        </div>, <div className={"bg-gray-100 rounded-lg px-4 py-2 flex items-center justify-between gap-2 text-gray-800"}>
-                          {[<span>{"typingmind.com/mobile"}</span>, <CopyContentButton content={"https://www.typingmind.com/mobile"} />]}
-                        </div>]}
-                    </div>]}
-                </div>]}
-            </div>}
-        </div>}
-    </Transition>;
+  return installMobileTipDismissed || r ? null : (
+    <Transition show={show}>
+      <div
+        className={joinClassNames(
+          "transition duration-300",
+          "fixed bottom-10 end-10 bg-white p-4 rounded-xl shadow-lg border border-gray-200 z-[100] max-w-md",
+          "data-[closed]:opacity-0",
+          "data-[enter]:data-[closed]:translate-y-[calc(100%+100px)]",
+          "data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
+        )}
+      >
+        <div className={""}>
+          <div className="flex items-center justify-between mb-2">
+            <div className="font-semibold text-gray-800">
+              <Trans id="eWFzVe" />
+            </div>
+            <button
+              data-element-id="mobile-app-tip-dismiss-button"
+              onClick={() => {
+                setShow(false);
+                trackVercelEvent("tip_install_mobile_app_dismissed");
+                setTimeout(() => {
+                  setInstallMobileTipDismissed(true);
+                }, 1e3);
+              }}
+            >
+              <CloseIcon className="w-5 h-5 text-gray-500 hover:text-gray-700" />
+            </button>
+          </div>
+          <div className="flex items-center justify-center gap-2 w-full">
+            <img
+              src="/assets/mobile-qr.webp"
+              alt={i18n._({
+                id: "toutGW",
+              })}
+              className="w-24 h-24 mx-auto shrink-0"
+            />
+            <div className="space-y-2">
+              <div className="text-sm text-gray-800">
+                <Trans id="VIBRY9" />
+              </div>
+              <div className="bg-gray-100 rounded-lg px-4 py-2 flex items-center justify-between gap-2 text-gray-800">
+                <span>typingmind.com/mobile</span>
+                <CopyContentButton content="https://www.typingmind.com/mobile" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Transition>
+  );
 }

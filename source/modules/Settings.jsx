@@ -11,18 +11,18 @@ import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
   T: LinguiReactPackage["I18nProvider"],
   O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
+  z: LinguiReactPackage["useLingui"],
 };
 import * as LinguiCorePackage from "@lingui/core";
 const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"]
+  f: LinguiCorePackage["i18n"],
 };
 import * as HeadlessuiReactPackage from "@headlessui/react";
 const HeadlessuiReactImport = {
   k: HeadlessuiReactPackage["Menu"],
   b: HeadlessuiReactPackage["MenuButton"],
   d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"]
+  e: HeadlessuiReactPackage["MenuItems"],
 };
 import "./ui/ThemedButton.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
@@ -32,11 +32,11 @@ import * as ReactHotToastPackage from "react-hot-toast";
 const ReactHotToastImport = {
   K: ReactHotToastPackage["Toaster"],
   c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"]
+  U: ReactHotToastPackage["toast"],
 };
 import * as ReactTextareaAutosizePackage from "react-textarea-autosize";
 const ReactTextareaAutosizeImport = {
-  f: ReactTextareaAutosizePackage["default"]
+  f: ReactTextareaAutosizePackage["default"],
 };
 import "./icons/ChevronRightIcon.jsx";
 import "./icons/SettingsGearIcon.jsx";
@@ -45,21 +45,21 @@ import "./ChatStorage.jsx";
 import "./icons/StarOutlineIcon.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
 import { joinClassNames } from "./ChatUtilities.jsx";
-import { ChatRuntimeContext_s } from "./chat/ChatRuntimeContext.jsx";
-import { Session_S } from "./Session.jsx";
-import { HostedUserProvider_y } from "./account/HostedUserProvider.jsx";
-import { OrganizationUsageMetricsHook_f } from "./account/OrganizationUsageMetricsHook.jsx";
-import { SyncResponseParser_f } from "./state/SyncResponseParser.jsx";
+import { useChatRuntimeContext } from "./chat/ChatRuntimeContext.jsx";
+import { useSession } from "./Session.jsx";
+import { useHostedUser } from "./account/HostedUserProvider.jsx";
+import { OrganizationUsageMetricsHook } from "./account/OrganizationUsageMetricsHook.jsx";
+import { SyncResponseParser } from "./state/SyncResponseParser.jsx";
 import "./icons/ListLayoutIcon.jsx";
 import "./icons/ChevronDownIcon.jsx";
 import "./icons/GridIcon.jsx";
-import { ClockSearchAndUtilityIcons_f7 } from "./icons/ClockSearchAndUtilityIcons.jsx";
+import { SearchIcon } from "./icons/ClockSearchAndUtilityIcons.jsx";
 import "./icons/WarningTriangleIcon.jsx";
 import BuiltInPromptCatalog from "./data/BuiltInPromptCatalog.jsx";
 import "./state/ApplicationConstants.jsx";
-import { LocalState_f } from "./LocalState.jsx";
-import { UuidUtilities_f2 } from "./state/UuidUtilities.jsx";
-import { Dialog_f } from "./Dialog.jsx";
+import { LocalState } from "./LocalState.jsx";
+import { uuidv4 } from "./state/UuidUtilities.jsx";
+import { AppDialog } from "./Dialog.jsx";
 import "./ui/LabeledCheckbox.jsx";
 import "./icons/ChecklistIcon.jsx";
 import "./agents/BuiltInAgentRegistry.jsx";
@@ -71,105 +71,228 @@ var HeadlessuiReact = HeadlessuiReactImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var ReactHotToast = ReactHotToastImport;
 var ReactTextareaAutosize = ReactTextareaAutosizeImport;
-function WidthHeightView({
+function PencilSparkleIcon({
   className = "",
   width = "18px",
   height = "18px",
   ...o
 }) {
-  return <svg className={className} width={width} height={height} viewBox={"0 0 18 18"} xmlns={"http://www.w3.org/2000/svg"} {...o}>
-      {<g fill={"currentColor"}>
-          {[<path d={"M2.75,15.25s3.599-.568,4.546-1.515c.947-.947,7.327-7.327,7.327-7.327,.837-.837,.837-2.194,0-3.03-.837-.837-2.194-.837-3.03,0,0,0-6.38,6.38-7.327,7.327s-1.515,4.546-1.515,4.546h0Z"} fill={"none"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} />, <path d={"M5.493,3.492l-.946-.315-.316-.947c-.102-.306-.609-.306-.711,0l-.316,.947-.946,.315c-.153,.051-.257,.194-.257,.356s.104,.305,.257,.356l.946,.315,.316,.947c.051,.153,.194,.256,.355,.256s.305-.104,.355-.256l.316-.947,.946-.315c.153-.051,.257-.194,.257-.356s-.104-.305-.257-.356Z"} fill={"currentColor"} data-stroke={"none"} stroke={"none"} />, <path d={"M16.658,12.99l-1.263-.421-.421-1.263c-.137-.408-.812-.408-.949,0l-.421,1.263-1.263,.421c-.204,.068-.342,.259-.342,.474s.138,.406,.342,.474l1.263,.421,.421,1.263c.068,.204,.26,.342,.475,.342s.406-.138,.475-.342l.421-1.263,1.263-.421c.204-.068,.342-.259,.342-.474s-.138-.406-.342-.474Z"} fill={"currentColor"} data-stroke={"none"} stroke={"none"} />, <circle cx={"7.75"} cy={"1.75"} r={".75"} fill={"currentColor"} data-stroke={"none"} stroke={"none"} />]}
-        </g>}
-    </svg>;
+  return (
+    <svg
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      xmlns="http://www.w3.org/2000/svg"
+      {...o}
+    >
+      <g fill="currentColor">
+        <path
+          d="M2.75,15.25s3.599-.568,4.546-1.515c.947-.947,7.327-7.327,7.327-7.327,.837-.837,.837-2.194,0-3.03-.837-.837-2.194-.837-3.03,0,0,0-6.38,6.38-7.327,7.327s-1.515,4.546-1.515,4.546h0Z"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M5.493,3.492l-.946-.315-.316-.947c-.102-.306-.609-.306-.711,0l-.316,.947-.946,.315c-.153,.051-.257,.194-.257,.356s.104,.305,.257,.356l.946,.315,.316,.947c.051,.153,.194,.256,.355,.256s.305-.104,.355-.256l.316-.947,.946-.315c.153-.051,.257-.194,.257-.356s-.104-.305-.257-.356Z"
+          fill="currentColor"
+          data-stroke="none"
+          stroke="none"
+        />
+        <path
+          d="M16.658,12.99l-1.263-.421-.421-1.263c-.137-.408-.812-.408-.949,0l-.421,1.263-1.263,.421c-.204,.068-.342,.259-.342,.474s.138,.406,.342,.474l1.263,.421,.421,1.263c.068,.204,.26,.342,.475,.342s.406-.138,.475-.342l.421-1.263,1.263-.421c.204-.068,.342-.259,.342-.474s-.138-.406-.342-.474Z"
+          fill="currentColor"
+          data-stroke="none"
+          stroke="none"
+        />
+        <circle
+          cx="7.75"
+          cy="1.75"
+          r=".75"
+          fill="currentColor"
+          data-stroke="none"
+          stroke="none"
+        />
+      </g>
+    </svg>
+  );
 }
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let v = [];
-let x = [];
+let EMPTY_TAGS = [];
+let EMPTY_USER_TAGS = [];
 let k = "{local_date}";
-let I = [{
-  id: "queue",
-  title: {
-    id: "XBxqtW"
+let promptEditorExamples = [
+  {
+    id: "queue",
+    title: {
+      id: "XBxqtW",
+    },
+    content: [
+      <span key="1">
+        <LinguiReact.O
+          id="PP85h2"
+          components={{
+            0: <span className="text-green-600" />,
+          }}
+        />
+      </span>,
+      <ReactJsxRuntime.Fragment>
+        <LinguiReact.O id="frYjym" />
+        <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+          <span>
+            <LinguiReact.O id="6cmFaV" />
+          </span>
+          ----
+          <span>
+            <LinguiReact.O id="Bl_oSd" />
+          </span>
+        </span>
+      </ReactJsxRuntime.Fragment>,
+    ],
   },
-  content: [<span key={"1"}>
-          {<LinguiReact.O id={"PP85h2"} components={{
-      0: <span className={"text-green-600"} />
-    }} />}
-        </span>, <ReactJsxRuntime.Fragment>
-          {[<LinguiReact.O id={"frYjym"} />, <span className={"mt-2 border-s-2 ps-3 flex flex-col italic"}>
-              {[<span>{<LinguiReact.O id={"6cmFaV"} />}</span>, "----", <span>{<LinguiReact.O id={"Bl_oSd"} />}</span>]}
-            </span>]}
-        </ReactJsxRuntime.Fragment>]
-}, {
-  id: "agents",
-  title: {
-    id: "BaiIe5"
+  {
+    id: "agents",
+    title: {
+      id: "BaiIe5",
+    },
+    content: [
+      <ReactJsxRuntime.Fragment>
+        <LinguiReact.O
+          id="xZQmAy"
+          components={{
+            0: <span className="text-green-600" />,
+          }}
+        />
+      </ReactJsxRuntime.Fragment>,
+      <ReactJsxRuntime.Fragment>
+        <LinguiReact.O id="frYjym" />
+        <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+          <LinguiReact.O id="nsvL1-" />
+        </span>
+      </ReactJsxRuntime.Fragment>,
+      <ReactJsxRuntime.Fragment>
+        <LinguiReact.O id="pj8DgC" />
+        <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+          <span>
+            <LinguiReact.O id="vDaD-J" />
+          </span>
+          ----
+          <span>
+            <LinguiReact.O id="Kl0972" />
+          </span>
+        </span>
+      </ReactJsxRuntime.Fragment>,
+    ],
   },
-  content: [<ReactJsxRuntime.Fragment>
-          {<LinguiReact.O id={"xZQmAy"} components={{
-      0: <span className={"text-green-600"} />
-    }} />}
-        </ReactJsxRuntime.Fragment>, <ReactJsxRuntime.Fragment>
-          {[<LinguiReact.O id={"frYjym"} />, <span className={"mt-2 border-s-2 ps-3 flex flex-col italic"}>
-              {<LinguiReact.O id={"nsvL1-"} />}
-            </span>]}
-        </ReactJsxRuntime.Fragment>, <ReactJsxRuntime.Fragment>
-          {[<LinguiReact.O id={"pj8DgC"} />, <span className={"mt-2 border-s-2 ps-3 flex flex-col italic"}>
-              {[<span>{<LinguiReact.O id={"vDaD-J"} />}</span>, "----", <span>{<LinguiReact.O id={"Kl0972"} />}</span>]}
-            </span>]}
-        </ReactJsxRuntime.Fragment>]
-}, {
-  id: "variables",
-  title: {
-    id: "y-RYZ1"
+  {
+    id: "variables",
+    title: {
+      id: "y-RYZ1",
+    },
+    content: [
+      <ReactJsxRuntime.Fragment>
+        <span>
+          <LinguiReact.O id="KNAO8j" />
+        </span>
+        <span className="ps-3 block">
+          <LinguiReact.O
+            id="vA-O22"
+            values={{
+              CUSTOM_VARIABLE_SAMPLE: "{{variable name}}",
+            }}
+            components={{
+              0: <span className="text-green-600" />,
+            }}
+          />
+        </span>
+        <span className="ps-3 block">
+          <LinguiReact.O id="frYjym" />
+          <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+            <LinguiReact.O
+              id="fy8YiF"
+              values={{
+                CUSTOM_VARIABLE_EXAMPLE: "{{your content}}",
+              }}
+              components={{
+                0: <span className="text-green-600" />,
+              }}
+            />
+          </span>
+        </span>
+      </ReactJsxRuntime.Fragment>,
+      <ReactJsxRuntime.Fragment>
+        <span>
+          <LinguiReact.O id="LUtQ1M" />
+        </span>
+        <span className="ps-3 block">
+          <LinguiReact.O
+            id="Zi1WCC"
+            values={{
+              LOCAL_DATE_VARIABLE: k,
+            }}
+            components={{
+              0: <span className="text-green-600" />,
+            }}
+          />
+        </span>
+        <span className="ps-3 block">
+          <LinguiReact.O id="frYjym" />
+          <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+            <LinguiReact.O
+              id="CWoc--"
+              values={{
+                LOCAL_DATE_VARIABLE: k,
+              }}
+              components={{
+                0: <span className="text-green-600" />,
+              }}
+            />
+          </span>
+        </span>
+      </ReactJsxRuntime.Fragment>,
+    ],
   },
-  content: [<ReactJsxRuntime.Fragment>
-          {[<span>{<LinguiReact.O id={"KNAO8j"} />}</span>, <span className={"ps-3 block"}>
-              {<LinguiReact.O id={"vA-O22"} values={{
-        CUSTOM_VARIABLE_SAMPLE: "{{variable name}}"
-      }} components={{
-        0: <span className={"text-green-600"} />
-      }} />}
-            </span>, <span className={"ps-3 block"}>
-              {[<LinguiReact.O id={"frYjym"} />, <span className={"mt-2 border-s-2 ps-3 flex flex-col italic"}>
-                  {<LinguiReact.O id={"fy8YiF"} values={{
-          CUSTOM_VARIABLE_EXAMPLE: "{{your content}}"
-        }} components={{
-          0: <span className={"text-green-600"} />
-        }} />}
-                </span>]}
-            </span>]}
-        </ReactJsxRuntime.Fragment>, <ReactJsxRuntime.Fragment>
-          {[<span>{<LinguiReact.O id={"LUtQ1M"} />}</span>, <span className={"ps-3 block"}>
-              {<LinguiReact.O id={"Zi1WCC"} values={{
-        LOCAL_DATE_VARIABLE: k
-      }} components={{
-        0: <span className={"text-green-600"} />
-      }} />}
-            </span>, <span className={"ps-3 block"}>
-              {[<LinguiReact.O id={"frYjym"} />, <span className={"mt-2 border-s-2 ps-3 flex flex-col italic"}>
-                  {<LinguiReact.O id={"CWoc--"} values={{
-          LOCAL_DATE_VARIABLE: k
-        }} components={{
-          0: <span className={"text-green-600"} />
-        }} />}
-                </span>]}
-            </span>]}
-        </ReactJsxRuntime.Fragment>]
-}];
+];
 import "./SettingsParts/PromptEditor.jsx";
-function WidthHeightView2({
+function HexagonCircleIcon({
   className = "",
   width = "18px",
   height = "18px",
   ...o
 }) {
-  return <svg className={className} width={width} height={height} viewBox={"0 0 18 18"} xmlns={"http://www.w3.org/2000/svg"} {...o}>
-      {<g fill={"currentColor"}>
-          {[<circle cx={"9"} cy={"9"} fill={"none"} r={"2.25"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} />, <path d={"M15.25,11.473V6.527c0-.713-.38-1.372-.997-1.73l-4.25-2.465c-.621-.36-1.386-.36-2.007,0L3.747,4.797c-.617,.358-.997,1.017-.997,1.73v4.946c0,.713,.38,1.372,.997,1.73l4.25,2.465c.621,.36,1.386,.36,2.007,0l4.25-2.465c.617-.358,.997-1.017,.997-1.73Z"} fill={"none"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} />]}
-        </g>}
-    </svg>;
+  return (
+    <svg
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      xmlns="http://www.w3.org/2000/svg"
+      {...o}
+    >
+      <g fill="currentColor">
+        <circle
+          cx="9"
+          cy="9"
+          fill="none"
+          r="2.25"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M15.25,11.473V6.527c0-.713-.38-1.372-.997-1.73l-4.25-2.465c-.621-.36-1.386-.36-2.007,0L3.747,4.797c-.617,.358-.997,1.017-.997,1.73v4.946c0,.713,.38,1.372,.997,1.73l4.25,2.465c.621,.36,1.386,.36,2.007,0l4.25-2.465c.617-.358,.997-1.017,.997-1.73Z"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+      </g>
+    </svg>
+  );
 }
 function WidthHeightView3({
   className = "",
@@ -177,116 +300,198 @@ function WidthHeightView3({
   height = "18px",
   ...o
 }) {
-  return <svg className={className} width={width} height={height} viewBox={"0 0 18 18"} xmlns={"http://www.w3.org/2000/svg"} {...o}>
-      {<g fill={"currentColor"}>
-          {[<rect height={"5.5"} width={"12.5"} fill={"none"} rx={"1"} ry={"1"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} x={"2.75"} y={"2.75"} />, <line fill={"none"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} x1={"2.75"} x2={"15.25"} y1={"11.75"} y2={"11.75"} />, <line fill={"none"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"1.5"} x1={"2.75"} x2={"15.25"} y1={"15.25"} y2={"15.25"} />]}
-        </g>}
-    </svg>;
+  return (
+    <svg
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      xmlns="http://www.w3.org/2000/svg"
+      {...o}
+    >
+      <g fill="currentColor">
+        <rect
+          height="5.5"
+          width="12.5"
+          fill="none"
+          rx="1"
+          ry="1"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          x="2.75"
+          y="2.75"
+        />
+        <line
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          x1="2.75"
+          x2="15.25"
+          y1="11.75"
+          y2="11.75"
+        />
+        <line
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+          x1="2.75"
+          x2="15.25"
+          y1="15.25"
+          y2="15.25"
+        />
+      </g>
+    </svg>
+  );
 }
 let G = {
-  en: BuiltInPromptCatalog
+  en: BuiltInPromptCatalog,
 };
-let H = e => G[e] || G.en;
+let getLocalePromptStore = (e) => G[e] || G.en;
 import "./SettingsParts/TagFilterMenuButtonView.jsx";
 import { PromptStoreSelectAllCheckboxView } from "./SettingsParts/PromptStoreSelectAllCheckboxView.jsx";
-function PromptStoreDialogView({
-  open,
-  setOpen,
-  onSelected
-}) {
-  return <Dialog_f data-element-id={"prompt-store-dialog"} open={open} setOpen={setOpen} max3={true} showCloseButton={false} position={"top"}>
-      {<PromptStoreSelectAllCheckboxView onSelected={e => {
-      onSelected(e), setOpen(false);
-    }} />}
-    </Dialog_f>;
+function PromptStoreDialogView({ open, setOpen, onSelected }) {
+  return (
+    <AppDialog
+      data-element-id="prompt-store-dialog"
+      open={open}
+      setOpen={setOpen}
+      max3={true}
+      showCloseButton={false}
+      position="top"
+    >
+      <PromptStoreSelectAllCheckboxView
+        onSelected={(e) => {
+          onSelected(e);
+          setOpen(false);
+        }}
+      />
+    </AppDialog>
+  );
 }
-let et = [{
-  icon: WidthHeightView3,
-  label: <LinguiReact.O id={"0BhNkX"} />,
-  gradient: "from-blue-500 to-indigo-600"
-}, {
-  icon: ChatbotIcon,
-  label: <LinguiReact.O id={"0vfjkE"} />,
-  gradient: "from-violet-500 to-purple-600"
-}, {
-  icon: TagIcon,
-  label: <LinguiReact.O id={"V6NfNx"} />,
-  gradient: "from-emerald-500 to-teal-600"
-}, {
-  icon: StarFilledIcon,
-  label: <LinguiReact.O id={"1y5cY9"} />,
-  gradient: "from-amber-400 to-orange-500"
-}];
+let promptLibraryEmptyActions = [
+  {
+    icon: WidthHeightView3,
+    label: <LinguiReact.O id="0BhNkX" />,
+    gradient: "from-blue-500 to-indigo-600",
+  },
+  {
+    icon: ChatbotIcon,
+    label: <LinguiReact.O id="0vfjkE" />,
+    gradient: "from-violet-500 to-purple-600",
+  },
+  {
+    icon: TagIcon,
+    label: <LinguiReact.O id="V6NfNx" />,
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    icon: StarFilledIcon,
+    label: <LinguiReact.O id="1y5cY9" />,
+    gradient: "from-amber-400 to-orange-500",
+  },
+];
 import "./SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
-let useDeletedPromptIDs = LocalState_f("useDeletedPromptIDs");
-let usePromptSettings = LocalState_f("usePromptSettings");
-let usePromptLibrarySortBy = LocalState_f("usePromptLibrarySortBy");
-let usePromptListLayout = LocalState_f("usePromptListLayout");
-let er = (e, t) => "" === t ? e : e.filter(e => e.prompt?.toLowerCase()?.includes(t.toLowerCase()) || e.description?.toLowerCase()?.includes(t.toLowerCase()) || e.title?.toLowerCase()?.includes(t.toLowerCase()));
-function Settings({
-  usePrompt,
-  orgPrompts,
-  canUseCommunityPrompts
-}) {
-  let {
-      scheduleSync
-    } = Session_S(),
-    p = OrganizationUsageMetricsHook_f(),
-    [h, m] = SyncResponseParser_f(null),
+let useDeletedPromptIDs = LocalState("useDeletedPromptIDs");
+let usePromptSettings = LocalState("usePromptSettings");
+let usePromptLibrarySortBy = LocalState("usePromptLibrarySortBy");
+let usePromptListLayout = LocalState("usePromptListLayout");
+let er = (e, t) =>
+  "" === t
+    ? e
+    : e.filter(
+        (e) =>
+          e.prompt?.toLowerCase()?.includes(t.toLowerCase()) ||
+          e.description?.toLowerCase()?.includes(t.toLowerCase()) ||
+          e.title?.toLowerCase()?.includes(t.toLowerCase()),
+      );
+function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
+  let { scheduleSync } = useSession(),
+    p = OrganizationUsageMetricsHook(),
+    [h, m] = SyncResponseParser(null),
     [promptItem, setPromptItem] = React.useState(null),
     [v, x] = React.useState(""),
     [show, setShow] = React.useState(false),
     [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
-    {
-      user,
-      loading
-    } = HostedUserProvider_y(),
-    {
-      chatFeatures
-    } = ChatRuntimeContext_s().serverHostConfig,
-    {
-      i18n
-    } = (0, LinguiReact.z)(),
-    [promptLibrarySortBy, setPromptLibrarySortBy] = usePromptLibrarySortBy("title"),
+    { user, loading } = useHostedUser(),
+    { chatFeatures } = useChatRuntimeContext().serverHostConfig,
+    { i18n } = (0, LinguiReact.z)(),
+    [promptLibrarySortBy, setPromptLibrarySortBy] =
+      usePromptLibrarySortBy("title"),
     [promptSettings, setPromptSettings] = usePromptSettings({}),
     [promptListLayout, setPromptListLayout] = usePromptListLayout("grid"),
     [ed, eu] = React.useState(false),
     [ep, eh] = React.useState([]),
     [em, eg] = React.useState(false),
-    ey = H(i18n.locale);
+    ey = getLocalePromptStore(i18n.locale);
   React.useEffect(() => {
     let e = setTimeout(() => {
       eg(true);
     }, 50);
     return () => clearTimeout(e);
   }, []);
-  let ef = React.useMemo(() => h ? [...(orgPrompts || []).map(e => ({
-      ...e,
-      isOrgPrompt: true,
-      favoritedAt: promptSettings[e.id]?.favoritedAt,
-      lastUsedAt: promptSettings[e.id]?.lastUsedAt
-    })), ...h] : [], [h, orgPrompts, promptSettings]),
-    ew = e => {
-      e.isOrgPrompt ? setPromptSettings({
-        ...promptSettings,
-        [e.id]: {
-          ...(promptSettings[e.id] || {}),
-          favoritedAt: e.favoritedAt ? void 0 : new Date()
-        }
-      }) : m(h.map(t => (t.id === e.id && (t.favoritedAt ? delete t.favoritedAt : t.favoritedAt = new Date()), t)));
+  let ef = React.useMemo(
+      () =>
+        h
+          ? [
+              ...(orgPrompts || []).map((e) => ({
+                ...e,
+                isOrgPrompt: true,
+                favoritedAt: promptSettings[e.id]?.favoritedAt,
+                lastUsedAt: promptSettings[e.id]?.lastUsedAt,
+              })),
+              ...h,
+            ]
+          : [],
+      [h, orgPrompts, promptSettings],
+    ),
+    ew = (e) => {
+      e.isOrgPrompt
+        ? setPromptSettings({
+            ...promptSettings,
+            [e.id]: {
+              ...(promptSettings[e.id] || {}),
+              favoritedAt: e.favoritedAt ? void 0 : new Date(),
+            },
+          })
+        : m(
+            h.map((t) => {
+              t.id === e.id &&
+                (t.favoritedAt
+                  ? delete t.favoritedAt
+                  : (t.favoritedAt = new Date()));
+              return t;
+            }),
+          );
     },
     eb = React.useMemo(() => {
       let e = new Map();
-      return ef.forEach(({
-        tags
-      }) => {
-        tags && tags.forEach(t => {
-          e.has(t.id) || e.set(t.id, t);
-        });
-      }), Array.from(e.values());
+      ef.forEach(({ tags }) => {
+        tags &&
+          tags.forEach((t) => {
+            e.has(t.id) || e.set(t.id, t);
+          });
+      });
+      return Array.from(e.values());
     }, [ef]),
-    ev = React.useMemo(() => 0 === ep.length ? ef : ef.filter(e => e.tags?.some(e => ep.find(t => t.id === e.id))), [ef, ep]),
-    ex = React.useMemo(() => !!chatFeatures?.systemPromptsForOnlyMembers, [chatFeatures?.systemPromptsForOnlyMembers]),
+    ev = React.useMemo(
+      () =>
+        0 === ep.length
+          ? ef
+          : ef.filter((e) =>
+              e.tags?.some((e) => ep.find((t) => t.id === e.id)),
+            ),
+      [ef, ep],
+    ),
+    ex = React.useMemo(
+      () => !!chatFeatures?.systemPromptsForOnlyMembers,
+      [chatFeatures?.systemPromptsForOnlyMembers],
+    ),
     ek = ({
       elementId,
       disabled,
@@ -296,101 +501,170 @@ function Settings({
       icon: _Viewn,
       text,
       className,
-      iconClassName
-    }) => <button data-element-id={elementId} disabled={disabled} onClick={onClick} data-tooltip-content={disabled ? disabledContent : tooltipContent} {...tooltipContent && {
-      "data-tooltip-id": "global"
-    }} className={joinClassNames(className, "text-gray-400 hover:text-black relative group/button font-medium flex items-center justify-center gap-1 text-sm p-1.5 focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 dark:disabled:text-gray-600 disabled:select-none")} aria-label={text || tooltipContent}>
-          {[<_Viewn className={joinClassNames(iconClassName, "h-[18px] w-[18px] shrink-0 dark:group-hover/button:text-white transition-all group-disabled/button:text-gray-200 dark:group-disabled/button:text-gray-600 group-disabled/button:select-none")} />, text ? <span className={"text-gray-600 dark:text-gray-200 group-hover/button:text-black dark:group-hover/button:text-white transition-all"}>
-                {text}
-              </span> : null]}
-        </button>,
-    eI = ({
-      prompt
-    }) => <button data-element-id={"prompt-library-use-button"} onClick={() => {
-      prompt.isOrgPrompt ? setPromptSettings({
-        ...promptSettings,
-        [prompt.id]: {
-          ...(promptSettings[prompt.id] || {}),
-          lastUsedAt: Date.now()
-        }
-      }) : m(h.map(e => (e.id === prompt.id && (e.lastUsedAt = Date.now()), e))), usePrompt(prompt), prompt.isOrgPrompt && p({
-        promptID: prompt.id
-      });
-    }} disabled={!prompt.prompt} style={{
-      boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px"
-    }} className={"whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"}>
-          {<LinguiReact.O id={"v5uSXR"} />}
-        </button>,
-    ej = ({
-      prompt
-    }) => ek({
-      elementId: "prompt-library-clone-button",
-      icon: CopyIcon,
-      tooltipContent: LinguiCore.f._({
-        id: "9UQ730"
-      }),
-      onClick: () => {
-        (e => {
-          let {
-              title
-            } = e,
-            a = {
-              ...e,
-              id: "pr-" + UuidUtilities_f2(),
-              title: LinguiCore.f._({
-                id: "d3xB1J",
-                values: {
-                  originalTitle: title
-                }
+      iconClassName,
+    }) => (
+      <button
+        data-element-id={elementId}
+        disabled={disabled}
+        onClick={onClick}
+        data-tooltip-content={disabled ? disabledContent : tooltipContent}
+        {...(tooltipContent && {
+          "data-tooltip-id": "global",
+        })}
+        className={joinClassNames(
+          className,
+          "text-gray-400 hover:text-black relative group/button font-medium flex items-center justify-center gap-1 text-sm p-1.5 focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 dark:disabled:text-gray-600 disabled:select-none",
+        )}
+        aria-label={text || tooltipContent}
+      >
+        <_Viewn
+          className={joinClassNames(
+            iconClassName,
+            "h-[18px] w-[18px] shrink-0 dark:group-hover/button:text-white transition-all group-disabled/button:text-gray-200 dark:group-disabled/button:text-gray-600 group-disabled/button:select-none",
+          )}
+        />
+        {text ? (
+          <span className="text-gray-600 dark:text-gray-200 group-hover/button:text-black dark:group-hover/button:text-white transition-all">
+            {text}
+          </span>
+        ) : null}
+      </button>
+    ),
+    eI = ({ prompt }) => (
+      <button
+        data-element-id="prompt-library-use-button"
+        onClick={() => {
+          prompt.isOrgPrompt
+            ? setPromptSettings({
+                ...promptSettings,
+                [prompt.id]: {
+                  ...(promptSettings[prompt.id] || {}),
+                  lastUsedAt: Date.now(),
+                },
+              })
+            : m(
+                h.map((e) => {
+                  e.id === prompt.id && (e.lastUsedAt = Date.now());
+                  return e;
+                }),
+              );
+          usePrompt(prompt);
+          prompt.isOrgPrompt &&
+            p({
+              promptID: prompt.id,
+            });
+        }}
+        disabled={!prompt.prompt}
+        style={{
+          boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
+        }}
+        className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
+      >
+        <LinguiReact.O id="v5uSXR" />
+      </button>
+    ),
+    ej = ({ prompt }) =>
+      ek({
+        elementId: "prompt-library-clone-button",
+        icon: CopyIcon,
+        tooltipContent: LinguiCore.f._({
+          id: "9UQ730",
+        }),
+        onClick: () => {
+          ((e) => {
+            let { title } = e,
+              a = {
+                ...e,
+                id: "pr-" + uuidv4(),
+                title: LinguiCore.f._({
+                  id: "d3xB1J",
+                  values: {
+                    originalTitle: title,
+                  },
+                }),
+                createdAt: new Date(),
+                lastUsedAt: new Date(),
+                syncedAt: null,
+              };
+            ReactHotToast.U.success(
+              LinguiCore.f._({
+                id: "-ZJAD0",
               }),
-              createdAt: new Date(),
-              lastUsedAt: new Date(),
-              syncedAt: null
-            };
-          ReactHotToast.U.success(LinguiCore.f._({
-            id: "-ZJAD0"
-          })), m([...h, a]), scheduleSync();
-        })(prompt);
-      }
-    }),
-    eA = ({
-      prompt
-    }) => ek({
-      elementId: "prompt-library-edit-button",
-      icon: EditPencilIcon,
-      tooltipContent: LinguiCore.f._({
-        id: "ePK91l"
+            );
+            m([...h, a]);
+            scheduleSync();
+          })(prompt);
+        },
       }),
-      onClick: () => {
-        setPromptItem(prompt);
-      }
-    }),
-    eM = ({
-      prompt
-    }) => <ConfirmationButton data-element-id={"prompt-library-delete-button"} data-element-key={prompt.id} onConfirmed={() => {
-      m(h.filter(t => t.id !== prompt.id)), setDeletedPromptIDs(t => [...t, prompt.id]);
-    }} className={"text-red-500 p-1.5 focus-visible:outline-red-500"} confirmText={() => <span aria-label={LinguiCore.f._({
-      id: "BTpdhg"
-    })} data-tooltip-content={LinguiCore.f._({
-      id: "BTpdhg"
-    })} data-tooltip-id={"global"} className={"p-1.5 -m-1.5 text-sm font-medium block leading-4"}>
-              {<LinguiReact.O id={"Aqw8Kb"} />}
-            </span>}>
-          {<span data-tooltip-id={"global"} data-tooltip-content={LinguiCore.f._({
-        id: "cnGeoo"
-      })} className={"p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"}>
-              {<TrashIcon className={"h-[18px] w-[18px]"} />}
-            </span>}
-        </ConfirmationButton>,
-    eN = () => <div className={"relative w-full"}>
-          {[<input data-element-id={"prompt-library-search-input"} type={"text"} placeholder={LinguiCore.f._({
-        id: "9Bfco2"
-      })} className={"sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"} value={v} onChange={e => x(e.target.value)} onKeyDown={e => {
-        "Escape" === e.key && "" !== v && (e.preventDefault(), x(""));
-      }} />, <span className={"flex items-center justify-center absolute self-center start-0 inset-y-0 text-gray-500 ps-3"}>
-              {<ClockSearchAndUtilityIcons_f7 className={"w-4 h-4 shrink-0"} />}
-            </span>]}
-        </div>;
+    eA = ({ prompt }) =>
+      ek({
+        elementId: "prompt-library-edit-button",
+        icon: EditPencilIcon,
+        tooltipContent: LinguiCore.f._({
+          id: "ePK91l",
+        }),
+        onClick: () => {
+          setPromptItem(prompt);
+        },
+      }),
+    eM = ({ prompt }) => (
+      <ConfirmationButton
+        data-element-id="prompt-library-delete-button"
+        data-element-key={prompt.id}
+        onConfirmed={() => {
+          m(h.filter((t) => t.id !== prompt.id));
+          setDeletedPromptIDs((t) => [...t, prompt.id]);
+        }}
+        className="text-red-500 p-1.5 focus-visible:outline-red-500"
+        confirmText={() => (
+          <span
+            aria-label={LinguiCore.f._({
+              id: "BTpdhg",
+            })}
+            data-tooltip-content={LinguiCore.f._({
+              id: "BTpdhg",
+            })}
+            data-tooltip-id="global"
+            className="p-1.5 -m-1.5 text-sm font-medium block leading-4"
+          >
+            <LinguiReact.O id="Aqw8Kb" />
+          </span>
+        )}
+      >
+        <span
+          data-tooltip-id="global"
+          data-tooltip-content={LinguiCore.f._({
+            id: "cnGeoo",
+          })}
+          className="p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"
+        >
+          <TrashIcon className="h-[18px] w-[18px]" />
+        </span>
+      </ConfirmationButton>
+    ),
+    eN = () => (
+      <div className="relative w-full">
+        <input
+          data-element-id="prompt-library-search-input"
+          type="text"
+          placeholder={LinguiCore.f._({
+            id: "9Bfco2",
+          })}
+          className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
+          value={v}
+          onChange={(e) => x(e.target.value)}
+          onKeyDown={(e) => {
+            if ("Escape" === e.key && "" !== v) {
+              e.preventDefault();
+              x("");
+            }
+          }}
+        />
+        <span className="flex items-center justify-center absolute self-center start-0 inset-y-0 text-gray-500 ps-3">
+          <SearchIcon className="w-4 h-4 shrink-0" />
+        </span>
+      </div>
+    );
   return renderAddPromptButton({
     promptItem,
     show,
@@ -414,7 +688,7 @@ function Settings({
     ev,
     setPromptItem,
     i18n,
-    WidthHeightView2,
+    WidthHeightView2: HexagonCircleIcon,
     WidthHeightView3,
     ek,
     ew,
@@ -427,11 +701,25 @@ function Settings({
     h,
     PromptStoreDialogView,
     ed,
-    ey
+    ey,
   });
 }
 SettingsApi = {
-  default: Settings
+  default: Settings,
 };
 export { SettingsApi };
-export { LinguiReact, v, x, ReactHotToast, ChatUtilitiesApi, LoadingSpinnerApi, WidthHeightView, ReactTextareaAutosize, I, HeadlessuiReact, LinguiCore, H, et };
+export {
+  LinguiReact,
+  EMPTY_TAGS,
+  EMPTY_USER_TAGS,
+  ReactHotToast,
+  ChatUtilitiesApi,
+  LoadingSpinnerApi,
+  PencilSparkleIcon,
+  ReactTextareaAutosize,
+  promptEditorExamples,
+  HeadlessuiReact,
+  LinguiCore,
+  getLocalePromptStore,
+  promptLibraryEmptyActions,
+};

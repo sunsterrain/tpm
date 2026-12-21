@@ -1,14 +1,14 @@
 import catalogData from "../catalogs/LuxembourgishTranslations.json";
 const n = {
-  exports: {}
+  exports: {},
 };
 const exports = n.exports;
 n.exports = {
-  messages: catalogData
+  messages: catalogData,
 };
 const LuxembourgishTranslations = n.exports;
 const LuxembourgishTranslationsApi = {
   ...n.exports,
-  default: LuxembourgishTranslations
+  default: LuxembourgishTranslations,
 };
 export { LuxembourgishTranslationsApi };

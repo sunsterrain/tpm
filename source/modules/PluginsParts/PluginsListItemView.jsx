@@ -1,7 +1,7 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import "../Plugins.jsx";
-import { Lk as ChatUtilities_Lk } from "../ChatUtilities.jsx";
-import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { hasRequiredPluginSettings } from "../ChatUtilities.jsx";
+import { PluginIcon } from "../plugins/PluginIcon.jsx";
 export function PluginsListItemView({
   plugin,
   isEditMode,
@@ -12,24 +12,68 @@ export function PluginsListItemView({
   userPluginSettings,
   isBulkActionMode,
   isSelected,
-  onToggleSelection
+  onToggleSelection,
 }) {
   let m = "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType;
-  return <button data-element-id={"plugins-list-item"} data-element-key={plugin.uuid} disabled={isEditMode} onClick={() => {
-    isBulkActionMode ? m || onToggleSelection?.(plugin.uuid) : onSelect(plugin.uuid);
-  }} className={function (...e) {
-    return e.filter(Boolean).join(" ");
-  }("justify-between focus-visible:outline-slate-900 dark:focus-visible:outline-white text-sm text-slate-900 dark:text-white w-full relative flex items-center gap-2 transition-all px-3 py-2.5 rounded-xl", isBulkActionMode && isSelected ? "bg-slate-900/20 dark:bg-white/20" : plugin.uuid !== selectedUUID || isBulkActionMode ? "hover:bg-slate-900/10 dark:hover:bg-white/20" : "bg-slate-900/20 dark:bg-white/20", isBulkActionMode && m ? "opacity-50 cursor-not-allowed" : "")}>
-      {[isBulkActionMode ? <span className={"flex items-center justify-center w-4 h-4 flex-shrink-0"}>
-            {<LabeledCheckbox data-element-id={"plugins-list-item-checkbox"} checked={isSelected} disabled={m} onChange={() => {}} />}
-          </span> : null, <span className={"flex flex-row items-center justify-start gap-2 min-w-0 flex-1"}>
-          {[<span className={"flex items-center justify-center w-4 h-4 text-base flex-shrink-0"}>
-              {<PluginIcon_f plugin={plugin} />}
-            </span>, <span className={"text-sm text-slate-900 dark:text-white transition-colors truncate"}>
-              {plugin.title}
-            </span>]}
-        </span>, isBulkActionMode ? null : enabledPluginsMap[plugin.id]?.enabled ? plugin.mcpHttpPlugin ? getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" || "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType ? <span className={"w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0"} /> : <span className={"w-2 h-2 bg-orange-500 rounded-full shrink-0"} /> : plugin.isOrgPlugin && plugin.isServerPlugin || ChatUtilities_Lk(plugin, {
-      userPluginSettings
-    }) ? <span className={"w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0"} /> : <span className={"w-2 h-2 bg-red-500 rounded-full shrink-0"} /> : <span className={"w-2 h-2 bg-gray-500 rounded-full shrink-0"} />]}
-    </button>;
+  return (
+    <button
+      data-element-id="plugins-list-item"
+      data-element-key={plugin.uuid}
+      disabled={isEditMode}
+      onClick={() => {
+        isBulkActionMode
+          ? m || onToggleSelection?.(plugin.uuid)
+          : onSelect(plugin.uuid);
+      }}
+      className={(function (...e) {
+        return e.filter(Boolean).join(" ");
+      })(
+        "justify-between focus-visible:outline-slate-900 dark:focus-visible:outline-white text-sm text-slate-900 dark:text-white w-full relative flex items-center gap-2 transition-all px-3 py-2.5 rounded-xl",
+        isBulkActionMode && isSelected
+          ? "bg-slate-900/20 dark:bg-white/20"
+          : plugin.uuid !== selectedUUID || isBulkActionMode
+            ? "hover:bg-slate-900/10 dark:hover:bg-white/20"
+            : "bg-slate-900/20 dark:bg-white/20",
+        isBulkActionMode && m ? "opacity-50 cursor-not-allowed" : "",
+      )}
+    >
+      {isBulkActionMode ? (
+        <span className="flex items-center justify-center w-4 h-4 flex-shrink-0">
+          <LabeledCheckbox
+            data-element-id="plugins-list-item-checkbox"
+            checked={isSelected}
+            disabled={m}
+            onChange={() => {}}
+          />
+        </span>
+      ) : null}
+      <span className="flex flex-row items-center justify-start gap-2 min-w-0 flex-1">
+        <span className="flex items-center justify-center w-4 h-4 text-base flex-shrink-0">
+          <PluginIcon plugin={plugin} />
+        </span>
+        <span className="text-sm text-slate-900 dark:text-white transition-colors truncate">
+          {plugin.title}
+        </span>
+      </span>
+      {isBulkActionMode ? null : enabledPluginsMap[plugin.id]?.enabled ? (
+        plugin.mcpHttpPlugin ? (
+          getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" ||
+          "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType ? (
+            <span className="w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0" />
+          ) : (
+            <span className="w-2 h-2 bg-orange-500 rounded-full shrink-0" />
+          )
+        ) : (plugin.isOrgPlugin && plugin.isServerPlugin) ||
+          hasRequiredPluginSettings(plugin, {
+            userPluginSettings,
+          }) ? (
+          <span className="w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0" />
+        ) : (
+          <span className="w-2 h-2 bg-red-500 rounded-full shrink-0" />
+        )
+      ) : (
+        <span className="w-2 h-2 bg-gray-500 rounded-full shrink-0" />
+      )}
+    </button>
+  );
 }

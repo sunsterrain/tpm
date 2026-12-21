@@ -1,18 +1,34 @@
-import { f as EventEmitterAdapter_f } from "../state/EventEmitterAdapter.jsx";
-let t = new EventEmitterAdapter_f(),
+import { EventEmitter } from "../state/EventEmitterAdapter.jsx";
+let t = new EventEmitter(),
   r = new Set(),
   i = false;
-const ChatGenerationEvents_A = () => r.size > 0;
-const ChatGenerationEvents_T = () => i;
-const ChatGenerationEvents__ = e => (t.on("generating", e), () => t.off("generating", e));
-const ChatGenerationEvents_w = e => (t.on("staleVersionBanner", e), () => t.off("staleVersionBanner", e));
-const ChatGenerationEvents_V = ({
-  chatID,
-  isGenerating
-}) => {
-  isGenerating !== r.has(chatID) && (isGenerating ? r.add(chatID) : r.delete(chatID), t.emit("generating"));
+const hasActiveGenerations = () => r.size > 0;
+const isStaleVersion = () => i;
+const ChatGenerationEvents__ = (e) => {
+  t.on("generating", e);
+  return () => t.off("generating", e);
 };
-const ChatGenerationEvents_i = () => {
-  i || (i = true, t.emit("staleVersionBanner"));
+const onStaleVersionBanner = (e) => {
+  t.on("staleVersionBanner", e);
+  return () => t.off("staleVersionBanner", e);
 };
-export { ChatGenerationEvents_T, ChatGenerationEvents_w, ChatGenerationEvents_V, ChatGenerationEvents_i, ChatGenerationEvents_A, ChatGenerationEvents__ };
+const setChatGenerating = ({ chatID, isGenerating }) => {
+  if (isGenerating !== r.has(chatID)) {
+    isGenerating ? r.add(chatID) : r.delete(chatID);
+    t.emit("generating");
+  }
+};
+const emitStaleVersionBanner = () => {
+  if (!i) {
+    i = true;
+    t.emit("staleVersionBanner");
+  }
+};
+export {
+  isStaleVersion,
+  onStaleVersionBanner,
+  setChatGenerating,
+  emitStaleVersionBanner,
+  hasActiveGenerations,
+  ChatGenerationEvents__,
+};

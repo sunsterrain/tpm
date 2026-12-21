@@ -1,6 +1,6 @@
 import catalogData from "../catalogs/OpenCodeGoModels.json";
 const t = {
-  exports: {}
+  exports: {},
 };
 const exports = t.exports;
 t.exports = catalogData;
