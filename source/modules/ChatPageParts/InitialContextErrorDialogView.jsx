@@ -1,0 +1,88 @@
+import * as NextRouter from "next/router";
+import * as React from "react";
+import { xW, xH, xK, xG, Locale, DialogApi, Translation } from "../ChatPage.jsx";
+import * as ReactJsxRuntime from "react/jsx-runtime";
+export function InitialContextErrorDialogView({
+  findCharacterByID,
+  userCharactersLoaded,
+  onInitialSystemMessageLoaded,
+  onNewChatRequested
+}) {
+  let n = (0, NextRouter.useRouter)(),
+    [i, r] = (0, React.useState)(false),
+    l = (0, React.useRef)(null),
+    {
+      query
+    } = n;
+  return (0, React.useEffect)(() => {
+    let {
+      initialContextURL,
+      agent,
+      chatTitle
+    } = query;
+    if (!initialContextURL) {
+      l.current = null;
+      return;
+    }
+    if (l.current === initialContextURL || !userCharactersLoaded) return;
+    l.current = initialContextURL;
+    let u = (e => {
+      let t = "string" == typeof e ? e.trimStart().match(xW) : null;
+      if (!t) return null;
+      let [, s, a] = t,
+        [n, ...i] = s.split(";").map(e => e.trim());
+      if (!("" === n || xH.test(n))) return null;
+      let r = i.at(-1)?.toLowerCase() === "base64";
+      try {
+        var l;
+        let e,
+          t,
+          s = (e => {
+            let textEncoder = new TextEncoder(),
+              s = [];
+            for (let a of e.split(xK)) if (xG.test(a)) s.push(parseInt(a.slice(1), 16));else for (let e of textEncoder.encode(a)) s.push(e);
+            return Uint8Array.from(s);
+          })(a),
+          n = r ? (l = new TextDecoder().decode(s), e = atob(l.replaceAll(" ", "+")), Uint8Array.from(e, e => e.charCodeAt(0))) : s;
+        return new TextDecoder((t = i.find(e => /^charset=/i.test(e)), t?.slice(8).replace(/^"(.*)"$/, "$1") || "utf-8")).decode(n);
+      } catch {
+        return null;
+      }
+    })(initialContextURL);
+    if (null === u) console.error("Unsupported initialContextURL, only text data URLs are supported"), r(true);else {
+      onInitialSystemMessageLoaded(u);
+      let t = agent && findCharacterByID(agent);
+      onNewChatRequested({
+        clonedChat: {
+          chatTitle,
+          messages: [],
+          preview: Locale.f._({
+            id: "hIQkLb"
+          }),
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          syncedAt: null,
+          character: t
+        },
+        character: t
+      });
+    }
+    n.replace({
+      pathname: "/"
+    }, void 0, {
+      shallow: true
+    });
+  }, [query, n, findCharacterByID, onInitialSystemMessageLoaded, userCharactersLoaded]), <ReactJsxRuntime.Fragment>
+        {<DialogApi.f data-element-id={"initial-context-error-dialog"} open={i} setOpen={r} showCloseButton={false} wide={true}>
+            {[<h2 className={"text-center text-xl font-bold flex items-center justify-center space-x-2"}>
+                {<span>{<Translation.O id={"O7Pt9v"} />}</span>}
+              </h2>, <div className={"my-2 text-center text-sm"}>
+                {<Translation.O id={"W4JNTJ"} />}
+              </div>, <div className={"mt-6 text-center gap-2 flex items-center justify-center"}>
+                {<button data-element-id={"initial-context-error-close-button"} onClick={() => r(false)} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"}>
+                    {<span>{<Translation.O id={"76gPWk"} />}</span>}
+                  </button>}
+              </div>]}
+          </DialogApi.f>}
+      </ReactJsxRuntime.Fragment>;
+}

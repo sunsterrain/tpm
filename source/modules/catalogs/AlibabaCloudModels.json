@@ -1,0 +1,2772 @@
+[
+  {
+    "id": "alibaba/qwen4-max",
+    "providerID": "alibaba",
+    "modelID": "qwen4-max",
+    "title": "Qwen4 Max",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0015,
+      "completion": 0.0045,
+      "cache_read": 0.000075
+    },
+    "releaseDate": "2026-11-16",
+    "maxOutputTokens": 262144,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/kimi-k3.1-pro",
+    "providerID": "alibaba",
+    "modelID": "kimi-k3.1-pro",
+    "title": "Kimi K3.1 Pro",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.01,
+      "cache_read": 0.0002
+    },
+    "releaseDate": "2026-10-23",
+    "maxOutputTokens": 1048576,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/kimi-k3.1-pro-prime",
+    "providerID": "alibaba",
+    "modelID": "kimi-k3.1-pro-prime",
+    "title": "Kimi K3.1 Pro Prime",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.004,
+      "completion": 0.02,
+      "cache_read": 0.0002
+    },
+    "releaseDate": "2026-10-23",
+    "maxOutputTokens": 1048576,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/mindlab/macaron-v1.1-coding-venti",
+    "providerID": "alibaba",
+    "modelID": "mindlab/macaron-v1.1-coding-venti",
+    "title": "Macaron V1.1 Coding Venti",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00119,
+      "completion": 0.00374,
+      "cache_read": 0.00022
+    },
+    "releaseDate": "2026-09-22",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/mindlab/macaron-v1.1-venti",
+    "providerID": "alibaba",
+    "modelID": "mindlab/macaron-v1.1-venti",
+    "title": "Macaron V1.1 Venti",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00119,
+      "completion": 0.00374,
+      "cache_read": 0.00022
+    },
+    "releaseDate": "2026-09-22",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/mindlab/macaron-v1.1-venti-pro",
+    "providerID": "alibaba",
+    "modelID": "mindlab/macaron-v1.1-venti-pro",
+    "title": "Macaron V1.1 Venti Pro",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.01,
+      "cache_read": 0.0001
+    },
+    "releaseDate": "2026-09-22",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.8-omni-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3.8-omni-flash",
+    "title": "Qwen3.8 Omni Flash",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.00047,
+      "cache_read": 0.000016
+    },
+    "releaseDate": "2026-09-17",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.8-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3.8-flash",
+    "title": "Qwen3.8 Flash",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.00047,
+      "cache_read": 0.000016
+    },
+    "releaseDate": "2026-08-26",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/ZHIPU/GLM-5.3",
+    "providerID": "alibaba",
+    "modelID": "ZHIPU/GLM-5.3",
+    "title": "GLM-5.3",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0044,
+      "cache_read": 0.00026
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/glm-5.3-prime",
+    "providerID": "alibaba",
+    "modelID": "glm-5.3-prime",
+    "title": "GLM-5.3 Prime",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0028,
+      "completion": 0.0088,
+      "cache_read": 0.00056
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.8-max",
+    "providerID": "alibaba",
+    "modelID": "qwen3.8-max",
+    "title": "Qwen3.8 Max",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.006,
+      "cache_read": 0.00025
+    },
+    "releaseDate": "2026-08-03",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/deepseek-v4-flash-0731",
+    "providerID": "alibaba",
+    "modelID": "deepseek-v4-flash-0731",
+    "title": "DeepSeek V4 Flash 0731",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00044,
+      "completion": 0.00132,
+      "cache_read": 0.000044
+    },
+    "releaseDate": "2026-07-31",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 393216,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/mindlab/macaron-v1-tall",
+    "providerID": "alibaba",
+    "modelID": "mindlab/macaron-v1-tall",
+    "title": "Macaron V1 Tall",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00045,
+      "completion": 0.0026,
+      "cache_read": 0.00008
+    },
+    "releaseDate": "2026-07-21",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/kimi-k3",
+    "providerID": "alibaba",
+    "modelID": "kimi-k3",
+    "title": "Kimi K3",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.003,
+      "completion": 0.015,
+      "cache_read": 0.0003
+    },
+    "releaseDate": "2026-07-16",
+    "maxOutputTokens": 1048576,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/kimi/kimi-k3",
+    "providerID": "alibaba",
+    "modelID": "kimi/kimi-k3",
+    "title": "Kimi K3",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.003,
+      "completion": 0.015,
+      "cache_read": 0.0003
+    },
+    "releaseDate": "2026-07-16",
+    "maxOutputTokens": 1048576,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.7-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3.7-flash",
+    "title": "Qwen3.7 Flash",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00003,
+      "completion": 0.00013,
+      "cache_read": 0.000006
+    },
+    "releaseDate": "2026-07-15",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/glm-5.2",
+    "providerID": "alibaba",
+    "modelID": "glm-5.2",
+    "title": "GLM-5.2",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0044,
+      "cache_read": 0.00028
+    },
+    "releaseDate": "2026-06-13",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/ZHIPU/GLM-5.2",
+    "providerID": "alibaba",
+    "modelID": "ZHIPU/GLM-5.2",
+    "title": "GLM-5.2",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0044,
+      "cache_read": 0.00026
+    },
+    "releaseDate": "2026-06-13",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.7-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen3.7-plus",
+    "title": "Qwen3.7 Plus",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0004,
+      "completion": 0.0016,
+      "cache_read": 0.00008
+    },
+    "releaseDate": "2026-06-02",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.7-max",
+    "providerID": "alibaba",
+    "modelID": "qwen3.7-max",
+    "title": "Qwen3.7 Max",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0025,
+      "completion": 0.0075,
+      "cache_read": 0.0005
+    },
+    "releaseDate": "2026-05-21",
+    "maxOutputTokens": 131072,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.6-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3.6-flash",
+    "title": "Qwen3.6 Flash",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00025,
+      "completion": 0.0015,
+      "cache_read": 0.000025
+    },
+    "releaseDate": "2026-04-27",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.6-27b",
+    "providerID": "alibaba",
+    "modelID": "qwen3.6-27b",
+    "title": "Qwen3.6 27B",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0006,
+      "completion": 0.0036
+    },
+    "releaseDate": "2026-04-22",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.6-35b-a3b",
+    "providerID": "alibaba",
+    "modelID": "qwen3.6-35b-a3b",
+    "title": "Qwen3.6 35B-A3B",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.000375,
+      "completion": 0.00225
+    },
+    "releaseDate": "2026-04-17",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.6-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen3.6-plus",
+    "title": "Qwen3.6 Plus",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0005,
+      "completion": 0.003,
+      "cache_read": 0.00005
+    },
+    "releaseDate": "2026-04-02",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-omni-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-omni-flash",
+    "title": "Qwen3.5 Omni Flash",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0004,
+      "completion": 0.0022
+    },
+    "releaseDate": "2026-03-30",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-omni-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-omni-plus",
+    "title": "Qwen3.5 Omni Plus",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0083
+    },
+    "releaseDate": "2026-03-30",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-122b-a10b",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-122b-a10b",
+    "title": "Qwen3.5 122B-A10B",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0004,
+      "completion": 0.0032
+    },
+    "releaseDate": "2026-02-23",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-27b",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-27b",
+    "title": "Qwen3.5 27B",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0024
+    },
+    "releaseDate": "2026-02-23",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-35b-a3b",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-35b-a3b",
+    "title": "Qwen3.5 35B-A3B",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00025,
+      "completion": 0.002
+    },
+    "releaseDate": "2026-02-23",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-flash",
+    "title": "Qwen3.5 Flash",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0001,
+      "completion": 0.0004,
+      "cache_read": 0.00001
+    },
+    "releaseDate": "2026-02-23",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-plus-character",
+    "providerID": "alibaba",
+    "modelID": "qwen-plus-character",
+    "title": "Qwen Plus Character",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0005,
+      "completion": 0.0014,
+      "cache_read": 0.0001
+    },
+    "releaseDate": "2026-01-30",
+    "maxOutputTokens": 32768
+  },
+  {
+    "id": "alibaba/qwen-flash-character",
+    "providerID": "alibaba",
+    "modelID": "qwen-flash-character",
+    "title": "Qwen Flash Character",
+    "contextLength": 32768,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00005,
+      "completion": 0.0004,
+      "cache_read": 0.00001
+    },
+    "releaseDate": "2026-01-13",
+    "maxOutputTokens": 32768
+  },
+  {
+    "id": "alibaba/qwen-mt-lite",
+    "providerID": "alibaba",
+    "modelID": "qwen-mt-lite",
+    "title": "Qwen-MT Lite",
+    "contextLength": 16384,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00012,
+      "completion": 0.00036
+    },
+    "releaseDate": "2025-11-19",
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "alibaba/qwen-mt-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen-mt-flash",
+    "title": "Qwen-MT Flash",
+    "contextLength": 16384,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00016,
+      "completion": 0.00049
+    },
+    "releaseDate": "2025-11-11",
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "alibaba/qwen3-vl-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen3-vl-plus",
+    "title": "Qwen3-VL Plus",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0002,
+      "completion": 0.0016,
+      "cache_read": 0.00004
+    },
+    "releaseDate": "2025-09-23",
+    "maxOutputTokens": 32768,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-omni-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3-omni-flash",
+    "title": "Qwen3-Omni Flash",
+    "contextLength": 65536,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00043,
+      "completion": 0.00166
+    },
+    "releaseDate": "2025-09-15",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 16384,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen-flash",
+    "title": "Qwen Flash",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00005,
+      "completion": 0.0004,
+      "cache_read": 0.00001
+    },
+    "releaseDate": "2025-07-28",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 32768,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-coder-flash",
+    "providerID": "alibaba",
+    "modelID": "qwen3-coder-flash",
+    "title": "Qwen3 Coder Flash",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0015,
+      "cache_read": 0.00006
+    },
+    "releaseDate": "2025-07-28",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-mt-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen-mt-plus",
+    "title": "Qwen-MT Plus",
+    "contextLength": 16384,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00246,
+      "completion": 0.00737
+    },
+    "releaseDate": "2025-01",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "alibaba/qwen-vl-ocr",
+    "providerID": "alibaba",
+    "modelID": "qwen-vl-ocr",
+    "title": "Qwen-VL OCR",
+    "contextLength": 38192,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00007,
+      "completion": 0.00016
+    },
+    "releaseDate": "2024-10-28",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "alibaba/qwen-max",
+    "providerID": "alibaba",
+    "modelID": "qwen-max",
+    "title": "Qwen Max",
+    "contextLength": 32768,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0016,
+      "completion": 0.0064,
+      "cache_read": 0.00032
+    },
+    "releaseDate": "2024-04-03",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen-plus",
+    "title": "Qwen Plus",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0004,
+      "completion": 0.0012,
+      "cache_read": 0.00008
+    },
+    "releaseDate": "2024-01-25",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 32768,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-plus-character-ja",
+    "providerID": "alibaba",
+    "modelID": "qwen-plus-character-ja",
+    "title": "Qwen Plus Character (Japanese)",
+    "contextLength": 8192,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0005,
+      "completion": 0.0014,
+      "cache_read": 0.0001
+    },
+    "releaseDate": "2024-01",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 512
+  },
+  {
+    "id": "alibaba/qwen3.6-max-preview",
+    "providerID": "alibaba",
+    "modelID": "qwen3.6-max-preview",
+    "title": "Qwen3.6 Max Preview (Deprecated)",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0013,
+      "completion": 0.0078,
+      "cache_read": 0.00013
+    },
+    "releaseDate": "2026-04-20",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-plus",
+    "title": "Qwen3.5 Plus (Deprecated)",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0004,
+      "completion": 0.0024
+    },
+    "releaseDate": "2026-02-16",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3.5-397b-a17b",
+    "providerID": "alibaba",
+    "modelID": "qwen3.5-397b-a17b",
+    "title": "Qwen3.5 397B-A17B (Deprecated)",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0006,
+      "completion": 0.0036
+    },
+    "releaseDate": "2026-02-15",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-max",
+    "providerID": "alibaba",
+    "modelID": "qwen3-max",
+    "title": "Qwen3 Max (Deprecated)",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0012,
+      "completion": 0.006
+    },
+    "releaseDate": "2025-09-23",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-livetranslate-flash-realtime",
+    "providerID": "alibaba",
+    "modelID": "qwen3-livetranslate-flash-realtime",
+    "title": "Qwen3-LiveTranslate Flash Realtime (Deprecated)",
+    "contextLength": 53248,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.01,
+      "completion": 0.01
+    },
+    "releaseDate": "2025-09-22",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 4096
+  },
+  {
+    "id": "alibaba/qwen3-omni-flash-realtime",
+    "providerID": "alibaba",
+    "modelID": "qwen3-omni-flash-realtime",
+    "title": "Qwen3-Omni Flash Realtime (Deprecated)",
+    "contextLength": 65536,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00052,
+      "completion": 0.00199
+    },
+    "releaseDate": "2025-09-15",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 16384,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-next-80b-a3b-thinking",
+    "providerID": "alibaba",
+    "modelID": "qwen3-next-80b-a3b-thinking",
+    "title": "Qwen3-Next 80B-A3B (Thinking) (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0005,
+      "completion": 0.006
+    },
+    "releaseDate": "2025-09",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 32768,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-next-80b-a3b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen3-next-80b-a3b-instruct",
+    "title": "Qwen3-Next 80B-A3B Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0005,
+      "completion": 0.002
+    },
+    "releaseDate": "2025-09",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 32768,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-coder-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen3-coder-plus",
+    "title": "Qwen3 Coder Plus (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.001,
+      "completion": 0.005
+    },
+    "releaseDate": "2025-07-23",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-omni-turbo-realtime",
+    "providerID": "alibaba",
+    "modelID": "qwen-omni-turbo-realtime",
+    "title": "Qwen-Omni Turbo Realtime (Deprecated)",
+    "contextLength": 32768,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00027,
+      "completion": 0.00107
+    },
+    "releaseDate": "2025-05-08",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 2048,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-14b",
+    "providerID": "alibaba",
+    "modelID": "qwen3-14b",
+    "title": "Qwen3 14B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00035,
+      "completion": 0.0014
+    },
+    "releaseDate": "2025-04",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-235b-a22b",
+    "providerID": "alibaba",
+    "modelID": "qwen3-235b-a22b",
+    "title": "Qwen3 235B-A22B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0007,
+      "completion": 0.0028
+    },
+    "releaseDate": "2025-04",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 16384,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-32b",
+    "providerID": "alibaba",
+    "modelID": "qwen3-32b",
+    "title": "Qwen3 32B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0007,
+      "completion": 0.0028
+    },
+    "releaseDate": "2025-04",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 16384,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-8b",
+    "providerID": "alibaba",
+    "modelID": "qwen3-8b",
+    "title": "Qwen3 8B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00018,
+      "completion": 0.0007
+    },
+    "releaseDate": "2025-04",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-coder-30b-a3b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen3-coder-30b-a3b-instruct",
+    "title": "Qwen3-Coder 30B-A3B Instruct (Deprecated)",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00045,
+      "completion": 0.00225
+    },
+    "releaseDate": "2025-04",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-coder-480b-a35b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen3-coder-480b-a35b-instruct",
+    "title": "Qwen3-Coder 480B-A35B Instruct (Deprecated)",
+    "contextLength": 262144,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0015,
+      "completion": 0.0075
+    },
+    "releaseDate": "2025-04",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 65536,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-vl-235b-a22b",
+    "providerID": "alibaba",
+    "modelID": "qwen3-vl-235b-a22b",
+    "title": "Qwen3-VL 235B-A22B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0007,
+      "completion": 0.0028
+    },
+    "releaseDate": "2025-04",
+    "knowledgeCutoffDate": "2025-04",
+    "maxOutputTokens": 32768,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen3-vl-30b-a3b",
+    "providerID": "alibaba",
+    "modelID": "qwen3-vl-30b-a3b",
+    "title": "Qwen3-VL 30B-A3B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0002,
+      "completion": 0.0008
+    },
+    "releaseDate": "2025-04",
+    "maxOutputTokens": 32768,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qvq-max",
+    "providerID": "alibaba",
+    "modelID": "qvq-max",
+    "title": "QVQ Max (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0012,
+      "completion": 0.0048
+    },
+    "releaseDate": "2025-03-25",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwq-plus",
+    "providerID": "alibaba",
+    "modelID": "qwq-plus",
+    "title": "QwQ Plus (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0008,
+      "completion": 0.0024
+    },
+    "releaseDate": "2025-03-05",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-omni-turbo",
+    "providerID": "alibaba",
+    "modelID": "qwen-omni-turbo",
+    "title": "Qwen-Omni Turbo (Deprecated)",
+    "contextLength": 32768,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00007,
+      "completion": 0.00027
+    },
+    "releaseDate": "2025-01-19",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 2048,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-mt-turbo",
+    "providerID": "alibaba",
+    "modelID": "qwen-mt-turbo",
+    "title": "Qwen-MT Turbo (Deprecated)",
+    "contextLength": 16384,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00016,
+      "completion": 0.00049
+    },
+    "releaseDate": "2025-01",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "alibaba/qwen2-5-omni-7b",
+    "providerID": "alibaba",
+    "modelID": "qwen2-5-omni-7b",
+    "title": "Qwen2.5-Omni 7B (Deprecated)",
+    "contextLength": 32768,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0001,
+      "completion": 0.0004
+    },
+    "releaseDate": "2024-12",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 2048,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-turbo",
+    "providerID": "alibaba",
+    "modelID": "qwen-turbo",
+    "title": "Qwen Turbo (Deprecated)",
+    "contextLength": 1000000,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      "reasoningEffort"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00005,
+      "completion": 0.0002
+    },
+    "releaseDate": "2024-11-01",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 16384,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen2-5-14b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen2-5-14b-instruct",
+    "title": "Qwen2.5 14B Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00035,
+      "completion": 0.0014
+    },
+    "releaseDate": "2024-09",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen2-5-32b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen2-5-32b-instruct",
+    "title": "Qwen2.5 32B Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0007,
+      "completion": 0.0028
+    },
+    "releaseDate": "2024-09",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen2-5-72b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen2-5-72b-instruct",
+    "title": "Qwen2.5 72B Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0056
+    },
+    "releaseDate": "2024-09",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen2-5-7b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen2-5-7b-instruct",
+    "title": "Qwen2.5 7B Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.000175,
+      "completion": 0.0007
+    },
+    "releaseDate": "2024-09",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen2-5-vl-72b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen2-5-vl-72b-instruct",
+    "title": "Qwen2.5-VL 72B Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0028,
+      "completion": 0.0084
+    },
+    "releaseDate": "2024-09",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen2-5-vl-7b-instruct",
+    "providerID": "alibaba",
+    "modelID": "qwen2-5-vl-7b-instruct",
+    "title": "Qwen2.5-VL 7B Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00035,
+      "completion": 0.00105
+    },
+    "releaseDate": "2024-09",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-vl-max",
+    "providerID": "alibaba",
+    "modelID": "qwen-vl-max",
+    "title": "Qwen-VL Max (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0008,
+      "completion": 0.0032
+    },
+    "releaseDate": "2024-04-08",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "alibaba/qwen-vl-plus",
+    "providerID": "alibaba",
+    "modelID": "qwen-vl-plus",
+    "title": "Qwen-VL Plus (Deprecated)",
+    "contextLength": 131072,
+    "source": "Alibaba Cloud",
+    "iconUrl": "/assets/providers/alibaba-logo.jpg",
+    "apiType": "openai-response-api",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00021,
+      "completion": 0.00063
+    },
+    "releaseDate": "2024-01-25",
+    "knowledgeCutoffDate": "2024-04",
+    "maxOutputTokens": 8192,
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  }
+]

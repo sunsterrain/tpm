@@ -1,0 +1,904 @@
+[
+  {
+    "id": "groq/qwen/qwen3.8-27b",
+    "providerID": "groq",
+    "modelID": "qwen/qwen3.8-27b",
+    "title": "Qwen3.8 27B",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0008,
+      "completion": 0.004
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 16384,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/openai/gpt-oss-safeguard-20b",
+    "providerID": "groq",
+    "modelID": "openai/gpt-oss-safeguard-20b",
+    "title": "Safety GPT OSS 20B",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00017,
+      "completion": 0.00036,
+      "cache_read": 0.00009
+    },
+    "releaseDate": "2025-10-29",
+    "maxOutputTokens": 65536,
+    "bodyRows": [
+      {
+        "key": "include_reasoning",
+        "value": "true",
+        "type": "boolean"
+      }
+    ],
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "groq/openai/gpt-oss-120b",
+    "providerID": "groq",
+    "modelID": "openai/gpt-oss-120b",
+    "title": "GPT OSS 120B",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00033,
+      "completion": 0.00071,
+      "cache_read": 0.00017
+    },
+    "releaseDate": "2025-08-05",
+    "knowledgeCutoffDate": "2024-06",
+    "maxOutputTokens": 65536,
+    "bodyRows": [
+      {
+        "key": "include_reasoning",
+        "value": "true",
+        "type": "boolean"
+      }
+    ],
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "groq/openai/gpt-oss-20b",
+    "providerID": "groq",
+    "modelID": "openai/gpt-oss-20b",
+    "title": "GPT OSS 20B",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00017,
+      "completion": 0.00036,
+      "cache_read": 0.00009
+    },
+    "releaseDate": "2025-08-05",
+    "knowledgeCutoffDate": "2024-06",
+    "maxOutputTokens": 65536,
+    "bodyRows": [
+      {
+        "key": "include_reasoning",
+        "value": "true",
+        "type": "boolean"
+      }
+    ],
+    "providerTools": [
+      "PROVIDER_WEB_SEARCH",
+      "PROVIDER_CODE_EXECUTION"
+    ]
+  },
+  {
+    "id": "groq/meta-llama/llama-prompt-guard-2-22m",
+    "providerID": "groq",
+    "modelID": "meta-llama/llama-prompt-guard-2-22m",
+    "title": "Llama Prompt Guard 2 22M",
+    "contextLength": 512,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00003,
+      "completion": 0.00003
+    },
+    "releaseDate": "2025-04-29",
+    "maxOutputTokens": 512,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/meta-llama/llama-prompt-guard-2-86m",
+    "providerID": "groq",
+    "modelID": "meta-llama/llama-prompt-guard-2-86m",
+    "title": "Prompt Guard 2 86M",
+    "contextLength": 512,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00004,
+      "completion": 0.00004
+    },
+    "releaseDate": "2025-04-29",
+    "maxOutputTokens": 512,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/allam-2-7b",
+    "providerID": "groq",
+    "modelID": "allam-2-7b",
+    "title": "ALLaM-2-7b",
+    "contextLength": 4096,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": false,
+    "releaseDate": "2025-01-23",
+    "maxOutputTokens": 4096,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/qwen/qwen3.6-27b",
+    "providerID": "groq",
+    "modelID": "qwen/qwen3.6-27b",
+    "title": "Qwen3.6 27B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0006,
+      "completion": 0.003,
+      "cache_read": 0.0003
+    },
+    "releaseDate": "2026-04-22",
+    "maxOutputTokens": 16384,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/moonshotai/kimi-k2-instruct-0905",
+    "providerID": "groq",
+    "modelID": "moonshotai/kimi-k2-instruct-0905",
+    "title": "Kimi K2 Instruct 0905 (Deprecated)",
+    "contextLength": 262144,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.001,
+      "completion": 0.003,
+      "cache_read": 0.0005
+    },
+    "releaseDate": "2025-09-05",
+    "knowledgeCutoffDate": "2024-10",
+    "maxOutputTokens": 16384,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/groq/compound",
+    "providerID": "groq",
+    "modelID": "groq/compound",
+    "title": "Compound (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "releaseDate": "2025-09-04",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/groq/compound-mini",
+    "providerID": "groq",
+    "modelID": "groq/compound-mini",
+    "title": "Compound Mini (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "releaseDate": "2025-09-04",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/moonshotai/kimi-k2-instruct",
+    "providerID": "groq",
+    "modelID": "moonshotai/kimi-k2-instruct",
+    "title": "Kimi K2 Instruct (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.001,
+      "completion": 0.003
+    },
+    "releaseDate": "2025-07-14",
+    "knowledgeCutoffDate": "2024-10",
+    "maxOutputTokens": 16384,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/qwen/qwen3-32b",
+    "providerID": "groq",
+    "modelID": "qwen/qwen3-32b",
+    "title": "Qwen3-32B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00029,
+      "completion": 0.00059
+    },
+    "releaseDate": "2025-06-11",
+    "maxOutputTokens": 40960,
+    "bodyRows": [
+      {
+        "key": "include_reasoning",
+        "value": "true",
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "id": "groq/meta-llama/llama-4-maverick-17b-128e-instruct",
+    "providerID": "groq",
+    "modelID": "meta-llama/llama-4-maverick-17b-128e-instruct",
+    "title": "Llama 4 Maverick 17B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0002,
+      "completion": 0.0006
+    },
+    "releaseDate": "2025-04-05",
+    "knowledgeCutoffDate": "2024-08",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/meta-llama/llama-4-scout-17b-16e-instruct",
+    "providerID": "groq",
+    "modelID": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "title": "Llama 4 Scout 17B 16E (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00011,
+      "completion": 0.00034
+    },
+    "releaseDate": "2025-04-05",
+    "knowledgeCutoffDate": "2024-08",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/meta-llama/llama-guard-4-12b",
+    "providerID": "groq",
+    "modelID": "meta-llama/llama-guard-4-12b",
+    "title": "Llama Guard 4 12B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0002,
+      "completion": 0.0002
+    },
+    "releaseDate": "2025-04-05",
+    "maxOutputTokens": 1024,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/mistral-saba-24b",
+    "providerID": "groq",
+    "modelID": "mistral-saba-24b",
+    "title": "Mistral Saba 24B (Deprecated)",
+    "contextLength": 32768,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00079,
+      "completion": 0.00079
+    },
+    "releaseDate": "2025-02-06",
+    "knowledgeCutoffDate": "2024-08",
+    "maxOutputTokens": 32768,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/deepseek-r1-distill-llama-70b",
+    "providerID": "groq",
+    "modelID": "deepseek-r1-distill-llama-70b",
+    "title": "DeepSeek R1 Distill Llama 70B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00075,
+      "completion": 0.00099
+    },
+    "releaseDate": "2025-01-20",
+    "knowledgeCutoffDate": "2024-07",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/llama-3.3-70b-versatile",
+    "providerID": "groq",
+    "modelID": "llama-3.3-70b-versatile",
+    "title": "Llama 3.3 70B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00059,
+      "completion": 0.00079
+    },
+    "releaseDate": "2024-12-06",
+    "knowledgeCutoffDate": "2023-12",
+    "maxOutputTokens": 32768,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/qwen-qwq-32b",
+    "providerID": "groq",
+    "modelID": "qwen-qwq-32b",
+    "title": "Qwen QwQ 32B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00029,
+      "completion": 0.00039
+    },
+    "releaseDate": "2024-11-27",
+    "knowledgeCutoffDate": "2024-09",
+    "maxOutputTokens": 16384,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/llama-3.1-8b-instant",
+    "providerID": "groq",
+    "modelID": "llama-3.1-8b-instant",
+    "title": "Llama 3.1 8B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00005,
+      "completion": 0.00008
+    },
+    "releaseDate": "2024-07-23",
+    "knowledgeCutoffDate": "2023-12",
+    "maxOutputTokens": 131072,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/llama-guard-3-8b",
+    "providerID": "groq",
+    "modelID": "llama-guard-3-8b",
+    "title": "Llama Guard 3 8B (Deprecated)",
+    "contextLength": 8192,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0002,
+      "completion": 0.0002
+    },
+    "releaseDate": "2024-07-23",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/gemma2-9b-it",
+    "providerID": "groq",
+    "modelID": "gemma2-9b-it",
+    "title": "Gemma 2 9B (Deprecated)",
+    "contextLength": 8192,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0002,
+      "completion": 0.0002
+    },
+    "releaseDate": "2024-06-27",
+    "knowledgeCutoffDate": "2024-06",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/llama3-70b-8192",
+    "providerID": "groq",
+    "modelID": "llama3-70b-8192",
+    "title": "Llama 3 70B (Deprecated)",
+    "contextLength": 8192,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00059,
+      "completion": 0.00079
+    },
+    "releaseDate": "2024-04-18",
+    "knowledgeCutoffDate": "2023-03",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  },
+  {
+    "id": "groq/llama3-8b-8192",
+    "providerID": "groq",
+    "modelID": "llama3-8b-8192",
+    "title": "Llama 3 8B (Deprecated)",
+    "contextLength": 8192,
+    "source": "Groq",
+    "iconUrl": "/assets/providers/groq-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": false,
+    "thinkingSupported": false,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit"
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00005,
+      "completion": 0.00008
+    },
+    "releaseDate": "2024-04-18",
+    "knowledgeCutoffDate": "2023-03",
+    "maxOutputTokens": 8192,
+    "bodyRows": []
+  }
+]

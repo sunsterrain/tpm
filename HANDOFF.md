@@ -1,0 +1,122 @@
+# TypingMind reconstruction — engineering handoff
+
+**Checkpoint: 2026-12-20, macOS.** Implementation paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
+
+## 1. Resume here
+
+**Do not promote `pass1`.** It passed an earlier test suite but predates two changes in the working package: `scripts/roles.json` and `scripts/parity.mjs`. The latest mappings have not been through a complete rebuild. The next implementation task is to generate two *fresh* candidates with the current tooling, compare them, and review the diff against the active source. Do not run the old `/tmp/rebuild-tm.sh` workflow.
+
+The objective is an independent, editable Next.js app, not a wrapper or a decompiled copy of third-party packages. The original browser distribution did not include source maps, server code, original folder names, author comments or a complete development manifest. Names are inferred. Passing selected tests does not establish exact original source or full behavioral equivalence.
+
+| State | Location | Evidence |
+|---|---|---|
+| Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
+| Active application | `source/` | 850 JS/JSX files in `modules`, 362 groups, 438 extracted declarations, 43 additional view helpers and 40 catalogs. Active modules matched the external snapshot at the pause. |
+| Verified candidate | `$WORK/pass1/next-app/source/` | 862 JS/JSX files, 362 groups, 450 extracted declarations, 43 view helpers, 40 catalogs. Passed structural checks, production build and earlier Chromium tests. Not active. |
+| Latest tools | `scripts/` | New role names and extended tests. Expanded tests ran against active `source/out`, not a fresh candidate with the new names. |
+
+### Run the active project
+
+From the workspace root, use Node 22 (tested with 22.23.5) and npm. Install on a clean machine; do not reinstall while another build is running.
+
+```sh
+cd next-app
+npm ci --legacy-peer-deps
+npx playwright install chromium  # once for browser tests
+npm run audit-source
+npm run build
+npm start
+```
+
+Open **http://localhost:3000**. In another terminal in `next-app` run `npm run test-start` with the server on port 3000. `npm test` runs its own local servers against `../src` and `source/out`; rebuild first. For source development use `npm run dev` instead of the static server. The root `npm start` delegates to this package. `npm run start:original` at the root is the old reference-server command; it needs its own http-server installation and a free port.
+
+**Startup incident:** the original root command could fail with missing `http-server`. The static server advertised `127.0.0.1`, but the app rejected HTTP on that hostname. [start.mjs](scripts/start.mjs) now binds to loopback, prints localhost and redirects 127.0.0.1 to localhost with a 307. It builds only if `source/out/index.html` is absent. If the UI appears stale, rebuild; do not edit `out` or `.next`. Stop another server on 3000 or set `PORT` for manual use. The production HTTPS rule was not disabled. Fresh Chromium loads of both local addresses reached the welcome screen in the earlier check.
+
+## 2. What was recovered and why
+
+1. Inspected the HTML, manifests, 226 JS and five CSS chunks. The root manifest describes serving the export, not building it. Evidence identified Next 16.4.6, React/React DOM 19.2.3 and Turbopack, not Webpack. Some strings belong to model catalogs, docs or sandbox tools rather than dependencies.
+2. An early hybrid implementation rebuilt three factories and reused the original bootstrap. It is archived in `legacy-wrapper/` because that approach did not produce independently maintainable application code. The active `next build source` no longer uses it. An isolated build without the reference export succeeded before the later splits; repeat after final promotion.
+3. Parsed registrations and traced `/` (110477) and `/_app` (262727). Several IDs can share one lexical factory. Recovery preserves scope, live getters and evaluation order, converts imports and lazy loaders, and recovers JSX. Installed package APIs replace identified framework internals. Examples include React, Headless UI, Lingui, date-fns, Lodash, Paddle, Lexical, react-dropzone and react-confetti-explosion. Fused editor logic was separated from Lexical while keeping custom nodes, draft synchronization, toolbar and Markdown conversion.
+4. Addressed SSR access to browser storage, media queries and lifecycle handlers, circular imports, provider aliases and drag hooks. Import order mattered. A blanket formatting pass exposed a Turbopack parser crash in a bundled date helper; replacing it with the package resolved the build. See the archived record for the incident sequence.
+5. Classified the original 325 numbered files by UI labels, data, callers and behavior. Split large scopes into declaration files and render functions, retaining hook ordering and owner state. A tag check caught lowercase HTML getting renamed and React components becoming intrinsic tags. Directory casing and duplicate basenames also caused false matches on macOS. Checks now compare actual paths. The 15,042 reported rename operations are not proof of exact historical names.
+6. December 20: preserved a snapshot, reconstructed the seven flat adapters, added isolated regeneration and stage-only guards, made source auditing recursive, recorded top-level binding mappings, and added conservative import cleanup. The former temporary baseline was gone. An interrupted first run reached compilation; its module files matched the active files on disk, but it was not a verified candidate. A subsequent `pass1` completed successfully.
+
+## 3. Code map
+
+| Entry | Responsibility |
+|---|---|
+| [Home route](source/pages/index.jsx), [app](source/pages/_app.jsx), [providers](source/modules/AppProviders.jsx) | Suspended organization, public-chat gate, workspace selection, global providers and CSS. |
+| [ChatPage](source/modules/ChatPage.jsx), [workspace](source/modules/ChatPageParts/ChatWorkspace.jsx), [composer](source/modules/ChatPageParts/ChatComposer.jsx) | Shared declarations and initialization, active chat and controller state, input and message lifecycle. View helpers are under `ChatWorkspaceViews/` and `ChatComposerViews/` beside the owners. |
+| [Chat utilities](source/modules/ChatUtilities.jsx), [storage](source/modules/Storage.jsx), [chat storage](source/modules/ChatStorage.jsx) | Utility exports, persisted state, IndexedDB and localStorage. The active version still has misleading `read…` names. The candidate moves 18 mutation helpers to `modules/migrations/`. Do not change persisted keys or migration markers when renaming. |
+| [Canvas](source/modules/Canvas.jsx), [editor](source/modules/CanvasParts/MarkdownEditor.jsx), [toolbar](source/modules/CanvasParts/EditorToolbar.jsx), [sync](source/modules/CanvasParts/DraftSync.jsx) | Rich editor and Markdown switching. Preserve focus, refs, undo history, rewrite behavior and update tags. |
+| [Response generator](source/modules/ModelResponseParts/ModelResponseGenerator.jsx), [MCP](source/modules/ModelResponseParts/MCPClient.jsx), [providers](source/modules/providers/) | Streaming, tools, provider requests and settings. The presence of a client is not evidence of a working remote account. |
+| [Agents](source/modules/AgentsParts/AgentEditor.jsx), [models](source/modules/ModelsParts/CustomModelEditor.jsx), [plugins](source/modules/PluginsParts/PluginEditor.jsx) | Lazy feature entry points. Inspect each parent module for initialization and shared exports. |
+| [Recovery manifest](source/recovery.json), [catalogs](source/modules/catalogs/), [styles](source/styles/site.css) | Mapping, static data and recovered CSS. `source/public` also contains media, worker resources and 28 opaque toolbox/preview payloads. These are not reconstructed library sources. |
+
+The split is incomplete. Some parent modules still own many shared variables; extracted functions may import from their parents. Avoid moving eager reads across cycles. React hooks belong to the original owner unless their lifecycle is intentionally redesigned. Do not assume a `SectionN` suffix identifies a distinct original source file.
+
+## 4. Local evidence and backups
+
+These are local-only paths, not prerequisites for a new machine. Set them in the shell only if they exist:
+
+```sh
+BACKUP="$HOME/Downloads/typingmind-checkpoint.Oi01ka"
+WORK="$HOME/Downloads/typingmind-recovery.xoVv4v"
+```
+
+- BACKUP contains the pre-staging scripts, package files, docs, source modules, manifest, pages, styles, public assets and Next config. Its old recovery command is unsafe. The active modules matched this backup at the checkpoint.
+- WORK/baseline: stopped during compilation; useful for comparison, not a success. WORK/labels: intermediate naming investigation. WORK/expanded.log: expanded tests of the active build.
+- WORK/pass1/next-app: complete earlier candidate including flat/, flat.json and source/. WORK/pass1/verified.sha256 contains **209140ef5090b34fe8f2641dab258a5f336f59dd57aef75d7d34050eee9b039c**. This is not the hash of the latest scripts or live application.
+
+## 5. Recovery pipeline and December 20 changes
+
+The previous command wrote flat files into the live nested tree. Its cleanup could remove good outputs after a partial conversion. The temporary flat baseline from December 17 was no longer available, so the seven hand-maintained adapter inputs were reconstructed from the active project and preserved under [scripts/adapters](scripts/adapters/). `Highlight.jsx` there imports the *flat* theme export, not the later semantic alias. Edit these inputs if a replacement must survive regeneration.
+
+The [new driver](scripts/regenerate.mjs) takes explicit input and output paths. It refuses an output inside the project or original input and requires a **new** destination with an existing parent. Its build-ID check is specific to the supplied export. The [stage guard](scripts/stage-only.mjs) protects first-pass writers against accidental direct invocation. It is an accident-prevention measure, not a sandbox. Do not manually set `RECOVERY_STAGE`.
+
+1. Create a scratch sibling layout: `<destination>/src` is a **symlink to the original export**; `<destination>/next-app` is a copy of package files, scripts, installed dependencies, route files and Next config. Never write through the symlink. Plan for disk space for multiple builds. The driver copies `node_modules` rather than testing a clean install.
+2. [prepare](scripts/prepare.mjs) copies static assets, fixes media URLs in CSS and supplies the PDF worker. It excludes the reference HTML, `_next` runtime and installers. [map](scripts/map.mjs), [analyze](scripts/analyze.mjs), [recover](scripts/recover.mjs), [vendors](scripts/vendors.mjs) and [canvas](scripts/canvas.mjs) identify module groups, route factories and package boundaries, reconstruct JSX and dynamic imports, and preserve embedded data. [adjust](scripts/adjust.mjs) applies browser guards, cycle fixes and route splits. Prettier formats this first stage. The driver retains it in `flat/` and `flat.json` for inspection.
+3. [restore](scripts/restore.mjs) uses [names](scripts/names.json), [folders](scripts/folders.json), [roles](scripts/roles.json) and [utility names](scripts/utility-names.json) for scoped renames, feature splits and data extraction. The candidate manifest records top-level bindings by module for tracing generated names back to the original local identifiers.
+4. [views](scripts/views.mjs) extracts render helpers. [simplify](scripts/simplify.mjs) resolves individual UI aliases. [tidy](scripts/tidy.mjs) removes unused import specifiers while retaining bare imports for side effects. Verify cycles before removing those imports.
+5. [check-tags](scripts/check-tags.mjs) compares intrinsic JSX counts. [check-tree](scripts/check-tree.mjs) inspects local imports and selected missing bindings. The driver then installs the candidate manifest, builds the candidate and runs [parity](scripts/parity.mjs). Only after success does it write verified.sha256. No live files are promoted.
+
+## 6. Reproduce safely on any machine
+
+Run from next-app after installing dependencies and Chromium. Keep the sibling distribution available. The output parent must exist; each destination must not exist. Do not use the project, the reference tree, or another candidate as output. Keep logs of each invocation.
+
+```sh
+RUN=$(mktemp -d "$HOME/Downloads/typingmind-review.XXXXXX")
+echo "$RUN"
+npm run recover -- --input ../src --output "$RUN/a" &&
+npm run recover -- --input ../src --output "$RUN/b" &&
+cmp "$RUN/a/verified.sha256" "$RUN/b/verified.sha256" &&
+diff -qr "$RUN/a/next-app/source/modules" "$RUN/b/next-app/source/modules"
+# Review expected changes separately. A nonzero diff here can mean intentional changes.
+diff -qr source/modules "$RUN/a/next-app/source/modules"
+```
+
+The digest covers sorted relative paths and bytes of modules, pages, public assets, styles, Next config and recovery.json. It excludes the generator scripts, dependency tree, .next and out. Identical digests are evidence of source repeatability, not identical generated bundles. A missing verification marker means the candidate is unverified. Preserve failed logs and retry with a new destination. Never override the stage guard. If the build ID changes, re-map and review boundaries rather than bypassing the check.
+
+## 7. Verification and limitations
+
+- pass1 reported 15,042 rename operations, 1,760 UI alias replacements, 1,408 unused import bindings removed, 9,471 matching intrinsic tags and zero reported structural issues in 862 files. The production build passed. These checks do not prove semantic identity.
+- The earlier browser suite compared 49 landing buttons, 33 trial buttons, 296 characters of trial-screen text, multiline typing and the same four-line rich editor draft. External requests were blocked. Initial differences included rotating promotional content, trial dismissal timing and randomized landing variants. The test fixes the variant and waits for the UI.
+- The latest suite also compared a same-origin reload (four lines restored), a 390 × 844 dark viewport (input visible and fitting), and direct /404.html navigation (matching text, HTTP 200 from the static server). The expanded log is for the **active** build. The explicit file is not a test of unknown-route HTTP status. These are not screenshots, complete accessibility tests, or proof of live integrations.
+- Still uncertain: dependency versions without banners, inferred names, unused or fused vendor code, service worker offline behavior, other platforms, account-specific flows, streaming, sync, billing and optional tools. Never use production credentials in test profiles.
+
+## 8. Promotion and rollback
+
+No automatic promotion exists. Before promotion, stop the local server and preserve a fresh copy of the active source, scripts and package files. Verify both candidate markers and inspect changes including manual edits, pages, public payloads and styles. Reconcile manual changes in the generator inputs or explicitly port them. Test the reviewed tree in isolation before switching. Keep modules and their matching recovery.json together. Do not replace the package directory wholesale or copy the candidate's src symlink over the reference export.
+
+Keep the old source on the same filesystem so it can be restored by rename. After switching, rerun audit-source, build, test, start and test-start. On failure move the rejected tree aside, restore the saved source and matching configuration, rebuild and check localhost again. A failed staging run left active modules unchanged; a controlled post-promotion rollback rehearsal remains outstanding.
+
+## 9. Remaining work in priority order
+
+1. **Validate the latest generator twice.** The user paused immediately after adding the remaining chat UI roles and expanding the browser checks. Verify the new role guesses against call sites and translations, regenerate, compare digests and review diffs before promotion. Keep a reproducible failure case for rejected destinations and interrupted runs.
+2. **Finish semantic recovery.** Inspect generic icon sets, `WidthHeightView*`, `_View*`, `SectionN`, one-letter API properties and long prop lists. Use JSX consumers, English catalog strings, storage keys, request types and original binding maps. Record ambiguous names and avoid inventing original provenance. Audit the inferred search-provider icons, migration names, and loader map before treating them as confirmed.
+3. **Improve maintainability without changing behavior.** Split initialization, composer state, shared formatting, controller and model generation methods only when ownership is clear. Replace alias chains with named imports after checking lazy routes and cycles. Avoid moving React hooks across component boundaries, losing focus, changing key order or duplicating stores. Format in small batches with a build; blanket formatting previously exposed a compiler issue in an embedded date helper.
+4. **Expand tests.** Compare chat switching, raw Markdown, undo/redo, locale switching, search, model/agent/plugin settings, attachments, mocked streaming replies, cancellation and failures. Check screenshots with deterministic animation and first-run state. Test redirects with queries and deep paths. Assert actual production missing-route status separately from direct `/404.html` loading.
+5. **Review dependencies and deployment.** Validate package substitutions, licenses, executable toolbox resources, offline fallback and missing desktop assets. Test remote integrations only with authorization and isolated test credentials. Never put secrets in fixtures, traces or this guide.
+6. **After reviewed promotion**, run a clean locked install and an independent build without `../src` or `legacy-wrapper/`. Update this file and the README with candidate hashes, test results, known deviations and the promotion date.
+
+**Pause boundary:** application code and generated output were not changed during this documentation request. Resume implementation only when asked.

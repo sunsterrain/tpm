@@ -1,0 +1,6524 @@
+{
+  "modules": {
+    "414": {
+      "name": "ImportIcon",
+      "ids": [
+        414
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ImportIcon.jsx"
+    },
+    "996": {
+      "name": "MfaMethodChooser",
+      "ids": [
+        996
+      ],
+      "imports": [
+        357287,
+        291182,
+        253056,
+        975705,
+        789309,
+        971910,
+        182952,
+        401396,
+        410026,
+        268601
+      ],
+      "path": "modules/account/MfaMethodChooser.jsx"
+    },
+    "7184": {
+      "name": "PluginOAuthCredentialsForm",
+      "ids": [
+        253400,
+        357363,
+        7184
+      ],
+      "imports": [
+        244703,
+        669104,
+        114801,
+        225191,
+        261146,
+        243435,
+        598787,
+        687513,
+        445580,
+        785185,
+        113979,
+        325273,
+        253056,
+        975705,
+        904976,
+        971910,
+        268601
+      ],
+      "path": "modules/plugins/PluginOAuthCredentialsForm.jsx",
+      "parts": [
+        "plugins/PluginOAuthCredentialsFormParts/PluginOAuthCredentialsFormView.jsx"
+      ]
+    },
+    "12064": {
+      "name": "StyledTextarea",
+      "ids": [
+        12064
+      ],
+      "imports": [
+        847808,
+        268601
+      ],
+      "path": "modules/ui/StyledTextarea.jsx"
+    },
+    "14864": {
+      "name": "Account",
+      "ids": [
+        14864,
+        622371,
+        188633,
+        777297,
+        621387,
+        279413,
+        297224,
+        673387,
+        839701,
+        123979,
+        703515,
+        250370,
+        249825
+      ],
+      "imports": [
+        767481,
+        524572,
+        833537,
+        168106,
+        298484,
+        147610,
+        409185,
+        294728,
+        101275,
+        253056,
+        566406,
+        779813,
+        442424,
+        439545,
+        975541,
+        405401,
+        796760,
+        385375,
+        690106,
+        273046,
+        372781,
+        273910,
+        350855,
+        797493,
+        888163,
+        644894,
+        561318,
+        114114,
+        386446,
+        205872,
+        240077,
+        925313,
+        250017,
+        975705,
+        35099,
+        115520,
+        113979,
+        725893,
+        178491,
+        997256,
+        357287,
+        325728,
+        935477,
+        683509,
+        924573,
+        304385,
+        25972,
+        796280,
+        702278,
+        728208,
+        30522,
+        83630,
+        847808,
+        722205,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/Account.jsx",
+      "parts": [
+        "AccountParts/CloudSyncSettings.jsx",
+        "AccountParts/CloudFiles.jsx",
+        "AccountParts/CloudStorageTitleButtonView.jsx",
+        "AccountParts/CloudSubscription.jsx",
+        "AccountParts/CloudSyncStripeSubscriptionItemView.jsx",
+        "AccountParts/AccountView.jsx",
+        "AccountParts/DeleteCloudSyncAccountDialogView.jsx",
+        "AccountParts/SettingsSyncOptionCheckboxView.jsx",
+        "AccountParts/SettingsCloudAccountSyncButtonView.jsx",
+        "AccountParts/TextIsDisabledView.jsx",
+        "AccountParts/SettingsReferralLinkInputView.jsx",
+        "AccountParts/SharedLinks.jsx",
+        "AccountParts/CloudSyncTabListView.jsx"
+      ]
+    },
+    "26652": {
+      "name": "ModelContextProtocolIcon",
+      "ids": [
+        26652
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ModelContextProtocolIcon.jsx"
+    },
+    "29168": {
+      "name": "PluginImportAndValidation",
+      "ids": [
+        29168
+      ],
+      "imports": [
+        509792
+      ],
+      "path": "modules/plugins/PluginImportAndValidation.jsx"
+    },
+    "29221": {
+      "name": "SkillResourcesTree",
+      "ids": [
+        29221
+      ],
+      "imports": [
+        205872,
+        298769,
+        357287,
+        289436,
+        702278,
+        975705,
+        300307,
+        259488,
+        971910,
+        268601
+      ],
+      "path": "modules/agents/SkillResourcesTree.jsx"
+    },
+    "30522": {
+      "name": "ModularGridIcon",
+      "ids": [
+        30522
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ModularGridIcon.jsx"
+    },
+    "33594": {
+      "name": "LinkIcon",
+      "ids": [
+        33594
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/LinkIcon.jsx"
+    },
+    "35298": {
+      "name": "PdfTextExtraction",
+      "ids": [
+        35298
+      ],
+      "imports": [],
+      "path": "modules/attachments/PdfTextExtraction.jsx"
+    },
+    "39792": {
+      "name": "Files",
+      "ids": [
+        39792
+      ],
+      "imports": [
+        357287,
+        566406,
+        471114,
+        595192,
+        253056,
+        975705,
+        35099,
+        49471,
+        115520,
+        442424,
+        372781,
+        971910,
+        670245,
+        268601
+      ],
+      "path": "modules/Files.jsx",
+      "parts": []
+    },
+    "47733": {
+      "name": "UserCharactersHook",
+      "ids": [
+        47733
+      ],
+      "imports": [
+        580495,
+        101275,
+        975705
+      ],
+      "path": "modules/agents/UserCharactersHook.jsx"
+    },
+    "48048": {
+      "name": "DynamicContextManager",
+      "ids": [
+        48048
+      ],
+      "imports": [
+        357287,
+        251074,
+        182504,
+        584256,
+        942505
+      ],
+      "path": "modules/plugins/DynamicContextManager.jsx"
+    },
+    "49265": {
+      "name": "ScrollIcon",
+      "ids": [
+        49265
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ScrollIcon.jsx"
+    },
+    "49471": {
+      "name": "SkillArchiveUtilities",
+      "ids": [
+        49471,
+        467351,
+        899041,
+        793068
+      ],
+      "imports": [
+        226000,
+        244703,
+        357287,
+        670245,
+        35099,
+        979168,
+        644772,
+        20784,
+        127579,
+        101275,
+        975705,
+        786904,
+        113979,
+        686899,
+        524572,
+        971910
+      ],
+      "path": "modules/agents/SkillArchiveUtilities.jsx",
+      "parts": [
+        "agents/SkillArchiveUtilitiesParts/handleInputZipAllPaths.jsx",
+        "agents/SkillArchiveUtilitiesParts/handleFile2.jsx",
+        "agents/SkillArchiveUtilitiesParts/handleUrls.jsx",
+        "agents/SkillArchiveUtilitiesParts/handleMetadataSourceUUID.jsx",
+        "agents/SkillArchiveUtilitiesParts/handleMetadataSourceUUID2.jsx",
+        "agents/SkillArchiveUtilitiesParts/handleItems.jsx"
+      ]
+    },
+    "49481": {
+      "name": "ItalianTranslations",
+      "ids": [
+        49481
+      ],
+      "imports": [],
+      "path": "modules/locales/ItalianTranslations.jsx",
+      "parts": []
+    },
+    "55001": {
+      "name": "TextDirectionHook",
+      "ids": [
+        55001
+      ],
+      "imports": [
+        464938,
+        971910
+      ],
+      "path": "modules/i18n/TextDirectionHook.jsx"
+    },
+    "57470": {
+      "name": "ArchiveBoxIcon",
+      "ids": [
+        57470
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ArchiveBoxIcon.jsx"
+    },
+    "58678": {
+      "name": "SaleBanner",
+      "ids": [
+        58678
+      ],
+      "imports": [
+        617292,
+        797493,
+        87365,
+        975705,
+        493587,
+        123738,
+        976567,
+        971910,
+        331304,
+        268601
+      ],
+      "path": "modules/marketing/SaleBanner.jsx"
+    },
+    "58764": {
+      "name": "DatabaseIcon",
+      "ids": [
+        58764
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/DatabaseIcon.jsx"
+    },
+    "61506": {
+      "name": "WebpAssetFilenameCatalog",
+      "ids": [
+        61506
+      ],
+      "imports": [],
+      "path": "modules/data/WebpAssetFilenameCatalog.jsx"
+    },
+    "66916": {
+      "name": "ChatStorage",
+      "ids": [
+        339188,
+        833537,
+        937520,
+        264984,
+        817976,
+        70295,
+        453730,
+        20784,
+        626235,
+        665042,
+        14814,
+        924573,
+        222560,
+        310821,
+        119805,
+        66916,
+        556741,
+        81467
+      ],
+      "imports": [
+        182504,
+        524572,
+        476868,
+        357287,
+        580495,
+        268601
+      ],
+      "path": "modules/ChatStorage.jsx",
+      "parts": []
+    },
+    "74487": {
+      "name": "EndpointReachabilityCheck",
+      "ids": [
+        74487
+      ],
+      "imports": [],
+      "path": "modules/providers/EndpointReachabilityCheck.jsx"
+    },
+    "76064": {
+      "name": "MicrophoneIcon",
+      "ids": [
+        76064
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/MicrophoneIcon.jsx"
+    },
+    "79478": {
+      "name": "PublicSiteRouting",
+      "ids": [
+        79478
+      ],
+      "imports": [
+        178825
+      ],
+      "path": "modules/i18n/PublicSiteRouting.jsx"
+    },
+    "83630": {
+      "name": "Session",
+      "ids": [
+        83630,
+        65205
+      ],
+      "imports": [
+        817976,
+        332840,
+        618584,
+        520666,
+        328649,
+        218772,
+        226000,
+        386446,
+        70295,
+        645825,
+        786904,
+        47733,
+        69202,
+        971910,
+        35099,
+        707810,
+        580495,
+        101275,
+        413266,
+        433550,
+        305994,
+        566406,
+        357287,
+        975705,
+        567815,
+        273046,
+        265689,
+        476868,
+        670245,
+        737300,
+        81467,
+        20784,
+        667788,
+        102201,
+        268601
+      ],
+      "path": "modules/Session.jsx",
+      "parts": [
+        "SessionParts/handleRemoteResponsesLocalResponses.jsx",
+        "SessionParts/handleRemoteMessagesLocalMessages.jsx",
+        "SessionParts/handleSyncQueueRefRerunRequestedRef.jsx",
+        "SessionParts/handleChatsEpoch.jsx",
+        "SessionParts/handleChatUploadsAckedChatIDs.jsx",
+        "SessionParts/handleEpochUpdatedChats.jsx"
+      ]
+    },
+    "84356": {
+      "name": "OAuthClient",
+      "ids": [
+        84356,
+        248707
+      ],
+      "imports": [
+        226000,
+        357287,
+        101275,
+        833792,
+        18350,
+        524572,
+        768958,
+        677390,
+        757222,
+        975705,
+        548041,
+        127579,
+        670245
+      ],
+      "path": "modules/plugins/OAuthClient.jsx",
+      "parts": [
+        "plugins/OAuthClientParts/handleClientInfoMcpConnection.jsx"
+      ]
+    },
+    "87365": {
+      "name": "ArrowRightIcon",
+      "ids": [
+        87365
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ArrowRightIcon.jsx"
+    },
+    "87592": {
+      "name": "ImageAltTextToggle",
+      "ids": [
+        87592
+      ],
+      "imports": [
+        634581,
+        371062,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/ImageAltTextToggle.jsx"
+    },
+    "88494": {
+      "name": "NotificationSound",
+      "ids": [
+        88494
+      ],
+      "imports": [],
+      "path": "modules/NotificationSound.jsx",
+      "parts": []
+    },
+    "89903": {
+      "name": "ModelParametersEditor",
+      "ids": [
+        89903
+      ],
+      "imports": [
+        236910,
+        676982,
+        357287,
+        707537,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/providers/ModelParametersEditor.jsx",
+      "parts": [
+        "providers/ModelParametersEditorParts/JsonEditorTextareaView.jsx"
+      ]
+    },
+    "92589": {
+      "name": "McpConnectorDialog",
+      "ids": [
+        92589
+      ],
+      "imports": [
+        248707,
+        986561,
+        677390,
+        250017,
+        548041,
+        925313,
+        725893,
+        127579,
+        294147,
+        446322,
+        188718,
+        339295,
+        521365,
+        924573,
+        84356,
+        357287,
+        218094,
+        253056,
+        442424,
+        975705,
+        664265,
+        372781,
+        273046,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/plugins/McpConnectorDialog.jsx",
+      "parts": [
+        "plugins/McpConnectorDialogParts/ConnectorDialog.jsx"
+      ]
+    },
+    "99635": {
+      "name": "PluginIdentity",
+      "ids": [
+        99635
+      ],
+      "imports": [],
+      "path": "modules/plugins/PluginIdentity.jsx"
+    },
+    "101214": {
+      "name": "EyeOffIcon",
+      "ids": [
+        101214
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/EyeOffIcon.jsx"
+    },
+    "101275": {
+      "name": "LocalState",
+      "ids": [
+        101275,
+        710627
+      ],
+      "imports": [
+        265689,
+        975705
+      ],
+      "path": "modules/LocalState.jsx"
+    },
+    "102201": {
+      "name": "EventEmitterAdapter",
+      "ids": [
+        102201
+      ],
+      "imports": [
+        876266
+      ],
+      "path": "modules/state/EventEmitterAdapter.jsx"
+    },
+    "104671": {
+      "name": "ScreenWakeLockAndIcon",
+      "ids": [
+        859211,
+        104671
+      ],
+      "imports": [
+        268601,
+        975705
+      ],
+      "path": "modules/state/ScreenWakeLockAndIcon.jsx"
+    },
+    "107423": {
+      "name": "PasskeyManagement",
+      "ids": [
+        107423
+      ],
+      "imports": [
+        357287,
+        291182,
+        222560,
+        971910,
+        268601
+      ],
+      "path": "modules/account/PasskeyManagement.jsx"
+    },
+    "109783": {
+      "name": "OverlappingSquaresIcon",
+      "ids": [
+        109783
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/OverlappingSquaresIcon.jsx"
+    },
+    "110477": {
+      "name": "ChatPage",
+      "ids": [
+        110477
+      ],
+      "imports": [
+        827264,
+        957712,
+        668527,
+        265689,
+        821639,
+        616174,
+        895555,
+        128860,
+        414436,
+        996,
+        954896,
+        897004,
+        516421,
+        369689,
+        595192,
+        591849,
+        737300,
+        81467,
+        102201,
+        104671,
+        370589,
+        673387,
+        123979,
+        703515,
+        360126,
+        250370,
+        293889,
+        330464,
+        439545,
+        371062,
+        297224,
+        291521,
+        583961,
+        469201,
+        789336,
+        364039,
+        294728,
+        538268,
+        957789,
+        612545,
+        324683,
+        973792,
+        39433,
+        873518,
+        168106,
+        621387,
+        242830,
+        492116,
+        931240,
+        29221,
+        253400,
+        500125,
+        164879,
+        409185,
+        205872,
+        147610,
+        265161,
+        535674,
+        833537,
+        548914,
+        325728,
+        545244,
+        109783,
+        807140,
+        202367,
+        438250,
+        687694,
+        261211,
+        112188,
+        329420,
+        462076,
+        119805,
+        509629,
+        310346,
+        70295,
+        644772,
+        838210,
+        620719,
+        413266,
+        580495,
+        984069,
+        317912,
+        182952,
+        725893,
+        899274,
+        556741,
+        786904,
+        30522,
+        375870,
+        268122,
+        199244,
+        563974,
+        110484,
+        357829,
+        325009,
+        221602,
+        811368,
+        478787,
+        458065,
+        635957,
+        25972,
+        797451,
+        74487,
+        524572,
+        550266,
+        979168,
+        955255,
+        559386,
+        471789,
+        683258,
+        236910,
+        520666,
+        47105,
+        328649,
+        747799,
+        530072,
+        409231,
+        147282,
+        930931,
+        392274,
+        667788,
+        453730,
+        963510,
+        707537,
+        66916,
+        188633,
+        471114,
+        995051,
+        982939,
+        779813,
+        947795,
+        203537,
+        588382,
+        381953,
+        476868,
+        206137,
+        49471,
+        618584,
+        84356,
+        99635,
+        909325,
+        645825,
+        346585,
+        76064,
+        328646,
+        125889,
+        847808,
+        574905,
+        564786,
+        919431,
+        340744,
+        413172,
+        385375,
+        250017,
+        317948,
+        298484,
+        33594,
+        962574,
+        585314,
+        20784,
+        62150,
+        55001,
+        101214,
+        69202,
+        965033,
+        997149,
+        401396,
+        536452,
+        346919,
+        825452,
+        65205,
+        245478,
+        12064,
+        892251,
+        89903,
+        624034,
+        676982,
+        325273,
+        850911,
+        124916,
+        992709,
+        629649,
+        271478,
+        682906,
+        827047,
+        321245,
+        598787,
+        472973,
+        569096,
+        931601,
+        936593,
+        995776,
+        642897,
+        446322,
+        777297,
+        354900,
+        877834,
+        131775,
+        115520,
+        218094,
+        476831,
+        312396,
+        498582,
+        245010,
+        572743,
+        291182,
+        170824,
+        549998,
+        528215,
+        442203,
+        797493,
+        924573,
+        35099,
+        686899,
+        109844,
+        222560,
+        792681,
+        602119,
+        935477,
+        796280,
+        644894,
+        313621,
+        273910,
+        958581,
+        386446,
+        702278,
+        279983,
+        648876,
+        907760,
+        955061,
+        286691,
+        944967,
+        30479,
+        552304,
+        328424,
+        374463,
+        244703,
+        339188,
+        566406,
+        359828,
+        349441,
+        464938,
+        587200,
+        240077,
+        935404,
+        339295,
+        854902,
+        942106,
+        298769,
+        328041,
+        980425,
+        510802,
+        218772,
+        868334,
+        642459,
+        446666,
+        528347,
+        47733,
+        113979,
+        266757,
+        420059,
+        528073,
+        722205,
+        182817,
+        622371,
+        521365,
+        665042,
+        163655,
+        796760,
+        561467,
+        528625,
+        729368,
+        431748,
+        683509,
+        261146,
+        49265,
+        951537,
+        310821,
+        176777,
+        464165,
+        917539,
+        238018,
+        414,
+        243435,
+        950037,
+        327276,
+        790561,
+        289436,
+        722923,
+        731262,
+        554935,
+        687513,
+        188718,
+        492810,
+        976709,
+        975541,
+        405401,
+        210764,
+        57470,
+        240354,
+        355859,
+        561318,
+        178825,
+        690106,
+        767481,
+        353976,
+        87365,
+        728208,
+        493587,
+        123738,
+        976567,
+        201639,
+        474431,
+        187745,
+        79478,
+        757618,
+        331304,
+        357287,
+        101275,
+        839701,
+        925313,
+        253056,
+        83630,
+        249825,
+        279413,
+        14864,
+        442424,
+        372781,
+        975705,
+        654495,
+        273046,
+        9000004,
+        971910,
+        670245,
+        984158,
+        430947,
+        268601
+      ],
+      "path": "modules/ChatPage.jsx",
+      "parts": [
+        "ChatPageParts/CloudStorageLimitDialog.jsx",
+        "ChatPageParts/ChatPageView2.jsx",
+        "ChatPageParts/ChatPageView3.jsx",
+        "ChatPageParts/PromotionView.jsx",
+        "ChatPageParts/PricingSaleHeadlinePanelView.jsx",
+        "ChatPageParts/frequentlyAskedQuestions.jsx",
+        "ChatPageParts/ShowTitleView.jsx",
+        "ChatPageParts/UpgradeLicenseButtonView.jsx",
+        "ChatPageParts/reviewAvatarPositions.jsx",
+        "ChatPageParts/TestimonialShowSourceView.jsx",
+        "ChatPageParts/customerReviews.jsx",
+        "ChatPageParts/WidthHeightView3.jsx",
+        "ChatPageParts/WidthHeightView6.jsx",
+        "ChatPageParts/WidthHeightView7.jsx",
+        "ChatPageParts/licensePlans.jsx",
+        "ChatPageParts/planFeatures.jsx",
+        "ChatPageParts/pricingSections.jsx",
+        "ChatPageParts/LicensePricing.jsx",
+        "ChatPageParts/ChatPageView6.jsx",
+        "ChatPageParts/PlansRenderBuyButtonView.jsx",
+        "ChatPageParts/ToggleThinkingButtonView.jsx",
+        "ChatPageParts/ChatPageView9.jsx",
+        "ChatPageParts/AgentCombobox.jsx",
+        "ChatPageParts/AgentMemoriesPopoverView.jsx",
+        "ChatPageParts/CurrentCharacter.jsx",
+        "ChatPageParts/ChatRightPanelView.jsx",
+        "ChatPageParts/InputLanguageView.jsx",
+        "ChatPageParts/ToolCallDetails.jsx",
+        "ChatPageParts/MessageUserAvatarButtonView.jsx",
+        "ChatPageParts/GroupExpandedView.jsx",
+        "ChatPageParts/ChatAvatarContainerView.jsx",
+        "ChatPageParts/ModelSearchInputView.jsx",
+        "ChatPageParts/FinalizeResponseResetPromptButtonView.jsx",
+        "ChatPageParts/LoadingIsAssistantTypingView.jsx",
+        "ChatPageParts/ResponseDeltaMessageView.jsx",
+        "ChatPageParts/ResponseItem.jsx",
+        "ChatPageParts/MultiResponseGroup.jsx",
+        "ChatPageParts/CharacterSummary.jsx",
+        "ChatPageParts/ChatSnapshotViewerDialogView.jsx",
+        "ChatPageParts/ContextLengthLimitButtonView.jsx",
+        "ChatPageParts/TrustConnection.jsx",
+        "ChatPageParts/MfaLogin.jsx",
+        "ChatPageParts/OrgLoginGoogleButtonView.jsx",
+        "ChatPageParts/OrgLoginSsoConnectionButtonView.jsx",
+        "ChatPageParts/handlePathBody2.jsx",
+        "ChatPageParts/OrganizationLogin.jsx",
+        "ChatPageParts/LoginButtonView.jsx",
+        "ChatPageParts/AdminAccountMenuButtonView.jsx",
+        "ChatPageParts/HostConfigSmallView.jsx",
+        "ChatPageParts/useKeyboardShortcut.jsx",
+        "ChatPageParts/ChatMinimap.jsx",
+        "ChatPageParts/ConversationStart.jsx",
+        "ChatPageParts/DynamicContextResultsExpandButtonView.jsx",
+        "ChatPageParts/ToggleKbButtonView.jsx",
+        "ChatPageParts/PinnedCharacters.jsx",
+        "ChatPageParts/ModelSettingsDialog.jsx",
+        "ChatPageParts/ResponseStatsDialog.jsx",
+        "ChatPageParts/OutputCustomInstructionsSettingContainerView.jsx",
+        "ChatPageParts/OutputFormatSettings.jsx",
+        "ChatPageParts/OutputLanguageSettings.jsx",
+        "ChatPageParts/OutputToneSettingContainerView.jsx",
+        "ChatPageParts/OutputWritingSettingContainerView.jsx",
+        "ChatPageParts/OutputSettingsDialogView.jsx",
+        "ChatPageParts/ProjectInfo.jsx",
+        "ChatPageParts/ChatPageView18.jsx",
+        "ChatPageParts/ChatSearch.jsx",
+        "ChatPageParts/BulkChatActions.jsx",
+        "ChatPageParts/ShareArtifact.jsx",
+        "ChatPageParts/SideChat.jsx",
+        "ChatPageParts/SelectionPanel.jsx",
+        "ChatPageParts/EffortView.jsx",
+        "ChatPageParts/ToggleThinkingButtonView2.jsx",
+        "ChatPageParts/DelayEnterView.jsx",
+        "ChatPageParts/VoiceInputButtonView.jsx",
+        "ChatPageParts/ChatUploads.jsx",
+        "ChatPageParts/CorsErrorEnableProxyButtonView.jsx",
+        "ChatPageParts/ChatTitleMenuContainerView.jsx",
+        "ChatPageParts/ChatLimitsDialog.jsx",
+        "ChatPageParts/ForceRenderView.jsx",
+        "ChatPageParts/MessageHistory.jsx",
+        "ChatPageParts/ProviderFormField.jsx",
+        "ChatPageParts/ApiKeyProviders.jsx",
+        "ChatPageParts/ChatPageView20.jsx",
+        "ChatPageParts/ChatPageView21.jsx",
+        "ChatPageParts/ModelSettingsPresetNameInputView.jsx",
+        "ChatPageParts/ModelPicker.jsx",
+        "ChatPageParts/PluginPresetMenuItemView.jsx",
+        "ChatPageParts/PluginPresetDialog.jsx",
+        "ChatPageParts/PluginsNavPluginMenuItemView.jsx",
+        "ChatPageParts/EnabledPlugins.jsx",
+        "ChatPageParts/PromptCombobox.jsx",
+        "ChatPageParts/ChatComposer.jsx",
+        "ChatPageParts/ChatIDUserDataStoreRefView.jsx",
+        "ChatPageParts/CustomLicenseBuyDialogView.jsx",
+        "ChatPageParts/CustomLicenseReminderDialogView.jsx",
+        "ChatPageParts/ChatPageView22.jsx",
+        "ChatPageParts/DataModeSelection.jsx",
+        "ChatPageParts/DecryptKeysDialog.jsx",
+        "ChatPageParts/WorkspaceTabSkeletonView.jsx",
+        "ChatPageParts/OnVerifyRefreshKeyView.jsx",
+        "ChatPageParts/ExitIntentDialogView.jsx",
+        "ChatPageParts/FeedbackSupportItemView.jsx",
+        "ChatPageParts/ChatPageView23.jsx",
+        "ChatPageParts/OnLoadedView.jsx",
+        "ChatPageParts/InitialSync.jsx",
+        "ChatPageParts/FirstSyncDialogView.jsx",
+        "ChatPageParts/OauthCallbackDialogView.jsx",
+        "ChatPageParts/ImportAgentsDialog.jsx",
+        "ChatPageParts/ImportDataDialog.jsx",
+        "ChatPageParts/Navigation.jsx",
+        "ChatPageParts/MacAppDialogView.jsx",
+        "ChatPageParts/ChatFolder.jsx",
+        "ChatPageParts/SidebarChatItem.jsx",
+        "ChatPageParts/SetFolderOpenStateSetFolderListView.jsx",
+        "ChatPageParts/FolderRenderHeaderView.jsx",
+        "ChatPageParts/ChatTagsDialogView.jsx",
+        "ChatPageParts/UserProfileImageView.jsx",
+        "ChatPageParts/DataCustomHandlePositionView.jsx",
+        "ChatPageParts/UpgradeOfferBadgeView.jsx",
+        "ChatPageParts/OnboardingChecklist.jsx",
+        "ChatPageParts/ApiKeysUnlockButtonView.jsx",
+        "ChatPageParts/handleEnabled.jsx",
+        "ChatPageParts/IconIconPositionView.jsx",
+        "ChatPageParts/ChatFilterSort.jsx",
+        "ChatPageParts/FolderDeleteDialogView.jsx",
+        "ChatPageParts/FolderSelectDialogView.jsx",
+        "ChatPageParts/RemindUnsyncedChatsReviewButtonView.jsx",
+        "ChatPageParts/ChatSidebar.jsx",
+        "ChatPageParts/FirstSyncScreenView.jsx",
+        "ChatPageParts/AdminSessionExpiredDialogView.jsx",
+        "ChatPageParts/AdminAuthDialog.jsx",
+        "ChatPageParts/PluginsDialogView.jsx",
+        "ChatPageParts/AgentSelector.jsx",
+        "ChatPageParts/ProjectSettings.jsx",
+        "ChatPageParts/ProjectSettingsDialogView.jsx",
+        "ChatPageParts/ReferralDialog.jsx",
+        "ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx",
+        "ChatPageParts/BackupReminder.jsx",
+        "ChatPageParts/LicenseReminderDialogView.jsx",
+        "ChatPageParts/ShareAgent.jsx",
+        "ChatPageParts/PageMetadata.jsx",
+        "ChatPageParts/SidebarColorDialogView.jsx",
+        "ChatPageParts/SyncErrorDialogView.jsx",
+        "ChatPageParts/MobileAppTipDismissButtonView.jsx",
+        "ChatPageParts/ProfileSettings.jsx",
+        "ChatPageParts/WorkspaceChangelogUpdateLinkView.jsx",
+        "ChatPageParts/VisibleView.jsx",
+        "ChatPageParts/WorkspaceUpdates.jsx",
+        "ChatPageParts/ChangelogButton.jsx",
+        "ChatPageParts/LicenseUserUpgradeButtonView.jsx",
+        "ChatPageParts/ChatPageView27.jsx",
+        "ChatPageParts/localeFlags.jsx",
+        "ChatPageParts/LanguageOptionView.jsx",
+        "ChatPageParts/LanguageButtonView.jsx",
+        "ChatPageParts/UserPanel.jsx",
+        "ChatPageParts/WorkspaceProfileButtonView.jsx",
+        "ChatPageParts/WorkspaceBar.jsx",
+        "ChatPageParts/ChatController.jsx",
+        "ChatPageParts/UnsyncedChatsDialog.jsx",
+        "ChatPageParts/ModelComparisonDemo.jsx",
+        "ChatPageParts/MarketingLanguageSwitcherView.jsx",
+        "ChatPageParts/teamExamples.jsx",
+        "ChatPageParts/industryExamples.jsx",
+        "ChatPageParts/guideLinks.jsx",
+        "ChatPageParts/PageFooterLinkView.jsx",
+        "ChatPageParts/MarketingFooter.jsx",
+        "ChatPageParts/ChatPageView29.jsx",
+        "ChatPageParts/ReversePauseOnHoverView.jsx",
+        "ChatPageParts/IncludeDarkModeView.jsx",
+        "ChatPageParts/testimonials.jsx",
+        "ChatPageParts/TestimonialsCarousel.jsx",
+        "ChatPageParts/ChatPageView33.jsx",
+        "ChatPageParts/ChatPageView36.jsx",
+        "ChatPageParts/ChatPageView37.jsx",
+        "ChatPageParts/featureGroups.jsx",
+        "ChatPageParts/LandingSaleBannerButtonView.jsx",
+        "ChatPageParts/LandingPage.jsx",
+        "ChatPageParts/ReverseDurationView.jsx",
+        "ChatPageParts/ChatPageView40.jsx",
+        "ChatPageParts/TextColorsView.jsx",
+        "ChatPageParts/InitialContextErrorDialogView.jsx",
+        "ChatPageParts/ChatPageView41.jsx",
+        "ChatPageParts/ManageSharedLinks.jsx",
+        "ChatPageParts/LoginPageBgView.jsx",
+        "ChatPageParts/MfaRequired.jsx",
+        "ChatPageParts/AccountDialogView.jsx",
+        "ChatPageParts/MfaRequiredBannerView.jsx",
+        "ChatPageParts/ReviewWidget.jsx",
+        "ChatPageParts/ShareFineTuneCopyButtonView.jsx",
+        "ChatPageParts/TextShareCopyButtonView.jsx",
+        "ChatPageParts/handleMessagesIsHiddenToolCall.jsx",
+        "ChatPageParts/CloudShare.jsx",
+        "ChatPageParts/ShareChatLink.jsx",
+        "ChatPageParts/LandingHero.jsx",
+        "ChatPageParts/UnsupportedBrowserDialogView.jsx",
+        "ChatPageParts/PurchaseConfirmation.jsx",
+        "ChatPageParts/ChatWorkspace.jsx",
+        "ChatPageParts/PublicChatGate.jsx"
+      ]
+    },
+    "110484": {
+      "name": "SettingsGearIcon",
+      "ids": [
+        110484
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/SettingsGearIcon.jsx"
+    },
+    "112188": {
+      "name": "LinkedDeviceManagement",
+      "ids": [
+        112188
+      ],
+      "imports": [
+        690106,
+        357287,
+        405401,
+        170824,
+        253056,
+        312396,
+        113979,
+        767481,
+        580495,
+        101275,
+        291182,
+        975705,
+        372781,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/account/LinkedDeviceManagement.jsx",
+      "parts": [
+        "account/LinkedDeviceManagementParts/UnlinkDeviceButtonView.jsx"
+      ]
+    },
+    "113979": {
+      "name": "ChatRuntimeContext",
+      "ids": [
+        113979
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/chat/ChatRuntimeContext.jsx"
+    },
+    "114801": {
+      "name": "UnderlinePlugin",
+      "ids": [
+        606058
+      ],
+      "imports": [],
+      "path": "modules/UnderlinePlugin.jsx"
+    },
+    "115520": {
+      "name": "HostedUserProvider",
+      "ids": [
+        115520
+      ],
+      "imports": [
+        386446,
+        357287,
+        737300,
+        975705,
+        35099,
+        312396,
+        268601
+      ],
+      "path": "modules/account/HostedUserProvider.jsx"
+    },
+    "122056": {
+      "name": "DesignAgents",
+      "ids": [
+        122056
+      ],
+      "imports": [],
+      "path": "modules/presets/DesignAgents.jsx",
+      "parts": []
+    },
+    "124916": {
+      "name": "SortableItem",
+      "ids": [
+        124916
+      ],
+      "imports": [
+        169225,
+        321245,
+        975705,
+        268601
+      ],
+      "path": "modules/ui/SortableItem.jsx"
+    },
+    "127579": {
+      "name": "McpConnectorProvider",
+      "ids": [
+        127579
+      ],
+      "imports": [
+        357287,
+        407870,
+        101275,
+        975705,
+        986561,
+        312396,
+        670245,
+        268601
+      ],
+      "path": "modules/plugins/McpConnectorProvider.jsx"
+    },
+    "128536": {
+      "name": "GermanFormalTranslations",
+      "ids": [
+        128536
+      ],
+      "imports": [],
+      "path": "modules/locales/GermanFormalTranslations.jsx",
+      "parts": []
+    },
+    "128860": {
+      "name": "MfaRecoveryCodesPanel",
+      "ids": [
+        895555,
+        128860
+      ],
+      "imports": [
+        357287,
+        312396,
+        240077,
+        975705,
+        414436,
+        572743,
+        476831,
+        291182,
+        888163,
+        731075,
+        253056,
+        250017,
+        789309,
+        372781,
+        971910,
+        268601
+      ],
+      "path": "modules/account/MfaRecoveryCodesPanel.jsx",
+      "parts": []
+    },
+    "136642": {
+      "name": "TabButtonStyles",
+      "ids": [
+        136642
+      ],
+      "imports": [],
+      "path": "modules/ui/TabButtonStyles.jsx"
+    },
+    "146168": {
+      "name": "SpanishTranslations",
+      "ids": [
+        146168
+      ],
+      "imports": [],
+      "path": "modules/locales/SpanishTranslations.jsx",
+      "parts": []
+    },
+    "147610": {
+      "name": "RadialSpinnerIcon",
+      "ids": [
+        147610
+      ],
+      "imports": [
+        847808,
+        268601
+      ],
+      "path": "modules/icons/RadialSpinnerIcon.jsx"
+    },
+    "147662": {
+      "name": "WebCryptoUtilities",
+      "ids": [
+        147662,
+        418294,
+        101728,
+        251068,
+        289499,
+        697883,
+        1128,
+        287314
+      ],
+      "imports": [],
+      "path": "modules/account/WebCryptoUtilities.jsx"
+    },
+    "154464": {
+      "name": "PortugueseTranslations",
+      "ids": [
+        154464
+      ],
+      "imports": [],
+      "path": "modules/locales/PortugueseTranslations.jsx",
+      "parts": []
+    },
+    "163655": {
+      "name": "UserGroupIcon",
+      "ids": [
+        163655
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/UserGroupIcon.jsx"
+    },
+    "168106": {
+      "name": "UsageLimitUtilities",
+      "ids": [
+        147282,
+        168106
+      ],
+      "imports": [
+        524572,
+        389121,
+        110333,
+        52306,
+        601150,
+        214816,
+        847240,
+        337277,
+        559713,
+        767481
+      ],
+      "path": "modules/providers/UsageLimitUtilities.jsx"
+    },
+    "169854": {
+      "name": "ElevenLabsSpeechSettings",
+      "ids": [
+        169854
+      ],
+      "imports": [
+        273910,
+        524572,
+        101275,
+        528347,
+        264984,
+        446322,
+        975705,
+        539256,
+        661335,
+        113979,
+        971910,
+        268601
+      ],
+      "path": "modules/audio/ElevenLabsSpeechSettings.jsx",
+      "parts": []
+    },
+    "170824": {
+      "name": "StyledTextInput",
+      "ids": [
+        170824
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/ui/StyledTextInput.jsx"
+    },
+    "176777": {
+      "name": "PaletteIcon",
+      "ids": [
+        176777
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/PaletteIcon.jsx"
+    },
+    "177851": {
+      "name": "OpenInSquareIcon",
+      "ids": [
+        177851
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/OpenInSquareIcon.jsx"
+    },
+    "178825": {
+      "name": "SharedEnvironment",
+      "ids": [
+        178825
+      ],
+      "imports": [
+        942505
+      ],
+      "path": "modules/state/SharedEnvironment.jsx"
+    },
+    "180867": {
+      "name": "OpenRouterModels",
+      "ids": [
+        180867
+      ],
+      "imports": [],
+      "path": "modules/models/OpenRouterModels.jsx",
+      "parts": []
+    },
+    "182504": {
+      "name": "PublicNetworkAddressValidation",
+      "ids": [
+        182504,
+        251074
+      ],
+      "imports": [
+        178825
+      ],
+      "path": "modules/state/PublicNetworkAddressValidation.jsx"
+    },
+    "188718": {
+      "name": "CloudOutlineIcon",
+      "ids": [
+        188718
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CloudOutlineIcon.jsx"
+    },
+    "196587": {
+      "name": "Settings",
+      "ids": [
+        196587
+      ],
+      "imports": [
+        528347,
+        700449,
+        465530,
+        218094,
+        442424,
+        524572,
+        101275,
+        566406,
+        800159,
+        240077,
+        935477,
+        528625,
+        958581,
+        917539,
+        992709,
+        298484,
+        728208,
+        471114,
+        629649,
+        69202,
+        965033,
+        115520,
+        83630,
+        113979,
+        357287,
+        474431,
+        545244,
+        222560,
+        563974,
+        110484,
+        702278,
+        995051,
+        250017,
+        975705,
+        548914,
+        372781,
+        253056,
+        273910,
+        722205,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/Settings.jsx",
+      "parts": [
+        "SettingsParts/PromptEditor.jsx",
+        "SettingsParts/TagFilterMenuButtonView.jsx",
+        "SettingsParts/PromptStoreSelectAllCheckboxView.jsx",
+        "SettingsParts/PromptLibraryEmptyCreateButtonView.jsx"
+      ]
+    },
+    "196688": {
+      "name": "ArrowUpRightIcon",
+      "ids": [
+        196688
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ArrowUpRightIcon.jsx"
+    },
+    "201639": {
+      "name": "PromotionPricingRules",
+      "ids": [
+        201639
+      ],
+      "imports": [],
+      "path": "modules/marketing/PromotionPricingRules.jsx"
+    },
+    "202216": {
+      "name": "ArtifactCardsAndSearchSources",
+      "ids": [
+        572553,
+        107087,
+        506290,
+        346585,
+        458065,
+        255990,
+        202216
+      ],
+      "imports": [
+        827264,
+        355859,
+        975541,
+        731075,
+        372781,
+        250017,
+        350855,
+        357287,
+        374463,
+        614449,
+        109844,
+        528073,
+        634581,
+        177851,
+        975705,
+        624034,
+        30522,
+        702278,
+        980425,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/ArtifactCardsAndSearchSources.jsx",
+      "parts": [
+        "chat/ArtifactCardsAndSearchSourcesParts/WebSearchSourcesListView.jsx"
+      ]
+    },
+    "202367": {
+      "name": "SidebarThemeHook",
+      "ids": [
+        202367
+      ],
+      "imports": [
+        101275,
+        566406,
+        386446
+      ],
+      "path": "modules/state/SidebarThemeHook.jsx"
+    },
+    "205872": {
+      "name": "TabBar",
+      "ids": [
+        205872
+      ],
+      "imports": [
+        847808,
+        268601
+      ],
+      "path": "modules/ui/TabBar.jsx"
+    },
+    "206137": {
+      "name": "ProviderSettingsHook",
+      "ids": [
+        206137
+      ],
+      "imports": [
+        357287,
+        101275,
+        471789,
+        975705,
+        386446,
+        113979
+      ],
+      "path": "modules/providers/ProviderSettingsHook.jsx"
+    },
+    "210764": {
+      "name": "EditChatAndExternalLinkIcons",
+      "ids": [
+        729368,
+        210764
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/EditChatAndExternalLinkIcons.jsx"
+    },
+    "215107": {
+      "name": "ArtifactsPanel",
+      "ids": [
+        215107
+      ],
+      "imports": [
+        690875,
+        325273,
+        962574,
+        357287,
+        747799,
+        136642,
+        797493,
+        702278,
+        925313,
+        728208,
+        405401,
+        975705,
+        99635,
+        113979,
+        670245,
+        971910,
+        587200,
+        722205,
+        268601
+      ],
+      "path": "modules/chat/ArtifactsPanel.jsx",
+      "parts": []
+    },
+    "217972": {
+      "name": "Models",
+      "ids": [
+        217972
+      ],
+      "imports": [
+        797451,
+        253989,
+        110484,
+        760651,
+        478787,
+        206137,
+        528347,
+        442424,
+        931601,
+        431748,
+        790561,
+        124916,
+        325009,
+        271478,
+        682906,
+        385375,
+        629649,
+        438250,
+        250017,
+        321245,
+        471789,
+        563974,
+        222560,
+        492810,
+        564786,
+        797493,
+        796760,
+        935477,
+        935404,
+        958581,
+        464165,
+        731262,
+        109783,
+        970475,
+        731075,
+        728208,
+        405401,
+        591849,
+        328041,
+        955061,
+        722205,
+        101275,
+        707537,
+        648876,
+        618584,
+        113979,
+        892251,
+        89903,
+        524572,
+        357287,
+        758818,
+        74487,
+        864156,
+        205872,
+        665042,
+        240077,
+        221602,
+        147610,
+        796280,
+        917758,
+        253056,
+        446322,
+        624034,
+        904976,
+        357829,
+        218094,
+        975705,
+        372781,
+        469201,
+        273910,
+        676982,
+        654495,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/Models.jsx",
+      "parts": [
+        "ModelsParts/ModelsOpenrouterSearchInputView.jsx",
+        "ModelsParts/CustomModelEditor.jsx",
+        "ModelsParts/NewSystemInstructionView.jsx",
+        "ModelsParts/ModelDetails.jsx",
+        "ModelsParts/ModelList.jsx",
+        "ModelsParts/ModelSettingsOverrideGlobalToggleView.jsx",
+        "ModelsParts/ProviderSettingsDialogView.jsx",
+        "ModelsParts/ProviderSettingsProviderListView.jsx"
+      ]
+    },
+    "218094": {
+      "name": "LabeledCheckbox",
+      "ids": [
+        218094
+      ],
+      "imports": [
+        847808,
+        268601
+      ],
+      "path": "modules/ui/LabeledCheckbox.jsx"
+    },
+    "218772": {
+      "name": "MemoryCommandRuntime",
+      "ids": [
+        218772,
+        47105,
+        825577,
+        520666,
+        510802,
+        328649
+      ],
+      "imports": [
+        524572,
+        497221
+      ],
+      "path": "modules/agents/MemoryCommandRuntime.jsx",
+      "parts": [
+        "agents/MemoryCommandRuntimeParts/handleStoreDetail.jsx",
+        "agents/MemoryCommandRuntimeParts/handleTextQuery.jsx",
+        "agents/MemoryCommandRuntimeParts/handleStoreQuery.jsx"
+      ]
+    },
+    "219190": {
+      "name": "MermaidView",
+      "ids": [
+        402490,
+        535674,
+        219190
+      ],
+      "imports": [
+        838210,
+        850911,
+        372781,
+        177851,
+        109783,
+        405401,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/MermaidView.jsx",
+      "parts": []
+    },
+    "219724": {
+      "name": "OllamaCloudModels",
+      "ids": [
+        219724
+      ],
+      "imports": [],
+      "path": "modules/models/OllamaCloudModels.jsx",
+      "parts": []
+    },
+    "221513": {
+      "name": "PluginUserSettingsForm",
+      "ids": [
+        221513
+      ],
+      "imports": [
+        357287,
+        622323,
+        253056,
+        975705,
+        904976,
+        372781,
+        971910,
+        268601
+      ],
+      "path": "modules/plugins/PluginUserSettingsForm.jsx"
+    },
+    "221602": {
+      "name": "ExternalLinkIcon",
+      "ids": [
+        221602
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ExternalLinkIcon.jsx"
+    },
+    "224744": {
+      "name": "Memories",
+      "ids": [
+        224744
+      ],
+      "imports": [
+        286691,
+        293889,
+        205872,
+        253056,
+        346919,
+        510802,
+        520666,
+        685939,
+        357829,
+        975705,
+        65205,
+        47733,
+        722904,
+        83630,
+        113979,
+        868334,
+        273910,
+        442424,
+        101275,
+        328649,
+        218772,
+        327276,
+        825452,
+        471114,
+        707537,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/Memories.jsx",
+      "parts": [
+        "MemoriesParts/SettingsMemoryGlobalToggleView.jsx",
+        "MemoriesParts/MemorySearchInputView.jsx"
+      ]
+    },
+    "226000": {
+      "name": "UserMcpConnectionsHook",
+      "ids": [
+        226000
+      ],
+      "imports": [
+        580495,
+        101275,
+        975705
+      ],
+      "path": "modules/plugins/UserMcpConnectionsHook.jsx"
+    },
+    "238376": {
+      "name": "StorageDebug",
+      "ids": [
+        238376
+      ],
+      "imports": [
+        997256,
+        357287,
+        580495,
+        250017,
+        372781,
+        370589,
+        975705,
+        670245,
+        268601
+      ],
+      "path": "modules/StorageDebug.jsx",
+      "parts": []
+    },
+    "240077": {
+      "name": "WarningTriangleIcon",
+      "ids": [
+        240077
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/WarningTriangleIcon.jsx"
+    },
+    "240354": {
+      "name": "BookIcon",
+      "ids": [
+        240354
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/BookIcon.jsx"
+    },
+    "240609": {
+      "name": "AttachmentTypeIcon",
+      "ids": [
+        240609
+      ],
+      "imports": [
+        963510,
+        57470,
+        225191,
+        687513,
+        76064,
+        682491,
+        243435,
+        298769,
+        268601
+      ],
+      "path": "modules/attachments/AttachmentTypeIcon.jsx"
+    },
+    "242049": {
+      "name": "MoonshotModels",
+      "ids": [
+        242049
+      ],
+      "imports": [],
+      "path": "modules/models/MoonshotModels.jsx",
+      "parts": []
+    },
+    "242288": {
+      "name": "ChatFilesPanel",
+      "ids": [
+        242288
+      ],
+      "imports": [
+        346919,
+        955061,
+        936593,
+        580495,
+        70295,
+        374463,
+        20784,
+        453730,
+        707537,
+        205872,
+        797493,
+        355859,
+        648876,
+        472973,
+        528215,
+        442203,
+        35099,
+        115520,
+        357287,
+        101275,
+        963510,
+        357829,
+        14814,
+        935477,
+        917539,
+        516421,
+        888163,
+        385375,
+        58764,
+        583961,
+        439545,
+        83630,
+        372781,
+        273910,
+        350855,
+        240609,
+        722205,
+        250017,
+        975705,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/ChatFilesPanel.jsx",
+      "parts": [
+        "chat/ChatFilesPanelParts/ChatFileActions.jsx",
+        "chat/ChatFilesPanelParts/ChatSnapshotsListView.jsx"
+      ]
+    },
+    "242369": {
+      "name": "PopupStackContext",
+      "ids": [
+        242369
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/state/PopupStackContext.jsx"
+    },
+    "242830": {
+      "name": "DynamicContextEndpointEditor",
+      "ids": [
+        39433,
+        242830
+      ],
+      "imports": [
+        409185,
+        524572,
+        48048,
+        222560,
+        113979,
+        291182,
+        847808,
+        12064,
+        170824,
+        685939,
+        935477,
+        919431,
+        702278,
+        87365,
+        218094,
+        253056,
+        711474,
+        975705,
+        312396,
+        372781,
+        273910,
+        971910,
+        268601
+      ],
+      "path": "modules/agents/DynamicContextEndpointEditor.jsx",
+      "parts": [
+        "agents/DynamicContextEndpointEditorParts/EndpointList.jsx"
+      ]
+    },
+    "243435": {
+      "name": "ImageIcon",
+      "ids": [
+        243435
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ImageIcon.jsx"
+    },
+    "245478": {
+      "name": "PluginOAuthAuthentication",
+      "ids": [
+        245478
+      ],
+      "imports": [
+        312396,
+        620719,
+        357287,
+        975705,
+        796280,
+        87365,
+        253056,
+        372781,
+        273910,
+        971910,
+        524572,
+        101275,
+        268601
+      ],
+      "path": "modules/plugins/PluginOAuthAuthentication.jsx",
+      "parts": [
+        "plugins/PluginOAuthAuthenticationParts/PluginsOauthDisconnectButtonView.jsx",
+        "plugins/PluginOAuthAuthenticationParts/PluginUserSettingEntriesView.jsx",
+        "plugins/PluginOAuthAuthenticationParts/PluginUUIDOnAuthenticatedView.jsx"
+      ]
+    },
+    "246206": {
+      "name": "ToolboxPayloads",
+      "ids": [
+        247794,
+        816777,
+        246206
+      ],
+      "imports": [
+        168106,
+        643872,
+        822966,
+        941498,
+        34357
+      ],
+      "path": "modules/ToolboxPayloads.jsx"
+    },
+    "253056": {
+      "name": "ThemedButton",
+      "ids": [
+        253056
+      ],
+      "imports": [
+        847808,
+        975705,
+        268601
+      ],
+      "path": "modules/ui/ThemedButton.jsx"
+    },
+    "258649": {
+      "name": "LocalizedRouteUtilities",
+      "ids": [
+        258649
+      ],
+      "imports": [
+        971966,
+        612545
+      ],
+      "path": "modules/i18n/LocalizedRouteUtilities.jsx"
+    },
+    "261146": {
+      "name": "ShieldIcon",
+      "ids": [
+        261146
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ShieldIcon.jsx"
+    },
+    "262727": {
+      "name": "AppProviders",
+      "ids": [
+        262727
+      ],
+      "imports": [
+        331304,
+        386446,
+        833537,
+        250017,
+        588382,
+        81285,
+        182817,
+        430947,
+        115520,
+        83630,
+        242369,
+        127579,
+        617292,
+        238376,
+        580495,
+        273046,
+        975705,
+        971910,
+        670245,
+        357287,
+        55001,
+        708277,
+        464938,
+        178491,
+        668370,
+        381953,
+        984158,
+        9000001,
+        35099,
+        261211,
+        268601
+      ],
+      "path": "modules/AppProviders.jsx",
+      "parts": [
+        "AppProvidersParts/Lazymodule128536.jsx",
+        "AppProvidersParts/AppCrashReloadButtonView.jsx",
+        "AppProvidersParts/AppProvidersView2.jsx"
+      ]
+    },
+    "273910": {
+      "name": "ConfirmationButton",
+      "ids": [
+        273910
+      ],
+      "imports": [
+        372781,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/ui/ConfirmationButton.jsx"
+    },
+    "274760": {
+      "name": "McpToolsList",
+      "ids": [
+        274760
+      ],
+      "imports": [
+        357287,
+        707537,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/plugins/McpToolsList.jsx"
+    },
+    "286691": {
+      "name": "UserFilledIcon",
+      "ids": [
+        286691
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/UserFilledIcon.jsx"
+    },
+    "289436": {
+      "name": "FolderIcon",
+      "ids": [
+        289436
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/FolderIcon.jsx"
+    },
+    "291182": {
+      "name": "AccountFormStyles",
+      "ids": [
+        291182
+      ],
+      "imports": [],
+      "path": "modules/ui/AccountFormStyles.jsx"
+    },
+    "291521": {
+      "name": "ChatGenerationEvents",
+      "ids": [
+        291521
+      ],
+      "imports": [
+        102201
+      ],
+      "path": "modules/chat/ChatGenerationEvents.jsx"
+    },
+    "293183": {
+      "name": "LuxembourgishTranslations",
+      "ids": [
+        293183
+      ],
+      "imports": [],
+      "path": "modules/locales/LuxembourgishTranslations.jsx",
+      "parts": []
+    },
+    "294147": {
+      "name": "McpSetupPanel",
+      "ids": [
+        294147
+      ],
+      "imports": [
+        127579,
+        325728,
+        328424,
+        101275,
+        405401,
+        170824,
+        685939,
+        253056,
+        975705,
+        922524,
+        372781,
+        971910,
+        357287,
+        273910,
+        268601
+      ],
+      "path": "modules/plugins/McpSetupPanel.jsx",
+      "parts": []
+    },
+    "295994": {
+      "name": "PluginSettingTranslations",
+      "ids": [
+        295994
+      ],
+      "imports": [],
+      "path": "modules/plugins/PluginSettingTranslations.jsx",
+      "parts": [
+        "plugins/PluginSettingTranslationsParts/pluginLabels.jsx"
+      ]
+    },
+    "298484": {
+      "name": "CopyIcon",
+      "ids": [
+        298484
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CopyIcon.jsx"
+    },
+    "298769": {
+      "name": "DocumentIcon",
+      "ids": [
+        298769
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/DocumentIcon.jsx"
+    },
+    "304119": {
+      "name": "WebSearchActionLabels",
+      "ids": [
+        304119
+      ],
+      "imports": [],
+      "path": "modules/chat/WebSearchActionLabels.jsx"
+    },
+    "304385": {
+      "name": "StackedDocumentsIcon",
+      "ids": [
+        304385
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/StackedDocumentsIcon.jsx"
+    },
+    "305994": {
+      "name": "SyncResponseParser",
+      "ids": [
+        69202,
+        707810,
+        413266,
+        305994
+      ],
+      "imports": [
+        580495,
+        101275,
+        975705,
+        710627,
+        765205,
+        273046
+      ],
+      "path": "modules/state/SyncResponseParser.jsx"
+    },
+    "307455": {
+      "name": "Agents",
+      "ids": [
+        307455
+      ],
+      "imports": [
+        648876,
+        471789,
+        779813,
+        580495,
+        464938,
+        304385,
+        49265,
+        293889,
+        360126,
+        465530,
+        405401,
+        218094,
+        328649,
+        218772,
+        528347,
+        700449,
+        357829,
+        958581,
+        992709,
+        115520,
+        25972,
+        298484,
+        629649,
+        35099,
+        47733,
+        49471,
+        83630,
+        291182,
+        935477,
+        222560,
+        170824,
+        685939,
+        446666,
+        442424,
+        89903,
+        469201,
+        676982,
+        867420,
+        566613,
+        642591,
+        169854,
+        528073,
+        931240,
+        524572,
+        357287,
+        101275,
+        979168,
+        20784,
+        566406,
+        147282,
+        683509,
+        995776,
+        951537,
+        310821,
+        147610,
+        995051,
+        313621,
+        39433,
+        982939,
+        409185,
+        446322,
+        250017,
+        478787,
+        722904,
+        113979,
+        548914,
+        980425,
+        372781,
+        242830,
+        273910,
+        420059,
+        587200,
+        9000002,
+        811368,
+        975705,
+        253056,
+        164879,
+        268122,
+        722205,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/Agents.jsx",
+      "parts": [
+        "AgentsParts/AgentsView.jsx",
+        "AgentsParts/AgentsView3.jsx",
+        "AgentsParts/SettingsCharacterSpeechSourceSelectView.jsx",
+        "AgentsParts/AgentsWidgetDirectUrlLinkView.jsx",
+        "AgentsParts/AdminLimitsRuleItemView.jsx",
+        "AgentsParts/AdminLimitsRulesetFormView.jsx",
+        "AgentsParts/AdminLimitsAssignedLimitItemView.jsx",
+        "AgentsParts/AgentEditor.jsx",
+        "AgentsParts/AgentsStoreSelectAllCheckboxView.jsx",
+        "AgentsParts/AgentsEmptyCreateButtonView.jsx",
+        "AgentsParts/AgentsMobileCategoryItemView.jsx",
+        "AgentsParts/TrainingExamples.jsx",
+        "AgentsParts/AgentLibrary.jsx"
+      ]
+    },
+    "310346": {
+      "name": "ObjectPathPatcher",
+      "ids": [
+        310346
+      ],
+      "imports": [],
+      "path": "modules/ui/ObjectPathPatcher.jsx"
+    },
+    "312396": {
+      "name": "MountEffectHook",
+      "ids": [
+        312396
+      ],
+      "imports": [
+        975705
+      ],
+      "path": "modules/ui/MountEffectHook.jsx"
+    },
+    "313621": {
+      "name": "ReactIconsStrokePack",
+      "ids": [
+        313621
+      ],
+      "imports": [
+        409185
+      ],
+      "path": "modules/icons/ReactIconsStrokePack.jsx"
+    },
+    "317912": {
+      "name": "LockIcon",
+      "ids": [
+        317912
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/LockIcon.jsx"
+    },
+    "317948": {
+      "name": "EmbeddedChat",
+      "ids": [
+        317948
+      ],
+      "imports": [
+        792681,
+        980425,
+        892251,
+        524572,
+        357287,
+        859211,
+        253056,
+        975705,
+        104671,
+        478787,
+        109844,
+        349441,
+        372781,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/EmbeddedChat.jsx",
+      "parts": []
+    },
+    "325009": {
+      "name": "ModelCapabilityIndicators",
+      "ids": [
+        325009
+      ],
+      "imports": [
+        357287,
+        971910,
+        268601
+      ],
+      "path": "modules/providers/ModelCapabilityIndicators.jsx"
+    },
+    "325273": {
+      "name": "MathRenderer",
+      "ids": [
+        325273
+      ],
+      "imports": [
+        984884,
+        11351,
+        380613,
+        30479,
+        446322,
+        899274,
+        624034,
+        357287,
+        975705,
+        632276,
+        971910,
+        268601
+      ],
+      "path": "modules/MathRenderer.jsx"
+    },
+    "325728": {
+      "name": "DateTimeFormatting",
+      "ids": [
+        325728
+      ],
+      "imports": [
+        178491
+      ],
+      "path": "modules/i18n/DateTimeFormatting.jsx"
+    },
+    "327276": {
+      "name": "GlobeIcon",
+      "ids": [
+        327276
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/GlobeIcon.jsx"
+    },
+    "328041": {
+      "name": "HistoryRefreshIcon",
+      "ids": [
+        328041
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/HistoryRefreshIcon.jsx"
+    },
+    "328424": {
+      "name": "CopyContentButton",
+      "ids": [
+        328424
+      ],
+      "imports": [
+        298484,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/ui/CopyContentButton.jsx"
+    },
+    "328646": {
+      "name": "Recording",
+      "ids": [
+        328646
+      ],
+      "imports": [
+        585314,
+        357287,
+        642897,
+        206137,
+        113979,
+        372781,
+        676982,
+        446322,
+        312396,
+        101275,
+        975705,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/Recording.jsx",
+      "parts": [
+        "RecordingParts/speechLocales.jsx",
+        "RecordingParts/VoiceRecordingIconIndicatorView.jsx",
+        "RecordingParts/WhisperRecorderDownloadLinkView.jsx",
+        "RecordingParts/SettingsAzureWhisperAdvancedButtonView.jsx",
+        "RecordingParts/SettingsGroqWhisperRegisterLinkView.jsx"
+      ]
+    },
+    "329420": {
+      "name": "SkillArchiveUploader",
+      "ids": [
+        329420
+      ],
+      "imports": [
+        467351,
+        83630,
+        786904,
+        644894,
+        899041,
+        690106,
+        793068,
+        205872,
+        357287,
+        797493,
+        561467,
+        807140,
+        65382,
+        543757,
+        442424,
+        525447,
+        750647,
+        965623,
+        250017,
+        975705,
+        971910,
+        670245,
+        268601
+      ],
+      "path": "modules/agents/SkillArchiveUploader.jsx",
+      "parts": [
+        "agents/SkillArchiveUploaderParts/SkillsZipFileInputView.jsx",
+        "agents/SkillArchiveUploaderParts/SkillsAddDialogView.jsx"
+      ]
+    },
+    "330464": {
+      "name": "AccountLocaleAndAuthIcons",
+      "ids": [
+        294728,
+        830748,
+        330464
+      ],
+      "imports": [
+        975705,
+        268601,
+        984158,
+        357287,
+        430947,
+        909325,
+        35099
+      ],
+      "path": "modules/i18n/AccountLocaleAndAuthIcons.jsx"
+    },
+    "331191": {
+      "name": "CelebrityAgents",
+      "ids": [
+        331191
+      ],
+      "imports": [],
+      "path": "modules/presets/CelebrityAgents.jsx",
+      "parts": []
+    },
+    "331304": {
+      "name": "SiteLocationContext",
+      "ids": [
+        331304
+      ],
+      "imports": [
+        612545,
+        79478,
+        975705,
+        268601
+      ],
+      "path": "modules/state/SiteLocationContext.jsx"
+    },
+    "334639": {
+      "name": "VercelGatewayModels",
+      "ids": [
+        334639
+      ],
+      "imports": [],
+      "path": "modules/models/VercelGatewayModels.jsx",
+      "parts": []
+    },
+    "339263": {
+      "name": "ChutesModels",
+      "ids": [
+        339263
+      ],
+      "imports": [],
+      "path": "modules/models/ChutesModels.jsx",
+      "parts": []
+    },
+    "339295": {
+      "name": "DisconnectedPlugIcon",
+      "ids": [
+        339295
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/DisconnectedPlugIcon.jsx"
+    },
+    "346065": {
+      "name": "AttachmentParameterUtilities",
+      "ids": [
+        346065
+      ],
+      "imports": [
+        566406
+      ],
+      "path": "modules/plugins/AttachmentParameterUtilities.jsx"
+    },
+    "346919": {
+      "name": "ExamplesFolderLocalization",
+      "ids": [
+        346919
+      ],
+      "imports": [
+        357287,
+        670245
+      ],
+      "path": "modules/chat/ExamplesFolderLocalization.jsx"
+    },
+    "348466": {
+      "name": "NovitaModels",
+      "ids": [
+        348466
+      ],
+      "imports": [],
+      "path": "modules/models/NovitaModels.jsx",
+      "parts": []
+    },
+    "349441": {
+      "name": "MessageContent",
+      "ids": [
+        349441,
+        279983,
+        359828
+      ],
+      "imports": [
+        273910,
+        101275,
+        250017,
+        624034,
+        634581,
+        350855,
+        827264,
+        747799,
+        665042,
+        995776,
+        702278,
+        218094,
+        635957,
+        312396,
+        614449,
+        304119,
+        510802,
+        328649,
+        339188,
+        346065,
+        884699,
+        109844,
+        355859,
+        374463,
+        566406,
+        119805,
+        728208,
+        55001,
+        357287,
+        935477,
+        729368,
+        924573,
+        951537,
+        958581,
+        464165,
+        195097,
+        101214,
+        731262,
+        385375,
+        687513,
+        109783,
+        970475,
+        210764,
+        561318,
+        975705,
+        113979,
+        587200,
+        722205,
+        690875,
+        11351,
+        572553,
+        107087,
+        980425,
+        325273,
+        372781,
+        750714,
+        506290,
+        458065,
+        255990,
+        867420,
+        552304,
+        202216,
+        971910,
+        268601
+      ],
+      "path": "modules/MessageContent.jsx",
+      "parts": [
+        "MessageContentParts/ThinkingBlockView.jsx",
+        "MessageContentParts/ToolUseDetailsButtonView.jsx",
+        "MessageContentParts/UserMessageView.jsx",
+        "MessageContentParts/WebsearchCallsBlockView.jsx",
+        "MessageContentParts/WebsearchSourcesButtonView.jsx",
+        "MessageContentParts/ResponseCitationsToggleButtonView.jsx",
+        "MessageContentParts/PluginOauthDisconnectButtonView.jsx",
+        "MessageContentParts/ConversationMessages.jsx"
+      ]
+    },
+    "350855": {
+      "name": "AttachmentBlobUrlHook",
+      "ids": [
+        350855,
+        358131
+      ],
+      "imports": [
+        240077,
+        20784,
+        409231,
+        392274,
+        566406,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/attachments/AttachmentBlobUrlHook.jsx"
+    },
+    "352255": {
+      "name": "OpenCodeGoModels",
+      "ids": [
+        352255
+      ],
+      "imports": [],
+      "path": "modules/models/OpenCodeGoModels.jsx",
+      "parts": []
+    },
+    "355859": {
+      "name": "AlertCircleIcon",
+      "ids": [
+        355859
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/AlertCircleIcon.jsx"
+    },
+    "357287": {
+      "name": "ChatUtilities",
+      "ids": [
+        979168,
+        644772,
+        357287
+      ],
+      "imports": [
+        619501,
+        528215,
+        353976,
+        767481,
+        244703,
+        963510,
+        497221,
+        70295,
+        178825,
+        393088,
+        471789,
+        392274,
+        566406,
+        407870,
+        524572,
+        511723,
+        433550,
+        580495,
+        622323,
+        20784,
+        833537,
+        585314,
+        937520,
+        264984,
+        81467,
+        686899,
+        626235,
+        665042,
+        14814,
+        924573,
+        222560,
+        310821,
+        119805,
+        66916,
+        76064,
+        917539,
+        195097,
+        238018,
+        598787,
+        200533,
+        25972,
+        976709,
+        471114,
+        191866,
+        611711,
+        586468,
+        922524,
+        584256,
+        476868,
+        430947,
+        35099,
+        285926,
+        569281,
+        960210,
+        31552,
+        399493,
+        2381,
+        768844,
+        899573,
+        28682,
+        618501,
+        686352,
+        370589,
+        61506,
+        645825,
+        630377,
+        883816,
+        783479,
+        735448,
+        701262,
+        381705,
+        245010,
+        273046,
+        768958
+      ],
+      "path": "modules/ChatUtilities.jsx",
+      "parts": [
+        "ChatUtilitiesParts/publicKeyBytes.jsx",
+        "ChatUtilitiesParts/verifyLicenseToken.jsx",
+        "ChatUtilitiesParts/normalizeChats.jsx",
+        "ChatUtilitiesParts/readUseStateUpdateHistory.jsx",
+        "ChatUtilitiesParts/getModelPrice.jsx",
+        "ChatUtilitiesParts/readMIGRATEBLOB.jsx",
+        "ChatUtilitiesParts/readMIGRATECHATREMOVEAGENT.jsx",
+        "ChatUtilitiesParts/readUseUserInstalledModelIDs.jsx",
+        "ChatUtilitiesParts/readUseProviderSettings.jsx",
+        "ChatUtilitiesParts/readMIGRATEMESSAGEANNOTATIONS.jsx",
+        "ChatUtilitiesParts/readMIGRATEOPENROUTERUNUSEDIMAGES.jsx",
+        "ChatUtilitiesParts/providerToolDefinitions.jsx",
+        "ChatUtilitiesParts/messageActions.jsx",
+        "ChatUtilitiesParts/defaultChatFeatures.jsx",
+        "ChatUtilitiesParts/handleKeyAsNewDevice.jsx",
+        "ChatUtilitiesParts/processMessages.jsx",
+        "ChatUtilitiesParts/handleQueryData.jsx",
+        "ChatUtilitiesParts/uploadChatFile.jsx",
+        "ChatUtilitiesParts/readUseFolderList2.jsx",
+        "ChatUtilitiesParts/characterAvatarPaths.jsx"
+      ]
+    },
+    "357829": {
+      "name": "SearchInput",
+      "ids": [
+        357829
+      ],
+      "imports": [
+        847808,
+        917539,
+        268601
+      ],
+      "path": "modules/ui/SearchInput.jsx"
+    },
+    "369689": {
+      "name": "TeamPromotionPanel",
+      "ids": [
+        369689
+      ],
+      "imports": [
+        187745,
+        757618,
+        357287,
+        521365,
+        397120,
+        163655,
+        375870,
+        261146,
+        790561,
+        58764,
+        445580,
+        87365,
+        253056,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/marketing/TeamPromotionPanel.jsx",
+      "parts": [
+        "marketing/TeamPromotionPanelParts/TeamPromotionPanelView.jsx"
+      ]
+    },
+    "371062": {
+      "name": "ReactIconsPair",
+      "ids": [
+        371062
+      ],
+      "imports": [
+        409185
+      ],
+      "path": "modules/icons/ReactIconsPair.jsx"
+    },
+    "372781": {
+      "name": "LoadingSpinner",
+      "ids": [
+        372781
+      ],
+      "imports": [
+        357287,
+        268601
+      ],
+      "path": "modules/icons/LoadingSpinner.jsx"
+    },
+    "374463": {
+      "name": "AttachmentReferenceResolver",
+      "ids": [
+        374463,
+        62150
+      ],
+      "imports": [
+        357287,
+        566406
+      ],
+      "path": "modules/chat/AttachmentReferenceResolver.jsx"
+    },
+    "375870": {
+      "name": "ConnectedSquaresIcon",
+      "ids": [
+        375870
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ConnectedSquaresIcon.jsx"
+    },
+    "376837": {
+      "name": "FrenchTranslations",
+      "ids": [
+        376837
+      ],
+      "imports": [],
+      "path": "modules/locales/FrenchTranslations.jsx",
+      "parts": []
+    },
+    "380613": {
+      "name": "ReactIconsSingleGlyph",
+      "ids": [
+        11351,
+        380613
+      ],
+      "imports": [
+        268601,
+        409185
+      ],
+      "path": "modules/icons/ReactIconsSingleGlyph.jsx"
+    },
+    "383910": {
+      "name": "DocumentPreview",
+      "ids": [
+        383910
+      ],
+      "imports": [
+        136642,
+        731262,
+        687513,
+        702278,
+        925313,
+        196688,
+        797493,
+        888163,
+        372781,
+        963510,
+        253056,
+        358131,
+        357287,
+        747799,
+        30479,
+        325273,
+        240609,
+        975705,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/DocumentPreview.jsx",
+      "parts": [
+        "DocumentPreviewParts/DocumentPreviewView.jsx",
+        "DocumentPreviewParts/BlobIsMarkdownView.jsx"
+      ]
+    },
+    "385375": {
+      "name": "MoreVerticalIcon",
+      "ids": [
+        385375
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/MoreVerticalIcon.jsx"
+    },
+    "386446": {
+      "name": "ServerHostConfigContext",
+      "ids": [
+        386446
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/state/ServerHostConfigContext.jsx"
+    },
+    "392274": {
+      "name": "PresignedResourceFetch",
+      "ids": [
+        392274
+      ],
+      "imports": [
+        182504,
+        930931,
+        942505
+      ],
+      "path": "modules/attachments/PresignedResourceFetch.jsx"
+    },
+    "393088": {
+      "name": "Base64DataUrlParser",
+      "ids": [
+        393088
+      ],
+      "imports": [],
+      "path": "modules/attachments/Base64DataUrlParser.jsx"
+    },
+    "397120": {
+      "name": "UserGroupSettingsIcon",
+      "ids": [
+        397120
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/UserGroupSettingsIcon.jsx"
+    },
+    "404441": {
+      "name": "GroqModels",
+      "ids": [
+        404441
+      ],
+      "imports": [],
+      "path": "modules/models/GroqModels.jsx",
+      "parts": []
+    },
+    "405401": {
+      "name": "CheckIcon",
+      "ids": [
+        405401
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CheckIcon.jsx"
+    },
+    "409231": {
+      "name": "SyncBlobPresigning",
+      "ids": [
+        409231
+      ],
+      "imports": [
+        178825,
+        353976,
+        767481,
+        528215,
+        357287,
+        35099
+      ],
+      "path": "modules/attachments/SyncBlobPresigning.jsx"
+    },
+    "413172": {
+      "name": "QuotationAndChatIcons",
+      "ids": [
+        340744,
+        413172
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/QuotationAndChatIcons.jsx"
+    },
+    "418730": {
+      "name": "ShareChatHtml",
+      "ids": [
+        418730
+      ],
+      "imports": [
+        748957,
+        669104,
+        632276,
+        357287,
+        975705,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/ShareChatHtml.jsx"
+    },
+    "420059": {
+      "name": "ResolvedImageAndCharacterAvatar",
+      "ids": [
+        420059,
+        907760
+      ],
+      "imports": [
+        202367,
+        566406,
+        357287,
+        409231,
+        975705,
+        286691,
+        268601
+      ],
+      "path": "modules/attachments/ResolvedImageAndCharacterAvatar.jsx"
+    },
+    "420104": {
+      "name": "VietnameseTranslations",
+      "ids": [
+        420104
+      ],
+      "imports": [],
+      "path": "modules/locales/VietnameseTranslations.jsx",
+      "parts": []
+    },
+    "420926": {
+      "name": "ZaiModels",
+      "ids": [
+        420926
+      ],
+      "imports": [],
+      "path": "modules/models/ZaiModels.jsx",
+      "parts": []
+    },
+    "426356": {
+      "name": "DeepSeekModels",
+      "ids": [
+        426356
+      ],
+      "imports": [],
+      "path": "modules/models/DeepSeekModels.jsx"
+    },
+    "430947": {
+      "name": "LocaleCookie",
+      "ids": [
+        430947
+      ],
+      "imports": [
+        767481,
+        971966,
+        612545,
+        35099
+      ],
+      "path": "modules/LocaleCookie.jsx"
+    },
+    "431748": {
+      "name": "SlidersIcon",
+      "ids": [
+        431748
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/SlidersIcon.jsx"
+    },
+    "434451": {
+      "name": "OpenAIChatCompletionsAdapter",
+      "ids": [
+        434451,
+        758818,
+        236910,
+        234703
+      ],
+      "imports": [
+        585314,
+        182504,
+        566406,
+        524572,
+        357287,
+        988522,
+        963510,
+        516335,
+        215719,
+        318408,
+        393088,
+        914149,
+        530072,
+        476868
+      ],
+      "path": "modules/providers/OpenAIChatCompletionsAdapter.jsx",
+      "parts": [
+        "providers/OpenAIChatCompletionsAdapterParts/handleMessagesCacheController.jsx",
+        "providers/OpenAIChatCompletionsAdapterParts/handleMessagesCacheController2.jsx",
+        "providers/OpenAIChatCompletionsAdapterParts/handleBodyModelParameters.jsx",
+        "providers/OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx"
+      ]
+    },
+    "434637": {
+      "name": "CustomerSupportAgents",
+      "ids": [
+        434637
+      ],
+      "imports": [],
+      "path": "modules/presets/CustomerSupportAgents.jsx",
+      "parts": []
+    },
+    "439545": {
+      "name": "CloudFilledIcon",
+      "ids": [
+        439545
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CloudFilledIcon.jsx"
+    },
+    "441377": {
+      "name": "AccountProfileSection",
+      "ids": [
+        441377
+      ],
+      "imports": [
+        291182,
+        357287,
+        240077,
+        12064,
+        170824,
+        253056,
+        250017,
+        975705,
+        115520,
+        372781,
+        971910,
+        268601
+      ],
+      "path": "modules/account/AccountProfileSection.jsx",
+      "parts": []
+    },
+    "442203": {
+      "name": "SnapshotErrorTranslations",
+      "ids": [
+        442203
+      ],
+      "imports": [],
+      "path": "modules/i18n/SnapshotErrorTranslations.jsx"
+    },
+    "442424": {
+      "name": "Dialog",
+      "ids": [
+        442424,
+        642897
+      ],
+      "imports": [
+        242369,
+        898098,
+        587200,
+        446666,
+        409185,
+        975705,
+        253056,
+        971910,
+        268601
+      ],
+      "path": "modules/Dialog.jsx",
+      "parts": [
+        "DialogParts/DialogView.jsx"
+      ]
+    },
+    "445580": {
+      "name": "PieChartIcon",
+      "ids": [
+        445580
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/PieChartIcon.jsx"
+    },
+    "446322": {
+      "name": "ReactIconsLargeSolidPack",
+      "ids": [
+        446322
+      ],
+      "imports": [
+        409185
+      ],
+      "path": "modules/icons/ReactIconsLargeSolidPack.jsx",
+      "parts": []
+    },
+    "462076": {
+      "name": "PluginImportDialog",
+      "ids": [
+        462076
+      ],
+      "imports": [
+        29168,
+        113979,
+        786904,
+        101275,
+        35099,
+        357287,
+        442424,
+        588382,
+        372781,
+        524572,
+        250017,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/plugins/PluginImportDialog.jsx"
+    },
+    "464165": {
+      "name": "PlayIcon",
+      "ids": [
+        464165
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/PlayIcon.jsx"
+    },
+    "464938": {
+      "name": "RightToLeftLayoutUtilities",
+      "ids": [
+        464938
+      ],
+      "imports": [],
+      "path": "modules/i18n/RightToLeftLayoutUtilities.jsx"
+    },
+    "465530": {
+      "name": "ChecklistIcon",
+      "ids": [
+        465530
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ChecklistIcon.jsx"
+    },
+    "467521": {
+      "name": "FireworksModels",
+      "ids": [
+        467521
+      ],
+      "imports": [],
+      "path": "modules/models/FireworksModels.jsx",
+      "parts": []
+    },
+    "469201": {
+      "name": "ImageUploader",
+      "ids": [
+        469201,
+        509629
+      ],
+      "imports": [
+        690106,
+        357287,
+        250017,
+        975705,
+        506018,
+        372781,
+        971910,
+        268601
+      ],
+      "path": "modules/attachments/ImageUploader.jsx"
+    },
+    "471114": {
+      "name": "ChatbotIcon",
+      "ids": [
+        471114
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ChatbotIcon.jsx"
+    },
+    "471789": {
+      "name": "ProviderCatalog",
+      "ids": [
+        471789
+      ],
+      "imports": [
+        767481,
+        566406,
+        824078,
+        567892,
+        352255,
+        219724,
+        674742,
+        699500,
+        334639,
+        180867,
+        749474,
+        242049,
+        538472,
+        641869,
+        467521,
+        339263,
+        348466,
+        551352,
+        420926,
+        616806,
+        404441,
+        426356,
+        997639,
+        182504,
+        509792
+      ],
+      "path": "modules/ProviderCatalog.jsx",
+      "parts": [
+        "ProviderCatalogParts/builtInModels.jsx",
+        "ProviderCatalogParts/providers.jsx",
+        "ProviderCatalogParts/calculateTokenCost.jsx",
+        "ProviderCatalogParts/modelPricing.jsx"
+      ]
+    },
+    "472973": {
+      "name": "ChatTitleRegeneration",
+      "ids": [
+        472973
+      ],
+      "imports": [
+        847808,
+        924573,
+        975705,
+        372781,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/ChatTitleRegeneration.jsx"
+    },
+    "474431": {
+      "name": "StarFilledIcon",
+      "ids": [
+        474431
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/StarFilledIcon.jsx"
+    },
+    "478787": {
+      "name": "ModelResponse",
+      "ids": [
+        478787,
+        506018,
+        550266,
+        955255,
+        559386,
+        683258,
+        757222,
+        620719,
+        303554,
+        677390
+      ],
+      "imports": [
+        206137,
+        648876,
+        786904,
+        580495,
+        101275,
+        409231,
+        35099,
+        960840,
+        765205,
+        70295,
+        250017,
+        670245,
+        328649,
+        520666,
+        47105,
+        218772,
+        979168,
+        147282,
+        471789,
+        236465,
+        988522,
+        647640,
+        963510,
+        585314,
+        357287,
+        251074,
+        182504,
+        509792,
+        942505,
+        374463,
+        178825,
+        524572,
+        986561,
+        400055,
+        339188,
+        48048,
+        553218,
+        566406,
+        516335,
+        453730,
+        346065,
+        247794,
+        392274,
+        436332,
+        816777,
+        812418,
+        246206,
+        184205,
+        244703,
+        884699,
+        910525,
+        864156,
+        340783,
+        102201,
+        567815,
+        273046,
+        975705,
+        386446,
+        20784,
+        930931,
+        113979
+      ],
+      "path": "modules/ModelResponse.jsx",
+      "parts": [
+        "ModelResponseParts/DynamicContextManager.jsx",
+        "ModelResponseParts/MCPClient.jsx",
+        "ModelResponseParts/runHTTPAction.jsx",
+        "ModelResponseParts/refreshOAuthAccessToken.jsx",
+        "ModelResponseParts/getPluginOAuthAccessToken.jsx",
+        "ModelResponseParts/redactRequestBody.jsx",
+        "ModelResponseParts/initiateOAuthAndWaitForCallback.jsx",
+        "ModelResponseParts/pollBackgroundMessage.jsx",
+        "ModelResponseParts/buildSkillResourceContent.jsx",
+        "ModelResponseParts/diffValues.jsx",
+        "ModelResponseParts/applyOperation.jsx",
+        "ModelResponseParts/createModelResponseStreamEmitter.jsx",
+        "ModelResponseParts/createModelResponseStreamDecoder.jsx",
+        "ModelResponseParts/ModelResponseGenerator.jsx",
+        "ModelResponseParts/RemoteModelResponseGenerator.jsx",
+        "ModelResponseParts/wrapperBootstrap.jsx",
+        "ModelResponseParts/createPluginSandbox.jsx",
+        "ModelResponseParts/createSession.jsx",
+        "ModelResponseParts/runPluginSession.jsx",
+        "ModelResponseParts/runUntrustedCode.jsx",
+        "ModelResponseParts/runPlugin.jsx",
+        "ModelResponseParts/createSkillResourceCache.jsx",
+        "ModelResponseParts/deleteSyncedBlobsViaCloudStorage.jsx",
+        "ModelResponseParts/deleteSkillPluginBlobs.jsx",
+        "ModelResponseParts/ensureSkillPluginBlobHydrated.jsx",
+        "ModelResponseParts/useFileUploader.jsx",
+        "ModelResponseParts/useGenerator.jsx"
+      ]
+    },
+    "492810": {
+      "name": "ClockHistoryIcon",
+      "ids": [
+        492810
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/ClockHistoryIcon.jsx"
+    },
+    "493587": {
+      "name": "ActivePromotionHook",
+      "ids": [
+        493587
+      ],
+      "imports": [
+        201639,
+        975705,
+        971910
+      ],
+      "path": "modules/marketing/ActivePromotionHook.jsx"
+    },
+    "500125": {
+      "name": "PluginDetailsAndSettings",
+      "ids": [
+        300307,
+        259488,
+        500125
+      ],
+      "imports": [
+        192278,
+        325273,
+        669104,
+        114801,
+        295994,
+        823594,
+        771473,
+        274760,
+        357287,
+        244703,
+        101275,
+        986561,
+        339188,
+        357363,
+        205872,
+        975705,
+        226000,
+        221513,
+        253400,
+        7184,
+        245478,
+        92589,
+        971910,
+        268601
+      ],
+      "path": "modules/plugins/PluginDetailsAndSettings.jsx",
+      "parts": []
+    },
+    "509792": {
+      "name": "PluginVariableInterpolation",
+      "ids": [
+        509792
+      ],
+      "imports": [],
+      "path": "modules/plugins/PluginVariableInterpolation.jsx"
+    },
+    "510034": {
+      "name": "GeneralPurposeAgents",
+      "ids": [
+        510034
+      ],
+      "imports": [],
+      "path": "modules/presets/GeneralPurposeAgents.jsx"
+    },
+    "514296": {
+      "name": "TableViewerDialog",
+      "ids": [
+        514296
+      ],
+      "imports": [
+        357287,
+        535674,
+        797493,
+        109783,
+        405401,
+        250017,
+        975705,
+        850911,
+        587200,
+        446666,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/TableViewerDialog.jsx",
+      "parts": [
+        "chat/TableViewerDialogParts/TableViewerDialogView.jsx"
+      ]
+    },
+    "516335": {
+      "name": "AttachmentPromptFormatter",
+      "ids": [
+        516335
+      ],
+      "imports": [
+        357287,
+        566406
+      ],
+      "path": "modules/attachments/AttachmentPromptFormatter.jsx"
+    },
+    "519184": {
+      "name": "MarketingAgents",
+      "ids": [
+        519184
+      ],
+      "imports": [],
+      "path": "modules/presets/MarketingAgents.jsx",
+      "parts": []
+    },
+    "521365": {
+      "name": "SidebarLayoutIcon",
+      "ids": [
+        521365
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/SidebarLayoutIcon.jsx"
+    },
+    "524572": {
+      "name": "UuidUtilities",
+      "ids": [
+        524572,
+        127634,
+        40011
+      ],
+      "imports": [],
+      "path": "modules/state/UuidUtilities.jsx"
+    },
+    "526181": {
+      "name": "Plugins",
+      "ids": [
+        526181
+      ],
+      "imports": [
+        35099,
+        873518,
+        30479,
+        476868,
+        446322,
+        39433,
+        462076,
+        442424,
+        550266,
+        899041,
+        958581,
+        26652,
+        950037,
+        760651,
+        385375,
+        25972,
+        917758,
+        629649,
+        438250,
+        226000,
+        49471,
+        312396,
+        786904,
+        83630,
+        414,
+        253400,
+        979168,
+        686899,
+        29221,
+        500125,
+        709747,
+        357829,
+        917539,
+        465530,
+        707537,
+        728208,
+        904976,
+        328424,
+        962574,
+        329420,
+        722205,
+        199244,
+        980425,
+        469201,
+        303554,
+        205872,
+        924573,
+        222560,
+        109783,
+        595192,
+        295994,
+        339188,
+        400055,
+        317948,
+        101275,
+        221513,
+        823594,
+        566406,
+        711474,
+        771473,
+        524572,
+        528347,
+        935477,
+        919431,
+        702278,
+        250017,
+        357287,
+        797493,
+        405401,
+        265689,
+        569096,
+        113979,
+        29168,
+        690106,
+        291182,
+        847808,
+        170824,
+        12064,
+        685939,
+        87365,
+        218094,
+        253056,
+        372781,
+        975705,
+        242830,
+        273910,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/Plugins.jsx",
+      "parts": [
+        "PluginsParts/PluginsActionVariablesDocsLinkView.jsx",
+        "PluginsParts/PluginsGithubImportFormView.jsx",
+        "PluginsParts/PluginsJsonDocsLinkView.jsx",
+        "PluginsParts/ParserOverridingErrorMessageView.jsx",
+        "PluginsParts/PluginsMcpConfigExampleButtonView.jsx",
+        "PluginsParts/PluginFunctions.jsx",
+        "PluginsParts/PluginsOauthDocsLinkView.jsx",
+        "PluginsParts/PluginsPreviewSettingsButtonView.jsx",
+        "PluginsParts/PluginEditor.jsx",
+        "PluginsParts/McpConnectionForm.jsx",
+        "PluginsParts/McpStore.jsx",
+        "PluginsParts/SkillsStoreItemView.jsx",
+        "PluginsParts/SkillsStoreSelectMultipleButtonView.jsx",
+        "PluginsParts/PluginsListItemView.jsx",
+        "PluginsParts/SplitButtonMenuButtonView.jsx",
+        "PluginsParts/PluginsStoreSelectMultipleButtonView.jsx",
+        "PluginsParts/PluginManager.jsx",
+        "PluginsParts/PluginsShareJsonCopyButtonView.jsx",
+        "PluginsParts/PluginsShareLinkButtonView.jsx"
+      ]
+    },
+    "528073": {
+      "name": "AttachmentAndImageViewer",
+      "ids": [
+        528073,
+        614449,
+        850911,
+        265161,
+        109844
+      ],
+      "imports": [
+        963510,
+        374463,
+        240077,
+        702278,
+        958581,
+        357287,
+        797493,
+        222560,
+        563974,
+        888163,
+        358131,
+        587200,
+        446666,
+        240609,
+        350855,
+        372781,
+        975705,
+        250017,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/AttachmentAndImageViewer.jsx",
+      "parts": []
+    },
+    "528347": {
+      "name": "InteractionHooks",
+      "ids": [
+        528347
+      ],
+      "imports": [
+        975705
+      ],
+      "path": "modules/ui/InteractionHooks.jsx"
+    },
+    "528625": {
+      "name": "TagIcon",
+      "ids": [
+        528625
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/TagIcon.jsx"
+    },
+    "538268": {
+      "name": "SpeechVolumeSettings",
+      "ids": [
+        538268
+      ],
+      "imports": [
+        312396,
+        101275,
+        262371,
+        169854,
+        642591,
+        566613,
+        676982,
+        867420,
+        975705,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/audio/SpeechVolumeSettings.jsx"
+    },
+    "538472": {
+      "name": "XiaomiModels",
+      "ids": [
+        538472
+      ],
+      "imports": [],
+      "path": "modules/models/XiaomiModels.jsx"
+    },
+    "545244": {
+      "name": "StarOutlineIcon",
+      "ids": [
+        545244
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/StarOutlineIcon.jsx"
+    },
+    "548041": {
+      "name": "CloudTokenHook",
+      "ids": [
+        548041
+      ],
+      "imports": [
+        737300,
+        35099,
+        975705
+      ],
+      "path": "modules/account/CloudTokenHook.jsx"
+    },
+    "548582": {
+      "name": "StaleVersionReloadDialog",
+      "ids": [
+        548582
+      ],
+      "imports": [
+        253056,
+        291521,
+        178825,
+        975705,
+        386446,
+        442424,
+        372781,
+        971910,
+        446666,
+        410026,
+        268601
+      ],
+      "path": "modules/state/StaleVersionReloadDialog.jsx",
+      "parts": []
+    },
+    "548914": {
+      "name": "PromptTagsInput",
+      "ids": [
+        548914
+      ],
+      "imports": [
+        524572,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/agents/PromptTagsInput.jsx",
+      "parts": []
+    },
+    "551352": {
+      "name": "DeepInfraModels",
+      "ids": [
+        551352
+      ],
+      "imports": [],
+      "path": "modules/models/DeepInfraModels.jsx",
+      "parts": []
+    },
+    "551805": {
+      "name": "GermanInformalTranslations",
+      "ids": [
+        551805
+      ],
+      "imports": [],
+      "path": "modules/locales/GermanInformalTranslations.jsx",
+      "parts": []
+    },
+    "552304": {
+      "name": "ImageContentBlock",
+      "ids": [
+        552304,
+        750714
+      ],
+      "imports": [
+        963510,
+        119805,
+        109844,
+        240609,
+        614449,
+        528073,
+        350855,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/ImageContentBlock.jsx"
+    },
+    "553218": {
+      "name": "SystemInstructionBuilder",
+      "ids": [
+        553218
+      ],
+      "imports": [
+        979168,
+        988522,
+        566406,
+        516335,
+        825577,
+        218772,
+        400055,
+        357287,
+        370589
+      ],
+      "path": "modules/chat/SystemInstructionBuilder.jsx"
+    },
+    "554935": {
+      "name": "CommandKeyIcon",
+      "ids": [
+        554935
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CommandKeyIcon.jsx"
+    },
+    "557627": {
+      "name": "Teams",
+      "ids": [
+        557627
+      ],
+      "imports": [
+        369689,
+        268601
+      ],
+      "path": "modules/Teams.jsx"
+    },
+    "561467": {
+      "name": "ShareIcon",
+      "ids": [
+        561467
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ShareIcon.jsx"
+    },
+    "563974": {
+      "name": "MinusIcon",
+      "ids": [
+        563974
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/MinusIcon.jsx"
+    },
+    "564786": {
+      "name": "RadialIndicatorIcon",
+      "ids": [
+        564786
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/RadialIndicatorIcon.jsx"
+    },
+    "566406": {
+      "name": "ApplicationConstants",
+      "ids": [
+        566406
+      ],
+      "imports": [
+        178825,
+        767481,
+        963510
+      ],
+      "path": "modules/state/ApplicationConstants.jsx",
+      "parts": []
+    },
+    "566613": {
+      "name": "BrowserSpeechSettings",
+      "ids": [
+        566613
+      ],
+      "imports": [
+        101275,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/audio/BrowserSpeechSettings.jsx"
+    },
+    "567892": {
+      "name": "MetaModels",
+      "ids": [
+        567892
+      ],
+      "imports": [],
+      "path": "modules/models/MetaModels.jsx"
+    },
+    "569096": {
+      "name": "DebouncedValueHook",
+      "ids": [
+        569096
+      ],
+      "imports": [
+        975705
+      ],
+      "path": "modules/ui/DebouncedValueHook.jsx"
+    },
+    "572743": {
+      "name": "MfaVerificationForm",
+      "ids": [
+        572743,
+        476831
+      ],
+      "imports": [
+        357287,
+        498582,
+        629720,
+        245010,
+        670245,
+        291182,
+        240077,
+        170824,
+        253056,
+        975705,
+        372781,
+        971910,
+        268601
+      ],
+      "path": "modules/account/MfaVerificationForm.jsx",
+      "parts": [
+        "account/MfaVerificationFormParts/handlePathBody.jsx"
+      ]
+    },
+    "580495": {
+      "name": "Storage",
+      "ids": [
+        580495
+      ],
+      "imports": [
+        273046
+      ],
+      "path": "modules/Storage.jsx"
+    },
+    "583961": {
+      "name": "CloudOffAndGridIcons",
+      "ids": [
+        516421,
+        583961
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CloudOffAndGridIcons.jsx"
+    },
+    "585314": {
+      "name": "AttachmentContentBuilders",
+      "ids": [
+        585314
+      ],
+      "imports": [
+        963510,
+        35298,
+        530072,
+        524572,
+        647640
+      ],
+      "path": "modules/attachments/AttachmentContentBuilders.jsx",
+      "parts": [
+        "attachments/AttachmentContentBuildersParts/handleNameType.jsx",
+        "attachments/AttachmentContentBuildersParts/handleNameType2.jsx"
+      ]
+    },
+    "591849": {
+      "name": "ArrowUpIcon",
+      "ids": [
+        591849
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ArrowUpIcon.jsx"
+    },
+    "595192": {
+      "name": "OpenBookIcon",
+      "ids": [
+        595192
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/OpenBookIcon.jsx"
+    },
+    "602119": {
+      "name": "ReplyIcon",
+      "ids": [
+        602119
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ReplyIcon.jsx"
+    },
+    "607679": {
+      "name": "ArabicTranslations",
+      "ids": [
+        607679
+      ],
+      "imports": [],
+      "path": "modules/locales/ArabicTranslations.jsx",
+      "parts": []
+    },
+    "612545": {
+      "name": "SiteLocaleAndPathUtilities",
+      "ids": [
+        612545
+      ],
+      "imports": [
+        909325
+      ],
+      "path": "modules/i18n/SiteLocaleAndPathUtilities.jsx"
+    },
+    "613104": {
+      "name": "UkrainianTranslations",
+      "ids": [
+        613104
+      ],
+      "imports": [],
+      "path": "modules/locales/UkrainianTranslations.jsx",
+      "parts": []
+    },
+    "616174": {
+      "name": "AccountSecuritySection",
+      "ids": [
+        616174,
+        821639
+      ],
+      "imports": [
+        476831,
+        115520,
+        312396,
+        291182,
+        240077,
+        253056,
+        250017,
+        975705,
+        789309,
+        357287,
+        895555,
+        128860,
+        414436,
+        247106,
+        107423,
+        996,
+        954896,
+        372781,
+        971910,
+        441377,
+        268601
+      ],
+      "path": "modules/account/AccountSecuritySection.jsx",
+      "parts": []
+    },
+    "616806": {
+      "name": "MistralModels",
+      "ids": [
+        616806
+      ],
+      "imports": [],
+      "path": "modules/models/MistralModels.jsx",
+      "parts": []
+    },
+    "617292": {
+      "name": "MarketingRouteCatalog",
+      "ids": [
+        617292
+      ],
+      "imports": [],
+      "path": "modules/i18n/MarketingRouteCatalog.jsx"
+    },
+    "618584": {
+      "name": "DefaultModelParametersHook",
+      "ids": [
+        618584
+      ],
+      "imports": [
+        357287,
+        101275,
+        975705
+      ],
+      "path": "modules/providers/DefaultModelParametersHook.jsx"
+    },
+    "622323": {
+      "name": "Toolbox",
+      "ids": [
+        511723,
+        433550,
+        528215,
+        737300,
+        622323,
+        400055,
+        244703,
+        184205,
+        960840,
+        822966,
+        643872,
+        34357,
+        812418,
+        436332,
+        941498
+      ],
+      "imports": [
+        178825,
+        767481,
+        833537,
+        147662,
+        35099,
+        566406,
+        339188,
+        686899
+      ],
+      "path": "modules/Toolbox.jsx",
+      "parts": [
+        "ToolboxParts/handleCodeFunctionBody.jsx",
+        "ToolboxParts/ErrorCodeView.jsx",
+        "ToolboxParts/readOVERRIDESYNCENDPOINT.jsx"
+      ]
+    },
+    "624034": {
+      "name": "ReactIconsMediumPack",
+      "ids": [
+        624034
+      ],
+      "imports": [
+        409185
+      ],
+      "path": "modules/icons/ReactIconsMediumPack.jsx",
+      "parts": []
+    },
+    "629649": {
+      "name": "ListLayoutIcon",
+      "ids": [
+        629649
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ListLayoutIcon.jsx"
+    },
+    "631599": {
+      "name": "SimplifiedChineseTranslations",
+      "ids": [
+        631599
+      ],
+      "imports": [],
+      "path": "modules/locales/SimplifiedChineseTranslations.jsx",
+      "parts": []
+    },
+    "633969": {
+      "name": "HistoricalFigureAgents",
+      "ids": [
+        633969
+      ],
+      "imports": [],
+      "path": "modules/presets/HistoricalFigureAgents.jsx",
+      "parts": []
+    },
+    "634581": {
+      "name": "IsHttpUrl",
+      "ids": [
+        634581
+      ],
+      "imports": [],
+      "path": "modules/state/IsHttpUrl.jsx"
+    },
+    "635957": {
+      "name": "IntersectionObserverUtilities",
+      "ids": [
+        635957
+      ],
+      "imports": [
+        975705
+      ],
+      "path": "modules/ui/IntersectionObserverUtilities.jsx"
+    },
+    "641869": {
+      "name": "MiniMaxModels",
+      "ids": [
+        641869
+      ],
+      "imports": [],
+      "path": "modules/models/MiniMaxModels.jsx"
+    },
+    "642591": {
+      "name": "OpenAISpeechSettings",
+      "ids": [
+        642591
+      ],
+      "imports": [
+        357287,
+        101275,
+        28894,
+        971910,
+        268601
+      ],
+      "path": "modules/audio/OpenAISpeechSettings.jsx"
+    },
+    "644894": {
+      "name": "InfoCircleIcon",
+      "ids": [
+        644894
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/InfoCircleIcon.jsx"
+    },
+    "645825": {
+      "name": "ExampleChatData",
+      "ids": [
+        645825
+      ],
+      "imports": [],
+      "path": "modules/data/ExampleChatData.jsx",
+      "parts": []
+    },
+    "647640": {
+      "name": "TextRangeExtractor",
+      "ids": [
+        530072,
+        647640
+      ],
+      "imports": [],
+      "path": "modules/attachments/TextRangeExtractor.jsx"
+    },
+    "648876": {
+      "name": "InstalledModelsHook",
+      "ids": [
+        648876
+      ],
+      "imports": [
+        471789,
+        357287,
+        101275,
+        975705,
+        386446
+      ],
+      "path": "modules/providers/InstalledModelsHook.jsx"
+    },
+    "654495": {
+      "name": "ProviderSettings",
+      "ids": [
+        654495,
+        789336,
+        253989,
+        797451,
+        574905,
+        364039,
+        942106
+      ],
+      "imports": [
+        690106,
+        707537,
+        935477,
+        385375,
+        722205,
+        372781,
+        221602,
+        958581,
+        702278,
+        728208,
+        405401,
+        955061,
+        250017,
+        471789,
+        478787,
+        357287,
+        101275,
+        291182,
+        170824,
+        218094,
+        253056,
+        975705,
+        206137,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/ProviderSettings.jsx",
+      "parts": [
+        "ProviderSettingsParts/ApiKeysEncryptCheckboxView.jsx",
+        "ProviderSettingsParts/ProviderSettingsActionsMenuView.jsx",
+        "ProviderSettingsParts/handleI18nText.jsx",
+        "ProviderSettingsParts/ProviderSettingsSecretEditButtonView.jsx",
+        "ProviderSettingsParts/ProviderSettingsFieldToggleView.jsx",
+        "ProviderSettingsParts/ProviderSettingsCardEditButtonView.jsx",
+        "ProviderSettingsParts/ProvidersProviderSettingsView.jsx"
+      ]
+    },
+    "661335": {
+      "name": "ElevenLabsVoiceCatalog",
+      "ids": [
+        661335
+      ],
+      "imports": [],
+      "path": "modules/audio/ElevenLabsVoiceCatalog.jsx"
+    },
+    "664265": {
+      "name": "McpConnectionAuthentication",
+      "ids": [
+        664265
+      ],
+      "imports": [
+        357287,
+        620719,
+        240077,
+        924573,
+        385375,
+        796280,
+        196688,
+        87365,
+        438250,
+        253056,
+        250017,
+        975705,
+        273910,
+        971910,
+        642459,
+        268601
+      ],
+      "path": "modules/plugins/McpConnectionAuthentication.jsx",
+      "parts": [
+        "plugins/McpConnectionAuthenticationParts/ExpirationInfoView.jsx"
+      ]
+    },
+    "664399": {
+      "name": "GreekTranslations",
+      "ids": [
+        664399
+      ],
+      "imports": [],
+      "path": "modules/locales/GreekTranslations.jsx",
+      "parts": []
+    },
+    "667788": {
+      "name": "AsyncPriorityQueue",
+      "ids": [
+        667788
+      ],
+      "imports": [
+        876266,
+        102201
+      ],
+      "path": "modules/state/AsyncPriorityQueue.jsx",
+      "parts": []
+    },
+    "668370": {
+      "name": "English",
+      "ids": [
+        668370
+      ],
+      "imports": [],
+      "path": "modules/English.jsx",
+      "parts": []
+    },
+    "674742": {
+      "name": "AlibabaCloudModels",
+      "ids": [
+        674742
+      ],
+      "imports": [],
+      "path": "modules/models/AlibabaCloudModels.jsx",
+      "parts": []
+    },
+    "676982": {
+      "name": "LabeledToggleSwitch",
+      "ids": [
+        676982
+      ],
+      "imports": [
+        997149,
+        975705,
+        268601
+      ],
+      "path": "modules/ui/LabeledToggleSwitch.jsx"
+    },
+    "682491": {
+      "name": "VideoAndSpreadsheetIcons",
+      "ids": [
+        225191,
+        682491
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/VideoAndSpreadsheetIcons.jsx"
+    },
+    "683509": {
+      "name": "ShuffleIcon",
+      "ids": [
+        683509
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ShuffleIcon.jsx"
+    },
+    "684938": {
+      "name": "FinanceAndAccountingAgents",
+      "ids": [
+        684938
+      ],
+      "imports": [],
+      "path": "modules/presets/FinanceAndAccountingAgents.jsx"
+    },
+    "685939": {
+      "name": "PrefixedSelect",
+      "ids": [
+        685939
+      ],
+      "imports": [
+        357287,
+        268601
+      ],
+      "path": "modules/ui/PrefixedSelect.jsx"
+    },
+    "686899": {
+      "name": "BuiltInPluginCatalog",
+      "ids": [
+        686899
+      ],
+      "imports": [],
+      "path": "modules/data/BuiltInPluginCatalog.jsx",
+      "parts": []
+    },
+    "687513": {
+      "name": "CodeFileIcon",
+      "ids": [
+        687513
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CodeFileIcon.jsx"
+    },
+    "690106": {
+      "name": "ApiErrorTranslations",
+      "ids": [
+        690106
+      ],
+      "imports": [],
+      "path": "modules/i18n/ApiErrorTranslations.jsx",
+      "parts": []
+    },
+    "690875": {
+      "name": "ArtifactPreviewAndToolbar",
+      "ids": [
+        690875
+      ],
+      "imports": [
+        357287,
+        833537,
+        136642,
+        240077,
+        221602,
+        33594,
+        731262,
+        385375,
+        687513,
+        109783,
+        405401,
+        250017,
+        20784,
+        62150,
+        409231,
+        975705,
+        109844,
+        30479,
+        372781,
+        971910,
+        722205,
+        268601
+      ],
+      "path": "modules/chat/ArtifactPreviewAndToolbar.jsx",
+      "parts": []
+    },
+    "699500": {
+      "name": "SakanaModels",
+      "ids": [
+        699500
+      ],
+      "imports": [],
+      "path": "modules/models/SakanaModels.jsx"
+    },
+    "700449": {
+      "name": "BuiltInAgentRegistry",
+      "ids": [
+        700449
+      ],
+      "imports": [
+        767481,
+        870332,
+        122056,
+        684938,
+        434637,
+        933379,
+        778906,
+        746609,
+        519184,
+        838723,
+        633969,
+        331191,
+        776231,
+        952281,
+        510034
+      ],
+      "path": "modules/agents/BuiltInAgentRegistry.jsx"
+    },
+    "702278": {
+      "name": "ChevronRightIcon",
+      "ids": [
+        702278
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ChevronRightIcon.jsx"
+    },
+    "707537": {
+      "name": "ConfigurableToggleSwitch",
+      "ids": [
+        707537
+      ],
+      "imports": [
+        847808,
+        997149,
+        401396,
+        536452,
+        268601
+      ],
+      "path": "modules/ui/ConfigurableToggleSwitch.jsx"
+    },
+    "708277": {
+      "name": "DirectionProvider",
+      "ids": [
+        708277
+      ],
+      "imports": [
+        268601,
+        975705
+      ],
+      "path": "modules/i18n/DirectionProvider.jsx"
+    },
+    "709747": {
+      "name": "McpIntegrationCatalog",
+      "ids": [
+        709747
+      ],
+      "imports": [],
+      "path": "modules/data/McpIntegrationCatalog.jsx",
+      "parts": []
+    },
+    "711474": {
+      "name": "ThemedBadge",
+      "ids": [
+        711474
+      ],
+      "imports": [
+        357287,
+        268601
+      ],
+      "path": "modules/ui/ThemedBadge.jsx"
+    },
+    "713958": {
+      "name": "ModelImageMimeSupport",
+      "ids": [
+        713958
+      ],
+      "imports": [],
+      "path": "modules/providers/ModelImageMimeSupport.jsx"
+    },
+    "722904": {
+      "name": "BookmarkRibbonIcon",
+      "ids": [
+        293889
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/BookmarkRibbonIcon.jsx"
+    },
+    "722923": {
+      "name": "DownloadDocumentIcon",
+      "ids": [
+        722923
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/DownloadDocumentIcon.jsx"
+    },
+    "723725": {
+      "name": "TestPanel",
+      "ids": [
+        723725
+      ],
+      "imports": [
+        317948,
+        268601
+      ],
+      "path": "modules/TestPanel.jsx"
+    },
+    "725893": {
+      "name": "CloudLoginForm",
+      "ids": [
+        725893,
+        354900,
+        549998
+      ],
+      "imports": [
+        182817,
+        811368,
+        690106,
+        548041,
+        253056,
+        294728,
+        830748,
+        312396,
+        357287,
+        372781,
+        330464,
+        35099,
+        975705,
+        670245,
+        971910,
+        273046,
+        498582,
+        245010,
+        250017,
+        268601
+      ],
+      "path": "modules/account/CloudLoginForm.jsx",
+      "parts": [
+        "account/CloudLoginFormParts/CloudLoginCaptchaView.jsx",
+        "account/CloudLoginFormParts/handleIsQueuedIsReady.jsx",
+        "account/CloudLoginFormParts/handleIsReadyIsBusy.jsx"
+      ]
+    },
+    "728208": {
+      "name": "ChevronDownIcon",
+      "ids": [
+        728208
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ChevronDownIcon.jsx"
+    },
+    "729894": {
+      "name": "JapaneseTranslations",
+      "ids": [
+        729894
+      ],
+      "imports": [],
+      "path": "modules/locales/JapaneseTranslations.jsx",
+      "parts": []
+    },
+    "731075": {
+      "name": "ClipboardIcon",
+      "ids": [
+        731075
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ClipboardIcon.jsx"
+    },
+    "731262": {
+      "name": "EyeIcon",
+      "ids": [
+        731262
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/EyeIcon.jsx"
+    },
+    "734625": {
+      "name": "RussianTranslations",
+      "ids": [
+        734625
+      ],
+      "imports": [],
+      "path": "modules/locales/RussianTranslations.jsx",
+      "parts": []
+    },
+    "742344": {
+      "name": "SettingsPanel",
+      "ids": [
+        742344
+      ],
+      "imports": [
+        438250,
+        147282,
+        965623,
+        310346,
+        524572,
+        618584,
+        332840,
+        644772,
+        70295,
+        20784,
+        409231,
+        392274,
+        894936,
+        446322,
+        81467,
+        265689,
+        69202,
+        47733,
+        786904,
+        370589,
+        796760,
+        935404,
+        176777,
+        340744,
+        413172,
+        76064,
+        26652,
+        317912,
+        790561,
+        110484,
+        58764,
+        554935,
+        188718,
+        409185,
+        624034,
+        250017,
+        115520,
+        328646,
+        14864,
+        997256,
+        238376,
+        538268,
+        728208,
+        616174,
+        294147,
+        442424,
+        49471,
+        797493,
+        665042,
+        924573,
+        958581,
+        918110,
+        405401,
+        253056,
+        312396,
+        127579,
+        30522,
+        897004,
+        112188,
+        702278,
+        648876,
+        113979,
+        707537,
+        975705,
+        273910,
+        372781,
+        202367,
+        357287,
+        101275,
+        566406,
+        838210,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/SettingsPanel.jsx",
+      "parts": [
+        "SettingsPanelParts/SettingsAppearanceThemeSelectView.jsx",
+        "SettingsPanelParts/SettingsExtensionsLearnMoreLinkView.jsx",
+        "SettingsPanelParts/SettingsGeneralSoundNotificationsToggleView.jsx",
+        "SettingsPanelParts/SettingsTitleGenerationModelSelectView.jsx",
+        "SettingsPanelParts/SettingsContextSummaryResetButtonView.jsx",
+        "SettingsPanelParts/SettingsFinalizeResponseResetButtonView.jsx",
+        "SettingsPanelParts/SettingsInternalPromptsSideChatModelSelectView.jsx",
+        "SettingsPanelParts/SettingsPanelView.jsx",
+        "SettingsPanelParts/McpServersSetupConnectorButtonView.jsx",
+        "SettingsPanelParts/SettingsMcpSetupButtonView.jsx",
+        "SettingsPanelParts/SettingsDisplayStreamToggleView.jsx",
+        "SettingsPanelParts/SettingsPanelView2.jsx",
+        "SettingsPanelParts/StorageStatsReportToggleButtonView.jsx",
+        "SettingsPanelParts/DataSettings.jsx",
+        "SettingsPanelParts/SettingsShortcutsKeySelectView.jsx",
+        "SettingsPanelParts/EntityView.jsx",
+        "SettingsPanelParts/EntityRuleView.jsx",
+        "SettingsPanelParts/AdminLimitsProgressListView.jsx",
+        "SettingsPanelParts/UserIDView.jsx",
+        "SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx"
+      ]
+    },
+    "746609": {
+      "name": "LegalAgents",
+      "ids": [
+        746609
+      ],
+      "imports": [],
+      "path": "modules/presets/LegalAgents.jsx",
+      "parts": []
+    },
+    "747799": {
+      "name": "MessageRendering",
+      "ids": [
+        747799
+      ],
+      "imports": [
+        566406,
+        722923,
+        606058,
+        480064,
+        669104,
+        114801,
+        984884,
+        514296,
+        30479,
+        402490,
+        87592,
+        219190,
+        899920,
+        552304,
+        268601
+      ],
+      "path": "modules/MessageRendering.jsx",
+      "parts": [
+        "MessageRenderingParts/topLevelDomains.jsx",
+        "MessageRenderingParts/MessageRenderingView.jsx"
+      ]
+    },
+    "748267": {
+      "name": "SpriteSheetManifest",
+      "ids": [
+        748267
+      ],
+      "imports": [],
+      "path": "modules/data/SpriteSheetManifest.jsx"
+    },
+    "749474": {
+      "name": "PerplexityModels",
+      "ids": [
+        749474
+      ],
+      "imports": [],
+      "path": "modules/models/PerplexityModels.jsx",
+      "parts": []
+    },
+    "750647": {
+      "name": "SkillInstallationDialog",
+      "ids": [
+        807140,
+        65382,
+        543757,
+        192278,
+        525447,
+        750647
+      ],
+      "imports": [
+        355859,
+        218094,
+        357287,
+        950037,
+        796280,
+        446322,
+        975705,
+        170824,
+        222560,
+        253056,
+        372781,
+        971910,
+        268601
+      ],
+      "path": "modules/agents/SkillInstallationDialog.jsx",
+      "parts": [
+        "agents/SkillInstallationDialogParts/SkillsSourceLinkView.jsx"
+      ]
+    },
+    "757618": {
+      "name": "SiteLocaleHook",
+      "ids": [
+        187745,
+        757618
+      ],
+      "imports": [
+        748267,
+        268601,
+        612545,
+        430947,
+        258649,
+        975705,
+        588382,
+        971910
+      ],
+      "path": "modules/i18n/SiteLocaleHook.jsx"
+    },
+    "765205": {
+      "name": "EventStreamParser",
+      "ids": [
+        765205
+      ],
+      "imports": [
+        102201
+      ],
+      "path": "modules/state/EventStreamParser.jsx"
+    },
+    "767481": {
+      "name": "RuntimeEnvironment",
+      "ids": [
+        767481,
+        353976
+      ],
+      "imports": [
+        178825
+      ],
+      "path": "modules/state/RuntimeEnvironment.jsx"
+    },
+    "771473": {
+      "name": "McpConnectorSettings",
+      "ids": [
+        823594,
+        771473
+      ],
+      "imports": [
+        357287,
+        975705,
+        904976,
+        372781,
+        971910,
+        918110,
+        327276,
+        687513,
+        268601
+      ],
+      "path": "modules/plugins/McpConnectorSettings.jsx",
+      "parts": []
+    },
+    "776231": {
+      "name": "FictionalCharacterAgents",
+      "ids": [
+        776231
+      ],
+      "imports": [],
+      "path": "modules/presets/FictionalCharacterAgents.jsx",
+      "parts": []
+    },
+    "778906": {
+      "name": "SalesAgents",
+      "ids": [
+        778906
+      ],
+      "imports": [],
+      "path": "modules/presets/SalesAgents.jsx",
+      "parts": []
+    },
+    "779813": {
+      "name": "ReactIconsSevenGlyphPack",
+      "ids": [
+        779813
+      ],
+      "imports": [
+        409185
+      ],
+      "path": "modules/icons/ReactIconsSevenGlyphPack.jsx"
+    },
+    "785185": {
+      "name": "OpenPackageIcon",
+      "ids": [
+        785185
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/OpenPackageIcon.jsx"
+    },
+    "786904": {
+      "name": "InstalledPluginsHook",
+      "ids": [
+        786904
+      ],
+      "imports": [
+        357287,
+        979168,
+        686899,
+        580495,
+        101275,
+        975705
+      ],
+      "path": "modules/plugins/InstalledPluginsHook.jsx"
+    },
+    "789309": {
+      "name": "DialogSectionHeading",
+      "ids": [
+        789309
+      ],
+      "imports": [
+        357287,
+        446666,
+        268601
+      ],
+      "path": "modules/ui/DialogSectionHeading.jsx"
+    },
+    "790561": {
+      "name": "SunIcon",
+      "ids": [
+        790561
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/SunIcon.jsx"
+    },
+    "792681": {
+      "name": "DocumentUploadAndTextInput",
+      "ids": [
+        792681,
+        125889
+      ],
+      "imports": [
+        690106,
+        119805,
+        372781,
+        975705,
+        524572,
+        357287,
+        20784,
+        530072,
+        585314,
+        253056,
+        971910,
+        250017,
+        995051,
+        528073,
+        268601
+      ],
+      "path": "modules/attachments/DocumentUploadAndTextInput.jsx",
+      "parts": [
+        "attachments/DocumentUploadAndTextInputParts/UploadDocumentButtonView.jsx"
+      ]
+    },
+    "796280": {
+      "name": "SidebarIconButton",
+      "ids": [
+        438250,
+        796280
+      ],
+      "imports": [
+        566406,
+        847808,
+        202367,
+        975705,
+        268601
+      ],
+      "path": "modules/ui/SidebarIconButton.jsx"
+    },
+    "796760": {
+      "name": "UserOutlineIcon",
+      "ids": [
+        796760
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/UserOutlineIcon.jsx"
+    },
+    "797493": {
+      "name": "CloseIcon",
+      "ids": [
+        797493
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CloseIcon.jsx"
+    },
+    "800159": {
+      "name": "BuiltInPromptCatalog",
+      "ids": [
+        800159
+      ],
+      "imports": [],
+      "path": "modules/data/BuiltInPromptCatalog.jsx",
+      "parts": []
+    },
+    "824078": {
+      "name": "AmazonBedrockModels",
+      "ids": [
+        824078
+      ],
+      "imports": [],
+      "path": "modules/models/AmazonBedrockModels.jsx"
+    },
+    "827264": {
+      "name": "ProviderToolConstants",
+      "ids": [
+        827264
+      ],
+      "imports": [],
+      "path": "modules/providers/ProviderToolConstants.jsx"
+    },
+    "833792": {
+      "name": "PendingCallDeduplication",
+      "ids": [
+        833792
+      ],
+      "imports": [],
+      "path": "modules/state/PendingCallDeduplication.jsx"
+    },
+    "838210": {
+      "name": "Theme",
+      "ids": [
+        838210
+      ],
+      "imports": [
+        273046,
+        101275,
+        975705
+      ],
+      "path": "modules/Theme.jsx"
+    },
+    "838723": {
+      "name": "HumanResourcesAgents",
+      "ids": [
+        838723
+      ],
+      "imports": [],
+      "path": "modules/presets/HumanResourcesAgents.jsx",
+      "parts": []
+    },
+    "847808": {
+      "name": "JoinClassNames",
+      "ids": [
+        847808
+      ],
+      "imports": [],
+      "path": "modules/ui/JoinClassNames.jsx"
+    },
+    "864156": {
+      "name": "GeminiRequestAdapter",
+      "ids": [
+        910525,
+        864156,
+        236465
+      ],
+      "imports": [
+        767481,
+        800598,
+        471789,
+        758818,
+        567815,
+        827264,
+        988522,
+        234703,
+        516335,
+        585314,
+        524572,
+        236910,
+        566406,
+        304119,
+        215719,
+        713958,
+        250409,
+        182504,
+        476868,
+        914149,
+        273046,
+        530072,
+        357287,
+        958545,
+        434451
+      ],
+      "path": "modules/providers/GeminiRequestAdapter.jsx",
+      "parts": [
+        "providers/GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx",
+        "providers/GeminiRequestAdapterParts/handleMessagesCacheController.jsx",
+        "providers/GeminiRequestAdapterParts/handleDataBuffer.jsx",
+        "providers/GeminiRequestAdapterParts/handleContentEndpoint.jsx",
+        "providers/GeminiRequestAdapterParts/handleEndpointRequestID.jsx",
+        "providers/GeminiRequestAdapterParts/readOVERRIDEHOSTEDCOMPLETIONENDPOINT.jsx"
+      ]
+    },
+    "867420": {
+      "name": "SpeechPlayer",
+      "ids": [
+        867420,
+        262371
+      ],
+      "imports": [
+        206137,
+        464165,
+        110484,
+        962574,
+        264984,
+        357287,
+        113979,
+        372781,
+        312396,
+        667788,
+        446322,
+        101275,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/audio/SpeechPlayer.jsx",
+      "parts": [
+        "audio/SpeechPlayerParts/SpeechPlayerPauseButtonView.jsx",
+        "audio/SpeechPlayerParts/OpenAISpeechPlayer.jsx",
+        "audio/SpeechPlayerParts/ElevenLabsSpeechPlayer.jsx",
+        "audio/SpeechPlayerParts/OpenAISpeechPlayer2.jsx"
+      ]
+    },
+    "868334": {
+      "name": "MemoryDetailDialog",
+      "ids": [
+        868334,
+        825452
+      ],
+      "imports": [
+        346919,
+        510802,
+        218772,
+        101275,
+        327276,
+        471114,
+        975705,
+        47733,
+        722904,
+        113979,
+        442424,
+        670245,
+        971910,
+        268601
+      ],
+      "path": "modules/agents/MemoryDetailDialog.jsx"
+    },
+    "870332": {
+      "name": "LifestyleAndWellnessAgents",
+      "ids": [
+        870332
+      ],
+      "imports": [],
+      "path": "modules/presets/LifestyleAndWellnessAgents.jsx"
+    },
+    "873518": {
+      "name": "PublicShareLinkPanel",
+      "ids": [
+        873518
+      ],
+      "imports": [
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/chat/PublicShareLinkPanel.jsx"
+    },
+    "884699": {
+      "name": "AttachmentCommandRuntime",
+      "ids": [
+        884699
+      ],
+      "imports": [
+        713958,
+        374463,
+        566406,
+        516335,
+        963510,
+        647640,
+        468744
+      ],
+      "path": "modules/attachments/AttachmentCommandRuntime.jsx"
+    },
+    "888163": {
+      "name": "DownloadIcon",
+      "ids": [
+        888163
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/DownloadIcon.jsx"
+    },
+    "892251": {
+      "name": "ModelSelector",
+      "ids": [
+        892251,
+        492116
+      ],
+      "imports": [
+        357287,
+        405401,
+        975705,
+        955061,
+        971910,
+        266757,
+        268601
+      ],
+      "path": "modules/providers/ModelSelector.jsx"
+    },
+    "897004": {
+      "name": "WifiIcon",
+      "ids": [
+        897004
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/WifiIcon.jsx"
+    },
+    "899274": {
+      "name": "ReactIconsThreeGlyphPack",
+      "ids": [
+        899274
+      ],
+      "imports": [
+        409185
+      ],
+      "path": "modules/icons/ReactIconsThreeGlyphPack.jsx"
+    },
+    "899920": {
+      "name": "AdminDomainCheck",
+      "ids": [
+        899920
+      ],
+      "imports": [
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/account/AdminDomainCheck.jsx"
+    },
+    "904976": {
+      "name": "SecretInput",
+      "ids": [
+        904976
+      ],
+      "imports": [
+        357287,
+        622323,
+        935477,
+        101214,
+        731262,
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/ui/SecretInput.jsx"
+    },
+    "909325": {
+      "name": "SupportedLocaleCatalog",
+      "ids": [
+        909325
+      ],
+      "imports": [],
+      "path": "modules/data/SupportedLocaleCatalog.jsx"
+    },
+    "914149": {
+      "name": "ContextWindowTruncation",
+      "ids": [
+        215719,
+        318408,
+        914149
+      ],
+      "imports": [],
+      "path": "modules/chat/ContextWindowTruncation.jsx",
+      "parts": [
+        "chat/ContextWindowTruncationParts/handleMessageSlots.jsx",
+        "chat/ContextWindowTruncationParts/handleUnitMessagesUnitTokens.jsx",
+        "chat/ContextWindowTruncationParts/handleTextStart.jsx"
+      ]
+    },
+    "915319": {
+      "name": "Canvas",
+      "ids": [
+        915319
+      ],
+      "imports": [
+        101275,
+        253056,
+        442424,
+        385375,
+        250017,
+        602119,
+        405401,
+        33594,
+        687513,
+        665042,
+        728208,
+        587200,
+        722205,
+        372781,
+        87592,
+        811368,
+        670245,
+        971910,
+        975705,
+        357287,
+        268601
+      ],
+      "path": "modules/Canvas.jsx",
+      "parts": [
+        "CanvasParts/ImageNode.jsx",
+        "CanvasParts/DraftSync.jsx",
+        "CanvasParts/EditorRefView.jsx",
+        "CanvasParts/LoadingOnRewriteView.jsx",
+        "CanvasParts/OnSubmitOnCancelView.jsx",
+        "CanvasParts/BlockTypeOnSelectView.jsx",
+        "CanvasParts/MarkdownEditor$.jsx",
+        "CanvasParts/ExtraFormattingRewriteActionsView.jsx",
+        "CanvasParts/EditorToolbar.jsx",
+        "CanvasParts/CustomBlockNode.jsx",
+        "CanvasParts/MarkdownEditor.jsx"
+      ]
+    },
+    "917758": {
+      "name": "ProhibitedAndGridIcons",
+      "ids": [
+        760651,
+        917758
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ProhibitedAndGridIcons.jsx"
+    },
+    "918110": {
+      "name": "HammerIcon",
+      "ids": [
+        918110
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/HammerIcon.jsx"
+    },
+    "919431": {
+      "name": "ChevronUpIcon",
+      "ids": [
+        919431
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ChevronUpIcon.jsx"
+    },
+    "922524": {
+      "name": "NanoIdAndIcon",
+      "ids": [
+        191866,
+        922524
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/NanoIdAndIcon.jsx"
+    },
+    "925313": {
+      "name": "ChevronLeftIcon",
+      "ids": [
+        925313
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ChevronLeftIcon.jsx"
+    },
+    "930931": {
+      "name": "ClientCache",
+      "ids": [
+        930931
+      ],
+      "imports": [
+        580495,
+        833792
+      ],
+      "path": "modules/state/ClientCache.jsx"
+    },
+    "931240": {
+      "name": "TrainingDataFileUploader",
+      "ids": [
+        360126,
+        931240
+      ],
+      "imports": [
+        690106,
+        506018,
+        357287,
+        585314,
+        119805,
+        250017,
+        975705,
+        372781,
+        20784,
+        524572,
+        971910,
+        268601
+      ],
+      "path": "modules/attachments/TrainingDataFileUploader.jsx"
+    },
+    "931601": {
+      "name": "LazyRenderContainer",
+      "ids": [
+        931601
+      ],
+      "imports": [
+        635957,
+        975705,
+        268601
+      ],
+      "path": "modules/ui/LazyRenderContainer.jsx"
+    },
+    "933379": {
+      "name": "TechnologyAgents",
+      "ids": [
+        933379
+      ],
+      "imports": [],
+      "path": "modules/presets/TechnologyAgents.jsx",
+      "parts": []
+    },
+    "935404": {
+      "name": "PuzzlePieceIcon",
+      "ids": [
+        935404
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/PuzzlePieceIcon.jsx"
+    },
+    "935477": {
+      "name": "TrashIcon",
+      "ids": [
+        935477
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/TrashIcon.jsx"
+    },
+    "936593": {
+      "name": "ContextUsageCalculator",
+      "ids": [
+        936593
+      ],
+      "imports": [],
+      "path": "modules/chat/ContextUsageCalculator.jsx"
+    },
+    "947795": {
+      "name": "FileAcceptMatcher",
+      "ids": [
+        947795
+      ],
+      "imports": [],
+      "path": "modules/attachments/FileAcceptMatcher.jsx"
+    },
+    "950037": {
+      "name": "SparkleHexagonIcon",
+      "ids": [
+        950037
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/SparkleHexagonIcon.jsx"
+    },
+    "951537": {
+      "name": "PinOutlineIcon",
+      "ids": [
+        951537
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/PinOutlineIcon.jsx"
+    },
+    "952281": {
+      "name": "LanguageLearningAgents",
+      "ids": [
+        952281
+      ],
+      "imports": [],
+      "path": "modules/presets/LanguageLearningAgents.jsx"
+    },
+    "954896": {
+      "name": "MfaProofForm",
+      "ids": [
+        954896,
+        247106,
+        414436
+      ],
+      "imports": [
+        170824,
+        357287,
+        476831,
+        291182,
+        240077,
+        253056,
+        975705,
+        572743,
+        789309,
+        372781,
+        381705,
+        245010,
+        971910,
+        268601
+      ],
+      "path": "modules/account/MfaProofForm.jsx",
+      "parts": [
+        "account/MfaProofFormParts/MfaProofCancelButtonView.jsx",
+        "account/MfaProofFormParts/UserSecurityPasskeyNameFormView.jsx"
+      ]
+    },
+    "955061": {
+      "name": "ModelAndProviderIcons",
+      "ids": [
+        955061,
+        854902
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/providers/ModelAndProviderIcons.jsx",
+      "parts": [
+        "providers/ModelAndProviderIconsParts/WidthHeightView.jsx",
+        "providers/ModelAndProviderIconsParts/ModelView.jsx"
+      ]
+    },
+    "958545": {
+      "name": "ClaudeRequestAdapter",
+      "ids": [
+        250409,
+        800598,
+        958545
+      ],
+      "imports": [
+        328649,
+        265689,
+        585314,
+        827264,
+        516335,
+        988522,
+        392274,
+        393088,
+        244703,
+        524572,
+        758818,
+        236910,
+        471789,
+        566406,
+        914149,
+        528518,
+        182504,
+        304119,
+        118804,
+        999029,
+        273046,
+        530072,
+        357287,
+        476868
+      ],
+      "path": "modules/providers/ClaudeRequestAdapter.jsx",
+      "parts": [
+        "providers/ClaudeRequestAdapterParts/requestClaudeCompletion.jsx",
+        "providers/ClaudeRequestAdapterParts/handleMessagesCacheController.jsx",
+        "providers/ClaudeRequestAdapterParts/handleMessagesFunctions.jsx"
+      ]
+    },
+    "958581": {
+      "name": "EditPencilIcon",
+      "ids": [
+        958581
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/EditPencilIcon.jsx"
+    },
+    "962574": {
+      "name": "FeatureUpgradeNotice",
+      "ids": [
+        962574
+      ],
+      "imports": [
+        971910,
+        268601
+      ],
+      "path": "modules/account/FeatureUpgradeNotice.jsx"
+    },
+    "963510": {
+      "name": "FileFormatAndMimeUtilities",
+      "ids": [
+        963510
+      ],
+      "imports": [],
+      "path": "modules/attachments/FileFormatAndMimeUtilities.jsx"
+    },
+    "965033": {
+      "name": "OrganizationUsageMetricsHook",
+      "ids": [
+        965033
+      ],
+      "imports": [
+        115520,
+        273046
+      ],
+      "path": "modules/account/OrganizationUsageMetricsHook.jsx"
+    },
+    "965623": {
+      "name": "InlineErrorMessage",
+      "ids": [
+        965623
+      ],
+      "imports": [
+        355859,
+        268601
+      ],
+      "path": "modules/ui/InlineErrorMessage.jsx"
+    },
+    "970475": {
+      "name": "ClipboardCheckIcon",
+      "ids": [
+        970475
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/ClipboardCheckIcon.jsx"
+    },
+    "971966": {
+      "name": "SharedLocaleCookieUtilities",
+      "ids": [
+        971966
+      ],
+      "imports": [
+        612545
+      ],
+      "path": "modules/i18n/SharedLocaleCookieUtilities.jsx"
+    },
+    "975541": {
+      "name": "CheckCircleFilledIcon",
+      "ids": [
+        975541
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/CheckCircleFilledIcon.jsx"
+    },
+    "976567": {
+      "name": "SaleCouponButton",
+      "ids": [
+        123738,
+        976567
+      ],
+      "imports": [
+        975705,
+        971910,
+        268601
+      ],
+      "path": "modules/marketing/SaleCouponButton.jsx"
+    },
+    "976709": {
+      "name": "ClockSearchAndUtilityIcons",
+      "ids": [
+        917539,
+        195097,
+        238018,
+        598787,
+        200533,
+        25972,
+        976709
+      ],
+      "imports": [
+        975705,
+        268601
+      ],
+      "path": "modules/icons/ClockSearchAndUtilityIcons.jsx",
+      "parts": []
+    },
+    "980425": {
+      "name": "PluginIcon",
+      "ids": [
+        980425
+      ],
+      "imports": [
+        357287,
+        244703,
+        979168,
+        328649,
+        218772,
+        566406,
+        119805,
+        950037,
+        918110,
+        785185,
+        240354,
+        30522,
+        268601
+      ],
+      "path": "modules/plugins/PluginIcon.jsx"
+    },
+    "982939": {
+      "name": "ReactIconsFiveGlyphPack",
+      "ids": [
+        982939
+      ],
+      "imports": [
+        409185
+      ],
+      "path": "modules/icons/ReactIconsFiveGlyphPack.jsx"
+    },
+    "984158": {
+      "name": "Localization",
+      "ids": [
+        182817,
+        984158,
+        178491
+      ],
+      "imports": [
+        612545,
+        767481,
+        353976,
+        909325,
+        670245
+      ],
+      "path": "modules/Localization.jsx",
+      "parts": []
+    },
+    "984884": {
+      "name": "MarkdownMathDetector",
+      "ids": [
+        984884
+      ],
+      "imports": [],
+      "path": "modules/chat/MarkdownMathDetector.jsx"
+    },
+    "986561": {
+      "name": "McpConnectorClient",
+      "ids": [
+        986561
+      ],
+      "imports": [
+        937520,
+        182504
+      ],
+      "path": "modules/plugins/McpConnectorClient.jsx"
+    },
+    "988522": {
+      "name": "AttachmentTextExtraction",
+      "ids": [
+        988522,
+        468744
+      ],
+      "imports": [
+        647640,
+        963510,
+        585314,
+        35298,
+        392274
+      ],
+      "path": "modules/attachments/AttachmentTextExtraction.jsx"
+    },
+    "992709": {
+      "name": "GridIcon",
+      "ids": [
+        992709
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/GridIcon.jsx"
+    },
+    "992804": {
+      "name": "DutchTranslations",
+      "ids": [
+        992804
+      ],
+      "imports": [],
+      "path": "modules/locales/DutchTranslations.jsx",
+      "parts": []
+    },
+    "995776": {
+      "name": "PinFilledIcon",
+      "ids": [
+        995776
+      ],
+      "imports": [
+        268601
+      ],
+      "path": "modules/icons/PinFilledIcon.jsx"
+    },
+    "997256": {
+      "name": "LocalizedFileSizeFormatter",
+      "ids": [
+        997256
+      ],
+      "imports": [
+        357287,
+        670245
+      ],
+      "path": "modules/attachments/LocalizedFileSizeFormatter.jsx"
+    },
+    "997639": {
+      "name": "XaiModels",
+      "ids": [
+        997639
+      ],
+      "imports": [],
+      "path": "modules/models/XaiModels.jsx",
+      "parts": []
+    },
+    "999029": {
+      "name": "ProviderToolMessageConversion",
+      "ids": [
+        118804,
+        999029,
+        528518
+      ],
+      "imports": [
+        251074,
+        827264,
+        585314,
+        182504,
+        524572,
+        357287,
+        392274,
+        988522,
+        516335,
+        215719,
+        393088,
+        476868
+      ],
+      "path": "modules/providers/ProviderToolMessageConversion.jsx",
+      "parts": [
+        "providers/ProviderToolMessageConversionParts/handleContentEndpoint.jsx",
+        "providers/ProviderToolMessageConversionParts/handleBlockCacheController.jsx",
+        "providers/ProviderToolMessageConversionParts/handleMessagesCacheController.jsx"
+      ]
+    }
+  },
+  "packages": {
+    "2381": "date-fns/locale f:lb",
+    "15791": "./Recorder.js",
+    "18350": "@babel/runtime/helpers/interopRequireDefault",
+    "28682": "date-fns/locale f:es",
+    "28894": "lodash/capitalize",
+    "30479": "./Highlight.jsx U:Highlight g:languages",
+    "31552": "date-fns/locale f:ru",
+    "35099": "js-cookie f:default",
+    "52048": "rehype-katex",
+    "52306": "date-fns f:differenceInCalendarMonths",
+    "71667": "idb-keyval",
+    "81285": "./Font.js",
+    "110333": "date-fns f:differenceInMilliseconds",
+    "114114": "lodash/range",
+    "114801": "remark-breaks f:default",
+    "131775": "@simplewebauthn/browser f:WebAuthnAbortService",
+    "159008": "pdfjs-dist",
+    "164879": "@radix-ui/react-scroll-area F:Root n:Viewport w:ScrollAreaThumb $:ScrollAreaScrollbar",
+    "169225": "@dnd-kit/utilities",
+    "182952": "@headlessui/react J:Radio x:RadioGroup",
+    "199244": "@headlessui/react l:Disclosure b:DisclosureButton B:DisclosurePanel",
+    "203537": "prop-types",
+    "214816": "date-fns f:addMilliseconds",
+    "245010": "@simplewebauthn/browser",
+    "250017": "react-hot-toast K:Toaster c:toast U:toast",
+    "261211": "styled-jsx/style",
+    "265689": "fast-json-stable-stringify",
+    "266757": "@headlessui/react x:Combobox G:ComboboxButton c:ComboboxInput a:ComboboxOption W:ComboboxOptions",
+    "268122": "@heroicons/react/24/outline f:ChevronDownIcon",
+    "268601": "react/jsx-runtime",
+    "271478": "./Dragging.jsx f:Dragging",
+    "273046": "@sentry/browser y:captureException T:captureMessage N:setUser K:flush",
+    "285926": "date-fns/locale f:zhCN",
+    "321245": "@dnd-kit/sortable V:SortableContext e:arrayMove m:rectSortingStrategy W:verticalListSortingStrategy s:useSortable",
+    "324683": "next/head",
+    "332840": "object-sizeof",
+    "337277": "date-fns f:toDate",
+    "340783": "lodash/merge",
+    "349942": "./PdfWorker.js",
+    "370589": "date-fns f:format",
+    "381705": "@simplewebauthn/browser f:browserSupportsWebAuthnAutofill",
+    "381953": "next/dynamic",
+    "389121": "date-fns/_lib/roundingMethods f:default",
+    "399493": "date-fns/locale f:pt",
+    "399830": "./PowerPoint.js",
+    "401396": "@headlessui/react Q:Label",
+    "407870": "uuid f:v5",
+    "409185": "react-icons f:GenIcon",
+    "410026": "@headlessui/react u:Description",
+    "417827": "xlsx",
+    "442310": "mermaid",
+    "446666": "@headlessui/react N:Dialog A:DialogBackdrop X:DialogPanel F:DialogTitle",
+    "476868": "lodash",
+    "480064": "remark-math f:default",
+    "483958": "handlebars",
+    "497221": "js-yaml Q:JSON_SCHEMA U:default z:load",
+    "498582": "@simplewebauthn/browser f:startAuthentication",
+    "505896": "jmespath",
+    "514960": "qrcode",
+    "536452": "@headlessui/react f:Field",
+    "539256": "lodash/uniqBy",
+    "559713": "date-fns/_lib/toInteger f:default",
+    "561318": "react-tooltip f:Tooltip",
+    "567815": "@sentry/browser f:metrics",
+    "569281": "date-fns/locale f:vi",
+    "584256": "md5",
+    "586468": "papaparse",
+    "587200": "@headlessui/react I:Transition p:TransitionChild",
+    "588382": "next/router",
+    "601150": "date-fns/_lib/getTimezoneOffsetInMilliseconds f:default",
+    "611711": "ua-parser-js",
+    "618501": "date-fns/locale f:el",
+    "619501": "jose",
+    "629720": "@simplewebauthn/browser f:browserSupportsWebAuthn",
+    "630377": "crypto-js/sha256",
+    "631164": "./MathStyles.js",
+    "632276": "react-markdown f:default",
+    "639007": "mammoth/mammoth.browser",
+    "642459": "@headlessui/react V:Popover J:PopoverButton P:PopoverPanel",
+    "668527": "lodash/pick",
+    "669104": "remark-gfm f:default",
+    "670245": "@lingui/core f:i18n",
+    "682906": "./Dragging.jsx f:Handle",
+    "686352": "date-fns/locale f:de",
+    "687694": "@dnd-kit/core H:DndContext N:DragOverlay M:KeyboardCode U:MouseSensor O:TouchSensor P:closestCenter J:useSensor n:useSensors f:useDraggable g:useDroppable Q:useDndContext I:pointerWithin",
+    "701262": "color-hash f:default",
+    "722205": "@headlessui/react k:Menu b:MenuButton d:MenuItem e:MenuItems",
+    "722904": "date-fns f:formatDistanceToNow",
+    "728199": "acorn",
+    "735448": "crypto-js/aes",
+    "748957": "react-dom/server",
+    "768844": "date-fns/locale f:it",
+    "768958": "buffer",
+    "783479": "crypto-js/enc-hex",
+    "811368": "react-dom",
+    "827047": "lodash/sortBy",
+    "847240": "date-fns/_lib/requiredArgs f:default",
+    "876266": "eventemitter3",
+    "877834": "@simplewebauthn/browser f:startRegistration",
+    "883816": "crypto-js/enc-utf8",
+    "894936": "jszip",
+    "898098": "react-draggable",
+    "899573": "date-fns/locale f:fr",
+    "942505": "process",
+    "944967": "classnames",
+    "957712": "lodash/omit",
+    "957789": "react-color default:HuePicker HuePicker:HuePicker",
+    "960210": "date-fns/locale f:uk",
+    "971910": "@lingui/react T:I18nProvider O:Trans z:useLingui",
+    "973792": "lodash/snakeCase",
+    "975705": "react",
+    "984069": "next/script",
+    "995051": "react-textarea-autosize f:default",
+    "997149": "@headlessui/react f:Switch",
+    "9000001": "superjson",
+    "9000002": "@headlessui/react",
+    "9000004": "@paddle/paddle-js"
+  },
+  "unresolved": [],
+  "stats": {
+    "renamed": 15042,
+    "parts": 438,
+    "catalogs": 40
+  }
+}

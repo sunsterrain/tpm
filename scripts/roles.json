@@ -1,0 +1,220 @@
+{
+  "ChatPage": {
+    "J": "CloudStorageLimitDialog",
+    "eg": "frequentlyAskedQuestions",
+    "eT": "customerReviews",
+    "tk": "licensePlans",
+    "tI": "pricingSections",
+    "tL": "planFeatures",
+    "t_": "licensePrice",
+    "tO": "discountPercentage",
+    "_ViewtP": "LicensePricing",
+    "_ViewtX": "AgentCombobox",
+    "_Viewsl": "CurrentCharacter",
+    "_Viewsy": "ToolCallDetails",
+    "_Views2": "ResponseItem",
+    "_Views3": "MultiResponseGroup",
+    "_Viewae": "CharacterSummary",
+    "_ViewaB": "OrganizationLogin",
+    "_Viewap": "TrustConnection",
+    "_Viewaw": "MfaLogin",
+    "_Viewa3": "ChatMinimap",
+    "_Viewit": "ChatSearch",
+    "_Viewnl": "ConversationStart",
+    "_ViewnL": "PinnedCharacters",
+    "_ViewnU": "ModelSettingsDialog",
+    "_Viewnz": "ResponseStatsDialog",
+    "_ViewnW": "OutputFormatSettings",
+    "_ViewnH": "OutputLanguageSettings",
+    "_ViewnQ": "ProjectInfo",
+    "_Viewii": "BulkChatActions",
+    "_Viewih": "ShareArtifact",
+    "_Viewig": "SideChat",
+    "_ViewiC": "SelectionPanel",
+    "r4": "ChatUploads",
+    "_Viewlv": "ChatLimitsDialog",
+    "_ViewlG": "ProviderFormField",
+    "_ViewlV": "ApiKeyProviders",
+    "_Viewl3": "ModelPicker",
+    "_Viewon": "PluginPresetDialog",
+    "_Viewox": "EnabledPlugins",
+    "_Viewof": "PromptCombobox",
+    "_Viewdp": "DataModeSelection",
+    "_Viewdb": "DecryptKeysDialog",
+    "_Viewdz": "InitialSync",
+    "_ViewdK": "ImportAgentsDialog",
+    "_Viewcx": "ImportDataDialog",
+    "_ViewcO": "Navigation",
+    "_ViewcH": "SidebarChatItem",
+    "_Viewcz": "ChatFolder",
+    "_Viewc2": "OnboardingChecklist",
+    "_Viewub": "ChatFilterSort",
+    "_ViewuD": "ChatSidebar",
+    "_Viewuz": "AdminAuthDialog",
+    "_Viewu$": "AgentSelector",
+    "_ViewuQ": "ProjectSettings",
+    "_Viewu": "ReferralDialog",
+    "_Viewu2": "BackupReminder",
+    "_Viewmi": "ShareAgent",
+    "_Viewmu": "PageMetadata",
+    "_ViewmR": "WorkspaceUpdates",
+    "_ViewmQ": "ChangelogButton",
+    "_ViewmS": "ProfileSettings",
+    "m9": "localeFlags",
+    "_Viewho": "UserPanel",
+    "_Viewhy": "WorkspaceBar",
+    "_ViewhQ": "UnsyncedChatsDialog",
+    "h6": "teamExamples",
+    "_Viewxd": "MarketingFooter",
+    "xN": "testimonials",
+    "_ViewxC": "TestimonialsCarousel",
+    "xA": "featureGroups",
+    "_ViewxJ": "ManageSharedLinks",
+    "_Viewx3": "MfaRequired",
+    "_Viewpe": "ReviewWidget",
+    "_Viewpc": "CloudShare",
+    "_Viewph": "ShareChatLink",
+    "_Viewpg": "LandingHero",
+    "_Viewpk": "PurchaseConfirmation",
+    "xe": "guideLinks",
+    "eL": "reviewAvatarPositions",
+    "h7": "industryExamples",
+    "a$": "useKeyboardShortcut",
+    "D": "ReloadAfterDelay",
+    "_ViewtC": "PricingTooltip",
+    "tE": "renderFeatureDescription",
+    "_ViewtT": "LicenseCostComparison",
+    "_ViewtD": "FeatureLabelRow",
+    "_ViewsW": "AnimatedEllipsis",
+    "_ViewlS": "MemoizedMessageHistory",
+    "_ViewlZ": "ConversationActions",
+    "_ViewuN": "SidebarThemeContainer",
+    "_Viewm4": "SyncStatusIndicator",
+    "_Viewxr": "LandingSpacer",
+    "_Viewxb": "FadeScaleContainer",
+    "_Viewxw": "GradientBackdrop",
+    "_ViewxO": "DeepResearchDemo",
+    "_ViewxM": "AlternatingArrows",
+    "_ViewxI": "ConnectorSetupDemo",
+    "_ViewxE": "LandingSectionSpacer",
+    "_ViewxF": "WebSearchDemo",
+    "_Viewee": "LocalizedLink",
+    "_Vieweo": "ReviewRatings",
+    "ie": "filterAndHighlightResults",
+    "_ViewtU": "LicenseGuarantees",
+    "_ViewtG": "BingSearchIcon",
+    "_ViewtK": "BraveSearchIcon",
+    "_ViewsH": "AssistantTypingIcon",
+    "_ViewsJ": "NarrowResponseIcon",
+    "_ViewsZ": "WidenResponseIcon",
+    "_Viewa2": "PlatformShortcut",
+    "_Viewno": "DuckDuckGoSearchIcon",
+    "_ViewnM": "GoogleSearchIcon",
+    "_Viewl$": "FallbackSearchIcon",
+    "_Viewdx": "DataModeSelectionIcon",
+    "_ViewdM": "InitializeDefaultPlugins",
+    "_Viewuw": "FolderOptionIcon",
+    "_Viewm": "SystemThemeIcon",
+    "_Viewxc": "LandingStatusIcon",
+    "_ViewxU": "FeatureGrid",
+    "_Viewx$": "SharedLinkSortIcon"
+  },
+  "ChatUtilities": {
+    "ej": "createSerialQueue",
+    "rQ": "decryptPayload",
+    "tL": "messageActions",
+    "rp": "processMessages",
+    "e4": "buildSyncChangeSet",
+    "to": "migrateBlobStorage",
+    "ta": "migrateChatAgentReferences",
+    "tp": "restoreBuiltInAgentTypes",
+    "ts": "migrateCustomModels",
+    "td": "migrateChatList",
+    "tl": "migrateFolderList",
+    "tc": "migrateAnthropicEndpoint",
+    "tm": "migrateSearchKeyToPlugin",
+    "tg": "migrateDefaultModel",
+    "th": "migrateUserCharacters",
+    "tf": "migrateInstalledModelIds",
+    "ty": "migrateFolderChatIds",
+    "tv": "migrateDefaultModelParameters",
+    "tx": "migrateProviderSettings",
+    "tw": "migrateUserProfileHistory",
+    "tD": "migrateMessageAnnotations",
+    "tb": "removeUnusedOpenRouterImages",
+    "t6": "normalizeUserProfiles",
+    "rT": "collectMatchingResourceIds"
+  },
+  "Account": {
+    "I": "CloudSyncSettings",
+    "_Viewel": "CloudFiles",
+    "_VieweN": "CloudSubscription",
+    "_Viewtd": "SharedLinks"
+  },
+  "Agents": {
+    "_Viewt_": "AgentEditor",
+    "_Viewsa": "TrainingExamples",
+    "_Viewsp": "AgentLibrary"
+  },
+  "Models": {
+    "K": "CustomModelEditor",
+    "_Vieweb": "ModelDetails",
+    "_VieweL": "ModelList"
+  },
+  "Plugins": {
+    "Y": "PluginFunctions",
+    "_Viewem": "PluginEditor",
+    "_Viewew": "McpConnectionForm",
+    "_VieweT": "McpStore",
+    "_Viewe": "PluginManager"
+  },
+  "ProviderCatalog": {
+    "I": "providerModels",
+    "P": "builtInModels",
+    "E": "providers",
+    "_": "modelPricing",
+    "L": "calculateTokenCost"
+  },
+  "MessageContent": {
+    "eG": "ConversationMessages"
+  },
+  "MessageRendering": {
+    "A": "topLevelDomains"
+  },
+  "Recording": {
+    "d": "speechLocales"
+  },
+  "Settings": {
+    "_Viewj": "PromptEditor"
+  },
+  "SettingsPanel": {
+    "_Viewtw": "DataSettings",
+    "_Vieweh": "SettingsNavigation"
+  },
+  "ChatFilesPanel": {
+    "E": "ChatFileActions"
+  },
+  "DynamicContextEndpointEditor": {
+    "_Viewb": "EndpointList"
+  },
+  "PluginSettingTranslations": {
+    "t": "pluginLabels"
+  },
+  "OpenAIChatCompletionsAdapter": {
+    "N": "requestOpenAICompletion"
+  },
+  "ClaudeRequestAdapter": {
+    "k": "requestClaudeCompletion"
+  },
+  "McpConnectorDialog": {
+    "_Viewk": "ConnectorDialog"
+  },
+  "SpeechPlayer": {
+    "_Vieww": "FetchedAudioPlayer",
+    "R": "OpenAISpeechPlayer"
+  },
+  "AppProviders": {
+    "J": "localeLoaders",
+    "_Viewed": "StorageErrorNotice"
+  }
+}

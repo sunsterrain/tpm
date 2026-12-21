@@ -1,0 +1,158 @@
+import { CopyIcon } from "../icons/CopyIcon.jsx";
+import * as React from "react";
+import { ApiErrorTranslationsApi, LinguiCore, LinguiReact, AccountView4, ts, LabelView, CopyIconApi, WidthHeightView8, AccountView3, AccountView2, WidthHeightView9, ta } from "../Account.jsx";
+import { TextIsDisabledView } from "./TextIsDisabledView.jsx";
+export function SettingsReferralLinkInputView() {
+  let e,
+    l,
+    i,
+    [r, n] = (0, React.useState)(true),
+    [d, o] = (0, React.useState)(null),
+    [c, u] = (0, React.useState)(null),
+    [x, m] = (0, React.useState)(false),
+    inputRef = (0, React.useRef)(null);
+  if ((0, React.useEffect)(() => {
+    let e = false;
+    return (async () => {
+      try {
+        n(true), o(null);
+        let t = await fetch("/api/cloud/me");
+        if (t.status >= 400) {
+          let s = await t.json().catch(() => ({}));
+          e || o((0, ApiErrorTranslationsApi.f)({
+            i18n: LinguiCore.f,
+            message: s.userMessage
+          }) || LinguiCore.f._({
+            id: "fWsBTs"
+          }));
+          return;
+        }
+        let s = await t.json();
+        e || u(s.referral);
+      } catch (error) {
+        console.error(error), e || o(LinguiCore.f._({
+          id: "fWsBTs"
+        }));
+      } finally {
+        e || n(false);
+      }
+    })(), () => {
+      e = true;
+    };
+  }, []), r) return <div className={"text-sm text-slate-500 dark:text-slate-400 py-4"}>
+        {<LinguiReact.O id={"Pwqkdw"} />}
+      </div>;
+  if (d || !c) return <div>
+        {[<AccountView4 />, <div className={"text-sm text-red-600 dark:text-red-400 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20"}>
+            {d || LinguiCore.f._({
+        id: "fWsBTs"
+      })}
+          </div>]}
+      </div>;
+  let {
+      link,
+      friendsPurchased,
+      totalGBEarned,
+      recentReferrals
+    } = c,
+    j = (e = encodeURIComponent(LinguiCore.f._({
+      id: "H9aPbU"
+    })), l = encodeURIComponent(link), i = encodeURIComponent(LinguiCore.f._({
+      id: "CXegmm"
+    })), {
+      email: `mailto:?subject=${i}&body=${e}%20${l}`,
+      x: `https://twitter.com/intent/tweet?text=${e}&url=${l}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${l}`
+    }),
+    v = async () => {
+      try {
+        await navigator.clipboard.writeText(link), m(true), ts("referral-link-copied", {
+          source: "settings"
+        }), setTimeout(() => m(false), 2e3);
+      } catch (error) {
+        console.error("clipboard write failed", error), inputRef.current && inputRef.current.select();
+      }
+    };
+  return <div>
+      {[<AccountView4 />, <div className={"grid grid-cols-2 gap-3 mb-6"}>
+          {[<LabelView label={LinguiCore.f._({
+        id: "z4ZWde"
+      })} value={`${totalGBEarned} GB`} />, <LabelView label={LinguiCore.f._({
+        id: "P4bhCz"
+      })} value={friendsPurchased} />]}
+        </div>, <label className={"block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2"}>
+          {<LinguiReact.O id={"GLkg7p"} />}
+        </label>, <div className={"relative mb-3"}>
+          {[<input data-element-id={"settings-referral-link-input"} ref={inputRef} type={"text"} readOnly={true} value={link} onClick={e => e.target.select()} className={"bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-sm placeholder:text-slate-400 dark:placeholder:text-slate-400 ps-4 pe-28 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-12 w-full font-mono truncate"} />, <button data-element-id={"settings-referral-copy-button"} type={"button"} onClick={v} data-tooltip-id={"global"} data-tooltip-content={x ? LinguiCore.f._({
+        id: "PiH3UR"
+      }) : LinguiCore.f._({
+        id: "y1eoq1"
+      })} className={"absolute end-1.5 top-1.5 bottom-1.5 px-3 inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600"}>
+              {[<CopyIcon className={"w-4 h-4"} />, <span className={"ms-2 text-sm font-semibold"}>
+                  {x ? LinguiCore.f._({
+            id: "PiH3UR"
+          }) : LinguiCore.f._({
+            id: "he3ygx"
+          })}
+                </span>]}
+            </button>]}
+        </div>, <div className={"grid grid-cols-3 gap-2 mb-8"}>
+          {[<TextIsDisabledView data-element-id={"settings-referral-share-email-button"} mode={"auto"} size={"medium"} className={"h-11 gap-2"} onClick={() => {
+        ts("referral-link-shared", {
+          channel: "email",
+          source: "settings"
+        }), window.open(j.email, "_blank", "noopener,noreferrer");
+      }}>
+              {[<WidthHeightView8 className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"O3oNi5"} />}</span>]}
+            </TextIsDisabledView>, <TextIsDisabledView data-element-id={"settings-referral-share-x-button"} mode={"auto"} size={"medium"} className={"h-11 gap-2"} onClick={() => {
+        ts("referral-link-shared", {
+          channel: "x",
+          source: "settings"
+        }), window.open(j.x, "_blank", "noopener,noreferrer");
+      }}>
+              {[<AccountView3 className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"0gv-T2"} />}</span>]}
+            </TextIsDisabledView>, <TextIsDisabledView data-element-id={"settings-referral-share-linkedin-button"} mode={"auto"} size={"medium"} className={"h-11 gap-2"} onClick={() => {
+        ts("referral-link-shared", {
+          channel: "linkedin",
+          source: "settings"
+        }), window.open(j.linkedin, "_blank", "noopener,noreferrer");
+      }}>
+              {[<AccountView2 className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"gggTBm"} />}</span>]}
+            </TextIsDisabledView>]}
+        </div>, recentReferrals && recentReferrals.length ? <div>
+            {[<h4 className={"text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2"}>
+                {<LinguiReact.O id={"MVQNt0"} />}
+              </h4>, <ul className={"divide-y divide-slate-200 dark:divide-white/10 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden"}>
+                {recentReferrals.map((e, s) => <li className={"flex items-center justify-between px-4 py-3 bg-white dark:bg-zinc-900"} key={s}>
+                    {[<div className={"flex items-center gap-3 min-w-0"}>
+                        {[<span className={"w-8 h-8 rounded-full bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center text-xs font-bold flex-shrink-0"}>
+                            {"+0.5"}
+                          </span>, <span className={"text-sm text-slate-700 dark:text-slate-200 truncate"}>
+                            {e.maskedEmail}
+                          </span>]}
+                      </div>, <span className={"text-xs text-slate-500 dark:text-slate-400 ms-2 flex-shrink-0"}>
+                        {e.createdAt ? new Date(e.createdAt).toLocaleDateString() : ""}
+                      </span>]}
+                  </li>)}
+              </ul>]}
+          </div> : <div className={"rounded-2xl border border-dashed border-slate-300 dark:border-white/10 px-6 py-8 text-center"}>
+            {[<div className={"mx-auto w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-slate-500 flex items-center justify-center mb-3"}>
+                {<WidthHeightView9 width={"20px"} height={"20px"} />}
+              </div>, <p className={"text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto"}>
+                {<LinguiReact.O id={"PWOdIg"} />}
+              </p>]}
+          </div>, <div className={"mt-6 pt-4 border-t border-slate-200 dark:border-white/10"}>
+          {[<h4 className={"text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2"}>
+              {<LinguiReact.O id={"4Y5H-g"} />}
+            </h4>, <ul className={"text-xs text-slate-500 dark:text-slate-400 space-y-1.5 list-disc ps-5"}>
+              {[<li>
+                  {<LinguiReact.O id={"IhPzAI"} values={{
+            REFERRAL_BONUS_HARD_CAP_GB: ta
+          }} components={{
+            0: <span className={"font-semibold text-slate-700 dark:text-slate-200"} />
+          }} />}
+                </li>, <li>{<LinguiReact.O id={"B7Vt1l"} />}</li>]}
+            </ul>]}
+        </div>]}
+    </div>;
+}

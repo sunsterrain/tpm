@@ -1,0 +1,3148 @@
+[
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/inkling-2-mini",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/inkling-2-mini",
+    "title": "Inkling 2 Mini",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0005,
+      "cache_read": 0.000015
+    },
+    "releaseDate": "2026-11-20",
+    "maxOutputTokens": 65536,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/hy4-flash",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/hy4-flash",
+    "title": "Hy4 flash",
+    "contextLength": 524288,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00007,
+      "completion": 0.000281,
+      "cache_read": 0.000003
+    },
+    "releaseDate": "2026-11-16",
+    "maxOutputTokens": 65536,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/qwen4-max",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/qwen4-max",
+    "title": "Qwen4 Max",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0015,
+      "completion": 0.0045,
+      "cache_read": 0.000075
+    },
+    "releaseDate": "2026-11-16",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/ultramarine-1-flash-us",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/ultramarine-1-flash-us",
+    "title": "Ultramarine 1 Flash",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0005,
+      "cache_read": 0.00003
+    },
+    "releaseDate": "2026-11-12",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/inkling-2-small",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/inkling-2-small",
+    "title": "Inkling 2 Small",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.001,
+      "cache_read": 0.00003
+    },
+    "releaseDate": "2026-11-05",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/kimi-k3p1-pro",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/kimi-k3p1-pro",
+    "title": "Kimi K3.1 Pro",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.01,
+      "cache_read": 0.0002
+    },
+    "releaseDate": "2026-10-23",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k3p1-pro-us",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k3p1-pro-us",
+    "title": "Kimi K3.1 Pro (US)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0025,
+      "completion": 0.0125,
+      "cache_read": 0.00025
+    },
+    "releaseDate": "2026-10-23",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+    "title": "Kimi K3.1 Pro Ultra-fast",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.005,
+      "completion": 0.025,
+      "cache_read": 0.0005
+    },
+    "releaseDate": "2026-10-23",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-latest",
+    "title": "Kimi Latest (Kimi K3.1 Pro)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.01,
+      "cache_read": 0.0002
+    },
+    "releaseDate": "2026-10-23",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/minimax-m3p1-flash",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/minimax-m3p1-flash",
+    "title": "MiniMax-M3.1-Flash",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0006,
+      "cache_read": 0.000015
+    },
+    "releaseDate": "2026-10-19",
+    "maxOutputTokens": 512000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-flash-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-flash-latest",
+    "title": "DeepSeek Flash Latest",
+    "contextLength": 1000000,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0012,
+      "cache_read": 0.000006
+    },
+    "releaseDate": "2026-10-17",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/deepseek-v4p1-flash-1017",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+    "title": "DeepSeek V4.1 Flash 1017",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0012,
+      "cache_read": 0.000006
+    },
+    "releaseDate": "2026-10-17",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+    "title": "DeepSeek V4.1 Flash 1017 (US)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00045,
+      "completion": 0.0018,
+      "cache_read": 0.000009
+    },
+    "releaseDate": "2026-10-17",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex",
+    "title": "DeepSeek V4.1 Flash 1017 Flex",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0006,
+      "cache_read": 0.000003
+    },
+    "releaseDate": "2026-10-17",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot",
+    "title": "DeepSeek V4.1 Flash 1017 Spot",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0006,
+      "cache_read": 0.000003
+    },
+    "releaseDate": "2026-10-17",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
+    "title": "DeepSeek V4.1 Flash 1017 Ultra-fast",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0012,
+      "completion": 0.0048,
+      "cache_read": 0.000024
+    },
+    "releaseDate": "2026-10-17",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/muse-spark-open",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/muse-spark-open",
+    "title": "Muse Spark Open",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00125,
+      "completion": 0.00425,
+      "cache_read": 0.00015
+    },
+    "releaseDate": "2026-10-15",
+    "knowledgeCutoffDate": "2026-01-04",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/ember-1",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/ember-1",
+    "title": "Ember-1",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.003,
+      "completion": 0.015,
+      "cache_read": 0.0003
+    },
+    "releaseDate": "2026-09-22",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/deepseek-v4p1-flash",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/deepseek-v4p1-flash",
+    "title": "DeepSeek V4.1 Flash",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0012,
+      "cache_read": 0.000006
+    },
+    "releaseDate": "2026-09-10",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-us",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-v4p1-flash-us",
+    "title": "DeepSeek V4.1 Flash (US)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00045,
+      "completion": 0.0018,
+      "cache_read": 0.000009
+    },
+    "releaseDate": "2026-09-10",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-spot",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-v4p1-flash-spot",
+    "title": "DeepSeek V4.1 Flash Spot",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0006,
+      "cache_read": 0.000003
+    },
+    "releaseDate": "2026-09-10",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/glm-5p3-flash",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/glm-5p3-flash",
+    "title": "GLM 5.3 Flash",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0005,
+      "cache_read": 0.00003
+    },
+    "releaseDate": "2026-08-26",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-5p3-flash-flex",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-5p3-flash-flex",
+    "title": "GLM 5.3 Flash Flex",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.000075,
+      "completion": 0.00025,
+      "cache_read": 0.000015
+    },
+    "releaseDate": "2026-08-26",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-flash-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-flash-latest",
+    "title": "GLM Flash Latest (GLM 5.3 Flash)",
+    "contextLength": 1048573,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0005,
+      "cache_read": 0.00003
+    },
+    "releaseDate": "2026-08-26",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/glm-5p3",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/glm-5p3",
+    "title": "GLM 5.3",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0044,
+      "cache_read": 0.00026
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-5p3-us",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-5p3-us",
+    "title": "GLM 5.3 (US)",
+    "contextLength": 1048573,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0021,
+      "completion": 0.0066,
+      "cache_read": 0.00039
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-5p3-fast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-5p3-fast",
+    "title": "GLM 5.3 Fast",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0021,
+      "completion": 0.0066,
+      "cache_read": 0.00039
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-fast-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-fast-latest",
+    "title": "GLM 5.3 Fast (Latest)",
+    "contextLength": 1048572,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0021,
+      "completion": 0.0066,
+      "cache_read": 0.00039
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-5p3-flex",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-5p3-flex",
+    "title": "GLM 5.3 Flex",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0007,
+      "completion": 0.0022,
+      "cache_read": 0.00013
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-5p3-spot",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-5p3-spot",
+    "title": "GLM 5.3 Spot",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0007,
+      "completion": 0.0022,
+      "cache_read": 0.00013
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-latest",
+    "title": "GLM Latest",
+    "contextLength": 1048573,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0044,
+      "cache_read": 0.00026
+    },
+    "releaseDate": "2026-08-14",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/qwen3p8-2p4t-a95b",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/qwen3p8-2p4t-a95b",
+    "title": "Qwen3.8 2.4T A95B",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.006,
+      "cache_read": 0.00025
+    },
+    "releaseDate": "2026-08-12",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/qwen-max-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/qwen-max-latest",
+    "title": "Qwen Max Latest (Qwen3.8 Max)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.006,
+      "cache_read": 0.00025
+    },
+    "releaseDate": "2026-08-03",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/qwen3p8-max",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/qwen3p8-max",
+    "title": "Qwen3.8 Max",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.006,
+      "cache_read": 0.00025
+    },
+    "releaseDate": "2026-08-03",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-fast-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-fast-latest",
+    "title": "Kimi Fast Latest",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0045,
+      "completion": 0.0225,
+      "cache_read": 0.00045
+    },
+    "releaseDate": "2026-07-16",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/kimi-k3",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/kimi-k3",
+    "title": "Kimi K3",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.003,
+      "completion": 0.015,
+      "cache_read": 0.0003
+    },
+    "releaseDate": "2026-07-16",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k3-us",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k3-us",
+    "title": "Kimi K3 (US)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0045,
+      "completion": 0.0225,
+      "cache_read": 0.00045
+    },
+    "releaseDate": "2026-07-16",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k3-fast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k3-fast",
+    "title": "Kimi K3 Fast",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0045,
+      "completion": 0.0225,
+      "cache_read": 0.00045
+    },
+    "releaseDate": "2026-07-16",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k3-spot",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k3-spot",
+    "title": "Kimi K3 Spot",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0021,
+      "completion": 0.0105,
+      "cache_read": 0.00021
+    },
+    "releaseDate": "2026-07-16",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/minimax-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/minimax-latest",
+    "title": "MiniMax Latest",
+    "contextLength": 512000,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0012,
+      "cache_read": 0.00006
+    },
+    "releaseDate": "2026-06-01",
+    "maxOutputTokens": 512000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/minimax-m3",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/minimax-m3",
+    "title": "MiniMax-M3",
+    "contextLength": 512000,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": false,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0012,
+      "cache_read": 0.00006
+    },
+    "releaseDate": "2026-06-01",
+    "maxOutputTokens": 512000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/deepseek-v4-flash-vision-exp",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/deepseek-v4-flash-vision-exp",
+    "title": "DeepSeek V4 Flash Vision Exp (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00022,
+      "completion": 0.00066,
+      "cache_read": 0.000007
+    },
+    "releaseDate": "2026-08-21",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/deepseek-pro-latest",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/deepseek-pro-latest",
+    "title": "DeepSeek Pro Latest (Deprecated)",
+    "contextLength": 1000000,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00132,
+      "completion": 0.00396,
+      "cache_read": 0.000044
+    },
+    "releaseDate": "2026-08-12",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/deepseek-v4-pro-0813",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/deepseek-v4-pro-0813",
+    "title": "DeepSeek V4 Pro 0813 (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00132,
+      "completion": 0.00396,
+      "cache_read": 0.000044
+    },
+    "releaseDate": "2026-08-12",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+    "title": "Nemotron 3.5 Lightning 30B A3B (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00005,
+      "completion": 0.0002,
+      "cache_read": 0.00001
+    },
+    "releaseDate": "2026-08-11",
+    "knowledgeCutoffDate": "2025-09",
+    "maxOutputTokens": 262144,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/muse-glimmer-30b",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/muse-glimmer-30b",
+    "title": "Muse Glimmer 30B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00035,
+      "completion": 0.0015,
+      "cache_read": 0.00004
+    },
+    "releaseDate": "2026-08-10",
+    "knowledgeCutoffDate": "2026-01-04",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/deepseek-v4-flash-0731",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/deepseek-v4-flash-0731",
+    "title": "DeepSeek V4 Flash 0731 (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00022,
+      "completion": 0.00066,
+      "cache_read": 0.000007
+    },
+    "releaseDate": "2026-07-31",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/inkling",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/inkling",
+    "title": "Inkling (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.001,
+      "completion": 0.00405,
+      "cache_read": 0.00017
+    },
+    "releaseDate": "2026-07-15",
+    "maxOutputTokens": 1048576,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-5p2-fast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-5p2-fast",
+    "title": "GLM 5.2 Fast (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0021,
+      "completion": 0.0066,
+      "cache_read": 0.00021
+    },
+    "releaseDate": "2026-06-26",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/glm-5p2",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/glm-5p2",
+    "title": "GLM 5.2 (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0044,
+      "cache_read": 0.00014
+    },
+    "releaseDate": "2026-06-16",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/kimi-k2p7-code",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/kimi-k2p7-code",
+    "title": "Kimi K2.7 Code (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00095,
+      "completion": 0.004,
+      "cache_read": 0.00019
+    },
+    "releaseDate": "2026-06-12",
+    "maxOutputTokens": 262000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k2p7-code-fast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k2p7-code-fast",
+    "title": "Kimi K2.7 Code Fast (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0019,
+      "completion": 0.008,
+      "cache_read": 0.00038
+    },
+    "releaseDate": "2026-06-12",
+    "maxOutputTokens": 262000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/qwen3p7-plus",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/qwen3p7-plus",
+    "title": "Qwen 3.7 Plus (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0004,
+      "completion": 0.0016,
+      "cache_read": 0.00008
+    },
+    "releaseDate": "2026-06-12",
+    "maxOutputTokens": 65536,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+    "title": "Nemotron 3 Ultra 550B A55B (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0006,
+      "completion": 0.0024,
+      "cache_read": 0.00012
+    },
+    "releaseDate": "2026-06-04",
+    "knowledgeCutoffDate": "2025-09",
+    "maxOutputTokens": 128000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/deepseek-v4-flash",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/deepseek-v4-flash",
+    "title": "DeepSeek V4 Flash (Deprecated)",
+    "contextLength": 1000000,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00014,
+      "completion": 0.00028,
+      "cache_read": 0.000028
+    },
+    "releaseDate": "2026-04-24",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/deepseek-v4-pro",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/deepseek-v4-pro",
+    "title": "DeepSeek V4 Pro (Deprecated)",
+    "contextLength": 1048576,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0012,
+      "completion": 0.0012,
+      "cache_read": 0.0006
+    },
+    "releaseDate": "2026-04-24",
+    "knowledgeCutoffDate": "2025-05",
+    "maxOutputTokens": 384000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/kimi-k2p6",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/kimi-k2p6",
+    "title": "Kimi K2.6 (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00095,
+      "completion": 0.004,
+      "cache_read": 0.00016
+    },
+    "releaseDate": "2026-04-17",
+    "maxOutputTokens": 262000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k2p6-fast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k2p6-fast",
+    "title": "Kimi K2.6 Fast (Deprecated)",
+    "contextLength": 262000,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.008,
+      "cache_read": 0.0003
+    },
+    "releaseDate": "2026-04-17",
+    "maxOutputTokens": 262000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/kimi-k2p6-turbo",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/kimi-k2p6-turbo",
+    "title": "Kimi K2.6 Turbo (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.002,
+      "completion": 0.008,
+      "cache_read": 0.0003
+    },
+    "releaseDate": "2026-04-17",
+    "maxOutputTokens": 262000,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/qwen3p6-plus",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/qwen3p6-plus",
+    "title": "Qwen 3.6 Plus (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0005,
+      "completion": 0.003,
+      "cache_read": 0.0001
+    },
+    "releaseDate": "2026-04-04",
+    "maxOutputTokens": 65536
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/routers/glm-5p1-fast",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/routers/glm-5p1-fast",
+    "title": "GLM 5.1 Fast (Deprecated)",
+    "contextLength": 202800,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0028,
+      "completion": 0.0088,
+      "cache_read": 0.00052
+    },
+    "releaseDate": "2026-04-01",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/glm-5p1",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/glm-5p1",
+    "title": "GLM 5.1 (Deprecated)",
+    "contextLength": 202752,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0014,
+      "completion": 0.0044,
+      "cache_read": 0.00026
+    },
+    "releaseDate": "2026-03-27",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/minimax-m2p7",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/minimax-m2p7",
+    "title": "MiniMax-M2.7 (Deprecated)",
+    "contextLength": 196608,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0012,
+      "completion": 0.0012,
+      "cache_read": 0.0006
+    },
+    "releaseDate": "2026-03-18",
+    "maxOutputTokens": 131072,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/minimax-m2p5",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/minimax-m2p5",
+    "title": "MiniMax-M2.5 (Deprecated)",
+    "contextLength": 196608,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0003,
+      "completion": 0.0012,
+      "cache_read": 0.00003
+    },
+    "releaseDate": "2026-02-12",
+    "maxOutputTokens": 196608
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/kimi-k2p5",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/kimi-k2p5",
+    "title": "Kimi K2.5 (Deprecated)",
+    "contextLength": 262144,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": true,
+    "pdfSupported": true,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": false,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.0006,
+      "completion": 0.003,
+      "cache_read": 0.0001
+    },
+    "releaseDate": "2026-01-27",
+    "knowledgeCutoffDate": "2025-01",
+    "maxOutputTokens": 256000
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/gpt-oss-120b",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/gpt-oss-120b",
+    "title": "GPT OSS 120B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": true,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00015,
+      "completion": 0.0006,
+      "cache_read": 0.000015
+    },
+    "releaseDate": "2025-08-05",
+    "knowledgeCutoffDate": "2024-06",
+    "maxOutputTokens": 32768,
+    "externalImageURLSupported": false
+  },
+  {
+    "id": "fireworks-ai/accounts/fireworks/models/gpt-oss-20b",
+    "providerID": "fireworks-ai",
+    "modelID": "accounts/fireworks/models/gpt-oss-20b",
+    "title": "GPT OSS 20B (Deprecated)",
+    "contextLength": 131072,
+    "source": "Fireworks AI",
+    "iconUrl": "/assets/providers/fireworks-ai-logo.jpg",
+    "apiType": "openai",
+    "pluginSupported": false,
+    "visionSupported": false,
+    "pdfSupported": false,
+    "systemMessageSupported": true,
+    "hasStreamUsageReport": true,
+    "promptCachingSupported": true,
+    "reasoningSupported": true,
+    "thinkingSupported": true,
+    "streamOutputSupported": true,
+    "supportedParameters": [
+      "temperature",
+      "topP",
+      "maxTokens",
+      "contextLimit",
+      {
+        "name": "reasoningEffort",
+        "keyName": "reasoning_effort",
+        "type": "enum",
+        "options": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "deprecated": true,
+    "cost": {
+      "prompt": 0.00007,
+      "completion": 0.0003,
+      "cache_read": 0.000035
+    },
+    "releaseDate": "2025-08-04",
+    "maxOutputTokens": 32768,
+    "externalImageURLSupported": false
+  }
+]

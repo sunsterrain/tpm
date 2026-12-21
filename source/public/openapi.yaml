@@ -1,0 +1,1274 @@
+openapi: 3.0.3
+info:
+  title: TypingMind API Documentation
+  version: 1.2.0
+  description: "
+    <h5 class='mt-8 mb-2'><b>API Hosts:</b></h5>
+    <ol class='list-decimal mt-2'>
+      <li>For US instances: <code>https://api.typingmind.com</code></li>
+      <li>For EU instances: <code>https://api.eu.typingmind.com</code></li>
+    </ol>
+    <h5 class='mt-8 mb-2'><b>How to use the API:</b></h5>
+    <ol class='list-decimal mt-2'>
+      <li>Generate an API key by accessing the custom instance admin page (go to Integrations > API Integration).</li>
+      <li>When making a request, include the API key in the request headers as <code>X-API-KEY</code>.</li>
+    </ol>
+  "
+
+servers:
+  - url: https://api.typingmind.com/api
+
+tags:
+  - name: Users V2
+  - name: Agent Chat
+  - name: Audit Logs
+  - name: Groups
+  - name: Shared Artifacts
+  - name: Roles
+  - name: Characters
+  - name: Chat
+  - name: Chatlogs
+  - name: Users
+
+paths:
+  /v2/users:
+    get:
+      operationId: getUsersV2
+      tags:
+        - Users V2
+      summary: Get all users in your chat instance
+      parameters:
+        - in: query
+          name: email
+          schema:
+            type: string
+          description: Email of the user
+          example: email%40example.com
+
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '#/components/schemas/UserV2'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    post:
+      operationId: addUserV2
+      tags:
+        - Users V2
+      summary: Add a user to your chat instance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: email@example.com
+                groups:
+                  type: array
+                  items:
+                    type: string
+                  example: ['group-id-1', 'group-id-2']
+                profile:
+                  type: object
+                  description: Optional user profile details.
+                  properties:
+                    firstName:
+                      type: string
+                      example: Ada
+                    lastName:
+                      type: string
+                      example: Lovelace
+                    profilePicURL:
+                      type: string
+                      example: https://example.com/avatar.png
+                    aboutMe:
+                      type: string
+                      example: Engineering
+                  additionalProperties: false
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserV2'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v2/users/{id}:
+    get:
+      operationId: getUserV2
+      tags:
+        - Users V2
+      summary: Get user information by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the user
+          example: 123456
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserV2'
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    delete:
+      operationId: deleteUserV2
+      tags:
+        - Users V2
+      summary: Remove a user from your chat instance
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the user
+          example: 123456
+      responses:
+        '200':
+          description: Successful
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    patch:
+      operationId: updateUserV2
+      tags:
+        - Users V2
+      summary: Update a user
+      description: Updates the user's groups and/or suspension state. Fields that are omitted are left unchanged. At least one field is required, and unknown fields are rejected with 400.
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the user
+          example: 123456
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groups:
+                  type: array
+                  description: Replaces the user's group memberships.
+                  items:
+                    type: string
+                  example: ['group-id-1', 'group-id-2']
+                suspended:
+                  type: boolean
+                  description: Set to true to suspend the user (they can no longer sign in and their seat is freed, their data is kept), or false to unsuspend them. The owner cannot be suspended. Unsuspending requires a free seat.
+                  example: true
+              additionalProperties: false
+              minProperties: 1
+        required: true
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserV2'
+
+        '400':
+          description: Invalid request body (unknown field, wrong type, or no fields), unknown group ID, or not enough seats to unsuspend
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '403':
+          description: Cannot suspend the owner of the chat instance
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v2/agents/{agent_id}/chat:
+    post:
+      summary: Send a chat message to an agent and receive a response.
+      description: '<br>
+      Use this endpoint to create a chat conversation with an AI agent you have created in the Admin Panel. This endpoint will execute any plugins, knowledge bases, or MCP servers enabled by the AI agent in the background and return the final response.
+      <br><br>
+      In the request body, specify the chat history in the "messages" array. The API will return the agent''s response as an array of new messages. Note that the resulting messages array may contain multiple items if the agent decides to use any plugins or other tools during the process.
+      <br><br>
+      To continue a conversation, simply append the "messages" you received in the previous response to the next request in the request body.
+      <br>'
+      tags:
+        - Agent Chat
+      operationId: agentChat
+      parameters:
+        - in: path
+          name: agent_id
+          required: true
+          schema:
+            type: string
+          description: The agent's unique identifier (UUID).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                messages:
+                  type: array
+                  description: Chat messages in conversational order.
+                  items:
+                    type: object
+                    properties:
+                      role:
+                        type: string
+                        enum: [user, assistant, tool]
+                      content:
+                        oneOf:
+                          - type: string
+                          - type: array
+                            items:
+                              oneOf:
+                                - type: object
+                                  properties:
+                                    type:
+                                      type: string
+                                      enum: [text]
+                                    text:
+                                      type: string
+                                  required: [type, text]
+                                - type: object
+                                  properties:
+                                    type:
+                                      type: string
+                                      enum: [image_url]
+                                    image_url:
+                                      type: object
+                                      required: [url]
+                                      properties:
+                                        url:
+                                          type: string
+                                          format: uri
+                                        detail:
+                                          type: string
+                                          enum: [low, high]
+                                          description: Optional image detail level
+                                  required: [type, image_url]
+                        nullable: true
+                        description: String or array of content blocks.
+                      tool_calls:
+                        type: array
+                        nullable: true
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            type:
+                              type: string
+                              enum: [function]
+                            function:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                arguments:
+                                  type: string
+                      tool_call_id:
+                        type: string
+                        nullable: true
+                        description: Tool call ID when responding as a tool
+                      name:
+                        type: string
+                        nullable: true
+                        description: Tool name when responding as a tool
+
+      responses:
+        '200':
+          description: Successful chat completion with the agent
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messages:
+                    type: array
+                    description: List of assistant or tool messages in response
+                    items:
+                      type: object
+                      properties:
+                        role:
+                          type: string
+                          enum: [assistant, tool]
+                        content:
+                          oneOf:
+                            - type: string
+                            - type: array
+                              items:
+                                oneOf:
+                                  - type: object
+                                    properties:
+                                      type:
+                                        type: string
+                                        enum: [text]
+                                      text:
+                                        type: string
+                                    required: [type, text]
+                                  - type: object
+                                    properties:
+                                      type:
+                                        type: string
+                                        enum: [image_url]
+                                      image_url:
+                                        type: object
+                                        required: [url]
+                                        properties:
+                                          url:
+                                            type: string
+                                            format: uri
+                                          detail:
+                                            type: string
+                                            enum: [low, high]
+                                            description: Optional image detail level
+                                    required: [type, image_url]
+                        tool_calls:
+                          type: array
+                          nullable: true
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: string
+                              type:
+                                type: string
+                                enum: [function]
+                              function:
+                                type: object
+                                properties:
+                                  name:
+                                    type: string
+                                  arguments:
+                                    type: string
+                        tool_call_id:
+                          type: string
+                          nullable: true
+                        name:
+                          type: string
+                          nullable: true
+
+        '400':
+          description: Invalid request
+        '401':
+          description: Unauthorized (invalid or missing API key)
+        '403':
+          description: The API user has no access to the agent or its model, or the chat instance can't chat. The body has a `userMessage`, an `error` text that may come with a `code`, or a `message` when the chat instance is suspended
+        '404':
+          description: Agent not found (`agent_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '422':
+          description: The agent's configuration can't run, or the model provider rejected the request (`model_not_found`, `plugin_disabled`, `plugin_not_found`, `unsupported_plugin_model`, `mcp_connector_error`, `mcp_token_refresh_error`, `max_execution_reached`, `model_provider_error`, `context_length_exceeded`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '424':
+          description: The model provider refused the chat instance's provider account. The API key is invalid, the account has no billing set up, or it has no access to the model (`model_provider_error`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '429':
+          description: Too many API requests (the body has a `message`), a usage limit was reached, or the model provider is rate limiting the request. A limit checked before the agent runs returns a `userMessage`; one reached while it runs, or the provider's, returns an `AgentChatError` (`reached_limit`, `skills_limit_exceeded`, `model_provider_error`)
+        '500':
+          description: Internal error. An error while the agent runs returns an `AgentChatError` (`internal`, or a code this list doesn't have yet); a failure before it starts returns an `error` text
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/AgentChatError'
+                  - type: object
+                    properties:
+                      error:
+                        type: string
+        '502':
+          description: The model provider, a plugin or an MCP server could not be reached or failed (`model_provider_error`, `client_fetch_error`, `plugin_mcp_connection_error`, `mcp_connector_fetch_error`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '504':
+          description: A plugin or the model provider timed out (`plugin_timeout`, `model_provider_error`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+
+      security:
+        - ApiKeyAuth: []
+
+  /v2/audit-logs:
+    get:
+      operationId: getAuditLogs
+      tags:
+        - Audit Logs
+      summary: Get audit logs in your chat instance
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number
+          example: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Number of logs per page
+          example: 25
+
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  logs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AuditLog'
+                  hasMore:
+                    type: boolean
+                    description: Whether there are more logs available
+                    example: true
+                  page:
+                    type: integer
+                    description: Current page number
+                    example: 1
+                  total:
+                    type: integer
+                    description: Total number of audit logs
+                    example: 150
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v2/public-users/shared-artifacts:
+    delete:
+      operationId: deletePublicUsersSharedArtifacts
+      tags:
+        - Shared Artifacts
+      summary: Delete the artifacts that anonymous visitors shared in your chat instance
+      description: Frees the public users' shared-artifact storage (50 GB or 20,000 stored shares) when public sharing is full. Oldest first. Their links stop working. Repeat the call while hasMore is true.
+      parameters:
+        - in: query
+          name: olderThanDays
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 3650
+          description: Only delete artifacts shared more than this many days ago. Omit it to delete all of them.
+          example: 30
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deletedShares:
+                    type: integer
+                    example: 1200
+                  hasMore:
+                    type: boolean
+                    description: Whether more matching artifacts remain because the call ran out of time
+                    example: false
+                  remaining:
+                    type: object
+                    properties:
+                      shares:
+                        type: integer
+                        example: 300
+                      bytes:
+                        type: integer
+                        example: 52000000
+        '400':
+          description: Invalid olderThanDays or an unknown query parameter
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '401':
+          description: Missing or invalid API key
+        '403':
+          description: Organization suspended
+        '409':
+          description: Another cleanup of this chat instance is in progress
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    example: lock_busy
+                  message:
+                    type: string
+        '429':
+          description: Too many API requests
+  /v2/groups:
+    get:
+      operationId: getGroups
+      tags:
+        - Groups
+      summary: Get all groups in your chat instance
+
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/Group'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    post:
+      operationId: addGroup
+      tags:
+        - Groups
+      summary: Add a new group to your chat instance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Marketing Department
+                  required: true
+                roles:
+                  type: array
+                  items:
+                    type: string
+                  example: ['role-id-1', 'role-id-2']
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupWithRoles'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v2/groups/{id}:
+    get:
+      operationId: getGroup
+      tags:
+        - Groups
+      summary: Get group information by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: ID of the group
+          example: group-id
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupWithRoles'
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    patch:
+      operationId: updateGroup
+      tags:
+        - Groups
+      summary: Update a group
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: ID of the group
+          example: group-id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              oneOf:
+                - type: object
+                  required: ['title']
+                  properties:
+                    title:
+                      type: string
+                      example: Marketing Department
+                - type: object
+                  required: ['roles']
+                  properties:
+                    roles:
+                      type: array
+                      items:
+                        type: string
+                      example: ['role-id-1', 'role-id-2']
+                - type: object
+                  required: ['title', 'roles']
+                  properties:
+                    title:
+                      type: string
+                      example: Marketing Department
+                    roles:
+                      type: array
+                      items:
+                        type: string
+                      example: ['role-id-1', 'role-id-2']
+        required: true
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupWithRoles'
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v2/roles:
+    get:
+      operationId: getRoles
+      tags:
+        - Roles
+      summary: Get all roles in your chat instance
+
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/Role'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v1/users:
+    post:
+      operationId: addUser
+      tags:
+        - Users
+      summary: Add a user to your chat instance
+      deprecated: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: email@example.com
+                tags:
+                  type: array
+                  items:
+                    type: string
+                  example: ['tag1', 'tag2']
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    get:
+      operationId: getUsers
+      tags:
+        - Users
+      summary: Get all users in your chat instance
+      deprecated: true
+      parameters:
+        - in: query
+          name: email
+          schema:
+            type: string
+          description: Email of the user
+          example: email%40example.com
+
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '#/components/schemas/User'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v1/users/{id}:
+    get:
+      operationId: getUser
+      tags:
+        - Users
+      summary: Get user information by ID
+      deprecated: true
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the user
+          example: 123456
+      responses:
+        '200':
+          description: Successful
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    delete:
+      operationId: deleteUser
+      tags:
+        - Users
+      summary: Remove a user from your chat instance
+      deprecated: true
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the user
+          example: 123456
+      responses:
+        '200':
+          description: Successful
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+    patch:
+      operationId: updateUser
+      tags:
+        - Users
+      summary: Update a user
+      deprecated: true
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the user
+          example: 123456
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tags:
+                  type: array
+                  items:
+                    type: string
+                  example: ['tag1', 'tag2']
+        required: true
+      responses:
+        '200':
+          description: Successful
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '404':
+          description: User Not Found
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v1/ai-characters:
+    get:
+      operationId: getCharacters
+      tags:
+        - Characters
+      summary: Get all AI characters in your chat instance
+
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '#/components/schemas/Character'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v1/chat/completions:
+    post:
+      operationId: createChatCompletions
+      tags:
+        - Chat
+      deprecated: true
+      summary: Create a model response for the given chat conversation
+
+      requestBody:
+        description: '<br>Find more information about the request body here:<br>
+          <a href="https://platform.openai.com/docs/api-reference/chat/create" target="_blank">OpenAI API Reference</a><br>
+          <a href="https://docs.anthropic.com/en/api/messages#body-model" target="_blank">Anthropic API Reference</a><br>
+          <a href="https://ai.google.dev/gemini-api/docs/text-generation?lang=rest" target="_blank">Google Gemini API Reference</a><br><br>
+          For additional configuration options, refer to the properties below:<br>'
+
+
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                activatedCharacterID:
+                  type: string
+                  description: AI character for this completion
+
+              example:
+                model: 'gpt-4o'
+                stream: true
+                messages:
+                  [
+                    {
+                      'role': 'system',
+                      'content': 'You are a helpful AI assistant.',
+                    },
+                    { 'role': 'user', 'content': 'hi' },
+                  ]
+
+        required: true
+
+      responses:
+        '200':
+          description: OK
+
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+  /v1/chatlogs:
+    get:
+      operationId: getChatlogs
+      tags:
+        - Chatlogs
+      summary: Get chat logs in your chat instance
+      parameters:
+        - in: query
+          name: startUnixTime
+          schema:
+            type: number
+          description: Unix time of the start time
+          example: 1640995200
+        - in: query
+          name: endUnixTime
+          schema:
+            type: number
+          description: Unix time of the end time
+          example: 1640995200
+        - in: query
+          name: userID
+          schema:
+            type: number
+          description: Filter by userID
+          example: 123456
+        - in: query
+          name: limit
+          schema:
+            type: number
+            example: 10
+        - in: query
+          name: offset
+          schema:
+            type: number
+            example: 0
+
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '#/components/schemas/Chatlog'
+        '401':
+          description: Unauthorized (API Key is missing or invalid)
+
+        '500':
+          description: Internal Server Error
+
+      security:
+        - ApiKeyAuth: []
+
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-KEY
+
+  schemas:
+    AgentChatError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              description: What went wrong. New codes may be added; the HTTP status says how to handle one you don't know.
+              example: agent_not_found
+            message:
+              type: string
+              description: A readable description of the error
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 123456
+        email:
+          type: string
+          example: email@example.com
+        createdAt:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+          example: ['tag1', 'tag2']
+    UserV2:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 123456
+        email:
+          type: string
+          example: email@example.com
+        createdAt:
+          type: string
+        suspendedAt:
+          type: string
+          nullable: true
+          description: When the user was suspended, or null when the user is active.
+        groups:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+            example: [{
+              id: 'group-id-1',
+              name: 'Group 1',
+            }]
+    Character:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        instruction:
+          type: string
+        defaultModel:
+          type: string
+        createdAt:
+          type: string
+    Chatlog:
+      type: object
+      properties:
+        chatID:
+          type: string
+          example: 'U9H8EEJpLL'
+        chatTitle:
+          type: string
+          example: 'Chat with an AI assistant'
+        createdAt:
+          type: string
+          example: '2024-08-14T04:18:53.000Z'
+        recordedAt:
+          type: string
+          example: '2024-08-14T04:18:53.000Z'
+        conversationText:
+          type: string
+          example: 'User: Hello\n\nAssistant: Hi there!'
+        userID:
+          type: string
+          example: 123
+        model:
+          type: string
+          example: 'GPT-4o'
+        agents:
+          type: array
+          items:
+            type: string
+          example: ['Pro Coder', 'Tech Writer']
+        plugins:
+          type: array
+          items:
+            type: string
+          example: ['Render Chart', 'Google Calendar']
+    Group:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'group-id-1'
+        title:
+          type: string
+          example: 'Marketing Department'
+    GroupWithRoles:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'group-id-1'
+        title:
+          type: string
+          example: 'Marketing Department'
+        roles:
+          type: array
+          items:
+            type: string
+          example: ['role-id-1', 'role-id-2']
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'role-id-1'
+        title:
+          type: string
+          example: 'Content Manager'
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the audit log entry
+          example: 123456
+        entity:
+          type: string
+          description: Type of entity that was modified
+          example: "agent"
+        entityName:
+          type: string
+          description: Name or identifier of the specific entity
+          example: "Marketing Specialist"
+        action:
+          type: string
+          description: Action that was performed
+          example: "create"
+        recordedAt:
+          type: string
+          format: date-time
+          description: When the action was recorded
+          example: "2024-08-14T04:18:53.000Z"
+        userID:
+          type: integer
+          nullable: true
+          description: ID of the user who performed the action (null if user was deleted)
+          example: 123456

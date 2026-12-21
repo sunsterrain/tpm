@@ -1,0 +1,187 @@
+import { SettingsGearIcon } from "../icons/SettingsGearIcon.jsx";
+import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
+import { BookIcon } from "../icons/BookIcon.jsx";
+import { ModularGridIcon } from "../icons/ModularGridIcon.jsx";
+import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
+import { TextDirectionHookApi, Translation, hw, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, ThemeApi, MirrorInRtlWidthView2, AccountSection7, ChatStorageSection13, Locale, AccountSection10, ChatbotIconApi, AccountSection11, ChatStorageApi, AccountSection9, WidthHeightView28, ModularGridIconApi, ModelAndProviderIconsSection1, WidthHeightView29, FillSecondaryfillView, FillSecondaryfillView9, BookIconApi, BookmarkRibbonIconSection1, UserGroupIconApi, WidthHeightView30, SettingsGearIconApi, TrainingDataFileUploaderSection1 } from "../ChatPage.jsx";
+import * as ReactJsxRuntime from "react/jsx-runtime";
+import { WidthHeightView7 } from "./WidthHeightView7.jsx";
+import { ChangelogButton } from "./ChangelogButton.jsx";
+import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
+export function WorkspaceBar({
+  onNewChatRequested,
+  expandedMode = true,
+  onOpenSidebar,
+  onClickChat,
+  setOpenCharacterList,
+  setOpenGlobalModelSettings,
+  openPluginsSettings,
+  onClickTeams,
+  onClickTestPage,
+  onClickSettings,
+  onClickFiles,
+  onClickMemories,
+  currentTab,
+  hostConfig,
+  setOpenBackupSync,
+  setOpenCloudLoginPopup,
+  setOpenAccountPopup,
+  setOpenBuy,
+  licensePayload,
+  setOpenSupportPopup,
+  setOpenAPIKeysPopup,
+  hasAPIKey,
+  showAgentsTab,
+  setOpenPrompts,
+  onExpand
+}) {
+  let {
+      inlineEndPlace
+    } = (0, TextDirectionHookApi.f)(),
+    {
+      i18n
+    } = (0, Translation.z)(),
+    M = hw[i18n.locale] || {},
+    I = (0, ChatUtilitiesApi.isChatFeatureEnabled)("useMemory", hostConfig.chatFeatures),
+    A = !hostConfig.hosted && !hostConfig.managed,
+    [P] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
+    {
+      isDarkMode
+    } = (0, ThemeApi.f)(),
+    T = ({
+      icon: icon2,
+      activeIcon,
+      elementID,
+      label: label2,
+      onClick,
+      active,
+      hidden,
+      className,
+      iconClassName
+    }) => <button data-element-id={elementID} data-tooltip-id={"global"} data-tooltip-content={expandedMode ? void 0 : label2} data-tooltip-place={inlineEndPlace} aria-label={expandedMode ? void 0 : label2} className={(0, ChatUtilitiesApi.joinClassNames)(className, "always-dark" === P ? active ? "text-white bg-white/20" : "text-white/70 sm:hover:bg-white/20" : active ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20" : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20", expandedMode ? "inline-flex rounded-xl px-0.5 py-1.5 flex-col justify-start items-center gap-1 md:gap-1.5 flex-1 md:flex-none md:w-full min-w-[62px] md:min-w-0 h-12 md:min-h-[50px] md:h-fit" : "flex rounded-[10px] w-9 h-9 items-center justify-center", "shrink-0 transition-colors cursor-default focus:outline-0", hidden ? "hidden" : "")} onClick={onClick}>
+        {[(0, ReactJsxRuntime.jsx)(active && activeIcon || icon2, {
+        className: (0, ChatUtilitiesApi.joinClassNames)(iconClassName || (expandedMode ? "w-4 h-4" : "w-[18px] h-[18px]"), "flex-shrink-0")
+      }), expandedMode ? <span className={(0, ChatUtilitiesApi.joinClassNames)(active ? "font-semibold" : "font-normal", M[elementID] || "text-xs", "mx-auto shrink-0 self-stretch text-center leading-4 whitespace-nowrap overflow-hidden text-ellipsis w-full md:w-[58px]")}>
+              {label2}
+            </span> : null]}
+      </button>;
+  return <div data-element-id={"workspace-bar"} onClick={e => {
+    let s = e.currentTarget.contains(e.target);
+    expandedMode || !s || e.target.closest("button") || e.target.closest('[role="button"]') || onExpand?.();
+  }} className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === P ? "bg-[--workspace-color]" : expandedMode ? "bg-slate-100 dark:bg-[--workspace-color]" : "border-e border-slate-100 dark:border-white/10 bg-white dark:bg-[--main-dark-color] hover:bg-slate-50 dark:hover:bg-[--workspace-color] transition-colors", "group absolute start-0 bottom-0 w-screen h-[var(--workspace-height)] pb-safe md:h-svh md:top-0 md:w-[--workspace-width] md:flex-col gap-x-3 md:gap-x-4 justify-between z-[70] pt-0 ps-1 pe-2 md:px-1 hide-when-print bg-[var(--workspace-color)]", expandedMode ? "flex md:py-2 " : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ")}>
+      {[<div style={{
+      msOverflowStyle: "none",
+      scrollbarWidth: "none"
+    }} className={"fade-right-edge flex-1 overflow-x-auto scrollbar-hide flex items-center justify-start sm:block"}>
+          {<div className={(0, ChatUtilitiesApi.joinClassNames)(expandedMode ? "gap-1 md:gap-2" : "gap-1", "min-w-max h-full w-full flex items-center justify-start md:flex-col pe-5 sm:pe-0")}>
+              {[expandedMode ? null : <button data-element-id={"workspace-logo-button-compact"} onClick={() => {
+          "chat" !== currentTab ? onClickChat?.() : onOpenSidebar?.();
+        }} className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === P ? "sm:hover:bg-white/20" : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20", "flex rounded-[10px] w-9 h-9 items-center justify-center mb-4 shrink-0 transition-colors cursor-default focus:outline-0")}>
+                    {["chat" === currentTab ? <span className={"rounded-lg overflow-hidden w-7 h-7 flex-shrink-0 group-hover:hidden"}>
+                          {hostConfig.logoURL ? <img src={isDarkMode && hostConfig.darkLogoURL || hostConfig.logoURL || "/favicon-192x192.png"} alt={hostConfig.brand} data-element-id={"brand-icon"} className={"w-full h-full object-cover"} /> : <img src={"/logo.png"} alt={"TypingMind"} className={"w-full h-full object-cover"} />}
+                        </span> : null, "chat" === currentTab ? <MirrorInRtlWidthView2 className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === P ? "text-white/70" : "text-slate-900/70 dark:text-white/70", "w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block")} /> : <AccountSection7.f className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === P ? "text-white/70" : "text-slate-900/70 dark:text-white/70", "w-[18px] h-[18px] flex-shrink-0")} />]}
+                  </button>, T({
+          icon: ChatStorageSection13.f,
+          label: Locale.f._({
+            id: "hIQkLb"
+          }),
+          onClick: onNewChatRequested,
+          elementID: "new-chat-button-in-side-bar",
+          hidden: expandedMode
+        }), T({
+          icon: WidthHeightView7,
+          label: Locale.f._({
+            id: "yMBvq0"
+          }),
+          onClick: () => {
+            onClickChat?.(), onOpenSidebar?.();
+          },
+          elementID: "workspace-tab-search-chats",
+          hidden: expandedMode
+        }), T({
+          icon: WidthHeightView7,
+          activeIcon: AccountSection10.f,
+          label: Locale.f._({
+            id: "yMBvq0"
+          }),
+          onClick: onClickChat,
+          active: "chat" === currentTab,
+          elementID: "workspace-tab-chat",
+          hidden: !expandedMode
+        }), showAgentsTab ? T({
+          icon: ChatbotIcon,
+          activeIcon: AccountSection11.f,
+          label: Locale.f._({
+            id: "Wl6dAR"
+          }),
+          onClick: () => setOpenCharacterList(true),
+          active: "agents" === currentTab,
+          elementID: "workspace-tab-agents"
+        }) : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("promptLibrary", hostConfig.chatFeatures) ? T({
+          icon: ChatStorageApi.f,
+          activeIcon: AccountSection9.f,
+          label: Locale.f._({
+            id: "h90C1s"
+          }),
+          onClick: () => setOpenPrompts(true),
+          active: "prompts" === currentTab,
+          elementID: "workspace-tab-prompts"
+        }) : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("usePlugins", hostConfig.chatFeatures) ? T({
+          icon: WidthHeightView28,
+          activeIcon: ModularGridIcon,
+          label: Locale.f._({
+            id: "LsrvRK"
+          }),
+          onClick: () => openPluginsSettings(true),
+          active: "plugins" === currentTab,
+          elementID: "workspace-tab-plugins"
+        }) : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", hostConfig.chatFeatures) ? T({
+          icon: ModelAndProviderIconsSection1.f,
+          activeIcon: WidthHeightView29,
+          label: Locale.f._({
+            id: "7ztXIW"
+          }),
+          onClick: () => setOpenGlobalModelSettings(true),
+          active: "models" === currentTab,
+          elementID: "workspace-tab-models"
+        }) : null, hostConfig.managed && !hostConfig.allowUserAPIKey ? null : T({
+          icon: FillSecondaryfillView,
+          activeIcon: FillSecondaryfillView9,
+          label: Locale.f._({
+            id: "qAtAKZ"
+          }),
+          onClick: onClickFiles,
+          active: "files" === currentTab
+        }), I ? T({
+          icon: BookIcon,
+          activeIcon: BookmarkRibbonIconSection1.f,
+          label: Locale.f._({
+            id: "RZ3eLt"
+          }),
+          onClick: onClickMemories,
+          active: "memories" === currentTab
+        }) : null, hostConfig.managed || hostConfig?.hosted ? null : T({
+          icon: UserGroupIcon,
+          activeIcon: WidthHeightView30,
+          label: Locale.f._({
+            id: "h7XMSb"
+          }),
+          onClick: onClickTeams,
+          active: "teams" === currentTab,
+          elementID: "workspace-tab-teams"
+        }), null, T({
+          icon: SettingsGearIcon,
+          activeIcon: TrainingDataFileUploaderSection1.f,
+          label: Locale.f._({
+            id: "Ip8Za6"
+          }),
+          onClick: onClickSettings,
+          active: "settings" === currentTab,
+          elementID: "workspace-tab-settings"
+        })]}
+            </div>}
+        </div>, <div className={"flex shrink-0 items-center gap-1 md:flex-col"}>
+          {[<ChangelogButton showChangelog={A} currentVersion={hostConfig.vercelGitSHA} small={!expandedMode} />, <WorkspaceProfileButtonView hostConfig={hostConfig} setOpenBackupSync={setOpenBackupSync} setOpenCloudLoginPopup={setOpenCloudLoginPopup} setOpenAccountPopup={setOpenAccountPopup} setOpenBuy={setOpenBuy} licensePayload={licensePayload} setOpenSupportPopup={setOpenSupportPopup} setOpenAPIKeysPopup={setOpenAPIKeysPopup} hasAPIKey={hasAPIKey} small={!expandedMode} />]}
+        </div>]}
+    </div>;
+}

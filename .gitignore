@@ -1,0 +1,11 @@
+.DS_Store
+**/.DS_Store
+**/.next/
+**/out/
+**/node_modules/
+*.log
+.env
+.env.*
+!.env.example
+Archive 2.zip.*
+legacy-wrapper/

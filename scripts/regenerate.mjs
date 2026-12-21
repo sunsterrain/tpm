@@ -1,0 +1,102 @@
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { parseArgs } from "node:util";
+import { createHash } from "node:crypto";
+const {
+  values: { input, output },
+} = parseArgs({
+  options: { input: { type: "string" }, output: { type: "string" } },
+});
+if (!input || !output)
+  throw Error(
+    "Usage: npm run recover -- --input ../src --output <new directory outside next-app>",
+  );
+const original = fs.realpathSync(input),
+  project = fs.realpathSync(".");
+const dest = path.join(
+  fs.realpathSync(path.dirname(path.resolve(output))),
+  path.basename(path.resolve(output)),
+);
+for (const protectedDir of [project, original])
+  if (dest === protectedDir || dest.startsWith(protectedDir + path.sep))
+    throw Error("Refusing to write inside project/input");
+if (
+  !fs.existsSync(
+    path.join(original, "_next/static/FyICPhe88Xy1iSb6TIEv7/_buildManifest.js"),
+  )
+)
+  throw Error("Unexpected export: this mapping is build-specific");
+fs.mkdirSync(dest); // Atomic refusal if any prior run or user file is present.
+const cwd = path.join(dest, "next-app");
+fs.mkdirSync(cwd);
+fs.symlinkSync(original, path.join(dest, "src"), "dir");
+const copy = (src, to = src) =>
+  fs.cpSync(src, path.join(cwd, to), {
+    recursive: true,
+    mode: fs.constants.COPYFILE_FICLONE,
+    verbatimSymlinks: true,
+  });
+for (const item of [
+  "package.json",
+  "package-lock.json",
+  "scripts",
+  "source/pages",
+  "source/next.config.mjs",
+  "node_modules",
+])
+  copy(item);
+copy("scripts/adapters", "source/modules");
+fs.mkdirSync(path.join(cwd, "source/styles"));
+const run = (...args) =>
+  execFileSync(process.execPath, args, {
+    cwd,
+    env: { ...process.env, RECOVERY_STAGE: cwd },
+    stdio: "inherit",
+  });
+const step = (name, ...args) => run(`scripts/${name}.mjs`, ...args);
+step("prepare");
+run("--max-old-space-size=6500", "scripts/recover.mjs");
+step("adjust");
+run(
+  "node_modules/prettier/bin/prettier.cjs",
+  "--write",
+  "--log-level",
+  "warn",
+  "source/modules",
+);
+const rename = (from, to) =>
+  fs.renameSync(path.join(cwd, from), path.join(cwd, to));
+rename("source/modules", "flat");
+rename("source/recovery.json", "flat.json");
+step("restore", "flat", "source/modules", "flat.json");
+step("views", "source/modules");
+step("simplify", "source/modules");
+step("tidy", "source/modules");
+step("check-tags", "flat", "source/modules");
+step("check-tree", "source/modules");
+rename("source/modules/index.json", "source/recovery.json");
+run("node_modules/next/dist/bin/next", "build", "source");
+step("parity");
+const hash = createHash("sha256");
+for (const rel of [
+  "modules",
+  "pages",
+  "public",
+  "styles",
+  "next.config.mjs",
+  "recovery.json",
+]) {
+  const folder = path.join(cwd, "source", rel);
+  const names = fs.statSync(folder).isDirectory()
+    ? fs.readdirSync(folder, { recursive: true }).sort()
+    : [""];
+  for (const name of names) {
+    const f = path.join(folder, name);
+    if (fs.statSync(f).isFile())
+      hash.update(rel + "/" + name + "\0").update(fs.readFileSync(f));
+  }
+}
+const digest = hash.digest("hex");
+fs.writeFileSync(path.join(dest, "verified.sha256"), digest + "\n");
+console.log("Verified candidate:", cwd, digest);

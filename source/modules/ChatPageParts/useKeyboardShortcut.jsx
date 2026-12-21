@@ -1,0 +1,33 @@
+import * as React from "react";
+import { aV, SentryBrowser } from "../ChatPage.jsx";
+export function useKeyboardShortcut(e, t, {
+  enabled = !0,
+  preventDefault = !0,
+  enableOnFormTags = !1
+} = {}) {
+  let i = (0, React.useRef)(t);
+  (0, React.useEffect)(() => {
+    i.current = t;
+  }, [t]), (0, React.useEffect)(() => {
+    if (!enabled || !i.current) return;
+    let t = t => {
+      try {
+        let s,
+          r = e.toLowerCase().replace(/\s+/g, "").split("+"),
+          l = aV[t.keyCode] ? aV[t.keyCode] : t.key?.toLowerCase();
+        if (t.altKey && l && (l.length > 1 || !/^[a-z0-9]$/.test(l)) && (s = t.code, l = s?.toLowerCase().replace("key", "") || l), !l) return;
+        let o = r[r.length - 1],
+          d = r.includes("ctrl") || r.includes("mod"),
+          c = r.includes("alt") || r.includes("option"),
+          u = r.includes("shift"),
+          m = r.includes("cmd") || r.includes("meta") || r.includes("mod");
+        (!(d || m) || t.ctrlKey || t.metaKey) && (!c || t.altKey) && (!u || t.shiftKey) && l === o && (enableOnFormTags || !["INPUT", "TEXTAREA"].includes(t.target.tagName)) && (preventDefault && t.preventDefault(), i.current(t));
+      } catch (error) {
+        console.error(error, t), SentryBrowser.y(error);
+      }
+    };
+    return window.addEventListener("keydown", t), () => {
+      window.removeEventListener("keydown", t);
+    };
+  }, [e, enabled, preventDefault, enableOnFormTags]);
+}
