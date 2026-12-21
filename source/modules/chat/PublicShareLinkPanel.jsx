@@ -22,8 +22,8 @@ PublicShareLinkPanelApi = {
     let {
         _: l
       } = (0, LinguiReact.z)(),
-      [o, d] = (0, React.useState)(false),
-      [c, u] = (0, React.useState)(false);
+      [o, d] = React.useState(false),
+      [c, u] = React.useState(false);
     return <div>
         {<div className={""}>
             {[<div className={"my-4 text-lg text-center font-bold"}>

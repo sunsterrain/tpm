@@ -1,7 +1,7 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ConnectedSquaresIcon } from "../icons/ConnectedSquaresIcon.jsx";
-import { ChatUtilitiesApi, ConnectedSquaresIconApi, PluginIconApi, CheckIconApi, Locale, EditPencilIconApi } from "../ChatPage.jsx";
+import { ChatUtilitiesApi, PluginIconApi, Locale } from "../ChatPage.jsx";
 export function PluginPresetMenuItemView({
   preset,
   members,

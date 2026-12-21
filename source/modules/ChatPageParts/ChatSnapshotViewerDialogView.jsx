@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { JsCookie, ToolboxSection3, ChatUtilitiesApi, SnapshotErrorTranslationsApi, Locale, ar, DialogApi, Translation, ThemedButtonApi, ChatStorageSection12, CloseIconApi, LoadingSpinnerApi } from "../ChatPage.jsx";
+import { JsCookie, ToolboxSection3, ChatUtilitiesApi, SnapshotErrorTranslationsApi, Locale, ar, DialogApi, Translation, ChatStorageSection12 } from "../ChatPage.jsx";
 import { CharacterSummary } from "./CharacterSummary.jsx";
 export function ChatSnapshotViewerDialogView({
   open,
@@ -11,10 +11,10 @@ export function ChatSnapshotViewerDialogView({
   snapshotID,
   onRestore
 }) {
-  let [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(null),
-    [d, c] = (0, React.useState)(null);
-  (0, React.useEffect)(() => {
+  let [i, r] = React.useState(false),
+    [l, o] = React.useState(null),
+    [d, c] = React.useState(null);
+  React.useEffect(() => {
     open && chatID && snapshotID && (async () => {
       try {
         r(true), o(""), c(null);

@@ -3,7 +3,7 @@ import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { SidebarIconButton } from "../../ui/SidebarIconButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { LoadingSpinnerApi, SidebarIconButtonApi, LinguiReact, ConfirmationButtonApi, ThemedButtonApi, ArrowRightIconApi } from "../PluginOAuthAuthentication.jsx";
+import { LinguiReact } from "../PluginOAuthAuthentication.jsx";
 export function PluginsOauthDisconnectButtonView({
   loading,
   authenticated,

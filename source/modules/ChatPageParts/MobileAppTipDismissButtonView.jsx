@@ -2,11 +2,11 @@ import { CopyContentButton } from "../ui/CopyContentButton.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
-import { useInstallMobileTipDismissed, ServerHostConfigContextApi, MountEffectHookApi, ChatUtilitiesApi, AccountSection1, HeadlessuiReact5, Translation, CloseIconApi, Locale, CopyContentButtonApi } from "../ChatPage.jsx";
+import { useInstallMobileTipDismissed, ServerHostConfigContextApi, ChatUtilitiesApi, AccountSection1, HeadlessuiReact5, Translation, Locale } from "../ChatPage.jsx";
 export function MobileAppTipDismissButtonView({
   requestShowTip
 }) {
-  let [show, setShow] = (0, React.useState)(false),
+  let [show, setShow] = React.useState(false),
     [installMobileTipDismissed, setInstallMobileTipDismissed] = useInstallMobileTipDismissed(false),
     i = (0, ServerHostConfigContextApi.H)(),
     r = i.managed && !i.allowUserAPIKey;

@@ -21,7 +21,7 @@ ProviderSettingsHookApi = {
       c = (0, ChatRuntimeContextApi.s)(),
       p = (0, ServerHostConfigContextApi.H)(),
       decryptPassword = c.decryptPassword,
-      h = (0, React.useMemo)(() => {
+      h = React.useMemo(() => {
         let e = p.managed && !p.allowUserAPIKey,
           t = p.managed && p.allowUserAPIKey;
         return [...ProviderCatalogApi.f.map(t => ({
@@ -33,15 +33,15 @@ ProviderSettingsHookApi = {
           system: true
         })), ProviderCatalogApi.T];
       }, [p]),
-      y = (0, React.useMemo)(() => Object.fromEntries(h.map(e => [e.id, e])), [h]),
-      m = (0, React.useCallback)(t => {
+      y = React.useMemo(() => Object.fromEntries(h.map(e => [e.id, e])), [h]),
+      m = React.useCallback(t => {
         let r = y[t]?.settingDefinitions || [],
           i = userProfiles?.find?.(e => e.isCurrent)?.providerSettings,
           a = i?.[t] || {};
         return i && r.every(e => !e.required || !!a[e.name]) ? a : {};
       }, [y, userProfiles]),
-      v = (0, React.useCallback)(e => Object.keys(m(e)).length > 0, [m]),
-      g = (0, React.useCallback)(e => {
+      v = React.useCallback(e => Object.keys(m(e)).length > 0, [m]),
+      g = React.useCallback(e => {
         let t = y[e],
           r = t?.settingDefinitions || [],
           i = providerSettings[e] || {},
@@ -68,8 +68,8 @@ ProviderSettingsHookApi = {
           settingsValues: p
         });
       }, [providerSettings, y, decryptPassword, m]),
-      _ = (0, React.useCallback)(e => y[e], [y]),
-      b = (0, React.useCallback)((e, t = {}) => {
+      _ = React.useCallback(e => y[e], [y]),
+      b = React.useCallback((e, t = {}) => {
         let r = _(e);
         if (!r) return null;
         let i = g(e);
@@ -81,15 +81,15 @@ ProviderSettingsHookApi = {
           }
         });
       }, [_, g]),
-      x = (0, React.useCallback)(e => {
+      x = React.useCallback(e => {
         let t = y[e];
         if (!t) return false;
         let r = t.settingDefinitions || [],
           i = g(e);
         return r.every(e => !e.required || !!i[e.name]);
       }, [g, y]),
-      T = (0, React.useMemo)(() => h.some(e => e.id !== ProviderCatalogApi.T.id && x(e.id)), [x, h]),
-      S = (0, React.useCallback)(() => {
+      T = React.useMemo(() => h.some(e => e.id !== ProviderCatalogApi.T.id && x(e.id)), [x, h]),
+      S = React.useCallback(() => {
         setProviderSettings((e = {}) => {
           let t = {
             ...e

@@ -1,5 +1,5 @@
 import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
-import { LinguiReact, ChatRuntimeContextApi, ChatUtilitiesApi, ElevenLabsSpeechSettingsApi, OpenAISpeechSettingsApi, BrowserSpeechSettingsApi, SpeechPlayerApi, LabeledToggleSwitchApi } from "../Agents.jsx";
+import { LinguiReact, ChatRuntimeContextApi, ChatUtilitiesApi, ElevenLabsSpeechSettingsApi, OpenAISpeechSettingsApi, BrowserSpeechSettingsApi, SpeechPlayerApi } from "../Agents.jsx";
 import * as React from "react";
 export function SettingsCharacterSpeechSourceSelectView({
   isOrgAdmin,
@@ -15,8 +15,8 @@ export function SettingsCharacterSpeechSourceSelectView({
       speechSource,
       autoSpeech = false
     } = speechSettings || {},
-    [showAdvanced, setShowAdvanced] = (0, React.useState)(false),
-    [content, setContent] = (0, React.useState)(a({
+    [showAdvanced, setShowAdvanced] = React.useState(false),
+    [content, setContent] = React.useState(a({
       id: "u3pv-W"
     }));
   return <div className={"mt-4"}>

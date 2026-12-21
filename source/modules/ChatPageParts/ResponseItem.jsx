@@ -4,7 +4,7 @@ import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
-import { Translation, ChatUtilitiesApi, FillSecondaryfillView3, ModelAndProviderIconsApi, ChatPageView13, ChatPageView14, SidebarIconButtonApi, CheckIconApi, ConfirmationButtonApi, TrashIconApi, InfoCircleIconApi, PromptView, ThemedButtonApi, MultiResponseReplyButtonView, InputQueueView } from "../ChatPage.jsx";
+import { Translation, ChatUtilitiesApi, FillSecondaryfillView3, ModelAndProviderIconsApi, NarrowResponseIcon, WidenResponseIcon, PromptView, MultiResponseReplyButtonView, InputQueueView } from "../ChatPage.jsx";
 import * as React from "react";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 export function ResponseItem({
@@ -33,10 +33,10 @@ export function ResponseItem({
   let {
       _: k
     } = (0, Translation.z)(),
-    [deltaMessage, setDeltaMessage] = (0, React.useState)(null),
-    [loading, setLoading] = (0, React.useState)(!!generator && !generator.isClosed()),
-    [inputQueue, setInputQueue] = (0, React.useState)([]);
-  return (0, React.useEffect)(() => {
+    [deltaMessage, setDeltaMessage] = React.useState(null),
+    [loading, setLoading] = React.useState(!!generator && !generator.isClosed()),
+    [inputQueue, setInputQueue] = React.useState([]);
+  return React.useEffect(() => {
     if (!generator || generator.isClosed()) {
       setLoading(false), setDeltaMessage(null);
       return;
@@ -72,7 +72,7 @@ export function ResponseItem({
                     {[<button data-element-id={"multi-response-width-button"} onClick={() => setWidenResponse(!widenResponse)} className={(0, ChatUtilitiesApi.joinClassNames)("dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md p-1.5 transition-colors h-9 w-9 flex items-center justify-center text-gray-400 hover:text-gray-500 ")} data-tooltip-id={"global"} data-tooltip-content={k({
             id: "GIuupZ"
           })}>
-                        {widenResponse ? <ChatPageView13 className={"w-5 h-5"} /> : <ChatPageView14 className={"w-5 h-5"} />}
+                        {widenResponse ? <NarrowResponseIcon className={"w-5 h-5"} /> : <WidenResponseIcon className={"w-5 h-5"} />}
                       </button>, readOnly || finalized ? null : <button data-element-id={"multi-response-set-primary-button"} onClick={onClickSetPrimary} className={(0, ChatUtilitiesApi.joinClassNames)("dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md p-1.5 transition-colors h-9 w-9 flex items-center justify-center", isPrimary ? "text-green-500" : "text-gray-400 hover:text-gray-500 ")} data-tooltip-id={"global"} data-tooltip-content={k(isPrimary ? {
             id: "Td1yRL"
           } : {

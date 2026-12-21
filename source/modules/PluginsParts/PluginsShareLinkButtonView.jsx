@@ -7,15 +7,15 @@ export function PluginsShareLinkButtonView({
   showManageSharedLinks,
   isOrgAdmin
 }) {
-  let [r, d] = (0, React.useState)(false),
-    [o, c] = (0, React.useState)(""),
+  let [r, d] = React.useState(false),
+    [o, c] = React.useState(""),
     {
       i18n
     } = (0, LinguiReact.z)(),
     m = (0, ChatRuntimeContextApi.s)(),
-    [link, setLink] = (0, React.useState)(""),
-    [deleteLink, setDeleteLink] = (0, React.useState)(""),
-    [f, j] = (0, React.useState)(false),
+    [link, setLink] = React.useState(""),
+    [deleteLink, setDeleteLink] = React.useState(""),
+    [f, j] = React.useState(false),
     b = !m.userCanUse("share"),
     v = async () => {
       d(true), c("");

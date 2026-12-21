@@ -1,6 +1,6 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { HeadlessuiReact, LinguiCore, ChevronDownIconApi, ChatUtilitiesApi, CheckIconApi } from "../Canvas.jsx";
+import { HeadlessuiReact, LinguiCore, ChatUtilitiesApi } from "../Canvas.jsx";
 export function MarkdownEditor$({
   disabled,
   symbol,

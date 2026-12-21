@@ -8,9 +8,9 @@ import { PuzzlePieceIcon } from "../icons/PuzzlePieceIcon.jsx";
 import { HistoryRefreshIcon } from "../icons/HistoryRefreshIcon.jsx";
 import { ArrowUpIcon } from "../icons/ArrowUpIcon.jsx";
 import { renderModelsDetailEditButton } from "./ModelDetailsViews/ModelsDetailEditButton.jsx";
-import { LinguiReact, ProviderCatalogApi, ChatUtilitiesApi, WidthHeightView2, ArrowUpIconApi, HistoryRefreshIconApi, WidthHeightView, PuzzlePieceIconApi, EyeIconApi, UserOutlineIconApi, PlayIconApi, RadialIndicatorIconApi, ClockHistoryIconApi, LoadingSpinnerApi, ModelAndProviderIconsApi, CheckIconApi, ej, EditPencilIconApi, OverlappingSquaresIconApi, ConfirmationButtonApi, TrashIconApi, ThemedButtonApi, HeadlessuiReact, ChevronDownIconApi, MinusIconApi, ChatStorageSection13, TabBarApi, CloseIconApi, ClipboardCheckIconApi, ClipboardIconApi } from "../Models.jsx";
+import { LinguiReact, ProviderCatalogApi, ChatUtilitiesApi, WidthHeightView2, WidthHeightView } from "../Models.jsx";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 export function ModelDetails({
   onEdit,
   onDelete,
@@ -43,10 +43,10 @@ export function ModelDetails({
       label: label2,
       hasIndicator
     }))],
-    [selectedTab, setSelectedTab] = (0, React.useState)(v[0]),
-    [N, S] = (0, React.useState)(false),
-    [A, M] = (0, React.useState)(false),
-    [O, I] = (0, React.useState)(false);
+    [selectedTab, setSelectedTab] = React.useState(v[0]),
+    [N, S] = React.useState(false),
+    [A, M] = React.useState(false),
+    [O, I] = React.useState(false);
   if (!modelInfo) return null;
   let T = async () => {
       I(true), await onDuplicate(), I(false);

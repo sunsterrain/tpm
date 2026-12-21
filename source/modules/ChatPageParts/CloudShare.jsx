@@ -1,6 +1,6 @@
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import * as React from "react";
-import { ChatRuntimeContextApi, Translation, SkillArchiveUtilitiesApi, ChatUtilitiesApi, ChatStorageSection1, AttachmentReferenceResolverApi, ChatStorageSection6, ChatStorageSection8, ObjectPathPatcherApi, JsCookie, Locale, pd, ReactHotToast, ReactIconsMediumPackApi } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, Translation, SkillArchiveUtilitiesApi, ChatUtilitiesApi, ChatStorageSection1, AttachmentReferenceResolverApi, ChatStorageSection6, ChatStorageSection8, JsCookie, Locale, pd, ReactHotToast, ReactIconsMediumPackApi } from "../ChatPage.jsx";
 import { handleMessagesIsHiddenToolCall } from "./handleMessagesIsHiddenToolCall.jsx";
 import * as LodashPick from "lodash/pick";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
@@ -9,12 +9,12 @@ export function CloudShare({
   onOpenManageSharedLinks,
   showManageSharedLinks
 }) {
-  let [a, n] = (0, React.useState)(null),
-    [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(false),
-    [d, c] = (0, React.useState)(false),
-    [u, m] = (0, React.useState)(null),
-    [x, p] = (0, React.useState)(false),
+  let [a, n] = React.useState(null),
+    [i, r] = React.useState(false),
+    [l, o] = React.useState(false),
+    [d, c] = React.useState(false),
+    [u, m] = React.useState(null),
+    [x, p] = React.useState(false),
     b = (0, ChatRuntimeContextApi.s)(),
     {
       i18n

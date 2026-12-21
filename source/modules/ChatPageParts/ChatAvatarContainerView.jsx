@@ -19,15 +19,15 @@ export function ChatAvatarContainerView({
     end: 1 / 0
   }
 }) {
-  let m = (0, React.useMemo)(() => (0, MessageContentSection1._)({
+  let m = React.useMemo(() => (0, MessageContentSection1._)({
       messages
     }), [messages]),
-    x = (0, React.useMemo)(() => (0, MessageContentSection1.d)({
+    x = React.useMemo(() => (0, MessageContentSection1.d)({
       displayPlan: m,
       loading,
       deltaMessage
     }), [m, loading, deltaMessage]),
-    [p, f] = (0, React.useState)({}),
+    [p, f] = React.useState({}),
     g = ({
       index
     }) => index >= visibleRange.start && index <= visibleRange.end,

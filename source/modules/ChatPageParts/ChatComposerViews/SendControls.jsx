@@ -3,7 +3,7 @@ import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { ThemedButtonApi, Translation, LoadingSpinnerApi, Locale, CloseIconApi, FillSecondaryfillView6, ow, ChatPageView15, HeadlessuiReact, ChevronUpIconApi, ConfigurableToggleSwitchApi } from "../../ChatPage.jsx";
+import { Translation, Locale, FillSecondaryfillView6, ow, PlatformShortcut, HeadlessuiReact } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderSendControls({
   loading,
@@ -54,13 +54,13 @@ export function renderSendControls({
                                                       {[<ThemedButton size={"compact"} onClick={l6} disabled={!dF || inert} data-element-id={"send-button"} className={ow(-1 === edittingIndex ? "rounded-e-none" : "", "truncate")}>
                                                           {edittingIndex > -1 ? <ReactJsxRuntime.Fragment>
                                                               {"user" === messages[edittingIndex].role ? <span>
-                                                                  {[<Translation.O id={"6exX-8"} />, " ", <ChatPageView15>
+                                                                  {[<Translation.O id={"6exX-8"} />, " ", <PlatformShortcut>
                                                                       {"↵"}
-                                                                    </ChatPageView15>]}
+                                                                    </PlatformShortcut>]}
                                                                 </span> : <span>
-                                                                  {[<Translation.O id={"EkH9pt"} />, " ", <ChatPageView15>
+                                                                  {[<Translation.O id={"EkH9pt"} />, " ", <PlatformShortcut>
                                                                       {"↵"}
-                                                                    </ChatPageView15>]}
+                                                                    </PlatformShortcut>]}
                                                                 </span>}
                                                             </ReactJsxRuntime.Fragment> : Locale.f._({
             id: "JlFcis"
@@ -104,14 +104,14 @@ export function renderSendControls({
         id: "alTZor"
       })} className={"truncate"}>
                                                         {<span>
-                                                            {[<Translation.O id={"fqSfXY"} />, " ", <ChatPageView15>
+                                                            {[<Translation.O id={"fqSfXY"} />, " ", <PlatformShortcut>
                                                                 {"⌥↵"}
-                                                              </ChatPageView15>]}
+                                                              </PlatformShortcut>]}
                                                           </span>}
                                                       </ThemedButton> : null, <ThemedButton theme={"transparent"} size={"compact"} onClick={on} disabled={loading} data-element-id={"cancel-edit-message-button"} className={"truncate"}>
-                                                      {[<Translation.O id={"dEgA5A"} />, " ", <ChatPageView15>
+                                                      {[<Translation.O id={"dEgA5A"} />, " ", <PlatformShortcut>
                                                           {"⎋"}
-                                                        </ChatPageView15>]}
+                                                        </PlatformShortcut>]}
                                                     </ThemedButton>]}
                                                 </ReactJsxRuntime.Fragment> : null]}
                                           </div>;

@@ -5,11 +5,11 @@ export function ExitIntentDialogView({
   open,
   setOpen
 }) {
-  let [s, a] = (0, React.useState)(""),
-    [n, i] = (0, React.useState)(false),
-    [r, l] = (0, React.useState)(""),
-    [refreshKey, setRefreshKey] = (0, React.useState)(0),
-    [c, u] = (0, React.useState)(false),
+  let [s, a] = React.useState(""),
+    [n, i] = React.useState(false),
+    [r, l] = React.useState(""),
+    [refreshKey, setRefreshKey] = React.useState(0),
+    [c, u] = React.useState(false),
     m = async e => {
       if (e.preventDefault(), !n && r) try {
         i(true);

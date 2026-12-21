@@ -53,7 +53,7 @@ var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 let x = {
   id: "fWsBTs"
 };
-import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
+import "./SpeechPlayerParts/FetchedAudioPlayer.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var ChatStorageSection4 = ChatStorageSection4Import;
 let useElevenStability = (0, LocalStateApi.f)("useElevenStability");
@@ -69,7 +69,7 @@ var ProviderSettingsHookApi = ProviderSettingsHookApiImport;
 let useOpenAISpeechVoice = (0, LocalStateApi.f)("useOpenAISpeechVoice");
 let useOpenAISpeechModel = (0, LocalStateApi.f)("useOpenAISpeechModel");
 let useOpenAISpeechSpeed = (0, LocalStateApi.f)("useOpenAISpeechSpeed");
-import { OpenAISpeechPlayer2 } from "./SpeechPlayerParts/OpenAISpeechPlayer2.jsx";
+import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
 let useSpeechSource = (0, LocalStateApi.f)("useSpeechSource");
 let useElevenAPIKey2 = (0, LocalStateApi.f)("useElevenAPIKey");
 let useOpenAISpeechVoice2 = (0, LocalStateApi.f)("useOpenAISpeechVoice");
@@ -79,7 +79,7 @@ let useElevenStability2 = (0, LocalStateApi.f)("useElevenStability");
 let $ = (0, LocalStateApi.f)("useElevenClarity");
 let useElevenVoice2 = (0, LocalStateApi.f)("useElevenVoice");
 let useElevenModelID2 = (0, LocalStateApi.f)("useElevenModelID");
-let U = (0, React.forwardRef)(function ({
+let U = React.forwardRef(function ({
   content,
   onSettingClick,
   playOnMount,
@@ -89,14 +89,14 @@ let U = (0, React.forwardRef)(function ({
   let {
       _: d
     } = (0, LinguiReact.z)(),
-    c = (0, React.useMemo)(() => (e => {
+    c = React.useMemo(() => (e => {
       if ("string" != typeof e) return e;
       let t = e.replace(/^#+\s(.*)/gm, "$1");
       return (t = (t = (t = (t = (t = (t = (t = (t = t.replace(/\*\*(.*)\*\*/g, "$1")).replace(/__(.*)__/g, "$1")).replace(/\*(.*?)\*/g, "$1")).replace(/_(.*?)_/g, "$1")).replace(/~~(.*?)~~/g, "$1")).replace(/^[ \t]*>+(\s>+)*\s?/gm, "")).replace(/^[ \t]*[*\-+]\s+/gm, "")).replace(/^[ \t]*(\d+)\.\s+/gm, "$1 ")).replace(/`(.+?)`/g, "$1");
     })(content), [content]),
     [speechSource, setSpeechSource] = useSpeechSource("disabled"),
-    [x, w] = (0, React.useState)(false),
-    [g, v] = (0, React.useState)(null),
+    [x, w] = React.useState(false),
+    [g, v] = React.useState(null),
     [elevenAPIKey2] = useElevenAPIKey2(""),
     [elevenStability2] = useElevenStability2(),
     [k] = $(),
@@ -109,7 +109,7 @@ let U = (0, React.forwardRef)(function ({
     U = speechSettings?.speechSource ?? speechSource;
   (0, MountEffectHook)(() => {
     playOnMount && !x && K(), "browser" === U && window.speechSynthesis && window.speechSynthesis.getVoices();
-  }), (0, React.useEffect)(() => {
+  }), React.useEffect(() => {
     w(false);
   }, [U, openAISpeechVoice2, openAISpeechModel2, openAISpeechSpeed2, elevenVoice2, elevenStability2, k, elevenModelID2, speechSettings]);
   let D = e => {
@@ -127,14 +127,14 @@ let U = (0, React.forwardRef)(function ({
         id: "Wzyks2"
       }));
     };
-  return (0, React.useImperativeHandle)(u, () => ({
+  return React.useImperativeHandle(u, () => ({
     play: K
   })), <div className={"flex items-center justify-start gap-2 flex-wrap w-full group"}>
           {[x ? null : <button data-element-id={"in-message-play-button"} onClick={K} type={"submit"} className={"dark:border-slate-600 dark:text-white dark:hover:bg-white/5 dark:active:bg-white/10 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 focus-visible:outline-slate-500 text-slate-900 tts-play-button ps-2.5 pe-3.5 h-9 rounded-lg border border-slate-400 text-center text-sm font-semibold leading-5 flex items-center justify-center gap-x-1.5 transition-all"}>
                 {[<PlayIcon className={"w-[18px] h-[18px] shrink-0"} />, <span>{<LinguiReact.O id={"T91vKp"} />}</span>]}
               </button>, "browser" === U ? x ? <SpeechPlayerPauseButtonView content={c} onStopped={() => {
       w(false);
-    }} playOnMount={true} speechSettings={speechSettings} /> : null : "openai-text-to-speech" === U ? x ? <OpenAISpeechPlayer2 content={c} onStopped={() => {
+    }} playOnMount={true} speechSettings={speechSettings} /> : null : "openai-text-to-speech" === U ? x ? <OpenAISpeechPlayer content={c} onStopped={() => {
       w(false);
     }} onRefused={D} speechSettings={speechSettings} useOrgEndpoint={isOrgAdmin} /> : null : x ? <ElevenLabsSpeechPlayer content={c} onCancelled={() => {
       w(false);

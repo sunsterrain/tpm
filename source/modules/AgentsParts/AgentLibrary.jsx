@@ -1,12 +1,12 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { renderStaticCategoryNavigation } from "./AgentLibraryViews/StaticCategoryNavigation.jsx";
-import { LinguiReact, SessionApi, InstalledModelsHookApi, InteractionHooksApi, UserCharactersHookApi, StorageApi, UuidUtilitiesApi, useDeletedCharacterIDs, useCharacterSettings, ChatRuntimeContextApi, useCharacterListSortBy, usePinnedCharacterOrder, BuiltInAgentRegistryApi, useCharacterListLayout, useSyncSettingsEnabledMap, HostedUserProviderApi, useMemorySettings, MemoryCommandRuntimeSection5, ChatUtilitiesApi, JsCookie, SkillArchiveUtilitiesApi, LinguiCore, SearchInputApi, ReactHotToast, sh, HeadlessuiReact, HeroiconsReact24Outline, ThemedButtonApi, RadixUiReactScrollArea, sx, ListLayoutIconApi, GridIconApi, ResolvedImageAndCharacterAvatarApi, WidthHeightView2, CopyIconApi, EditPencilIconApi, ClockSearchAndUtilityIconsSection6, ConfirmationButtonApi, TrashIconApi, PinFilledIconApi, PinOutlineIconApi, WidthHeightView, AgentsStoreDialogView, DialogApi } from "../Agents.jsx";
+import { LinguiReact, SessionApi, InstalledModelsHookApi, InteractionHooksApi, UserCharactersHookApi, StorageApi, UuidUtilitiesApi, useDeletedCharacterIDs, useCharacterSettings, ChatRuntimeContextApi, useCharacterListSortBy, usePinnedCharacterOrder, BuiltInAgentRegistryApi, useCharacterListLayout, useSyncSettingsEnabledMap, HostedUserProviderApi, useMemorySettings, MemoryCommandRuntimeSection5, ChatUtilitiesApi, JsCookie, SkillArchiveUtilitiesApi, LinguiCore, ReactHotToast, sh, HeadlessuiReact, HeroiconsReact24Outline, AgentsStoreDialogView, DialogApi } from "../Agents.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AgentEditor } from "./AgentEditor.jsx";
 import { AgentsMobileCategoryItemView } from "./AgentsMobileCategoryItemView.jsx";
-import { AgentsEmptyCreateButtonView } from "./AgentsEmptyCreateButtonView.jsx";
+import "./AgentsEmptyCreateButtonView.jsx";
 import { TrainingExamples } from "./TrainingExamples.jsx";
 export function AgentLibrary({
   onCharacterSelected,
@@ -30,16 +30,16 @@ export function AgentLibrary({
       installedModels,
       allModels
     } = (0, InstalledModelsHookApi.f)(),
-    [N, w] = (0, React.useState)(""),
+    [N, w] = React.useState(""),
     k = (0, InteractionHooksApi.k)(N, 300),
     [O, S] = (0, UserCharactersHookApi.f)(null),
     {
       getCharacterVersions,
       recordNewCharacterVersion,
       deleteAllCharacterVersions
-    } = (g = (0, React.useCallback)(async e => (await (0, StorageApi.T)().get("CHARACTER_VERSIONS_" + e)) || [], []), {
+    } = (g = React.useCallback(async e => (await (0, StorageApi.T)().get("CHARACTER_VERSIONS_" + e)) || [], []), {
       getCharacterVersions: g,
-      recordNewCharacterVersion: (0, React.useCallback)(async ({
+      recordNewCharacterVersion: React.useCallback(async ({
         characterID,
         versionData,
         revertedFromID
@@ -53,25 +53,25 @@ export function AgentLibrary({
           }, ...(i || [])];
         await (0, StorageApi.T)().set("CHARACTER_VERSIONS_" + characterID, a);
       }, []),
-      deleteAllCharacterVersions: (0, React.useCallback)(async e => {
+      deleteAllCharacterVersions: React.useCallback(async e => {
         await (0, StorageApi.T)().del("CHARACTER_VERSIONS_" + e);
       }, [])
     }),
     [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs([]),
-    [selectedCategory, setSelectedCategory] = (0, React.useState)("Your agents"),
+    [selectedCategory, setSelectedCategory] = React.useState("Your agents"),
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
     P = (0, ChatRuntimeContextApi.s)(),
     {
       chatFeatures
     } = P.serverHostConfig,
     [characterListSortBy, setCharacterListSortBy] = useCharacterListSortBy("title"),
-    [F, U] = (0, React.useState)(false),
+    [F, U] = React.useState(false),
     [pinnedCharacterOrder, setPinnedCharacterOrder] = usePinnedCharacterOrder(null),
-    [Q, W] = (0, React.useState)(false),
-    Y = (0, React.useMemo)(() => (0, BuiltInAgentRegistryApi.K)(), []),
-    [K, G] = (0, React.useState)(false),
+    [Q, W] = React.useState(false),
+    Y = React.useMemo(() => (0, BuiltInAgentRegistryApi.K)(), []),
+    [K, G] = React.useState(false),
     [characterListLayout, setCharacterListLayout] = useCharacterListLayout("grid"),
-    [knowledgeBaseTags, setKnowledgeBaseTags] = (0, React.useState)({
+    [knowledgeBaseTags, setKnowledgeBaseTags] = React.useState({
       loading: true
     }),
     [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
@@ -79,17 +79,17 @@ export function AgentLibrary({
       cloudTokenPayload,
       user
     } = (0, HostedUserProviderApi.y)(),
-    [es, ei] = (0, React.useState)(null),
-    [ea, el] = (0, React.useState)([]),
+    [es, ei] = React.useState(null),
+    [ea, el] = React.useState([]),
     [memorySettings] = useMemorySettings({
       ...MemoryCommandRuntimeSection5.l
     }),
-    er = (0, React.useMemo)(() => ea?.map(e => ({
+    er = React.useMemo(() => ea?.map(e => ({
       id: e.id,
       createdAt: e.createdAt,
       revertedFromID: e.revertedFromID
     })) || [], [ea]);
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     let e = setTimeout(() => {
       U(true);
     }, 50);
@@ -133,12 +133,12 @@ export function AgentLibrary({
         block: "start"
       }), setSelectedCategory(e));
     },
-    em = (0, React.useMemo)(() => !!(!user && (0, ChatUtilitiesApi.isChatFeatureEnabled)("systemCharactersForOnlyMembers", chatFeatures)), [user, chatFeatures]),
-    ex = (0, React.useMemo)(() => [...(O || []), ...(systemCharacters || [])], [O, systemCharacters]),
+    em = React.useMemo(() => !!(!user && (0, ChatUtilitiesApi.isChatFeatureEnabled)("systemCharactersForOnlyMembers", chatFeatures)), [user, chatFeatures]),
+    ex = React.useMemo(() => [...(O || []), ...(systemCharacters || [])], [O, systemCharacters]),
     eh = allowEditCreate && (0, ChatUtilitiesApi.isChatFeatureEnabled)("addNewCharacters", chatFeatures),
     ep = (0, ChatUtilitiesApi.isChatFeatureEnabled)("defaultCharacters", chatFeatures) && !em,
     eg = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelParametersSettings", chatFeatures),
-    ef = (0, React.useMemo)(() => (0, BuiltInAgentRegistryApi.D)(ex, k), [k, ex]),
+    ef = React.useMemo(() => (0, BuiltInAgentRegistryApi.D)(ex, k), [k, ex]),
     eb = e => {
       let t = {
         ...O.find(t => t.id === e.id),
@@ -150,10 +150,10 @@ export function AgentLibrary({
         versionData: t
       });
     },
-    ev = (0, React.useMemo)(() => [...(O || []), ...(systemCharacters || [])].reduce((e, t) => (Array.isArray(t.categories) && t.categories.forEach(t => {
+    ev = React.useMemo(() => [...(O || []), ...(systemCharacters || [])].reduce((e, t) => (Array.isArray(t.categories) && t.categories.forEach(t => {
       e.includes(t) || e.push(t);
     }), e), []).filter(Boolean).sort((e, t) => e.localeCompare(t)), [O, systemCharacters]),
-    ej = (0, React.useMemo)(() => ef.reduce((e, t) => ((t.categories?.length ? t.categories : [BuiltInAgentRegistryApi.d]).forEach(s => {
+    ej = React.useMemo(() => ef.reduce((e, t) => ((t.categories?.length ? t.categories : [BuiltInAgentRegistryApi.d]).forEach(s => {
       let i = e.find(e => e.id === s);
       i || (i = {
         id: s,
@@ -282,10 +282,10 @@ export function AgentLibrary({
               </div>}
           </HeadlessuiReact.e>]}
       </HeadlessuiReact.k>,
-    eE = (0, React.useCallback)(async e => {
+    eE = React.useCallback(async e => {
       el(await getCharacterVersions(e));
     }, [getCharacterVersions]);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     editingCharacter ? eE(editingCharacter.id) : el([]);
   }, [editingCharacter, eE]), <ReactJsxRuntime.Fragment>
         {[showAddCharacter || editingCharacter ? <div className={"h-full"}>

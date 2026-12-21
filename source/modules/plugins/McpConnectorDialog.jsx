@@ -78,9 +78,9 @@ McpConnectorDialogApi = {
   f: function ({
     connectionID
   }) {
-    let [authURL, setAuthURL] = (0, React.useState)(null),
-      [c, p] = (0, React.useState)(false),
-      [x, f] = (0, React.useState)(false),
+    let [authURL, setAuthURL] = React.useState(null),
+      [c, p] = React.useState(false),
+      [x, f] = React.useState(false),
       {
         mcpConnections,
         setMCPConnections,
@@ -90,11 +90,11 @@ McpConnectorDialogApi = {
         getConnectorByID,
         setUserPreferredConnectorID
       } = (0, OAuthClientApi.f)(),
-      [I, P] = (0, React.useState)(false),
+      [I, P] = React.useState(false),
       T = mcpConnections.find(t => t.id === connectionID),
       E = (0, ChatUtilitiesApi.t5)(),
       A = T?.connectorID ? getConnectorByID(T.connectorID)?.name : null,
-      L = (0, React.useCallback)(async e => {
+      L = React.useCallback(async e => {
         if (!e.connectorID && !userPreferredConnector) return void p(true);
         try {
           P(true);
@@ -171,7 +171,7 @@ McpConnectorDialogApi = {
           P(false);
         }
       }, [E, setMCPConnections, getClientSideMCPClient, userPreferredConnector, p, getMCPOAuthUtils]),
-      D = (0, React.useCallback)(async ({
+      D = React.useCallback(async ({
         connectorID,
         rememberChoice
       }) => {

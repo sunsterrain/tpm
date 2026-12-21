@@ -2,7 +2,7 @@ import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { ChatRuntimeContextApi, HeadlessuiReact, Translation, ChevronDownIconApi, HeadlessuiReact5, EditPencilIconApi, ChatUtilitiesApi, ClockSearchAndUtilityIconsSection6, WidthHeightView18, ConfirmationButtonApi, TrashIconApi } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, HeadlessuiReact, Translation, HeadlessuiReact5, ChatUtilitiesApi, ClockSearchAndUtilityIconsSection6, WidthHeightView18 } from "../ChatPage.jsx";
 import * as React from "react";
 export function ChatTitleMenuContainerView({
   chatTitle,

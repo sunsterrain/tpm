@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { LinguiReact, j, MountEffectHookApi } from "../PluginOAuthAuthentication.jsx";
+import { LinguiReact, j } from "../PluginOAuthAuthentication.jsx";
 import * as React from "react";
 import { PluginsOauthDisconnectButtonView } from "./PluginsOauthDisconnectButtonView.jsx";
 export function PluginUUIDOnAuthenticatedView({
@@ -9,9 +9,9 @@ export function PluginUUIDOnAuthenticatedView({
   let {
       i18n
     } = (0, LinguiReact.z)(),
-    [loading, setLoading] = (0, React.useState)(true),
-    [error, setError] = (0, React.useState)(null),
-    [authenticated, setAuthenticated] = (0, React.useState)(false),
+    [loading, setLoading] = React.useState(true),
+    [error, setError] = React.useState(null),
+    [authenticated, setAuthenticated] = React.useState(false),
     p = async () => {
       setLoading(true), setError("");
       try {

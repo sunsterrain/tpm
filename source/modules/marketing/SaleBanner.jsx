@@ -37,8 +37,8 @@ SaleBannerApi = {
       f = (0, ActivePromotionHookApi.f)(),
       h = (0, SiteLocationContextApi.D)(),
       m = f ? (0, MarketingRouteCatalogApi.A)(f.promotionId) : null,
-      [p, x] = (0, React.useState)(null);
-    (0, React.useLayoutEffect)(() => {
+      [p, x] = React.useState(null);
+    React.useLayoutEffect(() => {
       m && x({
         key: m,
         dismissed: (e => {
@@ -51,7 +51,7 @@ SaleBannerApi = {
       });
     }, [m]);
     let g = !!m && p?.key === m && !p.dismissed;
-    if ((0, React.useLayoutEffect)(() => {
+    if (React.useLayoutEffect(() => {
       if (!g) return;
       let style = document.documentElement.style;
       return style.setProperty(c, "2.25rem"), () => style.removeProperty(c);

@@ -122,7 +122,7 @@ var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var React = ReactImport;
 var LabeledCheckboxApi = LabeledCheckboxApiImport;
 var SearchInputApi = SearchInputApiImport;
-import { ModelsOpenrouterSearchInputView } from "./ModelsParts/ModelsOpenrouterSearchInputView.jsx";
+import "./ModelsParts/ModelsOpenrouterSearchInputView.jsx";
 var SecretInputApi = SecretInputApiImport;
 var ReactIconsMediumPackApi = ReactIconsMediumPackApiImport;
 var ReactIconsLargeSolidPackApi = ReactIconsLargeSolidPackApiImport;
@@ -207,7 +207,7 @@ let L = e => {
   } : "reasoningEffort"), e.supported_parameters?.includes("frequency_penalty") && o.supportedParameters.push("frequencyPenalty"), e.supported_parameters?.includes("presence_penalty") && o.supportedParameters.push("presencePenalty"), s && o.supportedParameters.push("promptCachingEnabled"), e.top_provider?.max_completion_tokens && (o.maxOutputTokens = e.top_provider.max_completion_tokens), e.created && (o.releaseDate = new Date(1e3 * e.created).toISOString().split("T")[0]), o;
 };
 let U = ["string", "number", "boolean", "object"];
-import { CustomModelEditor } from "./ModelsParts/CustomModelEditor.jsx";
+import "./ModelsParts/CustomModelEditor.jsx";
 var ModelParametersEditorApi = ModelParametersEditorApiImport;
 var ModelSelectorApi = ModelSelectorApiImport;
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
@@ -218,7 +218,7 @@ var LocalStateApi = LocalStateApiImport;
 let useDefaultModel = (0, LocalStateApi.f)("useDefaultModel");
 let useDefaultSystemMessage = (0, LocalStateApi.f)("useDefaultSystemMessage");
 let useStreaming = (0, LocalStateApi.f)("useStreaming");
-import { NewSystemInstructionView } from "./ModelsParts/NewSystemInstructionView.jsx";
+import "./ModelsParts/NewSystemInstructionView.jsx";
 var HeadlessuiReact = HeadlessuiReactImport;
 var ModelAndProviderIconsApi = ModelAndProviderIconsApiImport;
 var HistoryRefreshIconApi = HistoryRefreshIconApiImport;
@@ -265,7 +265,7 @@ var ChatStorageSection13 = ChatStorageSection13Import;
 var MinusIconApi = MinusIconApiImport;
 var ProviderCatalogApi = ProviderCatalogApiImport;
 let ej = "focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2";
-import { ModelDetails } from "./ModelsParts/ModelDetails.jsx";
+import "./ModelsParts/ModelDetails.jsx";
 var DndKitSortable = DndKitSortableImport;
 var ReactHotToast = ReactHotToastImport;
 var SidebarIconButtonSection1 = SidebarIconButtonSection1Import;
@@ -313,7 +313,7 @@ var LazyRenderContainerApi = LazyRenderContainerApiImport;
 let eE = {
   id: "fWsBTs"
 };
-import { ModelList } from "./ModelsParts/ModelList.jsx";
+import "./ModelsParts/ModelList.jsx";
 var DialogApi = DialogApiImport;
 var InteractionHooksApi = InteractionHooksApiImport;
 import { ModelSettingsOverrideGlobalToggleView } from "./ModelsParts/ModelSettingsOverrideGlobalToggleView.jsx";
@@ -340,8 +340,8 @@ var ProhibitedAndGridIconsSection1 = ProhibitedAndGridIconsSection1Import;
 var SettingsGearIconApi = SettingsGearIconApiImport;
 var ProviderSettingsSection2 = ProviderSettingsSection2Import;
 var ProviderSettingsSection3 = ProviderSettingsSection3Import;
-import { ProviderSettingsDialogView } from "./ModelsParts/ProviderSettingsDialogView.jsx";
-import { ProviderSettingsProviderListView } from "./ModelsParts/ProviderSettingsProviderListView.jsx";
+import "./ModelsParts/ProviderSettingsDialogView.jsx";
+import "./ModelsParts/ProviderSettingsProviderListView.jsx";
 let useDefaultModel2 = (0, LocalStateApi.f)("useDefaultModel");
 let useCustomModels = (0, LocalStateApi.f)("useCustomModels");
 let useModelsSettings2 = (0, LocalStateApi.f)("useModelsSettings");
@@ -367,7 +367,7 @@ ModelsApi = {
       {
         createGenerator
       } = (0, ModelResponseApi.f)(),
-      b = (0, React.useMemo)(() => {
+      b = React.useMemo(() => {
         let e = [{
           id: "model-list",
           label: LinguiCore.f._({
@@ -387,20 +387,20 @@ ModelsApi = {
         }), e;
       }, [i]),
       [providerSettings, setProviderSettings] = useProviderSettings({}),
-      [selectedProviderID, setSelectedProviderID] = (0, React.useState)("all"),
+      [selectedProviderID, setSelectedProviderID] = React.useState("all"),
       [defaultModel2, setDefaultModel2] = useDefaultModel2(ChatUtilitiesApi.defaultModelId),
       [modelsSettings2, setModelsSettings2] = useModelsSettings2({}),
-      T = (0, React.useMemo)(() => getAvailableDefaultModel(), [getAvailableDefaultModel]),
-      [selectedModelID, setSelectedModelID] = (0, React.useState)(T),
+      T = React.useMemo(() => getAvailableDefaultModel(), [getAvailableDefaultModel]),
+      [selectedModelID, setSelectedModelID] = React.useState(T),
       [customModels, setCustomModels] = useCustomModels([]),
-      [U, _] = (0, React.useState)(false),
-      [customModel, setCustomModel] = (0, React.useState)(null),
-      [selectedTab, setSelectedTab] = (0, React.useState)(b[0]),
+      [U, _] = React.useState(false),
+      [customModel, setCustomModel] = React.useState(null),
+      [selectedTab, setSelectedTab] = React.useState(b[0]),
       H = (0, ChatUtilitiesApi.isChatFeatureEnabled)("customModels", serverHostConfig.chatFeatures),
       V = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelParametersSettings", serverHostConfig.chatFeatures),
       J = !!serverHostConfig?.useDefaultModelSettings,
       G = Object.entries(modelsSettings2).filter(([e, t]) => t?.overrideGlobalParams).map(([e]) => e),
-      q = (0, React.useMemo)(() => {
+      q = React.useMemo(() => {
         let e = allModels.filter(e => !e.deprecated || e.installed),
           t = e.reduce((e, t) => {
             let s = t.providerID && getProviderInfoByID(t.providerID) ? t.providerID : ProviderCatalogApi.T.id;
@@ -408,15 +408,15 @@ ModelsApi = {
           }, {});
         return t.all = e, t;
       }, [allModels, getProviderInfoByID]),
-      Q = (0, React.useMemo)(() => Object.fromEntries(Object.entries(q).map(([e, t]) => [e, t.length])), [q]),
-      X = (0, React.useMemo)(() => {
+      Q = React.useMemo(() => Object.fromEntries(Object.entries(q).map(([e, t]) => [e, t.length])), [q]),
+      X = React.useMemo(() => {
         let e = installedModels.reduce((e, t) => {
           let s = t.providerID && getProviderInfoByID(t.providerID) ? t.providerID : ProviderCatalogApi.T.id;
           return e[s] = (e[s] || 0) + 1, e;
         }, {});
         return e.all = installedModels.length, e;
       }, [installedModels, getProviderInfoByID]),
-      $ = (0, React.useMemo)(() => i ? providers.filter(e => q[e.id]?.length) : providers, [i, providers, q]),
+      $ = React.useMemo(() => i ? providers.filter(e => q[e.id]?.length) : providers, [i, providers, q]),
       ee = async ({
         providerID,
         settings = {}

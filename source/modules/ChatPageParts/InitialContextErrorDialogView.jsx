@@ -9,12 +9,12 @@ export function InitialContextErrorDialogView({
   onNewChatRequested
 }) {
   let n = (0, NextRouter.useRouter)(),
-    [i, r] = (0, React.useState)(false),
-    l = (0, React.useRef)(null),
+    [i, r] = React.useState(false),
+    l = React.useRef(null),
     {
       query
     } = n;
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     let {
       initialContextURL,
       agent,

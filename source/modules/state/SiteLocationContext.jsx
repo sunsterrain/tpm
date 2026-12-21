@@ -10,7 +10,7 @@ var ReactJsxRuntime = ReactJsxRuntimeImport,
   PublicSiteRoutingApi = PublicSiteRoutingApiImport,
   SiteLocaleAndPathUtilitiesApi = SiteLocaleAndPathUtilitiesApiImport;
 let i = (0, React.createContext)(null),
-  n = () => (0, React.useContext)(i);
+  n = () => React.useContext(i);
 SiteLocationContextApi = {
   U: function ({
     children,
@@ -29,7 +29,7 @@ SiteLocationContextApi = {
   },
   D: () => {
     let e = n();
-    return (0, React.useCallback)(t => e ? (0, SiteLocaleAndPathUtilitiesApi.getLocalizedPath)(t, e) : t, [e]);
+    return React.useCallback(t => e ? (0, SiteLocaleAndPathUtilitiesApi.getLocalizedPath)(t, e) : t, [e]);
   },
   e: n
 };

@@ -1,7 +1,7 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { PrefixedSelect } from "../ui/PrefixedSelect.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
-import { SessionSection1, useDeletedMemoryIDs, SessionApi, UserCharactersHookApi, useFolderList, ChatRuntimeContextApi, ExamplesFolderLocalizationApi, MemoryCommandRuntimeSection5, MemoryCommandRuntimeSection4, C, D, S, LinguiCore, MemoryCommandRuntimeSection3, T, SearchInputApi, PrefixedSelectApi, DateFns, I, LinguiReact, ConfirmationButtonApi, MemoryDetailDialogApi } from "../Memories.jsx";
+import { SessionSection1, useDeletedMemoryIDs, SessionApi, UserCharactersHookApi, useFolderList, ChatRuntimeContextApi, ExamplesFolderLocalizationApi, MemoryCommandRuntimeSection5, MemoryCommandRuntimeSection4, C, D, S, LinguiCore, MemoryCommandRuntimeSection3, T, DateFns, I, LinguiReact, MemoryDetailDialogApi } from "../Memories.jsx";
 import * as React from "react";
 export function MemorySearchInputView() {
   let {
@@ -15,29 +15,29 @@ export function MemorySearchInputView() {
     [d] = (0, UserCharactersHookApi.f)(null),
     [folderList] = useFolderList([]),
     x = (0, ChatRuntimeContextApi.s)(),
-    [c, o] = (0, React.useState)("all"),
-    [A, H] = (0, React.useState)(""),
-    [memory, setMemory] = (0, React.useState)(null),
-    E = (0, React.useMemo)(() => x?.serverHostConfig?.systemCharacters || [], [x?.serverHostConfig?.systemCharacters]),
-    G = (0, React.useMemo)(() => {
+    [c, o] = React.useState("all"),
+    [A, H] = React.useState(""),
+    [memory, setMemory] = React.useState(null),
+    E = React.useMemo(() => x?.serverHostConfig?.systemCharacters || [], [x?.serverHostConfig?.systemCharacters]),
+    G = React.useMemo(() => {
       let e = new Map();
       for (let s of [...(d || []), ...E]) s?.id && e.set(s.id, s.title || s.id);
       return e;
     }, [d, E]),
-    P = (0, React.useMemo)(() => {
+    P = React.useMemo(() => {
       let e = new Map();
       for (let s of folderList || []) s?.id && e.set(s.id, (0, ExamplesFolderLocalizationApi.b)(s) || s.id);
       return e;
     }, [folderList]),
-    z = (0, React.useMemo)(() => Array.isArray(userMemories) ? userMemories : MemoryCommandRuntimeSection5.u, [userMemories]),
-    K = (0, React.useMemo)(() => new Map(z.map(e => [e.id, (0, MemoryCommandRuntimeSection4.i)(e)])), [z]),
-    Q = (0, React.useMemo)(() => [...new Set(z.filter(e => "agent" === e.scope && e.entityID).map(e => e.entityID))].sort((e, s) => (G.get(e) || e).localeCompare(G.get(s) || s, void 0, {
+    z = React.useMemo(() => Array.isArray(userMemories) ? userMemories : MemoryCommandRuntimeSection5.u, [userMemories]),
+    K = React.useMemo(() => new Map(z.map(e => [e.id, (0, MemoryCommandRuntimeSection4.i)(e)])), [z]),
+    Q = React.useMemo(() => [...new Set(z.filter(e => "agent" === e.scope && e.entityID).map(e => e.entityID))].sort((e, s) => (G.get(e) || e).localeCompare(G.get(s) || s, void 0, {
       sensitivity: "base"
     })), [z, G]),
-    R = (0, React.useMemo)(() => [...new Set(z.filter(e => "project" === e.scope && e.entityID).map(e => e.entityID))].sort((e, s) => (P.get(e) || e).localeCompare(P.get(s) || s, void 0, {
+    R = React.useMemo(() => [...new Set(z.filter(e => "project" === e.scope && e.entityID).map(e => e.entityID))].sort((e, s) => (P.get(e) || e).localeCompare(P.get(s) || s, void 0, {
       sensitivity: "base"
     })), [z, P]),
-    X = (0, React.useMemo)(() => [{
+    X = React.useMemo(() => [{
       scope: "global",
       entityID: null
     }, ...Q.map(e => ({
@@ -47,7 +47,7 @@ export function MemorySearchInputView() {
       scope: "project",
       entityID: e
     }))], [Q, R]),
-    V = (0, React.useMemo)(() => "all" === c ? X : c === C ? [{
+    V = React.useMemo(() => "all" === c ? X : c === C ? [{
       scope: "global",
       entityID: null
     }] : c === D ? Q.map(e => ({
@@ -57,7 +57,7 @@ export function MemorySearchInputView() {
       scope: "project",
       entityID: e
     })) : X, [c, X, Q, R]),
-    W = (0, React.useCallback)(({
+    W = React.useCallback(({
       scope,
       entityID
     }) => "global" === scope ? LinguiCore.f._({
@@ -67,7 +67,7 @@ export function MemorySearchInputView() {
     }) : "project" === scope ? P.get(entityID) || LinguiCore.f._({
       id: "Ef7StM"
     }) : scope, [G, P]),
-    q = (0, React.useMemo)(() => {
+    q = React.useMemo(() => {
       let e = (0, MemoryCommandRuntimeSection3.$)({
           store: z,
           scopes: V
@@ -78,7 +78,7 @@ export function MemorySearchInputView() {
         entityID: e.entityID
       })].filter(Boolean).join(" ").toLowerCase().includes(s)) : e;
     }, [z, K, V, A, W]),
-    U = (0, React.useMemo)(() => [{
+    U = React.useMemo(() => [{
       value: "all",
       label: LinguiCore.f._({
         id: "pcp7Qu"

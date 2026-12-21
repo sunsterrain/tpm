@@ -2,7 +2,7 @@ import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { ShuffleIcon } from "../../icons/ShuffleIcon.jsx";
 import { RadialSpinnerIcon } from "../../icons/RadialSpinnerIcon.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { LinguiReact, ReactTextareaAutosize, PromptTagsInputApi, ResolvedImageAndCharacterAvatarApi, RadialSpinnerIconApi, HeadlessuiReact, ChatStorageSection14, tM, ShuffleIconApi, ImageUploaderApi, LabeledToggleSwitchApi } from "../../Agents.jsx";
+import { LinguiReact, ReactTextareaAutosize, PromptTagsInputApi, ResolvedImageAndCharacterAvatarApi, HeadlessuiReact, ChatStorageSection14, tM, ImageUploaderApi } from "../../Agents.jsx";
 export function renderAgentIdentity({
   se,
   inputRef,

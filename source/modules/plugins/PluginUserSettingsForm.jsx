@@ -34,8 +34,8 @@ PluginUserSettingsFormApi = {
     readOnly,
     showInput = true
   }) {
-    let [x, f] = (0, React.useState)(entries),
-      [h, g] = (0, React.useState)(false),
+    let [x, f] = React.useState(entries),
+      [h, g] = React.useState(false),
       b = async () => {
         g(true);
         try {
@@ -45,7 +45,7 @@ PluginUserSettingsFormApi = {
         }
         g(false);
       };
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       f(entries);
     }, [entries]);
     let j = Object.keys(x).some(e => x[e] !== entries[e]);

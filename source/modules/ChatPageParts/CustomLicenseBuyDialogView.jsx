@@ -7,10 +7,10 @@ export function CustomLicenseBuyDialogView({
   setOpen,
   setOpenLicenseKey
 }) {
-  let [n, i] = (0, React.useState)(false),
+  let [n, i] = React.useState(false),
     [licenseKey3, setLicenseKey3] = useLicenseKey3(""),
     o = (0, ChatRuntimeContextApi.s)();
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     open && i(false);
   }, [open]);
   let d = () => {

@@ -24,10 +24,10 @@ var ReactJsxRuntime = ReactJsxRuntimeImport,
   SyncBlobPresigningApi = SyncBlobPresigningApiImport,
   ChatStorageSection8 = ChatStorageSection8Import;
 function o(e) {
-  let [t, r] = (0, React.useState)(null),
-    [o, c] = (0, React.useState)(false),
-    [d, u] = (0, React.useState)(false);
-  (0, React.useEffect)(() => {
+  let [t, r] = React.useState(null),
+    [o, c] = React.useState(false),
+    [d, u] = React.useState(false);
+  React.useEffect(() => {
     let t,
       a = false;
     return (async () => {

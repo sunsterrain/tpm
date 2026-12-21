@@ -1,13 +1,13 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { useExtensionURLs, LinguiReact, LinguiCore, LoadingSpinnerApi, ConfirmationButtonApi } from "../SettingsPanel.jsx";
+import { useExtensionURLs, LinguiReact, LinguiCore } from "../SettingsPanel.jsx";
 import * as React from "react";
 export function SettingsExtensionsLearnMoreLinkView() {
   let [extensionURLs, setExtensionURLs] = useExtensionURLs([]),
-    [i, n] = (0, React.useState)(""),
-    [r, d] = (0, React.useState)(""),
-    [o, c] = (0, React.useState)(false),
-    [u, x] = (0, React.useState)(false);
+    [i, n] = React.useState(""),
+    [r, d] = React.useState(""),
+    [o, c] = React.useState(false),
+    [u, x] = React.useState(false);
   return <div className={""}>
       {[<div className={"text-xs"}>
           {[<LinguiReact.O id={"K8lalb"} />, <a data-element-id={"settings-extensions-learn-more-link"} href={"https://docs.typingmind.com/typingmind-extensions"} className={"text-blue-500 font-semibold text-blue-500 text-xs hover:underline ms-1"} target={"_blank"} rel={"noreferrer noopener"}>

@@ -1,9 +1,9 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
-import { MountEffectHookApi, DialogApi, Translation } from "../ChatPage.jsx";
+import { DialogApi, Translation } from "../ChatPage.jsx";
 export function MacAppDialogView() {
-  let [e, t] = (0, React.useState)(false),
-    [s, a] = (0, React.useState)(false);
+  let [e, t] = React.useState(false),
+    [s, a] = React.useState(false);
   return (0, MountEffectHook)(() => {
     !e && window.navigator.userAgent.includes("TypingMindMac") && "https://www.typingmind.com" === window.location.origin && a(true);
   }), <DialogApi.f data-element-id={"mac-app-dialog"} open={s} setOpen={a} showCloseButton={false} wide={true}>

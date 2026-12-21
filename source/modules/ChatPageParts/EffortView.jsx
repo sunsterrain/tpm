@@ -1,5 +1,5 @@
 import { ChevronUpIcon } from "../icons/ChevronUpIcon.jsx";
-import { ProviderSettingsSection4, FillSecondaryfillView5, ChevronUpIconApi } from "../ChatPage.jsx";
+import { ProviderSettingsSection4, FillSecondaryfillView5 } from "../ChatPage.jsx";
 export function EffortView({
   effort
 }) {

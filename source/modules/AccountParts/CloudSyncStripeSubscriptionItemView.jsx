@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { LinguiReact, T, eS, e_, handleI18nInterval, eL, eA, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, eC, R, LoadingSpinnerApi, eO } from "../Account.jsx";
+import { LinguiReact, T, eS, e_, handleI18nInterval, eL, eA, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, eC, R, eO } from "../Account.jsx";
 import * as React from "react";
 export function CloudSyncStripeSubscriptionItemView({
   subscription
@@ -8,8 +8,8 @@ export function CloudSyncStripeSubscriptionItemView({
       i18n
     } = (0, LinguiReact.z)(),
     l = T(i18n),
-    [i, r] = (0, React.useState)(false),
-    [n, d] = (0, React.useState)(""),
+    [i, r] = React.useState(false),
+    [n, d] = React.useState(""),
     o = subscription?.data?.items?.data || [],
     c = o.length > 1,
     u = o[0] || null,

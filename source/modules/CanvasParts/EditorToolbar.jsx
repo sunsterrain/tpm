@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { ReplyIcon } from "../icons/ReplyIcon.jsx";
-import { useLexicalComposerContext, $getSelection, $isRangeSelection, $convertToMarkdownString, um, $convertFromMarkdownString, $createRangeSelection, $setSelection, ReactHotToast, LinguiCore, LabelActiveView, UNDO_COMMAND, ReplyIconApi, REDO_COMMAND, LinguiReact, HeadlessuiReact, MoreVerticalIconApi, HeadlessuiReact2, $getRoot, $generateHtmlFromNodes, ChatUtilitiesApi, LoadingSpinnerApi } from "../Canvas.jsx";
+import { useLexicalComposerContext, $getSelection, $isRangeSelection, $convertToMarkdownString, um, $convertFromMarkdownString, $createRangeSelection, $setSelection, ReactHotToast, LinguiCore, LabelActiveView, UNDO_COMMAND, REDO_COMMAND, LinguiReact, HeadlessuiReact, HeadlessuiReact2, $getRoot, $generateHtmlFromNodes, ChatUtilitiesApi } from "../Canvas.jsx";
 import * as React from "react";
 import { EditorRefView } from "./EditorRefView.jsx";
 import { LoadingOnRewriteView } from "./LoadingOnRewriteView.jsx";
@@ -19,7 +19,7 @@ export function EditorToolbar({
   editorRef
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
-    [loading, setLoading] = (0, React.useState)(false),
+    [loading, setLoading] = React.useState(false),
     f = ({
       prompt,
       fullyRewrite = true
@@ -54,7 +54,7 @@ export function EditorToolbar({
       });
     },
     h = () => isRaw ? rawContent : lexicalComposerContext.getEditorState().read(() => $convertToMarkdownString(um)),
-    [p, m] = (0, React.useState)(null),
+    [p, m] = React.useState(null),
     _ = [{
       label: LinguiCore.f._({
         id: "xTY2A5"

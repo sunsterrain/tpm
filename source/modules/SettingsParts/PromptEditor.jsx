@@ -5,7 +5,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StarOutlineIcon } from "../icons/StarOutlineIcon.jsx";
 import { StarFilledIcon } from "../icons/StarFilledIcon.jsx";
-import { LinguiReact, v, x, ReactHotToast, ChatUtilitiesApi, StarFilledIconApi, StarOutlineIconApi, ThemedButtonApi, LoadingSpinnerApi, ChatStorageSection13, WidthHeightView, ReactTextareaAutosize, SettingsGearIconApi, PromptTagsInputApi, ChevronRightIconApi, I, MinusIconApi } from "../Settings.jsx";
+import { LinguiReact, v, x, ReactHotToast, ChatUtilitiesApi, ChatStorageSection13, WidthHeightView, ReactTextareaAutosize, PromptTagsInputApi, I } from "../Settings.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function PromptEditor({
@@ -26,24 +26,24 @@ export function PromptEditor({
       i18n,
       _: Y
     } = (0, LinguiReact.z)(),
-    P = (0, React.useMemo)(() => Object.fromEntries(orgUserGroups.map(e => [e.id, e])), [orgUserGroups]),
+    P = React.useMemo(() => Object.fromEntries(orgUserGroups.map(e => [e.id, e])), [orgUserGroups]),
     E = !!promptItem,
-    [O, L] = (0, React.useState)(promptItem?.title || ""),
-    [z, W] = (0, React.useState)(promptItem?.description || ""),
-    [F, B] = (0, React.useState)(promptItem?.prompt || ""),
-    [G, H] = (0, React.useState)(error),
-    [tags, setTags] = (0, React.useState)(promptItem?.tags || v),
-    [_, K] = (0, React.useState)(showUserGroups && !!(promptItem?.userTags?.length || x)),
-    [V, J] = (0, React.useState)(promptItem?.isExcludedForUserTags || false),
-    [tags2, setTags2] = (0, React.useState)(promptItem?.userTags?.map(e => ({
+    [O, L] = React.useState(promptItem?.title || ""),
+    [z, W] = React.useState(promptItem?.description || ""),
+    [F, B] = React.useState(promptItem?.prompt || ""),
+    [G, H] = React.useState(error),
+    [tags, setTags] = React.useState(promptItem?.tags || v),
+    [_, K] = React.useState(showUserGroups && !!(promptItem?.userTags?.length || x)),
+    [V, J] = React.useState(promptItem?.isExcludedForUserTags || false),
+    [tags2, setTags2] = React.useState(promptItem?.userTags?.map(e => ({
       id: e,
       name: P[e]?.title || Y({
         id: "cMI3m3"
       })
     })) || x),
-    [Z, $] = (0, React.useState)(promptItem?.favoritedAt || ""),
-    inputRef = (0, React.useRef)(null);
-  (0, React.useEffect)(() => {
+    [Z, $] = React.useState(promptItem?.favoritedAt || ""),
+    inputRef = React.useRef(null);
+  React.useEffect(() => {
     setTimeout(() => {
       inputRef.current?.focus();
     }, 100);

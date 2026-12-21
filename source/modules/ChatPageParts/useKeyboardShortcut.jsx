@@ -5,10 +5,10 @@ export function useKeyboardShortcut(e, t, {
   preventDefault = !0,
   enableOnFormTags = !1
 } = {}) {
-  let i = (0, React.useRef)(t);
-  (0, React.useEffect)(() => {
+  let i = React.useRef(t);
+  React.useEffect(() => {
     i.current = t;
-  }, [t]), (0, React.useEffect)(() => {
+  }, [t]), React.useEffect(() => {
     if (!enabled || !i.current) return;
     let t = t => {
       try {

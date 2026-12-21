@@ -1,5 +1,5 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { ow, ResolvedImageAndCharacterAvatarApi, Translation, Locale, CloseIconApi, ChatUtilitiesApi, ReactHotToast, ReactTextareaAutosize, TextRangeExtractorSection1, UuidUtilitiesApi, AttachmentContentBuildersApi, ChatStorageSection8 } from "../../ChatPage.jsx";
+import { ow, ResolvedImageAndCharacterAvatarApi, Translation, Locale, ChatUtilitiesApi, ReactHotToast, ReactTextareaAutosize, TextRangeExtractorSection1, UuidUtilitiesApi, AttachmentContentBuildersApi, ChatStorageSection8 } from "../../ChatPage.jsx";
 import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";

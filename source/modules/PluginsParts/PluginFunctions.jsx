@@ -9,7 +9,7 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import { LinguiReact, z, ChatUtilitiesApi, InteractionHooksApi, PluginImportAndValidationApi, McpConnectorSettingsApi, ChevronRightIconApi, ConfirmationButtonApi, ThemedButtonApi, CloseIconApi, ReactHotToast, ApiErrorTranslationsApi, CheckIconApi, AccountFormStylesApi, ChevronUpIconApi, TrashIconApi, StyledTextInputApi, PrefixedSelectApi, UuidUtilitiesApi, StyledTextareaApi, LabeledCheckboxApi } from "../Plugins.jsx";
+import { LinguiReact, z, ChatUtilitiesApi, InteractionHooksApi, PluginImportAndValidationApi, McpConnectorSettingsApi, ReactHotToast, ApiErrorTranslationsApi, AccountFormStylesApi, UuidUtilitiesApi } from "../Plugins.jsx";
 import * as React from "react";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -38,19 +38,19 @@ export function PluginFunctions({
       ...t,
       label: labelMsg ? i18n._(labelMsg) : t.label
     })),
-    [_, A] = (0, React.useState)(!defaultExpanded),
-    [H, K] = (0, React.useState)(pluginFunction.name || ""),
-    [type, setType] = (0, React.useState)(pluginFunction.implementationType || "javascript"),
-    [B, q] = (0, React.useState)(pluginFunction.openaiSpec ? JSON.stringify(pluginFunction.openaiSpec, null, 2) : ""),
-    [V, Q] = (0, React.useState)(pluginFunction.code || ""),
-    [X, W] = (0, React.useState)(pluginFunction.networkAccess),
-    [httpAction, setHttpAction] = (0, React.useState)(pluginFunction.httpAction),
-    [details2, setDetails2] = (0, React.useState)(pluginFunction.mcpDetails),
-    [es, ea] = (0, React.useState)(pluginFunction.outputType || "respond_to_ai"),
-    [el, ei] = (0, React.useState)({
+    [_, A] = React.useState(!defaultExpanded),
+    [H, K] = React.useState(pluginFunction.name || ""),
+    [type, setType] = React.useState(pluginFunction.implementationType || "javascript"),
+    [B, q] = React.useState(pluginFunction.openaiSpec ? JSON.stringify(pluginFunction.openaiSpec, null, 2) : ""),
+    [V, Q] = React.useState(pluginFunction.code || ""),
+    [X, W] = React.useState(pluginFunction.networkAccess),
+    [httpAction, setHttpAction] = React.useState(pluginFunction.httpAction),
+    [details2, setDetails2] = React.useState(pluginFunction.mcpDetails),
+    [es, ea] = React.useState(pluginFunction.outputType || "respond_to_ai"),
+    [el, ei] = React.useState({
       ...pluginFunction
     }),
-    en = (0, React.useMemo)(() => ({
+    en = React.useMemo(() => ({
       id: pluginFunction.id,
       name: H,
       implementationType: type,
@@ -64,7 +64,7 @@ export function PluginFunctions({
       outputType: es
     }), [pluginFunction.id, H, type, B, V, X, httpAction, details2, es]),
     er = (0, InteractionHooksApi.k)(en, 300);
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     if ((0, FastJsonStableStringify.default)(er) !== (0, FastJsonStableStringify.default)(pluginFunction)) try {
       (0, PluginImportAndValidationApi.validatePluginFunction)(er), onChange(er);
     } catch (error) {

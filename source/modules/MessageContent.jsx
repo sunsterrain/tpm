@@ -136,7 +136,7 @@ var TrashIconApi = TrashIconApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var TextDirectionHookApi = TextDirectionHookApiImport;
 let L = ["edit", "delete", "copy", "show-raw", "play", "fork", "pin", "regenerate", "exclude-context"];
-let U = (0, React.memo)(function ({
+let U = React.memo(function ({
   index,
   message,
   onDelete,
@@ -174,16 +174,16 @@ let U = (0, React.memo)(function ({
     {
       chatFeatures
     } = (0, ChatRuntimeContextApi.s)().serverHostConfig || {},
-    [ee, et] = (0, React.useState)(false),
-    [en, es] = (0, React.useState)(false);
-  if ((0, React.useEffect)(() => {
+    [ee, et] = React.useState(false),
+    [en, es] = React.useState(false);
+  if (React.useEffect(() => {
     let e;
     if (en) return e = setTimeout(() => {
       es(false);
     }, 2e3), () => {
       clearTimeout(e);
     };
-  }, [en]), (0, React.useEffect)(() => {
+  }, [en]), React.useEffect(() => {
     if (ee) {
       let e = setTimeout(() => {
         et(false);
@@ -324,7 +324,7 @@ let U = (0, React.memo)(function ({
   });
 });
 var ChevronDownIconApi = ChevronDownIconApiImport;
-import { ThinkingBlockView } from "./MessageContentParts/ThinkingBlockView.jsx";
+import "./MessageContentParts/ThinkingBlockView.jsx";
 var ChatStorageSection15 = ChatStorageSection15Import;
 var ApplicationConstantsApi = ApplicationConstantsApiImport;
 var AttachmentReferenceResolverApi = AttachmentReferenceResolverApiImport;
@@ -345,14 +345,14 @@ var AttachmentParameterUtilitiesApi = AttachmentParameterUtilitiesApiImport;
 var ChatStorageSection1 = ChatStorageSection1Import;
 var MemoryCommandRuntimeSection5 = MemoryCommandRuntimeSection5Import;
 var MemoryCommandRuntimeSection4 = MemoryCommandRuntimeSection4Import;
-import { ToolUseDetailsButtonView } from "./MessageContentParts/ToolUseDetailsButtonView.jsx";
-import { UserMessageView } from "./MessageContentParts/UserMessageView.jsx";
+import "./MessageContentParts/ToolUseDetailsButtonView.jsx";
+import "./MessageContentParts/UserMessageView.jsx";
 var WebSearchActionLabelsApi = WebSearchActionLabelsApiImport;
-import { WebsearchCallsBlockView } from "./MessageContentParts/WebsearchCallsBlockView.jsx";
+import "./MessageContentParts/WebsearchCallsBlockView.jsx";
 function es(...e) {
   return e.filter(Boolean).join(" ");
 }
-import { WebsearchSourcesButtonView } from "./MessageContentParts/WebsearchSourcesButtonView.jsx";
+import "./MessageContentParts/WebsearchSourcesButtonView.jsx";
 var AttachmentAndImageViewerSection1 = AttachmentAndImageViewerSection1Import;
 var MountEffectHookApi = MountEffectHookApiImport;
 var IntersectionObserverUtilitiesApi = IntersectionObserverUtilitiesApiImport;
@@ -534,7 +534,7 @@ function eT(e) {
 }
 var AttachmentBlobUrlHookApi = AttachmentBlobUrlHookApiImport;
 var IsHttpUrlApi = IsHttpUrlApiImport;
-import { ResponseCitationsToggleButtonView } from "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
+import "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
 var ReactIconsMediumPackApi = ReactIconsMediumPackApiImport;
 function MessageContentView() {
   return <div className={"text-yellow-600 text-xs text-start"}>
@@ -550,7 +550,7 @@ let usePluginOAuthTokens = (0, LocalStateApi.f)("usePluginOAuthTokens");
 let ez = {
   id: "lkE00_"
 };
-import { PluginOauthDisconnectButtonView } from "./MessageContentParts/PluginOauthDisconnectButtonView.jsx";
+import "./MessageContentParts/PluginOauthDisconnectButtonView.jsx";
 function eF(...e) {
   return e.filter(Boolean).join(" ");
 }

@@ -3,18 +3,18 @@ import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { renderLandingBuyLicenseButton } from "./LandingPageViews/LandingBuyLicenseButton.jsx";
 import { renderLandingTrustpilotReviewLink } from "./LandingPageViews/LandingTrustpilotReviewLink.jsx";
-import { Translation, SiteLocaleHookApi, AccountSection1, ChatUtilitiesApi, ThemedButtonApi, ArrowRightIconApi, featureGroups, ChatPageView31, ChatPageView38, ChatPageView39, ContentSectionClassNameTitleSectionClassNameView, SiteLocaleHookSection1, DelayView, xP, ChatPageView35, ChatPageView34, ChatPageView32, CloudOffAndGridIconsSection1, WidthHeightView19, WidthHeightView32, ShareIconApi, WidthHeightView31, WidthHeightView33, WidthHeightView34, HeadlessuiReact5, HeadlessuiReact3, RadixUiReactScrollArea, ReactIconsFiveGlyphPackApi } from "../ChatPage.jsx";
+import { Translation, SiteLocaleHookApi, AccountSection1, ChatUtilitiesApi, featureGroups, GradientBackdrop, LandingSectionSpacer, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, SiteLocaleHookSection1, xP, CloudOffAndGridIconsSection1, WidthHeightView19, WidthHeightView32, WidthHeightView31, WidthHeightView33, WidthHeightView34, HeadlessuiReact5, HeadlessuiReact3, RadixUiReactScrollArea, ReactIconsFiveGlyphPackApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LandingSaleBannerButtonView } from "./LandingSaleBannerButtonView.jsx";
 import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
-import { ReverseDurationView } from "./ReverseDurationView.jsx";
+import "./ReverseDurationView.jsx";
 import { TextColorsView } from "./TextColorsView.jsx";
-import { ModelComparisonDemo } from "./ModelComparisonDemo.jsx";
-import { ChatPageView37 } from "./ChatPageView37.jsx";
-import { ChatPageView36 } from "./ChatPageView36.jsx";
-import { ChatPageView33 } from "./ChatPageView33.jsx";
-import { ChatPageView40 } from "./ChatPageView40.jsx";
+import "./ModelComparisonDemo.jsx";
+import "./ConnectorSetupDemo.jsx";
+import "./AlternatingArrows.jsx";
+import "./DeepResearchDemo.jsx";
+import { WebSearchDemo } from "./WebSearchDemo.jsx";
 import { TestimonialsCarousel } from "./TestimonialsCarousel.jsx";
 import { MarketingFooter } from "./MarketingFooter.jsx";
 export function LandingPage({
@@ -46,7 +46,7 @@ export function LandingPage({
     className,
     showImageFirst = false
   }) {
-    let [n, i] = (0, React.useState)(0);
+    let [n, i] = React.useState(0);
     return <div className={"space-y-10 max-w-6xl mx-auto"}>
         {[<h2 className={"mx-auto text-center text-5xl sm:text-6xl font-semibold"}>
             {title2}
@@ -170,14 +170,14 @@ export function LandingPage({
                 0: <b className={"text-slate-900"} />
               }} />}
                           </p>]}
-                      </div>, <IncludeDarkModeView />, <ChatPageView31 />]}
+                      </div>, <IncludeDarkModeView />, <GradientBackdrop />]}
                   </div>}
-              </div>, <ChatPageView38 />]}
+              </div>, <LandingSectionSpacer />]}
           </ReactJsxRuntime.Fragment> : null, renderLandingBuyLicenseButton({
       p,
       ctaText,
       m
-    }), <ChatPageView38 />, <section className={"bg-neutral-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-16 text-white"}>
+    }), <LandingSectionSpacer />, <section className={"bg-neutral-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-16 text-white"}>
           {[<div className={"space-y-3 mx-auto max-w-2xl flex flex-col gap-1"}>
               {[<h3 className={"text-2xl sm:text-3xl font-semibold text-center"}>
                   {<Translation.O id={"EWYcuO"} />}
@@ -210,7 +210,7 @@ export function LandingPage({
                 </h2>, <p className={"text-slate-700 text-base"}>
                   {<Translation.O id={"CtE3I_"} />}
                 </p>]}
-            </div>, <ChatPageView39 className={"@[1000px]:auto-rows-[7.2rem] !gap-6"}>
+            </div>, <FeatureGrid className={"@[1000px]:auto-rows-[7.2rem] !gap-6"}>
               {[<ContentSectionClassNameTitleSectionClassNameView title={m({
           id: "4_xiC_"
         })} titleClassName={"text-xl sm:text-2xl"} description={m({
@@ -282,16 +282,16 @@ export function LandingPage({
             })} src={"/assets/landing-page/easily-manage-chats.webp"} />}
                     </div>, <img loading={"lazy"} decoding={"async"} className={"w-full overflow-hidden h-36 inset-x-0 absolute z-10 bottom-0"} src={"/assets/landing-page/NCMncncHusmc.webp"} />]}
                 </ContentSectionClassNameTitleSectionClassNameView>]}
-            </ChatPageView39>, <ThemedButton data-element-id={"landing-buy-license-button"} data-element-key={"chat-management"} onClick={p} className={"group w-fit"}>
+            </FeatureGrid>, <ThemedButton data-element-id={"landing-buy-license-button"} data-element-key={"chat-management"} onClick={p} className={"group w-fit"}>
               {[ctaText || m({
           id: "6arQoE"
         }), <ArrowRightIcon className={"group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0"} />]}
             </ThemedButton>]}
-        </div>, <ChatPageView38 />, renderLandingTrustpilotReviewLink({
+        </div>, <LandingSectionSpacer />, renderLandingTrustpilotReviewLink({
       m,
       p,
       ctaText
-    }), <ChatPageView38 />, <div className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-8"}>
+    }), <LandingSectionSpacer />, <div className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-8"}>
           {[<div className={"mx-auto w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium"}>
               {[<div className={"h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]"} />, <Translation.O id={"qbgW-C"} />]}
             </div>, <_Viewf title={<ReactJsxRuntime.Fragment>
@@ -355,7 +355,7 @@ export function LandingPage({
         }),
         image: "/assets/landing-page/over-50-pre-built-agents.webp"
       }]} />]}
-        </div>, <ChatPageView38 />, <div className={"space-y-10 mx-auto"}>
+        </div>, <LandingSectionSpacer />, <div className={"space-y-10 mx-auto"}>
           {[<h2 className={"px-4 sm:px-6 lg:px-8 mx-auto text-center text-5xl sm:text-6xl font-semibold"}>
               {<Translation.O id={"s_zDAe"} components={{
           0: <span className={"inline-block"} />
@@ -400,12 +400,12 @@ export function LandingPage({
                         </span>]}
                     </li>)}
                 </ul>}
-            </div>, <ChatPageView40 />, <ThemedButton data-element-id={"landing-buy-license-button"} data-element-key={"plugins"} onClick={p} className={"group w-fit"}>
+            </div>, <WebSearchDemo />, <ThemedButton data-element-id={"landing-buy-license-button"} data-element-key={"plugins"} onClick={p} className={"group w-fit"}>
               {[ctaText || m({
           id: "6arQoE"
         }), <ArrowRightIcon className={"group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0"} />]}
             </ThemedButton>]}
-        </div>, <ChatPageView38 />, <div className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl"}>
+        </div>, <LandingSectionSpacer />, <div className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl"}>
           {[<div className={"grid grid-cols-1 @[860px]:grid-cols-2 gap-10 sm:gap-16"}>
               {[<div className={"gap-4 flex flex-col"}>
                   {[<div className={"w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium"}>
@@ -453,7 +453,7 @@ export function LandingPage({
           id: "6arQoE"
         }), <ArrowRightIcon className={"group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0"} />]}
             </ThemedButton>]}
-        </div>, <ChatPageView38 />, <div id={"home-customers-reviews"} className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl"}>
+        </div>, <LandingSectionSpacer />, <div id={"home-customers-reviews"} className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl"}>
           {[<div className={"text-start gap-4 flex flex-col"}>
               {[<div className={"w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium"}>
                   {[<div className={"h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]"} />, <Translation.O id={"VUZDlr"} />]}
@@ -471,7 +471,7 @@ export function LandingPage({
           id: "6arQoE"
         }), <ArrowRightIcon className={"group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0"} />]}
             </ThemedButton>]}
-        </div>, <ChatPageView38 />, <_Viewb />, showFooter ? <MarketingFooter handleBuyLicenseKey={p} handleTryForFree={() => setOpen(false)} /> : null]}
+        </div>, <LandingSectionSpacer />, <_Viewb />, showFooter ? <MarketingFooter handleBuyLicenseKey={p} handleTryForFree={() => setOpen(false)} /> : null]}
     </ReactJsxRuntime.Fragment>;
   return withPopup ? <ReactJsxRuntime.Fragment>
       {<HeadlessuiReact5.I show={open} as={React.Fragment} afterLeave={onClosed}>

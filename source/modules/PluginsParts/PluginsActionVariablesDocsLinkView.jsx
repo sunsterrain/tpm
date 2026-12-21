@@ -6,7 +6,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { PrefixedSelect } from "../ui/PrefixedSelect.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import { LinguiReact, ApiErrorTranslationsApi, JoinClassNamesApi, AccountFormStylesApi, PrefixedSelectApi, f, StyledTextInputApi, LabeledCheckboxApi, StyledTextareaApi, j, b, ThemedButtonApi, LoadingSpinnerApi, ArrowRightIconApi } from "../Plugins.jsx";
+import { LinguiReact, ApiErrorTranslationsApi, AccountFormStylesApi, f, j, b } from "../Plugins.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function PluginsActionVariablesDocsLinkView({
@@ -22,10 +22,10 @@ export function PluginsActionVariablesDocsLinkView({
       i18n,
       _
     } = (0, LinguiReact.z)(),
-    [O, C] = (0, React.useState)(false),
-    [S, P] = (0, React.useState)(null),
-    [T, A] = (0, React.useState)(false),
-    [E, L] = (0, React.useState)(""),
+    [O, C] = React.useState(false),
+    [S, P] = React.useState(null),
+    [T, A] = React.useState(false),
+    [E, L] = React.useState(""),
     I = async () => {
       if (C(true), P(null), E && !function (e) {
         try {

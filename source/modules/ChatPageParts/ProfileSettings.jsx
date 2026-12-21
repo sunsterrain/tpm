@@ -8,7 +8,7 @@ import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { Translation, useUserProfiles5, ProviderSettingsHookApi, ModelResponseApi, JsCookie, ProviderCatalogApi, ApiErrorTranslationsApi, mO, ChatUtilitiesApi, AccountFormStylesApi, ChevronLeftIconApi, StyledTextInputApi, Locale, UserOutlineIconApi, ImageUploaderApi, StyledTextareaApi, ConfigurableToggleSwitchApi, ProviderSettingsSection1, ProviderSettingsSection5, ThemedButtonApi, CheckCircleFilledIconApi, ReactHotToast, WidthHeightView25, AccountLocaleAndAuthIconsSection1, EditPencilIconApi, ConfirmationButtonApi, TrashIconApi, UuidUtilitiesApi, ChatStorageSection13 } from "../ChatPage.jsx";
+import { Translation, useUserProfiles5, ProviderSettingsHookApi, ModelResponseApi, JsCookie, ProviderCatalogApi, ApiErrorTranslationsApi, mO, ChatUtilitiesApi, AccountFormStylesApi, Locale, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, ReactHotToast, WidthHeightView25, AccountLocaleAndAuthIconsSection1, UuidUtilitiesApi, ChatStorageSection13 } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ProfileSettings({
@@ -19,7 +19,7 @@ export function ProfileSettings({
       i18n
     } = (0, Translation.z)(),
     [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
-    [i, r] = (0, React.useState)(false),
+    [i, r] = React.useState(false),
     {
       providers,
       getProviderInfoByID,
@@ -28,19 +28,19 @@ export function ProfileSettings({
     {
       createGenerator
     } = (0, ModelResponseApi.f)(),
-    u = (0, React.useMemo)(() => providers.filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
+    u = React.useMemo(() => providers.filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
     m = (userProfiles5 || []).find(e => e.isCurrent),
-    [selectedProfile, setSelectedProfile] = (0, React.useState)(null),
-    [b, j] = (0, React.useState)(false),
-    v = (0, React.useRef)(null),
-    divRef = (0, React.useRef)(null),
-    y = (0, React.useId)(),
-    k = (0, React.useId)(),
-    N = (0, React.useId)(),
+    [selectedProfile, setSelectedProfile] = React.useState(null),
+    [b, j] = React.useState(false),
+    v = React.useRef(null),
+    divRef = React.useRef(null),
+    y = React.useId(),
+    k = React.useId(),
+    N = React.useId(),
     C = selectedProfile?.id ?? null,
-    _ = (0, React.useRef)(C),
+    _ = React.useRef(C),
     O = !!(JsCookie.f.get("typingmindcloud_token") || JsCookie.f.get("org_token"));
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     if (_.current === C) return;
     let e = _.current;
     if (_.current = C, C) return void v.current?.focus();

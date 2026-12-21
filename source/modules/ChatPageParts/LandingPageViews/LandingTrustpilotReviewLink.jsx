@@ -1,10 +1,10 @@
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { Translation, ChatPageView39, ContentSectionClassNameTitleSectionClassNameView, ChatPageView35, ChatPageView34, ChatPageView32, ThemedButtonApi, ArrowRightIconApi } from "../../ChatPage.jsx";
+import { Translation, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, ChatPageView3, ChatPageView2, ChatPageView } from "../../ChatPage.jsx";
 import { ModelComparisonDemo } from "../ModelComparisonDemo.jsx";
-import { ChatPageView37 } from "../ChatPageView37.jsx";
-import { ChatPageView36 } from "../ChatPageView36.jsx";
-import { ChatPageView33 } from "../ChatPageView33.jsx";
+import { ConnectorSetupDemo } from "../ConnectorSetupDemo.jsx";
+import { AlternatingArrows } from "../AlternatingArrows.jsx";
+import { DeepResearchDemo } from "../DeepResearchDemo.jsx";
 export function renderLandingTrustpilotReviewLink({
   m,
   p,
@@ -42,7 +42,7 @@ export function renderLandingTrustpilotReviewLink({
                             </a>]}
                         </span>]}
                     </div>]}
-                </div>, <ChatPageView39 className={"grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]"}>
+                </div>, <FeatureGrid className={"grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]"}>
                   {[<ContentSectionClassNameTitleSectionClassNameView title={m({
           id: "G18e0q"
         })} description={m({
@@ -54,39 +54,39 @@ export function renderLandingTrustpilotReviewLink({
         })} description={m({
           id: "bToK0Y"
         })} className={"@[1000px]:col-span-3"} contentSectionClassName={"flex justify-center mx-auto w-full relative overflow-hidden h-fit"}>
-                      {<ChatPageView37 />}
+                      {<ConnectorSetupDemo />}
                     </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
           id: "g0_9nA"
         })} description={m({
           id: "Asmfs-"
         })} className={"@[1000px]:col-span-2"} contentSectionClassName={"flex justify-center mx-auto w-full relative overflow-hidden h-fit"}>
-                      {<ChatPageView35 />}
+                      {<ChatPageView3 />}
                     </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
           id: "FhGCGH"
         })} description={m({
           id: "17Rfx6"
         })} className={"@[1000px]:col-span-2"} contentSectionClassName={"flex justify-center mx-auto w-full relative overflow-hidden h-fit"}>
-                      {<ChatPageView34 />}
+                      {<ChatPageView2 />}
                     </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
           id: "pksnXc"
         })} description={m({
           id: "UUKw3Y"
         })} className={"@[1000px]:col-span-2"} contentSectionClassName={"flex justify-center mx-auto w-full relative overflow-hidden h-fit"}>
-                      {<ChatPageView36 />}
+                      {<AlternatingArrows />}
                     </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
           id: "vRhbf9"
         })} description={m({
           id: "FlJbjT"
         })} className={"@[1000px]:col-span-3"} contentSectionClassName={"flex justify-center mx-auto w-full relative overflow-hidden h-fit"}>
-                      {<ChatPageView32 />}
+                      {<ChatPageView />}
                     </ContentSectionClassNameTitleSectionClassNameView>, <ContentSectionClassNameTitleSectionClassNameView title={m({
           id: "56hzfZ"
         })} description={m({
           id: "nYtA-9"
         })} className={"@[600px]:col-span-2 @[1000px]:col-span-3"} contentSectionClassName={"flex justify-center mx-auto w-full relative overflow-hidden h-fit"}>
-                      {<ChatPageView33 />}
+                      {<DeepResearchDemo />}
                     </ContentSectionClassNameTitleSectionClassNameView>]}
-                </ChatPageView39>]}
+                </FeatureGrid>]}
             </div>, <div className={"flex items-center justify-center mx-auto w-full"}>
               {<ThemedButton data-element-id={"landing-buy-license-button"} data-element-key={"deep-research"} onClick={p} className={"group w-fit"}>
                   {[ctaText || m({

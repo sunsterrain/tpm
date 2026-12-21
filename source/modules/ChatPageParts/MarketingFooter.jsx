@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { Translation, SiteLocaleHookApi, ReactHotToast, ApiErrorTranslationsApi, TeamPromotionPanelApi, ChatPageView28, ThemedButtonApi, xa, ApplicationConstantsApi, SiteLocaleHookSection1, ReactIconsLargeSolidPackApi, ChatUtilitiesApi, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl } from "../ChatPage.jsx";
+import { Translation, SiteLocaleHookApi, ReactHotToast, ApiErrorTranslationsApi, TeamPromotionPanelApi, LandingSpacer, xa, ApplicationConstantsApi, SiteLocaleHookSection1, ReactIconsLargeSolidPackApi, ChatUtilitiesApi, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
@@ -11,11 +11,11 @@ export function MarketingFooter({
   showTeamAdCTA = true,
   showBuyCTA = true
 }) {
-  let [n, i] = (0, React.useState)(""),
-    [r, l] = (0, React.useState)(false),
-    [o, d] = (0, React.useState)(""),
-    [refreshKey, setRefreshKey] = (0, React.useState)(0),
-    [m, x] = (0, React.useState)(false),
+  let [n, i] = React.useState(""),
+    [r, l] = React.useState(false),
+    [o, d] = React.useState(""),
+    [refreshKey, setRefreshKey] = React.useState(0),
+    [m, x] = React.useState(false),
     {
       i18n,
       _: f
@@ -67,7 +67,7 @@ export function MarketingFooter({
     };
   return <ReactJsxRuntime.Fragment>
       {[showTeamAdCTA ? <TeamPromotionPanelApi.f /> : null, showBuyCTA ? <ReactJsxRuntime.Fragment>
-            {[<ChatPageView28 />, <section className={"max-w-5xl px-4 sm:px-6 mx-auto"}>
+            {[<LandingSpacer />, <section className={"max-w-5xl px-4 sm:px-6 mx-auto"}>
                 {<div className={"overflow-hidden relative bg-neutral-900 p-6 sm:p-16 rounded-3xl"}>
                     {[<div className={"z-10 relative grid grid-cols-1 md:grid-cols-5 gap-6"}>
                         {[<div className={"md:col-span-3 space-y-5"}>
@@ -104,7 +104,7 @@ export function MarketingFooter({
                       </div>]}
                   </div>}
               </section>]}
-          </ReactJsxRuntime.Fragment> : null, <ChatPageView28 />, <footer className={"bg-neutral-900 text-white pt-10 pb-10 sm:pt-20"}>
+          </ReactJsxRuntime.Fragment> : null, <LandingSpacer />, <footer className={"bg-neutral-900 text-white pt-10 pb-10 sm:pt-20"}>
           {<div className={"max-w-7xl mx-auto px-4 sm:px-6 space-y-12"}>
               {[<div className={"grid grid-cols-1 md:grid-cols-4 xl:grid-cols-5 gap-8"}>
                   {[<div className={"col-span-1 gap-6 flex flex-col"}>

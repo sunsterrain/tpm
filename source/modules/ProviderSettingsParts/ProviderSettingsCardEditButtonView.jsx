@@ -5,7 +5,7 @@ import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { ExternalLinkIcon } from "../icons/ExternalLinkIcon.jsx";
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { LinguiReact, LoadingSpinnerApi, ChatUtilitiesApi, M, EditPencilIconApi, ModelAndProviderIconsApi, ExternalLinkIconApi, ChevronDownIconApi, ChevronRightIconApi, ThemedButtonApi, CheckIconApi } from "../ProviderSettings.jsx";
+import { LinguiReact, ChatUtilitiesApi, M, ModelAndProviderIconsApi } from "../ProviderSettings.jsx";
 import * as React from "react";
 import { ProviderSettingsActionsMenuView } from "./ProviderSettingsActionsMenuView.jsx";
 import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEditButtonView.jsx";
@@ -35,7 +35,7 @@ export function ProviderSettingsCardEditButtonView({
       i18n,
       _: R
     } = (0, LinguiReact.z)(),
-    [T, I] = (0, React.useState)(false),
+    [T, I] = React.useState(false),
     P = requiredSettings.find(e => settings?.[e.name]),
     z = !!P,
     K = z && void 0 === draftSettings[P.name],

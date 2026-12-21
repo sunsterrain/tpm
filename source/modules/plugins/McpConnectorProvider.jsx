@@ -39,20 +39,20 @@ McpConnectorProviderApi = {
   }) {
     let [savedMCPConnectorDetails, setSavedMCPConnectorDetails] = useSavedMCPConnectorDetails(),
       [savedMCPServersJSON, setSavedMCPServersJSON] = useSavedMCPServersJSON(""),
-      [g, y] = (0, React.useState)([]);
+      [g, y] = React.useState([]);
     (0, MountEffectHook)(() => {
       _();
     });
-    let x = (0, React.useCallback)(() => savedMCPConnectorDetails ? new McpConnectorClientApi.U({
+    let x = React.useCallback(() => savedMCPConnectorDetails ? new McpConnectorClientApi.U({
         url: savedMCPConnectorDetails.url,
         authToken: savedMCPConnectorDetails.token
       }) : null, [savedMCPConnectorDetails]),
       b = async e => {
         if (e || savedMCPServersJSON) return await x().startServers(JSON.parse(e || savedMCPServersJSON));
       },
-      w = (0, React.useCallback)(async () => await x().getServers(), [x]),
-      v = (0, React.useCallback)(async e => await x().stopServer(e), [x]),
-      j = (0, React.useCallback)(async (e, t) => {
+      w = React.useCallback(async () => await x().getServers(), [x]),
+      v = React.useCallback(async e => await x().stopServer(e), [x]),
+      j = React.useCallback(async (e, t) => {
         let a = x();
         if (!a) throw new m(LinguiCore.f._({
           id: "X6Z49I"
@@ -71,13 +71,13 @@ McpConnectorProviderApi = {
       N = async e => await x().getTools({
         serverID: e
       }),
-      _ = (0, React.useCallback)(async () => {
+      _ = React.useCallback(async () => {
         if (!savedMCPConnectorDetails) return [];
         y(await w());
       }, [w, savedMCPConnectorDetails]),
-      E = (0, React.useCallback)(async () => await x()?.ping(), [x]),
-      A = (0, React.useMemo)(() => (0, ChatUtilitiesApi.tryParseJson)(savedMCPServersJSON)?.mcpServers || {}, [savedMCPServersJSON]),
-      S = (0, React.useMemo)(() => Object.keys(A).sort().map(e => {
+      E = React.useCallback(async () => await x()?.ping(), [x]),
+      A = React.useMemo(() => (0, ChatUtilitiesApi.tryParseJson)(savedMCPServersJSON)?.mcpServers || {}, [savedMCPServersJSON]),
+      S = React.useMemo(() => Object.keys(A).sort().map(e => {
         let t = (0, Uuid.f)(e, "c06bebc2-234b-4987-9abc-914d9a042cbb"),
           r = {
             implementationType: "mcp",
@@ -124,6 +124,6 @@ McpConnectorProviderApi = {
         {children}
       </d.Provider>;
   },
-  x: () => (0, React.useContext)(d)
+  x: () => React.useContext(d)
 };
 export { McpConnectorProviderApi };

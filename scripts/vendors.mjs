@@ -2,7 +2,7 @@
 export const vendor = {
   2381: "date-fns/locale f:lb",
   15791: "./Recorder.js",
-  18350: "@babel/runtime/helpers/interopRequireDefault",
+  18350: "auth-header",
   28682: "date-fns/locale f:es",
   28894: "lodash/capitalize",
   30479: "./Highlight.jsx U:Highlight g:languages",

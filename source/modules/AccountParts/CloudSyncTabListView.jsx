@@ -4,7 +4,7 @@ import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { TabBar } from "../ui/TabBar.jsx";
 import * as React from "react";
-import { LinguiReact, SessionApi, ChatRuntimeContextApi, HostedUserProviderApi, LinguiCore, ChatUtilitiesApi, JsCookie, to, ReactHotToast, TabBarApi, JoinClassNamesApi, WarningTriangleIconApi, LoadingSpinnerApi, ChevronLeftIconApi, LocalizedFileSizeFormatterApi, CloudLoginFormApi } from "../Account.jsx";
+import { LinguiReact, SessionApi, ChatRuntimeContextApi, HostedUserProviderApi, LinguiCore, ChatUtilitiesApi, JsCookie, to, ReactHotToast, LocalizedFileSizeFormatterApi, CloudLoginFormApi } from "../Account.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { CloudSyncSettings } from "./CloudSyncSettings.jsx";
 import { SettingsCloudAccountSyncButtonView } from "./SettingsCloudAccountSyncButtonView.jsx";
@@ -16,7 +16,7 @@ export function CloudSyncTabListView({
   allowCloudSubscription,
   onNavigateToKB
 }) {
-  let [d, o] = (0, React.useState)("MAIN"),
+  let [d, o] = React.useState("MAIN"),
     {
       i18n
     } = (0, LinguiReact.z)(),
@@ -39,7 +39,7 @@ export function CloudSyncTabListView({
     {
       serverHostConfig
     } = f || {};
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     loadCloudSyncTokenFromCookie();
   }, [licensePayload]);
   let v = !serverHostConfig.managed || !!serverHostConfig.requireLicenseKey || serverHostConfig.externalAuthConfig?.type === "setapp" || !!serverHostConfig.allowAnyCloudSyncEmail,
@@ -62,17 +62,17 @@ export function CloudSyncTabListView({
     }])],
     C = y ? "delete all data from my cloud account" : "delete all data and knowledge base",
     O = !serverHostConfig.managed || serverHostConfig?.externalAuthConfig?.type === "setapp",
-    [loading, setLoading] = (0, React.useState)(false),
-    [L, A] = (0, React.useState)(null),
-    [E, R] = (0, React.useState)(false),
-    [dataType, setDataType] = (0, React.useState)(null),
-    [F, K] = (0, React.useState)(false),
-    [Z, V] = (0, React.useState)(""),
-    [selectedTab, setSelectedTab] = (0, React.useState)(w[0]),
+    [loading, setLoading] = React.useState(false),
+    [L, A] = React.useState(null),
+    [E, R] = React.useState(false),
+    [dataType, setDataType] = React.useState(null),
+    [F, K] = React.useState(false),
+    [Z, V] = React.useState(""),
+    [selectedTab, setSelectedTab] = React.useState(w[0]),
     J = async e => {
       o(e), setDataType(e), A(null), K(false), R(false);
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     F || V("");
   }, [F]);
   let Y = async () => {

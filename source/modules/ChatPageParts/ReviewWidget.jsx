@@ -1,15 +1,15 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { ChatRuntimeContextApi, useReviewMetrics, ServerHostConfigContextApi, MountEffectHookApi, ChatUtilitiesApi, HeadlessuiReact5, Translation, AccountSection1, ReactIconsMediumPackApi, WidthHeightView36 } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, useReviewMetrics, ServerHostConfigContextApi, ChatUtilitiesApi, HeadlessuiReact5, Translation, AccountSection1, ReactIconsMediumPackApi, WidthHeightView36 } from "../ChatPage.jsx";
 import * as React from "react";
 export const ReviewWidget = ({
   requestShowTip
 }) => {
   let t = (0, ChatRuntimeContextApi.s)(),
     [reviewMetrics, setReviewMetrics] = useReviewMetrics({}),
-    [n, i] = (0, React.useState)(null),
-    [r, l] = (0, React.useState)(false),
-    [o, d] = (0, React.useState)(false),
-    [c, u] = (0, React.useState)(false),
+    [n, i] = React.useState(null),
+    [r, l] = React.useState(false),
+    [o, d] = React.useState(false),
+    [c, u] = React.useState(false),
     m = (0, ServerHostConfigContextApi.H)(),
     x = m.managed && !m.allowUserAPIKey;
   return ((0, MountEffectHook)(() => {

@@ -10,7 +10,7 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { OverlappingSquaresIcon } from "../../icons/OverlappingSquaresIcon.jsx";
 import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import { ChatUtilitiesApi, ModelAndProviderIconsApi, CheckIconApi, LinguiReact, ej, EditPencilIconApi, OverlappingSquaresIconApi, ConfirmationButtonApi, TrashIconApi, ThemedButtonApi, HeadlessuiReact, ChevronDownIconApi, MinusIconApi, ChatStorageSection13, TabBarApi, CloseIconApi, ClipboardCheckIconApi, ClipboardIconApi } from "../../Models.jsx";
+import { ChatUtilitiesApi, ModelAndProviderIconsApi, LinguiReact, ej, HeadlessuiReact, ChatStorageSection13 } from "../../Models.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderModelsDetailEditButton({

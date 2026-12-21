@@ -24,7 +24,7 @@ CopyContentButtonApi = {
     let {
         _: l
       } = (0, LinguiReact.z)(),
-      [d, o] = (0, React.useState)(false),
+      [d, o] = React.useState(false),
       c = l(d ? {
         id: "PiH3UR"
       } : {

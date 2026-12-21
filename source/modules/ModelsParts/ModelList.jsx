@@ -11,7 +11,7 @@ import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { LinguiReact, ChatUtilitiesApi, ReactHotToast, eE, ThemedButtonApi, WidthHeightView3, ConfirmationButtonApi, SearchInputApi, HeadlessuiReact, MoreVerticalIconApi, ListLayoutIconApi, LabeledCheckboxApi, ChevronDownIconApi, TrashIconApi, SidebarIconButtonSection1, CloseIconApi, Dragging2, DndKitSortable, SortableItemApi, LazyRenderContainerApi, ModelAndProviderIconsApi, CheckIconApi, ModelCapabilityIndicatorsApi, ShowCustomParamsIndicatorShowLimitsIndicatorView, Dragging, ConfigurableToggleSwitchApi } from "../Models.jsx";
+import { LinguiReact, ChatUtilitiesApi, ReactHotToast, eE, WidthHeightView3, HeadlessuiReact, SidebarIconButtonSection1, Dragging2, DndKitSortable, ModelAndProviderIconsApi, ModelCapabilityIndicatorsApi, ShowCustomParamsIndicatorShowLimitsIndicatorView, Dragging } from "../Models.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ModelList({
@@ -36,16 +36,16 @@ export function ModelList({
       i18n,
       _: N
     } = (0, LinguiReact.z)(),
-    [S, A] = (0, React.useState)(false),
-    [M, O] = (0, React.useState)(""),
-    [I, T] = (0, React.useState)(false),
-    [D, P] = (0, React.useState)(new Set()),
-    [E, L] = (0, React.useState)(false),
-    [U, K] = (0, React.useState)(null),
-    [_, R] = (0, React.useState)(false),
-    z = (0, React.useMemo)(() => allModels.map(e => e.id), [S]),
+    [S, A] = React.useState(false),
+    [M, O] = React.useState(""),
+    [I, T] = React.useState(false),
+    [D, P] = React.useState(new Set()),
+    [E, L] = React.useState(false),
+    [U, K] = React.useState(null),
+    [_, R] = React.useState(false),
+    z = React.useMemo(() => allModels.map(e => e.id), [S]),
     B = allModels.filter(e => !e.source && !e.system),
-    W = (0, React.useMemo)(() => {
+    W = React.useMemo(() => {
       if (I) return (0, ChatUtilitiesApi.Qg)(B, M);
       if (S) {
         let t = allModels.filter(e => e.installed);
@@ -53,7 +53,7 @@ export function ModelList({
       }
       return (0, ChatUtilitiesApi.Qg)([...allModels].sort((e, t) => z.indexOf(e.id) - z.indexOf(t.id)), M);
     }, [allModels, M, I, B, S, U, z]);
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     let e;
     if (E) return e = setTimeout(() => {
       L(false);
@@ -73,7 +73,7 @@ export function ModelList({
       }
     },
     V = !S,
-    J = (0, React.useMemo)(() => Array.isArray(defaultModel) ? defaultModel : [defaultModel], [defaultModel]);
+    J = React.useMemo(() => Array.isArray(defaultModel) ? defaultModel : [defaultModel], [defaultModel]);
   return <div className={"w-full flex flex-col h-full max-h-full gap-4"}>
       {[S ? <div className={" flex items-stretch justify-end gap-2"}>
             {[<ThemedButton data-element-id={"models-list-sort-by-name-button"} onClick={() => {

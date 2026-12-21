@@ -57,22 +57,22 @@ McpSetupPanelApi = {
         i18n,
         _: b
       } = (0, LinguiReact.z)(),
-      [y, v] = (0, React.useState)(false),
+      [y, v] = React.useState(false),
       [lastConnectorChecked, setLastConnectorChecked] = useLastConnectorChecked(),
-      [N, O] = (0, React.useState)(false),
-      [S, C] = (0, React.useState)(""),
-      [_, L] = (0, React.useState)(""),
-      [T, $] = (0, React.useState)("waiting"),
-      [E, M] = (0, React.useState)(""),
-      [D, R] = (0, React.useState)(""),
-      [z, A] = (0, React.useState)(""),
-      [P, B] = (0, React.useState)(""),
+      [N, O] = React.useState(false),
+      [S, C] = React.useState(""),
+      [_, L] = React.useState(""),
+      [T, $] = React.useState("waiting"),
+      [E, M] = React.useState(""),
+      [D, R] = React.useState(""),
+      [z, A] = React.useState(""),
+      [P, B] = React.useState(""),
       {
         savedMCPConnectorDetails,
         setSavedMCPConnectorDetails
       } = (0, McpConnectorProviderApi.x)(),
-      F = (0, React.useRef)(null);
-    (0, React.useEffect)(() => () => {
+      F = React.useRef(null);
+    React.useEffect(() => () => {
       I();
     }, []);
     let J = () => {

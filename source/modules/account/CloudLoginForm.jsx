@@ -78,7 +78,7 @@ CloudLoginFormSection2 = {
 };
 let y = "request";
 let v = "tokenChanged";
-import { handleIsQueuedIsReady } from "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
+import "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
 import { handleIsReadyIsBusy } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
 CloudLoginFormSection1 = {
   f: handleIsReadyIsBusy
@@ -101,38 +101,38 @@ CloudLoginFormApi = {
       {
         notifyTokenChanged
       } = (0, CloudTokenHookApi.f)(),
-      [_, L] = (0, React.useState)(null),
-      [T, $] = (0, React.useState)(defaultEmail),
-      [E, M] = (0, React.useState)(false),
-      [D, R] = (0, React.useState)(""),
-      [z, A] = (0, React.useState)(false),
-      [P, B] = (0, React.useState)(false),
-      [Q, U] = (0, React.useState)("email"),
-      [F, J] = (0, React.useState)(false),
-      W = (0, React.useRef)(false),
-      [I, q] = (0, React.useState)(""),
-      [H, V] = (0, React.useState)(false),
-      [refreshKey, setRefreshKey] = (0, React.useState)(0),
-      [Y, Z] = (0, React.useState)(false),
-      G = (0, React.useCallback)(() => V(true), []),
-      ee = (0, React.useCallback)(e => {
+      [_, L] = React.useState(null),
+      [T, $] = React.useState(defaultEmail),
+      [E, M] = React.useState(false),
+      [D, R] = React.useState(""),
+      [z, A] = React.useState(false),
+      [P, B] = React.useState(false),
+      [Q, U] = React.useState("email"),
+      [F, J] = React.useState(false),
+      W = React.useRef(false),
+      [I, q] = React.useState(""),
+      [H, V] = React.useState(false),
+      [refreshKey, setRefreshKey] = React.useState(0),
+      [Y, Z] = React.useState(false),
+      G = React.useCallback(() => V(true), []),
+      ee = React.useCallback(e => {
         q(e), e && Z(false);
       }, []),
       et = H || !!I,
       es = () => {
         Z(false), setRefreshKey(e => e + 1);
       },
-      inputRef = (0, React.useRef)(null),
-      inputRef2 = (0, React.useRef)(null),
+      inputRef = React.useRef(null),
+      inputRef2 = React.useRef(null),
       ei = () => {
         W.current && (W.current = false, notifyTokenChanged?.(), onLoggedIn?.());
       },
-      ea = (0, React.useEffectEvent)(() => {
+      ea = React.useEffectEvent(() => {
         ei();
       });
-    (0, React.useEffect)(() => () => {
+    React.useEffect(() => () => {
       ea();
-    }, []), (0, React.useEffect)(() => {
+    }, []), React.useEffect(() => {
       $(defaultEmail);
     }, [defaultEmail]), (0, MountEffectHook)(() => {
       $(defaultEmail), M(false), R(""), L(null), setTimeout(() => {
@@ -175,7 +175,7 @@ CloudLoginFormApi = {
           es(), A(false);
         }
       },
-      ed = (0, React.useRef)(""),
+      ed = React.useRef(""),
       {
         isQueued,
         requestSend,
@@ -190,7 +190,7 @@ CloudLoginFormApi = {
       em = () => {
         ed.current = T, requestSend();
       },
-      ex = (0, React.useCallback)(() => {
+      ex = React.useCallback(() => {
         Z(true), cancelQueuedSend();
       }, [cancelQueuedSend]),
       ef = async () => {

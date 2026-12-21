@@ -1,17 +1,17 @@
 import { CopyIcon } from "../icons/CopyIcon.jsx";
 import * as React from "react";
-import { ApiErrorTranslationsApi, LinguiCore, LinguiReact, AccountView4, ts, LabelView, CopyIconApi, WidthHeightView8, AccountView3, AccountView2, WidthHeightView9, ta } from "../Account.jsx";
+import { ApiErrorTranslationsApi, LinguiCore, LinguiReact, AccountView4, ts, LabelView, WidthHeightView8, AccountView3, AccountView2, WidthHeightView9, ta } from "../Account.jsx";
 import { TextIsDisabledView } from "./TextIsDisabledView.jsx";
 export function SettingsReferralLinkInputView() {
   let e,
     l,
     i,
-    [r, n] = (0, React.useState)(true),
-    [d, o] = (0, React.useState)(null),
-    [c, u] = (0, React.useState)(null),
-    [x, m] = (0, React.useState)(false),
-    inputRef = (0, React.useRef)(null);
-  if ((0, React.useEffect)(() => {
+    [r, n] = React.useState(true),
+    [d, o] = React.useState(null),
+    [c, u] = React.useState(null),
+    [x, m] = React.useState(false),
+    inputRef = React.useRef(null);
+  if (React.useEffect(() => {
     let e = false;
     return (async () => {
       try {

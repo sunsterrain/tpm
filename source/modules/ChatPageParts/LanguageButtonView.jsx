@@ -1,5 +1,5 @@
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
-import { Translation, ChatRuntimeContextApi, LocaleCookieApi, SupportedLocaleCatalogApi, hn, AccountLocaleAndAuthIconsApi, RuntimeEnvironmentApi, m8, LocaleView, GlobeIconApi, DialogApi } from "../ChatPage.jsx";
+import { Translation, ChatRuntimeContextApi, LocaleCookieApi, SupportedLocaleCatalogApi, hn, AccountLocaleAndAuthIconsApi, RuntimeEnvironmentApi, m8, LocaleView, DialogApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LanguageOptionView } from "./LanguageOptionView.jsx";
@@ -10,8 +10,8 @@ export function LanguageButtonView({
   let {
       _: s
     } = (0, Translation.z)(),
-    [a, n] = (0, React.useState)(false),
-    [i, r] = (0, React.useState)(null),
+    [a, n] = React.useState(false),
+    [i, r] = React.useState(null),
     {
       enabledLanguages
     } = (0, ChatRuntimeContextApi.s)().serverHostConfig || {},

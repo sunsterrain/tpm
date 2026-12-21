@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as React from "react";
-import { SiteLocaleHookSection1, Translation, ChevronDownIconApi, ChatUtilitiesApi, FillSecondaryfillView3 } from "../ChatPage.jsx";
+import { SiteLocaleHookSection1, Translation, ChatUtilitiesApi, FillSecondaryfillView3 } from "../ChatPage.jsx";
 export function ModelComparisonDemo() {
   let e = [{
       model: "GPT 5",
@@ -19,9 +19,9 @@ export function ModelComparisonDemo() {
       logo: "https://custom.typingmind.com/assets/models/gemini.png",
       bars: ["w-3/4", "w-full", "w-1/3"]
     }],
-    [t, s] = (0, React.useState)(0),
-    [a, n] = (0, React.useState)(true);
-  return (0, React.useEffect)(() => {
+    [t, s] = React.useState(0),
+    [a, n] = React.useState(true);
+  return React.useEffect(() => {
     let t = setInterval(() => {
       n(false), setTimeout(() => {
         s(t => (t + 1) % e.length), n(true);

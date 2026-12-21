@@ -1,5 +1,5 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { LinguiReact, ProviderCatalogApi, ChatUtilitiesApi, M, EditPencilIconApi } from "../ProviderSettings.jsx";
+import { LinguiReact, ProviderCatalogApi, ChatUtilitiesApi, M } from "../ProviderSettings.jsx";
 import * as React from "react";
 import { handleI18nText } from "./handleI18nText.jsx";
 export function ProviderSettingsSecretEditButtonView({
@@ -16,9 +16,9 @@ export function ProviderSettingsSecretEditButtonView({
       i18n,
       _: f
     } = (0, LinguiReact.z)(),
-    inputRef = (0, React.useRef)(null),
+    inputRef = React.useRef(null),
     g = void 0 !== draftValue;
-  return ((0, React.useEffect)(() => {
+  return (React.useEffect(() => {
     autoFocus && inputRef.current?.focus();
   }, [autoFocus]), savedValue && !g) ? <div className={"flex items-center gap-2 rounded-xl h-11 px-3 text-neutral-400 bg-gray-200 dark:bg-gray-700 dark:text-neutral-500"}>
       {[<span dir={"ltr"} className={"min-w-0 flex-1 truncate text-sm text-slate-900 dark:text-white"}>

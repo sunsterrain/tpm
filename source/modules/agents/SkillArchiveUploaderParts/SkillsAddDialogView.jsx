@@ -1,7 +1,7 @@
 import { InlineErrorMessage } from "../../ui/InlineErrorMessage.jsx";
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
 import { TabBar } from "../../ui/TabBar.jsx";
-import { LinguiReact, w, SkillArchiveUtilitiesSection3, SkillArchiveUtilitiesSection2, ApiErrorTranslationsApi, ReactHotToast, DialogApi, TabBarApi, SkillInstallationDialogSection5, InfoCircleIconApi, InlineErrorMessageApi, SkillInstallationDialogSection3, SkillInstallationDialogSection2, SkillInstallationDialogApi } from "../SkillArchiveUploader.jsx";
+import { LinguiReact, w, SkillArchiveUtilitiesSection3, SkillArchiveUtilitiesSection2, ApiErrorTranslationsApi, ReactHotToast, DialogApi, SkillInstallationDialogSection5, SkillInstallationDialogSection3, SkillInstallationDialogSection2, SkillInstallationDialogApi } from "../SkillArchiveUploader.jsx";
 import * as React from "react";
 import { SkillsZipFileInputView } from "./SkillsZipFileInputView.jsx";
 export function SkillsAddDialogView({
@@ -17,19 +17,19 @@ export function SkillsAddDialogView({
       i18n,
       _: S
     } = (0, LinguiReact.z)(),
-    [C, O] = (0, React.useState)(w),
-    [I, P] = (0, React.useState)(""),
-    [file, setFile] = (0, React.useState)(null),
-    [previews, setPreviews] = (0, React.useState)([]),
-    [selectedNames, setSelectedNames] = (0, React.useState)(() => new Set()),
-    [validating, setValidating] = (0, React.useState)(false),
-    [installing, setInstalling] = (0, React.useState)(false),
-    [installingName, setInstallingName] = (0, React.useState)(null),
-    [completedNames, setCompletedNames] = (0, React.useState)(() => new Set()),
-    [failedName, setFailedName] = (0, React.useState)(null),
-    [message, setMessage] = (0, React.useState)(""),
-    [J, X] = (0, React.useState)(false);
-  (0, React.useEffect)(() => {
+    [C, O] = React.useState(w),
+    [I, P] = React.useState(""),
+    [file, setFile] = React.useState(null),
+    [previews, setPreviews] = React.useState([]),
+    [selectedNames, setSelectedNames] = React.useState(() => new Set()),
+    [validating, setValidating] = React.useState(false),
+    [installing, setInstalling] = React.useState(false),
+    [installingName, setInstallingName] = React.useState(null),
+    [completedNames, setCompletedNames] = React.useState(() => new Set()),
+    [failedName, setFailedName] = React.useState(null),
+    [message, setMessage] = React.useState(""),
+    [J, X] = React.useState(false);
+  React.useEffect(() => {
     open || (X(false), O(w), P(""), setFile(null), setPreviews([]), setSelectedNames(new Set()), setMessage(""), setValidating(false), setInstalling(false), setInstallingName(null), setCompletedNames(new Set()), setFailedName(null));
   }, [open]);
   let Y = () => {
@@ -66,18 +66,18 @@ export function SkillsAddDialogView({
         }
       }
     },
-    ee = (0, React.useRef)(Q);
-  ee.current = Q, (0, React.useEffect)(() => {
+    ee = React.useRef(Q);
+  ee.current = Q, React.useEffect(() => {
     open && initialGithubUrl && (O(w), P(initialGithubUrl), ee.current(null, {
       githubUrl: initialGithubUrl
     }));
   }, [open, initialGithubUrl]);
-  let et = (0, React.useRef)(signInSessionKey);
-  (0, React.useEffect)(() => {
+  let et = React.useRef(signInSessionKey);
+  React.useEffect(() => {
     let t = !!signInSessionKey && signInSessionKey !== et.current;
     et.current = signInSessionKey, open && J && t && ee.current();
   }, [open, J, signInSessionKey]);
-  let es = (0, React.useMemo)(() => previews.filter(e => selectedNames.has(e.catalogueEntry?.skill?.name)), [previews, selectedNames]),
+  let es = React.useMemo(() => previews.filter(e => selectedNames.has(e.catalogueEntry?.skill?.name)), [previews, selectedNames]),
     ea = async () => {
       let e = es.filter(e => !completedNames.has(e.catalogueEntry?.skill?.name));
       if (!e.length) return;

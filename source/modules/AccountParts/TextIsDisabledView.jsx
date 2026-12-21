@@ -1,6 +1,6 @@
 import { RadialSpinnerIcon } from "../icons/RadialSpinnerIcon.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import { JoinClassNamesApi, RadialSpinnerIconApi } from "../Account.jsx";
+import "../Account.jsx";
 export function TextIsDisabledView({
   text,
   size = "small",

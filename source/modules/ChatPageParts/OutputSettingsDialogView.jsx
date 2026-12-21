@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { DialogApi, Locale, Translation, ClearOutputSettingsButtonView, ThemedButtonApi } from "../ChatPage.jsx";
+import { DialogApi, Locale, Translation, ClearOutputSettingsButtonView } from "../ChatPage.jsx";
 import { OutputFormatSettings } from "./OutputFormatSettings.jsx";
 import { OutputToneSettingContainerView } from "./OutputToneSettingContainerView.jsx";
 import { OutputWritingSettingContainerView } from "./OutputWritingSettingContainerView.jsx";
@@ -21,8 +21,8 @@ export function OutputSettingsDialogView({
   setOutputCustomInstructions,
   customInstructionsMaxLength
 }) {
-  let [outputCustomInstructions2, setOutputCustomInstructions2] = (0, React.useState)(outputCustomInstructions);
-  (0, React.useEffect)(() => {
+  let [outputCustomInstructions2, setOutputCustomInstructions2] = React.useState(outputCustomInstructions);
+  React.useEffect(() => {
     open && setOutputCustomInstructions2(outputCustomInstructions);
   }, [open, outputCustomInstructions]);
   let b = e => {

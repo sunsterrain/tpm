@@ -20,9 +20,9 @@ ImageAltTextToggleApi = {
   f: function ({
     ...t
   }) {
-    let [n, i] = (0, React.useState)(false),
-      imgRef = (0, React.useRef)(null),
-      [o, d] = (0, React.useState)(false);
+    let [n, i] = React.useState(false),
+      imgRef = React.useRef(null),
+      [o, d] = React.useState(false);
     return <span className={"block relative"}>
         {[t.alt ? <ReactJsxRuntime.Fragment>
               {[n ? <span className={"absolute block inset-0 text-white p-4 bg-black/90 overflow-auto p-4 text-sm z-10"}>

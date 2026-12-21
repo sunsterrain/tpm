@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { useRemindBackupDone, useLastReminded, MountEffectHookApi, DialogApi, ReactIconsLargeSolidPackApi, Translation, Locale, ReactIconsFiveGlyphPackApi } from "../ChatPage.jsx";
+import { useRemindBackupDone, useLastReminded, DialogApi, ReactIconsLargeSolidPackApi, Translation, Locale, ReactIconsFiveGlyphPackApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function BackupReminder({
   open,
@@ -8,9 +8,9 @@ export function BackupReminder({
 }) {
   let [remindBackupDone, setRemindBackupDone] = useRemindBackupDone(false),
     [lastReminded, setLastReminded] = useLastReminded(0),
-    [l, o] = (0, React.useState)(false),
-    [d, c] = (0, React.useState)(false),
-    [u, m] = (0, React.useState)(false);
+    [l, o] = React.useState(false),
+    [d, c] = React.useState(false),
+    [u, m] = React.useState(false);
   return (0, MountEffectHook)(() => {
     remindBackupDone && Date.now() - (lastReminded || 0) > 2592e6 && setRemindBackupDone(false);
   }), <DialogApi.f data-element-id={"remind-backup-sync-dialog"} open={open} setOpen={() => {}} showCloseButton={false} max={true} position={"top"}>

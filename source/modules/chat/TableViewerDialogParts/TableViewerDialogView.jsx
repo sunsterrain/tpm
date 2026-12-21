@@ -1,7 +1,7 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { OverlappingSquaresIcon } from "../../icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import { LinguiReact, d, HeadlessuiReact2, HeadlessuiReact, AttachmentAndImageViewerSection2, CheckIconApi, OverlappingSquaresIconApi, CloseIconApi } from "../TableViewerDialog.jsx";
+import { LinguiReact, d, HeadlessuiReact2, HeadlessuiReact, AttachmentAndImageViewerSection2 } from "../TableViewerDialog.jsx";
 import * as React from "react";
 export function TableViewerDialogView({
   children,
@@ -10,14 +10,14 @@ export function TableViewerDialogView({
   let {
       _: l
     } = (0, LinguiReact.z)(),
-    tableRef = (0, React.useRef)(null),
-    u = (0, React.useRef)(false),
+    tableRef = React.useRef(null),
+    u = React.useRef(false),
     {
       copied,
       copyTable
     } = d(),
-    [show, setShow] = (0, React.useState)(true),
-    S = (0, React.useCallback)(() => setShow(false), []);
+    [show, setShow] = React.useState(true),
+    S = React.useCallback(() => setShow(false), []);
   return <HeadlessuiReact2.I appear={true} show={show} afterLeave={onClose}>
       {<HeadlessuiReact.N onClose={S} className={"relative z-[90]"}>
           {<HeadlessuiReact.X data-element-id={"table-viewer-dialog"} transition={true} className={"group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"}>

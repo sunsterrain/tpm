@@ -29,14 +29,14 @@ HostedUserProviderApi = {
   }) {
     let c = (0, ServerHostConfigContextApi.H)(),
       d = c?.currentUser,
-      [f, h] = (0, React.useState)(null),
-      [p, m] = (0, React.useState)(d),
-      [y, _] = (0, React.useState)(true),
-      [v, g] = (0, React.useState)(null),
-      w = (0, React.useCallback)(async () => {
+      [f, h] = React.useState(null),
+      [p, m] = React.useState(d),
+      [y, _] = React.useState(true),
+      [v, g] = React.useState(null),
+      w = React.useCallback(async () => {
         window.localStorage.clear(), await (0, ChatUtilitiesApi.ff)();
       }, []),
-      b = (0, React.useCallback)(async () => {
+      b = React.useCallback(async () => {
         try {
           await fetch("/api/hosted-users/logout", {
             method: "POST"
@@ -44,7 +44,7 @@ HostedUserProviderApi = {
         } catch {}
         JsCookie.f.remove("org_token"), JsCookie.f.remove("typingmindcloud_token"), await w(), window.location.reload();
       }, [w]),
-      S = (0, React.useCallback)(async () => {
+      S = React.useCallback(async () => {
         _(true), g("");
         try {
           let e = await fetch("/api/hosted-users/users/self", {
@@ -69,7 +69,7 @@ HostedUserProviderApi = {
         }
         return _(false), null;
       }, [b]),
-      C = (0, React.useCallback)(() => {
+      C = React.useCallback(() => {
         let e = JsCookie.f.get("typingmindcloud_token");
         try {
           let t = (0, ToolboxSection4.f)(e);
@@ -78,13 +78,13 @@ HostedUserProviderApi = {
           console.error("Failed to decode cloud token", error);
         }
       }, []),
-      T = (0, React.useCallback)(() => {
+      T = React.useCallback(() => {
         JsCookie.f.remove("typingmindcloud_token"), h(null);
       }, []);
     (0, MountEffectHook)(() => (C(), window.addEventListener("typingmindcloud_token_changed", C), () => {
       window.removeEventListener("typingmindcloud_token_changed", C);
     }));
-    let E = (0, React.useMemo)(() => ({
+    let E = React.useMemo(() => ({
       user: p,
       loading: y,
       loadUser: S,
@@ -97,6 +97,6 @@ HostedUserProviderApi = {
     }), [p, y, S, b, m, f, C, T, w]);
     return <u.Provider value={E}>{children}</u.Provider>;
   },
-  y: () => (0, React.useContext)(u)
+  y: () => React.useContext(u)
 };
 export { HostedUserProviderApi };

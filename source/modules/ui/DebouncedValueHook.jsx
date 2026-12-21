@@ -4,8 +4,8 @@ let DebouncedValueHookApi;
 var React = ReactImport;
 DebouncedValueHookApi = {
   f: function (e, s, a) {
-    let [r, n] = (0, React.useState)(a);
-    return (0, React.useEffect)(() => {
+    let [r, n] = React.useState(a);
+    return React.useEffect(() => {
       let t = setTimeout(() => {
         n(e);
       }, s);

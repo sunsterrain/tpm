@@ -2,27 +2,27 @@ import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { QuotationAndChatIcons } from "../icons/QuotationAndChatIcons.jsx";
 import * as React from "react";
-import { useFloatingToolbarPosition, useEnableFloatingToolbar, ReactHotToast, Locale, iy, QuotationAndChatIconsApi, Translation, QuotationAndChatIconsSection1, HeadlessuiReact, MoreVerticalIconApi, HeadlessuiReact5, EyeOffIconApi } from "../ChatPage.jsx";
+import { useFloatingToolbarPosition, useEnableFloatingToolbar, ReactHotToast, Locale, iy, Translation, QuotationAndChatIconsSection1, HeadlessuiReact, HeadlessuiReact5 } from "../ChatPage.jsx";
 export function SelectionPanel({
   cssSelector = "body",
   onQuote,
   onAsk
 }) {
-  let [a, n] = (0, React.useState)(false),
-    [i, r] = (0, React.useState)({
+  let [a, n] = React.useState(false),
+    [i, r] = React.useState({
       x: 0,
       y: 0
     }),
-    [l, o] = (0, React.useState)(""),
+    [l, o] = React.useState(""),
     [floatingToolbarPosition] = useFloatingToolbarPosition("top"),
     [, c] = useEnableFloatingToolbar(true),
-    divRef = (0, React.useRef)(null),
+    divRef = React.useRef(null),
     m = () => {
       c(false), n(false), window.getSelection().removeAllRanges(), ReactHotToast.c.success(Locale.f._({
         id: "XdXFN1"
       }));
     };
-  return ((0, React.useEffect)(() => {
+  return (React.useEffect(() => {
     let t = async t => {
       setTimeout(() => {
         let s = window.getSelection();

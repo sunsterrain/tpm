@@ -1,6 +1,6 @@
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import { OpenBookIcon } from "../icons/OpenBookIcon.jsx";
-import { OpenBookIconApi, ShieldIconApi, ModelAndProviderIconsSection1 } from "../ChatPage.jsx";
+import { ModelAndProviderIconsSection1 } from "../ChatPage.jsx";
 export function createIndustryExamples() {
   return [{
     name: "E-Commerce",

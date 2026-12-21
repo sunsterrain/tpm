@@ -7,7 +7,7 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { TextDirectionHookApi, ChatUtilitiesApi, HeadlessuiReact, ThemedButtonApi, Translation, ChevronDownIconApi, HeadlessuiReact5, CheckIconApi, CloseIconApi, ShuffleIconApi, Locale, EyeIconApi, EyeOffIconApi, ConfirmationButtonApi, TrashIconApi } from "../ChatPage.jsx";
+import { TextDirectionHookApi, ChatUtilitiesApi, HeadlessuiReact, Translation, HeadlessuiReact5, Locale } from "../ChatPage.jsx";
 import * as React from "react";
 export function BulkChatActions({
   selectedCount,

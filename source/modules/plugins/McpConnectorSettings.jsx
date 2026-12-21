@@ -51,11 +51,11 @@ McpConnectorSettingsSection1 = {
     let {
         _: c
       } = (0, LinguiReact.z)(),
-      [u, m] = (0, React.useState)(false),
-      [p, x] = (0, React.useState)(""),
-      [f, h] = (0, React.useState)(credentials?.connectorURL || ""),
-      [g, b] = (0, React.useState)(credentials?.connectorAuthToken || ""),
-      [j, v] = (0, React.useState)(!connectionTestFunction),
+      [u, m] = React.useState(false),
+      [p, x] = React.useState(""),
+      [f, h] = React.useState(credentials?.connectorURL || ""),
+      [g, b] = React.useState(credentials?.connectorAuthToken || ""),
+      [j, v] = React.useState(!connectionTestFunction),
       y = async () => {
         m(true), x("");
         try {

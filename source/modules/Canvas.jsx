@@ -200,15 +200,15 @@ let um = [{
   type: "text-match"
 }, LINK];
 let u_ = "external-markdown-value";
-import { DraftSync } from "./CanvasParts/DraftSync.jsx";
+import "./CanvasParts/DraftSync.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-import { EditorRefView } from "./CanvasParts/EditorRefView.jsx";
+import "./CanvasParts/EditorRefView.jsx";
 var HeadlessuiReact = HeadlessuiReactImport;
 var HeadlessuiReact2 = HeadlessuiReactImport2;
 var ChevronDownIconApi = ChevronDownIconApiImport;
 var ChatStorageSection10 = ChatStorageSection10Import;
-import { LoadingOnRewriteView } from "./CanvasParts/LoadingOnRewriteView.jsx";
-import { OnSubmitOnCancelView } from "./CanvasParts/OnSubmitOnCancelView.jsx";
+import "./CanvasParts/LoadingOnRewriteView.jsx";
+import "./CanvasParts/OnSubmitOnCancelView.jsx";
 function CanvasView(e) {
   return <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} {...e}>
       {<path d={"M6 3h6a4 4 0 0 1 0 8H6zM6 11h7a5 5 0 0 1 0 10H6z"} />}
@@ -301,14 +301,14 @@ function uz() {
   }];
 }
 var CheckIconApi = CheckIconApiImport;
-import { BlockTypeOnSelectView } from "./CanvasParts/BlockTypeOnSelectView.jsx";
-import { MarkdownEditor$ } from "./CanvasParts/MarkdownEditor$.jsx";
+import "./CanvasParts/BlockTypeOnSelectView.jsx";
+import "./CanvasParts/MarkdownEditor$.jsx";
 let uK = ["@[28rem]/editor-toolbar:flex", "@[32rem]/editor-toolbar:flex", "@[36rem]/editor-toolbar:flex", "@[42rem]/editor-toolbar:flex"];
-import { ExtraFormattingRewriteActionsView } from "./CanvasParts/ExtraFormattingRewriteActionsView.jsx";
+import "./CanvasParts/ExtraFormattingRewriteActionsView.jsx";
 var ReplyIconApi = ReplyIconApiImport;
 var ReactHotToast = ReactHotToastImport;
 var MoreVerticalIconApi = MoreVerticalIconApiImport;
-import { EditorToolbar } from "./CanvasParts/EditorToolbar.jsx";
+import "./CanvasParts/EditorToolbar.jsx";
 let uV = [];
 import { createCustomBlockNode } from "./CanvasParts/CustomBlockNode.jsx";
 const CustomBlockNode = createCustomBlockNode();

@@ -27,8 +27,8 @@ SaleCouponButtonSection1 = {
     let {
         _: s
       } = (0, LinguiReact.z)(),
-      [r, a] = (0, React.useState)(false);
-    (0, React.useEffect)(() => {
+      [r, a] = React.useState(false);
+    React.useEffect(() => {
       if (!r) return;
       let e = setTimeout(() => a(false), 1500);
       return () => clearTimeout(e);

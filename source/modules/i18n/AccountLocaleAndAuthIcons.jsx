@@ -8,8 +8,7 @@ import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx
 import { LocalizationApi as LocalizationApiImport } from "../Localization.jsx";
 import * as ReactJsxRuntimePackage from "react/jsx-runtime";
 const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 let AccountLocaleAndAuthIconsApi;
 let AccountLocaleAndAuthIconsSection2;
 let AccountLocaleAndAuthIconsSection1;
@@ -57,7 +56,7 @@ AccountLocaleAndAuthIconsApi = {
   e: l
 };
 var ReactJsxRuntime = ReactJsxRuntimeImport;
-ReactImport, AccountLocaleAndAuthIconsSection2 = {
+AccountLocaleAndAuthIconsSection2 = {
   f: function ({
     fill = "currentColor",
     secondaryfill,

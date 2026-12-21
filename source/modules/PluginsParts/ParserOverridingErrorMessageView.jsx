@@ -1,5 +1,5 @@
 import { DebouncedValueHook } from "../ui/DebouncedValueHook.jsx";
-import { LinguiReact, DebouncedValueHookApi, ApiErrorTranslationsApi } from "../Plugins.jsx";
+import { LinguiReact, ApiErrorTranslationsApi } from "../Plugins.jsx";
 import * as React from "react";
 export const ParserOverridingErrorMessageView = ({
   value,
@@ -10,8 +10,8 @@ export const ParserOverridingErrorMessageView = ({
       i18n
     } = (0, LinguiReact.z)(),
     r = (0, DebouncedValueHook)(value, 300),
-    [d, o] = (0, React.useState)("");
-  return ((0, React.useEffect)(() => {
+    [d, o] = React.useState("");
+  return (React.useEffect(() => {
     try {
       o(""), r && parser(r);
     } catch (error) {

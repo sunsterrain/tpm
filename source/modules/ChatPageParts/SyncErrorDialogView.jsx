@@ -7,13 +7,13 @@ export function SyncErrorDialogView({
       i18n,
       _: s
     } = (0, Translation.z)(),
-    [a, n] = (0, React.useState)(false),
+    [a, n] = React.useState(false),
     [lastDismissedSyncErrorAt, setLastDismissedSyncErrorAt] = useLastDismissedSyncErrorAt(""),
     {
       syncDetails,
       syncStats
     } = (0, SessionApi.S)();
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     let e = syncStats?.lastSyncAt,
       t = syncDetails?.pendingChangesCount;
     if (e && t) {

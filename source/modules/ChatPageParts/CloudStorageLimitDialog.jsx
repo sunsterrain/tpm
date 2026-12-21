@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { SessionApi, useDontShowStorageLimitPopup, Locale, DialogApi, ChevronLeftIconApi, Translation, AccountSection5, AccountSection8, ChatUtilitiesApi, AccountSection12, ThemedButtonApi } from "../ChatPage.jsx";
+import { SessionApi, useDontShowStorageLimitPopup, Locale, DialogApi, Translation, AccountSection5, AccountSection8, ChatUtilitiesApi, AccountSection12 } from "../ChatPage.jsx";
 import * as React from "react";
 export function CloudStorageLimitDialog({
   data,
@@ -12,7 +12,7 @@ export function CloudStorageLimitDialog({
       syncStats,
       syncLoading
     } = (0, SessionApi.S)(),
-    [wide3, setWide3] = (0, React.useState)(false),
+    [wide3, setWide3] = React.useState(false),
     [dontShowStorageLimitPopup, setDontShowStorageLimitPopup] = useDontShowStorageLimitPopup(false),
     c = () => {
       setData(null), setWide3(false);

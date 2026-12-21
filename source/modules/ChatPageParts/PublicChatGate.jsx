@@ -1,18 +1,18 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { Locale, ThemedButtonApi, Translation, LoadingSpinnerApi } from "../ChatPage.jsx";
+import { Locale, Translation } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function PublicChatGate({
   verifyURL,
   allowMemberLogin,
   children
 }) {
-  let [a, n] = (0, React.useState)(false),
-    [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(""),
-    [d, c] = (0, React.useState)(0),
-    u = (0, React.useCallback)(async e => {
+  let [a, n] = React.useState(false),
+    [i, r] = React.useState(false),
+    [l, o] = React.useState(""),
+    [d, c] = React.useState(0),
+    u = React.useCallback(async e => {
       try {
         let t = await fetch("/api/hosted-users/public-session", {
           method: "POST",
@@ -35,7 +35,7 @@ export function PublicChatGate({
         }));
       }
     }, []);
-  return ((0, React.useEffect)(() => {
+  return (React.useEffect(() => {
     if (!verifyURL) return void u(null);
     let origin = new URL(verifyURL).origin,
       s = e => {

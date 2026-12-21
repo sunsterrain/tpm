@@ -52,7 +52,7 @@ var SkillInstallationDialogSection1 = SkillInstallationDialogSection1Import;
 var ShareIconApi = ShareIconApiImport;
 var CloseIconApi = CloseIconApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-import { SkillsZipFileInputView } from "./SkillArchiveUploaderParts/SkillsZipFileInputView.jsx";
+import "./SkillArchiveUploaderParts/SkillsZipFileInputView.jsx";
 var TabBarApi = TabBarApiImport;
 var SkillArchiveUtilitiesSection3 = SkillArchiveUtilitiesSection3Import;
 var ApiErrorTranslationsApi = ApiErrorTranslationsApiImport;

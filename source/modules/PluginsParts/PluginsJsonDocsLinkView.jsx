@@ -1,7 +1,7 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { LinguiReact, ChatRuntimeContextApi, PluginImportAndValidationApi, AccountFormStylesApi, ThemedButtonApi, StyledTextareaApi, LabeledCheckboxApi } from "../Plugins.jsx";
+import { LinguiReact, ChatRuntimeContextApi, PluginImportAndValidationApi, AccountFormStylesApi } from "../Plugins.jsx";
 import * as React from "react";
 import { PluginsGithubImportFormView } from "./PluginsGithubImportFormView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
@@ -19,11 +19,11 @@ export function PluginsJsonDocsLinkView({
     {
       serverHostConfig
     } = (0, ChatRuntimeContextApi.s)() || {},
-    [p, g] = (0, React.useState)(false),
-    [httpAction, setHttpAction] = (0, React.useState)(null),
-    b = (0, React.useMemo)(() => /"implementationType":\s*"http"/g.test(value), [value]),
-    [variables, setVariables] = (0, React.useState)([]);
-  (0, React.useEffect)(() => {
+    [p, g] = React.useState(false),
+    [httpAction, setHttpAction] = React.useState(null),
+    b = React.useMemo(() => /"implementationType":\s*"http"/g.test(value), [value]),
+    [variables, setVariables] = React.useState([]);
+  React.useEffect(() => {
     if (b && p) try {
       let t = JSON.parse(value);
       setError(""), setHttpAction(t.httpAction), setVariables([...(0, PluginImportAndValidationApi.parsedVariablesFromSpec)(t.openaiSpec, t.userSettings), ...extraHTTPActionVariables]);
@@ -33,7 +33,7 @@ export function PluginsJsonDocsLinkView({
       }));
     }
   }, [value, b, p]);
-  let [C, S] = (0, React.useState)(false);
+  let [C, S] = React.useState(false);
   return <div className={"w-full"}>
       {[<div>
           {<div className={AccountFormStylesApi.k}>

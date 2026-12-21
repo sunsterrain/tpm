@@ -1,6 +1,6 @@
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
 import { LinkIcon } from "../icons/LinkIcon.jsx";
-import { useLexicalComposerContext, $getSelection, $isRangeSelection, $findMatchingParent, $isListNode, $isHeadingNode, $isLinkNode, mergeRegister, SELECTION_CHANGE_COMMAND, $setBlocksType, $createParagraphNode, $createHeadingNode, $setSelection, TOGGLE_LINK_COMMAND, LinguiCore, CanvasView, CanvasView2, CanvasView3, CanvasView4, LinkIconApi, CanvasView5, WidthHeightView, CanvasView6, CodeFileIconApi, CanvasView7, FORMAT_TEXT_COMMAND, REMOVE_LIST_COMMAND, INSERT_UNORDERED_LIST_COMMAND, INSERT_ORDERED_LIST_COMMAND, $createQuoteNode, $createCodeNode, uz, uK, LabelActiveView, LinguiReact } from "../Canvas.jsx";
+import { useLexicalComposerContext, $getSelection, $isRangeSelection, $findMatchingParent, $isListNode, $isHeadingNode, $isLinkNode, mergeRegister, SELECTION_CHANGE_COMMAND, $setBlocksType, $createParagraphNode, $createHeadingNode, $setSelection, TOGGLE_LINK_COMMAND, LinguiCore, CanvasView, CanvasView2, CanvasView3, CanvasView4, CanvasView5, WidthHeightView, CanvasView6, CanvasView7, FORMAT_TEXT_COMMAND, REMOVE_LIST_COMMAND, INSERT_UNORDERED_LIST_COMMAND, INSERT_ORDERED_LIST_COMMAND, $createQuoteNode, $createCodeNode, uz, uK, LabelActiveView, LinguiReact } from "../Canvas.jsx";
 import * as React from "react";
 import { MarkdownEditor$ } from "./MarkdownEditor$.jsx";
 import { BlockTypeOnSelectView } from "./BlockTypeOnSelectView.jsx";
@@ -11,9 +11,9 @@ export function ExtraFormattingRewriteActionsView({
   children
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
-    divRef = (0, React.useRef)(null),
-    [s, a] = (0, React.useState)([]);
-  (0, React.useEffect)(() => {
+    divRef = React.useRef(null),
+    [s, a] = React.useState([]);
+  React.useEffect(() => {
     let e = divRef.current,
       t = () => {
         let t = Array.from(e.querySelectorAll("[data-formatting-group]")).filter(e => "none" !== getComputedStyle(e).display).map(e => e.dataset.formattingGroup);
@@ -23,16 +23,16 @@ export function ExtraFormattingRewriteActionsView({
     let n = new ResizeObserver(t);
     return n.observe(e), () => n.disconnect();
   }, []);
-  let [blockType, setBlockType] = (0, React.useState)("paragraph"),
-    [c, g] = (0, React.useState)({}),
-    [f, h] = (0, React.useState)(""),
-    [p, m] = (0, React.useState)(false),
-    [_, y] = (0, React.useState)(""),
-    b = (0, React.useRef)(null);
-  (0, React.useEffect)(() => {
+  let [blockType, setBlockType] = React.useState("paragraph"),
+    [c, g] = React.useState({}),
+    [f, h] = React.useState(""),
+    [p, m] = React.useState(false),
+    [_, y] = React.useState(""),
+    b = React.useRef(null);
+  React.useEffect(() => {
     disabled && m(false);
   }, [disabled]);
-  let x = (0, React.useCallback)(() => {
+  let x = React.useCallback(() => {
     let e = $getSelection();
     if (!$isRangeSelection(e)) return;
     let t = e.anchor.getNode(),
@@ -51,7 +51,7 @@ export function ExtraFormattingRewriteActionsView({
       link: !!r
     });
   }, []);
-  (0, React.useEffect)(() => (lexicalComposerContext.getEditorState().read(x), mergeRegister(lexicalComposerContext.registerUpdateListener(({
+  React.useEffect(() => (lexicalComposerContext.getEditorState().read(x), mergeRegister(lexicalComposerContext.registerUpdateListener(({
     editorState
   }) => editorState.read(x)), lexicalComposerContext.registerCommand(SELECTION_CHANGE_COMMAND, () => (x(), false), 1))), [lexicalComposerContext, x]);
   let v = e => {

@@ -1,5 +1,5 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import { useSyncSettingsEnabledMap, useSyncSettingsEnabledMapOpen, LinguiReact, SessionApi, ChevronRightIconApi, eM, ChatUtilitiesApi } from "../Account.jsx";
+import { useSyncSettingsEnabledMap, useSyncSettingsEnabledMapOpen, LinguiReact, SessionApi, eM, ChatUtilitiesApi } from "../Account.jsx";
 export function SettingsSyncOptionCheckboxView() {
   let [syncSettingsEnabledMap, setSyncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
     [syncSettingsEnabledMapOpen, setSyncSettingsEnabledMapOpen] = useSyncSettingsEnabledMapOpen(false),

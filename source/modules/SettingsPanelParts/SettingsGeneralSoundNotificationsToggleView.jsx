@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { useSearchEngine, useSoundMode, useEnterToSend, useReopenPreviousChat, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useQueueDelaySeconds, ChatUtilitiesApi, ConfigurableToggleSwitchApi, LinguiCore, LinguiReact } from "../SettingsPanel.jsx";
+import { useSearchEngine, useSoundMode, useEnterToSend, useReopenPreviousChat, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useQueueDelaySeconds, ChatUtilitiesApi, LinguiCore, LinguiReact } from "../SettingsPanel.jsx";
 import * as React from "react";
 export function SettingsGeneralSoundNotificationsToggleView({
   showSuggestKeywords = true
@@ -11,7 +11,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
     [autoArchiveOldChats, setAutoArchiveOldChats] = useAutoArchiveOldChats(""),
     [autoDeleteArchivedChats, setAutoDeleteArchivedChats] = useAutoDeleteArchivedChats(""),
     [queueDelaySeconds, setQueueDelaySeconds] = useQueueDelaySeconds(ChatUtilitiesApi.FA);
-  return (0, React.useMemo)(() => !["google", "ddg", "bing", "brave"].includes(searchEngine), [searchEngine]), <div>
+  return React.useMemo(() => !["google", "ddg", "bing", "brave"].includes(searchEngine), [searchEngine]), <div>
         {<div className={"space-y-4"}>
             {[<ConfigurableToggleSwitch data-element-id={"settings-general-sound-notifications-toggle"} labelOrder={"last"} size={"small"} labelClassName={"text-sm font-medium"} label={LinguiCore.f._({
         id: "Sb94-G"

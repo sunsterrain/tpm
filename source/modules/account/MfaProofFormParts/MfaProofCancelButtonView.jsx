@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import * as React from "react";
-import { MfaVerificationFormSection1, ChatUtilitiesApi, AccountFormStylesApi, WarningTriangleIconApi, ThemedButtonApi, LinguiReact, MfaVerificationFormApi, LoadingSpinnerApi } from "../MfaProofForm.jsx";
+import { MfaVerificationFormSection1, ChatUtilitiesApi, AccountFormStylesApi, LinguiReact, MfaVerificationFormApi } from "../MfaProofForm.jsx";
 export function MfaProofCancelButtonView({
   submitLabel,
   submitTheme = "blue",
@@ -22,10 +22,10 @@ export function MfaProofCancelButtonView({
   "data-element-id": O
 }) {
   let S = hasAuthenticator || allowRecoveryCode,
-    [_, L] = (0, React.useState)(canUsePasskey ? "passkey" : "code"),
-    [A, E] = (0, React.useState)(false),
-    [R, T] = (0, React.useState)(null),
-    [I, P] = (0, React.useState)(false),
+    [_, L] = React.useState(canUsePasskey ? "passkey" : "code"),
+    [A, E] = React.useState(false),
+    [R, T] = React.useState(null),
+    [I, P] = React.useState(false),
     B = I ? null : error,
     H = async e => {
       P(false), await onSubmit(e);

@@ -10,7 +10,7 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { ChatUtilitiesApi, LoadingSpinnerApi, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ReactTextareaAutosize, Locale, AccountSection8, SidebarIconButtonSection1, CheckIconApi, CloseIconApi, HeadlessuiReact, ConfirmationButtonApi, TrashIconApi, StarFilledIconApi, StarOutlineIconApi, MoreVerticalIconApi, HeadlessuiReact5, ArchiveBoxIconApi, Translation, EditPencilIconApi, TagIconApi, WidthHeightView22, OverlappingSquaresIconApi, SkillInstallationDialogSection1, WidthHeightView18, ClockSearchAndUtilityIconsSection6, DateTimeFormattingApi } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ReactTextareaAutosize, Locale, AccountSection8, SidebarIconButtonSection1, HeadlessuiReact, HeadlessuiReact5, Translation, WidthHeightView22, SkillInstallationDialogSection1, WidthHeightView18, ClockSearchAndUtilityIconsSection6, DateTimeFormattingApi } from "../../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderChatItemSelectPanel({

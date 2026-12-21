@@ -1,30 +1,30 @@
 import { renderOrgLoginPanel } from "./OrganizationLoginViews/OrgLoginPanel.jsx";
 import * as React from "react";
-import { ChatRuntimeContextApi, HostedUserProviderApi, Translation, MfaVerificationFormSection1, aF, ChatUtilitiesApi, ApiErrorTranslationsApi, az, aE, SimplewebauthnBrowser3, aP, SimplewebauthnBrowser, aT, SimplewebauthnBrowser2, CloudLoginFormSection1, AccountFormStylesApi, AccountSection3, StyledTextInputApi, WarningTriangleIconApi, ThemedButtonApi, LoadingSpinnerApi, WidthHeightView11, CloudLoginFormSection2, WidthHeightView5, ArrowRightIconApi, LoginOauthButtonView } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, HostedUserProviderApi, Translation, MfaVerificationFormSection1, aF, ChatUtilitiesApi, ApiErrorTranslationsApi, az, aE, SimplewebauthnBrowser3, aP, SimplewebauthnBrowser, aT, SimplewebauthnBrowser2, CloudLoginFormSection1 } from "../ChatPage.jsx";
 import { handlePathBody2 } from "./handlePathBody2.jsx";
 import { TrustConnection } from "./TrustConnection.jsx";
 import { MfaLogin } from "./MfaLogin.jsx";
-import { OrgLoginSsoConnectionButtonView } from "./OrgLoginSsoConnectionButtonView.jsx";
-import { OrgLoginGoogleButtonView } from "./OrgLoginGoogleButtonView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "./OrgLoginSsoConnectionButtonView.jsx";
+import "./OrgLoginGoogleButtonView.jsx";
+import "react/jsx-runtime";
 export function OrganizationLogin({
   hostConfig,
   onLoggedIn,
   defaultEmail = "",
   allowChangeEmail = true
 }) {
-  let [n, i] = (0, React.useState)(null),
-    [r, l] = (0, React.useState)(defaultEmail),
-    [o, d] = (0, React.useState)(false),
-    [c, u] = (0, React.useState)(""),
-    [m, x] = (0, React.useState)(false),
-    [p, f] = (0, React.useState)(false),
-    [b, j] = (0, React.useState)(false),
-    [v, w] = (0, React.useState)(false),
-    [y, k] = (0, React.useState)(null),
-    [N, C] = (0, React.useState)(false),
-    [_, O] = (0, React.useState)(null),
-    [S, L] = (0, React.useState)(null),
+  let [n, i] = React.useState(null),
+    [r, l] = React.useState(defaultEmail),
+    [o, d] = React.useState(false),
+    [c, u] = React.useState(""),
+    [m, x] = React.useState(false),
+    [p, f] = React.useState(false),
+    [b, j] = React.useState(false),
+    [v, w] = React.useState(false),
+    [y, k] = React.useState(null),
+    [N, C] = React.useState(false),
+    [_, O] = React.useState(null),
+    [S, L] = React.useState(null),
     M = (0, ChatRuntimeContextApi.s)(),
     {
       user
@@ -34,22 +34,22 @@ export function OrganizationLogin({
       _: P
     } = (0, Translation.z)(),
     D = !!hostConfig.emailLoginCaptchaRequired,
-    [U, R] = (0, React.useState)(""),
-    [z, F] = (0, React.useState)(false),
-    [refreshKey, setRefreshKey] = (0, React.useState)(0),
-    [W, G] = (0, React.useState)(false),
-    K = (0, React.useCallback)(() => F(true), []),
-    V = (0, React.useCallback)(e => {
+    [U, R] = React.useState(""),
+    [z, F] = React.useState(false),
+    [refreshKey, setRefreshKey] = React.useState(0),
+    [W, G] = React.useState(false),
+    K = React.useCallback(() => F(true), []),
+    V = React.useCallback(e => {
       R(e), e && G(false);
     }, []),
     Y = !D || z || !!U,
-    J = (0, React.useRef)(null),
-    Z = (0, React.useRef)(null);
-  (0, React.useEffect)(() => {
+    J = React.useRef(null),
+    Z = React.useRef(null);
+  React.useEffect(() => {
     l(defaultEmail), setTimeout(() => {
       Z.current?.focus();
     }, []);
-  }, [defaultEmail]), (0, React.useEffect)(() => {
+  }, [defaultEmail]), React.useEffect(() => {
     new URL(window.location.href).searchParams.get("trylogin") && f(true);
   }, []);
   let X = async () => {
@@ -62,9 +62,9 @@ export function OrganizationLogin({
     });
     return !!e && !!json.pending && (O(json), true);
   };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     new URL(window.location.href).searchParams.get("mfa") ? X() : window.sessionStorage.removeItem(aF);
-  }, []), (0, React.useEffect)(() => {
+  }, []), React.useEffect(() => {
     new URL(window.location.href).searchParams.get("connectionTrust") && (async () => {
       try {
         let e = await fetch("/api/hosted-users/connection-trust"),
@@ -238,23 +238,23 @@ export function OrganizationLogin({
       onSignedIn,
       onAttemptStart
     }) {
-      let [a, n] = (0, React.useState)(true),
-        [i, r] = (0, React.useState)(false),
-        [l, o] = (0, React.useState)(""),
-        [d, c] = (0, React.useState)(0),
-        u = (0, React.useRef)(0),
-        m = (0, React.useRef)(false),
-        h = (0, React.useRef)(null),
-        x = (0, React.useRef)(onSignedIn);
+      let [a, n] = React.useState(true),
+        [i, r] = React.useState(false),
+        [l, o] = React.useState(""),
+        [d, c] = React.useState(0),
+        u = React.useRef(0),
+        m = React.useRef(false),
+        h = React.useRef(null),
+        x = React.useRef(onSignedIn);
       x.current = onSignedIn;
-      let p = (0, React.useRef)(onAttemptStart);
+      let p = React.useRef(onAttemptStart);
       p.current = onAttemptStart;
-      let f = (0, React.useCallback)(() => c(e => e + 1), []);
-      (0, React.useEffect)(() => {
+      let f = React.useCallback(() => c(e => e + 1), []);
+      React.useEffect(() => {
         n((0, MfaVerificationFormSection1.h)());
       }, []);
       let g = !!enabled && a,
-        b = (0, React.useCallback)(async e => {
+        b = React.useCallback(async e => {
           r(true), o(""), p.current?.();
           let {
             ok: t,
@@ -267,7 +267,7 @@ export function OrganizationLogin({
           });
           return t ? (x.current?.(), true) : (r(false), o(aE(json)), f(), false);
         }, [f]);
-      return (0, React.useEffect)(() => {
+      return React.useEffect(() => {
         if (!g) return;
         let e = false,
           t = u.current,
@@ -342,7 +342,7 @@ export function OrganizationLogin({
       onSignedIn: ea,
       onAttemptStart: () => i("")
     }),
-    eu = (0, React.useRef)(""),
+    eu = React.useRef(""),
     {
       isQueued,
       requestSend,
@@ -357,7 +357,7 @@ export function OrganizationLogin({
     ep = () => {
       r && (eu.current = r, requestSend());
     },
-    ef = (0, React.useCallback)(() => {
+    ef = React.useCallback(() => {
       G(true), cancelQueuedSend();
     }, [cancelQueuedSend]),
     eg = m || ec.signingIn,

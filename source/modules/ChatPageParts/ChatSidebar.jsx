@@ -2,16 +2,16 @@ import { LazyRenderContainer } from "../ui/LazyRenderContainer.jsx";
 import { renderSidebarBeginningPart } from "./ChatSidebarViews/SidebarBeginningPart.jsx";
 import { renderSidebarMiddlePart } from "./ChatSidebarViews/SidebarMiddlePart.jsx";
 import * as React from "react";
-import { useFolderCategoryExpanded, useFolderList4, cP, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, uc, SidebarThemeHookApi, ApplicationConstantsApi, useSidebarColorHue, ChatUtilitiesApi, uE, InteractionHooksApi, InstalledModelsHookApi, uT, ProviderCatalogApi, DepthView, Translation, LazyRenderContainerApi, SidebarChatItem, UuidUtilitiesApi, Locale, RightToLeftLayoutUtilitiesApi, SidebarIconButtonSection1, MirrorInRtlWidthView, ClockSearchAndUtilityIconsSection1, CloseIconApi, AccountSection1, ListLayoutIconApi, ReactIconsMediumPackApi, HeadlessuiReact, ChevronDownIconApi, HeadlessuiReact5, WidthHeightView22, ArchiveBoxIconApi, SkillInstallationDialogSection1, WidthHeightView18, TrashIconApi, ChatPageView25, ChevronLeftIconApi, ChevronRightIconApi, WidthHeightView21, MoreVerticalIconApi, FillSecondaryfillView7, FillSecondaryfillView8, DataView, NavSecuritySectionView } from "../ChatPage.jsx";
+import { useFolderCategoryExpanded, useFolderList4, cP, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, uc, SidebarThemeHookApi, ApplicationConstantsApi, useSidebarColorHue, ChatUtilitiesApi, uE, InteractionHooksApi, InstalledModelsHookApi, uT, ProviderCatalogApi, DepthView, Translation, SidebarChatItem, UuidUtilitiesApi, Locale, RightToLeftLayoutUtilitiesApi, NavSecuritySectionView } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { DataCustomHandlePositionView } from "./DataCustomHandlePositionView.jsx";
 import { ChatFolder } from "./ChatFolder.jsx";
 import { FolderRenderHeaderView } from "./FolderRenderHeaderView.jsx";
-import { IconIconPositionView } from "./IconIconPositionView.jsx";
-import { WidthHeightView7 } from "./WidthHeightView7.jsx";
-import { UserProfileImageView } from "./UserProfileImageView.jsx";
-import { ChatFilterSort } from "./ChatFilterSort.jsx";
-import { SetFolderOpenStateSetFolderListView } from "./SetFolderOpenStateSetFolderListView.jsx";
+import "./IconIconPositionView.jsx";
+import "./WidthHeightView7.jsx";
+import "./UserProfileImageView.jsx";
+import "./ChatFilterSort.jsx";
+import "./SetFolderOpenStateSetFolderListView.jsx";
 import { RemindUnsyncedChatsReviewButtonView } from "./RemindUnsyncedChatsReviewButtonView.jsx";
 import { OnboardingChecklist } from "./OnboardingChecklist.jsx";
 import { ApiKeysUnlockButtonView } from "./ApiKeysUnlockButtonView.jsx";
@@ -21,7 +21,7 @@ import { FolderSelectDialogView } from "./FolderSelectDialogView.jsx";
 import { FolderDeleteDialogView } from "./FolderDeleteDialogView.jsx";
 import { ChatTagsDialogView } from "./ChatTagsDialogView.jsx";
 export function createChatSidebar() {
-  return (0, React.memo)(function ({
+  return React.memo(function ({
     chats,
     syncFailureReasonByChatID,
     searchChats,
@@ -61,26 +61,26 @@ export function createChatSidebar() {
     setOpenSecurityPopup
   }) {
     let [folderCategoryExpanded, setFolderCategoryExpanded] = useFolderCategoryExpanded(true),
-      [W, H] = (0, React.useState)(false),
-      [K, V] = (0, React.useState)(""),
-      [Y, J] = (0, React.useState)(null),
+      [W, H] = React.useState(false),
+      [K, V] = React.useState(""),
+      [Y, J] = React.useState(null),
       [folderList4, setFolderList4] = useFolderList4([]),
-      Q = (0, React.useCallback)(e => {
+      Q = React.useCallback(e => {
         setFolderList4(t => cP("function" == typeof e ? e(t) : e));
       }, [setFolderList4]),
       [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]),
-      [es, ea] = (0, React.useState)(null),
+      [es, ea] = React.useState(null),
       [compactSidebarLine] = useCompactSidebarLine(false),
       [savedFolderOpenState, setSavedFolderOpenState] = useSavedFolderOpenState({}),
       [selectedChatSortOption, setSelectedChatSortOption] = useSelectedChatSortOption(uc),
-      [ed, ec] = (0, React.useState)(null),
-      [eu, em] = (0, React.useState)(null),
-      [chat, setChat] = (0, React.useState)(null),
-      [ep, eg] = (0, React.useState)(new Set()),
+      [ed, ec] = React.useState(null),
+      [eu, em] = React.useState(null),
+      [chat, setChat] = React.useState(null),
+      [ep, eg] = React.useState(new Set()),
       [eb] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
       [sidebarColorHue] = useSidebarColorHue(ChatUtilitiesApi.zB),
       ev = Number.isInteger(hostConfig?.sidebarColorHue) ? hostConfig.sidebarColorHue : sidebarColorHue,
-      ew = (0, React.useCallback)(({
+      ew = React.useCallback(({
         onFolderSelected,
         excludedFolderIDs = []
       }) => {
@@ -89,14 +89,14 @@ export function createChatSidebar() {
           excludedFolderIDs
         });
       }, []),
-      ey = (0, React.useCallback)(e => {
+      ey = React.useCallback(e => {
         ew({
           onFolderSelected: async t => {
             await moveChatsToFolder([e.id], "ROOT" === t ? null : t);
           }
         });
       }, [ew, moveChatsToFolder]),
-      ek = (0, React.useCallback)((e, t) => {
+      ek = React.useCallback((e, t) => {
         Q(s => {
           let a = (0, ChatUtilitiesApi.asArray)(s).findIndex(t => t.id === e);
           if (-1 === a) return s;
@@ -109,7 +109,7 @@ export function createChatSidebar() {
           }, n;
         });
       }, [Q]),
-      eN = (0, React.useCallback)(e => {
+      eN = React.useCallback(e => {
         let t = (e, s) => {
             let a = [];
             for (let n of s.filter(t => t.parentID === e)) a.push(n.id), a.push(...t(n.id, s));
@@ -123,23 +123,23 @@ export function createChatSidebar() {
           excludedFolderIDs: [e.id, ...s]
         });
       }, [ew, ek, folderList4]),
-      eC = (0, React.useCallback)(async e => {
+      eC = React.useCallback(async e => {
         ed?.onFolderSelected && (await ed.onFolderSelected(e)), ec(null);
       }, [ed]),
-      e_ = (0, React.useMemo)(() => chats.filter(e => viewArchivedChats ? e.archivedAt : !e.archivedAt), [chats, viewArchivedChats]),
-      eO = (0, React.useMemo)(() => chats.filter(e => e.archivedAt), [chats]),
-      eS = (0, React.useMemo)(() => uE(e_, selectedChatSortOption), [e_, selectedChatSortOption]),
-      [eL, eM] = (0, React.useState)({
+      e_ = React.useMemo(() => chats.filter(e => viewArchivedChats ? e.archivedAt : !e.archivedAt), [chats, viewArchivedChats]),
+      eO = React.useMemo(() => chats.filter(e => e.archivedAt), [chats]),
+      eS = React.useMemo(() => uE(e_, selectedChatSortOption), [e_, selectedChatSortOption]),
+      [eL, eM] = React.useState({
         filteredChats: eS,
         highlighted: {}
       }),
       eI = (0, InteractionHooksApi.k)(K, 500),
-      [tags, setTags] = (0, React.useState)([]),
-      [selectedModelIDs, setSelectedModelIDs] = (0, React.useState)([]),
+      [tags, setTags] = React.useState([]),
+      [selectedModelIDs, setSelectedModelIDs] = React.useState([]),
       {
         allModels
       } = (0, InstalledModelsHookApi.f)(),
-      eU = (0, React.useMemo)(() => {
+      eU = React.useMemo(() => {
         let e = new Map();
         for (let t of e_) for (let s of uT(t)) {
           if (!s || e.has(s)) continue;
@@ -154,26 +154,26 @@ export function createChatSidebar() {
         return Array.from(e.values()).sort((e, t) => e.title.localeCompare(t.title));
       }, [e_, allModels]),
       eR = (0, InteractionHooksApi.l)(),
-      [eF, eB] = (0, React.useState)(false),
-      [eq, eW] = (0, React.useState)([]),
-      [eH, eG] = (0, React.useState)({}),
-      [eK, eV] = (0, React.useState)([]),
-      [e$, eY] = (0, React.useState)(false);
-    (0, React.useEffect)(() => {
+      [eF, eB] = React.useState(false),
+      [eq, eW] = React.useState([]),
+      [eH, eG] = React.useState({}),
+      [eK, eV] = React.useState([]),
+      [e$, eY] = React.useState(false);
+    React.useEffect(() => {
       let e;
       if (e$) return e = setTimeout(() => {
         eY(false);
       }, 2e3), () => {
         clearTimeout(e);
       };
-    }, [e$]), (0, React.useEffect)(() => {
+    }, [e$]), React.useEffect(() => {
       H(true);
-    }, []), (0, React.useEffect)(() => {
+    }, []), React.useEffect(() => {
       !eR && K.trim().length < 2 && eM({
         filteredChats: eS,
         highlighted: {}
       });
-    }, [eS, K]), (0, React.useEffect)(() => {
+    }, [eS, K]), React.useEffect(() => {
       eR || (async () => {
         if (eI.trim().length >= 2) {
           let e = await searchChats(eI, {
@@ -204,12 +204,12 @@ export function createChatSidebar() {
           }, a;
         });
       },
-      eX = (0, React.useCallback)((e, t) => {
+      eX = React.useCallback((e, t) => {
         let s = [];
         for (let a of t.filter(t => t.parentID === e)) s.push(a.id), s.push(...eX(a.id, t));
         return s;
       }, []),
-      eQ = (0, React.useCallback)(e => {
+      eQ = React.useCallback(e => {
         let t = [e, ...eX(e, (0, ChatUtilitiesApi.asArray)(folderList4))],
           s = e_.filter(e => t.includes(e.folderID)),
           a = t.length - 1;
@@ -218,7 +218,7 @@ export function createChatSidebar() {
           subfoldersCount: a
         };
       }, [eX, folderList4, e_]),
-      e0 = (0, React.useCallback)(e => {
+      e0 = React.useCallback(e => {
         let t = [e, ...eX(e, (0, ChatUtilitiesApi.asArray)(folderList4))];
         setDeletedFolderIDs(e => [...e, ...t]), Q((0, ChatUtilitiesApi.asArray)(folderList4).filter(e => !t.includes(e.id)));
         let s = e_.filter(e => t.includes(e.folderID)).map(e => e.id);
@@ -227,7 +227,7 @@ export function createChatSidebar() {
       e1 = () => {
         eB(false), eW([]);
       },
-      e2 = (0, React.useCallback)((e, t) => {
+      e2 = React.useCallback((e, t) => {
         let s = es ? eK.findIndex(e => e === es) : -1,
           a = eK.findIndex(t => t === e);
         t.shiftKey && -1 !== s && s !== a ? eW(e => {
@@ -237,16 +237,16 @@ export function createChatSidebar() {
           return n && (i = [...i, ...t]), i;
         }) : eW(t => t.includes(e) ? t.filter(t => t !== e) : [...t, e]), ea(e);
       }, [eK, es, eq]),
-      e5 = (0, React.useMemo)(() => eF ? (e, t) => {
+      e5 = React.useMemo(() => eF ? (e, t) => {
         eF && e2(e.id, t);
       } : null, [e2, eF]),
-      e4 = (0, React.useCallback)(e => onDeleteChats([e]), [onDeleteChats]),
-      e3 = (0, React.useCallback)(e => setTags([e]), []),
-      e6 = (0, React.useCallback)(e => {
+      e4 = React.useCallback(e => onDeleteChats([e]), [onDeleteChats]),
+      e3 = React.useCallback(e => setTags([e]), []),
+      e6 = React.useCallback(e => {
         setChat(e);
       }, []),
-      e7 = (0, React.useCallback)(e => onExportChats([e]), [onExportChats]),
-      e8 = (0, React.useCallback)(e => {
+      e7 = React.useCallback(e => onExportChats([e]), [onExportChats]),
+      e8 = React.useCallback(e => {
         (onChatSelected(e, {
           search: K
         }), (0, ChatUtilitiesApi.isWideViewport)()) ? e.id === chatID && (setSidebarOpen(false), setTimeout(() => {
@@ -257,7 +257,7 @@ export function createChatSidebar() {
       {
         filteredChats,
         highlighted
-      } = (0, React.useMemo)(() => {
+      } = React.useMemo(() => {
         let e = tags.map(e => e.name),
           t = eL.filteredChats.filter(t => {
             let s = !e.length || t.tags?.find(t => e.includes(t.name)),
@@ -269,7 +269,7 @@ export function createChatSidebar() {
           filteredChats: t
         };
       }, [eL, tags, selectedModelIDs]),
-      ta = (0, React.useMemo)(() => {
+      ta = React.useMemo(() => {
         let e = {
           ROOT: []
         };
@@ -278,23 +278,23 @@ export function createChatSidebar() {
           t.folderID && e[t.folderID] ? e[t.folderID].push(t) : e.ROOT.push(t);
         }), e;
       }, [filteredChats, folderList4]),
-      tn = (0, React.useMemo)(() => (0, ChatUtilitiesApi.Jc)((0, ChatUtilitiesApi.asArray)(folderList4)).map(e => {
+      tn = React.useMemo(() => (0, ChatUtilitiesApi.Jc)((0, ChatUtilitiesApi.asArray)(folderList4)).map(e => {
         let t = (ta[e.id] || []).length + (e.children?.length || 0);
         return {
           ...e,
           childrenCount: t
         };
       }), [folderList4, ta]),
-      ti = (0, React.useCallback)(e => {
+      ti = React.useCallback(e => {
         if (!e.parentID) return true;
         let t = tn.find(t => t.id === e.parentID);
         return !t || !!savedFolderOpenState[t.id] && ti(t);
       }, [tn, savedFolderOpenState]),
-      tr = (0, React.useMemo)(() => tn.filter(e => ti(e)).filter(e => {
+      tr = React.useMemo(() => tn.filter(e => ti(e)).filter(e => {
         let t = ta[e.id] || [];
         return !K && !tags.length && !selectedModelIDs.length && !viewArchivedChats || !!t.length;
       }), [tn, ta, ti, K, tags, selectedModelIDs, viewArchivedChats]),
-      tl = (0, React.useCallback)(e => {
+      tl = React.useCallback(e => {
         let t = eQ(e.id);
         0 === t.chatsCount && 0 === t.subfoldersCount ? e0(e.id) : em({
           folder: e,
@@ -303,8 +303,8 @@ export function createChatSidebar() {
           }
         });
       }, [eQ, e0]),
-      to = (0, React.useMemo)(() => chats.find(e => e.id === chatID), [chats, chatID]);
-    if ((0, React.useEffect)(() => {
+      to = React.useMemo(() => chats.find(e => e.id === chatID), [chats, chatID]);
+    if (React.useEffect(() => {
       if (!to) return;
       let e = to.folderID && ta[to.folderID] ? to.folderID : "ROOT",
         t = (ta[e] || [])?.findIndex(e => e.id === to.id);
@@ -320,7 +320,7 @@ export function createChatSidebar() {
           end: Math.min(ta[e].length - 1, t + 20)
         }
       }));
-    }, [ta, to, eH]), (0, React.useEffect)(() => {
+    }, [ta, to, eH]), React.useEffect(() => {
       eV(() => [...(0, ChatUtilitiesApi.asArray)(folderList4).map(e => ta[e.id] || []), ta.ROOT || []].flat().map(e => e.id));
     }, [ta, folderList4]), !W) return null;
     let td = K.trim().length >= 2,

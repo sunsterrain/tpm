@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { LinguiReact, ThemedButtonApi, et } from "../Settings.jsx";
+import { LinguiReact, et } from "../Settings.jsx";
 export function PromptLibraryEmptyCreateButtonView({
   canAddNew,
   onAddClick,

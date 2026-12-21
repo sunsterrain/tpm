@@ -1,6 +1,6 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { HostedUserProviderApi, DialogApi, ThemedButtonApi, ArrowRightIconApi } from "../ChatPage.jsx";
+import { HostedUserProviderApi, DialogApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 export function AdminAuthDialog({
@@ -13,7 +13,7 @@ export function AdminAuthDialog({
       user
     } = (0, HostedUserProviderApi.y)(),
     i = !!hostConfig.orgHadTrial;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     open && r();
   }, [open]);
   let r = async () => {

@@ -1,10 +1,10 @@
 import { renderPluginsNavMenuButton } from "./EnabledPluginsViews/PluginsNavMenuButton.jsx";
-import { SkillArchiveUtilitiesApi, useKeyboardShortcuts5, ChatUtilitiesApi, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs, Locale, ChatUtilitiesSection1, PluginIconApi, HeadlessuiReact, ModularGridIconApi, ChevronDownIconApi, HeadlessuiReact5, SearchInputApi, WidthHeightView2, WidthHeightView19, Translation, HeadlessuiReact9, HeroiconsReact24Outline, SettingsGearIconApi, ChatPageView15, ConfigurableToggleSwitchApi } from "../ChatPage.jsx";
+import { SkillArchiveUtilitiesApi, useKeyboardShortcuts5, ChatUtilitiesApi, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs, Locale, ChatUtilitiesSection1, PluginIconApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { PluginsNavPluginMenuItemView } from "./PluginsNavPluginMenuItemView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PluginPresetDialog } from "./PluginPresetDialog.jsx";
-import { PluginPresetMenuItemView } from "./PluginPresetMenuItemView.jsx";
+import "react/jsx-runtime";
+import "./PluginPresetDialog.jsx";
+import "./PluginPresetMenuItemView.jsx";
 export function EnabledPlugins({
   onOpenPluginSettings,
   allowModifyPlugins,
@@ -24,16 +24,16 @@ export function EnabledPlugins({
       enabledPluginsMap,
       setEnabledPluginsMap
     } = (0, SkillArchiveUtilitiesApi.f)(),
-    [b, j] = (0, React.useState)(""),
-    [v, w] = (0, React.useState)(enabledPluginsMap),
-    y = (0, React.useRef)(null),
+    [b, j] = React.useState(""),
+    [v, w] = React.useState(enabledPluginsMap),
+    y = React.useRef(null),
     [keyboardShortcuts5] = useKeyboardShortcuts5(ChatUtilitiesApi.keyboardShortcuts),
-    [preset, setPreset] = (0, React.useState)(null),
-    _ = (0, React.useMemo)(() => [...(0, ChatUtilitiesApi.ZL)(allPlugins, b)].sort((e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin)), [allPlugins, b]),
-    O = (0, React.useMemo)(() => _.filter(e => v[e.id]?.enabled), [_, v]),
-    S = (0, React.useMemo)(() => _.filter(e => !v[e.id]?.enabled), [_, v]),
-    L = (0, React.useMemo)(() => S.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType), [S]),
-    M = (0, React.useMemo)(() => new Set(Array.isArray(availableProviderToolIDs) ? availableProviderToolIDs.filter(Boolean) : []), [availableProviderToolIDs]),
+    [preset, setPreset] = React.useState(null),
+    _ = React.useMemo(() => [...(0, ChatUtilitiesApi.ZL)(allPlugins, b)].sort((e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin)), [allPlugins, b]),
+    O = React.useMemo(() => _.filter(e => v[e.id]?.enabled), [_, v]),
+    S = React.useMemo(() => _.filter(e => !v[e.id]?.enabled), [_, v]),
+    L = React.useMemo(() => S.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType), [S]),
+    M = React.useMemo(() => new Set(Array.isArray(availableProviderToolIDs) ? availableProviderToolIDs.filter(Boolean) : []), [availableProviderToolIDs]),
     I = e => selectedMultimodelIDs?.length && getModelInfo && e ? selectedMultimodelIDs.map(e => getModelInfo(e)).filter(Boolean).filter(t => !(Array.isArray(t.providerTools) ? t.providerTools : []).includes(e)).map(e => e.title || e.id) : [],
     A = allPlugins.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType && I(e.providerToolID).length > 0).map(e => e.uuid),
     {
@@ -133,13 +133,13 @@ export function EnabledPlugins({
       title: nextPresetTitle,
       pluginUUIDs: enabledPluginUUIDs
     }),
-    W = (0, React.useMemo)(() => {
+    W = React.useMemo(() => {
       let e = b.trim().toLowerCase();
       return pluginPresets.filter(t => t.title.toLowerCase().includes(e));
     }, [pluginPresets, b]),
-    H = (0, React.useMemo)(() => S.filter(e => "PLUGIN_TYPE_MCP" === e.pluginType || "PLUGIN_TYPE_MCP_HTTP" === e.pluginType), [S]),
-    G = (0, React.useMemo)(() => S.filter(e => e.pluginType === ChatUtilitiesSection1.r), [S]),
-    K = (0, React.useMemo)(() => S.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilitiesSection1.r), [S]),
+    H = React.useMemo(() => S.filter(e => "PLUGIN_TYPE_MCP" === e.pluginType || "PLUGIN_TYPE_MCP_HTTP" === e.pluginType), [S]),
+    G = React.useMemo(() => S.filter(e => e.pluginType === ChatUtilitiesSection1.r), [S]),
+    K = React.useMemo(() => S.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilitiesSection1.r), [S]),
     V = {
       ...ChatUtilitiesApi.keyboardShortcuts,
       ...keyboardShortcuts5

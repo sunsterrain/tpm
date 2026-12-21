@@ -31,7 +31,7 @@ ChatTitleRegenerationApi = {
     onRegenerateTitleClicked,
     containerClassName
   }) {
-    let [c, u] = (0, React.useState)(false),
+    let [c, u] = React.useState(false),
       g = async () => {
         if (!c && onRegenerateTitleClicked) {
           u(true);

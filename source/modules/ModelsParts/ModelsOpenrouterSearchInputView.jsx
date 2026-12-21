@@ -1,6 +1,6 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
-import { LinguiReact, SearchInputApi, LabeledCheckboxApi } from "../Models.jsx";
+import { LinguiReact } from "../Models.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ModelsOpenrouterSearchInputView({
@@ -11,8 +11,8 @@ export function ModelsOpenrouterSearchInputView({
   let {
       _: i
     } = (0, LinguiReact.z)(),
-    [d, r] = (0, React.useState)(""),
-    n = (0, React.useMemo)(() => "" === d ? models : models.filter(e => e?.title?.toLowerCase().includes(d.toLowerCase()) || e?.modelID?.toLowerCase().includes(d.toLowerCase())), [models, d]),
+    [d, r] = React.useState(""),
+    n = React.useMemo(() => "" === d ? models : models.filter(e => e?.title?.toLowerCase().includes(d.toLowerCase()) || e?.modelID?.toLowerCase().includes(d.toLowerCase())), [models, d]),
     u = n.length > 0 && n.every(e => selectedOrModels.includes(e));
   return <div className={"w-full flex flex-col gap-3"}>
       {[<SearchInput data-element-id={"models-openrouter-search-input"} placeholder={i({

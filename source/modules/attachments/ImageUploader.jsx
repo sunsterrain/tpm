@@ -59,8 +59,8 @@ ImageUploaderApi = {
       {
         uploadFileToCurrentUserStorage
       } = (0, ModelResponseSection1.f)(),
-      inputRef = (0, React.useRef)(null),
-      [f, j] = (0, React.useState)(false),
+      inputRef = React.useRef(null),
+      [f, j] = React.useState(false),
       v = e => {
         j(e), onLoadingStateChanged?.(e);
       },

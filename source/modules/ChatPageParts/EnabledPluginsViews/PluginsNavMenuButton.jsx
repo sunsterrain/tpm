@@ -3,7 +3,7 @@ import { SettingsGearIcon } from "../../icons/SettingsGearIcon.jsx";
 import { SearchInput } from "../../ui/SearchInput.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ModularGridIcon } from "../../icons/ModularGridIcon.jsx";
-import { HeadlessuiReact, ChatUtilitiesApi, Locale, ModularGridIconApi, ChevronDownIconApi, HeadlessuiReact5, SearchInputApi, WidthHeightView2, WidthHeightView19, Translation, HeadlessuiReact9, HeroiconsReact24Outline, SettingsGearIconApi, ChatPageView15, ConfigurableToggleSwitchApi } from "../../ChatPage.jsx";
+import { HeadlessuiReact, ChatUtilitiesApi, Locale, HeadlessuiReact5, WidthHeightView2, WidthHeightView19, Translation, HeadlessuiReact9, HeroiconsReact24Outline, PlatformShortcut } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
@@ -177,9 +177,9 @@ export function renderPluginsNavMenuButton({
                                         </span>, <span className={"truncate"}>
                                           {<Translation.O id={"ohUJJM"} />}
                                         </span>, allowModifyPlugins && V?.togglePlugins ? <span className={"ms-1 text-slate-500 dark:text-slate-400 text-xs"}>
-                                            {<ChatPageView15 showBracket={true}>
+                                            {<PlatformShortcut showBracket={true}>
                                                 {"⌘⌥" + V.togglePlugins}
-                                              </ChatPageView15>}
+                                              </PlatformShortcut>}
                                           </span> : null]}
                                     </div>, allowModifyPlugins ? <span data-element-id={"plugins-nav-activate-panel"} onClick={e => e.stopPropagation()}>
                                         {<ConfigurableToggleSwitch data-element-id={"plugins-nav-activate-toggle"} enabled={activatePlugins} setEnabled={setActivatePlugins} />}

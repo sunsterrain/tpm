@@ -1,5 +1,5 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { Translation, useFinalizeResponseSettings, ApplicationConstantsApi, ServerHostConfigContextApi, EditPencilIconApi, ChatUtilitiesApi } from "../ChatPage.jsx";
+import { Translation, useFinalizeResponseSettings, ApplicationConstantsApi, ServerHostConfigContextApi, ChatUtilitiesApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
 export function FinalizeResponseResetPromptButtonView({
@@ -14,8 +14,8 @@ export function FinalizeResponseResetPromptButtonView({
     }),
     n = (0, ServerHostConfigContextApi.H)(),
     i = n?.metadata?.finalizeResponsePrompt?.trim() || finalizeResponseSettings?.prompt?.trim() || ApplicationConstantsApi.h,
-    [r, l] = (0, React.useState)(i),
-    [o, d] = (0, React.useState)(false);
+    [r, l] = React.useState(i),
+    [o, d] = React.useState(false);
   return <div className={"space-y-3"}>
       {[o ? <div className={"space-y-2"}>
             {[<div className={"text-sm font-medium text-slate-900 dark:text-white space-x-1"}>

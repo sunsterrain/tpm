@@ -16,8 +16,8 @@ let useThemeMode = (0, LocalStateApi.f)("useThemeMode");
 ThemeApi = {
   f: () => {
     let [themeMode, setThemeMode] = useThemeMode("system"),
-      [o, i] = (0, React.useState)(typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    return (0, React.useEffect)(() => {
+      [o, i] = React.useState(typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    return React.useEffect(() => {
       if ("system" === themeMode) try {
         let e = e => {
             i(e.matches);

@@ -8,14 +8,14 @@ export function DraftSync({
   onNormalizationWarning
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
-    o = (0, React.useRef)(value);
-  return (0, React.useEffect)(() => {
+    o = React.useRef(value);
+  return React.useEffect(() => {
     enabled && o.current !== value && (o.current = value, lexicalComposerContext.getEditorState().read(() => $convertToMarkdownString(um)) !== value && lexicalComposerContext.update(() => {
       $convertFromMarkdownString(value, um), $setSelection(null);
     }, {
       tag: u_
     }));
-  }, [lexicalComposerContext, value, enabled]), (0, React.useEffect)(() => enabled ? lexicalComposerContext.registerUpdateListener(({
+  }, [lexicalComposerContext, value, enabled]), React.useEffect(() => enabled ? lexicalComposerContext.registerUpdateListener(({
     editorState,
     prevEditorState,
     dirtyElements,

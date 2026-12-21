@@ -252,18 +252,18 @@ MfaVerificationFormSection1 = {
     let {
         _: O
       } = (0, LinguiReact.z)(),
-      [S, _] = (0, React.useState)(allowAuthenticator ? "totp" : "recovery_code"),
+      [S, _] = React.useState(allowAuthenticator ? "totp" : "recovery_code"),
       L = allowRecoveryCode && allowAuthenticator,
-      [A, E] = (0, React.useState)(""),
-      R = (0, React.useRef)(null),
-      T = (0, React.useId)(),
-      I = (0, React.useId)(),
-      P = (0, React.useId)(),
+      [A, E] = React.useState(""),
+      R = React.useRef(null),
+      T = React.useId(),
+      I = React.useId(),
+      P = React.useId(),
       B = "recovery_code" === S,
       H = B ? A.trim().length > 0 : 6 === A.length;
-    return (0, React.useEffect)(() => {
+    return React.useEffect(() => {
       R.current?.focus();
-    }, [S]), (0, React.useEffect)(() => {
+    }, [S]), React.useEffect(() => {
       error && (R.current?.focus(), R.current?.select());
     }, [error]), <form data-element-id={C} onSubmit={e => {
       e.preventDefault(), !H || loading || disabled || onSubmit({

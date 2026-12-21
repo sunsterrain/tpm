@@ -1,7 +1,7 @@
 import { renderCloudSyncPaddleSubscriptionItem } from "./CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx";
-import { LinguiReact, T, ApplicationConstantsApi, handleI18nInterval, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, ew, ek, S, R, ThemedButtonApi, LoadingSpinnerApi, L, A, DialogApi, LinguiCore, ReactIconsSevenGlyphPackApi } from "../Account.jsx";
+import { LinguiReact, T, ApplicationConstantsApi, handleI18nInterval, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, ew, ek, S } from "../Account.jsx";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 export function CloudSubscription({
   subscription
 }) {
@@ -9,20 +9,20 @@ export function CloudSubscription({
       i18n
     } = (0, LinguiReact.z)(),
     i = T(i18n),
-    [r, n] = (0, React.useState)(false),
-    [d, o] = (0, React.useState)(""),
-    [c, u] = (0, React.useState)(false),
-    [x, m] = (0, React.useState)("select"),
-    [h, f] = (0, React.useState)(null),
-    [p, b] = (0, React.useState)(false),
-    [g, j] = (0, React.useState)(""),
-    [v, y] = (0, React.useState)(null),
-    [w, N] = (0, React.useState)(false),
-    [C, O] = (0, React.useState)(""),
-    [_, I] = (0, React.useState)(1),
-    divRef = (0, React.useRef)(null),
-    [B, H] = (0, React.useState)(0),
-    [U, z] = (0, React.useState)(null),
+    [r, n] = React.useState(false),
+    [d, o] = React.useState(""),
+    [c, u] = React.useState(false),
+    [x, m] = React.useState("select"),
+    [h, f] = React.useState(null),
+    [p, b] = React.useState(false),
+    [g, j] = React.useState(""),
+    [v, y] = React.useState(null),
+    [w, N] = React.useState(false),
+    [C, O] = React.useState(""),
+    [_, I] = React.useState(1),
+    divRef = React.useRef(null),
+    [B, H] = React.useState(0),
+    [U, z] = React.useState(null),
     W = subscription?.items || [],
     G = W[0] || null,
     q = G?.price?.id,

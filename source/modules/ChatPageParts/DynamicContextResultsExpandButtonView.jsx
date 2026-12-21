@@ -2,7 +2,7 @@ import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { Translation, ChatUtilitiesApi, CloseIconApi, LoadingSpinnerApi, DocumentIconApi, CheckIconApi, nu, Locale, DialogApi, ResultView } from "../ChatPage.jsx";
+import { Translation, ChatUtilitiesApi, nu, Locale, DialogApi, ResultView } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function DynamicContextResultsExpandButtonView({
@@ -11,8 +11,8 @@ export function DynamicContextResultsExpandButtonView({
   let {
       i18n
     } = (0, Translation.z)(),
-    [s, a] = (0, React.useState)(false),
-    [result, setResult] = (0, React.useState)(null),
+    [s, a] = React.useState(false),
+    [result, setResult] = React.useState(null),
     r = results.some(e => "pending" === e.status),
     l = results.some(e => "error" === e.status);
   return <div>

@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { Translation, useModelsSettings, ProviderSettingsHookApi, MountEffectHookApi, ProviderCatalogApi, EndpointReachabilityCheckApi, ProviderSettingsSection3, ThemedButtonApi } from "../ChatPage.jsx";
+import { Translation, useModelsSettings, ProviderSettingsHookApi, ProviderCatalogApi, EndpointReachabilityCheckApi, ProviderSettingsSection3 } from "../ChatPage.jsx";
 import * as React from "react";
 export function CorsErrorEnableProxyButtonView({
   modelID,
@@ -9,8 +9,8 @@ export function CorsErrorEnableProxyButtonView({
   let {
       i18n
     } = (0, Translation.z)(),
-    [a, n] = (0, React.useState)(false),
-    [i, r] = (0, React.useState)(false),
+    [a, n] = React.useState(false),
+    [i, r] = React.useState(false),
     [modelsSettings, setModelsSettings] = useModelsSettings({}),
     {
       getProviderWithSettingsByID,

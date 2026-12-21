@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { InlineErrorMessage } from "../ui/InlineErrorMessage.jsx";
 import * as React from "react";
-import { LinguiCore, tS, InlineErrorMessageApi, LoadingSpinnerApi, LinguiReact } from "../SettingsPanel.jsx";
+import { LinguiCore, tS, LinguiReact } from "../SettingsPanel.jsx";
 import { AdminLimitsProgressListView } from "./AdminLimitsProgressListView.jsx";
 export function UserIDView({
   userID
@@ -15,10 +15,10 @@ export function UserIDView({
       userID: e
     } = {}) => {
       let t = e ? `/api/hosted/usage-limit-progress?userID=${encodeURIComponent(e)}` : "/api/hosted-users/usage-limit-progress",
-        [s, l] = (0, React.useState)(null),
-        [i, n] = (0, React.useState)(true),
-        [r, d] = (0, React.useState)(""),
-        o = (0, React.useCallback)(async () => {
+        [s, l] = React.useState(null),
+        [i, n] = React.useState(true),
+        [r, d] = React.useState(""),
+        o = React.useCallback(async () => {
           n(true), d("");
           try {
             let e = await fetch(t);
@@ -36,7 +36,7 @@ export function UserIDView({
             n(false);
           }
         }, [t]);
-      return (0, React.useEffect)(() => {
+      return React.useEffect(() => {
         o();
       }, [o]), {
         data: s,

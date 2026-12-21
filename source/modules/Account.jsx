@@ -304,7 +304,7 @@ function R({
 function T(e) {
   return (0, LocalizationSection2.f)(e.locale);
 }
-import { CloudSyncSettings } from "./AccountParts/CloudSyncSettings.jsx";
+import "./AccountParts/CloudSyncSettings.jsx";
 var CloudLoginFormApi = CloudLoginFormApiImport;
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 var HostedUserProviderApi = HostedUserProviderApiImport;
@@ -369,7 +369,7 @@ let es = {
   id: "fWsBTs"
 };
 let ea = "chat";
-import { CloudFiles } from "./AccountParts/CloudFiles.jsx";
+import "./AccountParts/CloudFiles.jsx";
 var SentryBrowser = SentryBrowserImport;
 var ApiErrorTranslationsApi = ApiErrorTranslationsApiImport;
 var MoreVerticalIconApi = MoreVerticalIconApiImport;
@@ -428,7 +428,7 @@ function ek(e, t) {
   let s = (Number(e) / 100).toFixed(2);
   return `${t || "USD"} ${s}`;
 }
-import { CloudSubscription } from "./AccountParts/CloudSubscription.jsx";
+import "./AccountParts/CloudSubscription.jsx";
 let eC = {
   id: "fWsBTs"
 };
@@ -454,13 +454,13 @@ function eL(e) {
 function eA(e) {
   return e?.price?.currency || e?.plan?.currency || null;
 }
-import { CloudSyncStripeSubscriptionItemView } from "./AccountParts/CloudSyncStripeSubscriptionItemView.jsx";
+import "./AccountParts/CloudSyncStripeSubscriptionItemView.jsx";
 import { createAccountView } from "./AccountParts/AccountView.jsx";
 let AccountView = createAccountView();
 let eT = {
   id: "fWsBTs"
 };
-import { DeleteCloudSyncAccountDialogView } from "./AccountParts/DeleteCloudSyncAccountDialogView.jsx";
+import "./AccountParts/DeleteCloudSyncAccountDialogView.jsx";
 var LocalStateApi = LocalStateApiImport;
 let useSyncSettingsEnabledMap = (0, LocalStateApi.f)("useSyncSettingsEnabledMap");
 let useSyncSettingsEnabledMapOpen = (0, LocalStateApi.f)("useSyncSettingsEnabledMapOpen");
@@ -526,9 +526,9 @@ let eM = [{
     id: "5ghbeJ"
   }
 }];
-import { SettingsSyncOptionCheckboxView } from "./AccountParts/SettingsSyncOptionCheckboxView.jsx";
+import "./AccountParts/SettingsSyncOptionCheckboxView.jsx";
 var AccountLocaleAndAuthIconsSection1 = AccountLocaleAndAuthIconsSection1Import;
-import { SettingsCloudAccountSyncButtonView } from "./AccountParts/SettingsCloudAccountSyncButtonView.jsx";
+import "./AccountParts/SettingsCloudAccountSyncButtonView.jsx";
 var ReactIcons = ReactIconsImport;
 function AccountView2(e) {
   return (0, ReactIcons.f)({
@@ -610,7 +610,7 @@ AccountSection4 = {
   J: AccountView3
 };
 var RadialSpinnerIconApi = RadialSpinnerIconApiImport;
-import { TextIsDisabledView } from "./AccountParts/TextIsDisabledView.jsx";
+import "./AccountParts/TextIsDisabledView.jsx";
 var CopyIconApi = CopyIconApiImport;
 function WidthHeightView8({
   className = "",
@@ -834,11 +834,11 @@ function LabelView({
         </div>]}
     </div>;
 }
-import { SettingsReferralLinkInputView } from "./AccountParts/SettingsReferralLinkInputView.jsx";
+import "./AccountParts/SettingsReferralLinkInputView.jsx";
 let tn = {
   id: "fWsBTs"
 };
-import { SharedLinks } from "./AccountParts/SharedLinks.jsx";
+import "./AccountParts/SharedLinks.jsx";
 let to = {
   id: "fWsBTs"
 };

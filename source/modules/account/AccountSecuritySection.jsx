@@ -136,15 +136,15 @@ function AccountSecurity({
       user
     } = (0, HostedUserProviderApi.y)(),
     U = user?.id || null,
-    [z, W] = (0, React.useState)(() => S(U) ? "codes" : "newCodes" === initialView ? "newCodes" : "overview"),
-    [G] = (0, React.useState)(U),
-    q = (0, React.useRef)(true);
-  (0, React.useEffect)(() => (q.current = true, () => {
+    [z, W] = React.useState(() => S(U) ? "codes" : "newCodes" === initialView ? "newCodes" : "overview"),
+    [G] = React.useState(U),
+    q = React.useRef(true);
+  React.useEffect(() => (q.current = true, () => {
     q.current = false;
-  }), []), (0, React.useEffect)(() => {
+  }), []), React.useEffect(() => {
     U && (T = U);
   }, [U]);
-  let F = (0, React.useRef)(0),
+  let F = React.useRef(0),
     K = ({
       requestID,
       codes: t,
@@ -167,14 +167,14 @@ function AccountSecurity({
       codes: t,
       entryName: s
     }),
-    [Z, V] = (0, React.useState)(() => !!U && A === U),
+    [Z, V] = React.useState(() => !!U && A === U),
     Q = !!G && G === U && !Z;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     let e = e => V(!!U && e === U);
     return L.add(e), e(A), () => {
       L.delete(e);
     };
-  }, [U]), (0, React.useEffect)(() => {
+  }, [U]), React.useEffect(() => {
     let e = e => {
       e.userID === G && e.userID === U && (setCodes(e.codes), setEntryName(e.entryName), ea(false), em("codes"));
     };
@@ -182,27 +182,27 @@ function AccountSecurity({
       _.delete(e);
     };
   }, [G, U]);
-  let [codes, setCodes] = (0, React.useState)(() => S(U)?.codes || null),
-    [entryName, setEntryName] = (0, React.useState)(() => S(U)?.entryName || null),
-    [loading, setLoading] = (0, React.useState)(false),
-    [es, ea] = (0, React.useState)(false),
-    [error, setError] = (0, React.useState)(null),
-    [finishing, setFinishing] = (0, React.useState)(false),
-    divRef = (0, React.useRef)(null),
-    eo = (0, React.useRef)(false),
-    sectionRef = (0, React.useRef)(null),
-    divRef2 = (0, React.useRef)(null),
-    ex = (0, React.useRef)(null),
+  let [codes, setCodes] = React.useState(() => S(U)?.codes || null),
+    [entryName, setEntryName] = React.useState(() => S(U)?.entryName || null),
+    [loading, setLoading] = React.useState(false),
+    [es, ea] = React.useState(false),
+    [error, setError] = React.useState(null),
+    [finishing, setFinishing] = React.useState(false),
+    divRef = React.useRef(null),
+    eo = React.useRef(false),
+    sectionRef = React.useRef(null),
+    divRef2 = React.useRef(null),
+    ex = React.useRef(null),
     em = e => {
       ex.current = sectionRef.current?.getBoundingClientRect().top ?? null, W(e);
     },
-    [eh, ef] = (0, React.useState)(MfaVerificationFormSection1.f),
-    [ep, eb] = (0, React.useState)(null),
-    [eg, ej] = (0, React.useState)(false),
-    [ev, ey] = (0, React.useState)(null),
-    [ew, ek] = (0, React.useState)(false),
-    [eN, eC] = (0, React.useState)(false),
-    [canUsePasskeysHere, setCanUsePasskeysHere] = (0, React.useState)(false),
+    [eh, ef] = React.useState(MfaVerificationFormSection1.f),
+    [ep, eb] = React.useState(null),
+    [eg, ej] = React.useState(false),
+    [ev, ey] = React.useState(null),
+    [ew, ek] = React.useState(false),
+    [eN, eC] = React.useState(false),
+    [canUsePasskeysHere, setCanUsePasskeysHere] = React.useState(false),
     e_ = async () => {
       eb(null);
       let {
@@ -224,11 +224,11 @@ function AccountSecurity({
   let eL = G === U,
     eA = "codes" === z && eL,
     eE = eA || loading || es || ew || finishing;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     onBusyChange?.(eE);
-  }, [eE, onBusyChange]), (0, React.useEffect)(() => () => onBusyChange?.(false), [onBusyChange]);
+  }, [eE, onBusyChange]), React.useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
   let eR = !!eh;
-  (0, React.useLayoutEffect)(() => {
+  React.useLayoutEffect(() => {
     let e = ex.current;
     if (ex.current = null, null === e || !sectionRef.current) return;
     let t = divRef2.current,
@@ -239,7 +239,7 @@ function AccountSecurity({
     let l = s.scrollTop + a,
       i = s.scrollHeight - s.clientHeight;
     t && l > i && (t.style.height = `${Math.ceil(l - i)}px`), s.scrollTop = l;
-  }, [z]), (0, React.useEffect)(() => {
+  }, [z]), React.useEffect(() => {
     if (!eR) return;
     if (!eo.current) {
       eo.current = true;
@@ -520,13 +520,13 @@ AccountSecuritySectionApi = {
     initialSecurityView = "overview",
     onBusyChange
   }) {
-    let divRef = (0, React.useRef)(null),
+    let divRef = React.useRef(null),
       {
         user
       } = (0, HostedUserProviderApi.y)(),
       d = user?.id || "unknown-member",
       o = showSecurity && "security" === focusSection;
-    return (0, React.useEffect)(() => {
+    return React.useEffect(() => {
       if (!o) return;
       let e = setTimeout(() => {
         let e = divRef.current?.querySelector('[data-element-id="account-security-section"]');

@@ -1,13 +1,13 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as React from "react";
-import { LinguiReact, ChevronDownIconApi, ChatUtilitiesApi } from "../MessageContent.jsx";
+import { LinguiReact, ChatUtilitiesApi } from "../MessageContent.jsx";
 export function ThinkingBlockView({
   durationSeconds,
   content,
   renderTextContent
 }) {
-  let [i, l] = (0, React.useState)(false),
-    detailsRef = (0, React.useRef)(null);
+  let [i, l] = React.useState(false),
+    detailsRef = React.useRef(null);
   return <details ref={detailsRef} open={i} data-element-id={"thinking-block"} className={"text-slate-900 dark:text-white mb-4 scroll-mt-32"}>
       {[<summary data-element-id={"thinking-block-toggle-button"} onClick={e => {
       e.preventDefault(), l(e => !e);

@@ -6,7 +6,7 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import * as React from "react";
-import { Locale, ChatRuntimeContextApi, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, ExamplesFolderLocalizationApi, DepthView, WidthHeightView16, MemoryDetailDialogSection1, ReactTextareaAutosize, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, DocumentIconApi, ChatStorageSection15, SidebarIconButtonSection1, CheckIconApi, CloseIconApi, ChatStorageSection13, HeadlessuiReact, MoreVerticalIconApi, HeadlessuiReact5, WidthHeightView21, Translation, SettingsGearIconApi, EditPencilIconApi, WidthHeightView22, TrashIconApi } from "../ChatPage.jsx";
+import { Locale, ChatRuntimeContextApi, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, ExamplesFolderLocalizationApi, DepthView, WidthHeightView16, MemoryDetailDialogSection1, ReactTextareaAutosize, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ChatStorageSection15, SidebarIconButtonSection1, ChatStorageSection13, HeadlessuiReact, HeadlessuiReact5, WidthHeightView21, Translation, WidthHeightView22 } from "../ChatPage.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -24,14 +24,14 @@ export const ChatFolder = ({
   setOpen,
   compactStyle
 }) => {
-  let [b, j] = (0, React.useState)(false),
-    [v, w] = (0, React.useState)(folder?.title || Locale.f._({
+  let [b, j] = React.useState(false),
+    [v, w] = React.useState(folder?.title || Locale.f._({
       id: "-VXUp8"
     })),
-    y = (0, React.useRef)(null),
-    spanRef = (0, React.useRef)(null),
-    N = (0, React.useRef)(false),
-    [C, _] = (0, React.useState)(false),
+    y = React.useRef(null),
+    spanRef = React.useRef(null),
+    N = React.useRef(false),
+    [C, _] = React.useState(false),
     O = (0, ChatRuntimeContextApi.s)(),
     S = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", O.serverHostConfig?.chatFeatures) ? folder.settings?.model : null,
     [L] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
@@ -46,16 +46,16 @@ export const ChatFolder = ({
     I = () => {
       w(void 0), j(false);
     },
-    A = (0, React.useCallback)(() => {
+    A = React.useCallback(() => {
       j(true), w(folder.title), setTimeout(() => {
         y.current.focus(), y.current.setSelectionRange(0, folder.title?.length || 0);
       }, 100);
     }, [folder.title]);
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     !isNewlyCreated || N.current || b || (N.current = true, A(), onEditStarted?.());
   }, [isNewlyCreated, b, onEditStarted, A]);
   let P = (0, ExamplesFolderLocalizationApi.b)(folder);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     if (spanRef.current) {
       let e = spanRef.current;
       _(e.scrollWidth > e.clientWidth);

@@ -1,6 +1,6 @@
 import { CopyContentButton } from "../ui/CopyContentButton.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Translation, ImageContentBlockApi, CopyContentButtonApi, Highlight } from "../ChatPage.jsx";
+import { Translation, ImageContentBlockApi, Highlight } from "../ChatPage.jsx";
 export function InputLanguageView({
   input: input2,
   language

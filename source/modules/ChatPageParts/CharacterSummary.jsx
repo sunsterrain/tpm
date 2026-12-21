@@ -14,28 +14,28 @@ export function CharacterSummary({
   showOpenInCodePen,
   showThinkingBlock
 }) {
-  let [hideTrainingMessages, setHideTrainingMessages] = (0, React.useState)(true),
-    [toolCall, setToolCall] = (0, React.useState)(null),
-    [m, x] = (0, React.useState)(() => new Set()),
+  let [hideTrainingMessages, setHideTrainingMessages] = React.useState(true),
+    [toolCall, setToolCall] = React.useState(null),
+    [m, x] = React.useState(() => new Set()),
     p = chat?.character,
     {
       getModelInfo
     } = (0, InstalledModelsHookApi.f)(),
     b = (chat?.messages || []).find(e => "system" === e.role),
-    j = (0, React.useMemo)(() => chat?.linkedPlugins || b?.plugins || [], [chat, b]),
+    j = React.useMemo(() => chat?.linkedPlugins || b?.plugins || [], [chat, b]),
     v = chat.userProfilePicURL || b?.userProfilePicURL || overrideUserAvatar,
-    w = (0, React.useMemo)(() => (chat?.messages || []).filter(e => "training-message" === e.type).length, [chat]),
-    y = (0, React.useMemo)(() => new Map((chat.messages || []).flatMap(e => "tm_multi_responses" === e.type ? (e.responses || []).flatMap(e => e?.messages || []) : e).filter(e => e?.role === "tool" && e.tool_call_id).map(e => [e.tool_call_id, e])), [chat.messages]),
-    k = (0, React.useCallback)(e => y.get(e?.id), [y]),
-    N = (0, React.useCallback)(({
+    w = React.useMemo(() => (chat?.messages || []).filter(e => "training-message" === e.type).length, [chat]),
+    y = React.useMemo(() => new Map((chat.messages || []).flatMap(e => "tm_multi_responses" === e.type ? (e.responses || []).flatMap(e => e?.messages || []) : e).filter(e => e?.role === "tool" && e.tool_call_id).map(e => [e.tool_call_id, e])), [chat.messages]),
+    k = React.useCallback(e => y.get(e?.id), [y]),
+    N = React.useCallback(({
       toolCall: e
     }) => {
       setToolCall(e);
     }, []),
-    C = (0, React.useCallback)(e => {
+    C = React.useCallback(e => {
       x(t => new Set(t).add(e));
     }, []),
-    _ = (0, React.useCallback)(e => {
+    _ = React.useCallback(e => {
       let t = [...BuiltInPluginCatalogApi.default, ...j, ApplicationConstantsApi.V, ApplicationConstantsApi.K, ApplicationConstantsApi.H, ToolboxSection6.f];
       if (e.pluginUUID) {
         let s = t.find(t => t.uuid === e.pluginUUID);
@@ -43,10 +43,10 @@ export function CharacterSummary({
       }
       if (e.function) return t.find(t => Array.isArray(t.mcpDetails?.tools) ? t.mcpDetails.tools.some(t => t === e.function.name) : t.id === e.function.name || (0, ChatStorageSection1.f)(t).some(t => t.openaiSpec?.name === e.function.name));
     }, [j]),
-    O = (0, React.useCallback)(e => ({
+    O = React.useCallback(e => ({
       id: e
     }), []),
-    S = (0, React.useCallback)((t, a) => <MessageUserAvatarButtonView message={t} fallbackCharacter={p} fallbackModel={chat.model} fallbackAvatarURL={a || botAvatar} findCharacterByID={O} userProfilePicURL={v} lookupPluginByCallParam={_} />, [p, chat.model, botAvatar, O, v, _]);
+    S = React.useCallback((t, a) => <MessageUserAvatarButtonView message={t} fallbackCharacter={p} fallbackModel={chat.model} fallbackAvatarURL={a || botAvatar} findCharacterByID={O} userProfilePicURL={v} lookupPluginByCallParam={_} />, [p, chat.model, botAvatar, O, v, _]);
   return <AttachmentAndImageViewerSection4.U attachmentRegistry={chat.attachmentRegistry}>
       {<div>
           {[p ? <div data-element-id={"current-character"} className={"px-4 flex items-center justify-center mb-8 max-w-md mx-auto"}>

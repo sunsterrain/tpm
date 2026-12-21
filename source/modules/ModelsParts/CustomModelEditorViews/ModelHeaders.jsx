@@ -1,7 +1,7 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { SecretInput } from "../../ui/SecretInput.jsx";
-import { E, LinguiReact, ChatUtilitiesApi, D, SecretInputApi, ConfirmationButtonApi, ReactIconsLargeSolidPackApi, UuidUtilitiesApi, U, LabeledToggleSwitchApi, P } from "../../Models.jsx";
+import { E, LinguiReact, ChatUtilitiesApi, D, ReactIconsLargeSolidPackApi, UuidUtilitiesApi, U, P } from "../../Models.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderModelHeaders({
   ek,

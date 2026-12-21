@@ -1,6 +1,6 @@
 import { RadialSpinnerIcon } from "../icons/RadialSpinnerIcon.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import { JoinClassNamesApi, RadialSpinnerIconApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
 export function IconIconPositionView({
   icon: _Viewe5,
   iconPosition = "first",

@@ -1,5 +1,5 @@
 import { OpenInSquareIcon } from "../../icons/OpenInSquareIcon.jsx";
-import { u, m, IsHttpUrlApi, OpenInSquareIconApi } from "../ArtifactCardsAndSearchSources.jsx";
+import { u, m, IsHttpUrlApi } from "../ArtifactCardsAndSearchSources.jsx";
 export function WebSearchSourcesListView({
   sources,
   compact = false,

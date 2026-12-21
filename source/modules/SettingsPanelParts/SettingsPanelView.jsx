@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { useAutomaticTitle, useTitleGenerationSettings, ChatUtilitiesApi, useContextSummarySettings, ApplicationConstantsApi, useFinalizeResponseSettings, useSideChatSettings, InstalledModelsHookApi, ChatRuntimeContextApi, LinguiCore, ConfigurableToggleSwitchApi, ChevronRightIconApi } from "../SettingsPanel.jsx";
+import { useAutomaticTitle, useTitleGenerationSettings, ChatUtilitiesApi, useContextSummarySettings, ApplicationConstantsApi, useFinalizeResponseSettings, useSideChatSettings, InstalledModelsHookApi, ChatRuntimeContextApi, LinguiCore } from "../SettingsPanel.jsx";
 import { SettingsTitleGenerationModelSelectView } from "./SettingsTitleGenerationModelSelectView.jsx";
 import { SettingsContextSummaryResetButtonView } from "./SettingsContextSummaryResetButtonView.jsx";
 import { SettingsFinalizeResponseResetButtonView } from "./SettingsFinalizeResponseResetButtonView.jsx";

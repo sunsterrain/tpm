@@ -55,8 +55,8 @@ PluginOAuthCredentialsFormApi = {
       } = (0, LinguiReact.z)(),
       m = oauthCredentials?.clientID || "",
       p = oauthCredentials?.clientSecret || "",
-      [x, f] = (0, React.useState)(m),
-      [h, g] = (0, React.useState)(p),
+      [x, f] = React.useState(m),
+      [h, g] = React.useState(p),
       b = !sharedOAuthConnection && (x !== m || h !== p);
     return <div className={"flex flex-col gap-4"}>
         {[sharedOAuthConnection ? <p className={"text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 rounded-xl p-4"}>
@@ -207,8 +207,8 @@ PluginOAuthCredentialsFormSection1 = {
     plugin
   }) {
     let s = plugin.uuid === ToolboxSection6.f.uuid,
-      a = (0, React.useMemo)(() => [RemarkGfm.f, RemarkBreaks.f], []),
-      n = (0, React.useMemo)(() => ({
+      a = React.useMemo(() => [RemarkGfm.f, RemarkBreaks.f], []),
+      n = React.useMemo(() => ({
         table: ({
           node,
           inline,

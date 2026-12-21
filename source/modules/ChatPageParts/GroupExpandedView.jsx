@@ -1,5 +1,5 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import { Translation, MessageContentSection1, ChatUtilitiesApi, ApplicationConstantsApi, ChevronRightIconApi } from "../ChatPage.jsx";
+import { Translation, MessageContentSection1, ChatUtilitiesApi, ApplicationConstantsApi } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function GroupExpandedView({
   group,

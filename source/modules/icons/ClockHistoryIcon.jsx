@@ -1,10 +1,9 @@
 import * as ReactJsxRuntimePackage from "react/jsx-runtime";
 const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 let ClockHistoryIconApi;
 var ReactJsxRuntime = ReactJsxRuntimeImport;
-ReactImport, ClockHistoryIconApi = {
+ClockHistoryIconApi = {
   f: function ({
     fill = "currentColor",
     secondaryfill,

@@ -1,18 +1,18 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import * as React from "react";
-import { ChatRuntimeContextApi, LinguiReact, StorageDebugApi, LocalizedFileSizeFormatterApi, ChevronRightIconApi } from "../SettingsPanel.jsx";
+import { ChatRuntimeContextApi, LinguiReact, StorageDebugApi, LocalizedFileSizeFormatterApi } from "../SettingsPanel.jsx";
 export function StorageStatsReportToggleButtonView() {
-  let [e, a] = (0, React.useState)(null),
-    [l, i] = (0, React.useState)(null),
-    [n, r] = (0, React.useState)(null),
-    [d, o] = (0, React.useState)(false),
+  let [e, a] = React.useState(null),
+    [l, i] = React.useState(null),
+    [n, r] = React.useState(null),
+    [d, o] = React.useState(false),
     c = (0, ChatRuntimeContextApi.s)();
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     (async () => {
       let e = await navigator?.storage?.estimate?.();
       e && i(e);
     })();
-  }, []), (0, React.useEffect)(() => {
+  }, []), React.useEffect(() => {
     var e = 0;
     for (var t in localStorage) localStorage.hasOwnProperty(t) && (e += localStorage.getItem(t)?.length || 0, t.substring(0, 5));
     var s = 5242880 - e;

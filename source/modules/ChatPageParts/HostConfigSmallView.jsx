@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { HostedUserProviderApi, MountEffectHookApi } from "../ChatPage.jsx";
+import { HostedUserProviderApi } from "../ChatPage.jsx";
 import { LoginButtonView } from "./LoginButtonView.jsx";
 import { AdminAccountMenuButtonView } from "./AdminAccountMenuButtonView.jsx";
 export function HostConfigSmallView({

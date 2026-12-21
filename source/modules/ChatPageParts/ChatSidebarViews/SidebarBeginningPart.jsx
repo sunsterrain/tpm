@@ -3,7 +3,7 @@ import { ArchiveBoxIcon } from "../../icons/ArchiveBoxIcon.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { ChatUtilitiesApi, Locale, Translation, SidebarIconButtonSection1, MirrorInRtlWidthView, ClockSearchAndUtilityIconsSection1, CloseIconApi, AccountSection1, ListLayoutIconApi, ReactIconsMediumPackApi, HeadlessuiReact, ChevronDownIconApi, HeadlessuiReact5, WidthHeightView22, ArchiveBoxIconApi, SkillInstallationDialogSection1, WidthHeightView18, TrashIconApi } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, Locale, Translation, SidebarIconButtonSection1, MirrorInRtlWidthView, ClockSearchAndUtilityIconsSection1, AccountSection1, ReactIconsMediumPackApi, HeadlessuiReact, HeadlessuiReact5, WidthHeightView22, SkillInstallationDialogSection1, WidthHeightView18 } from "../../ChatPage.jsx";
 import { IconIconPositionView } from "../IconIconPositionView.jsx";
 import { WidthHeightView7 } from "../WidthHeightView7.jsx";
 import { UserProfileImageView } from "../UserProfileImageView.jsx";

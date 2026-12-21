@@ -2,7 +2,7 @@ import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { Translation, useWidenMultiResponse, useContentWidth, ApplicationConstantsApi, ChatUtilitiesApi, FillSecondaryfillView3, ModelAndProviderIconsApi, ChevronDownIconApi, ChevronRightIconApi, HeadlessuiReact4, ChatStorageSection13, InfoCircleIconApi, ChevronLeftIconApi } from "../ChatPage.jsx";
+import { Translation, useWidenMultiResponse, useContentWidth, ApplicationConstantsApi, ChatUtilitiesApi, FillSecondaryfillView3, ModelAndProviderIconsApi, HeadlessuiReact4, ChatStorageSection13 } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
@@ -35,24 +35,24 @@ export function MultiResponseGroup({
     } = (0, Translation.z)(),
     [widenMultiResponse, setWidenMultiResponse] = useWidenMultiResponse(false),
     [contentWidth] = useContentWidth(ApplicationConstantsApi.j),
-    C = (0, React.useMemo)(() => (message.responses || []).filter(Boolean), [message.responses]),
-    [_, O] = (0, React.useState)(searchMatchedResponseID || message.primaryResponseID || C[0]?.id),
-    [S, L] = (0, React.useState)(!!searchMatchedResponseID || !message.primaryResponseID),
-    [M, I] = (0, React.useState)(null),
-    [A, P] = (0, React.useState)({}),
-    T = (0, React.useMemo)(() => C.findIndex(e => e.id === _), [C, _]),
+    C = React.useMemo(() => (message.responses || []).filter(Boolean), [message.responses]),
+    [_, O] = React.useState(searchMatchedResponseID || message.primaryResponseID || C[0]?.id),
+    [S, L] = React.useState(!!searchMatchedResponseID || !message.primaryResponseID),
+    [M, I] = React.useState(null),
+    [A, P] = React.useState({}),
+    T = React.useMemo(() => C.findIndex(e => e.id === _), [C, _]),
     D = T > 0,
     U = T < C.length - 1,
-    divRef = (0, React.useRef)(null),
-    z = (0, React.useRef)(null),
-    F = (0, React.useRef)(false),
+    divRef = React.useRef(null),
+    z = React.useRef(null),
+    F = React.useRef(false),
     B = C.find(e => e.id === message.primaryResponseID),
-    q = (0, React.useMemo)(() => !readOnly && B ? getGenerator(B.id) : null, [B, getGenerator, readOnly]),
-    [deltaMessage, setDeltaMessage] = (0, React.useState)(null),
-    [loading, setLoading] = (0, React.useState)(!!q && !q.isClosed()),
-    Y = (0, React.useMemo)(() => C.some(e => e.combined), [C]),
-    J = (0, React.useRef)(message.primaryResponseID);
-  (0, React.useEffect)(() => {
+    q = React.useMemo(() => !readOnly && B ? getGenerator(B.id) : null, [B, getGenerator, readOnly]),
+    [deltaMessage, setDeltaMessage] = React.useState(null),
+    [loading, setLoading] = React.useState(!!q && !q.isClosed()),
+    Y = React.useMemo(() => C.some(e => e.combined), [C]),
+    J = React.useRef(message.primaryResponseID);
+  React.useEffect(() => {
     if (readOnly) return;
     let e = [];
     for (let t of C) {
@@ -75,7 +75,7 @@ export function MultiResponseGroup({
     return () => {
       for (let t of e) t();
     };
-  }, [C, getGenerator, readOnly]), (0, React.useEffect)(() => {
+  }, [C, getGenerator, readOnly]), React.useEffect(() => {
     if (!q || q.isClosed()) {
       setLoading(false), setDeltaMessage(null);
       return;
@@ -90,17 +90,17 @@ export function MultiResponseGroup({
     return q.on("streamTextChunk", e), q.on("closed", t), () => {
       q.off("streamTextChunk", e), q.off("closed", t);
     };
-  }, [q]), (0, React.useEffect)(() => {
+  }, [q]), React.useEffect(() => {
     !readOnly && S && message.primaryResponseID && !J.current && L(false);
   }, [message.primaryResponseID, readOnly]);
-  let Z = (0, React.useRef)(!!searchMatchedResponseID);
-  (0, React.useEffect)(() => {
+  let Z = React.useRef(!!searchMatchedResponseID);
+  React.useEffect(() => {
     if (Z.current) {
       Z.current = false;
       return;
     }
     S && message.primaryResponseID && (I(message.primaryResponseID), O(message.primaryResponseID), Q(message.primaryResponseID));
-  }, [S, message.primaryResponseID]), (0, React.useEffect)(() => {
+  }, [S, message.primaryResponseID]), React.useEffect(() => {
     searchMatchedResponseID && (S || (Z.current = true, L(true)), O(searchMatchedResponseID), Q(searchMatchedResponseID, {
       horizontalOnly: true,
       behavior: "auto"
@@ -151,7 +151,7 @@ export function MultiResponseGroup({
       };
       a(5);
     };
-  if ((0, React.useEffect)(() => {
+  if (React.useEffect(() => {
     let e = divRef.current;
     if (!e) return;
     let t = () => {
@@ -172,7 +172,7 @@ export function MultiResponseGroup({
     return e.addEventListener("scroll", t), () => {
       e.removeEventListener("scroll", t);
     };
-  }, [C, _]), (0, React.useEffect)(() => {
+  }, [C, _]), React.useEffect(() => {
     if (readOnly) return;
     let e = divRef.current;
     if (!e || searchMatchedResponseID) return;

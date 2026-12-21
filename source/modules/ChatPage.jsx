@@ -1,7 +1,7 @@
 import { DisconnectedPlugIcon } from "./icons/DisconnectedPlugIcon.jsx";
 import { DocumentIcon } from "./icons/DocumentIcon.jsx";
 import { ScrollIcon } from "./icons/ScrollIcon.jsx";
-import { SidebarIconButton } from "./ui/SidebarIconButton.jsx";
+import "./ui/SidebarIconButton.jsx";
 import { UserOutlineIcon } from "./icons/UserOutlineIcon.jsx";
 import { ShieldIcon } from "./icons/ShieldIcon.jsx";
 import { SearchInput } from "./ui/SearchInput.jsx";
@@ -319,7 +319,7 @@ import * as NextRouterPackage from "next/router";
 const NextRouterImport = NextRouterPackage;
 import * as PropTypesPackage from "prop-types";
 const PropTypesImport = PropTypesPackage;
-import { FileAcceptMatcherApi as FileAcceptMatcherApiImport } from "./attachments/FileAcceptMatcher.jsx";
+import "./attachments/FileAcceptMatcher.jsx";
 import { ReactIconsSevenGlyphPackApi as ReactIconsSevenGlyphPackApiImport } from "./icons/ReactIconsSevenGlyphPack.jsx";
 import { ReactIconsFiveGlyphPackApi as ReactIconsFiveGlyphPackApiImport } from "./icons/ReactIconsFiveGlyphPack.jsx";
 import * as ReactTextareaAutosizePackage from "react-textarea-autosize";
@@ -356,8 +356,7 @@ import { ClockSearchAndUtilityIconsSection6 as ClockSearchAndUtilityIconsSection
 import { IntersectionObserverUtilitiesApi as IntersectionObserverUtilitiesApiImport } from "./ui/IntersectionObserverUtilities.jsx";
 import { ArtifactCardsAndSearchSourcesSection5 as ArtifactCardsAndSearchSourcesSection5Import } from "./chat/ArtifactCardsAndSearchSources.jsx";
 import { ModelResponseApi as ModelResponseApiImport } from "./ModelResponse.jsx";
-import * as ReactDomPackage from "react-dom";
-const ReactDomImport = ReactDomPackage;
+import "react-dom";
 import { ExternalLinkIconApi as ExternalLinkIconApiImport } from "./icons/ExternalLinkIcon.jsx";
 import { ModelCapabilityIndicatorsApi as ModelCapabilityIndicatorsApiImport } from "./providers/ModelCapabilityIndicators.jsx";
 import { SearchInputApi as SearchInputApiImport } from "./ui/SearchInput.jsx";
@@ -515,8 +514,8 @@ var SentryBrowser = SentryBrowserImport;
 var ProviderSettingsApi = ProviderSettingsApiImport;
 var React = ReactImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-function ChatPageView() {
-  return (0, React.useEffect)(() => {
+function ReloadAfterDelay() {
+  return React.useEffect(() => {
     setTimeout(() => {
       window.location.reload();
     }, 1e4);
@@ -533,7 +532,7 @@ function ChatPageView() {
 function U({
   children
 }) {
-  let t = (0, React.useRef)(null);
+  let t = React.useRef(null);
   return children({
     requestShowTip: (e, {
       durationSeconds = 0
@@ -564,12 +563,12 @@ var AccountSection8 = AccountSection8Import;
 var LocalState = LocalStateApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let useDontShowStorageLimitPopup = (0, LocalState.f)("useDontShowStorageLimitPopup");
-import { CloudStorageLimitDialog } from "./ChatPageParts/CloudStorageLimitDialog.jsx";
+import "./ChatPageParts/CloudStorageLimitDialog.jsx";
 var SiteLocationContextApi = SiteLocationContextApiImport;
 var SiteLocaleHookApi = SiteLocaleHookApiImport;
 var PublicSiteRoutingApi = PublicSiteRoutingApiImport;
-import { createChatPageView2 } from "./ChatPageParts/ChatPageView2.jsx";
-let ChatPageView2 = createChatPageView2();
+import { createLocalizedLink } from "./ChatPageParts/LocalizedLink.jsx";
+let LocalizedLink = createLocalizedLink();
 var SiteLocaleHookSection1 = SiteLocaleHookSection1Import;
 let es = {
   ar: "ar",
@@ -648,9 +647,9 @@ function MirroredView({
 }) {
   return <img src={"/assets/marketing/award-leaf.webp"} alt={""} aria-hidden={"true"} className={(0, ChatUtilitiesApi.joinClassNames)(mirrored ? "scale-x-[-1]" : "", "h-8 sm:h-9 aspect-[653/1037] shrink-0 dark:invert")} />;
 }
-import { ChatPageView3 } from "./ChatPageParts/ChatPageView3.jsx";
+import "./ChatPageParts/ReviewRatings.jsx";
 var PromotionPricingRulesApi = PromotionPricingRulesApiImport;
-import { PromotionView } from "./ChatPageParts/PromotionView.jsx";
+import "./ChatPageParts/PromotionView.jsx";
 function PercentView({
   percent,
   className
@@ -669,12 +668,12 @@ function PercentView({
 }
 var SaleCouponButtonApi = SaleCouponButtonApiImport;
 var SaleCouponButtonSection1 = SaleCouponButtonSection1Import;
-import { PricingSaleHeadlinePanelView } from "./ChatPageParts/PricingSaleHeadlinePanelView.jsx";
+import "./ChatPageParts/PricingSaleHeadlinePanelView.jsx";
 var ActivePromotionHookApi = ActivePromotionHookApiImport;
 var ChevronDownIconApi = ChevronDownIconApiImport;
 import { createFrequentlyAskedQuestions } from "./ChatPageParts/frequentlyAskedQuestions.jsx";
 let frequentlyAskedQuestions = createFrequentlyAskedQuestions();
-import { ShowTitleView } from "./ChatPageParts/ShowTitleView.jsx";
+import "./ChatPageParts/ShowTitleView.jsx";
 let ej = {
   "openai-gpt": [0, 0],
   claude: [1, 0],
@@ -740,7 +739,7 @@ let useLicenseKey = (0, LocalState.f)("useLicenseKey");
 let eO = {
   id: "fWsBTs"
 };
-import { UpgradeLicenseButtonView } from "./ChatPageParts/UpgradeLicenseButtonView.jsx";
+import "./ChatPageParts/UpgradeLicenseButtonView.jsx";
 import { createReviewAvatarPositions } from "./ChatPageParts/reviewAvatarPositions.jsx";
 let reviewAvatarPositions = createReviewAvatarPositions();
 function HandleAltView({
@@ -773,7 +772,7 @@ let eP = {
   setapp: "text-amber-400",
   twitter: "text-sky-500"
 };
-import { TestimonialShowSourceView } from "./ChatPageParts/TestimonialShowSourceView.jsx";
+import "./ChatPageParts/TestimonialShowSourceView.jsx";
 import { createCustomerReviews } from "./ChatPageParts/customerReviews.jsx";
 let customerReviews = createCustomerReviews();
 var ReactTooltip = ReactTooltipImport;
@@ -799,7 +798,7 @@ function WidthHeightView2({
 var ClockHistoryIconApi = ClockHistoryIconApiImport;
 var CloudOutlineIconApi = CloudOutlineIconApiImport;
 var CodeFileIconApi = CodeFileIconApiImport;
-import { WidthHeightView3 } from "./ChatPageParts/WidthHeightView3.jsx";
+import "./ChatPageParts/WidthHeightView3.jsx";
 var CommandKeyIconApi = CommandKeyIconApiImport;
 function WidthHeightView4({
   className = "",
@@ -833,11 +832,11 @@ function WidthHeightView5({
         </g>}
     </svg>;
 }
-import { WidthHeightView6 } from "./ChatPageParts/WidthHeightView6.jsx";
+import "./ChatPageParts/WidthHeightView6.jsx";
 var ClockSearchAndUtilityIconsSection3 = ClockSearchAndUtilityIconsSection3Import;
 var ClockSearchAndUtilityIconsSection1 = ClockSearchAndUtilityIconsSection1Import;
 var PlayIconApi = PlayIconApiImport;
-import { WidthHeightView7 } from "./ChatPageParts/WidthHeightView7.jsx";
+import "./ChatPageParts/WidthHeightView7.jsx";
 let FillSecondaryfillView = function ({
   fill = "currentColor",
   secondaryfill,
@@ -890,7 +889,7 @@ let useLicenseKey2 = (0, LocalState.f)("useLicenseKey");
 import { createLicensePlans } from "./ChatPageParts/licensePlans.jsx";
 let licensePlans = createLicensePlans();
 let tN = "pricing-tooltip";
-function ChatPageView4() {
+function PricingTooltip() {
   return <ReactTooltip.f className={"block !max-w-xs"} id={tN} place={"top"} style={{
     zIndex: 9999,
     fontSize: "13px",
@@ -983,13 +982,13 @@ let tA = {
   id: "askSmK"
 };
 import { LicensePricing } from "./ChatPageParts/LicensePricing.jsx";
-function ChatPageView5(e, t) {
+function renderFeatureDescription(e, t) {
   return Array.isArray(e) ? e.map((e, s) => e.text ? <span data-tooltip-id={tN} data-tooltip-content={t._(e.tooltip)} className={"underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"} key={s}>
             {t._(e.text)}
           </span> : <span key={s}>{t._(e)}</span>) : t._(e);
 }
-import { ChatPageView6 } from "./ChatPageParts/ChatPageView6.jsx";
-function ChatPageView7({
+import "./ChatPageParts/LicenseCostComparison.jsx";
+function FeatureLabelRow({
   children
 }) {
   return <div className={"flex items-center gap-0.5 sm:gap-1 sm:px-4"}>
@@ -998,16 +997,16 @@ function ChatPageView7({
         </span>, <span className={"font-medium text-xs whitespace-nowrap"}>{children}</span>]}
     </div>;
 }
-function ChatPageView8() {
+function LicenseGuarantees() {
   return <ReactJsxRuntime.Fragment>
       {[<div className={"hidden sm:flex flex-row items-center gap-2 justify-center divide-x divide-slate-900/10 dark:divide-white/10"}>
-          {[<ChatPageView7>{<Translation.O id={"dP-CXp"} />}</ChatPageView7>, <ChatPageView7>{<Translation.O id={"sLCpKv"} />}</ChatPageView7>, <ChatPageView7>{<Translation.O id={"bJ8PyF"} />}</ChatPageView7>]}
+          {[<FeatureLabelRow>{<Translation.O id={"dP-CXp"} />}</FeatureLabelRow>, <FeatureLabelRow>{<Translation.O id={"sLCpKv"} />}</FeatureLabelRow>, <FeatureLabelRow>{<Translation.O id={"bJ8PyF"} />}</FeatureLabelRow>]}
         </div>, <div className={"flex sm:hidden flex-row flex-wrap items-center gap-x-2 gap-y-1 justify-center"}>
-          {[<ChatPageView7>{<Translation.O id={"zm937H"} />}</ChatPageView7>, <ChatPageView7>{<Translation.O id={"Ptt2nh"} />}</ChatPageView7>, <ChatPageView7>{<Translation.O id={"sTk3n6"} />}</ChatPageView7>]}
+          {[<FeatureLabelRow>{<Translation.O id={"zm937H"} />}</FeatureLabelRow>, <FeatureLabelRow>{<Translation.O id={"Ptt2nh"} />}</FeatureLabelRow>, <FeatureLabelRow>{<Translation.O id={"sTk3n6"} />}</FeatureLabelRow>]}
         </div>]}
     </ReactJsxRuntime.Fragment>;
 }
-import { PlansRenderBuyButtonView } from "./ChatPageParts/PlansRenderBuyButtonView.jsx";
+import "./ChatPageParts/PlansRenderBuyButtonView.jsx";
 function BuyLicenseDialogView({
   open,
   licensePayload,
@@ -1029,9 +1028,9 @@ let useNewBackgroundBadgeClosed = (0, LocalState.f)("useNewBackgroundBadgeClosed
 function tW(...e) {
   return e.filter(Boolean).join(" ");
 }
-import { ToggleThinkingButtonView } from "./ChatPageParts/ToggleThinkingButtonView.jsx";
-import { ChatPageView9 } from "./ChatPageParts/ChatPageView9.jsx";
-function ChatPageView10({
+import "./ChatPageParts/ToggleThinkingButtonView.jsx";
+import "./ChatPageParts/BingSearchIcon.jsx";
+function BraveSearchIcon({
   className
 }) {
   return <svg className={className} xmlns={"http://www.w3.org/2000/svg"} aria-label={"Brave"} role={"img"} viewBox={"0 0 512 512"}>
@@ -1045,13 +1044,13 @@ var HeadlessuiReact2 = HeadlessuiReactImport2;
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 var UserCharactersHookApi = UserCharactersHookApiImport;
 var InteractionHooksApi = InteractionHooksApiImport;
-import { AgentCombobox } from "./ChatPageParts/AgentCombobox.jsx";
+import "./ChatPageParts/AgentCombobox.jsx";
 var HeadlessuiReact3 = HeadlessuiReactImport3;
 var HeadlessuiReact4 = HeadlessuiReactImport4;
 var MemoryDetailDialogApi = MemoryDetailDialogApiImport;
 MemoryCommandRuntimeApiImport;
 var MemoryCommandRuntimeSection4 = MemoryCommandRuntimeSection4Import;
-import { AgentMemoriesPopoverView } from "./ChatPageParts/AgentMemoriesPopoverView.jsx";
+import "./ChatPageParts/AgentMemoriesPopoverView.jsx";
 var PluginIconApi = PluginIconApiImport;
 var HistoryRefreshIconApi = HistoryRefreshIconApiImport;
 function WidthHeightView8({
@@ -1099,11 +1098,11 @@ function WidthHeightView9({
 }
 let si = "text-xs flex items-center antialiased font-semibold gap-1";
 let sr = "justify-center items-center inline-flex aspect-square p-2 rounded-lg transition-colors focus-visible:outline-blue-600 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25";
-import { CurrentCharacter } from "./ChatPageParts/CurrentCharacter.jsx";
+import "./ChatPageParts/CurrentCharacter.jsx";
 var HeadlessuiReact5 = HeadlessuiReactImport5;
 var RightToLeftLayoutUtilitiesApi = RightToLeftLayoutUtilitiesApiImport;
 let useChatRightPanelWidth = (0, LocalState.f)("useChatRightPanelWidth");
-import { ChatRightPanelView } from "./ChatPageParts/ChatRightPanelView.jsx";
+import "./ChatPageParts/ChatRightPanelView.jsx";
 var MessageContentApi = MessageContentApiImport;
 var MessageContentSection2 = MessageContentSection2Import;
 var ApplicationConstantsApi = ApplicationConstantsApiImport;
@@ -1113,8 +1112,8 @@ var AttachmentReferenceResolverApi = AttachmentReferenceResolverApiImport;
 var CopyContentButtonApi = CopyContentButtonApiImport;
 var ImageContentBlockApi = ImageContentBlockApiImport;
 var Highlight = HighlightImport;
-import { InputLanguageView } from "./ChatPageParts/InputLanguageView.jsx";
-import { ToolCallDetails } from "./ChatPageParts/ToolCallDetails.jsx";
+import "./ChatPageParts/InputLanguageView.jsx";
+import "./ChatPageParts/ToolCallDetails.jsx";
 var Classnames = ClassnamesImport;
 function WidthHeightView10({
   className = "",
@@ -1131,20 +1130,20 @@ function WidthHeightView10({
 var UserFilledIconApi = UserFilledIconApiImport;
 var ModelAndProviderIconsApi = ModelAndProviderIconsApiImport;
 var ResolvedImageAndCharacterAvatarSection1 = ResolvedImageAndCharacterAvatarSection1Import;
-import { MessageUserAvatarButtonView } from "./ChatPageParts/MessageUserAvatarButtonView.jsx";
+import "./ChatPageParts/MessageUserAvatarButtonView.jsx";
 var InstalledModelsHookApi = InstalledModelsHookApiImport;
 var MessageContentSection1 = MessageContentSection1Import;
 var ChevronRightIconApi = ChevronRightIconApiImport;
-import { GroupExpandedView } from "./ChatPageParts/GroupExpandedView.jsx";
-import { ChatAvatarContainerView } from "./ChatPageParts/ChatAvatarContainerView.jsx";
+import "./ChatPageParts/GroupExpandedView.jsx";
+import "./ChatPageParts/ChatAvatarContainerView.jsx";
 function sE(...e) {
   return e.filter(Boolean).join(" ");
 }
-import { ModelSearchInputView } from "./ChatPageParts/ModelSearchInputView.jsx";
+import "./ChatPageParts/ModelSearchInputView.jsx";
 var ServerHostConfigContextApi = ServerHostConfigContextApiImport;
 var EditPencilIconApi = EditPencilIconApiImport;
 let useFinalizeResponseSettings = (0, LocalState.f)("useFinalizeResponseSettings");
-import { FinalizeResponseResetPromptButtonView } from "./ChatPageParts/FinalizeResponseResetPromptButtonView.jsx";
+import "./ChatPageParts/FinalizeResponseResetPromptButtonView.jsx";
 var ConfirmationButtonApi = ConfirmationButtonApiImport;
 var ReactIconsStrokePackApi = ReactIconsStrokePackApiImport;
 function InputQueueView({
@@ -1160,16 +1159,16 @@ function InputQueueView({
           </div>)]}
     </div>;
 }
-function ChatPageView11() {
-  let [e, t] = (0, React.useState)("...");
-  return (0, React.useEffect)(() => {
+function AnimatedEllipsis() {
+  let [e, t] = React.useState("...");
+  return React.useEffect(() => {
     let s = setInterval(() => {
       3 === e.length ? t("") : t(e + ".");
     }, 200);
     return () => clearInterval(s);
   }, [e]), <span>{e}</span>;
 }
-function ChatPageView12() {
+function AssistantTypingIcon() {
   return <svg className={"h-5 w-5"} xmlns={"http://www.w3.org/2000/svg"} viewBox={"0 0 24 24"}>
       {[<rect className={"opacity-animation"} x={"6"} y={"2"} rx={"2"} ry={"2"} width={"12"} height={"20"} fill={"currentColor"} />, <style>{`
           @keyframes blink {
@@ -1182,8 +1181,8 @@ function ChatPageView12() {
         `}</style>]}
     </svg>;
 }
-import { LoadingIsAssistantTypingView } from "./ChatPageParts/LoadingIsAssistantTypingView.jsx";
-import { ResponseDeltaMessageView } from "./ChatPageParts/ResponseDeltaMessageView.jsx";
+import "./ChatPageParts/LoadingIsAssistantTypingView.jsx";
+import "./ChatPageParts/ResponseDeltaMessageView.jsx";
 var InfoCircleIconApi = InfoCircleIconApiImport;
 var SidebarIconButtonApi = SidebarIconButtonApiImport;
 let FillSecondaryfillView3 = function ({
@@ -1199,7 +1198,7 @@ let FillSecondaryfillView3 = function ({
             </g>}
         </svg>;
 };
-let ChatPageView13 = function (e) {
+let NarrowResponseIcon = function (e) {
   let t = e.fill || "currentColor",
     s = e.secondaryfill || t,
     a = e.width || "1em",
@@ -1210,7 +1209,7 @@ let ChatPageView13 = function (e) {
           </g>}
       </svg>;
 };
-let ChatPageView14 = function (e) {
+let WidenResponseIcon = function (e) {
   let t = e.fill || "currentColor",
     s = e.secondaryfill || t,
     a = e.width || "1em",
@@ -1240,7 +1239,7 @@ var DocumentUploadAndTextInputApi = DocumentUploadAndTextInputApiImport;
 function MultiResponseReplyButtonView({
   onSend
 }) {
-  let [t, s] = (0, React.useState)(false);
+  let [t, s] = React.useState(false);
   return <div className={"mt-2"}>
       {t ? <DocumentUploadAndTextInputApi.f onSend={t => {
       onSend(t), s(false);
@@ -1249,14 +1248,14 @@ function MultiResponseReplyButtonView({
         </button>}
     </div>;
 }
-import { ResponseItem } from "./ChatPageParts/ResponseItem.jsx";
+import "./ChatPageParts/ResponseItem.jsx";
 var ChatStorageSection13 = ChatStorageSection13Import;
 let useContentWidth = (0, LocalState.f)("useContentWidth");
 let useWidenMultiResponse = (0, LocalState.f)("useWidenMultiResponse");
-import { MultiResponseGroup } from "./ChatPageParts/MultiResponseGroup.jsx";
+import "./ChatPageParts/MultiResponseGroup.jsx";
 var AttachmentAndImageViewerSection4 = AttachmentAndImageViewerSection4Import;
 var BuiltInPluginCatalogApi = BuiltInPluginCatalogApiImport;
-import { CharacterSummary } from "./ChatPageParts/CharacterSummary.jsx";
+import "./ChatPageParts/CharacterSummary.jsx";
 var JsCookie = JsCookieImport;
 var ChatStorageSection12 = ChatStorageSection12Import;
 var CloseIconApi = CloseIconApiImport;
@@ -1265,8 +1264,8 @@ var ToolboxSection3 = ToolboxSection3Import;
 let ar = {
   id: "fWsBTs"
 };
-import { ChatSnapshotViewerDialogView } from "./ChatPageParts/ChatSnapshotViewerDialogView.jsx";
-import { ContextLengthLimitButtonView } from "./ChatPageParts/ContextLengthLimitButtonView.jsx";
+import "./ChatPageParts/ChatSnapshotViewerDialogView.jsx";
+import "./ChatPageParts/ContextLengthLimitButtonView.jsx";
 var CloudLoginFormSection2 = CloudLoginFormSection2Import;
 function LoginOauthButtonView({
   connection
@@ -1306,20 +1305,20 @@ async function handlePathBody({
     json: a
   };
 }
-import { TrustConnection } from "./ChatPageParts/TrustConnection.jsx";
+import "./ChatPageParts/TrustConnection.jsx";
 var MfaVerificationFormApi = MfaVerificationFormApiImport;
 SimplewebauthnBrowserImport;
 var SimplewebauthnBrowser = SimplewebauthnBrowserImport2;
 var MountEffectHookApi = MountEffectHookApiImport;
 var MfaVerificationFormSection1 = MfaVerificationFormSection1Import;
 let av = ["mfa_challenge_expired", "connection_trust_expired"];
-import { MfaLogin } from "./ChatPageParts/MfaLogin.jsx";
+import "./ChatPageParts/MfaLogin.jsx";
 let ay = "Something went wrong. Please try again.";
 let ak = "google_login_error";
-import { OrgLoginGoogleButtonView } from "./ChatPageParts/OrgLoginGoogleButtonView.jsx";
+import "./ChatPageParts/OrgLoginGoogleButtonView.jsx";
 var LabeledCheckboxApi = LabeledCheckboxApiImport;
 let a_ = "Something went wrong. Please try again.";
-import { OrgLoginSsoConnectionButtonView } from "./ChatPageParts/OrgLoginSsoConnectionButtonView.jsx";
+import "./ChatPageParts/OrgLoginSsoConnectionButtonView.jsx";
 var HostedUserProviderApi = HostedUserProviderApiImport;
 var SimplewebauthnBrowser2 = SimplewebauthnBrowserImport3;
 var SimplewebauthnBrowser3 = SimplewebauthnBrowserImport4;
@@ -1356,12 +1355,12 @@ function WidthHeightView11({
 var AccountSection3 = AccountSection3Import;
 let az = "Something went wrong. Please try again.";
 let aF = "connectionTrustDestination";
-import { OrganizationLogin } from "./ChatPageParts/OrganizationLogin.jsx";
-import { LoginButtonView } from "./ChatPageParts/LoginButtonView.jsx";
+import "./ChatPageParts/OrganizationLogin.jsx";
+import "./ChatPageParts/LoginButtonView.jsx";
 var ReactIconsLargeSolidPackApi = ReactIconsLargeSolidPackApiImport;
 var DialogSection1 = DialogSection1Import;
-import { AdminAccountMenuButtonView } from "./ChatPageParts/AdminAccountMenuButtonView.jsx";
-import { HostConfigSmallView } from "./ChatPageParts/HostConfigSmallView.jsx";
+import "./ChatPageParts/AdminAccountMenuButtonView.jsx";
+import "./ChatPageParts/HostConfigSmallView.jsx";
 let aV = {
   65: "a",
   66: "b",
@@ -1487,8 +1486,8 @@ var ContextUsageCalculatorApi = ContextUsageCalculatorApiImport;
 var LazyRenderContainerApi = LazyRenderContainerApiImport;
 var DebouncedValueHookApi = DebouncedValueHookApiImport;
 var ChatTitleRegenerationApi = ChatTitleRegenerationApiImport;
-import { ChatMinimap } from "./ChatPageParts/ChatMinimap.jsx";
-function ChatPageView15({
+import "./ChatPageParts/ChatMinimap.jsx";
+function PlatformShortcut({
   children
 }) {
   if ("string" != typeof children) return console.error("Error: children must be a string. Received: ", children), children;
@@ -1519,7 +1518,7 @@ let nr = ChatUtilitiesApi.messageActions.filter(e => ni.includes(e.id)).concat({
 });
 import { createConversationStart } from "./ChatPageParts/ConversationStart.jsx";
 let ConversationStart = createConversationStart();
-function ChatPageView16({
+function DuckDuckGoSearchIcon({
   className
 }) {
   return <svg className={className} xmlns={"http://www.w3.org/2000/svg"} aria-label={"DuckDuckGo"} role={"img"} viewBox={"-128 -128 256 256"} fill={"#fff"}>
@@ -1573,7 +1572,7 @@ let nu = {
     id: "fOuPPd"
   }
 };
-import { DynamicContextResultsExpandButtonView } from "./ChatPageParts/DynamicContextResultsExpandButtonView.jsx";
+import "./ChatPageParts/DynamicContextResultsExpandButtonView.jsx";
 function DynamicImportReloadButtonView({
   error,
   pastDelay
@@ -1590,7 +1589,7 @@ var ClockSearchAndUtilityIconsSection4 = ClockSearchAndUtilityIconsSection4Impor
 function np(...e) {
   return e.filter(Boolean).join(" ");
 }
-import { ToggleKbButtonView } from "./ChatPageParts/ToggleKbButtonView.jsx";
+import "./ChatPageParts/ToggleKbButtonView.jsx";
 var DndKitSortable = DndKitSortableImport;
 var LodashSortBy = LodashSortByImport;
 var Dragging = DraggingImport;
@@ -1609,7 +1608,7 @@ function LayoutSwitcherOptionButtonView({
   defaultLayout = "list",
   className
 }) {
-  let [a, n] = (0, React.useState)(defaultLayout);
+  let [a, n] = React.useState(defaultLayout);
   return <div className={(0, ChatUtilitiesApi.joinClassNames)(className, "flex sm:justify-center gap-1 transition-colors w-fit")}>
       {nk.map(t => <button data-element-id={"layout-switcher-option-button"} data-element-key={t.id} onClick={() => {
       var s;
@@ -1623,8 +1622,8 @@ var SortableItemApi = SortableItemApiImport;
 let useCharacterSettings = (0, LocalState.f)("useCharacterSettings");
 let usePinnedCharacterLayout = (0, LocalState.f)("usePinnedCharacterLayout");
 let usePinnedCharacterOrder = (0, LocalState.f)("usePinnedCharacterOrder");
-import { PinnedCharacters } from "./ChatPageParts/PinnedCharacters.jsx";
-function ChatPageView17({
+import "./ChatPageParts/PinnedCharacters.jsx";
+function GoogleSearchIcon({
   className
 }) {
   return <svg className={className} xmlns={"http://www.w3.org/2000/svg"} aria-label={"Google"} role={"img"} viewBox={"0 0 512 512"}>
@@ -1637,9 +1636,9 @@ var LabeledToggleSwitchApi = LabeledToggleSwitchApiImport;
 var ReactIconsMediumPackApi = ReactIconsMediumPackApiImport;
 var ModelParametersEditorApi = ModelParametersEditorApiImport;
 var ModelSelectorApi = ModelSelectorApiImport;
-import { ModelSettingsDialog } from "./ChatPageParts/ModelSettingsDialog.jsx";
+import "./ChatPageParts/ModelSettingsDialog.jsx";
 let nR = e => null == e ? "0" : e.toLocaleString("en-US");
-import { ResponseStatsDialog } from "./ChatPageParts/ResponseStatsDialog.jsx";
+import "./ChatPageParts/ResponseStatsDialog.jsx";
 function ClearOutputSettingsButtonView({
   setOutputTone,
   setOutputLanguage,
@@ -1647,7 +1646,7 @@ function ClearOutputSettingsButtonView({
   setOutputFormat,
   setOutputCustomInstructions
 }) {
-  let i = (0, React.useCallback)(() => {
+  let i = React.useCallback(() => {
     setOutputTone(""), setOutputLanguage(""), setOutputStyle(""), setOutputFormat(""), setOutputCustomInstructions("");
   }, [setOutputTone, setOutputLanguage, setOutputStyle, setOutputFormat, setOutputCustomInstructions]);
   return <button data-element-id={"clear-output-settings-button"} onClick={i} className={"transition-colors hover:bg-blue-600/20 active:bg-blue-600/25 focus-visible:outline-blue-600 py-2.5 w-full px-4 rounded-xl ring-1 ring-inset ring-blue-600 dark:ring-blue-400 justify-center items-center gap text-center text-blue-600 dark:text-blue-400 text-base font-semibold leading-normal"}>
@@ -1655,12 +1654,12 @@ function ClearOutputSettingsButtonView({
     </button>;
 }
 var StyledTextareaApi = StyledTextareaApiImport;
-import { OutputCustomInstructionsSettingContainerView } from "./ChatPageParts/OutputCustomInstructionsSettingContainerView.jsx";
-import { OutputFormatSettings } from "./ChatPageParts/OutputFormatSettings.jsx";
-import { OutputLanguageSettings } from "./ChatPageParts/OutputLanguageSettings.jsx";
-import { OutputToneSettingContainerView } from "./ChatPageParts/OutputToneSettingContainerView.jsx";
-import { OutputWritingSettingContainerView } from "./ChatPageParts/OutputWritingSettingContainerView.jsx";
-import { OutputSettingsDialogView } from "./ChatPageParts/OutputSettingsDialogView.jsx";
+import "./ChatPageParts/OutputCustomInstructionsSettingContainerView.jsx";
+import "./ChatPageParts/OutputFormatSettings.jsx";
+import "./ChatPageParts/OutputLanguageSettings.jsx";
+import "./ChatPageParts/OutputToneSettingContainerView.jsx";
+import "./ChatPageParts/OutputWritingSettingContainerView.jsx";
+import "./ChatPageParts/OutputSettingsDialogView.jsx";
 var PluginOAuthAuthenticationApi = PluginOAuthAuthenticationApiImport;
 var SessionSection1 = SessionSection1Import;
 var MemoryDetailDialogSection1 = MemoryDetailDialogSection1Import;
@@ -1677,7 +1676,7 @@ function WidthHeightView16({
     </svg>;
 }
 var ExamplesFolderLocalizationApi = ExamplesFolderLocalizationApiImport;
-import { ProjectInfo } from "./ChatPageParts/ProjectInfo.jsx";
+import "./ChatPageParts/ProjectInfo.jsx";
 let useKeyboardShortcuts3 = (0, LocalState.f)("useKeyboardShortcuts");
 function SearchShortcutButtonView({
   children,
@@ -1719,11 +1718,11 @@ let DescriptionActiveView = ({
 var OrganizationUsageMetricsHookApi = OrganizationUsageMetricsHookApiImport;
 var SyncResponseParserSection1 = SyncResponseParserSection1Import;
 let useCustomModels = (0, LocalState.f)("useCustomModels");
-import { ChatPageView18 } from "./ChatPageParts/ChatPageView18.jsx";
-import { ChatSearch } from "./ChatPageParts/ChatSearch.jsx";
+import "./ChatPageParts/filterAndHighlightResults.jsx";
+import "./ChatPageParts/ChatSearch.jsx";
 var EyeOffIconApi = EyeOffIconApiImport;
 var TextDirectionHookApi = TextDirectionHookApiImport;
-import { BulkChatActions } from "./ChatPageParts/BulkChatActions.jsx";
+import "./ChatPageParts/BulkChatActions.jsx";
 var AttachmentReferenceResolverSection1 = AttachmentReferenceResolverSection1Import;
 var ChatStorageSection8 = ChatStorageSection8Import;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
@@ -1733,7 +1732,7 @@ var CopyIconApi = CopyIconApiImport;
 let im = {
   id: "fWsBTs"
 };
-import { ShareArtifact } from "./ChatPageParts/ShareArtifact.jsx";
+import "./ChatPageParts/ShareArtifact.jsx";
 var EmbeddedChatApi = EmbeddedChatApiImport;
 let FillSecondaryfillView4 = function ({
   fill = "currentColor",
@@ -1748,7 +1747,7 @@ let FillSecondaryfillView4 = function ({
           </g>}
       </svg>;
 };
-import { SideChat } from "./ChatPageParts/SideChat.jsx";
+import "./ChatPageParts/SideChat.jsx";
 var ReactHotToast = ReactHotToastImport;
 var MoreVerticalIconApi = MoreVerticalIconApiImport;
 var QuotationAndChatIconsApi = QuotationAndChatIconsApiImport;
@@ -1759,7 +1758,7 @@ function iy(e) {
 }
 let useFloatingToolbarPosition = (0, LocalState.f)("useFloatingToolbarPosition");
 let useEnableFloatingToolbar = (0, LocalState.f)("useEnableFloatingToolbar");
-import { SelectionPanel } from "./ChatPageParts/SelectionPanel.jsx";
+import "./ChatPageParts/SelectionPanel.jsx";
 var ChevronUpIconApi = ChevronUpIconApiImport;
 var RadialIndicatorIconApi = RadialIndicatorIconApiImport;
 var ProviderSettingsSection4 = ProviderSettingsSection4Import;
@@ -1771,7 +1770,7 @@ let FillSecondaryfillView5 = function ({
   height = "1em",
   ...n
 }) {
-  let i = (0, React.useId)();
+  let i = React.useId();
   return <svg height={height} width={width} viewBox={"0 0 18 18"} xmlns={"http://www.w3.org/2000/svg"} {...n}>
         {[<defs>
             {<mask id={i} x={"0"} y={"0"} width={"18"} height={"18"} maskUnits={"userSpaceOnUse"} maskContentUnits={"userSpaceOnUse"}>
@@ -1822,13 +1821,13 @@ function CountIconView({
     }).map((e, t) => <ChevronUpIcon className={"-my-[8px] first:mt-0 last:mb-0"} width={"12px"} height={"12px"} key={t} />)}
     </span>;
 }
-import { EffortView } from "./ChatPageParts/EffortView.jsx";
-import { ToggleThinkingButtonView2 } from "./ChatPageParts/ToggleThinkingButtonView2.jsx";
-import { DelayEnterView } from "./ChatPageParts/DelayEnterView.jsx";
+import "./ChatPageParts/EffortView.jsx";
+import "./ChatPageParts/ToggleThinkingButtonView2.jsx";
+import "./ChatPageParts/DelayEnterView.jsx";
 var DocumentUploadAndTextInputSection1 = DocumentUploadAndTextInputSection1Import;
 var RecordingApi = RecordingApiImport;
 var MicrophoneIconApi = MicrophoneIconApiImport;
-import { VoiceInputButtonView } from "./ChatPageParts/VoiceInputButtonView.jsx";
+import "./ChatPageParts/VoiceInputButtonView.jsx";
 var ArtifactCardsAndSearchSourcesSection4 = ArtifactCardsAndSearchSourcesSection4Import;
 function WebSearchSourcesDialogView({
   open,
@@ -1951,7 +1950,7 @@ var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var EndpointReachabilityCheckApi = EndpointReachabilityCheckApiImport;
 var ProviderSettingsSection3 = ProviderSettingsSection3Import;
 let useModelsSettings = (0, LocalState.f)("useModelsSettings");
-import { CorsErrorEnableProxyButtonView } from "./ChatPageParts/CorsErrorEnableProxyButtonView.jsx";
+import "./ChatPageParts/CorsErrorEnableProxyButtonView.jsx";
 var ClockSearchAndUtilityIconsSection6 = ClockSearchAndUtilityIconsSection6Import;
 function WidthHeightView18({
   className = "",
@@ -1965,28 +1964,28 @@ function WidthHeightView18({
         </g>}
     </svg>;
 }
-import { ChatTitleMenuContainerView } from "./ChatPageParts/ChatTitleMenuContainerView.jsx";
-import { ChatLimitsDialog } from "./ChatPageParts/ChatLimitsDialog.jsx";
+import "./ChatPageParts/ChatTitleMenuContainerView.jsx";
+import "./ChatPageParts/ChatLimitsDialog.jsx";
 var IntersectionObserverUtilitiesApi = IntersectionObserverUtilitiesApiImport;
-import { ForceRenderView } from "./ChatPageParts/ForceRenderView.jsx";
+import "./ChatPageParts/ForceRenderView.jsx";
 var ArtifactCardsAndSearchSourcesSection5 = ArtifactCardsAndSearchSourcesSection5Import;
 let useFontSize = (0, LocalState.f)("useFontSize");
 let useContentWidth2 = (0, LocalState.f)("useContentWidth");
 let useCustomNumberMessagesToLoad = (0, LocalState.f)("useCustomNumberMessagesToLoad");
 import { createMessageHistory } from "./ChatPageParts/MessageHistory.jsx";
 let MessageHistory = createMessageHistory();
-let ChatPageView19 = (0, React.memo)(MessageHistory);
+let MemoizedMessageHistory = React.memo(MessageHistory);
 var ModelResponseApi = ModelResponseApiImport;
 var ExternalLinkIconApi = ExternalLinkIconApiImport;
 import ConfettiExplosion from "react-confetti-explosion";
-import { ProviderFormField } from "./ChatPageParts/ProviderFormField.jsx";
+import "./ChatPageParts/ProviderFormField.jsx";
 let useProviderSettings = (0, LocalState.f)("useProviderSettings");
-import { ApiKeyProviders } from "./ChatPageParts/ApiKeyProviders.jsx";
-import { ChatPageView20 } from "./ChatPageParts/ChatPageView20.jsx";
+import "./ChatPageParts/ApiKeyProviders.jsx";
+import "./ChatPageParts/FallbackSearchIcon.jsx";
 let useKeyboardShortcuts4 = (0, LocalState.f)("useKeyboardShortcuts");
 let lJ = ChatUtilitiesApi.messageActions.filter(e => ["regenerate", "new-chat", "list-more"].includes(e.id));
-import { createChatPageView21 } from "./ChatPageParts/ChatPageView21.jsx";
-let ChatPageView21 = createChatPageView21();
+import { createConversationActions } from "./ChatPageParts/ConversationActions.jsx";
+let ConversationActions = createConversationActions();
 let useShowNextMessageContentTokens = (0, LocalState.f)("useShowNextMessageContentTokens");
 let ContentModelView = ({
   content,
@@ -1997,8 +1996,8 @@ let ContentModelView = ({
 }) => {
   let [showNextMessageContentTokens, setShowNextMessageContentTokens] = useShowNextMessageContentTokens(false),
     l = (0, InteractionHooksApi.k)(content, 300),
-    o = (0, React.useMemo)(() => showNextMessageContentTokens ? (0, TextRangeExtractorSection1.v)(l) : 0, [l, showNextMessageContentTokens]),
-    d = (0, React.useMemo)(() => o && model && showEstimatedCost ? (0, ChatUtilitiesApi.hc)(o, model, modelInfo) : 0, [o, model, showEstimatedCost, modelInfo]);
+    o = React.useMemo(() => showNextMessageContentTokens ? (0, TextRangeExtractorSection1.v)(l) : 0, [l, showNextMessageContentTokens]),
+    d = React.useMemo(() => o && model && showEstimatedCost ? (0, ChatUtilitiesApi.hc)(o, model, modelInfo) : 0, [o, model, showEstimatedCost, modelInfo]);
   return showNextMessageContentTokens ? <p className={(0, ChatUtilitiesApi.joinClassNames)("text-xs text-gray-500", className)}>
         {[<Translation.O id={"lo2Y4Y"} values={{
       estimatedTokens: o
@@ -2006,13 +2005,13 @@ let ContentModelView = ({
       </p> : null;
 };
 var ModelCapabilityIndicatorsApi = ModelCapabilityIndicatorsApiImport;
-import { ModelSettingsPresetNameInputView } from "./ChatPageParts/ModelSettingsPresetNameInputView.jsx";
+import "./ChatPageParts/ModelSettingsPresetNameInputView.jsx";
 var SearchInputApi = SearchInputApiImport;
 function ModelPickerSearchInputView({
   value,
   onChange
 }) {
-  let s = (0, React.useRef)(null);
+  let s = React.useRef(null);
   return (0, MountEffectHook)(() => {
     let e = setTimeout(() => {
       s.current.focus();
@@ -2036,9 +2035,9 @@ let ModelPicker = createModelPicker();
 var HeadlessuiReact9 = HeadlessuiReactImport9;
 var HeroiconsReact24Outline = HeroiconsReact24OutlineImport;
 var ConnectedSquaresIconApi = ConnectedSquaresIconApiImport;
-import { PluginPresetMenuItemView } from "./ChatPageParts/PluginPresetMenuItemView.jsx";
-import { PluginPresetDialog } from "./ChatPageParts/PluginPresetDialog.jsx";
-import { PluginsNavPluginMenuItemView } from "./ChatPageParts/PluginsNavPluginMenuItemView.jsx";
+import "./ChatPageParts/PluginPresetMenuItemView.jsx";
+import "./ChatPageParts/PluginPresetDialog.jsx";
+import "./ChatPageParts/PluginsNavPluginMenuItemView.jsx";
 let or = ({
   preset,
   allPlugins
@@ -2074,9 +2073,9 @@ function WidthHeightView19({
     </svg>;
 }
 let useKeyboardShortcuts5 = (0, LocalState.f)("useKeyboardShortcuts");
-import { EnabledPlugins } from "./ChatPageParts/EnabledPlugins.jsx";
+import "./ChatPageParts/EnabledPlugins.jsx";
 let usePromptSettings = (0, LocalState.f)("usePromptSettings");
-import { PromptCombobox } from "./ChatPageParts/PromptCombobox.jsx";
+import "./ChatPageParts/PromptCombobox.jsx";
 let LazyCanvas = (0, NextDynamic.default)(() => import("./Canvas.jsx").then(m => m.CanvasApi), {
   loadableGenerated: {
     modules: [797994]
@@ -2089,13 +2088,13 @@ let LazyDocumentPreview = (0, NextDynamic.default)(() => import("./DocumentPrevi
   },
   loading: DynamicImportReloadButtonView
 });
-let Lazymodule215107 = (0, NextDynamic.default)(() => import("./chat/ArtifactsPanel.jsx").then(m => m.ArtifactsPanelApi), {
+let LazyArtifactsPanel = (0, NextDynamic.default)(() => import("./chat/ArtifactsPanel.jsx").then(m => m.ArtifactsPanelApi), {
   loadableGenerated: {
     modules: [56665]
   },
   loading: DynamicImportReloadButtonView
 });
-let Lazymodule242288 = (0, NextDynamic.default)(() => import("./chat/ChatFilesPanel.jsx").then(m => m.ChatFilesPanelApi), {
+let LazyChatFilesPanel = (0, NextDynamic.default)(() => import("./chat/ChatFilesPanel.jsx").then(m => m.ChatFilesPanelApi), {
   loadableGenerated: {
     modules: [842934]
   },
@@ -2183,29 +2182,29 @@ let ds = {
   default: "focus-visible:outline-blue-600 w-9 h-9 rounded-lg justify-center items-center gap-1.5 inline-flex text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 shrink-0",
   active: "bg-slate-900/20 dark:bg-white/20"
 };
-import { ChatComposer } from "./ChatPageParts/ChatComposer.jsx";
+import "./ChatPageParts/ChatComposer.jsx";
 var InstalledPluginsHookApi = InstalledPluginsHookApiImport;
 var ChatStorageSection16 = ChatStorageSection16Import;
-import { ChatIDUserDataStoreRefView } from "./ChatPageParts/ChatIDUserDataStoreRefView.jsx";
+import "./ChatPageParts/ChatIDUserDataStoreRefView.jsx";
 let useLicenseKey3 = (0, LocalState.f)("useLicenseKey");
-import { CustomLicenseBuyDialogView } from "./ChatPageParts/CustomLicenseBuyDialogView.jsx";
+import "./ChatPageParts/CustomLicenseBuyDialogView.jsx";
 var ReactIconsThreeGlyphPackApi = ReactIconsThreeGlyphPackApiImport;
-import { CustomLicenseReminderDialogView } from "./ChatPageParts/CustomLicenseReminderDialogView.jsx";
+import "./ChatPageParts/CustomLicenseReminderDialogView.jsx";
 (0, LocalState.f)("useLicenseKey");
 var CloudLoginFormApi = CloudLoginFormApiImport;
 var HeadlessuiReact10 = HeadlessuiReactImport10;
-import { createChatPageView22 } from "./ChatPageParts/ChatPageView22.jsx";
-let ChatPageView22 = createChatPageView22();
-import { DataModeSelection } from "./ChatPageParts/DataModeSelection.jsx";
+import { createDataModeSelectionIcon } from "./ChatPageParts/DataModeSelectionIcon.jsx";
+let DataModeSelectionIcon = createDataModeSelectionIcon();
+import "./ChatPageParts/DataModeSelection.jsx";
 var LockIconApi = LockIconApiImport;
 let useUserProfiles2 = (0, LocalState.f)("useUserProfiles");
-import { DecryptKeysDialog } from "./ChatPageParts/DecryptKeysDialog.jsx";
+import "./ChatPageParts/DecryptKeysDialog.jsx";
 let dj = "rounded-md bg-slate-200/70 dark:bg-white/10";
 import { WorkspaceTabSkeletonView } from "./ChatPageParts/WorkspaceTabSkeletonView.jsx";
 var NextScript = NextScriptImport;
 let NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY = SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY;
-import { OnVerifyRefreshKeyView } from "./ChatPageParts/OnVerifyRefreshKeyView.jsx";
-import { ExitIntentDialogView } from "./ChatPageParts/ExitIntentDialogView.jsx";
+import "./ChatPageParts/OnVerifyRefreshKeyView.jsx";
+import "./ChatPageParts/ExitIntentDialogView.jsx";
 let dC = [{
   emoji: "🤖",
   title: {
@@ -2279,15 +2278,15 @@ let dC = [{
   },
   link: "https://custom.typingmind.com/"
 }];
-import { FeedbackSupportItemView } from "./ChatPageParts/FeedbackSupportItemView.jsx";
+import "./ChatPageParts/FeedbackSupportItemView.jsx";
 let usePluginsFilled = (0, LocalState.f)("usePluginsFilled");
 let useUserPluginSettings2 = (0, LocalState.f)("useUserPluginSettings");
 let useEnabledPluginsMap3 = (0, LocalState.f)("useEnabledPluginsMap");
-import { ChatPageView23 } from "./ChatPageParts/ChatPageView23.jsx";
+import "./ChatPageParts/InitializeDefaultPlugins.jsx";
 var StorageApi = StorageApiImport;
 let useExampleFilled = (0, LocalState.f)("useExampleFilled");
 let useFolderList2 = (0, LocalState.f)("useFolderList");
-import { OnLoadedView } from "./ChatPageParts/OnLoadedView.jsx";
+import "./ChatPageParts/OnLoadedView.jsx";
 var SyncResponseParserSection3 = SyncResponseParserSection3Import;
 let dD = {
   phase: SyncResponseParserSection3.b.preparing,
@@ -2297,10 +2296,10 @@ let dD = {
 };
 let dU = [SyncResponseParserSection3.b.preparing, SyncResponseParserSection3.b.downloading, SyncResponseParserSection3.b.saving, SyncResponseParserSection3.b.finishing];
 let dR = [SyncResponseParserSection3.b.preparing, SyncResponseParserSection3.b.downloading, SyncResponseParserSection3.b.saving];
-import { InitialSync } from "./ChatPageParts/InitialSync.jsx";
-import { FirstSyncDialogView } from "./ChatPageParts/FirstSyncDialogView.jsx";
+import "./ChatPageParts/InitialSync.jsx";
+import "./ChatPageParts/FirstSyncDialogView.jsx";
 var ModelResponseSection7 = ModelResponseSection7Import;
-import { OauthCallbackDialogView } from "./ChatPageParts/OauthCallbackDialogView.jsx";
+import "./ChatPageParts/OauthCallbackDialogView.jsx";
 var ThemeApi = ThemeApiImport;
 function CustomBrandSectionContainerView({
   hostConfig,
@@ -2324,7 +2323,7 @@ function CustomBrandSectionContainerView({
 let dG = {
   id: "M9-tAq"
 };
-import { ImportAgentsDialog } from "./ChatPageParts/ImportAgentsDialog.jsx";
+import "./ChatPageParts/ImportAgentsDialog.jsx";
 var ChatUtilitiesSection2 = ChatUtilitiesSection2Import;
 var ChatStorageSection6 = ChatStorageSection6Import;
 var ObjectPathPatcherApi = ObjectPathPatcherApiImport;
@@ -2369,7 +2368,7 @@ let cc = "preparing";
 let cu = "confirm";
 let cm = "completed";
 let ch = "error";
-import { ImportDataDialog } from "./ChatPageParts/ImportDataDialog.jsx";
+import "./ChatPageParts/ImportDataDialog.jsx";
 var PluginImportDialogApi = PluginImportDialogApiImport;
 var SkillArchiveUploaderApi = SkillArchiveUploaderApiImport;
 let cg = "install_skill";
@@ -2419,9 +2418,9 @@ let useSavedSidebarWidth = (0, LocalState.f)("useSavedSidebarWidth");
 function c_(...e) {
   return e.filter(Boolean).join(" ");
 }
-import { Navigation } from "./ChatPageParts/Navigation.jsx";
+import "./ChatPageParts/Navigation.jsx";
 var LinkedDeviceManagementApi = LinkedDeviceManagementApiImport;
-import { MacAppDialogView } from "./ChatPageParts/MacAppDialogView.jsx";
+import "./ChatPageParts/MacAppDialogView.jsx";
 var StyledJsxStyle = StyledJsxStyleImport;
 var DndKitCore = DndKitCoreImport;
 let cA = e => {
@@ -2504,21 +2503,21 @@ function DepthView({
     }} key={s} />)}
     </ReactJsxRuntime.Fragment>;
 }
-import { ChatFolder } from "./ChatPageParts/ChatFolder.jsx";
+import "./ChatPageParts/ChatFolder.jsx";
 var SkillInstallationDialogSection1 = SkillInstallationDialogSection1Import;
 var OverlappingSquaresIconApi = OverlappingSquaresIconApiImport;
 var StarOutlineIconApi = StarOutlineIconApiImport;
 var DateTimeFormattingApi = DateTimeFormattingApiImport;
 import { createSidebarChatItem } from "./ChatPageParts/SidebarChatItem.jsx";
 let SidebarChatItem = createSidebarChatItem();
-import { SetFolderOpenStateSetFolderListView } from "./ChatPageParts/SetFolderOpenStateSetFolderListView.jsx";
-import { FolderRenderHeaderView } from "./ChatPageParts/FolderRenderHeaderView.jsx";
+import "./ChatPageParts/SetFolderOpenStateSetFolderListView.jsx";
+import "./ChatPageParts/FolderRenderHeaderView.jsx";
 var PromptTagsInputApi = PromptTagsInputApiImport;
 let c$ = (0, LocalState.f)("useChatUniqeTags");
-import { ChatTagsDialogView } from "./ChatPageParts/ChatTagsDialogView.jsx";
+import "./ChatPageParts/ChatTagsDialogView.jsx";
 let useUserProfiles4 = (0, LocalState.f)("useUserProfiles");
-import { UserProfileImageView } from "./ChatPageParts/UserProfileImageView.jsx";
-import { DataCustomHandlePositionView } from "./ChatPageParts/DataCustomHandlePositionView.jsx";
+import "./ChatPageParts/UserProfileImageView.jsx";
+import "./ChatPageParts/DataCustomHandlePositionView.jsx";
 function DataView({
   id: e,
   data,
@@ -2552,14 +2551,14 @@ function WidthHeightView23({
 }
 var ChatStorageSection2 = ChatStorageSection2Import;
 let useDismissedUpgradeOfferPromotionIDs = (0, LocalState.f)("useDismissedUpgradeOfferPromotionIDs");
-import { UpgradeOfferBadgeView } from "./ChatPageParts/UpgradeOfferBadgeView.jsx";
+import "./ChatPageParts/UpgradeOfferBadgeView.jsx";
 var MermaidViewSection2 = MermaidViewSection2Import;
 var AttachmentAndImageViewerSection3 = AttachmentAndImageViewerSection3Import;
 let useSentFirstMessage = (0, LocalState.f)("useSentFirstMessage");
 let useDismissedOnboarding = (0, LocalState.f)("useDismissedOnboarding");
 let c9 = (...e) => e.filter(Boolean).join(" ");
-import { OnboardingChecklist } from "./ChatPageParts/OnboardingChecklist.jsx";
-import { ApiKeysUnlockButtonView } from "./ChatPageParts/ApiKeysUnlockButtonView.jsx";
+import "./ChatPageParts/OnboardingChecklist.jsx";
+import "./ChatPageParts/ApiKeysUnlockButtonView.jsx";
 import { handleEnabled } from "./ChatPageParts/handleEnabled.jsx";
 function NavSecuritySectionView({
   hostConfig,
@@ -2607,7 +2606,7 @@ let FillSecondaryfillView8 = function ({
         </svg>;
 };
 var RadialSpinnerIconApi = RadialSpinnerIconApiImport;
-import { IconIconPositionView } from "./ChatPageParts/IconIconPositionView.jsx";
+import "./ChatPageParts/IconIconPositionView.jsx";
 var TabBarApi = TabBarApiImport;
 function WidthHeightView24({
   className = "",
@@ -2650,10 +2649,10 @@ let ux = [{
 let up = "w-full rounded-[10px] flex items-center gap-2 px-2 py-1.5 sm:text-sm text-base cursor-pointer hover:bg-slate-900/10 dark:hover:bg-white/20 active:bg-slate-900/[15%] dark:active:bg-white/25 transition-colors";
 let uf = "flex w-full items-center justify-between py-2 px-2 text-start text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300";
 let ug = "!h-9 !px-3 !rounded-lg !text-sm";
-import { ChatFilterSort } from "./ChatPageParts/ChatFilterSort.jsx";
-import { FolderDeleteDialogView } from "./ChatPageParts/FolderDeleteDialogView.jsx";
+import "./ChatPageParts/ChatFilterSort.jsx";
+import "./ChatPageParts/FolderDeleteDialogView.jsx";
 var ReactIcons = ReactIconsImport;
-function ChatPageView24(e) {
+function FolderOptionIcon(e) {
   return (0, ReactIcons.f)({
     tag: "svg",
     attr: {
@@ -2669,9 +2668,9 @@ function ChatPageView24(e) {
     }]
   })(e);
 }
-import { FolderSelectDialogView } from "./ChatPageParts/FolderSelectDialogView.jsx";
+import "./ChatPageParts/FolderSelectDialogView.jsx";
 var RadixUiReactScrollArea = RadixUiReactScrollAreaImport;
-function ChatPageView25({
+function SidebarThemeContainer({
   children
 }) {
   let [t] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$);
@@ -2686,7 +2685,7 @@ function ChatPageView25({
     </RadixUiReactScrollArea.F>;
 }
 let useLastRemindedUnsyncedChats = (0, LocalState.f)("useLastRemindedUnsyncedChats");
-import { RemindUnsyncedChatsReviewButtonView } from "./ChatPageParts/RemindUnsyncedChatsReviewButtonView.jsx";
+import "./ChatPageParts/RemindUnsyncedChatsReviewButtonView.jsx";
 let useFolderList4 = (0, LocalState.f)("useFolderList");
 let useSidebarColorHue = (0, LocalState.f)("useSidebarColorHue");
 let useDeletedFolderIDs = (0, LocalState.f)("useDeletedFolderIDs");
@@ -2719,20 +2718,20 @@ let uE = (e, t) => {
 let uT = e => e.selectedMultimodelIDs?.length > 1 ? e.selectedMultimodelIDs : [e.model];
 import { createChatSidebar } from "./ChatPageParts/ChatSidebar.jsx";
 let ChatSidebar = createChatSidebar();
-import { FirstSyncScreenView } from "./ChatPageParts/FirstSyncScreenView.jsx";
-import { AdminSessionExpiredDialogView } from "./ChatPageParts/AdminSessionExpiredDialogView.jsx";
-import { AdminAuthDialog } from "./ChatPageParts/AdminAuthDialog.jsx";
+import "./ChatPageParts/FirstSyncScreenView.jsx";
+import "./ChatPageParts/AdminSessionExpiredDialogView.jsx";
+import "./ChatPageParts/AdminAuthDialog.jsx";
 var PluginDetailsAndSettingsApi = PluginDetailsAndSettingsApiImport;
 var PluginOAuthCredentialsFormSection1 = PluginOAuthCredentialsFormSection1Import;
 var SkillResourcesTreeApi = SkillResourcesTreeApiImport;
 let useEnabledPluginsMap4 = (0, LocalState.f)("useEnabledPluginsMap");
-import { PluginsDialogView } from "./ChatPageParts/PluginsDialogView.jsx";
+import "./ChatPageParts/PluginsDialogView.jsx";
 var TrainingDataFileUploaderApi = TrainingDataFileUploaderApiImport;
 var ModelSelectorSection1 = ModelSelectorSection1Import;
 function uV(...e) {
   return e.filter(Boolean).join(" ");
 }
-import { AgentSelector } from "./ChatPageParts/AgentSelector.jsx";
+import "./ChatPageParts/AgentSelector.jsx";
 var DynamicContextEndpointEditorApi = DynamicContextEndpointEditorApiImport;
 let useSyncSettingsEnabledMap2 = (0, LocalState.f)("useSyncSettingsEnabledMap");
 let useMemorySettings2 = (0, LocalState.f)("useMemorySettings");
@@ -2742,18 +2741,18 @@ let uX = e => {
     t?.startsWith("blob:") && URL.revokeObjectURL(t);
   });
 };
-import { ProjectSettings } from "./ChatPageParts/ProjectSettings.jsx";
+import "./ChatPageParts/ProjectSettings.jsx";
 let useFolderList5 = (0, LocalState.f)("useFolderList");
-import { ProjectSettingsDialogView } from "./ChatPageParts/ProjectSettingsDialogView.jsx";
+import "./ChatPageParts/ProjectSettingsDialogView.jsx";
 var AccountSection4 = AccountSection4Import;
 var UsageLimitUtilitiesApi = UsageLimitUtilitiesApiImport;
 let useReferralModalState = (0, LocalState.f)("useReferralModalState");
-import { ReferralDialog } from "./ChatPageParts/ReferralDialog.jsx";
-import { CloudUserIDHasSentFirstMessageView } from "./ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx";
+import "./ChatPageParts/ReferralDialog.jsx";
+import "./ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx";
 let useRemindBackupDone = (0, LocalState.f)("useRemindBackupDone");
 let useLastReminded = (0, LocalState.f)("useLastReminded");
-import { BackupReminder } from "./ChatPageParts/BackupReminder.jsx";
-import { LicenseReminderDialogView } from "./ChatPageParts/LicenseReminderDialogView.jsx";
+import "./ChatPageParts/BackupReminder.jsx";
+import "./ChatPageParts/LicenseReminderDialogView.jsx";
 (0, LocalState.f)("useLicenseKey");
 var PublicShareLinkPanelApi = PublicShareLinkPanelApiImport;
 var DynamicContextEndpointEditorSection1 = DynamicContextEndpointEditorSection1Import;
@@ -2761,7 +2760,7 @@ var LodashSnakeCase = LodashSnakeCaseImport;
 let mn = {
   id: "fWsBTs"
 };
-import { ShareAgent } from "./ChatPageParts/ShareAgent.jsx";
+import "./ChatPageParts/ShareAgent.jsx";
 var NextHead = NextHeadImport;
 let ml = ["/guide", "/guide/[provider]/[modelID]", "/self-hosted-ai", "/self-hosted-ai/[tool]", "/self-hosted-ai/[tool]/[model]", "/skills", "/skills/[skill]", "/mcp", "/mcp/[mcp]"];
 let mo = /^\[[^\]/]+\]$/;
@@ -2769,10 +2768,10 @@ function md(e) {
   return e.split("?")[0].split("#")[0].split("/").filter(Boolean);
 }
 var SiteLocaleAndPathUtilitiesApi = SiteLocaleAndPathUtilitiesApiImport;
-import { PageMetadata } from "./ChatPageParts/PageMetadata.jsx";
+import "./ChatPageParts/PageMetadata.jsx";
 var ReactColor = ReactColorImport;
 let useSidebarColorHue2 = (0, LocalState.f)("useSidebarColorHue");
-import { SidebarColorDialogView } from "./ChatPageParts/SidebarColorDialogView.jsx";
+import "./ChatPageParts/SidebarColorDialogView.jsx";
 var SpeechVolumeSettingsApi = SpeechVolumeSettingsApiImport;
 function SpeechSettingsDialogView({
   open,
@@ -2790,9 +2789,9 @@ function SpeechSettingsDialogView({
     </DialogApi.f>;
 }
 let useLastDismissedSyncErrorAt = (0, LocalState.f)("useLastDismissedSyncErrorAt");
-import { SyncErrorDialogView } from "./ChatPageParts/SyncErrorDialogView.jsx";
+import "./ChatPageParts/SyncErrorDialogView.jsx";
 let useInstallMobileTipDismissed = (0, LocalState.f)("useInstallMobileTipDismissed");
-import { MobileAppTipDismissButtonView } from "./ChatPageParts/MobileAppTipDismissButtonView.jsx";
+import "./ChatPageParts/MobileAppTipDismissButtonView.jsx";
 var AccountLocaleAndAuthIconsSection1 = AccountLocaleAndAuthIconsSection1Import;
 function WidthHeightView25({
   className = "",
@@ -2813,11 +2812,11 @@ let useUserProfiles5 = (0, LocalState.f)("useUserProfiles");
 let mO = {
   id: "MLMCnb"
 };
-import { ProfileSettings } from "./ChatPageParts/ProfileSettings.jsx";
+import "./ChatPageParts/ProfileSettings.jsx";
 function NewVersionAlertView({
   children
 }) {
-  let [t, s] = (0, React.useState)(false);
+  let [t, s] = React.useState(false);
   return <div data-element-id={"new-version-alert"} className={"flex items-center gap-3 rounded-xl bg-blue-50 p-2.5 ring-1 ring-inset ring-blue-100 dark:bg-blue-500/10 dark:ring-blue-400/20"}>
       {[<span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white"}>
           {<ChatStorageSection12.f className={"h-4 w-4"} aria-hidden={"true"} />}
@@ -2850,7 +2849,7 @@ let mI = {
     id: "TpqW74"
   }
 };
-import { WorkspaceChangelogUpdateLinkView } from "./ChatPageParts/WorkspaceChangelogUpdateLinkView.jsx";
+import "./ChatPageParts/WorkspaceChangelogUpdateLinkView.jsx";
 let mP = [{
   id: "first",
   titleWidth: "w-4/5",
@@ -2872,7 +2871,7 @@ let mP = [{
   titleWidth: "w-1/2",
   summaryWidth: "w-4/5"
 }];
-import { VisibleView } from "./ChatPageParts/VisibleView.jsx";
+import "./ChatPageParts/VisibleView.jsx";
 function WidthHeightView26({
   className = "",
   width = "18px",
@@ -2898,7 +2897,7 @@ function WidthHeightView27({
         </g>}
     </svg>;
 }
-import { WorkspaceUpdates } from "./ChatPageParts/WorkspaceUpdates.jsx";
+import "./ChatPageParts/WorkspaceUpdates.jsx";
 let mz = "https://feedback.typingmind.com/changelog/";
 let mF = `${mz}feed.json`;
 let mB = {
@@ -2987,9 +2986,9 @@ let mY = async ({
 var ChatGenerationEventsApi = ChatGenerationEventsApiImport;
 let mZ = "TM_LAST_VERSION_DATE";
 var AccountSection6 = AccountSection6Import;
-import { ChangelogButton } from "./ChatPageParts/ChangelogButton.jsx";
+import "./ChatPageParts/ChangelogButton.jsx";
 var ReactIconsPairApi = ReactIconsPairApiImport;
-function ChatPageView26() {
+function SyncStatusIndicator() {
   let {
     syncStatus
   } = (0, SessionApi.S)();
@@ -3001,7 +3000,7 @@ function ChatPageView26() {
       {[" ", <div className={"w-2 h-2 rounded-full bg-red-500 animate-ping"} />]}
     </div> : null;
 }
-import { LicenseUserUpgradeButtonView } from "./ChatPageParts/LicenseUserUpgradeButtonView.jsx";
+import "./ChatPageParts/LicenseUserUpgradeButtonView.jsx";
 function UserView({
   user
 }) {
@@ -3022,7 +3021,7 @@ function UserView({
     </div> : null;
 }
 var CloudFilledIconApi = CloudFilledIconApiImport;
-import { ChatPageView27 } from "./ChatPageParts/ChatPageView27.jsx";
+import { SystemThemeIcon } from "./ChatPageParts/SystemThemeIcon.jsx";
 function DarkModeButtonView() {
   let {
     themeMode,
@@ -3033,7 +3032,7 @@ function DarkModeButtonView() {
       id: "WhnWdJ"
     })} className={"h-4 w-4"} /> : "light" === themeMode ? <ReactIconsSevenGlyphPackApi.a data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
       id: "yTmIDf"
-    })} className={"w-4 h-4"} /> : "system" === themeMode ? <ChatPageView27 data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+    })} className={"w-4 h-4"} /> : "system" === themeMode ? <SystemThemeIcon data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
       id: "ide_cZ"
     })} className={"w-4 h-4"} /> : null}
     </button>;
@@ -3041,7 +3040,7 @@ function DarkModeButtonView() {
 function SendFeedbackButtonView({
   link: link2 = "mailto:feedback@typingmind.com"
 }) {
-  let [t, s] = (0, React.useState)(false);
+  let [t, s] = React.useState(false);
   return <div>
       {[<button data-element-id={"send-feedback-button"} onClick={() => s(true)} type={"button"} className={"cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2"}>
           {[<DialogSection1.u className={"h-4 w-4"} aria-hidden={"true"} />, <span>{<Translation.O id={"PDCXEl"} />}</span>]}
@@ -3075,18 +3074,18 @@ function LocaleView({
   let _Viewa4 = m8(locale);
   return _Viewa4 ? <_Viewa4 aria-hidden={"true"} focusable={"false"} preserveAspectRatio={"xMidYMid slice"} className={(0, ChatUtilitiesApi.joinClassNames)("block aspect-[3/2] h-auto shrink-0 rounded-sm outline outline-1 -outline-offset-1 outline-black/15", he[size], className)} /> : null;
 }
-import { LanguageOptionView } from "./ChatPageParts/LanguageOptionView.jsx";
+import "./ChatPageParts/LanguageOptionView.jsx";
 var AccountLocaleAndAuthIconsApi = AccountLocaleAndAuthIconsApiImport;
 let hn = Object.fromEntries(SupportedLocaleCatalogApi.default.map(({
   locale,
   nativeName
 }) => [locale, nativeName]));
-import { LanguageButtonView } from "./ChatPageParts/LanguageButtonView.jsx";
+import "./ChatPageParts/LanguageButtonView.jsx";
 function AdminSupportButtonView({
   link: link2,
   compact
 }) {
-  let [s, a] = (0, React.useState)(false);
+  let [s, a] = React.useState(false);
   return <div>
       {[<button data-element-id={"admin-support-button"} onClick={() => a(true)} type={"button"} className={"cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2"}>
           {[<ReactIconsMediumPackApi.D className={"h-4 w-4"} aria-hidden={"true"} />, compact ? null : <span>{<Translation.O id={"GNJ1kd"} />}</span>]}
@@ -3113,8 +3112,8 @@ function WorkspaceQuickSyncButtonView() {
       {<span className={"-scale-x-100"}>{<ReactIconsPairApi.Y className={"w-5 h-5"} />}</span>}
     </button>;
 }
-import { UserPanel } from "./ChatPageParts/UserPanel.jsx";
-import { WorkspaceProfileButtonView } from "./ChatPageParts/WorkspaceProfileButtonView.jsx";
+import "./ChatPageParts/UserPanel.jsx";
+import "./ChatPageParts/WorkspaceProfileButtonView.jsx";
 function WidthHeightView28({
   className = "",
   width = "18px",
@@ -3189,7 +3188,7 @@ let hw = {
     "workspace-tab-plugins": "text-[11px]"
   }
 };
-import { WorkspaceBar } from "./ChatPageParts/WorkspaceBar.jsx";
+import "./ChatPageParts/WorkspaceBar.jsx";
 var DateFns = DateFnsImport;
 var ScreenWakeLockAndIconApi = ScreenWakeLockAndIconApiImport;
 function hC(e) {
@@ -3370,8 +3369,8 @@ let hJ = [{
 }];
 var ArrowUpIconApi = ArrowUpIconApiImport;
 let useLastRemindedUnsyncedChats2 = (0, LocalState.f)("useLastRemindedUnsyncedChats");
-import { UnsyncedChatsDialog } from "./ChatPageParts/UnsyncedChatsDialog.jsx";
-import { ModelComparisonDemo } from "./ChatPageParts/ModelComparisonDemo.jsx";
+import "./ChatPageParts/UnsyncedChatsDialog.jsx";
+import "./ChatPageParts/ModelComparisonDemo.jsx";
 let h1 = {
   light: "text-slate-700 hover:text-slate-900 hover:bg-slate-900/5 focus-visible:outline-blue-600",
   dark: "text-gray-300 hover:text-white hover:bg-white/10 focus-visible:outline-white"
@@ -3382,7 +3381,7 @@ let h2 = {
   "top start": "bottom-full mb-1 max-md:left-1/2 max-md:-translate-x-1/2 md:start-0",
   top: "bottom-full left-1/2 -translate-x-1/2 mb-1"
 };
-import { MarketingLanguageSwitcherView } from "./ChatPageParts/MarketingLanguageSwitcherView.jsx";
+import "./ChatPageParts/MarketingLanguageSwitcherView.jsx";
 var OpenBookIconApi = OpenBookIconApiImport;
 let h3 = [{
   icon: function ({
@@ -3414,7 +3413,7 @@ import { createTeamExamples } from "./ChatPageParts/teamExamples.jsx";
 let teamExamples = createTeamExamples();
 import { createIndustryExamples } from "./ChatPageParts/industryExamples.jsx";
 let industryExamples = createIndustryExamples();
-AccountSection3.f, SidebarIconButton;
+AccountSection3.f;
 let h9 = [{
   name: "Blog",
   nameMsg: {
@@ -3622,11 +3621,11 @@ let xi = [{
   },
   link: "/security"
 }];
-let ChatPageView28 = () => <div className={"py-16"} />;
+let LandingSpacer = () => <div className={"py-16"} />;
 let xl = new Date().getFullYear();
-import { PageFooterLinkView } from "./ChatPageParts/PageFooterLinkView.jsx";
-import { MarketingFooter } from "./ChatPageParts/MarketingFooter.jsx";
-import { ChatPageView29 } from "./ChatPageParts/ChatPageView29.jsx";
+import "./ChatPageParts/PageFooterLinkView.jsx";
+import "./ChatPageParts/MarketingFooter.jsx";
+import { LandingStatusIcon } from "./ChatPageParts/LandingStatusIcon.jsx";
 function WidthHeightView31({
   className = "",
   width = "18px",
@@ -3689,7 +3688,7 @@ function WidthHeightView35({
     </svg>;
 }
 var WifiIconApi = WifiIconApiImport;
-function ChatPageView30({
+function FadeScaleContainer({
   children
 }) {
   return <div className={"mx-auto w-full fade-scale"}>{children}</div>;
@@ -3700,22 +3699,22 @@ function DelayView({
   delay = 1e3,
   ...a
 }) {
-  let n = (0, React.useMemo)(() => React.Children.toArray(children), [children]),
-    [i, r] = (0, React.useState)(0),
-    [l, o] = (0, React.useState)(0);
-  (0, React.useEffect)(() => {
+  let n = React.useMemo(() => React.Children.toArray(children), [children]),
+    [i, r] = React.useState(0),
+    [l, o] = React.useState(0);
+  React.useEffect(() => {
     let e = setTimeout(() => {
       i < n.length - 1 ? r(e => e + 1) : (r(0), o(e => e + 1));
     }, delay);
     return () => clearTimeout(e);
   }, [i, delay, n.length]);
-  let d = (0, React.useMemo)(() => n.slice(0, i + 1).reverse(), [i, n]);
+  let d = React.useMemo(() => n.slice(0, i + 1).reverse(), [i, n]);
   return <div className={(0, ChatUtilitiesApi.joinClassNames)("flex flex-col items-center", className)} {...a}>
-      {d.map((e, t) => <ChatPageView30 key={String(e.key || t) + "-" + l}>{e}</ChatPageView30>)}
+      {d.map((e, t) => <FadeScaleContainer key={String(e.key || t) + "-" + l}>{e}</FadeScaleContainer>)}
     </div>;
 }
 let xv = "Mirel Vasile";
-function ChatPageView31({
+function GradientBackdrop({
   className
 }) {
   return <div style={{
@@ -3734,12 +3733,12 @@ function ChatPageView31({
         </div>]}
     </div>;
 }
-import { ReversePauseOnHoverView } from "./ChatPageParts/ReversePauseOnHoverView.jsx";
-import { IncludeDarkModeView } from "./ChatPageParts/IncludeDarkModeView.jsx";
+import "./ChatPageParts/ReversePauseOnHoverView.jsx";
+import "./ChatPageParts/IncludeDarkModeView.jsx";
 import { createTestimonials } from "./ChatPageParts/testimonials.jsx";
 let testimonials = createTestimonials();
-import { TestimonialsCarousel } from "./ChatPageParts/TestimonialsCarousel.jsx";
-let ChatPageView32 = () => <div className={"w-full h-full p-6 flex flex-col justify-center gap-3 mt-5"}>
+import "./ChatPageParts/TestimonialsCarousel.jsx";
+let ChatPageView = () => <div className={"w-full h-full p-6 flex flex-col justify-center gap-3 mt-5"}>
       {[<span className={"flex items-center gap-2 text-xs"}>
           {[<span className={"w-6 h-6 block rounded-full overflow-hidden"}>
               {<img loading={"lazy"} decoding={"async"} src={"https://custom.typingmind.com/assets/models/claude.webp"} />}
@@ -3747,13 +3746,13 @@ let ChatPageView32 = () => <div className={"w-full h-full p-6 flex flex-col just
               {<Translation.O id={"mOH1Sj"} />}
             </span>]}
         </span>, <span className={"ms-7 flex items-center gap-2 text-xs"}>
-          {[<ChatPageView29 />, <span>{<Translation.O id={"HSYvAO"} />}</span>]}
+          {[<LandingStatusIcon />, <span>{<Translation.O id={"HSYvAO"} />}</span>]}
         </span>, <span className={"ps-7 flex flex-col gap-2 w-full"}>
           {[<span className={"w-2/3 h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-full h-2.5 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-full h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-3/4 h-2.5 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-1/2 h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500"} />]}
         </span>]}
     </div>;
-import { ChatPageView33 } from "./ChatPageParts/ChatPageView33.jsx";
-let ChatPageView34 = () => <div className={"w-full h-full p-6 flex flex-col gap-3 items-center justify-center"}>
+import "./ChatPageParts/DeepResearchDemo.jsx";
+let ChatPageView2 = () => <div className={"w-full h-full p-6 flex flex-col gap-3 items-center justify-center"}>
       {[<span className={"bg-slate-900 text-white px-2.5 py-1.5 rounded-full text-xs font-medium"}>
           {<Translation.O id={"fcu9l_"} />}
         </span>, <span className={"text-xs text-slate-600"}>
@@ -3762,13 +3761,13 @@ let ChatPageView34 = () => <div className={"w-full h-full p-6 flex flex-col gap-
           {[<span className={"w-full h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-2/3 h-2.5 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-3/4 h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-full h-2.5 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500"} />, <span className={"w-1/2 h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500"} />]}
         </span>]}
     </div>;
-let ChatPageView35 = () => <div className={"w-full h-full p-6 mt-5 flex items-center justify-center"}>
+let ChatPageView3 = () => <div className={"w-full h-full p-6 mt-5 flex items-center justify-center"}>
       {<span className={"w-[250px] aspect-[498/160]"}>
           {<img loading={"lazy"} decoding={"async"} src={"/assets/landing-page/prompt-caching.webp"} />}
         </span>}
     </div>;
-import { ChatPageView36 } from "./ChatPageParts/ChatPageView36.jsx";
-import { ChatPageView37 } from "./ChatPageParts/ChatPageView37.jsx";
+import "./ChatPageParts/AlternatingArrows.jsx";
+import "./ChatPageParts/ConnectorSetupDemo.jsx";
 import { createFeatureGroups } from "./ChatPageParts/featureGroups.jsx";
 let featureGroups = createFeatureGroups();
 let xP = [{
@@ -3802,10 +3801,10 @@ let xP = [{
   name: "DealDash",
   src: "/assets/brand-logos/dealdash-logo.png"
 }];
-let ChatPageView38 = () => <div className={"py-16"} />;
-import { LandingSaleBannerButtonView } from "./ChatPageParts/LandingSaleBannerButtonView.jsx";
+let LandingSectionSpacer = () => <div className={"py-16"} />;
+import "./ChatPageParts/LandingSaleBannerButtonView.jsx";
 import { LandingPage } from "./ChatPageParts/LandingPage.jsx";
-function ChatPageView39({
+function FeatureGrid({
   children,
   className
 }) {
@@ -3832,8 +3831,8 @@ function ContentSectionClassNameTitleSectionClassNameView({
         </div>}
     </div>;
 }
-import { ReverseDurationView } from "./ChatPageParts/ReverseDurationView.jsx";
-import { ChatPageView40 } from "./ChatPageParts/ChatPageView40.jsx";
+import "./ChatPageParts/ReverseDurationView.jsx";
+import "./ChatPageParts/WebSearchDemo.jsx";
 let XYView = ({
   id: e,
   x: t,
@@ -3852,29 +3851,29 @@ let XYView = ({
     color
   }} />}
   </div>;
-import { TextColorsView } from "./ChatPageParts/TextColorsView.jsx";
+import "./ChatPageParts/TextColorsView.jsx";
 let xW = /^data:([^,]*),(.*)$/is;
 let xH = /^text\/[\w.+-]+$/i;
 let xG = /^%[0-9a-f]{2}$/i;
 let xK = /(%[0-9a-f]{2})/i;
-import { InitialContextErrorDialogView } from "./ChatPageParts/InitialContextErrorDialogView.jsx";
-import { createChatPageView41 } from "./ChatPageParts/ChatPageView41.jsx";
-let ChatPageView41 = createChatPageView41();
+import "./ChatPageParts/InitialContextErrorDialogView.jsx";
+import { createSharedLinkSortIcon } from "./ChatPageParts/SharedLinkSortIcon.jsx";
+let SharedLinkSortIcon = createSharedLinkSortIcon();
 let xY = {
   id: "fWsBTs"
 };
-import { ManageSharedLinks } from "./ChatPageParts/ManageSharedLinks.jsx";
-import { LoginPageBgView } from "./ChatPageParts/LoginPageBgView.jsx";
+import "./ChatPageParts/ManageSharedLinks.jsx";
+import "./ChatPageParts/LoginPageBgView.jsx";
 var MfaProofFormApi = MfaProofFormApiImport;
 var MfaMethodChooserApi = MfaMethodChooserApiImport;
 var MfaProofFormSection2 = MfaProofFormSection2Import;
 var MfaRecoveryCodesPanelApi = MfaRecoveryCodesPanelApiImport;
 var MfaRecoveryCodesPanelSection1 = MfaRecoveryCodesPanelSection1Import;
-import { MfaRequired } from "./ChatPageParts/MfaRequired.jsx";
+import "./ChatPageParts/MfaRequired.jsx";
 var AccountSecuritySectionApi = AccountSecuritySectionApiImport;
-import { AccountDialogView } from "./ChatPageParts/AccountDialogView.jsx";
+import "./ChatPageParts/AccountDialogView.jsx";
 var AccountSecuritySectionSection1 = AccountSecuritySectionSection1Import;
-import { MfaRequiredBannerView } from "./ChatPageParts/MfaRequiredBannerView.jsx";
+import "./ChatPageParts/MfaRequiredBannerView.jsx";
 function WidthHeightView36({
   className = "",
   width = "18px",
@@ -3888,21 +3887,21 @@ function WidthHeightView36({
     </svg>;
 }
 let useReviewMetrics = (0, LocalState.f)("useReviewMetrics");
-import { ReviewWidget } from "./ChatPageParts/ReviewWidget.jsx";
-import { ShareFineTuneCopyButtonView } from "./ChatPageParts/ShareFineTuneCopyButtonView.jsx";
-import { TextShareCopyButtonView } from "./ChatPageParts/TextShareCopyButtonView.jsx";
+import "./ChatPageParts/ReviewWidget.jsx";
+import "./ChatPageParts/ShareFineTuneCopyButtonView.jsx";
+import "./ChatPageParts/TextShareCopyButtonView.jsx";
 var FastJsonStableStringify = FastJsonStableStringifyImport;
 var LodashPick = LodashPickImport;
 var LodashOmit = LodashOmitImport;
 var ProviderToolConstantsApi = ProviderToolConstantsApiImport;
 let pl = ["respond_to_ai", "hidden"];
-import { handleMessagesIsHiddenToolCall } from "./ChatPageParts/handleMessagesIsHiddenToolCall.jsx";
+import "./ChatPageParts/handleMessagesIsHiddenToolCall.jsx";
 let pd = {
   id: "fWsBTs"
 };
-import { CloudShare } from "./ChatPageParts/CloudShare.jsx";
+import "./ChatPageParts/CloudShare.jsx";
 let useUserProfiles6 = (0, LocalState.f)("useUserProfiles");
-let Lazymodule418730 = (0, NextDynamic.default)(() => import("./chat/ShareChatHtml.jsx").then(m => m.ShareChatHtmlApi), {
+let LazyShareChatHtml = (0, NextDynamic.default)(() => import("./chat/ShareChatHtml.jsx").then(m => m.ShareChatHtmlApi), {
   loadableGenerated: {
     modules: [383293]
   },
@@ -3946,7 +3945,7 @@ function DescriptionIntroView({
   ctaText,
   benefits
 }) {
-  let [i, r] = (0, React.useState)(false);
+  let [i, r] = React.useState(false);
   return <div className={"relative antialiased @container text-center mx-auto"}>
       {[<LandingHero title={title2} description={description} intro={intro} ctaText={ctaText} benefits={benefits} onBuyLicense={() => {
       (0, AccountSection1.f)("landing-get-lifetime-license-clicked"), r(true);
@@ -3957,7 +3956,7 @@ function DescriptionIntroView({
     }} open={i} setOpen={r} showAlreadyHasLicense={true} />]}
     </div>;
 }
-import { UnsupportedBrowserDialogView } from "./ChatPageParts/UnsupportedBrowserDialogView.jsx";
+import "./ChatPageParts/UnsupportedBrowserDialogView.jsx";
 function ThankYouLicenseLinkNotFoundView({
   onClose
 }) {
@@ -3977,7 +3976,7 @@ let pw = {
   id: "UuSE9q"
 };
 let py = e => new Promise(t => setTimeout(t, e));
-import { PurchaseConfirmation } from "./ChatPageParts/PurchaseConfirmation.jsx";
+import "./ChatPageParts/PurchaseConfirmation.jsx";
 let LazyAgents = (0, NextDynamic.default)(() => import("./Agents.jsx").then(m => m.AgentsApi), {
   loadableGenerated: {
     modules: [843853]
@@ -4093,4 +4092,4 @@ if (typeof window !== "undefined") (() => {
   } catch {}
 }(), (0, ChatUtilitiesApi.K$)();
 export { ChatWorkspace, PublicChatGate, SuspendedOrganization };
-export { SessionApi, useDontShowStorageLimitPopup, Locale, DialogApi, ChevronLeftIconApi, Translation, AccountSection5, AccountSection8, ChatUtilitiesApi, AccountSection12, ThemedButtonApi, SiteLocationContextApi, SiteLocaleHookApi, PublicSiteRoutingApi, er, MirroredView, SiteLocaleHookSection1, RatingView, PromotionPricingRulesApi, SaleCouponButtonApi, SaleCouponButtonSection1, frequentlyAskedQuestions, ChevronDownIconApi, useLicenseKey, ApiErrorTranslationsApi, eO, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, RuntimeEnvironmentApi, LoadingSpinnerApi, ArrowRightIconApi, eA, HandleAltView, eP, eI, ShuffleIconApi, SlidersIconApi, SunIconApi, BookIconApi, CodeFileIconApi, SparkleHexagonIconApi, ShareIconApi, GlobeIconApi, FillSecondaryfillView, EyeIconApi, ScrollIconApi, ChatStorageSection14, ImageIconApi, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, FolderIconApi, TagIconApi, EditChatAndExternalLinkIconsSection1, PinOutlineIconApi, ArchiveBoxIconApi, ChatStorageSection10, ImportIconApi, DownloadDocumentIconApi, CloudOutlineIconApi, ClockHistoryIconApi, PaletteIconApi, SidebarLayoutIconApi, CommandKeyIconApi, PlayIconApi, EditChatAndExternalLinkIconsApi, ClockSearchAndUtilityIconsApi, UserOutlineIconApi, AlertCircleIconApi, ShieldIconApi, useLicenseKey2, licensePlans, ActivePromotionHookApi, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, es, tM, PercentView, discountPercentage, tN, CheckCircleFilledIconApi, NameAltView, ChatPageView2, ChatPageView8, WidthHeightView5, WidthHeightView4, customerReviews, licensePrice, UserGroupIconApi, pricingSections, ChatPageView4, WidthHeightView2, tS, ChatPageView5, planFeatures, useNewBackgroundBadgeClosed, tW, UserCharactersHookApi, InteractionHooksApi, ChatRuntimeContextApi, HeadlessuiReact2, ResolvedImageAndCharacterAvatarApi, MemoryCommandRuntimeSection4, HeadlessuiReact4, MemoryDetailDialogApi, si, PluginIconApi, WarningTriangleIconApi, ReactTooltip, ModelAndProviderIconsSection1, ProviderSettingsSection6, PuzzlePieceIconApi, DocumentIconApi, DisconnectedPlugIconApi, WidthHeightView9, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView8, HistoryRefreshIconApi, useChatRightPanelWidth, HeadlessuiReact5, RightToLeftLayoutUtilitiesApi, ImageContentBlockApi, CopyContentButtonApi, Highlight, ChatStorageSection1, ApplicationConstantsApi, AttachmentReferenceResolverApi, ToolboxSection6, CheckIconApi, MessageContentSection2, UserFilledIconApi, WidthHeightView10, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, MessageContentSection1, ChevronRightIconApi, sE, useFinalizeResponseSettings, ServerHostConfigContextApi, EditPencilIconApi, ChatPageView12, ChatPageView11, FillSecondaryfillView3, ChatPageView13, ChatPageView14, SidebarIconButtonApi, ConfirmationButtonApi, TrashIconApi, InfoCircleIconApi, PromptView, MultiResponseReplyButtonView, InputQueueView, useWidenMultiResponse, useContentWidth, ChatStorageSection13, InstalledModelsHookApi, BuiltInPluginCatalogApi, AttachmentAndImageViewerSection4, MessageContentApi, JsCookie, ToolboxSection3, SnapshotErrorTranslationsApi, ar, ChatStorageSection12, CloseIconApi, ah, handlePathBody, AccountFormStylesApi, StyledTextInputApi, MountEffectHookApi, MfaVerificationFormSection1, av, SimplewebauthnBrowser, MfaVerificationFormApi, ak, ay, a_, LabeledCheckboxApi, HostedUserProviderApi, aF, az, aE, SimplewebauthnBrowser3, aP, aT, SimplewebauthnBrowser2, CloudLoginFormSection1, AccountSection3, WidthHeightView11, CloudLoginFormSection2, LoginOauthButtonView, ReactIconsLargeSolidPackApi, HeadlessuiReact, DialogSection1, aV, DebouncedValueHookApi, ChatTitleRegenerationApi, LazyRenderContainerApi, ne, nt, useKeyboardShortcuts2, useHiddenButtons, useShowEstimatedCost, useShowContextLengthIndicator, aJ, ContextUsageCalculatorApi, nr, WidthHeightView14, WidthHeightView15, WidthHeightView12, WidthHeightView13, a2, ChatPageView15, PinFilledIconApi, nu, ResultView, np, ClockSearchAndUtilityIconsSection4, useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, LayoutSwitcherOptionButtonView, Dragging2, DndKitSortable, SortableItemApi, Dragging, ModelSelectorApi, LabeledToggleSwitchApi, ModelParametersEditorApi, ReactIconsMediumPackApi, nR, StyledTextareaApi, ClearOutputSettingsButtonView, SessionSection1, WidthHeightView16, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, OrganizationUsageMetricsHookApi, SyncResponseParserSection1, useCustomModels, DescriptionActiveView, HeadlessuiReact6, HeadlessuiReact7, HeadlessuiReact8, TextDirectionHookApi, EyeOffIconApi, AttachmentReferenceResolverSection1, ChatStorageSection8, AttachmentContentBuildersApi, im, FeatureUpgradeNoticeApi, CopyIconApi, LinkIconApi, EmbeddedChatApi, FillSecondaryfillView4, useFloatingToolbarPosition, useEnableFloatingToolbar, ReactHotToast, iy, QuotationAndChatIconsApi, QuotationAndChatIconsSection1, MoreVerticalIconApi, ProviderSettingsSection4, FillSecondaryfillView5, ChevronUpIconApi, iA, JoinClassNamesApi, RadialIndicatorIconApi, CountIconView, MicrophoneIconApi, RecordingApi, AsyncPriorityQueueApi, r5, PresignedResourceFetchApi, useModelsSettings, ProviderSettingsHookApi, ProviderCatalogApi, EndpointReachabilityCheckApi, ProviderSettingsSection3, ClockSearchAndUtilityIconsSection6, WidthHeightView18, UsageLimitUtilitiesSection1, IntersectionObserverUtilitiesApi, useFontSize, useContentWidth2, useCustomNumberMessagesToLoad, ReactIconsSevenGlyphPackApi, ArtifactCardsAndSearchSourcesSection5, ConfigurableToggleSwitchApi, ExternalLinkIconApi, ModelResponseApi, useProviderSettings, ConfettiExplosion, useKeyboardShortcuts4, lJ, l9, useDismissedNewModelIDs, useModelPresets, ModelCapabilityIndicatorsApi, MinusIconApi, ModelPickerSearchInputView, SettingsGearIconApi, ConnectedSquaresIconApi, UuidUtilitiesApi, SearchInputApi, SkillArchiveUtilitiesApi, useKeyboardShortcuts5, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs, ChatUtilitiesSection1, ModularGridIconApi, WidthHeightView19, HeadlessuiReact9, HeroiconsReact24Outline, usePromptSettings, useDraftContent, o8, useFolderList, useDefaultModel, useDefaultSystemMessage, useCustomModels2, useCharacterSettings2, DefaultModelParametersHookApi, useStreaming, useModelsSettings2, useThinkingOptions, OpenAIChatCompletionsAdapterSection2, useUserProfiles, useEnterToSend, useSoundMode, useVoiceAutoSend, useAutomaticTitle, useContextSummarySettings, useEnhancedRendering, useFinalizeResponseSettings2, useSearchEngine, useKeyboardShortcuts6, useShowPlayButton, useAutoSpeech, useEnabledPluginsMap2, useActivatePlugins, useUserPluginSettings, useFontSize2, de, useOpenEditorClicked, useSyncSettingsEnabledMap, useShowEstimatedCost2, usePinArtifacts, iK, FileFormatAndMimeUtilitiesApi, PluginIdentityApi, ChatUploads, usePluginOAuthTokens, useTitleGenerationSettings, o$, useEnableBackgroundMode, useEnableKB, useMemorySettings, MemoryCommandRuntimeSection5, useContentWidth3, useCustomNumberMessagesToLoad2, useQueueDelaySeconds, OAuthClientApi, useHiddenInputActions, useEnableFloatingToolbar2, dt, useDropzone, lo, MemoryCommandRuntimeSection3, ModelResponseSection5, ClientCacheApi, ModelResponseSection2, ModelResponseSection3, SyncBlobPresigningApi, ModelResponseSection4, oy, ChatStorageSection7, LocaleCookieApi, SupportedLocaleCatalogApi, ExampleChatDataApi, MemoryCommandRuntimeSection1, handleMessagesMessageUUID, ow, MirrorInRtlWidthView, AccountSection2, ConversationStart, AlignView, MathRendererApi, MessageRenderingApi, ChatPageView19, ReactIconsFiveGlyphPackApi, PluginOAuthAuthenticationApi, ChatPageView17, ChatPageView16, ChatPageView10, AttachmentAndImageViewerApi, ModelPicker, ChatPageView21, WidthHeightView17, ReactTextareaAutosize, TextRangeExtractorSection1, SearchShortcutButtonView, ds, ChatbotIconApi, ChatStorageApi, DocumentUploadAndTextInputSection1, ContentModelView, FillSecondaryfillView6, LazyCanvas, LazyDocumentPreview, Lazymodule215107, Lazymodule242288, WebSearchSourcesDialogView, AttachmentAndImageViewerSection2, InstalledPluginsHookApi, ChatStorageSection16, useLicenseKey3, ReactIconsThreeGlyphPackApi, HeadlessuiReact10, ChatPageView22, CloudLoginFormApi, useUserProfiles2, LockIconApi, DynamicImportReloadButtonView, dj, NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY, dC, useEnabledPluginsMap3, usePluginsFilled, useUserPluginSettings2, useExampleFilled, useFolderList2, StorageApi, dD, SyncResponseParserSection3, dU, dR, ModelResponseSection7, dG, useFolderList3, useKeyboardShortcuts7, useDefaultModel2, useDefaultSystemMessage2, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, ChatStorageSection6, ObjectPathPatcherApi, ChatUtilitiesSection2, cm, dQ, ch, WidthHeightView20, ChatStorageSection15, cu, ImageUploaderSection1, cN, useSavedSidebarWidth, useKeyboardShortcuts8, c_, SidebarThemeHookApi, DepthView, SidebarIconButtonSection1, WidthHeightView21, WidthHeightView22, StarFilledIconApi, StarOutlineIconApi, OverlappingSquaresIconApi, SkillInstallationDialogSection1, DateTimeFormattingApi, cP, SidebarChatItem, cA, DndKitCore, c$, PromptTagsInputApi, useUserProfiles4, useDismissedUpgradeOfferPromotionIDs, ChatStorageSection2, WidthHeightView23, useSentFirstMessage, useDismissedOnboarding, c9, AttachmentAndImageViewerSection3, MermaidViewSection2, RadialSpinnerIconApi, useChatUniqeTags, uc, WidthHeightView24, TabBarApi, uf, up, ux, ug, ChatPageView24, useLastRemindedUnsyncedChats, useFolderCategoryExpanded, useFolderList4, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, useSidebarColorHue, uE, uT, ListLayoutIconApi, ChatPageView25, FillSecondaryfillView7, FillSecondaryfillView8, DataView, NavSecuritySectionView, useEnabledPluginsMap4, PluginOAuthCredentialsFormSection1, SkillResourcesTreeApi, PluginDetailsAndSettingsApi, ModelSelectorSection1, uV, useSyncSettingsEnabledMap2, useMemorySettings2, uX, TrainingDataFileUploaderApi, DynamicContextEndpointEditorApi, useFolderList5, AccountSection4, useReferralModalState, UsageLimitUtilitiesApi, useRemindBackupDone, useLastReminded, mn, PublicShareLinkPanelApi, DynamicContextEndpointEditorSection1, ThemeApi, SiteLocaleAndPathUtilitiesApi, ml, md, mo, useSidebarColorHue2, ReactColor, useLastDismissedSyncErrorAt, useInstallMobileTipDismissed, useUserProfiles5, mO, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, WidthHeightView25, AccountLocaleAndAuthIconsSection1, mI, mM, mP, WidthHeightView26, CloudOffAndGridIconsApi, WidthHeightView27, NewVersionAlertView, ChatGenerationEventsApi, mZ, mY, mz, AccountSection6, ReactIcons, LocaleView, hn, AccountLocaleAndAuthIconsApi, m8, UserView, ReactIconsStrokePackApi, CloudFilledIconApi, WorkspaceQuickSyncButtonView, ChatPageView26, AdminSupportButtonView, SendFeedbackButtonView, DarkModeButtonView, hw, MirrorInRtlWidthView2, AccountSection7, AccountSection10, AccountSection11, AccountSection9, WidthHeightView28, WidthHeightView29, FillSecondaryfillView9, BookmarkRibbonIconSection1, WidthHeightView30, TrainingDataFileUploaderSection1, EventEmitterAdapterApi, hH, useLastRemindedUnsyncedChats2, ChatStorageSection17, ArrowUpIconApi, h1, h2, OpenBookIconApi, TeamPromotionPanelApi, ChatPageView28, xa, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl, testimonials, WifiIconApi, featureGroups, ChatPageView31, ChatPageView38, ChatPageView39, ContentSectionClassNameTitleSectionClassNameView, DelayView, xP, ChatPageView35, ChatPageView34, ChatPageView32, CloudOffAndGridIconsSection1, WidthHeightView32, WidthHeightView31, WidthHeightView33, WidthHeightView34, RadixUiReactScrollArea, XYView, xW, xH, xK, xG, xY, ChatPageView41, MfaMethodChooserApi, MfaRecoveryCodesPanelSection1, MfaProofFormApi, MfaRecoveryCodesPanelApi, MfaProofFormSection2, AccountSecuritySectionApi, AccountSecuritySectionSection1, useReviewMetrics, WidthHeightView36, pl, ProviderToolConstantsApi, pd, useUserProfiles6, Lazymodule418730, pp, pf, py, pw, ThankYouLicenseLinkNotFoundView, hK, useLastOpenedChatID, useReopenPreviousChat, useLicenseKey4, useDeletedChatIDs, useLastVerifiedToken, ScreenWakeLockAndIconApi, useDeletedMemoryIDs, defineProperties, hq, hE, getOwnPropertyDescriptors, hM, h_, hS, hP, hA, hI, hL, useEnabledPluginsMap5, useActivatePlugins2, useChatUniqeTags2, useExtensionURLs, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useRemindBackupDone2, useSyncInitiatedOnDevice, useSentFirstMessage2, p$, useResetOpenAIProxyAt, useCurrentCompletionEndpoint, cg, cj, cv, cw, ToolboxSection4, LocalizationApi, DateFns, ChatPageView, DescriptionIntroView, ChatSidebar, CustomBrandSectionContainerView, ChatController, LazyAgents, LazyModels, LazyPlugins, LazyFiles, LazyMemories, LazyTeams, LazyTestPanel, LazySettingsPanel, LazySettings, BuyLicenseDialogView, LinkedDeviceManagementApi, BackupSyncDialogView, SpeechSettingsDialogView, SkillArchiveUploaderApi, PluginImportDialogApi, ProviderSettingsApi, ShareChatDialogView, KbWelcomeDialogView, U };
+export { SessionApi, useDontShowStorageLimitPopup, Locale, DialogApi, ChevronLeftIconApi, Translation, AccountSection5, AccountSection8, ChatUtilitiesApi, AccountSection12, ThemedButtonApi, SiteLocationContextApi, SiteLocaleHookApi, PublicSiteRoutingApi, er, MirroredView, SiteLocaleHookSection1, RatingView, PromotionPricingRulesApi, SaleCouponButtonApi, SaleCouponButtonSection1, frequentlyAskedQuestions, ChevronDownIconApi, useLicenseKey, ApiErrorTranslationsApi, eO, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, RuntimeEnvironmentApi, LoadingSpinnerApi, ArrowRightIconApi, eA, HandleAltView, eP, eI, ShuffleIconApi, SlidersIconApi, SunIconApi, BookIconApi, CodeFileIconApi, SparkleHexagonIconApi, ShareIconApi, GlobeIconApi, FillSecondaryfillView, EyeIconApi, ScrollIconApi, ChatStorageSection14, ImageIconApi, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, FolderIconApi, TagIconApi, EditChatAndExternalLinkIconsSection1, PinOutlineIconApi, ArchiveBoxIconApi, ChatStorageSection10, ImportIconApi, DownloadDocumentIconApi, CloudOutlineIconApi, ClockHistoryIconApi, PaletteIconApi, SidebarLayoutIconApi, CommandKeyIconApi, PlayIconApi, EditChatAndExternalLinkIconsApi, ClockSearchAndUtilityIconsApi, UserOutlineIconApi, AlertCircleIconApi, ShieldIconApi, useLicenseKey2, licensePlans, ActivePromotionHookApi, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, es, tM, PercentView, discountPercentage, tN, CheckCircleFilledIconApi, NameAltView, LocalizedLink, LicenseGuarantees, WidthHeightView5, WidthHeightView4, customerReviews, licensePrice, UserGroupIconApi, pricingSections, PricingTooltip, WidthHeightView2, tS, renderFeatureDescription, planFeatures, useNewBackgroundBadgeClosed, tW, UserCharactersHookApi, InteractionHooksApi, ChatRuntimeContextApi, HeadlessuiReact2, ResolvedImageAndCharacterAvatarApi, MemoryCommandRuntimeSection4, HeadlessuiReact4, MemoryDetailDialogApi, si, PluginIconApi, WarningTriangleIconApi, ReactTooltip, ModelAndProviderIconsSection1, ProviderSettingsSection6, PuzzlePieceIconApi, DocumentIconApi, DisconnectedPlugIconApi, WidthHeightView9, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView8, HistoryRefreshIconApi, useChatRightPanelWidth, HeadlessuiReact5, RightToLeftLayoutUtilitiesApi, ImageContentBlockApi, CopyContentButtonApi, Highlight, ChatStorageSection1, ApplicationConstantsApi, AttachmentReferenceResolverApi, ToolboxSection6, CheckIconApi, MessageContentSection2, UserFilledIconApi, WidthHeightView10, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, MessageContentSection1, ChevronRightIconApi, sE, useFinalizeResponseSettings, ServerHostConfigContextApi, EditPencilIconApi, AssistantTypingIcon, AnimatedEllipsis, FillSecondaryfillView3, NarrowResponseIcon, WidenResponseIcon, SidebarIconButtonApi, ConfirmationButtonApi, TrashIconApi, InfoCircleIconApi, PromptView, MultiResponseReplyButtonView, InputQueueView, useWidenMultiResponse, useContentWidth, ChatStorageSection13, InstalledModelsHookApi, BuiltInPluginCatalogApi, AttachmentAndImageViewerSection4, MessageContentApi, JsCookie, ToolboxSection3, SnapshotErrorTranslationsApi, ar, ChatStorageSection12, CloseIconApi, ah, handlePathBody, AccountFormStylesApi, StyledTextInputApi, MountEffectHookApi, MfaVerificationFormSection1, av, SimplewebauthnBrowser, MfaVerificationFormApi, ak, ay, a_, LabeledCheckboxApi, HostedUserProviderApi, aF, az, aE, SimplewebauthnBrowser3, aP, aT, SimplewebauthnBrowser2, CloudLoginFormSection1, AccountSection3, WidthHeightView11, CloudLoginFormSection2, LoginOauthButtonView, ReactIconsLargeSolidPackApi, HeadlessuiReact, DialogSection1, aV, DebouncedValueHookApi, ChatTitleRegenerationApi, LazyRenderContainerApi, ne, nt, useKeyboardShortcuts2, useHiddenButtons, useShowEstimatedCost, useShowContextLengthIndicator, aJ, ContextUsageCalculatorApi, nr, WidthHeightView14, WidthHeightView15, WidthHeightView12, WidthHeightView13, a2, PlatformShortcut, PinFilledIconApi, nu, ResultView, np, ClockSearchAndUtilityIconsSection4, useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, LayoutSwitcherOptionButtonView, Dragging2, DndKitSortable, SortableItemApi, Dragging, ModelSelectorApi, LabeledToggleSwitchApi, ModelParametersEditorApi, ReactIconsMediumPackApi, nR, StyledTextareaApi, ClearOutputSettingsButtonView, SessionSection1, WidthHeightView16, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, OrganizationUsageMetricsHookApi, SyncResponseParserSection1, useCustomModels, DescriptionActiveView, HeadlessuiReact6, HeadlessuiReact7, HeadlessuiReact8, TextDirectionHookApi, EyeOffIconApi, AttachmentReferenceResolverSection1, ChatStorageSection8, AttachmentContentBuildersApi, im, FeatureUpgradeNoticeApi, CopyIconApi, LinkIconApi, EmbeddedChatApi, FillSecondaryfillView4, useFloatingToolbarPosition, useEnableFloatingToolbar, ReactHotToast, iy, QuotationAndChatIconsApi, QuotationAndChatIconsSection1, MoreVerticalIconApi, ProviderSettingsSection4, FillSecondaryfillView5, ChevronUpIconApi, iA, JoinClassNamesApi, RadialIndicatorIconApi, CountIconView, MicrophoneIconApi, RecordingApi, AsyncPriorityQueueApi, r5, PresignedResourceFetchApi, useModelsSettings, ProviderSettingsHookApi, ProviderCatalogApi, EndpointReachabilityCheckApi, ProviderSettingsSection3, ClockSearchAndUtilityIconsSection6, WidthHeightView18, UsageLimitUtilitiesSection1, IntersectionObserverUtilitiesApi, useFontSize, useContentWidth2, useCustomNumberMessagesToLoad, ReactIconsSevenGlyphPackApi, ArtifactCardsAndSearchSourcesSection5, ConfigurableToggleSwitchApi, ExternalLinkIconApi, ModelResponseApi, useProviderSettings, ConfettiExplosion, useKeyboardShortcuts4, lJ, l9, useDismissedNewModelIDs, useModelPresets, ModelCapabilityIndicatorsApi, MinusIconApi, ModelPickerSearchInputView, SettingsGearIconApi, ConnectedSquaresIconApi, UuidUtilitiesApi, SearchInputApi, SkillArchiveUtilitiesApi, useKeyboardShortcuts5, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs, ChatUtilitiesSection1, ModularGridIconApi, WidthHeightView19, HeadlessuiReact9, HeroiconsReact24Outline, usePromptSettings, useDraftContent, o8, useFolderList, useDefaultModel, useDefaultSystemMessage, useCustomModels2, useCharacterSettings2, DefaultModelParametersHookApi, useStreaming, useModelsSettings2, useThinkingOptions, OpenAIChatCompletionsAdapterSection2, useUserProfiles, useEnterToSend, useSoundMode, useVoiceAutoSend, useAutomaticTitle, useContextSummarySettings, useEnhancedRendering, useFinalizeResponseSettings2, useSearchEngine, useKeyboardShortcuts6, useShowPlayButton, useAutoSpeech, useEnabledPluginsMap2, useActivatePlugins, useUserPluginSettings, useFontSize2, de, useOpenEditorClicked, useSyncSettingsEnabledMap, useShowEstimatedCost2, usePinArtifacts, iK, FileFormatAndMimeUtilitiesApi, PluginIdentityApi, ChatUploads, usePluginOAuthTokens, useTitleGenerationSettings, o$, useEnableBackgroundMode, useEnableKB, useMemorySettings, MemoryCommandRuntimeSection5, useContentWidth3, useCustomNumberMessagesToLoad2, useQueueDelaySeconds, OAuthClientApi, useHiddenInputActions, useEnableFloatingToolbar2, dt, useDropzone, lo, MemoryCommandRuntimeSection3, ModelResponseSection5, ClientCacheApi, ModelResponseSection2, ModelResponseSection3, SyncBlobPresigningApi, ModelResponseSection4, oy, ChatStorageSection7, LocaleCookieApi, SupportedLocaleCatalogApi, ExampleChatDataApi, MemoryCommandRuntimeSection1, handleMessagesMessageUUID, ow, MirrorInRtlWidthView, AccountSection2, ConversationStart, AlignView, MathRendererApi, MessageRenderingApi, MemoizedMessageHistory, ReactIconsFiveGlyphPackApi, PluginOAuthAuthenticationApi, GoogleSearchIcon, DuckDuckGoSearchIcon, BraveSearchIcon, AttachmentAndImageViewerApi, ModelPicker, ConversationActions, WidthHeightView17, ReactTextareaAutosize, TextRangeExtractorSection1, SearchShortcutButtonView, ds, ChatbotIconApi, ChatStorageApi, DocumentUploadAndTextInputSection1, ContentModelView, FillSecondaryfillView6, LazyCanvas, LazyDocumentPreview, LazyArtifactsPanel, LazyChatFilesPanel, WebSearchSourcesDialogView, AttachmentAndImageViewerSection2, InstalledPluginsHookApi, ChatStorageSection16, useLicenseKey3, ReactIconsThreeGlyphPackApi, HeadlessuiReact10, DataModeSelectionIcon, CloudLoginFormApi, useUserProfiles2, LockIconApi, DynamicImportReloadButtonView, dj, NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY, dC, useEnabledPluginsMap3, usePluginsFilled, useUserPluginSettings2, useExampleFilled, useFolderList2, StorageApi, dD, SyncResponseParserSection3, dU, dR, ModelResponseSection7, dG, useFolderList3, useKeyboardShortcuts7, useDefaultModel2, useDefaultSystemMessage2, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, ChatStorageSection6, ObjectPathPatcherApi, ChatUtilitiesSection2, cm, dQ, ch, WidthHeightView20, ChatStorageSection15, cu, ImageUploaderSection1, cN, useSavedSidebarWidth, useKeyboardShortcuts8, c_, SidebarThemeHookApi, DepthView, SidebarIconButtonSection1, WidthHeightView21, WidthHeightView22, StarFilledIconApi, StarOutlineIconApi, OverlappingSquaresIconApi, SkillInstallationDialogSection1, DateTimeFormattingApi, cP, SidebarChatItem, cA, DndKitCore, c$, PromptTagsInputApi, useUserProfiles4, useDismissedUpgradeOfferPromotionIDs, ChatStorageSection2, WidthHeightView23, useSentFirstMessage, useDismissedOnboarding, c9, AttachmentAndImageViewerSection3, MermaidViewSection2, RadialSpinnerIconApi, useChatUniqeTags, uc, WidthHeightView24, TabBarApi, uf, up, ux, ug, FolderOptionIcon, useLastRemindedUnsyncedChats, useFolderCategoryExpanded, useFolderList4, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, useSidebarColorHue, uE, uT, ListLayoutIconApi, SidebarThemeContainer, FillSecondaryfillView7, FillSecondaryfillView8, DataView, NavSecuritySectionView, useEnabledPluginsMap4, PluginOAuthCredentialsFormSection1, SkillResourcesTreeApi, PluginDetailsAndSettingsApi, ModelSelectorSection1, uV, useSyncSettingsEnabledMap2, useMemorySettings2, uX, TrainingDataFileUploaderApi, DynamicContextEndpointEditorApi, useFolderList5, AccountSection4, useReferralModalState, UsageLimitUtilitiesApi, useRemindBackupDone, useLastReminded, mn, PublicShareLinkPanelApi, DynamicContextEndpointEditorSection1, ThemeApi, SiteLocaleAndPathUtilitiesApi, ml, md, mo, useSidebarColorHue2, ReactColor, useLastDismissedSyncErrorAt, useInstallMobileTipDismissed, useUserProfiles5, mO, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, WidthHeightView25, AccountLocaleAndAuthIconsSection1, mI, mM, mP, WidthHeightView26, CloudOffAndGridIconsApi, WidthHeightView27, NewVersionAlertView, ChatGenerationEventsApi, mZ, mY, mz, AccountSection6, ReactIcons, LocaleView, hn, AccountLocaleAndAuthIconsApi, m8, UserView, ReactIconsStrokePackApi, CloudFilledIconApi, WorkspaceQuickSyncButtonView, SyncStatusIndicator, AdminSupportButtonView, SendFeedbackButtonView, DarkModeButtonView, hw, MirrorInRtlWidthView2, AccountSection7, AccountSection10, AccountSection11, AccountSection9, WidthHeightView28, WidthHeightView29, FillSecondaryfillView9, BookmarkRibbonIconSection1, WidthHeightView30, TrainingDataFileUploaderSection1, EventEmitterAdapterApi, hH, useLastRemindedUnsyncedChats2, ChatStorageSection17, ArrowUpIconApi, h1, h2, OpenBookIconApi, TeamPromotionPanelApi, LandingSpacer, xa, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl, testimonials, WifiIconApi, featureGroups, GradientBackdrop, LandingSectionSpacer, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, DelayView, xP, ChatPageView3, ChatPageView2, ChatPageView, CloudOffAndGridIconsSection1, WidthHeightView32, WidthHeightView31, WidthHeightView33, WidthHeightView34, RadixUiReactScrollArea, XYView, xW, xH, xK, xG, xY, SharedLinkSortIcon, MfaMethodChooserApi, MfaRecoveryCodesPanelSection1, MfaProofFormApi, MfaRecoveryCodesPanelApi, MfaProofFormSection2, AccountSecuritySectionApi, AccountSecuritySectionSection1, useReviewMetrics, WidthHeightView36, pl, ProviderToolConstantsApi, pd, useUserProfiles6, LazyShareChatHtml, pp, pf, py, pw, ThankYouLicenseLinkNotFoundView, hK, useLastOpenedChatID, useReopenPreviousChat, useLicenseKey4, useDeletedChatIDs, useLastVerifiedToken, ScreenWakeLockAndIconApi, useDeletedMemoryIDs, defineProperties, hq, hE, getOwnPropertyDescriptors, hM, h_, hS, hP, hA, hI, hL, useEnabledPluginsMap5, useActivatePlugins2, useChatUniqeTags2, useExtensionURLs, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useRemindBackupDone2, useSyncInitiatedOnDevice, useSentFirstMessage2, p$, useResetOpenAIProxyAt, useCurrentCompletionEndpoint, cg, cj, cv, cw, ToolboxSection4, LocalizationApi, DateFns, ReloadAfterDelay, DescriptionIntroView, ChatSidebar, CustomBrandSectionContainerView, ChatController, LazyAgents, LazyModels, LazyPlugins, LazyFiles, LazyMemories, LazyTeams, LazyTestPanel, LazySettingsPanel, LazySettings, BuyLicenseDialogView, LinkedDeviceManagementApi, BackupSyncDialogView, SpeechSettingsDialogView, SkillArchiveUploaderApi, PluginImportDialogApi, ProviderSettingsApi, ShareChatDialogView, KbWelcomeDialogView, U };

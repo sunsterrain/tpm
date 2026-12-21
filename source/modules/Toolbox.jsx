@@ -1,5 +1,5 @@
-import { BuiltInPluginCatalogApi as BuiltInPluginCatalogApiImport } from "./data/BuiltInPluginCatalog.jsx";
-import { ChatStorageSection1 as ChatStorageSection1Import } from "./ChatStorage.jsx";
+import "./data/BuiltInPluginCatalog.jsx";
+import "./ChatStorage.jsx";
 import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
 import * as JsCookiePackage from "js-cookie";
 const JsCookieImport = {
@@ -24,7 +24,6 @@ let ToolboxSection4;
 let ToolboxSection3;
 let ToolboxSection2;
 let ToolboxSection1;
-BuiltInPluginCatalogApiImport, ChatStorageSection1Import;
 var ApplicationConstantsApi = ApplicationConstantsApiImport;
 let r = ["papaparse", "xlsx", "lodash", "jszip", "pdf-lib", "docx", "pptxgenjs", "jimp", "ffmpeg"];
 ToolboxSection14 = {

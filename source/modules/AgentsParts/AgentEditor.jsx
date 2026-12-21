@@ -5,13 +5,13 @@ import { renderAgentHeader } from "./AgentEditorViews/AgentHeader.jsx";
 import { renderAgentIdentity } from "./AgentEditorViews/AgentIdentity.jsx";
 import { renderAgentsEditorAssignPluginsCheckbox } from "./AgentEditorViews/AgentsEditorAssignPluginsCheckbox.jsx";
 import { renderAgentMemory } from "./AgentEditorViews/AgentMemory.jsx";
-import { LinguiReact, ModelResponseApi, tR, tM, ChatUtilitiesSection1, ChatUtilitiesApi, useModelToAutoFillCharacter, ChatRuntimeContextApi, UuidUtilitiesApi, ChatStorageSection8, ReactHotToast, e8, tL, ApplicationConstantsApi, ReactIconsStrokePackApi, DynamicContextEndpointEditorSection1, AgentsView, LabeledToggleSwitchApi, PluginIconApi, AgentsView2, ReactIconsLargeSolidPackApi, ResolvedImageAndCharacterAvatarApi, AgentsView4, PinFilledIconApi, PinOutlineIconApi, HeadlessuiReact, HeadlessuiReact7, DateFns, ThemedButtonApi, LoadingSpinnerApi, ReactIconsFiveGlyphPackApi, ReactTextareaAutosize, PromptTagsInputApi, RadialSpinnerIconApi, ChatStorageSection14, ShuffleIconApi, ImageUploaderApi, ModelParametersEditorApi, TrainingDataFileUploaderApi, ConfirmationButtonApi, AttachmentAndImageViewerApi, DynamicContextEndpointEditorApi, handleTagsOrgUserGroups, UsageLimitUtilitiesSection1 } from "../Agents.jsx";
+import { LinguiReact, ModelResponseApi, tR, tM, ChatUtilitiesSection1, ChatUtilitiesApi, useModelToAutoFillCharacter, ChatRuntimeContextApi, UuidUtilitiesApi, ChatStorageSection8, ReactHotToast, e8, tL, ApplicationConstantsApi, ReactIconsStrokePackApi, DynamicContextEndpointEditorSection1, AgentsView, PluginIconApi, AgentsView2, ReactIconsLargeSolidPackApi, ReactTextareaAutosize, PromptTagsInputApi, ModelParametersEditorApi, handleTagsOrgUserGroups, UsageLimitUtilitiesSection1 } from "../Agents.jsx";
 import * as React from "react";
 import { AgentsView3 } from "./AgentsView3.jsx";
 import * as HeadlessuiReact2 from "@headlessui/react";
 import * as HeadlessuiReact5 from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { SettingsCharacterSpeechSourceSelectView } from "./SettingsCharacterSpeechSourceSelectView.jsx";
+import "./SettingsCharacterSpeechSourceSelectView.jsx";
 import { AdminLimitsAssignedLimitItemView } from "./AdminLimitsAssignedLimitItemView.jsx";
 import { AgentsWidgetDirectUrlLinkView } from "./AgentsWidgetDirectUrlLinkView.jsx";
 export function AgentEditor({
@@ -55,37 +55,37 @@ export function AgentEditor({
       getSimpleCompletion
     } = (0, ModelResponseApi.f)(),
     B = !!character,
-    [F, U] = (0, React.useState)(character?.title || tR.title),
-    [H, V] = (0, React.useState)(character?.avatarURL || tM()),
-    [Q, W] = (0, React.useState)(character?.description || tR.description),
-    [Y, K] = (0, React.useState)(character?.instruction || tR.instruction),
-    [enabled, setEnabled] = (0, React.useState)(character?.overrideSystemInstruction || tR.overrideSystemInstruction),
-    [J, Z] = (0, React.useState)(character?.trainingExamples || tR.trainingExamples),
-    [$, X] = (0, React.useState)(character?.conversationStarters || tR.conversationStarters),
-    [dynamicContextEndpoints, setDynamicContextEndpoints] = (0, React.useState)(character?.dynamicContextEndpoints || tR.dynamicContextEndpoints),
-    [es, ei] = (0, React.useState)(character?.trainingFiles || tR.trainingFiles),
-    [ea, el] = (0, React.useState)(character?.welcomeMessage || tR.welcomeMessage),
-    [en, er] = (0, React.useState)(false),
-    [ed, eo] = (0, React.useState)(showUserTags && !!character?.userTags?.length),
-    [ec, eu] = (0, React.useState)(false),
-    [em, ex] = (0, React.useState)(character?.userTags?.map(e => ({
+    [F, U] = React.useState(character?.title || tR.title),
+    [H, V] = React.useState(character?.avatarURL || tM()),
+    [Q, W] = React.useState(character?.description || tR.description),
+    [Y, K] = React.useState(character?.instruction || tR.instruction),
+    [enabled, setEnabled] = React.useState(character?.overrideSystemInstruction || tR.overrideSystemInstruction),
+    [J, Z] = React.useState(character?.trainingExamples || tR.trainingExamples),
+    [$, X] = React.useState(character?.conversationStarters || tR.conversationStarters),
+    [dynamicContextEndpoints, setDynamicContextEndpoints] = React.useState(character?.dynamicContextEndpoints || tR.dynamicContextEndpoints),
+    [es, ei] = React.useState(character?.trainingFiles || tR.trainingFiles),
+    [ea, el] = React.useState(character?.welcomeMessage || tR.welcomeMessage),
+    [en, er] = React.useState(false),
+    [ed, eo] = React.useState(showUserTags && !!character?.userTags?.length),
+    [ec, eu] = React.useState(false),
+    [em, ex] = React.useState(character?.userTags?.map(e => ({
       id: e
     })) || tR.userTags),
-    [tags, setTags] = (0, React.useState)(character?.categories?.map?.(e => ({
+    [tags, setTags] = React.useState(character?.categories?.map?.(e => ({
       id: e,
       name: e
     })) || tR.categories),
-    [eg, ef] = (0, React.useState)(character?.isExcludedForUserTags || tR.isExcludedForUserTags),
-    [eb, ev] = (0, React.useState)(character?.defaultModel || null),
-    [enabled2, setEnabled2] = (0, React.useState)(character?.isEnforceDefaultModel || tR.isEnforceDefaultModel),
-    [eN, ew] = (0, React.useState)(character?.assignedPlugins || tR.assignedPlugins),
-    [enabled3, setEnabled3] = (0, React.useState)(character?.isEnforceAssignedPlugins || tR.isEnforceAssignedPlugins),
-    eC = (0, React.useMemo)(() => {
+    [eg, ef] = React.useState(character?.isExcludedForUserTags || tR.isExcludedForUserTags),
+    [eb, ev] = React.useState(character?.defaultModel || null),
+    [enabled2, setEnabled2] = React.useState(character?.isEnforceDefaultModel || tR.isEnforceDefaultModel),
+    [eN, ew] = React.useState(character?.assignedPlugins || tR.assignedPlugins),
+    [enabled3, setEnabled3] = React.useState(character?.isEnforceAssignedPlugins || tR.isEnforceAssignedPlugins),
+    eC = React.useMemo(() => {
       let e = new Set((allPlugins || []).map(e => e.uuid).filter(Boolean)),
         t = new Set((allPlugins || []).map(e => e.id).filter(Boolean));
       return Object.values(eN || {}).filter(s => !!s && (s.uuid ? !e.has(s.uuid) : !t.has(s.id)));
     }, [eN, allPlugins]),
-    eQ = (0, React.useMemo)(() => {
+    eQ = React.useMemo(() => {
       let e = allPlugins || [];
       return {
         modelTools: e.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType),
@@ -94,40 +94,40 @@ export function AgentEditor({
         plugins: e.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && !(0, ChatUtilitiesSection1.Z)(e)).sort((e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin))
       };
     }, [allPlugins]),
-    [enabled4, setEnabled4] = (0, React.useState)(character?.isEnforceSpeechSettings || tR.isEnforceSpeechSettings),
-    [speechSettings, setSpeechSettings] = (0, React.useState)(character?.speechSettings || {
+    [enabled4, setEnabled4] = React.useState(character?.isEnforceSpeechSettings || tR.isEnforceSpeechSettings),
+    [speechSettings, setSpeechSettings] = React.useState(character?.speechSettings || {
       ...ChatUtilitiesApi.rg,
       speechSource: "elevenlabs"
     }),
-    [enabled5, setEnabled5] = (0, React.useState)(character?.isEnforceModelParameters || tR.isEnforceModelParameters),
-    [modelParameters, setModelParameters] = (0, React.useReducer)((e, t) => ({
+    [enabled5, setEnabled5] = React.useState(character?.isEnforceModelParameters || tR.isEnforceModelParameters),
+    [modelParameters, setModelParameters] = React.useReducer((e, t) => ({
       ...e,
       ...t
     }), {
       ...ChatUtilitiesApi.defaultModelParameters,
       ...character?.modelParameters
     }),
-    [tg, tf] = (0, React.useState)(character ? character.trainingDataAcessibility : tR.trainingDataAcessibility),
-    [tags2, setTags2] = (0, React.useState)(character?.trainingDataTags?.map(e => ({
+    [tg, tf] = React.useState(character ? character.trainingDataAcessibility : tR.trainingDataAcessibility),
+    [tags2, setTags2] = React.useState(character?.trainingDataTags?.map(e => ({
       id: e,
       name: e
     })) || tR.trainingDataTags),
-    [tj, ty] = (0, React.useState)(character?.pinned ?? tR.pinned),
-    [enabled6, setEnabled6] = (0, React.useState)(!!character?.memoryEnabled),
-    [enabled7, setEnabled7] = (0, React.useState)(character?.temporaryChatByDefault ?? tR.temporaryChatByDefault),
-    [tS, tC] = (0, React.useState)(false),
-    [limits, setLimits] = (0, React.useState)(character?.appliedLimits || tR.appliedLimits),
-    [tP, tD] = (0, React.useState)(false),
+    [tj, ty] = React.useState(character?.pinned ?? tR.pinned),
+    [enabled6, setEnabled6] = React.useState(!!character?.memoryEnabled),
+    [enabled7, setEnabled7] = React.useState(character?.temporaryChatByDefault ?? tR.temporaryChatByDefault),
+    [tS, tC] = React.useState(false),
+    [limits, setLimits] = React.useState(character?.appliedLimits || tR.appliedLimits),
+    [tP, tD] = React.useState(false),
     [modelToAutoFillCharacter, setModelToAutoFillCharacter] = useModelToAutoFillCharacter("gpt-5-mini"),
-    tF = (0, React.useMemo)(() => availableModels.find(e => e.id === modelToAutoFillCharacter) ? modelToAutoFillCharacter : availableModels[0]?.id, [availableModels, modelToAutoFillCharacter]),
-    inputRef = (0, React.useRef)(null),
-    textareaRef = (0, React.useRef)(null),
-    tV = (0, React.useRef)(null),
+    tF = React.useMemo(() => availableModels.find(e => e.id === modelToAutoFillCharacter) ? modelToAutoFillCharacter : availableModels[0]?.id, [availableModels, modelToAutoFillCharacter]),
+    inputRef = React.useRef(null),
+    textareaRef = React.useRef(null),
+    tV = React.useRef(null),
     tQ = (0, ChatRuntimeContextApi.s)().userCanUse("fillContentWithAI"),
     tW = showModelSection || character?.trainingFiles?.length > 0;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     inputRef.current?.focus();
-  }, []), (0, React.useEffect)(() => {
+  }, []), React.useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   let tY = () => ({
@@ -347,7 +347,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
         id: "yxWgYu"
       }))) && (tG(es), onCancel());
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     let e = e => {
       t5() && (e.preventDefault(), e.returnValue = true);
     };

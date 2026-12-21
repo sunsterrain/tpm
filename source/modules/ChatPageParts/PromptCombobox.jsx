@@ -1,5 +1,5 @@
 import { EyeIcon } from "../icons/EyeIcon.jsx";
-import { OrganizationUsageMetricsHookApi, SyncResponseParserSection1, HostedUserProviderApi, ChatRuntimeContextApi, usePromptSettings, InteractionHooksApi, HeadlessuiReact2, Translation, Locale, ClockSearchAndUtilityIconsSection1, ChatUtilitiesApi, EyeIconApi } from "../ChatPage.jsx";
+import { OrganizationUsageMetricsHookApi, SyncResponseParserSection1, HostedUserProviderApi, ChatRuntimeContextApi, usePromptSettings, InteractionHooksApi, HeadlessuiReact2, Translation, Locale, ClockSearchAndUtilityIconsSection1, ChatUtilitiesApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function PromptCombobox({
@@ -18,10 +18,10 @@ export function PromptCombobox({
       chatFeatures
     } = (0, ChatRuntimeContextApi.s)().serverHostConfig,
     [promptSettings, setPromptSettings] = usePromptSettings({}),
-    [m, x] = (0, React.useState)(""),
+    [m, x] = React.useState(""),
     p = (0, InteractionHooksApi.k)(m, 10),
-    b = (0, React.useRef)(null),
-    j = (0, React.useMemo)(() => i ? [...(orgPrompts || []).map(e => ({
+    b = React.useRef(null),
+    j = React.useMemo(() => i ? [...(orgPrompts || []).map(e => ({
       ...e,
       isOrgPrompt: true,
       favoritedAt: promptSettings[e.id]?.favoritedAt,
@@ -30,8 +30,8 @@ export function PromptCombobox({
       let s = e.lastUsedAt || e.createdAt || 0;
       return (t.lastUsedAt || t.createdAt || 0) - s;
     }) : [], [i, orgPrompts, promptSettings]),
-    v = (0, React.useMemo)(() => p ? j.filter(e => e.title.toLowerCase().includes(p.toLowerCase()) || (e.description || "").toLowerCase().includes(p.toLowerCase())) : j, [p, j]),
-    w = (0, React.useMemo)(() => !!chatFeatures?.systemPromptsForOnlyMembers, [chatFeatures?.systemPromptsForOnlyMembers]) && (user && user?.externalUserID === "anonymous" || !user);
+    v = React.useMemo(() => p ? j.filter(e => e.title.toLowerCase().includes(p.toLowerCase()) || (e.description || "").toLowerCase().includes(p.toLowerCase())) : j, [p, j]),
+    w = React.useMemo(() => !!chatFeatures?.systemPromptsForOnlyMembers, [chatFeatures?.systemPromptsForOnlyMembers]) && (user && user?.externalUserID === "anonymous" || !user);
   function y({
     reset
   } = {}) {

@@ -1,6 +1,6 @@
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { LinguiReact, LabeledToggleSwitchApi, TrainingDataFileUploaderApi, ReactHotToast, UuidUtilitiesApi, ConfirmationButtonApi, AttachmentAndImageViewerApi, ChatUtilitiesApi, PromptTagsInputApi, DynamicContextEndpointEditorApi, ReactIconsLargeSolidPackApi } from "../../Agents.jsx";
+import { LinguiReact, TrainingDataFileUploaderApi, ReactHotToast, UuidUtilitiesApi, AttachmentAndImageViewerApi, ChatUtilitiesApi, PromptTagsInputApi, DynamicContextEndpointEditorApi, ReactIconsLargeSolidPackApi } from "../../Agents.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderAgentMemory({
   showMemorySection,

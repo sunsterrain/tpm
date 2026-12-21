@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch, u, MountEffectHookApi, ReactIconsLargeSolidPackApi, LinguiReact } from "../SpeechPlayer.jsx";
+import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch, u, ReactIconsLargeSolidPackApi, LinguiReact } from "../SpeechPlayer.jsx";
 import * as React from "react";
 export function SpeechPlayerPauseButtonView({
   content,
@@ -10,13 +10,13 @@ export function SpeechPlayerPauseButtonView({
     [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1),
     [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1),
     [v] = u(),
-    [b, y] = (0, React.useState)({
+    [b, y] = React.useState({
       paused: false,
       pending: false,
       speaking: false
     }),
-    k = (0, React.useRef)(null),
-    j = (0, React.useRef)(null);
+    k = React.useRef(null),
+    j = React.useRef(null);
   (0, MountEffectHook)(() => {
     C();
   }), (0, MountEffectHook)(() => (S(), k.current = setInterval(() => {

@@ -7,9 +7,9 @@ export function LicenseReminderDialogView({
   setOpenLicenseKey,
   setOpenBuy
 }) {
-  let [n, i] = (0, React.useState)(5),
+  let [n, i] = React.useState(5),
     r = (0, ChatRuntimeContextApi.s)();
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     open && l();
   }, [open]);
   let l = async () => {

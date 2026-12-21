@@ -6,8 +6,8 @@ export function ModelSettingsPresetNameInputView({
   onSave,
   onRename
 }) {
-  let [a, n] = (0, React.useState)(!1),
-    [i, r] = (0, React.useState)(""),
+  let [a, n] = React.useState(!1),
+    [i, r] = React.useState(""),
     l = () => {
       n(!1), r("");
     };

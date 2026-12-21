@@ -3,7 +3,7 @@ import { ChatUtilitiesApi, Translation, Locale } from "../ChatPage.jsx";
 export function TextShareCopyButtonView({
   chatData
 }) {
-  let [t, s] = (0, React.useState)(false),
+  let [t, s] = React.useState(false),
     a = () => (0, ChatUtilitiesApi.q$)(chatData.messages);
   return <div>
       {[<div className={"text-center font-semibold my-5"}>

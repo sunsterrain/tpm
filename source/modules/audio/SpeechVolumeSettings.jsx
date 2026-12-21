@@ -65,8 +65,8 @@ SpeechVolumeSettingsApi = {
     showElevenLabs = true
   }) {
     let [speechSource, setSpeechSource] = useSpeechSource("disabled"),
-      [showAdvanced, setShowAdvanced] = (0, React.useState)(false),
-      [content, setContent] = (0, React.useState)(LinguiCore.f._({
+      [showAdvanced, setShowAdvanced] = React.useState(false),
+      [content, setContent] = React.useState(LinguiCore.f._({
         id: "u3pv-W"
       })),
       [showPlayButton, setShowPlayButton] = useShowPlayButton(false),

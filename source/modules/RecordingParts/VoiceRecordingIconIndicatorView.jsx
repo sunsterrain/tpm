@@ -1,21 +1,21 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
-import { useVoiceLanguage2, LinguiCore, MountEffectHookApi, ReactIconsLargeSolidPackApi, LinguiReact, VoiceLanguageSelectView } from "../Recording.jsx";
+import { useVoiceLanguage2, LinguiCore, ReactIconsLargeSolidPackApi, LinguiReact, VoiceLanguageSelectView } from "../Recording.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function VoiceRecordingIconIndicatorView({
   startRecordOnMount,
   onCancel,
   onTextAvailable
 }) {
-  let [d, m] = (0, React.useState)(false),
-    [h, f] = (0, React.useState)(""),
-    [p, b] = (0, React.useState)(""),
-    [g, j] = (0, React.useState)(false),
+  let [d, m] = React.useState(false),
+    [h, f] = React.useState(""),
+    [p, b] = React.useState(""),
+    [g, j] = React.useState(false),
     [voiceLanguage2] = useVoiceLanguage2("en-US"),
-    y = (0, React.useRef)(null),
-    w = (0, React.useRef)(false),
-    k = (0, React.useRef)("");
-  (0, React.useEffect)(() => {
+    y = React.useRef(null),
+    w = React.useRef(false),
+    k = React.useRef("");
+  React.useEffect(() => {
     (y.current && (y.current.abort(), y.current = null), "webkitSpeechRecognition" in window) ? (y.current = new window.webkitSpeechRecognition(), y.current.lang = voiceLanguage2, y.current.continuous = false, y.current.interimResults = true, y.current.onstart = function () {}, y.current.onresult = function (e) {
       for (var t = k.current + (k.current ? "\n" : ""), s = k.current + (k.current ? "\n" : ""), resultIndex = e.resultIndex; resultIndex < e.results.length; ++resultIndex) e.results[resultIndex].isFinal ? t += e.results[resultIndex][0].transcript : s += e.results[resultIndex][0].transcript;
       f(s), b(t);

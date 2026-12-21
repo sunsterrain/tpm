@@ -1,6 +1,6 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { LinguiReact, tE, e9, UuidUtilitiesApi, UsageLimitUtilitiesSection1, LoadingSpinnerApi, ConfirmationButtonApi, tT, PromptTagsInputApi, handleTagsOrgUserGroups, e8, ReactIconsLargeSolidPackApi, DialogApi } from "../Agents.jsx";
+import { LinguiReact, tE, e9, UuidUtilitiesApi, UsageLimitUtilitiesSection1, tT, PromptTagsInputApi, handleTagsOrgUserGroups, e8, ReactIconsLargeSolidPackApi, DialogApi } from "../Agents.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AdminLimitsRulesetFormView } from "./AdminLimitsRulesetFormView.jsx";
@@ -19,12 +19,12 @@ export function AdminLimitsAssignedLimitItemView({
       i18n,
       _: m
     } = (0, LinguiReact.z)(),
-    [group, setGroup] = (0, React.useState)(false),
-    [g, f] = (0, React.useState)([]),
-    [b, v] = (0, React.useState)(false),
-    [j, y] = (0, React.useState)(false),
-    [N, w] = (0, React.useState)(""),
-    k = (0, React.useCallback)(async () => {
+    [group, setGroup] = React.useState(false),
+    [g, f] = React.useState([]),
+    [b, v] = React.useState(false),
+    [j, y] = React.useState(false),
+    [N, w] = React.useState(""),
+    k = React.useCallback(async () => {
       try {
         v(true), w("");
         let e = await fetch("/api/hosted/limit-groups").then(e => e.json());
@@ -35,7 +35,7 @@ export function AdminLimitsAssignedLimitItemView({
         v(false);
       }
     }, []),
-    O = (0, React.useCallback)(async () => {
+    O = React.useCallback(async () => {
       try {
         onLimitsFetching?.(), y(true), w("");
         let uRLSearchParams = new URLSearchParams({
@@ -50,7 +50,7 @@ export function AdminLimitsAssignedLimitItemView({
         y(false);
       }
     }, []),
-    S = (0, React.useCallback)(e => {
+    S = React.useCallback(e => {
       setLimits(t => [...t, {
         id: (0, UuidUtilitiesApi.f)(),
         limitGroupID: e || g.find(UsageLimitUtilitiesSection1.Q).id,
@@ -58,7 +58,7 @@ export function AdminLimitsAssignedLimitItemView({
         userTags: []
       }]);
     }, [g]);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     k(), isNewEntity || O();
   }, [k]), <ReactJsxRuntime.Fragment>
         {[<div>

@@ -40,16 +40,16 @@ PromptTagsInputApi = {
       w = newTagText ?? m({
         id: "uFQF6u"
       }),
-      [b, j] = (0, React.useState)(""),
-      [k, v] = (0, React.useState)(false),
-      [y, C] = (0, React.useState)(-1),
-      inputRef = (0, React.useRef)(null),
-      ulRef = (0, React.useRef)(null),
-      M = (0, React.useMemo)(() => b.trim() ? suggestions.filter(e => !tags.find(t => t.name === e.name)).filter(e => e.name.toLowerCase().includes(b.toLowerCase())).slice(0, 10) : suggestions, [b, tags, suggestions]),
-      D = (0, React.useMemo)(() => !!allowNew && !!b.trim() && !suggestions.some(e => e.name.toLowerCase() === b.toLowerCase()), [b, allowNew, suggestions]);
-    (0, React.useEffect)(() => {
+      [b, j] = React.useState(""),
+      [k, v] = React.useState(false),
+      [y, C] = React.useState(-1),
+      inputRef = React.useRef(null),
+      ulRef = React.useRef(null),
+      M = React.useMemo(() => b.trim() ? suggestions.filter(e => !tags.find(t => t.name === e.name)).filter(e => e.name.toLowerCase().includes(b.toLowerCase())).slice(0, 10) : suggestions, [b, tags, suggestions]),
+      D = React.useMemo(() => !!allowNew && !!b.trim() && !suggestions.some(e => e.name.toLowerCase() === b.toLowerCase()), [b, allowNew, suggestions]);
+    React.useEffect(() => {
       autoFocus && inputRef.current && inputRef.current.focus();
-    }, [autoFocus]), (0, React.useEffect)(() => {
+    }, [autoFocus]), React.useEffect(() => {
       let e = e => {
         ulRef.current && !ulRef.current.contains(e.target) && inputRef.current && !inputRef.current.contains(e.target) && v(false);
       };
@@ -73,7 +73,7 @@ PromptTagsInputApi = {
       A = e => {
         setTags(tags.filter((t, s) => s !== e));
       };
-    return (0, React.useEffect)(() => {
+    return React.useEffect(() => {
       y > -1 && document.querySelector("#tag-suggestions > li[aria-selected=true]")?.scrollIntoView({
         block: "nearest"
       });

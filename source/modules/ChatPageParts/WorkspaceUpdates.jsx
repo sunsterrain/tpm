@@ -1,6 +1,6 @@
 import { CloudOffAndGridIcons } from "../icons/CloudOffAndGridIcons.jsx";
 import * as React from "react";
-import { Translation, WidthHeightView26, ChatUtilitiesApi, CloudOffAndGridIconsApi, WidthHeightView27, NewVersionAlertView } from "../ChatPage.jsx";
+import { Translation, WidthHeightView26, ChatUtilitiesApi, WidthHeightView27, NewVersionAlertView } from "../ChatPage.jsx";
 import { VisibleView } from "./VisibleView.jsx";
 import { WorkspaceChangelogUpdateLinkView } from "./WorkspaceChangelogUpdateLinkView.jsx";
 export function WorkspaceUpdates({
@@ -11,7 +11,7 @@ export function WorkspaceUpdates({
   onRetry,
   newVersionAvailable
 }) {
-  let divRef = (0, React.useRef)(null),
+  let divRef = React.useRef(null),
     l = updates.length > 0,
     o = loading && !l,
     d = <a data-element-id={"workspace-changelog-all-updates-link"} href={homeURL ?? void 0} aria-disabled={homeURL ? void 0 : "true"} target={"_blank"} rel={"noopener noreferrer"} className={"group inline-flex items-center gap-1 rounded-md text-sm font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-blue-500 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"}>

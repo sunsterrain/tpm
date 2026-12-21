@@ -167,7 +167,7 @@ let FreezeView = ({
   children,
   freeze
 }) => {
-  let r = (0, React.useRef)(children);
+  let r = React.useRef(children);
   return freeze || (r.current = children), <ReactJsxRuntime.Fragment>{freeze ? r.current : children}</ReactJsxRuntime.Fragment>;
 };
 DialogApi = {
@@ -200,12 +200,12 @@ DialogApi = {
         openingPopupIDs,
         setOpeningPopupIDs
       } = (0, PopupStackContextApi.D)(),
-      H = (0, React.useId)(),
-      [z, Y] = (0, React.useState)(0),
-      V = (0, React.useRef)(null);
-    (0, React.useEffect)(() => {
+      H = React.useId(),
+      [z, Y] = React.useState(0),
+      V = React.useRef(null);
+    React.useEffect(() => {
       open || Y(0);
-    }, [open]), (0, React.useEffect)(() => (open && setOpeningPopupIDs(t => [...t, H]), () => {
+    }, [open]), React.useEffect(() => (open && setOpeningPopupIDs(t => [...t, H]), () => {
       setOpeningPopupIDs(t => t.includes(H) ? t.filter(t => t !== H) : t);
     }), [open, H, setOpeningPopupIDs]);
     let _ = <HeadlessuiReact2.p as={React.Fragment} enter={"ease-out duration-300"} enterFrom={"opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"} enterTo={"opacity-100 translate-y-0 sm:scale-100"} leave={"ease-in duration-200"} leaveFrom={"opacity-100 translate-y-0 sm:scale-100"} leaveTo={"opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"}>

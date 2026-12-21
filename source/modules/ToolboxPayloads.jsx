@@ -2,7 +2,7 @@ import { ToolboxSection11 as ToolboxSection11Import } from "./Toolbox.jsx";
 import { ToolboxSection14 as ToolboxSection14Import } from "./Toolbox.jsx";
 import { ToolboxSection9 as ToolboxSection9Import } from "./Toolbox.jsx";
 import { ToolboxSection10 as ToolboxSection10Import } from "./Toolbox.jsx";
-import { UsageLimitUtilitiesApi as UsageLimitUtilitiesApiImport } from "./providers/UsageLimitUtilities.jsx";
+import "./providers/UsageLimitUtilities.jsx";
 let ToolboxPayloadsApi;
 let ToolboxPayloadsSection2;
 let ToolboxPayloadsSection1;
@@ -150,7 +150,7 @@ ToolboxPayloadsSection2 = {
   d: ({
     runsOnServer
   }) => (runsOnServer ? 0x6400000 : 0x10000000) - 4194304
-}, UsageLimitUtilitiesApiImport;
+};
 let y = new Set(["http:", "https:"]);
 ToolboxPayloadsSection1 = {
   f: o => {

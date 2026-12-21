@@ -4,7 +4,7 @@ import { SecretInput } from "../ui/SecretInput.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { LinguiReact, UuidUtilitiesApi, ImageUploaderApi, ChevronDownIconApi, ChevronRightIconApi, ConfigurableToggleSwitchApi, SecretInputApi, CopyContentButtonApi, ThemedButtonApi } from "../Plugins.jsx";
+import { LinguiReact, UuidUtilitiesApi, ImageUploaderApi } from "../Plugins.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function McpConnectionForm({
@@ -17,23 +17,23 @@ export function McpConnectionForm({
       _: r
     } = (0, LinguiReact.z)(),
     o = !!connection,
-    [c, u] = (0, React.useState)(""),
-    [m, x] = (0, React.useState)(""),
-    [p, h] = (0, React.useState)(""),
-    [g, f] = (0, React.useState)(""),
-    [j, b] = (0, React.useState)(false),
-    [enabled, setEnabled] = (0, React.useState)(false),
-    [enabled2, setEnabled2] = (0, React.useState)(false),
-    [N, _] = (0, React.useState)([{
+    [c, u] = React.useState(""),
+    [m, x] = React.useState(""),
+    [p, h] = React.useState(""),
+    [g, f] = React.useState(""),
+    [j, b] = React.useState(false),
+    [enabled, setEnabled] = React.useState(false),
+    [enabled2, setEnabled2] = React.useState(false),
+    [N, _] = React.useState([{
       id: (0, UuidUtilitiesApi.f)(),
       key: "",
       value: ""
     }]),
-    [O, C] = (0, React.useState)(""),
-    [S, P] = (0, React.useState)(""),
-    [locked, setLocked] = (0, React.useState)(false),
-    [E, L] = (0, React.useState)("");
-  (0, React.useEffect)(() => {
+    [O, C] = React.useState(""),
+    [S, P] = React.useState(""),
+    [locked, setLocked] = React.useState(false),
+    [E, L] = React.useState("");
+  React.useEffect(() => {
     if (connection) {
       u(connection.url || ""), x(connection.name || ""), h(connection.description || ""), f(connection.iconURL || "");
       let e = Object.entries(connection.userHeaders || {});

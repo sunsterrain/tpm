@@ -6,9 +6,9 @@ export function ChatTagsDialogView({
   setOpen,
   onUpdateTags
 }) {
-  let [tags, setTags] = (0, React.useState)(chat?.tags || []),
+  let [tags, setTags] = React.useState(chat?.tags || []),
     [suggestions] = c$([]);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     setTags(chat?.tags || []);
   }, [chat]), <DialogApi.f data-element-id={"chat-tags-dialog"} open={open} setOpen={setOpen} showCloseButton={false} hideOverflow={false} wide={true}>
         {<div className={"mt-6 text-start text-sm flex items-end space-x-2 sm:space-x-4"}>

@@ -6,9 +6,9 @@ export const EditorRefView = ({
   children
 }) => {
   let [lexicalComposerContext] = useLexicalComposerContext(),
-    [i, l] = (0, React.useState)(!1),
-    divRef = (0, React.useRef)(null),
-    s = (0, React.useCallback)(() => {
+    [i, l] = React.useState(!1),
+    divRef = React.useRef(null),
+    s = React.useCallback(() => {
       lexicalComposerContext.getEditorState().read(() => {
         if (l(!1), lexicalComposerContext.isComposing()) return;
         let e = $getSelection(),
@@ -20,7 +20,7 @@ export const EditorRefView = ({
         e.isCollapsed() || "" === i || l(!0);
       });
     }, [lexicalComposerContext]),
-    a = (0, React.useCallback)(() => {
+    a = React.useCallback(() => {
       divRef?.current && editorRef.current && lexicalComposerContext.read(() => {
         let t = $getSelection().isBackward(),
           n = editorRef.current.getBoundingClientRect(),
@@ -36,17 +36,17 @@ export const EditorRefView = ({
         a + r.width > n.width && (a = n.width - r.width), u + r.height > n.height && (u = s.top - n.top - r.height), u < 0 && (u = 40), divRef.current.style.transform = `translate(${a}px, ${u}px)`;
       });
     }, [lexicalComposerContext, editorRef]);
-  return ((0, React.useEffect)(() => (document.addEventListener("selectionchange", s), () => {
+  return (React.useEffect(() => (document.addEventListener("selectionchange", s), () => {
     document.removeEventListener("selectionchange", s);
-  }), [s]), (0, React.useEffect)(() => mergeRegister(lexicalComposerContext.registerUpdateListener(() => {
+  }), [s]), React.useEffect(() => mergeRegister(lexicalComposerContext.registerUpdateListener(() => {
     s();
   }), lexicalComposerContext.registerRootListener(() => {
     null === lexicalComposerContext.getRootElement() && l(!1);
-  })), [lexicalComposerContext, s]), (0, React.useEffect)(() => {
+  })), [lexicalComposerContext, s]), React.useEffect(() => {
     if (i) return a(), lexicalComposerContext.registerUpdateListener(() => {
       a();
     });
-  }, [lexicalComposerContext, i, a]), (0, React.useEffect)(() => {
+  }, [lexicalComposerContext, i, a]), React.useEffect(() => {
     if (!divRef?.current || !i) return;
     let e = e => {
         if (divRef?.current && (1 === e.buttons || 3 === e.buttons) && "none" !== divRef.current.style.pointerEvents) {

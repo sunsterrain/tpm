@@ -8,7 +8,7 @@ import { LabeledCheckbox } from "../../ui/LabeledCheckbox.jsx";
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
 import { MoreVerticalIcon } from "../../icons/MoreVerticalIcon.jsx";
 import { SearchInput } from "../../ui/SearchInput.jsx";
-import { ChatUtilitiesApi, LinguiReact, SearchInputApi, LinguiCore, HeadlessuiReact2, MoreVerticalIconApi, ListLayoutIconApi, LabeledCheckboxApi, ChevronDownIconApi, CheckIconApi, ProhibitedAndGridIconsApi, ConfirmationButtonApi, TrashIconApi, SidebarIconButtonSection1, CloseIconApi, HeadlessuiReact } from "../../Plugins.jsx";
+import { ChatUtilitiesApi, LinguiReact, LinguiCore, HeadlessuiReact2, SidebarIconButtonSection1, HeadlessuiReact } from "../../Plugins.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsListItemView } from "../PluginsListItemView.jsx";
 export function renderPluginsManagerStoreTab({

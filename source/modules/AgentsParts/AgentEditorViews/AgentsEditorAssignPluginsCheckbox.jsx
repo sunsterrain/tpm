@@ -1,5 +1,5 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { LinguiReact, LabeledToggleSwitchApi, PluginIconApi } from "../../Agents.jsx";
+import { LinguiReact, PluginIconApi } from "../../Agents.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
 export function renderAgentsEditorAssignPluginsCheckbox({

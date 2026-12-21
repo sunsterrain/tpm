@@ -1,5 +1,5 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { LabeledCheckboxApi, PluginIconApi, ChatUtilitiesApi } from "../Plugins.jsx";
+import { PluginIconApi, ChatUtilitiesApi } from "../Plugins.jsx";
 export function PluginsListItemView({
   plugin,
   isEditMode,

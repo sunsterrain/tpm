@@ -41,8 +41,8 @@ SecretInputApi = {
     let {
         _: g
       } = (0, LinguiReact.z)(),
-      [v, b] = (0, React.useState)(false),
-      [y, k] = (0, React.useState)(null),
+      [v, b] = React.useState(false),
+      [y, k] = React.useState(null),
       j = (0, ToolboxApi.v)(value),
       C = null !== y && y.lastSentValue === value,
       S = "password" === type && !!value && !j;

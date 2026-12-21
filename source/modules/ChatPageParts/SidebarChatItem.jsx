@@ -1,9 +1,9 @@
 import { renderChatItemSelectPanel } from "./SidebarChatItemViews/ChatItemSelectPanel.jsx";
 import * as React from "react";
-import { Locale, SidebarThemeHookApi, ApplicationConstantsApi, ChatUtilitiesApi, DepthView, LoadingSpinnerApi, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ReactTextareaAutosize, AccountSection8, SidebarIconButtonSection1, CheckIconApi, CloseIconApi, HeadlessuiReact, ConfirmationButtonApi, TrashIconApi, StarFilledIconApi, StarOutlineIconApi, MoreVerticalIconApi, HeadlessuiReact5, ArchiveBoxIconApi, Translation, EditPencilIconApi, TagIconApi, WidthHeightView22, OverlappingSquaresIconApi, SkillInstallationDialogSection1, WidthHeightView18, ClockSearchAndUtilityIconsSection6, DateTimeFormattingApi } from "../ChatPage.jsx";
+import { Locale, SidebarThemeHookApi, ApplicationConstantsApi, ChatUtilitiesApi, DepthView } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function createSidebarChatItem() {
-  return (0, React.memo)(function ({
+  return React.memo(function ({
     chat,
     onMoveToFolder,
     thin,
@@ -30,12 +30,12 @@ export function createSidebarChatItem() {
     showShareMenu = true,
     depth = 0
   }) {
-    let [S, L] = (0, React.useState)(false),
-      [M, I] = (0, React.useState)(chat.title || Locale.f._({
+    let [S, L] = React.useState(false),
+      [M, I] = React.useState(chat.title || Locale.f._({
         id: "q2-WzE"
       })),
-      A = (0, React.useRef)(null);
-    (0, React.useEffect)(() => {
+      A = React.useRef(null);
+    React.useEffect(() => {
       I(chat.title || Locale.f._({
         id: "q2-WzE"
       }));

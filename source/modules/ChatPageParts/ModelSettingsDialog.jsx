@@ -1,7 +1,7 @@
 import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import * as React from "react";
-import { ChatRuntimeContextApi, InstalledModelsHookApi, ChatUtilitiesApi, DialogApi, Translation, InfoCircleIconApi, ModelSelectorApi, Locale, LabeledToggleSwitchApi, ModelParametersEditorApi, ReactIconsMediumPackApi } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, InstalledModelsHookApi, ChatUtilitiesApi, DialogApi, Translation, ModelSelectorApi, Locale, ModelParametersEditorApi, ReactIconsMediumPackApi } from "../ChatPage.jsx";
 export function ModelSettingsDialog({
   open,
   setOpen,
@@ -19,12 +19,12 @@ export function ModelSettingsDialog({
   isMultiModelMode
 }) {
   let p = modelInfo?.id,
-    [modelParameters2, setModelParameters2] = (0, React.useState)(modelParameters),
-    [model, setModel2] = (0, React.useState)(p),
-    [y, k] = (0, React.useState)(systemMessage),
-    [enabled, setEnabled] = (0, React.useState)(streaming),
-    [_, O] = (0, React.useState)(null),
-    [S, L] = (0, React.useState)(false),
+    [modelParameters2, setModelParameters2] = React.useState(modelParameters),
+    [model, setModel2] = React.useState(p),
+    [y, k] = React.useState(systemMessage),
+    [enabled, setEnabled] = React.useState(streaming),
+    [_, O] = React.useState(null),
+    [S, L] = React.useState(false),
     M = (0, ChatRuntimeContextApi.s)(),
     {
       links
@@ -33,7 +33,7 @@ export function ModelSettingsDialog({
       installedModels
     } = (0, InstalledModelsHookApi.f)(),
     P = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelParametersSettings", M.serverHostConfig?.chatFeatures);
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     void 0 !== p && (setModel2(p), k(systemMessage), setModelParameters2(modelParameters), setEnabled(streaming));
   }, [systemMessage, p, modelParameters, streaming]);
   let T = () => {

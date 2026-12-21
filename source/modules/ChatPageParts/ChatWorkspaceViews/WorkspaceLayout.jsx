@@ -2,7 +2,7 @@ import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { PageMetadata } from "../PageMetadata.jsx";
 import { Navigation } from "../Navigation.jsx";
-import { ChatUtilitiesApi, ChatSidebar, Translation, CustomBrandSectionContainerView, ChatController, LazyAgents, LazyModels, LazyPlugins, LazyFiles, LazyMemories, LazyTeams, LazyTestPanel, LazySettingsPanel, LazySettings, ThemedButtonApi, ArrowRightIconApi, BuyLicenseDialogView, DialogApi, LinkedDeviceManagementApi, BackupSyncDialogView, SpeechSettingsDialogView, SkillArchiveUploaderApi, cw, cj, PluginImportDialogApi } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, ChatSidebar, Translation, CustomBrandSectionContainerView, ChatController, LazyAgents, LazyModels, LazyPlugins, LazyFiles, LazyMemories, LazyTeams, LazyTestPanel, LazySettingsPanel, LazySettings, BuyLicenseDialogView, DialogApi, LinkedDeviceManagementApi, BackupSyncDialogView, SpeechSettingsDialogView, SkillArchiveUploaderApi, cw, cj, PluginImportDialogApi } from "../../ChatPage.jsx";
 import { WorkspaceBar } from "../WorkspaceBar.jsx";
 import { MfaRequiredBannerView } from "../MfaRequiredBannerView.jsx";
 import { ChatIDUserDataStoreRefView } from "../ChatIDUserDataStoreRefView.jsx";
@@ -18,7 +18,7 @@ import { ManageSharedLinks } from "../ManageSharedLinks.jsx";
 import { ImportDataDialog } from "../ImportDataDialog.jsx";
 import { CloudStorageLimitDialog } from "../CloudStorageLimitDialog.jsx";
 import { OnLoadedView } from "../OnLoadedView.jsx";
-import { ChatPageView23 } from "../ChatPageView23.jsx";
+import { InitializeDefaultPlugins } from "../InitializeDefaultPlugins.jsx";
 import { DecryptKeysDialog } from "../DecryptKeysDialog.jsx";
 import { AdminAuthDialog } from "../AdminAuthDialog.jsx";
 import { UnsupportedBrowserDialogView } from "../UnsupportedBrowserDialogView.jsx";
@@ -298,7 +298,7 @@ export function renderWorkspaceLayout({
       ex(false), s3("files");
     }} />, <CloudStorageLimitDialog data={data} setData={setData} onReviewStorage={() => {
       ex(true);
-    }} />, (0, ChatUtilitiesApi.isChatFeatureEnabled)("textToSpeech", hostConfig.chatFeatures) ? <SpeechSettingsDialogView open={eP} setOpen={eE} /> : null, <OnLoadedView onLoaded={s1} />, <ChatPageView23 />, <DecryptKeysDialog open={eL} setOpen={eM} setDecryptPassword={t4} />, hostConfig.managed ? <AdminAuthDialog open={eO} setOpen={eS} hostConfig={hostConfig} orgActive={hostConfig.orgActive} /> : null, initialGithubUrl ? <SkillArchiveUploaderApi.f open={e0 && !tA} setOpen={e => {
+    }} />, (0, ChatUtilitiesApi.isChatFeatureEnabled)("textToSpeech", hostConfig.chatFeatures) ? <SpeechSettingsDialogView open={eP} setOpen={eE} /> : null, <OnLoadedView onLoaded={s1} />, <InitializeDefaultPlugins />, <DecryptKeysDialog open={eL} setOpen={eM} setDecryptPassword={t4} />, hostConfig.managed ? <AdminAuthDialog open={eO} setOpen={eS} hostConfig={hostConfig} orgActive={hostConfig.orgActive} /> : null, initialGithubUrl ? <SkillArchiveUploaderApi.f open={e0 && !tA} setOpen={e => {
       e || (cw(null), setInitialGithubUrl(null));
     }} initialGithubUrl={initialGithubUrl} signInSessionKey={tl} onSignIn={() => {
       cw(cj(initialGithubUrl)), so(true);

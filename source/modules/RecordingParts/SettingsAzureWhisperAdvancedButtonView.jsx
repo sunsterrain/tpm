@@ -6,13 +6,13 @@ export function SettingsAzureWhisperAdvancedButtonView() {
       i18n
     } = (0, LinguiReact.z)(),
     r = (0, ChatRuntimeContextApi.s)(),
-    [n, d] = (0, React.useState)(false),
-    [o, c] = (0, React.useState)(null),
-    [u, x] = (0, React.useState)(null),
+    [n, d] = React.useState(false),
+    [o, c] = React.useState(null),
+    [u, x] = React.useState(null),
     [azureWhisperAPIKey2, setAzureWhisperAPIKey2] = useAzureWhisperAPIKey2(""),
     [azureWhisperEndpoint2, setAzureWhisperEndpoint2] = useAzureWhisperEndpoint2(""),
     [azureWhisperPrompt2, setAzureWhisperPrompt2] = useAzureWhisperPrompt2(""),
-    [v, y] = (0, React.useState)(false),
+    [v, y] = React.useState(false),
     w = r.serverHostConfig?.links,
     k = async () => {
       if (d(true), x(false), c(""), !azureWhisperEndpoint2) {

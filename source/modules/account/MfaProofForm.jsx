@@ -69,15 +69,15 @@ MfaProofFormApi = {
     let {
         _: N
       } = (0, LinguiReact.z)(),
-      [C, O] = (0, React.useState)(needsCode ? "code" : "intro"),
-      [loading, setLoading] = (0, React.useState)(false),
-      [error, setError] = (0, React.useState)(null),
-      [E, R] = (0, React.useState)(null),
-      [T, I] = (0, React.useState)(null),
+      [C, O] = React.useState(needsCode ? "code" : "intro"),
+      [loading, setLoading] = React.useState(false),
+      [error, setError] = React.useState(null),
+      [E, R] = React.useState(null),
+      [T, I] = React.useState(null),
       P = loading || "name" === C;
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       onBusyChange?.(P);
-    }, [P, onBusyChange]), (0, React.useEffect)(() => () => onBusyChange?.(false), [onBusyChange]);
+    }, [P, onBusyChange]), React.useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
     let B = ({
         json,
         method

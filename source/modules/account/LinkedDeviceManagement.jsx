@@ -66,10 +66,10 @@ LinkedDeviceManagementApi = {
     onBuyOrUpgrade
   }) {
     let [licenseKey2, setLicenseKey2] = useLicenseKey2(""),
-      [S, _] = (0, React.useState)(""),
-      [L, A] = (0, React.useState)(false),
-      [E, R] = (0, React.useState)(""),
-      [T, I] = (0, React.useState)(true),
+      [S, _] = React.useState(""),
+      [L, A] = React.useState(false),
+      [E, R] = React.useState(""),
+      [T, I] = React.useState(true),
       {
         i18n
       } = (0, LinguiReact.z)(),
@@ -80,7 +80,7 @@ LinkedDeviceManagementApi = {
       U = B.serverHostConfig?.licenseServerConfig?.recoverLink || `${(0, RuntimeEnvironmentApi.T)()}/license-manager`,
       z = !!B.serverHostConfig?.licenseServerConfig,
       W = !!M && D !== U,
-      G = (0, React.useRef)();
+      G = React.useRef();
     (0, MountEffectHook)(() => {
       licenseKey2 || (0, StorageApi.T)().del("INSTANCE_ID");
     }), (0, MountEffectHook)(() => {
@@ -89,7 +89,7 @@ LinkedDeviceManagementApi = {
       R(""), licenseKey2 ? I(true) : I(false), _(""), setTimeout(() => {
         G.current?.focus();
       }, 700);
-    }), (0, React.useEffect)(() => {
+    }), React.useEffect(() => {
       _(licenseKey2);
     }, [licenseKey2]);
     let q = async () => {

@@ -165,13 +165,13 @@ let b = [{
     id: "uiSVe4"
   }
 }];
-import { PluginsActionVariablesDocsLinkView } from "./PluginsParts/PluginsActionVariablesDocsLinkView.jsx";
+import "./PluginsParts/PluginsActionVariablesDocsLinkView.jsx";
 var PluginImportAndValidationApi = PluginImportAndValidationApiImport;
-import { PluginsGithubImportFormView } from "./PluginsParts/PluginsGithubImportFormView.jsx";
+import "./PluginsParts/PluginsGithubImportFormView.jsx";
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-import { PluginsJsonDocsLinkView } from "./PluginsParts/PluginsJsonDocsLinkView.jsx";
+import "./PluginsParts/PluginsJsonDocsLinkView.jsx";
 var DebouncedValueHookApi = DebouncedValueHookApiImport;
-import { ParserOverridingErrorMessageView } from "./PluginsParts/ParserOverridingErrorMessageView.jsx";
+import "./PluginsParts/ParserOverridingErrorMessageView.jsx";
 var FastJsonStableStringify = FastJsonStableStringifyImport;
 var CheckIconApi = CheckIconApiImport;
 var CloseIconApi = CloseIconApiImport;
@@ -184,7 +184,7 @@ let A = `{
     }
   }
 }`;
-import { PluginsMcpConfigExampleButtonView } from "./PluginsParts/PluginsMcpConfigExampleButtonView.jsx";
+import "./PluginsParts/PluginsMcpConfigExampleButtonView.jsx";
 var ReactHotToast = ReactHotToastImport;
 var ChevronRightIconApi = ChevronRightIconApiImport;
 var ChevronUpIconApi = ChevronUpIconApiImport;
@@ -208,7 +208,7 @@ let z = [{
   value: "mcp",
   label: "Model Context Protocol"
 }];
-import { PluginFunctions } from "./PluginsParts/PluginFunctions.jsx";
+import "./PluginsParts/PluginFunctions.jsx";
 let H = [{
   value: "json",
   label: "JSON"
@@ -218,7 +218,7 @@ let H = [{
     id: "laM5OG"
   }
 }];
-import { PluginsOauthDocsLinkView } from "./PluginsParts/PluginsOauthDocsLinkView.jsx";
+import "./PluginsParts/PluginsOauthDocsLinkView.jsx";
 var ThemedBadgeApi = ThemedBadgeApiImport;
 var ApplicationConstantsApi = ApplicationConstantsApiImport;
 function PluginsPermissionCheckboxView({
@@ -245,7 +245,7 @@ var ToolboxSection5 = ToolboxSection5Import;
 var ChatStorageSection1 = ChatStorageSection1Import;
 var PluginSettingTranslationsApi = PluginSettingTranslationsApiImport;
 let useCachedPluginPreviewSettings = (0, LocalStateApi.f)("useCachedPluginPreviewSettings");
-import { PluginsPreviewSettingsButtonView } from "./PluginsParts/PluginsPreviewSettingsButtonView.jsx";
+import "./PluginsParts/PluginsPreviewSettingsButtonView.jsx";
 var OpenBookIconApi = OpenBookIconApiImport;
 var OverlappingSquaresIconApi = OverlappingSquaresIconApiImport;
 var ChatStorageSection13 = ChatStorageSection13Import;
@@ -284,7 +284,7 @@ var CopyContentButtonApi = CopyContentButtonApiImport;
 var SecretInputApi = SecretInputApiImport;
 var ChevronDownIconApi = ChevronDownIconApiImport;
 var ConfigurableToggleSwitchApi = ConfigurableToggleSwitchApiImport;
-import { McpConnectionForm } from "./PluginsParts/McpConnectionForm.jsx";
+import "./PluginsParts/McpConnectionForm.jsx";
 function PluginsView({
   children,
   onClick,
@@ -319,7 +319,7 @@ function SearchExpandButtonView({
   let {
       _: r
     } = (0, LinguiReact.z)(),
-    [d, o] = (0, React.useState)(false),
+    [d, o] = React.useState(false),
     c = i["aria-label"] || placeholder || r({
       id: "A1taO8"
     });
@@ -338,20 +338,20 @@ let eP = e => {
   } catch (error) {}
   return null;
 };
-import { McpStore } from "./PluginsParts/McpStore.jsx";
+import "./PluginsParts/McpStore.jsx";
 var PluginDetailsAndSettingsApi = PluginDetailsAndSettingsApiImport;
 var SkillResourcesTreeApi = SkillResourcesTreeApiImport;
-import { SkillsStoreItemView } from "./PluginsParts/SkillsStoreItemView.jsx";
+import "./PluginsParts/SkillsStoreItemView.jsx";
 var BuiltInPluginCatalogApi = BuiltInPluginCatalogApiImport;
 var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
 let eD = BuiltInPluginCatalogApi.default.filter(e => !e.deprecated && (0, ChatUtilitiesSection1.Z)(e));
-import { SkillsStoreSelectMultipleButtonView } from "./PluginsParts/SkillsStoreSelectMultipleButtonView.jsx";
-import { PluginsListItemView } from "./PluginsParts/PluginsListItemView.jsx";
+import "./PluginsParts/SkillsStoreSelectMultipleButtonView.jsx";
+import "./PluginsParts/PluginsListItemView.jsx";
 var PluginOAuthCredentialsFormSection1 = PluginOAuthCredentialsFormSection1Import;
 var ImportIconApi = ImportIconApiImport;
-import { SplitButtonMenuButtonView } from "./PluginsParts/SplitButtonMenuButtonView.jsx";
+import "./PluginsParts/SplitButtonMenuButtonView.jsx";
 let eH = BuiltInPluginCatalogApi.default.filter(e => !e.deprecated && !(0, ChatUtilitiesSection1.Z)(e));
-import { PluginsStoreSelectMultipleButtonView } from "./PluginsParts/PluginsStoreSelectMultipleButtonView.jsx";
+import "./PluginsParts/PluginsStoreSelectMultipleButtonView.jsx";
 var SessionApi = SessionApiImport;
 var InstalledPluginsHookApi = InstalledPluginsHookApiImport;
 var MountEffectHookApi = MountEffectHookApiImport;
@@ -378,7 +378,7 @@ var DynamicContextEndpointEditorSection1 = DynamicContextEndpointEditorSection1I
 var ReactIconsLargeSolidPackApi = ReactIconsLargeSolidPackApiImport;
 LodashImport;
 var Highlight = HighlightImport;
-import { PluginsShareJsonCopyButtonView } from "./PluginsParts/PluginsShareJsonCopyButtonView.jsx";
+import "./PluginsParts/PluginsShareJsonCopyButtonView.jsx";
 var PublicShareLinkPanelApi = PublicShareLinkPanelApiImport;
 var JsCookie = JsCookieImport;
 let td = {
@@ -390,16 +390,16 @@ PluginsApi = {
     onOpenManageSharedLinks,
     onLoginCloudSync
   }) {
-    let [i, r] = (0, React.useState)(""),
-      [plugin, setPlugin] = (0, React.useState)(null),
-      [c, u] = (0, React.useState)(false),
-      [plugin2, setPlugin2] = (0, React.useState)(null),
+    let [i, r] = React.useState(""),
+      [plugin, setPlugin] = React.useState(null),
+      [c, u] = React.useState(false),
+      [plugin2, setPlugin2] = React.useState(null),
       [p, h] = (0, InstalledPluginsHookApi.f)(null),
       {
         allPlugins,
         chatPlugins
       } = (0, SkillArchiveUtilitiesApi.f)(),
-      [j, b] = (0, React.useState)(false),
+      [j, b] = React.useState(false),
       v = (0, ChatRuntimeContextApi.s)(),
       {
         chatFeatures

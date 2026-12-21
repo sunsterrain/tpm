@@ -3,7 +3,7 @@ import { ChevronUpIcon } from "../icons/ChevronUpIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ExternalLinkIcon } from "../icons/ExternalLinkIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { Translation, ProviderCatalogApi, ProviderSettingsSection3, ConfigurableToggleSwitchApi, Locale, ExternalLinkIconApi, ChatUtilitiesApi, ThemedButtonApi, ChevronUpIconApi, ChevronDownIconApi } from "../ChatPage.jsx";
+import { Translation, ProviderCatalogApi, ProviderSettingsSection3, Locale, ChatUtilitiesApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function ProviderFormField({
   provider,
@@ -17,12 +17,12 @@ export function ProviderFormField({
   let {
       i18n
     } = (0, Translation.z)(),
-    [o, d] = (0, React.useState)(false),
-    c = (0, React.useRef)(null),
+    [o, d] = React.useState(false),
+    c = React.useRef(null),
     {
       optionalSettings,
       requiredSettings
-    } = (0, React.useMemo)(() => (0, ProviderCatalogApi.b)(provider), [provider]),
+    } = React.useMemo(() => (0, ProviderCatalogApi.b)(provider), [provider]),
     x = optionalSettings.length,
     p = ({
       field,
@@ -30,7 +30,7 @@ export function ProviderFormField({
     }) => {
       onSettingFieldChange?.(field, value);
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     autoFocus && c.current && (c.current.focus(), c.current.select?.());
   }, [autoFocus]);
   let b = ({

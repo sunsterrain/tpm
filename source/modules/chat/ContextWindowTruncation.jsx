@@ -18,7 +18,7 @@ let c = o => "string" == typeof o.content ? [{
   text: String(block.text ?? ""),
   blockIndex
 })) : [];
-import { handleMessageSlots } from "./ContextWindowTruncationParts/handleMessageSlots.jsx";
+import "./ContextWindowTruncationParts/handleMessageSlots.jsx";
 import { handleUnitMessagesUnitTokens } from "./ContextWindowTruncationParts/handleUnitMessagesUnitTokens.jsx";
 let m = o => {
   let {

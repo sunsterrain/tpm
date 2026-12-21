@@ -1,5 +1,5 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { Translation, ActivePromotionHookApi, useDismissedUpgradeOfferPromotionIDs, RuntimeEnvironmentApi, PromotionPricingRulesApi, ChatStorageSection2, WidthHeightView23, CloseIconApi } from "../ChatPage.jsx";
+import { Translation, ActivePromotionHookApi, useDismissedUpgradeOfferPromotionIDs, RuntimeEnvironmentApi, PromotionPricingRulesApi, ChatStorageSection2, WidthHeightView23 } from "../ChatPage.jsx";
 import * as React from "react";
 export function UpgradeOfferBadgeView({
   hostConfig,
@@ -11,9 +11,9 @@ export function UpgradeOfferBadgeView({
       _: n
     } = (0, Translation.z)(),
     i = (0, ActivePromotionHookApi.f)(),
-    [r, l] = (0, React.useState)(false),
+    [r, l] = React.useState(false),
     [dismissedUpgradeOfferPromotionIDs, setDismissedUpgradeOfferPromotionIDs] = useDismissedUpgradeOfferPromotionIDs({});
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     l((0, RuntimeEnvironmentApi.m)(window.location.origin));
   }, []);
   let c = i?.promotionId || null,

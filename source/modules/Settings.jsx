@@ -177,7 +177,7 @@ let I = [{
             </span>]}
         </ReactJsxRuntime.Fragment>]
 }];
-import { PromptEditor } from "./SettingsParts/PromptEditor.jsx";
+import "./SettingsParts/PromptEditor.jsx";
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 var SessionApi = SessionApiImport;
 var HostedUserProviderApi = HostedUserProviderApiImport;
@@ -229,7 +229,7 @@ var LabeledCheckboxApi = LabeledCheckboxApiImport;
 var ChecklistIconApi = ChecklistIconApiImport;
 var BuiltInAgentRegistryApi = BuiltInAgentRegistryApiImport;
 var InteractionHooksApi = InteractionHooksApiImport;
-import { TagFilterMenuButtonView } from "./SettingsParts/TagFilterMenuButtonView.jsx";
+import "./SettingsParts/TagFilterMenuButtonView.jsx";
 import { PromptStoreSelectAllCheckboxView } from "./SettingsParts/PromptStoreSelectAllCheckboxView.jsx";
 function PromptStoreDialogView({
   open,
@@ -259,7 +259,7 @@ let et = [{
   label: <LinguiReact.O id={"1y5cY9"} />,
   gradient: "from-amber-400 to-orange-500"
 }];
-import { PromptLibraryEmptyCreateButtonView } from "./SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
+import "./SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
 let useDeletedPromptIDs = (0, LocalStateApi.f)("useDeletedPromptIDs");
 let usePromptSettings = (0, LocalStateApi.f)("usePromptSettings");
 let usePromptLibrarySortBy = (0, LocalStateApi.f)("usePromptLibrarySortBy");
@@ -276,9 +276,9 @@ SettingsApi = {
       } = (0, SessionApi.S)(),
       p = (0, OrganizationUsageMetricsHookApi.f)(),
       [h, m] = (0, SyncResponseParserSection1.f)(null),
-      [promptItem, setPromptItem] = (0, React.useState)(null),
-      [v, x] = (0, React.useState)(""),
-      [show, setShow] = (0, React.useState)(false),
+      [promptItem, setPromptItem] = React.useState(null),
+      [v, x] = React.useState(""),
+      [show, setShow] = React.useState(false),
       [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
       {
         user,
@@ -293,17 +293,17 @@ SettingsApi = {
       [promptLibrarySortBy, setPromptLibrarySortBy] = usePromptLibrarySortBy("title"),
       [promptSettings, setPromptSettings] = usePromptSettings({}),
       [promptListLayout, setPromptListLayout] = usePromptListLayout("grid"),
-      [ed, eu] = (0, React.useState)(false),
-      [ep, eh] = (0, React.useState)([]),
-      [em, eg] = (0, React.useState)(false),
+      [ed, eu] = React.useState(false),
+      [ep, eh] = React.useState([]),
+      [em, eg] = React.useState(false),
       ey = H(i18n.locale);
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       let e = setTimeout(() => {
         eg(true);
       }, 50);
       return () => clearTimeout(e);
     }, []);
-    let ef = (0, React.useMemo)(() => h ? [...(orgPrompts || []).map(e => ({
+    let ef = React.useMemo(() => h ? [...(orgPrompts || []).map(e => ({
         ...e,
         isOrgPrompt: true,
         favoritedAt: promptSettings[e.id]?.favoritedAt,
@@ -318,7 +318,7 @@ SettingsApi = {
           }
         }) : m(h.map(t => (t.id === e.id && (t.favoritedAt ? delete t.favoritedAt : t.favoritedAt = new Date()), t)));
       },
-      eb = (0, React.useMemo)(() => {
+      eb = React.useMemo(() => {
         let e = new Map();
         return ef.forEach(({
           tags
@@ -328,8 +328,8 @@ SettingsApi = {
           });
         }), Array.from(e.values());
       }, [ef]),
-      ev = (0, React.useMemo)(() => 0 === ep.length ? ef : ef.filter(e => e.tags?.some(e => ep.find(t => t.id === e.id))), [ef, ep]),
-      ex = (0, React.useMemo)(() => !!chatFeatures?.systemPromptsForOnlyMembers, [chatFeatures?.systemPromptsForOnlyMembers]),
+      ev = React.useMemo(() => 0 === ep.length ? ef : ef.filter(e => e.tags?.some(e => ep.find(t => t.id === e.id))), [ef, ep]),
+      ex = React.useMemo(() => !!chatFeatures?.systemPromptsForOnlyMembers, [chatFeatures?.systemPromptsForOnlyMembers]),
       ek = ({
         elementId,
         disabled,

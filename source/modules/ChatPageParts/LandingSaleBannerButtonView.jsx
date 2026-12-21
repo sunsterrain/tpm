@@ -1,5 +1,5 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
-import { ActivePromotionHookApi, ChatUtilitiesApi, SaleCouponButtonApi, Translation, ArrowRightIconApi } from "../ChatPage.jsx";
+import { ActivePromotionHookApi, ChatUtilitiesApi, SaleCouponButtonApi, Translation } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export const LandingSaleBannerButtonView = ({
@@ -10,9 +10,9 @@ export const LandingSaleBannerButtonView = ({
       percentOff,
       endDate
     } = t || {},
-    [n, i] = (0, React.useState)(false),
-    divRef = (0, React.useRef)(null);
-  return (0, React.useEffect)(() => {
+    [n, i] = React.useState(false),
+    divRef = React.useRef(null);
+  return React.useEffect(() => {
     let e = new IntersectionObserver(([e]) => {
       i(!e.isIntersecting);
     }, {

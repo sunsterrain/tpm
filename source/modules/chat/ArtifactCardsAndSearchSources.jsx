@@ -155,7 +155,7 @@ ArtifactCardsAndSearchSourcesSection3 = {
     webSearchSources,
     fileAttachments
   }) {
-    let [a, i] = (0, React.useState)({
+    let [a, i] = React.useState({
         visible: false,
         x: 0,
         y: 0,
@@ -164,25 +164,25 @@ ArtifactCardsAndSearchSourcesSection3 = {
         file: null,
         popupType: null
       }),
-      l = (0, React.useRef)(null),
-      o = (0, React.useCallback)(() => {
+      l = React.useRef(null),
+      o = React.useCallback(() => {
         i(e => ({
           ...e,
           visible: false
         }));
       }, []),
-      d = (0, React.useCallback)(() => {
+      d = React.useCallback(() => {
         l.current && clearTimeout(l.current), l.current = setTimeout(() => {
           o();
         }, 150);
       }, [o]),
-      c = (0, React.useCallback)(() => {
+      c = React.useCallback(() => {
         l.current && (clearTimeout(l.current), l.current = null);
       }, []);
-    (0, React.useEffect)(() => () => {
+    React.useEffect(() => () => {
       l.current && clearTimeout(l.current);
     }, []);
-    let u = (0, React.useCallback)(e => {
+    let u = React.useCallback(e => {
       let t = e.getBoundingClientRect(),
         innerWidth = window.innerWidth,
         innerHeight = window.innerHeight,
@@ -197,7 +197,7 @@ ArtifactCardsAndSearchSourcesSection3 = {
         openAbove: r
       };
     }, []);
-    return ((0, React.useEffect)(() => {
+    return (React.useEffect(() => {
       let t = containerRef.current;
       if (!t) return;
       let a = e => {
@@ -365,7 +365,7 @@ ArtifactCardsAndSearchSourcesSection1 = {
     let {
         _: l
       } = (0, LinguiReact.z)(),
-      [o, d] = (0, React.useState)(false),
+      [o, d] = React.useState(false),
       c = block?.input?.code || "",
       u = c.length > 100 ? `${c.slice(0, 100)}...` : c,
       m = Array.isArray(content) ? content.find(t => t?.type === ProviderToolConstantsApi.e && t?.callID === block?.id) : null,

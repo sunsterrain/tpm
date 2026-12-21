@@ -12,7 +12,7 @@ import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 import { ThemedBadge } from "../../ui/ThemedBadge.jsx";
 import { JoinClassNames } from "../../ui/JoinClassNames.jsx";
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { LinguiReact, MountEffectHookApi, AccountFormStylesApi, JoinClassNamesApi, ThemedBadgeApi, ChevronUpIconApi, ConfirmationButtonApi, TrashIconApi, StyledTextInputApi, PrefixedSelectApi, StyledTextareaApi, g, LabeledCheckboxApi, ThemedButtonApi, LoadingSpinnerApi, ArrowRightIconApi, ChevronRightIconApi } from "../DynamicContextEndpointEditor.jsx";
+import { LinguiReact, AccountFormStylesApi, g } from "../DynamicContextEndpointEditor.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function EndpointList({
@@ -28,9 +28,9 @@ export function EndpointList({
   let {
       _: T
     } = (0, LinguiReact.z)(),
-    [S, E] = (0, React.useState)(false),
-    [H, D] = (0, React.useState)(false),
-    [R, L] = (0, React.useState)(null);
+    [S, E] = React.useState(false),
+    [H, D] = React.useState(false),
+    [R, L] = React.useState(null);
   (0, MountEffectHook)(() => {
     endpoint.name || E(true);
   });

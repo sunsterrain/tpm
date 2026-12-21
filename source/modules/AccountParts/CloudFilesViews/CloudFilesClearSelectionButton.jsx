@@ -3,7 +3,7 @@ import { TrashIcon } from "../../icons/TrashIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { LinguiReact, LocalizedFileSizeFormatterApi, LinguiCore, CloseIconApi, ConfirmationButtonApi, LoadingSpinnerApi, TrashIconApi, FillSecondaryfillView, ChatUtilitiesApi, HeadlessuiReact, ChevronDownIconApi } from "../../Account.jsx";
+import { LinguiReact, LocalizedFileSizeFormatterApi, LinguiCore, FillSecondaryfillView, ChatUtilitiesApi, HeadlessuiReact } from "../../Account.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderCloudFilesClearSelectionButton({
   eb,

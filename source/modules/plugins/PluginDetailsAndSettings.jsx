@@ -95,8 +95,8 @@ PluginDetailsAndSettingsApi = {
       [N, S] = (0, UserMcpConnectionsHookApi.f)(),
       [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
       [enabledPluginsMap] = useEnabledPluginsMap({}),
-      [P, T] = (0, React.useState)("Overview"),
-      E = (0, React.useMemo)(() => userPluginSettings?.[plugin.id] || {}, [userPluginSettings, plugin.id]),
+      [P, T] = React.useState("Overview"),
+      E = React.useMemo(() => userPluginSettings?.[plugin.id] || {}, [userPluginSettings, plugin.id]),
       A = async ({
         url,
         authToken
@@ -108,9 +108,9 @@ PluginDetailsAndSettingsApi = {
         });
         await s.ping();
       },
-      L = (0, React.useMemo)(() => (0, ChatStorageSection1.f)(plugin), [plugin]),
+      L = React.useMemo(() => (0, ChatStorageSection1.f)(plugin), [plugin]),
       D = plugin.mcpHttpPlugin ? N.find(t => t.id === plugin.id) : null,
-      R = (0, React.useMemo)(() => ["Overview", ...(plugin.isOrgPlugin ? plugin.isServerPlugin ? ["AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null] : [plugin.userSettings ? "Settings" : null, "AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null] : [plugin.userSettings ? "Settings" : null, "AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null, (0, ChatStorageSection1.f)(plugin).find(e => "mcp" === e.implementationType && !e.mcpDetails?.generated) ? "MCP Connector" : null, plugin.mcpHttpPlugin && D?.tools?.length ? "Tools" : null, !plugin.mcpHttpPlugin ? "Functions" : null])].filter(Boolean).map(t => {
+      R = React.useMemo(() => ["Overview", ...(plugin.isOrgPlugin ? plugin.isServerPlugin ? ["AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null] : [plugin.userSettings ? "Settings" : null, "AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null] : [plugin.userSettings ? "Settings" : null, "AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null, (0, ChatStorageSection1.f)(plugin).find(e => "mcp" === e.implementationType && !e.mcpDetails?.generated) ? "MCP Connector" : null, plugin.mcpHttpPlugin && D?.tools?.length ? "Tools" : null, !plugin.mcpHttpPlugin ? "Functions" : null])].filter(Boolean).map(t => {
         var s, a;
         return {
           id: t,

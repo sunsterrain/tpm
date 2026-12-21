@@ -1,7 +1,7 @@
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import * as React from "react";
-import { HeadlessuiReact, M, LinguiReact, MoreVerticalIconApi, ChatUtilitiesApi, FillSecondaryfillView, TrashIconApi } from "../ProviderSettings.jsx";
+import { HeadlessuiReact, M, LinguiReact, ChatUtilitiesApi, FillSecondaryfillView } from "../ProviderSettings.jsx";
 export function ProviderSettingsActionsMenuView({
   disabled = false,
   canTestConnection = false,
@@ -9,8 +9,8 @@ export function ProviderSettingsActionsMenuView({
   onTestConnection,
   onClearSettings
 }) {
-  let [a, d] = (0, React.useState)(false);
-  if ((0, React.useEffect)(() => {
+  let [a, d] = React.useState(false);
+  if (React.useEffect(() => {
     if (a) {
       let e = setTimeout(() => {
         d(false);

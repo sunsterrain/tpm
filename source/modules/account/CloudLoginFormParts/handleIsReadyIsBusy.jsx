@@ -6,12 +6,12 @@ export function handleIsReadyIsBusy({
   isBusy,
   send
 }) {
-  let [n, r] = (0, React.useState)(!1),
-    i = (0, React.useRef)(!1),
+  let [n, r] = React.useState(!1),
+    i = React.useRef(!1),
     a = e => {
       i.current = e, r(e);
     },
-    d = (0, React.useEffectEvent)(n => {
+    d = React.useEffectEvent(n => {
       let r = handleIsQueuedIsReady({
         isQueued: i.current,
         isReady,
@@ -20,7 +20,7 @@ export function handleIsReadyIsBusy({
       });
       a(r.isQueued), r.shouldSend && send();
     });
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     d(v);
   }, [isReady]), {
     isQueued: n,
@@ -33,7 +33,7 @@ export function handleIsReadyIsBusy({
       });
       a(n.isQueued), n.shouldSend && send();
     },
-    cancelQueuedSend: (0, React.useCallback)(() => {
+    cancelQueuedSend: React.useCallback(() => {
       i.current = !1, r(!1);
     }, [])
   };

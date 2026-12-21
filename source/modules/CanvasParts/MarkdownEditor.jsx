@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { ChatUtilitiesApi, LexicalComposer, uZ, u0, $convertFromMarkdownString, um, ListNode, ListItemNode, TableNode, TableCellNode, TableRowNode, HorizontalRuleNode, CodeNode, HeadingNode, QuoteNode, CodeHighlightNode, ImageNode, LinkNode, CustomBlockNode, DialogApi, LinguiReact, ThemedButtonApi, LinguiCore, RichTextPlugin, ContentEditable, LexicalErrorBoundary, MarkdownShortcutPlugin, HistoryPlugin, AutoFocusPlugin, TablePlugin, ListPlugin, LinkPlugin, CodeHighlightPlugin } from "../Canvas.jsx";
+import { ChatUtilitiesApi, LexicalComposer, uZ, u0, $convertFromMarkdownString, um, ListNode, ListItemNode, TableNode, TableCellNode, TableRowNode, HorizontalRuleNode, CodeNode, HeadingNode, QuoteNode, CodeHighlightNode, ImageNode, LinkNode, CustomBlockNode, DialogApi, LinguiReact, LinguiCore, RichTextPlugin, ContentEditable, LexicalErrorBoundary, MarkdownShortcutPlugin, HistoryPlugin, AutoFocusPlugin, TablePlugin, ListPlugin, LinkPlugin, CodeHighlightPlugin } from "../Canvas.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { EditorToolbar } from "./EditorToolbar.jsx";
 import { DraftSync } from "./DraftSync.jsx";
@@ -13,34 +13,34 @@ export const MarkdownEditor = ({
   toolbarProps,
   className
 }) => {
-  let divRef = (0, React.useRef)(null),
-    textareaRef = (0, React.useRef)(null),
-    c = (0, React.useRef)({
+  let divRef = React.useRef(null),
+    textareaRef = React.useRef(null),
+    c = React.useRef({
       undo: [],
       redo: [],
       lastEdit: null
     }),
-    [isRaw, setIsRaw] = (0, React.useState)(false),
-    [h, p] = (0, React.useState)(null),
+    [isRaw, setIsRaw] = React.useState(false),
+    [h, p] = React.useState(null),
     m = () => {
       p(null), setIsRaw(true);
     },
-    [_, y] = (0, React.useState)(value ?? defaultValue),
+    [_, y] = React.useState(value ?? defaultValue),
     b = value ?? _,
-    x = (0, React.useCallback)(e => {
+    x = React.useCallback(e => {
       p({
         onContinue: e,
         source: b
       });
     }, [b]),
-    v = (0, React.useCallback)(e => {
+    v = React.useCallback(e => {
       y(e), onChange(e);
     }, [onChange]),
     S = e => {
       let t = c.current;
       t[e].length && (t["undo" === e ? "redo" : "undo"].push(b), v(t[e].pop()), t.lastEdit = null, textareaRef.current?.focus());
     },
-    [C, w] = (0, React.useState)(0);
+    [C, w] = React.useState(0);
   return <div className={(0, ChatUtilitiesApi.joinClassNames)(className, "flex flex-col")} onKeyDownCapture={e => {
     if (e.stopPropagation(), isRaw && (e.metaKey || e.ctrlKey) && !e.altKey) {
       let t = e.key.toLowerCase();

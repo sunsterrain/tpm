@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
-import { LinguiReact, ChatRuntimeContextApi, ProviderSettingsHookApi, useGroqAPIKey, useWhisperPrompt, useGroqWhisperPrompt, useGroqWhisperModel, useAzureWhisperAPIKey, useAzureWhisperEndpoint, useAzureWhisperPrompt, MountEffectHookApi, ChatUtilitiesApi, LinguiCore, j, ReactIconsLargeSolidPackApi, RecordingView, LoadingSpinnerApi, DialogSection1 } from "../Recording.jsx";
+import { LinguiReact, ChatRuntimeContextApi, ProviderSettingsHookApi, useGroqAPIKey, useWhisperPrompt, useGroqWhisperPrompt, useGroqWhisperModel, useAzureWhisperAPIKey, useAzureWhisperEndpoint, useAzureWhisperPrompt, ChatUtilitiesApi, LinguiCore, j, ReactIconsLargeSolidPackApi, RecordingView, DialogSection1 } from "../Recording.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function WhisperRecorderDownloadLinkView({
   onTextAvailable,
@@ -10,18 +10,18 @@ export function WhisperRecorderDownloadLinkView({
   startRecordOnMount,
   transcribeService
 }) {
-  let [x, m] = (0, React.useState)(false),
-    [L, A] = (0, React.useState)(false),
-    [href, setHref] = (0, React.useState)(null),
-    [T, I] = (0, React.useState)(""),
-    [P, B] = (0, React.useState)(null),
+  let [x, m] = React.useState(false),
+    [L, A] = React.useState(false),
+    [href, setHref] = React.useState(null),
+    [T, I] = React.useState(""),
+    [P, B] = React.useState(null),
     {
       i18n
     } = (0, LinguiReact.z)(),
-    M = (0, React.useRef)(null),
-    D = (0, React.useRef)(null),
-    U = (0, React.useRef)(true),
-    inputRef = (0, React.useRef)(null),
+    M = React.useRef(null),
+    D = React.useRef(null),
+    U = React.useRef(true),
+    inputRef = React.useRef(null),
     W = (0, ChatRuntimeContextApi.s)(),
     {
       getProviderSettingsByID
@@ -34,13 +34,13 @@ export function WhisperRecorderDownloadLinkView({
     [azureWhisperAPIKey, setAzureWhisperAPIKey] = useAzureWhisperAPIKey(""),
     [azureWhisperEndpoint, setAzureWhisperEndpoint] = useAzureWhisperEndpoint(""),
     [azureWhisperPrompt, setAzureWhisperPrompt] = useAzureWhisperPrompt("");
-  (0, React.useEffect)(() => (U.current = true, () => {
+  React.useEffect(() => (U.current = true, () => {
     U.current = false;
   }), []), (0, MountEffectHook)(() => {
     (async () => {
       await et(), startRecordOnMount && es();
     })();
-  }), (0, React.useEffect)(() => () => {
+  }), React.useEffect(() => () => {
     ea();
   }, []);
   let et = async () => {

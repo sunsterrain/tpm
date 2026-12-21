@@ -1,7 +1,7 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { LinguiReact, BuiltInAgentRegistryApi, InteractionHooksApi, LabeledCheckboxApi, ChecklistIconApi, ResolvedImageAndCharacterAvatarApi, CheckIconApi, ChatStorageSection13 } from "../Agents.jsx";
+import { LinguiReact, BuiltInAgentRegistryApi, InteractionHooksApi, ResolvedImageAndCharacterAvatarApi, ChatStorageSection13 } from "../Agents.jsx";
 import * as React from "react";
 export function AgentsStoreSelectAllCheckboxView({
   onSelected,
@@ -10,11 +10,11 @@ export function AgentsStoreSelectAllCheckboxView({
   let {
       _: s
     } = (0, LinguiReact.z)(),
-    i = (0, React.useMemo)(() => (0, BuiltInAgentRegistryApi.K)(), []),
-    [a, r] = (0, React.useState)(""),
+    i = React.useMemo(() => (0, BuiltInAgentRegistryApi.K)(), []),
+    [a, r] = React.useState(""),
     d = (0, InteractionHooksApi.k)(a, 300),
-    o = (0, React.useMemo)(() => (0, BuiltInAgentRegistryApi.D)(i, d), [d, i]),
-    c = (0, React.useMemo)(() => {
+    o = React.useMemo(() => (0, BuiltInAgentRegistryApi.D)(i, d), [d, i]),
+    c = React.useMemo(() => {
       let e = o.reduce((e, t) => ((t.categories || []).forEach(s => {
         let i = e.find(e => e.id === s);
         i || (i = {
@@ -25,8 +25,8 @@ export function AgentsStoreSelectAllCheckboxView({
       }), e), []);
       return (0, BuiltInAgentRegistryApi.h)(e.filter(e => e.data.length > 0));
     }, [o]),
-    [u, m] = (0, React.useState)([]),
-    [x, p] = (0, React.useState)(false),
+    [u, m] = React.useState([]),
+    [x, p] = React.useState(false),
     g = u.length,
     f = i.filter(e => !installedIDs.includes(e.id)),
     b = f.length > 0;

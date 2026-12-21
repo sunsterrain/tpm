@@ -71,18 +71,18 @@ McpConnectionAuthenticationApi = {
     let {
         _: S
       } = (0, LinguiReact.z)(),
-      [C, O] = (0, React.useState)(false),
-      [I, P] = (0, React.useState)(false),
-      [T, E] = (0, React.useState)(false),
-      [A, L] = (0, React.useState)(new Date());
-    (0, React.useEffect)(() => {
+      [C, O] = React.useState(false),
+      [I, P] = React.useState(false),
+      [T, E] = React.useState(false),
+      [A, L] = React.useState(new Date());
+    React.useEffect(() => {
       if (!connection.accessExpiredAt) return;
       let t = setInterval(() => {
         L(new Date());
       }, 3e4);
       return () => clearInterval(t);
     }, [connection.accessExpiredAt]);
-    let D = (0, React.useMemo)(() => {
+    let D = React.useMemo(() => {
         if (!connection.accessExpiredAt) return null;
         let t = new Date(connection.accessExpiredAt).getTime() - A.getTime(),
           s = t <= 0,

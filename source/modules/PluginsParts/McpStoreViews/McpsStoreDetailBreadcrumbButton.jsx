@@ -4,7 +4,7 @@ import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { JoinClassNames } from "../../ui/JoinClassNames.jsx";
-import { JoinClassNamesApi, LinguiReact, eP, ThemedButtonApi, LoadingSpinnerApi, ChatStorageSection13, ChevronDownIconApi, ChevronRightIconApi, CopyContentButtonApi } from "../../Plugins.jsx";
+import { LinguiReact, eP, ChatStorageSection13 } from "../../Plugins.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderMcpsStoreDetailBreadcrumbButton({
   headerLeading,

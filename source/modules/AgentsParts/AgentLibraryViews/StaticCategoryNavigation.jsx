@@ -6,7 +6,7 @@ import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 import { CopyIcon } from "../../icons/CopyIcon.jsx";
 import { GridIcon } from "../../icons/GridIcon.jsx";
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
-import { RadixUiReactScrollArea, sx, LinguiReact, ListLayoutIconApi, GridIconApi, BuiltInAgentRegistryApi, ResolvedImageAndCharacterAvatarApi, LinguiCore, WidthHeightView2, CopyIconApi, ChatUtilitiesApi, UuidUtilitiesApi, ReactHotToast, EditPencilIconApi, ClockSearchAndUtilityIconsSection6, ConfirmationButtonApi, TrashIconApi, PinFilledIconApi, PinOutlineIconApi, WidthHeightView } from "../../Agents.jsx";
+import { RadixUiReactScrollArea, sx, LinguiReact, BuiltInAgentRegistryApi, ResolvedImageAndCharacterAvatarApi, LinguiCore, WidthHeightView2, ChatUtilitiesApi, UuidUtilitiesApi, ReactHotToast, ClockSearchAndUtilityIconsSection6, WidthHeightView } from "../../Agents.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
 export function renderStaticCategoryNavigation({

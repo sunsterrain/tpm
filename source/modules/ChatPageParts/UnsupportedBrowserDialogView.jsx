@@ -1,10 +1,10 @@
 import * as React from "react";
 import { ServerHostConfigContextApi, StorageApi, DialogApi, Translation } from "../ChatPage.jsx";
 export function UnsupportedBrowserDialogView() {
-  let [e, t] = (0, React.useState)(false),
+  let [e, t] = React.useState(false),
     s = (0, ServerHostConfigContextApi.H)(),
     a = s?.managed;
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     let e = true;
     return (async () => {
       let s = await (0, StorageApi.y)();

@@ -83,7 +83,7 @@ let p = async e => {
     allPaths: n
   };
 };
-import { handleInputZipAllPaths } from "./SkillArchiveUtilitiesParts/handleInputZipAllPaths.jsx";
+import "./SkillArchiveUtilitiesParts/handleInputZipAllPaths.jsx";
 let m = async e => {
   let t = e.file("manifest.json");
   if (!t) return new Map();
@@ -155,7 +155,7 @@ let S = async e => {
     blob: e
   }), t;
 };
-import { handleMetadataSourceUUID } from "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID.jsx";
+import "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID.jsx";
 import { handleMetadataSourceUUID2 } from "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID2.jsx";
 import { handleItems } from "./SkillArchiveUtilitiesParts/handleItems.jsx";
 SkillArchiveUtilitiesSection1 = {
@@ -197,8 +197,8 @@ SkillArchiveUtilitiesApi = {
         mcpAsPlugins
       } = (0, McpConnectorProviderApi.x)(),
       C = u?.serverHostConfig?.managed && !u?.serverHostConfig?.allowUserAPIKey ? Array.isArray(u?.serverHostConfig?.metadata?.enabledProviderTools) ? u.serverHostConfig.metadata.enabledProviderTools : M : null,
-      S = (0, React.useMemo)(() => u?.serverHostConfig.managed && u?.serverHostConfig?.plugins || [], [u?.serverHostConfig]),
-      L = (0, React.useMemo)(() => [...(null === C ? (0, ChatUtilitiesApi.getProviderTools)() : (0, ChatUtilitiesApi.getProviderTools)().filter(e => C.includes(e.providerToolID))), ...(0, ChatUtilitiesApi.iE)(f), ...(mcpAsPlugins || []), ...S, ...(!d ? [ToolboxSection6.f] : []), ...(m || [])].map(e => {
+      S = React.useMemo(() => u?.serverHostConfig.managed && u?.serverHostConfig?.plugins || [], [u?.serverHostConfig]),
+      L = React.useMemo(() => [...(null === C ? (0, ChatUtilitiesApi.getProviderTools)() : (0, ChatUtilitiesApi.getProviderTools)().filter(e => C.includes(e.providerToolID))), ...(0, ChatUtilitiesApi.iE)(f), ...(mcpAsPlugins || []), ...S, ...(!d ? [ToolboxSection6.f] : []), ...(m || [])].map(e => {
         let t = I[e.id],
           r = t ? i18n._(t) : void 0;
         if ((0, ChatUtilitiesSection1.Z)(e)) return {
@@ -219,7 +219,7 @@ SkillArchiveUtilitiesApi = {
         };
       }), [m, S, mcpAsPlugins, f, C, d, i18n]);
     return {
-      readyToUsePlugins: (0, React.useMemo)(() => Object.keys(enabledPluginsMap).filter(e => enabledPluginsMap[e]?.enabled).filter(Boolean).map(e => L.find(t => t.id === e)).filter(Boolean), [enabledPluginsMap, L]),
+      readyToUsePlugins: React.useMemo(() => Object.keys(enabledPluginsMap).filter(e => enabledPluginsMap[e]?.enabled).filter(Boolean).map(e => L.find(t => t.id === e)).filter(Boolean), [enabledPluginsMap, L]),
       allPlugins: L,
       chatPlugins: S,
       enabledPluginsMap,

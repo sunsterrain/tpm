@@ -256,7 +256,7 @@ let MemoryCommandRuntimeView = e => {
     };
   return `<MEMORY ${Object.entries(r).map(([e, t]) => `${e}="${String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;").replace(/\r/g, "&#13;").replace(/\n/g, "&#10;")}"`).join(" ")} />`;
 };
-import { handleTextQuery } from "./MemoryCommandRuntimeParts/handleTextQuery.jsx";
+import "./MemoryCommandRuntimeParts/handleTextQuery.jsx";
 import { handleStoreQuery } from "./MemoryCommandRuntimeParts/handleStoreQuery.jsx";
 MemoryCommandRuntimeSection2 = {
   n: ({

@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { useUserProfiles6, InstalledModelsHookApi, ChatRuntimeContextApi, MountEffectHookApi, StorageApi, Translation, Lazymodule418730, FeatureUpgradeNoticeApi, ReactIconsLargeSolidPackApi, DynamicContextEndpointEditorSection1, ChatUtilitiesApi } from "../ChatPage.jsx";
+import { useUserProfiles6, InstalledModelsHookApi, ChatRuntimeContextApi, StorageApi, Translation, LazyShareChatHtml, FeatureUpgradeNoticeApi, ReactIconsLargeSolidPackApi, DynamicContextEndpointEditorSection1, ChatUtilitiesApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { CloudShare } from "./CloudShare.jsx";
 import { TextShareCopyButtonView } from "./TextShareCopyButtonView.jsx";
@@ -13,8 +13,8 @@ export function ShareChatLink({
 }) {
   let [userProfiles6] = useUserProfiles6([]),
     i = (userProfiles6 || []).find(e => e.isCurrent),
-    [r, l] = (0, React.useState)(""),
-    [chatData, setChatData] = (0, React.useState)(null),
+    [r, l] = React.useState(""),
+    [chatData, setChatData] = React.useState(null),
     {
       getModelInfo
     } = (0, InstalledModelsHookApi.f)(),
@@ -109,7 +109,7 @@ export function ShareChatLink({
   return <div>
       {[<h2 className={"text-xl font-semibold text-center"}>
           {<Translation.O id={"uD5_Z-"} />}
-        </h2>, "typingmind" === r ? <CloudShare chatData={chatData} showManageSharedLinks={showManageSharedLinks} onOpenManageSharedLinks={onOpenManageSharedLinks} /> : "text" === r ? <TextShareCopyButtonView chatData={p} /> : "html" === r ? <Lazymodule418730 chatData={p} /> : "json-fine-tune" === r ? <ShareFineTuneCopyButtonView chatData={p} /> : <div>
+        </h2>, "typingmind" === r ? <CloudShare chatData={chatData} showManageSharedLinks={showManageSharedLinks} onOpenManageSharedLinks={onOpenManageSharedLinks} /> : "text" === r ? <TextShareCopyButtonView chatData={p} /> : "html" === r ? <LazyShareChatHtml chatData={p} /> : "json-fine-tune" === r ? <ShareFineTuneCopyButtonView chatData={p} /> : <div>
             {[x ? <div className={"mt-2"}>{<FeatureUpgradeNoticeApi.f />}</div> : <div className={"text-lg font-semibold text-center"}>
                   {<Translation.O id={"D0hPsf"} />}
                 </div>, <div className={"my-4"}>

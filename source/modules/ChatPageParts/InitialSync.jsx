@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { Translation, ServerHostConfigContextApi, SessionApi, dD, SyncResponseParserSection3, dU, AlertCircleIconApi, HeadlessuiReact3, ThemedButtonApi, ChatStorageSection12, Locale, dR, CheckCircleFilledIconApi, LoadingSpinnerApi, ChatUtilitiesApi } from "../ChatPage.jsx";
+import { Translation, ServerHostConfigContextApi, SessionApi, dD, SyncResponseParserSection3, dU, HeadlessuiReact3, ChatStorageSection12, Locale, dR, ChatUtilitiesApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function InitialSync({
@@ -28,10 +28,10 @@ export function InitialSync({
       syncEventRef: e,
       enabled
     }) {
-      let [s, a] = (0, React.useState)(dD),
-        [n, i] = (0, React.useState)(null),
-        [r, l] = (0, React.useState)(false);
-      return (0, React.useEffect)(() => {
+      let [s, a] = React.useState(dD),
+        [n, i] = React.useState(null),
+        [r, l] = React.useState(false);
+      return React.useEffect(() => {
         if (!enabled) return;
         let s = e.current,
           n = [],

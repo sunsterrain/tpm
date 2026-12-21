@@ -22,12 +22,12 @@ BrowserSpeechSettingsApi = {
     speechSettings,
     handleChangeSpeechSetting
   }) {
-    let [o, c] = (0, React.useState)(false),
-      [u, d] = (0, React.useState)([]),
+    let [o, c] = React.useState(false),
+      [u, d] = React.useState([]),
       [browserVoice, setBrowserVoice] = useBrowserVoice(),
       [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1),
       [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       if ("speechSynthesis" in window) return c(true), g(), window.speechSynthesis && window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener("voiceschanged", g), () => {
         window.speechSynthesis && window.speechSynthesis.removeEventListener && window.speechSynthesis.removeEventListener("voiceschanged", g);
       };

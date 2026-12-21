@@ -8,7 +8,7 @@ let ThemedButtonApi;
 var ReactJsxRuntime = ReactJsxRuntimeImport,
   React = ReactImport,
   JoinClassNamesApi = JoinClassNamesApiImport;
-let l = (0, React.forwardRef)(function ({
+let l = React.forwardRef(function ({
   children,
   theme = "blue",
   size = "default",

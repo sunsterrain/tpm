@@ -1,7 +1,7 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, useLicenseKey, ApiErrorTranslationsApi, eO, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, RuntimeEnvironmentApi, PromotionPricingRulesApi, ThemedButtonApi, LoadingSpinnerApi, ArrowRightIconApi } from "../ChatPage.jsx";
+import { Translation, useLicenseKey, ApiErrorTranslationsApi, eO, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, RuntimeEnvironmentApi, PromotionPricingRulesApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function UpgradeLicenseButtonView() {
   let {
@@ -9,8 +9,8 @@ export function UpgradeLicenseButtonView() {
       _: t
     } = (0, Translation.z)(),
     [licenseKey] = useLicenseKey(""),
-    [a, n] = (0, React.useState)(false),
-    [i, r] = (0, React.useState)(null),
+    [a, n] = React.useState(false),
+    [i, r] = React.useState(null),
     l = async () => {
       n(true), r("");
       try {

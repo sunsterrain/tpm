@@ -1,5 +1,5 @@
 import { SettingsGearIcon } from "../icons/SettingsGearIcon.jsx";
-import { LinguiReact, ChatUtilitiesApi, ProhibitedAndGridIconsSection1, ModelAndProviderIconsApi, ProviderCatalogApi, SettingsGearIconApi } from "../Models.jsx";
+import { LinguiReact, ChatUtilitiesApi, ProhibitedAndGridIconsSection1, ModelAndProviderIconsApi, ProviderCatalogApi } from "../Models.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderSettingsDialogView } from "./ProviderSettingsDialogView.jsx";

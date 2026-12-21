@@ -6,7 +6,7 @@ import { ShuffleIcon } from "../icons/ShuffleIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
-import { LinguiReact, T, SessionApi, SidebarIconButtonApi, DateTimeFormattingApi, ChatStorageSection12, JoinClassNamesApi, HeadlessuiReact, ChevronDownIconApi, ShuffleIconApi, TrashIconApi, LocalizedFileSizeFormatterApi, StorageBreakdownLimitUsageBytesView, WidthHeightView5, ChatUtilitiesApi, WidthHeightView2, WidthHeightView3, WidthHeightView4, WidthHeightView, ModularGridIconApi, StackedDocumentsIconApi, ChevronRightIconApi, ClockSearchAndUtilityIconsSection6 } from "../Account.jsx";
+import { LinguiReact, T, SessionApi, DateTimeFormattingApi, ChatStorageSection12, HeadlessuiReact, LocalizedFileSizeFormatterApi, StorageBreakdownLimitUsageBytesView, WidthHeightView5, ChatUtilitiesApi, WidthHeightView2, WidthHeightView3, WidthHeightView4, WidthHeightView, ClockSearchAndUtilityIconsSection6 } from "../Account.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function CloudSyncSettings({
   showKBTab,

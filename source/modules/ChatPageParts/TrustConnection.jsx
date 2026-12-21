@@ -3,7 +3,7 @@ import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
-import { Translation, ah, handlePathBody, ShieldIconApi, AccountFormStylesApi, ChatUtilitiesApi, WarningTriangleIconApi, ThemedButtonApi, StyledTextInputApi, LoadingSpinnerApi } from "../ChatPage.jsx";
+import { Translation, ah, handlePathBody, AccountFormStylesApi, ChatUtilitiesApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function TrustConnection({
   maskedEmail,
@@ -15,16 +15,16 @@ export function TrustConnection({
   let {
       _: i
     } = (0, Translation.z)(),
-    [r, l] = (0, React.useState)(""),
-    [readOnly, setReadOnly] = (0, React.useState)(false),
-    [c, u] = (0, React.useState)(false),
-    [m, x] = (0, React.useState)(""),
-    [p, f] = (0, React.useState)(""),
-    [b, j] = (0, React.useState)(false),
-    v = (0, React.useRef)(null),
-    w = (0, React.useId)(),
-    y = (0, React.useId)(),
-    k = (0, React.useId)(),
+    [r, l] = React.useState(""),
+    [readOnly, setReadOnly] = React.useState(false),
+    [c, u] = React.useState(false),
+    [m, x] = React.useState(""),
+    [p, f] = React.useState(""),
+    [b, j] = React.useState(false),
+    v = React.useRef(null),
+    w = React.useId(),
+    y = React.useId(),
+    k = React.useId(),
     N = i({
       id: "fWsBTs"
     }),
@@ -34,7 +34,7 @@ export function TrustConnection({
       id: "b_j06W"
     }),
     _ = 8 === r.length && !readOnly && !c;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     v.current?.focus();
   }, []);
   let O = ({

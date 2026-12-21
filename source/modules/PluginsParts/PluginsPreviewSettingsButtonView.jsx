@@ -1,6 +1,6 @@
 import { ThemedBadge } from "../ui/ThemedBadge.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import { LinguiReact, useCachedPluginPreviewSettings, ChatUtilitiesApi, ToolboxSection5, ChevronRightIconApi, ThemedBadgeApi, PluginUserSettingsFormApi, PluginSettingTranslationsApi, ChatStorageSection1, McpConnectorSettingsSection1, EmbeddedChatApi } from "../Plugins.jsx";
+import { LinguiReact, useCachedPluginPreviewSettings, ChatUtilitiesApi, ToolboxSection5, PluginUserSettingsFormApi, PluginSettingTranslationsApi, ChatStorageSection1, McpConnectorSettingsSection1, EmbeddedChatApi } from "../Plugins.jsx";
 import * as React from "react";
 export function PluginsPreviewSettingsButtonView({
   plugin
@@ -10,13 +10,13 @@ export function PluginsPreviewSettingsButtonView({
       _: l
     } = (0, LinguiReact.z)(),
     [cachedPluginPreviewSettings, setCachedPluginPreviewSettings] = useCachedPluginPreviewSettings({}),
-    [d, o] = (0, React.useState)(null),
+    [d, o] = React.useState(null),
     c = (0, ChatUtilitiesApi.Lk)(plugin, {
       userPluginSettings: cachedPluginPreviewSettings,
       idField: "uuid"
     }),
-    [u, m] = (0, React.useState)(!c),
-    [x, p] = (0, React.useState)(false),
+    [u, m] = React.useState(!c),
+    [x, p] = React.useState(false),
     h = (0, ToolboxSection5.M)(cachedPluginPreviewSettings[plugin.uuid] || {}, plugin.userSettings || []),
     g = (plugin.userSettings || []).length;
   return <div className={"h-full flex flex-col gap-4"}>

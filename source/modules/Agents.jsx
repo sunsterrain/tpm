@@ -193,7 +193,7 @@ function AgentsView2(e) {
 }
 var ReactIconsFiveGlyphPackApi = ReactIconsFiveGlyphPackApiImport;
 var DynamicContextEndpointEditorSection1 = DynamicContextEndpointEditorSection1Import;
-import { AgentsView3 } from "./AgentsParts/AgentsView3.jsx";
+import "./AgentsParts/AgentsView3.jsx";
 var ReactIconsStrokePackApi = ReactIconsStrokePackApiImport;
 var ReactTextareaAutosize = ReactTextareaAutosizeImport;
 var RadialSpinnerIconApi = RadialSpinnerIconApiImport;
@@ -238,8 +238,8 @@ var OpenAISpeechSettingsApi = OpenAISpeechSettingsApiImport;
 var BrowserSpeechSettingsApi = BrowserSpeechSettingsApiImport;
 var SpeechPlayerApi = SpeechPlayerApiImport;
 var LabeledToggleSwitchApi = LabeledToggleSwitchApiImport;
-import { SettingsCharacterSpeechSourceSelectView } from "./AgentsParts/SettingsCharacterSpeechSourceSelectView.jsx";
-import { AgentsWidgetDirectUrlLinkView } from "./AgentsParts/AgentsWidgetDirectUrlLinkView.jsx";
+import "./AgentsParts/SettingsCharacterSpeechSourceSelectView.jsx";
+import "./AgentsParts/AgentsWidgetDirectUrlLinkView.jsx";
 function AgentsView4({
   className
 }) {
@@ -311,17 +311,17 @@ let tw = [{
   defaultQuantity: 4e3,
   defaultTimeValue: 1
 }];
-import { AdminLimitsRuleItemView } from "./AgentsParts/AdminLimitsRuleItemView.jsx";
+import "./AgentsParts/AdminLimitsRuleItemView.jsx";
 var tO = UsageLimitUtilitiesSection1;
 let tS = {
   id: "fWsBTs"
 };
-import { AdminLimitsRulesetFormView } from "./AgentsParts/AdminLimitsRulesetFormView.jsx";
+import "./AgentsParts/AdminLimitsRulesetFormView.jsx";
 let tE = {
   id: "fWsBTs"
 };
 let tT = "ADD_NEW_LIMIT_GROUP_OPTION";
-import { AdminLimitsAssignedLimitItemView } from "./AgentsParts/AdminLimitsAssignedLimitItemView.jsx";
+import "./AgentsParts/AdminLimitsAssignedLimitItemView.jsx";
 let useModelToAutoFillCharacter = (0, LocalStateApi.f)("useModelToAutoFillCharacter");
 let tL = {
   id: "x2knav"
@@ -357,7 +357,7 @@ let tR = {
   appliedLimits: [],
   trainingFiles: []
 };
-import { AgentEditor } from "./AgentsParts/AgentEditor.jsx";
+import "./AgentsParts/AgentEditor.jsx";
 var SessionApi = SessionApiImport;
 var SkillArchiveUtilitiesApi = SkillArchiveUtilitiesApiImport;
 var UserCharactersHookApi = UserCharactersHookApiImport;
@@ -464,13 +464,13 @@ let t3 = [{
   label: <LinguiReact.O id={"0xp5zI"} />,
   gradient: "from-yellow-400 to-amber-500"
 }];
-import { AgentsEmptyCreateButtonView } from "./AgentsParts/AgentsEmptyCreateButtonView.jsx";
+import "./AgentsParts/AgentsEmptyCreateButtonView.jsx";
 var RightToLeftLayoutUtilitiesApi = RightToLeftLayoutUtilitiesApiImport;
-import { AgentsMobileCategoryItemView } from "./AgentsParts/AgentsMobileCategoryItemView.jsx";
+import "./AgentsParts/AgentsMobileCategoryItemView.jsx";
 var StorageApi = StorageApiImport;
 var ReactIconsSevenGlyphPackApi = ReactIconsSevenGlyphPackApiImport;
 var ProviderCatalogApi = ProviderCatalogApiImport;
-import { TrainingExamples } from "./AgentsParts/TrainingExamples.jsx";
+import "./AgentsParts/TrainingExamples.jsx";
 var InstalledModelsHookApi = InstalledModelsHookApiImport;
 let useDeletedCharacterIDs = (0, LocalStateApi.f)("useDeletedCharacterIDs");
 let useCharacterSettings = (0, LocalStateApi.f)("useCharacterSettings");
@@ -493,8 +493,8 @@ AgentsApi = {
     systemCharacters,
     onShare
   }) {
-    let [showAddCharacter, setShowAddCharacter] = (0, React.useState)(false),
-      [editingCharacter, setEditingCharacter] = (0, React.useState)(null);
+    let [showAddCharacter, setShowAddCharacter] = React.useState(false),
+      [editingCharacter, setEditingCharacter] = React.useState(null);
     return <div className={"h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"}>
         {<AgentLibrary onCharacterSelected={onCharacterSelected} systemCharacters={systemCharacters} onShare={onShare} showAddCharacter={showAddCharacter} setShowAddCharacter={setShowAddCharacter} editingCharacter={editingCharacter} setEditingCharacter={setEditingCharacter} />}
       </div>;

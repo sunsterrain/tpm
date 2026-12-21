@@ -4,10 +4,10 @@ import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { renderCloudFilesClearSelectionButton } from "./CloudFilesViews/CloudFilesClearSelectionButton.jsx";
 import { renderCloudFilesSelectAllCheckbox } from "./CloudFilesViews/CloudFilesSelectAllCheckbox.jsx";
-import { SessionApi, LinguiReact, ServerHostConfigContextApi, ea, ChatUtilitiesApi, JsCookie, es, ReactHotToast, LinguiCore, ChevronLeftIconApi, WarningTriangleIconApi, LoadingSpinnerApi, LocalizedFileSizeFormatterApi, CloseIconApi, ConfirmationButtonApi, TrashIconApi, FillSecondaryfillView, HeadlessuiReact, ChevronDownIconApi, InfoCircleIconApi, AttachmentBlobUrlHookApi, DownloadIconApi, ReactTooltip, MirrorInRtlWidthView, ChevronRightIconApi, MirrorInRtlWidthView2 } from "../Account.jsx";
+import { SessionApi, LinguiReact, ServerHostConfigContextApi, ea, ChatUtilitiesApi, JsCookie, es, ReactHotToast, LinguiCore } from "../Account.jsx";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
-import * as LodashRange from "lodash/range";
+import "react/jsx-runtime";
+import "lodash/range";
 export function CloudFiles({
   dataType,
   onBackButtonClicked
@@ -25,36 +25,36 @@ export function CloudFiles({
       useGrouping: false
     }),
     m = (0, ServerHostConfigContextApi.H)(),
-    [h, f] = (0, React.useState)(false),
-    [p, b] = (0, React.useState)(null),
-    [g, j] = (0, React.useState)(null),
-    [y, w] = (0, React.useState)(null),
-    [C, O] = (0, React.useState)({}),
-    [S, _] = (0, React.useState)({
+    [h, f] = React.useState(false),
+    [p, b] = React.useState(null),
+    [g, j] = React.useState(null),
+    [y, w] = React.useState(null),
+    [C, O] = React.useState({}),
+    [S, _] = React.useState({
       sortBy: "syncedAt",
       order: "desc"
     }),
-    [L, A] = (0, React.useState)(0),
-    [E, R] = (0, React.useState)(0),
-    [T, I] = (0, React.useState)(0),
-    [P, B] = (0, React.useState)(null),
-    [H, G] = (0, React.useState)([]),
-    [ei, er] = (0, React.useState)(ea),
-    en = (0, React.useRef)({}),
-    [ed, eo] = (0, React.useState)(false),
-    [ec, eu] = (0, React.useState)(""),
-    [ex, em] = (0, React.useState)(false),
-    [eh, ef] = (0, React.useState)(false),
+    [L, A] = React.useState(0),
+    [E, R] = React.useState(0),
+    [T, I] = React.useState(0),
+    [P, B] = React.useState(null),
+    [H, G] = React.useState([]),
+    [ei, er] = React.useState(ea),
+    en = React.useRef({}),
+    [ed, eo] = React.useState(false),
+    [ec, eu] = React.useState(""),
+    [ex, em] = React.useState(false),
+    [eh, ef] = React.useState(false),
     ep = `delete all ${ChatUtilitiesApi.CE[dataType]?.toLowerCase()}`,
     eb = dataType === ChatUtilitiesApi.resourceTypes.RECENTLY_DELETED;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     (async () => {
       ef(true), await eO({
         selectedType: dataType,
         selectedDeletedType: ei
       }), ef(false);
     })();
-  }, []), (0, React.useEffect)(() => {
+  }, []), React.useEffect(() => {
     eb || (en.current = {}, er(ea));
   }, [eb]);
   let eg = (e = true) => {
@@ -290,9 +290,9 @@ export function CloudFiles({
     },
     eL = Object.values(C).filter(Boolean).length,
     eA = H.length > 0 && eL === H.length && !eb;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     !eA && ed && eo(false);
-  }, [eA, ed]), (0, React.useEffect)(() => {
+  }, [eA, ed]), React.useEffect(() => {
     ed || eu("");
   }, [ed]);
   let eE = Math.ceil(E / 50) - 1;

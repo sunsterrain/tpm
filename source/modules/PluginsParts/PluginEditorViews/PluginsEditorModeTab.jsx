@@ -4,7 +4,7 @@ import { StyledTextarea } from "../../ui/StyledTextarea.jsx";
 import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
 import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { TabBar } from "../../ui/TabBar.jsx";
-import { AccountFormStylesApi, LinguiReact, TabBarApi, ChevronRightIconApi, StyledTextInputApi, PluginIconApi, ImageUploaderApi, ChatUtilitiesApi, StyledTextareaApi, ThemedBadgeApi, PrefixedSelectApi, PluginsPermissionCheckboxView, DynamicContextEndpointEditorApi, ChatStorageSection13 } from "../../Plugins.jsx";
+import { AccountFormStylesApi, LinguiReact, PluginIconApi, ImageUploaderApi, ChatUtilitiesApi, PluginsPermissionCheckboxView, DynamicContextEndpointEditorApi, ChatStorageSection13 } from "../../Plugins.jsx";
 import { ParserOverridingErrorMessageView } from "../ParserOverridingErrorMessageView.jsx";
 import { PluginsOauthDocsLinkView } from "../PluginsOauthDocsLinkView.jsx";
 import { PluginFunctions } from "../PluginFunctions.jsx";

@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { useEnabledPluginsMap4, ChatRuntimeContextApi, ChatUtilitiesApi, DialogApi, ConfigurableToggleSwitchApi, PluginIconApi, ChatStorageSection1, FeatureUpgradeNoticeApi, PluginOAuthCredentialsFormSection1, ChatUtilitiesSection1, SkillResourcesTreeApi, PluginDetailsAndSettingsApi } from "../ChatPage.jsx";
+import { useEnabledPluginsMap4, ChatRuntimeContextApi, ChatUtilitiesApi, DialogApi, PluginIconApi, ChatStorageSection1, FeatureUpgradeNoticeApi, PluginOAuthCredentialsFormSection1, ChatUtilitiesSection1, SkillResourcesTreeApi, PluginDetailsAndSettingsApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function PluginsDialogView({
   open,
@@ -7,7 +7,7 @@ export function PluginsDialogView({
   plugin
 }) {
   let [enabledPluginsMap4, setEnabledPluginsMap4] = useEnabledPluginsMap4({}),
-    [i, r] = (0, React.useState)(false),
+    [i, r] = React.useState(false),
     l = (0, ChatRuntimeContextApi.s)(),
     o = plugin?.internalPlugin && !plugin.userSettings?.length,
     d = (0, ChatUtilitiesApi.Al)(plugin, l.userCanUse("unlimitedPlugins"));

@@ -14,7 +14,7 @@ export function ResponseDeltaMessageView({
   showThinkingBlock,
   contentWidth
 }) {
-  let d = (0, React.useMemo)(() => (response.messages || []).filter(Boolean), [response.messages]),
+  let d = React.useMemo(() => (response.messages || []).filter(Boolean), [response.messages]),
     c = {
       role: "assistant",
       model: response.model,

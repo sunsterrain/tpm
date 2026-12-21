@@ -1,10 +1,10 @@
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import * as React from "react";
-import { useUserProfiles4, SidebarThemeHookApi, ApplicationConstantsApi, HostedUserProviderApi, ChatRuntimeContextApi, ChatUtilitiesApi, UserOutlineIconApi } from "../ChatPage.jsx";
+import { useUserProfiles4, SidebarThemeHookApi, ApplicationConstantsApi, HostedUserProviderApi, ChatRuntimeContextApi, ChatUtilitiesApi } from "../ChatPage.jsx";
 export function UserProfileImageView({
   className
 }) {
-  let [t, s] = (0, React.useState)(false),
+  let [t, s] = React.useState(false),
     [userProfiles4] = useUserProfiles4([]),
     n = userProfiles4?.find?.(e => e.isCurrent),
     [i] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
@@ -13,7 +13,7 @@ export function UserProfileImageView({
     } = (0, HostedUserProviderApi.y)(),
     l = (0, ChatRuntimeContextApi.s)(),
     o = l?.serverHostConfig?.currentUser;
-  if ((0, React.useEffect)(() => {
+  if (React.useEffect(() => {
     s(true);
   }, []), !t) return null;
   let d = (n?.name || o?.profile?.firstName || o?.email || cloudTokenPayload?.user?.email || o?.externalUserID || "")[0],

@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { PluginIconApi, LabeledCheckboxApi, CheckIconApi, LoadingSpinnerApi, LinguiReact } from "../Plugins.jsx";
+import { PluginIconApi, LinguiReact } from "../Plugins.jsx";
 export function SkillsStoreItemView({
   plugin,
   installed,

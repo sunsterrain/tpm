@@ -1,6 +1,6 @@
 import { ClockSearchAndUtilityIcons } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { ClockHistoryIcon } from "../icons/ClockHistoryIcon.jsx";
-import { useNewBackgroundBadgeClosed, tW, Locale, ClockHistoryIconApi, ClockSearchAndUtilityIconsApi } from "../ChatPage.jsx";
+import { useNewBackgroundBadgeClosed, tW, Locale } from "../ChatPage.jsx";
 export function ToggleThinkingButtonView({
   enableBackgroundMode,
   setEnableBackgroundMode,

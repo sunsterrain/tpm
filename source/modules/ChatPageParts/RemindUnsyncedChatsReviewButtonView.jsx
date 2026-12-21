@@ -1,5 +1,5 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { SessionApi, useLastRemindedUnsyncedChats, Translation, CloseIconApi } from "../ChatPage.jsx";
+import { SessionApi, useLastRemindedUnsyncedChats, Translation } from "../ChatPage.jsx";
 import * as React from "react";
 export function RemindUnsyncedChatsReviewButtonView({
   cloudTokenPayload,
@@ -9,8 +9,8 @@ export function RemindUnsyncedChatsReviewButtonView({
       syncDetails
     } = (0, SessionApi.S)(),
     [lastRemindedUnsyncedChats, setLastRemindedUnsyncedChats] = useLastRemindedUnsyncedChats(0),
-    [i, r] = (0, React.useState)(false);
-  return (0, React.useEffect)(() => {
+    [i, r] = React.useState(false);
+  return React.useEffect(() => {
     Date.now() - (lastRemindedUnsyncedChats || 0) > 6048e5 ? r(true) : r(false);
   }, [lastRemindedUnsyncedChats]), cloudTokenPayload?.user && syncDetails?.unsyncedChats?.length && i ? <div className={"p-2 text-xs "}>
         {<div className={"flex flex-wrap items-center gap-2"}>

@@ -3,7 +3,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
-import { LinguiReact, eD, ChecklistIconApi, ThemedButtonApi, ChatStorageSection13, JoinClassNamesApi, LeadingHiddenView, SearchExpandButtonView, PluginIconApi, LoadingSpinnerApi, SkillResourcesTreeApi, LabeledCheckboxApi, PluginsView } from "../Plugins.jsx";
+import { LinguiReact, eD, ChatStorageSection13, LeadingHiddenView, SearchExpandButtonView, PluginIconApi, SkillResourcesTreeApi, PluginsView } from "../Plugins.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SkillsStoreItemView } from "./SkillsStoreItemView.jsx";
@@ -27,14 +27,14 @@ export function SkillsStoreSelectMultipleButtonView({
     {
       _: k
     } = (0, LinguiReact.z)(),
-    [plugin, setPlugin] = (0, React.useState)(null),
-    [_, O] = (0, React.useState)([]),
-    [C, S] = (0, React.useState)(""),
+    [plugin, setPlugin] = React.useState(null),
+    [_, O] = React.useState([]),
+    [C, S] = React.useState(""),
     P = searchQuery ?? C,
-    [multiSelectMode, setMultiSelectMode] = (0, React.useState)(false),
-    [E, L] = (0, React.useState)(() => new Set()),
-    I = (0, React.useRef)(true);
-  (0, React.useEffect)(() => (I.current = true, () => {
+    [multiSelectMode, setMultiSelectMode] = React.useState(false),
+    [E, L] = React.useState(() => new Set()),
+    I = React.useRef(true);
+  React.useEffect(() => (I.current = true, () => {
     I.current = false;
   }), []);
   let U = async (t, s) => {
@@ -60,7 +60,7 @@ export function SkillsStoreSelectMultipleButtonView({
     },
     D = E.size > 0,
     M = eD.filter(e => !installedUUIDs.includes(e.uuid)),
-    R = (0, React.useMemo)(() => {
+    R = React.useMemo(() => {
       let e = multiSelectMode ? M : eD;
       if ("" === P) return e;
       let t = P.toLowerCase();

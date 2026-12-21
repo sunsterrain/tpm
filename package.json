@@ -37,6 +37,7 @@
     "@radix-ui/react-scroll-area": "^1.4.4",
     "@sentry/browser": "^11.27.0",
     "@simplewebauthn/browser": "^14.2.0",
+    "auth-header": "^1.0.0",
     "buffer": "^6.0.3",
     "classnames": "^2.5.1",
     "color-hash": "^2.0.2",

@@ -1,5 +1,5 @@
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
-import { CodeFileIconApi, ClockSearchAndUtilityIconsSection3 } from "../ChatPage.jsx";
+import { ClockSearchAndUtilityIconsSection3 } from "../ChatPage.jsx";
 import { WidthHeightView3 } from "./WidthHeightView3.jsx";
 export function createTeamExamples() {
   return [{

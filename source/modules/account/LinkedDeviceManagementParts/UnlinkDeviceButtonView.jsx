@@ -1,10 +1,10 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { useLicenseKey, LinguiReact, RuntimeEnvironmentApi, StorageApi, u, AccountFormStylesApi, LoadingSpinnerApi } from "../LinkedDeviceManagement.jsx";
+import { useLicenseKey, LinguiReact, RuntimeEnvironmentApi, StorageApi, u, AccountFormStylesApi } from "../LinkedDeviceManagement.jsx";
 export function UnlinkDeviceButtonView() {
-  let [e, a] = (0, React.useState)(false),
-    [n, x] = (0, React.useState)(false),
-    [m, h] = (0, React.useState)(false),
+  let [e, a] = React.useState(false),
+    [n, x] = React.useState(false),
+    [m, h] = React.useState(false),
     [licenseKey, setLicenseKey] = useLicenseKey(""),
     {
       i18n

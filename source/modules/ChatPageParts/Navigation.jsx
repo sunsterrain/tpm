@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { cN, useSavedSidebarWidth, useKeyboardShortcuts8, ChatUtilitiesApi, MountEffectHookApi, RightToLeftLayoutUtilitiesApi, c_ } from "../ChatPage.jsx";
+import { cN, useSavedSidebarWidth, useKeyboardShortcuts8, ChatUtilitiesApi, RightToLeftLayoutUtilitiesApi, c_ } from "../ChatPage.jsx";
 import * as React from "react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 export function Navigation({
@@ -12,17 +12,17 @@ export function Navigation({
 }) {
   let [r, l] = cN(false),
     [savedSidebarWidth, setSavedSidebarWidth] = useSavedSidebarWidth(384),
-    [c, u] = (0, React.useState)(false),
-    [m, x] = (0, React.useState)(false),
-    [p, f] = (0, React.useState)(null),
-    [g, b] = (0, React.useState)(false),
-    j = (0, React.useRef)(384),
+    [c, u] = React.useState(false),
+    [m, x] = React.useState(false),
+    [p, f] = React.useState(null),
+    [g, b] = React.useState(false),
+    j = React.useRef(384),
     [keyboardShortcuts8] = useKeyboardShortcuts8(ChatUtilitiesApi.keyboardShortcuts);
   (0, MountEffectHook)(() => {
     (0, ChatUtilitiesApi.isWideViewport)() ? u(!!r) : u(false), j.current = "number" == typeof savedSidebarWidth && savedSidebarWidth > 0 ? savedSidebarWidth : 384, setTimeout(() => {
       x(true);
     }, 500);
-  }), (0, React.useEffect)(() => {
+  }), React.useEffect(() => {
     l(c);
   }, [c, l]), useKeyboardShortcut(`mod+${keyboardShortcuts8.sidebar}`, () => {
     u(e => !e);
@@ -31,7 +31,7 @@ export function Navigation({
     enableOnFormTags: true,
     preventDefault: true
   });
-  let w = (0, React.useCallback)(e => {
+  let w = React.useCallback(e => {
       e.preventDefault(), b(true);
       let t = document.getElementById("nav-handler"),
         s = e => {
@@ -43,8 +43,8 @@ export function Navigation({
         };
       document.addEventListener("mousemove", s), document.addEventListener("mouseup", a);
     }, [setSavedSidebarWidth]),
-    y = (0, React.useCallback)(() => {}, []),
-    k = (0, React.useCallback)(() => {
+    y = React.useCallback(() => {}, []),
+    k = React.useCallback(() => {
       (0, ChatUtilitiesApi.isWideViewport)() && u(false);
     }, [u]),
     N = c ? renderNav ? savedSidebarWidth : 70 : 50 * !!showWorkspaceBar;

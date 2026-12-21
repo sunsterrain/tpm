@@ -80,19 +80,19 @@ ArtifactsPanelApi = {
   }) {
     let P = (0, ChatRuntimeContextApi.s)(),
       T = !isExampleChat && !P.userCanUse("artifacts"),
-      I = (0, React.useMemo)(() => (0, MessageRenderingApi.H)({
+      I = React.useMemo(() => (0, MessageRenderingApi.H)({
         showOpenInCodePen: (0, ChatUtilitiesApi.isChatFeatureEnabled)("openInCodePen", P.serverHostConfig?.chatFeatures)
       }), [P]),
       O = (0, PluginIdentityApi.f)(selectedArtifact),
-      M = (0, React.useMemo)(() => artifactsGroupsMap.get(O) || [], [artifactsGroupsMap, O]),
+      M = React.useMemo(() => artifactsGroupsMap.get(O) || [], [artifactsGroupsMap, O]),
       F = M.findIndex(e => e.uuid === selectedArtifact.uuid),
-      K = (0, React.useCallback)(a => {
+      K = React.useCallback(a => {
         for (let t of a) {
           let a = toolInfoLookup(t?.name);
           if (a) return a;
         }
       }, [toolInfoLookup]),
-      z = (0, React.useMemo)(() => Array.from(artifactsGroupsMap.entries()).flatMap(([e, a]) => {
+      z = React.useMemo(() => Array.from(artifactsGroupsMap.entries()).flatMap(([e, a]) => {
         let t = K(a);
         if (t?.hideUsageInUserConversation) return [];
         let n = a[a.length - 1];
@@ -102,8 +102,8 @@ ArtifactsPanelApi = {
           label: k(t, n)
         }];
       }), [artifactsGroupsMap, K]),
-      L = (0, React.useMemo)(() => K(M), [M, K]),
-      H = (0, React.useMemo)(() => (({
+      L = React.useMemo(() => K(M), [M, K]),
+      H = React.useMemo(() => (({
         message,
         title
       } = {}) => {

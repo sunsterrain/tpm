@@ -162,7 +162,7 @@ TeamPromotionPanelApi = {
   f: function ({
     inApp = false
   }) {
-    let [a, l] = (0, React.useState)(b[0]),
+    let [a, l] = React.useState(b[0]),
       {
         i18n,
         _: d

@@ -6,12 +6,11 @@ const LinguiReactImport = {
   O: LinguiReactPackage["Trans"],
   z: LinguiReactPackage["useLingui"]
 };
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 let AdminDomainCheckApi;
 var ReactJsxRuntime = ReactJsxRuntimeImport,
   LinguiReact = LinguiReactImport;
-ReactImport, AdminDomainCheckApi = {
+AdminDomainCheckApi = {
   f: function ({
     domain
   }) {

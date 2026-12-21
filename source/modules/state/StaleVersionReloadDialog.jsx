@@ -57,10 +57,10 @@ StaleVersionReloadDialogApi = {
         isFirstParty,
         loadedSHA
       }) {
-        let [r, i] = (0, React.useState)(null),
-          n = (0, React.useRef)(false),
-          a = (0, React.useRef)(false),
-          l = (0, React.useCallback)(async () => {
+        let [r, i] = React.useState(null),
+          n = React.useRef(false),
+          a = React.useRef(false),
+          l = React.useCallback(async () => {
             if (!n.current && !a.current) {
               a.current = true;
               try {
@@ -114,7 +114,7 @@ StaleVersionReloadDialogApi = {
               }
             }
           }, [isFirstParty, loadedSHA]);
-        (0, React.useEffect)(() => {
+        React.useEffect(() => {
           let t;
           if (!isFirstParty) return;
           (t = new URL(window.location.href)).searchParams.has("v") && (t.searchParams.delete("v"), window.history.replaceState(window.history.state, "", t.toString())), l();
@@ -132,7 +132,7 @@ StaleVersionReloadDialogApi = {
             i(), document.removeEventListener("visibilitychange", a);
           };
         }, [isFirstParty, l]);
-        let s = (0, React.useCallback)(() => {
+        let s = React.useCallback(() => {
           if (!r) return;
           if (!(e => {
             try {
@@ -155,14 +155,14 @@ StaleVersionReloadDialogApi = {
         isFirstParty: !!e?.firstParty,
         loadedSHA: e?.vercelGitSHA
       }),
-      [m, x] = (0, React.useState)(false),
-      [k, p] = (0, React.useState)(false),
-      y = (0, React.useRef)(null),
-      [E, j] = (0, React.useState)(null),
+      [m, x] = React.useState(false),
+      [k, p] = React.useState(false),
+      y = React.useRef(null),
+      [E, j] = React.useState(null),
       S = mustReload && !m && !k;
-    return (0, React.useEffect)(() => {
+    return React.useEffect(() => {
       S && y.current?.focus();
-    }, [S]), (0, React.useEffect)(() => {
+    }, [S]), React.useEffect(() => {
       let e = E?.closest('[data-element-id="pop-up-modal"]');
       if (!mustReload || !e) return;
       let t = new Set(),
@@ -203,7 +203,7 @@ StaleVersionReloadDialogApi = {
           e.inert = false;
         });
       };
-    }, [mustReload, E]), (0, React.useEffect)(() => {
+    }, [mustReload, E]), React.useEffect(() => {
       if (mustReload) return x((0, ChatGenerationEventsApi.A)()), (0, ChatGenerationEventsApi._)(() => queueMicrotask(() => x((0, ChatGenerationEventsApi.A)())));
     }, [mustReload]), <DialogApi.f data-element-id={"stale-version-reload-dialog"} open={mustReload} setOpen={v} showCloseButton={false} customZ={"z-[400]"}>
           {[<div ref={j} tabIndex={-1} className={"mb-5 space-y-0.5 text-center outline-none"}>

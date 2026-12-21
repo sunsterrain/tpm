@@ -1,10 +1,9 @@
 import * as ReactJsxRuntimePackage from "react/jsx-runtime";
 const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 let StackedDocumentsIconApi;
 var ReactJsxRuntime = ReactJsxRuntimeImport;
-ReactImport, StackedDocumentsIconApi = {
+StackedDocumentsIconApi = {
   f: function (e) {
     return <svg height={"24"} width={"24"} viewBox={"0 0 24 24"} xmlns={"http://www.w3.org/2000/svg"} className={e.className}>
           {<g fill={"currentColor"}>

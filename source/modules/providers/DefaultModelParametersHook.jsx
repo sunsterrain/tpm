@@ -11,7 +11,7 @@ DefaultModelParametersHookApi = {
   f: function () {
     let [defaultModelParameters, setDefaultModelParameters] = useDefaultModelParameters(ChatUtilitiesApi.defaultModelParameters);
     return {
-      defaultModelParameters: (0, React.useMemo)(() => ({
+      defaultModelParameters: React.useMemo(() => ({
         ...ChatUtilitiesApi.defaultModelParameters,
         ...defaultModelParameters
       }), [defaultModelParameters]),

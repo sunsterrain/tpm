@@ -74,8 +74,8 @@ function NodeDepthView({
   expandedPaths,
   toggle
 }) {
-  let i = (0, React.useMemo)(() => [...node.dirs.entries()].sort(([e], [t]) => e.toLowerCase().localeCompare(t.toLowerCase())), [node]),
-    l = (0, React.useMemo)(() => [...node.files].sort((e, t) => e.name.toLowerCase().localeCompare(t.name.toLowerCase())), [node]);
+  let i = React.useMemo(() => [...node.dirs.entries()].sort(([e], [t]) => e.toLowerCase().localeCompare(t.toLowerCase())), [node]),
+    l = React.useMemo(() => [...node.files].sort((e, t) => e.name.toLowerCase().localeCompare(t.name.toLowerCase())), [node]);
   return <ReactJsxRuntime.Fragment>
       {[i.map(([e, n]) => {
       let i = expandedPaths.has(n.path);
@@ -89,7 +89,7 @@ function PluginView({
   plugin
 }) {
   let a = plugin?.skill?.resourcesIndex,
-    r = (0, React.useMemo)(() => (e => {
+    r = React.useMemo(() => (e => {
       let t = {
         dirs: new Map(),
         files: []
@@ -114,7 +114,7 @@ function PluginView({
       }
       return t;
     })(Array.isArray(a) ? a : []), [a]),
-    [expandedPaths, setExpandedPaths] = (0, React.useState)(() => new Set());
+    [expandedPaths, setExpandedPaths] = React.useState(() => new Set());
   return Array.isArray(a) && 0 !== a.length ? <ul className={"bg-slate-50 dark:bg-white/5 p-3 rounded-xl overflow-y-auto custom-scrollbar min-h-0 h-full"}>
       {<NodeDepthView node={r} depth={0} expandedPaths={expandedPaths} toggle={e => {
       setExpandedPaths(t => {
@@ -135,7 +135,7 @@ SkillResourcesTreeApi = {
         _: i
       } = (0, LinguiReact.z)(),
       l = plugin?.skill?.resourcesIndex?.length || 0,
-      o = (0, React.useMemo)(() => {
+      o = React.useMemo(() => {
         let e = [{
           id: "Overview",
           label: i({
@@ -157,7 +157,7 @@ SkillResourcesTreeApi = {
           })
         }), e;
       }, [l, i]),
-      [d, c] = (0, React.useState)("Overview"),
+      [d, c] = React.useState("Overview"),
       u = o.find(e => e.id === d) || o[0];
     return <div className={"flex flex-col h-full min-h-0"}>
         {[<div className={"shrink-0"}>

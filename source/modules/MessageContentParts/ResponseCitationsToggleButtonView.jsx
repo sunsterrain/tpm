@@ -3,7 +3,7 @@ import { LinguiReact, IsHttpUrlApi } from "../MessageContent.jsx";
 export function ResponseCitationsToggleButtonView({
   citations
 }) {
-  let [s, a] = (0, React.useState)(false);
+  let [s, a] = React.useState(false);
   return <details open={s} className={"text-slate-900 dark:text-white mb-1 text-sm"}>
       {[<summary data-element-id={"response-citations-toggle-button"} onClick={e => {
       e.preventDefault(), a(e => !e);

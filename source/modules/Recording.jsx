@@ -62,8 +62,8 @@ let useAzureWhisperAPIKey = (0, LocalStateApi.f)("useAzureWhisperAPIKey");
 let useAzureWhisperEndpoint = (0, LocalStateApi.f)("useAzureWhisperEndpoint");
 let useAzureWhisperPrompt = (0, LocalStateApi.f)("useAzureWhisperPrompt");
 let RecordingView = () => {
-  let [e, s] = (0, React.useState)(120);
-  return (0, React.useEffect)(() => {
+  let [e, s] = React.useState(120);
+  return React.useEffect(() => {
     if (0 === e) return;
     let t = setInterval(() => {
       s(e => e - 1);
@@ -112,7 +112,7 @@ RecordingApi = {
       [voiceAutoSend, setVoiceAutoSend] = useVoiceAutoSend(false),
       [autoStartRecord, setAutoStartRecord] = useAutoStartRecord(false),
       w = (0, ChatRuntimeContextApi.s)(),
-      [k, N] = (0, React.useState)(false),
+      [k, N] = React.useState(false),
       [whisperPrompt2, setWhisperPrompt2] = useWhisperPrompt2("");
     return (0, MountEffectHook)(() => {
       transcribeService === ChatUtilitiesApi.speechRecognitionProviders.OPENAI_WHISPER && w.serverHostConfig?.managed && !(0, ChatUtilitiesApi.isChatFeatureEnabled)("useOpenAIWhisper", w.serverHostConfig?.chatFeatures) && setTranscribeService(ChatUtilitiesApi.speechRecognitionProviders.BROWSER);

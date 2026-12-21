@@ -145,9 +145,9 @@ ModelParametersEditorApi = {
         extraModelParamsJSON,
         imageSize
       } = modelParameters,
-      T = (0, React.useMemo)(() => new Set((0, OpenAIChatCompletionsAdapterSection2.m)(supportedParameters)), [supportedParameters]),
-      A = (0, React.useMemo)(() => Object.fromEntries(supportedParameters.filter(e => "object" == typeof e).map(e => [e.name, e])), [supportedParameters]),
-      S = (0, React.useMemo)(() => A.reasoningEffort?.options ? c.filter(e => A.reasoningEffort.options.includes(e.value)) : c, [A]),
+      T = React.useMemo(() => new Set((0, OpenAIChatCompletionsAdapterSection2.m)(supportedParameters)), [supportedParameters]),
+      A = React.useMemo(() => Object.fromEntries(supportedParameters.filter(e => "object" == typeof e).map(e => [e.name, e])), [supportedParameters]),
+      S = React.useMemo(() => A.reasoningEffort?.options ? c.filter(e => A.reasoningEffort.options.includes(e.value)) : c, [A]),
       P = !reasoningEffort || S.some(e => e.value === reasoningEffort);
     return <fieldset disabled={readOnly} className={"space-y-4"}>
         {[T.has("contextLimit") && <div>

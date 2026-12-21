@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { PinOutlineIcon } from "../../icons/PinOutlineIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
-import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, AgentsView4, PinFilledIconApi, PinOutlineIconApi, LinguiReact, HeadlessuiReact, ReactIconsLargeSolidPackApi, HeadlessuiReact7, DateFns, ThemedButtonApi, LoadingSpinnerApi, ReactIconsFiveGlyphPackApi } from "../../Agents.jsx";
+import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, AgentsView4, LinguiReact, HeadlessuiReact, ReactIconsLargeSolidPackApi, HeadlessuiReact7, DateFns, ReactIconsFiveGlyphPackApi } from "../../Agents.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 export function renderAgentHeader({

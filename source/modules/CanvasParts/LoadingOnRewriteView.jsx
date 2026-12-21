@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { ChatUtilitiesApi, ChatStorageSection10, LinguiReact, HeadlessuiReact, LinguiCore, ChevronDownIconApi, HeadlessuiReact2 } from "../Canvas.jsx";
+import { ChatUtilitiesApi, ChatStorageSection10, LinguiReact, HeadlessuiReact, LinguiCore, HeadlessuiReact2 } from "../Canvas.jsx";
 import * as React from "react";
 export const LoadingOnRewriteView = ({
   loading,

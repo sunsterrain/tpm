@@ -4,7 +4,7 @@ export function SkillsSourceLinkView({
   sourceURL,
   className = ""
 }) {
-  let a = (0, React.useMemo)(() => {
+  let a = React.useMemo(() => {
     let t;
     if (!sourceURL || !(e => {
       try {

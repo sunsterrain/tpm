@@ -10,13 +10,13 @@ PopupStackContextApi = {
   U: function ({
     children
   }) {
-    let [s, i] = (0, React.useState)([]),
-      n = (0, React.useMemo)(() => ({
+    let [s, i] = React.useState([]),
+      n = React.useMemo(() => ({
         openingPopupIDs: s,
         setOpeningPopupIDs: i
       }), [s, i]);
     return <a.Provider value={n}>{children}</a.Provider>;
   },
-  D: () => (0, React.useContext)(a)
+  D: () => React.useContext(a)
 };
 export { PopupStackContextApi };

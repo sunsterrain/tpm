@@ -3,14 +3,14 @@ import { ModelContextProtocolIcon } from "../icons/ModelContextProtocolIcon.jsx"
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import { renderPluginsManagerStoreTab } from "./PluginManagerViews/PluginsManagerStoreTab.jsx";
 import { renderPluginsManagerBackButton } from "./PluginManagerViews/PluginsManagerBackButton.jsx";
-import { UserMcpConnectionsHookApi, InstalledPluginsHookApi, useEnabledPluginsMap, useDeletedPluginIDs, useUserPluginSettings, ChatRuntimeContextApi, SessionApi, SkillArchiveUtilitiesApi, ChatUtilitiesApi, ChatUtilitiesSection1, MountEffectHookApi, ModelResponseSection2, BuiltInPluginCatalogApi, ReactHotToast, LinguiCore, SkillArchiveUtilitiesSection2, LinguiReact, ProhibitedAndGridIconsSection1, ModelContextProtocolIconApi, SparkleHexagonIconApi, SearchInputApi, HeadlessuiReact2, MoreVerticalIconApi, ListLayoutIconApi, LabeledCheckboxApi, ChevronDownIconApi, CheckIconApi, ProhibitedAndGridIconsApi, ConfirmationButtonApi, TrashIconApi, SidebarIconButtonSection1, CloseIconApi, HeadlessuiReact, ThemedButtonApi, ArrowRightIconApi, UuidUtilitiesApi, ConfigurableToggleSwitchApi, PluginIconApi, ChatStorageSection1, ClockSearchAndUtilityIconsSection6, EditPencilIconApi, FeatureUpgradeNoticeApi, SkillResourcesTreeApi, PluginDetailsAndSettingsApi, SkillArchiveUploaderApi } from "../Plugins.jsx";
+import { UserMcpConnectionsHookApi, InstalledPluginsHookApi, useEnabledPluginsMap, useDeletedPluginIDs, useUserPluginSettings, ChatRuntimeContextApi, SessionApi, SkillArchiveUtilitiesApi, ChatUtilitiesApi, ChatUtilitiesSection1, ModelResponseSection2, BuiltInPluginCatalogApi, ReactHotToast, LinguiCore, SkillArchiveUtilitiesSection2, LinguiReact, ProhibitedAndGridIconsSection1, SkillArchiveUploaderApi } from "../Plugins.jsx";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PluginsListItemView } from "./PluginsListItemView.jsx";
-import { PluginsStoreSelectMultipleButtonView } from "./PluginsStoreSelectMultipleButtonView.jsx";
-import { SkillsStoreSelectMultipleButtonView } from "./SkillsStoreSelectMultipleButtonView.jsx";
-import { McpStore } from "./McpStore.jsx";
-import { PluginEditor } from "./PluginEditor.jsx";
+import "react/jsx-runtime";
+import "./PluginsListItemView.jsx";
+import "./PluginsStoreSelectMultipleButtonView.jsx";
+import "./SkillsStoreSelectMultipleButtonView.jsx";
+import "./McpStore.jsx";
+import "./PluginEditor.jsx";
 export function PluginManager({
   onShare,
   preSelectedPlugin,
@@ -22,8 +22,8 @@ export function PluginManager({
   let [p, h] = (0, UserMcpConnectionsHookApi.f)(),
     [g, f] = (0, InstalledPluginsHookApi.f)(null),
     [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({}),
-    [selectedUUID, setSelectedUUID] = (0, React.useState)(null),
-    [isEditMode, setIsEditMode] = (0, React.useState)(false),
+    [selectedUUID, setSelectedUUID] = React.useState(null),
+    [isEditMode, setIsEditMode] = React.useState(false),
     [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
     E = (0, ChatRuntimeContextApi.s)(),
@@ -38,25 +38,25 @@ export function PluginManager({
       installBuiltInPlugins
     } = (0, SkillArchiveUtilitiesApi.f)(),
     z = E?.serverHostConfig?.managed && !E?.serverHostConfig?.allowUserAPIKey,
-    [Y, H] = (0, React.useState)(""),
-    [isBulkActionMode, setIsBulkActionMode] = (0, React.useState)(false),
-    [G, B] = (0, React.useState)(new Set()),
-    [q, V] = (0, React.useState)(false),
-    [Q, X] = (0, React.useState)(false),
-    [W, $] = (0, React.useState)(false),
-    ee = (0, React.useMemo)(() => (0, ChatUtilitiesApi.ZL)(allPlugins, Y).sort((e, t) => {
+    [Y, H] = React.useState(""),
+    [isBulkActionMode, setIsBulkActionMode] = React.useState(false),
+    [G, B] = React.useState(new Set()),
+    [q, V] = React.useState(false),
+    [Q, X] = React.useState(false),
+    [W, $] = React.useState(false),
+    ee = React.useMemo(() => (0, ChatUtilitiesApi.ZL)(allPlugins, Y).sort((e, t) => {
       let s = Number(!!t.internalPlugin) - Number(!!e.internalPlugin);
       if (s) return s;
       let a = e.createdAt ? new Date(e.createdAt).getTime() : 0;
       return (t.createdAt ? new Date(t.createdAt).getTime() : 0) - a;
     }), [allPlugins, Y]),
-    et = (0, React.useMemo)(() => ee.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType), [ee]),
-    es = (0, React.useMemo)(() => ee.filter(e => "PLUGIN_TYPE_MCP" === e.pluginType || "PLUGIN_TYPE_MCP_HTTP" === e.pluginType), [ee]),
-    ea = (0, React.useMemo)(() => ee.filter(e => e.pluginType === ChatUtilitiesSection1.r), [ee]),
-    el = (0, React.useMemo)(() => ee.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilitiesSection1.r), [ee]);
-  (0, React.useEffect)(() => {
+    et = React.useMemo(() => ee.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType), [ee]),
+    es = React.useMemo(() => ee.filter(e => "PLUGIN_TYPE_MCP" === e.pluginType || "PLUGIN_TYPE_MCP_HTTP" === e.pluginType), [ee]),
+    ea = React.useMemo(() => ee.filter(e => e.pluginType === ChatUtilitiesSection1.r), [ee]),
+    el = React.useMemo(() => ee.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilitiesSection1.r), [ee]);
+  React.useEffect(() => {
     preSelectedPlugin && allPlugins.find(e => e.uuid === preSelectedPlugin.uuid) && setSelectedUUID(preSelectedPlugin.uuid);
-  }, [preSelectedPlugin, allPlugins]), (0, React.useEffect)(() => {
+  }, [preSelectedPlugin, allPlugins]), React.useEffect(() => {
     selectedUUID && document.querySelector("#plugins-popup-title")?.scrollIntoView({
       behavior: "smooth"
     });

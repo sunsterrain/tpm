@@ -7,9 +7,9 @@ export function BlobIsMarkdownView({
   onLoad,
   onError
 }) {
-  let [o, d] = (0, React.useState)(null),
+  let [o, d] = React.useState(null),
     c = blob.size > 1e6;
-  if ((0, React.useEffect)(() => {
+  if (React.useEffect(() => {
     let t = false;
     return blob.slice(0, 1e6).text().then(e => {
       t || (d(e), onLoad());

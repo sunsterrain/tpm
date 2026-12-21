@@ -7,7 +7,7 @@ export function SettingsFinalizeResponseResetButtonView({
   let {
       _: l
     } = (0, LinguiReact.z)(),
-    [n, r] = (0, React.useState)(initialValues?.prompt || ApplicationConstantsApi.h);
+    [n, r] = React.useState(initialValues?.prompt || ApplicationConstantsApi.h);
   return <div className={"w-full space-y-1"}>
       {[<div className={"text-sm space-x-1"}>
           {[<span>{<LinguiReact.O id={"p7xApR"} />}</span>, n !== ApplicationConstantsApi.h ? <button data-element-id={"settings-finalize-response-reset-button"} onClick={() => {

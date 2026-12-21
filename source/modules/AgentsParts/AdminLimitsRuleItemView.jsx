@@ -1,7 +1,7 @@
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { PrefixedSelect } from "../ui/PrefixedSelect.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { LinguiReact, tw, StyledTextInputApi, PrefixedSelectApi, tN, UsageLimitUtilitiesSection1, TrashIconApi, ChatUtilitiesApi, AccountFormStylesApi, ChatStorageSection13 } from "../Agents.jsx";
+import { LinguiReact, tw, tN, UsageLimitUtilitiesSection1, ChatUtilitiesApi, AccountFormStylesApi, ChatStorageSection13 } from "../Agents.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function AdminLimitsRuleItemView({
   rules,

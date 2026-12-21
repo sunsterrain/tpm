@@ -5,7 +5,7 @@ import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { PuzzlePieceIcon } from "../icons/PuzzlePieceIcon.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import * as React from "react";
-import { Locale, ResolvedImageAndCharacterAvatarApi, AccountSection8, ChatUtilitiesApi, si, PluginIconApi, WarningTriangleIconApi, ReactTooltip, Translation, ModelAndProviderIconsSection1, ProviderSettingsSection6, PuzzlePieceIconApi, DocumentIconApi, DisconnectedPlugIconApi, WidthHeightView9, BookIconApi, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView8, HistoryRefreshIconApi } from "../ChatPage.jsx";
+import { Locale, ResolvedImageAndCharacterAvatarApi, AccountSection8, ChatUtilitiesApi, si, PluginIconApi, ReactTooltip, Translation, ModelAndProviderIconsSection1, ProviderSettingsSection6, WidthHeightView9, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView8 } from "../ChatPage.jsx";
 import { AgentMemoriesPopoverView } from "./AgentMemoriesPopoverView.jsx";
 export function CurrentCharacter({
   character,
@@ -26,7 +26,7 @@ export function CurrentCharacter({
   canUseTemporaryChats = false
 }) {
   let j = memories.length,
-    v = (0, React.useId)() + "-plugin-not-available-",
+    v = React.useId() + "-plugin-not-available-",
     w = showPlugins && character.isEnforceAssignedPlugins ? Object.values(character.assignedPlugins || {}).filter(Boolean).filter(e => e.id || e.uuid).sort((e, t) => (e.id || e.uuid).localeCompare(t.id || t.uuid)).map(e => {
       let n = installedPlugins.find(t => e.uuid ? t.uuid === e.uuid : t.id === e.id),
         i = n?.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",

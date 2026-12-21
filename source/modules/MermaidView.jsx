@@ -45,8 +45,8 @@ MermaidViewApi = {
     let {
         _: d
       } = (0, LinguiReact.z)(),
-      [h, p] = (0, React.useState)(false),
-      divRef = (0, React.useRef)(null);
+      [h, p] = React.useState(false),
+      divRef = React.useRef(null);
     return <div data-element-id={"response-code-block-panel"} className={"relative"} dir={"ltr"}>
         {[<div ref={divRef} className={`sticky top-0 flex items-center bg-gray-200 dark:bg-gray-900 ps-[12px] pe-1 ${language ? "justify-between" : "justify-end"}`}>
             {[language ? <span className={"text-xs font-light"}>{language}</span> : null, <button data-element-id={"response-code-block-copy-button"} onClick={() => {
@@ -102,12 +102,12 @@ MermaidViewSection1 = {
       {
         isDarkMode
       } = (0, ThemeApi.f)(),
-      [c, m] = (0, React.useState)(null),
-      [A, g] = (0, React.useState)(false),
-      [N, E] = (0, React.useState)(0),
+      [c, m] = React.useState(null),
+      [A, g] = React.useState(false),
+      [N, E] = React.useState(0),
       S = c?.code === code2 && c?.isDarkMode === isDarkMode ? c : null,
       O = !!S?.error;
-    return (0, React.useEffect)(() => {
+    return React.useEffect(() => {
       let t,
         abortController = new AbortController(),
         r = setTimeout(async () => {

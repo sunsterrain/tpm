@@ -4,7 +4,7 @@ import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { LinguiReact, ChatRuntimeContextApi, ChatUtilitiesApi, JsCookie, tn, ReactHotToast, LinguiCore, ChevronLeftIconApi, LoadingSpinnerApi, CloseIconApi, ConfirmationButtonApi, TrashIconApi, ChevronDownIconApi } from "../Account.jsx";
+import { LinguiReact, ChatRuntimeContextApi, ChatUtilitiesApi, JsCookie, tn, ReactHotToast, LinguiCore } from "../Account.jsx";
 import * as React from "react";
 export function SharedLinks({
   onBackButtonClicked
@@ -13,18 +13,18 @@ export function SharedLinks({
       i18n
     } = (0, LinguiReact.z)(),
     i = (0, ChatRuntimeContextApi.s)(),
-    [r, n] = (0, React.useState)(false),
-    [d, o] = (0, React.useState)(false),
-    [u, x] = (0, React.useState)(null),
-    [m, h] = (0, React.useState)({
+    [r, n] = React.useState(false),
+    [d, o] = React.useState(false),
+    [u, x] = React.useState(null),
+    [m, h] = React.useState({
       [ChatUtilitiesApi.shareTypes.CHAT]: [],
       [ChatUtilitiesApi.shareTypes.PLUGIN]: [],
       [ChatUtilitiesApi.shareTypes.CHARACTER]: [],
       [ChatUtilitiesApi.shareTypes.ARTIFACT]: []
     }),
-    [f, p] = (0, React.useState)(null),
-    [b, g] = (0, React.useState)({}),
-    [j, y] = (0, React.useState)({
+    [f, p] = React.useState(null),
+    [b, g] = React.useState({}),
+    [j, y] = React.useState({
       sortBy: "createdAt",
       order: "desc"
     }),
@@ -41,8 +41,8 @@ export function SharedLinks({
       label: <LinguiReact.O id={"4_xiC_"} />,
       id: ChatUtilitiesApi.shareTypes.ARTIFACT
     }],
-    [N, C] = (0, React.useState)(ChatUtilitiesApi.shareTypes.CHAT);
-  (0, React.useEffect)(() => ((async () => {
+    [N, C] = React.useState(ChatUtilitiesApi.shareTypes.CHAT);
+  React.useEffect(() => ((async () => {
     try {
       n(true), x(null);
       let e = await fetch((0, ChatUtilitiesApi.getApiOrigin)(i.serverHostConfig?.orgURL) + `/api/shared-links?type=${N}`, {
@@ -122,7 +122,7 @@ export function SharedLinks({
       }), o(false);
     },
     A = Object.values(b).filter(Boolean).length,
-    E = (0, React.useMemo)(() => [...m[N]].sort((e, t) => "createdAt" === j.sortBy ? "asc" === j.order ? new Date(e.createdAt) - new Date(t.createdAt) : new Date(t.createdAt) - new Date(e.createdAt) : "asc" === j.order ? (t.title || "").localeCompare(e.title || "") : (e.title || "").localeCompare(t.title || "")), [j, m, N]),
+    E = React.useMemo(() => [...m[N]].sort((e, t) => "createdAt" === j.sortBy ? "asc" === j.order ? new Date(e.createdAt) - new Date(t.createdAt) : new Date(t.createdAt) - new Date(e.createdAt) : "asc" === j.order ? (t.title || "").localeCompare(e.title || "") : (e.title || "").localeCompare(t.title || "")), [j, m, N]),
     R = E.length;
   return <div className={"flex flex-col gap-y-4 min-h-[450px]"}>
       {[<div className={"flex flex-col gap-y-4"}>

@@ -1,6 +1,6 @@
 import { MicrophoneIcon } from "../icons/MicrophoneIcon.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Locale, ChatUtilitiesApi, MicrophoneIconApi, DialogApi, RecordingApi } from "../ChatPage.jsx";
+import { Locale, ChatUtilitiesApi, DialogApi, RecordingApi } from "../ChatPage.jsx";
 export function VoiceInputButtonView({
   onCompleted,
   className,

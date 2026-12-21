@@ -1,7 +1,7 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { useProviderSettings, useUserProfiles, ProviderSettingsHookApi, ChatUtilitiesApi, LinguiCore, WidthHeightView, LinguiReact, AccountFormStylesApi, LabeledCheckboxApi, StyledTextInputApi, ThemedButtonApi } from "../ProviderSettings.jsx";
+import { useProviderSettings, useUserProfiles, ProviderSettingsHookApi, ChatUtilitiesApi, LinguiCore, WidthHeightView, LinguiReact, AccountFormStylesApi } from "../ProviderSettings.jsx";
 import * as React from "react";
 export function ApiKeysEncryptCheckboxView({
   selectedProfile,
@@ -28,14 +28,14 @@ export function ApiKeysEncryptCheckboxView({
       name
     }) => e?.[providerID]?.[name] || "").filter(Boolean),
     C = selectedProfile ? j(selectedProfile.providerSettings) : [],
-    [D, E] = (0, React.useState)(""),
-    L = (0, React.useId)(),
-    [S, N] = (0, React.useState)(() => {
+    [D, E] = React.useState(""),
+    L = React.useId(),
+    [S, N] = React.useState(() => {
       let e = k.some(e => "string" == typeof e && e.startsWith("encrypted-")),
         t = C.some(e => "string" == typeof e && e.startsWith("encrypted-"));
       return e || t;
     }),
-    [M, O] = (0, React.useState)(""),
+    [M, O] = React.useState(""),
     R = selectedProfile ? C.filter(Boolean).length > 0 : k.length > 0,
     T = e => (0, ChatUtilitiesApi.o8)(e, M),
     I = async () => {
@@ -104,7 +104,7 @@ export function ApiKeysEncryptCheckboxView({
     z = [...P, ...A].filter(e => e.isEncrypted).length > 0,
     B = R && 0 === W,
     F = R && W > 0;
-  return ((0, React.useEffect)(() => {
+  return (React.useEffect(() => {
     z && N(true);
   }, [z]), R) ? B ? <div className={"space-y-1 text-center"}>
         {[<div className={"flex items-center justify-center gap-1 text-sm font-semibold text-green-600 dark:text-green-400"}>

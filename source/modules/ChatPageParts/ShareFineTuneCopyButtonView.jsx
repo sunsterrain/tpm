@@ -4,7 +4,7 @@ import { Translation, Locale, Highlight } from "../ChatPage.jsx";
 export function ShareFineTuneCopyButtonView({
   chatData
 }) {
-  let [t, s] = (0, React.useState)(!1),
+  let [t, s] = React.useState(!1),
     a = () => JSON.stringify({
       messages: chatData.messages.map(e => Lodash.default.pick(e, ["role", "content", "function_call", "name"]))
     });

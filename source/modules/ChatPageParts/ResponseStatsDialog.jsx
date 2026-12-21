@@ -1,5 +1,5 @@
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { Locale, DialogApi, Translation, nR, ChatUtilitiesApi, AlertCircleIconApi } from "../ChatPage.jsx";
+import { Locale, DialogApi, Translation, nR, ChatUtilitiesApi } from "../ChatPage.jsx";
 export function ResponseStatsDialog({
   open,
   setOpen,

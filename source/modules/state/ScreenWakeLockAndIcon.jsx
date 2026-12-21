@@ -7,7 +7,7 @@ let ScreenWakeLockAndIconSection1;
 var React = ReactImport;
 ScreenWakeLockAndIconApi = {
   f: function (e) {
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       if (!e || !navigator.wakeLock) return;
       let t = true,
         n = false,

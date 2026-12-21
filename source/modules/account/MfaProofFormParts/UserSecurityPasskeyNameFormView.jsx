@@ -3,7 +3,7 @@ import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
 import * as React from "react";
-import { MfaVerificationFormSection1, AccountFormStylesApi, LinguiReact, StyledTextInputApi, ChatUtilitiesApi, WarningTriangleIconApi, ThemedButtonApi, LoadingSpinnerApi } from "../MfaProofForm.jsx";
+import { MfaVerificationFormSection1, AccountFormStylesApi, LinguiReact, ChatUtilitiesApi } from "../MfaProofForm.jsx";
 export function UserSecurityPasskeyNameFormView({
   initialName,
   submitLabel,
@@ -13,14 +13,14 @@ export function UserSecurityPasskeyNameFormView({
   loading,
   error
 }) {
-  let [g, j] = (0, React.useState)(initialName || ""),
-    v = (0, React.useRef)(null),
-    y = (0, React.useId)(),
-    w = (0, React.useId)(),
-    k = (0, React.useId)(),
+  let [g, j] = React.useState(initialName || ""),
+    v = React.useRef(null),
+    y = React.useId(),
+    w = React.useId(),
+    k = React.useId(),
     N = g.trim(),
     C = N.length > 0 && N.length <= MfaVerificationFormSection1.V;
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     v.current?.focus(), v.current?.select();
   }, [error]), <form data-element-id={"user-security-passkey-name-form"} onSubmit={e => {
     e.preventDefault(), C && !loading && onSubmit({

@@ -1,7 +1,7 @@
 import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import * as React from "react";
-import { Locale, AccountSection1, HeadlessuiReact5, ChatUtilitiesApi, AccountSection2, Translation, CloseIconApi, CopyIconApi, AccountSection3, AccountSection4 } from "../ChatPage.jsx";
+import { Locale, AccountSection1, HeadlessuiReact5, ChatUtilitiesApi, AccountSection2, Translation, AccountSection3, AccountSection4 } from "../ChatPage.jsx";
 export function ReferralDialog({
   show,
   referral,
@@ -11,8 +11,8 @@ export function ReferralDialog({
   let n,
     i,
     r,
-    [l, o] = (0, React.useState)(false),
-    inputRef = (0, React.useRef)(null),
+    [l, o] = React.useState(false),
+    inputRef = React.useRef(null),
     {
       link: link2,
       friendsPurchased,

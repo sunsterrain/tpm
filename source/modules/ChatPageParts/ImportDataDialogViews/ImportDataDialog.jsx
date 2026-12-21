@@ -4,7 +4,7 @@ import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { AlertCircleIcon } from "../../icons/AlertCircleIcon.jsx";
 import { SidebarIconButton } from "../../ui/SidebarIconButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { DialogApi, ImageUploaderSection1, Translation, cc, LoadingSpinnerApi, cm, SidebarIconButtonApi, ch, AlertCircleIconApi, WarningTriangleIconApi, Locale, LazyRenderContainerApi, Highlight, ThemedButtonApi, cu } from "../../ChatPage.jsx";
+import { DialogApi, ImageUploaderSection1, Translation, cc, cm, ch, Locale, Highlight, cu } from "../../ChatPage.jsx";
 export function renderImportDataDialog({
   open,
   setOpen,

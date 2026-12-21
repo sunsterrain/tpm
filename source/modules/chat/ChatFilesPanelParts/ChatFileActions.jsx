@@ -7,7 +7,7 @@ import { MoreVerticalIcon } from "../../icons/MoreVerticalIcon.jsx";
 import { CloudOffAndGridIcons } from "../../icons/CloudOffAndGridIcons.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { CloudFilledIcon } from "../../icons/CloudFilledIcon.jsx";
-import { LinguiCore, D, SessionApi, useSyncSettingsEnabledMap, ChatUtilitiesApi, C, I, S, CloudFilledIconApi, LoadingSpinnerApi, CloudOffAndGridIconsApi, HeadlessuiReact, MoreVerticalIconApi, WidthHeightView, LinguiReact, DownloadIconApi, ConfirmationButtonApi, TrashIconApi, DatabaseIconApi, FileFormatAndMimeUtilitiesApi, AttachmentBlobUrlHookApi, AttachmentTypeIconApi, ClockSearchAndUtilityIconsSection1, L, CloudOffAndGridIconsSection1, ChatStorageSection11, SearchInputApi } from "../ChatFilesPanel.jsx";
+import { LinguiCore, D, SessionApi, useSyncSettingsEnabledMap, ChatUtilitiesApi, C, I, S, HeadlessuiReact, WidthHeightView, LinguiReact, FileFormatAndMimeUtilitiesApi, AttachmentBlobUrlHookApi, AttachmentTypeIconApi, ClockSearchAndUtilityIconsSection1, L, CloudOffAndGridIconsSection1, ChatStorageSection11 } from "../ChatFilesPanel.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ChatFileActions({
@@ -37,11 +37,11 @@ export function ChatFileActions({
     U = (0, SessionApi.S)()?.syncStatus,
     [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
     z = ["scheduled", "started"].includes(U) && (syncSettingsEnabledMap.attachments ?? ChatUtilitiesApi.defaultExportSelections.attachments),
-    [W, q] = (0, React.useState)(D.ALL),
-    [P, F] = (0, React.useState)(C),
-    [X, J] = (0, React.useState)(false),
-    [K, V] = (0, React.useState)(""),
-    Y = (0, React.useMemo)(() => [...attachments.map(e => ({
+    [W, q] = React.useState(D.ALL),
+    [P, F] = React.useState(C),
+    [X, J] = React.useState(false),
+    [K, V] = React.useState(""),
+    Y = React.useMemo(() => [...attachments.map(e => ({
       ...e,
       key: e.attachmentID || e.blobID || e.localBlobID
     })), ...(null == internalDataSize ? [] : [{
@@ -61,11 +61,11 @@ export function ChatFileActions({
       e.internal || onOpenMessage(e);
     },
     Q = (e, t) => t === D.ALL || !e.internal && t === D.MEDIA === I(e.metadata?.type),
-    Z = (0, React.useMemo)(() => {
+    Z = React.useMemo(() => {
       let e = K.trim().toLowerCase();
       return Y.filter(t => Q(t, W) && (!e || (t.metadata?.name || "").toLowerCase().includes(e))).sort((e, t) => S(t.createdAt) - S(e.createdAt));
     }, [Y, W, K]),
-    $ = (0, React.useMemo)(() => Object.fromEntries(Object.values(D).map(e => [e, Y.filter(t => Q(t, e)).length])), [Y]),
+    $ = React.useMemo(() => Object.fromEntries(Object.values(D).map(e => [e, Y.filter(t => Q(t, e)).length])), [Y]),
     ee = (e, a) => {
       let l = !!e.blobID,
         i = !l && z;

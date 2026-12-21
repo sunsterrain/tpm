@@ -8,13 +8,13 @@ export function CloudUserIDHasSentFirstMessageView({
   isInCheckout,
   requestShowTip
 }) {
-  let [referral, setReferral] = (0, React.useState)(null),
-    [show, setShow] = (0, React.useState)(false),
+  let [referral, setReferral] = React.useState(null),
+    [show, setShow] = React.useState(false),
     [referralModalState, setReferralModalState] = useReferralModalState({}),
-    [u, m] = (0, React.useState)(false),
-    x = (0, React.useRef)(null),
-    p = (0, React.useRef)(null);
-  return ((0, React.useEffect)(() => {
+    [u, m] = React.useState(false),
+    x = React.useRef(null),
+    p = React.useRef(null);
+  return (React.useEffect(() => {
     if (!cloudUserID) {
       setReferral(null), m(false), x.current = null;
       return;
@@ -34,7 +34,7 @@ export function CloudUserIDHasSentFirstMessageView({
     })(), () => {
       t = true;
     };
-  }, [cloudUserID]), (0, React.useEffect)(() => {
+  }, [cloudUserID]), React.useEffect(() => {
     if (!show && !u && function ({
       referral: e,
       modalState,

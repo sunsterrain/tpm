@@ -2,7 +2,7 @@ import { MoreVerticalIcon } from "../../icons/MoreVerticalIcon.jsx";
 import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ChevronLeftIcon } from "../../icons/ChevronLeftIcon.jsx";
-import { ChatUtilitiesApi, ChatPageView25, ChevronLeftIconApi, Translation, ChevronDownIconApi, ChevronRightIconApi, SidebarIconButtonSection1, UuidUtilitiesApi, Locale, WidthHeightView21, HeadlessuiReact, MoreVerticalIconApi, HeadlessuiReact5, FillSecondaryfillView7, FillSecondaryfillView8, DataView } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, SidebarThemeContainer, Translation, SidebarIconButtonSection1, UuidUtilitiesApi, Locale, WidthHeightView21, HeadlessuiReact, HeadlessuiReact5, FillSecondaryfillView7, FillSecondaryfillView8, DataView } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
@@ -27,7 +27,7 @@ export function renderSidebarMiddlePart({
   tc
 }) {
   return <div data-element-id={"sidebar-middle-part"} className={"jsx-7078ffb922cb3c38 " + ((0, ChatUtilitiesApi.joinClassNames)(chatsLoaded ? "opacity-100" : "opacity-0", "overflow-y-auto overflow-x-hidden grow transition-opacity") || "")}>
-                    {<ChatPageView25>
+                    {<SidebarThemeContainer>
                         {[!K && viewArchivedChats ? <ReactJsxRuntime.Fragment>
                               {[<button data-element-id={"sidebar-archived-back-button"} onClick={() => setViewArchivedChats(!viewArchivedChats)} className={"jsx-7078ffb922cb3c38 " + ((0, ChatUtilitiesApi.joinClassNames)("rounded-lg cursor-default px-2 py-2 text-sm text-center mb-2 font-semibold w-full transition-colors flex items-center justify-center gap-1", "always-dark" === eb ? "text-white/70 hover:text-white" : "text-slate-900/70 hover:text-slate-900 dark:text-white/70 dark:hover:text-white") || "")}>
                                   {[<ChevronLeftIcon className={"inline-block w-3 h-3"} />, <span className={"jsx-7078ffb922cb3c38"}>
@@ -132,6 +132,6 @@ export function renderSidebarMiddlePart({
                                 {tc("ROOT", 0)}
                               </DataView>]}
                           </SetFolderOpenStateSetFolderListView>]}
-                      </ChatPageView25>}
+                      </SidebarThemeContainer>}
                   </div>;
 }

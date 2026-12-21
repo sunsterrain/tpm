@@ -6,13 +6,13 @@ export function SettingsGroqWhisperRegisterLinkView() {
       i18n
     } = (0, LinguiReact.z)(),
     i = (0, ChatRuntimeContextApi.s)(),
-    [r, n] = (0, React.useState)(false),
-    [d, o] = (0, React.useState)(null),
-    [c, u] = (0, React.useState)(null),
+    [r, n] = React.useState(false),
+    [d, o] = React.useState(null),
+    [c, u] = React.useState(null),
     [groqAPIKey2, setGroqAPIKey2] = useGroqAPIKey2(""),
     [groqWhisperModel2, setGroqWhisperModel2] = useGroqWhisperModel2("whisper-large-v3"),
     [groqWhisperPrompt2, setGroqWhisperPrompt2] = useGroqWhisperPrompt2(""),
-    [j, v] = (0, React.useState)(false),
+    [j, v] = React.useState(false),
     y = async () => {
       n(true), u(false), o("");
       try {

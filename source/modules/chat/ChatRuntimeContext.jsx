@@ -13,6 +13,6 @@ ChatRuntimeContextApi = {
   }) {
     return <s.Provider value={value}>{children}</s.Provider>;
   },
-  s: () => (0, React.useContext)(s) || {}
+  s: () => React.useContext(s) || {}
 };
 export { ChatRuntimeContextApi };

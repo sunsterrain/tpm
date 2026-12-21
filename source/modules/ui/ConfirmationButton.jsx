@@ -35,9 +35,9 @@ ConfirmationButtonApi = {
       })} className={"hover:underline font-semibold"}>
             {<LinguiReact.O id={"Aqw8Kb"} />}
           </span>),
-      [b, g] = (0, React.useState)(false),
-      p = (0, React.useRef)(null);
-    return (0, React.useEffect)(() => (b && (clearTimeout(p.current), p.current = setTimeout(() => {
+      [b, g] = React.useState(false),
+      p = React.useRef(null);
+    return React.useEffect(() => (b && (clearTimeout(p.current), p.current = setTimeout(() => {
       g(false);
     }, 2e3)), () => clearTimeout(p.current)), [b]), <button type={type} disabled={disabled} onClick={e => {
       e.stopPropagation(), disabled || (b ? (onConfirmed && onConfirmed(), g(false)) : g(true));

@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { LinguiReact, ConfigurableToggleSwitchApi } from "../ProviderSettings.jsx";
+import { LinguiReact } from "../ProviderSettings.jsx";
 import { handleI18nText } from "./handleI18nText.jsx";
 import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEditButtonView.jsx";
 export function ProviderSettingsFieldToggleView({

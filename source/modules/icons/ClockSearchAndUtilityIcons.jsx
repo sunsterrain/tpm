@@ -1,7 +1,6 @@
 import * as ReactJsxRuntimePackage from "react/jsx-runtime";
 const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 let ClockSearchAndUtilityIconsApi;
 let ClockSearchAndUtilityIconsSection6;
 let ClockSearchAndUtilityIconsSection5;
@@ -10,7 +9,7 @@ let ClockSearchAndUtilityIconsSection3;
 let ClockSearchAndUtilityIconsSection2;
 let ClockSearchAndUtilityIconsSection1;
 var ReactJsxRuntime = ReactJsxRuntimeImport;
-ReactImport, ClockSearchAndUtilityIconsApi = {
+ClockSearchAndUtilityIconsApi = {
   f: function ({
     fill = "currentColor",
     secondaryfill,

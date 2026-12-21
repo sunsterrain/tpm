@@ -1,5 +1,5 @@
 import { SecretInput } from "../../ui/SecretInput.jsx";
-import { P, LinguiReact, D, UuidUtilitiesApi, T, ReactIconsLargeSolidPackApi, SecretInputApi } from "../../Models.jsx";
+import { P, LinguiReact, D, UuidUtilitiesApi, T, ReactIconsLargeSolidPackApi } from "../../Models.jsx";
 export function renderModelApiOptions({
   eg,
   eM,

@@ -2,7 +2,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { Translation, MfaVerificationFormSection1, MountEffectHookApi, ChatUtilitiesApi, AccountFormStylesApi, LoadingSpinnerApi, DialogApi, ShieldIconApi, HeadlessuiReact3, ThemedButtonApi, MfaMethodChooserApi, MfaRecoveryCodesPanelSection1, MfaProofFormApi, MfaRecoveryCodesPanelApi, MfaProofFormSection2 } from "../ChatPage.jsx";
+import { Translation, MfaVerificationFormSection1, ChatUtilitiesApi, AccountFormStylesApi, DialogApi, HeadlessuiReact3, MfaMethodChooserApi, MfaRecoveryCodesPanelSection1, MfaProofFormApi, MfaRecoveryCodesPanelApi, MfaProofFormSection2 } from "../ChatPage.jsx";
 import * as React from "react";
 export function MfaRequired({
   requirement,
@@ -14,20 +14,20 @@ export function MfaRequired({
       _: n
     } = (0, Translation.z)(),
     i = requirement?.state === "verify_required",
-    [r, l] = (0, React.useState)(i ? "verify" : "intro"),
-    [codes, setCodes] = (0, React.useState)(null),
-    [entryName, setEntryName] = (0, React.useState)(null),
-    [m, x] = (0, React.useState)(false),
-    [error, setError] = (0, React.useState)(null),
-    [b, j] = (0, React.useState)(null),
-    [v, w] = (0, React.useState)(false),
-    [y, k] = (0, React.useState)(false),
-    [N, C] = (0, React.useState)(false),
-    [_, O] = (0, React.useState)(null),
-    [S, L] = (0, React.useState)(null),
-    [M, I] = (0, React.useState)(false),
-    [A, P] = (0, React.useState)(false);
-  (0, React.useEffect)(() => {
+    [r, l] = React.useState(i ? "verify" : "intro"),
+    [codes, setCodes] = React.useState(null),
+    [entryName, setEntryName] = React.useState(null),
+    [m, x] = React.useState(false),
+    [error, setError] = React.useState(null),
+    [b, j] = React.useState(null),
+    [v, w] = React.useState(false),
+    [y, k] = React.useState(false),
+    [N, C] = React.useState(false),
+    [_, O] = React.useState(null),
+    [S, L] = React.useState(null),
+    [M, I] = React.useState(false),
+    [A, P] = React.useState(false);
+  React.useEffect(() => {
     C(true);
   }, []);
   let D = async () => {

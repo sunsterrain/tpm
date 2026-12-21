@@ -36,7 +36,7 @@ ShareChatHtmlApi = {
   default: function ({
     chatData
   }) {
-    let [u, c] = (0, React.useState)(false),
+    let [u, c] = React.useState(false),
       d = () => chatData.messages.filter(e => "clear-context" !== e.type).map(e => {
         var n;
         return `<b>${(n = e.role).charAt(0).toUpperCase() + n.slice(1)}</b>: ${"assistant" === e.role ? (0, ReactDomServer.renderToStaticMarkup)(<ReactMarkdown.f remarkPlugins={[RemarkGfm.f]}>{(0, ChatUtilitiesApi.getMessageText)(e.content)}</ReactMarkdown.f>) : (0, ChatUtilitiesApi.getMessageText)(e.content) || ""}<br/>`;

@@ -5,7 +5,7 @@ export function JsonEditorTextareaView({
   onChange,
   jsonObjectOnly = false
 }) {
-  let [d, o] = (0, React.useState)(defaultValue),
+  let [d, o] = React.useState(defaultValue),
     c = d !== defaultValue,
     u = !jsonObjectOnly || (() => {
       try {

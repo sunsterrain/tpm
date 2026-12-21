@@ -24,7 +24,7 @@ McpToolsListApi = {
     disabled = false,
     onChange
   }) {
-    let [d, c] = (0, React.useState)(new Set());
+    let [d, c] = React.useState(new Set());
     if (!tools || 0 === tools.length) return null;
     let u = tools.length;
     return <div>

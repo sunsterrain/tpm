@@ -1,8 +1,8 @@
 import { renderSettingsDataCalculateButton } from "./DataSettingsViews/SettingsDataCalculateButton.jsx";
-import { eR, ChatRuntimeContextApi, LinguiReact, SyncResponseParserSection1, UserCharactersHookApi, useFolderList, InstalledPluginsHookApi, useKeyboardShortcuts, ChatUtilitiesApi, useDefaultModel, useDefaultSystemMessage, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles, useCustomModels, useLatestSeenUpdate, useHiddenButtons, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings, usePluginPresets, useCharacterSettings, usePromptSettings, useUserInstalledModelIDs, useExportSelections, HostedUserProviderApi, ChatStorageSection17, LoadingSpinnerApi, ReactIconsMediumPackApi, ChatUtilitiesSection2, e7, tj, tv, DateFns, eQ, ChatStorageSection8, ty, PresignedResourceFetchApi, ObjectPathPatcherApi, e3, SettingsArchivedChatsViewButtonView } from "../SettingsPanel.jsx";
+import { eR, ChatRuntimeContextApi, LinguiReact, SyncResponseParserSection1, UserCharactersHookApi, useFolderList, InstalledPluginsHookApi, useKeyboardShortcuts, ChatUtilitiesApi, useDefaultModel, useDefaultSystemMessage, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles, useCustomModels, useLatestSeenUpdate, useHiddenButtons, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings, usePluginPresets, useCharacterSettings, usePromptSettings, useUserInstalledModelIDs, useExportSelections, HostedUserProviderApi, ChatStorageSection17 } from "../SettingsPanel.jsx";
 import * as React from "react";
-import * as ObjectSizeof from "object-sizeof";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import "object-sizeof";
+import "fast-json-stable-stringify";
 export const DataSettings = ({
   userDataStoreRef,
   title = eR.f._({
@@ -17,9 +17,9 @@ export const DataSettings = ({
       i18n
     } = (0, LinguiReact.z)(),
     [c, u] = (0, SyncResponseParserSection1.f)([]),
-    [x, m] = (0, React.useState)(null),
-    [p, g] = (0, React.useState)(false),
-    [b, j] = (0, React.useState)({
+    [x, m] = React.useState(null),
+    [p, g] = React.useState(false),
+    [b, j] = React.useState({
       chats: [],
       folders: [],
       userPrompts: [],
@@ -50,8 +50,8 @@ export const DataSettings = ({
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
     [promptSettings, setPromptSettings] = usePromptSettings({}),
     [userInstalledModelIDs] = useUserInstalledModelIDs(ChatUtilitiesApi.suggestedModelIds),
-    [ec, eu] = (0, React.useState)(false),
-    [ex, em] = (0, React.useState)(""),
+    [ec, eu] = React.useState(false),
+    [ex, em] = React.useState(""),
     [exportSelections, setExportSelections] = useExportSelections({
       chats: true,
       folders: true,
@@ -59,14 +59,14 @@ export const DataSettings = ({
       prompts: true,
       attachments: true
     }),
-    [ef, eg] = (0, React.useState)(false),
-    [eb, ej] = (0, React.useState)(false),
-    [ev, ew] = (0, React.useState)(null),
-    [ek, eO] = (0, React.useState)(false),
-    [eC, eS] = (0, React.useState)(false),
-    [e_, eA] = (0, React.useState)([]),
-    [eE, eM] = (0, React.useState)(""),
-    [eL, eI] = (0, React.useState)(""),
+    [ef, eg] = React.useState(false),
+    [eb, ej] = React.useState(false),
+    [ev, ew] = React.useState(null),
+    [ek, eO] = React.useState(false),
+    [eC, eS] = React.useState(false),
+    [e_, eA] = React.useState([]),
+    [eE, eM] = React.useState(""),
+    [eL, eI] = React.useState(""),
     {
       clearAllLocalData
     } = (0, HostedUserProviderApi.y)(),

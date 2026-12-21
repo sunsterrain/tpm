@@ -6,7 +6,7 @@ export function PluginsShareJsonCopyButtonView({
   let {
       _: a
     } = (0, LinguiReact.z)(),
-    [l, i] = (0, React.useState)(!1),
+    [l, i] = React.useState(!1),
     r = () => {
       let {
         system,

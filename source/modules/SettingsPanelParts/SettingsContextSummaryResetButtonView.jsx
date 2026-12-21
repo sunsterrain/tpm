@@ -7,7 +7,7 @@ export function SettingsContextSummaryResetButtonView({
   let {
       _: l
     } = (0, LinguiReact.z)(),
-    [n, r] = (0, React.useState)(initialValues?.prompt || ApplicationConstantsApi.J);
+    [n, r] = React.useState(initialValues?.prompt || ApplicationConstantsApi.J);
   return <details>
       {[<summary className={"cursor-pointer text-sm text-blue-500 hover:underline"}>
           {<LinguiReact.O id={"JiIKww"} />}

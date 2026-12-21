@@ -5,8 +5,8 @@ export function SettingsInternalPromptsSideChatModelSelectView({
   initialValues,
   onUpdate
 }) {
-  let [i, n] = (0, React.useState)(initialValues?.model || ""),
-    r = (0, React.useMemo)(() => Object.fromEntries(modelOptions.map(e => [e.id, e])), [modelOptions]);
+  let [i, n] = React.useState(initialValues?.model || ""),
+    r = React.useMemo(() => Object.fromEntries(modelOptions.map(e => [e.id, e])), [modelOptions]);
   return <div>
       {[<div className={"text-sm font-medium text-slate-900 dark:text-white"}>
           {<LinguiReact.O id={"GT89Hv"} />}

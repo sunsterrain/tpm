@@ -139,15 +139,15 @@ LocalStateApiImport;
 var StorageApi = StorageApiImport;
 SyncResponseParserSection1 = {
   f: (e = []) => {
-    let [t, s] = (0, React.useState)(e);
-    return (0, React.useEffect)(() => {
+    let [t, s] = React.useState(e);
+    return React.useEffect(() => {
       let e = async () => {
         s((await (0, StorageApi.T)().get("TM_useUserPrompts")) || []);
       };
       return e(), window.addEventListener("update-user-prompts", e), () => {
         window.removeEventListener("update-user-prompts", e);
       };
-    }, []), [t, (0, React.useCallback)(async e => {
+    }, []), [t, React.useCallback(async e => {
       let t = (await (0, StorageApi.T)().get("TM_useUserPrompts")) || [],
         r = "function" == typeof e ? e(t) : e;
       s(r), await (0, StorageApi.T)().set("TM_useUserPrompts", r);

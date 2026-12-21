@@ -1,15 +1,14 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import * as ReactJsxRuntimePackage from "react/jsx-runtime";
 const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 import { SidebarThemeHookApi as SidebarThemeHookApiImport } from "../state/SidebarThemeHook.jsx";
 import { JoinClassNamesApi as JoinClassNamesApiImport } from "./JoinClassNames.jsx";
 import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "../state/ApplicationConstants.jsx";
 let SidebarIconButtonApi;
 let SidebarIconButtonSection1;
 var ReactJsxRuntime = ReactJsxRuntimeImport;
-ReactImport, SidebarIconButtonApi = {
+SidebarIconButtonApi = {
   f: function (e) {
     let r = e.fill || "currentColor",
       n = e.secondaryfill || r,

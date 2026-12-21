@@ -11,8 +11,8 @@ var React = ReactImport,
   ToolboxSection4 = ToolboxSection4Import;
 CloudTokenHookApi = {
   f: () => {
-    let [e, r] = (0, React.useState)(null);
-    (0, React.useEffect)(() => (i(), window.addEventListener("typingmindcloud_token_changed", i), () => {
+    let [e, r] = React.useState(null);
+    React.useEffect(() => (i(), window.addEventListener("typingmindcloud_token_changed", i), () => {
       window.removeEventListener("typingmindcloud_token_changed", i);
     }), []);
     let i = () => {

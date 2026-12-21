@@ -9,8 +9,8 @@ export function ModelSearchInputView({
   let {
       _: n
     } = (0, Translation.z)(),
-    [i, r] = (0, React.useState)(""),
-    l = (0, React.useMemo)(() => (0, ChatUtilitiesApi.Qg)(allModels, i), [i, allModels]);
+    [i, r] = React.useState(""),
+    l = React.useMemo(() => (0, ChatUtilitiesApi.Qg)(allModels, i), [i, allModels]);
   return <div className={"space-y-2"}>
       {[<div className={"flex relative w-full"}>
           {<input data-element-id={"model-search-input"} disabled={disabled || 0 === allModels.length} onChange={e => r(e.target.value)} placeholder={n({

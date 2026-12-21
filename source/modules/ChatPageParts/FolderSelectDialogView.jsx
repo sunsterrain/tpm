@@ -1,4 +1,4 @@
-import { DialogApi, Translation, ChatPageView24, DepthView, ExamplesFolderLocalizationApi, Locale } from "../ChatPage.jsx";
+import { DialogApi, Translation, FolderOptionIcon, DepthView, ExamplesFolderLocalizationApi, Locale } from "../ChatPage.jsx";
 export function FolderSelectDialogView({
   open,
   setOpen,
@@ -13,7 +13,7 @@ export function FolderSelectDialogView({
       {<div data-element-id={"folder-select-list"} className={"mt-4 flex flex-col max-h-[calc(100vh-400px)] overflow-y-auto"}>
           {[<button data-element-id={"folder-select-root-button"} className={"hover:bg-gray-300 hover:dark:bg-gray-700 duration-300 p-2 rounded-md text-start"} onClick={() => i("ROOT")}>
               {<span className={"w-full flex items-center space-x-2"}>
-                  {[<ChatPageView24 className={"w-6 h-6 shrink-0"} />, <span className={"truncate min-w-0"}>
+                  {[<FolderOptionIcon className={"w-6 h-6 shrink-0"} />, <span className={"truncate min-w-0"}>
                       {<Translation.O id={"8uJpao"} />}
                     </span>]}
                 </span>}
@@ -30,7 +30,7 @@ export function FolderSelectDialogView({
             paddingInlineStart: `calc(0.5rem + ${16 * e.depth}px)`
           }}>
                       {<span className={"w-full flex items-center space-x-2"}>
-                          {[<ChatPageView24 className={"w-6 h-6 shrink-0"} />, <span className={"truncate min-w-0"}>
+                          {[<FolderOptionIcon className={"w-6 h-6 shrink-0"} />, <span className={"truncate min-w-0"}>
                               {(0, ExamplesFolderLocalizationApi.b)(e) || Locale.f._({
                   id: "e43Ana"
                 })}

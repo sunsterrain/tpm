@@ -1,8 +1,8 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { LinguiReact, AttachmentContentBuildersApi, ChatStorageSection8, ReactHotToast, ApiErrorTranslationsApi, ChatUtilitiesApi, LoadingSpinnerApi, ChatStorageSection15 } from "../DocumentUploadAndTextInput.jsx";
+import { LinguiReact, AttachmentContentBuildersApi, ChatStorageSection8, ReactHotToast, ApiErrorTranslationsApi, ChatUtilitiesApi, ChatStorageSection15 } from "../DocumentUploadAndTextInput.jsx";
 export function createUploadDocumentButtonView() {
-  return (0, React.memo)((0, React.forwardRef)(function ({
+  return React.memo(React.forwardRef(function ({
     onAttachmentsParsed,
     className,
     onTrack
@@ -11,9 +11,9 @@ export function createUploadDocumentButtonView() {
         i18n,
         _: d
       } = (0, LinguiReact.z)(),
-      [m, g] = (0, React.useState)(false),
-      inputRef = (0, React.useRef)(null);
-    (0, React.useImperativeHandle)(i, () => ({
+      [m, g] = React.useState(false),
+      inputRef = React.useRef(null);
+    React.useImperativeHandle(i, () => ({
       click: () => {
         inputRef.current?.click();
       }

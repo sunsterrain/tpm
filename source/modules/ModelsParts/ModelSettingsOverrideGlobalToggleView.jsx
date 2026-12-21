@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { LinguiReact, ChatUtilitiesApi, InteractionHooksApi, ConfigurableToggleSwitchApi, ModelParametersEditorApi } from "../Models.jsx";
+import { LinguiReact, ChatUtilitiesApi, InteractionHooksApi, ModelParametersEditorApi } from "../Models.jsx";
 import * as React from "react";
 export function ModelSettingsOverrideGlobalToggleView({
   modelInfo,
@@ -10,8 +10,8 @@ export function ModelSettingsOverrideGlobalToggleView({
   let {
       _: d
     } = (0, LinguiReact.z)(),
-    [enabled, setEnabled] = (0, React.useState)(modelSettings?.overrideGlobalParams ?? false),
-    [modelParameters, setModelParameters] = (0, React.useReducer)((e, t) => ({
+    [enabled, setEnabled] = React.useState(modelSettings?.overrideGlobalParams ?? false),
+    [modelParameters, setModelParameters] = React.useReducer((e, t) => ({
       ...e,
       ...t
     }), {
@@ -21,7 +21,7 @@ export function ModelSettingsOverrideGlobalToggleView({
       ...modelSettings?.modelParameters
     }),
     m = (0, InteractionHooksApi.l)();
-  return ((0, React.useEffect)(() => {
+  return (React.useEffect(() => {
     if (m) return;
     let e = setTimeout(() => {
       onUpdate({

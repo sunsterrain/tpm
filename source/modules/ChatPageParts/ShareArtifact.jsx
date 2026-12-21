@@ -4,7 +4,7 @@ import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import * as React from "react";
-import { Translation, ChatRuntimeContextApi, AttachmentAndImageViewerSection4, Locale, ChatUtilitiesApi, AttachmentReferenceResolverSection1, ChatStorageSection8, AttachmentContentBuildersApi, JsCookie, im, WarningTriangleIconApi, FeatureUpgradeNoticeApi, ThemedButtonApi, CopyIconApi, LoadingSpinnerApi, LinkIconApi } from "../ChatPage.jsx";
+import { Translation, ChatRuntimeContextApi, AttachmentAndImageViewerSection4, Locale, ChatUtilitiesApi, AttachmentReferenceResolverSection1, ChatStorageSection8, AttachmentContentBuildersApi, JsCookie, im, FeatureUpgradeNoticeApi } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ShareArtifact({
   source,
@@ -13,10 +13,10 @@ export function ShareArtifact({
   onOpenManageSharedLinks,
   showManageSharedLinks
 }) {
-  let [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(""),
-    [d, c] = (0, React.useState)(""),
-    [u, m] = (0, React.useState)(false),
+  let [i, r] = React.useState(false),
+    [l, o] = React.useState(""),
+    [d, c] = React.useState(""),
+    [u, m] = React.useState(false),
     {
       i18n
     } = (0, Translation.z)(),
@@ -24,12 +24,12 @@ export function ShareArtifact({
     {
       attachmentRegistry
     } = (0, AttachmentAndImageViewerSection4.B)(),
-    [j, v] = (0, React.useState)(""),
-    [w, y] = (0, React.useState)(false),
-    [k, N] = (0, React.useState)(title2 || Locale.f._({
+    [j, v] = React.useState(""),
+    [w, y] = React.useState(false),
+    [k, N] = React.useState(title2 || Locale.f._({
       id: "xdkqLV"
     })),
-    [C, _] = (0, React.useState)(""),
+    [C, _] = React.useState(""),
     O = !p.userCanUse?.("share"),
     S = () => onOpenManageSharedLinks?.(ChatUtilitiesApi.shareTypes.ARTIFACT),
     L = () => {

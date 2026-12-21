@@ -1,14 +1,14 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import { Translation, AlignView, MathRendererApi, MessageRenderingApi, ChatUtilitiesApi, ow, CheckIconApi, MessageContentApi, ChatPageView19, Locale, ReactIconsFiveGlyphPackApi, PluginIconApi, PluginOAuthAuthenticationApi, ChatPageView17, ChatPageView16, ChatPageView10, ThemedButtonApi, CloseIconApi, ReactIconsSevenGlyphPackApi, ReactIconsMediumPackApi } from "../../ChatPage.jsx";
+import { Translation, AlignView, MathRendererApi, MessageRenderingApi, ChatUtilitiesApi, ow, MessageContentApi, MemoizedMessageHistory, Locale, ReactIconsFiveGlyphPackApi, PluginIconApi, PluginOAuthAuthenticationApi, GoogleSearchIcon, DuckDuckGoSearchIcon, BraveSearchIcon, ReactIconsSevenGlyphPackApi, ReactIconsMediumPackApi } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PinnedCharacters } from "../PinnedCharacters.jsx";
 import { CurrentCharacter } from "../CurrentCharacter.jsx";
 import { DynamicContextResultsExpandButtonView } from "../DynamicContextResultsExpandButtonView.jsx";
 import { ContextLengthLimitButtonView } from "../ContextLengthLimitButtonView.jsx";
-import { ChatPageView9 } from "../ChatPageView9.jsx";
-import { ChatPageView20 } from "../ChatPageView20.jsx";
+import { BingSearchIcon } from "../BingSearchIcon.jsx";
+import { FallbackSearchIcon } from "../FallbackSearchIcon.jsx";
 import { ApiKeyProviders } from "../ApiKeyProviders.jsx";
 import * as Lodash from "lodash";
 import { CorsErrorEnableProxyButtonView } from "../CorsErrorEnableProxyButtonView.jsx";
@@ -163,7 +163,7 @@ export function renderConversationBody({
           type: e.type,
           uuid: e.uuid
         }} onWebSearchSourcesClick={dH} animateCharacters={true} audioEnabled={dy} fontSize={fontSize2} contentWidth={contentWidth3} showOpenInCodePen={iM} />}
-                            </div>) : null, <ChatPageView19 ref={_ViewlSRef} messages={messages} loading={loading} deltaMessage={deltaMessage} model={fallbackModel} modelInfo={t_} renderAvatar={dM} character={fallbackCharacter} allPlugins={allPlugins} installedModels={installedModels} chatScrollerRef={divRef3} chatFeatures={chatFeatures} edittingIndex={edittingIndex} highlightedMessageIndex={rz} matchedResponseID={searchTarget?.matchedResponseID} showPlayButton={showPlayButton} audioEnabled={dy} artifactsPinned={pinArtifacts} artifactVersions={artifactVersions} showKnowledgeBaseResults={showKnowledgeBaseResults} showOpenInCodePen={iM} assistantTitle={assistantTitle} selectMode={selectMode} selectedMessageUUIDs={selectedMessageUUIDs} setSelectedMessageUUIDs={setSelectedMessageUUIDs} onToggleSelectMode={iA ? dm : void 0} getGeneratorByResponseID={dR} getModelInfo={getModelInfo} findCharacterByID={tc} lookupPluginByCallParam={dL} onDeleteMessage={od} onEditMessage={op} onPinMessage={du} onDeleteResponseItem={dU} onAddFinalizeResponseClicked={dP} onAddNewResponseClicked={dE} onResponseReplied={dT} onWebSearchSourcesClick={dH} onForkChat={dW} onSpeechSettingClick={onSpeechSettingClick} onRegenerateMessage={ou} onRegenerateResponseMessage={dD} onSetMessageThreadIndex={oh} onExcludeFromContext={om} onToolCallClick={dr} getToolResultMessage={dc} onShowResponseInfo={dl} showMultiResponseInfo={iI} setPrimaryResponse={dA} selectArtifact={selectArtifact} setArtifactsPinned={setPinArtifacts} onShareArtifact={ah ? void 0 : dJ} />]}
+                            </div>) : null, <MemoizedMessageHistory ref={_ViewlSRef} messages={messages} loading={loading} deltaMessage={deltaMessage} model={fallbackModel} modelInfo={t_} renderAvatar={dM} character={fallbackCharacter} allPlugins={allPlugins} installedModels={installedModels} chatScrollerRef={divRef3} chatFeatures={chatFeatures} edittingIndex={edittingIndex} highlightedMessageIndex={rz} matchedResponseID={searchTarget?.matchedResponseID} showPlayButton={showPlayButton} audioEnabled={dy} artifactsPinned={pinArtifacts} artifactVersions={artifactVersions} showKnowledgeBaseResults={showKnowledgeBaseResults} showOpenInCodePen={iM} assistantTitle={assistantTitle} selectMode={selectMode} selectedMessageUUIDs={selectedMessageUUIDs} setSelectedMessageUUIDs={setSelectedMessageUUIDs} onToggleSelectMode={iA ? dm : void 0} getGeneratorByResponseID={dR} getModelInfo={getModelInfo} findCharacterByID={tc} lookupPluginByCallParam={dL} onDeleteMessage={od} onEditMessage={op} onPinMessage={du} onDeleteResponseItem={dU} onAddFinalizeResponseClicked={dP} onAddNewResponseClicked={dE} onResponseReplied={dT} onWebSearchSourcesClick={dH} onForkChat={dW} onSpeechSettingClick={onSpeechSettingClick} onRegenerateMessage={ou} onRegenerateResponseMessage={dD} onSetMessageThreadIndex={oh} onExcludeFromContext={om} onToolCallClick={dr} getToolResultMessage={dc} onShowResponseInfo={dl} showMultiResponseInfo={iI} setPrimaryResponse={dA} selectArtifact={selectArtifact} setArtifactsPinned={setPinArtifacts} onShareArtifact={ah ? void 0 : dJ} />]}
                   </div>, <div ref={divRef6} className={"post-message-content relative mx-auto"} style={{
       maxWidth: contentWidth3
     }}>
@@ -202,7 +202,7 @@ export function renderConversationBody({
               screenY = t.screenY;
             window.open(uRL, "_blank", `width=800,height=600,left=${screenX},top=${screenY}`);
           }} className={"rounded-full px-3 py-2 text-xs border border-gray-300 hover:bg-gray-50 flex items-center justify-center gap-2 dark:border-gray-500 dark:hover:bg-zinc-700"} key={t}>
-                                  {["google" === searchEngine ? <ChatPageView17 className={"w-4 h-4"} /> : "ddg" === searchEngine ? <ChatPageView16 className={"w-4 h-4"} /> : "bing" === searchEngine ? <ChatPageView9 className={"w-4 h-4"} /> : "brave" === searchEngine ? <ChatPageView10 className={"w-4 h-4"} /> : <ChatPageView20 className={"w-4 h-4"} />, <span>{e}</span>]}
+                                  {["google" === searchEngine ? <GoogleSearchIcon className={"w-4 h-4"} /> : "ddg" === searchEngine ? <DuckDuckGoSearchIcon className={"w-4 h-4"} /> : "bing" === searchEngine ? <BingSearchIcon className={"w-4 h-4"} /> : "brave" === searchEngine ? <BraveSearchIcon className={"w-4 h-4"} /> : <FallbackSearchIcon className={"w-4 h-4"} />, <span>{e}</span>]}
                                 </button>)}
                             </div>]}
                         </div> : null, dv() ? <div className={"text-center my-8"}>

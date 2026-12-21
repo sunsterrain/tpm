@@ -1,13 +1,13 @@
 import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import * as React from "react";
-import { Translation, StyledTextareaApi, Locale } from "../ChatPage.jsx";
+import { Translation, Locale } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function OutputCustomInstructionsSettingContainerView({
   outputCustomInstructions,
   setOutputCustomInstructions,
   maxLength
 }) {
-  let a = (0, React.useId)(),
+  let a = React.useId(),
     n = "" !== outputCustomInstructions.trim();
   return <div data-element-id={"output-custom-instructions-setting-container"} className={"flex flex-col gap-y-1"}>
       {[<div data-element-id={"output-custom-instructions-setting-header"} className={"flex items-center justify-start gap-2"}>

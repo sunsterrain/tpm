@@ -1,6 +1,6 @@
 import { RadialIndicatorIcon } from "../icons/RadialIndicatorIcon.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import { iA, JoinClassNamesApi, Locale, Translation, RadialIndicatorIconApi, HeadlessuiReact, ClockSearchAndUtilityIconsSection3, HeadlessuiReact5, CountIconView } from "../ChatPage.jsx";
+import { iA, Locale, Translation, HeadlessuiReact, ClockSearchAndUtilityIconsSection3, HeadlessuiReact5, CountIconView } from "../ChatPage.jsx";
 import { EffortView } from "./EffortView.jsx";
 import * as React from "react";
 export function ToggleThinkingButtonView2({

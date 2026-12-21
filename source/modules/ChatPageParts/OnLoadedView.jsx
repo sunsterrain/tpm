@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { useExampleFilled, useFolderList2, ChatRuntimeContextApi, MountEffectHookApi, ChatUtilitiesApi, ExamplesFolderLocalizationApi, ExampleChatDataApi, StorageApi } from "../ChatPage.jsx";
+import { useExampleFilled, useFolderList2, ChatRuntimeContextApi, ChatUtilitiesApi, ExamplesFolderLocalizationApi, ExampleChatDataApi, StorageApi } from "../ChatPage.jsx";
 export function OnLoadedView({
   onLoaded
 }) {

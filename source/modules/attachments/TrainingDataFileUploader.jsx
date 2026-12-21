@@ -37,7 +37,7 @@ var ReactJsxRuntime = ReactJsxRuntimeImport,
   ChatUtilitiesApi = ChatUtilitiesApiImport,
   ModelResponseSection1 = ModelResponseSection1Import,
   ApiErrorTranslationsApi = ApiErrorTranslationsApiImport;
-let h = (0, React.memo)(function ({
+let h = React.memo(function ({
   onAttachmentsParsed,
   disabled,
   forceUploadFile,
@@ -47,11 +47,11 @@ let h = (0, React.memo)(function ({
       i18n,
       _: w
     } = (0, LinguiReact.z)(),
-    [g, b] = (0, React.useState)(false),
+    [g, b] = React.useState(false),
     {
       uploadFileToCurrentUserStorage
     } = (0, ModelResponseSection1.f)(),
-    inputRef = (0, React.useRef)(null),
+    inputRef = React.useRef(null),
     S = async t => {
       b(true);
       try {

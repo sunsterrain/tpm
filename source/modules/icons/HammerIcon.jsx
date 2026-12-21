@@ -1,10 +1,9 @@
 import * as ReactJsxRuntimePackage from "react/jsx-runtime";
 const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 let HammerIconApi;
 var ReactJsxRuntime = ReactJsxRuntimeImport;
-ReactImport, HammerIconApi = {
+HammerIconApi = {
   f: function (e) {
     let r = e.fill || "currentColor",
       n = e.secondaryfill || r,

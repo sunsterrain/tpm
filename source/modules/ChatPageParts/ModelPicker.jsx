@@ -3,11 +3,11 @@ import { MinusIcon } from "../icons/MinusIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import * as React from "react";
-import { l9, useDismissedNewModelIDs, useModelPresets, InstalledModelsHookApi, Locale, ChatUtilitiesApi, HeadlessuiReact, ModelAndProviderIconsApi, Translation, CloseIconApi, ModelCapabilityIndicatorsApi, ChatStorageSection13, ChevronDownIconApi, HeadlessuiReact5, MinusIconApi, ModelPickerSearchInputView, SettingsGearIconApi } from "../ChatPage.jsx";
+import { l9, useDismissedNewModelIDs, useModelPresets, InstalledModelsHookApi, Locale, ChatUtilitiesApi, HeadlessuiReact, ModelAndProviderIconsApi, Translation, ModelCapabilityIndicatorsApi, ChatStorageSection13, HeadlessuiReact5, ModelPickerSearchInputView } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ModelSettingsPresetNameInputView } from "./ModelSettingsPresetNameInputView.jsx";
 export function createModelPicker() {
-  return (0, React.memo)(function ({
+  return React.memo(function ({
     fallbackModelIcon,
     allowChangeModel,
     isNewChat,
@@ -23,11 +23,11 @@ export function createModelPicker() {
         allModels,
         setUserInstalledModelIDs
       } = (0, InstalledModelsHookApi.f)(),
-      p = (0, React.useMemo)(() => allModels.filter(e => e.installed), [allModels]),
-      b = (0, React.useMemo)(() => allModels.filter(e => e.new && !e.installed && !dismissedNewModelIDs.includes(e.id)), [allModels, dismissedNewModelIDs]),
-      [j, v] = (0, React.useState)(""),
-      w = (0, React.useMemo)(() => Array.isArray(modelPresets) ? modelPresets : [], [modelPresets]),
-      y = (0, React.useMemo)(() => {
+      p = React.useMemo(() => allModels.filter(e => e.installed), [allModels]),
+      b = React.useMemo(() => allModels.filter(e => e.new && !e.installed && !dismissedNewModelIDs.includes(e.id)), [allModels, dismissedNewModelIDs]),
+      [j, v] = React.useState(""),
+      w = React.useMemo(() => Array.isArray(modelPresets) ? modelPresets : [], [modelPresets]),
+      y = React.useMemo(() => {
         let e = new Set(selectedMultimodelIDs);
         return e.size <= 1 ? null : w.find(t => {
           let s = Array.isArray(t?.modelIDs) ? t.modelIDs : [];
@@ -51,8 +51,8 @@ export function createModelPicker() {
           }];
         });
       },
-      N = (0, React.useMemo)(() => (0, ChatUtilitiesApi.Qg)(p, j), [p, j]),
-      C = (0, React.useMemo)(() => allModels.filter(e => selectedMultimodelIDs.includes(e.id)), [allModels, selectedMultimodelIDs]),
+      N = React.useMemo(() => (0, ChatUtilitiesApi.Qg)(p, j), [p, j]),
+      C = React.useMemo(() => allModels.filter(e => selectedMultimodelIDs.includes(e.id)), [allModels, selectedMultimodelIDs]),
       _ = (e, {
         showNewBadge,
         showDismiss

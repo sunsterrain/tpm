@@ -1,18 +1,18 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as React from "react";
-import { HeadlessuiReact, LinguiReact, ChevronDownIconApi, ChatUtilitiesApi, LinguiCore } from "../Settings.jsx";
+import { HeadlessuiReact, LinguiReact, ChatUtilitiesApi, LinguiCore } from "../Settings.jsx";
 export function TagFilterMenuButtonView({
   allTags,
   tagsForFilter,
   setTagsForFilter,
   panelClassName
 }) {
-  let l = (0, React.useMemo)(() => {
+  let l = React.useMemo(() => {
       let e = new Map();
       return tagsForFilter.forEach(t => e.set(t.id, true)), e;
     }, [tagsForFilter]),
-    [d, u] = (0, React.useState)(""),
-    p = (0, React.useMemo)(() => d.trim() ? allTags.filter(e => e.name.toLowerCase().includes(d.toLowerCase())) : allTags, [allTags, d]);
+    [d, u] = React.useState(""),
+    p = React.useMemo(() => d.trim() ? allTags.filter(e => e.name.toLowerCase().includes(d.toLowerCase())) : allTags, [allTags, d]);
   return <HeadlessuiReact.k as={"div"} className={"antialiased self-stretch relative inline-block text-start"}>
       {[<HeadlessuiReact.b data-element-id={"tag-filter-menu-button"} className={"transition-all dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 rounded-xl h-full flex items-center gap-2 truncate text-base p-2"}>
           {[<span className={"px-2 flex items-center gap-1"}>

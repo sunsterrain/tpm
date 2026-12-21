@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, DialogApi, ExamplesFolderLocalizationApi, ThemedButtonApi } from "../ChatPage.jsx";
+import { Translation, DialogApi, ExamplesFolderLocalizationApi } from "../ChatPage.jsx";
 export function FolderDeleteDialogView({
   open,
   setOpen,

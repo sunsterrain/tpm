@@ -1,5 +1,5 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { LabeledToggleSwitchApi, E, LinguiReact, ChatUtilitiesApi, ReactIconsMediumPackApi } from "../../Models.jsx";
+import { E, LinguiReact, ChatUtilitiesApi, ReactIconsMediumPackApi } from "../../Models.jsx";
 export function renderCustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,

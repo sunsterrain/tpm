@@ -4,10 +4,10 @@ export const OnSubmitOnCancelView = ({
   onSubmit,
   onCancel
 }) => {
-  let [i, l] = (0, React.useState)(""),
+  let [i, l] = React.useState(""),
     [lexicalComposerContext] = useLexicalComposerContext(),
-    inputRef = (0, React.useRef)(null);
-  return (0, React.useEffect)(() => (inputRef.current?.focus(), markSelection(lexicalComposerContext, e => {
+    inputRef = React.useRef(null);
+  return React.useEffect(() => (inputRef.current?.focus(), markSelection(lexicalComposerContext, e => {
     e.forEach(e => {
       e.style.zIndex = 1, e.classList.add("fake-highlight");
     });

@@ -1,5 +1,5 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { AttachmentAndImageViewerSection4, Locale, CloseIconApi, EmbeddedChatApi, FillSecondaryfillView4 } from "../ChatPage.jsx";
+import { AttachmentAndImageViewerSection4, Locale, EmbeddedChatApi, FillSecondaryfillView4 } from "../ChatPage.jsx";
 import * as React from "react";
 export function SideChat({
   question,
@@ -13,29 +13,29 @@ export function SideChat({
   let {
       attachmentRegistry
     } = (0, AttachmentAndImageViewerSection4.B)(),
-    [o, d] = (0, React.useState)(position),
-    [c, u] = (0, React.useState)({
+    [o, d] = React.useState(position),
+    [c, u] = React.useState({
       width: 400,
       height: 500
     }),
-    [m, x] = (0, React.useState)(false),
-    [p, g] = (0, React.useState)(false),
-    b = (0, React.useRef)({
+    [m, x] = React.useState(false),
+    [p, g] = React.useState(false),
+    b = React.useRef({
       x: 0,
       y: 0
     }),
-    j = (0, React.useRef)({
+    j = React.useRef({
       width: 0,
       height: 0,
       x: 0,
       y: 0
     });
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     d({
       x: Math.min(position.x, window.innerWidth - 400 - 20),
       y: Math.min(position.y, window.innerHeight - 500 - 20)
     });
-  }, [position]), (0, React.useEffect)(() => {
+  }, [position]), React.useEffect(() => {
     if (!m) return;
     let e = e => {
         d({
@@ -49,7 +49,7 @@ export function SideChat({
     return document.addEventListener("mousemove", e), document.addEventListener("mouseup", t), () => {
       document.removeEventListener("mousemove", e), document.removeEventListener("mouseup", t);
     };
-  }, [m]), (0, React.useEffect)(() => {
+  }, [m]), React.useEffect(() => {
     if (!p) return;
     let e = e => {
         let t = e.clientX - j.current.x,

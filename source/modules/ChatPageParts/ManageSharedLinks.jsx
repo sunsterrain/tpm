@@ -1,6 +1,6 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { Translation, ChatRuntimeContextApi, ChatUtilitiesApi, JsCookie, xY, ReactHotToast, Locale, DialogApi, LoadingSpinnerApi, ReactIconsFiveGlyphPackApi, ConfirmationButtonApi, ChatPageView41 } from "../ChatPage.jsx";
+import { Translation, ChatRuntimeContextApi, ChatUtilitiesApi, JsCookie, xY, ReactHotToast, Locale, DialogApi, ReactIconsFiveGlyphPackApi, SharedLinkSortIcon } from "../ChatPage.jsx";
 import * as React from "react";
 export function ManageSharedLinks({
   open,
@@ -11,23 +11,23 @@ export function ManageSharedLinks({
       i18n
     } = (0, Translation.z)(),
     n = (0, ChatRuntimeContextApi.s)(),
-    [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(false),
-    [d, c] = (0, React.useState)(null),
-    [u, m] = (0, React.useState)({
+    [i, r] = React.useState(false),
+    [l, o] = React.useState(false),
+    [d, c] = React.useState(null),
+    [u, m] = React.useState({
       [ChatUtilitiesApi.shareTypes.CHAT]: [],
       [ChatUtilitiesApi.shareTypes.PLUGIN]: [],
       [ChatUtilitiesApi.shareTypes.CHARACTER]: [],
       [ChatUtilitiesApi.shareTypes.ARTIFACT]: []
     }),
-    [x, p] = (0, React.useState)(null),
-    [b, j] = (0, React.useState)({}),
-    [v, w] = (0, React.useState)({
+    [x, p] = React.useState(null),
+    [b, j] = React.useState({}),
+    [v, w] = React.useState({
       sortBy: "createdAt",
       order: "desc"
     }),
-    [y, k] = (0, React.useState)(initialType || ChatUtilitiesApi.shareTypes.CHAT);
-  (0, React.useEffect)(() => {
+    [y, k] = React.useState(initialType || ChatUtilitiesApi.shareTypes.CHAT);
+  React.useEffect(() => {
     let t = async () => {
       try {
         r(true), c(null);
@@ -110,7 +110,7 @@ export function ManageSharedLinks({
       }), o(false);
     },
     S = Object.values(b).filter(Boolean).length,
-    L = (0, React.useMemo)(() => [...u[y]].sort((e, t) => "createdAt" === v.sortBy ? "asc" === v.order ? new Date(e.createdAt) - new Date(t.createdAt) : new Date(t.createdAt) - new Date(e.createdAt) : "asc" === v.order ? (t.title || "").localeCompare(e.title || "") : (e.title || "").localeCompare(t.title || "")), [v, u, y]);
+    L = React.useMemo(() => [...u[y]].sort((e, t) => "createdAt" === v.sortBy ? "asc" === v.order ? new Date(e.createdAt) - new Date(t.createdAt) : new Date(t.createdAt) - new Date(e.createdAt) : "asc" === v.order ? (t.title || "").localeCompare(e.title || "") : (e.title || "").localeCompare(t.title || "")), [v, u, y]);
   return <DialogApi.f data-element-id={"manage-shared-links-dialog"} max={true} open={open} setOpen={setOpen} title={Locale.f._({
     id: "4-XAJf"
   })} position={"top"} closeButtonClassName={l ? "opacity-50" : ""}>
@@ -184,13 +184,13 @@ export function ManageSharedLinks({
                               </th>, <th scope={"col"} className={"px-3 py-3.5 text-start text-sm font-semibold text-gray-900 dark:text-white"}>
                                 {<button data-element-id={"manage-shared-links-sort-title-button"} type={"button"} className={"group inline-flex"} onClick={() => O("title")}>
                                     {[<Translation.O id={"MHrjPM"} />, <span className={(0, ChatUtilitiesApi.joinClassNames)("ms-2 flex-none rounded", "title" === v.sortBy && v.order ? "text-gray-700 bg-gray-100 dark:bg-zinc-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-zinc-700" : "invisible text-gray-500 group-hover:visible", "asc" === v.order ? "-scale-y-100" : "")}>
-                                        {<ChatPageView41 className={"h-5 w-5"} aria-hidden={"true"} />}
+                                        {<SharedLinkSortIcon className={"h-5 w-5"} aria-hidden={"true"} />}
                                       </span>]}
                                   </button>}
                               </th>, <th scope={"col"} className={"px-3 py-3.5 text-start text-sm font-semibold text-gray-900 dark:text-white w-[182px]"}>
                                 {<button data-element-id={"manage-shared-links-sort-created-button"} type={"button"} className={"group inline-flex"} onClick={() => O("createdAt")}>
                                     {[<Translation.O id={"4DIWvs"} />, <span className={(0, ChatUtilitiesApi.joinClassNames)("ms-2 flex-none rounded", "createdAt" === v.sortBy && v.order ? "text-gray-700 bg-gray-100 dark:bg-zinc-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-zinc-700" : "invisible text-gray-500 group-hover:visible", "asc" === v.order ? "-scale-y-100" : "")}>
-                                        {<ChatPageView41 className={"h-5 w-5"} aria-hidden={"true"} />}
+                                        {<SharedLinkSortIcon className={"h-5 w-5"} aria-hidden={"true"} />}
                                       </span>]}
                                   </button>}
                               </th>, <th scope={"col"} className={"relative py-3.5 ps-3 pe-0"} />]}

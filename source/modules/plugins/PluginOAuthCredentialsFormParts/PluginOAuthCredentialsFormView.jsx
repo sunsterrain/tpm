@@ -1,6 +1,6 @@
 import { ShieldIcon } from "../../icons/ShieldIcon.jsx";
 import { OpenPackageIcon } from "../../icons/OpenPackageIcon.jsx";
-import { LinguiReact, ChatRuntimeContextApi, OpenPackageIconApi, b, NameView, ShieldIconApi } from "../PluginOAuthCredentialsForm.jsx";
+import { LinguiReact, ChatRuntimeContextApi, b, NameView } from "../PluginOAuthCredentialsForm.jsx";
 export function PluginOAuthCredentialsFormView() {
   let {
       i18n,

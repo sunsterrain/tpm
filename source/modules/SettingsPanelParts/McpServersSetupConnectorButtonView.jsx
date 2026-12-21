@@ -8,7 +8,7 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { WifiIcon } from "../icons/WifiIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { McpConnectorProviderApi, useDraftMCPServersJSON, SkillArchiveUtilitiesApi, ChatUtilitiesApi, MountEffectHookApi, LinguiCore, ThemedButtonApi, WifiIconApi, LinguiReact, CloseIconApi, LoadingSpinnerApi, CheckIconApi, ChatStorageSection12, EditPencilIconApi, et, ChatStorageSection10, ModularGridIconApi, HammerIconApi, ConfirmationButtonApi } from "../SettingsPanel.jsx";
+import { McpConnectorProviderApi, useDraftMCPServersJSON, SkillArchiveUtilitiesApi, ChatUtilitiesApi, LinguiCore, LinguiReact, ChatStorageSection12, et, ChatStorageSection10 } from "../SettingsPanel.jsx";
 import * as React from "react";
 export function McpServersSetupConnectorButtonView({
   onSetupConnector,
@@ -28,12 +28,12 @@ export function McpServersSetupConnectorButtonView({
     {
       allPlugins
     } = (0, SkillArchiveUtilitiesApi.f)(),
-    [v] = (0, React.useState)(savedMCPServersJSON),
-    [y, w] = (0, React.useState)(""),
-    [N, k] = (0, React.useState)(false),
-    [O, C] = (0, React.useState)(false),
-    S = (0, React.useMemo)(() => new Set(Object.keys((0, ChatUtilitiesApi.tryParseJson)(savedMCPServersJSON)?.mcpServers || {})), [savedMCPServersJSON]),
-    _ = (0, React.useMemo)(() => mcpServers.filter(e => S.has(e.id)), [mcpServers, S]);
+    [v] = React.useState(savedMCPServersJSON),
+    [y, w] = React.useState(""),
+    [N, k] = React.useState(false),
+    [O, C] = React.useState(false),
+    S = React.useMemo(() => new Set(Object.keys((0, ChatUtilitiesApi.tryParseJson)(savedMCPServersJSON)?.mcpServers || {})), [savedMCPServersJSON]),
+    _ = React.useMemo(() => mcpServers.filter(e => S.has(e.id)), [mcpServers, S]);
   (0, MountEffectHook)(() => {
     A();
   });

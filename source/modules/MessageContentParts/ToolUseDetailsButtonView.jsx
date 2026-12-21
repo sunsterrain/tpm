@@ -1,5 +1,5 @@
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { LinguiReact, ApplicationConstantsApi, AttachmentAndImageViewerSection4, ChatStorageSection1, AttachmentCommandRuntimeApi, ChatUtilitiesApi, AttachmentParameterUtilitiesApi, MemoryCommandRuntimeSection5, MemoryCommandRuntimeSection4, PluginIconApi, AlertCircleIconApi } from "../MessageContent.jsx";
+import { LinguiReact, ApplicationConstantsApi, AttachmentAndImageViewerSection4, ChatStorageSection1, AttachmentCommandRuntimeApi, ChatUtilitiesApi, AttachmentParameterUtilitiesApi, MemoryCommandRuntimeSection5, MemoryCommandRuntimeSection4, PluginIconApi } from "../MessageContent.jsx";
 export function ToolUseDetailsButtonView({
   toolCall,
   onToolCallClick,

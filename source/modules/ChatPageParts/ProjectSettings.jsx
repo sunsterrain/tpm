@@ -2,7 +2,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { ChatRuntimeContextApi, SessionApi, useSyncSettingsEnabledMap2, HostedUserProviderApi, useMemorySettings2, MemoryCommandRuntimeSection5, uX, ChatUtilitiesApi, InstalledModelsHookApi, UserCharactersHookApi, UuidUtilitiesApi, Locale, ChatStorageSection8, ReactHotToast, WidthHeightView16, Translation, ExamplesFolderLocalizationApi, EditPencilIconApi, FeatureUpgradeNoticeApi, ModelSelectorApi, ConfigurableToggleSwitchApi, TrainingDataFileUploaderApi, AttachmentAndImageViewerApi, DynamicContextEndpointEditorApi, ConfirmationButtonApi, ThemedButtonApi } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, SessionApi, useSyncSettingsEnabledMap2, HostedUserProviderApi, useMemorySettings2, MemoryCommandRuntimeSection5, uX, ChatUtilitiesApi, InstalledModelsHookApi, UserCharactersHookApi, UuidUtilitiesApi, Locale, ChatStorageSection8, ReactHotToast, WidthHeightView16, Translation, ExamplesFolderLocalizationApi, FeatureUpgradeNoticeApi, ModelSelectorApi, TrainingDataFileUploaderApi, AttachmentAndImageViewerApi, DynamicContextEndpointEditorApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
 export function ProjectSettings({
@@ -26,22 +26,22 @@ export function ProjectSettings({
     m = folder?.settings?.assignedAgentID || null,
     x = folder?.settings?.dynamicContextEndpoints || [],
     p = !!folder?.settings?.memoryEnabled,
-    [b, j] = (0, React.useState)(d),
-    [model, setModel] = (0, React.useState)(c),
-    [y, k] = (0, React.useState)(u),
-    [selectedAgentID, setSelectedAgentID] = (0, React.useState)(m),
-    [dynamicContextEndpoints, setDynamicContextEndpoints] = (0, React.useState)(x),
-    [enabled, setEnabled] = (0, React.useState)(p),
-    [M, I] = (0, React.useState)(folder?.title || ""),
-    [A, P] = (0, React.useState)(false),
+    [b, j] = React.useState(d),
+    [model, setModel] = React.useState(c),
+    [y, k] = React.useState(u),
+    [selectedAgentID, setSelectedAgentID] = React.useState(m),
+    [dynamicContextEndpoints, setDynamicContextEndpoints] = React.useState(x),
+    [enabled, setEnabled] = React.useState(p),
+    [M, I] = React.useState(folder?.title || ""),
+    [A, P] = React.useState(false),
     [memorySettings2] = useMemorySettings2({
       ...MemoryCommandRuntimeSection5.l
     }),
     D = memorySettings2?.enableProject ?? MemoryCommandRuntimeSection5.l.enableProject,
-    U = (0, React.useEffectEvent)(() => {
+    U = React.useEffectEvent(() => {
       uX(y);
     });
-  (0, React.useEffect)(() => () => {
+  React.useEffect(() => () => {
     U();
   }, []);
   let R = syncStats?.apis?.blobv2 && cloudTokenPayload && (syncSettingsEnabledMap2.attachments ?? ChatUtilitiesApi.defaultExportSelections.attachments),
@@ -50,8 +50,8 @@ export function ProjectSettings({
       installedModels
     } = (0, InstalledModelsHookApi.f)(),
     [B] = (0, UserCharactersHookApi.f)(null),
-    q = (0, React.useMemo)(() => n?.serverHostConfig?.systemCharacters || [], [n?.serverHostConfig?.systemCharacters]),
-    G = (0, React.useMemo)(() => B ? [...B, ...q] : q, [B, q]),
+    q = React.useMemo(() => n?.serverHostConfig?.systemCharacters || [], [n?.serverHostConfig?.systemCharacters]),
+    G = React.useMemo(() => B ? [...B, ...q] : q, [B, q]),
     K = async () => {
       let e = [];
       return {

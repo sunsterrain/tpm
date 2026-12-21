@@ -86,7 +86,7 @@ var SyncResponseParserSection1 = SyncResponseParserSection1Import;
 var UserCharactersHookApi = UserCharactersHookApiImport;
 var InstalledPluginsHookApi = InstalledPluginsHookApiImport;
 var ExampleChatDataApi = ExampleChatDataApiImport;
-import { handleRemoteResponsesLocalResponses } from "./SessionParts/handleRemoteResponsesLocalResponses.jsx";
+import "./SessionParts/handleRemoteResponsesLocalResponses.jsx";
 import { handleRemoteMessagesLocalMessages } from "./SessionParts/handleRemoteMessagesLocalMessages.jsx";
 var ChatStorageSection6 = ChatStorageSection6Import;
 var ServerHostConfigContextApi = ServerHostConfigContextApiImport;
@@ -98,9 +98,9 @@ let B = "TM_useUserMemories";
 let F = "update-user-memories";
 let x = (0, ChatUtilitiesApi.q_)();
 let R = (e = MemoryCommandRuntimeSection5.u) => {
-  let [t, s] = (0, React.useState)(e),
-    [r, a] = (0, React.useState)(false);
-  (0, React.useEffect)(() => {
+  let [t, s] = React.useState(e),
+    [r, a] = React.useState(false);
+  React.useEffect(() => {
     let e = () => x(async () => {
       let e = await (0, StorageApi.T)().get(B);
       s(Array.isArray(e) ? e : MemoryCommandRuntimeSection5.u), a(true);
@@ -109,17 +109,17 @@ let R = (e = MemoryCommandRuntimeSection5.u) => {
       window.removeEventListener(F, e);
     };
   }, []);
-  let n = (0, React.useCallback)(e => x(async () => {
+  let n = React.useCallback(e => x(async () => {
       let t = await (0, StorageApi.T)().get(B),
         r = Array.isArray(t) ? t : MemoryCommandRuntimeSection5.u,
         a = "function" == typeof e ? e(r) : e;
       s(a), await (0, StorageApi.T)().set(B, a), window.dispatchEvent(new Event(F));
     }), []),
-    o = (0, React.useCallback)(() => x(async () => {
+    o = React.useCallback(() => x(async () => {
       let e = await (0, StorageApi.T)().get(B);
       return Array.isArray(e) ? e : MemoryCommandRuntimeSection5.u;
     }), []),
-    l = (0, React.useCallback)(({
+    l = React.useCallback(({
       entity,
       entityID
     }) => {
@@ -268,13 +268,13 @@ SessionApi = {
     let d = (0, ServerHostConfigContextApi.H)(),
       [syncInitiatedOnDevice, setSyncInitiatedOnDevice] = useSyncInitiatedOnDevice(false),
       [syncStats, setSyncStats] = useSyncStats(null),
-      [F, x] = (0, React.useState)(false),
-      [z, N] = (0, React.useState)(null),
+      [F, x] = React.useState(false),
+      [z, N] = React.useState(null),
       [folderList, setFolderList] = useFolderList([]),
       [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]),
       [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]),
-      [tt, ts] = (0, React.useState)("init"),
-      [tr, ta] = (0, React.useState)({}),
+      [tt, ts] = React.useState("init"),
+      [tr, ta] = React.useState({}),
       [tn, to] = (0, SyncResponseParserSection1.f)([]),
       [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
       [td, tu] = (0, UserCharactersHookApi.f)(null),
@@ -289,14 +289,14 @@ SessionApi = {
         setUserMemories
       } = R(MemoryCommandRuntimeSection5.u),
       [memorySettings, setMemorySettings] = useMemorySettings(MemoryCommandRuntimeSection5.l),
-      t_ = (0, React.useRef)(null),
-      tv = (0, React.useRef)(null),
-      tP = (0, React.useRef)(false),
+      t_ = React.useRef(null),
+      tv = React.useRef(null),
+      tP = React.useRef(false),
       {
         i18n
       } = (0, LinguiReact.z)(),
-      tU = (0, React.useRef)({}),
-      tK = (0, React.useRef)(null),
+      tU = React.useRef({}),
+      tK = React.useRef(null),
       [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(ChatUtilitiesApi.keyboardShortcuts),
       [defaultModel, setDefaultModel] = useDefaultModel(ChatUtilitiesApi.defaultModelId),
       [defaultSystemMessage, setDefaultSystemMessage] = useDefaultSystemMessage(ChatUtilitiesApi.defaultSystemPrompt),
@@ -359,8 +359,8 @@ SessionApi = {
       {
         exampleChats
       } = d || {},
-      s9 = (0, React.useRef)(new EventEmitterAdapterApi.f()),
-      re = (0, React.useMemo)(() => ({
+      s9 = React.useRef(new EventEmitterAdapterApi.f()),
+      re = React.useMemo(() => ({
         fontSize: {
           updater: setFontSize,
           section: "preferences",
@@ -647,7 +647,7 @@ SessionApi = {
           })), rs();
         }
       };
-    (0, SyncResponseParserSection2.f)("local-storage", rt), (0, React.useEffect)(() => {
+    (0, SyncResponseParserSection2.f)("local-storage", rt), React.useEffect(() => {
       let e = e => {
         rt({
           key: e.detail.name
@@ -656,10 +656,10 @@ SessionApi = {
       return window.addEventListener("async-storage-updated", e), () => {
         window.removeEventListener("async-storage-updated", e);
       };
-    }, []), (0, React.useEffect)(() => () => {
+    }, []), React.useEffect(() => () => {
       clearTimeout(t_.current);
     }, []);
-    let rs = (0, React.useCallback)(({
+    let rs = React.useCallback(({
         debounceMs = 3e3
       } = {}) => {
         JsCookie.f.get("typingmindcloud_token") && (t_.current && clearTimeout(t_.current), t_.current = setTimeout(() => {
@@ -685,7 +685,7 @@ SessionApi = {
           }) || console.debug("Sync already in progress, will run again after it");
         }, debounceMs || 3e3), ts("scheduled"));
       }, [setStateUpdateHistory]),
-      rr = (0, React.useCallback)(async () => {
+      rr = React.useCallback(async () => {
         let e,
           t = 0,
           s = 0,
@@ -811,7 +811,7 @@ SessionApi = {
           blobLocationDescription: o
         };
       }, [setFolderList]),
-      ra = (0, React.useCallback)(async (e, {
+      ra = React.useCallback(async (e, {
         resync = false,
         lastSyncBySections
       } = {}) => {
@@ -1396,7 +1396,7 @@ SessionApi = {
         }
         x(false);
       }, [setSyncStats, setFolderList, setDeletedFolderIDs, setDeletedChatIDs, tM, setDeletedPluginIDs, setDeletedMemoryIDs, tu, to, d, N, ts, ta, setSyncInitiatedOnDevice, x, setDeletedCharacterIDs, setDeletedPromptIDs, setStateUpdateHistory, setUserMemories, re, deletedPluginIDs, deletedMemoryIDs, deletedCharacterIDs, deletedPromptIDs, i18n, exampleChats, syncStats, syncSettingsEnabledMap, rr, setDefaultModelParameters, setUserInstalledModelIDs, setProviderSettings, rs]),
-      rn = (0, React.useCallback)(() => handleSyncQueueRefRerunRequestedRef({
+      rn = React.useCallback(() => handleSyncQueueRefRerunRequestedRef({
         syncQueueRef: tv,
         rerunRequestedRef: tP,
         runSync: () => ra(new Date(0), {
@@ -1409,10 +1409,10 @@ SessionApi = {
         },
         startEvenIfRunning: true
       }), [ra, rs]),
-      ro = (0, React.useCallback)(() => ra(syncStats?.lastSyncAt || new Date(0), {
+      ro = React.useCallback(() => ra(syncStats?.lastSyncAt || new Date(0), {
         lastSyncBySections: syncStats?.lastSyncBySections
       }), [syncStats, ra]),
-      rl = (0, React.useCallback)(async () => {
+      rl = React.useCallback(async () => {
         setFontSize("small"), setHiddenButtons(ChatUtilitiesApi.defaultUnpinnedActions), setActionButtonsLabel(true), setUserProfiles([]), setStreaming(true), setAutomaticTitle(true), setTitleGenerationSettings({
           prompt: ChatUtilitiesApi.chatTitlePrompt,
           model: ""
@@ -1425,10 +1425,10 @@ SessionApi = {
           prompt: ApplicationConstantsApi.h
         }), setMemorySettings(MemoryCommandRuntimeSection5.l), setUserMemories([]), setDeletedMemoryIDs([]), setSearchEngine("google"), setDefaultModel(ChatUtilitiesApi.defaultModelId), setDefaultSystemMessage(ChatUtilitiesApi.defaultSystemPrompt), setUserInstalledModelIDs(ChatUtilitiesApi.suggestedModelIds), setModelsSettings({}), setDismissedNewModelIDs([]), setModelPresets([]), setKeyboardShortcuts(ChatUtilitiesApi.keyboardShortcuts), setCustomModels([]), setLatestSeenUpdate(null), setCustomSearchEngineID(""), setCustomSearchAPIKey(""), setUserPluginSettings({}), setCharacterSettings({}), setPinnedCharacterOrder(null), setPinnedCharacterLayout("list"), setPromptSettings({}), setExtensionURLs([]), setProviderSettings({}), setLicenseKey(""), setSentFirstMessage(false), setDismissedOnboarding(false), setSoundMode(true), setReopenPreviousChat(false), setAutoArchiveOldChats(""), setAutoDeleteArchivedChats(""), setCustomNumberMessagesToLoad(ChatUtilitiesApi.VI), sW(ChatUtilitiesApi.FA), setSidebarColorHue(ChatUtilitiesApi.zB), setCompactSidebarLine(false), setSidebarWidth(""), setContentWidth(ApplicationConstantsApi.j), tI([]), setDefaultModelParameters(ChatUtilitiesApi.defaultModelParameters);
       }, [setFontSize, setHiddenButtons, setActionButtonsLabel, setUserProfiles, setStreaming, setAutomaticTitle, setTitleGenerationSettings, setSideChatSettings, setSuggestKeywords, setContextSummarySettings, setFinalizeResponseSettings, setMemorySettings, setUserMemories, setDeletedMemoryIDs, setSearchEngine, setDefaultModel, setDefaultSystemMessage, setDefaultModelParameters, setUserInstalledModelIDs, setModelsSettings, setDismissedNewModelIDs, setModelPresets, setKeyboardShortcuts, setCustomModels, setLatestSeenUpdate, setCustomSearchEngineID, setCustomSearchAPIKey, setUserPluginSettings, setCharacterSettings, setPinnedCharacterOrder, setPinnedCharacterLayout, setPromptSettings, setExtensionURLs, setProviderSettings, setLicenseKey, setSentFirstMessage, setDismissedOnboarding, setSoundMode, setReopenPreviousChat, setAutoArchiveOldChats, setAutoDeleteArchivedChats, setCustomNumberMessagesToLoad, sW, setSidebarColorHue, setCompactSidebarLine, setSidebarWidth, setContentWidth, tI]);
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       window.__SYNC_WITH_LATEST_VALUES = ro;
     }, [ro]);
-    let ri = (0, React.useMemo)(() => ({
+    let ri = React.useMemo(() => ({
       syncLoading: F,
       syncError: z,
       syncStats,
@@ -1444,7 +1444,7 @@ SessionApi = {
     }), [F, z, syncStats, setSyncStats, ro, rn, rs, tt, tr, lastVerifiedToken, s9, rl]);
     return <V.Provider value={ri}>{children}</V.Provider>;
   },
-  S: () => (0, React.useContext)(V)
+  S: () => React.useContext(V)
 };
 export { SessionApi, SessionSection1 };
 export { ChatStorageSection5, N, handleUploadsPatchesEnabled, ChatStorageSection17, q };

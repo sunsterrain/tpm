@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { HeadlessuiReact, ChatUtilitiesApi, PluginIconApi, ChatStorageSection1, ConfigurableToggleSwitchApi } from "../ChatPage.jsx";
+import { HeadlessuiReact, ChatUtilitiesApi, PluginIconApi, ChatStorageSection1 } from "../ChatPage.jsx";
 export function PluginsNavPluginMenuItemView({
   plugin,
   enabledPluginsMap,

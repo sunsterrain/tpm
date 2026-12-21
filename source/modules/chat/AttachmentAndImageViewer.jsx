@@ -70,7 +70,7 @@ function ProgressNameView({
 let c = (0, React.createContext)({
   attachmentRegistry: {}
 });
-let d = () => (0, React.useContext)(c);
+let d = () => React.useContext(c);
 AttachmentAndImageViewerSection4 = {
   U: function ({
     attachmentRegistry,
@@ -78,7 +78,7 @@ AttachmentAndImageViewerSection4 = {
     onViewImage,
     children
   }) {
-    let s = (0, React.useMemo)(() => ({
+    let s = React.useMemo(() => ({
       attachmentRegistry: attachmentRegistry || {},
       onViewAttachment,
       onViewImage
@@ -234,23 +234,23 @@ AttachmentAndImageViewerSection2 = {
       } = (0, AttachmentBlobUrlHookSection1.f)(attachment),
       z = attachment ? blobURL || attachment.metadata?.base64 : src,
       B = !loading && !z,
-      divRef = (0, React.useRef)(null),
-      imgRef = (0, React.useRef)(null),
-      S = (0, React.useRef)(new Map()),
-      I = (0, React.useRef)(null),
-      D = (0, React.useRef)(null),
-      [_, T] = (0, React.useState)(b),
-      [O, A] = (0, React.useState)(false),
-      [H, P] = (0, React.useState)(false),
-      [V, $] = (0, React.useState)("loading"),
-      [F, K] = (0, React.useState)(false),
-      [show, setShow] = (0, React.useState)(true),
-      X = (0, React.useCallback)(() => setShow(false), []),
+      divRef = React.useRef(null),
+      imgRef = React.useRef(null),
+      S = React.useRef(new Map()),
+      I = React.useRef(null),
+      D = React.useRef(null),
+      [_, T] = React.useState(b),
+      [O, A] = React.useState(false),
+      [H, P] = React.useState(false),
+      [V, $] = React.useState("loading"),
+      [F, K] = React.useState(false),
+      [show, setShow] = React.useState(true),
+      X = React.useCallback(() => setShow(false), []),
       Y = name || alt || d({
         id: "hG89Ed"
       }),
       Q = _.scale > 1,
-      q = (0, React.useCallback)(({
+      q = React.useCallback(({
         clientX,
         clientY
       }) => {
@@ -260,7 +260,7 @@ AttachmentAndImageViewerSection2 = {
           y: clientY - r.top - r.height / 2
         };
       }, []),
-      J = (0, React.useCallback)(({
+      J = React.useCallback(({
         nextView,
         animated
       }) => {
@@ -278,7 +278,7 @@ AttachmentAndImageViewerSection2 = {
           }
         })));
       }, []),
-      ee = (0, React.useCallback)(e => {
+      ee = React.useCallback(e => {
         A(true), T(t => {
           let r = divRef.current,
             a = imgRef.current;
@@ -302,10 +302,10 @@ AttachmentAndImageViewerSection2 = {
           }) : t;
         });
       }, []),
-      et = (0, React.useCallback)(() => {
+      et = React.useCallback(() => {
         A(true), T(b);
       }, []);
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       let e = e => {
           e.metaKey || e.ctrlKey || e.altKey || "loaded" === V && ("+" === e.key || "=" === e.key ? ee(1.5) : "-" === e.key ? ee(1 / 1.5) : "0" === e.key && et());
         },
@@ -315,7 +315,7 @@ AttachmentAndImageViewerSection2 = {
       return window.addEventListener("keydown", e), window.addEventListener("resize", t), () => {
         window.removeEventListener("keydown", e), window.removeEventListener("resize", t);
       };
-    }, [V, ee, et]), (0, React.useEffect)(() => {
+    }, [V, ee, et]), React.useEffect(() => {
       let e = divRef.current;
       if (!e) return;
       let t = t => {
@@ -477,9 +477,9 @@ AttachmentAndImageViewerApi = {
       {
         getImageProps
       } = z(),
-      [D, _] = (0, React.useState)(false),
-      [T, O] = (0, React.useState)(""),
-      inputRef = (0, React.useRef)(null),
+      [D, _] = React.useState(false),
+      [T, O] = React.useState(""),
+      inputRef = React.useRef(null),
       H = (0, FileFormatAndMimeUtilitiesApi.F)(attachmentFile),
       P = (0, FileFormatAndMimeUtilitiesApi.E)(attachmentFile),
       V = attachmentFile.metadata?.name || (P ? R({
@@ -489,7 +489,7 @@ AttachmentAndImageViewerApi = {
       })),
       $ = attachmentFile.metadata || {},
       F = Number.isFinite(uploadProgress);
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       D && inputRef.current && (inputRef.current.focus(), inputRef.current.select());
     }, [D]);
     let K = () => {
@@ -525,7 +525,7 @@ AttachmentAndImageViewerApi = {
           }));
         }
       },
-      Y = (0, React.useMemo)(() => attachmentFile?.metadata?.estimatedTokens && model && showEstimatedCost ? (0, ChatUtilitiesApi.hc)(attachmentFile.metadata.estimatedTokens, model, modelInfo) : 0, [attachmentFile?.metadata?.estimatedTokens, model, showEstimatedCost, modelInfo]),
+      Y = React.useMemo(() => attachmentFile?.metadata?.estimatedTokens && model && showEstimatedCost ? (0, ChatUtilitiesApi.hc)(attachmentFile.metadata.estimatedTokens, model, modelInfo) : 0, [attachmentFile?.metadata?.estimatedTokens, model, showEstimatedCost, modelInfo]),
       Q = ({
         blobURL,
         error,

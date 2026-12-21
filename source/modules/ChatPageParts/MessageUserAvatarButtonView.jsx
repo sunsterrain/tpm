@@ -1,5 +1,5 @@
 import { UserFilledIcon } from "../icons/UserFilledIcon.jsx";
-import { Translation, UserFilledIconApi, WidthHeightView10, ResolvedImageAndCharacterAvatarApi, PluginIconApi, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, ApplicationConstantsApi } from "../ChatPage.jsx";
+import { Translation, WidthHeightView10, ResolvedImageAndCharacterAvatarApi, PluginIconApi, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, ApplicationConstantsApi } from "../ChatPage.jsx";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function MessageUserAvatarButtonView({

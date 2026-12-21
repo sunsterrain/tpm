@@ -14,10 +14,10 @@ export function ProvidersProviderSettingsView({
       i18n,
       _: u
     } = (0, LinguiReact.z)(),
-    [c, h] = (0, React.useState)({}),
-    [f, p] = (0, React.useState)({}),
-    [g, m] = (0, React.useState)({}),
-    y = (0, React.useMemo)(() => (providers || []).filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
+    [c, h] = React.useState({}),
+    [f, p] = React.useState({}),
+    [g, m] = React.useState({}),
+    y = React.useMemo(() => (providers || []).filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
     b = ({
       providerID,
       loading

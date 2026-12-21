@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { UserCharactersHookApi, ChatRuntimeContextApi, Translation, ChatUtilitiesApi, Locale, ReactHotToast, dG, JsCookie, ApiErrorTranslationsApi, DialogApi, LoadingSpinnerApi, ReactIconsLargeSolidPackApi } from "../ChatPage.jsx";
+import { UserCharactersHookApi, ChatRuntimeContextApi, Translation, ChatUtilitiesApi, Locale, ReactHotToast, dG, JsCookie, ApiErrorTranslationsApi, DialogApi, ReactIconsLargeSolidPackApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as NextRouter from "next/router";
 import { CurrentCharacter } from "./CurrentCharacter.jsx";
@@ -9,10 +9,10 @@ export function ImportAgentsDialog({
   selectCharacter
 }) {
   let [a, n] = (0, UserCharactersHookApi.f)(null),
-    [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(false),
-    [d, c] = (0, React.useState)(null),
-    [u, m] = (0, React.useState)(null),
+    [i, r] = React.useState(false),
+    [l, o] = React.useState(false),
+    [d, c] = React.useState(null),
+    [u, m] = React.useState(null),
     x = (0, NextRouter.useRouter)(),
     p = (0, ChatRuntimeContextApi.s)(),
     {
@@ -25,7 +25,7 @@ export function ImportAgentsDialog({
         shallow: true
       });
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     open && (x?.query?.import_character ? y(x?.query?.import_character) : x?.query?.character && y(x?.query?.character));
   }, [open]);
   let v = async (e = []) => {

@@ -1,14 +1,14 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
-import { Translation, testimonials, ChatUtilitiesApi, ArrowRightIconApi, HandleAltView, SiteLocaleHookSection1 } from "../ChatPage.jsx";
+import { Translation, testimonials, ChatUtilitiesApi, HandleAltView, SiteLocaleHookSection1 } from "../ChatPage.jsx";
 import * as React from "react";
 export function TestimonialsCarousel() {
   let {
       _: e
     } = (0, Translation.z)(),
-    [t, s] = (0, React.useState)(0),
-    [a, n] = (0, React.useState)(6),
+    [t, s] = React.useState(0),
+    [a, n] = React.useState(6),
     i = Math.ceil(testimonials.length / a);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     let e = () => {
       n(window.innerWidth <= 650 ? 1 : window.innerWidth <= 1024 ? 4 : 6);
     };

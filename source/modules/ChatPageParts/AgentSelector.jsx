@@ -1,6 +1,6 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import * as React from "react";
-import { HeadlessuiReact2, ResolvedImageAndCharacterAvatarApi, Translation, ModelSelectorSection1, Locale, uV, CheckIconApi } from "../ChatPage.jsx";
+import { HeadlessuiReact2, ResolvedImageAndCharacterAvatarApi, Translation, ModelSelectorSection1, Locale, uV } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function AgentSelector({
   allAgents,
@@ -9,9 +9,9 @@ export function AgentSelector({
   disabled,
   size
 }) {
-  let [i, r] = (0, React.useState)(""),
+  let [i, r] = React.useState(""),
     l = allAgents.find(e => e.id === selectedAgentID) || allAgents[0],
-    o = (0, React.useMemo)(() => "" === i ? allAgents : allAgents.filter(e => e?.title?.toLowerCase().includes(i.toLowerCase())), [allAgents, i]);
+    o = React.useMemo(() => "" === i ? allAgents : allAgents.filter(e => e?.title?.toLowerCase().includes(i.toLowerCase())), [allAgents, i]);
   return <HeadlessuiReact2.x value={l} onChange={e => {
     e && (setSelectedAgentID(e?.id), r(""));
   }} onClose={() => r("")} disabled={disabled || 0 === allAgents.length}>

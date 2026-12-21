@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { useStreaming, useEnhancedRendering, useCustomNumberMessagesToLoad, ChatUtilitiesApi, useEnableFloatingToolbar, useFloatingToolbarPosition, ConfigurableToggleSwitchApi, LinguiCore, LinguiReact } from "../SettingsPanel.jsx";
+import { useStreaming, useEnhancedRendering, useCustomNumberMessagesToLoad, ChatUtilitiesApi, useEnableFloatingToolbar, useFloatingToolbarPosition, LinguiCore, LinguiReact } from "../SettingsPanel.jsx";
 export function SettingsDisplayStreamToggleView() {
   let [streaming, setStreaming] = useStreaming(true),
     [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true),

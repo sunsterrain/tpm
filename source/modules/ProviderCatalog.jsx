@@ -67,7 +67,7 @@ providers.map(({
   ...t,
   settingDefinitions: (t.settingDefinitions || []).filter(e => "useTypingMindProxy" !== e.name)
 }));
-import { calculateTokenCost } from "./ProviderCatalogParts/calculateTokenCost.jsx";
+import "./ProviderCatalogParts/calculateTokenCost.jsx";
 import { createModelPricing } from "./ProviderCatalogParts/modelPricing.jsx";
 let modelPricing = createModelPricing();
 let M = e => {

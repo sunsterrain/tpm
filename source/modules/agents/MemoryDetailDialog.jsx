@@ -79,7 +79,7 @@ MemoryDetailDialogApi = {
     open,
     setOpen
   }) {
-    let u = (0, React.useMemo)(() => (0, MemoryCommandRuntimeSection4.i)(memory), [memory]),
+    let u = React.useMemo(() => (0, MemoryCommandRuntimeSection4.i)(memory), [memory]),
       [g] = (0, UserCharactersHookApi.f)(null),
       [folderList] = useFolderList([]),
       w = (0, ChatRuntimeContextApi.s)(),

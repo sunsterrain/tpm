@@ -55,24 +55,24 @@ PluginImportDialogApi = {
     chatPlugins = [],
     onImport
   }) {
-    let [b, j] = (0, React.useState)(false),
-      [v, y] = (0, React.useState)(null),
-      [w, k] = (0, React.useState)(null),
+    let [b, j] = React.useState(false),
+      [v, y] = React.useState(null),
+      [w, k] = React.useState(null),
       _ = (0, NextRouter.useRouter)(),
       [N, S] = (0, InstalledPluginsHookApi.f)(null),
       {
         i18n
       } = (0, LinguiReact.z)(),
       O = (0, ChatRuntimeContextApi.s)(),
-      I = (0, React.useMemo)(() => [...chatPlugins, ...(N || [])], [chatPlugins, N]);
-    (0, React.useEffect)(() => {
+      I = React.useMemo(() => [...chatPlugins, ...(N || [])], [chatPlugins, N]);
+    React.useEffect(() => {
       open ? f ? T(f) : (T(_?.query?.import_plugin), _.replace({
         pathname: "/"
       }, void 0, {
         shallow: true
       })) : y(null);
     }, [open, f]);
-    let P = (0, React.useMemo)(() => !!v && !!I.find(e => e.id === v.data.id), [v, I]),
+    let P = React.useMemo(() => !!v && !!I.find(e => e.id === v.data.id), [v, I]),
       T = async e => {
         if (e) {
           if (j(true), k(""), PluginImportAndValidationApi.GITHUB_PLUGIN_REGEX.test(e)) try {

@@ -1,7 +1,7 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import { ProviderSettingsHookApi, useSentFirstMessage, useDismissedOnboarding, HostedUserProviderApi, SidebarThemeHookApi, ApplicationConstantsApi, InteractionHooksApi, Locale, ChatUtilitiesApi, c9, CheckIconApi, Translation, SidebarIconButtonSection1, AttachmentAndImageViewerSection3, ConfirmationButtonApi, CloseIconApi, ConfettiExplosion, MermaidViewSection2 } from "../ChatPage.jsx";
+import { ProviderSettingsHookApi, useSentFirstMessage, useDismissedOnboarding, HostedUserProviderApi, SidebarThemeHookApi, ApplicationConstantsApi, InteractionHooksApi, Locale, ChatUtilitiesApi, c9, Translation, SidebarIconButtonSection1, AttachmentAndImageViewerSection3, ConfettiExplosion, MermaidViewSection2 } from "../ChatPage.jsx";
 import * as React from "react";
 export function OnboardingChecklist({
   setOpenAPIKeysPopup,
@@ -18,10 +18,10 @@ export function OnboardingChecklist({
     {
       cloudTokenPayload
     } = (0, HostedUserProviderApi.y)(),
-    [u, m] = (0, React.useState)(false),
+    [u, m] = React.useState(false),
     [x] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
     p = !!cloudTokenPayload?.user,
-    [b, j] = (0, React.useState)(false),
+    [b, j] = React.useState(false),
     v = (0, InteractionHooksApi.l)(),
     w = Math.round(new Date("2024-09-03").getTime() / 1e3),
     y = [{
@@ -60,7 +60,7 @@ export function OnboardingChecklist({
   y.sort((e, t) => e.value && !t.value ? -1 : !e.value && t.value ? 1 : 0);
   let k = y.length + 1,
     N = 1 + y.filter(e => e.value).length;
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     v || (j(true), setTimeout(() => {
       j(false);
     }, 4e3));

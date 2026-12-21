@@ -1,13 +1,13 @@
 import { BookIcon } from "../icons/BookIcon.jsx";
 import * as React from "react";
-import { MemoryCommandRuntimeSection4, HeadlessuiReact4, BookIconApi, Translation, Locale, MemoryDetailDialogApi } from "../ChatPage.jsx";
+import { MemoryCommandRuntimeSection4, HeadlessuiReact4, Translation, Locale, MemoryDetailDialogApi } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function AgentMemoriesPopoverView({
   memories = [],
   showCount = false
 }) {
-  let [memory, setMemory] = (0, React.useState)(null),
-    n = (0, React.useMemo)(() => memories.map(e => ({
+  let [memory, setMemory] = React.useState(null),
+    n = React.useMemo(() => memories.map(e => ({
       memory: e,
       metadata: (0, MemoryCommandRuntimeSection4.i)(e)
     })), [memories]);

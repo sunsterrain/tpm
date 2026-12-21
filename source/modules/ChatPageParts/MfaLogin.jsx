@@ -3,7 +3,7 @@ import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { Translation, MountEffectHookApi, MfaVerificationFormSection1, av, SimplewebauthnBrowser, AccountFormStylesApi, ChatUtilitiesApi, ThemedButtonApi, LoadingSpinnerApi, ShieldIconApi, WarningTriangleIconApi, MfaVerificationFormApi } from "../ChatPage.jsx";
+import { Translation, MfaVerificationFormSection1, av, SimplewebauthnBrowser, AccountFormStylesApi, ChatUtilitiesApi, MfaVerificationFormApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function MfaLogin({
@@ -18,19 +18,19 @@ export function MfaLogin({
   let {
       _: l
     } = (0, Translation.z)(),
-    [loading, setLoading] = (0, React.useState)(false),
-    [c, u] = (0, React.useState)(null),
-    [m, x] = (0, React.useState)(false),
-    [p, f] = (0, React.useState)(null),
-    [b, j] = (0, React.useState)(false),
+    [loading, setLoading] = React.useState(false),
+    [c, u] = React.useState(null),
+    [m, x] = React.useState(false),
+    [p, f] = React.useState(null),
+    [b, j] = React.useState(false),
     v = !methods || methods.includes("totp"),
-    [w, y] = (0, React.useState)(v ? "totp" : "recovery_code"),
+    [w, y] = React.useState(v ? "totp" : "recovery_code"),
     k = !methods || methods.includes("recovery_code"),
-    [N, C] = (0, React.useState)(v),
-    [_, O] = (0, React.useState)(false),
-    [S, L] = (0, React.useState)(false),
-    [M, I] = (0, React.useState)(false),
-    [A, P] = (0, React.useState)(null);
+    [N, C] = React.useState(v),
+    [_, O] = React.useState(false),
+    [S, L] = React.useState(false),
+    [M, I] = React.useState(false),
+    [A, P] = React.useState(null);
   (0, MountEffectHook)(() => {
     let e = (0, MfaVerificationFormSection1.h)();
     O(e), L(true), e && !v && methods?.includes("passkey") && B({

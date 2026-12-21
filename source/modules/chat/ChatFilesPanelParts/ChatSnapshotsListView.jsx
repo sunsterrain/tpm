@@ -1,20 +1,20 @@
 import { CloudFilledIcon } from "../../icons/CloudFilledIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { HostedUserProviderApi, JsCookie, ToolboxSection3, ChatUtilitiesApi, SnapshotErrorTranslationsApi, LinguiCore, U, LoadingSpinnerApi, LinguiReact, CloudFilledIconApi } from "../ChatFilesPanel.jsx";
+import { HostedUserProviderApi, JsCookie, ToolboxSection3, ChatUtilitiesApi, SnapshotErrorTranslationsApi, LinguiCore, U, LinguiReact } from "../ChatFilesPanel.jsx";
 export function ChatSnapshotsListView({
   chatID,
   onRequestCloudLogin,
   onViewSnapshot
 }) {
-  let [d, r] = (0, React.useState)(false),
-    [c, x] = (0, React.useState)(null),
-    [h, f] = (0, React.useState)([]),
+  let [d, r] = React.useState(false),
+    [c, x] = React.useState(null),
+    [h, f] = React.useState([]),
     {
       cloudTokenPayload
     } = (0, HostedUserProviderApi.y)(),
     p = !!cloudTokenPayload;
-  return ((0, React.useEffect)(() => {
+  return (React.useEffect(() => {
     p && chatID && (async () => {
       try {
         let t;

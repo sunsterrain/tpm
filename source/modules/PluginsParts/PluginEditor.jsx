@@ -6,14 +6,14 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { OpenBookIcon } from "../icons/OpenBookIcon.jsx";
 import { renderPluginsEditorModeTab } from "./PluginEditorViews/PluginsEditorModeTab.jsx";
-import { LinguiReact, ec, ChatRuntimeContextApi, ToolboxSection5, PluginImportAndValidationApi, ModelResponseSection8, ChatStorageSection1, eu, ChatUtilitiesApi, ApiErrorTranslationsApi, ReactHotToast, UuidUtilitiesApi, OpenBookIconApi, AccountFormStylesApi, ThemedButtonApi, CloseIconApi, LoadingSpinnerApi, ChatStorageSection13, ConfirmationButtonApi, OverlappingSquaresIconApi, CheckIconApi, TabBarApi, ChevronRightIconApi, StyledTextInputApi, PluginIconApi, ImageUploaderApi, StyledTextareaApi, ThemedBadgeApi, PrefixedSelectApi, PluginsPermissionCheckboxView, DynamicContextEndpointEditorApi, ChatStorageSection12 } from "../Plugins.jsx";
+import { LinguiReact, ec, ChatRuntimeContextApi, ToolboxSection5, PluginImportAndValidationApi, ModelResponseSection8, ChatStorageSection1, eu, ChatUtilitiesApi, ApiErrorTranslationsApi, ReactHotToast, UuidUtilitiesApi, AccountFormStylesApi, ChatStorageSection13, ChatStorageSection12 } from "../Plugins.jsx";
 import * as React from "react";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
-import { PluginsOauthDocsLinkView } from "./PluginsOauthDocsLinkView.jsx";
-import { PluginFunctions } from "./PluginFunctions.jsx";
-import { PluginsJsonDocsLinkView } from "./PluginsJsonDocsLinkView.jsx";
+import "./ParserOverridingErrorMessageView.jsx";
+import "./PluginsOauthDocsLinkView.jsx";
+import "./PluginFunctions.jsx";
+import "./PluginsJsonDocsLinkView.jsx";
 import { PluginsPreviewSettingsButtonView } from "./PluginsPreviewSettingsButtonView.jsx";
 export function PluginEditor({
   plugin,
@@ -40,8 +40,8 @@ export function PluginEditor({
       ...t,
       label: labelMsg ? i18n._(labelMsg) : t.label
     })),
-    [plugin2, setPlugin2] = (0, React.useState)(null),
-    [z, H] = (0, React.useState)(null),
+    [plugin2, setPlugin2] = React.useState(null),
+    [z, H] = React.useState(null),
     G = [{
       id: "manually",
       label: U({
@@ -53,20 +53,20 @@ export function PluginEditor({
         id: "legu7S"
       })
     }],
-    [q, V] = (0, React.useState)("manually"),
-    [Q, X] = (0, React.useState)(plugin.pluginFunctions || []),
-    [permissions, setPermissions] = (0, React.useState)(plugin.permissions || []),
-    [ex, ep] = (0, React.useState)(plugin.title),
-    [eh, eg] = (0, React.useState)(plugin.iconURL),
-    [ef, ej] = (0, React.useState)(plugin.overviewMarkdown),
-    [eb, ev] = (0, React.useState)(plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null),
-    [dynamicContextEndpoints, setDynamicContextEndpoints] = (0, React.useState)(plugin.dynamicContextEndpoints || []),
-    [ey, eN] = (0, React.useState)(plugin.authenticationType || "AUTH_TYPE_NONE"),
-    [oauthConfig, setOauthConfig] = (0, React.useState)(plugin.oauthConfig || null),
-    [sharedOAuthConnectionID, setSharedOAuthConnectionID] = (0, React.useState)(plugin.sharedOAuthConnectionID || null),
-    [error, setError] = (0, React.useState)(null),
-    [eA, eE] = (0, React.useState)(null),
-    [eL, eI] = (0, React.useState)(plugin ? JSON.stringify(plugin, null, 2) : ""),
+    [q, V] = React.useState("manually"),
+    [Q, X] = React.useState(plugin.pluginFunctions || []),
+    [permissions, setPermissions] = React.useState(plugin.permissions || []),
+    [ex, ep] = React.useState(plugin.title),
+    [eh, eg] = React.useState(plugin.iconURL),
+    [ef, ej] = React.useState(plugin.overviewMarkdown),
+    [eb, ev] = React.useState(plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null),
+    [dynamicContextEndpoints, setDynamicContextEndpoints] = React.useState(plugin.dynamicContextEndpoints || []),
+    [ey, eN] = React.useState(plugin.authenticationType || "AUTH_TYPE_NONE"),
+    [oauthConfig, setOauthConfig] = React.useState(plugin.oauthConfig || null),
+    [sharedOAuthConnectionID, setSharedOAuthConnectionID] = React.useState(plugin.sharedOAuthConnectionID || null),
+    [error, setError] = React.useState(null),
+    [eA, eE] = React.useState(null),
+    [eL, eI] = React.useState(plugin ? JSON.stringify(plugin, null, 2) : ""),
     {
       links
     } = (0, ChatRuntimeContextApi.s)().serverHostConfig || {},
@@ -85,11 +85,11 @@ export function PluginEditor({
       };
       return ((0, PluginImportAndValidationApi.validateHTTPAction)(e), httpActionTestFunction) ? await httpActionTestFunction(e, a) : await (0, ModelResponseSection8.f)(e, a);
     },
-    eM = (0, React.useMemo)(() => (0, ChatStorageSection1.f)({
+    eM = React.useMemo(() => (0, ChatStorageSection1.f)({
       ...plugin,
       pluginFunctions: Q
     }), [Q, plugin]),
-    eR = (0, React.useCallback)(() => {
+    eR = React.useCallback(() => {
       let t, title, iconURL, overviewMarkdown, userSettings, authenticationType, r, d, o, c, pluginFunctions, m;
       if ("json" === q) try {
         let e = JSON.parse(eL);
@@ -181,14 +181,14 @@ export function PluginEditor({
       }
     },
     ez = [...(0, PluginImportAndValidationApi.parsedVariablesFromSpec)(null, eb), ...extraHTTPActionVariables, ...("AUTH_TYPE_OAUTH" === ey ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : [])],
-    eY = (0, React.useMemo)(() => {
+    eY = React.useMemo(() => {
       try {
         return eR();
       } catch (e) {
         return null;
       }
     }, [eR]),
-    eH = (0, React.useMemo)(() => plugin2 && (0, FastJsonStableStringify.default)(eY) !== (0, FastJsonStableStringify.default)(plugin2), [eY, plugin2]),
+    eH = React.useMemo(() => plugin2 && (0, FastJsonStableStringify.default)(eY) !== (0, FastJsonStableStringify.default)(plugin2), [eY, plugin2]),
     eK = () => {
       let e;
       try {

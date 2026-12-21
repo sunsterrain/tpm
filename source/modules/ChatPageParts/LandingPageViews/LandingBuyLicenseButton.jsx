@@ -1,6 +1,6 @@
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { Translation, ThemedButtonApi, ArrowRightIconApi, ChatPageView39, ContentSectionClassNameTitleSectionClassNameView, SiteLocaleHookSection1, DelayView } from "../../ChatPage.jsx";
+import { Translation, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, SiteLocaleHookSection1, DelayView } from "../../ChatPage.jsx";
 import { ReverseDurationView } from "../ReverseDurationView.jsx";
 export function renderLandingBuyLicenseButton({
   p,
@@ -22,7 +22,7 @@ export function renderLandingBuyLicenseButton({
           id: "Wc4YZZ"
         }), <ArrowRightIcon className={"group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0"} />]}
                 </ThemedButton>]}
-            </div>, <ChatPageView39>
+            </div>, <FeatureGrid>
               {[<ContentSectionClassNameTitleSectionClassNameView title={m({
         id: "hOiMDD"
       })} description={m({
@@ -106,6 +106,6 @@ export function renderLandingBuyLicenseButton({
                         </div>)}
                     </DelayView>}
                 </ContentSectionClassNameTitleSectionClassNameView>]}
-            </ChatPageView39>]}
+            </FeatureGrid>]}
         </div>;
 }

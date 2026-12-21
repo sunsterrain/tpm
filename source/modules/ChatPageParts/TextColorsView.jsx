@@ -10,8 +10,8 @@ export function TextColorsView({
   sparklesCount = 10,
   ...n
 }) {
-  let [i, r] = (0, React.useState)([]);
-  return (0, React.useEffect)(() => {
+  let [i, r] = React.useState([]);
+  return React.useEffect(() => {
     let e = () => {
       let e = `${100 * Math.random()}%`,
         s = `${100 * Math.random()}%`,

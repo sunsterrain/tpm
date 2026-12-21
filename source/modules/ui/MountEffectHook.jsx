@@ -4,7 +4,7 @@ let MountEffectHookApi;
 var React = ReactImport;
 MountEffectHookApi = {
   f: function (e) {
-    (0, React.useEffect)(e, []);
+    React.useEffect(e, []);
   }
 };
 export { MountEffectHookApi };

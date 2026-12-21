@@ -1,7 +1,7 @@
 import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { useMemorySettings, MemoryCommandRuntimeSection5, ConfigurableToggleSwitchApi, GlobeIconApi, LinguiCore, ChatbotIconApi, MemoryDetailDialogSection1 } from "../Memories.jsx";
+import { useMemorySettings, MemoryCommandRuntimeSection5, LinguiCore, MemoryDetailDialogSection1 } from "../Memories.jsx";
 export function SettingsMemoryGlobalToggleView() {
   let [memorySettings, setMemorySettings] = useMemorySettings({
       ...MemoryCommandRuntimeSection5.l

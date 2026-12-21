@@ -1,7 +1,7 @@
 import * as React from "react";
 import { h, n, d, i, c, o, LinguiCore, m, u, handleLocaleRenderCount } from "../DocumentPreview.jsx";
 export function createDocumentPreviewView() {
-  return (0, React.forwardRef)(function ({
+  return React.forwardRef(function ({
     src,
     title,
     blob,
@@ -9,9 +9,9 @@ export function createDocumentPreviewView() {
     onPageChange,
     onError
   }, w) {
-    let iframeRef = (0, React.useRef)(null),
-      [v, j] = (0, React.useState)(!1);
-    return (0, React.useImperativeHandle)(w, () => ({
+    let iframeRef = React.useRef(null),
+      [v, j] = React.useState(!1);
+    return React.useImperativeHandle(w, () => ({
       scrollToPage(e) {
         h({
           iframe: iframeRef.current,
@@ -21,7 +21,7 @@ export function createDocumentPreviewView() {
           }
         });
       }
-    }), []), (0, React.useEffect)(() => {
+    }), []), React.useEffect(() => {
       let e = e => {
         if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
         let t = function (e) {
@@ -51,11 +51,11 @@ export function createDocumentPreviewView() {
         t?.type === n ? j(!0) : t?.type === i ? onLoad(t.pageCount) : t?.type === o ? onPageChange(t.page) : t?.type === d && onError();
       };
       return window.addEventListener("message", e), () => window.removeEventListener("message", e);
-    }, [onLoad, onPageChange, onError]), (0, React.useEffect)(() => {
+    }, [onLoad, onPageChange, onError]), React.useEffect(() => {
       if (v) return;
       let e = setTimeout(onError, 15e3);
       return () => clearTimeout(e);
-    }, [v, onError]), (0, React.useEffect)(() => {
+    }, [v, onError]), React.useEffect(() => {
       if (!v || !blob) return;
       let e = !1;
       return blob.arrayBuffer().then(t => {

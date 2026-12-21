@@ -10,20 +10,20 @@ export function CloudLoginCaptchaView({
   let {
       _: a
     } = (0, LinguiReact.z)(),
-    [d, o] = (0, React.useState)(null),
-    iframeRef = (0, React.useRef)(null),
-    m = (0, React.useRef)(null),
-    [x, f] = (0, React.useState)("loading"),
-    [h, p] = (0, React.useState)(0);
-  if ((0, React.useEffect)(() => {
+    [d, o] = React.useState(null),
+    iframeRef = React.useRef(null),
+    m = React.useRef(null),
+    [x, f] = React.useState("loading"),
+    [h, p] = React.useState(0);
+  if (React.useEffect(() => {
     o(new URL(`${(0, ChatUtilitiesApi.resolveApiOrigin)()}/captcha-frame`, window.location.href));
-  }, []), d && ((0, ReactDom.preconnect)(d.origin), (0, ReactDom.preconnect)("https://challenges.cloudflare.com")), (0, React.useEffect)(() => {
+  }, []), d && ((0, ReactDom.preconnect)(d.origin), (0, ReactDom.preconnect)("https://challenges.cloudflare.com")), React.useEffect(() => {
     onVerify(""), p(0), f(e => "blocked" === e ? e : "loading");
     let t = setTimeout(() => {
       f(e => "loading" === e ? "blocked" : e);
     }, 8e3);
     return () => clearTimeout(t);
-  }, [onVerify, refreshKey]), (0, React.useEffect)(() => {
+  }, [onVerify, refreshKey]), React.useEffect(() => {
     if (!d) return;
     let t = t => {
       if (t.origin !== d.origin || t.data?.type !== "tm-cloud-login-captcha" || t.source !== iframeRef.current?.contentWindow && t.source !== m.current) return;

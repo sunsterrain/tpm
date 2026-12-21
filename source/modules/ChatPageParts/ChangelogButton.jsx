@@ -12,8 +12,8 @@ export function ChangelogButton({
     } = (0, TextDirectionHookApi.f)(),
     [n] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
     i = function (e) {
-      let [t, s] = (0, React.useState)(false);
-      return (0, React.useEffect)(() => (0, ChatGenerationEventsApi.T)() ? void s(true) : (0, ChatGenerationEventsApi.w)(() => s(true)), []), (0, React.useEffect)(() => {
+      let [t, s] = React.useState(false);
+      return React.useEffect(() => (0, ChatGenerationEventsApi.T)() ? void s(true) : (0, ChatGenerationEventsApi.w)(() => s(true)), []), React.useEffect(() => {
         if (!e) return;
         let t = async () => {
             let t = window.localStorage.getItem(mZ),
@@ -47,13 +47,13 @@ export function ChangelogButton({
       limit,
       locale
     }) {
-      let [s, a] = (0, React.useState)([]),
-        [n, i] = (0, React.useState)(null),
-        [r, l] = (0, React.useState)(true),
-        [o, d] = (0, React.useState)(false),
-        c = (0, React.useRef)(null),
-        u = (0, React.useRef)(false),
-        m = (0, React.useCallback)(() => {
+      let [s, a] = React.useState([]),
+        [n, i] = React.useState(null),
+        [r, l] = React.useState(true),
+        [o, d] = React.useState(false),
+        c = React.useRef(null),
+        u = React.useRef(false),
+        m = React.useCallback(() => {
           if (null !== c.current && c.current.locale === locale) return;
           u.current = true, l(true), d(false);
           let s = {
@@ -70,7 +70,7 @@ export function ChangelogButton({
             c.current === s && (c.current = null, d(true), l(false));
           });
         }, [limit, locale]);
-      (0, React.useEffect)(() => {
+      React.useEffect(() => {
         u.current && m();
       }, [m]);
       let h = null !== n && n.locale === locale,

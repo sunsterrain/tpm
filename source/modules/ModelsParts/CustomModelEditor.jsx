@@ -10,9 +10,9 @@ import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
 import { renderModelApiOptions } from "./CustomModelEditorViews/ModelApiOptions.jsx";
 import { renderCustomModelCapabilitiesAutoCheckCheckbox } from "./CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx";
 import { renderModelHeaders } from "./CustomModelEditorViews/ModelHeaders.jsx";
-import { LinguiReact, UuidUtilitiesApi, ChatUtilitiesApi, O, GeminiRequestAdapterApi, I, OpenAIChatCompletionsAdapterSection1, EndpointReachabilityCheckApi, L, P, D, LabeledToggleSwitchApi, ChatStorageSection10, RadialSpinnerIconApi, SidebarIconButtonApi, ProhibitedAndGridIconsApi, WarningTriangleIconApi, ExternalLinkIconApi, ImageUploaderApi, TabBarApi, T, ReactIconsLargeSolidPackApi, SecretInputApi, E, ReactIconsMediumPackApi, ConfirmationButtonApi, U, ThemedButtonApi, LoadingSpinnerApi } from "../Models.jsx";
+import { LinguiReact, UuidUtilitiesApi, ChatUtilitiesApi, O, GeminiRequestAdapterApi, I, OpenAIChatCompletionsAdapterSection1, EndpointReachabilityCheckApi, L, P, D, ChatStorageSection10, ImageUploaderApi, ReactIconsLargeSolidPackApi } from "../Models.jsx";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ModelsOpenrouterSearchInputView } from "./ModelsOpenrouterSearchInputView.jsx";
 export function CustomModelEditor({
   onClose,
@@ -129,46 +129,46 @@ export function CustomModelEditor({
         id: "HjGHsZ"
       })
     }],
-    [locked, setLocked] = (0, React.useState)(false),
-    [ee, et] = (0, React.useState)(false),
-    [es, ea] = (0, React.useState)(customModel?.id || (0, UuidUtilitiesApi.f)()),
-    [el, ei] = (0, React.useState)(customModel?.title || ""),
-    [ed, er] = (0, React.useState)(customModel?.description || ""),
-    [en, eo] = (0, React.useState)(customModel?.iconUrl || ""),
-    [ec, ep] = (0, React.useState)(customModel?.endpoint || ""),
-    [em, eu] = (0, React.useState)(customModel?.contextLength || 128e3),
-    [ex, eh] = (0, React.useState)(customModel?.modelID || ""),
-    [eg, ef] = (0, React.useState)(customModel?.apiType || "openai"),
-    [ej, eb] = (0, React.useState)(customModel?.useProxy ?? false),
-    [ev, ey] = (0, React.useState)(""),
+    [locked, setLocked] = React.useState(false),
+    [ee, et] = React.useState(false),
+    [es, ea] = React.useState(customModel?.id || (0, UuidUtilitiesApi.f)()),
+    [el, ei] = React.useState(customModel?.title || ""),
+    [ed, er] = React.useState(customModel?.description || ""),
+    [en, eo] = React.useState(customModel?.iconUrl || ""),
+    [ec, ep] = React.useState(customModel?.endpoint || ""),
+    [em, eu] = React.useState(customModel?.contextLength || 128e3),
+    [ex, eh] = React.useState(customModel?.modelID || ""),
+    [eg, ef] = React.useState(customModel?.apiType || "openai"),
+    [ej, eb] = React.useState(customModel?.useProxy ?? false),
+    [ev, ey] = React.useState(""),
     ew = customModel?.headerRows?.filter(e => true === e.isAuthHeader) || [],
-    [ek, eN] = (0, React.useState)(customModel?.headerRows?.filter(e => true !== e.isAuthHeader) || []),
-    [eS, eA] = (0, React.useState)(customModel?.bodyRows || []),
-    [eC, eM] = (0, React.useState)(0 === ew.length ? "no-auth" : ew.some(e => "awsAccessKey" === e.key || "awsSecretKey" === e.key || "awsRegion" === e.key) ? "aws-credentials" : "api-key-header"),
-    [eO, eI] = (0, React.useState)(ew.length > 0 ? ew : [{
+    [ek, eN] = React.useState(customModel?.headerRows?.filter(e => true !== e.isAuthHeader) || []),
+    [eS, eA] = React.useState(customModel?.bodyRows || []),
+    [eC, eM] = React.useState(0 === ew.length ? "no-auth" : ew.some(e => "awsAccessKey" === e.key || "awsSecretKey" === e.key || "awsRegion" === e.key) ? "aws-credentials" : "api-key-header"),
+    [eO, eI] = React.useState(ew.length > 0 ? ew : [{
       id: (0, UuidUtilitiesApi.f)(),
       key: "Authorization",
       value: ""
     }]),
-    [eT, eD] = (0, React.useState)(customModel?.pluginSupported ?? false),
-    [eP, eE] = (0, React.useState)(customModel?.visionSupported ?? false),
-    [eL, eU] = (0, React.useState)(customModel?.pdfSupported ?? false),
-    [eK, e_] = (0, React.useState)(customModel?.externalImageURLSupported ?? true),
-    [eR, ez] = (0, React.useState)(customModel?.systemMessageSupported ?? true),
-    [eB, eW] = (0, React.useState)(customModel?.streamOutputSupported ?? true),
-    [eY, eF] = (0, React.useState)(customModel?.thinkingSupported ?? false),
-    [eH, eV] = (0, React.useState)(customModel?.promptCachingSupported ?? false),
-    [eJ, eZ] = (0, React.useState)(customModel?.providerTools || []),
-    [enabled, setEnabled] = (0, React.useState)(customModel?.useTypingMindProxy ?? false),
-    [eQ, eX] = (0, React.useState)(customModel?.expireTypingMindProxyAt ? Math.max(0, Math.round((customModel.expireTypingMindProxyAt - Date.now()) / 36e5)) : null),
-    [e$, e0] = (0, React.useState)(q[0].id),
-    [e1, e2] = (0, React.useState)(""),
-    [e5, e4] = (0, React.useState)(""),
-    [models, setModels] = (0, React.useState)([]),
-    [selectedOrModels, setSelectedOrModels] = (0, React.useState)([]),
-    [e8, te] = (0, React.useState)(false),
-    [tt, ts] = (0, React.useState)(false),
-    [ta, tl] = (0, React.useState)({
+    [eT, eD] = React.useState(customModel?.pluginSupported ?? false),
+    [eP, eE] = React.useState(customModel?.visionSupported ?? false),
+    [eL, eU] = React.useState(customModel?.pdfSupported ?? false),
+    [eK, e_] = React.useState(customModel?.externalImageURLSupported ?? true),
+    [eR, ez] = React.useState(customModel?.systemMessageSupported ?? true),
+    [eB, eW] = React.useState(customModel?.streamOutputSupported ?? true),
+    [eY, eF] = React.useState(customModel?.thinkingSupported ?? false),
+    [eH, eV] = React.useState(customModel?.promptCachingSupported ?? false),
+    [eJ, eZ] = React.useState(customModel?.providerTools || []),
+    [enabled, setEnabled] = React.useState(customModel?.useTypingMindProxy ?? false),
+    [eQ, eX] = React.useState(customModel?.expireTypingMindProxyAt ? Math.max(0, Math.round((customModel.expireTypingMindProxyAt - Date.now()) / 36e5)) : null),
+    [e$, e0] = React.useState(q[0].id),
+    [e1, e2] = React.useState(""),
+    [e5, e4] = React.useState(""),
+    [models, setModels] = React.useState([]),
+    [selectedOrModels, setSelectedOrModels] = React.useState([]),
+    [e8, te] = React.useState(false),
+    [tt, ts] = React.useState(false),
+    [ta, tl] = React.useState({
       prompt: customModel?.pricePerMillionTokens?.prompt?.toString() || "",
       completion: customModel?.pricePerMillionTokens?.completion?.toString() || "",
       cache_creation: customModel?.pricePerMillionTokens?.cache_creation?.toString() || "",
@@ -176,14 +176,14 @@ export function CustomModelEditor({
     }),
     ti = e => ChatUtilitiesApi.parameterGroups[e] || ChatUtilitiesApi.parameterGroups.global,
     td = !customModel || (customModel?.capabilitiesAutoCheck ?? false),
-    [enabled2, setEnabled2] = (0, React.useState)(td),
-    [to, tc] = (0, React.useState)(customModel?.supportedParameters || ti(eg) || []),
-    [tp, tm] = (0, React.useState)("authentication"),
-    [tu, tx] = (0, React.useState)({
+    [enabled2, setEnabled2] = React.useState(td),
+    [to, tc] = React.useState(customModel?.supportedParameters || ti(eg) || []),
+    [tp, tm] = React.useState("authentication"),
+    [tu, tx] = React.useState({
       status: "idle",
       result: null
     }),
-    divRef = (0, React.useRef)(null),
+    divRef = React.useRef(null),
     tg = !!customModel,
     tf = [{
       id: "authentication",
@@ -246,9 +246,9 @@ export function CustomModelEditor({
         expireTypingMindProxyAt: enabled && eQ ? Date.now() + 60 * eQ * 6e4 : null
       } : {})
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     void 0 !== error && ey(error);
-  }, [error]), (0, React.useEffect)(() => {
+  }, [error]), React.useEffect(() => {
     "input-manually" === e$ && enabled2 ? tx(e => ({
       status: "completed" === e.status || "failed" === e.status ? "idle" : e.status,
       result: null

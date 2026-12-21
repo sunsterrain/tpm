@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { Translation, MountEffectHookApi, py, ApiErrorTranslationsApi, pw, Locale, AccountSection1, tf, tb, tg, DialogApi, LoadingSpinnerApi, ConfettiExplosion, AccountSection4, ThankYouLicenseLinkNotFoundView } from "../ChatPage.jsx";
+import { Translation, py, ApiErrorTranslationsApi, pw, Locale, AccountSection1, tf, tb, tg, DialogApi, ConfettiExplosion, AccountSection4, ThankYouLicenseLinkNotFoundView } from "../ChatPage.jsx";
 import * as React from "react";
 export function PurchaseConfirmation({
   verifyLicenseKey,
@@ -9,16 +9,16 @@ export function PurchaseConfirmation({
   let {
       i18n
     } = (0, Translation.z)(),
-    [a, n] = (0, React.useState)(false),
-    [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(""),
-    [d, c] = (0, React.useState)(false),
-    [u, m] = (0, React.useState)(null),
-    [x, p] = (0, React.useState)(false),
-    [b, j] = (0, React.useState)(false),
-    [v, w] = (0, React.useState)(false),
-    y = (0, React.useRef)(false);
-  (0, React.useEffect)(() => (y.current = false, () => {
+    [a, n] = React.useState(false),
+    [i, r] = React.useState(false),
+    [l, o] = React.useState(""),
+    [d, c] = React.useState(false),
+    [u, m] = React.useState(null),
+    [x, p] = React.useState(false),
+    [b, j] = React.useState(false),
+    [v, w] = React.useState(false),
+    y = React.useRef(false);
+  React.useEffect(() => (y.current = false, () => {
     y.current = true;
   }), []), (0, MountEffectHook)(() => {
     let e = new URLSearchParams(window.location.search).get("paddle_transaction_id");
@@ -71,7 +71,7 @@ export function PurchaseConfirmation({
         id: "lYgpBY"
       }));
     };
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     u && (0, AccountSection1.f)("license-purchased", {
       [tf]: tb(tf),
       [tg]: tb(tg)

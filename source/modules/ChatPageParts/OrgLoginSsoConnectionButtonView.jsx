@@ -2,7 +2,7 @@ import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { Translation, a_, LoadingSpinnerApi, ThemedButtonApi, LabeledCheckboxApi, InfoCircleIconApi } from "../ChatPage.jsx";
+import { Translation, a_ } from "../ChatPage.jsx";
 import * as React from "react";
 export function OrgLoginSsoConnectionButtonView({
   hostConfig
@@ -10,11 +10,11 @@ export function OrgLoginSsoConnectionButtonView({
   let {
       _: t
     } = (0, Translation.z)(),
-    [s, a] = (0, React.useState)(false),
-    [n, i] = (0, React.useState)(null),
-    [r, l] = (0, React.useState)([]),
-    [o, d] = (0, React.useState)(false);
-  (0, React.useEffect)(() => {
+    [s, a] = React.useState(false),
+    [n, i] = React.useState(null),
+    [r, l] = React.useState([]),
+    [o, d] = React.useState(false);
+  React.useEffect(() => {
     c();
   }, []);
   let c = async () => {

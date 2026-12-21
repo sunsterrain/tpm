@@ -1,6 +1,6 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { ProviderSettingsHookApi, ModelResponseApi, useProviderSettings, ProviderCatalogApi, Locale, Translation, ConfettiExplosion, DialogApi, ModelAndProviderIconsApi, LoadingSpinnerApi, CheckIconApi } from "../ChatPage.jsx";
+import { ProviderSettingsHookApi, ModelResponseApi, useProviderSettings, ProviderCatalogApi, Locale, Translation, ConfettiExplosion, DialogApi, ModelAndProviderIconsApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderFormField } from "./ProviderFormField.jsx";
@@ -12,11 +12,11 @@ export const ApiKeyProviders = ({
       getProviderInfoByID,
       getProviderSettingsByID
     } = (0, ProviderSettingsHookApi.f)(),
-    [autoFocus, setAutoFocus] = (0, React.useState)(false),
-    [r, l] = (0, React.useState)(""),
-    [o, d] = (0, React.useState)(false),
-    [c, u] = (0, React.useState)(false),
-    [draftSettings, setDraftSettings] = (0, React.useState)({}),
+    [autoFocus, setAutoFocus] = React.useState(false),
+    [r, l] = React.useState(""),
+    [o, d] = React.useState(false),
+    [c, u] = React.useState(false),
+    [draftSettings, setDraftSettings] = React.useState({}),
     {
       createGenerator
     } = (0, ModelResponseApi.f)(),

@@ -3,13 +3,13 @@ import { PinOutlineIcon } from "../icons/PinOutlineIcon.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as React from "react";
-import { ne, nt, useKeyboardShortcuts2, ChatUtilitiesApi, useHiddenButtons, ChatRuntimeContextApi, useShowEstimatedCost, useShowContextLengthIndicator, aJ, Translation, ContextUsageCalculatorApi, nr, AccountSection1, Locale, WidthHeightView14, FillSecondaryfillView2, WidthHeightView15, WidthHeightView12, WidthHeightView13, a2, HeadlessuiReact, ChevronDownIconApi, HeadlessuiReact5, ChatPageView15, InfoCircleIconApi, PinOutlineIconApi, PinFilledIconApi } from "../ChatPage.jsx";
+import { ne, nt, useKeyboardShortcuts2, ChatUtilitiesApi, useHiddenButtons, ChatRuntimeContextApi, useShowEstimatedCost, useShowContextLengthIndicator, aJ, Translation, ContextUsageCalculatorApi, nr, AccountSection1, Locale, WidthHeightView14, FillSecondaryfillView2, WidthHeightView15, WidthHeightView12, WidthHeightView13, a2, HeadlessuiReact, HeadlessuiReact5, PlatformShortcut } from "../ChatPage.jsx";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { HostConfigSmallView } from "./HostConfigSmallView.jsx";
 import { ChatMinimap } from "./ChatMinimap.jsx";
 export function createConversationStart() {
-  return (0, React.memo)(function ({
+  return React.memo(function ({
     modelInfo,
     showCostEstimation,
     messages,
@@ -50,16 +50,16 @@ export function createConversationStart() {
       {
         i18n
       } = (0, Translation.z)(),
-      [R, z] = (0, React.useState)(false),
+      [R, z] = React.useState(false),
       F = {
         ...ChatUtilitiesApi.keyboardShortcuts,
         ...keyboardShortcuts2
       },
-      B = (0, React.useRef)(null),
-      q = (0, React.useCallback)(e => {
+      B = React.useRef(null),
+      q = React.useCallback(e => {
         e.preventDefault(), e.stopPropagation(), z(e => !e);
       }, []),
-      W = (0, React.useCallback)(() => {
+      W = React.useCallback(() => {
         z(false);
       }, []),
       {
@@ -174,9 +174,9 @@ export function createConversationStart() {
                                                   {[<e.icon className={"w-[18px] h-[18px] shrink-0"} />, <span className={"text-start flex-1 text-sm font-normal antialiased"}>
                                                       {i18n._(a2[e.label])}
                                                     </span>, F[Z[e.id]] ? <span className={"font-normal text-slate-500 dark:text-slate-400 text-xs"}>
-                                                        {<ChatPageView15>
+                                                        {<PlatformShortcut>
                                                             {"⌘⌥" + F[Z[e.id]]}
-                                                          </ChatPageView15>}
+                                                          </PlatformShortcut>}
                                                       </span> : null]}
                                                 </div>, <div className={"flex items-center gap-x-1"}>
                                                   {[e.note ? <InfoCircleIcon data-tooltip-id={"global"} data-tooltip-content={i18n._(e.note)} className={"hidden sm:block w-[18px] h-[18px] text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-100"} /> : null, <button data-element-id={"chat-header-hide-action-button"} data-element-key={e.id} onClick={t => {

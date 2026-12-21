@@ -66,8 +66,8 @@ let w = {
   file: ["type", "file"],
   refusal: ["type", "refusal"]
 };
-import { handleMessagesCacheController } from "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController.jsx";
-import { handleMessagesCacheController2 } from "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController2.jsx";
+import "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController.jsx";
+import "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController2.jsx";
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var ApplicationConstantsApi = ApplicationConstantsApiImport;
 var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;

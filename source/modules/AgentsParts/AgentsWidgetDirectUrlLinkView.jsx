@@ -19,7 +19,7 @@ export function AgentsWidgetDirectUrlLinkView({
       }
     ]
   }'`,
-    [r, d] = (0, React.useState)("idle"),
+    [r, d] = React.useState("idle"),
     o = async e => {
       try {
         await navigator.clipboard.writeText(e), d("copied"), setTimeout(() => {

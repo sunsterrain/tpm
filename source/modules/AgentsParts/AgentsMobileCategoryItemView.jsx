@@ -5,9 +5,9 @@ export function AgentsMobileCategoryItemView({
   onClick,
   selectedCategory
 }) {
-  let [i, a] = (0, React.useState)(false),
-    [n, d] = (0, React.useState)(true),
-    divRef = (0, React.useRef)(null),
+  let [i, a] = React.useState(false),
+    [n, d] = React.useState(true),
+    divRef = React.useRef(null),
     c = () => {
       let e = divRef.current;
       if (e) {
@@ -16,7 +16,7 @@ export function AgentsMobileCategoryItemView({
         a(t > 0), d(t < s - 1);
       }
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     let e = divRef.current;
     return e && (e.addEventListener("scroll", c), window.addEventListener("resize", c), c()), () => {
       e && (e.removeEventListener("scroll", c), window.removeEventListener("resize", c));

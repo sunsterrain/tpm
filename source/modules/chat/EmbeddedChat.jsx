@@ -58,22 +58,22 @@ EmbeddedChatApi = {
     let {
         _: S
       } = (0, LinguiReact.z)(),
-      [model, setModel] = (0, React.useState)(defaultModel),
-      [E, P] = (0, React.useState)(false),
-      [I, R] = (0, React.useState)([]),
-      [attachmentRegistry, setAttachmentRegistry] = (0, React.useState)(initialAttachmentRegistry),
-      L = (0, React.useRef)(attachmentRegistry),
-      [U, z] = (0, React.useState)(UuidUtilitiesApi.f),
-      [$, F] = (0, React.useState)(null);
+      [model, setModel] = React.useState(defaultModel),
+      [E, P] = React.useState(false),
+      [I, R] = React.useState([]),
+      [attachmentRegistry, setAttachmentRegistry] = React.useState(initialAttachmentRegistry),
+      L = React.useRef(attachmentRegistry),
+      [U, z] = React.useState(UuidUtilitiesApi.f),
+      [$, F] = React.useState(null);
     (0, ScreenWakeLockAndIconApi.f)(E);
-    let divRef = (0, React.useRef)(),
-      G = (0, React.useRef)(null),
-      W = (0, React.useRef)(null),
+    let divRef = React.useRef(),
+      G = React.useRef(null),
+      W = React.useRef(null),
       {
         availableModels,
         createGenerator
       } = (0, ModelResponseApi.f)(),
-      K = (0, React.useCallback)(() => {
+      K = React.useCallback(() => {
         divRef.current && setTimeout(() => {
           divRef.current.scrollTo({
             top: divRef.current.scrollHeight,
@@ -81,7 +81,7 @@ EmbeddedChatApi = {
           });
         }, 100);
       }, []),
-      X = (0, React.useCallback)(() => {
+      X = React.useCallback(() => {
         G.current && G.current.stop();
         let t = createGenerator({
           chatID: U,
@@ -114,11 +114,11 @@ EmbeddedChatApi = {
           }));
         }), t;
       }, [U, plugins, pluginsUserSettings, K, createGenerator, S]);
-    (0, React.useEffect)(() => () => {
+    React.useEffect(() => () => {
       G.current?.stop();
     }, []);
-    let Y = (0, React.useCallback)(e => I.find(t => "tool" === t.role && t.tool_call_id === e?.id), [I]),
-      J = (0, React.useCallback)(({
+    let Y = React.useCallback(e => I.find(t => "tool" === t.role && t.tool_call_id === e?.id), [I]),
+      J = React.useCallback(({
         toolCall
       }) => {
         let t = Y(toolCall);
@@ -130,7 +130,7 @@ EmbeddedChatApi = {
           }) : null
         });
       }, [Y, onToolCallDetailsClick, S]),
-      Z = (0, React.useCallback)(t => t.pluginUUID ? plugins.find(e => e.uuid === t.pluginUUID) : t.function ? plugins.find(e => Array.isArray(e.mcpDetails?.tools) ? e.mcpDetails.tools.some(e => e === t.function.name) : e.id === t.function.name) : void 0, [plugins]),
+      Z = React.useCallback(t => t.pluginUUID ? plugins.find(e => e.uuid === t.pluginUUID) : t.function ? plugins.find(e => Array.isArray(e.mcpDetails?.tools) ? e.mcpDetails.tools.some(e => e === t.function.name) : e.id === t.function.name) : void 0, [plugins]),
       Q = I.slice().reverse().find(e => "user" === e.role),
       ee = <div className={(0, ChatUtilitiesApi.joinClassNames)("bg-white p-4 flex flex-col gap-4 h-full dark:bg-white/5 ", withBorders ? "border border-slate-200 dark:border-white/10 rounded-xl" : "")} style={{
         maxHeight: maxHeight || "80vh"

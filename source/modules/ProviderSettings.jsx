@@ -114,7 +114,7 @@ ProviderSettingsSection4 = {
 var MoreVerticalIconApi = MoreVerticalIconApiImport;
 var TrashIconApi = TrashIconApiImport;
 let M = "flex h-9 w-9 items-center justify-center rounded-lg text-slate-900 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 dark:text-white dark:hover:bg-white/10 dark:active:bg-white/15";
-import { ProviderSettingsActionsMenuView } from "./ProviderSettingsParts/ProviderSettingsActionsMenuView.jsx";
+import "./ProviderSettingsParts/ProviderSettingsActionsMenuView.jsx";
 let R = /^API key used for (.+) requests\.$/;
 let T = /^API endpoint used for (.+) requests\.$/;
 let I = /^Route (.+) requests through TypingMind\. Turn this off if your custom endpoint already handles requests\.$/;
@@ -144,12 +144,12 @@ let P = new Map([["API Key", {
   id: "Lei8TB"
 }]]);
 import { handleI18nText } from "./ProviderSettingsParts/handleI18nText.jsx";
-import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsParts/ProviderSettingsSecretEditButtonView.jsx";
+import "./ProviderSettingsParts/ProviderSettingsSecretEditButtonView.jsx";
 ProviderSettingsSection3 = {
   f: handleI18nText
 };
 var ConfigurableToggleSwitchApi = ConfigurableToggleSwitchApiImport;
-import { ProviderSettingsFieldToggleView } from "./ProviderSettingsParts/ProviderSettingsFieldToggleView.jsx";
+import "./ProviderSettingsParts/ProviderSettingsFieldToggleView.jsx";
 import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsParts/ProviderSettingsCardEditButtonView.jsx";
 ProviderSettingsSection2 = {
   f: ProviderSettingsCardEditButtonView
@@ -184,8 +184,8 @@ ProviderSettingsApi = {
       {
         createGenerator
       } = (0, ModelResponseApi.f)(),
-      p = (0, React.useMemo)(() => providers.filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
-      v = (0, React.useMemo)(() => p.some(e => {
+      p = React.useMemo(() => providers.filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
+      v = React.useMemo(() => p.some(e => {
         let t = getProviderSettingsByID(e.id);
         return !!t && e.settingDefinitions?.some?.(e => "apiKey" === e.name && !!t?.[e.name]);
       }), [p, getProviderSettingsByID]),

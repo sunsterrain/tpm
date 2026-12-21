@@ -77,12 +77,12 @@ let q = e => t => ((({
   locale: e,
   messages: t.messages
 }), V);
-import { createLazymodule128536 } from "./AppProvidersParts/Lazymodule128536.jsx";
-let Lazymodule128536 = createLazymodule128536();
+import { createLocaleLoaders } from "./AppProvidersParts/localeLoaders.jsx";
+let localeLoaders = createLocaleLoaders();
 function H({
   locale
 }) {
-  let _Viewr = Object.hasOwn(Lazymodule128536, locale) ? Lazymodule128536[locale] : null;
+  let _Viewr = Object.hasOwn(localeLoaders, locale) ? localeLoaders[locale] : null;
   return _Viewr ? <_Viewr /> : null;
 }
 var LocalizationSection2 = LocalizationSection2Import;
@@ -105,15 +105,15 @@ var React = ReactImport;
 var ea = React;
 var SentryBrowser = SentryBrowserImport;
 var StorageApi = StorageApiImport;
-import { AppCrashReloadButtonView } from "./AppProvidersParts/AppCrashReloadButtonView.jsx";
+import "./AppProvidersParts/AppCrashReloadButtonView.jsx";
 var StorageDebugApi = StorageDebugApiImport;
 let el = e => {
   if (!e) return false;
   let t = e.message || "";
   return "QuotaExceededError" === e.name || "NS_ERROR_DOM_QUOTA_REACHED" === e.name || 22 === e.code || 1014 === e.code || /quota|exceeded the quota|exceed(ed)?.*storage/i.test(t);
 };
-import { createAppProvidersView2 } from "./AppProvidersParts/AppProvidersView2.jsx";
-const AppProvidersView2 = createAppProvidersView2();
+import { createStorageErrorNotice } from "./AppProvidersParts/StorageErrorNotice.jsx";
+const StorageErrorNotice = createStorageErrorNotice();
 var MarketingRouteCatalogApi = MarketingRouteCatalogApiImport;
 var McpConnectorProviderApi = McpConnectorProviderApiImport;
 var PopupStackContextApi = PopupStackContextApiImport;
@@ -136,13 +136,13 @@ var ChatStorageSection2 = ChatStorageSection2Import;
 var ServerHostConfigContextApi = ServerHostConfigContextApiImport;
 var SiteLocationContextApi = SiteLocationContextApiImport;
 (0, ChatUtilitiesApi.fi)();
-let Lazymodule548582 = (0, NextDynamic.default)(() => import("./state/StaleVersionReloadDialog.jsx").then(m => m.StaleVersionReloadDialogApi), {
+let LazyStaleVersionReloadDialog = (0, NextDynamic.default)(() => import("./state/StaleVersionReloadDialog.jsx").then(m => m.StaleVersionReloadDialogApi), {
   loadableGenerated: {
     modules: [53534]
   },
   ssr: false
 });
-let Lazymodule58678 = (0, NextDynamic.default)(() => import("./marketing/SaleBanner.jsx").then(m => m.SaleBannerApi), {
+let LazySaleBanner = (0, NextDynamic.default)(() => import("./marketing/SaleBanner.jsx").then(m => m.SaleBannerApi), {
   loadableGenerated: {
     modules: [653488]
   },
@@ -165,9 +165,9 @@ AppProvidersApi = {
       l = !!siteLocale,
       d = !l && !!appLocale,
       c = !l && !d;
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       (0, LocalizationSection1.p)();
-    }, []), (0, React.useEffect)(() => {
+    }, []), React.useEffect(() => {
       (0, RightToLeftLayoutUtilitiesApi.O)(LinguiCore.f.locale);
       let e = LinguiCore.f.on("change", () => {
         (0, RightToLeftLayoutUtilitiesApi.O)(LinguiCore.f.locale);
@@ -190,8 +190,8 @@ AppProvidersApi = {
       }
       LinguiCore.f.load(e, t), LinguiCore.f.activate(e, (0, LocalizationSection2.f)(e));
     })(appLocale);
-    let u = (0, React.useMemo)(() => null, [l, siteLocale, siteMessages]),
-      m = (0, React.useMemo)(() => null, [d, appLocale]),
+    let u = React.useMemo(() => null, [l, siteLocale, siteMessages]),
+      m = React.useMemo(() => null, [d, appLocale]),
       f = async () => {
         let e = (0, LocaleCookieApi.D)();
         e && "en" !== e && (await (0, LocalizationApi.f)(e));
@@ -200,7 +200,7 @@ AppProvidersApi = {
     if (p.query?.debugMode === "storage") return <StorageDebugApi.f />;
     let h = !!s?.org,
       g = !ChatStorageSection2.f && !h && (0, MarketingRouteCatalogApi.Q)(p.pathname);
-    return "/sandbox" === p.pathname ? <_Viewe {...s} /> : <AppProvidersView2>
+    return "/sandbox" === p.pathname ? <_Viewe {...s} /> : <StorageErrorNotice>
         {<ServerHostConfigContextApi.U value={s.serverHostConfig}>
             {<SiteLocationContextApi.U value={siteLocale}>
                 {<LinguiReact.T i18n={u || m || LinguiCore.f}>
@@ -210,10 +210,10 @@ AppProvidersApi = {
                                 {[<HostedUserProviderApi.U>
                                     {<PopupStackContextApi.U>
                                         {[<StyledJsxStyle.default id={"76792b7607d818f0"} dynamic={[ex.style.fontFamily]}>{`body{--font-inter:${ex.style.fontFamily}}`}</StyledJsxStyle.default>, g ? <ReactJsxRuntime.Fragment>
-                                              {[<Lazymodule58678 />, <div className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " relative flow-root"}>
+                                              {[<LazySaleBanner />, <div className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " relative flow-root"}>
                                                   {<_Viewe {...s} className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " " + (s && null != s.className && s.className || "")} />}
                                                 </div>]}
-                                            </ReactJsxRuntime.Fragment> : <_Viewe {...s} className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " " + (s && null != s.className && s.className || "")} />, s.serverHostConfig?.firstParty ? <Lazymodule548582 /> : null]}
+                                            </ReactJsxRuntime.Fragment> : <_Viewe {...s} className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " " + (s && null != s.className && s.className || "")} />, s.serverHostConfig?.firstParty ? <LazyStaleVersionReloadDialog /> : null]}
                                       </PopupStackContextApi.U>}
                                   </HostedUserProviderApi.U>, <ReactHotToast.K toastOptions={{
                     success: {
@@ -235,7 +235,7 @@ AppProvidersApi = {
                   </LinguiReact.T>}
               </SiteLocationContextApi.U>}
           </ServerHostConfigContextApi.U>}
-      </AppProvidersView2>;
+      </StorageErrorNotice>;
   }
 };
 export default AppProvidersApi.default;

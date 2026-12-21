@@ -1,7 +1,7 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
-import { Translation, AccountSecuritySectionSection1, MfaVerificationFormSection1, ChatUtilitiesApi, ShieldIconApi, ThemedButtonApi, CloseIconApi } from "../ChatPage.jsx";
+import { Translation, AccountSecuritySectionSection1, MfaVerificationFormSection1, ChatUtilitiesApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { AccountDialogView } from "./AccountDialogView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -22,8 +22,8 @@ export function MfaRequiredBannerView({
       userID: requirement?.userID,
       requiredFrom: requirement?.requiredFrom
     }),
-    [d, c] = (0, React.useState)(true);
-  (0, React.useEffect)(() => {
+    [d, c] = React.useState(true);
+  React.useEffect(() => {
     c(function (e) {
       try {
         return "1" === window.localStorage.getItem(e);
@@ -32,9 +32,9 @@ export function MfaRequiredBannerView({
       }
     }(o));
   }, [o]);
-  let [u, m] = (0, React.useState)(false),
-    [x, p] = (0, React.useState)(false);
-  (0, React.useEffect)(() => {
+  let [u, m] = React.useState(false),
+    [x, p] = React.useState(false);
+  React.useEffect(() => {
     let e = e => {
       e.detail?.enabled && m(true);
     };

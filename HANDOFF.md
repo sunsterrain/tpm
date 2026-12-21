@@ -1,19 +1,19 @@
 # TypingMind reconstruction — engineering handoff
 
-**Checkpoint: 2026-12-20, macOS.** Implementation paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
+**Checkpoint: 2026-12-21, Linux sandbox (Node 22.22.0).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
 
 ## 1. Resume here
 
-**Do not promote `pass1`.** It passed an earlier test suite but predates two changes in the working package: `scripts/roles.json` and `scripts/parity.mjs`. The latest mappings have not been through a complete rebuild. The next implementation task is to generate two *fresh* candidates with the current tooling, compare them, and review the diff against the active source. Do not run the old `/tmp/rebuild-tm.sh` workflow.
+**Status 2026-12-21: promoted.** Two fresh candidates (`a`, `b`) from the then-current generator had identical modules and pages. After two generator fixes (below), candidate `c` was built, passed parity, and replaced `source/modules` and `source/recovery.json`. `pass1` is obsolete and must not be used. Details and the rollback copy are in section 10.
 
 The objective is an independent, editable Next.js app, not a wrapper or a decompiled copy of third-party packages. The original browser distribution did not include source maps, server code, original folder names, author comments or a complete development manifest. Names are inferred. Passing selected tests does not establish exact original source or full behavioral equivalence.
 
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
-| Active application | `source/` | 850 JS/JSX files in `modules`, 362 groups, 438 extracted declarations, 43 additional view helpers and 40 catalogs. Active modules matched the external snapshot at the pause. |
-| Verified candidate | `$WORK/pass1/next-app/source/` | 862 JS/JSX files, 362 groups, 450 extracted declarations, 43 view helpers, 40 catalogs. Passed structural checks, production build and earlier Chromium tests. Not active. |
-| Latest tools | `scripts/` | New role names and extended tests. Expanded tests ran against active `source/out`, not a fresh candidate with the new names. |
+| Active application | `source/` | 857 JSX modules, 862 files in the audited tree, 0 audit issues. Promoted from candidate `c` (digest `c9cbd46875b4e63661e549df8378f4b16a49cb592bb76449272e294a3b417bd4`). |
+| Verified candidate | none pending | Candidate `c` is now the active source. Earlier `pass1` is superseded. |
+| Latest tools | `scripts/` | New role names, auth-header mapping and the extended tidy step are all used by the active source. |
 
 ### Run the active project
 
@@ -112,11 +112,38 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 ## 9. Remaining work in priority order
 
-1. **Validate the latest generator twice.** The user paused immediately after adding the remaining chat UI roles and expanding the browser checks. Verify the new role guesses against call sites and translations, regenerate, compare digests and review diffs before promotion. Keep a reproducible failure case for rejected destinations and interrupted runs.
+1. **(Done 2026-12-21, see section 10.)** Validate the latest generator twice. The user paused immediately after adding the remaining chat UI roles and expanding the browser checks. Verify the new role guesses against call sites and translations, regenerate, compare digests and review diffs before promotion. Keep a reproducible failure case for rejected destinations and interrupted runs.
 2. **Finish semantic recovery.** Inspect generic icon sets, `WidthHeightView*`, `_View*`, `SectionN`, one-letter API properties and long prop lists. Use JSX consumers, English catalog strings, storage keys, request types and original binding maps. Record ambiguous names and avoid inventing original provenance. Audit the inferred search-provider icons, migration names, and loader map before treating them as confirmed.
 3. **Improve maintainability without changing behavior.** Split initialization, composer state, shared formatting, controller and model generation methods only when ownership is clear. Replace alias chains with named imports after checking lazy routes and cycles. Avoid moving React hooks across component boundaries, losing focus, changing key order or duplicating stores. Format in small batches with a build; blanket formatting previously exposed a compiler issue in an embedded date helper.
 4. **Expand tests.** Compare chat switching, raw Markdown, undo/redo, locale switching, search, model/agent/plugin settings, attachments, mocked streaming replies, cancellation and failures. Check screenshots with deterministic animation and first-run state. Test redirects with queries and deep paths. Assert actual production missing-route status separately from direct `/404.html` loading.
 5. **Review dependencies and deployment.** Validate package substitutions, licenses, executable toolbox resources, offline fallback and missing desktop assets. Test remote integrations only with authorization and isolated test credentials. Never put secrets in fixtures, traces or this guide.
 6. **After reviewed promotion**, run a clean locked install and an independent build without `../src` or `legacy-wrapper/`. Update this file and the README with candidate hashes, test results, known deviations and the promotion date.
 
-**Pause boundary:** application code and generated output were not changed during this documentation request. Resume implementation only when asked.
+## 10. Promotion record, 2026-12-21
+
+**Environment:** Linux sandbox, 2 GB RAM plus 6 GB swap, Node 22.22.0, Playwright Chromium headless shell. Recovery needs about 6.5 GB heap and takes about 10 minutes per candidate. Run it in the background with a log.
+
+**Runs**
+
+| Run | Result |
+|---|---|
+| Candidate `a` (generator as received) | 862 files, 0 issues, build passed, parity passed. |
+| Candidate `b` (same generator) | Digest `fbda767ac1ddf510fe6dfbc574ff41f7fdeff7bbbf0eff9a025ada99614a9655`. `diff -qr` of modules and pages against `a`: identical. The generator is deterministic. |
+| Candidate `c` (after fixes below) | Digest `c9cbd46875b4e63661e549df8378f4b16a49cb592bb76449272e294a3b417bd4`. Build and parity passed. Promoted. |
+
+`pages`, `styles`, `public` and `next.config.mjs` were identical between the old active source and the candidates. Only `modules` and `recovery.json` changed.
+
+**Generator fixes made before promotion**
+
+1. `scripts/vendors.mjs`: module 18350 was mapped to `@babel/runtime/helpers/interopRequireDefault`. In the original bundle it is the `auth-header` package (`parse` and `format`). `OAuthClient` calls `parse` on the `www-authenticate` response header inside a try/catch, so the wrong mapping failed silently. It now maps to `auth-header`, and `package.json` lists `auth-header ^1.0.0`. This is a behaviour correction, not a rename.
+2. `scripts/tidy.mjs`: removes dead top-level statements made only of bare identifiers, then removes unread wrapper constants around library imports, then removes the now-unused `date-fns` and `date-fns/_lib/*` imports. No private date-fns imports remain.
+
+**Naming result.** `ChatPageView#` files went from 16 to 0 (examples: `ReviewRatings`, `LicenseCostComparison`, `LocalizedLink`, `AlternatingArrows`, `BingSearchIcon`, `StorageErrorNotice`, `localeLoaders`). Four examples were spot-checked against their contents. The full role list has not been reviewed against translations. Still generic: 5 `View#` files and 4 `WidthHeightView*` files.
+
+**Post-promotion checks (active source):** `npm run audit-source` gave 862 files and 0 issues. `npm run build` exited 0. `npm test` (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline editor, reload, 390 x 844 dark viewport, 404 text) exited 0. `npm run test-start` and a clean install without `../src` were **not** repeated and remain open.
+
+**Bundler code scan.** No `__turbopack`, `webpackChunk`, `__webpack_require__` or `module.exports` remains in `source/modules` or `source/pages`. Large files that look bundled are data: base64 audio in `NotificationSound.jsx`, `ProviderCatalogParts/builtInModels.jsx`, `catalogs/*.json`, locale translations and the 28 toolbox payload files in `source/public/payloads`. The payloads are sandbox toolbox libraries from `pnpm build:toolbox`. Whether they should be replaced by package imports is an open question for the owner.
+
+**Rollback.** The pre-promotion modules and recovery.json are kept in `/home/user/backup` on the sandbox and in git commit `a761f57`. To restore: `git checkout a761f57 -- source/modules source/recovery.json`, then audit, build and test. The dependency addition (`auth-header`) can stay.
+
+**Still open:** dependency versions versus the original bundle (react-markdown 9.0.3 vs ^7.1.2, xlsx 0.20.3 vs ^0.18.5, react-draggable 4.4.6 vs ^5.0.0, idb-keyval 6.2.1 vs ^6.3.0, react-tooltip and the remark and rehype plugins); remaining generic names; alias chains and the `Api` object bindings; the extended test list in section 9 item 4; `test-start`; clean install without `../src`.

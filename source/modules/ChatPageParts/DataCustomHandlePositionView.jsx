@@ -15,7 +15,7 @@ export function DataCustomHandlePositionView({
       id: e,
       data
     }),
-    o = (0, React.useMemo)(() => ({
+    o = React.useMemo(() => ({
       listeners,
       isDragging,
       attributes

@@ -16,6 +16,6 @@ ServerHostConfigContextApi = {
   }) {
     return <n.Provider value={value || i}>{children}</n.Provider>;
   },
-  H: () => (0, React.useContext)(n)
+  H: () => React.useContext(n)
 };
 export { ServerHostConfigContextApi };

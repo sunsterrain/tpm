@@ -1,7 +1,7 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import { useDefaultModel, ChatUtilitiesApi, useDefaultSystemMessage, useStreaming, DefaultModelParametersHookApi, ChatRuntimeContextApi, InstalledModelsHookApi, LinguiReact, ModelSelectorApi, LinguiCore, ConfirmationButtonApi, ThemedButtonApi, ConfigurableToggleSwitchApi, ModelParametersEditorApi } from "../Models.jsx";
+import { useDefaultModel, ChatUtilitiesApi, useDefaultSystemMessage, useStreaming, DefaultModelParametersHookApi, ChatRuntimeContextApi, InstalledModelsHookApi, LinguiReact, ModelSelectorApi, LinguiCore, ModelParametersEditorApi } from "../Models.jsx";
 import * as React from "react";
 export function NewSystemInstructionView() {
   let [defaultModel, setDefaultModel] = useDefaultModel(ChatUtilitiesApi.defaultModelId),
@@ -11,7 +11,7 @@ export function NewSystemInstructionView() {
       defaultModelParameters,
       setDefaultModelParameters
     } = (0, DefaultModelParametersHookApi.f)(),
-    [u, x] = (0, React.useState)(defaultSystemMessage),
+    [u, x] = React.useState(defaultSystemMessage),
     serverHostConfig = (0, ChatRuntimeContextApi.s)().serverHostConfig,
     f = (0, ChatUtilitiesApi.isChatFeatureEnabled)("systemMessage", serverHostConfig?.chatFeatures),
     j = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelParametersSettings", serverHostConfig?.chatFeatures),

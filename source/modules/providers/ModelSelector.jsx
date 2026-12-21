@@ -60,8 +60,8 @@ ModelSelectorApi = {
         _: m
       } = (0, LinguiReact.z)(),
       v = allModels.find(t => t.id === model) || allModels[0],
-      [g, b] = (0, React.useState)(""),
-      x = (0, React.useMemo)(() => (0, ChatUtilitiesApi.Qg)(allModels, g), [g, allModels]);
+      [g, b] = React.useState(""),
+      x = React.useMemo(() => (0, ChatUtilitiesApi.Qg)(allModels, g), [g, allModels]);
     return <HeadlessuiReact.x value={v} onChange={e => {
       e && (setModel(e.id), b(""));
     }} onClose={() => b("")} disabled={disabled || 0 === allModels.length}>

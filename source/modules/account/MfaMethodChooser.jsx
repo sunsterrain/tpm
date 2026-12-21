@@ -46,7 +46,7 @@ MfaMethodChooserApi = {
     cancelLabel,
     inDialog = false
   }) {
-    let [f, p] = (0, React.useState)("passkey"),
+    let [f, p] = React.useState("passkey"),
       b = [{
         id: "passkey",
         title: <LinguiReact.O id={"FGSN4s"} />,

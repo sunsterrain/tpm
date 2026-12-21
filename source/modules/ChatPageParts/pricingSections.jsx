@@ -26,7 +26,7 @@ import { BookIcon } from "../icons/BookIcon.jsx";
 import { SunIcon } from "../icons/SunIcon.jsx";
 import { SlidersIcon } from "../icons/SlidersIcon.jsx";
 import { ShuffleIcon } from "../icons/ShuffleIcon.jsx";
-import { ShuffleIconApi, SlidersIconApi, SunIconApi, BookIconApi, CodeFileIconApi, SparkleHexagonIconApi, ShareIconApi, GlobeIconApi, FillSecondaryfillView, EyeIconApi, ScrollIconApi, ChatStorageSection14, ImageIconApi, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, FolderIconApi, TagIconApi, EditChatAndExternalLinkIconsSection1, PinOutlineIconApi, ArchiveBoxIconApi, ChatStorageSection10, ImportIconApi, DownloadDocumentIconApi, CloudOutlineIconApi, ClockHistoryIconApi, PaletteIconApi, SidebarLayoutIconApi, CommandKeyIconApi, PlayIconApi, EditChatAndExternalLinkIconsApi, ClockSearchAndUtilityIconsApi, UserOutlineIconApi, AlertCircleIconApi, ShieldIconApi } from "../ChatPage.jsx";
+import { FillSecondaryfillView, ChatStorageSection14, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, EditChatAndExternalLinkIconsSection1, ChatStorageSection10 } from "../ChatPage.jsx";
 import { WidthHeightView7 } from "./WidthHeightView7.jsx";
 import { WidthHeightView3 } from "./WidthHeightView3.jsx";
 export function createPricingSections() {

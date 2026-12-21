@@ -360,7 +360,7 @@ ChatUtilitiesApi = {
     return r7;
   },
   get ic() {
-    return readUseFolderList2;
+    return collectMatchingResourceIds;
   },
   get S1() {
     return rA;
@@ -387,7 +387,7 @@ ChatUtilitiesApi = {
     return rR;
   },
   get SH() {
-    return readUseStateUpdateHistory;
+    return buildSyncChangeSet;
   },
   get f7() {
     return tZ;
@@ -483,49 +483,49 @@ ChatUtilitiesApi = {
     return r6;
   },
   get qf() {
-    return readMIGRATEADDEDBUILTINAGENTSBACKTOTYPESYSTEM;
+    return restoreBuiltInAgentTypes;
   },
   get rR() {
-    return readMIGRATEBLOB;
+    return migrateBlobStorage;
   },
   get UU() {
-    return readUseUserCharacters;
+    return migrateUserCharacters;
   },
   get s1() {
     return ti;
   },
   get d7() {
-    return readUseChatsInFolder;
+    return migrateFolderChatIds;
   },
   get Bj() {
-    return readMIGRATECHATREMOVEAGENT;
+    return migrateChatAgentReferences;
   },
   get mU() {
-    return readUseChatList;
+    return migrateChatList;
   },
   get Y$() {
-    return readUseCustomModels;
+    return migrateCustomModels;
   },
   get b1() {
-    return readUseFolderList;
+    return migrateFolderList;
   },
   get GF() {
-    return readMIGRATEMESSAGEANNOTATIONS;
+    return migrateMessageAnnotations;
   },
   get T5() {
-    return readUseDefaultModelParameters;
+    return migrateDefaultModelParameters;
   },
   get i() {
-    return readUseCurrentAnthropicEndpoint;
+    return migrateAnthropicEndpoint;
   },
   get PM() {
-    return readUseDefaultModel;
+    return migrateDefaultModel;
   },
   get FL() {
-    return readUseCustomSearchAPIKey;
+    return migrateSearchKeyToPlugin;
   },
   get K$() {
-    return readMIGRATEOPENROUTERUNUSEDIMAGES;
+    return removeUnusedOpenRouterImages;
   },
   get Ic() {
     return tu;
@@ -534,19 +534,19 @@ ChatUtilitiesApi = {
     return tn;
   },
   get LZ() {
-    return readUseProviderSettings;
+    return migrateProviderSettings;
   },
   get tf() {
     return t9;
   },
   get YD() {
-    return readUseUserInstalledModelIDs;
+    return migrateInstalledModelIds;
   },
   get o6() {
-    return readUseUserProfiles2;
+    return normalizeUserProfiles;
   },
   get m4() {
-    return readUseUserProfiles;
+    return migrateUserProfileHistory;
   },
   get qk() {
     return tk;
@@ -1070,7 +1070,7 @@ let tryParseJson = e => {
   }
 };
 let e3 = ["profile", "preferences", "modelSettings", "keyboardShortcuts", "customModels", "latestSeenUpdate", "pluginSettings", "characters", "prompts", "apiKeys"];
-import { readUseStateUpdateHistory } from "./ChatUtilitiesParts/readUseStateUpdateHistory.jsx";
+import { buildSyncChangeSet } from "./ChatUtilitiesParts/buildSyncChangeSet.jsx";
 let e6 = (e, t, r) => getModelPrice({
   usage: {
     prompt_tokens: e
@@ -1131,8 +1131,8 @@ let tr = (e, t) => ({
   extended: ["share", "premiumCharacters", "fillContentWithAI", "textToSpeech", "webSearch", "uploadDocuments", "vision"],
   premium: ["project", "artifacts", "canvas", "share", "premiumCharacters", "fillContentWithAI", "textToSpeech", "webSearch", "unlimitedPlugins", "uploadDocuments", "vision"]
 })[t?.payload?.plan]?.includes(e);
-import { readMIGRATEBLOB } from "./ChatUtilitiesParts/readMIGRATEBLOB.jsx";
-import { readMIGRATECHATREMOVEAGENT } from "./ChatUtilitiesParts/readMIGRATECHATREMOVEAGENT.jsx";
+import { migrateBlobStorage } from "./migrations/migrateBlobStorage.jsx";
+import { migrateChatAgentReferences } from "./migrations/migrateChatAgentReferences.jsx";
 let tn = async () => {
   let e = tryParseJson((0, StorageApi.o)().getItem("TM_useUserPrompts"));
   e && Array.isArray(e) && ((await (0, StorageApi.a)()) || (await (0, StorageApi.T)().set("TM_useUserPrompts", e), (0, StorageApi.o)().removeItem("TM_useUserPrompts")));
@@ -1141,117 +1141,25 @@ let ti = async () => {
   let e = tryParseJson((0, StorageApi.o)().getItem("TM_useUserCharacters"));
   e && Array.isArray(e) && ((await (0, StorageApi.a)()) || (await (0, StorageApi.T)().set("TM_useUserCharacters", e), (0, StorageApi.o)().removeItem("TM_useUserCharacters")));
 };
-let readMIGRATEADDEDBUILTINAGENTSBACKTOTYPESYSTEM = async () => {
-  let e = await (0, StorageApi.T)().get("TM_useUserCharacters");
-  true !== tryParseJson((0, StorageApi.o)().getItem("TM_MIGRATE_ADDED_BUILTIN_AGENTS_BACK_TO_TYPE_SYSTEM")) && e?.length && (await (0, StorageApi.T)().set("TM_useUserCharacters", e.map(e => e.sourceID && "user" === e.type ? {
-    ...e,
-    type: "system"
-  } : e)), (0, StorageApi.o)().setItem("TM_MIGRATE_ADDED_BUILTIN_AGENTS_BACK_TO_TYPE_SYSTEM", true));
-};
-let readUseCustomModels = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useCustomModels"));
-  if (!e || !Array.isArray(e)) return;
-  let t = 0,
-    r = e.map(e => e.id ? e : (t++, {
-      ...e,
-      id: crypto.randomUUID()
-    }));
-  t > 0 && (console.log("migrateFixEmptyCustomModelIDs: affectedCount", t), (0, StorageApi.o)().setItem("TM_useCustomModels", JSON.stringify(r)));
-};
+import { restoreBuiltInAgentTypes } from "./migrations/restoreBuiltInAgentTypes.jsx";
+import { migrateCustomModels } from "./migrations/migrateCustomModels.jsx";
 let tu = async () => {
   let e = tryParseJson((0, StorageApi.o)().getItem("TM_useInstalledPlugins"));
   e && Array.isArray(e) && ((await (0, StorageApi.a)()) || (await (0, StorageApi.T)().set("TM_useInstalledPlugins", e), (0, StorageApi.o)().removeItem("TM_useInstalledPlugins")));
 };
-let readUseChatList = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useChatList"));
-  if (!e || !Array.isArray(e)) return;
-  let t = 0;
-  e.forEach(e => {
-    e?.documentText && (delete e.documentText, t++), e?.systemMessage && (delete e.systemMessage, t++);
-  }), t > 0 && (console.log("migrateDeleteDocumentTextOutOfChatListLocalStorage:", t), (0, StorageApi.o)().setItem("TM_useChatList", JSON.stringify(e)));
-};
-let readUseFolderList = async () => {
-  try {
-    let e = (0, StorageApi.o)().getItem("TM_useFolderList"),
-      t = tryParseJson(e);
-    Array.isArray(t) || (console.log("migrateFixFolderList: done"), (0, StorageApi.o)().setItem("TM_useFolderList", JSON.stringify([])));
-  } catch (error) {
-    console.error(error);
-  }
-};
-let readUseCurrentAnthropicEndpoint = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useCurrentAnthropicEndpoint"));
-  "https://anthropic-proxy.typingmind.com/api/claude/v1" === e && (console.log("migrateNewClaudeProxy: done"), (0, StorageApi.o)().setItem("TM_useCurrentAnthropicEndpoint", JSON.stringify("https://cloud2.typingmind.com/api/claude/v1/messages"))), "https://cloud2.typingmind.com/api/claude/v1" === e && (console.log("migrateNewClaudeProxy 2: done"), (0, StorageApi.o)().setItem("TM_useCurrentAnthropicEndpoint", JSON.stringify("https://cloud2.typingmind.com/api/claude/v1/messages")));
-};
-let readUseCustomSearchAPIKey = async () => {
-  try {
-    let e = tryParseJson((0, StorageApi.o)().getItem("TM_useCustomSearchAPIKey")),
-      t = tryParseJson((0, StorageApi.o)().getItem("TM_useCustomSearchEngineID")),
-      r = (0, StorageApi.o)().getItem("TM_useUserPluginSettings"),
-      o = tryParseJson(r);
-    e && t && o && ((0, StorageApi.o)().setItem("TM_useUserPluginSettings", JSON.stringify({
-      ...o,
-      get_web_search_results: {
-        searchEngineID: t,
-        searchEngineAPIKey: e
-      }
-    })), (0, StorageApi.o)().removeItem("TM_useCustomSearchAPIKey"), (0, StorageApi.o)().removeItem("TM_useCustomSearchEngineID"), console.log("migrateNewWebSearchPlugin: done"));
-  } catch (error) {
-    console.error(error);
-  }
-};
-let readUseDefaultModel = async () => {
-  let e,
-    t = tryParseJson((0, StorageApi.o)().getItem("TM_useDefaultModel"));
-  "gpt-3.5-turbo-0613" === t && (e = "gpt-3.5-turbo"), "setapp-gpt-3.5-turbo-0613" === t && (e = "setapp-gpt-3.5-turbo"), "gpt-4-0613" === t && (e = "gpt-4"), ["claude-v1", "claude-v1-100k", "claude-instant-v1", "claude-instant-v1-100k"].includes(t) && (e = t.replace("v1", "1")), e && (console.log("Migrated new model", e), (0, StorageApi.o)().setItem("TM_useDefaultModel", e));
-};
-let readUseUserCharacters = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useUserCharacters"));
-  if (!e || !Array.isArray(e)) return;
-  let t = [...e],
-    r = 0;
-  t = t.map(e => "system" === e.type ? (r += 1, {
-    ...e,
-    id: "character-" + (0, UuidUtilitiesApi.f)(),
-    type: void 0
-  }) : e), r > 0 && (console.log("Migrated characters", t.length), (0, StorageApi.o)().setItem("TM_useUserCharacters", JSON.stringify(t)));
-};
-import { readUseUserInstalledModelIDs } from "./ChatUtilitiesParts/readUseUserInstalledModelIDs.jsx";
+import { migrateChatList } from "./migrations/migrateChatList.jsx";
+import { migrateFolderList } from "./migrations/migrateFolderList.jsx";
+import { migrateAnthropicEndpoint } from "./migrations/migrateAnthropicEndpoint.jsx";
+import { migrateSearchKeyToPlugin } from "./migrations/migrateSearchKeyToPlugin.jsx";
+import { migrateDefaultModel } from "./migrations/migrateDefaultModel.jsx";
+import { migrateUserCharacters } from "./migrations/migrateUserCharacters.jsx";
+import { migrateInstalledModelIds } from "./migrations/migrateInstalledModelIds.jsx";
 let tS = async () => {
   (0, StorageApi.o)().removeItem("TM_useTokenUsage");
 };
-let readUseChatsInFolder = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useChatsInFolder"));
-  if (e && "object" == typeof e) try {
-    await Promise.all(Object.keys(e).map(async t => {
-      Array.isArray(e[t]) && (await ChatStorageSection17.T.bulkUpdateChatFields(Object.fromEntries(e[t].map(e => [e, e => e?.folderID ? {} : {
-        folderID: t
-      }]))));
-    })), (0, StorageApi.o)().removeItem("TM_useChatsInFolder"), console.log("migrated chat folders successfully");
-  } catch (error) {
-    console.error("migrate chat folders failed");
-  }
-};
-let readUseDefaultModelParameters = async () => {
-  if (tryParseJson((0, StorageApi.o)().getItem("TM_useDefaultModelParameters"))) return;
-  let e = {};
-  Object.entries({
-    temperature: "TM_useDefaultTemperatureV2",
-    presencePenalty: "TM_useDefaultPresencePenalty",
-    frequencyPenalty: "TM_useDefaultFrequencyPenalty",
-    topP: "TM_useDefaultTopP",
-    topK: "TM_useDefaultTopK",
-    maxTokens: "TM_useDefaultMaxTokens",
-    safetySettings: "TM_useDefaultSafetySettings",
-    promptCachingEnabled: "TM_useDefaultPromptCachingEnabled",
-    reasoningEffort: "TM_useDefaultReasoningEffort",
-    contextLimit: "TM_useDefaultContextLimit"
-  }).forEach(([t, r]) => {
-    let o = (0, StorageApi.o)().getItem(r) ? tryParseJson((0, StorageApi.o)().getItem(r)) : void 0;
-    void 0 !== o && (e[t] = o);
-  }), (0, StorageApi.o)().setItem("TM_useDefaultModelParameters", JSON.stringify(e));
-};
-import { readUseProviderSettings } from "./ChatUtilitiesParts/readUseProviderSettings.jsx";
+import { migrateFolderChatIds } from "./migrations/migrateFolderChatIds.jsx";
+import { migrateDefaultModelParameters } from "./migrations/migrateDefaultModelParameters.jsx";
+import { migrateProviderSettings } from "./migrations/migrateProviderSettings.jsx";
 let tk = e => {
   if (!Array.isArray(e)) return {
     userProfiles: e,
@@ -1293,25 +1201,9 @@ let tk = e => {
     changed: t
   };
 };
-let readUseUserProfiles = async () => {
-  let e = "TM_MIGRATE_USER_PROFILE_PROVIDER_SETTINGS";
-  if ("done" === (0, StorageApi.o)().getItem(e)) return;
-  let {
-    userProfiles,
-    changed
-  } = tk(tryParseJson((0, StorageApi.o)().getItem("TM_useUserProfiles")));
-  if (changed) {
-    (0, StorageApi.o)().setItem("TM_useUserProfiles", JSON.stringify(userProfiles));
-    let e = tryParseJson((0, StorageApi.o)().getItem("TM_useStateUpdateHistory")) || {};
-    (0, StorageApi.o)().setItem("TM_useStateUpdateHistory", JSON.stringify({
-      ...e,
-      userProfiles: new Date().toISOString()
-    }));
-  }
-  (0, StorageApi.o)().setItem(e, "done");
-};
-import { readMIGRATEMESSAGEANNOTATIONS } from "./ChatUtilitiesParts/readMIGRATEMESSAGEANNOTATIONS.jsx";
-import { readMIGRATEOPENROUTERUNUSEDIMAGES } from "./ChatUtilitiesParts/readMIGRATEOPENROUTERUNUSEDIMAGES.jsx";
+import { migrateUserProfileHistory } from "./migrations/migrateUserProfileHistory.jsx";
+import { migrateMessageAnnotations } from "./migrations/migrateMessageAnnotations.jsx";
+import { removeUnusedOpenRouterImages } from "./migrations/removeUnusedOpenRouterImages.jsx";
 let formatBytes = (e, t = 2) => {
   if (0 === e) return "0 Bytes";
   let r = Math.floor(Math.log(e) / Math.log(1e3));
@@ -1581,18 +1473,7 @@ let shareTypes = {
   PLUGIN: "PLUGIN",
   ARTIFACT: "ARTIFACT"
 };
-let readUseUserProfiles2 = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useUserProfiles"));
-  if (e && Array.isArray(e)) return;
-  let t = tryParseJson((0, StorageApi.o)().getItem("TM_useUserProfilePicURL")),
-    r = tryParseJson((0, StorageApi.o)().getItem("TM_useUserInformation"));
-  t || r ? (0, StorageApi.o)().setItem("TM_useUserProfiles", JSON.stringify([{
-    id: (0, UuidUtilitiesApi.f)(),
-    picURL: t,
-    information: r,
-    isCurrent: true
-  }])) : (0, StorageApi.o)().setItem("TM_useUserProfiles", JSON.stringify([]));
-};
+import { normalizeUserProfiles } from "./migrations/normalizeUserProfiles.jsx";
 let ChatUtilitiesView = e => `
 <USER_PROFILE name="${e?.name}">
 <DESCRIPTION>
@@ -1794,7 +1675,7 @@ let rw = (e, t) => {
 };
 import { handleQueryData } from "./ChatUtilitiesParts/handleQueryData.jsx";
 import { uploadChatFile } from "./ChatUtilitiesParts/uploadChatFile.jsx";
-import { readUseFolderList2 } from "./ChatUtilitiesParts/readUseFolderList2.jsx";
+import { collectMatchingResourceIds } from "./ChatUtilitiesParts/collectMatchingResourceIds.jsx";
 let chatTitlePrompt = "Generate a short and relevant title for this chat based on the user message. You must strictly answer with only the title, no other text is allowed. If the chat messages are not sufficient to understand the context, use the first few words of the user message as the title.";
 let rP = [{
   name: "Capterra",
@@ -2371,4 +2252,4 @@ function or(e, t) {
   return !!e && (e.uuid === ToolboxSection6.f.uuid || "PROVIDER_WEB_SEARCH" === e.providerToolID || "get_web_search_results" === e.id || "gpt_image_editor" === e.id || "get_calculation_result" === e.id || t);
 }
 export { ChatUtilitiesSection1, ChatUtilitiesSection2, ChatUtilitiesApi };
-export { SharedEnvironmentApi, publicKeyBytes, eA, eZ, eY, getMessageText, tryParseJson, StorageApi, ToolboxSection1, ChatStorageSection17, jsonByteLength, examplesFolderId, e3, ProviderCatalogApi, e7, ChatStorageSection6, Base64DataUrlParserApi, UuidUtilitiesApi, AttachmentContentBuildersApi, SentryBrowser, formatBytes, ChatStorageSection8, rY, RuntimeEnvironmentApi, ChatStorageSection11, ChatStorageSection12, ClockSearchAndUtilityIconsSection1, ClockSearchAndUtilityIconsSection6, NanoIdAndIconSection1, ClockSearchAndUtilityIconsSection5, ChatStorageSection13, ClockSearchAndUtilityIconsSection2, messageActions, ChatStorageSection3, tC, cloneValue, JsCookie, ToolboxSection2 };
+export { SharedEnvironmentApi, publicKeyBytes, eA, eZ, eY, getMessageText, tryParseJson, StorageApi, ToolboxSection1, ChatStorageSection17, jsonByteLength, examplesFolderId, e3, ProviderCatalogApi, e7, ChatStorageSection6, Base64DataUrlParserApi, UuidUtilitiesApi, AttachmentContentBuildersApi, SentryBrowser, formatBytes, ChatStorageSection8, rY, tk, RuntimeEnvironmentApi, ChatStorageSection11, ChatStorageSection12, ClockSearchAndUtilityIconsSection1, ClockSearchAndUtilityIconsSection6, NanoIdAndIconSection1, ClockSearchAndUtilityIconsSection5, ChatStorageSection13, ClockSearchAndUtilityIconsSection2, messageActions, ChatStorageSection3, tC, cloneValue, JsCookie, ToolboxSection2 };

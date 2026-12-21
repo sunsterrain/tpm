@@ -1,16 +1,16 @@
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, ak, ay, ThemedButtonApi, LoadingSpinnerApi, ChatUtilitiesApi, AccountFormStylesApi, WarningTriangleIconApi } from "../ChatPage.jsx";
+import { Translation, ak, ay, ChatUtilitiesApi, AccountFormStylesApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function OrgLoginGoogleButtonView() {
   let {
       i18n,
       _: t
     } = (0, Translation.z)(),
-    [s, a] = (0, React.useState)(false),
-    [n, i] = (0, React.useState)("");
-  (0, React.useEffect)(() => {
+    [s, a] = React.useState(false),
+    [n, i] = React.useState("");
+  React.useEffect(() => {
     let uRL = new URL(window.location.href),
       s = uRL.searchParams.get(ak);
     s && (i(i18n._((e => {
@@ -33,7 +33,7 @@ export function OrgLoginGoogleButtonView() {
           };
       }
     })(s))), uRL.searchParams.delete(ak), window.history.replaceState(window.history.state, "", uRL.pathname + uRL.search + uRL.hash));
-  }, [i18n]), (0, React.useEffect)(() => {
+  }, [i18n]), React.useEffect(() => {
     let e = e => {
       e.persisted && a(false);
     };

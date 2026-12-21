@@ -17,16 +17,16 @@ ActivePromotionHookApi = {
     let {
         i18n
       } = (0, LinguiReact.z)(),
-      [r, a] = (0, React.useState)(null);
+      [r, a] = React.useState(null);
     return useLayoutEffect(() => {
       a(Date.now());
-    }, []), (0, React.useEffect)(() => {
+    }, []), React.useEffect(() => {
       if (null === r) return;
       let e = (0, PromotionPricingRulesApi.t)(r);
       if (!e) return;
       let t = setTimeout(() => a(Date.now()), Math.min(e - r, 864e5));
       return () => clearTimeout(t);
-    }, [r]), (0, React.useMemo)(() => {
+    }, [r]), React.useMemo(() => {
       if (null === r) return null;
       let t = (0, PromotionPricingRulesApi.Z)(r);
       if (!t.phase) return null;

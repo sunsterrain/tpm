@@ -14,14 +14,14 @@ export function FirstSyncScreenView({
     } = (0, SessionApi.S)(),
     n = "error" === syncStatus,
     i = user?.email,
-    spanRef = (0, React.useRef)(null);
-  return (0, React.useEffect)(() => {
+    spanRef = React.useRef(null);
+  return React.useEffect(() => {
     if (!open) return;
     let t = [...document.body.children].find(e => e.contains(spanRef.current));
     if (t && !t.inert) return t.inert = true, () => {
       t.inert = false;
     };
-  }, [open]), (0, React.useEffect)(() => {
+  }, [open]), React.useEffect(() => {
     if (!open) return;
     let t = e => {
       (e.ctrlKey || e.metaKey || e.altKey) && e.stopImmediatePropagation();

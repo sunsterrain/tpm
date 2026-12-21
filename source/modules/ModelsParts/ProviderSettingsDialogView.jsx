@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { LinguiReact, ProviderCatalogApi, ProviderSettingsSection3, ReactHotToast, DialogApi, ProviderSettingsSection2, ThemedButtonApi } from "../Models.jsx";
+import { LinguiReact, ProviderCatalogApi, ProviderSettingsSection3, ReactHotToast, DialogApi, ProviderSettingsSection2 } from "../Models.jsx";
 import * as React from "react";
 export const ProviderSettingsDialogView = ({
   provider,
@@ -13,10 +13,10 @@ export const ProviderSettingsDialogView = ({
       i18n,
       _: c
     } = (0, LinguiReact.z)(),
-    [loading, setLoading] = (0, React.useState)(false),
-    [error, setError] = (0, React.useState)(""),
-    [draftSettings, setDraftSettings] = (0, React.useState)({});
-  (0, React.useEffect)(() => {
+    [loading, setLoading] = React.useState(false),
+    [error, setError] = React.useState(""),
+    [draftSettings, setDraftSettings] = React.useState({});
+  React.useEffect(() => {
     open && (setDraftSettings({}), setError(""));
   }, [open]);
   let j = Object.keys(draftSettings).length > 0,
@@ -25,7 +25,7 @@ export const ProviderSettingsDialogView = ({
       draftSettings
     }),
     v = !!(provider?.testModelID || provider?.testAPIKeyEndpoint) && Object.values(b).some(Boolean),
-    y = (0, React.useCallback)((e, t) => {
+    y = React.useCallback((e, t) => {
       setError(""), null === t ? setDraftSettings(t => {
         let s = {
           ...t

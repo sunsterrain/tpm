@@ -1,6 +1,6 @@
 import { ShareIcon } from "../../icons/ShareIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { LinguiReact, ReactHotToast, SkillInstallationDialogSection1, ChatUtilitiesApi, CloseIconApi, ShareIconApi } from "../SkillArchiveUploader.jsx";
+import { LinguiReact, ReactHotToast, SkillInstallationDialogSection1, ChatUtilitiesApi } from "../SkillArchiveUploader.jsx";
 import * as React from "react";
 export function SkillsZipFileInputView({
   file,
@@ -10,8 +10,8 @@ export function SkillsZipFileInputView({
   let {
       _: l
     } = (0, LinguiReact.z)(),
-    inputRef = (0, React.useRef)(null),
-    [d, c] = (0, React.useState)(false),
+    inputRef = React.useRef(null),
+    [d, c] = React.useState(false),
     u = () => {
       disabled || inputRef.current?.click();
     },

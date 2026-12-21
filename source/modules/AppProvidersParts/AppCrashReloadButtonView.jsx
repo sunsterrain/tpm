@@ -1,8 +1,8 @@
 import * as React from "react";
 import { StorageApi, LinguiCore } from "../AppProviders.jsx";
 export function AppCrashReloadButtonView() {
-  let [e, r] = (0, React.useState)(false),
-    [a, s] = (0, React.useState)(""),
+  let [e, r] = React.useState(false),
+    [a, s] = React.useState(""),
     i = async () => {
       let e = await (0, StorageApi.T)().entries();
       s(JSON.stringify({

@@ -1,6 +1,6 @@
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { LinguiReact, H, InteractionHooksApi, BuiltInAgentRegistryApi, LabeledCheckboxApi, LinguiCore, ChecklistIconApi, ClockSearchAndUtilityIconsSection1, ChatStorageSection13 } from "../Settings.jsx";
+import { LinguiReact, H, InteractionHooksApi, BuiltInAgentRegistryApi, LinguiCore, ClockSearchAndUtilityIconsSection1, ChatStorageSection13 } from "../Settings.jsx";
 import * as React from "react";
 import { TagFilterMenuButtonView } from "./TagFilterMenuButtonView.jsx";
 export function PromptStoreSelectAllCheckboxView({
@@ -9,11 +9,11 @@ export function PromptStoreSelectAllCheckboxView({
   let {
       i18n
     } = (0, LinguiReact.z)(),
-    s = (0, React.useMemo)(() => H(i18n.locale), [i18n.locale]),
-    [n, r] = (0, React.useState)(""),
+    s = React.useMemo(() => H(i18n.locale), [i18n.locale]),
+    [n, r] = React.useState(""),
     l = (0, InteractionHooksApi.k)(n, 300),
-    [tagsForFilter, setTagsForFilter] = (0, React.useState)([]),
-    p = (0, React.useMemo)(() => {
+    [tagsForFilter, setTagsForFilter] = React.useState([]),
+    p = React.useMemo(() => {
       let e = new Map();
       return s.forEach(t => {
         let a = t.tag;
@@ -23,12 +23,12 @@ export function PromptStoreSelectAllCheckboxView({
         });
       }), Array.from(e.values()).sort((e, t) => e.name.localeCompare(t.name));
     }, [s]),
-    h = (0, React.useMemo)(() => {
+    h = React.useMemo(() => {
       let e = (0, BuiltInAgentRegistryApi.D)(s, l);
       return tagsForFilter.length > 0 && (e = e.filter(e => tagsForFilter.some(t => t.id === e.tag))), e;
     }, [l, s, tagsForFilter]),
-    [m, g] = (0, React.useState)([]),
-    [f, w] = (0, React.useState)(false);
+    [m, g] = React.useState([]),
+    [f, w] = React.useState(false);
   return <div className={"space-y-6 min-h-[450px]"}>
       {[f ? <div className={"flex items-center justify-between flex-wrap gap-4"}>
             {[<div className={"flex items-center justify-center gap-4 flex-shrink-0"}>

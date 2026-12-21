@@ -3,7 +3,7 @@ import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
-import { LinguiReact, SessionApi, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, LinguiCore, ReactHotToast, SentryBrowser, ChatStorageSection12, UserOutlineIconApi, HeadlessuiReact, MoreVerticalIconApi, LoadingSpinnerApi, AccountLocaleAndAuthIconsSection1, WidthHeightView6, TrashIconApi, ChevronRightIconApi } from "../Account.jsx";
+import { LinguiReact, SessionApi, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, LinguiCore, ReactHotToast, SentryBrowser, ChatStorageSection12, HeadlessuiReact, AccountLocaleAndAuthIconsSection1, WidthHeightView6 } from "../Account.jsx";
 import * as React from "react";
 import { CloudSubscription } from "./CloudSubscription.jsx";
 import { CloudSyncStripeSubscriptionItemView } from "./CloudSyncStripeSubscriptionItemView.jsx";
@@ -32,10 +32,10 @@ export function SettingsCloudAccountSyncButtonView({
     } = (({
       enabled = true
     } = {}) => {
-      let [t, s] = (0, React.useState)(null),
-        [l, i] = (0, React.useState)(false),
-        [r, n] = (0, React.useState)(null),
-        d = (0, React.useCallback)(async () => {
+      let [t, s] = React.useState(null),
+        [l, i] = React.useState(false),
+        [r, n] = React.useState(null),
+        d = React.useCallback(async () => {
           try {
             i(true), n(null);
             let e = await fetch((0, ChatUtilitiesApi.resolveApiOrigin)() + "/api/cloud/subscriptions", {
@@ -66,7 +66,7 @@ export function SettingsCloudAccountSyncButtonView({
             i(false);
           }
         }, []);
-      return (0, React.useEffect)(() => {
+      return React.useEffect(() => {
         enabled && d();
       }, [enabled, d]), {
         stripeSubscriptions: t?.stripeSubscriptions || [],
@@ -77,8 +77,8 @@ export function SettingsCloudAccountSyncButtonView({
         refresh: d
       };
     })(),
-    [j, y] = (0, React.useState)(false),
-    [w, N] = (0, React.useState)(false),
+    [j, y] = React.useState(false),
+    [w, N] = React.useState(false),
     C = stripeSubscriptions.filter(e => e.data?.status === "active" && !e.data?.cancel_at_period_end),
     O = stripeSubscriptions.filter(e => e.data?.status !== "active" || e.data?.cancel_at_period_end),
     S = paddleSubscriptions.filter(e => "active" === e.status && e.scheduledChange?.action !== "cancel"),

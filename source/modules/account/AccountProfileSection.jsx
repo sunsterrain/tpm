@@ -59,28 +59,28 @@ AccountProfileSectionApi = {
         user,
         loadUser
       } = (0, HostedUserProviderApi.y)(),
-      [j, v] = (0, React.useState)(() => f(user?.profile)),
-      [y, w] = (0, React.useState)(false),
-      [k, N] = (0, React.useState)(null),
-      [C, O] = (0, React.useState)(false),
+      [j, v] = React.useState(() => f(user?.profile)),
+      [y, w] = React.useState(false),
+      [k, N] = React.useState(null),
+      [C, O] = React.useState(false),
       S = f(user?.profile),
       _ = h.some(e => j[e] !== S[e]),
       L = !!j.firstName.trim() && !!j.lastName.trim(),
-      [A, E] = (0, React.useState)(false),
-      [R, T] = (0, React.useState)(false),
+      [A, E] = React.useState(false),
+      [R, T] = React.useState(false),
       I = async () => {
         E(false), (await loadUser()) || E(true);
       },
       P = async () => {
         T(true), await I(), T(false);
       };
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       user || I();
     }, []);
     let B = !!user,
       H = y || !B,
-      M = (0, React.useRef)(S);
-    (0, React.useEffect)(() => {
+      M = React.useRef(S);
+    React.useEffect(() => {
       let e = M.current,
         t = f(user?.profile);
       M.current = t, user && v(s => h.some(t => s[t] !== e[t]) ? s : t);

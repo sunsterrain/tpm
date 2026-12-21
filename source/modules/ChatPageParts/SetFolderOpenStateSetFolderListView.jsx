@@ -7,8 +7,8 @@ export const SetFolderOpenStateSetFolderListView = ({
   setFolderList,
   moveChatsToFolder
 }) => {
-  let [n, i] = (0, React.useState)(null),
-    r = (0, React.useCallback)(async ({
+  let [n, i] = React.useState(null),
+    r = React.useCallback(async ({
       active,
       over
     }) => {
@@ -70,10 +70,10 @@ export const SetFolderOpenStateSetFolderListView = ({
         }));
       }
     }, [moveChatsToFolder, setFolderList, setFolderOpenState]),
-    l = (0, React.useCallback)(() => {
+    l = React.useCallback(() => {
       i(null);
     }, []),
-    o = (0, React.useMemo)(() => {
+    o = React.useMemo(() => {
       if (!n) return null;
       if (n.data?.current?.type === "FOLDER") {
         let e = n.data?.current?.folder;

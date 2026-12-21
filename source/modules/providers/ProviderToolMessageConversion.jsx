@@ -138,7 +138,7 @@ let C = (o = [], {
   block: o,
   role
 })).filter(Boolean);
-import { handleBlockCacheController } from "./ProviderToolMessageConversionParts/handleBlockCacheController.jsx";
+import "./ProviderToolMessageConversionParts/handleBlockCacheController.jsx";
 import { handleMessagesCacheController } from "./ProviderToolMessageConversionParts/handleMessagesCacheController.jsx";
 ProviderToolMessageConversionApi = {
   f: handleMessagesCacheController

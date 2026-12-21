@@ -3,7 +3,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { TabBar } from "../ui/TabBar.jsx";
-import { useChatUniqeTags, Translation, InteractionHooksApi, uc, SidebarThemeHookApi, ApplicationConstantsApi, Locale, HeadlessuiReact4, AccountSection1, ChatUtilitiesApi, WidthHeightView24, HeadlessuiReact5, TabBarApi, SearchInputApi, HeadlessuiReact9, uf, ChevronDownIconApi, LabeledCheckboxApi, ModelAndProviderIconsApi, up, ux, ThemedButtonApi, ug } from "../ChatPage.jsx";
+import { useChatUniqeTags, Translation, InteractionHooksApi, uc, SidebarThemeHookApi, ApplicationConstantsApi, Locale, HeadlessuiReact4, AccountSection1, ChatUtilitiesApi, WidthHeightView24, HeadlessuiReact5, HeadlessuiReact9, uf, ModelAndProviderIconsApi, up, ux, ug } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export const ChatFilterSort = ({
@@ -19,14 +19,14 @@ export const ChatFilterSort = ({
     {
       i18n
     } = (0, Translation.z)(),
-    [d, c] = (0, React.useState)("filter"),
-    [u, m] = (0, React.useState)(tags),
-    [x, p] = (0, React.useState)(""),
-    [b, j] = (0, React.useState)(selectedModelIDs),
-    [v, w] = (0, React.useState)(selectedOption),
+    [d, c] = React.useState("filter"),
+    [u, m] = React.useState(tags),
+    [x, p] = React.useState(""),
+    [b, j] = React.useState(selectedModelIDs),
+    [v, w] = React.useState(selectedOption),
     y = (0, InteractionHooksApi.k)(x, 500).toLowerCase(),
-    k = (0, React.useMemo)(() => chatUniqeTags.filter(e => e.name.toLowerCase().includes(y)), [y, chatUniqeTags]),
-    N = (0, React.useMemo)(() => models.filter(e => e.title.toLowerCase().includes(y)), [y, models]),
+    k = React.useMemo(() => chatUniqeTags.filter(e => e.name.toLowerCase().includes(y)), [y, chatUniqeTags]),
+    N = React.useMemo(() => models.filter(e => e.title.toLowerCase().includes(y)), [y, models]),
     C = N.length > 0 || k.length > 0,
     _ = tags.length > 0 || selectedModelIDs.length > 0,
     O = selectedOption !== uc,

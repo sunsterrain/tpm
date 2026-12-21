@@ -8,13 +8,13 @@ var React = ReactImport,
   FastJsonStableStringify = FastJsonStableStringifyImport;
 function n(r, n, o, i) {
   void 0 === o && (o = globalThis), void 0 === i && (i = {});
-  var a = (0, React.useRef)(),
+  var a = React.useRef(),
     capture = i.capture,
     passive = i.passive,
     once = i.once;
-  (0, React.useEffect)(function () {
+  React.useEffect(function () {
     a.current = n;
-  }, [n]), (0, React.useEffect)(function () {
+  }, [n]), React.useEffect(function () {
     if (o && o.addEventListener) {
       var e = function (e) {
           return a.current(e);
@@ -59,9 +59,9 @@ LocalStateApi = {
         get,
         set
       }) => {
-        let u = (0, React.useRef)(null),
-          [s, l] = (0, React.useState)(() => get(r, e)),
-          c = (0, React.useRef)([]);
+        let u = React.useRef(null),
+          [s, l] = React.useState(() => get(r, e)),
+          c = React.useRef([]);
         return n("storage", ({
           key,
           newValue
@@ -75,7 +75,7 @@ LocalStateApi = {
             }
             s !== r && l(r);
           }
-        }), (0, React.useEffect)(() => (o[r] || (o[r] = {
+        }), React.useEffect(() => (o[r] || (o[r] = {
           callbacks: [],
           value: s
         }), o[r].callbacks.push(l), u.current = {
@@ -99,7 +99,7 @@ LocalStateApi = {
             set(r, t), u.current.emit(t);
           }
           u.current.deregister();
-        }), [r]), [s, (0, React.useCallback)(t => {
+        }), [r]), [s, React.useCallback(t => {
           {
             let e = new Event("local-storage");
             e.key = r, window.dispatchEvent(e);

@@ -4,7 +4,7 @@ export function ContextLengthLimitButtonView({
   skippedMessagesCount,
   model
 }) {
-  let [s, a] = (0, React.useState)(false);
+  let [s, a] = React.useState(false);
   return <div className={"px-4 text-end mt-6"}>
       {[<button data-element-id={"context-length-limit-button"} onClick={() => a(true)} className={"text-gray-500 text-xs italic text-end hover:underline"}>
           {<Translation.O id={"OI8spO"} />}

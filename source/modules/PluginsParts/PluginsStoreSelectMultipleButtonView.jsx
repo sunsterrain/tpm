@@ -4,7 +4,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { ImportIcon } from "../icons/ImportIcon.jsx";
-import { LinguiReact, eH, ImportIconApi, ChecklistIconApi, ChatStorageSection13, JoinClassNamesApi, LeadingHiddenView, SearchExpandButtonView, PluginIconApi, ThemedButtonApi, PluginOAuthCredentialsFormSection1, PluginUserSettingsFormApi, PluginSettingTranslationsApi, LabeledCheckboxApi, CheckIconApi, PluginsView } from "../Plugins.jsx";
+import { LinguiReact, eH, ChatStorageSection13, LeadingHiddenView, SearchExpandButtonView, PluginIconApi, PluginOAuthCredentialsFormSection1, PluginUserSettingsFormApi, PluginSettingTranslationsApi, PluginsView } from "../Plugins.jsx";
 import * as React from "react";
 import { SplitButtonMenuButtonView } from "./SplitButtonMenuButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -29,16 +29,16 @@ export function PluginsStoreSelectMultipleButtonView({
       i18n,
       _: k
     } = (0, LinguiReact.z)(),
-    [plugin, setPlugin] = (0, React.useState)(null),
-    [_, O] = (0, React.useState)([]),
-    [C, P] = (0, React.useState)(""),
+    [plugin, setPlugin] = React.useState(null),
+    [_, O] = React.useState([]),
+    [C, P] = React.useState(""),
     T = searchQuery ?? C,
-    [A, E] = (0, React.useState)(false),
+    [A, E] = React.useState(false),
     L = e => {
       setPlugin(e), onDetailChange?.(!!e);
     },
     I = eH.filter(e => !installedUUIDs.includes(e.uuid)),
-    U = (0, React.useMemo)(() => (A ? I : eH).filter(e => !!showInternalPlugins || !e.internalPlugin).filter(e => "" === T || (e.title || "").toLowerCase().includes(T.toLowerCase()) || (e.description || "").toLowerCase().includes(T.toLowerCase())), [T, A, I, showInternalPlugins]),
+    U = React.useMemo(() => (A ? I : eH).filter(e => !!showInternalPlugins || !e.internalPlugin).filter(e => "" === T || (e.title || "").toLowerCase().includes(T.toLowerCase()) || (e.description || "").toLowerCase().includes(T.toLowerCase())), [T, A, I, showInternalPlugins]),
     D = onImportPlugin ? [{
       id: "import",
       label: <LinguiReact.O id={"mggkmp"} />,

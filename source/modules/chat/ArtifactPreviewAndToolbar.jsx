@@ -131,10 +131,10 @@ ArtifactPreviewAndToolbarApi = {
         _: A
       } = (0, LinguiReact.z)(),
       E = contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3),
-      [B, U] = (0, React.useState)(false),
-      [H, z] = (0, React.useState)(false),
+      [B, U] = React.useState(false),
+      [H, z] = React.useState(false),
       W = !ChatStorageSection2.f,
-      iframeRef = (0, React.useRef)(null),
+      iframeRef = React.useRef(null),
       {
         html,
         hasMissingAttachments
@@ -142,10 +142,10 @@ ArtifactPreviewAndToolbarApi = {
         let {
             attachmentRegistry
           } = (0, AttachmentAndImageViewerSection4.B)(),
-          e = (0, React.useMemo)(() => (0, AttachmentReferenceResolverSection1.X)(n), [n]),
+          e = React.useMemo(() => (0, AttachmentReferenceResolverSection1.X)(n), [n]),
           t = e.filter(n => attachmentRegistry?.[n]).join(","),
-          [o, r] = (0, React.useState)(null);
-        return ((0, React.useEffect)(() => {
+          [o, r] = React.useState(null);
+        return (React.useEffect(() => {
           if (!e.length) return;
           let o = false;
           return d(e.map(n => attachmentRegistry?.[n]).filter(Boolean)).then(l => {
@@ -169,7 +169,7 @@ ArtifactPreviewAndToolbarApi = {
           hasMissingAttachments: false
         };
       }(data.source);
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       iframeRef.current && (H || null === html || (iframeRef.current.srcdoc = html));
     }, [H, html]);
     let K = [{

@@ -1,5 +1,5 @@
 import { useElevenStability, useElevenClarity, useElevenVoice, useElevenModelID, ChatStorageSection4, useElevenAPIKey, ChatRuntimeContextApi, ChatUtilitiesApi } from "../SpeechPlayer.jsx";
-import { OpenAISpeechPlayer } from "./OpenAISpeechPlayer.jsx";
+import { FetchedAudioPlayer } from "./FetchedAudioPlayer.jsx";
 export function ElevenLabsSpeechPlayer({
   content,
   onCancelled,
@@ -16,7 +16,7 @@ export function ElevenLabsSpeechPlayer({
     {
       chatFeatures
     } = x.serverHostConfig;
-  return <OpenAISpeechPlayer onCancelled={onCancelled} onRefused={onRefused} fetchAudio={() => {
+  return <FetchedAudioPlayer onCancelled={onCancelled} onRefused={onRefused} fetchAudio={() => {
     let t = speechSettings?.elevenVoice ?? elevenVoice;
     return fetch(useOrgEndpoint || x.serverHostConfig?.hasElevenLabsAPIKey ? `/api/hosted/voice/elevenlabs?voiceID=${t}&stream=true` : `https://api.elevenlabs.io/v1/text-to-speech/${t}/stream`, {
       headers: {

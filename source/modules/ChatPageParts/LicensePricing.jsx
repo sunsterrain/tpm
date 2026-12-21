@@ -2,16 +2,16 @@ import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { renderPricingPlanItem } from "./LicensePricingViews/PricingPlanItem.jsx";
-import { Translation, SiteLocaleHookApi, useLicenseKey2, PromotionPricingRulesApi, licensePlans, ActivePromotionHookApi, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, Locale, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, RuntimeEnvironmentApi, es, tM, ChatUtilitiesApi, ThemedButtonApi, ArrowRightIconApi, SiteLocaleHookSection1, PercentView, discountPercentage, tN, CheckCircleFilledIconApi, NameAltView, ChatPageView2, ChatPageView8, WidthHeightView5, WidthHeightView4, customerReviews, licensePrice, UserGroupIconApi, pricingSections, ChatPageView4 } from "../ChatPage.jsx";
+import { Translation, SiteLocaleHookApi, useLicenseKey2, PromotionPricingRulesApi, licensePlans, ActivePromotionHookApi, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, Locale, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, RuntimeEnvironmentApi, es, tM, ChatUtilitiesApi, discountPercentage, NameAltView, WidthHeightView4, customerReviews, licensePrice, pricingSections, PricingTooltip } from "../ChatPage.jsx";
 import * as React from "react";
 import { UpgradeLicenseButtonView } from "./UpgradeLicenseButtonView.jsx";
-import { PricingSaleHeadlinePanelView } from "./PricingSaleHeadlinePanelView.jsx";
+import "./PricingSaleHeadlinePanelView.jsx";
 import { PromotionView } from "./PromotionView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PlansRenderBuyButtonView } from "./PlansRenderBuyButtonView.jsx";
-import { ChatPageView3 } from "./ChatPageView3.jsx";
+import "react/jsx-runtime";
+import "./PlansRenderBuyButtonView.jsx";
+import { ReviewRatings } from "./ReviewRatings.jsx";
 import { TestimonialShowSourceView } from "./TestimonialShowSourceView.jsx";
-import { ChatPageView6 } from "./ChatPageView6.jsx";
+import { LicenseCostComparison } from "./LicenseCostComparison.jsx";
 import { WidthHeightView6 } from "./WidthHeightView6.jsx";
 import { ShowTitleView } from "./ShowTitleView.jsx";
 export function LicensePricing({
@@ -28,10 +28,10 @@ export function LicensePricing({
       rememberPageLocale
     } = (0, SiteLocaleHookApi.f)(),
     [licenseKey2, setLicenseKey2] = useLicenseKey2(""),
-    [d, c] = (0, React.useState)(false),
-    [u, m] = (0, React.useState)(false),
-    [x, p] = (0, React.useState)(false),
-    b = (0, React.useRef)(null),
+    [d, c] = React.useState(false),
+    [u, m] = React.useState(false),
+    [x, p] = React.useState(false),
+    b = React.useRef(null),
     j = (0, PromotionPricingRulesApi.Z)(),
     v = licensePlans.map(e => "premium" === e.id ? {
       ...e,
@@ -54,8 +54,8 @@ export function LicensePricing({
         window.alert(Locale.f._(tA)), console.error("Failed to load Paddle", error), SentryBrowser.y(error);
       }
     },
-    k = (0, React.useEffectEvent)(() => y());
-  (0, React.useEffect)(() => {
+    k = React.useEffectEvent(() => y());
+  React.useEffect(() => {
     k(), (0, LocalizationSection1.p)(), (0, AccountSection1.f)("show-pricing-page", {
       [tf]: tb(tf),
       [tg]: tj(tg)
@@ -153,7 +153,7 @@ export function LicensePricing({
                   {[<Translation.O id={"fq0Gc0"} />, <span className={"inline-block"}>
                       {<Translation.O id={"jkbHit"} />}
                     </span>]}
-                </h2>, <ChatPageView3 />, <div className={"mx-auto w-full min-w-0 flow-root"}>
+                </h2>, <ReviewRatings />, <div className={"mx-auto w-full min-w-0 flow-root"}>
                   {[<div className={(0, ChatUtilitiesApi.joinClassNames)(!x && customerReviews.length > 8 ? "max-h-[80rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" : "", "relative z-10")}>
                       {<div className={"columns-1 sm:columns-2 gap-4"}>
                           {(x ? customerReviews : customerReviews.slice(0, 10)).map((e, t) => <TestimonialShowSourceView testimonial={e} key={t} />)}
@@ -165,7 +165,7 @@ export function LicensePricing({
                       </div> : null]}
                 </div>]}
             </div>]}
-        </section>, <section>{<ChatPageView6 />}</section>, <section className={"mt-24 space-y-8"}>
+        </section>, <section>{<LicenseCostComparison />}</section>, <section className={"mt-24 space-y-8"}>
           {[<h2 className={"sm:text-center text-start text-3xl sm:text-4xl font-semibold"}>
               {<Translation.O id={"ZR-NTl"} />}
             </h2>, <div className={"flex flex-col gap-4"}>
@@ -254,6 +254,6 @@ export function LicensePricing({
                   {[<Translation.O id={"EVqBJV"} />, <ArrowRightIcon className={"h-4 w-4 shrink-0"} />]}
                 </a>}
             </div>]}
-        </section>, <div className={"mt-24"}>{<ShowTitleView showTitle={true} />}</div>, <ChatPageView4 />]}
+        </section>, <div className={"mt-24"}>{<ShowTitleView showTitle={true} />}</div>, <PricingTooltip />]}
     </div>;
 }

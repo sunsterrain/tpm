@@ -1,7 +1,7 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { Translation, HostedUserProviderApi, MountEffectHookApi, MfaVerificationFormSection1, DialogApi, HeadlessuiReact3, ThemedButtonApi, CloseIconApi, AccountSecuritySectionApi } from "../ChatPage.jsx";
+import { Translation, HostedUserProviderApi, MfaVerificationFormSection1, DialogApi, HeadlessuiReact3, AccountSecuritySectionApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { handleEnabled } from "./handleEnabled.jsx";
 export function AccountDialogView({
@@ -13,7 +13,7 @@ export function AccountDialogView({
   let {
       _: n
     } = (0, Translation.z)(),
-    [i, r] = (0, React.useState)(false),
+    [i, r] = React.useState(false),
     {
       user
     } = (0, HostedUserProviderApi.y)(),
@@ -22,9 +22,9 @@ export function AccountDialogView({
     enabled: showSecurity && o
   });
   let d = !!target,
-    [c, u] = (0, React.useState)(target),
-    [m, x] = (0, React.useState)(0),
-    [p, f] = (0, React.useState)(d);
+    [c, u] = React.useState(target),
+    [m, x] = React.useState(0),
+    [p, f] = React.useState(d);
   d !== p && (f(d), d && x(e => e + 1)), target && target !== c && u(target), (0, MountEffectHook)(() => {
     if (!opensAfterLogin) return;
     let e = window.sessionStorage.getItem(MfaVerificationFormSection1.J);
@@ -33,7 +33,7 @@ export function AccountDialogView({
   let b = () => {
       i || setTarget(null);
     },
-    j = (0, React.useCallback)(e => r(e), []);
+    j = React.useCallback(e => r(e), []);
   return <DialogApi.f data-element-id={"account-dialog"} wide={true} position={"top"} open={d} setOpen={b} showCloseButton={false}>
       {[<div className={"mb-5 flex items-center justify-between gap-3"}>
           {[<HeadlessuiReact3.F as={"h2"} className={"text-xl font-semibold text-slate-900 dark:text-white"}>

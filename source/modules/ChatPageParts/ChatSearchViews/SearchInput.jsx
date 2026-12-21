@@ -1,7 +1,7 @@
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
 import { PinOutlineIcon } from "../../icons/PinOutlineIcon.jsx";
-import { HeadlessuiReact2, ChatUtilitiesApi, Locale, ClockSearchAndUtilityIconsSection1, Translation, DescriptionActiveView, PinOutlineIconApi, PinFilledIconApi, HeadlessuiReact6, HeadlessuiReact7, InfoCircleIconApi, HeadlessuiReact8 } from "../../ChatPage.jsx";
+import { HeadlessuiReact2, ChatUtilitiesApi, Locale, ClockSearchAndUtilityIconsSection1, Translation, DescriptionActiveView, HeadlessuiReact6, HeadlessuiReact7, HeadlessuiReact8 } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderSearchInput({
   G,

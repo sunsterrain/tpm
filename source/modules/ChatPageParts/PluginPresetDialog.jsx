@@ -4,7 +4,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import * as React from "react";
-import { ChatUtilitiesApi, DialogApi, Locale, Translation, UuidUtilitiesApi, ReactHotToast, StyledTextInputApi, SearchInputApi, LabeledCheckboxApi, PluginIconApi, ConfirmationButtonApi, ThemedButtonApi } from "../ChatPage.jsx";
+import { ChatUtilitiesApi, DialogApi, Locale, Translation, UuidUtilitiesApi, ReactHotToast, PluginIconApi } from "../ChatPage.jsx";
 export function PluginPresetDialog({
   preset,
   onClose,
@@ -14,14 +14,14 @@ export function PluginPresetDialog({
 }) {
   let i = null !== preset,
     r = !preset?.id,
-    [l, o] = (0, React.useState)(""),
-    [d, c] = (0, React.useState)([]),
-    [u, m] = (0, React.useState)(""),
-    [x, p] = (0, React.useState)([]);
-  (0, React.useEffect)(() => {
+    [l, o] = React.useState(""),
+    [d, c] = React.useState([]),
+    [u, m] = React.useState(""),
+    [x, p] = React.useState([]);
+  React.useEffect(() => {
     preset && (o(preset.title), c(preset.pluginUUIDs), p(preset.pluginUUIDs), m(""));
   }, [preset]);
-  let b = (0, React.useMemo)(() => {
+  let b = React.useMemo(() => {
       let e = (0, ChatUtilitiesApi.ZL)(allPlugins, u);
       return [...e.filter(e => x.includes(e.uuid)), ...e.filter(e => !x.includes(e.uuid))];
     }, [allPlugins, u, x]),

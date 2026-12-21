@@ -1,4 +1,4 @@
-import { SessionApi, HostedUserProviderApi, SidebarThemeHookApi, ApplicationConstantsApi, HeadlessuiReact4, Locale, ChatUtilitiesApi, AccountSection8, Translation, ChatPageView26 } from "../ChatPage.jsx";
+import { SessionApi, HostedUserProviderApi, SidebarThemeHookApi, ApplicationConstantsApi, HeadlessuiReact4, Locale, ChatUtilitiesApi, AccountSection8, Translation, SyncStatusIndicator } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { UserPanel } from "./UserPanel.jsx";
@@ -38,7 +38,7 @@ export function WorkspaceProfileButtonView({
                   </div> : null, <UserProfileImageView className={small ? "h-9 w-9 shrink-0" : ""} />, <span className={"sr-only"}>
                   {<Translation.O id={"WzMCru"} />}
                 </span>, <div className={(0, ChatUtilitiesApi.joinClassNames)("absolute bottom-1", small ? "end-0" : "end-1")}>
-                  {<ChatPageView26 />}
+                  {<SyncStatusIndicator />}
                 </div>]}
             </HeadlessuiReact4.J>, <HeadlessuiReact4.P data-element-id={"workspace-user-panel"} transition={true} anchor={"top end"} className={"[--anchor-gap:24px] md:[--anchor-gap:10px] absolute z-[70] flex px-2 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"}>
               {<div style={{

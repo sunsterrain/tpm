@@ -17,9 +17,9 @@ let s = "TM_useInstalledPlugins",
   l = (0, ChatUtilitiesApi.q_)();
 InstalledPluginsHookApi = {
   f: (e = []) => {
-    let [c, d] = (0, React.useState)(e),
-      [u, p] = (0, React.useState)(false);
-    return (0, React.useEffect)(() => {
+    let [c, d] = React.useState(e),
+      [u, p] = React.useState(false);
+    return React.useEffect(() => {
       let e = Object.fromEntries(BuiltInPluginCatalogApi.default.map(e => [e.uuid, e])),
         t = () => l(async () => {
           let t = await (0, StorageApi.T)().get(s),
@@ -38,7 +38,7 @@ InstalledPluginsHookApi = {
       return t(), window.addEventListener(a, t), () => {
         window.removeEventListener(a, t);
       };
-    }, []), [c, (0, React.useCallback)(e => l(async () => {
+    }, []), [c, React.useCallback(e => l(async () => {
       let t = (await (0, StorageApi.T)().get(s)) || [],
         n = "function" == typeof e ? e(t) : e;
       d(n), await (0, StorageApi.T)().set(s, n), window.dispatchEvent(new Event(a));

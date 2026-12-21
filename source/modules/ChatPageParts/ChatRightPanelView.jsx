@@ -6,18 +6,18 @@ export function ChatRightPanelView({
   maxWidth
 }) {
   let [chatRightPanelWidth, setChatRightPanelWidth] = useChatRightPanelWidth(null),
-    [i, r] = (0, React.useState)(null),
-    [l, o] = (0, React.useState)(0),
-    [d, c] = (0, React.useState)(null),
-    [u, m] = (0, React.useState)(null),
-    x = (0, React.useRef)(null);
+    [i, r] = React.useState(null),
+    [l, o] = React.useState(0),
+    [d, c] = React.useState(null),
+    [u, m] = React.useState(null),
+    x = React.useRef(null);
   open && (i?.children !== children || i?.maxWidth !== maxWidth || i?.width !== chatRightPanelWidth) && r({
     children,
     maxWidth,
     width: chatRightPanelWidth
-  }), (0, React.useEffect)(() => {
+  }), React.useEffect(() => {
     open || (x.current = null, c(null));
-  }, [open]), (0, React.useEffect)(() => {
+  }, [open]), React.useEffect(() => {
     let e = u?.parentElement;
     if (!e) return;
     let t = new ResizeObserver(() => {

@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { tO, LinguiReact, UuidUtilitiesApi, tS, ReactHotToast, ChatUtilitiesApi, HeadlessuiReact8, AccountFormStylesApi, StyledTextInputApi, UsedByLimitsView, ThemedButtonApi, LoadingSpinnerApi } from "../Agents.jsx";
+import { tO, LinguiReact, UuidUtilitiesApi, tS, ReactHotToast, ChatUtilitiesApi, HeadlessuiReact8, AccountFormStylesApi, UsedByLimitsView } from "../Agents.jsx";
 import * as React from "react";
 import { AdminLimitsRuleItemView } from "./AdminLimitsRuleItemView.jsx";
 export const AdminLimitsRulesetFormView = ({
@@ -18,11 +18,11 @@ export const AdminLimitsRulesetFormView = ({
       i18n,
       _: m
     } = (0, LinguiReact.z)(),
-    [x, p] = (0, React.useState)(group.name),
-    [rules, setRules] = (0, React.useState)(group.rules || []),
-    [b, v] = (0, React.useState)(""),
-    [j, y] = (0, React.useState)(""),
-    [N, w] = (0, React.useState)(false),
+    [x, p] = React.useState(group.name),
+    [rules, setRules] = React.useState(group.rules || []),
+    [b, v] = React.useState(""),
+    [j, y] = React.useState(""),
+    [N, w] = React.useState(false),
     k = usedByLimits.length,
     O = async () => {
       try {

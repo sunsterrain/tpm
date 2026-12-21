@@ -198,7 +198,7 @@ let getOAuthAuthorizeURL = ({
   let uRL = new URL(authorizationURL);
   return uRL.searchParams.append("redirect_uri", redirectURI), uRL.searchParams.append("scope", scope), uRL.searchParams.append("state", state), uRL.searchParams.append("response_type", responseType), uRL.searchParams.append("client_id", clientID), uRL.searchParams.append("prompt", prompt), uRL.searchParams.append("access_type", accessType), uRL.toString();
 };
-import { refreshOAuthAccessToken } from "./ModelResponseParts/refreshOAuthAccessToken.jsx";
+import "./ModelResponseParts/refreshOAuthAccessToken.jsx";
 import { getPluginOAuthAccessToken } from "./ModelResponseParts/getPluginOAuthAccessToken.jsx";
 let REDACTED_PLACEHOLDER = "[REDACTED]";
 let SENSITIVE_BODY_KEYS = ["client_secret", "clientSecret"];
@@ -272,7 +272,7 @@ let wait = (o, s) => new Promise((l, u) => {
     once: true
   });
 });
-import { pollBackgroundMessage } from "./ModelResponseParts/pollBackgroundMessage.jsx";
+import "./ModelResponseParts/pollBackgroundMessage.jsx";
 class NoMCPConnectorError extends Error {
   constructor(o) {
     super(o), this.name = "NoMCPConnectorError";
@@ -295,7 +295,7 @@ var UsageLimitUtilitiesSection1Binding = UsageLimitUtilitiesSection1Import;
 var undefinedBinding6 = AttachmentContentBuildersApiBinding;
 var undefinedBinding7 = ChatUtilitiesApiBinding;
 var ChatUtilitiesSection1Binding = ChatUtilitiesSection1Import;
-import { buildSkillResourceContent } from "./ModelResponseParts/buildSkillResourceContent.jsx";
+import "./ModelResponseParts/buildSkillResourceContent.jsx";
 var undefinedBinding8 = ChatUtilitiesSection1Binding;
 var MemoryCommandRuntimeApiBinding = MemoryCommandRuntimeApiImport;
 var MemoryCommandRuntimeSection1Binding = MemoryCommandRuntimeSection1Import;
@@ -385,8 +385,8 @@ function createModelResponseStreamEncoder() {
     };
   };
 }
-import { createModelResponseStreamEmitter } from "./ModelResponseParts/createModelResponseStreamEmitter.jsx";
-import { createModelResponseStreamDecoder } from "./ModelResponseParts/createModelResponseStreamDecoder.jsx";
+import "./ModelResponseParts/createModelResponseStreamEmitter.jsx";
+import "./ModelResponseParts/createModelResponseStreamDecoder.jsx";
 let MAX_EXECUTION_COUNT = 100;
 let CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD = 0.7;
 let INTERNAL_MESSAGES_ADDED = Symbol("messagesAdded");
@@ -491,7 +491,7 @@ function getWrapper() {
     subtree: true
   }), p;
 }
-import { createPluginSandbox } from "./ModelResponseParts/createPluginSandbox.jsx";
+import "./ModelResponseParts/createPluginSandbox.jsx";
 function getSandboxParamsExpression(o) {
   let s = "string" == typeof o ? o : JSON.stringify(o ?? {});
   return `JSON.parse(${JSON.stringify(s.trim() || "{}")})`;
@@ -509,7 +509,7 @@ function destroySession(o) {
 function scheduleExpiration(o) {
   clearTimeout(o.expirationTimer), o.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT, o.expirationTimer = setTimeout(() => destroySession(o), SESSION_IDLE_TIMEOUT);
 }
-import { createSession } from "./ModelResponseParts/createSession.jsx";
+import "./ModelResponseParts/createSession.jsx";
 async function executeInSession({
   session,
   id: s,
@@ -526,8 +526,8 @@ async function executeInSession({
     throw destroySession(session), error2;
   }
 }
-import { runPluginSession } from "./ModelResponseParts/runPluginSession.jsx";
-import { runUntrustedCode } from "./ModelResponseParts/runUntrustedCode.jsx";
+import "./ModelResponseParts/runPluginSession.jsx";
+import "./ModelResponseParts/runUntrustedCode.jsx";
 import { runPlugin } from "./ModelResponseParts/runPlugin.jsx";
 ModelResponseSection3 = {
   f: runPlugin
@@ -582,7 +582,7 @@ let hydrateSkillPluginBlob = async o => {
     }
   };
 };
-import { deleteSyncedBlobsViaCloudStorage } from "./ModelResponseParts/deleteSyncedBlobsViaCloudStorage.jsx";
+import "./ModelResponseParts/deleteSyncedBlobsViaCloudStorage.jsx";
 import { deleteSkillPluginBlobs } from "./ModelResponseParts/deleteSkillPluginBlobs.jsx";
 let deleteSkillPluginBlobsForPlugins = async ({
   plugins

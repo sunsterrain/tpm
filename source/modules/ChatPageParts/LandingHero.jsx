@@ -1,7 +1,7 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, pp, ThemedButtonApi, ArrowRightIconApi, pf, CheckIconApi, ChatPageView31 } from "../ChatPage.jsx";
+import { Translation, pp, pf, GradientBackdrop } from "../ChatPage.jsx";
 import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
 export function LandingHero({
   title: title2,
@@ -66,6 +66,6 @@ export function LandingHero({
                   {e}
                 </span>]}
             </li>)}
-        </ul>, <div className={"mt-14 sm:mt-16"}>{<IncludeDarkModeView />}</div>, <ChatPageView31 className={"mt-10 sm:mt-14"} />]}
+        </ul>, <div className={"mt-14 sm:mt-16"}>{<IncludeDarkModeView />}</div>, <GradientBackdrop className={"mt-10 sm:mt-14"} />]}
     </section>;
 }

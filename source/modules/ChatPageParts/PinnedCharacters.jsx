@@ -1,6 +1,6 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { SortableItem } from "../ui/SortableItem.jsx";
-import { UserCharactersHookApi, useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, ChatUtilitiesApi, ApplicationConstantsApi, Translation, LayoutSwitcherOptionButtonView, Dragging2, DndKitSortable, SortableItemApi, Dragging, CloseIconApi, ResolvedImageAndCharacterAvatarApi } from "../ChatPage.jsx";
+import { UserCharactersHookApi, useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, ChatUtilitiesApi, ApplicationConstantsApi, Translation, LayoutSwitcherOptionButtonView, Dragging2, DndKitSortable, Dragging, ResolvedImageAndCharacterAvatarApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as LodashSortBy from "lodash/sortBy";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -15,11 +15,11 @@ export function PinnedCharacters({
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
     [pinnedCharacterLayout, setPinnedCharacterLayout] = usePinnedCharacterLayout("list"),
     [pinnedCharacterOrder, setPinnedCharacterOrder] = usePinnedCharacterOrder(null),
-    [x, p] = (0, React.useState)(false),
-    [f, b] = (0, React.useState)([]),
-    [j, v] = (0, React.useState)({}),
-    w = ((0, React.useMemo)(() => showDefaultCharacters ? i : (i || []).filter(e => "system" !== e.type), [showDefaultCharacters, i]) || []).length + (systemCharacters || []).length,
-    y = (0, React.useMemo)(() => [...(i || []), ...(systemCharacters || [])].filter(Boolean).filter(e => (0, ChatUtilitiesApi.q0)({
+    [x, p] = React.useState(false),
+    [f, b] = React.useState([]),
+    [j, v] = React.useState({}),
+    w = (React.useMemo(() => showDefaultCharacters ? i : (i || []).filter(e => "system" !== e.type), [showDefaultCharacters, i]) || []).length + (systemCharacters || []).length,
+    y = React.useMemo(() => [...(i || []), ...(systemCharacters || [])].filter(Boolean).filter(e => (0, ChatUtilitiesApi.q0)({
       character: e,
       characterSettings
     })), [i, systemCharacters, characterSettings]),
@@ -29,7 +29,7 @@ export function PinnedCharacters({
       let t = k?.indexOf(e.id);
       return -1 !== t ? t : k.length;
     });
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     i && (pinnedCharacterOrder && Array.isArray(pinnedCharacterOrder) || setPinnedCharacterOrder(C.map(e => e.id)));
   }, [i]);
   let _ = e => {

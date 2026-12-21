@@ -9,10 +9,10 @@ export function PromotionView({
     {
       _: n
     } = (0, Translation.z)(),
-    [i, r] = (0, React.useState)(null),
+    [i, r] = React.useState(null),
     l = promotion?.endsAt,
     o = promotion?.advertisedEndDate;
-  if ((0, React.useEffect)(() => {
+  if (React.useEffect(() => {
     let e = () => r((l ? new Date((0, PromotionPricingRulesApi.P)({
       endsAt: l,
       advertisedEndDate: o

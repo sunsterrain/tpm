@@ -1,5 +1,5 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { InstalledModelsHookApi, ChatRuntimeContextApi, ChatUtilitiesApi, SessionSection1, MemoryCommandRuntimeSection4, HeadlessuiReact4, WidthHeightView16, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, Locale, EditPencilIconApi, Translation, ChatStorageSection13, ModelAndProviderIconsApi, ResolvedImageAndCharacterAvatarApi, MemoryDetailDialogApi } from "../ChatPage.jsx";
+import { InstalledModelsHookApi, ChatRuntimeContextApi, ChatUtilitiesApi, SessionSection1, MemoryCommandRuntimeSection4, HeadlessuiReact4, WidthHeightView16, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, Locale, Translation, ChatStorageSection13, ModelAndProviderIconsApi, ResolvedImageAndCharacterAvatarApi, MemoryDetailDialogApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ProjectInfo({
@@ -18,8 +18,8 @@ export function ProjectInfo({
     {
       getMemoriesByEntity
     } = (0, SessionSection1.f)(),
-    [memory, setMemory] = (0, React.useState)(null),
-    m = (0, React.useMemo)(() => showMemories ? getMemoriesByEntity({
+    [memory, setMemory] = React.useState(null),
+    m = React.useMemo(() => showMemories ? getMemoriesByEntity({
       entity: "project",
       entityID: folder?.id
     }).map(e => ({

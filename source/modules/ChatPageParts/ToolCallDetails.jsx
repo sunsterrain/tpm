@@ -1,7 +1,7 @@
 import { CopyContentButton } from "../ui/CopyContentButton.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { Translation, ChatStorageSection1, ChatUtilitiesApi, ApplicationConstantsApi, AttachmentReferenceResolverApi, ToolboxSection6, PluginIconApi, AlertCircleIconApi, CheckIconApi, CopyContentButtonApi, MessageContentSection2 } from "../ChatPage.jsx";
+import { Translation, ChatStorageSection1, ChatUtilitiesApi, ApplicationConstantsApi, AttachmentReferenceResolverApi, ToolboxSection6, PluginIconApi, MessageContentSection2 } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { InputLanguageView } from "./InputLanguageView.jsx";
 export function ToolCallDetails({

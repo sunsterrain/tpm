@@ -60,8 +60,8 @@ function d() {
   let {
       _: e
     } = (0, LinguiReact.z)(),
-    [t, r] = (0, React.useState)(false);
-  return (0, React.useEffect)(() => {
+    [t, r] = React.useState(false);
+  return React.useEffect(() => {
     if (!t) return;
     let e = setTimeout(() => r(false), 2e3);
     return () => clearTimeout(e);
@@ -114,8 +114,8 @@ TableViewerDialogApi = {
     let {
         _: o
       } = (0, LinguiReact.z)(),
-      tableRef = (0, React.useRef)(null),
-      [l, s] = (0, React.useState)(false),
+      tableRef = React.useRef(null),
+      [l, s] = React.useState(false),
       {
         copied,
         copyTable

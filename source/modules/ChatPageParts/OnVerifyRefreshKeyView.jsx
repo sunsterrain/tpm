@@ -5,18 +5,18 @@ export function OnVerifyRefreshKeyView({
   onVerify,
   refreshKey = 0
 }) {
-  let divRef = (0, React.useRef)(null),
-    [a, n] = (0, React.useState)(!1),
-    [i, r] = (0, React.useState)(""),
-    [l, o] = (0, React.useState)(null);
-  return ((0, React.useEffect)(() => {
+  let divRef = React.useRef(null),
+    [a, n] = React.useState(!1),
+    [i, r] = React.useState(""),
+    [l, o] = React.useState(null);
+  return (React.useEffect(() => {
     let e = divRef.current;
     if (!e) return;
     let t = new ResizeObserver(([e]) => {
       o(e.contentRect.width < 300 ? "compact" : "flexible");
     });
     return t.observe(e), () => t.disconnect();
-  }, []), (0, React.useEffect)(() => {
+  }, []), React.useEffect(() => {
     if (onVerify(""), !a || !l || !NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY || !divRef.current) return;
     let turnstile = window.turnstile;
     if (!turnstile) return void r("load");

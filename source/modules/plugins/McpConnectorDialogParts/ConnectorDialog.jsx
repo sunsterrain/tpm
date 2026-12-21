@@ -5,7 +5,7 @@ import { CloudOutlineIcon } from "../../icons/CloudOutlineIcon.jsx";
 import { DisconnectedPlugIcon } from "../../icons/DisconnectedPlugIcon.jsx";
 import { SidebarLayoutIcon } from "../../icons/SidebarLayoutIcon.jsx";
 import { ChevronLeftIcon } from "../../icons/ChevronLeftIcon.jsx";
-import { OAuthClientApi, McpConnectorProviderApi, CloudTokenHookApi, DialogApi, McpSetupPanelApi, ChevronLeftIconApi, LinguiReact, CloudLoginFormApi, SidebarLayoutIconApi, DisconnectedPlugIconApi, CloudOutlineIconApi, ChatUtilitiesApi, ReactIconsLargeSolidPackApi, LoadingSpinnerApi, LinguiCore, ChatStorageSection12, ThemedButtonApi, LabeledCheckboxApi } from "../McpConnectorDialog.jsx";
+import { OAuthClientApi, McpConnectorProviderApi, CloudTokenHookApi, DialogApi, McpSetupPanelApi, LinguiReact, CloudLoginFormApi, ChatUtilitiesApi, ReactIconsLargeSolidPackApi, LinguiCore, ChatStorageSection12 } from "../McpConnectorDialog.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ConnectorDialog({
@@ -24,13 +24,13 @@ export function ConnectorDialog({
       cloudTokenPayload
     } = (0, CloudTokenHookApi.f)(),
     O = getAvailableConnectors(),
-    [I, P] = (0, React.useState)(currentConnectorID || null),
-    [T, E] = (0, React.useState)(false),
-    [A, L] = (0, React.useState)({}),
-    [D, R] = (0, React.useState)({}),
-    [M, F] = (0, React.useState)(false),
-    [U, z] = (0, React.useState)(false),
-    G = (0, React.useCallback)(async () => {
+    [I, P] = React.useState(currentConnectorID || null),
+    [T, E] = React.useState(false),
+    [A, L] = React.useState({}),
+    [D, R] = React.useState({}),
+    [M, F] = React.useState(false),
+    [U, z] = React.useState(false),
+    G = React.useCallback(async () => {
       let e = getAvailableConnectors(),
         t = {};
       for (let s of e) try {
@@ -47,7 +47,7 @@ export function ConnectorDialog({
         });
       }
     }, [getAvailableConnectors]),
-    B = (0, React.useCallback)(async e => {
+    B = React.useCallback(async e => {
       try {
         L(t => ({
           ...t,
@@ -65,7 +65,7 @@ export function ConnectorDialog({
         }));
       }
     }, []);
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     open ? (P(currentConnectorID || null), E(false), F(false), z(false), G()) : (L({}), R({}), F(false), z(false));
   }, [open, currentConnectorID, G]);
   let K = async (e, t) => {

@@ -1,7 +1,7 @@
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
-import { Translation, SiteLocaleHookApi, SiteLocaleAndPathUtilitiesApi, HeadlessuiReact4, ChatUtilitiesApi, h1, m8, LocaleView, GlobeIconApi, ChevronDownIconApi, h2, LocaleCookieApi, CheckCircleFilledIconApi } from "../ChatPage.jsx";
+import { Translation, SiteLocaleHookApi, SiteLocaleAndPathUtilitiesApi, HeadlessuiReact4, ChatUtilitiesApi, h1, m8, LocaleView, h2, LocaleCookieApi } from "../ChatPage.jsx";
 import * as NextRouter from "next/router";
 export function MarketingLanguageSwitcherView({
   tone = "light",

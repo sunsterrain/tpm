@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { LinguiReact, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, eT, ReactHotToast, LinguiCore, SentryBrowser, DialogApi, AccountView, LoadingSpinnerApi } from "../Account.jsx";
+import { LinguiReact, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, eT, ReactHotToast, LinguiCore, SentryBrowser, DialogApi, AccountView } from "../Account.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function DeleteCloudSyncAccountDialogView({
@@ -10,11 +10,11 @@ export function DeleteCloudSyncAccountDialogView({
   let {
       i18n
     } = (0, LinguiReact.z)(),
-    [n, d] = (0, React.useState)(false),
-    [o, c] = (0, React.useState)(null),
-    [u, x] = (0, React.useState)(""),
-    m = (0, React.useMemo)(() => cloudUser?.email || cloudUser?.externalUserID || "", [cloudUser?.email, cloudUser?.externalUserID]);
-  (0, React.useEffect)(() => {
+    [n, d] = React.useState(false),
+    [o, c] = React.useState(null),
+    [u, x] = React.useState(""),
+    m = React.useMemo(() => cloudUser?.email || cloudUser?.externalUserID || "", [cloudUser?.email, cloudUser?.externalUserID]);
+  React.useEffect(() => {
     open && (x(""), c(null), d(false));
   }, [open]);
   let h = async () => {

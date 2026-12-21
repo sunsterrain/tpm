@@ -32,11 +32,11 @@ var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var LocalizedFileSizeFormatterApi = LocalizedFileSizeFormatterApiImport;
 StorageDebugApi = {
   f: () => {
-    let [e, d] = (0, React.useState)(null),
-      [c, u] = (0, React.useState)(true),
-      [m, f] = (0, React.useState)(null),
-      [p, h] = (0, React.useState)(null),
-      g = (0, React.useCallback)(async () => {
+    let [e, d] = React.useState(null),
+      [c, u] = React.useState(true),
+      [m, f] = React.useState(null),
+      [p, h] = React.useState(null),
+      g = React.useCallback(async () => {
         try {
           let e, t, a;
           u(true);
@@ -97,7 +97,7 @@ StorageDebugApi = {
           u(false);
         }
       }, []),
-      y = (0, React.useCallback)(async e => {
+      y = React.useCallback(async e => {
         if (!e) return;
         let date = new Date(),
           r = window.location.hostname ? `_${window.location.hostname}` : "",
@@ -113,7 +113,7 @@ StorageDebugApi = {
           o = document.createElement("a");
         o.setAttribute("href", n), o.setAttribute("download", a), document.body.appendChild(o), o.click(), o.remove(), URL.revokeObjectURL(n);
       }, []),
-      x = (0, React.useCallback)(async e => {
+      x = React.useCallback(async e => {
         if (e?.key) try {
           h(true), localStorage.removeItem(e.key), ReactHotToast.c.success(LinguiCore.f._({
             id: "JDsqyg"
@@ -126,7 +126,7 @@ StorageDebugApi = {
           h(false);
         }
       }, [g]);
-    if ((0, React.useEffect)(() => {
+    if (React.useEffect(() => {
       g();
     }, [g]), c) return <div className={"flex items-center justify-center h-48"}>
           {<div className={"animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 dark:border-blue-400"} />}

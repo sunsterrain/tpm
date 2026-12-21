@@ -53,9 +53,9 @@ ElevenLabsSpeechSettingsApi = {
         i18n,
         _: k
       } = (0, LinguiReact.z)(),
-      [N, O] = (0, React.useState)(false),
-      [C, S] = (0, React.useState)(null),
-      [A, E] = (0, React.useState)(null),
+      [N, O] = React.useState(false),
+      [C, S] = React.useState(null),
+      [A, E] = React.useState(null),
       [elevenStability, setElevenStability] = useElevenStability(0.75),
       [elevenClarity, setElevenClarity] = useElevenClarity(0.75),
       [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL"),
@@ -63,7 +63,7 @@ ElevenLabsSpeechSettingsApi = {
       B = (0, ChatStorageSection4.Y)(speechSettings?.elevenModelID ?? elevenModelID),
       [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey(""),
       [elevenCustomVoices, setElevenCustomVoices] = useElevenCustomVoices([]),
-      [G, X] = (0, React.useState)(ElevenLabsVoiceCatalogApi.default.voices),
+      [G, X] = React.useState(ElevenLabsVoiceCatalogApi.default.voices),
       F = (0, InteractionHooksApi.k)(elevenAPIKey, 1e3),
       K = (0, ChatRuntimeContextApi.s)(),
       J = async () => {
@@ -89,7 +89,7 @@ ElevenLabsSpeechSettingsApi = {
           X(ElevenLabsVoiceCatalogApi.default.voices), console.error(error);
         }
       };
-    (0, React.useEffect)(() => {
+    React.useEffect(() => {
       J();
     }, [F]);
     let U = async () => {

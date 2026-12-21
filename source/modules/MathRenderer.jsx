@@ -44,7 +44,7 @@ MathRendererApi = {
     let {
         _: f
       } = (0, LinguiReact.z)(),
-      m = (0, React.useMemo)(() => ({
+      m = React.useMemo(() => ({
         code: ({
           className,
           ...t
@@ -72,8 +72,8 @@ MathRendererApi = {
         remarkPlugins: r,
         rehypePlugins: a
       }) {
-        let [i, c] = (0, React.useState)(null),
-          l = (0, React.useMemo)(() => {
+        let [i, c] = React.useState(null),
+          l = React.useMemo(() => {
             let e = {
               containsMath: false,
               options: {
@@ -85,7 +85,7 @@ MathRendererApi = {
               onMath: () => e.containsMath = true
             }]), e;
           }, [n, r, a, i]);
-        return (0, React.useEffect)(() => {
+        return React.useEffect(() => {
           if (!l.containsMath || i) return;
           let n = true;
           return (!t && (t = Promise.all([import("rehype-katex"), import("./MathStyles.js")]).then(([e]) => e.default).catch(e => {
@@ -101,10 +101,10 @@ MathRendererApi = {
         remarkPlugins,
         rehypePlugins
       }),
-      [C, x] = (0, React.useState)(false),
-      [L, v] = (0, React.useState)(false),
-      w = (0, React.useMemo)(() => <ReactMarkdown.f {...y} components={m} />, [y, m]),
-      M = (0, React.useMemo)(() => <ReactIconsSingleGlyphSection1.f style={{
+      [C, x] = React.useState(false),
+      [L, v] = React.useState(false),
+      w = React.useMemo(() => <ReactMarkdown.f {...y} components={m} />, [y, m]),
+      M = React.useMemo(() => <ReactIconsSingleGlyphSection1.f style={{
         height: contentHeight
       }} rawContent={children} />, [contentHeight, children]);
     return showNavbar ? <div className={"mt-4"}>

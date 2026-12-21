@@ -1,5 +1,5 @@
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
-import { LinguiReact, WarningTriangleIconApi } from "../McpConnectionAuthentication.jsx";
+import { LinguiReact } from "../McpConnectionAuthentication.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ExpirationInfoView({
   expirationInfo

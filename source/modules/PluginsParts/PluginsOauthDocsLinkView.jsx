@@ -4,7 +4,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { PrefixedSelect } from "../ui/PrefixedSelect.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import { LinguiReact, JoinClassNamesApi, AccountFormStylesApi, PrefixedSelectApi, StyledTextInputApi, H, ThemedButtonApi, CheckIconApi, CloseIconApi } from "../Plugins.jsx";
+import { LinguiReact, AccountFormStylesApi, H } from "../Plugins.jsx";
 import * as React from "react";
 export function PluginsOauthDocsLinkView({
   oauthConfig,
@@ -18,19 +18,19 @@ export function PluginsOauthDocsLinkView({
       i18n,
       _: m
     } = (0, LinguiReact.z)(),
-    [g, f] = (0, React.useState)(sharedOAuthConnectionID),
-    [j, b] = (0, React.useState)(oauthConfig?.scopes || ""),
-    [v, w] = (0, React.useState)(oauthConfig?.contentType || "json"),
-    [k, y] = (0, React.useState)(oauthConfig?.tokenURL || ""),
-    [N, _] = (0, React.useState)(oauthConfig?.authorizationURL || ""),
-    [O, C] = (0, React.useState)(oauthConfig?.accessType || "offline"),
-    [T, A] = (0, React.useState)(oauthConfig?.prompt || ""),
+    [g, f] = React.useState(sharedOAuthConnectionID),
+    [j, b] = React.useState(oauthConfig?.scopes || ""),
+    [v, w] = React.useState(oauthConfig?.contentType || "json"),
+    [k, y] = React.useState(oauthConfig?.tokenURL || ""),
+    [N, _] = React.useState(oauthConfig?.authorizationURL || ""),
+    [O, C] = React.useState(oauthConfig?.accessType || "offline"),
+    [T, A] = React.useState(oauthConfig?.prompt || ""),
     E = null === g,
     L = !E,
-    I = (0, React.useMemo)(() => {
+    I = React.useMemo(() => {
       null !== g && sharedOAuthConnections?.find(e => e.id === g);
     }, [g, sharedOAuthConnections]);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     I ? (b(I.oauthConfig?.scopes || ""), w(I.oauthConfig?.contentType || "json"), y(I.oauthConfig?.tokenURL || ""), _(I.oauthConfig?.authorizationURL || "")) : (b(oauthConfig?.scopes || ""), w(oauthConfig?.contentType || "json"), y(oauthConfig?.tokenURL || ""), _(oauthConfig?.authorizationURL || ""));
   }, [I, oauthConfig]), <div className={(0, JoinClassNames)(AccountFormStylesApi.y, "p-4 space-y-4")}>
         {[sharedOAuthConnections?.length > 0 ? <div className={AccountFormStylesApi.E}>

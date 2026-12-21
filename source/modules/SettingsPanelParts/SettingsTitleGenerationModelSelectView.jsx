@@ -8,9 +8,9 @@ export function SettingsTitleGenerationModelSelectView({
   let {
       _: i
     } = (0, LinguiReact.z)(),
-    [n, d] = (0, React.useState)(initialValues?.model || ""),
-    [o, c] = (0, React.useState)(initialValues?.prompt || ChatUtilitiesApi.chatTitlePrompt),
-    u = (0, React.useMemo)(() => Object.fromEntries(modelOptions.map(e => [e.id, e])), [modelOptions]);
+    [n, d] = React.useState(initialValues?.model || ""),
+    [o, c] = React.useState(initialValues?.prompt || ChatUtilitiesApi.chatTitlePrompt),
+    u = React.useMemo(() => Object.fromEntries(modelOptions.map(e => [e.id, e])), [modelOptions]);
   return <details>
       {[<summary className={"cursor-pointer text-sm text-blue-500 hover:underline"}>
           {<LinguiReact.O id={"JiIKww"} />}

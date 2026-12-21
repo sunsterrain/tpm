@@ -28,7 +28,7 @@ var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var ThemedButtonApi = ThemedButtonApiImport;
 var ArrowRightIconApi = ArrowRightIconApiImport;
 var SidebarIconButtonApi = SidebarIconButtonApiImport;
-import { PluginsOauthDisconnectButtonView } from "./PluginOAuthAuthenticationParts/PluginsOauthDisconnectButtonView.jsx";
+import "./PluginOAuthAuthenticationParts/PluginsOauthDisconnectButtonView.jsx";
 var React = ReactImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var ModelResponseSection7 = ModelResponseSection7Import;

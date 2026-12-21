@@ -1,5 +1,5 @@
 import { DownloadDocumentIcon } from "../icons/DownloadDocumentIcon.jsx";
-import { TableViewerDialogApi, topLevelDomains, AdminDomainCheckApi, DownloadDocumentIconApi, ApplicationConstantsApi, ImageContentBlockApi, ImageAltTextToggleApi, MermaidViewSection1, Highlight, MermaidViewApi } from "../MessageRendering.jsx";
+import { TableViewerDialogApi, topLevelDomains, AdminDomainCheckApi, ApplicationConstantsApi, ImageContentBlockApi, ImageAltTextToggleApi, MermaidViewSection1, Highlight, MermaidViewApi } from "../MessageRendering.jsx";
 export const MessageRenderingView = ({
   showTableActions,
   showOpenInCodePen

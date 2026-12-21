@@ -123,17 +123,17 @@ MfaRecoveryCodesPanelSection1 = {
     let {
         _: N
       } = (0, LinguiReact.z)(),
-      [C, O] = (0, React.useState)(needsProof ? "proof" : "scan"),
-      [loading, setLoading] = (0, React.useState)(false),
-      [error, setError] = (0, React.useState)(null),
-      [E, R] = (0, React.useState)(null),
-      [T, I] = (0, React.useState)(null),
-      [P, B] = (0, React.useState)(!needsProof),
-      [H, M] = (0, React.useState)(null),
-      [D, U] = (0, React.useState)(false),
-      [error2, setError2] = (0, React.useState)(null),
-      [G, q] = (0, React.useState)(false),
-      [F, K] = (0, React.useState)(false),
+      [C, O] = React.useState(needsProof ? "proof" : "scan"),
+      [loading, setLoading] = React.useState(false),
+      [error, setError] = React.useState(null),
+      [E, R] = React.useState(null),
+      [T, I] = React.useState(null),
+      [P, B] = React.useState(!needsProof),
+      [H, M] = React.useState(null),
+      [D, U] = React.useState(false),
+      [error2, setError2] = React.useState(null),
+      [G, q] = React.useState(false),
+      [F, K] = React.useState(false),
       Z = async e => {
         if (needsProof && !e) {
           O("proof"), setError(null);
@@ -159,7 +159,7 @@ MfaRecoveryCodesPanelSection1 = {
       };
     (0, MountEffectHook)(() => {
       needsProof || Z();
-    }), (0, React.useEffect)(() => {
+    }), React.useEffect(() => {
       if (!E?.otpauthURL) return;
       let t = false;
       return import("qrcode").then(({

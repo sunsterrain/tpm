@@ -7,14 +7,14 @@ export function ShareAgent({
   showManageSharedLinks,
   isOrgAdmin
 }) {
-  let [n, i] = (0, React.useState)(false),
-    [r, l] = (0, React.useState)(""),
+  let [n, i] = React.useState(false),
+    [r, l] = React.useState(""),
     {
       i18n
     } = (0, Translation.z)(),
     d = (0, ChatRuntimeContextApi.s)(),
-    [link2, setLink2] = (0, React.useState)(""),
-    [deleteLink, setDeleteLink] = (0, React.useState)(""),
+    [link2, setLink2] = React.useState(""),
+    [deleteLink, setDeleteLink] = React.useState(""),
     {
       allPlugins
     } = (0, SkillArchiveUtilitiesApi.f)(),

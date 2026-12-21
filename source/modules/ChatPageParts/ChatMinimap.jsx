@@ -1,7 +1,7 @@
 import { UserFilledIcon } from "../icons/UserFilledIcon.jsx";
 import { LazyRenderContainer } from "../ui/LazyRenderContainer.jsx";
 import { DebouncedValueHook } from "../ui/DebouncedValueHook.jsx";
-import { InstalledModelsHookApi, DebouncedValueHookApi, ChatUtilitiesApi, ChatTitleRegenerationApi, Locale, Translation, LazyRenderContainerApi, UserFilledIconApi, ModelAndProviderIconsApi, ApplicationConstantsApi } from "../ChatPage.jsx";
+import { InstalledModelsHookApi, ChatUtilitiesApi, ChatTitleRegenerationApi, Locale, Translation, ModelAndProviderIconsApi, ApplicationConstantsApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ChatMinimap({
@@ -16,14 +16,14 @@ export function ChatMinimap({
   let {
       getModelInfo
     } = (0, InstalledModelsHookApi.f)(),
-    divRef = (0, React.useRef)(null),
-    d = (0, React.useRef)(onClose),
-    [c, u] = (0, React.useState)(""),
+    divRef = React.useRef(null),
+    d = React.useRef(onClose),
+    [c, u] = React.useState(""),
     m = (0, DebouncedValueHook)(c, 300, "");
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     d.current = onClose;
   }, [onClose]);
-  let x = (0, React.useMemo)(() => {
+  let x = React.useMemo(() => {
     let e = e => ("tm_multi_responses" === e.type ? (0, ChatUtilitiesApi.getMessageText)(e.responses.find(t => t.id === (e.primaryResponseID || e.responses[0]?.id))?.messages?.[0]?.content) : (0, ChatUtilitiesApi.getMessageText)(e.content)) || "";
     return messages.filter(t => !!t.role && "tool" !== t.role && !t.tool_calls && "character-welcome-message" !== t.type && "training-message" !== t.type && (!m || e(t)?.toLowerCase().includes(m.toLowerCase()))).map(t => {
       let s,
@@ -44,14 +44,14 @@ export function ChatMinimap({
       };
     });
   }, [messages, m]);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     let e = e => {
       buttonRef.current && buttonRef.current.contains(e.target) || divRef.current && !divRef.current.contains(e.target) && d.current();
     };
     return document.addEventListener("mousedown", e), () => {
       document.removeEventListener("mousedown", e);
     };
-  }, [buttonRef]), (0, React.useEffect)(() => {
+  }, [buttonRef]), React.useEffect(() => {
     let e = e => {
       "Escape" === e.key && d.current();
     };

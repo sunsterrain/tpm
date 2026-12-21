@@ -6,12 +6,12 @@ export function PluginUserSettingEntriesView({
   userSettingEntries,
   onAuthenticated
 }) {
-  let [authenticated, setAuthenticated] = (0, React.useState)(false),
+  let [authenticated, setAuthenticated] = React.useState(false),
     [oAuthStateStore, setOAuthStateStore] = useOAuthStateStore({}),
     [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({}),
     [userPluginSettings] = useUserPluginSettings({}),
-    [loading, setLoading] = (0, React.useState)(true),
-    w = (0, React.useRef)(new Set()),
+    [loading, setLoading] = React.useState(true),
+    w = React.useRef(new Set()),
     k = async () => {
       setLoading(true);
       let t = pluginOAuthTokens?.[plugin.uuid] || {},
@@ -106,7 +106,7 @@ export function PluginUserSettingEntriesView({
         w.current.delete(state);
       }
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     k();
   }, [pluginOAuthTokens]);
   let S = async () => {

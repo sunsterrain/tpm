@@ -72,8 +72,8 @@ function BlobNameView({
   name,
   onLoad
 }) {
-  let [n, i] = (0, React.useState)(null);
-  return ((0, React.useEffect)(() => {
+  let [n, i] = React.useState(null);
+  return (React.useEffect(() => {
     let t = URL.createObjectURL(new Blob([blob], {
       type: "text/html"
     }));
@@ -89,7 +89,7 @@ var MathRendererApi = MathRendererApiImport;
 var Highlight = HighlightImport;
 var MessageRenderingApi = MessageRenderingApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-import { BlobIsMarkdownView } from "./DocumentPreviewParts/BlobIsMarkdownView.jsx";
+import "./DocumentPreviewParts/BlobIsMarkdownView.jsx";
 var AttachmentBlobUrlHookSection1 = AttachmentBlobUrlHookSection1Import;
 var ThemedButtonApi = ThemedButtonApiImport;
 var FileFormatAndMimeUtilitiesApi = FileFormatAndMimeUtilitiesApiImport;
@@ -150,17 +150,17 @@ DocumentPreviewApi = {
         loading
       } = (0, AttachmentBlobUrlHookSection1.f)(attachment),
       c = blobURL || attachment.metadata?.base64,
-      _ViewxRef = (0, React.useRef)(null),
-      [blob, setBlob] = (0, React.useState)(null),
-      [h, p] = (0, React.useState)(null),
-      [href, setHref] = (0, React.useState)(null),
-      [B, H] = (0, React.useState)(false),
-      [I, M] = (0, React.useState)("loading"),
-      [q, J] = (0, React.useState)(false),
-      [W, X] = (0, React.useState)(1),
-      [V, Z] = (0, React.useState)(0),
+      _ViewxRef = React.useRef(null),
+      [blob, setBlob] = React.useState(null),
+      [h, p] = React.useState(null),
+      [href, setHref] = React.useState(null),
+      [B, H] = React.useState(false),
+      [I, M] = React.useState("loading"),
+      [q, J] = React.useState(false),
+      [W, X] = React.useState(1),
+      [V, Z] = React.useState(0),
       $ = (0, FileFormatAndMimeUtilitiesApi.o)(attachment),
-      [Y, G] = (0, React.useState)(false),
+      [Y, G] = React.useState(false),
       Q = $ === FileFormatAndMimeUtilitiesApi.k.PDF,
       ee = $ === FileFormatAndMimeUtilitiesApi.k.PPTX,
       et = (0, FileFormatAndMimeUtilitiesApi.E)(attachment),
@@ -193,11 +193,11 @@ DocumentPreviewApi = {
         format: ei,
         isSourceView: em
       }),
-      ep = (0, React.useCallback)(e => {
+      ep = React.useCallback(e => {
         Z(e), M("loaded");
       }, []),
-      ew = (0, React.useCallback)(() => M("error"), []),
-      eg = (0, React.useCallback)(() => M("loaded"), []),
+      ew = React.useCallback(() => M("error"), []),
+      eg = React.useCallback(() => M("loaded"), []),
       ev = async () => {
         let e;
         J(true), H(false);
@@ -214,7 +214,7 @@ DocumentPreviewApi = {
           e && URL.revokeObjectURL(e), J(false);
         }
       };
-    return (0, React.useEffect)(() => {
+    return React.useEffect(() => {
       if (!eo) return;
       let e = false;
       return function (e) {
@@ -232,7 +232,7 @@ DocumentPreviewApi = {
       }), () => {
         e = true;
       };
-    }, [eo]), (0, React.useEffect)(() => {
+    }, [eo]), React.useEffect(() => {
       let e;
       if (!ec) return;
       let abortController = new AbortController();

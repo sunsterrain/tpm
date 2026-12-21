@@ -4,7 +4,7 @@ import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 import { ConfigurableToggleSwitch } from "../../ui/ConfigurableToggleSwitch.jsx";
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { ThemedButtonApi, ArrowRightIconApi, LinguiReact, ChatUtilitiesApi, UuidUtilitiesApi, ConfigurableToggleSwitchApi, PluginIconApi, ChatStorageSection1, ChatUtilitiesSection1, LinguiCore, ClockSearchAndUtilityIconsSection6, EditPencilIconApi, ConfirmationButtonApi, TrashIconApi, FeatureUpgradeNoticeApi, SkillResourcesTreeApi, PluginDetailsAndSettingsApi } from "../../Plugins.jsx";
+import { LinguiReact, ChatUtilitiesApi, UuidUtilitiesApi, PluginIconApi, ChatStorageSection1, ChatUtilitiesSection1, LinguiCore, ClockSearchAndUtilityIconsSection6, FeatureUpgradeNoticeApi, SkillResourcesTreeApi, PluginDetailsAndSettingsApi } from "../../Plugins.jsx";
 import { PluginsStoreSelectMultipleButtonView } from "../PluginsStoreSelectMultipleButtonView.jsx";
 import { SkillsStoreSelectMultipleButtonView } from "../SkillsStoreSelectMultipleButtonView.jsx";
 import { McpStore } from "../McpStore.jsx";

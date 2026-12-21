@@ -6,8 +6,8 @@ export function CustomLicenseReminderDialogView({
   setOpenLicenseKey,
   setOpenBuy
 }) {
-  let [n, i] = (0, React.useState)(5);
-  (0, React.useEffect)(() => {
+  let [n, i] = React.useState(5);
+  React.useEffect(() => {
     open && r();
   }, [open]);
   let r = async () => {

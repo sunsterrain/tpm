@@ -2,17 +2,17 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import { renderResponseBlock } from "./ConversationMessagesViews/ResponseBlock.jsx";
 import * as React from "react";
-import { ApplicationConstantsApi, LinguiReact, eb, ey, AttachmentAndImageViewerSection4, AttachmentAndImageViewerSection1, em, ChatUtilitiesApi, AttachmentReferenceResolverApi, IntersectionObserverUtilitiesApi, ProviderToolConstantsApi, eH, MountEffectHookApi, MessageRenderingApi, eF, U, LoadingSpinnerApi, ChatStorageSection10, MathRendererApi, ImageContentBlockApi, AttachmentBlobUrlHookApi, ArtifactCardsAndSearchSourcesSection1, ImageContentBlockSection1, ArtifactCardsAndSearchSourcesSection5, LabeledCheckboxApi, PinFilledIconApi, ChatStorageSection15, EditChatAndExternalLinkIconsSection1, ReactTooltip, ReactIconsSingleGlyphSection1, ArtifactCardsAndSearchSourcesApi, ArtifactPreviewAndToolbarApi, ArtifactCardsAndSearchSourcesSection2, BlockView, PluginIconApi, SpeechPlayerApi, ChevronRightIconApi, ArtifactCardsAndSearchSourcesSection6, MessageContentView, ArtifactCardsAndSearchSourcesSection3 } from "../MessageContent.jsx";
+import { ApplicationConstantsApi, LinguiReact, eb, ey, AttachmentAndImageViewerSection4, AttachmentAndImageViewerSection1, em, ChatUtilitiesApi, AttachmentReferenceResolverApi, IntersectionObserverUtilitiesApi, ProviderToolConstantsApi, eH, MessageRenderingApi, eF, U, ChatStorageSection10, MathRendererApi, ImageContentBlockApi, AttachmentBlobUrlHookApi, ArtifactCardsAndSearchSourcesSection1, ImageContentBlockSection1 } from "../MessageContent.jsx";
 import { PluginOauthDisconnectButtonView } from "./PluginOauthDisconnectButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
-import { UserMessageView } from "./UserMessageView.jsx";
-import { WebsearchCallsBlockView } from "./WebsearchCallsBlockView.jsx";
-import { ToolUseDetailsButtonView } from "./ToolUseDetailsButtonView.jsx";
-import { ResponseCitationsToggleButtonView } from "./ResponseCitationsToggleButtonView.jsx";
-import { WebsearchSourcesButtonView } from "./WebsearchSourcesButtonView.jsx";
+import "./UserMessageView.jsx";
+import "./WebsearchCallsBlockView.jsx";
+import "./ToolUseDetailsButtonView.jsx";
+import "./ResponseCitationsToggleButtonView.jsx";
+import "./WebsearchSourcesButtonView.jsx";
 export function createConversationMessages() {
-  return (0, React.memo)(function ({
+  return React.memo(function ({
     index,
     message,
     renderOnlyPart,
@@ -76,15 +76,15 @@ export function createConversationMessages() {
       {
         getImageProps
       } = (0, AttachmentAndImageViewerSection1.f)(),
-      [showRaw, setShowRaw] = (0, React.useState)(false),
-      [eQ, e0] = (0, React.useState)(defaultShowAudio),
-      [playOnMount, setPlayOnMount] = (0, React.useState)(false),
-      [e2, e4] = (0, React.useState)(animateCharacters ? "" : null),
-      divRef = (0, React.useRef)(null);
-    (0, React.useEffect)(() => {
+      [showRaw, setShowRaw] = React.useState(false),
+      [eQ, e0] = React.useState(defaultShowAudio),
+      [playOnMount, setPlayOnMount] = React.useState(false),
+      [e2, e4] = React.useState(animateCharacters ? "" : null),
+      divRef = React.useRef(null);
+    React.useEffect(() => {
       defaultShowAudio && e0(true);
     }, [defaultShowAudio]);
-    let e7 = (0, React.useMemo)(() => function ({
+    let e7 = React.useMemo(() => function ({
         contentBlocks
       }) {
         let t = Array.isArray(contentBlocks) ? contentBlocks : [],
@@ -124,7 +124,7 @@ export function createConversationMessages() {
       }({
         contentBlocks: message?.content
       }), [message.content]),
-      e8 = (0, React.useMemo)(() => function ({
+      e8 = React.useMemo(() => function ({
         contentBlocks
       }) {
         let t = Array.isArray(contentBlocks) ? contentBlocks : [],
@@ -167,8 +167,8 @@ export function createConversationMessages() {
         ref,
         inView
       } = (0, IntersectionObserverUtilitiesApi.E)(),
-      te = (0, React.useRef)(null),
-      tt = (0, React.useMemo)(() => Array.isArray(message.content) ? message.content.filter(e => "thinking" === e.type ? eq : e.type === ProviderToolConstantsApi.m ? eK : !(e.type === ProviderToolConstantsApi.e || !ez || ["server_tool_use", "web_search_tool_result", "web_fetch_tool_result", "text_editor_code_execution_tool_result", "bash_code_execution_tool_result", "redacted_thinking"].includes(e.type))) : message.content, [message.content, ez, eq, eK]),
+      te = React.useRef(null),
+      tt = React.useMemo(() => Array.isArray(message.content) ? message.content.filter(e => "thinking" === e.type ? eq : e.type === ProviderToolConstantsApi.m ? eK : !(e.type === ProviderToolConstantsApi.e || !ez || ["server_tool_use", "web_search_tool_result", "web_fetch_tool_result", "text_editor_code_execution_tool_result", "bash_code_execution_tool_result", "redacted_thinking"].includes(e.type))) : message.content, [message.content, ez, eq, eK]),
       tn = ez ? (0, ChatUtilitiesApi.getMessageText)(message.content) : "";
     "assistant" === message.role && (tn = eH(tn)), (0, MountEffectHook)(() => {
       if (!animateCharacters) return;
@@ -186,18 +186,18 @@ export function createConversationMessages() {
       };
     });
     let ts = !!tn,
-      ta = (0, React.useMemo)(() => message.function_call?.arguments ? (0, ChatUtilitiesApi.PY)({
+      ta = React.useMemo(() => message.function_call?.arguments ? (0, ChatUtilitiesApi.PY)({
         args: message.function_call.arguments,
         toolInfo: functionInfo
       }) : "", [functionInfo, message]),
-      ti = (0, React.useCallback)(() => {
+      ti = React.useCallback(() => {
         onPinArtifact(message.uuid);
       }, [message.uuid, onPinArtifact]),
-      tl = (0, React.useMemo)(() => (0, MessageRenderingApi.H)({
+      tl = React.useMemo(() => (0, MessageRenderingApi.H)({
         showTableActions: true,
         showOpenInCodePen
       }), [showOpenInCodePen]),
-      tr = (0, React.useCallback)(() => {
+      tr = React.useCallback(() => {
         let {
           chatId
         } = (0, ChatUtilitiesApi.h7)(window.location.href);

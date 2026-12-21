@@ -1,6 +1,6 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { uz, HeadlessuiReact, LinguiCore, ChevronDownIconApi, ChatUtilitiesApi, CheckIconApi } from "../Canvas.jsx";
+import { uz, HeadlessuiReact, LinguiCore, ChatUtilitiesApi } from "../Canvas.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function BlockTypeOnSelectView({
   blockType,

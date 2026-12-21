@@ -6,8 +6,8 @@ export function ForceRenderView({
   style: style2,
   forceRender
 }) {
-  let [n, i] = (0, React.useState)(0),
-    divRef = (0, React.useRef)(null),
+  let [n, i] = React.useState(0),
+    divRef = React.useRef(null),
     {
       ref,
       inView
@@ -15,7 +15,7 @@ export function ForceRenderView({
       threshold: 0,
       rootMargin: "200px 0px 200px 0px"
     });
-  (0, React.useLayoutEffect)(() => {
+  React.useLayoutEffect(() => {
     let e,
       t = divRef.current?.children?.[0];
     if (inView && t) {

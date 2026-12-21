@@ -1,7 +1,7 @@
 import { CheckCircleFilledIcon } from "../../icons/CheckCircleFilledIcon.jsx";
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { ChatUtilitiesApi, Translation, SiteLocaleHookSection1, PercentView, discountPercentage, PromotionPricingRulesApi, ThemedButtonApi, ArrowRightIconApi, tN, CheckCircleFilledIconApi, NameAltView, ChatPageView2, ChatPageView8, WidthHeightView5, WidthHeightView4 } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, Translation, SiteLocaleHookSection1, PercentView, discountPercentage, PromotionPricingRulesApi, tN, NameAltView, LocalizedLink, LicenseGuarantees, WidthHeightView5, WidthHeightView4 } from "../../ChatPage.jsx";
 import { PricingSaleHeadlinePanelView } from "../PricingSaleHeadlinePanelView.jsx";
 import { PromotionView } from "../PromotionView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -99,14 +99,14 @@ export function renderPricingPlanItem({
                           </div>)}
                       </div>, <div className={"mx-auto flex items-center justify-center gap-x-1 flex-wrap text-xs text-slate-500 dark:text-slate-400 text-center max-w-xl mx-auto"}>
                         {[<Translation.O id={"6INKCX"} />, " ", <span>{" · "}</span>, <div>
-                            {[<ChatPageView2 data-element-id={"pricing-privacy-link"} target={"_blank"} href={"/privacy"} className={"hover:underline"}>
+                            {[<LocalizedLink data-element-id={"pricing-privacy-link"} target={"_blank"} href={"/privacy"} className={"hover:underline"}>
                                 {<Translation.O id={"ScJ9fj"} />}
-                              </ChatPageView2>, " ", "·", " ", <ChatPageView2 data-element-id={"pricing-terms-link"} target={"_blank"} href={"/terms"} className={"hover:underline"}>
+                              </LocalizedLink>, " ", "·", " ", <LocalizedLink data-element-id={"pricing-terms-link"} target={"_blank"} href={"/terms"} className={"hover:underline"}>
                                 {<Translation.O id={"UCLeG0"} />}
-                              </ChatPageView2>]}
+                              </LocalizedLink>]}
                           </div>]}
                       </div>]}
-                  </div>, <ChatPageView8 />]}
+                  </div>, <LicenseGuarantees />]}
               </div>, <div className={"w-full text-center space-y-4"}>
                 {[<div className={"flex flex-wrap items-center justify-center gap-2"}>
                     {[onChangeLicenseKey ? <ThemedButton data-element-id={"pricing-have-license-key-button"} onClick={() => onChangeLicenseKey()} className={"!text-sm"} theme={"transparent"}>

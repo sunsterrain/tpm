@@ -10,8 +10,8 @@ import { SunIcon } from "../icons/SunIcon.jsx";
 import { CloudOutlineIcon } from "../icons/CloudOutlineIcon.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { DatabaseIcon } from "../icons/DatabaseIcon.jsx";
-import { ChatUtilitiesApi, HostedUserProviderApi, LinguiCore, DatabaseIconApi, LinguiReact, ReactIconsMediumPackApi, UserOutlineIconApi, AccountSecuritySectionApi, CloudOutlineIconApi, AccountApi, SunIconApi, LockIconApi, LinkedDeviceManagementApi, ReactHotToast, SettingsGearIconApi, QuotationAndChatIconsSection1, PaletteIconApi, CommandKeyIconApi, WidthHeightView, SpeechVolumeSettingsApi, MicrophoneIconApi, RecordingApi, ModelContextProtocolIconApi, QuotationAndChatIconsApi, eO, PuzzlePieceIconApi } from "../SettingsPanel.jsx";
-import { SettingsPanelView2 } from "./SettingsPanelView2.jsx";
+import { ChatUtilitiesApi, HostedUserProviderApi, LinguiCore, LinguiReact, ReactIconsMediumPackApi, AccountSecuritySectionApi, AccountApi, LinkedDeviceManagementApi, ReactHotToast, QuotationAndChatIconsSection1, WidthHeightView, SpeechVolumeSettingsApi, RecordingApi, eO } from "../SettingsPanel.jsx";
+import { SettingsNavigation } from "./SettingsNavigation.jsx";
 import { DataSettings } from "./DataSettings.jsx";
 import { StorageStatsReportToggleButtonView } from "./StorageStatsReportToggleButtonView.jsx";
 import { UserIDView } from "./UserIDView.jsx";
@@ -48,7 +48,7 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
     N = user || hostConfig.currentUser,
     k = !!hostConfig.managed && !hostConfig.allowGuests && !!N && "anonymous" !== N.externalUserID;
   return <div className={"text-sm max-w-4xl"}>
-      {<SettingsPanelView2 sections={[{
+      {<SettingsNavigation sections={[{
       label: LinguiCore.f._({
         id: "FMUJSP"
       }),

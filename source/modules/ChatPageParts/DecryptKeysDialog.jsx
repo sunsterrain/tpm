@@ -3,7 +3,7 @@ import { LockIcon } from "../icons/LockIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { ProviderSettingsHookApi, useUserProfiles2, MountEffectHookApi, ChatUtilitiesApi, Locale, DialogApi, Translation, AccountFormStylesApi, StyledTextInputApi, ThemedButtonApi, LockIconApi, ConfirmationButtonApi } from "../ChatPage.jsx";
+import { ProviderSettingsHookApi, useUserProfiles2, ChatUtilitiesApi, Locale, DialogApi, Translation, AccountFormStylesApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function DecryptKeysDialog({
   open,
@@ -15,24 +15,24 @@ export function DecryptKeysDialog({
       getProviderSettingsByID,
       resetPasswordSettings
     } = (0, ProviderSettingsHookApi.f)(),
-    [r, l] = (0, React.useState)(""),
-    [o, d] = (0, React.useState)(""),
+    [r, l] = React.useState(""),
+    [o, d] = React.useState(""),
     [userProfiles2] = useUserProfiles2([]),
-    u = (0, React.useRef)(),
-    m = (0, React.useId)(),
-    x = (0, React.useMemo)(() => providers.flatMap(e => {
+    u = React.useRef(),
+    m = React.useId(),
+    x = React.useMemo(() => providers.flatMap(e => {
       let t = e.settingDefinitions || [];
       if (!t.length) return [];
       let s = getProviderSettingsByID(e.id);
       return s ? t.filter(e => "password" === e.type).map(e => s[e.name] || "") : [];
     }), [providers, getProviderSettingsByID]),
-    p = (0, React.useMemo)(() => userProfiles2.flatMap(e => e?.providerSettings ? providers.flatMap(t => (t.settingDefinitions || []).filter(e => "password" === e.type).map(s => e.providerSettings?.[t.id]?.[s.name] || "")) : []), [providers, userProfiles2]),
-    b = (0, React.useMemo)(() => [...x, ...p].some(e => "string" == typeof e && e.startsWith("encrypted-")), [x, p]);
+    p = React.useMemo(() => userProfiles2.flatMap(e => e?.providerSettings ? providers.flatMap(t => (t.settingDefinitions || []).filter(e => "password" === e.type).map(s => e.providerSettings?.[t.id]?.[s.name] || "")) : []), [providers, userProfiles2]),
+    b = React.useMemo(() => [...x, ...p].some(e => "string" == typeof e && e.startsWith("encrypted-")), [x, p]);
   (0, MountEffectHook)(() => {
     setTimeout(() => {
       b && setOpen(true);
     }, 500);
-  }, [b, setOpen]), (0, React.useEffect)(() => {
+  }, [b, setOpen]), React.useEffect(() => {
     open && setTimeout(() => {
       u.current?.focus();
     }, 500);

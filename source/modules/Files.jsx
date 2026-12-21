@@ -52,18 +52,18 @@ FilesApi = {
     goToAgentPage,
     onLoginCloudSync
   }) {
-    let [p, b] = (0, React.useState)(true),
-      [g, N] = (0, React.useState)(null),
-      [v, w] = (0, React.useState)(null),
+    let [p, b] = React.useState(true),
+      [g, N] = React.useState(null),
+      [v, w] = React.useState(null),
       {
         cloudTokenPayload
       } = (0, HostedUserProviderApi.y)(),
-      [k, O] = (0, React.useState)(false),
+      [k, O] = React.useState(false),
       {
         allPlugins,
         installBuiltInPlugins
       } = (0, SkillArchiveUtilitiesApi.f)();
-    allPlugins.find(e => e.id === ApplicationConstantsApi.U), (0, React.useEffect)(() => {
+    allPlugins.find(e => e.id === ApplicationConstantsApi.U), React.useEffect(() => {
       cloudTokenPayload && C();
     }, [cloudTokenPayload]);
     let C = async () => {

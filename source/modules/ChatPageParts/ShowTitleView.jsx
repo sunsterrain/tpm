@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { Translation, frequentlyAskedQuestions, ChevronDownIconApi } from "../ChatPage.jsx";
+import { Translation, frequentlyAskedQuestions } from "../ChatPage.jsx";
 export function ShowTitleView({
   showTitle = false
 }) {

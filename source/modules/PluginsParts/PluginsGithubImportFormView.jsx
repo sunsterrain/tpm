@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { LinguiReact, PluginImportAndValidationApi, StyledTextInputApi, ThemedButtonApi, LoadingSpinnerApi, AccountFormStylesApi } from "../Plugins.jsx";
+import { LinguiReact, PluginImportAndValidationApi, AccountFormStylesApi } from "../Plugins.jsx";
 import * as React from "react";
 export const PluginsGithubImportFormView = ({
   onSuccess
@@ -9,9 +9,9 @@ export const PluginsGithubImportFormView = ({
   let {
       _: a
     } = (0, LinguiReact.z)(),
-    [l, i] = (0, React.useState)(""),
-    [o, c] = (0, React.useState)(""),
-    [u, m] = (0, React.useState)(false),
+    [l, i] = React.useState(""),
+    [o, c] = React.useState(""),
+    [u, m] = React.useState(false),
     p = async t => {
       t.preventDefault();
       try {

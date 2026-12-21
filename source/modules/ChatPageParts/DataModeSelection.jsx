@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { Locale, ReactIconsLargeSolidPackApi, DialogSection1, Translation, HeadlessuiReact10, ChatPageView22, CloudLoginFormApi, LoadingSpinnerApi } from "../ChatPage.jsx";
+import { Locale, ReactIconsLargeSolidPackApi, DialogSection1, Translation, HeadlessuiReact10, DataModeSelectionIcon, CloudLoginFormApi } from "../ChatPage.jsx";
 import * as React from "react";
 export function DataModeSelection({
   licensePayload,
@@ -27,11 +27,11 @@ export function DataModeSelection({
       }),
       icon: () => <DialogSection1.J className={"h-6 w-6 text-red-500"} />
     }],
-    [i, r] = (0, React.useState)(n[0]),
-    [l, o] = (0, React.useState)(false),
-    [d, c] = (0, React.useState)(false),
-    [u, m] = (0, React.useState)(null);
-  (0, React.useEffect)(() => {
+    [i, r] = React.useState(n[0]),
+    [l, o] = React.useState(false),
+    [d, c] = React.useState(false),
+    [u, m] = React.useState(null);
+  React.useEffect(() => {
     try {
       navigator.storage && navigator.storage.estimate && navigator.storage.estimate().then(e => {
         m(e.quota - e.usage);
@@ -66,7 +66,7 @@ export function DataModeSelection({
                 }(u), " ", <Translation.O id={"4jM5os"} />]}
                               </span> : null]}
                         </span>}
-                    </span>, <ChatPageView22 aria-hidden={"true"} className={"h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"} />, <span aria-hidden={"true"} className={"pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent group-data-[focus]:border group-data-[checked]:border-blue-600"} />]}
+                    </span>, <DataModeSelectionIcon aria-hidden={"true"} className={"h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"} />, <span aria-hidden={"true"} className={"pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent group-data-[focus]:border group-data-[checked]:border-blue-600"} />]}
                 </HeadlessuiReact10.J>)}
             </HeadlessuiReact10.x>]}
         </fieldset>, i?.id === "cloud" ? <div className={"py-4 "}>

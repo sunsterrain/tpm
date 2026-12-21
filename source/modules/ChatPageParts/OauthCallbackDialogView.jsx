@@ -3,10 +3,10 @@ import * as React from "react";
 import { ModelResponseSection7, Locale, DialogApi, Translation } from "../ChatPage.jsx";
 export function OauthCallbackDialogView() {
   let e = (0, NextRouter.useRouter)(),
-    [t, s] = (0, React.useState)(false),
-    [a, n] = (0, React.useState)(null),
+    [t, s] = React.useState(false),
+    [a, n] = React.useState(null),
     query = e.query;
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     if (query.state) try {
       let e = {
           ...query,

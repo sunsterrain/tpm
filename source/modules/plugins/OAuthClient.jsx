@@ -11,8 +11,8 @@ import { ModelResponseSection9 as ModelResponseSection9Import } from "../ModelRe
 import * as BufferPackage from "buffer";
 const BufferImport = BufferPackage;
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import * as BabelRuntimeHelpersInteropRequireDefaultPackage from "@babel/runtime/helpers/interopRequireDefault";
-const BabelRuntimeHelpersInteropRequireDefaultImport = BabelRuntimeHelpersInteropRequireDefaultPackage;
+import * as AuthHeaderPackage from "auth-header";
+const AuthHeaderImport = AuthHeaderPackage;
 import { PendingCallDeduplicationApi as PendingCallDeduplicationApiImport } from "../state/PendingCallDeduplication.jsx";
 import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
@@ -27,7 +27,7 @@ var ModelResponseSection6 = ModelResponseSection6Import;
 var ModelResponseSection9 = ModelResponseSection9Import;
 var Buffer = BufferImport;
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var BabelRuntimeHelpersInteropRequireDefault = BabelRuntimeHelpersInteropRequireDefaultImport;
+var AuthHeader = AuthHeaderImport;
 let c = () => {
   if ("u" > typeof globalThis && globalThis.crypto) return globalThis.crypto;
   if (window.crypto) return window.crypto;
@@ -178,7 +178,7 @@ class h {
       o,
       c = responseHeaders["www-authenticate"];
     if (c) try {
-      n = BabelRuntimeHelpersInteropRequireDefault.parse(c);
+      n = AuthHeader.parse(c);
     } catch (error) {}
     let u = n?.params?.resource_metadata,
       m = u ? await this.fetchFn(u).then(e => e.json()) : await this._discoverResourceMetadata(mcpURL);
@@ -348,7 +348,7 @@ OAuthClientApi = {
       {
         cloudTokenPayload
       } = (0, CloudTokenHookApi.f)(),
-      x = (0, React.useCallback)(() => [{
+      x = React.useCallback(() => [{
         id: "MCP_CONNECTOR_TM_CLOUD",
         name: "TypingMind Cloud",
         description: LinguiCore.f._({
@@ -367,20 +367,20 @@ OAuthClientApi = {
         fetchFn: mcpConnectFetch,
         getReadyStatus: async () => await getReadyStatus()
       }], [mcpConnectFetch, getReadyStatus, cloudTokenPayload]),
-      f = (0, React.useCallback)(e => x().find(t => t.id === e), [x]),
-      g = (0, React.useMemo)(() => userPreferredConnectorID ? f(userPreferredConnectorID) : null, [userPreferredConnectorID, f]),
-      b = (0, React.useCallback)(e => {
+      f = React.useCallback(e => x().find(t => t.id === e), [x]),
+      g = React.useMemo(() => userPreferredConnectorID ? f(userPreferredConnectorID) : null, [userPreferredConnectorID, f]),
+      b = React.useCallback(e => {
         let s = f(e.connectorID || userPreferredConnectorID);
         if (!s) throw new ModelResponseSection6.g(LinguiCore.f._({
           id: "5hyMKr"
         }));
         return s.fetchFn;
       }, [f, userPreferredConnectorID]),
-      v = (0, React.useCallback)(e => new h({
+      v = React.useCallback(e => new h({
         fetchFn: b(e)
       }), [b]);
     return {
-      getClientSideMCPClient: (0, React.useCallback)(async ({
+      getClientSideMCPClient: React.useCallback(async ({
         mcpConnection,
         key,
         autoDisconnect = true,

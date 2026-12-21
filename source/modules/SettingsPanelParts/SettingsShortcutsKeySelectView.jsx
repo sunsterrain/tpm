@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { useKeyboardShortcuts2, ChatUtilitiesApi, MountEffectHookApi, LinguiReact, tk } from "../SettingsPanel.jsx";
+import { useKeyboardShortcuts2, ChatUtilitiesApi, LinguiReact, tk } from "../SettingsPanel.jsx";
 import * as React from "react";
 export const SettingsShortcutsKeySelectView = () => {
   let [keyboardShortcuts2, setKeyboardShortcuts2] = useKeyboardShortcuts2(ChatUtilitiesApi.keyboardShortcuts);

@@ -1,5 +1,5 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import { LinguiReact, usePluginOAuthTokens, ReactHotToast, ez, ConfirmationButtonApi } from "../MessageContent.jsx";
+import { LinguiReact, usePluginOAuthTokens, ReactHotToast, ez } from "../MessageContent.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function PluginOauthDisconnectButtonView({
@@ -9,8 +9,8 @@ export function PluginOauthDisconnectButtonView({
       i18n,
       _: a
     } = (0, LinguiReact.z)(),
-    [i, l] = (0, React.useState)(false),
-    [r, o] = (0, React.useState)(false),
+    [i, l] = React.useState(false),
+    [r, o] = React.useState(false),
     [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({}),
     u = async () => {
       if (plugin.isServerPlugin) try {
@@ -35,7 +35,7 @@ export function PluginOauthDisconnectButtonView({
         return delete n[plugin.uuid], n;
       }), l(false);
     };
-  return ((0, React.useEffect)(() => {
+  return (React.useEffect(() => {
     (async () => {
       if (plugin?.authenticationType !== "AUTH_TYPE_OAUTH") return void l(false);
       if (plugin.isServerPlugin) {

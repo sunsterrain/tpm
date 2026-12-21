@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { Locale, DialogApi, Translation, LoadingSpinnerApi, UsageLimitUtilitiesSection1 } from "../ChatPage.jsx";
+import { Locale, DialogApi, Translation, UsageLimitUtilitiesSection1 } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ChatLimitsDialog({
   open,
@@ -9,11 +9,11 @@ export function ChatLimitsDialog({
   characterID,
   pluginUUIDs = []
 }) {
-  let [i, r] = (0, React.useState)(false),
-    [l, o] = (0, React.useState)(false),
-    [d, c] = (0, React.useState)([]),
+  let [i, r] = React.useState(false),
+    [l, o] = React.useState(false),
+    [d, c] = React.useState([]),
     u = pluginUUIDs.length ? pluginUUIDs.join(",") : "",
-    m = (0, React.useCallback)(async () => {
+    m = React.useCallback(async () => {
       try {
         r(true), o("");
         let uRLSearchParams = new URLSearchParams(Object.entries({
@@ -31,7 +31,7 @@ export function ChatLimitsDialog({
         r(false);
       }
     }, [modelID, characterID, u]);
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     open && m();
   }, [open, m]), <DialogApi.f data-element-id={"chat-limits-dialog"} open={open} setOpen={setOpen} showCloseButton={true}>
         {[<h2 className={"text-center text-xl font-bold"}>

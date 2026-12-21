@@ -105,7 +105,7 @@ var UserFilledIconApi = UserFilledIconApiImport;
 let useMemorySettings2 = (0, LocalStateApi.f)("useMemorySettings");
 MemoriesApi = {
   default: function () {
-    let e = (0, React.useMemo)(() => [{
+    let e = React.useMemo(() => [{
         id: "saved",
         label: LinguiCore.f._({
           id: "4MnNRi"
@@ -116,8 +116,8 @@ MemoriesApi = {
           id: "Tz0i8g"
         })
       }], []),
-      [selectedTab, setSelectedTab] = (0, React.useState)(e[0]),
-      [r, d] = (0, React.useState)(false),
+      [selectedTab, setSelectedTab] = React.useState(e[0]),
+      [r, d] = React.useState(false),
       [memorySettings2, setMemorySettings2] = useMemorySettings2({
         ...MemoryCommandRuntimeSection5.l
       }),

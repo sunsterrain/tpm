@@ -2,7 +2,7 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextarea } from "../ui/StyledTextarea.jsx";
-import { LinguiReact, ChatUtilitiesApi, AccountFormStylesApi, A, StyledTextareaApi, ThemedButtonApi, CheckIconApi, CloseIconApi } from "../Plugins.jsx";
+import { LinguiReact, ChatUtilitiesApi, AccountFormStylesApi, A } from "../Plugins.jsx";
 import * as React from "react";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
@@ -15,8 +15,8 @@ export function PluginsMcpConfigExampleButtonView({
   let {
       _: r
     } = (0, LinguiReact.z)(),
-    [o, c] = (0, React.useState)(details2?.serverConfig ? JSON.stringify(details2.serverConfig, null, 2) : ""),
-    u = (0, React.useCallback)(e => {
+    [o, c] = React.useState(details2?.serverConfig ? JSON.stringify(details2.serverConfig, null, 2) : ""),
+    u = React.useCallback(e => {
       let t = JSON.parse(e);
       if ("object" != typeof t) throw Error(r({
         id: "2fpb_E"
@@ -30,7 +30,7 @@ export function PluginsMcpConfigExampleButtonView({
       return t;
     }, [r]),
     x = (0, ChatUtilitiesApi.tryParseJson)(o),
-    p = (0, React.useMemo)(() => {
+    p = React.useMemo(() => {
       try {
         return u(o), true;
       } catch (error) {}

@@ -20,8 +20,8 @@ function SrcView({
   className,
   ...a
 }) {
-  let [s, c] = (0, React.useState)(src);
-  return (0, React.useEffect)(() => {
+  let [s, c] = React.useState(src);
+  return React.useEffect(() => {
     let t = false;
     return (e => {
       if (!e) return false;

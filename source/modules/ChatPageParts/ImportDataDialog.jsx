@@ -3,14 +3,14 @@ import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import { renderImportDataDialog } from "./ImportDataDialogViews/ImportDataDialog.jsx";
 import * as React from "react";
-import { Translation, SyncResponseParserSection1, UserCharactersHookApi, useFolderList3, InstalledPluginsHookApi, useKeyboardShortcuts7, ChatUtilitiesApi, useDefaultModel2, useDefaultSystemMessage2, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, UuidUtilitiesApi, BuiltInPluginCatalogApi, ChatStorageSection6, ApplicationConstantsApi, ObjectPathPatcherApi, ChatUtilitiesSection2, ChatStorageSection8, StorageApi, Locale, cm, dQ, ch, WidthHeightView20, ChatStorageSection15, ChatStorageApi, ChatbotIconApi, FolderIconApi, cu, DialogApi, ImageUploaderSection1, LoadingSpinnerApi, SidebarIconButtonApi, AlertCircleIconApi, WarningTriangleIconApi, LazyRenderContainerApi, Highlight, ThemedButtonApi } from "../ChatPage.jsx";
+import { Translation, SyncResponseParserSection1, UserCharactersHookApi, useFolderList3, InstalledPluginsHookApi, useKeyboardShortcuts7, ChatUtilitiesApi, useDefaultModel2, useDefaultSystemMessage2, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, UuidUtilitiesApi, BuiltInPluginCatalogApi, ChatStorageSection6, ApplicationConstantsApi, ChatUtilitiesSection2, ChatStorageSection8, StorageApi, Locale, cm, dQ, ch, WidthHeightView20, ChatStorageSection15, ChatStorageApi, cu } from "../ChatPage.jsx";
 export function ImportDataDialog({
   open,
   setOpen,
   data,
   onImportDone
 }) {
-  let [n, i] = (0, React.useState)([]),
+  let [n, i] = React.useState([]),
     {
       i18n
     } = (0, Translation.z)(),
@@ -39,11 +39,11 @@ export function ImportDataDialog({
     [characterSettings3, setCharacterSettings3] = useCharacterSettings3({}),
     [promptSettings2, setPromptSettings2] = usePromptSettings2({}),
     [userInstalledModelIDs, setUserInstalledModelIDs] = useUserInstalledModelIDs(ChatUtilitiesApi.suggestedModelIds),
-    [er, el] = (0, React.useState)(""),
-    [eo, ed] = (0, React.useState)([]),
-    [ec, eu] = (0, React.useState)(cc),
-    [em, eh] = (0, React.useState)(false),
-    [ex, ep] = (0, React.useState)(false),
+    [er, el] = React.useState(""),
+    [eo, ed] = React.useState([]),
+    [ec, eu] = React.useState(cc),
+    [em, eh] = React.useState(false),
+    [ex, ep] = React.useState(false),
     ef = async () => {
       try {
         let e = data?.success,
@@ -368,9 +368,9 @@ export function ImportDataDialog({
         ep(false);
       }
     };
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     open || (eu(cc), el(""), ed([]), eh(false));
-  }, [open]), (0, React.useEffect)(() => {
+  }, [open]), React.useEffect(() => {
     open && eg();
   }, [open]);
   let eg = async () => {

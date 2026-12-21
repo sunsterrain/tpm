@@ -8,15 +8,15 @@ LocalStateApiImport;
 var StorageApi = StorageApiImport;
 UserCharactersHookApi = {
   f: (e = []) => {
-    let [r, a] = (0, React.useState)(e);
-    return (0, React.useEffect)(() => {
+    let [r, a] = React.useState(e);
+    return React.useEffect(() => {
       let e = async () => {
         a((await (0, StorageApi.T)().get("TM_useUserCharacters")) || []);
       };
       return e(), window.addEventListener("update-user-characters", e), () => {
         window.removeEventListener("update-user-characters", e);
       };
-    }, []), [r, (0, React.useCallback)(async e => {
+    }, []), [r, React.useCallback(async e => {
       let t = (await (0, StorageApi.T)().get("TM_useUserCharacters")) || [],
         r = "function" == typeof e ? e(t) : e;
       a(r), await (0, StorageApi.T)().set("TM_useUserCharacters", r);

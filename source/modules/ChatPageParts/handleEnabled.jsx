@@ -3,8 +3,8 @@ import { MfaVerificationFormSection1 } from "../ChatPage.jsx";
 export function handleEnabled({
   enabled
 }) {
-  let [t, s] = (0, React.useState)(MfaVerificationFormSection1.f);
-  return (0, React.useEffect)(() => {
+  let [t, s] = React.useState(MfaVerificationFormSection1.f);
+  return React.useEffect(() => {
     if (!enabled) return;
     let t = !1,
       a = e => s(e.detail);

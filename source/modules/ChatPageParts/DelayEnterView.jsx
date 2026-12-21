@@ -1,6 +1,6 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
-import { MountEffectHookApi, HeadlessuiReact5 } from "../ChatPage.jsx";
+import { HeadlessuiReact5 } from "../ChatPage.jsx";
 export function DelayEnterView({
   className,
   delay = 0,
@@ -13,7 +13,7 @@ export function DelayEnterView({
   leaveTo,
   children
 }) {
-  let [show, setShow] = (0, React.useState)(false);
+  let [show, setShow] = React.useState(false);
   return (0, MountEffectHook)(() => {
     setTimeout(() => {
       setShow(true);

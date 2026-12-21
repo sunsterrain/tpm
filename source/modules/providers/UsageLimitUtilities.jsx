@@ -1,40 +1,8 @@
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "../state/RuntimeEnvironment.jsx";
-import * as DateFnsLibToIntegerPackage from "date-fns/_lib/toInteger";
-const DateFnsLibToIntegerImport = {
-  f: DateFnsLibToIntegerPackage["default"]
-};
-import * as DateFnsPackage from "date-fns";
-const DateFnsImport = {
-  f: DateFnsPackage["toDate"]
-};
-import * as DateFnsLibRequiredArgsPackage from "date-fns/_lib/requiredArgs";
-const DateFnsLibRequiredArgsImport = {
-  f: DateFnsLibRequiredArgsPackage["default"]
-};
-import * as DateFnsPackage2 from "date-fns";
-const DateFnsImport2 = {
-  f: DateFnsPackage2["addMilliseconds"]
-};
-import * as DateFnsLibGetTimezoneOffsetInMillisecondsPackage from "date-fns/_lib/getTimezoneOffsetInMilliseconds";
-const DateFnsLibGetTimezoneOffsetInMillisecondsImport = {
-  f: DateFnsLibGetTimezoneOffsetInMillisecondsPackage["default"]
-};
-import * as DateFnsPackage3 from "date-fns";
-const DateFnsImport3 = {
-  f: DateFnsPackage3["differenceInCalendarMonths"]
-};
-import * as DateFnsPackage4 from "date-fns";
-const DateFnsImport4 = {
-  f: DateFnsPackage4["differenceInMilliseconds"]
-};
-import * as DateFnsLibRoundingMethodsPackage from "date-fns/_lib/roundingMethods";
-const DateFnsLibRoundingMethodsImport = {
-  f: DateFnsLibRoundingMethodsPackage["default"]
-};
+import "../state/RuntimeEnvironment.jsx";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
 let UsageLimitUtilitiesApi;
 let UsageLimitUtilitiesSection1;
-RuntimeEnvironmentApiImport, UsageLimitUtilitiesApi = {
+UsageLimitUtilitiesApi = {
   w: 1e10,
   V: 3,
   k: 12096e5,
@@ -46,7 +14,7 @@ RuntimeEnvironmentApiImport, UsageLimitUtilitiesApi = {
     let [t, r] = e.split("@");
     return t.length <= 2 ? `${t[0] || "*"}***@${r}` : `${t.slice(0, 2)}***@${r}`;
   }
-}, DateFnsLibToIntegerImport, DateFnsImport, DateFnsLibRequiredArgsImport, DateFnsImport2, DateFnsLibGetTimezoneOffsetInMillisecondsImport, DateFnsImport3, DateFnsImport4, DateFnsLibRoundingMethodsImport;
+};
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 let r = {
   MESSAGES_BY_TIME: "messagesByTime",

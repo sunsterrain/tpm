@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
 import { LabeledCheckbox } from "../../ui/LabeledCheckbox.jsx";
-import { ArtifactCardsAndSearchSourcesSection5, eF, LabeledCheckboxApi, PinFilledIconApi, U, ChatStorageSection15, LinguiReact, EditChatAndExternalLinkIconsSection1, ReactTooltip, ReactIconsSingleGlyphSection1, ChatUtilitiesApi, ArtifactCardsAndSearchSourcesApi, MathRendererApi, MessageRenderingApi, ArtifactPreviewAndToolbarApi, ArtifactCardsAndSearchSourcesSection2, BlockView, PluginIconApi, SpeechPlayerApi, ChevronRightIconApi, ArtifactCardsAndSearchSourcesSection6, MessageContentView, ArtifactCardsAndSearchSourcesSection3 } from "../../MessageContent.jsx";
+import { ArtifactCardsAndSearchSourcesSection5, eF, U, ChatStorageSection15, LinguiReact, EditChatAndExternalLinkIconsSection1, ReactTooltip, ReactIconsSingleGlyphSection1, ChatUtilitiesApi, ArtifactCardsAndSearchSourcesApi, MathRendererApi, MessageRenderingApi, ArtifactPreviewAndToolbarApi, ArtifactCardsAndSearchSourcesSection2, BlockView, PluginIconApi, SpeechPlayerApi, ArtifactCardsAndSearchSourcesSection6, MessageContentView, ArtifactCardsAndSearchSourcesSection3 } from "../../MessageContent.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { UserMessageView } from "../UserMessageView.jsx";
 import { ThinkingBlockView } from "../ThinkingBlockView.jsx";

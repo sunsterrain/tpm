@@ -202,7 +202,7 @@ let handleMessageCacheController = async ({
     })
   })))).filter(o => o.thoughtSignature)];
 };
-import { handleMessagesCacheController } from "./ClaudeRequestAdapterParts/handleMessagesCacheController.jsx";
+import "./ClaudeRequestAdapterParts/handleMessagesCacheController.jsx";
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 var FastJsonStableStringify = FastJsonStableStringifyImport;
 let F = (o, s) => {

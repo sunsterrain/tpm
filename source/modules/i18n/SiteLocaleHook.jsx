@@ -32,8 +32,8 @@ SiteLocaleHookApi = {
         i18n
       } = (0, LinguiReact.z)(),
       locale = i18n.locale,
-      g = (0, React.useCallback)(e => "string" == typeof e && e.startsWith("/") && !e.startsWith("//") ? (0, SiteLocaleAndPathUtilitiesApi.getLocalizedPath)(e, l) : (0, LocalizedRouteUtilitiesApi.localizeCrossSiteURL)(e, locale), [l, locale]),
-      p = (0, React.useCallback)(() => {
+      g = React.useCallback(e => "string" == typeof e && e.startsWith("/") && !e.startsWith("//") ? (0, SiteLocaleAndPathUtilitiesApi.getLocalizedPath)(e, l) : (0, LocalizedRouteUtilitiesApi.localizeCrossSiteURL)(e, locale), [l, locale]),
+      p = React.useCallback(() => {
         let e = l !== SiteLocaleAndPathUtilitiesApi.DEFAULT_SITE_LOCALE;
         d && (e || !(0, LocaleCookieApi.D)()) && (0, LocaleCookieApi.V)(l);
       }, [d, l]);

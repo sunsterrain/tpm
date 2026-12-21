@@ -3,10 +3,10 @@ import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { renderMcpsStoreDetailBreadcrumbButton } from "./McpStoreViews/McpsStoreDetailBreadcrumbButton.jsx";
-import { LinguiReact, McpIntegrationCatalogApi, eP, ReactHotToast, ChecklistIconApi, ThemedButtonApi, ChatStorageSection13, LeadingHiddenView, JoinClassNamesApi, LoadingSpinnerApi, ChevronDownIconApi, ChevronRightIconApi, CopyContentButtonApi, SearchExpandButtonView, LabeledCheckboxApi, PluginsView } from "../Plugins.jsx";
+import { LinguiReact, McpIntegrationCatalogApi, eP, ReactHotToast, ChatStorageSection13, LeadingHiddenView, SearchExpandButtonView, PluginsView } from "../Plugins.jsx";
 import * as React from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 export function McpStore({
   onAddConnections,
   oauthCallbackURL,
@@ -22,21 +22,21 @@ export function McpStore({
   let {
       _: f
     } = (0, LinguiReact.z)(),
-    [j, b] = (0, React.useState)(""),
+    [j, b] = React.useState(""),
     v = searchQuery ?? j,
-    [w, k] = (0, React.useState)(null),
-    [y, N] = (0, React.useState)(false),
-    [_, O] = (0, React.useState)(false),
-    [C, S] = (0, React.useState)(false),
-    [P, T] = (0, React.useState)(false),
-    [A, E] = (0, React.useState)([]),
-    [U, D] = (0, React.useState)(false),
-    M = (0, React.useMemo)(() => McpIntegrationCatalogApi.default.filter(e => {
+    [w, k] = React.useState(null),
+    [y, N] = React.useState(false),
+    [_, O] = React.useState(false),
+    [C, S] = React.useState(false),
+    [P, T] = React.useState(false),
+    [A, E] = React.useState([]),
+    [U, D] = React.useState(false),
+    M = React.useMemo(() => McpIntegrationCatalogApi.default.filter(e => {
       if ("" === v) return true;
       let t = v.toLowerCase();
       return (e.name || "").toLowerCase().includes(t) || (e.oneLiner || "").toLowerCase().includes(t) || (e.description || "").toLowerCase().includes(t);
     }), [v]);
-  (0, React.useEffect)(() => {
+  React.useEffect(() => {
     O(false), S(false);
   }, [w]);
   let R = async (t, s) => {

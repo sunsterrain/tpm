@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
-import { ChatUtilitiesApi, LocaleView, CheckCircleFilledIconApi, LoadingSpinnerApi } from "../ChatPage.jsx";
+import { ChatUtilitiesApi, LocaleView } from "../ChatPage.jsx";
 export function LanguageOptionView({
   language,
   selected,

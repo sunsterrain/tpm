@@ -1,10 +1,9 @@
 import * as ReactJsxRuntimePackage from "react/jsx-runtime";
 const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react";
 let RadialIndicatorIconApi;
 var ReactJsxRuntime = ReactJsxRuntimeImport;
-ReactImport, RadialIndicatorIconApi = {
+RadialIndicatorIconApi = {
   f: function (e) {
     let n = e.fill || "currentColor",
       r = e.secondaryfill || n,

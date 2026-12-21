@@ -5,20 +5,20 @@ export function AgentCombobox({
   onSelected,
   systemCharacters
 }) {
-  let [a, n] = (0, React.useState)(""),
+  let [a, n] = React.useState(""),
     [i, r] = (0, UserCharactersHookApi.f)(null),
-    l = (0, React.useRef)(),
+    l = React.useRef(),
     o = (0, InteractionHooksApi.k)(a, 10),
     {
       chatFeatures
     } = (0, ChatRuntimeContextApi.s)().serverHostConfig,
-    c = (0, React.useMemo)(() => (0, ChatUtilitiesApi.isChatFeatureEnabled)("defaultCharacters", chatFeatures) ? i || [] : (i || []).filter(e => "system" !== e.type), [chatFeatures, i]),
-    u = (0, React.useMemo)(() => [...c, ...(systemCharacters || []).map(e => ({
+    c = React.useMemo(() => (0, ChatUtilitiesApi.isChatFeatureEnabled)("defaultCharacters", chatFeatures) ? i || [] : (i || []).filter(e => "system" !== e.type), [chatFeatures, i]),
+    u = React.useMemo(() => [...c, ...(systemCharacters || []).map(e => ({
       ...e,
       isFromOrg: true
     }))], [c, systemCharacters]),
-    m = (0, React.useMemo)(() => o ? u.filter(e => e.title.toLowerCase().includes(o.toLowerCase()) || (e.description || "").toLowerCase().includes(o.toLowerCase())) : u, [o, u]),
-    x = (0, React.useMemo)(() => ({
+    m = React.useMemo(() => o ? u.filter(e => e.title.toLowerCase().includes(o.toLowerCase()) || (e.description || "").toLowerCase().includes(o.toLowerCase())) : u, [o, u]),
+    x = React.useMemo(() => ({
       characters: [...m].sort((e, t) => e.lastUsedAt && t.lastUsedAt ? new Date(t.lastUsedAt) - new Date(e.lastUsedAt) : e.pinned && !t.pinned ? -1 : t.pinned && !e.pinned ? 1 : 0).slice(0, 100),
       hiddenCount: m.length - 100
     }), [m]);
@@ -29,7 +29,7 @@ export function AgentCombobox({
       reset
     });
   }
-  return (0, React.useEffect)(() => {
+  return React.useEffect(() => {
     l.current?.focus();
   }, []), <HeadlessuiReact2.x onChange={e => {
     e && (p(), onSelected(e, a), setTimeout(() => {

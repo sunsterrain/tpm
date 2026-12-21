@@ -109,12 +109,12 @@ let useSidebarColorHue = (0, LocalStateApi.f)("useSidebarColorHue");
 let useCompactSidebarLine = (0, LocalStateApi.f)("useCompactSidebarLine");
 let useFontSize = (0, LocalStateApi.f)("useFontSize");
 let useContentWidth = (0, LocalStateApi.f)("useContentWidth");
-import { SettingsAppearanceThemeSelectView } from "./SettingsPanelParts/SettingsAppearanceThemeSelectView.jsx";
+import "./SettingsPanelParts/SettingsAppearanceThemeSelectView.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var ConfirmationButtonApi = ConfirmationButtonApiImport;
 var React = ReactImport;
 let useExtensionURLs = (0, LocalStateApi.f)("useExtensionURLs");
-import { SettingsExtensionsLearnMoreLinkView } from "./SettingsPanelParts/SettingsExtensionsLearnMoreLinkView.jsx";
+import "./SettingsPanelParts/SettingsExtensionsLearnMoreLinkView.jsx";
 var ConfigurableToggleSwitchApi = ConfigurableToggleSwitchApiImport;
 let useSearchEngine = (0, LocalStateApi.f)("useSearchEngine");
 let useSoundMode = (0, LocalStateApi.f)("useSoundMode");
@@ -123,20 +123,20 @@ let useReopenPreviousChat = (0, LocalStateApi.f)("useReopenPreviousChat");
 let useAutoArchiveOldChats = (0, LocalStateApi.f)("useAutoArchiveOldChats");
 let useAutoDeleteArchivedChats = (0, LocalStateApi.f)("useAutoDeleteArchivedChats");
 let useQueueDelaySeconds = (0, LocalStateApi.f)("useQueueDelaySeconds");
-import { SettingsGeneralSoundNotificationsToggleView } from "./SettingsPanelParts/SettingsGeneralSoundNotificationsToggleView.jsx";
+import "./SettingsPanelParts/SettingsGeneralSoundNotificationsToggleView.jsx";
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 var InstalledModelsHookApi = InstalledModelsHookApiImport;
 var ChevronRightIconApi = ChevronRightIconApiImport;
-import { SettingsTitleGenerationModelSelectView } from "./SettingsPanelParts/SettingsTitleGenerationModelSelectView.jsx";
-import { SettingsContextSummaryResetButtonView } from "./SettingsPanelParts/SettingsContextSummaryResetButtonView.jsx";
-import { SettingsFinalizeResponseResetButtonView } from "./SettingsPanelParts/SettingsFinalizeResponseResetButtonView.jsx";
-import { SettingsInternalPromptsSideChatModelSelectView } from "./SettingsPanelParts/SettingsInternalPromptsSideChatModelSelectView.jsx";
+import "./SettingsPanelParts/SettingsTitleGenerationModelSelectView.jsx";
+import "./SettingsPanelParts/SettingsContextSummaryResetButtonView.jsx";
+import "./SettingsPanelParts/SettingsFinalizeResponseResetButtonView.jsx";
+import "./SettingsPanelParts/SettingsInternalPromptsSideChatModelSelectView.jsx";
 let useAutomaticTitle = (0, LocalStateApi.f)("useAutomaticTitle");
 let useTitleGenerationSettings = (0, LocalStateApi.f)("useTitleGenerationSettings");
 let useContextSummarySettings = (0, LocalStateApi.f)("useContextSummarySettings");
 let useFinalizeResponseSettings = (0, LocalStateApi.f)("useFinalizeResponseSettings");
 let useSideChatSettings = (0, LocalStateApi.f)("useSideChatSettings");
-import { SettingsPanelView } from "./SettingsPanelParts/SettingsPanelView.jsx";
+import "./SettingsPanelParts/SettingsPanelView.jsx";
 var LinkedDeviceManagementApi = LinkedDeviceManagementApiImport;
 var WifiIconApi = WifiIconApiImport;
 var ModularGridIconApi = ModularGridIconApiImport;
@@ -159,23 +159,23 @@ let et = `{
     }
   }
 }`;
-import { McpServersSetupConnectorButtonView } from "./SettingsPanelParts/McpServersSetupConnectorButtonView.jsx";
+import "./SettingsPanelParts/McpServersSetupConnectorButtonView.jsx";
 var DialogApi = DialogApiImport;
 var McpSetupPanelApi = McpSetupPanelApiImport;
-import { SettingsMcpSetupButtonView } from "./SettingsPanelParts/SettingsMcpSetupButtonView.jsx";
+import "./SettingsPanelParts/SettingsMcpSetupButtonView.jsx";
 var AccountSecuritySectionApi = AccountSecuritySectionApiImport;
 let useStreaming = (0, LocalStateApi.f)("useStreaming");
 let useEnhancedRendering = (0, LocalStateApi.f)("useEnhancedRendering");
 let useCustomNumberMessagesToLoad = (0, LocalStateApi.f)("useCustomNumberMessagesToLoad");
 let useEnableFloatingToolbar = (0, LocalStateApi.f)("useEnableFloatingToolbar");
 let useFloatingToolbarPosition = (0, LocalStateApi.f)("useFloatingToolbarPosition");
-import { SettingsDisplayStreamToggleView } from "./SettingsPanelParts/SettingsDisplayStreamToggleView.jsx";
+import "./SettingsPanelParts/SettingsDisplayStreamToggleView.jsx";
 var ChevronDownIconApi = ChevronDownIconApiImport;
-import { SettingsPanelView2 } from "./SettingsPanelParts/SettingsPanelView2.jsx";
+import "./SettingsPanelParts/SettingsNavigation.jsx";
 var SpeechVolumeSettingsApi = SpeechVolumeSettingsApiImport;
 var StorageDebugApi = StorageDebugApiImport;
 var LocalizedFileSizeFormatterApi = LocalizedFileSizeFormatterApiImport;
-import { StorageStatsReportToggleButtonView } from "./SettingsPanelParts/StorageStatsReportToggleButtonView.jsx";
+import "./SettingsPanelParts/StorageStatsReportToggleButtonView.jsx";
 var AccountApi = AccountApiImport;
 var RecordingApi = RecordingApiImport;
 var HostedUserProviderApi = HostedUserProviderApiImport;
@@ -500,10 +500,10 @@ let ty = async e => {
     }
   }));
 };
-import { DataSettings } from "./SettingsPanelParts/DataSettings.jsx";
+import "./SettingsPanelParts/DataSettings.jsx";
 let useKeyboardShortcuts2 = (0, LocalStateApi.f)("useKeyboardShortcuts");
 let tk = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
-import { SettingsShortcutsKeySelectView } from "./SettingsPanelParts/SettingsShortcutsKeySelectView.jsx";
+import "./SettingsPanelParts/SettingsShortcutsKeySelectView.jsx";
 var InlineErrorMessageApi = InlineErrorMessageApiImport;
 let tS = {
   id: "fWsBTs"
@@ -511,10 +511,10 @@ let tS = {
 var UsageLimitUtilitiesSection1 = UsageLimitUtilitiesSection1Import;
 var SidebarIconButtonSection1 = SidebarIconButtonSection1Import;
 let tE = "font-semibold px-3 py-3.5 text-sm text-slate-900 dark:text-white";
-import { EntityView } from "./SettingsPanelParts/EntityView.jsx";
-import { EntityRuleView } from "./SettingsPanelParts/EntityRuleView.jsx";
-import { AdminLimitsProgressListView } from "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
-import { UserIDView } from "./SettingsPanelParts/UserIDView.jsx";
+import "./SettingsPanelParts/EntityView.jsx";
+import "./SettingsPanelParts/EntityRuleView.jsx";
+import "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
+import "./SettingsPanelParts/UserIDView.jsx";
 import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
 SettingsPanelApi = {
   default: function ({

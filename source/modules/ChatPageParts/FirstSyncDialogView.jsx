@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { SessionApi, DialogApi, ThemedButtonApi, Translation, WidthHeightView4 } from "../ChatPage.jsx";
+import { SessionApi, DialogApi, Translation, WidthHeightView4 } from "../ChatPage.jsx";
 import { InitialSync } from "./InitialSync.jsx";
 export function FirstSyncDialogView({
   open,

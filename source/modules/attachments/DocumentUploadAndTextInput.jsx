@@ -63,7 +63,7 @@ let UploadDocumentButtonView = createUploadDocumentButtonView();
 DocumentUploadAndTextInputSection1 = {
   f: UploadDocumentButtonView
 };
-let y = (0, React.forwardRef)(function ({
+let y = React.forwardRef(function ({
   onSend,
   disabled,
   showRegenerate,
@@ -75,14 +75,14 @@ let y = (0, React.forwardRef)(function ({
       i18n,
       _: k
     } = (0, LinguiReact.z)(),
-    [N, _] = (0, React.useState)([]),
-    [A, C] = (0, React.useState)(defaultInputText || ""),
-    O = (0, React.useRef)();
-  (0, React.useImperativeHandle)(v, () => ({
+    [N, _] = React.useState([]),
+    [A, C] = React.useState(defaultInputText || ""),
+    O = React.useRef();
+  React.useImperativeHandle(v, () => ({
     focus: () => {
       O.current?.focus();
     }
-  })), (0, React.useEffect)(() => {
+  })), React.useEffect(() => {
     if (defaultInputText) {
       C(defaultInputText), O.current?.focus();
       let e = defaultInputText.length;

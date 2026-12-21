@@ -115,7 +115,7 @@ let S = e => {
   let t = e ? new Date(e).getTime() : 0 / 0;
   return Number.isNaN(t) ? 0 : t;
 };
-import { ChatFileActions } from "./ChatFilesPanelParts/ChatFileActions.jsx";
+import "./ChatFilesPanelParts/ChatFileActions.jsx";
 var HostedUserProviderApi = HostedUserProviderApiImport;
 var JsCookie = JsCookieImport;
 var SnapshotErrorTranslationsApi = SnapshotErrorTranslationsApiImport;
@@ -123,7 +123,7 @@ var ToolboxSection3 = ToolboxSection3Import;
 let U = {
   id: "fWsBTs"
 };
-import { ChatSnapshotsListView } from "./ChatFilesPanelParts/ChatSnapshotsListView.jsx";
+import "./ChatFilesPanelParts/ChatSnapshotsListView.jsx";
 var ChatTitleRegenerationApi = ChatTitleRegenerationApiImport;
 var InstalledModelsHookApi = InstalledModelsHookApiImport;
 var AlertCircleIconApi = AlertCircleIconApiImport;
@@ -207,20 +207,20 @@ ChatFilesPanelApi = {
         }),
         id: "history"
       }],
-      [selectedTab, setSelectedTab] = (0, React.useState)(el[0]),
-      [downloading, setDownloading] = (0, React.useState)(false),
-      [ec, eo] = (0, React.useState)(0);
-    (0, React.useEffect)(() => {
+      [selectedTab, setSelectedTab] = React.useState(el[0]),
+      [downloading, setDownloading] = React.useState(false),
+      [ec, eo] = React.useState(0);
+    React.useEffect(() => {
       chatID && (0, StorageApi.T)().get("CHAT_" + chatID).then(e => {
         e && eo(JSON.stringify(e).length);
       });
     }, [chatID]);
-    let ex = (0, React.useMemo)(() => messages.map(e => "tm_multi_responses" === e.type ? e.responses.map(e => e.messages).flat() : e).flat(), [messages]),
-      em = (0, React.useMemo)(() => ex.map(e => e.model).filter(Boolean).filter((e, t, a) => a.indexOf(e) === t).map(e => getModelInfo(e)).filter(Boolean), [ex, getModelInfo]),
+    let ex = React.useMemo(() => messages.map(e => "tm_multi_responses" === e.type ? e.responses.map(e => e.messages).flat() : e).flat(), [messages]),
+      em = React.useMemo(() => ex.map(e => e.model).filter(Boolean).filter((e, t, a) => a.indexOf(e) === t).map(e => getModelInfo(e)).filter(Boolean), [ex, getModelInfo]),
       {
         attachments,
         internalDataSize
-      } = (0, React.useMemo)(() => {
+      } = React.useMemo(() => {
         let e = new Map(),
           t = [],
           a = {

@@ -7,7 +7,7 @@ import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
 import { ForceRenderView } from "./ForceRenderView.jsx";
 export function createMessageHistory() {
-  return (0, React.forwardRef)(function ({
+  return React.forwardRef(function ({
     messages,
     loading,
     deltaMessage,
@@ -65,14 +65,14 @@ export function createMessageHistory() {
       [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad(ChatUtilitiesApi.VI),
       ei = parseInt(customNumberMessagesToLoad),
       er = (0, ChatUtilitiesApi.isChatFeatureEnabled)("showThinkingProcess", chatFeatures),
-      [visibleRange, setVisibleRange] = (0, React.useState)(ei ? {
+      [visibleRange, setVisibleRange] = React.useState(ei ? {
         start: Math.max(messages.length - ei, 0),
         end: 1 / 0
       } : {
         start: -1 / 0,
         end: 1 / 0
       }),
-      [ed, ec] = (0, React.useState)(-1),
+      [ed, ec] = React.useState(-1),
       eu = loading ? deltaMessage : null,
       em = messages.at(-1),
       eh = {
@@ -81,8 +81,8 @@ export function createMessageHistory() {
         ...eu,
         inlineCharacterInfo: eu?.inlineCharacterInfo ?? (em?.role === "user" ? em.inlineCharacterInfo : void 0)
       },
-      ex = (0, React.useMemo)(() => ["copy", "show-raw", "fork", "play", "delete", "exclude-context", "regenerate"], []),
-      ep = (0, React.useCallback)((t = "previous") => {
+      ex = React.useMemo(() => ["copy", "show-raw", "fork", "play", "delete", "exclude-context", "regenerate"], []),
+      ep = React.useCallback((t = "previous") => {
         chatScrollerRef?.current && chatScrollerRef.current.scrollTo({
           top: chatScrollerRef.current.scrollTop + 1
         }), "previous" === t && setVisibleRange(e => ({
@@ -93,7 +93,7 @@ export function createMessageHistory() {
           end: Math.min(t.end + ei, messages.length - 1)
         }));
       }, [chatScrollerRef, ei, messages.length]),
-      ef = (0, React.useCallback)(t => {
+      ef = React.useCallback(t => {
         if (!t) return;
         ec(t);
         let s = messages.findIndex(e => e.uuid === t),
@@ -112,7 +112,7 @@ export function createMessageHistory() {
           }, 2e3);
         }, 150);
       }, [visibleRange, messages, ei]),
-      eg = (0, React.useCallback)(({
+      eg = React.useCallback(({
         messageUUID,
         selected
       }) => {
@@ -121,10 +121,10 @@ export function createMessageHistory() {
           return selected ? a.add(messageUUID) : a.delete(messageUUID), a;
         });
       }, [setSelectedMessageUUIDs]),
-      eb = (0, React.useCallback)(e => {
+      eb = React.useCallback(e => {
         setArtifactsPinned(true), selectArtifact(e);
       }, [setArtifactsPinned, selectArtifact]);
-    (0, React.useImperativeHandle)(et, () => ({
+    React.useImperativeHandle(et, () => ({
       scrollToMessageUUID: ef,
       showMoreMessages: ep,
       setVisibleMessagesRange: setVisibleRange

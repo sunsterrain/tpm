@@ -3,7 +3,7 @@ import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { ChatUtilitiesApi, HostedUserProviderApi, MountEffectHookApi, Translation, UserView, LoadingSpinnerApi, ConfirmationButtonApi, Locale, ReactIconsStrokePackApi, UserOutlineIconApi, CloudFilledIconApi, WorkspaceQuickSyncButtonView, ChatPageView26, ReactIconsLargeSolidPackApi, AccountSection4, ReactIconsFiveGlyphPackApi, DialogSection1, AdminSupportButtonView, SendFeedbackButtonView, DarkModeButtonView, DialogApi } from "../ChatPage.jsx";
+import { ChatUtilitiesApi, HostedUserProviderApi, Translation, UserView, Locale, ReactIconsStrokePackApi, WorkspaceQuickSyncButtonView, SyncStatusIndicator, ReactIconsLargeSolidPackApi, AccountSection4, ReactIconsFiveGlyphPackApi, DialogSection1, AdminSupportButtonView, SendFeedbackButtonView, DarkModeButtonView, DialogApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { LicenseUserUpgradeButtonView } from "./LicenseUserUpgradeButtonView.jsx";
@@ -24,7 +24,7 @@ export function UserPanel({
       showLicenseKeyButton,
       showAPIKeysButton
     } = (0, ChatUtilitiesApi.uN)(hostConfig),
-    [c, u] = (0, React.useState)(false),
+    [c, u] = React.useState(false),
     {
       user,
       loadUser,
@@ -33,13 +33,13 @@ export function UserPanel({
       logoutCloudSyncOnly,
       clearAllLocalData
     } = (0, HostedUserProviderApi.y)(),
-    [w, y] = (0, React.useState)(false),
-    [k, N] = (0, React.useState)(false),
+    [w, y] = React.useState(false),
+    [k, N] = React.useState(false),
     C = hostConfig?.managed && !hostConfig.allowGuests,
     _ = !user || user?.externalUserID === "anonymous" && hostConfig?.publicModeAllowLogin,
     O = !C || cloudTokenPayload?.user,
     S = user || hostConfig?.currentUser,
-    L = (0, React.useMemo)(() => !!cloudTokenPayload?.user || !!S && !hostConfig.allowGuests, [cloudTokenPayload, S, hostConfig]);
+    L = React.useMemo(() => !!cloudTokenPayload?.user || !!S && !hostConfig.allowGuests, [cloudTokenPayload, S, hostConfig]);
   (0, MountEffectHook)(() => {
     C && loadUser();
   });
@@ -80,12 +80,12 @@ export function UserPanel({
                       {[<button data-element-id={"user-panel-backup-sync-button"} onClick={() => setOpenBackupSync(true)} className={"cursor-default px-4 py-2 flex-1 text-start hover:bg-white/20 transition-colors rounded-md flex items-center justify-start gap-2"}>
                           {[<CloudFilledIcon className={"h-4 w-4 text-blue-500"} />, <span>{<Translation.O id={"l51yT8"} />}</span>]}
                         </button>, <span className={"flex items-center gap-1 w-10 h-8 justify-center"}>
-                          {[<WorkspaceQuickSyncButtonView />, <ChatPageView26 />]}
+                          {[<WorkspaceQuickSyncButtonView />, <SyncStatusIndicator />]}
                         </span>]}
                     </div> : <button data-element-id={"user-panel-cloud-login-button"} onClick={() => setOpenCloudLoginPopup(true)} className={"cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-between gap-2"}>
                       {[<span className={"flex items-center justify-start gap-2"}>
                           {[<CloudFilledIcon className={"h-4 w-4 text-blue-500"} />, <span>{<Translation.O id={"5z2_lU"} />}</span>]}
-                        </span>, <ChatPageView26 />]}
+                        </span>, <SyncStatusIndicator />]}
                     </button> : null, showLicenseKeyButton || showAPIKeysButton ? <div className={"flex items-center justify-center gap-2"}>
                     {[showLicenseKeyButton ? <button data-element-id={"user-panel-license-key-button"} onClick={() => setOpenBuy(true)} className={"cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2"}>
                           {[<ReactIconsLargeSolidPackApi.I className={"h-4 w-4 text-orange-500"} />, <span>{<Translation.O id={"4o_F78"} />}</span>]}
