@@ -1,4 +1,6 @@
-import { PluginVariableInterpolationApiBinding, PublicNetworkAddressValidationApiBinding, readResponseText, undefinedBinding } from "../ModelResponse.jsx";
+import { readResponseText, undefinedBinding } from "../ModelResponse.jsx";
+import { PublicNetworkAddressValidation_C } from "../state/PublicNetworkAddressValidation.jsx";
+import { parseURLAndReplaceVariables, parseAndReplaceJSON } from "../plugins/PluginVariableInterpolation.jsx";
 export const runHTTPAction = async (o, s, {
   throwOnError,
   preRunCheck,
@@ -18,7 +20,7 @@ export const runHTTPAction = async (o, s, {
       hasResultTransform,
       resultTransform
     } = o,
-    v = (0, PluginVariableInterpolationApiBinding.parseURLAndReplaceVariables)({
+    v = parseURLAndReplaceVariables({
       url,
       variables: s
     });
@@ -28,13 +30,13 @@ export const runHTTPAction = async (o, s, {
       ...("form-data" === requestBodyFormat ? {} : {
         "Content-Type": "application/json"
       }),
-      ...(hasHeaders ? (0, PluginVariableInterpolationApiBinding.parseAndReplaceJSON)(requestHeaders, s) : {})
+      ...(hasHeaders ? parseAndReplaceJSON(requestHeaders, s) : {})
     };
   } catch (error2) {
     throw Error("Parsing request headers error:", error2.message);
   }
   try {
-    p = hasBody ? (0, PluginVariableInterpolationApiBinding.parseAndReplaceJSON)(requestBody, s) : void 0;
+    p = hasBody ? parseAndReplaceJSON(requestBody, s) : void 0;
   } catch (error2) {
     throw Error("Parsing request body error:", error2.message);
   }
@@ -51,7 +53,7 @@ export const runHTTPAction = async (o, s, {
     url: v,
     params: A
   });
-  let k = await (0, PublicNetworkAddressValidationApiBinding.C)(v, A);
+  let k = await PublicNetworkAddressValidation_C(v, A);
   if (!k.ok) {
     let o;
     try {

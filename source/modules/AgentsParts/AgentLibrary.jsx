@@ -1,7 +1,26 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { renderStaticCategoryNavigation } from "./AgentLibraryViews/StaticCategoryNavigation.jsx";
-import { LinguiReact, SessionApi, InstalledModelsHookApi, InteractionHooksApi, UserCharactersHookApi, StorageApi, UuidUtilitiesApi, useDeletedCharacterIDs, useCharacterSettings, ChatRuntimeContextApi, useCharacterListSortBy, usePinnedCharacterOrder, BuiltInAgentRegistryApi, useCharacterListLayout, useSyncSettingsEnabledMap, HostedUserProviderApi, useMemorySettings, MemoryCommandRuntimeSection5, ChatUtilitiesApi, JsCookie, SkillArchiveUtilitiesApi, LinguiCore, ReactHotToast, sh, HeadlessuiReact, HeroiconsReact24Outline, AgentsStoreDialogView, DialogApi } from "../Agents.jsx";
+import { useDeletedCharacterIDs, useCharacterSettings, useCharacterListSortBy, usePinnedCharacterOrder, useCharacterListLayout, useSyncSettingsEnabledMap, useMemorySettings, sh, AgentsStoreDialogView } from "../Agents.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { SkillArchiveUtilities_f } from "../agents/SkillArchiveUtilities.jsx";
+import { resolveApiOrigin, isChatFeatureEnabled, wq as ChatUtilities_wq, md5Hash, defaultExportSelections } from "../ChatUtilities.jsx";
+import { MemoryCommandRuntime_l } from "../agents/MemoryCommandRuntime.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
+import { BuiltInAgentRegistry_K, BuiltInAgentRegistry_D, BuiltInAgentRegistry_d, L as BuiltInAgentRegistry_L } from "../agents/BuiltInAgentRegistry.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { Storage_T } from "../Storage.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
+import { InteractionHooks_k } from "../ui/InteractionHooks.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { Session_S } from "../Session.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
+import { i18n as CoreI18n } from "@lingui/core";
+import { toast } from "react-hot-toast";
+import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AgentEditor } from "./AgentEditor.jsx";
@@ -21,46 +40,46 @@ export function AgentLibrary({
   let g,
     {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     {
       scheduleSync,
       syncStats
-    } = (0, SessionApi.S)(),
+    } = Session_S(),
     {
       installedModels,
       allModels
-    } = (0, InstalledModelsHookApi.f)(),
+    } = InstalledModelsHook_f(),
     [N, w] = React.useState(""),
-    k = (0, InteractionHooksApi.k)(N, 300),
-    [O, S] = (0, UserCharactersHookApi.f)(null),
+    k = InteractionHooks_k(N, 300),
+    [O, S] = UserCharactersHook_f(null),
     {
       getCharacterVersions,
       recordNewCharacterVersion,
       deleteAllCharacterVersions
-    } = (g = React.useCallback(async e => (await (0, StorageApi.T)().get("CHARACTER_VERSIONS_" + e)) || [], []), {
+    } = (g = React.useCallback(async e => (await Storage_T().get("CHARACTER_VERSIONS_" + e)) || [], []), {
       getCharacterVersions: g,
       recordNewCharacterVersion: React.useCallback(async ({
         characterID,
         versionData,
         revertedFromID
       }) => {
-        let i = await (0, StorageApi.T)().get("CHARACTER_VERSIONS_" + characterID),
+        let i = await Storage_T().get("CHARACTER_VERSIONS_" + characterID),
           a = [{
-            id: (0, UuidUtilitiesApi.f)(),
+            id: UuidUtilities_f2(),
             createdAt: Date.now(),
             data: versionData,
             revertedFromID
           }, ...(i || [])];
-        await (0, StorageApi.T)().set("CHARACTER_VERSIONS_" + characterID, a);
+        await Storage_T().set("CHARACTER_VERSIONS_" + characterID, a);
       }, []),
       deleteAllCharacterVersions: React.useCallback(async e => {
-        await (0, StorageApi.T)().del("CHARACTER_VERSIONS_" + e);
+        await Storage_T().del("CHARACTER_VERSIONS_" + e);
       }, [])
     }),
     [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs([]),
     [selectedCategory, setSelectedCategory] = React.useState("Your agents"),
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
-    P = (0, ChatRuntimeContextApi.s)(),
+    P = ChatRuntimeContext_s(),
     {
       chatFeatures
     } = P.serverHostConfig,
@@ -68,7 +87,7 @@ export function AgentLibrary({
     [F, U] = React.useState(false),
     [pinnedCharacterOrder, setPinnedCharacterOrder] = usePinnedCharacterOrder(null),
     [Q, W] = React.useState(false),
-    Y = React.useMemo(() => (0, BuiltInAgentRegistryApi.K)(), []),
+    Y = React.useMemo(() => BuiltInAgentRegistry_K(), []),
     [K, G] = React.useState(false),
     [characterListLayout, setCharacterListLayout] = useCharacterListLayout("grid"),
     [knowledgeBaseTags, setKnowledgeBaseTags] = React.useState({
@@ -78,11 +97,11 @@ export function AgentLibrary({
     {
       cloudTokenPayload,
       user
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     [es, ei] = React.useState(null),
     [ea, el] = React.useState([]),
     [memorySettings] = useMemorySettings({
-      ...MemoryCommandRuntimeSection5.l
+      ...MemoryCommandRuntime_l
     }),
     er = React.useMemo(() => ea?.map(e => ({
       id: e.id,
@@ -97,10 +116,10 @@ export function AgentLibrary({
   }, []);
   let ed = async () => {
       try {
-        let e = await fetch((0, ChatUtilitiesApi.resolveApiOrigin)() + "/api/cloud/knowledge/tags", {
+        let e = await fetch(resolveApiOrigin() + "/api/cloud/knowledge/tags", {
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           }
         });
         if (e.status >= 400) {
@@ -125,7 +144,7 @@ export function AgentLibrary({
     eo = P.userCanUse("premiumCharacters"),
     {
       allPlugins
-    } = (0, SkillArchiveUtilitiesApi.f)(),
+    } = SkillArchiveUtilities_f(),
     eu = e => {
       let t = document.getElementById(e);
       t && (t.scrollIntoView({
@@ -133,12 +152,12 @@ export function AgentLibrary({
         block: "start"
       }), setSelectedCategory(e));
     },
-    em = React.useMemo(() => !!(!user && (0, ChatUtilitiesApi.isChatFeatureEnabled)("systemCharactersForOnlyMembers", chatFeatures)), [user, chatFeatures]),
+    em = React.useMemo(() => !!(!user && isChatFeatureEnabled("systemCharactersForOnlyMembers", chatFeatures)), [user, chatFeatures]),
     ex = React.useMemo(() => [...(O || []), ...(systemCharacters || [])], [O, systemCharacters]),
-    eh = allowEditCreate && (0, ChatUtilitiesApi.isChatFeatureEnabled)("addNewCharacters", chatFeatures),
-    ep = (0, ChatUtilitiesApi.isChatFeatureEnabled)("defaultCharacters", chatFeatures) && !em,
-    eg = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelParametersSettings", chatFeatures),
-    ef = React.useMemo(() => (0, BuiltInAgentRegistryApi.D)(ex, k), [k, ex]),
+    eh = allowEditCreate && isChatFeatureEnabled("addNewCharacters", chatFeatures),
+    ep = isChatFeatureEnabled("defaultCharacters", chatFeatures) && !em,
+    eg = isChatFeatureEnabled("modelParametersSettings", chatFeatures),
+    ef = React.useMemo(() => BuiltInAgentRegistry_D(ex, k), [k, ex]),
     eb = e => {
       let t = {
         ...O.find(t => t.id === e.id),
@@ -153,7 +172,7 @@ export function AgentLibrary({
     ev = React.useMemo(() => [...(O || []), ...(systemCharacters || [])].reduce((e, t) => (Array.isArray(t.categories) && t.categories.forEach(t => {
       e.includes(t) || e.push(t);
     }), e), []).filter(Boolean).sort((e, t) => e.localeCompare(t)), [O, systemCharacters]),
-    ej = React.useMemo(() => ef.reduce((e, t) => ((t.categories?.length ? t.categories : [BuiltInAgentRegistryApi.d]).forEach(s => {
+    ej = React.useMemo(() => ef.reduce((e, t) => ((t.categories?.length ? t.categories : [BuiltInAgentRegistry_d]).forEach(s => {
       let i = e.find(e => e.id === s);
       i || (i = {
         id: s,
@@ -161,8 +180,8 @@ export function AgentLibrary({
         data: []
       }, e.push(i)), i.data.push(t);
     }), e), [{
-      id: BuiltInAgentRegistryApi.d,
-      title: LinguiCore.f._({
+      id: BuiltInAgentRegistry_d,
+      title: CoreI18n._({
         id: "b2vAoQ"
       }),
       data: []
@@ -173,10 +192,10 @@ export function AgentLibrary({
         data: t
       };
     }).filter(e => e.data.length > 0).sort((e, t) => {
-      if (e.id === BuiltInAgentRegistryApi.d) return -1;
-      if (t.id === BuiltInAgentRegistryApi.d) return 1;
-      let s = BuiltInAgentRegistryApi.L.indexOf(e.id),
-        i = BuiltInAgentRegistryApi.L.indexOf(t.id);
+      if (e.id === BuiltInAgentRegistry_d) return -1;
+      if (t.id === BuiltInAgentRegistry_d) return 1;
+      let s = BuiltInAgentRegistry_L.indexOf(e.id),
+        i = BuiltInAgentRegistry_L.indexOf(t.id);
       return -1 === s && -1 === i ? e.title.localeCompare(t.title) : -1 === s ? -1 : -1 === i ? 1 : s - i;
     }), [ef]),
     ey = ({
@@ -196,11 +215,11 @@ export function AgentLibrary({
     eN = ({
       className
     }) => <div className={className}>
-        {[<h2 className={"text-3xl font-bold"}>{<LinguiReact.O id={"8Uv5e6"} />}</h2>, <p className={"text-gray-500 text-sm"}>{<LinguiReact.O id={"AP0pC3"} />}</p>]}
+        {[<h2 className={"text-3xl font-bold"}>{<Trans id={"8Uv5e6"} />}</h2>, <p className={"text-gray-500 text-sm"}>{<Trans id={"AP0pC3"} />}</p>]}
       </div>,
     ew = ({
       className
-    }) => <SearchInput containerClassName={className} data-element-id={"search-characters"} placeholder={LinguiCore.f._({
+    }) => <SearchInput containerClassName={className} data-element-id={"search-characters"} placeholder={CoreI18n._({
       id: "4IdIIf"
     })} value={N} onChange={e => w(e.target.value)} onKeyDown={e => {
       "Escape" === e.key && "" !== N && (e.preventDefault(), w(""));
@@ -208,9 +227,9 @@ export function AgentLibrary({
     ek = async (e = []) => {
       let t = [];
       for (let s of e) {
-        let e = await (0, ChatUtilitiesApi.wq)(s);
+        let e = await ChatUtilities_wq(s);
         if (!e) throw {
-          userMessage: LinguiCore.f._({
+          userMessage: CoreI18n._({
             id: "TdwkIA",
             values: {
               0: s.metadata?.name
@@ -224,7 +243,7 @@ export function AgentLibrary({
     eO = e => {
       let t = {
         ...e,
-        id: "a-" + (0, UuidUtilitiesApi.f)(),
+        id: "a-" + UuidUtilities_f2(),
         type: "user",
         color: "#fff",
         createdAt: new Date(),
@@ -244,44 +263,44 @@ export function AgentLibrary({
           fileReader = new FileReader();
         fileReader.onload = async e => {
           G(true);
-          let t = ReactHotToast.U.loading(LinguiCore.f._({
+          let t = toast.loading(CoreI18n._({
               id: "hdsaJo"
             })),
             result = e.target.result;
           try {
             let e = JSON.parse(result),
-              t = (0, ChatUtilitiesApi.md5Hash)(JSON.stringify(e.data));
-            if (e.checksum !== t) return void ReactHotToast.U.error(LinguiCore.f._({
+              t = md5Hash(JSON.stringify(e.data));
+            if (e.checksum !== t) return void toast.error(CoreI18n._({
               id: "tea9y8"
             }));
             let data = e.data,
               a = await ek(data.trainingFiles || []);
-            data.trainingFiles = a, eO(data), ReactHotToast.U.success(LinguiCore.f._({
+            data.trainingFiles = a, eO(data), toast.success(CoreI18n._({
               id: "PZkaBL"
             }));
           } catch (error) {
-            console.error("Failed to import AI agent from JSON", error), ReactHotToast.U.error(error?.userMessage || i18n._(sh));
+            console.error("Failed to import AI agent from JSON", error), toast.error(error?.userMessage || i18n._(sh));
           } finally {
-            G(false), ReactHotToast.U.dismiss(t);
+            G(false), toast.dismiss(t);
           }
         }, fileReader.readAsText(t);
       }, e.click();
     },
-    eC = () => <HeadlessuiReact.k as={"div"} className={"relative -ms-px block"}>
-        {[<HeadlessuiReact.b data-element-id={"create-chatacter"} className={"disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors p-2.5 rounded-xl rounded-s-none border-s border-black border-opacity-40 inline-flex justify-center items-center gap-2 overflow-hidden text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 h-10"} disabled={K}>
-            {[<span className={"sr-only"}>{<LinguiReact.O id={"aR3Jrq"} />}</span>, <HeroiconsReact24Outline.f className={"w-6 h-6"} aria-hidden={"true"} />]}
-          </HeadlessuiReact.b>, <HeadlessuiReact.e data-element-id={"agents-create-menu"} modal={false} className={"absolute end-0 z-20 -me-1 mt-2 origin-top-right rounded-lg bg-white ring-1 shadow-md ring-black ring-opacity-5 dark:ring-white/[15%] focus:outline-none dark:bg-[--main-dark-popup-color]"}>
+    eC = () => <Menu as={"div"} className={"relative -ms-px block"}>
+        {[<MenuButton data-element-id={"create-chatacter"} className={"disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors p-2.5 rounded-xl rounded-s-none border-s border-black border-opacity-40 inline-flex justify-center items-center gap-2 overflow-hidden text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 h-10"} disabled={K}>
+            {[<span className={"sr-only"}>{<Trans id={"aR3Jrq"} />}</span>, <ChevronDownIcon className={"w-6 h-6"} aria-hidden={"true"} />]}
+          </MenuButton>, <MenuItems data-element-id={"agents-create-menu"} modal={false} className={"absolute end-0 z-20 -me-1 mt-2 origin-top-right rounded-lg bg-white ring-1 shadow-md ring-black ring-opacity-5 dark:ring-white/[15%] focus:outline-none dark:bg-[--main-dark-popup-color]"}>
             {<div className={"p-1"}>
-                {<HeadlessuiReact.d>
+                {<MenuItem>
                     {<button data-element-id={"agents-import-json-menu-item"} className={"rounded-[5px] text-slate-900 px-4 py-2 text-sm flex items-center justify-end gap-2 whitespace-nowrap hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"} onClick={eS} disabled={K}>
-                        {K ? LinguiCore.f._({
+                        {K ? CoreI18n._({
                 id: "hdsaJo"
-              }) : <LinguiReact.O id={"Owtkdq"} />}
+              }) : <Trans id={"Owtkdq"} />}
                       </button>}
-                  </HeadlessuiReact.d>}
+                  </MenuItem>}
               </div>}
-          </HeadlessuiReact.e>]}
-      </HeadlessuiReact.k>,
+          </MenuItems>]}
+      </Menu>,
     eE = React.useCallback(async e => {
       el(await getCharacterVersions(e));
     }, [getCharacterVersions]);
@@ -289,9 +308,9 @@ export function AgentLibrary({
     editingCharacter ? eE(editingCharacter.id) : el([]);
   }, [editingCharacter, eE]), <ReactJsxRuntime.Fragment>
         {[showAddCharacter || editingCharacter ? <div className={"h-full"}>
-              {<AgentEditor userCategories={ev} showHeaderButtons={true} shouldSyncTrainingFiles={!!(cloudTokenPayload && syncStats?.apis?.blobv2 && (syncSettingsEnabledMap.characters ?? ChatUtilitiesApi.defaultExportSelections.characters) && (syncSettingsEnabledMap.attachments ?? ChatUtilitiesApi.defaultExportSelections.attachments))} showPreview={false} character={editingCharacter} showMemorySection={(0, ChatUtilitiesApi.isChatFeatureEnabled)("useMemory", chatFeatures)} showMemoryDisabledWarning={!memorySettings?.enableAgent} showTemporaryChatSection={(0, ChatUtilitiesApi.isChatFeatureEnabled)("allowTemporaryChats", chatFeatures)} onCancel={() => {
+              {<AgentEditor userCategories={ev} showHeaderButtons={true} shouldSyncTrainingFiles={!!(cloudTokenPayload && syncStats?.apis?.blobv2 && (syncSettingsEnabledMap.characters ?? defaultExportSelections.characters) && (syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments))} showPreview={false} character={editingCharacter} showMemorySection={isChatFeatureEnabled("useMemory", chatFeatures)} showMemoryDisabledWarning={!memorySettings?.enableAgent} showTemporaryChatSection={isChatFeatureEnabled("allowTemporaryChats", chatFeatures)} onCancel={() => {
         setShowAddCharacter(false), setEditingCharacter(null);
-      }} onAdd={eO} onUpdate={eb} availableModels={installedModels} allowSelectModelAutoFill={(0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures)} showModelSection={(0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures)} allPlugins={allPlugins} instanceBaseURL={window.location.origin} allowSettingModelParameters={eg} knowledgeBaseTags={knowledgeBaseTags} showKnowledgeBaseSection={!P.serverHostConfig.managed || P.serverHostConfig.allowUserAPIKey} showDynamicContextSection={(0, ChatUtilitiesApi.isChatFeatureEnabled)("allowDynamicContext", chatFeatures)} historyVersions={er} onSelectHistoryVersion={async e => {
+      }} onAdd={eO} onUpdate={eb} availableModels={installedModels} allowSelectModelAutoFill={isChatFeatureEnabled("modelSettings", chatFeatures)} showModelSection={isChatFeatureEnabled("modelSettings", chatFeatures)} allPlugins={allPlugins} instanceBaseURL={window.location.origin} allowSettingModelParameters={eg} knowledgeBaseTags={knowledgeBaseTags} showKnowledgeBaseSection={!P.serverHostConfig.managed || P.serverHostConfig.allowUserAPIKey} showDynamicContextSection={isChatFeatureEnabled("allowDynamicContext", chatFeatures)} historyVersions={er} onSelectHistoryVersion={async e => {
         ei(ea.find(t => t.id === e.id));
       }} showUpdateHistory={true} />}
             </div> : <div>
@@ -303,11 +322,11 @@ export function AgentLibrary({
             className: "relative w-full"
           }), eh ? <div className={"antialiased rounded-xl flex justify-start items-center"}>
                             {[<button data-element-id={"create-chatacter"} onClick={() => setShowAddCharacter(true)} className={"text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal rounded-e-none inline-flex items-center gap-2 whitespace-nowrap h-10 px-4 rounded-xl"}>
-                                {<LinguiReact.O id={"1DAtaq"} />}
+                                {<Trans id={"1DAtaq"} />}
                               </button>, eC()]}
                           </div> : null, ep ? <ThemedButton data-element-id={"agents-browse-button"} onClick={() => W(true)} type={"button"} theme={"slate"}>
                             {<span className={"whitespace-nowrap"}>
-                                {<LinguiReact.O id={"kxIENU"} />}
+                                {<Trans id={"kxIENU"} />}
                               </span>}
                           </ThemedButton> : null]}
                     </div>]}
@@ -320,11 +339,11 @@ export function AgentLibrary({
           }), eh || ep ? <div className={"justify-end flex gap-2 flex-1"}>
                             {[eh ? <div className={"antialiased rounded-xl flex justify-start items-center w-full sm:w-fit"}>
                                   {[<button data-element-id={"create-chatacter"} onClick={() => setShowAddCharacter(true)} className={"text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal px-4 rounded-xl rounded-e-none inline-flex items-center gap-2 w-full flex-grow self-stretch whitespace-nowrap h-10"}>
-                                      {<span>{<LinguiReact.O id={"1DAtaq"} />}</span>}
+                                      {<span>{<Trans id={"1DAtaq"} />}</span>}
                                     </button>, eC()]}
                                 </div> : null, ep ? <ThemedButton data-element-id={"agents-browse-button"} onClick={() => W(true)} type={"button"} theme={"slate"}>
                                   {<span className={"whitespace-nowrap"}>
-                                      {<LinguiReact.O id={"kxIENU"} />}
+                                      {<Trans id={"kxIENU"} />}
                                     </span>}
                                 </ThemedButton> : null]}
                           </div> : null]}
@@ -365,7 +384,7 @@ export function AgentLibrary({
         if (!(ex || []).find(t => t.id === e || t.sourceID === e)) return t;
       }).filter(Boolean).map(e => ({
         ...e,
-        id: "a-" + (0, UuidUtilitiesApi.f)(),
+        id: "a-" + UuidUtilities_f2(),
         sourceID: e.id
       }));
       S([...(O || []), ...t]), scheduleSync(), t.forEach(e => {
@@ -373,10 +392,10 @@ export function AgentLibrary({
           characterID: e.id,
           versionData: e
         });
-      }), ReactHotToast.U.success(LinguiCore.f._({
+      }), toast.success(CoreI18n._({
         id: "lXxAVN"
       }));
-    }} installedIDs={ex?.flatMap(e => [e.id, e.sourceID]).filter(Boolean) || []} /> : null, <DialogApi.f data-element-id={"agents-history-version-dialog"} max2={true} open={!!es} setOpen={() => {
+    }} installedIDs={ex?.flatMap(e => [e.id, e.sourceID]).filter(Boolean) || []} /> : null, <Dialog_f data-element-id={"agents-history-version-dialog"} max2={true} open={!!es} setOpen={() => {
       ei(null);
     }} showCloseButton={false}>
             {<div className={"min-h-screen"}>
@@ -385,7 +404,7 @@ export function AgentLibrary({
                         {es.id === er[0]?.id ? <button data-element-id={"save-ai-character-changes-button"} onClick={() => {
               ei(null);
             }} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap gap-1 dark:focus-visible:ring-offset-black"}>
-                            {<span>{<LinguiReact.O id={"yz7wBu"} />}</span>}
+                            {<span>{<Trans id={"yz7wBu"} />}</span>}
                           </button> : <ReactJsxRuntime.Fragment>
                             {[<button data-element-id={"save-ai-character-changes-button"} onClick={() => {
                 if (!es || !editingCharacter) return;
@@ -400,20 +419,20 @@ export function AgentLibrary({
                   characterID: t.id,
                   versionData: t,
                   revertedFromID: es.id
-                }), setShowAddCharacter(false), setEditingCharacter(null), ei(null), ReactHotToast.U.success(LinguiCore.f._({
+                }), setShowAddCharacter(false), setEditingCharacter(null), ei(null), toast.success(CoreI18n._({
                   id: "sRepeD"
                 }));
               }} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap gap-1 dark:focus-visible:ring-offset-black"}>
-                                {<span>{<LinguiReact.O id={"vHfdKp"} />}</span>}
+                                {<span>{<Trans id={"vHfdKp"} />}</span>}
                               </button>, <button data-element-id={"agents-history-version-cancel-button"} onClick={() => {
                 ei(null);
               }} className={"-me-2 sm:me-0 aspect-square h-fit sm:h-auto sm:aspect-auto inline-flex items-center p-2 sm:px-4 sm:py-2 border border-transparent text-sm font-medium rounded-md text-gray-900 sm:bg-gray-200 dark:text-white hover:bg-gray-300 dark:sm:bg-gray-700 dark:hover:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:cursor-not-allowed dark:focus-visible:ring-offset-black transition-colors whitespace-nowrap gap-1"}>
-                                {<span>{<LinguiReact.O id={"dEgA5A"} />}</span>}
+                                {<span>{<Trans id={"dEgA5A"} />}</span>}
                               </button>]}
                           </ReactJsxRuntime.Fragment>}
                       </div>]}
                   </div> : null}
               </div>}
-          </DialogApi.f>]}
+          </Dialog_f>]}
       </ReactJsxRuntime.Fragment>;
 }

@@ -1,5 +1,9 @@
 import * as React from "react";
-import { RightToLeftLayoutUtilitiesApi, ChatUtilitiesApi, LinguiCore, DynamicContextEndpointEditorSection1 } from "../Agents.jsx";
+import "../Agents.jsx";
+import { DynamicContextEndpointEditor_t } from "../agents/DynamicContextEndpointEditor.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { RightToLeftLayoutUtilities_N, RightToLeftLayoutUtilities_f } from "../i18n/RightToLeftLayoutUtilities.jsx";
+import { i18n } from "@lingui/core";
 export function AgentsMobileCategoryItemView({
   items,
   onClick,
@@ -11,7 +15,7 @@ export function AgentsMobileCategoryItemView({
     c = () => {
       let e = divRef.current;
       if (e) {
-        let t = (0, RightToLeftLayoutUtilitiesApi.N)(e),
+        let t = RightToLeftLayoutUtilities_N(e),
           s = e.scrollWidth - e.clientWidth;
         a(t > 0), d(t < s - 1);
       }
@@ -25,26 +29,26 @@ export function AgentsMobileCategoryItemView({
   let u = e => {
     let t = divRef.current;
     t && t.scrollBy({
-      left: (0, RightToLeftLayoutUtilitiesApi.f)("left" === e ? -200 : 200),
+      left: RightToLeftLayoutUtilities_f("left" === e ? -200 : 200),
       behavior: "smooth"
     });
   };
   return <div className={"relative w-full max-w-screen-xl"}>
-      {[<div ref={divRef} className={(0, ChatUtilitiesApi.joinClassNames)(i ? "ps-6" : n ? "pe-6" : "px-0", "flex overflow-x-auto scrollbar-hide scroll-smooth gap-5")} style={{
+      {[<div ref={divRef} className={joinClassNames(i ? "ps-6" : n ? "pe-6" : "px-0", "flex overflow-x-auto scrollbar-hide scroll-smooth gap-5")} style={{
       scrollbarWidth: "none",
       msOverflowStyle: "none"
     }}>
-          {items.map((e, i) => <button data-element-id={"agents-mobile-category-item"} data-element-key={e.id} className={(0, ChatUtilitiesApi.joinClassNames)(selectedCategory === e.id ? "font-medium text-black dark:text-white" : "text-gray-500 dark:text-gray-400", "whitespace-nowrap text-sm py-2 hover:text-black focus:text-black dark:hover:text-white")} onClick={() => onClick(e.id)} key={i}>
+          {items.map((e, i) => <button data-element-id={"agents-mobile-category-item"} data-element-key={e.id} className={joinClassNames(selectedCategory === e.id ? "font-medium text-black dark:text-white" : "text-gray-500 dark:text-gray-400", "whitespace-nowrap text-sm py-2 hover:text-black focus:text-black dark:hover:text-white")} onClick={() => onClick(e.id)} key={i}>
               {e.title}
             </button>)}
-        </div>, i && <button data-element-id={"agents-mobile-category-scroll-left-button"} aria-label={LinguiCore.f._({
+        </div>, i && <button data-element-id={"agents-mobile-category-scroll-left-button"} aria-label={i18n._({
       id: "K3F3RN"
     })} onClick={() => u("left")} className={"z-10 absolute -start-0.5 top-1/2 transform -translate-y-1/2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all rounded-full p-1.5 aspect-square"}>
-            {<DynamicContextEndpointEditorSection1.t className={"h-4 w-4 shrink-0 rotate-180 rtl:-scale-x-100"} />}
-          </button>, n && <button data-element-id={"agents-mobile-category-scroll-right-button"} aria-label={LinguiCore.f._({
+            {<DynamicContextEndpointEditor_t className={"h-4 w-4 shrink-0 rotate-180 rtl:-scale-x-100"} />}
+          </button>, n && <button data-element-id={"agents-mobile-category-scroll-right-button"} aria-label={i18n._({
       id: "QoDvq2"
     })} onClick={() => u("right")} className={"z-10 absolute -end-0.5 top-1/2 transform -translate-y-1/2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all rounded-full p-1.5 aspect-square"}>
-            {<DynamicContextEndpointEditorSection1.t className={"h-4 w-4 shrink-0 rtl:-scale-x-100"} />}
+            {<DynamicContextEndpointEditor_t className={"h-4 w-4 shrink-0 rtl:-scale-x-100"} />}
           </button>]}
     </div>;
 }

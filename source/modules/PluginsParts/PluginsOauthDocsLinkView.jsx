@@ -4,7 +4,9 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { PrefixedSelect } from "../ui/PrefixedSelect.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import { LinguiReact, AccountFormStylesApi, H } from "../Plugins.jsx";
+import { H } from "../Plugins.jsx";
+import { AccountFormStyles_y, AccountFormStyles_E, AccountFormStyles_k, AccountFormStyles_Y, AccountFormStyles_P } from "../ui/AccountFormStyles.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function PluginsOauthDocsLinkView({
   oauthConfig,
@@ -17,7 +19,7 @@ export function PluginsOauthDocsLinkView({
   let {
       i18n,
       _: m
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [g, f] = React.useState(sharedOAuthConnectionID),
     [j, b] = React.useState(oauthConfig?.scopes || ""),
     [v, w] = React.useState(oauthConfig?.contentType || "json"),
@@ -32,19 +34,19 @@ export function PluginsOauthDocsLinkView({
     }, [g, sharedOAuthConnections]);
   return React.useEffect(() => {
     I ? (b(I.oauthConfig?.scopes || ""), w(I.oauthConfig?.contentType || "json"), y(I.oauthConfig?.tokenURL || ""), _(I.oauthConfig?.authorizationURL || "")) : (b(oauthConfig?.scopes || ""), w(oauthConfig?.contentType || "json"), y(oauthConfig?.tokenURL || ""), _(oauthConfig?.authorizationURL || ""));
-  }, [I, oauthConfig]), <div className={(0, JoinClassNames)(AccountFormStylesApi.y, "p-4 space-y-4")}>
-        {[sharedOAuthConnections?.length > 0 ? <div className={AccountFormStylesApi.E}>
-              {<LinguiReact.O id={"If-9as"} components={{
+  }, [I, oauthConfig]), <div className={JoinClassNames(AccountFormStyles_y, "p-4 space-y-4")}>
+        {[sharedOAuthConnections?.length > 0 ? <div className={AccountFormStyles_E}>
+              {<Trans id={"If-9as"} components={{
         0: <b />
       }} />}
-            </div> : null, E ? <div className={AccountFormStylesApi.k}>
-              {<LinguiReact.O id={"s5AiGM"} components={{
+            </div> : null, E ? <div className={AccountFormStyles_k}>
+              {<Trans id={"s5AiGM"} components={{
         0: <b />,
         1: <b />,
-        2: <a data-element-id={"plugins-oauth-docs-link"} href={links?.pluginsOauthDocs || "https://docs.typingmind.com/plugins/oauth-2.0-authentication-for-plugins"} className={AccountFormStylesApi.Y} target={"_blank"} rel={"noreferrer noopener"} />
+        2: <a data-element-id={"plugins-oauth-docs-link"} href={links?.pluginsOauthDocs || "https://docs.typingmind.com/plugins/oauth-2.0-authentication-for-plugins"} className={AccountFormStyles_Y} target={"_blank"} rel={"noreferrer noopener"} />
       }} />}
             </div> : null, sharedOAuthConnections?.length > 0 ? <div className={"space-y-2"}>
-              {[<label className={AccountFormStylesApi.P}>{<LinguiReact.O id={"8rcG6m"} />}</label>, <PrefixedSelect data-element-id={"plugins-oauth-source-select"} value={g || ""} onChange={e => f(e.target.value || null)} options={[{
+              {[<label className={AccountFormStyles_P}>{<Trans id={"8rcG6m"} />}</label>, <PrefixedSelect data-element-id={"plugins-oauth-source-select"} value={g || ""} onChange={e => f(e.target.value || null)} options={[{
         value: "",
         label: m({
           id: "Y3v3wr"
@@ -56,24 +58,24 @@ export function PluginsOauthDocsLinkView({
             </div> : null, <div className={"space-y-4"}>
             {[<label className={"block space-y-2"}>
                 {[<span className={"block"}>
-                    {[<span className={AccountFormStylesApi.P}>{<LinguiReact.O id={"WyzrCD"} />}</span>, <span className={(0, JoinClassNames)(AccountFormStylesApi.k, "block mt-1")}>
-                        {<LinguiReact.O id={"vTNv5F"} />}
+                    {[<span className={AccountFormStyles_P}>{<Trans id={"WyzrCD"} />}</span>, <span className={JoinClassNames(AccountFormStyles_k, "block mt-1")}>
+                        {<Trans id={"vTNv5F"} />}
                       </span>]}
                   </span>, <StyledTextInput data-element-id={"plugins-oauth-authorization-url-input"} placeholder={"https://example.com/oauth/authorize"} disabled={L} value={N} onChange={e => _(e.target.value)} />]}
               </label>, <label className={"block space-y-2"}>
                 {[<span className={"block"}>
-                    {[<span className={AccountFormStylesApi.P}>{<LinguiReact.O id={"vWNv6D"} />}</span>, <span className={(0, JoinClassNames)(AccountFormStylesApi.k, "block mt-1")}>
-                        {<LinguiReact.O id={"GSIi_s"} />}
+                    {[<span className={AccountFormStyles_P}>{<Trans id={"vWNv6D"} />}</span>, <span className={JoinClassNames(AccountFormStyles_k, "block mt-1")}>
+                        {<Trans id={"GSIi_s"} />}
                       </span>, isAdmin ? <span className={"block mt-1 text-sm text-amber-700 dark:text-amber-400"}>
-                          {<LinguiReact.O id={"b0Xwjp"} components={{
-              0: <a data-element-id={"plugins-oauth-debug-logs-link"} href={"/admin/audit-logs?tab=debug"} className={AccountFormStylesApi.Y} target={"_blank"} />
+                          {<Trans id={"b0Xwjp"} components={{
+              0: <a data-element-id={"plugins-oauth-debug-logs-link"} href={"/admin/audit-logs?tab=debug"} className={AccountFormStyles_Y} target={"_blank"} />
             }} />}
                         </span> : null]}
                   </span>, <StyledTextInput data-element-id={"plugins-oauth-token-url-input"} placeholder={"https://example.com/oauth/token"} disabled={L} value={k} onChange={e => y(e.target.value)} />]}
               </label>, <label className={"block space-y-2"}>
                 {[<span className={"block"}>
-                    {[<span className={AccountFormStylesApi.P}>{<LinguiReact.O id={"IbYr_u"} />}</span>, <span className={(0, JoinClassNames)(AccountFormStylesApi.k, "block mt-1")}>
-                        {<LinguiReact.O id={"O6y01T"} />}
+                    {[<span className={AccountFormStyles_P}>{<Trans id={"IbYr_u"} />}</span>, <span className={JoinClassNames(AccountFormStyles_k, "block mt-1")}>
+                        {<Trans id={"O6y01T"} />}
                       </span>]}
                   </span>, <PrefixedSelect data-element-id={"plugins-oauth-content-type-select"} disabled={L} value={v} onChange={e => w(e.target.value)} options={H.map(({
           labelMsg,
@@ -84,20 +86,20 @@ export function PluginsOauthDocsLinkView({
         }))} />]}
               </label>, <label className={"block space-y-2"}>
                 {[<span className={"block"}>
-                    {[<span className={AccountFormStylesApi.P}>{<LinguiReact.O id={"N_rFzD"} />}</span>, <span className={(0, JoinClassNames)(AccountFormStylesApi.k, "block mt-1")}>
-                        {<LinguiReact.O id={"86dQmw"} />}
+                    {[<span className={AccountFormStyles_P}>{<Trans id={"N_rFzD"} />}</span>, <span className={JoinClassNames(AccountFormStyles_k, "block mt-1")}>
+                        {<Trans id={"86dQmw"} />}
                       </span>]}
                   </span>, <StyledTextInput data-element-id={"plugins-oauth-scope-input"} placeholder={"openid email profile"} disabled={L} value={j} onChange={e => b(e.target.value)} />]}
               </label>, <label className={"block space-y-2"}>
                 {[<span className={"block"}>
-                    {[<span className={AccountFormStylesApi.P}>{<LinguiReact.O id={"eF9mAH"} />}</span>, <span className={(0, JoinClassNames)(AccountFormStylesApi.k, "block mt-1")}>
-                        {<LinguiReact.O id={"hFoJs-"} />}
+                    {[<span className={AccountFormStyles_P}>{<Trans id={"eF9mAH"} />}</span>, <span className={JoinClassNames(AccountFormStyles_k, "block mt-1")}>
+                        {<Trans id={"hFoJs-"} />}
                       </span>]}
                   </span>, <StyledTextInput data-element-id={"plugins-oauth-access-type-input"} placeholder={"offline"} value={O} onChange={e => C(e.target.value)} disabled={L} />]}
               </label>, <label className={"block space-y-2"}>
                 {[<span className={"block"}>
-                    {[<span className={AccountFormStylesApi.P}>{<LinguiReact.O id={"W9uQXX"} />}</span>, <span className={(0, JoinClassNames)(AccountFormStylesApi.k, "block mt-1")}>
-                        {<LinguiReact.O id={"0xdQjs"} />}
+                    {[<span className={AccountFormStyles_P}>{<Trans id={"W9uQXX"} />}</span>, <span className={JoinClassNames(AccountFormStyles_k, "block mt-1")}>
+                        {<Trans id={"0xdQjs"} />}
                       </span>]}
                   </span>, <StyledTextInput data-element-id={"plugins-oauth-prompt-input"} placeholder={"consent"} value={T} onChange={e => A(e.target.value)} disabled={L} />]}
               </label>]}
@@ -112,11 +114,11 @@ export function PluginsOauthDocsLinkView({
           prompt: T
         }, g);
       }} type={"submit"} className={"!text-sm"}>
-                  {[<CheckIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"tfDRzk"} />}</span>]}
+                  {[<CheckIcon className={"w-4 h-4"} />, <span>{<Trans id={"tfDRzk"} />}</span>]}
                 </ThemedButton>, <ThemedButton data-element-id={"plugins-oauth-discard-button"} theme={"light-slate"} onClick={() => {
         f(sharedOAuthConnectionID), b(oauthConfig?.scopes || ""), w(oauthConfig?.contentType || "json"), y(oauthConfig?.tokenURL || ""), _(oauthConfig?.authorizationURL || ""), A(oauthConfig?.prompt || ""), C(oauthConfig?.accessType || "offline");
       }} type={"submit"} className={"!text-sm"}>
-                  {[<CloseIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"3EbjfR"} />}</span>]}
+                  {[<CloseIcon className={"w-4 h-4"} />, <span>{<Trans id={"3EbjfR"} />}</span>]}
                 </ThemedButton>]}
             </div> : null]}
       </div>;

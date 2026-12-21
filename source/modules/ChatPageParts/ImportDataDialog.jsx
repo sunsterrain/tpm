@@ -3,7 +3,23 @@ import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import { renderImportDataDialog } from "./ImportDataDialogViews/ImportDataDialog.jsx";
 import * as React from "react";
-import { Translation, SyncResponseParserSection1, UserCharactersHookApi, useFolderList3, InstalledPluginsHookApi, useKeyboardShortcuts7, ChatUtilitiesApi, useDefaultModel2, useDefaultSystemMessage2, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, UuidUtilitiesApi, BuiltInPluginCatalogApi, ChatStorageSection6, ApplicationConstantsApi, ChatUtilitiesSection2, ChatStorageSection8, StorageApi, Locale, cm, dQ, ch, WidthHeightView17, ChatStorageSection15, ChatStorageApi, cu } from "../ChatPage.jsx";
+import { useFolderList3, useKeyboardShortcuts7, useDefaultModel2, useDefaultSystemMessage2, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, cm, dQ, ch, WidthHeightView17, cu } from "../ChatPage.jsx";
+import { ChatStorage_f } from "../ChatStorage.jsx";
+import { ChatStorage_f2 } from "../ChatStorage.jsx";
+import { Storage_T } from "../Storage.jsx";
+import { y as ChatStorage_y } from "../ChatStorage.jsx";
+import { w as ChatUtilities_w } from "../ChatUtilities.jsx";
+import { ApplicationConstants_o } from "../state/ApplicationConstants.jsx";
+import { q as ChatStorage_q, O as ChatStorage_O } from "../ChatStorage.jsx";
+import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { DefaultModelParametersHook_f } from "../providers/DefaultModelParametersHook.jsx";
+import { keyboardShortcuts, defaultModelId, defaultSystemPrompt, defaultUnpinnedActions, suggestedModelIds, cloneValue, createShortId, qk as ChatUtilities_qk } from "../ChatUtilities.jsx";
+import { InstalledPluginsHook_f } from "../plugins/InstalledPluginsHook.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
+import { SyncResponseParser_f } from "../state/SyncResponseParser.jsx";
+import { useLingui } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
 export function ImportDataDialog({
   open,
   setOpen,
@@ -13,24 +29,24 @@ export function ImportDataDialog({
   let [n, i] = React.useState([]),
     {
       i18n
-    } = (0, Translation.z)(),
-    [l, o] = (0, SyncResponseParserSection1.f)([]),
-    [d, c] = (0, UserCharactersHookApi.f)(null),
+    } = useLingui(),
+    [l, o] = SyncResponseParser_f([]),
+    [d, c] = UserCharactersHook_f(null),
     [folderList3, setFolderList3] = useFolderList3([]),
-    [x, p] = (0, InstalledPluginsHookApi.f)(null),
-    [keyboardShortcuts7, setKeyboardShortcuts7] = useKeyboardShortcuts7(ChatUtilitiesApi.keyboardShortcuts),
-    [defaultModel2, setDefaultModel2] = useDefaultModel2(ChatUtilitiesApi.defaultModelId),
-    [defaultSystemMessage2, setDefaultSystemMessage2] = useDefaultSystemMessage2(ChatUtilitiesApi.defaultSystemPrompt),
+    [x, p] = InstalledPluginsHook_f(null),
+    [keyboardShortcuts7, setKeyboardShortcuts7] = useKeyboardShortcuts7(keyboardShortcuts),
+    [defaultModel2, setDefaultModel2] = useDefaultModel2(defaultModelId),
+    [defaultSystemMessage2, setDefaultSystemMessage2] = useDefaultSystemMessage2(defaultSystemPrompt),
     {
       setDefaultModelParameters
-    } = (0, DefaultModelParametersHookApi.f)(),
+    } = DefaultModelParametersHook_f(),
     [streaming2, setStreaming2] = useStreaming2(true),
     [automaticTitle2, setAutomaticTitle2] = useAutomaticTitle2(true),
     [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),
     [searchEngine2, setSearchEngine2] = useSearchEngine2("google"),
     [userProfiles3, setUserProfiles3] = useUserProfiles3([]),
     [customModels3, setCustomModels3] = useCustomModels3([]),
-    [hiddenButtons2, setHiddenButtons2] = useHiddenButtons2(ChatUtilitiesApi.defaultUnpinnedActions),
+    [hiddenButtons2, setHiddenButtons2] = useHiddenButtons2(defaultUnpinnedActions),
     [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true),
     [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID(""),
     [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey(""),
@@ -38,7 +54,7 @@ export function ImportDataDialog({
     [pluginPresets2, setPluginPresets2] = usePluginPresets2([]),
     [characterSettings3, setCharacterSettings3] = useCharacterSettings3({}),
     [promptSettings2, setPromptSettings2] = usePromptSettings2({}),
-    [userInstalledModelIDs, setUserInstalledModelIDs] = useUserInstalledModelIDs(ChatUtilitiesApi.suggestedModelIds),
+    [userInstalledModelIDs, setUserInstalledModelIDs] = useUserInstalledModelIDs(suggestedModelIds),
     [er, el] = React.useState(""),
     [eo, ed] = React.useState([]),
     [ec, eu] = React.useState(cc),
@@ -47,7 +63,7 @@ export function ImportDataDialog({
     ef = async () => {
       try {
         let e = data?.success,
-          t = (0, ChatUtilitiesApi.cloneValue)(e.data || {
+          t = cloneValue(e.data || {
             chats: e.chats
           });
         if (cd(t)) return;
@@ -60,7 +76,7 @@ export function ImportDataDialog({
           v = new Map(),
           y = (e, t) => {
             if (!t.has(e)) {
-              let s = (0, UuidUtilitiesApi.f)();
+              let s = UuidUtilities_f2();
               t.set(e, s);
               let a = v.get(e) || [];
               a.push(s), v.set(e, a);
@@ -68,17 +84,17 @@ export function ImportDataDialog({
             return t.get(e);
           };
         for (let [e, a] of (t.userPrompts?.forEach(e => {
-          let t = "pr-" + (0, UuidUtilitiesApi.f)();
+          let t = "pr-" + UuidUtilities_f2();
           i.set(e.id, t), e.id = t, e.syncedAt = null, delete e.deletedAt;
         }), (t.userCharacters || []).forEach(e => {
-          let t = "a-" + (0, UuidUtilitiesApi.f)();
+          let t = "a-" + UuidUtilities_f2();
           r.set(e.id, t), e.id = t, e.syncedAt = null, delete e.deletedAt;
         }), t.folders?.forEach(e => {
-          let t = (0, UuidUtilitiesApi.f)();
+          let t = UuidUtilities_f2();
           h.set(e.id, t), e.id = t, e.syncedAt = null, delete e.deletedAt;
         }), t.installedPlugins?.forEach(e => {
-          let t = (0, UuidUtilitiesApi.f)();
-          g.set(e.uuid, t), b.set(e.id, t), !e.sourceUUID && BuiltInPluginCatalogApi.default.some(t => t.uuid === e.uuid) && (e.sourceUUID = e.uuid), e.uuid = t, e.syncedAt = null, delete e.deletedAt, data?.attachmentsFile && e.skill?.localBlobID && (e.skill.localBlobID = y(e.skill.localBlobID, new Map()), delete e.skill.sync);
+          let t = UuidUtilities_f2();
+          g.set(e.uuid, t), b.set(e.id, t), !e.sourceUUID && BuiltInPluginCatalog.some(t => t.uuid === e.uuid) && (e.sourceUUID = e.uuid), e.uuid = t, e.syncedAt = null, delete e.deletedAt, data?.attachmentsFile && e.skill?.localBlobID && (e.skill.localBlobID = y(e.skill.localBlobID, new Map()), delete e.skill.sync);
         }), t.userCharacters?.forEach(e => {
           if (Object.values(e.assignedPlugins || {}).forEach(e => {
             if (!e) return;
@@ -99,26 +115,26 @@ export function ImportDataDialog({
           }
         }), [["characterSettings", r], ["promptSettings", i]])) t[e] && (t[e] = Object.fromEntries(Object.entries(t[e]).map(([e, t]) => [a.get(e) || e, t])));
         Array.isArray(t.pluginPresets) && t.pluginPresets.forEach(e => {
-          e.id = (0, UuidUtilitiesApi.f)(), e.pluginUUIDs = e.pluginUUIDs?.map(e => g.get(e) || e);
+          e.id = UuidUtilities_f2(), e.pluginUUIDs = e.pluginUUIDs?.map(e => g.get(e) || e);
         }), t.chats?.forEach(e => {
-          let t = (0, ChatUtilitiesApi.createShortId)();
+          let t = createShortId();
           if (e.id = t, e.chatID = t, e.syncedAt = null, delete e.deletedAt, delete e.syncMetadata, delete e.savedControllerState, e.folderID = h.get(e.folderID) || e.folderID, e.character && (e.character.id = r.get(e.character.id) || e.character.id), e.linkedPlugins?.forEach(e => {
             e.uuid = g.get(e.uuid) || e.uuid;
-          }), (0, ChatStorageSection6.q)(e).forEach(({
+          }), ChatStorage_q(e).forEach(({
             message
           }) => {
             message.inlineCharacterInfo && (message.inlineCharacterInfo.id = r.get(message.inlineCharacterInfo.id) || message.inlineCharacterInfo.id), message.pluginUUID && (message.pluginUUID = g.get(message.pluginUUID) || message.pluginUUID), message.tool_calls?.forEach(e => {
               e.pluginUUID && (e.pluginUUID = g.get(e.pluginUUID) || e.pluginUUID);
             }), Array.isArray(message.content) && message.content.forEach(e => {
-              e?.type === ApplicationConstantsApi.o && e.skillUUID && (e.skillUUID = g.get(e.skillUUID) || e.skillUUID);
+              e?.type === ApplicationConstants_o && e.skillUUID && (e.skillUUID = g.get(e.skillUUID) || e.skillUUID);
             });
           }), Object.values(e.attachmentRegistry || {}).forEach(e => {
             e?.source?.pluginUUID && (e.source.pluginUUID = g.get(e.source.pluginUUID) || e.source.pluginUUID);
           }), data?.attachmentsFile) {
             let t = new Map();
-            for (let s of (0, ChatStorageSection6.O)(e)) {
+            for (let s of ChatStorage_O(e)) {
               let a = y(s.localBlobID, t);
-              for (let t of [s.path, s.duplicateBlobPath].filter(Boolean)) if (!(0, ObjectPathPatcher)({
+              for (let t of [s.path, s.duplicateBlobPath].filter(Boolean)) if (!ObjectPathPatcher({
                 object: e,
                 path: t,
                 patch: e => ({
@@ -130,18 +146,18 @@ export function ImportDataDialog({
               })) throw Error(`Content not found for imported blob at path: ${t}`);
             }
           }
-        }), data?.attachmentsFile && (await (0, ChatUtilitiesSection2.w)(data?.attachmentsFile, async (e, t) => {
+        }), data?.attachmentsFile && (await ChatUtilities_w(data?.attachmentsFile, async (e, t) => {
           if (e.startsWith("attachments/")) {
             let s = e.replace("attachments/", "").replace(".blob", ""),
               a = new Blob([t], {
                 type: t.type || "application/octet-stream"
               });
-            for (let e of v.get(s) || [(0, UuidUtilitiesApi.f)()]) await (0, ChatStorageSection8.y)({
+            for (let e of v.get(s) || [UuidUtilities_f2()]) await ChatStorage_y({
               blob: a,
               id: e
             });
           }
-        })), t.chats?.length > 0 && (await (0, StorageApi.T)().setMany(t.chats.map(e => ["CHAT_" + e.chatID, e])));
+        })), t.chats?.length > 0 && (await Storage_T().setMany(t.chats.map(e => ["CHAT_" + e.chatID, e])));
         let C = [];
         if (t.folders?.length) {
           let e = {};
@@ -192,7 +208,7 @@ export function ImportDataDialog({
           let e,
             {
               userProfiles
-            } = (0, ChatUtilitiesApi.qk)(t.userProfiles),
+            } = ChatUtilities_qk(t.userProfiles),
             a = {};
           userProfiles3.forEach(t => {
             a[t.id] = t, t.isCurrent && (e = t);
@@ -307,59 +323,59 @@ export function ImportDataDialog({
           R[e] && R[e](t[e]);
         });
         let F = [];
-        t.chats?.length && F.push(Locale.f._({
+        t.chats?.length && F.push(CoreI18n._({
           id: "iwKytO",
           values: {
             0: t.chats.length
           }
-        })), n.length > 0 && F.push(Locale.f._({
+        })), n.length > 0 && F.push(CoreI18n._({
           id: "d4zItk",
           values: {
             0: n.length
           }
-        })), t.userPrompts?.length && F.push(Locale.f._({
+        })), t.userPrompts?.length && F.push(CoreI18n._({
           id: "83la_n",
           values: {
             0: t.userPrompts.length
           }
-        })), t.userCharacters?.length && F.push(Locale.f._({
+        })), t.userCharacters?.length && F.push(CoreI18n._({
           id: "5AxCxL",
           values: {
             0: t.userCharacters.length
           }
-        })), t.installedPlugins?.length && F.push(Locale.f._({
+        })), t.installedPlugins?.length && F.push(CoreI18n._({
           id: "yxF19Y",
           values: {
             0: t.installedPlugins.length
           }
-        })), t.customModels?.length && F.push(Locale.f._({
+        })), t.customModels?.length && F.push(CoreI18n._({
           id: "ao4ihU",
           values: {
             0: t.customModels.length
           }
-        })), t.folders?.length && F.push(Locale.f._({
+        })), t.folders?.length && F.push(CoreI18n._({
           id: "Ftz_t9",
           values: {
             0: t.folders.length
           }
-        })), t.userProfiles?.length && F.push(Locale.f._({
+        })), t.userProfiles?.length && F.push(CoreI18n._({
           id: "WngjJs",
           values: {
             0: t.userProfiles.length
           }
         }));
         let q = data?.fail;
-        el([Locale.f._({
+        el([CoreI18n._({
           id: "Bbn1qh",
           values: {
             0: F.join(", ")
           }
-        }), q?.length && Locale.f._({
+        }), q?.length && CoreI18n._({
           id: "CoiZM-",
           values: {
             0: q.length
           }
-        }), Locale.f._({
+        }), CoreI18n._({
           id: "gqbLFw"
         })].filter(Boolean).join(". ")), eu(cm), eh(!!q?.length), onImportDone?.();
       } catch (error) {
@@ -376,7 +392,7 @@ export function ImportDataDialog({
   let eg = async () => {
       let e = data?.success;
       if (!e || !(e.data || e.chats)) {
-        el(Locale.f._({
+        el(CoreI18n._({
           id: "UFFTVk"
         })), eu(ch);
         return;
@@ -385,7 +401,7 @@ export function ImportDataDialog({
         chats: e.chats
       };
       if (cd(t)) {
-        el(Locale.f._({
+        el(CoreI18n._({
           id: "e50-si"
         })), eu(ch);
         return;
@@ -393,7 +409,7 @@ export function ImportDataDialog({
       try {
         ep(true);
         let e = [];
-        data?.attachmentsFile && (await (0, ChatUtilitiesSection2.w)(data?.attachmentsFile, t => {
+        data?.attachmentsFile && (await ChatUtilities_w(data?.attachmentsFile, t => {
           t.startsWith("attachments/") && e.push(t);
         }));
         let a = t.chats?.length || 0,
@@ -405,7 +421,7 @@ export function ImportDataDialog({
             key: "chats",
             icon: WidthHeightView17,
             count: a,
-            label: Locale.f._({
+            label: CoreI18n._({
               id: "TW0x6g",
               values: {
                 chatCount: a
@@ -413,9 +429,9 @@ export function ImportDataDialog({
             })
           }, {
             key: "attachments",
-            icon: ChatStorageSection15.f,
+            icon: ChatStorage_f2,
             count: n,
-            label: Locale.f._({
+            label: CoreI18n._({
               id: "Oz2n3Y",
               values: {
                 attachmentCount: n
@@ -423,9 +439,9 @@ export function ImportDataDialog({
             })
           }, {
             key: "prompts",
-            icon: ChatStorageApi.f,
+            icon: ChatStorage_f,
             count: i,
-            label: Locale.f._({
+            label: CoreI18n._({
               id: "3EoXV5",
               values: {
                 promptCount: i
@@ -435,7 +451,7 @@ export function ImportDataDialog({
             key: "agents",
             icon: ChatbotIcon,
             count: r,
-            label: Locale.f._({
+            label: CoreI18n._({
               id: "I6Udlm",
               values: {
                 agentCount: r
@@ -445,7 +461,7 @@ export function ImportDataDialog({
             key: "folders",
             icon: FolderIcon,
             count: l,
-            label: Locale.f._({
+            label: CoreI18n._({
               id: "WIzrtH",
               values: {
                 folderCount: l

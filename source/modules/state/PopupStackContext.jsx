@@ -1,22 +1,15 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-let PopupStackContextApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport,
-  React = ReactImport;
+import "react/jsx-runtime";
+import * as React from "react";
 let a = (0, React.createContext)();
-PopupStackContextApi = {
-  U: function ({
-    children
-  }) {
-    let [s, i] = React.useState([]),
-      n = React.useMemo(() => ({
-        openingPopupIDs: s,
-        setOpeningPopupIDs: i
-      }), [s, i]);
-    return <a.Provider value={n}>{children}</a.Provider>;
-  },
-  D: () => React.useContext(a)
-};
-export { PopupStackContextApi };
+function PopupStackContext_U({
+  children
+}) {
+  let [s, i] = React.useState([]),
+    n = React.useMemo(() => ({
+      openingPopupIDs: s,
+      setOpeningPopupIDs: i
+    }), [s, i]);
+  return <a.Provider value={n}>{children}</a.Provider>;
+}
+const PopupStackContext_D = () => React.useContext(a);
+export { PopupStackContext_U, PopupStackContext_D };

@@ -1,4 +1,3 @@
-let PdfTextExtractionApi;
 let e;
 async function r(r) {
   let n;
@@ -102,7 +101,4 @@ async function r(r) {
     }
   }
 }
-PdfTextExtractionApi = {
-  f: r
-};
-export { PdfTextExtractionApi };
+export { r as f };

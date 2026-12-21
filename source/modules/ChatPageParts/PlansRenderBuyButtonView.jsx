@@ -1,5 +1,7 @@
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
-import { Translation, WidthHeightView2, ChatUtilitiesApi, planFeatures, tN } from "../ChatPage.jsx";
+import { WidthHeightView2, planFeatures, tN } from "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui } from "@lingui/react";
 export function PlansRenderBuyButtonView({
   plans,
   renderBuyButton
@@ -7,7 +9,7 @@ export function PlansRenderBuyButtonView({
   let {
       i18n,
       _: a
-    } = (0, Translation.z)(),
+    } = useLingui(),
     n = <CheckCircleFilledIcon aria-label={a({
       id: "C4qYgu"
     })} className={"w-5 h-5 text-blue-600 dark:text-blue-500 mx-auto"} />,
@@ -19,7 +21,7 @@ export function PlansRenderBuyButtonView({
       {<table className={"w-full min-w-[320px] text-start border-separate border-spacing-0"}>
           {[<thead>
               {<tr>
-                  {[<th className={(0, ChatUtilitiesApi.joinClassNames)(r, "w-2/5 px-2 sm:px-3 py-3")} />, plans.map(e => <th className={(0, ChatUtilitiesApi.joinClassNames)(r, "px-2 sm:px-3 py-3 align-top text-center")} key={e.id}>
+                  {[<th className={joinClassNames(r, "w-2/5 px-2 sm:px-3 py-3")} />, plans.map(e => <th className={joinClassNames(r, "px-2 sm:px-3 py-3 align-top text-center")} key={e.id}>
                         {<div className={"space-y-2"}>
                             {[<div className={"text-sm sm:text-base font-semibold"}>
                                 {e.name}
@@ -35,15 +37,15 @@ export function PlansRenderBuyButtonView({
                 </tr>, ...t.features.map((e, t) => {
           let a = t ? "border-t border-slate-100 dark:border-zinc-800" : "";
           return <tr key={e.name.id}>
-                      {[<td className={(0, ChatUtilitiesApi.joinClassNames)(a, "px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-slate-800 dark:text-slate-200")}>
+                      {[<td className={joinClassNames(a, "px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-slate-800 dark:text-slate-200")}>
                           {<span data-tooltip-id={e.tooltip ? tN : void 0} data-tooltip-content={e.tooltip ? i18n._(e.tooltip) : void 0} className={e.tooltip ? "underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help" : ""}>
                               {i18n._(e.name)}
                             </span>}
-                        </td>, <td className={(0, ChatUtilitiesApi.joinClassNames)(a, "px-2 sm:px-3 py-2.5 sm:py-3 text-center")}>
+                        </td>, <td className={joinClassNames(a, "px-2 sm:px-3 py-2.5 sm:py-3 text-center")}>
                           {e.standard ? n : i}
-                        </td>, <td className={(0, ChatUtilitiesApi.joinClassNames)(a, "px-2 sm:px-3 py-2.5 sm:py-3 text-center")}>
+                        </td>, <td className={joinClassNames(a, "px-2 sm:px-3 py-2.5 sm:py-3 text-center")}>
                           {e.extended ? n : i}
-                        </td>, <td className={(0, ChatUtilitiesApi.joinClassNames)(a, "px-2 sm:px-3 py-2.5 sm:py-3 text-center")}>
+                        </td>, <td className={joinClassNames(a, "px-2 sm:px-3 py-2.5 sm:py-3 text-center")}>
                           {e.premium ? n : i}
                         </td>]}
                     </tr>;

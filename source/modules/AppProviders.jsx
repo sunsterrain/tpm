@@ -1,72 +1,42 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as StyledJsxStylePackage from "styled-jsx/style";
-const StyledJsxStyleImport = StyledJsxStylePackage;
+import * as ReactJsxRuntime from "react/jsx-runtime";
+import * as StyledJsxStyle from "styled-jsx/style";
 import * as JsCookiePackage from "js-cookie";
 const JsCookieImport = {
   f: JsCookiePackage["default"]
 };
-import * as SuperjsonPackage from "superjson";
-const SuperjsonImport = SuperjsonPackage;
+import * as SuperjsonImport from "superjson";
 import { LocalizationApi as LocalizationApiImport } from "./Localization.jsx";
-import * as NextDynamicPackage from "next/dynamic";
-const NextDynamicImport = NextDynamicPackage;
-import { EnglishApi as EnglishApiImport } from "./English.jsx";
-import { LocalizationSection2 as LocalizationSection2Import } from "./Localization.jsx";
-import { RightToLeftLayoutUtilitiesApi as RightToLeftLayoutUtilitiesApiImport } from "./i18n/RightToLeftLayoutUtilities.jsx";
+import * as NextDynamic from "next/dynamic";
+import English from "./English.jsx";
+import { f as Localization_f } from "./Localization.jsx";
+import { RightToLeftLayoutUtilities_O } from "./i18n/RightToLeftLayoutUtilities.jsx";
 import { DirectionProviderApi as DirectionProviderApiImport } from "./i18n/DirectionProvider.jsx";
-import { TextDirectionHookApi as TextDirectionHookApiImport } from "./i18n/TextDirectionHook.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"]
-};
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import * as SentryBrowserPackage from "@sentry/browser";
-const SentryBrowserImport = {
-  y: SentryBrowserPackage["captureException"],
-  T: SentryBrowserPackage["captureMessage"],
-  N: SentryBrowserPackage["setUser"],
-  K: SentryBrowserPackage["flush"]
-};
-import { StorageApi as StorageApiImport } from "./Storage.jsx";
-import { StorageDebugApi as StorageDebugApiImport } from "./StorageDebug.jsx";
-import { MarketingRouteCatalogApi as MarketingRouteCatalogApiImport } from "./i18n/MarketingRouteCatalog.jsx";
-import { McpConnectorProviderApi as McpConnectorProviderApiImport } from "./plugins/McpConnectorProvider.jsx";
-import { PopupStackContextApi as PopupStackContextApiImport } from "./state/PopupStackContext.jsx";
-import { SessionApi as SessionApiImport } from "./Session.jsx";
-import { HostedUserProviderApi as HostedUserProviderApiImport } from "./account/HostedUserProvider.jsx";
-import { LocaleCookieApi as LocaleCookieApiImport } from "./LocaleCookie.jsx";
-import { LocalizationSection1 as LocalizationSection1Import } from "./Localization.jsx";
-import * as FontPackage from "./Font.js";
-const FontImport = FontPackage;
-import * as NextRouterPackage from "next/router";
-const NextRouterImport = NextRouterPackage;
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"]
-};
+import { TextDirectionHook_f } from "./i18n/TextDirectionHook.jsx";
+import { fi as ChatUtilities_fi } from "./ChatUtilities.jsx";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import * as ea from "react";
+import "@sentry/browser";
+import "./Storage.jsx";
+import { StorageDebug_f } from "./StorageDebug.jsx";
+import { MarketingRouteCatalog_Q } from "./i18n/MarketingRouteCatalog.jsx";
+import { McpConnectorProvider_U } from "./plugins/McpConnectorProvider.jsx";
+import { PopupStackContext_U } from "./state/PopupStackContext.jsx";
+import { Session_U } from "./Session.jsx";
+import { HostedUserProvider_U } from "./account/HostedUserProvider.jsx";
+import { LocaleCookie_D } from "./LocaleCookie.jsx";
+import { Localization_p } from "./Localization.jsx";
+import * as Font from "./Font.js";
+import * as NextRouter from "next/router";
+import { Toaster } from "react-hot-toast";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
-import { ServerHostConfigContextApi as ServerHostConfigContextApiImport } from "./state/ServerHostConfigContext.jsx";
-import { SiteLocationContextApi as SiteLocationContextApiImport } from "./state/SiteLocationContext.jsx";
+import { ServerHostConfigContext_U } from "./state/ServerHostConfigContext.jsx";
+import { SiteLocationContext_U } from "./state/SiteLocationContext.jsx";
 let AppProvidersApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var StyledJsxStyle = StyledJsxStyleImport;
 JsCookieImport;
 const R = SuperjsonImport.default;
 var LocalizationApi = LocalizationApiImport;
-var NextDynamic = NextDynamicImport;
-var EnglishApi = EnglishApiImport;
-let G = new Map([["en", EnglishApi.default.messages]]);
+let G = new Map([["en", English.messages]]);
 let V = () => null;
 let q = e => t => ((({
   locale,
@@ -85,28 +55,17 @@ function H({
   let _Viewr = Object.hasOwn(localeLoaders, locale) ? localeLoaders[locale] : null;
   return _Viewr ? <_Viewr /> : null;
 }
-var LocalizationSection2 = LocalizationSection2Import;
-var RightToLeftLayoutUtilitiesApi = RightToLeftLayoutUtilitiesApiImport;
 var DirectionProviderApi = DirectionProviderApiImport;
 var DirectionProviderApi = DirectionProviderApi;
-var TextDirectionHookApi = TextDirectionHookApiImport;
 function AppProvidersView({
   children
 }) {
   let {
     direction
-  } = (0, TextDirectionHookApi.f)();
+  } = TextDirectionHook_f();
   return <DirectionProviderApi.Provider dir={direction}>{children}</DirectionProviderApi.Provider>;
 }
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var LinguiCore = LinguiCoreImport;
-var LinguiReact = LinguiReactImport;
-var React = ReactImport;
-var ea = React;
-var SentryBrowser = SentryBrowserImport;
-var StorageApi = StorageApiImport;
 import "./AppProvidersParts/AppCrashReloadButtonView.jsx";
-var StorageDebugApi = StorageDebugApiImport;
 let el = e => {
   if (!e) return false;
   let t = e.message || "";
@@ -114,14 +73,6 @@ let el = e => {
 };
 import { createStorageErrorNotice } from "./AppProvidersParts/StorageErrorNotice.jsx";
 const StorageErrorNotice = createStorageErrorNotice();
-var MarketingRouteCatalogApi = MarketingRouteCatalogApiImport;
-var McpConnectorProviderApi = McpConnectorProviderApiImport;
-var PopupStackContextApi = PopupStackContextApiImport;
-var SessionApi = SessionApiImport;
-var HostedUserProviderApi = HostedUserProviderApiImport;
-var LocaleCookieApi = LocaleCookieApiImport;
-var LocalizationSection1 = LocalizationSection1Import;
-var Font = FontImport;
 let ex = {
   className: Font.default.className,
   style: {
@@ -130,12 +81,8 @@ let ex = {
   }
 };
 null != Font.default.variable && (ex.variable = Font.default.variable);
-var NextRouter = NextRouterImport;
-var ReactHotToast = ReactHotToastImport;
 var ChatStorageSection2 = ChatStorageSection2Import;
-var ServerHostConfigContextApi = ServerHostConfigContextApiImport;
-var SiteLocationContextApi = SiteLocationContextApiImport;
-(0, ChatUtilitiesApi.fi)();
+ChatUtilities_fi();
 let LazyStaleVersionReloadDialog = (0, NextDynamic.default)(() => import("./state/StaleVersionReloadDialog.jsx").then(m => m.StaleVersionReloadDialogApi), {
   loadableGenerated: {
     modules: [53534]
@@ -151,93 +98,94 @@ let LazySaleBanner = (0, NextDynamic.default)(() => import("./marketing/SaleBann
 let eE = false;
 let eA = new Set();
 let eS = new Set();
-AppProvidersApi = {
-  default: function AppProviders({
-    Component: _Viewe,
-    pageProps = {}
-  } = {}) {
-    let s = pageProps._superjson ? R.deserialize(pageProps) : pageProps,
-      {
-        siteLocale,
-        siteMessages,
-        appLocale
-      } = pageProps,
-      l = !!siteLocale,
-      d = !l && !!appLocale,
-      c = !l && !d;
-    React.useEffect(() => {
-      (0, LocalizationSection1.p)();
-    }, []), React.useEffect(() => {
-      (0, RightToLeftLayoutUtilitiesApi.O)(LinguiCore.f.locale);
-      let e = LinguiCore.f.on("change", () => {
-        (0, RightToLeftLayoutUtilitiesApi.O)(LinguiCore.f.locale);
-      });
-      return c && f(), e;
-    }, [c]), l || !eE && (eE = true, LinguiCore.f.load("en", EnglishApi.default.messages), LinguiCore.f.locale || LinguiCore.f.activate("en")), l && (({
-      siteLocale: e,
-      siteMessages: t
-    }) => {
-      LinguiCore.f.locale === e && eA.has(e) || (eA.add(e), LinguiCore.f.load(e, t), LinguiCore.f.activate(e, (0, LocalizationSection2.f)(e)));
-    })({
+function AppProviders2({
+  Component: _Viewe,
+  pageProps = {}
+} = {}) {
+  let s = pageProps._superjson ? R.deserialize(pageProps) : pageProps,
+    {
       siteLocale,
-      siteMessages
-    }), d && (e => {
-      if (LinguiCore.f.locale === e) return;
-      let t = G.get(e) || null;
-      if (!t) {
-        eS.has(e) || (eS.add(e), (0, LocalizationApi.f)(e).finally(() => eS.delete(e)));
-        return;
-      }
-      LinguiCore.f.load(e, t), LinguiCore.f.activate(e, (0, LocalizationSection2.f)(e));
-    })(appLocale);
-    let u = React.useMemo(() => null, [l, siteLocale, siteMessages]),
-      m = React.useMemo(() => null, [d, appLocale]),
-      f = async () => {
-        let e = (0, LocaleCookieApi.D)();
-        e && "en" !== e && (await (0, LocalizationApi.f)(e));
-      },
-      p = (0, NextRouter.useRouter)();
-    if (p.query?.debugMode === "storage") return <StorageDebugApi.f />;
-    let h = !!s?.org,
-      g = !ChatStorageSection2.f && !h && (0, MarketingRouteCatalogApi.Q)(p.pathname);
-    return "/sandbox" === p.pathname ? <_Viewe {...s} /> : <StorageErrorNotice>
-        {<ServerHostConfigContextApi.U value={s.serverHostConfig}>
-            {<SiteLocationContextApi.U value={siteLocale}>
-                {<LinguiReact.T i18n={u || m || LinguiCore.f}>
+      siteMessages,
+      appLocale
+    } = pageProps,
+    l = !!siteLocale,
+    d = !l && !!appLocale,
+    c = !l && !d;
+  ea.useEffect(() => {
+    Localization_p();
+  }, []), ea.useEffect(() => {
+    RightToLeftLayoutUtilities_O(i18n.locale);
+    let e = i18n.on("change", () => {
+      RightToLeftLayoutUtilities_O(i18n.locale);
+    });
+    return c && f(), e;
+  }, [c]), l || !eE && (eE = true, i18n.load("en", English.messages), i18n.locale || i18n.activate("en")), l && (({
+    siteLocale: e,
+    siteMessages: t
+  }) => {
+    i18n.locale === e && eA.has(e) || (eA.add(e), i18n.load(e, t), i18n.activate(e, Localization_f(e)));
+  })({
+    siteLocale,
+    siteMessages
+  }), d && (e => {
+    if (i18n.locale === e) return;
+    let t = G.get(e) || null;
+    if (!t) {
+      eS.has(e) || (eS.add(e), (0, LocalizationApi.f)(e).finally(() => eS.delete(e)));
+      return;
+    }
+    i18n.load(e, t), i18n.activate(e, Localization_f(e));
+  })(appLocale);
+  let u = ea.useMemo(() => null, [l, siteLocale, siteMessages]),
+    m = ea.useMemo(() => null, [d, appLocale]),
+    f = async () => {
+      let e = LocaleCookie_D();
+      e && "en" !== e && (await (0, LocalizationApi.f)(e));
+    },
+    p = (0, NextRouter.useRouter)();
+  if (p.query?.debugMode === "storage") return <StorageDebug_f />;
+  let h = !!s?.org,
+    g = !ChatStorageSection2.f && !h && MarketingRouteCatalog_Q(p.pathname);
+  return "/sandbox" === p.pathname ? <_Viewe {...s} /> : <StorageErrorNotice>
+        {<ServerHostConfigContext_U value={s.serverHostConfig}>
+            {<SiteLocationContext_U value={siteLocale}>
+                {<I18nProvider i18n={u || m || i18n}>
                     {[d ? <H locale={appLocale} /> : null, <AppProvidersView>
-                        {<SessionApi.U>
-                            {<McpConnectorProviderApi.U>
-                                {[<HostedUserProviderApi.U>
-                                    {<PopupStackContextApi.U>
+                        {<Session_U>
+                            {<McpConnectorProvider_U>
+                                {[<HostedUserProvider_U>
+                                    {<PopupStackContext_U>
                                         {[<StyledJsxStyle.default id={"76792b7607d818f0"} dynamic={[ex.style.fontFamily]}>{`body{--font-inter:${ex.style.fontFamily}}`}</StyledJsxStyle.default>, g ? <ReactJsxRuntime.Fragment>
                                               {[<LazySaleBanner />, <div className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " relative flow-root"}>
                                                   {<_Viewe {...s} className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " " + (s && null != s.className && s.className || "")} />}
                                                 </div>]}
                                             </ReactJsxRuntime.Fragment> : <_Viewe {...s} className={StyledJsxStyle.default.dynamic([["76792b7607d818f0", [ex.style.fontFamily]]]) + " " + (s && null != s.className && s.className || "")} />, s.serverHostConfig?.firstParty ? <LazyStaleVersionReloadDialog /> : null]}
-                                      </PopupStackContextApi.U>}
-                                  </HostedUserProviderApi.U>, <ReactHotToast.K toastOptions={{
-                    success: {
-                      style: {
-                        background: "#5ec269",
-                        color: "white"
-                      }
-                    },
-                    error: {
-                      style: {
-                        background: "#cb4538",
-                        color: "white"
-                      }
+                                      </PopupStackContext_U>}
+                                  </HostedUserProvider_U>, <Toaster toastOptions={{
+                  success: {
+                    style: {
+                      background: "#5ec269",
+                      color: "white"
                     }
-                  }} />]}
-                              </McpConnectorProviderApi.U>}
-                          </SessionApi.U>}
+                  },
+                  error: {
+                    style: {
+                      background: "#cb4538",
+                      color: "white"
+                    }
+                  }
+                }} />]}
+                              </McpConnectorProvider_U>}
+                          </Session_U>}
                       </AppProvidersView>]}
-                  </LinguiReact.T>}
-              </SiteLocationContextApi.U>}
-          </ServerHostConfigContextApi.U>}
+                  </I18nProvider>}
+              </SiteLocationContext_U>}
+          </ServerHostConfigContext_U>}
       </StorageErrorNotice>;
-  }
+}
+AppProvidersApi = {
+  default: AppProviders2
 };
 export default AppProvidersApi.default;
 export { AppProvidersApi };
-export { q, StorageApi, LinguiCore, el, SentryBrowser, StorageDebugApi };
+export { q, el };

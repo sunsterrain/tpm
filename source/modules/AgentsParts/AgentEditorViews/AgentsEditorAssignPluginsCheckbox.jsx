@@ -1,5 +1,7 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { LinguiReact, PluginIconApi } from "../../Agents.jsx";
+import "../../Agents.jsx";
+import { PluginIcon_f } from "../../plugins/PluginIcon.jsx";
+import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
 export function renderAgentsEditorAssignPluginsCheckbox({
@@ -22,7 +24,7 @@ export function renderAgentsEditorAssignPluginsCheckbox({
 }) {
   return <div className={"flex flex-col gap-1"}>
                               {[<p className={"px-2 text-sm cursor-default text-gray-500 font-semibold"}>
-                                  {<LinguiReact.O id={"T7n9gH"} />}
+                                  {<Trans id={"T7n9gH"} />}
                                 </p>, se({
       sectionCode: "assigned-tools",
       title: D({
@@ -41,13 +43,13 @@ export function renderAgentsEditorAssignPluginsCheckbox({
         }} />, enabled3 ? <div className={"space-y-5 ps-4"}>
                                             {[eC.length > 0 ? <div className={"space-y-2"}>
                                                   {[<div className={"text-xs font-semibold uppercase tracking-wide text-red-500"}>
-                                                      {[<LinguiReact.O id={"jqzUyM"} />, <span className={"ms-1 font-medium normal-case tracking-normal"}>
+                                                      {[<Trans id={"jqzUyM"} />, <span className={"ms-1 font-medium normal-case tracking-normal"}>
                                                           {["(", eC.length, ")"]}
                                                         </span>]}
                                                     </div>, <div className={"space-y-2"}>
                                                       {eC.map(e => <div className={"flex items-center justify-between gap-2"} key={e.id}>
                                                           {<LabeledToggleSwitch data-element-id={"agents-editor-unavailable-plugin-checkbox"} data-element-key={e.id} label={<span>
-                                                                  {[<PluginIconApi.f plugin={{
+                                                                  {[<PluginIcon_f plugin={{
                     id: e.id,
                     uuid: e.uuid,
                     title: e.title,
@@ -65,7 +67,7 @@ export function renderAgentsEditorAssignPluginsCheckbox({
                   }} className={"text-sm font-semibold text-red-600 hover:underline"} data-tooltip-id={"global"} data-tooltip-content={D({
                     id: "jGH3eg"
                   })}>
-                                                                      {<LinguiReact.O id={"t_YqKh"} />}
+                                                                      {<Trans id={"t_YqKh"} />}
                                                                     </button>]}
                                                                 </span>} enabled={true} setEnabled={() => {}} locked={true} />}
                                                         </div>)}
@@ -93,8 +95,8 @@ export function renderAgentsEditorAssignPluginsCheckbox({
               plugins: eQ.plugins
             })]}
                                                 </ReactJsxRuntime.Fragment> : 0 === eC.length ? <div className={"text-sm flex flex-wrap items-center justify-center gap-1.5 mx-auto text-center border border-dashed dark:border-zinc-700 p-3 rounded-md text-gray-500"}>
-                                                  {[<LinguiReact.O id={"wWk1sO"} />, <a data-element-id={"agents-editor-add-tools-link"} target={"_blank"} href={"/admin/plugins"} className={"text-blue-600 flex hover:underline"}>
-                                                      {<LinguiReact.O id={"u6B27V"} />}
+                                                  {[<Trans id={"wWk1sO"} />, <a data-element-id={"agents-editor-add-tools-link"} target={"_blank"} href={"/admin/plugins"} className={"text-blue-600 flex hover:underline"}>
+                                                      {<Trans id={"u6B27V"} />}
                                                     </a>]}
                                                 </div> : null]}
                                           </div> : null]}

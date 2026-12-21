@@ -1,4 +1,3 @@
-let EndpointReachabilityCheckApi;
 async function t(e) {
   if (!e) return {
     clientCanReach: false,
@@ -49,7 +48,4 @@ async function t(e) {
     isCORSBlocked: r
   };
 }
-EndpointReachabilityCheckApi = {
-  f: t
-};
-export { EndpointReachabilityCheckApi };
+export { t as f };

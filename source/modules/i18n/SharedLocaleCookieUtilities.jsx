@@ -1,11 +1,12 @@
 import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } from "./SiteLocaleAndPathUtilities.jsx";
+import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
 const t = {
     exports: {}
   },
   exports = t.exports;
 let {
     SITE_LOCALES
-  } = SiteLocaleAndPathUtilitiesApiImport.default ?? SiteLocaleAndPathUtilitiesApiImport,
+  } = SiteLocaleAndPathUtilities ?? SiteLocaleAndPathUtilitiesApiImport,
   a = "typingmind.com",
   n = {
     dx: "de"
@@ -31,8 +32,10 @@ t.exports = {
   },
   toSharedLocale: i
 };
+const SharedLocaleCookieUtilities = t.exports;
 const SharedLocaleCookieUtilitiesApi = {
   ...t.exports,
-  default: t.exports
+  default: SharedLocaleCookieUtilities
 };
 export { SharedLocaleCookieUtilitiesApi };
+export { SharedLocaleCookieUtilities as default };

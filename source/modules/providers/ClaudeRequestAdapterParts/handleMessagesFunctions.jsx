@@ -1,5 +1,8 @@
 import { handleMessagesCacheController } from "./handleMessagesCacheController.jsx";
-import { ApplicationConstantsApi, ToolboxSection6, MemoryCommandRuntimeSection5, OpenAIChatCompletionsAdapterSection1, H } from "../ClaudeRequestAdapter.jsx";
+import { ToolboxSection6, H } from "../ClaudeRequestAdapter.jsx";
+import { v as OpenAIChatCompletionsAdapter_v } from "../OpenAIChatCompletionsAdapter.jsx";
+import { h as MemoryCommandRuntime_h } from "../../agents/MemoryCommandRuntime.jsx";
+import { ApplicationConstants_V, ApplicationConstants_K, H as ApplicationConstants_H } from "../../state/ApplicationConstants.jsx";
 export const handleMessagesFunctions = async ({
   messages,
   functions,
@@ -25,14 +28,14 @@ export const handleMessagesFunctions = async ({
     }),
     _ = (functions || []).filter(({
       name
-    }) => [ApplicationConstantsApi.V.id, ApplicationConstantsApi.K.id, ApplicationConstantsApi.H.id, ...ToolboxSection6.f.pluginFunctions.map(o => o.openaiSpec.name), MemoryCommandRuntimeSection5.h].includes(name)),
+    }) => [ApplicationConstants_V.id, ApplicationConstants_K.id, ApplicationConstants_H.id, ...ToolboxSection6.f.pluginFunctions.map(o => o.openaiSpec.name), MemoryCommandRuntime_h].includes(name)),
     b = (functions || []).filter(o => !_.includes(o));
   if (providerTools?.length && !mixedToolsSupported && b.length) throw Error("Gemini API does not support using the provider tools and plugins together at the same time. Please turn off one of them and try again.");
   let S = mixedToolsSupported || !providerTools?.length ? [...b, ..._] : [];
   return {
     contents: g,
     ...(S.length || providerTools?.length ? {
-      tools: [...(0, OpenAIChatCompletionsAdapterSection1.v)({
+      tools: [...OpenAIChatCompletionsAdapter_v({
         providerTools,
         providerToolDefinitions,
         apiType: "gemini"

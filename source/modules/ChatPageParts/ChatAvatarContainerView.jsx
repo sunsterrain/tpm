@@ -1,5 +1,6 @@
 import * as React from "react";
-import { MessageContentSection1 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { MessageContent__, MessageContent_d } from "../MessageContent.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { GroupExpandedView } from "./GroupExpandedView.jsx";
 export function ChatAvatarContainerView({
@@ -19,10 +20,10 @@ export function ChatAvatarContainerView({
     end: 1 / 0
   }
 }) {
-  let m = React.useMemo(() => (0, MessageContentSection1._)({
+  let m = React.useMemo(() => MessageContent__({
       messages
     }), [messages]),
-    x = React.useMemo(() => (0, MessageContentSection1.d)({
+    x = React.useMemo(() => MessageContent_d({
       displayPlan: m,
       loading,
       deltaMessage

@@ -1,4 +1,6 @@
-import { eA, HandleAltView, RatingView, eP, ChatUtilitiesApi, SiteLocaleHookSection1, eI } from "../ChatPage.jsx";
+import { eA, HandleAltView, RatingView, eP, eI } from "../ChatPage.jsx";
+import { SiteLocaleHook_f2 } from "../i18n/SiteLocaleHook.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
 export function TestimonialShowSourceView({
   testimonial,
   showSource = true
@@ -13,8 +15,8 @@ export function TestimonialShowSourceView({
                   {testimonial.author.title}
                 </p>]}
             </div>, showSource ? <div className={"fade-in ms-auto flex flex-col shrink-0 items-end gap-1.5"}>
-                {[<RatingView size={"h-3 w-3"} rating={5} className={eP[testimonial.source] || "text-amber-400"} />, <span className={(0, ChatUtilitiesApi.joinClassNames)(s ? "bg-blue-950 rounded-full overflow-hidden" : "", "flex items-center justify-center h-3.5 w-3.5 shrink-0")}>
-                    {<SiteLocaleHookSection1.f src={eI[testimonial.source] || ""} className={"h-3.5 w-3.5"} alt={testimonial.source} />}
+                {[<RatingView size={"h-3 w-3"} rating={5} className={eP[testimonial.source] || "text-amber-400"} />, <span className={joinClassNames(s ? "bg-blue-950 rounded-full overflow-hidden" : "", "flex items-center justify-center h-3.5 w-3.5 shrink-0")}>
+                    {<SiteLocaleHook_f2 src={eI[testimonial.source] || ""} className={"h-3.5 w-3.5"} alt={testimonial.source} />}
                   </span>]}
               </div> : null]}
         </div>, <div className={"flex flex-col gap-1.5 text-slate-700 dark:text-slate-300"}>

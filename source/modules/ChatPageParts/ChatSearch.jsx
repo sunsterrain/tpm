@@ -1,5 +1,13 @@
 import { renderSearchInput } from "./ChatSearchViews/SearchInput.jsx";
-import { OrganizationUsageMetricsHookApi, SyncResponseParserSection1, UserCharactersHookApi, InteractionHooksApi, ChatRuntimeContextApi, InstalledModelsHookApi, useCustomModels, Translation, ChatUtilitiesApi } from "../ChatPage.jsx";
+import { useCustomModels } from "../ChatPage.jsx";
+import { isChatFeatureEnabled, aq as ChatUtilities_aq } from "../ChatUtilities.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { InteractionHooks_k } from "../ui/InteractionHooks.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
+import { SyncResponseParser_f } from "../state/SyncResponseParser.jsx";
+import { OrganizationUsageMetricsHook_f } from "../account/OrganizationUsageMetricsHook.jsx";
+import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { filterAndHighlightResults } from "./filterAndHighlightResults.jsx";
 import "react/jsx-runtime";
@@ -25,19 +33,19 @@ export function ChatSearch({
   toggleActions,
   renderShortcut
 }) {
-  let k = (0, OrganizationUsageMetricsHookApi.f)(),
+  let k = OrganizationUsageMetricsHook_f(),
     [N, C] = React.useState(""),
-    [_] = (0, SyncResponseParserSection1.f)([]),
-    [O] = (0, UserCharactersHookApi.f)(null),
+    [_] = SyncResponseParser_f([]),
+    [O] = UserCharactersHook_f(null),
     S = React.useRef(),
-    L = (0, InteractionHooksApi.k)(N, 500),
-    M = (0, ChatRuntimeContextApi.s)(),
+    L = InteractionHooks_k(N, 500),
+    M = ChatRuntimeContext_s(),
     {
       chatFeatures
     } = M.serverHostConfig,
     {
       installedModels
-    } = (0, InstalledModelsHookApi.f)(),
+    } = InstalledModelsHook_f(),
     [customModels, setCustomModels] = useCustomModels([]),
     userDataStoreRef = M.userDataStoreRef,
     U = React.useMemo(() => allowChangeModel && showModel ? installedModels.map(e => ({
@@ -52,7 +60,7 @@ export function ChatSearch({
     }),
     {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     q = React.useMemo(() => {
       let e = [],
         t = {};
@@ -72,7 +80,7 @@ export function ChatSearch({
         let {
           filteredList,
           highlighted
-        } = filterAndHighlightResults([...((0, ChatUtilitiesApi.isChatFeatureEnabled)("defaultCharacters", chatFeatures) ? O || [] : (O || []).filter(e => "system" !== e.type)), ...(systemCharacters || []).map(e => ({
+        } = filterAndHighlightResults([...(isChatFeatureEnabled("defaultCharacters", chatFeatures) ? O || [] : (O || []).filter(e => "system" !== e.type)), ...(systemCharacters || []).map(e => ({
           ...e,
           isFromOrg: true
         }))], N);
@@ -87,8 +95,8 @@ export function ChatSearch({
         }
       };
     }, [_, O, N, systemCharacters, orgPrompts, chatFeatures, showPromptsLibrary, showCharacters]),
-    W = React.useMemo(() => ChatUtilitiesApi.aq.filter(e => !e.isToggle && ("open-prompt-library" !== e.id || !!showPromptsLibrary) && ("open-ai-characters" !== e.id || !!showCharacters) && ("open-output-settings" !== e.id || !!showOutputSettings) && ("upload-files" !== e.id || !!showFileUpload) && ("voice-input" !== e.id || !!showVoiceInput) && true), [showPromptsLibrary, showCharacters, showOutputSettings, showFileUpload, showVoiceInput]),
-    H = React.useMemo(() => ChatUtilitiesApi.aq.filter(e => !!e.isToggle && ("toggle-kb" !== e.id || !!showKBToggle) && ("toggle-thinking" !== e.id || !!showThinkingToggle) && ("toggle-background-mode" !== e.id || !!showBackgroundModeToggle)), [showKBToggle, showThinkingToggle, showBackgroundModeToggle]);
+    W = React.useMemo(() => ChatUtilities_aq.filter(e => !e.isToggle && ("open-prompt-library" !== e.id || !!showPromptsLibrary) && ("open-ai-characters" !== e.id || !!showCharacters) && ("open-output-settings" !== e.id || !!showOutputSettings) && ("upload-files" !== e.id || !!showFileUpload) && ("voice-input" !== e.id || !!showVoiceInput) && true), [showPromptsLibrary, showCharacters, showOutputSettings, showFileUpload, showVoiceInput]),
+    H = React.useMemo(() => ChatUtilities_aq.filter(e => !!e.isToggle && ("toggle-kb" !== e.id || !!showKBToggle) && ("toggle-thinking" !== e.id || !!showThinkingToggle) && ("toggle-background-mode" !== e.id || !!showBackgroundModeToggle)), [showKBToggle, showThinkingToggle, showBackgroundModeToggle]);
   function G({
     reset
   } = {}) {

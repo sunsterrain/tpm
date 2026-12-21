@@ -9,60 +9,51 @@ import { TagIcon } from "../icons/TagIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { PromptLibraryEmptyCreateButtonView } from "../SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
 import { PromptEditor } from "../SettingsParts/PromptEditor.jsx";
+import { Trans } from "@lingui/react";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { Menu, MenuButton, MenuItems } from "@headlessui/react";
+import { ApplicationConstants_g, ApplicationConstants_C, ApplicationConstants_A } from "../state/ApplicationConstants.jsx";
+import { i18n as CoreI18n } from "@lingui/core";
+import * as ReactJsxRuntime from "react/jsx-runtime";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { toast } from "react-hot-toast";
 export function renderAddPromptButton({
   promptItem,
   show,
-  LinguiReact,
   em,
   ef,
   eN,
-  ThemedButtonApi,
   setShow,
   canUseCommunityPrompts,
   eu,
-  ChatUtilitiesApi,
   v,
-  HeadlessuiReact,
-  TagIconApi,
-  ChevronDownIconApi,
   eb,
   eh,
   ep,
   promptLibrarySortBy,
   setPromptLibrarySortBy,
-  ListLayoutIconApi,
-  GridIconApi,
   setPromptListLayout,
   promptListLayout,
   ex,
   user,
-  WarningTriangleIconApi,
   er,
   ev,
-  ApplicationConstantsApi,
   setPromptItem,
   i18n,
   WidthHeightView2,
-  ChatbotIconApi,
   WidthHeightView3,
   ek,
-  LinguiCore,
-  StarFilledIconApi,
-  StarOutlineIconApi,
   ew,
-  ReactJsxRuntime,
   ej,
   eA,
   eM,
   eI,
   m,
   scheduleSync,
-  UuidUtilitiesApi,
   h,
   PromptStoreDialogView,
   ed,
-  ey,
-  ReactHotToast
+  ey
 }) {
   return <div className={"@container h-screen overflow-y-auto"}>
         {[promptItem || show ? null : <div className={"p-6 space-y-4 sm:space-y-6"}>
@@ -70,49 +61,49 @@ export function renderAddPromptButton({
                   {[<div className={"flex sm:flex-row flex-col items-start justify-between gap-4 sm:gap-2"}>
                       {[<div className={"space-y-2 w-full"}>
                           {[<h2 className={"text-3xl font-bold"}>
-                              {<LinguiReact.O id={"MqJtNb"} />}
+                              {<Trans id={"MqJtNb"} />}
                             </h2>, <p className={"text-gray-500 text-sm"}>
-                              {<LinguiReact.O id={"o0VDVK"} />}
+                              {<Trans id={"o0VDVK"} />}
                             </p>]}
                         </div>, em && 0 !== ef.length ? <div className={"block sm:hidden w-full sm:w-0"}>
                             {eN()}
                           </div> : null, <div className={"flex items-end justify-end gap-2 w-full sm:w-fit"}>
                           {[<ThemedButton data-element-id={"add-prompt-button"} onClick={() => setShow(true)} className={"whitespace-nowrap sm:w-fit w-full"}>
-                              {<span>{<LinguiReact.O id={"OawP82"} />}</span>}
+                              {<span>{<Trans id={"OawP82"} />}</span>}
                             </ThemedButton>, canUseCommunityPrompts ? <ThemedButton data-element-id={"prompt-library-browse-button"} onClick={() => eu(true)} className={"whitespace-nowrap sm:w-fit w-full"} theme={"slate"}>
-                                {<LinguiReact.O id={"YYt3fR"} />}
+                                {<Trans id={"YYt3fR"} />}
                               </ThemedButton> : null]}
                         </div>]}
                     </div>, em && 0 !== ef.length ? <div className={"space-y-4 sm:space-y-6"}>
                         {[<div className={"flex sm:justify-normal justify-end items-center gap-2 sm:gap-4 w-full"}>
                             {[<div className={"sm:block hidden w-full"}>
                                 {eN()}
-                              </div>, <div className={(0, ChatUtilitiesApi.joinClassNames)(v ? "hidden sm:flex" : "flex", "sm:justify-normal justify-end items-center gap-2 sm:gap-4")}>
-                                {[<HeadlessuiReact.k as={"div"} className={"self-stretch relative inline-block text-start"}>
-                                    {[<HeadlessuiReact.b data-element-id={"prompt-library-tag-filter-button"} className={"h-full flex items-center gap-1.5 truncate text-sm border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 dark:bg-zinc-800"}>
+                              </div>, <div className={joinClassNames(v ? "hidden sm:flex" : "flex", "sm:justify-normal justify-end items-center gap-2 sm:gap-4")}>
+                                {[<Menu as={"div"} className={"self-stretch relative inline-block text-start"}>
+                                    {[<MenuButton data-element-id={"prompt-library-tag-filter-button"} className={"h-full flex items-center gap-1.5 truncate text-sm border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 dark:bg-zinc-800"}>
                                         {[<TagIcon className={"dark:text-gray-400 text-gray-600 h-4 w-4 shrink-0"} />, <span className={"sm:hidden block"}>
-                                            {<LinguiReact.O id={"OYHzN1"} />}
+                                            {<Trans id={"OYHzN1"} />}
                                           </span>, <span className={"hidden sm:block"}>
-                                            {<LinguiReact.O id={"ym_yoX"} />}
+                                            {<Trans id={"ym_yoX"} />}
                                           </span>, <ChevronDownIcon className={"ms-2 -me-1 h-3 w-3 sm:h-4 sm:w-4 shrink-0 dark:text-gray-400 text-gray-700"} aria-hidden={"true"} />]}
-                                      </HeadlessuiReact.b>, <HeadlessuiReact.e data-element-id={"prompt-library-tag-filter-menu"} className={"absolute start-0 z-20 mt-2 w-56 max-h-[300px] overflow-auto origin-top-left rounded-md bg-white dark:bg-zinc-800 dark:ring-gray-700 shadow-lg ring-1 ring-gray-200 focus:outline-none"}>
+                                      </MenuButton>, <MenuItems data-element-id={"prompt-library-tag-filter-menu"} className={"absolute start-0 z-20 mt-2 w-56 max-h-[300px] overflow-auto origin-top-left rounded-md bg-white dark:bg-zinc-800 dark:ring-gray-700 shadow-lg ring-1 ring-gray-200 focus:outline-none"}>
                                         {<div className={"p-1"}>
                                             {eb?.length > 0 ? eb.map(e => <div data-element-id={"prompt-library-tag-filter-menu-item"} data-element-key={e.id} className={"flex items-center px-3 py-2 text-sm dark:hover:bg-white/20 hover:bg-gray-100 rounded-md transition-all"} onClick={() => {
                       eh(t => t.some(t => t.id === e.id) ? t.filter(t => t.id !== e.id) : [...t, e]);
                     }} key={e.id}>
                                                   {[<input data-element-id={"prompt-library-tag-filter-checkbox"} data-element-key={e.id} type={"checkbox"} className={"h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 me-2"} checked={ep.some(t => t.id === e.id)} />, <span>{e.name}</span>]}
                                                 </div>) : <p className={"py-2 text-sm text-gray-500 dark:text-gray-400 text-center"}>
-                                                {<LinguiReact.O id={"JD9x0S"} />}
+                                                {<Trans id={"JD9x0S"} />}
                                               </p>}
                                           </div>}
-                                      </HeadlessuiReact.e>]}
-                                  </HeadlessuiReact.k>, <select data-element-id={"sort-characters"} className={"self-stretch flex w-fit rounded-lg py-2 ps-3 pe-7 sm:pe-8 border-gray-300 dark:border-gray-700 dark:bg-zinc-800 text-sm focus:ring-0 focus:border-gray-200 dark:focus:border-zinc-600"} value={promptLibrarySortBy} onChange={e => setPromptLibrarySortBy(e.target.value)}>
+                                      </MenuItems>]}
+                                  </Menu>, <select data-element-id={"sort-characters"} className={"self-stretch flex w-fit rounded-lg py-2 ps-3 pe-7 sm:pe-8 border-gray-300 dark:border-gray-700 dark:bg-zinc-800 text-sm focus:ring-0 focus:border-gray-200 dark:focus:border-zinc-600"} value={promptLibrarySortBy} onChange={e => setPromptLibrarySortBy(e.target.value)}>
                                     {[<option value={"title"}>
-                                        {["↓ ", <LinguiReact.O id={"MHrjPM"} />]}
+                                        {["↓ ", <Trans id={"MHrjPM"} />]}
                                       </option>, <option value={"lastUsedAt"}>
-                                        {<LinguiReact.O id={"tKCBU0"} />}
+                                        {<Trans id={"tKCBU0"} />}
                                       </option>, <option value={"createdAt"}>
-                                        {<LinguiReact.O id={"JwWiPD"} />}
+                                        {<Trans id={"JwWiPD"} />}
                                       </option>]}
                                   </select>, <div className={"text-gray-500 hover:bg-gray-100 group hidden sm:flex sm:justify-center rounded-md transition-colors w-fit dark:hover:bg-zinc-700"}>
                                     {[{
@@ -121,7 +112,7 @@ export function renderAddPromptButton({
                 }, {
                   id: "grid",
                   icon: GridIcon
-                }].map(e => <button data-element-id={"prompt-library-layout-button"} data-element-key={e.id} onClick={() => setPromptListLayout(e.id)} className={(0, ChatUtilitiesApi.joinClassNames)(promptListLayout === e.id ? "bg-gray-200 text-gray-800 group-hover:bg-gray-300 transition-colors dark:bg-zinc-700 dark:group-hover:bg-zinc-600 dark:text-gray-300" : "", "border border-transparent px-2 py-2 rounded-md h-full")} key={e.id}>
+                }].map(e => <button data-element-id={"prompt-library-layout-button"} data-element-key={e.id} onClick={() => setPromptListLayout(e.id)} className={joinClassNames(promptListLayout === e.id ? "bg-gray-200 text-gray-800 group-hover:bg-gray-300 transition-colors dark:bg-zinc-700 dark:group-hover:bg-zinc-600 dark:text-gray-300" : "", "border border-transparent px-2 py-2 rounded-md h-full")} key={e.id}>
                                         {<e.icon className={"h-4 w-4 shrink-0"} />}
                                       </button>)}
                                   </div>]}
@@ -137,11 +128,11 @@ export function renderAddPromptButton({
                             </div> : null]}
                       </div> : null]}
                 </div>, ex && !user && <div className={"flex items-center justify-center gap-2 text-red-500 rounded-lg p-4 bg-red-500/10 w-full"}>
-                    {[<WarningTriangleIcon className={"w-5 h-5"} />, <LinguiReact.O id={"m1DS6L"} />]}
+                    {[<WarningTriangleIcon className={"w-5 h-5"} />, <Trans id={"m1DS6L"} />]}
                   </div>, em ? 0 === ef.length ? <div className={"flex items-center justify-center h-[70vh]"}>
                       {<PromptLibraryEmptyCreateButtonView canAddNew={true} onAddClick={() => setShow(true)} canBrowse={canUseCommunityPrompts} onBrowseClick={() => eu(true)} />}
                     </div> : 0 === er(ev, v).length ? <div className={"text-center text-gray-700 dark:text-gray-200 p-4 border border-dashed border-gray-300 dark:border-zinc-600 rounded-lg"}>
-                      {<LinguiReact.O id={"dk-V_P"} values={{
+                      {<Trans id={"dk-V_P"} values={{
           0: v || ep.map(e => e.name).join(", ")
         }} />}
                     </div> : null : null, promptItem ? null : <div className={"list" === promptListLayout ? "grid grid-cols-1 gap-4 auto-rows-fr" : "grid @[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4 grid-cols-1 gap-4 auto-rows-fr"}>
@@ -152,26 +143,26 @@ export function renderAddPromptButton({
               numVars,
               numAgents,
               numQueue
-            } = (s = ((o = e.prompt).match(ApplicationConstantsApi.g) || []).length, {
+            } = (s = ((o = e.prompt).match(ApplicationConstants_g) || []).length, {
               numVars: s,
-              numAgents: (o.match(ApplicationConstantsApi.C) || []).length,
-              numQueue: (o.match(ApplicationConstantsApi.A) || []).length
+              numAgents: (o.match(ApplicationConstants_C) || []).length,
+              numQueue: (o.match(ApplicationConstants_A) || []).length
             });
-          return <div data-element-id={"prompt-library-prompt-item"} data-element-key={e.id} className={(0, ChatUtilitiesApi.joinClassNames)(e.isOrgPrompt ? "cursor-default" : "cursor-pointer", "group p-4 border border-gray-200 dark:border-gray-600 rounded-xl flex flex-col justify-between gap-4 h-full w-full hover:shadow-md transition-all")} onClick={() => {
+          return <div data-element-id={"prompt-library-prompt-item"} data-element-key={e.id} className={joinClassNames(e.isOrgPrompt ? "cursor-default" : "cursor-pointer", "group p-4 border border-gray-200 dark:border-gray-600 rounded-xl flex flex-col justify-between gap-4 h-full w-full hover:shadow-md transition-all")} onClick={() => {
             e.isOrgPrompt || setPromptItem(e);
           }} key={e.id}>
                             {[<div className={"flex flex-col gap-3"}>
                                 {[<div className={"flex items-center justify-between gap-4"}>
-                                    {[<div className={(0, ChatUtilitiesApi.joinClassNames)("list" === promptListLayout ? "sm:w-auto w-full sm:justify-start justify-between" : "w-full justify-between", "min-w-0 flex gap-4")}>
+                                    {[<div className={joinClassNames("list" === promptListLayout ? "sm:w-auto w-full sm:justify-start justify-between" : "w-full justify-between", "min-w-0 flex gap-4")}>
                                         {[<h3 className={"truncate leading-5 text-lg font-semibold"}>
                                             {e.titleMsg ? i18n._(e.titleMsg) : e.title}
                                           </h3>, numVars > 0 || numAgents > 0 || numQueue > 0 ? <div className={"sm:opacity-0 sm:w-0 group-hover:opacity-100 group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto text-gray-500 dark:text-gray-400 flex items-center gap-x-2 whitespace-nowrap justify-end"}>
                                               {[numVars > 0 ? <div className={"flex items-center text-xs gap-x-1"}>
-                                                    {[<WidthHeightView2 className={"w-3 h-3"} />, numVars, " ", 1 === numVars ? <LinguiReact.O id={"48CuDM"} /> : <LinguiReact.O id={"_AB7hm"} />]}
+                                                    {[<WidthHeightView2 className={"w-3 h-3"} />, numVars, " ", 1 === numVars ? <Trans id={"48CuDM"} /> : <Trans id={"_AB7hm"} />]}
                                                   </div> : null, numAgents > 0 ? <div className={"flex items-center text-xs gap-x-1"}>
-                                                    {[<ChatbotIcon className={"w-3 h-3"} />, numAgents, " ", 1 === numAgents ? <LinguiReact.O id={"fcYF58"} /> : <LinguiReact.O id={"ftfADk"} />]}
+                                                    {[<ChatbotIcon className={"w-3 h-3"} />, numAgents, " ", 1 === numAgents ? <Trans id={"fcYF58"} /> : <Trans id={"ftfADk"} />]}
                                                   </div> : null, numQueue > 0 ? <div className={"flex items-center text-xs gap-x-1"}>
-                                                    {[<WidthHeightView3 className={"w-3 h-3"} />, numQueue, " ", <LinguiReact.O id={"E3ezcL"} />]}
+                                                    {[<WidthHeightView3 className={"w-3 h-3"} />, numQueue, " ", <Trans id={"E3ezcL"} />]}
                                                   </div> : null]}
                                             </div> : null]}
                                       </div>, "list" === promptListLayout ? <div data-element-id={"prompt-library-prompt-row-actions-panel"} data-element-key={e.id} onClick={e => {
@@ -179,9 +170,9 @@ export function renderAddPromptButton({
                 }} className={"sm:flex items-center hidden sm:w-auto w-0"}>
                                           {[ek({
                     elementId: "prompt-library-favorite-button",
-                    tooltipContent: e?.favoritedAt ? LinguiCore.f._({
+                    tooltipContent: e?.favoritedAt ? CoreI18n._({
                       id: "oGlwk-"
-                    }) : LinguiCore.f._({
+                    }) : CoreI18n._({
                       id: "6Ki4Pv"
                     }),
                     iconClassName: e?.favoritedAt ? "!text-yellow-500 dark:group-hover:!text-yellow-500" : "",
@@ -201,7 +192,7 @@ export function renderAddPromptButton({
                     })}
                                             </div>]}
                                         </div> : null]}
-                                  </div>, e.description || e.tags?.length > 0 ? <div className={(0, ChatUtilitiesApi.joinClassNames)("list" === promptListLayout ? "" : "justify-between", "flex gap-4 items-center")}>
+                                  </div>, e.description || e.tags?.length > 0 ? <div className={joinClassNames("list" === promptListLayout ? "" : "justify-between", "flex gap-4 items-center")}>
                                       {[e.description ? <p style={{
                   overflowWrap: "anywhere"
                 }} className={"first-letter:capitalize text-sm text-gray-800 line-clamp-1 dark:text-gray-300"}>
@@ -218,13 +209,13 @@ export function renderAddPromptButton({
                                     </div> : null]}
                               </div>, <div data-element-id={"prompt-library-prompt-actions-panel"} data-element-key={e.id} onClick={e => {
               e.stopPropagation();
-            }} className={(0, ChatUtilitiesApi.joinClassNames)("list" === promptListLayout ? "sm:hidden flex" : "flex", "pt-3 w-full border-t border-gray-100 dark:border-zinc-800 items-center gap-4 justify-between")}>
+            }} className={joinClassNames("list" === promptListLayout ? "sm:hidden flex" : "flex", "pt-3 w-full border-t border-gray-100 dark:border-zinc-800 items-center gap-4 justify-between")}>
                                 {[<div className={"flex items-center"}>
                                     {[ek({
                   elementId: "prompt-library-favorite-button",
-                  tooltipContent: e?.favoritedAt ? LinguiCore.f._({
+                  tooltipContent: e?.favoritedAt ? CoreI18n._({
                     id: "oGlwk-"
-                  }) : LinguiCore.f._({
+                  }) : CoreI18n._({
                     id: "6Ki4Pv"
                   }),
                   iconClassName: e.favoritedAt ? "!text-yellow-500 dark:group-hover:!text-yellow-500" : "",
@@ -261,7 +252,7 @@ export function renderAddPromptButton({
       favoritedAt
     }) => {
       m([{
-        id: "pr-" + (0, UuidUtilitiesApi.f)(),
+        id: "pr-" + UuidUtilities_f2(),
         title,
         description,
         prompt,
@@ -276,14 +267,14 @@ export function renderAddPromptButton({
     }} tagSuggestions={eb} /> : null, canUseCommunityPrompts ? <PromptStoreDialogView open={ed} setOpen={eu} onSelected={e => {
       m([...(h || []), ...e.map(e => ey.find(t => t.id === e)).filter(Boolean).map(e => ({
         ...e,
-        id: "pr-" + (0, UuidUtilitiesApi.f)(),
+        id: "pr-" + UuidUtilities_f2(),
         lastUsedAt: new Date(),
         syncedAt: null,
         tags: e.tag ? [{
           id: e.tag,
           name: e.tag
         }] : []
-      }))]), scheduleSync(), ReactHotToast.U.success(LinguiCore.f._({
+      }))]), scheduleSync(), toast.success(CoreI18n._({
         id: "tywOcg"
       }));
     }} /> : null]}

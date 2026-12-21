@@ -1,5 +1,6 @@
 import { createPluginSandbox } from "./createPluginSandbox.jsx";
-import { ToolboxSection8Binding } from "../ModelResponse.jsx";
+import "../ModelResponse.jsx";
+import { handleCodeFunctionBody } from "../Toolbox.jsx";
 export async function runUntrustedCode({
   id: o,
   name,
@@ -18,7 +19,7 @@ export async function runUntrustedCode({
       timeout
     });
     if (s.errorDetails?.name === "SyntaxError") try {
-      let o = await (0, ToolboxSection8Binding.y)({
+      let o = await handleCodeFunctionBody({
         code: untrustedCode
       });
       o && (s.errorDetails = {

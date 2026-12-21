@@ -1,10 +1,8 @@
-import * as ProcessPackage from "process";
-const ProcessImport = ProcessPackage;
+import * as Process from "process";
 const t = {
     exports: {}
   },
   exports = t.exports;
-var Process = ProcessImport;
 t.exports = {
   sharedEnv: {
     get ALLOW_UNSAFE_USER_ENDPOINTS() {
@@ -138,8 +136,10 @@ t.exports = {
     }
   }
 };
+const SharedEnvironment = t.exports;
 const SharedEnvironmentApi = {
   ...t.exports,
-  default: t.exports
+  default: SharedEnvironment
 };
 export { SharedEnvironmentApi };
+export { SharedEnvironment as default };

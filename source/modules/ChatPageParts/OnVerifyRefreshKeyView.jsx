@@ -1,5 +1,6 @@
 import * as React from "react";
-import { NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY, Translation } from "../ChatPage.jsx";
+import { NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY } from "../ChatPage.jsx";
+import { Trans } from "@lingui/react";
 import * as NextScript from "next/script";
 export function OnVerifyRefreshKeyView({
   onVerify,
@@ -43,9 +44,9 @@ export function OnVerifyRefreshKeyView({
       {[<NextScript.default src={"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"} onLoad={() => n(!0)} onReady={() => n(!0)} onError={() => {
       onVerify(""), r("load");
     }} />, <div ref={divRef} />, i ? <p role={"alert"} className={"mt-2 text-sm text-red-500"}>
-            {"load" === i ? <Translation.O id={"cPEOrV"} /> : <Translation.O id={"22Z-iM"} />}
+            {"load" === i ? <Trans id={"cPEOrV"} /> : <Trans id={"22Z-iM"} />}
           </p> : null]}
     </div> : <p role={"alert"} className={"text-sm text-red-500"}>
-      {<Translation.O id={"jzSaYE"} />}
+      {<Trans id={"jzSaYE"} />}
     </p>;
 }

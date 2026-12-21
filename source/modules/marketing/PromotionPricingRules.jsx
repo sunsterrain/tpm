@@ -1,4 +1,3 @@
-let PromotionPricingRulesApi;
 let t = "cyber-monday",
   i = ({
     originalPrice,
@@ -104,28 +103,23 @@ let t = "cyber-monday",
     })(e.advertisedEndDate);
     return Math.min(t > i ? o(new Date(t)) : i, e.endsAt);
   };
-PromotionPricingRulesApi = {
-  h: t,
-  i: e => Number.isInteger(e) ? String(e) : e.toFixed(2),
-  Z: l,
-  P: d,
-  t: (e = Date.now()) => {
-    let t = l(e),
-      i = r.flatMap(e => [e.startsAt, e.endsAt + 1, ...e.phases.map(e => e.startsAt)]);
-    t.endsAt && i.push(d(t, e) + 1);
-    let n = i.filter(t => t > e);
-    return n.length ? Math.min(...n) : null;
-  },
-  L: ({
-    promotion,
-    plan
-  }) => promotion.upgrade[plan] || null,
-  B: (e = Date.now()) => {
-    let date = new Date(e),
-      date2 = new Date(date.getFullYear(), date.getMonth(), date.getDate()),
-      n = 0 === date2.getDay(),
-      s = (8 - date2.getDay()) % 7 || 7;
-    return date2.setDate(date2.getDate() + s + +!!n), date2;
-  }
+const PromotionPricingRules_i = e => Number.isInteger(e) ? String(e) : e.toFixed(2);
+const PromotionPricingRules_t = (e = Date.now()) => {
+  let t = l(e),
+    i = r.flatMap(e => [e.startsAt, e.endsAt + 1, ...e.phases.map(e => e.startsAt)]);
+  t.endsAt && i.push(d(t, e) + 1);
+  let n = i.filter(t => t > e);
+  return n.length ? Math.min(...n) : null;
 };
-export { PromotionPricingRulesApi };
+const PromotionPricingRules_L = ({
+  promotion,
+  plan
+}) => promotion.upgrade[plan] || null;
+const PromotionPricingRules_B = (e = Date.now()) => {
+  let date = new Date(e),
+    date2 = new Date(date.getFullYear(), date.getMonth(), date.getDate()),
+    n = 0 === date2.getDay(),
+    s = (8 - date2.getDay()) % 7 || 7;
+  return date2.setDate(date2.getDate() + s + +!!n), date2;
+};
+export { l as Z, d as P, PromotionPricingRules_B, PromotionPricingRules_L, PromotionPricingRules_i, PromotionPricingRules_t, t as h };

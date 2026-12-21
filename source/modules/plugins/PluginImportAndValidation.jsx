@@ -115,8 +115,5 @@ t.exports = {
   },
   PluginFunctionValidationError: r
 };
-const PluginImportAndValidationApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { PluginImportAndValidationApi };
+const PluginImportAndValidation = t.exports;
+export { PluginImportAndValidation as default };

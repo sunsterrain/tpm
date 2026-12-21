@@ -1,4 +1,5 @@
-import { RuntimeEnvironmentApi } from "../ChatUtilities.jsx";
+import "../ChatUtilities.jsx";
+import { RuntimeEnvironment_x } from "../state/RuntimeEnvironment.jsx";
 export function createProviderToolDefinitions() {
   return [{
     id: "PROVIDER_WEB_SEARCH",
@@ -15,7 +16,7 @@ This tool is provided directly by the AI model provider:
 - **Anthropic**: Powered by Anthropic's Web Search and Web Fetch tool
 
 Using this will incur additional costs from the model provider for tool usage and search API calls.`,
-    iconURL: (0, RuntimeEnvironmentApi.x)() + "/assets/provider-tools/web-search.svg"
+    iconURL: RuntimeEnvironment_x() + "/assets/provider-tools/web-search.svg"
   }, {
     id: "PROVIDER_CODE_EXECUTION",
     name: "Code Sandbox",
@@ -37,6 +38,6 @@ This tool is provided directly by the AI model provider (OpenAI, Gemini, Anthrop
 | Anthropic | Yes | Partial support | No | No | [Docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) |
 | Gemini | Yes | Yes | No | No | [Docs](https://ai.google.dev/gemini-api/docs/code-execution) |
     `,
-    iconURL: (0, RuntimeEnvironmentApi.x)() + "/assets/provider-tools/code-execution.svg"
+    iconURL: RuntimeEnvironment_x() + "/assets/provider-tools/code-execution.svg"
   }];
 }

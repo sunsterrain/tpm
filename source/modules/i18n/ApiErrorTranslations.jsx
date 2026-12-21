@@ -1,4 +1,3 @@
-let ApiErrorTranslationsApi;
 let errorMessages = new Map([["Please enter a valid email.", {
   id: "fwrPh4"
 }], ["Invalid or expired code.", {
@@ -515,7 +514,4 @@ function handleI18nMessage({
   }
   return message;
 }
-ApiErrorTranslationsApi = {
-  f: handleI18nMessage
-};
-export { ApiErrorTranslationsApi };
+export { handleI18nMessage };

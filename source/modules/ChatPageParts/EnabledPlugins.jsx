@@ -1,5 +1,10 @@
 import { renderPluginsNavMenuButton } from "./EnabledPluginsViews/PluginsNavMenuButton.jsx";
-import { SkillArchiveUtilitiesApi, useKeyboardShortcuts5, ChatUtilitiesApi, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs, Locale, ChatUtilitiesSection1, PluginIconApi } from "../ChatPage.jsx";
+import { useKeyboardShortcuts5, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs } from "../ChatPage.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { r as ChatUtilities_r } from "../ChatUtilities.jsx";
+import { keyboardShortcuts, ZL as ChatUtilities_ZL, joinClassNames } from "../ChatUtilities.jsx";
+import { SkillArchiveUtilities_f } from "../agents/SkillArchiveUtilities.jsx";
+import { i18n } from "@lingui/core";
 import * as React from "react";
 import { PluginsNavPluginMenuItemView } from "./PluginsNavPluginMenuItemView.jsx";
 import "react/jsx-runtime";
@@ -23,13 +28,13 @@ export function EnabledPlugins({
       userPluginSettings,
       enabledPluginsMap,
       setEnabledPluginsMap
-    } = (0, SkillArchiveUtilitiesApi.f)(),
+    } = SkillArchiveUtilities_f(),
     [b, j] = React.useState(""),
     [v, w] = React.useState(enabledPluginsMap),
     y = React.useRef(null),
-    [keyboardShortcuts5] = useKeyboardShortcuts5(ChatUtilitiesApi.keyboardShortcuts),
+    [keyboardShortcuts5] = useKeyboardShortcuts5(keyboardShortcuts),
     [preset, setPreset] = React.useState(null),
-    _ = React.useMemo(() => [...(0, ChatUtilitiesApi.ZL)(allPlugins, b)].sort((e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin)), [allPlugins, b]),
+    _ = React.useMemo(() => [...ChatUtilities_ZL(allPlugins, b)].sort((e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin)), [allPlugins, b]),
     O = React.useMemo(() => _.filter(e => v[e.id]?.enabled), [_, v]),
     S = React.useMemo(() => _.filter(e => !v[e.id]?.enabled), [_, v]),
     L = React.useMemo(() => S.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType), [S]),
@@ -95,9 +100,9 @@ export function EnabledPlugins({
               preset: t,
               allPlugins: r
             }),
-            i = 0 === s.length ? Locale.f._({
+            i = 0 === s.length ? i18n._({
               id: "CBTBO3"
-            }) : 0 === a.length ? Locale.f._({
+            }) : 0 === a.length ? i18n._({
               id: "U0O0Es"
             }) : null;
           return {
@@ -138,20 +143,20 @@ export function EnabledPlugins({
       return pluginPresets.filter(t => t.title.toLowerCase().includes(e));
     }, [pluginPresets, b]),
     H = React.useMemo(() => S.filter(e => "PLUGIN_TYPE_MCP" === e.pluginType || "PLUGIN_TYPE_MCP_HTTP" === e.pluginType), [S]),
-    G = React.useMemo(() => S.filter(e => e.pluginType === ChatUtilitiesSection1.r), [S]),
-    K = React.useMemo(() => S.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilitiesSection1.r), [S]),
+    G = React.useMemo(() => S.filter(e => e.pluginType === ChatUtilities_r), [S]),
+    K = React.useMemo(() => S.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilities_r), [S]),
     V = {
-      ...ChatUtilitiesApi.keyboardShortcuts,
+      ...keyboardShortcuts,
       ...keyboardShortcuts5
     },
     Y = e => {
       let t = e.slice(0, 3).reverse();
-      return <div data-element={"enabled-plugins-indicator"} className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center gap-x-1.5", inactive ? "grayscale" : "")}>
+      return <div data-element={"enabled-plugins-indicator"} className={joinClassNames("flex items-center gap-x-1.5", inactive ? "grayscale" : "")}>
           {[<div className={"isolate flex -space-x-3"}>
               {t.map(e => {
             let t = "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType && e.providerToolID && !M.has(e.providerToolID);
-            return <div data-element-id={"enabled-plugin-icon"} data-element-key={e.uuid} className={(0, ChatUtilitiesApi.joinClassNames)("p-[3px] flex items-center justify-center rounded-full bg-slate-200 ring-1 ring-white dark:bg-slate-800 dark:ring-white/10 z-10", t ? "opacity-50" : "")} key={e.uuid}>
-                    {<PluginIconApi.f plugin={e} size={"extra-small"} />}
+            return <div data-element-id={"enabled-plugin-icon"} data-element-key={e.uuid} className={joinClassNames("p-[3px] flex items-center justify-center rounded-full bg-slate-200 ring-1 ring-white dark:bg-slate-800 dark:ring-white/10 z-10", t ? "opacity-50" : "")} key={e.uuid}>
+                    {<PluginIcon_f plugin={e} size={"extra-small"} />}
                   </div>;
           })}
             </div>, e.length > 3 && <span data-element-id={"enabled-plugins-count"} className={"leading-none dark:text-white text-slate-900 text-sm"}>
@@ -161,7 +166,7 @@ export function EnabledPlugins({
     },
     J = t => {
       let s = "PLUGIN_TYPE_PROVIDER_TOOL" === t.pluginType ? I(t.providerToolID) : [];
-      return <PluginsNavPluginMenuItemView plugin={t} enabledPluginsMap={enabledPluginsMap} userPluginSettings={userPluginSettings} activatePlugins={activatePlugins} onOpenPluginSettings={onOpenPluginSettings} setEnabledPluginsMap={setEnabledPluginsMap} disabled={s.length > 0} disabledReason={s.length > 0 ? Locale.f._({
+      return <PluginsNavPluginMenuItemView plugin={t} enabledPluginsMap={enabledPluginsMap} userPluginSettings={userPluginSettings} activatePlugins={activatePlugins} onOpenPluginSettings={onOpenPluginSettings} setEnabledPluginsMap={setEnabledPluginsMap} disabled={s.length > 0} disabledReason={s.length > 0 ? i18n._({
         id: "bslhtr",
         values: {
           0: s.join(", ")

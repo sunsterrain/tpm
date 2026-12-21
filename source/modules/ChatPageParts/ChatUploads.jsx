@@ -1,11 +1,16 @@
-import { AsyncPriorityQueueApi, r5, ChatUtilitiesApi, AttachmentContentBuildersApi, ChatStorageSection8, PresignedResourceFetchApi } from "../ChatPage.jsx";
+import { r5 } from "../ChatPage.jsx";
+import { handleUrlBlob } from "../attachments/PresignedResourceFetch.jsx";
+import { A as ChatStorage_A } from "../ChatStorage.jsx";
+import { AttachmentContentBuilders_F } from "../attachments/AttachmentContentBuilders.jsx";
+import { handleTextFilename, uploadChatFile } from "../ChatUtilities.jsx";
+import { f as AsyncPriorityQueue_f } from "../state/AsyncPriorityQueue.jsx";
 export function createChatUploads() {
   return class ChatUploads {
     constructor({
       chatID,
       uploadEndpoint
     }) {
-      this.queue = new AsyncPriorityQueueApi.f({
+      this.queue = new AsyncPriorityQueue_f({
         concurrency: 3
       }), this.chatID = chatID, this.pendingAttachmentSet = new Set(), this.uploadProgressByAttachment = new Map(), this.uploadControllers = new Map(), this.onErrorCallback = null, this.onAttachmentUploadedCallback = null, this.onPendingCallback = null, this.onUploadFailedCallback = null, this.onProgressCallback = null, this.uploadEndpoint = uploadEndpoint;
     }
@@ -103,15 +108,15 @@ export function createChatUploads() {
       signal
     } = {}) {
       let a;
-      if ("tm_text_file" === e.type) a = (0, ChatUtilitiesApi.Z3)({
+      if ("tm_text_file" === e.type) a = handleTextFilename({
         text: e.text,
         filename: e.metadata.name + ".txt",
         type: e.metadata.type
       });else if (e.metadata.base64) {
         let base64 = e.metadata.base64;
-        a = (0, AttachmentContentBuildersApi.F)(base64, e.metadata?.name);
+        a = AttachmentContentBuilders_F(base64, e.metadata?.name);
       } else if (e.metadata.localBlobID) {
-        if (!(a = await (0, ChatStorageSection8.A)(e.metadata.localBlobID, e.metadata?.name))) throw new r5();
+        if (!(a = await ChatStorage_A(e.metadata.localBlobID, e.metadata?.name))) throw new r5();
       } else throw Error("Invalid attachment");
       if (signal?.aborted) throw Error("Upload aborted");
       this.updateProgress({
@@ -124,7 +129,7 @@ export function createChatUploads() {
         errorMessage,
         error,
         blobID
-      } = await (0, ChatUtilitiesApi.uploadChatFile)({
+      } = await uploadChatFile({
         file: a,
         chatID: this.chatID,
         uploadEndpoint: this.uploadEndpoint,
@@ -141,7 +146,7 @@ export function createChatUploads() {
       return errorMessage ? {
         errorMessage,
         error
-      } : (signal?.aborted || (await (0, PresignedResourceFetchApi.J)({
+      } : (signal?.aborted || (await handleUrlBlob({
         url: blobURL,
         blob: a
       })), {

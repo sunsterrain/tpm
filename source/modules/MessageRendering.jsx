@@ -1,52 +1,26 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import { ImageContentBlockApi as ImageContentBlockApiImport } from "./chat/ImageContentBlock.jsx";
-import { AdminDomainCheckApi as AdminDomainCheckApiImport } from "./account/AdminDomainCheck.jsx";
-import { MermaidViewApi as MermaidViewApiImport } from "./MermaidView.jsx";
-import { ImageAltTextToggleApi as ImageAltTextToggleApiImport } from "./chat/ImageAltTextToggle.jsx";
-import { MermaidViewSection1 as MermaidViewSection1Import } from "./MermaidView.jsx";
+import "react/jsx-runtime";
+import "./chat/ImageContentBlock.jsx";
+import "./account/AdminDomainCheck.jsx";
+import "./MermaidView.jsx";
+import "./chat/ImageAltTextToggle.jsx";
 import * as HighlightPackage from "./Highlight.jsx";
 const HighlightImport = {
   U: HighlightPackage["Highlight"],
   g: HighlightPackage["languages"]
 };
-import { TableViewerDialogApi as TableViewerDialogApiImport } from "./chat/TableViewerDialog.jsx";
-import { MarkdownMathDetectorApi as MarkdownMathDetectorApiImport } from "./chat/MarkdownMathDetector.jsx";
-import * as RemarkBreaksPackage from "remark-breaks";
-const RemarkBreaksImport = {
-  f: RemarkBreaksPackage["default"]
-};
-import * as RemarkGfmPackage from "remark-gfm";
-const RemarkGfmImport = {
-  f: RemarkGfmPackage["default"]
-};
-import * as RemarkMathPackage from "remark-math";
-const RemarkMathImport = {
-  f: RemarkMathPackage["default"]
-};
-import { UnderlinePluginSection1 as UnderlinePluginSection1Import } from "./UnderlinePlugin.jsx";
-import { DownloadDocumentIconApi as DownloadDocumentIconApiImport } from "./icons/DownloadDocumentIcon.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
-let MessageRenderingApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var ImageContentBlockApi = ImageContentBlockApiImport;
-var AdminDomainCheckApi = AdminDomainCheckApiImport;
-var MermaidViewApi = MermaidViewApiImport;
-var ImageAltTextToggleApi = ImageAltTextToggleApiImport;
-var MermaidViewSection1 = MermaidViewSection1Import;
+import "./chat/TableViewerDialog.jsx";
+import { MarkdownMathDetector_f } from "./chat/MarkdownMathDetector.jsx";
+import RemarkBreaksRemarkBreaks from "remark-breaks";
+import RemarkGfmRemarkGfm from "remark-gfm";
+import RemarkMathRemarkMath from "remark-math";
+import { UnderlinePlugin_f } from "./UnderlinePlugin.jsx";
+import "./icons/DownloadDocumentIcon.jsx";
+import "./state/ApplicationConstants.jsx";
 var Highlight = HighlightImport;
-var TableViewerDialogApi = TableViewerDialogApiImport;
-var MarkdownMathDetectorApi = MarkdownMathDetectorApiImport;
-var RemarkBreaks = RemarkBreaksImport;
-var RemarkGfm = RemarkGfmImport;
-var RemarkMath = RemarkMathImport;
-var UnderlinePluginSection1 = UnderlinePluginSection1Import;
-var DownloadDocumentIconApi = DownloadDocumentIconApiImport;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
 import { createTopLevelDomains } from "./MessageRenderingParts/topLevelDomains.jsx";
 let topLevelDomains = createTopLevelDomains();
 import { MessageRenderingView } from "./MessageRenderingParts/MessageRenderingView.jsx";
-let N = [RemarkGfm.f, RemarkBreaks.f, [RemarkMath.f, {
+let N = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks, [RemarkMathRemarkMath, {
   singleDollarTextMath: false
 }], function () {
   return e => {
@@ -81,15 +55,9 @@ let N = [RemarkGfm.f, RemarkBreaks.f, [RemarkMath.f, {
     t(e);
   };
 }];
-let E = [MarkdownMathDetectorApi.f, UnderlinePluginSection1.f];
+let E = [MarkdownMathDetector_f, UnderlinePlugin_f];
 let S = MessageRenderingView({
   showOpenInCodePen: false
 });
-MessageRenderingApi = {
-  Z: S,
-  u: E,
-  a: N,
-  H: MessageRenderingView
-};
-export { MessageRenderingApi };
-export { TableViewerDialogApi, topLevelDomains, AdminDomainCheckApi, DownloadDocumentIconApi, ApplicationConstantsApi, ImageContentBlockApi, ImageAltTextToggleApi, MermaidViewSection1, Highlight, MermaidViewApi };
+export { topLevelDomains, Highlight };
+export { N as a, E as u, S as Z, MessageRenderingView };

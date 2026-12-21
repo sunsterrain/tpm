@@ -1,6 +1,10 @@
 import { WifiIcon } from "../icons/WifiIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { McpConnectorProviderApi, LinguiReact, DialogApi, McpSetupPanelApi } from "../SettingsPanel.jsx";
+import "../SettingsPanel.jsx";
+import { McpSetupPanel_f } from "../plugins/McpSetupPanel.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { McpConnectorProvider_x } from "../plugins/McpConnectorProvider.jsx";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 import { McpServersSetupConnectorButtonView } from "./McpServersSetupConnectorButtonView.jsx";
 export function SettingsMcpSetupButtonView({
@@ -8,21 +12,21 @@ export function SettingsMcpSetupButtonView({
 }) {
   let {
       savedMCPConnectorDetails
-    } = (0, McpConnectorProviderApi.x)(),
+    } = McpConnectorProvider_x(),
     [l, i] = React.useState(false);
   return <div className={"h-full flex items-start justify-start flex-col gap-4"}>
-      {[<div className={"text-gray-500 text-sm"}>{<LinguiReact.O id={"cBimSo"} />}</div>, savedMCPConnectorDetails ? <div className={"w-full"}>
+      {[<div className={"text-gray-500 text-sm"}>{<Trans id={"cBimSo"} />}</div>, savedMCPConnectorDetails ? <div className={"w-full"}>
             {<McpServersSetupConnectorButtonView onSetupConnector={() => i(true)} onPluginShortcutClick={onPluginShortcutClick} />}
           </div> : <div className={"grow flex items-center justify-start w-full py-10"}>
             {<ThemedButton data-element-id={"settings-mcp-setup-button"} onClick={() => {
         i(true);
       }}>
-                {[<WifiIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"8jseD1"} />}</span>]}
+                {[<WifiIcon className={"w-4 h-4"} />, <span>{<Trans id={"8jseD1"} />}</span>]}
               </ThemedButton>}
-          </div>, <DialogApi.f data-element-id={"settings-mcp-setup-dialog"} wide2={true} open={l} setOpen={i} showCloseButton={false}>
-          {<McpSetupPanelApi.f onDoneClick={() => {
+          </div>, <Dialog_f data-element-id={"settings-mcp-setup-dialog"} wide2={true} open={l} setOpen={i} showCloseButton={false}>
+          {<McpSetupPanel_f onDoneClick={() => {
         i(false);
       }} />}
-        </DialogApi.f>]}
+        </Dialog_f>]}
     </div>;
 }

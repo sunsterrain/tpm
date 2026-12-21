@@ -1,5 +1,10 @@
 import { renderCloudSyncPaddleSubscriptionItem } from "./CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx";
-import { LinguiReact, T, ApplicationConstantsApi, handleI18nInterval, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, ew, ek, S } from "../Account.jsx";
+import { T, handleI18nInterval, ew, ek, S } from "../Account.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { resolveApiOrigin } from "../ChatUtilities.jsx";
+import { F as ApplicationConstants_F } from "../state/ApplicationConstants.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import "react/jsx-runtime";
 export function CloudSubscription({
@@ -7,7 +12,7 @@ export function CloudSubscription({
 }) {
   let {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     i = T(i18n),
     [r, n] = React.useState(false),
     [d, o] = React.useState(""),
@@ -31,7 +36,7 @@ export function CloudSubscription({
     Z = subscription?.scheduledChange?.action === "cancel",
     V = "active" === K && !Z,
     Q = "canceled" === K || Z,
-    $ = ApplicationConstantsApi.F.filter(e => e.priceId),
+    $ = ApplicationConstants_F.filter(e => e.priceId),
     J = h === q && _ === F,
     Y = subscription?.billingCycle,
     X = Y ? handleI18nInterval({
@@ -44,19 +49,19 @@ export function CloudSubscription({
     ea = async () => {
       n(true), o("");
       try {
-        let t = await fetch((0, ChatUtilitiesApi.resolveApiOrigin)() + "/api/cloud/subscriptions/paddle-manage", {
+        let t = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/paddle-manage", {
           body: JSON.stringify({
             subscriptionId: subscription.id
           }),
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST"
         });
         if (t.status >= 400) {
           let e = await t.json();
-          o((0, ApiErrorTranslationsApi.f)({
+          o(handleI18nMessage({
             i18n,
             message: e.userMessage
           }) || i18n._(ew)), n(false);
@@ -83,7 +88,7 @@ export function CloudSubscription({
     }) => {
       b(true), j(""), y(null);
       try {
-        let a = await fetch((0, ChatUtilitiesApi.resolveApiOrigin)() + "/api/cloud/subscriptions/paddle-preview", {
+        let a = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/paddle-preview", {
           body: JSON.stringify({
             subscriptionId: subscription.id,
             priceId,
@@ -91,13 +96,13 @@ export function CloudSubscription({
           }),
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST"
         });
         if (a.status >= 400) {
           let e = await a.json();
-          j((0, ApiErrorTranslationsApi.f)({
+          j(handleI18nMessage({
             i18n,
             message: e.userMessage
           }) || i18n._(ew)), b(false);
@@ -123,7 +128,7 @@ export function CloudSubscription({
       }))) {
         N(true), O("");
         try {
-          let t = await fetch((0, ChatUtilitiesApi.resolveApiOrigin)() + "/api/cloud/subscriptions/paddle-change-plan", {
+          let t = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/paddle-change-plan", {
             body: JSON.stringify({
               subscriptionId: subscription.id,
               priceId: h,
@@ -131,13 +136,13 @@ export function CloudSubscription({
             }),
             headers: {
               "Content-Type": "application/json",
-              Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+              Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
             },
             method: "POST"
           });
           if (t.status >= 400) {
             let e = await t.json();
-            O((0, ApiErrorTranslationsApi.f)({
+            O(handleI18nMessage({
               i18n,
               message: e.userMessage
             }) || i18n._(ew)), N(false);
@@ -172,12 +177,12 @@ export function CloudSubscription({
       count: v.billingCycle.frequency
     }) : "",
     ex = v?.nextBilledAt ? new Date(v.nextBilledAt).toLocaleDateString(i) : "",
-    em = <LinguiReact.O id={"UdJnCk"} values={{
+    em = <Trans id={"UdJnCk"} values={{
       resultCharge: ed
     }} components={{
       0: <strong />
     }} />;
-  return eo && v?.billingCycle && ex ? em = <LinguiReact.O id={"ObsaEi"} values={{
+  return eo && v?.billingCycle && ex ? em = <Trans id={"ObsaEi"} values={{
     resultCharge: ed,
     recurringCharge: ec,
     recurringInterval: eu,
@@ -186,7 +191,7 @@ export function CloudSubscription({
     0: <strong />,
     1: <strong />,
     2: <strong />
-  }} /> : eo && v?.billingCycle && (em = <LinguiReact.O id={"--pJcP"} values={{
+  }} /> : eo && v?.billingCycle && (em = <Trans id={"--pJcP"} values={{
     resultCharge: ed,
     recurringCharge: ec,
     recurringInterval: eu

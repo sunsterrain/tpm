@@ -79,8 +79,5 @@ t.exports = [{
   releaseDate: "2026-06-15",
   maxOutputTokens: 1e6
 }];
-const SakanaModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { SakanaModelsApi };
+const SakanaModels = t.exports;
+export { SakanaModels as default };

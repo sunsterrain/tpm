@@ -2,14 +2,15 @@ import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { Translation, a_ } from "../ChatPage.jsx";
+import { a_ } from "../ChatPage.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function OrgLoginSsoConnectionButtonView({
   hostConfig
 }) {
   let {
       _: t
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [s, a] = React.useState(false),
     [n, i] = React.useState(null),
     [r, l] = React.useState([]),
@@ -48,7 +49,7 @@ export function OrgLoginSsoConnectionButtonView({
                 {<LoadingSpinner />}
               </div> : <div className={"my-4 space-y-4"}>
                 {[<div className={"text-sm font-semibold"}>
-                    {<Translation.O id={"AYyOBa"} />}
+                    {<Trans id={"AYyOBa"} />}
                   </div>, r?.length > 0 ? <div className={"max-w-md mx-auto space-y-4"}>
                       {[r.map(e => <ThemedButton data-element-id={"org-login-sso-connection-button"} data-element-key={e.clientID} as={"a"} className={"!h-11 w-full !text-sm"} theme={"outline"} href={"/api/hosted/sso-login?clientID=" + e.clientID + "&redirect_uri=" + encodeURIComponent(window.location.pathname) + (o ? "&relogin=true" : "")} onClick={e => {
             e.target.innerText = t({
@@ -68,7 +69,7 @@ export function OrgLoginSsoConnectionButtonView({
                             </button>]}
                         </div>]}
                     </div> : <div className={"text-sm text-slate-600 dark:text-slate-400 mt-2"}>
-                      {<Translation.O id={"ksNPZj"} />}
+                      {<Trans id={"ksNPZj"} />}
                     </div>]}
               </div>, n ? <div className={"text-red-500 text-center"}>{n}</div> : null]}
         </div>}

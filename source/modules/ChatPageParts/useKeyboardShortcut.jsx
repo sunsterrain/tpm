@@ -1,5 +1,6 @@
 import * as React from "react";
-import { aV, SentryBrowser } from "../ChatPage.jsx";
+import { aV } from "../ChatPage.jsx";
+import { captureException } from "@sentry/browser";
 export function useKeyboardShortcut(e, t, {
   enabled = !0,
   preventDefault = !0,
@@ -23,7 +24,7 @@ export function useKeyboardShortcut(e, t, {
           m = r.includes("cmd") || r.includes("meta") || r.includes("mod");
         (!(d || m) || t.ctrlKey || t.metaKey) && (!c || t.altKey) && (!u || t.shiftKey) && l === o && (enableOnFormTags || !["INPUT", "TEXTAREA"].includes(t.target.tagName)) && (preventDefault && t.preventDefault(), i.current(t));
       } catch (error) {
-        console.error(error, t), SentryBrowser.y(error);
+        console.error(error, t), captureException(error);
       }
     };
     return window.addEventListener("keydown", t), () => {

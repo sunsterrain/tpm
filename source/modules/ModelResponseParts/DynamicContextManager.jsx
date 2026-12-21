@@ -1,4 +1,5 @@
-import { DynamicContextManagerApiBinding } from "../ModelResponse.jsx";
+import "../ModelResponse.jsx";
+import { EndpointsVariablesView } from "../plugins/DynamicContextManager.jsx";
 export function createDynamicContextManager() {
   return class DynamicContextManager {
     constructor({
@@ -33,7 +34,7 @@ export function createDynamicContextManager() {
           source,
           status: "pending"
         });
-        let u = await (0, DynamicContextManagerApiBinding.i)({
+        let u = await EndpointsVariablesView({
           endpoints,
           variables,
           withCache: this.withCache,

@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const BuiltInPromptCatalogApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { BuiltInPromptCatalogApi };
+const BuiltInPromptCatalog = t.exports;
+export { BuiltInPromptCatalog as default };

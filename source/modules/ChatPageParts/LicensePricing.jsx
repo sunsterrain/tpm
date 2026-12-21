@@ -2,7 +2,19 @@ import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { renderPricingPlanItem } from "./LicensePricingViews/PricingPlanItem.jsx";
-import { Translation, SiteLocaleHookApi, useLicenseKey2, PromotionPricingRulesApi, licensePlans, ActivePromotionHookApi, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, Locale, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, RuntimeEnvironmentApi, es, tM, ChatUtilitiesApi, discountPercentage, NameAltView, WidthHeightView3, customerReviews, licensePrice, pricingSections, PricingTooltip } from "../ChatPage.jsx";
+import { useLicenseKey2, licensePlans, initializePaddle, tA, tf, tb, tg, tj, es, tM, discountPercentage, NameAltView, WidthHeightView3, customerReviews, licensePrice, pricingSections, PricingTooltip } from "../ChatPage.jsx";
+import { O7 as ChatUtilities_O7, joinClassNames } from "../ChatUtilities.jsx";
+import { RuntimeEnvironment_m, RuntimeEnvironment_V2 } from "../state/RuntimeEnvironment.jsx";
+import { f as Account_f } from "../Account.jsx";
+import { Localization_p, Localization_K } from "../Localization.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
+import { RuntimeEnvironment_V } from "../state/RuntimeEnvironment.jsx";
+import { ActivePromotionHook_f } from "../marketing/ActivePromotionHook.jsx";
+import { Z as PromotionPricingRules_Z } from "../marketing/PromotionPricingRules.jsx";
+import { SiteLocaleHook_f } from "../i18n/SiteLocaleHook.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
+import { captureException } from "@sentry/browser";
 import * as React from "react";
 import { UpgradeLicenseButtonView } from "./UpgradeLicenseButtonView.jsx";
 import "./PricingSaleHeadlinePanelView.jsx";
@@ -22,27 +34,27 @@ export function LicensePricing({
   let {
       i18n,
       _: n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     {
       localizeHref,
       rememberPageLocale
-    } = (0, SiteLocaleHookApi.f)(),
+    } = SiteLocaleHook_f(),
     [licenseKey2, setLicenseKey2] = useLicenseKey2(""),
     [d, c] = React.useState(false),
     [u, m] = React.useState(false),
     [x, p] = React.useState(false),
     b = React.useRef(null),
-    j = (0, PromotionPricingRulesApi.Z)(),
+    j = PromotionPricingRules_Z(),
     v = licensePlans.map(e => "premium" === e.id ? {
       ...e,
       ...j.premium
     } : e),
-    w = (0, ActivePromotionHookApi.f)(),
+    w = ActivePromotionHook_f(),
     y = async () => {
       try {
         b.current = await initializePaddle({
-          environment: (0, RuntimeEnvironmentSection1.V)(),
-          token: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
+          environment: RuntimeEnvironment_V(),
+          token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
           eventCallback: function (e) {
             if ("checkout.completed" === e.name) {
               let t = e.data?.transaction_id;
@@ -51,20 +63,20 @@ export function LicensePricing({
           }
         });
       } catch (error) {
-        window.alert(Locale.f._(tA)), console.error("Failed to load Paddle", error), SentryBrowser.y(error);
+        window.alert(CoreI18n._(tA)), console.error("Failed to load Paddle", error), captureException(error);
       }
     },
     k = React.useEffectEvent(() => y());
   React.useEffect(() => {
-    k(), (0, LocalizationSection1.p)(), (0, AccountSection1.f)("show-pricing-page", {
+    k(), Localization_p(), Account_f("show-pricing-page", {
       [tf]: tb(tf),
       [tg]: tj(tg)
     });
   }, []);
   let N = e => {
       let t, s;
-      if (!(0, RuntimeEnvironmentApi.m)(window.location.origin)) {
-        window.location.href = `${(0, RuntimeEnvironmentApi.V)()}/buy`;
+      if (!RuntimeEnvironment_m(window.location.origin)) {
+        window.location.href = `${RuntimeEnvironment_V2()}/buy`;
         return;
       }
       let n = (t = document.cookie.match(/(?:^|;\s*)tm_referral=([^;]+)/)) ? decodeURIComponent(t[1]) : null,
@@ -82,7 +94,7 @@ export function LicensePricing({
           ...(l ? {
             tmReferralCode: l
           } : {}),
-          ...(0, LocalizationSection1.K)(),
+          ...Localization_K(),
           ...(o ? {
             [tf]: o
           } : {}),
@@ -111,20 +123,20 @@ export function LicensePricing({
       {[licenseKey2 && onChangeLicenseKey && !d ? <section className={"text-center space-y-2 border-b border-slate-900/10 pb-12 pt-8 border-dashed dark:border-white/10"}>
             {[<div className={"space-y-2 text-sm text-center"}>
                 {[<h2 className={"text-3xl sm:text-4xl font-semibold"}>
-                    {C ? <Translation.O id={"XZFk-E"} /> : <Translation.O id={"ivQI97"} />}
+                    {C ? <Trans id={"XZFk-E"} /> : <Trans id={"ivQI97"} />}
                   </h2>, <div className={"text-slate-600 dark:text-slate-300 space-x-1"}>
-                    {[<Translation.O id={"WQv9_K"} values={{
+                    {[<Trans id={"WQv9_K"} values={{
             0: licenseKey2.slice(-4)
           }} components={{
             0: <code />
           }} />, <button data-element-id={"pricing-change-license-key-button"} onClick={onChangeLicenseKey} className={"text-blue-600 hover:underline dark:text-blue-400 font-semibold transition-all inline-block"}>
-                        {["(", <Translation.O id={"o-XJ9D"} />, ")"]}
+                        {["(", <Trans id={"o-XJ9D"} />, ")"]}
                       </button>]}
                   </div>]}
               </div>, licensePayload ? <div className={"space-y-4"}>
                   {[<div>
-                      {<Translation.O id={"2LLYJB"} values={{
-            0: (0, ChatUtilitiesApi.O7)(licensePayload?.payload?.plan || "?")
+                      {<Trans id={"2LLYJB"} values={{
+            0: ChatUtilities_O7(licensePayload?.payload?.plan || "?")
           }} components={{
             0: <b className={"text-green-600 dark:text-green-400"} />
           }} />}
@@ -134,7 +146,7 @@ export function LicensePricing({
           y();
         }, 500);
       }} className={"!text-sm"}>
-                {[<Translation.O id={"FfwaxB"} />, <ArrowRightIcon className={"w-4 h-4"} />]}
+                {[<Trans id={"FfwaxB"} />, <ArrowRightIcon className={"w-4 h-4"} />]}
               </ThemedButton>]}
           </section> : renderPricingPlanItem({
       showBranding,
@@ -150,33 +162,33 @@ export function LicensePricing({
     }), <section className={"mt-12 relative -mx-4 sm:-mx-6 overflow-hidden"}>
           {[<div className={"absolute inset-0 bg-[url('/assets/landing-page/hero-bg.webp')] bg-cover bg-center -scale-y-100 dark:hidden"} aria-hidden={"true"} />, <div className={"absolute inset-0 bg-[url('/assets/marketing/dark-hero-bg.webp')] bg-cover bg-center -scale-y-100 dark:block hidden"} aria-hidden={"true"} />, <div className={"relative px-6 flex flex-col gap-8"}>
               {[<h2 className={"text-2xl sm:text-3xl font-semibold text-center"}>
-                  {[<Translation.O id={"fq0Gc0"} />, <span className={"inline-block"}>
-                      {<Translation.O id={"jkbHit"} />}
+                  {[<Trans id={"fq0Gc0"} />, <span className={"inline-block"}>
+                      {<Trans id={"jkbHit"} />}
                     </span>]}
                 </h2>, <ReviewRatings />, <div className={"mx-auto w-full min-w-0 flow-root"}>
-                  {[<div className={(0, ChatUtilitiesApi.joinClassNames)(!x && customerReviews.length > 8 ? "max-h-[80rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" : "", "relative z-10")}>
+                  {[<div className={joinClassNames(!x && customerReviews.length > 8 ? "max-h-[80rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" : "", "relative z-10")}>
                       {<div className={"columns-1 sm:columns-2 gap-4"}>
                           {(x ? customerReviews : customerReviews.slice(0, 10)).map((e, t) => <TestimonialShowSourceView testimonial={e} key={t} />)}
                         </div>}
                     </div>, customerReviews.length > 8 ? <div className={"mt-4 relative z-10 flex justify-center"}>
                         {<ThemedButton data-element-id={"pricing-testimonials-toggle-button"} theme={"transparent"} className={"!text-sm"} aria-expanded={x} onClick={() => p(e => !e)}>
-                            {[x ? <Translation.O id={"6lGV3K"} /> : <Translation.O id={"EBL9TK"} />, <WidthHeightView3 className={(0, ChatUtilitiesApi.joinClassNames)(x ? "rotate-180" : "", "w-4 h-4 transition-transform")} />]}
+                            {[x ? <Trans id={"6lGV3K"} /> : <Trans id={"EBL9TK"} />, <WidthHeightView3 className={joinClassNames(x ? "rotate-180" : "", "w-4 h-4 transition-transform")} />]}
                           </ThemedButton>}
                       </div> : null]}
                 </div>]}
             </div>]}
         </section>, <section>{<LicenseCostComparison />}</section>, <section className={"mt-24 space-y-8"}>
           {[<h2 className={"sm:text-center text-start text-3xl sm:text-4xl font-semibold"}>
-              {<Translation.O id={"ZR-NTl"} />}
+              {<Trans id={"ZR-NTl"} />}
             </h2>, <div className={"flex flex-col gap-4"}>
               {[<div className={"p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 sm:flex sm:flex-row sm:items-center sm:justify-between sm:gap-4"}>
                   {[<div className={"contents sm:block sm:space-y-2"}>
                       {[<div className={"flex flex-col gap-2"}>
                           {[<ApiKeyIcon className={"w-5 h-5 text-green-600 dark:text-green-400"} />, <h3 className={"text-lg sm:text-xl font-semibold whitespace-nowrap sm:whitespace-normal"}>
-                              {<Translation.O id={"HttmMg"} />}
+                              {<Trans id={"HttmMg"} />}
                             </h3>]}
                         </div>, <div className={"col-span-2 row-start-2 sm:col-auto sm:row-auto text-sm text-slate-600 dark:text-slate-300"}>
-                          {<Translation.O id={"9IfllE"} components={{
+                          {<Trans id={"9IfllE"} components={{
                 0: <b className={"text-slate-900 dark:text-white"} />,
                 1: <b className={"text-slate-900 dark:text-white"} />,
                 2: <b className={"text-slate-900 dark:text-white"} />
@@ -185,7 +197,7 @@ export function LicensePricing({
                     </div>, <div className={"contents sm:flex sm:w-full sm:flex-col sm:gap-2 sm:max-w-[200px] sm:items-end"}>
                       {[<div className={"col-start-2 row-start-1 sm:col-auto sm:row-auto flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1"}>
                           {[<span className={"shrink-0 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 px-1.5 py-0.5 text-[11px] sm:text-xs font-semibold text-white border border-pink-400 whitespace-nowrap"}>
-                              {["-", discountPercentage(licensePrice), "% ", <Translation.O id={"Bdtwnw"} />]}
+                              {["-", discountPercentage(licensePrice), "% ", <Trans id={"Bdtwnw"} />]}
                             </span>, <span className={"text-3xl font-bold"}>
                               {["$", licensePrice.price]}
                             </span>, <span className={"relative text-base font-medium text-slate-600 dark:text-slate-300"}>
@@ -195,42 +207,42 @@ export function LicensePricing({
               N({
                 name: "Bulk License",
                 id: "bulk_license",
-                paddlePriceID: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_BULK_PRICE_ID
+                paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_BULK_PRICE_ID
               });
             }}>
-                          {<Translation.O id={"HK09MK"} />}
+                          {<Trans id={"HK09MK"} />}
                         </ThemedButton>, <PromotionView className={"sm:mx-0 mx-auto col-span-2 row-start-4 sm:col-auto sm:row-auto text-xs"} />]}
                     </div>]}
                 </div>, <div className={"p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"}>
                   {[<div className={"space-y-2"}>
                       {[<UserGroupIcon className={"w-5 h-5 text-blue-600 dark:text-blue-400"} />, <h3 className={"text-lg sm:text-xl font-semibold"}>
-                          {["TypingMind ", <Translation.O id={"Ank_43"} />]}
+                          {["TypingMind ", <Trans id={"Ank_43"} />]}
                         </h3>, <div className={"text-sm text-slate-600 dark:text-slate-300"}>
-                          {<Translation.O id={"Ix4ZTb"} components={{
+                          {<Trans id={"Ix4ZTb"} components={{
                 0: <b className={"text-slate-900 dark:text-white"} />,
                 1: <b className={"text-slate-900 dark:text-white"} />
               }} />}
                         </div>]}
                     </div>, <div className={"flex w-full flex-col gap-2 items-start w-full sm:max-w-[155px] sm:items-end"}>
                       {<ThemedButton data-element-id={"pricing-custom-link"} as={"a"} theme={"slate"} className={"w-full"} href={localizeHref("https://custom.typingmind.com")} target={"_blank"}>
-                          {<Translation.O id={"DMAOgZ"} />}
+                          {<Trans id={"DMAOgZ"} />}
                         </ThemedButton>}
                     </div>]}
                 </div>]}
             </div>]}
         </section>, <section className={"mt-24 text-white p-4 sm:p-10 flex flex-col gap-4 text-center rounded-3xl bg-[url('/assets/landing-page/cta-bg.webp')] bg-cover bg-top"}>
           {[<h3 className={"text-center text-xl sm:text-2xl font-semibold"}>
-              {<Translation.O id={"h902gP"} />}
+              {<Trans id={"h902gP"} />}
             </h3>, <p className={"text-sm font-medium"}>
-              {<Translation.O id={"3-bTLm"} components={{
+              {<Trans id={"3-bTLm"} components={{
           0: <b />
         }} />}
             </p>, <ThemedButton data-element-id={"pricing-changelog-link"} theme={"white"} className={"!text-sm w-fit mx-auto"} target={"_blank"} as={"a"} href={localizeHref("https://www.typingmind.com/changelog")}>
-              {<Translation.O id={"wSbUOV"} />}
+              {<Trans id={"wSbUOV"} />}
             </ThemedButton>]}
         </section>, <section className={"mt-24 sm:p-2 flex flex-col gap-8"}>
           {[<h2 className={"text-3xl sm:text-4xl font-semibold text-center"}>
-              {<Translation.O id={"I8g_BK"} />}
+              {<Trans id={"I8g_BK"} />}
             </h2>, <div className={"w-full columns-1 gap-x-10 sm:columns-2"}>
               {pricingSections.map(e => <div className={"mb-6 break-inside-avoid cursor-default text-start"} key={e.title.id}>
                   {[<h3 className={"pb-1 text-xs font-semibold text-slate-500 dark:text-slate-400"}>
@@ -242,7 +254,7 @@ export function LicensePricing({
                               </span> : e.logos ? <span className={"flex shrink-0 items-center gap-1"}>
                                 {e.logos.map(e => e.icon ? <e.icon aria-hidden={"true"} className={"h-4 w-4 shrink-0 text-slate-600 dark:text-slate-300"} width={"100%"} height={"100%"} key={e.alt} /> : e.flag ? <span title={i18n._(e.alt)} key={e.flag}>
                                       {e.flag}
-                                    </span> : e.text ? <span className={(0, ChatUtilitiesApi.joinClassNames)(e.color, "rounded px-1.5 py-[0.5px] text-[8px] font-semibold uppercase")} key={e.text}>
+                                    </span> : e.text ? <span className={joinClassNames(e.color, "rounded px-1.5 py-[0.5px] text-[8px] font-semibold uppercase")} key={e.text}>
                                       {e.text}
                                     </span> : <NameAltView name={e.sprite} alt={e.alt} className={"block h-4 w-4 shrink-0 overflow-hidden rounded-full bg-white"} key={e.alt} />)}
                               </span> : <e.icon aria-hidden={"true"} className={"h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500"} width={"100%"} height={"100%"} />]}
@@ -251,7 +263,7 @@ export function LicensePricing({
                 </div>)}
             </div>, <div className={"flex justify-center -mt-6"}>
               {<a data-element-id={"pricing-feature-list-link"} href={"https://docs.typingmind.com/feature-list"} target={"_blank"} className={"flex items-center justify-center gap-1 w-fit font-medium text-blue-600 dark:text-blue-400 mx-auto hover:underline text-center transition-all"}>
-                  {[<Translation.O id={"EVqBJV"} />, <ArrowRightIcon className={"h-4 w-4 shrink-0"} />]}
+                  {[<Trans id={"EVqBJV"} />, <ArrowRightIcon className={"h-4 w-4 shrink-0"} />]}
                 </a>}
             </div>]}
         </section>, <div className={"mt-24"}>{<ShowTitleView showTitle={true} />}</div>, <PricingTooltip />]}

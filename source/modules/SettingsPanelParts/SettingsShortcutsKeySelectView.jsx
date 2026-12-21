@@ -1,59 +1,61 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { useKeyboardShortcuts2, ChatUtilitiesApi, LinguiReact, tk } from "../SettingsPanel.jsx";
+import { useKeyboardShortcuts2, tk } from "../SettingsPanel.jsx";
+import { keyboardShortcuts, isMacOS } from "../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 export const SettingsShortcutsKeySelectView = () => {
-  let [keyboardShortcuts2, setKeyboardShortcuts2] = useKeyboardShortcuts2(ChatUtilitiesApi.keyboardShortcuts);
-  (0, MountEffectHook)(() => {
+  let [keyboardShortcuts2, setKeyboardShortcuts2] = useKeyboardShortcuts2(keyboardShortcuts);
+  MountEffectHook(() => {
     let t = {
-      ...ChatUtilitiesApi.keyboardShortcuts,
+      ...keyboardShortcuts,
       ...keyboardShortcuts2
     };
     Object.keys(t).length !== Object.keys(keyboardShortcuts2).length && setKeyboardShortcuts2(t);
   });
-  let l = (0, ChatUtilitiesApi.isMacOS)();
+  let l = isMacOS();
   return <div>
         {[<div className={"block md:hidden p-4 text-center text-xs text-gray-500"}>
-            {<LinguiReact.O id={"DVMnO1"} />}
+            {<Trans id={"DVMnO1"} />}
           </div>, <div className={"space-y-4 my-4 hidden md:block"}>
             {<div className={"grid grid-cols-2 items-center justify-start gap-2"}>
                 {[{
-          label: <LinguiReact.O id={"s19V4z"} />,
+          label: <Trans id={"s19V4z"} />,
           field: "search",
           modifierKeys: l ? "⌘" : "Ctrl"
         }, {
-          label: <LinguiReact.O id={"6poLt9"} />,
+          label: <Trans id={"6poLt9"} />,
           field: "sidebar",
           modifierKeys: l ? "⌘" : "Ctrl"
         }, {
-          label: <LinguiReact.O id={"q2-WzE"} />,
+          label: <Trans id={"q2-WzE"} />,
           field: "newChat",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }, {
-          label: <LinguiReact.O id={"kQlJyC"} />,
+          label: <Trans id={"kQlJyC"} />,
           field: "resetChat",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }, {
-          label: <LinguiReact.O id={"6exX-8"} />,
+          label: <Trans id={"6exX-8"} />,
           field: "regenerate",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }, {
-          label: <LinguiReact.O id={"Blz3jW"} />,
+          label: <Trans id={"Blz3jW"} />,
           field: "clearContext",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }, {
-          label: <LinguiReact.O id={"VbbNWn"} />,
+          label: <Trans id={"VbbNWn"} />,
           field: "togglePlugins",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }, {
-          label: <LinguiReact.O id={"TZ5uLO"} />,
+          label: <Trans id={"TZ5uLO"} />,
           field: "copyLastMessage",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }, {
-          label: <LinguiReact.O id={"z6JOyi"} />,
+          label: <Trans id={"z6JOyi"} />,
           field: "openVoiceInput",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }, {
-          label: <LinguiReact.O id={"EolpPL"} />,
+          label: <Trans id={"EolpPL"} />,
           field: "toggleTempChat",
           modifierKeys: l ? "⌘ + ⌥" : "Ctrl + Alt"
         }].map(l => <React.Fragment key={l.field}>
@@ -69,7 +71,7 @@ export const SettingsShortcutsKeySelectView = () => {
             type: l.field,
             value: e.target.value
           })}>
-                        {[<option value={""}>{<LinguiReact.O id={"EdQY6l"} />}</option>, tk.map(e => <option value={e} key={e}>
+                        {[<option value={""}>{<Trans id={"EdQY6l"} />}</option>, tk.map(e => <option value={e} key={e}>
                               {[l.modifierKeys, " + ", e]}
                             </option>)]}
                       </select>]}

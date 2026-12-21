@@ -10,7 +10,12 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { OverlappingSquaresIcon } from "../../icons/OverlappingSquaresIcon.jsx";
 import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import { ChatUtilitiesApi, ModelAndProviderIconsApi, LinguiReact, ej, HeadlessuiReact, ChatStorageSection13 } from "../../Models.jsx";
+import { ej } from "../../Models.jsx";
+import { ChatStorage_f4 } from "../../ChatStorage.jsx";
+import { ModelAndProviderIcons_f } from "../../providers/ModelAndProviderIcons.jsx";
+import { joinClassNames } from "../../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
+import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderModelsDetailEditButton({
@@ -43,60 +48,60 @@ export function renderModelsDetailEditButton({
 }) {
   return <div className={"gap-4 py-4 @container bg-slate-50 dark:bg-white/5 flex flex-col sm:h-full w-full rounded-xl"}>
       {[<div className={"px-4 antialiased"}>
-          {[<div className={(0, ChatUtilitiesApi.joinClassNames)("flex justify-between gap-4 flex-wrap items-center")}>
+          {[<div className={joinClassNames("flex justify-between gap-4 flex-wrap items-center")}>
               {[<div className={"flex items-center justify-start gap-2"}>
-                  {[<ModelAndProviderIconsApi.f model={modelInfo.id} defaultURL={modelInfo.iconUrl} size={"rounded-small"} />, <div className={"flex items-center gap-2"}>
+                  {[<ModelAndProviderIcons_f model={modelInfo.id} defaultURL={modelInfo.iconUrl} size={"rounded-small"} />, <div className={"flex items-center gap-2"}>
                       {[<span className={"text-sm sm:text-base font-semibold"}>
                           {modelInfo.title}
                         </span>, isDefault ? <div className={"cursor-default flex items-center gap-1 ps-1.5 pe-2 py-1 bg-green-100 text-green-700 rounded-full dark:bg-green-500/20 dark:text-green-200"}>
                             {[<CheckIcon className={"w-4 h-4"} />, <span className={"text-xs font-semibold"}>
-                                {<LinguiReact.O id={"ovBPCi"} />}
+                                {<Trans id={"ovBPCi"} />}
                               </span>]}
                           </div> : null]}
                     </div>]}
                 </div>, <div className={"flex items-center gap-1"}>
                   {[modelInfo.source || modelInfo.system ? null : <div className={"flex items-center gap-1"}>
-                        {[<button data-element-id={"models-detail-edit-button"} onClick={onEdit} type={"submit"} className={(0, ChatUtilitiesApi.joinClassNames)("w-10", ej)} data-tooltip-id={"global"} data-tooltip-content={b({
+                        {[<button data-element-id={"models-detail-edit-button"} onClick={onEdit} type={"submit"} className={joinClassNames("w-10", ej)} data-tooltip-id={"global"} data-tooltip-content={b({
               id: "ePK91l"
             })} disabled={O || updateModelSettingLoading}>
                             {<EditPencilIcon className={"w-5 h-5"} />}
-                          </button>, <button data-element-id={"models-detail-duplicate-button"} disabled={O || updateModelSettingLoading} onClick={T} className={(0, ChatUtilitiesApi.joinClassNames)("w-10", ej)} data-tooltip-id={"global"} data-tooltip-content={b({
+                          </button>, <button data-element-id={"models-detail-duplicate-button"} disabled={O || updateModelSettingLoading} onClick={T} className={joinClassNames("w-10", ej)} data-tooltip-id={"global"} data-tooltip-content={b({
               id: "euc6Ns"
             })}>
                             {<OverlappingSquaresIcon className={"w-5 h-5"} />}
-                          </button>, <ConfirmationButton data-element-id={"models-detail-delete-button"} onConfirmed={onDelete} type={"submit"} className={(0, ChatUtilitiesApi.joinClassNames)("px-2.5", ej)} data-tooltip-id={"global"} data-tooltip-content={b({
+                          </button>, <ConfirmationButton data-element-id={"models-detail-delete-button"} onConfirmed={onDelete} type={"submit"} className={joinClassNames("px-2.5", ej)} data-tooltip-id={"global"} data-tooltip-content={b({
               id: "cnGeoo"
             })} disabled={O || updateModelSettingLoading}>
                             {<TrashIcon className={"w-5 h-5"} />}
                           </ConfirmationButton>]}
                       </div>, <div className={"flex"}>
-                      {[U ? <ThemedButton data-element-id={"models-detail-set-default-button"} onClick={onSetDefault} theme={"slate"} size={"size10"} className={(0, ChatUtilitiesApi.joinClassNames)("w-fit whitespace-nowrap", showAddMultipleModelsAsDefault ? "!rounded-e-none !px-3" : "")} disabled={O || updateModelSettingLoading} data-tooltip-id={"global"} data-tooltip-content={b({
+                      {[U ? <ThemedButton data-element-id={"models-detail-set-default-button"} onClick={onSetDefault} theme={"slate"} size={"size10"} className={joinClassNames("w-fit whitespace-nowrap", showAddMultipleModelsAsDefault ? "!rounded-e-none !px-3" : "")} disabled={O || updateModelSettingLoading} data-tooltip-id={"global"} data-tooltip-content={b({
               id: "5ofznM"
             })}>
-                            {[<CheckIcon className={"w-5 h-5 shrink-0"} />, multiModelsSelected ? <LinguiReact.O id={"IRsEme"} /> : <LinguiReact.O id={"PPcets"} />]}
-                          </ThemedButton> : null, U && showAddMultipleModelsAsDefault ? <HeadlessuiReact.k data-element-id={"models-detail-multi-default-menu"} as={"div"} className={"relative flex border-s border-gray-200"}>
-                            {[<HeadlessuiReact.b data-element-id={"models-detail-multi-default-menu-button"} as={React.Fragment}>
+                            {[<CheckIcon className={"w-5 h-5 shrink-0"} />, multiModelsSelected ? <Trans id={"IRsEme"} /> : <Trans id={"PPcets"} />]}
+                          </ThemedButton> : null, U && showAddMultipleModelsAsDefault ? <Menu data-element-id={"models-detail-multi-default-menu"} as={"div"} className={"relative flex border-s border-gray-200"}>
+                            {[<MenuButton data-element-id={"models-detail-multi-default-menu-button"} as={React.Fragment}>
                                 {<ThemedButton data-element-id={"models-detail-multi-default-menu-button"} disabled={O || updateModelSettingLoading} theme={"slate"} size={"size10"} className={"w-fit whitespace-nowrap rounded-s-none !px-3"}>
                                     {[<span className={"sr-only"}>
-                                        {<LinguiReact.O id={"2Tlx3a"} />}
+                                        {<Trans id={"2Tlx3a"} />}
                                       </span>, <ChevronDownIcon className={"w-5 h-5"} />]}
                                   </ThemedButton>}
-                              </HeadlessuiReact.b>, <HeadlessuiReact.e data-element-id={"models-detail-multi-default-menu-items"} anchor={"bottom end"} className={"z-50 mt-1 ring-1 ring-slate-200 dark:ring-white/[15%] rounded-xl bg-white shadow-lg focus:outline-none p-1 flex flex-col gap-1 dark:bg-[--main-dark-popup-color]"}>
-                                {<HeadlessuiReact.d as={React.Fragment}>
-                                    {<button data-element-id={"models-detail-multi-default-toggle-menu-item"} onClick={onToggleMultiDefault} className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-start antialiased transition-colors text-slate-900 dark:text-white", "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20")}>
+                              </MenuButton>, <MenuItems data-element-id={"models-detail-multi-default-menu-items"} anchor={"bottom end"} className={"z-50 mt-1 ring-1 ring-slate-200 dark:ring-white/[15%] rounded-xl bg-white shadow-lg focus:outline-none p-1 flex flex-col gap-1 dark:bg-[--main-dark-popup-color]"}>
+                                {<MenuItem as={React.Fragment}>
+                                    {<button data-element-id={"models-detail-multi-default-toggle-menu-item"} onClick={onToggleMultiDefault} className={joinClassNames("flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-start antialiased transition-colors text-slate-900 dark:text-white", "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20")}>
                                         {isDefault ? <ReactJsxRuntime.Fragment>
                                             {[<MinusIcon className={"w-4 h-4"} />, <span>
-                                                {<LinguiReact.O id={"nBSNmR"} />}
+                                                {<Trans id={"nBSNmR"} />}
                                               </span>, " "]}
                                           </ReactJsxRuntime.Fragment> : <ReactJsxRuntime.Fragment>
-                                            {[<ChatStorageSection13.f className={"w-4 h-4"} />, <span>
-                                                {<LinguiReact.O id={"YWFuGJ"} />}
+                                            {[<ChatStorage_f4 className={"w-4 h-4"} />, <span>
+                                                {<Trans id={"YWFuGJ"} />}
                                               </span>]}
                                           </ReactJsxRuntime.Fragment>}
                                       </button>}
-                                  </HeadlessuiReact.d>}
-                              </HeadlessuiReact.e>]}
-                          </HeadlessuiReact.k> : null]}
+                                  </MenuItem>}
+                              </MenuItems>]}
+                          </Menu> : null]}
                     </div>]}
                 </div>]}
             </div>, <TabBar data-element-id={"models-detail-tab-list"} tabList={v} selectedTab={selectedTab} setSelectedTab={setSelectedTab} disabled={O || updateModelSettingLoading} />]}
@@ -153,9 +158,9 @@ export function renderModelsDetailEditButton({
                                 </div>]}
                             </div>), showModelPricing ? <div className={"w-full max-w-md grid grid-cols-3 gap-4"}>
                               {[<p className={"text-slate-600 dark:text-slate-400 col-span-1"}>
-                                  {[<LinguiReact.O id={"aHCEmh"} />, <span className={"text-[11px]"}>
+                                  {[<Trans id={"aHCEmh"} />, <span className={"text-[11px]"}>
                                       {[" ", <span dir={"auto"}>
-                                          {<LinguiReact.O id={"QRzxq5"} />}
+                                          {<Trans id={"QRzxq5"} />}
                                         </span>]}
                                     </span>]}
                                 </p>, <div className={"font-medium text-slate-900 dark:text-white"}>
@@ -189,8 +194,8 @@ export function renderModelsDetailEditButton({
                     tooltip: D?.cache_read_tooltip,
                     id: "cache_read_price"
                   }) : null]}
-                                      </div> : <LinguiReact.O id={"OJx3wK"} /> : <ReactJsxRuntime.Fragment>
-                                      {modelInfo?.pricePerMillionTokens?.prompt === 0 && modelInfo?.pricePerMillionTokens?.completion === 0 ? <LinguiReact.O id={"2POOFK"} /> : modelInfo?.pricePerMillionTokens?.prompt || modelInfo?.pricePerMillionTokens?.completion ? <div className={"flex items-center gap-4"}>
+                                      </div> : <Trans id={"OJx3wK"} /> : <ReactJsxRuntime.Fragment>
+                                      {modelInfo?.pricePerMillionTokens?.prompt === 0 && modelInfo?.pricePerMillionTokens?.completion === 0 ? <Trans id={"2POOFK"} /> : modelInfo?.pricePerMillionTokens?.prompt || modelInfo?.pricePerMillionTokens?.completion ? <div className={"flex items-center gap-4"}>
                                           {[modelInfo?.pricePerMillionTokens?.prompt ? P({
                       price: modelInfo?.pricePerMillionTokens.prompt?.toLocaleString(),
                       label: b({
@@ -204,23 +209,23 @@ export function renderModelsDetailEditButton({
                       }),
                       id: "output_price"
                     }) : null]}
-                                        </div> : <LinguiReact.O id={"OJx3wK"} />}
+                                        </div> : <Trans id={"OJx3wK"} />}
                                     </ReactJsxRuntime.Fragment>}
                                 </div>]}
                             </div> : null, <div className={"flex gap-4"}>
                             {[<p className={"text-slate-600 dark:text-slate-400 w-[139px]"}>
-                                {<LinguiReact.O id={"PpZkda"} />}
+                                {<Trans id={"PpZkda"} />}
                               </p>, <div className={"grid grid-cols-2 @[550px]:grid-cols-3 gap-2"}>
                                 {E.map(e => {
                   let _Views = e.icon;
                   return <div className={"flex items-center gap-2 cursor-default"} key={e.label}>
-                                      {[<span className={(0, ChatUtilitiesApi.joinClassNames)("p-1 rounded-md", e.isSupported ? "bg-blue-100 text-blue-600 dark:bg-blue-800 dark:text-blue-200" : "bg-neutral-200 text-neutral-400 dark:bg-neutral-600")} aria-label={e.isSupported ? b({
+                                      {[<span className={joinClassNames("p-1 rounded-md", e.isSupported ? "bg-blue-100 text-blue-600 dark:bg-blue-800 dark:text-blue-200" : "bg-neutral-200 text-neutral-400 dark:bg-neutral-600")} aria-label={e.isSupported ? b({
                       id: "LLMkAZ"
                     }) : b({
                       id: "Q6cB11"
                     })}>
                                           {e.isSupported ? <_Views className={"w-3.5 h-3.5"} /> : <CloseIcon className={"w-3.5 h-3.5"} />}
-                                        </span>, <span className={(0, ChatUtilitiesApi.joinClassNames)("text-sm", e.isSupported ? "text-slate-900 dark:text-white" : "text-neutral-400 dark:text-neutral-500")}>
+                                        </span>, <span className={joinClassNames("text-sm", e.isSupported ? "text-slate-900 dark:text-white" : "text-neutral-400 dark:text-neutral-500")}>
                                           {e.label}
                                         </span>]}
                                     </div>;
@@ -228,7 +233,7 @@ export function renderModelsDetailEditButton({
                               </div>]}
                           </div>, L.length > 0 ? <div className={"flex gap-4"}>
                               {[<p className={"text-slate-600 dark:text-slate-400 w-[139px]"}>
-                                  {<LinguiReact.O id={"7rAV9D"} />}
+                                  {<Trans id={"7rAV9D"} />}
                                 </p>, <div className={"flex flex-wrap gap-2"}>
                                   {L.map(e => <div className={"flex items-center gap-2 cursor-default"} key={e.id}>
                                       {[<span className={"p-1 rounded-md bg-green-100 dark:bg-green-800"}>
@@ -240,10 +245,10 @@ export function renderModelsDetailEditButton({
                                 </div>]}
                             </div> : null, modelInfo.source || modelInfo.system ? null : <div className={"max-w-md w-full grid grid-cols-3 gap-4"}>
                               {[<p className={"text-slate-600 dark:text-slate-400 col-span-1"}>
-                                  {<LinguiReact.O id={"XDMosx"} />}
+                                  {<Trans id={"XDMosx"} />}
                                 </p>, <div className={"col-span-2"}>
                                   {<button data-element-id={"models-detail-json-toggle-button"} onClick={() => M(!A)} className={"text-blue-600 hover:underline font-semibold dark:text-blue-500"}>
-                                      {A ? <LinguiReact.O id={"OSyEAt"} /> : <LinguiReact.O id={"Y6SK9K"} />}
+                                      {A ? <Trans id={"OSyEAt"} /> : <Trans id={"Y6SK9K"} />}
                                     </button>}
                                 </div>]}
                             </div>]}

@@ -11,7 +11,7 @@ The objective is an independent, editable Next.js app, not a wrapper or a decomp
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
-| Active application | `source/` | 857 JSX modules, 862 files in the audited tree, 0 audit issues. Promoted from candidate `e` (digest `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c`; `c` was `c9cbd468…bd4`). |
+| Active application | `source/` | 857 JSX modules, 862 files in the audited tree, 0 audit issues. Equals the output of regeneration `h` (digest `c8a5c69ae57613358aab9df27ac97915ddb3b51bdaefa880155ba0f1c94203a1`; earlier: `e` was `3c983228…`, `c` was `c9cbd468…`). See section 12. |
 | Verified candidate | none pending | Candidate `c` is now the active source. Earlier `pass1` is superseded. |
 | Latest tools | `scripts/` | New role names, auth-header mapping and the extended tidy step are all used by the active source. |
 
@@ -155,9 +155,22 @@ Full evidence, with matched, mismatched and unverified items kept apart, is in `
 - **Reproducibility.** A fourth run (`d2`) reproduced `c` byte for byte. After naming the generic views (`scripts/roles.json`) candidate `e` was generated, built, audited (862 files, 0 issues) and parity-tested, then promoted. Digest `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c`. Against `c` only identifiers and file names differ (normalised line multisets are identical).
 - **Parity test made stable.** `scripts/parity.mjs` waits for the same controls on both sides and checks that dark mode is applied before measuring. `scripts/startup.mjs` accepts `PORT`.
 - **New scripts.** `scripts/digest.mjs <source dir>` (content digest), `scripts/ledger.mjs` (module ledger into `docs/`), `scripts/inventory-payloads.mjs` (payload inventory into `docs/PAYLOADS.md`). `scripts/check-tree.mjs` now checks default and namespace imports, re-exports, dynamic imports, package imports and cycles.
-- **Tests.** `npm run test-unit` runs `tests/*.test.mjs`: auth-header, xlsx attachment text, regenerate guards, tidy fixtures, auditor fixtures and adapter fixtures (PowerPoint, PdfWorker, Font, MathStyles).
+- **Tests.** (46 at the latest checkpoint, see section 12.) `npm run test-unit` runs `tests/*.test.mjs`: auth-header, xlsx attachment text, regenerate guards, tidy fixtures, auditor fixtures and adapter fixtures (PowerPoint, PdfWorker, Font, MathStyles).
 - **xlsx.** Now `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` (the version in the bundle; 0.18.5 has advisories and 0.20.3 is not on npm). Installs need access to cdn.sheetjs.com. `@xmldom/xmldom` was added as a dev dependency for the PowerPoint fixture.
 - **Rollback rehearsal.** Done: `git checkout a761f57 -- source/modules source/recovery.json` gave digest `5071cf96…`; restoring gave `3c983228…`. The old tree was not rebuilt.
 - **Clean install** without `../src` passed earlier on candidate `c` (build, start, smoke test, dev edit). The committed tree `e` was then cloned fresh and re-checked: install, build, start, 49 landing buttons, audit 0 issues, unit tests 26 passed and 4 skipped (they need `../src`).
 - **Not done.** Splitting `ChatPage`, `ChatComposer`, `ChatUtilities`, `ModelResponseGenerator` and `ChatWorkspace` by ownership. Reasons are in `docs/EVIDENCE.md`. Naming of the other generic `WidthHeightView*`, `View#` files and the Account/Models local icons remains. The toolbox payloads are kept as assets pending an owner decision.
 - **Open dependency checks.** react-draggable and idb-keyval versions, and live-service behaviour, are unverified.
+
+## 12. Native-code passes, 2026-12-21 (night)
+
+Three generator passes now run after `check-tags` and before the final tidy. They turn webpack leftovers into plain ES modules. All are in `scripts/regenerate.mjs`, each with fixtures under `tests/`.
+
+- **unbag** (`scripts/unbag.mjs`): environment bags become direct reads.
+- **native-imports** (`scripts/native-imports.mjs`): `var X = XImport` alias chains and `(0, X.f)(...)` calls become named imports.
+- **named-exports** (`scripts/named-exports.mjs`): export tables named `*Api` and `*SectionN` become real named exports. It follows hub re-exports to the owning module, handles self reads, `import(...).then(m => m.Name)`, JSON/data modules with a `default` key, and `...t.exports` spread keys (read through the default import). Anything passed around whole, namespace-imported or computed keeps its table. Remaining: 52 `Api.member` or `SectionN.member` uses in 31 files. The pass prints reason counts (module re-exported or namespace-imported, bag passed or computed, key not convertible) when run on a copy of `source/modules`.
+- **check-tree** also audits `source/pages` and CSS imports when run as `node scripts/check-tree.mjs source`. `npm run audit-source` still checks `source/modules` only.
+- **Repeatability.** A second full run (`i`) gave the same digest as `h`. Regeneration `h` ran the whole pipeline (including these passes) from `../src` and passed build, audit, orphans and parity. Its tree was copied into `source/modules` and `source/recovery.json`. The previous live tree was an incremental application of the passes and differed (192 files, mostly import order and local names), so it was replaced rather than kept.
+- **Vendors fix.** `@dnd-kit/utilities` `CSS` is now imported as `r:CSS` in `scripts/vendors.mjs` and `SortableItem.jsx`. This was a latent defect in the earlier reconstruction, not in the original export.
+- **Tests.** `npm run test-unit`: 46 pass.
+- **Still open.** Splitting `ChatPage` and the other large files by ownership; row-level dispositions for the 114 not-emitted ledger rows and extra seeds for the 278 unreachable rows; live-service behaviour; the owner decision on the 28 toolbox payloads (kept as opaque assets).

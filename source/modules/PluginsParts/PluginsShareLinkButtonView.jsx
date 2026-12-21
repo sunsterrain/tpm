@@ -1,5 +1,13 @@
 import * as React from "react";
-import { LinguiReact, ChatRuntimeContextApi, ChatUtilitiesApi, JsCookie, td, PublicShareLinkPanelApi, FeatureUpgradeNoticeApi, ReactIconsLargeSolidPackApi, DynamicContextEndpointEditorSection1 } from "../Plugins.jsx";
+import { td } from "../Plugins.jsx";
+import { DynamicContextEndpointEditor_z } from "../agents/DynamicContextEndpointEditor.jsx";
+import { ReactIconsLargeSolidPack_h } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { FeatureUpgradeNotice_f } from "../account/FeatureUpgradeNotice.jsx";
+import { PublicShareLinkPanel_f } from "../chat/PublicShareLinkPanel.jsx";
+import { getApiOrigin } from "../ChatUtilities.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
 import { PluginsShareJsonCopyButtonView } from "./PluginsShareJsonCopyButtonView.jsx";
 export function PluginsShareLinkButtonView({
   plugin,
@@ -11,8 +19,8 @@ export function PluginsShareLinkButtonView({
     [o, c] = React.useState(""),
     {
       i18n
-    } = (0, LinguiReact.z)(),
-    m = (0, ChatRuntimeContextApi.s)(),
+    } = useLingui(),
+    m = ChatRuntimeContext_s(),
     [link, setLink] = React.useState(""),
     [deleteLink, setDeleteLink] = React.useState(""),
     [f, j] = React.useState(false),
@@ -20,7 +28,7 @@ export function PluginsShareLinkButtonView({
     v = async () => {
       d(true), c("");
       try {
-        let t = await fetch((0, ChatUtilitiesApi.getApiOrigin)(m.serverHostConfig?.orgURL) + "/api/shared_plugins", {
+        let t = await fetch(getApiOrigin(m.serverHostConfig?.orgURL) + "/api/shared_plugins", {
           body: JSON.stringify({
             plugin,
             isOrgAdmin
@@ -28,7 +36,7 @@ export function PluginsShareLinkButtonView({
           headers: {
             "Content-Type": "application/json",
             "x-license-token": m.lastVerifiedToken || "",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST"
         });
@@ -42,7 +50,7 @@ export function PluginsShareLinkButtonView({
           return;
         }
         let s = await t.json(),
-          a = (0, ChatUtilitiesApi.getApiOrigin)(m.serverHostConfig?.orgURL) + "/plugins/" + s.id;
+          a = getApiOrigin(m.serverHostConfig?.orgURL) + "/plugins/" + s.id;
         setLink(a), setDeleteLink(`${a}?delete=${s.deleteToken}`);
       } catch (error) {
         c(i18n._(td)), console.error(error);
@@ -51,23 +59,23 @@ export function PluginsShareLinkButtonView({
     };
   return <div>
       {[<h2 className={"text-xl font-semibold text-center"}>
-          {<LinguiReact.O id={"_9EVpH"} values={{
+          {<Trans id={"_9EVpH"} values={{
         0: plugin?.title
       }} />}
-        </h2>, link ? <PublicShareLinkPanelApi.f onOpenManageSharedLinks={onOpenManageSharedLinks} showManageSharedLinks={showManageSharedLinks} link={link} deleteLink={deleteLink} /> : f ? <PluginsShareJsonCopyButtonView plugin={plugin} /> : <div>
-            {[b ? <div className={"mt-2"}>{<FeatureUpgradeNoticeApi.f />}</div> : <div className={"text-lg font-semibold text-center"}>
-                  {<LinguiReact.O id={"2_52pb"} />}
+        </h2>, link ? <PublicShareLinkPanel_f onOpenManageSharedLinks={onOpenManageSharedLinks} showManageSharedLinks={showManageSharedLinks} link={link} deleteLink={deleteLink} /> : f ? <PluginsShareJsonCopyButtonView plugin={plugin} /> : <div>
+            {[b ? <div className={"mt-2"}>{<FeatureUpgradeNotice_f />}</div> : <div className={"text-lg font-semibold text-center"}>
+                  {<Trans id={"2_52pb"} />}
                 </div>, <div className={"my-4"}>
                 {<div className={"grid grid-cols-2 items-center gap-4"}>
                     {[<div className={"flex items-center justify-end"}>
                         {<button data-element-id={"plugins-share-link-button"} disabled={r || b} onClick={v} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<ReactIconsLargeSolidPackApi.h className={"h-5 w-5"} />, <span>{<LinguiReact.O id={"WNypG5"} />}</span>]}
+                            {[<ReactIconsLargeSolidPack_h className={"h-5 w-5"} />, <span>{<Trans id={"WNypG5"} />}</span>]}
                           </button>}
-                      </div>, <div>{<LinguiReact.O id={"xGQeda"} />}</div>, <div className={"flex items-center justify-end"}>
+                      </div>, <div>{<Trans id={"xGQeda"} />}</div>, <div className={"flex items-center justify-end"}>
                         {<button data-element-id={"plugins-share-json-button"} disabled={r || b} onClick={() => j(true)} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<DynamicContextEndpointEditorSection1.z className={"h-5 w-5"} />, <span>{<LinguiReact.O id={"B2Zb_F"} />}</span>]}
+                            {[<DynamicContextEndpointEditor_z className={"h-5 w-5"} />, <span>{<Trans id={"B2Zb_F"} />}</span>]}
                           </button>}
-                      </div>, <div>{<LinguiReact.O id={"nntTLt"} />}</div>]}
+                      </div>, <div>{<Trans id={"nntTLt"} />}</div>]}
                   </div>}
               </div>]}
           </div>, o ? <div className={"text-sm font-semibold text-red-500 text-center"}>

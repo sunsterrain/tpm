@@ -1,4 +1,13 @@
-import { TextDirectionHookApi, SidebarThemeHookApi, ApplicationConstantsApi, ChatGenerationEventsApi, mZ, Translation, mY, mz, Locale, HeadlessuiReact4, ChatUtilitiesApi, AccountSection6, HeadlessuiReact5, NewVersionAlertView } from "../ChatPage.jsx";
+import { mZ, mY, mz, NewVersionAlertView } from "../ChatPage.jsx";
+import { WidthHeightView7 } from "../Account.jsx";
+import { joinClassNames, isWideViewport } from "../ChatUtilities.jsx";
+import { ChatGenerationEvents_T, ChatGenerationEvents_w } from "../chat/ChatGenerationEvents.jsx";
+import { ApplicationConstants_$ } from "../state/ApplicationConstants.jsx";
+import { SidebarThemeHook_f } from "../state/SidebarThemeHook.jsx";
+import { TextDirectionHook_f } from "../i18n/TextDirectionHook.jsx";
+import { useLingui } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
+import { Popover, PopoverButton, PopoverPanel, Transition } from "@headlessui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.jsx";
@@ -9,11 +18,11 @@ export function ChangelogButton({
 }) {
   let {
       inlineEndPlace
-    } = (0, TextDirectionHookApi.f)(),
-    [n] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
+    } = TextDirectionHook_f(),
+    [n] = SidebarThemeHook_f(ApplicationConstants_$),
     i = function (e) {
       let [t, s] = React.useState(false);
-      return React.useEffect(() => (0, ChatGenerationEventsApi.T)() ? void s(true) : (0, ChatGenerationEventsApi.w)(() => s(true)), []), React.useEffect(() => {
+      return React.useEffect(() => ChatGenerationEvents_T() ? void s(true) : ChatGenerationEvents_w(() => s(true)), []), React.useEffect(() => {
         if (!e) return;
         let t = async () => {
             let t = window.localStorage.getItem(mZ),
@@ -36,7 +45,7 @@ export function ChangelogButton({
     }(currentVersion),
     {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     {
       updates,
       homeURL,
@@ -87,31 +96,31 @@ export function ChangelogButton({
       locale: i18n.locale
     });
   if (!showChangelog && !i) return null;
-  let m = i ? Locale.f._({
+  let m = i ? CoreI18n._({
       id: "XXMPw3"
-    }) : Locale.f._({
+    }) : CoreI18n._({
       id: "3ePd3I"
     }),
     x = showChangelog ? loadUpdates : void 0;
-  return <HeadlessuiReact4.V className={"relative flex items-center justify-center"}>
+  return <Popover className={"relative flex items-center justify-center"}>
       {({
       open
     }) => <ReactJsxRuntime.Fragment>
-          {[<HeadlessuiReact4.J aria-label={m} data-element-id={"workspace-changelog-button"} data-tooltip-id={"global"} data-tooltip-content={m} data-tooltip-hidden={open} data-tooltip-place={inlineEndPlace} onPointerEnter={x} onFocus={x} className={(0, ChatUtilitiesApi.joinClassNames)((({
+          {[<PopoverButton aria-label={m} data-element-id={"workspace-changelog-button"} data-tooltip-id={"global"} data-tooltip-content={m} data-tooltip-hidden={open} data-tooltip-place={inlineEndPlace} onPointerEnter={x} onFocus={x} className={joinClassNames((({
         sidebarTheme,
         open: t
       }) => "always-dark" === sidebarTheme ? t ? "text-white bg-white/20" : "text-white/70 sm:hover:bg-white/20" : t ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20" : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20")({
         sidebarTheme: n,
         open
       }), "relative flex h-9 w-9 shrink-0 cursor-default items-center justify-center rounded-[10px] transition-colors focus:outline-0")}>
-              {[<AccountSection6.f className={"h-[18px] w-[18px] shrink-0"} />, i ? <span className={"absolute bottom-1.5 end-1.5 flex h-2 w-2"}>
+              {[<WidthHeightView7 className={"h-[18px] w-[18px] shrink-0"} />, i ? <span className={"absolute bottom-1.5 end-1.5 flex h-2 w-2"}>
                     {[<span className={"absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75 motion-reduce:animate-none"} />, <span className={"relative inline-flex h-2 w-2 rounded-full bg-blue-500"} />]}
                   </span> : null]}
-            </HeadlessuiReact4.J>, <HeadlessuiReact5.I as={React.Fragment} beforeEnter={x} enter={"transition ease-out duration-200"} enterFrom={"opacity-0 translate-y-1"} enterTo={"opacity-100 translate-y-0"} leave={"transition ease-in duration-150"} leaveFrom={"opacity-100 translate-y-0"} leaveTo={"opacity-0 translate-y-1"}>
-              {<HeadlessuiReact4.P data-element-id={"workspace-changelog-panel"} anchor={(0, ChatUtilitiesApi.isWideViewport)() ? "right end" : "top end"} className={(0, ChatUtilitiesApi.joinClassNames)(small ? "md:[--anchor-gap:15px]" : "md:[--anchor-gap:25px]", "[--anchor-gap:20px] [--anchor-padding:8px] z-[70] flex w-[calc(100vw-16px)] flex-col rounded-2xl bg-white shadow-lg ring-1 ring-slate-200 focus:outline-none sm:w-[380px] dark:bg-[--main-dark-popup-color] dark:ring-white/[15%]")}>
+            </PopoverButton>, <Transition as={React.Fragment} beforeEnter={x} enter={"transition ease-out duration-200"} enterFrom={"opacity-0 translate-y-1"} enterTo={"opacity-100 translate-y-0"} leave={"transition ease-in duration-150"} leaveFrom={"opacity-100 translate-y-0"} leaveTo={"opacity-0 translate-y-1"}>
+              {<PopoverPanel data-element-id={"workspace-changelog-panel"} anchor={isWideViewport() ? "right end" : "top end"} className={joinClassNames(small ? "md:[--anchor-gap:15px]" : "md:[--anchor-gap:25px]", "[--anchor-gap:20px] [--anchor-padding:8px] z-[70] flex w-[calc(100vw-16px)] flex-col rounded-2xl bg-white shadow-lg ring-1 ring-slate-200 focus:outline-none sm:w-[380px] dark:bg-[--main-dark-popup-color] dark:ring-white/[15%]")}>
                   {showChangelog ? <WorkspaceUpdates updates={updates} homeURL={homeURL} loading={loading} error={error} onRetry={loadUpdates} newVersionAvailable={i} /> : <div className={"p-1.5"}>{<NewVersionAlertView />}</div>}
-                </HeadlessuiReact4.P>}
-            </HeadlessuiReact5.I>]}
+                </PopoverPanel>}
+            </Transition>]}
         </ReactJsxRuntime.Fragment>}
-    </HeadlessuiReact4.V>;
+    </Popover>;
 }

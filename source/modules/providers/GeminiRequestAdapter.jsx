@@ -1,64 +1,36 @@
-import { OpenAIChatCompletionsAdapterApi as OpenAIChatCompletionsAdapterApiImport } from "./OpenAIChatCompletionsAdapter.jsx";
-import { ClaudeRequestAdapterApi as ClaudeRequestAdapterApiImport } from "./ClaudeRequestAdapter.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { TextRangeExtractorSection1 as TextRangeExtractorSection1Import } from "../attachments/TextRangeExtractor.jsx";
-import * as SentryBrowserPackage from "@sentry/browser";
-const SentryBrowserImport = {
-  y: SentryBrowserPackage["captureException"],
-  T: SentryBrowserPackage["captureMessage"],
-  N: SentryBrowserPackage["setUser"],
-  K: SentryBrowserPackage["flush"]
-};
-import { ContextWindowTruncationApi as ContextWindowTruncationApiImport } from "../chat/ContextWindowTruncation.jsx";
-import * as LodashPackage from "lodash";
-const LodashImport = LodashPackage;
+import { md5Hash, getMessageText, tryParseJson } from "../ChatUtilities.jsx";
+import { v as TextRangeExtractor_v, R as TextRangeExtractor_R } from "../attachments/TextRangeExtractor.jsx";
+import { captureException } from "@sentry/browser";
+import { ContextWindowTruncation_o, ContextWindowTruncation_x } from "../chat/ContextWindowTruncation.jsx";
+import * as Lodash from "lodash";
 import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
-import { ClaudeRequestAdapterSection1 as ClaudeRequestAdapterSection1Import } from "./ClaudeRequestAdapter.jsx";
-import { ModelImageMimeSupportApi as ModelImageMimeSupportApiImport } from "./ModelImageMimeSupport.jsx";
-import { ContextWindowTruncationSection1 as ContextWindowTruncationSection1Import } from "../chat/ContextWindowTruncation.jsx";
-import { WebSearchActionLabelsApi as WebSearchActionLabelsApiImport } from "../chat/WebSearchActionLabels.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "../state/ApplicationConstants.jsx";
-import { OpenAIChatCompletionsAdapterSection2 as OpenAIChatCompletionsAdapterSection2Import } from "./OpenAIChatCompletionsAdapter.jsx";
+import { PublicNetworkAddressValidation_C } from "../state/PublicNetworkAddressValidation.jsx";
+import { handleMessagesFunctions, ClaudeRequestAdapter_Y } from "./ClaudeRequestAdapter.jsx";
+import { u as ModelImageMimeSupport_u } from "./ModelImageMimeSupport.jsx";
+import { ContextWindowTruncation_N } from "../chat/ContextWindowTruncation.jsx";
+import { WebSearchActionLabels_s, WebSearchActionLabels_w, WebSearchActionLabels_X } from "../chat/WebSearchActionLabels.jsx";
+import { ApplicationConstants_l, ApplicationConstants_Q, ApplicationConstants_E, p as ApplicationConstants_p } from "../state/ApplicationConstants.jsx";
+import { handleBodyModelParameters, W as OpenAIChatCompletionsAdapter_W } from "./OpenAIChatCompletionsAdapter.jsx";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
 import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "../attachments/AttachmentContentBuilders.jsx";
-import { AttachmentPromptFormatterApi as AttachmentPromptFormatterApiImport } from "../attachments/AttachmentPromptFormatter.jsx";
-import { OpenAIChatCompletionsAdapterSection3 as OpenAIChatCompletionsAdapterSection3Import } from "./OpenAIChatCompletionsAdapter.jsx";
+import "../attachments/AttachmentPromptFormatter.jsx";
 import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "../attachments/AttachmentTextExtraction.jsx";
-import { ProviderToolConstantsApi as ProviderToolConstantsApiImport } from "./ProviderToolConstants.jsx";
-import * as SentryBrowserPackage2 from "@sentry/browser";
-const SentryBrowserImport2 = {
-  f: SentryBrowserPackage2["metrics"]
-};
-import { OpenAIChatCompletionsAdapterSection1 as OpenAIChatCompletionsAdapterSection1Import } from "./OpenAIChatCompletionsAdapter.jsx";
+import { m as ProviderToolConstants_m, ProviderToolConstants_$, ProviderToolConstants_e, ProviderToolConstants_o } from "./ProviderToolConstants.jsx";
+import { v as OpenAIChatCompletionsAdapter_v } from "./OpenAIChatCompletionsAdapter.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "../ProviderCatalog.jsx";
-import { ClaudeRequestAdapterSection2 as ClaudeRequestAdapterSection2Import } from "./ClaudeRequestAdapter.jsx";
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "../state/RuntimeEnvironment.jsx";
-let GeminiRequestAdapterSection2;
-let GeminiRequestAdapterApi;
-let GeminiRequestAdapterSection1;
-var OpenAIChatCompletionsAdapterApi = OpenAIChatCompletionsAdapterApiImport;
-var ClaudeRequestAdapterApi = ClaudeRequestAdapterApiImport;
+import { RuntimeEnvironment_Z } from "../state/RuntimeEnvironment.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var TextRangeExtractorSection1 = TextRangeExtractorSection1Import;
-var SentryBrowser = SentryBrowserImport;
-var ContextWindowTruncationApi = ContextWindowTruncationApiImport;
-var Lodash = LodashImport;
 var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
-var ClaudeRequestAdapterSection1 = ClaudeRequestAdapterSection1Import;
-var ModelImageMimeSupportApi = ModelImageMimeSupportApiImport;
-var ContextWindowTruncationSection1 = ContextWindowTruncationSection1Import;
-var WebSearchActionLabelsApi = WebSearchActionLabelsApiImport;
 import { handleGroundingMetadataTextContent } from "./GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx";
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
-var OpenAIChatCompletionsAdapterSection2 = OpenAIChatCompletionsAdapterSection2Import;
 let x = "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
 let v = /^data\: (.*)(?:\n\n|\r\r|\r\n\r\n)/;
 let E = o => {
   try {
     if (!o || "object" != typeof o) return null;
     let s = (Array.isArray(o.webSearchQueries) ? o.webSearchQueries : []).map((o, s) => {
-      let l = `gws_call_${(0, ChatUtilitiesApi.md5Hash)(`gemini:${s}:${o}`)}`,
-        c = o ? (0, WebSearchActionLabelsApi.s)(o) : void 0;
+      let l = `gws_call_${md5Hash(`gemini:${s}:${o}`)}`,
+        c = o ? WebSearchActionLabels_s(o) : void 0;
       return {
         id: l,
         provider: "gemini",
@@ -73,7 +45,7 @@ let E = o => {
       calls: s
     } : null;
   } catch (error) {
-    return console.error("Failed to build webSearch (gemini)", error), SentryBrowser.y(error), null;
+    return console.error("Failed to build webSearch (gemini)", error), captureException(error), null;
   }
 };
 let A = [{
@@ -147,15 +119,15 @@ async function k({
     {
       contextMessages,
       skipped
-    } = (0, ContextWindowTruncationApi.o)({
+    } = ContextWindowTruncation_o({
       model: model2,
       messages: messages.filter(o => ei.includes(o.role)),
       contextLimit,
-      allowedContextLength: (0, ContextWindowTruncationApi.x)(contextLengthOverride || modelInfo?.contextLength),
+      allowedContextLength: ContextWindowTruncation_x(contextLengthOverride || modelInfo?.contextLength),
       dependencies: {
-        getEstimatedTokens: TextRangeExtractorSection1.v,
-        getUncachedEstimatedTokens: TextRangeExtractorSection1.R,
-        getTextContent: ChatUtilitiesApi.getMessageText
+        getEstimatedTokens: TextRangeExtractor_v,
+        getUncachedEstimatedTokens: TextRangeExtractor_R,
+        getTextContent: getMessageText
       }
     });
   onContextSkipped?.(skipped);
@@ -164,7 +136,7 @@ async function k({
       contents,
       tools,
       systemInstruction
-    } = await (0, ClaudeRequestAdapterSection1.f)({
+    } = await handleMessagesFunctions({
       messages: contextMessages,
       functions,
       providerTools,
@@ -172,7 +144,7 @@ async function k({
       cacheController,
       blobStorageController,
       pdfSupported: modelInfo?.pdfSupported,
-      multimodalFunctionResponseSupported: (0, ModelImageMimeSupportApi.u)(modelInfo),
+      multimodalFunctionResponseSupported: ModelImageMimeSupport_u(modelInfo),
       mixedToolsSupported: modelInfo?.mixedToolsSupported
     }));
   } catch (error) {
@@ -191,7 +163,7 @@ async function k({
     }]
   });
   let eu = el ? systemInstruction : void 0,
-    ec = extraModelParamsEnabled && (0, ChatUtilitiesApi.tryParseJson)(extraModelParamsJSON) || {},
+    ec = extraModelParamsEnabled && tryParseJson(extraModelParamsJSON) || {},
     ed = {
       system_instruction: false !== modelInfo.systemMessageSupported ? eu : void 0,
       contents,
@@ -216,7 +188,7 @@ async function k({
       ...ec,
       ...extras
     };
-  (0, OpenAIChatCompletionsAdapterSection2.c)({
+  handleBodyModelParameters({
     body: ed,
     modelParameters: {
       temperature,
@@ -226,16 +198,16 @@ async function k({
       reasoningEffort,
       imageSize
     },
-    parameterDefinitions: (0, OpenAIChatCompletionsAdapterSection2.W)(A, parameterDefinitions),
+    parameterDefinitions: OpenAIChatCompletionsAdapter_W(A, parameterDefinitions),
     parameterTransformers: {
       geminiThinkingBugdet: ({
         parameterDefinition
       }) => {
         let s = (() => {
-          let o = reasoningEffort ? ApplicationConstantsApi.l[reasoningEffort] : 0;
+          let o = reasoningEffort ? ApplicationConstants_l[reasoningEffort] : 0;
           if (0 === o) return 0;
           let s = parseInt(maxTokens) || modelInfo.maxOutputTokens;
-          return s && o ? Math.max(Math.min(parseInt(o * s), ApplicationConstantsApi.Q), ApplicationConstantsApi.E) : null;
+          return s && o ? Math.max(Math.min(parseInt(o * s), ApplicationConstants_Q), ApplicationConstants_E) : null;
         })();
         return "number" == typeof s ? {
           keyName: parameterDefinition.keyName || "generationConfig.thinkingConfig.thinkingBudgetTokens",
@@ -264,7 +236,7 @@ async function k({
       body: ed
     }), performance.now();
     try {
-      et = await (0, PublicNetworkAddressValidationApi.C)(p, {
+      et = await PublicNetworkAddressValidation_C(p, {
         method: "POST",
         signal,
         body: JSON.stringify(ed),
@@ -349,13 +321,13 @@ async function k({
               groundingMetadata,
               otherGeminiOutputs,
               geminiOutputOrder
-            } = (0, ClaudeRequestAdapterSection1.Y)(o),
+            } = ClaudeRequestAdapter_Y(o),
             x = groundingMetadata || ep?.groundingMetadata,
             A = handleGroundingMetadataTextContent({
               groundingMetadata,
-              textContent: (0, ChatUtilitiesApi.getMessageText)(content)
+              textContent: getMessageText(content)
             }),
-            k = (0, ContextWindowTruncationSection1.N)((ep?.content || []).concat(content || []), "").map(o => "text" === o.type && A?.length ? {
+            k = ContextWindowTruncation_N((ep?.content || []).concat(content || []), "").map(o => "text" === o.type && A?.length ? {
               ...o,
               textAnnotations: A
             } : o),
@@ -404,12 +376,12 @@ async function k({
     let o = await et.json();
     ep = {
       role: "assistant",
-      ...(0, ClaudeRequestAdapterSection1.Y)(o)
+      ...ClaudeRequestAdapter_Y(o)
     };
   }
   let eh = handleGroundingMetadataTextContent({
     groundingMetadata: ep.groundingMetadata,
-    textContent: (0, ChatUtilitiesApi.getMessageText)(ep.content)
+    textContent: getMessageText(ep.content)
   });
   Array.isArray(ep?.content) && (ep.content = ep.content.map(o => "text" === o.type && eh?.length ? {
     ...o,
@@ -419,8 +391,8 @@ async function k({
   eg && (ep.webSearch = eg);
   let ef = ep?.usage;
   if (!ef) {
-    let o = (0, TextRangeExtractorSection1.v)(ep?.content),
-      s = (0, TextRangeExtractorSection1.v)(messages.map(o => o.content).join("\n"));
+    let o = TextRangeExtractor_v(ep?.content),
+      s = TextRangeExtractor_v(messages.map(o => o.content).join("\n"));
     ef = {
       completion_tokens: o,
       prompt_tokens: s,
@@ -446,11 +418,7 @@ async function k({
 }
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
-var AttachmentPromptFormatterApi = AttachmentPromptFormatterApiImport;
-var OpenAIChatCompletionsAdapterSection3 = OpenAIChatCompletionsAdapterSection3Import;
 var AttachmentTextExtractionApi = AttachmentTextExtractionApiImport;
-var ProviderToolConstantsApi = ProviderToolConstantsApiImport;
-var SentryBrowser2 = SentryBrowserImport2;
 let M = {
   message: ["id", "type", "role", "content", "status"],
   function_call: ["id", "type", "call_id", "name", "arguments", "status", "namespace"],
@@ -536,9 +504,9 @@ let F = o => {
         if (!o || "code_interpreter_call" !== o.type) return [];
         let s = [];
         if (s.push({
-          type: ProviderToolConstantsApi.m,
+          type: ProviderToolConstants_m,
           id: o.id,
-          name: ProviderToolConstantsApi.$.OPENAI_CODE_EXECUTION,
+          name: ProviderToolConstants_$.OPENAI_CODE_EXECUTION,
           input: {
             code: o.code || ""
           },
@@ -546,9 +514,9 @@ let F = o => {
         }), o.status && "in_progress" !== o.status) {
           let l = "completed" === o.status;
           s.push({
-            type: ProviderToolConstantsApi.e,
+            type: ProviderToolConstants_e,
             callID: o.id,
-            name: ProviderToolConstantsApi.$.OPENAI_CODE_EXECUTION,
+            name: ProviderToolConstants_$.OPENAI_CODE_EXECUTION,
             output: {
               stdout: "",
               stderr: l ? "" : "Code execution failed"
@@ -613,11 +581,11 @@ let F = o => {
           p = o?.action?.query,
           m = o?.action?.url,
           h = o?.action?.pattern;
-        return "search" === d && p ? l = (0, WebSearchActionLabelsApi.s)(p) : "open_page" === d && m ? l = (0, WebSearchActionLabelsApi.w)(m) : "find_in_page" === d && h && m && (l = (0, WebSearchActionLabelsApi.X)({
+        return "search" === d && p ? l = WebSearchActionLabels_s(p) : "open_page" === d && m ? l = WebSearchActionLabels_w(m) : "find_in_page" === d && h && m && (l = WebSearchActionLabels_X({
           pattern: h,
           url: m
         })), {
-          id: `ows_call_${(0, ChatUtilitiesApi.md5Hash)(c || `${s}:${p || m || ""}`)}`,
+          id: `ows_call_${md5Hash(c || `${s}:${p || m || ""}`)}`,
           provider: "openai",
           toolName: "web_search",
           ...(l ? {
@@ -644,7 +612,6 @@ let F = o => {
 };
 import { handleDataBuffer } from "./GeminiRequestAdapterParts/handleDataBuffer.jsx";
 import { handleContentEndpoint } from "./GeminiRequestAdapterParts/handleContentEndpoint.jsx";
-var OpenAIChatCompletionsAdapterSection1 = OpenAIChatCompletionsAdapterSection1Import;
 let G = "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
 let W = /(?:^|\r?\n)data:\s*(.*)(?:\n\n|\r\r|\r\n\r\n)/;
 let z = [{
@@ -712,12 +679,12 @@ async function K({
 } = {}) {
   let en,
     ea,
-    ei = ["text", "image_url", "input_audio", "refusal", "audio", "file", ...ApplicationConstantsApi.p],
+    ei = ["text", "image_url", "input_audio", "refusal", "audio", "file", ...ApplicationConstants_p],
     eo = ["system", "user", "assistant", "function", "tool"],
     {
       contextMessages,
       skipped
-    } = (0, ContextWindowTruncationApi.o)({
+    } = ContextWindowTruncation_o({
       messages: messages.filter(o => eo.includes(o.role)).map(o => ({
         ...o,
         type: void 0
@@ -738,11 +705,11 @@ async function K({
         role: "user"
       } : o),
       contextLimit,
-      allowedContextLength: (0, ContextWindowTruncationApi.x)(contextLengthOverride || modelInfo?.contextLength),
+      allowedContextLength: ContextWindowTruncation_x(contextLengthOverride || modelInfo?.contextLength),
       dependencies: {
-        getEstimatedTokens: TextRangeExtractorSection1.v,
-        getUncachedEstimatedTokens: TextRangeExtractorSection1.R,
-        getTextContent: ChatUtilitiesApi.getMessageText
+        getEstimatedTokens: TextRangeExtractor_v,
+        getUncachedEstimatedTokens: TextRangeExtractor_R,
+        getTextContent: getMessageText
       }
     });
   onContextSkipped?.(skipped);
@@ -750,7 +717,7 @@ async function K({
   if (modelInfo?.streamOutputSupported === false && eu) return {
     error: `The model you are using (${modelInfo.title}) doesn't support streaming output. Please disable output streaming and try again.`
   };
-  let ec = extraModelParamsEnabled && (0, ChatUtilitiesApi.tryParseJson)(extraModelParamsJSON) || {};
+  let ec = extraModelParamsEnabled && tryParseJson(extraModelParamsJSON) || {};
   try {
     ea = await handleMessagesCacheController({
       messages: contextMessages,
@@ -788,7 +755,7 @@ async function K({
         background: !!runInBackground || void 0,
         service_tier: ed ? "flex" : void 0,
         ...(functions?.length || providerTools?.length ? {
-          tools: [...(0, OpenAIChatCompletionsAdapterSection1.v)({
+          tools: [...OpenAIChatCompletionsAdapter_v({
             providerTools,
             providerToolDefinitions,
             apiType: "openai-response-api"
@@ -806,7 +773,7 @@ async function K({
           tool_choice: "auto"
         } : {})
       };
-    (0, OpenAIChatCompletionsAdapterSection2.c)({
+    handleBodyModelParameters({
       body: c,
       modelParameters: {
         temperature,
@@ -816,7 +783,7 @@ async function K({
         maxTokens: parseInt(maxTokens),
         reasoningEffort
       },
-      parameterDefinitions: (0, OpenAIChatCompletionsAdapterSection2.W)(z, parameterDefinitions)
+      parameterDefinitions: OpenAIChatCompletionsAdapter_W(z, parameterDefinitions)
     }), c = {
       ...c,
       ...ec,
@@ -837,7 +804,7 @@ async function K({
       body: c
     });
     try {
-      en = await (0, PublicNetworkAddressValidationApi.C)(endpoint, {
+      en = await PublicNetworkAddressValidation_C(endpoint, {
         method: "POST",
         signal,
         headers: u,
@@ -998,8 +965,8 @@ async function K({
         }
       } : {})
     }, l.usage) ef = l.usage;else {
-      let o = (0, TextRangeExtractorSection1.v)(l.content),
-        s = (0, TextRangeExtractorSection1.v)(contextMessages.map(o => (0, ChatUtilitiesApi.getMessageText)(o.content)).join("\n"));
+      let o = TextRangeExtractor_v(l.content),
+        s = TextRangeExtractor_v(contextMessages.map(o => getMessageText(o.content)).join("\n"));
       ef = {
         completion_tokens: o,
         prompt_tokens: s,
@@ -1033,49 +1000,42 @@ async function K({
   };
 }
 import { handleEndpointRequestID } from "./GeminiRequestAdapterParts/handleEndpointRequestID.jsx";
-GeminiRequestAdapterSection2 = {
-  U: K,
-  Y: handleEndpointRequestID
-};
 var ProviderCatalogApi = ProviderCatalogApiImport;
 let X = ["encrypted_content", "reasoning_content", "reasoning_details", "reasoning", "reasoning_summary", "_reasoning_start", "_reasoning_finish"];
 let Q = ["signature", "thoughtSignature", "_reasoning_start", "_reasoning_finish"];
 let Z = (o, s) => Array.isArray(o) ? o.map(o => Z(o, s)) : o && "object" == typeof o ? Object.fromEntries(Object.entries(o).filter(([o]) => !s.includes(o)).map(([o, l]) => [o, Z(l, s)])) : o;
-var ClaudeRequestAdapterSection2 = ClaudeRequestAdapterSection2Import;
-let et = (0, RuntimeEnvironmentApiImport.Z)();
+let et = RuntimeEnvironment_Z();
 let er = {
   openai: "reasoning_effort",
   "openai-response-api": "reasoning.effort"
 };
 let en = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "./GeminiRequestAdapterParts/readOVERRIDEHOSTEDCOMPLETIONENDPOINT.jsx";
-GeminiRequestAdapterApi = {
-  f: readOVERRIDEHOSTEDCOMPLETIONENDPOINT
-}, GeminiRequestAdapterSection1 = {
-  f: () => {
-    let o,
-      s = "";
-    return {
-      trackStream(l) {
-        let c = Date.now(),
-          d = (0, ChatUtilitiesApi.getMessageText)(l.content);
-        !o && (0, ProviderToolConstantsApi.o)(l) && (o = {
-          startedAt: c
-        });
-        let p = !!d.trim() && d !== s;
-        return o && null == o.finishedAt && p && (o = {
-          ...o,
-          finishedAt: c
-        }), s = d, o;
-      },
-      finish() {
-        if (o) return {
-          ...o,
-          finishedAt: o.finishedAt ?? Date.now()
-        };
-      }
-    };
-  }
+const GeminiRequestAdapter_f = () => {
+  let o,
+    s = "";
+  return {
+    trackStream(l) {
+      let c = Date.now(),
+        d = getMessageText(l.content);
+      !o && ProviderToolConstants_o(l) && (o = {
+        startedAt: c
+      });
+      let p = !!d.trim() && d !== s;
+      return o && null == o.finishedAt && p && (o = {
+        ...o,
+        finishedAt: c
+      }), s = d, o;
+    },
+    finish() {
+      if (o) return {
+        ...o,
+        finishedAt: o.finishedAt ?? Date.now()
+      };
+    }
+  };
 };
-export { GeminiRequestAdapterSection1, GeminiRequestAdapterApi, GeminiRequestAdapterSection2 };
-export { ChatUtilitiesApi, M, U, B, OpenAIChatCompletionsAdapterSection3, AttachmentTextExtractionApi, AttachmentPromptFormatterApi, ContextWindowTruncationSection1, ApplicationConstantsApi, ProviderToolConstantsApi, N, L, SentryBrowser2, PublicNetworkAddressValidationApi, AttachmentContentBuildersApi, UuidUtilitiesApi, SentryBrowser, G, F, ProviderCatalogApi, ClaudeRequestAdapterApi, k, OpenAIChatCompletionsAdapterApi, K, et, OpenAIChatCompletionsAdapterSection2, ClaudeRequestAdapterSection2, X, Z, Q, er, en };
+export { ChatUtilitiesApi, M, U, B, AttachmentTextExtractionApi, N, L, PublicNetworkAddressValidationApi, AttachmentContentBuildersApi, UuidUtilitiesApi, G, F, ProviderCatalogApi, k, K, et, X, Z, Q, er, en };
+export { handleEndpointRequestID };
+export { readOVERRIDEHOSTEDCOMPLETIONENDPOINT };
+export { GeminiRequestAdapter_f };

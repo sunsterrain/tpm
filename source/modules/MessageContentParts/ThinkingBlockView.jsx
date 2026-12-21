@@ -1,6 +1,8 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as React from "react";
-import { LinguiReact, ChatUtilitiesApi } from "../MessageContent.jsx";
+import "../MessageContent.jsx";
+import { getMessageText } from "../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
 export function ThinkingBlockView({
   durationSeconds,
   content,
@@ -14,10 +16,10 @@ export function ThinkingBlockView({
     }} className={"text-sm text-gray-500 italic inline-flex items-center gap-1 cursor-pointer"}>
           {[<span className={" hover:underline flex items-center justify-start gap-2"}>
               {durationSeconds ? <span>
-                  {<LinguiReact.O id={"p-qZe4"} values={{
+                  {<Trans id={"p-qZe4"} values={{
             durationSeconds
           }} />}
-                </span> : <span>{<LinguiReact.O id={"cDuld0"} />}</span>}
+                </span> : <span>{<Trans id={"cDuld0"} />}</span>}
             </span>, <span className={`transition-transform transform ${i ? "rotate-0" : "-rotate-90"}`}>
               {<ChevronDownIcon className={"w-4 h-4"} />}
             </span>]}
@@ -30,7 +32,7 @@ export function ThinkingBlockView({
         });
       }} className={"group/thinking-border absolute inset-y-0 -start-2.5 w-4 cursor-pointer"}>
               {<span className={"absolute inset-y-0 start-2 w-0.5 transition-colors group-hover/thinking-border:bg-gray-400 dark:group-hover/thinking-border:bg-gray-500"} />}
-            </button>, renderTextContent((0, ChatUtilitiesApi.getMessageText)(content))]}
+            </button>, renderTextContent(getMessageText(content))]}
         </div>]}
     </details>;
 }

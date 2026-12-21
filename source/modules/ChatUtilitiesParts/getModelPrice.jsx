@@ -1,4 +1,5 @@
-import { ProviderCatalogApi, e7 } from "../ChatUtilities.jsx";
+import { e7 } from "../ChatUtilities.jsx";
+import { modelPricing } from "../ProviderCatalog.jsx";
 export const getModelPrice = e => {
   let t = e.modelInfo?.pricePerMillionTokens?.prompt,
     r = e.modelInfo?.pricePerMillionTokens?.completion,
@@ -31,7 +32,7 @@ export const getModelPrice = e => {
       cache_read_input_tokens: i,
       thinking_tokens: p
     }) => {
-      if (ProviderCatalogApi.O[e.model]?.costFunction) return (0, ProviderCatalogApi.O[e.model].costFunction)({
+      if (modelPricing[e.model]?.costFunction) return (0, modelPricing[e.model].costFunction)({
         promptTokens: t,
         completionTokens: r,
         cacheCreationTokens: o,
@@ -47,7 +48,7 @@ export const getModelPrice = e => {
         cache_creation = 0,
         cache_read = 0,
         extended_cache_creation = 0
-      } = ProviderCatalogApi.O[e.model] || n;
+      } = modelPricing[e.model] || n;
       return t * prompt / 1e3 + r * completion / 1e3 + o * cache_creation / 1e3 + a * extended_cache_creation / 1e3 + i * cache_read / 1e3;
     })({
       prompt_tokens,

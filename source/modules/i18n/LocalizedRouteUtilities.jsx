@@ -1,15 +1,17 @@
 import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } from "./SiteLocaleAndPathUtilities.jsx";
+import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
 import { SharedLocaleCookieUtilitiesApi as SharedLocaleCookieUtilitiesApiImport } from "./SharedLocaleCookieUtilities.jsx";
+import SharedLocaleCookieUtilities from "./SharedLocaleCookieUtilities.jsx";
 const t = {
     exports: {}
   },
   exports = t.exports;
 let {
     DEFAULT_SITE_LOCALE
-  } = SiteLocaleAndPathUtilitiesApiImport.default ?? SiteLocaleAndPathUtilitiesApiImport,
+  } = SiteLocaleAndPathUtilities ?? SiteLocaleAndPathUtilitiesApiImport,
   {
     toSharedLocale
-  } = SharedLocaleCookieUtilitiesApiImport.default ?? SharedLocaleCookieUtilitiesApiImport,
+  } = SharedLocaleCookieUtilities ?? SharedLocaleCookieUtilitiesApiImport,
   i = ["api", "manage", "signup"],
   a = ["feedback.typingmind.com", "typingmind.com", "www.typingmind.com"],
   l = ["/changelog", "/changelog/"];
@@ -48,8 +50,5 @@ t.exports = {
     })) || e;
   }
 };
-const LocalizedRouteUtilitiesApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { LocalizedRouteUtilitiesApi };
+const LocalizedRouteUtilities = t.exports;
+export { LocalizedRouteUtilities as default };

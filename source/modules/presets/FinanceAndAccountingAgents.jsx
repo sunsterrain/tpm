@@ -76,8 +76,5 @@ t.exports = [{
   welcomeMessage: "Hello, I'm a financial advisor. I can help you with your financial planning, budgeting, investment advice, retirement planning, and insurance needs. What can I assist you with today?",
   categories: ["Finance and Accounting"]
 }];
-const FinanceAndAccountingAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { FinanceAndAccountingAgentsApi };
+const FinanceAndAccountingAgents = t.exports;
+export { FinanceAndAccountingAgents as default };

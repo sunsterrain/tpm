@@ -1,64 +1,30 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"]
-};
-import { ProviderSettingsHookApi as ProviderSettingsHookApiImport } from "./providers/ProviderSettingsHook.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { ThemedButtonApi as ThemedButtonApiImport } from "./ui/ThemedButton.jsx";
-import { LabeledCheckboxApi as LabeledCheckboxApiImport } from "./ui/LabeledCheckbox.jsx";
-import { StyledTextInputApi as StyledTextInputApiImport } from "./ui/StyledTextInput.jsx";
-import { AccountFormStylesApi as AccountFormStylesApiImport } from "./ui/AccountFormStyles.jsx";
-import { LocalStateApi as LocalStateApiImport } from "./LocalState.jsx";
+import * as ReactJsxRuntime from "react/jsx-runtime";
+import { useLingui, Trans } from "@lingui/react";
+import "@lingui/core";
+import { ProviderSettingsHook_f } from "./providers/ProviderSettingsHook.jsx";
+import * as React from "react";
+import "./ui/ThemedButton.jsx";
+import "./ui/LabeledCheckbox.jsx";
+import "./ui/StyledTextInput.jsx";
+import "./ui/AccountFormStyles.jsx";
+import { LocalState_f } from "./LocalState.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import { ModelResponseApi as ModelResponseApiImport } from "./ModelResponse.jsx";
+import { useGenerator } from "./ModelResponse.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"]
-};
-import { ModelAndProviderIconsApi as ModelAndProviderIconsApiImport } from "./providers/ModelAndProviderIcons.jsx";
-import { CheckIconApi as CheckIconApiImport } from "./icons/CheckIcon.jsx";
-import { ChevronDownIconApi as ChevronDownIconApiImport } from "./icons/ChevronDownIcon.jsx";
-import { ChevronRightIconApi as ChevronRightIconApiImport } from "./icons/ChevronRightIcon.jsx";
-import { EditPencilIconApi as EditPencilIconApiImport } from "./icons/EditPencilIcon.jsx";
-import { ExternalLinkIconApi as ExternalLinkIconApiImport } from "./icons/ExternalLinkIcon.jsx";
+import { ProviderCatalog_e, ProviderCatalog_N, handleProviderInfoWithSettingsTestModel } from "./ProviderCatalog.jsx";
+import "react-hot-toast";
+import "./providers/ModelAndProviderIcons.jsx";
+import "./icons/CheckIcon.jsx";
+import "./icons/ChevronDownIcon.jsx";
+import "./icons/ChevronRightIcon.jsx";
+import "./icons/EditPencilIcon.jsx";
+import "./icons/ExternalLinkIcon.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  k: HeadlessuiReactPackage["Menu"],
-  b: HeadlessuiReactPackage["MenuButton"],
-  d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"]
-};
-import { MoreVerticalIconApi as MoreVerticalIconApiImport } from "./icons/MoreVerticalIcon.jsx";
-import { TrashIconApi as TrashIconApiImport } from "./icons/TrashIcon.jsx";
-import { ConfigurableToggleSwitchApi as ConfigurableToggleSwitchApiImport } from "./ui/ConfigurableToggleSwitch.jsx";
-import { ApiErrorTranslationsApi as ApiErrorTranslationsApiImport } from "./i18n/ApiErrorTranslations.jsx";
-let ProviderSettingsSection6;
-let ProviderSettingsSection5;
-let ProviderSettingsSection4;
-let ProviderSettingsSection3;
-let ProviderSettingsSection2;
-let ProviderSettingsSection1;
-let ProviderSettingsApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
-var ProviderSettingsHookApi = ProviderSettingsHookApiImport;
-var React = ReactImport;
-var ThemedButtonApi = ThemedButtonApiImport;
-var LabeledCheckboxApi = LabeledCheckboxApiImport;
+import "@headlessui/react";
+import "./icons/MoreVerticalIcon.jsx";
+import "./icons/TrashIcon.jsx";
+import "./ui/ConfigurableToggleSwitch.jsx";
+import { handleI18nMessage } from "./i18n/ApiErrorTranslations.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -71,30 +37,12 @@ function WidthHeightView({
         </g>}
     </svg>;
 }
-ProviderSettingsSection6 = {
-  f: WidthHeightView
-};
-var StyledTextInputApi = StyledTextInputApiImport;
-var AccountFormStylesApi = AccountFormStylesApiImport;
-var LocalStateApi = LocalStateApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let useProviderSettings = (0, LocalStateApi.f)("useProviderSettings");
-let useUserProfiles = (0, LocalStateApi.f)("useUserProfiles");
+let useProviderSettings = LocalState_f("useProviderSettings");
+let useUserProfiles = LocalState_f("useUserProfiles");
 import { ApiKeysEncryptCheckboxView } from "./ProviderSettingsParts/ApiKeysEncryptCheckboxView.jsx";
-ProviderSettingsSection5 = {
-  f: ApiKeysEncryptCheckboxView
-};
-var ModelResponseApi = ModelResponseApiImport;
 var ProviderCatalogApi = ProviderCatalogApiImport;
-var ReactHotToast = ReactHotToastImport;
-var ModelAndProviderIconsApi = ModelAndProviderIconsApiImport;
-var CheckIconApi = CheckIconApiImport;
-var ChevronDownIconApi = ChevronDownIconApiImport;
-var ChevronRightIconApi = ChevronRightIconApiImport;
-var EditPencilIconApi = EditPencilIconApiImport;
-var ExternalLinkIconApi = ExternalLinkIconApiImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var HeadlessuiReact = HeadlessuiReactImport;
 let FillSecondaryfillView = function ({
   fill = "currentColor",
   secondaryfill,
@@ -108,11 +56,6 @@ let FillSecondaryfillView = function ({
           </g>}
       </svg>;
 };
-ProviderSettingsSection4 = {
-  f: FillSecondaryfillView
-};
-var MoreVerticalIconApi = MoreVerticalIconApiImport;
-var TrashIconApi = TrashIconApiImport;
 let M = "flex h-9 w-9 items-center justify-center rounded-lg text-slate-900 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 dark:text-white dark:hover:bg-white/10 dark:active:bg-white/15";
 import "./ProviderSettingsParts/ProviderSettingsActionsMenuView.jsx";
 let R = /^API key used for (.+) requests\.$/;
@@ -145,132 +88,123 @@ let P = new Map([["API Key", {
 }]]);
 import { handleI18nText } from "./ProviderSettingsParts/handleI18nText.jsx";
 import "./ProviderSettingsParts/ProviderSettingsSecretEditButtonView.jsx";
-ProviderSettingsSection3 = {
-  f: handleI18nText
-};
-var ConfigurableToggleSwitchApi = ConfigurableToggleSwitchApiImport;
 import "./ProviderSettingsParts/ProviderSettingsFieldToggleView.jsx";
 import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsParts/ProviderSettingsCardEditButtonView.jsx";
-ProviderSettingsSection2 = {
-  f: ProviderSettingsCardEditButtonView
-};
-var ApiErrorTranslationsApi = ApiErrorTranslationsApiImport;
 let U = {
   id: "m-zVUp"
 };
 import { ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProvidersProviderSettingsView.jsx";
-ProviderSettingsSection1 = {
-  f: ProvidersProviderSettingsView
-};
-let useProviderSettings2 = (0, LocalStateApi.f)("useProviderSettings");
+let useProviderSettings2 = LocalState_f("useProviderSettings");
 let Y = {
   id: "MLMCnb"
 };
-ProviderSettingsApi = {
-  f: function ({
-    isAPIKeyOptional,
-    onCompleted
-  }) {
-    let {
-        i18n
-      } = (0, LinguiReact.z)(),
-      [providerSettings2, setProviderSettings2] = useProviderSettings2({}),
-      {
-        providers,
-        getProviderSettingsByID,
-        getProviderInfoByID,
-        getProviderWithSettingsByID
-      } = (0, ProviderSettingsHookApi.f)(),
-      {
-        createGenerator
-      } = (0, ModelResponseApi.f)(),
-      p = React.useMemo(() => providers.filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
-      v = React.useMemo(() => p.some(e => {
-        let t = getProviderSettingsByID(e.id);
-        return !!t && e.settingDefinitions?.some?.(e => "apiKey" === e.name && !!t?.[e.name]);
-      }), [p, getProviderSettingsByID]),
-      y = async ({
-        providerID,
-        settings = {}
-      }) => {
-        try {
-          let n = getProviderInfoByID(providerID),
-            r = (0, ProviderCatalogApi.e)({
-              providerInfo: n,
-              settingValues: (0, ProviderCatalogApi.N)({
-                settingDefinitions: n.settingDefinitions,
-                settingsValues: {
-                  ...(getProviderSettingsByID(providerID) || {}),
-                  ...settings
-                }
-              })
-            }),
-            i = createGenerator({
-              getProviderWithSettingsByID: t => t === providerID ? r : getProviderWithSettingsByID(t)
-            });
-          await (0, ProviderCatalogApi.h)({
-            providerInfoWithSettings: r,
-            testModel: ({
-              modelID
-            }) => i.getFirstResponseMessage({
-              model: modelID,
-              historyMessages: [{
-                role: "user",
-                content: "Hello"
-              }]
+function ProviderSettings_f({
+  isAPIKeyOptional,
+  onCompleted
+}) {
+  let {
+      i18n
+    } = useLingui(),
+    [providerSettings2, setProviderSettings2] = useProviderSettings2({}),
+    {
+      providers,
+      getProviderSettingsByID,
+      getProviderInfoByID,
+      getProviderWithSettingsByID
+    } = ProviderSettingsHook_f(),
+    {
+      createGenerator
+    } = useGenerator(),
+    p = React.useMemo(() => providers.filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
+    v = React.useMemo(() => p.some(e => {
+      let t = getProviderSettingsByID(e.id);
+      return !!t && e.settingDefinitions?.some?.(e => "apiKey" === e.name && !!t?.[e.name]);
+    }), [p, getProviderSettingsByID]),
+    y = async ({
+      providerID,
+      settings = {}
+    }) => {
+      try {
+        let n = getProviderInfoByID(providerID),
+          r = ProviderCatalog_e({
+            providerInfo: n,
+            settingValues: ProviderCatalog_N({
+              settingDefinitions: n.settingDefinitions,
+              settingsValues: {
+                ...(getProviderSettingsByID(providerID) || {}),
+                ...settings
+              }
             })
+          }),
+          i = createGenerator({
+            getProviderWithSettingsByID: t => t === providerID ? r : getProviderWithSettingsByID(t)
           });
-        } catch (error) {
-          throw Error((0, ApiErrorTranslationsApi.f)({
-            i18n,
-            message: error?.message
-          }) || i18n._(Y));
-        }
-      },
-      b = async ({
+        await handleProviderInfoWithSettingsTestModel({
+          providerInfoWithSettings: r,
+          testModel: ({
+            modelID
+          }) => i.getFirstResponseMessage({
+            model: modelID,
+            historyMessages: [{
+              role: "user",
+              content: "Hello"
+            }]
+          })
+        });
+      } catch (error) {
+        throw Error(handleI18nMessage({
+          i18n,
+          message: error?.message
+        }) || i18n._(Y));
+      }
+    },
+    b = async ({
+      providerID,
+      settings,
+      shouldTest
+    }) => {
+      shouldTest && (await y({
         providerID,
-        settings,
-        shouldTest
-      }) => {
-        shouldTest && (await y({
-          providerID,
-          settings
-        })), setProviderSettings2(n => ({
-          ...n,
-          [providerID]: {
-            ...n[providerID],
-            ...settings
-          }
-        }));
-      };
-    return <div>
+        settings
+      })), setProviderSettings2(n => ({
+        ...n,
+        [providerID]: {
+          ...n[providerID],
+          ...settings
+        }
+      }));
+    };
+  return <div>
         {[<div className={"mb-4"}>
             {[isAPIKeyOptional ? <div className={"text-xs my-4 bg-green-500 text-white p-2 rounded-md shadow"}>
-                  {<LinguiReact.O id={"Gnota0"} components={{
-            0: <b />
-          }} />}
-                </div> : null, <div className={"text-sm my-4"}>{<LinguiReact.O id={"YjZITy"} />}</div>]}
+                  {<Trans id={"Gnota0"} components={{
+          0: <b />
+        }} />}
+                </div> : null, <div className={"text-sm my-4"}>{<Trans id={"YjZITy"} />}</div>]}
           </div>, <ProvidersProviderSettingsView providers={p} providerSettings={providerSettings2} onPatchSettings={b} onTestSettings={y} onCompleted={onCompleted} />, <div className={"my-4"}>{<ApiKeysEncryptCheckboxView />}</div>, v ? null : <ReactJsxRuntime.Fragment>
               {[<div className={"my-2 text-center space-x-2 flex items-center justify-center"} />, <div className={"my-4 text-center font-semibold"}>
                   {<details>
                       {[<summary className={"my-4 cursor-pointer hover:underline"}>
-                          {<LinguiReact.O id={"1xrXA1"} />}
+                          {<Trans id={"1xrXA1"} />}
                         </summary>, <ul className={"list-disc ps-4 text-start space-y-4"}>
                           {[<li>
-                              {<LinguiReact.O id={"OpIDIK"} components={{
-                  0: <a data-element-id={"api-keys-openai-billing-link"} className={"text-blue-500 hover:underline"} target={"_blank"} rel={"noopener noreferrer"} href={"https://platform.openai.com/account/billing/overview"} />
-                }} />}
-                            </li>, <li>{<LinguiReact.O id={"tOO5PC"} />}</li>]}
+                              {<Trans id={"OpIDIK"} components={{
+                0: <a data-element-id={"api-keys-openai-billing-link"} className={"text-blue-500 hover:underline"} target={"_blank"} rel={"noopener noreferrer"} href={"https://platform.openai.com/account/billing/overview"} />
+              }} />}
+                            </li>, <li>{<Trans id={"tOO5PC"} />}</li>]}
                         </ul>]}
                     </details>}
                 </div>, <div className={" text-center"}>
                   {<a data-element-id={"api-keys-openrouter-guide-link"} className={"text-blue-500 hover:underline font-semibold"} target={"_blank"} rel={"noreferrer"} href={"https://docs.typingmind.com/other-resources/how-tos/how-to-use-open-router-models-on-typing-mind"}>
-                      {["→ ", <LinguiReact.O id={"OoaSi5"} />]}
+                      {["→ ", <Trans id={"OoaSi5"} />]}
                     </a>}
                 </div>]}
             </ReactJsxRuntime.Fragment>]}
       </div>;
-  }
-};
-export { ProviderSettingsApi, ProviderSettingsSection1, ProviderSettingsSection2, ProviderSettingsSection3, ProviderSettingsSection4, ProviderSettingsSection5, ProviderSettingsSection6 };
-export { useProviderSettings, useUserProfiles, ProviderSettingsHookApi, ChatUtilitiesApi, LinguiCore, WidthHeightView, LinguiReact, AccountFormStylesApi, LabeledCheckboxApi, StyledTextInputApi, ThemedButtonApi, HeadlessuiReact, M, MoreVerticalIconApi, FillSecondaryfillView, TrashIconApi, P, R, T, I, ProviderCatalogApi, EditPencilIconApi, ConfigurableToggleSwitchApi, LoadingSpinnerApi, ModelAndProviderIconsApi, ExternalLinkIconApi, ChevronDownIconApi, ChevronRightIconApi, CheckIconApi, ReactHotToast, ApiErrorTranslationsApi, U };
+}
+export { useProviderSettings, useUserProfiles, ChatUtilitiesApi, WidthHeightView, M, FillSecondaryfillView, P, R, T, I, ProviderCatalogApi, LoadingSpinnerApi, U };
+export { ApiKeysEncryptCheckboxView };
+export { handleI18nText };
+export { ProviderSettingsCardEditButtonView };
+export { ProvidersProviderSettingsView };
+export { ProviderSettings_f };

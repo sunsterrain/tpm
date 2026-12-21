@@ -3,120 +3,84 @@ import { PieChartIcon } from "../icons/PieChartIcon.jsx";
 import { ImageIcon } from "../icons/ImageIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { SecretInput } from "../ui/SecretInput.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import { SecretInputApi as SecretInputApiImport } from "../ui/SecretInput.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { ThemedButtonApi as ThemedButtonApiImport } from "../ui/ThemedButton.jsx";
-import { MathRendererApi as MathRendererApiImport } from "../MathRenderer.jsx";
+import "react/jsx-runtime";
+import { useLingui, Trans } from "@lingui/react";
+import * as React from "react";
+import { MathRenderer_f } from "../MathRenderer.jsx";
 import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "../chat/ChatRuntimeContext.jsx";
-import { OpenPackageIconApi as OpenPackageIconApiImport } from "../icons/OpenPackageIcon.jsx";
-import { PieChartIconApi as PieChartIconApiImport } from "../icons/PieChartIcon.jsx";
-import { CodeFileIconApi as CodeFileIconApiImport } from "../icons/CodeFileIcon.jsx";
-import { ClockSearchAndUtilityIconsSection4 as ClockSearchAndUtilityIconsSection4Import } from "../icons/ClockSearchAndUtilityIcons.jsx";
-import { ImageIconApi as ImageIconApiImport } from "../icons/ImageIcon.jsx";
-import { ShieldIconApi as ShieldIconApiImport } from "../icons/ShieldIcon.jsx";
-import { VideoAndSpreadsheetIconsSection1 as VideoAndSpreadsheetIconsSection1Import } from "../icons/VideoAndSpreadsheetIcons.jsx";
-import * as RemarkBreaksPackage from "remark-breaks";
-const RemarkBreaksImport = {
-  f: RemarkBreaksPackage["default"]
-};
-import * as RemarkGfmPackage from "remark-gfm";
-const RemarkGfmImport = {
-  f: RemarkGfmPackage["default"]
-};
+import "../icons/OpenPackageIcon.jsx";
+import { ClockSearchAndUtilityIcons_f4 } from "../icons/ClockSearchAndUtilityIcons.jsx";
+import "../icons/ShieldIcon.jsx";
+import { VideoAndSpreadsheetIcons_f2 } from "../icons/VideoAndSpreadsheetIcons.jsx";
+import RemarkBreaksRemarkBreaks from "remark-breaks";
+import RemarkGfmRemarkGfm from "remark-gfm";
 import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
-let PluginOAuthCredentialsFormApi;
-let PluginOAuthCredentialsFormSection2;
-let PluginOAuthCredentialsFormSection1;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var LinguiReact = LinguiReactImport;
-var SecretInputApi = SecretInputApiImport;
-var React = ReactImport;
-var ThemedButtonApi = ThemedButtonApiImport;
 let i = "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
-PluginOAuthCredentialsFormApi = {
-  f: function ({
-    getCallbackURL,
-    oauthCredentials,
-    disabled,
-    onUpdated,
-    sharedOAuthConnection
-  }) {
-    let {
-        _: u
-      } = (0, LinguiReact.z)(),
-      m = oauthCredentials?.clientID || "",
-      p = oauthCredentials?.clientSecret || "",
-      [x, f] = React.useState(m),
-      [h, g] = React.useState(p),
-      b = !sharedOAuthConnection && (x !== m || h !== p);
-    return <div className={"flex flex-col gap-4"}>
+function PluginOAuthCredentialsForm_f({
+  getCallbackURL,
+  oauthCredentials,
+  disabled,
+  onUpdated,
+  sharedOAuthConnection
+}) {
+  let {
+      _: u
+    } = useLingui(),
+    m = oauthCredentials?.clientID || "",
+    p = oauthCredentials?.clientSecret || "",
+    [x, f] = React.useState(m),
+    [h, g] = React.useState(p),
+    b = !sharedOAuthConnection && (x !== m || h !== p);
+  return <div className={"flex flex-col gap-4"}>
         {[sharedOAuthConnection ? <p className={"text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 rounded-xl p-4"}>
-              {<LinguiReact.O id={"Uq12gN"} />}
+              {<Trans id={"Uq12gN"} />}
             </p> : null, <div className={"space-y-2"}>
             {[getCallbackURL ? <div className={"flex flex-col gap-2"}>
                   {[<div>
                       {[<label className={"block text-sm font-medium leading-6"}>
-                          {<LinguiReact.O id={"cPsPnt"} />}
+                          {<Trans id={"cPsPnt"} />}
                         </label>, <div className={"text-xs text-slate-500 dark:text-slate-400"}>
-                          {<LinguiReact.O id={"0WKTdg"} />}
+                          {<Trans id={"0WKTdg"} />}
                         </div>]}
                     </div>, <input data-element-id={"plugins-oauth-credentials-redirect-url-input"} className={i} type={"text"} value={getCallbackURL()} readOnly={true} />]}
                 </div> : null, <div className={"flex flex-col gap-2"}>
                 {[<div>
                     {[<label className={"block text-sm font-medium leading-6"}>
-                        {<LinguiReact.O id={"FHJMtd"} />}
+                        {<Trans id={"FHJMtd"} />}
                       </label>, <div className={"text-xs text-slate-500 dark:text-slate-400"}>
-                        {<LinguiReact.O id={"adLo0Q"} />}
+                        {<Trans id={"adLo0Q"} />}
                       </div>]}
                   </div>, <input data-element-id={"plugins-oauth-credentials-client-id-input"} className={i} type={"text"} autoCorrect={"off"} autoComplete={"off"} placeholder={u({
-            id: "FHJMtd"
-          })} disabled={disabled} value={x} onChange={e => f(e.target.value)} />]}
+          id: "FHJMtd"
+        })} disabled={disabled} value={x} onChange={e => f(e.target.value)} />]}
               </div>, <div className={"flex flex-col gap-2"}>
                 {[<div>
                     {[<label className={"block text-sm font-medium leading-6"}>
-                        {<LinguiReact.O id={"EAEmSC"} />}
+                        {<Trans id={"EAEmSC"} />}
                       </label>, <div className={"text-xs text-slate-500 dark:text-slate-400"}>
-                        {<LinguiReact.O id={"oKCuHn"} />}
+                        {<Trans id={"oKCuHn"} />}
                       </div>]}
                   </div>, <SecretInput data-element-id={"plugins-oauth-credentials-client-secret-input"} className={i} placeholder={u({
-            id: "uDlpb7"
-          })} disabled={disabled} value={h} onChange={g} />]}
+          id: "uDlpb7"
+        })} disabled={disabled} value={h} onChange={g} />]}
               </div>]}
           </div>, <div className={"flex items-center gap-2"}>
             {[<ThemedButton data-element-id={"plugins-oauth-credentials-save-button"} onClick={() => {
-          onUpdated({
-            clientID: x,
-            clientSecret: h
-          });
-        }} theme={"blue"} className={"w-fit"} disabled={disabled || !b}>
-                {<LinguiReact.O id={"YqNpok"} />}
+        onUpdated({
+          clientID: x,
+          clientSecret: h
+        });
+      }} theme={"blue"} className={"w-fit"} disabled={disabled || !b}>
+                {<Trans id={"YqNpok"} />}
               </ThemedButton>, b ? <ThemedButton data-element-id={"plugins-oauth-credentials-discard-button"} onClick={() => {
-          f(m), g(p);
-        }} theme={"transparent"} disabled={disabled}>
-                  {<LinguiReact.O id={"3EbjfR"} />}
+        f(m), g(p);
+      }} theme={"transparent"} disabled={disabled}>
+                  {<Trans id={"3EbjfR"} />}
                 </ThemedButton> : null]}
           </div>]}
       </div>;
-  }
-};
-var MathRendererApi = MathRendererApiImport;
+}
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-var OpenPackageIconApi = OpenPackageIconApiImport;
-var PieChartIconApi = PieChartIconApiImport;
-var CodeFileIconApi = CodeFileIconApiImport;
-var ClockSearchAndUtilityIconsSection4 = ClockSearchAndUtilityIconsSection4Import;
-var ImageIconApi = ImageIconApiImport;
-var ShieldIconApi = ShieldIconApiImport;
-var VideoAndSpreadsheetIconsSection1 = VideoAndSpreadsheetIconsSection1Import;
 let h = {
   Word: "word",
   Excel: "excel",
@@ -147,20 +111,17 @@ function NameView({
         </svg>}
     </span>;
 }
-PluginOAuthCredentialsFormSection2 = {
-  f: NameView
-};
 let b = [{
   title: {
     id: "FRtN8o"
   },
-  icon: ClockSearchAndUtilityIconsSection4.f,
+  icon: ClockSearchAndUtilityIcons_f4,
   badges: ["Word", "Excel", "PowerPoint", "PDF"]
 }, {
   title: {
     id: "DVdUTQ"
   },
-  icon: VideoAndSpreadsheetIconsSection1.f,
+  icon: VideoAndSpreadsheetIcons_f2,
   badges: ["CSV", "JSON", "XML"]
 }, {
   title: {
@@ -199,49 +160,46 @@ let b = [{
   badges: ["Python", "JavaScript"]
 }];
 import { PluginOAuthCredentialsFormView } from "./PluginOAuthCredentialsFormParts/PluginOAuthCredentialsFormView.jsx";
-var RemarkBreaks = RemarkBreaksImport;
-var RemarkGfm = RemarkGfmImport;
 var ToolboxSection6 = ToolboxSection6Import;
-PluginOAuthCredentialsFormSection1 = {
-  f: function ({
-    plugin
-  }) {
-    let s = plugin.uuid === ToolboxSection6.f.uuid,
-      a = React.useMemo(() => [RemarkGfm.f, RemarkBreaks.f], []),
-      n = React.useMemo(() => ({
-        table: ({
-          node,
-          inline,
-          className,
-          children,
-          ...n
-        }) => <div className={"overflow-auto"}>
+function PluginOAuthCredentialsForm_f2({
+  plugin
+}) {
+  let s = plugin.uuid === ToolboxSection6.f.uuid,
+    a = React.useMemo(() => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks], []),
+    n = React.useMemo(() => ({
+      table: ({
+        node,
+        inline,
+        className,
+        children,
+        ...n
+      }) => <div className={"overflow-auto"}>
               {<table className={className} {...n}>
                   {children}
                 </table>}
             </div>,
-        a: ({
-          node,
-          inline,
-          className,
-          children,
-          ...n
-        }) => <a className={className} {...n} target={"_blank"} rel={"noopener noreferrer"}>
+      a: ({
+        node,
+        inline,
+        className,
+        children,
+        ...n
+      }) => <a className={className} {...n} target={"_blank"} rel={"noopener noreferrer"}>
               {children}
             </a>
-      }), []);
-    return <div className={s ? void 0 : "bg-slate-50 dark:bg-white/5 p-4 rounded-xl"}>
+    }), []);
+  return <div className={s ? void 0 : "bg-slate-50 dark:bg-white/5 p-4 rounded-xl"}>
         {[plugin.deprecatedMessage ? <div className={"prose prose-sm max-w-full bg-yellow-50 border border-yellow-200 text-yellow-900 p-4 rounded-lg mb-6 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-200 [&_ul]:list-disc [&_ul]:ms-5 [&_ul]:mb-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:underline [&_a]:text-yellow-700 dark:[&_a]:text-yellow-400 [&_a:hover]:text-yellow-800 dark:[&_a:hover]:text-yellow-300"}>
-              {<MathRendererApi.f remarkPlugins={a} components={n}>
+              {<MathRenderer_f remarkPlugins={a} components={n}>
                   {plugin.deprecatedMessage}
-                </MathRendererApi.f>}
+                </MathRenderer_f>}
             </div> : null, s ? <PluginOAuthCredentialsFormView /> : <div className={"prose prose-sm dark:prose-invert"}>
-              {<MathRendererApi.f remarkPlugins={a} components={n}>
+              {<MathRenderer_f remarkPlugins={a} components={n}>
                   {plugin.overviewMarkdown}
-                </MathRendererApi.f>}
+                </MathRenderer_f>}
             </div>]}
       </div>;
-  }
-};
-export { PluginOAuthCredentialsFormSection1, PluginOAuthCredentialsFormSection2, PluginOAuthCredentialsFormApi };
-export { LinguiReact, ChatRuntimeContextApi, OpenPackageIconApi, b, NameView, ShieldIconApi };
+}
+export { ChatRuntimeContextApi, b, NameView };
+export { PluginOAuthCredentialsForm_f };
+export { PluginOAuthCredentialsForm_f2 };

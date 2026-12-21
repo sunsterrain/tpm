@@ -1,6 +1,46 @@
 # TypingMind — recovered Next.js client
 
-The active Next.js project is **`source/`**. Run npm commands here in `next-app/`. It builds from editable JSX, npm packages, CSS and static assets. `npm run build` does not run an assembly step, inject the saved HTML, or reference the original `_next` directory. `legacy-wrapper/` contains the previous attempt for comparison only. The original distribution remains in `../src/`.
+## Project goal
+
+This project reverse-engineers **TypingMind’s minified production build into an editable, independently buildable Next.js and React application**. The starting point is the browser distribution in `../src/`, not the original development repository. The goal is to recover how the client works as accurately as the shipped code allows, so a developer can change a component, rebuild it with Next.js, and verify the result against the original app.
+
+The active project is **[`source/`](source/)**. A normal build compiles the recovered JSX and installed packages. It does not inject saved HTML, load the original `_next` chunks, or require `../src/`. We keep the distribution as a reference for recovery and comparison tests. `legacy-wrapper/` is an earlier approach, not part of the active build.
+
+## How we reconstruct the source
+
+The input is often described as “webpacked” JavaScript. This particular Next.js export uses **Turbopack**, identifiable by the `TURBOPACK` registrations in `../src/_next/static/chunks/`. Formatting the minified JavaScript alone would still leave numeric imports, generated React calls, and application code mixed with library internals. The [recovery pipeline](scripts/regenerate.mjs) works backward from those registrations:
+
+1. **Trace the application from its entry points.** [The module mapper](scripts/map.mjs) parses the chunks into syntax trees and indexes the functions that register modules. [The extractor](scripts/recover.mjs) starts at the home page (`110477`) and app providers (`262727`), then follows dependencies, including lazy-loaded features. A chunk is a delivery unit, not an original source file. Several modules may share one function and its local variables.
+2. **Separate the app from its dependencies.** We identify libraries using package paths, version strings, exports, and how the app calls them. [Vendor mappings](scripts/vendors.mjs) connect those calls to installed packages rather than recreating React, Next.js, or other library internals. For example, [the editor](source/modules/Canvas.jsx) uses Lexical packages while retaining TypingMind’s toolbar, Markdown conversion rules, and draft synchronization. [Sandbox payloads](docs/PAYLOADS.md) are a separate case: the toolbox loads them as runtime assets.
+3. **Recover JSX and meaningful names.** The scripts convert compiled `jsx` and `jsxs` calls back into React elements and numeric dependencies into imports. They track variable scope so that two unrelated variables both named `e` can be renamed independently. Surviving prop names, storage keys, translated labels, and call sites provide evidence for names such as `ChatComposer` and `useDraftContent`. The [recovery map](source/recovery.json) records the relationship to the compiled modules.
+4. **Rebuild component and module boundaries.** [Source restoration](scripts/restore.mjs) and [view extraction](scripts/views.mjs) move identifiable responsibilities into files while keeping shared state and initialization order intact. For example, [ChatComposer](source/modules/ChatPageParts/ChatComposer.jsx) owns the composer state and delegates rendering to [ChatHeader](source/modules/ChatPageParts/ChatComposerViews/ChatHeader.jsx), [ComposerTextArea](source/modules/ChatPageParts/ChatComposerViews/ComposerTextArea.jsx), and [SendControls](source/modules/ChatPageParts/ChatComposerViews/SendControls.jsx). Where ownership is uncertain, keeping code together is safer than changing hook order or duplicating state.
+5. **Restore ordinary JavaScript imports and exports.** The [dependency](scripts/unbag.mjs), [import](scripts/native-imports.mjs), and [export](scripts/named-exports.mjs) passes move shared imports out of view arguments, collapse package aliases, and turn generated export tables into named ES exports where the binding is clear.
+6. **Build and compare.** Recovery writes a separate candidate, checks its module graph, builds it with Next.js, and compares selected flows with the reference app in Chromium. A passing candidate is reviewed before it replaces active source. See the [module ledger](docs/MODULE-LEDGER.md) for coverage and the [evidence record](docs/EVIDENCE.md) for what has and has not been verified.
+
+### Example: from a numeric import to a React component
+
+This simplified example shows the kind of transformation the pipeline performs. The original IDs and aliases are specific to this build.
+
+```js
+// Compiled form: resolve two module IDs and call the JSX runtime.
+var t = e.i(268601), s = e.i(446666);
+return (0, t.jsx)(s.N, { open: a, onClose: n, children: r });
+```
+
+```jsx
+// Reconstructed form: import the library component and expose the app's intent.
+import { Dialog } from "@headlessui/react";
+
+return <Dialog open={isOpen} onClose={onClose}>{children}</Dialog>;
+```
+
+For a real application path, start at [the home route](source/pages/index.jsx). It selects the suspended-organization screen, the public-chat gate, or [the chat workspace](source/modules/ChatPageParts/ChatWorkspace.jsx) from the host configuration.
+
+## What “as accurately as possible” means
+
+**Observable behavior is the primary measure of fidelity.** For example, the comparison suite types a multiline draft, opens the rich editor, and compares its contents with the original. A matching screenshot alone would not establish that the draft survived the transition.
+
+The distribution did not include source maps or backend source. We can recover shipped client logic, but we cannot prove the author's original filenames, variable names, comments, types, or exact component boundaries. Some names remain abbreviated, some files still combine responsibilities, and selected browser tests do not establish parity for every live service. The [reconstruction plan](RECONSTRUCTION-PLAN.md) tracks the remaining work.
 
 ## Run
 
@@ -20,4 +60,4 @@ Read the [current runbook](HANDOFF.md) for the source map, reference distributio
 
 - Normal builds do not require recovery. Use `npm run audit-source` for the active module tree and `npm test` for local Chromium comparison with the original export.
 - Test startup with `npm run test-start` while the app is running on port 3000.
-- Recovery requires an explicit input and a fresh external destination. It creates a candidate and does not promote it. The December 21 generator was run three times, compared, and promoted (digest `c9cbd468…bd4`), and a naming pass was promoted after it (digest `3c983228…b1c`). See sections 10 and 11 of the handoff and `docs/EVIDENCE.md` for results, fixes and open items. `npm run test-unit` runs the unit fixtures. xlsx comes from `cdn.sheetjs.com`, so installs need that host reachable.
+- Recovery requires an explicit input and a fresh external destination. It creates a candidate and does not promote it. The generator is deterministic: the active tree is the output of regeneration `h` (digest `c8a5c69a…203a1`, full value in `docs/EVIDENCE.md`), which passed build, audit and the browser parity check. Earlier promoted digests (`c9cbd468…`, `3c983228…`) are listed in the evidence record. See sections 10 to 12 of the handoff. `npm run test-unit` runs the unit fixtures (46 tests). xlsx comes from `cdn.sheetjs.com`, so installs need that host reachable.

@@ -1,7 +1,9 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { InlineErrorMessage } from "../ui/InlineErrorMessage.jsx";
 import * as React from "react";
-import { LinguiCore, tS, LinguiReact } from "../SettingsPanel.jsx";
+import { tS } from "../SettingsPanel.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import { AdminLimitsProgressListView } from "./AdminLimitsProgressListView.jsx";
 export function UserIDView({
   userID
@@ -24,14 +26,14 @@ export function UserIDView({
             let e = await fetch(t);
             if (!e.ok) {
               let t = await e.json().catch(() => ({}));
-              d(t.userMessage || LinguiCore.f._(tS));
+              d(t.userMessage || i18n._(tS));
               return;
             }
             let s = await e.json();
-            if (!Array.isArray(s?.entities)) throw Error(LinguiCore.f._(tS));
+            if (!Array.isArray(s?.entities)) throw Error(i18n._(tS));
             l(s);
           } catch (e) {
-            d(LinguiCore.f._(tS)), console.error(e);
+            d(i18n._(tS)), console.error(e);
           } finally {
             n(false);
           }
@@ -52,7 +54,7 @@ export function UserIDView({
       {[error ? <InlineErrorMessage message={error} /> : null, loading && !data ? <div className={"my-10 flex items-center justify-center"}>
             {<LoadingSpinner />}
           </div> : null, data && d ? <AdminLimitsProgressListView entities={data.entities} loading={loading} onRefresh={refresh} /> : null, data && !d ? <div className={"py-8 text-center text-sm text-slate-600 dark:text-slate-300"}>
-            {userID ? <LinguiReact.O id={"2DlS4f"} /> : <LinguiReact.O id={"4ciclj"} />}
+            {userID ? <Trans id={"2DlS4f"} /> : <Trans id={"4ciclj"} />}
           </div> : null]}
     </div>;
 }

@@ -1,7 +1,18 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import { Translation, AlignView, MathRendererApi, MessageRenderingApi, ChatUtilitiesApi, ow, MessageContentApi, MemoizedMessageHistory, Locale, ReactIconsFiveGlyphPackApi, PluginIconApi, PluginOAuthAuthenticationApi, GoogleSearchIcon, DuckDuckGoSearchIcon, BraveSearchIcon, ReactIconsSevenGlyphPackApi, ReactIconsMediumPackApi } from "../../ChatPage.jsx";
+import { AlignView, ow, MemoizedMessageHistory, GoogleSearchIcon, DuckDuckGoSearchIcon, BraveSearchIcon } from "../../ChatPage.jsx";
+import { ReactIconsMediumPack_v } from "../../icons/ReactIconsMediumPack.jsx";
+import { ReactIconsSevenGlyphPack_O } from "../../icons/ReactIconsSevenGlyphPack.jsx";
+import { PluginOAuthAuthentication_f } from "../../plugins/PluginOAuthAuthentication.jsx";
+import { PluginIcon_f } from "../../plugins/PluginIcon.jsx";
+import { ReactIconsFiveGlyphPack_t } from "../../icons/ReactIconsFiveGlyphPack.jsx";
+import { ConversationMessages } from "../../MessageContent.jsx";
+import { isChatFeatureEnabled, ON as ChatUtilities_ON } from "../../ChatUtilities.jsx";
+import { a as MessageRendering_a, u as MessageRendering_u, Z as MessageRendering_Z } from "../../MessageRendering.jsx";
+import { MathRenderer_f } from "../../MathRenderer.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PinnedCharacters } from "../PinnedCharacters.jsx";
 import { CurrentCharacter } from "../CurrentCharacter.jsx";
@@ -121,9 +132,9 @@ export function renderConversationBody({
                 {[<div className={"p-4 relative dynamic-chat-content-container"}>
                     {[isTemporaryChat ? <div className={"mx-auto p-4 text-center"}>
                           {[<div className={"bg-black text-white px-4 py-1 rounded-full font-medium w-fit mx-auto"}>
-                              {<Translation.O id={"fcu9l_"} />}
+                              {<Trans id={"fcu9l_"} />}
                             </div>, <div className={"mt-2 text-gray-500 text-sm"}>
-                              {<Translation.O id={"NXJNUg"} />}
+                              {<Trans id={"NXJNUg"} />}
                             </div>]}
                         </div> : <ReactJsxRuntime.Fragment>
                           {fallbackCharacter || !e3 ? null : <ReactJsxRuntime.Fragment>
@@ -131,32 +142,32 @@ export function renderConversationBody({
                                     {<div className={"prose prose-sm dark:prose-invert px-10 mb-10 org-welcome-message text-center flex flex-col items-center"} style={{
               maxWidth: contentWidth3
             }}>
-                                        {<MathRendererApi.f remarkPlugins={MessageRenderingApi.a} rehypePlugins={MessageRenderingApi.u} components={MessageRenderingApi.Z}>
+                                        {<MathRenderer_f remarkPlugins={MessageRendering_a} rehypePlugins={MessageRendering_u} components={MessageRendering_Z}>
                                             {welcomeMessage}
-                                          </MathRendererApi.f>}
+                                          </MathRenderer_f>}
                                       </div>}
                                   </div>]}
                             </ReactJsxRuntime.Fragment>}
-                        </ReactJsxRuntime.Fragment>, e3 && !fallbackCharacter && (0, ChatUtilitiesApi.isChatFeatureEnabled)("pickCharacters", chatFeatures) && !orgForcedCharacter ? <PinnedCharacters systemCharacters={systemCharacters} onCharacterSelected={e => {
+                        </ReactJsxRuntime.Fragment>, e3 && !fallbackCharacter && isChatFeatureEnabled("pickCharacters", chatFeatures) && !orgForcedCharacter ? <PinnedCharacters systemCharacters={systemCharacters} onCharacterSelected={e => {
         e3 && !persisted ? onNewChatRequested({
           character: e
         }) : e3 && persisted && rp(e);
-      }} onOpen={() => setOpenCharacterList(true)} showDefaultCharacters={(0, ChatUtilitiesApi.isChatFeatureEnabled)("defaultCharacters", chatFeatures)} allowOpen={(0, ChatUtilitiesApi.isChatFeatureEnabled)("pickCharacters", chatFeatures) && (0, ChatUtilitiesApi.isChatFeatureEnabled)("navBar", chatFeatures)} /> : null, fallbackCharacter ? <CurrentCharacter showResetButtons={0 === messages.length && allowResetCharacter} onReset={() => {
+      }} onOpen={() => setOpenCharacterList(true)} showDefaultCharacters={isChatFeatureEnabled("defaultCharacters", chatFeatures)} allowOpen={isChatFeatureEnabled("pickCharacters", chatFeatures) && isChatFeatureEnabled("navBar", chatFeatures)} /> : null, fallbackCharacter ? <CurrentCharacter showResetButtons={0 === messages.length && allowResetCharacter} onReset={() => {
         e3 && !persisted ? onNewChatRequested() : e3 && persisted && rp(null);
         let uRL = new URL(window.location.href);
         uRL.searchParams.has("agent") && r_.replace(uRL.pathname);
       }} onChange={() => {
         setOpenCharacterList(true), l2();
-      }} allowChange={(0, ChatUtilitiesApi.isChatFeatureEnabled)("pickCharacters", chatFeatures) && (0, ChatUtilitiesApi.isChatFeatureEnabled)("navBar", chatFeatures)} character={fallbackCharacter} installedPlugins={allPlugins} responseModels={dq} showPlugins={(0, ChatUtilitiesApi.isChatFeatureEnabled)("usePlugins", chatFeatures)} memories={i7} compact={messages.length > 0} contentWidth={contentWidth3} onOpenDetails={() => setModel(fallbackModel || true)} /> : null, initialChatSystemMessage ? <div className={"px-6 flex justify-center"}>
+      }} allowChange={isChatFeatureEnabled("pickCharacters", chatFeatures) && isChatFeatureEnabled("navBar", chatFeatures)} character={fallbackCharacter} installedPlugins={allPlugins} responseModels={dq} showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)} memories={i7} compact={messages.length > 0} contentWidth={contentWidth3} onOpenDetails={() => setModel(fallbackModel || true)} /> : null, initialChatSystemMessage ? <div className={"px-6 flex justify-center"}>
                           {<button data-element-id={"chat-initial-context-button"} onClick={() => sI(true)} className={ow("inline-flex items-center justify-start gap-2 bg-gray-100 hover:bg-gray-200 rounded-md p-2 text-gray-500 text-sm cursor-pointer dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-400")}>
-                              {[<CheckIcon className={"text-green-500"} />, <span>{<Translation.O id={"BjFC8p"} />}</span>]}
+                              {[<CheckIcon className={"text-green-500"} />, <span>{<Trans id={"BjFC8p"} />}</span>]}
                             </button>}
                         </div> : null, results.length ? <div className={"mx-auto"} style={{
         maxWidth: contentWidth3
       }}>
                           {<DynamicContextResultsExpandButtonView results={results} />}
                         </div> : null, 0 === messages.length && lA().length ? lA().map((e, t) => <div className={ow("px-4 rounded-lg")} key={"prefillMessage-" + e.type + "-" + t}>
-                              {<MessageContentApi.f defaultShowAudio={false} renderAvatar={dM} modelLabel={`${t_.title} (${t_.modelID})`} showActions={false} message={{
+                              {<ConversationMessages defaultShowAudio={false} renderAvatar={dM} modelLabel={`${t_.title} (${t_.modelID})`} showActions={false} message={{
           role: "assistant",
           model: fallbackModel,
           content: e.content,
@@ -169,23 +180,23 @@ export function renderConversationBody({
     }}>
                     {[plugin ? <div className={"px-4"}>
                           {<div className={"relative p-4 text-sm rounded-md border border-gray-300 dark:border-gray-700 text-gray-500"}>
-                              {[<button data-element-id={"chat-plugin-auth-dismiss-button"} className={"absolute end-2 top-2"} aria-label={Locale.f._({
+                              {[<button data-element-id={"chat-plugin-auth-dismiss-button"} className={"absolute end-2 top-2"} aria-label={i18n._({
             id: "UM7E_l"
           })} onClick={() => setPlugin(null)}>
-                                  {<ReactIconsFiveGlyphPackApi.t className={"w-6 h-6 text-gray-500 hover:opacity-50"} />}
+                                  {<ReactIconsFiveGlyphPack_t className={"w-6 h-6 text-gray-500 hover:opacity-50"} />}
                                 </button>, <div className={" flex items-center justify-start gap-4 mb-2"}>
-                                  {[<PluginIconApi.f size={"regular"} plugin={plugin} />, <div className={"font-bold"}>
-                                      {<Translation.O id={"J_hVSQ"} values={{
+                                  {[<PluginIcon_f size={"regular"} plugin={plugin} />, <div className={"font-bold"}>
+                                      {<Trans id={"J_hVSQ"} values={{
                 0: plugin.title
               }} />}
                                     </div>]}
-                                </div>, <PluginOAuthAuthenticationApi.f onAuthenticated={() => {
+                                </div>, <PluginOAuthAuthentication_f onAuthenticated={() => {
             setPlugin(null), lX(messages);
           }} plugin={plugin} />]}
                             </div>}
                         </div> : null, skippedMessagesCount > 0 ? <ContextLengthLimitButtonView skippedMessagesCount={skippedMessagesCount} model={fallbackModel} /> : null, !loading && t_.isUsingFallbackModel ? <div className={"text-xs text-orange-500 text-end italic pt-4 pe-4"}>
                           {<div>
-                              {<Translation.O id={"CH5FaG"} values={{
+                              {<Trans id={"CH5FaG"} values={{
             0: t_.title || t_.modelID
           }} components={{
             0: <b />
@@ -193,7 +204,7 @@ export function renderConversationBody({
                             </div>}
                         </div> : null, !loading && messages[messages.length - 1]?.keywords?.length ? <div className={"text-center my-4"}>
                           {[<div className={"text-xs font-semibold my-2"}>
-                              {<Translation.O id={"50DcYA"} />}
+                              {<Trans id={"50DcYA"} />}
                             </div>, <div className={"flex items-start justify-center flex-wrap gap-2 px-4"}>
                               {messages[messages.length - 1]?.keywords?.map((e, t) => <button data-element-id={"chat-search-keyword-button"} data-element-key={e} onClick={t => {
             let uRL = new URL("ddg" === searchEngine ? "https://duckduckgo.com" : "bing" === searchEngine ? "https://www.bing.com/search" : "brave" === searchEngine ? "https://search.brave.com/search" : "google" === searchEngine ? "https://www.google.com/search" : searchEngine);
@@ -207,19 +218,19 @@ export function renderConversationBody({
                             </div>]}
                         </div> : null, dv() ? <div className={"text-center my-8"}>
                           {[<hr className={"my-10"} />, <div className={"text-sm text-gray-500"}>
-                              {<Translation.O id={"vBSaD3"} />}
+                              {<Trans id={"vBSaD3"} />}
                             </div>, <div className={"text-center my-4"}>
                               {<button data-element-id={"chat-start-new-chat-button"} onClick={() => onNewChatRequested()} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"}>
                                   {[<span>{"→"}</span>, <span>
-                                      {<Translation.O id={"vPF04k"} />}
+                                      {<Trans id={"vPF04k"} />}
                                     </span>]}
                                 </button>}
                             </div>]}
-                        </div> : null, useClientSideModel && !dv() ? <ApiKeyProviders providerID={t_.providerID} onCompleted={dw} /> : null, messages.length && !loading && !dC && (0, ChatUtilitiesApi.ON)(messages[messages.length - 1])?.length ? <div className={"ps-14 pe-4"}>
+                        </div> : null, useClientSideModel && !dv() ? <ApiKeyProviders providerID={t_.providerID} onCompleted={dw} /> : null, messages.length && !loading && !dC && ChatUtilities_ON(messages[messages.length - 1])?.length ? <div className={"ps-14 pe-4"}>
                           {<ThemedButton data-element-id={"chat-continue-button"} theme={"slate"} size={"size10"} onClick={() => {
           lX(messages);
         }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"} disabled={loading}>
-                              {["→ ", <span>{<Translation.O id={"xGVfLh"} />}</span>]}
+                              {["→ ", <span>{<Trans id={"xGVfLh"} />}</span>]}
                             </ThemedButton>}
                         </div> : null, d_ ? <div className={"ps-14 pe-4"}>
                           {<ThemedButton data-element-id={"chat-continue-cutoff-button"} theme={"slate"} size={"size10"} onClick={() => {
@@ -236,7 +247,7 @@ export function renderConversationBody({
             } : {})
           });
         }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"} disabled={loading}>
-                              {["→ ", <span>{<Translation.O id={"xGVfLh"} />}</span>]}
+                              {["→ ", <span>{<Trans id={"xGVfLh"} />}</span>]}
                             </ThemedButton>}
                         </div> : null, eP ? <div className={"mt-4"}>
                           {[<div className={"text-red-500 text-center text-sm px-4 font-medium"}>
@@ -246,25 +257,25 @@ export function renderConversationBody({
             lX(messages);
           }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"} disabled={loading}>
                                       {["→ ", <span>
-                                          {<Translation.O id={"xGVfLh"} />}
+                                          {<Trans id={"xGVfLh"} />}
                                         </span>]}
                                     </button> : "agent_not_found" === eT ? <button data-element-id={"chat-error-remove-agent-button"} onClick={() => {
             l2(), os();
           }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"} disabled={loading}>
                                       {[<CloseIcon className={"w-4 h-4"} />, <span>
-                                          {<Translation.O id={"V69Ifk"} values={{
+                                          {<Trans id={"V69Ifk"} values={{
                 0: fallbackCharacter?.title
               }} />}
                                         </span>]}
                                     </button> : <button data-element-id={"chat-error-regenerate-button"} onClick={oa} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"} disabled={loading}>
-                                      {[<ReactIconsSevenGlyphPackApi.O className={"w-4 h-4"} />, <span>
-                                          {<Translation.O id={"6exX-8"} />}
+                                      {[<ReactIconsSevenGlyphPack_O className={"w-4 h-4"} />, <span>
+                                          {<Trans id={"6exX-8"} />}
                                         </span>]}
                                     </button>]}
                               </div> : null, aS ? <div className={"text-center my-4"}>
                                 {<button data-element-id={"chat-error-buy-license-button"} onClick={() => setOpenBuy(true)} type={"submit"} className={"inline-flex items-center px-5 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"}>
-                                    {[<ReactIconsMediumPackApi.v className={"w-4 h-4"} />, <span>
-                                        {<Translation.O id={"ldcOo7"} />}
+                                    {[<ReactIconsMediumPack_v className={"w-4 h-4"} />, <span>
+                                        {<Trans id={"ldcOo7"} />}
                                       </span>]}
                                   </button>}
                               </div> : null]}

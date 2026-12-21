@@ -1,52 +1,32 @@
 import { SettingsGearIcon } from "../icons/SettingsGearIcon.jsx";
 import { PlayIcon } from "../icons/PlayIcon.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
-import { ReactIconsLargeSolidPackApi as ReactIconsLargeSolidPackApiImport } from "../icons/ReactIconsLargeSolidPack.jsx";
-import { AsyncPriorityQueueApi as AsyncPriorityQueueApiImport } from "../state/AsyncPriorityQueue.jsx";
-import { MountEffectHookApi as MountEffectHookApiImport } from "../ui/MountEffectHook.jsx";
+import "react/jsx-runtime";
+import { useLingui, Trans } from "@lingui/react";
+import * as React from "react";
+import { LocalState_f } from "../LocalState.jsx";
+import "../icons/ReactIconsLargeSolidPack.jsx";
+import { f as AsyncPriorityQueue_f } from "../state/AsyncPriorityQueue.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
 import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "../chat/ChatRuntimeContext.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
 import { ChatStorageSection4 as ChatStorageSection4Import } from "../ChatStorage.jsx";
-import { FeatureUpgradeNoticeApi as FeatureUpgradeNoticeApiImport } from "../account/FeatureUpgradeNotice.jsx";
-import { SettingsGearIconApi as SettingsGearIconApiImport } from "../icons/SettingsGearIcon.jsx";
-import { PlayIconApi as PlayIconApiImport } from "../icons/PlayIcon.jsx";
-import { ProviderSettingsHookApi as ProviderSettingsHookApiImport } from "../providers/ProviderSettingsHook.jsx";
-let SpeechPlayerSection1;
-let SpeechPlayerApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var LinguiReact = LinguiReactImport;
-var React = ReactImport;
-var LocalStateApi = LocalStateApiImport;
-var ReactIconsLargeSolidPackApi = ReactIconsLargeSolidPackApiImport;
-let i = new AsyncPriorityQueueApiImport.f({
+import { FeatureUpgradeNotice_f } from "../account/FeatureUpgradeNotice.jsx";
+import "../providers/ProviderSettingsHook.jsx";
+let i = new AsyncPriorityQueue_f({
   concurrency: 1
 });
-var MountEffectHookApi = MountEffectHookApiImport;
-let useSpeechVolume = (0, LocalStateApi.f)("useSpeechVolume");
+let useSpeechVolume = LocalState_f("useSpeechVolume");
 function u() {
   let e,
     [speechVolume, setSpeechVolume] = useSpeechVolume(1);
   return [Number.isFinite(e = Number(speechVolume)) ? Math.min(1, Math.max(0, e)) : 1, setSpeechVolume];
 }
-SpeechPlayerSection1 = {
-  Z: 1,
-  U: u
-};
-let useBrowserVoice = (0, LocalStateApi.f)("useBrowserVoice");
-let useBrowserVoiceRate = (0, LocalStateApi.f)("useBrowserVoiceRate");
-let useBrowserVoicePitch = (0, LocalStateApi.f)("useBrowserVoicePitch");
+const SpeechPlayer_Z = 1;
+let useBrowserVoice = LocalState_f("useBrowserVoice");
+let useBrowserVoiceRate = LocalState_f("useBrowserVoiceRate");
+let useBrowserVoicePitch = LocalState_f("useBrowserVoicePitch");
 import { SpeechPlayerPauseButtonView } from "./SpeechPlayerParts/SpeechPlayerPauseButtonView.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
@@ -56,29 +36,25 @@ let x = {
 import "./SpeechPlayerParts/FetchedAudioPlayer.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var ChatStorageSection4 = ChatStorageSection4Import;
-let useElevenStability = (0, LocalStateApi.f)("useElevenStability");
-let useElevenClarity = (0, LocalStateApi.f)("useElevenClarity");
-let useElevenVoice = (0, LocalStateApi.f)("useElevenVoice");
-let useElevenAPIKey = (0, LocalStateApi.f)("useElevenAPIKey");
-let useElevenModelID = (0, LocalStateApi.f)("useElevenModelID");
+let useElevenStability = LocalState_f("useElevenStability");
+let useElevenClarity = LocalState_f("useElevenClarity");
+let useElevenVoice = LocalState_f("useElevenVoice");
+let useElevenAPIKey = LocalState_f("useElevenAPIKey");
+let useElevenModelID = LocalState_f("useElevenModelID");
 import { ElevenLabsSpeechPlayer } from "./SpeechPlayerParts/ElevenLabsSpeechPlayer.jsx";
-var FeatureUpgradeNoticeApi = FeatureUpgradeNoticeApiImport;
-var SettingsGearIconApi = SettingsGearIconApiImport;
-var PlayIconApi = PlayIconApiImport;
-var ProviderSettingsHookApi = ProviderSettingsHookApiImport;
-let useOpenAISpeechVoice = (0, LocalStateApi.f)("useOpenAISpeechVoice");
-let useOpenAISpeechModel = (0, LocalStateApi.f)("useOpenAISpeechModel");
-let useOpenAISpeechSpeed = (0, LocalStateApi.f)("useOpenAISpeechSpeed");
+let useOpenAISpeechVoice = LocalState_f("useOpenAISpeechVoice");
+let useOpenAISpeechModel = LocalState_f("useOpenAISpeechModel");
+let useOpenAISpeechSpeed = LocalState_f("useOpenAISpeechSpeed");
 import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
-let useSpeechSource = (0, LocalStateApi.f)("useSpeechSource");
-let useElevenAPIKey2 = (0, LocalStateApi.f)("useElevenAPIKey");
-let useOpenAISpeechVoice2 = (0, LocalStateApi.f)("useOpenAISpeechVoice");
-let useOpenAISpeechModel2 = (0, LocalStateApi.f)("useOpenAISpeechModel");
-let useOpenAISpeechSpeed2 = (0, LocalStateApi.f)("useOpenAISpeechSpeed");
-let useElevenStability2 = (0, LocalStateApi.f)("useElevenStability");
-let $ = (0, LocalStateApi.f)("useElevenClarity");
-let useElevenVoice2 = (0, LocalStateApi.f)("useElevenVoice");
-let useElevenModelID2 = (0, LocalStateApi.f)("useElevenModelID");
+let useSpeechSource = LocalState_f("useSpeechSource");
+let useElevenAPIKey2 = LocalState_f("useElevenAPIKey");
+let useOpenAISpeechVoice2 = LocalState_f("useOpenAISpeechVoice");
+let useOpenAISpeechModel2 = LocalState_f("useOpenAISpeechModel");
+let useOpenAISpeechSpeed2 = LocalState_f("useOpenAISpeechSpeed");
+let useElevenStability2 = LocalState_f("useElevenStability");
+let $ = LocalState_f("useElevenClarity");
+let useElevenVoice2 = LocalState_f("useElevenVoice");
+let useElevenModelID2 = LocalState_f("useElevenModelID");
 let U = React.forwardRef(function ({
   content,
   onSettingClick,
@@ -88,7 +64,7 @@ let U = React.forwardRef(function ({
 }, u) {
   let {
       _: d
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     c = React.useMemo(() => (e => {
       if ("string" != typeof e) return e;
       let t = e.replace(/^#+\s(.*)/gm, "$1");
@@ -105,9 +81,9 @@ let U = React.forwardRef(function ({
     [openAISpeechVoice2] = useOpenAISpeechVoice2(),
     [openAISpeechModel2] = useOpenAISpeechModel2(),
     [openAISpeechSpeed2] = useOpenAISpeechSpeed2(),
-    T = (0, ChatRuntimeContextApi.s)(),
+    T = ChatRuntimeContext_s(),
     U = speechSettings?.speechSource ?? speechSource;
-  (0, MountEffectHook)(() => {
+  MountEffectHook(() => {
     playOnMount && !x && K(), "browser" === U && window.speechSynthesis && window.speechSynthesis.getVoices();
   }), React.useEffect(() => {
     w(false);
@@ -116,7 +92,7 @@ let U = React.forwardRef(function ({
       w(false), v(e);
     },
     K = async () => {
-      if (v(null), !T.userCanUse("textToSpeech")) return void v(<FeatureUpgradeNoticeApi.f name={"Text-to-Speech"} />);
+      if (v(null), !T.userCanUse("textToSpeech")) return void v(<FeatureUpgradeNotice_f name={"Text-to-Speech"} />);
       if (!U || "disabled" === U) {
         onSettingClick && onSettingClick();
         return;
@@ -131,7 +107,7 @@ let U = React.forwardRef(function ({
     play: K
   })), <div className={"flex items-center justify-start gap-2 flex-wrap w-full group"}>
           {[x ? null : <button data-element-id={"in-message-play-button"} onClick={K} type={"submit"} className={"dark:border-slate-600 dark:text-white dark:hover:bg-white/5 dark:active:bg-white/10 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 focus-visible:outline-slate-500 text-slate-900 tts-play-button ps-2.5 pe-3.5 h-9 rounded-lg border border-slate-400 text-center text-sm font-semibold leading-5 flex items-center justify-center gap-x-1.5 transition-all"}>
-                {[<PlayIcon className={"w-[18px] h-[18px] shrink-0"} />, <span>{<LinguiReact.O id={"T91vKp"} />}</span>]}
+                {[<PlayIcon className={"w-[18px] h-[18px] shrink-0"} />, <span>{<Trans id={"T91vKp"} />}</span>]}
               </button>, "browser" === U ? x ? <SpeechPlayerPauseButtonView content={c} onStopped={() => {
       w(false);
     }} playOnMount={true} speechSettings={speechSettings} /> : null : "openai-text-to-speech" === U ? x ? <OpenAISpeechPlayer content={c} onStopped={() => {
@@ -139,12 +115,10 @@ let U = React.forwardRef(function ({
     }} onRefused={D} speechSettings={speechSettings} useOrgEndpoint={isOrgAdmin} /> : null : x ? <ElevenLabsSpeechPlayer content={c} onCancelled={() => {
       w(false);
     }} onRefused={D} speechSettings={speechSettings} useOrgEndpoint={isOrgAdmin} /> : null, g ? <div className={"text-red-500"}>{g}</div> : null, onSettingClick ? <button data-element-id={"audio-control-settings-button"} onClick={onSettingClick} className={"dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 focus-visible:outline-slate-500 text-slate-900 w-9 h-9 rounded-lg inline-flex group-hover:inline-flex items-center justify-center sm:hidden"}>
-                {[<span className={"sr-only"}>{<LinguiReact.O id={"Tz0i8g"} />}</span>, <SettingsGearIcon className={"w-5 h-5"} />]}
+                {[<span className={"sr-only"}>{<Trans id={"Tz0i8g"} />}</span>, <SettingsGearIcon className={"w-5 h-5"} />]}
               </button> : null]}
         </div>;
 });
-SpeechPlayerApi = {
-  f: U
-};
-export { SpeechPlayerApi, SpeechPlayerSection1 };
-export { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch, u, MountEffectHookApi, ReactIconsLargeSolidPackApi, LinguiReact, i, x, LoadingSpinnerApi, useElevenStability, useElevenClarity, useElevenVoice, useElevenModelID, ChatStorageSection4, useElevenAPIKey, ChatRuntimeContextApi, ChatUtilitiesApi, useOpenAISpeechVoice, useOpenAISpeechModel, useOpenAISpeechSpeed, ProviderSettingsHookApi };
+export { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch, u, i, x, LoadingSpinnerApi, useElevenStability, useElevenClarity, useElevenVoice, useElevenModelID, ChatStorageSection4, useElevenAPIKey, ChatRuntimeContextApi, ChatUtilitiesApi, useOpenAISpeechVoice, useOpenAISpeechModel, useOpenAISpeechSpeed };
+export { u as U, SpeechPlayer_Z };
+export { U as f };

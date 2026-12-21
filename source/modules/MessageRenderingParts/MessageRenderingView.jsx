@@ -1,5 +1,12 @@
 import { DownloadDocumentIcon } from "../icons/DownloadDocumentIcon.jsx";
-import { TableViewerDialogApi, topLevelDomains, AdminDomainCheckApi, ApplicationConstantsApi, ImageContentBlockApi, ImageAltTextToggleApi, MermaidViewSection1, Highlight, MermaidViewApi } from "../MessageRendering.jsx";
+import { topLevelDomains, Highlight } from "../MessageRendering.jsx";
+import { MermaidView_f } from "../MermaidView.jsx";
+import { MermaidView_f2 } from "../MermaidView.jsx";
+import { ImageAltTextToggle_f } from "../chat/ImageAltTextToggle.jsx";
+import { ImageContentBlock_f } from "../chat/ImageContentBlock.jsx";
+import { ApplicationConstants_L, ApplicationConstants_N } from "../state/ApplicationConstants.jsx";
+import { AdminDomainCheck_f } from "../account/AdminDomainCheck.jsx";
+import { TableViewerDialog_f } from "../chat/TableViewerDialog.jsx";
 export const MessageRenderingView = ({
   showTableActions,
   showOpenInCodePen
@@ -10,9 +17,9 @@ export const MessageRenderingView = ({
     className,
     children,
     ...i
-  }) => showTableActions ? <TableViewerDialogApi.f className={className} {...i}>
+  }) => showTableActions ? <TableViewerDialog_f className={className} {...i}>
           {children}
-        </TableViewerDialogApi.f> : <div className={"overflow-auto tm-table"}>
+        </TableViewerDialog_f> : <div className={"overflow-auto tm-table"}>
           {<table className={className} {...i}>
               {children}
             </table>}
@@ -29,7 +36,7 @@ export const MessageRenderingView = ({
     if (c && "string" == typeof c) {
       if (c.trim().toLowerCase().match(/^[a-z0-9]+([\-_\.]{1}[a-z0-9]+)*\.[a-z]{2,5}$/)) {
         let e = c.trim().toUpperCase().split(".").slice(-1)[0];
-        topLevelDomains.includes(e) && l.push(<AdminDomainCheckApi.f domain={c} key={"check-domain"} />);
+        topLevelDomains.includes(e) && l.push(<AdminDomainCheck_f domain={c} key={"check-domain"} />);
       }
       if (c.trim().match(/#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})/)) {
         let e = c.trim().match(/#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})/)[0];
@@ -62,9 +69,9 @@ export const MessageRenderingView = ({
             {<DownloadDocumentIcon className={"w-3 h-3"} />}
           </span>;
     }
-    if (i.href && i.href.startsWith(ApplicationConstantsApi.L)) return <ImageContentBlockApi.f inline={true} attachmentID={decodeURIComponent(i.href.slice(ApplicationConstantsApi.L.length))}>
+    if (i.href && i.href.startsWith(ApplicationConstants_L)) return <ImageContentBlock_f inline={true} attachmentID={decodeURIComponent(i.href.slice(ApplicationConstants_L.length))}>
             {children}
-          </ImageContentBlockApi.f>;
+          </ImageContentBlock_f>;
     let c = i.href || "";
     return c.startsWith("http://") || c.startsWith("https://") || c.startsWith("#") || c.startsWith("/") ? <a className={className} {...i} {...i.id ? {} : {
       target: "_blank",
@@ -79,20 +86,20 @@ export const MessageRenderingView = ({
     className,
     children,
     ...c
-  }) => c.src && c.src.startsWith(ApplicationConstantsApi.L) ? <ImageContentBlockApi.f renderVideo={true} attachmentID={decodeURIComponent(c.src.slice(ApplicationConstantsApi.L.length))} alt={c.alt} /> : <ImageAltTextToggleApi.f className={(className || "") + " error-fallback-gray"} {...c} />,
+  }) => c.src && c.src.startsWith(ApplicationConstants_L) ? <ImageContentBlock_f renderVideo={true} attachmentID={decodeURIComponent(c.src.slice(ApplicationConstants_L.length))} alt={c.alt} /> : <ImageAltTextToggle_f className={(className || "") + " error-fallback-gray"} {...c} />,
   pre({
     node,
     children,
     ...a
   }) {
     let o = node.children?.[0];
-    if (o?.tagName === "code" && o.properties?.className?.includes("language-mermaid")) return <MermaidViewSection1.f code={o.children?.[0]?.value || ""} />;
+    if (o?.tagName === "code" && o.properties?.className?.includes("language-mermaid")) return <MermaidView_f2 code={o.children?.[0]?.value || ""} />;
     if (o?.tagName === "code" && o.properties?.className?.includes("language-attachment")) {
       let e = o.children?.[0]?.value?.trim() || "",
-        r = [ApplicationConstantsApi.L, ApplicationConstantsApi.N].find(t => e.startsWith(t)),
+        r = [ApplicationConstants_L, ApplicationConstants_N].find(t => e.startsWith(t)),
         a = r ? e.slice(r.length) : "";
       if (/^[A-Za-z0-9_-]+$/.test(a)) return <div className={"my-4"}>
-              {<ImageContentBlockApi.f attachmentID={a} renderVideo={true} />}
+              {<ImageContentBlock_f attachmentID={a} renderVideo={true} />}
             </div>;
     }
     return <pre dir={"ltr"} {...a}>
@@ -112,7 +119,7 @@ export const MessageRenderingView = ({
             {children}
           </code>;
     let d = Highlight.g.includes(u) ? u : "text";
-    return <MermaidViewApi.f code={children[0]} language={u} showOpenInCodePen={showOpenInCodePen}>
+    return <MermaidView_f code={children[0]} language={u} showOpenInCodePen={showOpenInCodePen}>
           {<Highlight.U language={d} customStyle={{
         marginTop: 0,
         lineHeight: "1.25em",
@@ -121,6 +128,6 @@ export const MessageRenderingView = ({
       }} {...i}>
               {String(children).replace(/\n$/, "")}
             </Highlight.U>}
-        </MermaidViewApi.f>;
+        </MermaidView_f>;
   }
 });

@@ -1,6 +1,10 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { Locale, DialogApi, Translation, UsageLimitUtilitiesSection1 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { W as UsageLimitUtilities_W, UsageLimitUtilities_p } from "../providers/UsageLimitUtilities.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ChatLimitsDialog({
   open,
@@ -24,7 +28,7 @@ export function ChatLimitsDialog({
           t = await fetch(`/api/hosted-users/applicable-limits?${uRLSearchParams.toString()}`).then(e => e.json());
         c(t?.applicableLimits || []);
       } catch (error) {
-        o(Locale.f._({
+        o(i18n._({
           id: "fWsBTs"
         }));
       } finally {
@@ -33,63 +37,63 @@ export function ChatLimitsDialog({
     }, [modelID, characterID, u]);
   return React.useEffect(() => {
     open && m();
-  }, [open, m]), <DialogApi.f data-element-id={"chat-limits-dialog"} open={open} setOpen={setOpen} showCloseButton={true}>
+  }, [open, m]), <Dialog_f data-element-id={"chat-limits-dialog"} open={open} setOpen={setOpen} showCloseButton={true}>
         {[<h2 className={"text-center text-xl font-bold"}>
-            {<Translation.O id={"6BDqha"} />}
+            {<Trans id={"6BDqha"} />}
           </h2>, <div className={"space-y-8 mt-4"}>
-            {i ? <div className={"flex justify-center"}>{<LoadingSpinner />}</div> : l ? <p className={"text-center text-red-500"}>{l}</p> : 0 === d.length ? <p className={"text-center"}>{<Translation.O id={"_8bJTq"} />}</p> : <div>
+            {i ? <div className={"flex justify-center"}>{<LoadingSpinner />}</div> : l ? <p className={"text-center text-red-500"}>{l}</p> : 0 === d.length ? <p className={"text-center"}>{<Trans id={"_8bJTq"} />}</p> : <div>
                 {<ul className={"list-disc space-y-2 px-4 mt-4"}>
-                    {d.map((e, t) => e.limitBy === UsageLimitUtilitiesSection1.W.MESSAGES_BY_TIME ? <li key={t}>
-                          {[e.entity === UsageLimitUtilitiesSection1.p.PLUGIN ? <ReactJsxRuntime.Fragment>
+                    {d.map((e, t) => e.limitBy === UsageLimitUtilities_W.MESSAGES_BY_TIME ? <li key={t}>
+                          {[e.entity === UsageLimitUtilities_p.PLUGIN ? <ReactJsxRuntime.Fragment>
                                 {[<b>
-                                    {[e.name, " ", <Translation.O id={"eUZysV"} />]}
-                                  </b>, ":", " ", <Translation.O id={"Tr56w4"} values={{
+                                    {[e.name, " ", <Trans id={"eUZysV"} />]}
+                                  </b>, ":", " ", <Trans id={"Tr56w4"} values={{
                 0: e.quantity
               }} />]}
-                              </ReactJsxRuntime.Fragment> : <Translation.O id={"Cwe7mf"} values={{
+                              </ReactJsxRuntime.Fragment> : <Trans id={"Cwe7mf"} values={{
               0: e.quantity
-            }} />, " ", "hour" === e.timeUnit ? <Translation.O id={"6UqxzA"} values={{
+            }} />, " ", "hour" === e.timeUnit ? <Trans id={"6UqxzA"} values={{
               0: e.timeValue
-            }} /> : "day" === e.timeUnit ? <Translation.O id={"Betvyb"} values={{
+            }} /> : "day" === e.timeUnit ? <Trans id={"Betvyb"} values={{
               0: e.timeValue
-            }} /> : <Translation.O id={"BRJBtW"} values={{
+            }} /> : <Trans id={"BRJBtW"} values={{
               0: e.timeValue
             }} />, ",", " ", <b>
-                              {<Translation.O id={"2OP12J"} values={{
+                              {<Trans id={"2OP12J"} values={{
                 0: e.usage,
                 1: e.quantity
               }} />}
                             </b>]}
-                        </li> : e.limitBy === UsageLimitUtilitiesSection1.W.CHARACTERS_BY_MESSAGE_AND_TIME ? <li key={t}>
-                          {[<Translation.O id={"IPXOXm"} values={{
+                        </li> : e.limitBy === UsageLimitUtilities_W.CHARACTERS_BY_MESSAGE_AND_TIME ? <li key={t}>
+                          {[<Trans id={"IPXOXm"} values={{
               0: e.quantity
-            }} />, " ", "hour" === e.timeUnit ? <Translation.O id={"6UqxzA"} values={{
+            }} />, " ", "hour" === e.timeUnit ? <Trans id={"6UqxzA"} values={{
               0: e.timeValue
-            }} /> : "day" === e.timeUnit ? <Translation.O id={"Betvyb"} values={{
+            }} /> : "day" === e.timeUnit ? <Trans id={"Betvyb"} values={{
               0: e.timeValue
-            }} /> : <Translation.O id={"BRJBtW"} values={{
+            }} /> : <Trans id={"BRJBtW"} values={{
               0: e.timeValue
             }} />, ",", " ", <b>
-                              {<Translation.O id={"2OP12J"} values={{
+                              {<Trans id={"2OP12J"} values={{
                 0: e.usage || 0,
                 1: e.quantity
               }} />}
                             </b>]}
-                        </li> : e.limitBy === UsageLimitUtilitiesSection1.W.CHARACTERS_BY_MESSAGE ? <li key={t}>
-                          {<Translation.O id={"myhHcE"} values={{
+                        </li> : e.limitBy === UsageLimitUtilities_W.CHARACTERS_BY_MESSAGE ? <li key={t}>
+                          {<Trans id={"myhHcE"} values={{
               0: e.quantity
             }} />}
-                        </li> : e.limitBy === UsageLimitUtilitiesSection1.W.TOKENS_BY_TIME ? <li key={t}>
-                          {[<Translation.O id={"5xe2p4"} values={{
+                        </li> : e.limitBy === UsageLimitUtilities_W.TOKENS_BY_TIME ? <li key={t}>
+                          {[<Trans id={"5xe2p4"} values={{
               0: e.quantity
-            }} />, " ", "hour" === e.timeUnit ? <Translation.O id={"6UqxzA"} values={{
+            }} />, " ", "hour" === e.timeUnit ? <Trans id={"6UqxzA"} values={{
               0: e.timeValue
-            }} /> : "day" === e.timeUnit ? <Translation.O id={"Betvyb"} values={{
+            }} /> : "day" === e.timeUnit ? <Trans id={"Betvyb"} values={{
               0: e.timeValue
-            }} /> : <Translation.O id={"BRJBtW"} values={{
+            }} /> : <Trans id={"BRJBtW"} values={{
               0: e.timeValue
             }} />, ",", " ", <b>
-                              {<Translation.O id={"2OP12J"} values={{
+                              {<Trans id={"2OP12J"} values={{
                 0: e.usage || 0,
                 1: e.quantity
               }} />}
@@ -98,5 +102,5 @@ export function ChatLimitsDialog({
                   </ul>}
               </div>}
           </div>]}
-      </DialogApi.f>;
+      </Dialog_f>;
 }

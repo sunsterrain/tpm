@@ -1,4 +1,4 @@
-import { DndKitCore } from "../ChatPage.jsx";
+import { useDraggable, useDroppable } from "@dnd-kit/core";
 export function FolderRenderHeaderView({
   folder,
   renderHeader,
@@ -9,7 +9,7 @@ export function FolderRenderHeaderView({
       listeners,
       setNodeRef,
       isDragging
-    } = (0, DndKitCore.f)({
+    } = useDraggable({
       id: folder.id,
       data: {
         folder,
@@ -20,28 +20,28 @@ export function FolderRenderHeaderView({
       folderID: folder.id,
       depth: folder.depth
     },
-    o = (0, DndKitCore.g)({
+    o = useDroppable({
       id: folder.id,
       data: {
         ...l,
         position: "inside"
       }
     }),
-    d = (0, DndKitCore.g)({
+    d = useDroppable({
       id: `${folder.id}:before`,
       data: {
         ...l,
         position: "before"
       }
     }),
-    c = (0, DndKitCore.g)({
+    c = useDroppable({
       id: `${folder.id}:after`,
       data: {
         ...l,
         position: "after"
       }
     }),
-    u = (0, DndKitCore.g)({
+    u = useDroppable({
       id: `${folder.id}:after-content`,
       data: {
         ...l,

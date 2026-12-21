@@ -1,10 +1,12 @@
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
-import { Translation, WidthHeightView2, ChatUtilitiesApi, tS, renderFeatureDescription } from "../ChatPage.jsx";
+import { WidthHeightView2, tS, renderFeatureDescription } from "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 export function LicenseCostComparison() {
   let {
       i18n,
       _: t
-    } = (0, Translation.z)(),
+    } = useLingui(),
     s = <span className={"inline-flex shrink-0 items-center justify-center"}>
         {<CheckCircleFilledIcon className={"w-4 h-4 text-blue-600 dark:text-blue-500"} />}
       </span>,
@@ -15,29 +17,29 @@ export function LicenseCostComparison() {
   return <section className={"mt-20 text-start space-y-8"}>
       {[<div className={"text-center space-y-2"}>
           {[<h2 className={"text-2xl sm:text-3xl font-semibold"}>
-              {<Translation.O id={"6nIz3E"} />}
+              {<Trans id={"6nIz3E"} />}
             </h2>, <p className={"text-sm sm:text-base text-slate-600 dark:text-slate-300"}>
-              {<Translation.O id={"vzMeTv"} components={{
+              {<Trans id={"vzMeTv"} components={{
           0: <span className={"inline-block"} />
         }} />}
             </p>]}
         </div>, <div className={"bg-white dark:bg-[#09090b]"}>
           {[<div className={"relative hidden sm:block"}>
               {[<div className={"grid grid-cols-12"}>
-                  {[<div className={"col-span-3 px-5 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300"} />, <div className={(0, ChatUtilitiesApi.joinClassNames)("col-span-5 flex items-center mx-auto gap-2 px-5 py-4")}>
+                  {[<div className={"col-span-3 px-5 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300"} />, <div className={joinClassNames("col-span-5 flex items-center mx-auto gap-2 px-5 py-4")}>
                       {[<img src={"/logo.png"} alt={""} aria-hidden={"true"} className={"h-6 w-6 shrink-0 rounded-md"} />, <span className={"text-base font-semibold"}>
                           {"TypingMind"}
                         </span>]}
                     </div>, <div className={"mx-auto col-span-4 px-5 py-4 text-base font-semibold"}>
-                      {<Translation.O id={"8bo68k"} />}
+                      {<Trans id={"8bo68k"} />}
                     </div>]}
                 </div>, <div className={"overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10"}>
                   {tS.map((t, i) => <div className={"grid grid-cols-12"} key={t.label.id}>
-                      {[<div className={(0, ChatUtilitiesApi.joinClassNames)(i > 0 ? n : "", "col-span-3 px-5 py-4 text-sm font-semibold")}>
+                      {[<div className={joinClassNames(i > 0 ? n : "", "col-span-3 px-5 py-4 text-sm font-semibold")}>
                           {i18n._(t.label)}
-                        </div>, <div className={(0, ChatUtilitiesApi.joinClassNames)(i > 0 ? n : "", "col-span-5 flex items-start gap-2.5 px-5 py-4 text-sm")}>
+                        </div>, <div className={joinClassNames(i > 0 ? n : "", "col-span-5 flex items-start gap-2.5 px-5 py-4 text-sm")}>
                           {[<span className={"sm:mt-0.5"}>{s}</span>, <span>{renderFeatureDescription(t.typingmind, i18n)}</span>]}
-                        </div>, <div className={(0, ChatUtilitiesApi.joinClassNames)(i > 0 ? n : "", "col-span-4 flex items-start gap-2.5 px-5 py-4 text-sm")}>
+                        </div>, <div className={joinClassNames(i > 0 ? n : "", "col-span-4 flex items-start gap-2.5 px-5 py-4 text-sm")}>
                           {[<span className={"sm:mt-0.5"}>{a}</span>, <span>{renderFeatureDescription(t.subs, i18n)}</span>]}
                         </div>]}
                     </div>)}

@@ -1,7 +1,6 @@
 import { EventEmitterAdapterApi as EventEmitterAdapterApiImport } from "./EventEmitterAdapter.jsx";
 import * as Eventemitter3Package from "eventemitter3";
 const Eventemitter3Import = Eventemitter3Package;
-let AsyncPriorityQueueApi;
 EventEmitterAdapterApiImport;
 var t;
 var r;
@@ -220,16 +219,35 @@ class D extends Eventemitter3.default {
     return L(this, m, "f");
   }
 }
-i = new WeakMap(), n = new WeakMap(), s = new WeakMap(), o = new WeakMap(), a = new WeakMap(), u = new WeakMap(), l = new WeakMap(), c = new WeakMap(), d = new WeakMap(), f = new WeakMap(), h = new WeakMap(), p = new WeakMap(), m = new WeakMap(), y = new WeakMap(), r = new WeakSet(), _ = function () {
+i = new WeakMap();
+n = new WeakMap();
+s = new WeakMap();
+o = new WeakMap();
+a = new WeakMap();
+u = new WeakMap();
+l = new WeakMap();
+c = new WeakMap();
+d = new WeakMap();
+f = new WeakMap();
+h = new WeakMap();
+p = new WeakMap();
+m = new WeakMap();
+y = new WeakMap();
+r = new WeakSet();
+_ = function () {
   return L(this, n, "f") || L(this, s, "f") < L(this, o, "f");
-}, v = function () {
+};
+v = function () {
   return L(this, h, "f") < L(this, p, "f");
-}, g = function () {
+};
+g = function () {
   var e;
   A(this, h, (e = L(this, h, "f"), --e), "f"), L(this, r, "m", S).call(this), this.emit("next");
-}, w = function () {
+};
+w = function () {
   L(this, r, "m", T).call(this), L(this, r, "m", C).call(this), A(this, c, void 0, "f");
-}, b = function () {
+};
+b = function () {
   let e = Date.now();
   if (void 0 === L(this, l, "f")) {
     let t = L(this, u, "f") - e;
@@ -239,7 +257,8 @@ i = new WeakMap(), n = new WeakMap(), s = new WeakMap(), o = new WeakMap(), a = 
     A(this, s, L(this, i, "f") ? L(this, h, "f") : 0, "f");
   }
   return false;
-}, S = function () {
+};
+S = function () {
   if (0 === L(this, d, "f").size) return L(this, l, "f") && clearInterval(L(this, l, "f")), A(this, l, void 0, "f"), this.emit("empty"), 0 === L(this, h, "f") && this.emit("idle"), false;
   if (!L(this, m, "f")) {
     let e = !L(this, r, "a", b);
@@ -249,15 +268,19 @@ i = new WeakMap(), n = new WeakMap(), s = new WeakMap(), o = new WeakMap(), a = 
     }
   }
   return false;
-}, C = function () {
+};
+C = function () {
   L(this, n, "f") || void 0 !== L(this, l, "f") || (A(this, l, setInterval(() => {
     L(this, r, "m", T).call(this);
   }, L(this, a, "f")), "f"), A(this, u, Date.now() + L(this, a, "f"), "f"));
-}, T = function () {
+};
+T = function () {
   0 === L(this, s, "f") && 0 === L(this, h, "f") && L(this, l, "f") && (clearInterval(L(this, l, "f")), A(this, l, void 0, "f")), A(this, s, L(this, i, "f") ? L(this, h, "f") : 0, "f"), L(this, r, "m", E).call(this);
-}, E = function () {
+};
+E = function () {
   for (; L(this, r, "m", S).call(this););
-}, P = async function (e) {
+};
+P = async function (e) {
   return new Promise((t, r) => {
     e.addEventListener("abort", () => {
       r(new I("The task was aborted."));
@@ -265,14 +288,13 @@ i = new WeakMap(), n = new WeakMap(), s = new WeakMap(), o = new WeakMap(), a = 
       once: true
     });
   });
-}, k = async function (e, t) {
+};
+k = async function (e, t) {
   return new Promise(r => {
     let i = () => {
       (!t || t()) && (this.off(e, i), r());
     };
     this.on(e, i);
   });
-}, AsyncPriorityQueueApi = {
-  f: D
 };
-export { AsyncPriorityQueueApi };
+export { D as f };

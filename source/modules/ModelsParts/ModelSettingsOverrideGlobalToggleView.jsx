@@ -1,5 +1,9 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { LinguiReact, ChatUtilitiesApi, InteractionHooksApi, ModelParametersEditorApi } from "../Models.jsx";
+import "../Models.jsx";
+import { ModelParametersEditor_f } from "../providers/ModelParametersEditor.jsx";
+import { InteractionHooks_l } from "../ui/InteractionHooks.jsx";
+import { defaultModelParameters, defaultSystemPrompt, joinClassNames, parameterGroups } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function ModelSettingsOverrideGlobalToggleView({
   modelInfo,
@@ -9,18 +13,18 @@ export function ModelSettingsOverrideGlobalToggleView({
 }) {
   let {
       _: d
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [enabled, setEnabled] = React.useState(modelSettings?.overrideGlobalParams ?? false),
     [modelParameters, setModelParameters] = React.useReducer((e, t) => ({
       ...e,
       ...t
     }), {
-      ...ChatUtilitiesApi.defaultModelParameters,
+      ...defaultModelParameters,
       streaming: true,
-      systemMessage: ChatUtilitiesApi.defaultSystemPrompt,
+      systemMessage: defaultSystemPrompt,
       ...modelSettings?.modelParameters
     }),
-    m = (0, InteractionHooksApi.l)();
+    m = InteractionHooks_l();
   return (React.useEffect(() => {
     if (m) return;
     let e = setTimeout(() => {
@@ -34,15 +38,15 @@ export function ModelSettingsOverrideGlobalToggleView({
     };
   }, [modelParameters, enabled]), modelInfo) ? <div className={"text-sm"}>
       {[<div>
-          {<ConfigurableToggleSwitch data-element-id={"model-settings-override-global-toggle"} label={overrideGlobalParamsMessage || <LinguiReact.O id={"ulC6II"} />} labelOrder={"last"} enabled={enabled} setEnabled={e => setEnabled(e)} />}
-        </div>, <div className={(0, ChatUtilitiesApi.joinClassNames)("mt-6 space-y-4", !enabled && "opacity-30 pointer-events-none")}>
+          {<ConfigurableToggleSwitch data-element-id={"model-settings-override-global-toggle"} label={overrideGlobalParamsMessage || <Trans id={"ulC6II"} />} labelOrder={"last"} enabled={enabled} setEnabled={e => setEnabled(e)} />}
+        </div>, <div className={joinClassNames("mt-6 space-y-4", !enabled && "opacity-30 pointer-events-none")}>
           {[<div className={"flex flex-col gap-2"}>
               {[<div className={"flex items-center justify-between flex-wrap"}>
                   {<div className={"flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white"}>
-                      {[<LinguiReact.O id={"WUMeSt"} />, " ", <button data-element-id={"model-settings-system-instruction-reset-button"} onClick={() => setModelParameters({
-              systemMessage: ChatUtilitiesApi.defaultSystemPrompt
+                      {[<Trans id={"WUMeSt"} />, " ", <button data-element-id={"model-settings-system-instruction-reset-button"} onClick={() => setModelParameters({
+              systemMessage: defaultSystemPrompt
             })} className={"text-blue-600 dark:text-blue-500 hover:underline text-xs"}>
-                          {["(", <LinguiReact.O id={"L-rMC9"} />, ")"]}
+                          {["(", <Trans id={"L-rMC9"} />, ")"]}
                         </button>]}
                     </div>}
                 </div>, <textarea data-element-id={"new-system-instruction"} placeholder={d({
@@ -56,7 +60,7 @@ export function ModelSettingsOverrideGlobalToggleView({
         id: "bW1s55"
       })} enabled={modelParameters.streaming} setEnabled={e => setModelParameters({
         streaming: e
-      })} />, <ModelParametersEditorApi.f modelParameters={modelParameters} onPatchModelParameters={setModelParameters} supportedParameters={modelInfo.supportedParameters || ChatUtilitiesApi.parameterGroups[modelInfo.apiType]} allowCustomParams={true} />]}
+      })} />, <ModelParametersEditor_f modelParameters={modelParameters} onPatchModelParameters={setModelParameters} supportedParameters={modelInfo.supportedParameters || parameterGroups[modelInfo.apiType]} allowCustomParams={true} />]}
         </div>]}
     </div> : null;
 }

@@ -6,8 +6,9 @@ const exports = n.exports;
 n.exports = {
   messages: catalogData
 };
+const LuxembourgishTranslations = n.exports;
 const LuxembourgishTranslationsApi = {
   ...n.exports,
-  default: n.exports
+  default: LuxembourgishTranslations
 };
 export { LuxembourgishTranslationsApi };

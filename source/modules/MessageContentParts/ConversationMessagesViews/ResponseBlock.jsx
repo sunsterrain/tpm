@@ -1,7 +1,23 @@
 import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
 import { LabeledCheckbox } from "../../ui/LabeledCheckbox.jsx";
-import { ArtifactCardsAndSearchSourcesSection5, eF, U, ChatStorageSection15, LinguiReact, EditChatAndExternalLinkIconsSection1, ReactTooltip, ReactIconsSingleGlyphSection1, ChatUtilitiesApi, ArtifactCardsAndSearchSourcesApi, MathRendererApi, MessageRenderingApi, ArtifactPreviewAndToolbarApi, ArtifactCardsAndSearchSourcesSection2, BlockView, PluginIconApi, SpeechPlayerApi, ArtifactCardsAndSearchSourcesSection6, MessageContentView, ArtifactCardsAndSearchSourcesSection3 } from "../../MessageContent.jsx";
+import { eF, U, BlockView, MessageContentView } from "../../MessageContent.jsx";
+import { ArtifactCardsAndSearchSources_f3 } from "../../chat/ArtifactCardsAndSearchSources.jsx";
+import { ArtifactCardsAndSearchSources_f2 } from "../../chat/ArtifactCardsAndSearchSources.jsx";
+import { f as SpeechPlayer_f } from "../../audio/SpeechPlayer.jsx";
+import { PluginIcon_f } from "../../plugins/PluginIcon.jsx";
+import { ArtifactCardsAndSearchSources_f4 } from "../../chat/ArtifactCardsAndSearchSources.jsx";
+import { ArtifactPreviewAndToolbar_f } from "../../chat/ArtifactPreviewAndToolbar.jsx";
+import { a as MessageRendering_a, u as MessageRendering_u } from "../../MessageRendering.jsx";
+import { MathRenderer_f } from "../../MathRenderer.jsx";
+import { ArtifactCardsAndSearchSources_f as ArtifactCardsAndSearchSources_ArtifactCardsAndSearchSources_f } from "../../chat/ArtifactCardsAndSearchSources.jsx";
+import { B5 as ChatUtilities_B5 } from "../../ChatUtilities.jsx";
+import { ReactIconsSingleGlyph_f2 } from "../../icons/ReactIconsSingleGlyph.jsx";
+import { EditChatAndExternalLinkIcons_f2 } from "../../icons/EditChatAndExternalLinkIcons.jsx";
+import { ChatStorage_f2 } from "../../ChatStorage.jsx";
+import { f as ArtifactCardsAndSearchSources_f } from "../../chat/ArtifactCardsAndSearchSources.jsx";
+import { Trans } from "@lingui/react";
+import { Tooltip } from "react-tooltip";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { UserMessageView } from "../UserMessageView.jsx";
 import { ThinkingBlockView } from "../ThinkingBlockView.jsx";
@@ -84,7 +100,7 @@ export function renderResponseBlock({
   eG,
   e8
 }) {
-  return <ArtifactCardsAndSearchSourcesSection5.f>
+  return <ArtifactCardsAndSearchSources_f>
       {[<div data-element-id={"response-block"} data-element-key={message.uuid} data-message-role={message.role} className={eF(showAvatar && !selectMode || selectMode ? "ps-12" : "ps-2", "pe-2 relative response-block scroll-mt-32 py-2 group", message.contextClearedAt && !selectMode ? "opacity-50" : "", isPinned ? "bg-yellow-50 hover:bg-yellow-50 dark:bg-opacity-10 dark:bg-yellow-300 is-pinned my-6" : "thinking" !== renderOnlyPart ? "hover:bg-[rgba(0,0,0,0.02)] dark:hover:bg-white/5" : "", selectMode && responseSelected ? "bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-50 dark:hover:bg-blue-900/20" : "", selectMode ? "cursor-pointer" : " rounded-2xl", "mx-auto transition-all")} style={{
       maxWidth: contentWidth
     }} onClick={selectMode ? () => onResponseSelected?.({
@@ -107,14 +123,14 @@ export function renderResponseBlock({
                     {["attachment" === message.type ? <div>
                           {<div className={"text-sm text-gray-500 flex items-start justify-start gap-2"}>
                               {[<div className={"w-9 h-9 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center flex-shrink-0"}>
-                                  {<ChatStorageSection15.f className={"w-4 h-4"} />}
+                                  {<ChatStorage_f2 className={"w-4 h-4"} />}
                                 </div>, <div>
                                   {[<div className={"font-semibold "}>
-                                      {message.metadata?.name ? <span>{message.metadata?.name}</span> : <span>{<LinguiReact.O id={"wVeekH"} />}</span>}
+                                      {message.metadata?.name ? <span>{message.metadata?.name}</span> : <span>{<Trans id={"wVeekH"} />}</span>}
                                     </div>, message.metadata ? <div className={"text-xs text-gray-500"}>
-                                        {[<LinguiReact.O id={"IPXOXm"} values={{
+                                        {[<Trans id={"IPXOXm"} values={{
                     0: message.metadata.characters
-                  }} />, ", ", <LinguiReact.O id={"G1lxoh"} values={{
+                  }} />, ", ", <Trans id={"G1lxoh"} values={{
                     0: message.metadata.estimatedTokens
                   }} />]}
                                       </div> : null]}
@@ -122,32 +138,32 @@ export function renderResponseBlock({
                             </div>}
                         </div> : <UserMessageView fontSize={fontSize} isEditting={isEditting} generalInstructions={generalInstructions} content={message.content} />, isEditting ? <ReactJsxRuntime.Fragment>
                           {[<div className={"my-2 text-slate-600 dark:text-slate-400 text-xs font-normal"}>
-                              {<LinguiReact.O id={"1w2Cpf"} />}
+                              {<Trans id={"1w2Cpf"} />}
                             </div>, <button data-element-id={"fork-chat-button"} onClick={() => onForkChat(index, {
               defaultEditting: true
             })} className={"dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 focus-visible:outline-offset-2 focus-visible:outline-slate-500 hover:bg-slate-900/80 active:bg-slate-900/75 h-9 text-center text-white text-sm font-semibold leading-5 ps-2.5 pe-3.5 bg-slate-900 rounded-lg fork-chat-button inline-flex items-center justify-center transition-all group space-x-1.5"}>
-                              {[<EditChatAndExternalLinkIconsSection1.f className={"w-[18px] h-[18px]"} />, <span>{<LinguiReact.O id={"JRJf8U"} />}</span>]}
-                            </button>, <ReactTooltip.f anchorSelect={".fork-chat-button"} place={"top"}>
-                              {<LinguiReact.O id={"d9HU83"} />}
-                            </ReactTooltip.f>]}
+                              {[<EditChatAndExternalLinkIcons_f2 className={"w-[18px] h-[18px]"} />, <span>{<Trans id={"JRJf8U"} />}</span>]}
+                            </button>, <Tooltip anchorSelect={".fork-chat-button"} place={"top"}>
+                              {<Trans id={"d9HU83"} />}
+                            </Tooltip>]}
                         </ReactJsxRuntime.Fragment> : null]}
                   </ReactJsxRuntime.Fragment> : showRaw ? <div>
                     {[null !== message.content ? <ReactJsxRuntime.Fragment>
                           {[<div className={"text-gray-500 text-xs mb-1"}>
-                              {<LinguiReact.O id={"Fi2lyo"} />}
-                            </div>, <ReactIconsSingleGlyphSection1.f rawContent={tn} />]}
+                              {<Trans id={"Fi2lyo"} />}
+                            </div>, <ReactIconsSingleGlyph_f2 rawContent={tn} />]}
                         </ReactJsxRuntime.Fragment> : null, eV && message.function_call ? <ReactJsxRuntime.Fragment>
                           {[<div className={"text-gray-500 text-xs mb-1"}>
-                              {<LinguiReact.O id={"to1iY8"} values={{
+                              {<Trans id={"to1iY8"} values={{
                 functionCallName: th
               }} components={{
                 0: <code className={"font-semibold"} />
               }} />}
-                            </div>, <ReactIconsSingleGlyphSection1.f rawContent={message.function_call?.arguments} />]}
+                            </div>, <ReactIconsSingleGlyph_f2 rawContent={message.function_call?.arguments} />]}
                         </ReactJsxRuntime.Fragment> : null, eV && message.tool_calls ? <ReactJsxRuntime.Fragment>
                           {[<div className={"text-gray-500 text-xs mb-1"}>
-                              {<LinguiReact.O id={"d8cGhk"} />}
-                            </div>, <ReactIconsSingleGlyphSection1.f rawContent={JSON.stringify(message.tool_calls, null, 2)} />]}
+                              {<Trans id={"d8cGhk"} />}
+                            </div>, <ReactIconsSingleGlyph_f2 rawContent={JSON.stringify(message.tool_calls, null, 2)} />]}
                         </ReactJsxRuntime.Fragment> : null]}
                   </div> : <div ref={divRef} data-element-id={"ai-response"} data-message-uuid={message.uuid} dir={"auto"} className={eF("prose max-w-full dark:prose-invert break-words unicode-plaintext", {
           small: "prose-sm",
@@ -156,28 +172,28 @@ export function renderResponseBlock({
           extra: "prose-xl",
           "2extra": "prose-2xl"
         }[fontSize] || "")}>
-                    {[eq && message.reasoning_content && showThinkingBlock ? <ThinkingBlockView durationSeconds={Math.round((message._reasoning_finish - message._reasoning_start) / 1e3)} renderTextContent={tu} content={message.reasoning_content} /> : null, "tool-response" === message.type ? showPinArtifact && artifactsPinned && (0, ChatUtilitiesApi.B5)(message) ? <ArtifactCardsAndSearchSourcesApi.f plugin={td} version={artifactVersion} onClick={() => onArtifactSelect(message.uuid)} /> : "markdown" === message.format || message.pluginResponse?.type === "render_markdown" || message.pluginResponse?.type === "markdown" ? <MathRendererApi.f remarkPlugins={MessageRenderingApi.a} rehypePlugins={MessageRenderingApi.u} components={tl}>
+                    {[eq && message.reasoning_content && showThinkingBlock ? <ThinkingBlockView durationSeconds={Math.round((message._reasoning_finish - message._reasoning_start) / 1e3)} renderTextContent={tu} content={message.reasoning_content} /> : null, "tool-response" === message.type ? showPinArtifact && artifactsPinned && ChatUtilities_B5(message) ? <ArtifactCardsAndSearchSources_ArtifactCardsAndSearchSources_f plugin={td} version={artifactVersion} onClick={() => onArtifactSelect(message.uuid)} /> : "markdown" === message.format || message.pluginResponse?.type === "render_markdown" || message.pluginResponse?.type === "markdown" ? <MathRenderer_f remarkPlugins={MessageRendering_a} rehypePlugins={MessageRendering_u} components={tl}>
                             {(message.pluginResponse?.data || message.content || "").replace(/\{\{FORMAT_NOTE\}\}[\s\S]*\{\{\/FORMAT_NOTE\}\}$/, "")}
-                          </MathRendererApi.f> : "html" === message.format || message.pluginResponse?.type === "render_html" || message.pluginResponse?.type === "html" ? <ArtifactPreviewAndToolbarApi.f pluginName={message.name} data={message.pluginResponse?.type === "render_html" ? {
+                          </MathRenderer_f> : "html" === message.format || message.pluginResponse?.type === "render_html" || message.pluginResponse?.type === "html" ? <ArtifactPreviewAndToolbar_f pluginName={message.name} data={message.pluginResponse?.type === "render_html" ? {
             source: message.pluginResponse?.data,
             options: message.pluginResponse?.options,
             inputParams: message.pluginResponse?.inputParams
-          } : message.pluginResponse?.data} onPinArtifact={showPinArtifact ? ti : void 0} onShareArtifact={onShareArtifact} /> : message.pluginResponse?.type === "cards" ? <ArtifactCardsAndSearchSourcesSection2.f title={message.pluginResponse?.data?.title} cards={message.pluginResponse?.data?.cards} /> : <details>
+          } : message.pluginResponse?.data} onPinArtifact={showPinArtifact ? ti : void 0} onShareArtifact={onShareArtifact} /> : message.pluginResponse?.type === "cards" ? <ArtifactCardsAndSearchSources_f4 title={message.pluginResponse?.data?.title} cards={message.pluginResponse?.data?.cards} /> : <details>
                             {[<summary className={"hover:underline cursor-pointer font-semibold text-gray-500 text-sm"}>
-                                {[<span>{<LinguiReact.O id={"RD6AE9"} />}</span>, <div className={"truncate italic text-xs w-full font-normal"}>
+                                {[<span>{<Trans id={"RD6AE9"} />}</span>, <div className={"truncate italic text-xs w-full font-normal"}>
                                     {"string" == typeof message.content ? message.content : JSON.stringify(message.content)}
                                   </div>]}
                               </summary>, Array.isArray(message.content) ? <div className={"my-4 space-y-2"}>
                                   {message.content.map((e, n) => <BlockView block={e} key={n} />)}
-                                </div> : <ReactIconsSingleGlyphSection1.f rawContent={tn.replace("<<<<<<\n", "").trim()} />]}
+                                </div> : <ReactIconsSingleGlyph_f2 rawContent={tn.replace("<<<<<<\n", "").trim()} />]}
                           </details> : <ReactJsxRuntime.Fragment>
                           {[eK && message.webSearch?.calls?.length ? <WebsearchCallsBlockView calls={message.webSearch.calls} /> : null, message.content && (ez || eq || eK) ? Array.isArray(message.content) ? tt.map(tm) : ez ? tu(tn) : null : message.function_call || message.tool_calls ? null : <i className={"text-gray-500 text-xs"}> </i>, <div data-element-id={"additional-actions-of-response-container"} className={"flex items-start empty:min-h-0 min-h-8 justify-center flex-col gap-4"}>
                               {[eV && message.function_call ? <div className={"flex items-start justify-start gap-2 w-full"}>
                                     {[<div className={"w-9 h-9 bg-gray-200 rounded-md  flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-700 overflow-hidden"}>
-                                        {<PluginIconApi.f size={"regular"} plugin={functionInfo} />}
+                                        {<PluginIcon_f size={"regular"} plugin={functionInfo} />}
                                       </div>, <div className={"text-xs text-slate-600 dark:text-slate-400 truncate w-full"}>
                                         {[<div>
-                                            {<LinguiReact.O id={"fgipLP"} values={{
+                                            {<Trans id={"fgipLP"} values={{
                       0: functionInfo?.title
                     }} components={{
                       0: <code className={"font-semibold"} />
@@ -195,7 +211,7 @@ export function renderResponseBlock({
                     message
                   });
                 }} key={n} />;
-              }) : null, audioEnabled && eQ && ts ? <SpeechPlayerApi.f onSettingClick={onSpeechSettingClick} content={tn} playOnMount={playOnMount} ref={te} speechSettings={speechSettings} /> : null]}
+              }) : null, audioEnabled && eQ && ts ? <SpeechPlayer_f onSettingClick={onSpeechSettingClick} content={tn} playOnMount={playOnMount} ref={te} speechSettings={speechSettings} /> : null]}
                             </div>]}
                         </ReactJsxRuntime.Fragment>, ez && message.citations?.length ? <div data-element-id={"citations-block"} className={"mt-2"}>
                           {<ResponseCitationsToggleButtonView citations={message.citations} />}
@@ -215,7 +231,7 @@ export function renderResponseBlock({
                         {<ChevronRightIcon className={"w-4 h-4"} />}
                       </button>, " "]}
                   </div> : null]}
-            </div>, eW ? <ArtifactCardsAndSearchSourcesSection6.f reason={eW} /> : null, eG && "incomplete" === message.finish ? <MessageContentView /> : null]}
-        </div>, e7.length > 0 || e8.length > 0 ? <ArtifactCardsAndSearchSourcesSection3.f containerRef={divRef} webSearchSources={e7} fileAttachments={e8} /> : null]}
-    </ArtifactCardsAndSearchSourcesSection5.f>;
+            </div>, eW ? <ArtifactCardsAndSearchSources_f2 reason={eW} /> : null, eG && "incomplete" === message.finish ? <MessageContentView /> : null]}
+        </div>, e7.length > 0 || e8.length > 0 ? <ArtifactCardsAndSearchSources_f3 containerRef={divRef} webSearchSources={e7} fileAttachments={e8} /> : null]}
+    </ArtifactCardsAndSearchSources_f>;
 }

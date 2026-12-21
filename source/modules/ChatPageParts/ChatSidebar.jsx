@@ -2,7 +2,17 @@ import { LazyRenderContainer } from "../ui/LazyRenderContainer.jsx";
 import { renderSidebarBeginningPart } from "./ChatSidebarViews/SidebarBeginningPart.jsx";
 import { renderSidebarMiddlePart } from "./ChatSidebarViews/SidebarMiddlePart.jsx";
 import * as React from "react";
-import { useFolderCategoryExpanded, useFolderList4, cP, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, uc, SidebarThemeHookApi, ApplicationConstantsApi, useSidebarColorHue, ChatUtilitiesApi, uE, InteractionHooksApi, InstalledModelsHookApi, uT, ProviderCatalogApi, DepthView, Translation, SidebarChatItem, UuidUtilitiesApi, Locale, RightToLeftLayoutUtilitiesApi, NavSecuritySectionView } from "../ChatPage.jsx";
+import { useFolderCategoryExpanded, useFolderList4, cP, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, uc, useSidebarColorHue, uE, uT, DepthView, SidebarChatItem, NavSecuritySectionView } from "../ChatPage.jsx";
+import { RightToLeftLayoutUtilities_f } from "../i18n/RightToLeftLayoutUtilities.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { Q as ProviderCatalog_Q } from "../ProviderCatalog.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { InteractionHooks_k, InteractionHooks_l } from "../ui/InteractionHooks.jsx";
+import { zB as ChatUtilities_zB, asArray, isWideViewport, Jc as ChatUtilities_Jc, joinClassNames, isChatFeatureEnabled } from "../ChatUtilities.jsx";
+import { ApplicationConstants_$ } from "../state/ApplicationConstants.jsx";
+import { SidebarThemeHook_f } from "../state/SidebarThemeHook.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { DataCustomHandlePositionView } from "./DataCustomHandlePositionView.jsx";
 import { ChatFolder } from "./ChatFolder.jsx";
@@ -77,8 +87,8 @@ export function createChatSidebar() {
       [eu, em] = React.useState(null),
       [chat, setChat] = React.useState(null),
       [ep, eg] = React.useState(new Set()),
-      [eb] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
-      [sidebarColorHue] = useSidebarColorHue(ChatUtilitiesApi.zB),
+      [eb] = SidebarThemeHook_f(ApplicationConstants_$),
+      [sidebarColorHue] = useSidebarColorHue(ChatUtilities_zB),
       ev = Number.isInteger(hostConfig?.sidebarColorHue) ? hostConfig.sidebarColorHue : sidebarColorHue,
       ew = React.useCallback(({
         onFolderSelected,
@@ -98,7 +108,7 @@ export function createChatSidebar() {
       }, [ew, moveChatsToFolder]),
       ek = React.useCallback((e, t) => {
         Q(s => {
-          let a = (0, ChatUtilitiesApi.asArray)(s).findIndex(t => t.id === e);
+          let a = asArray(s).findIndex(t => t.id === e);
           if (-1 === a) return s;
           let n = [...s];
           return n[a] = {
@@ -115,7 +125,7 @@ export function createChatSidebar() {
             for (let n of s.filter(t => t.parentID === e)) a.push(n.id), a.push(...t(n.id, s));
             return a;
           },
-          s = t(e.id, (0, ChatUtilitiesApi.asArray)(folderList4));
+          s = t(e.id, asArray(folderList4));
         ew({
           onFolderSelected: async t => {
             ek(e.id, t);
@@ -133,17 +143,17 @@ export function createChatSidebar() {
         filteredChats: eS,
         highlighted: {}
       }),
-      eI = (0, InteractionHooksApi.k)(K, 500),
+      eI = InteractionHooks_k(K, 500),
       [tags, setTags] = React.useState([]),
       [selectedModelIDs, setSelectedModelIDs] = React.useState([]),
       {
         allModels
-      } = (0, InstalledModelsHookApi.f)(),
+      } = InstalledModelsHook_f(),
       eU = React.useMemo(() => {
         let e = new Map();
         for (let t of e_) for (let s of uT(t)) {
           if (!s || e.has(s)) continue;
-          let a = allModels.find(e => e.id === s) || ProviderCatalogApi.Q.find(e => e.id === s),
+          let a = allModels.find(e => e.id === s) || ProviderCatalog_Q.find(e => e.id === s),
             n = t.modelInfo?.id === s ? t.modelInfo : null;
           e.set(s, {
             id: s,
@@ -153,7 +163,7 @@ export function createChatSidebar() {
         }
         return Array.from(e.values()).sort((e, t) => e.title.localeCompare(t.title));
       }, [e_, allModels]),
-      eR = (0, InteractionHooksApi.l)(),
+      eR = InteractionHooks_l(),
       [eF, eB] = React.useState(false),
       [eq, eW] = React.useState([]),
       [eH, eG] = React.useState({}),
@@ -188,14 +198,14 @@ export function createChatSidebar() {
       })();
     }, [searchChats, eS, eI, viewArchivedChats, selectedChatSortOption]);
     let eJ = async () => {
-        (await onNewChatRequested()) !== chatID && (0, ChatUtilitiesApi.isWideViewport)() || setSidebarOpen(false), setTimeout(() => {
+        (await onNewChatRequested()) !== chatID && isWideViewport() || setSidebarOpen(false), setTimeout(() => {
           let e = document.getElementById("chat-input-textbox");
           e && e.focus();
         }, 100);
       },
       eZ = e => {
         Q(t => {
-          let s = (0, ChatUtilitiesApi.asArray)(t).findIndex(t => t.id === e.id),
+          let s = asArray(t).findIndex(t => t.id === e.id),
             a = [...t];
           return a[s] = {
             ...e,
@@ -210,7 +220,7 @@ export function createChatSidebar() {
         return s;
       }, []),
       eQ = React.useCallback(e => {
-        let t = [e, ...eX(e, (0, ChatUtilitiesApi.asArray)(folderList4))],
+        let t = [e, ...eX(e, asArray(folderList4))],
           s = e_.filter(e => t.includes(e.folderID)),
           a = t.length - 1;
         return {
@@ -219,8 +229,8 @@ export function createChatSidebar() {
         };
       }, [eX, folderList4, e_]),
       e0 = React.useCallback(e => {
-        let t = [e, ...eX(e, (0, ChatUtilitiesApi.asArray)(folderList4))];
-        setDeletedFolderIDs(e => [...e, ...t]), Q((0, ChatUtilitiesApi.asArray)(folderList4).filter(e => !t.includes(e.id)));
+        let t = [e, ...eX(e, asArray(folderList4))];
+        setDeletedFolderIDs(e => [...e, ...t]), Q(asArray(folderList4).filter(e => !t.includes(e.id)));
         let s = e_.filter(e => t.includes(e.folderID)).map(e => e.id);
         s.length > 0 && onDeleteChats(s);
       }, [eX, folderList4, e_, onDeleteChats, setDeletedFolderIDs, Q]),
@@ -249,7 +259,7 @@ export function createChatSidebar() {
       e8 = React.useCallback(e => {
         (onChatSelected(e, {
           search: K
-        }), (0, ChatUtilitiesApi.isWideViewport)()) ? e.id === chatID && (setSidebarOpen(false), setTimeout(() => {
+        }), isWideViewport()) ? e.id === chatID && (setSidebarOpen(false), setTimeout(() => {
           let e = document.getElementById("chat-input-textbox");
           e && e.focus();
         }, 200)) : setSidebarOpen(false);
@@ -273,12 +283,12 @@ export function createChatSidebar() {
         let e = {
           ROOT: []
         };
-        for (let t of (0, ChatUtilitiesApi.asArray)(folderList4)) e[t.id] = [];
+        for (let t of asArray(folderList4)) e[t.id] = [];
         return filteredChats.forEach(t => {
           t.folderID && e[t.folderID] ? e[t.folderID].push(t) : e.ROOT.push(t);
         }), e;
       }, [filteredChats, folderList4]),
-      tn = React.useMemo(() => (0, ChatUtilitiesApi.Jc)((0, ChatUtilitiesApi.asArray)(folderList4)).map(e => {
+      tn = React.useMemo(() => ChatUtilities_Jc(asArray(folderList4)).map(e => {
         let t = (ta[e.id] || []).length + (e.children?.length || 0);
         return {
           ...e,
@@ -321,7 +331,7 @@ export function createChatSidebar() {
         }
       }));
     }, [ta, to, eH]), React.useEffect(() => {
-      eV(() => [...(0, ChatUtilitiesApi.asArray)(folderList4).map(e => ta[e.id] || []), ta.ROOT || []].flat().map(e => e.id));
+      eV(() => [...asArray(folderList4).map(e => ta[e.id] || []), ta.ROOT || []].flat().map(e => e.id));
     }, [ta, folderList4]), !W) return null;
     let td = K.trim().length >= 2,
       tc = (e, s) => {
@@ -340,8 +350,8 @@ export function createChatSidebar() {
                   start: Math.max(0, (t[e]?.start || 0) - 20)
                 }
               }));
-            }} className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === eb ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90" : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90", "flex items-center justify-center w-full py-2 transition-colors text-xs rounded-lg ms-2")}>
-                      {<Translation.O id={"d4CyQZ"} values={{
+            }} className={joinClassNames("always-dark" === eb ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90" : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90", "flex items-center justify-center w-full py-2 transition-colors text-xs rounded-lg ms-2")}>
+                      {<Trans id={"d4CyQZ"} values={{
                 0: eH[e]?.start
               }} />}
                     </button>]}
@@ -356,7 +366,7 @@ export function createChatSidebar() {
             container: draggableContainer
           }} key={e.id}>
                       {<LazyRenderContainer className={"flex"} minHeight={compactSidebarLine ? 36 : 56} initialInView={initialInView} key={e.id}>
-                          {<SidebarChatItem chat={e} onMoveToFolder={ey} thin={compactSidebarLine} onToggleFavorite={onToggleFavorite} highlightedTitle={highlighted[e.id]?.title} highlightedPreview={highlighted[e.id]?.preview} onSelect={e8} selected={e.id === chatID} syncFailureReason={syncFailureReasonByChatID?.get(e.id)} onDelete={e4} onArchive={onArchiveChat} onUnarchive={onUnarchiveChat} onEditName={onEditChatTitle} loading={globalLoading[e.id]} checked={eq?.includes(e.id)} onCheck={e5} overrideBotAvatarURL={hostConfig && hostConfig.useLogoAsChatAvatar ? hostConfig.botAvatarURL : void 0} fallbackAvatarURL={hostConfig.botAvatarURL} onSelectTag={e3} onExport={e7} onDuplicate={onDuplicateChat} onOpenShareChatPopup={onOpenShareChatPopup} onOpenTagsPopup={e6} showShareMenu={(0, ChatUtilitiesApi.isChatFeatureEnabled)("actionButtons.share", hostConfig.chatFeatures)} depth={depth} />}
+                          {<SidebarChatItem chat={e} onMoveToFolder={ey} thin={compactSidebarLine} onToggleFavorite={onToggleFavorite} highlightedTitle={highlighted[e.id]?.title} highlightedPreview={highlighted[e.id]?.preview} onSelect={e8} selected={e.id === chatID} syncFailureReason={syncFailureReasonByChatID?.get(e.id)} onDelete={e4} onArchive={onArchiveChat} onUnarchive={onUnarchiveChat} onEditName={onEditChatTitle} loading={globalLoading[e.id]} checked={eq?.includes(e.id)} onCheck={e5} overrideBotAvatarURL={hostConfig && hostConfig.useLogoAsChatAvatar ? hostConfig.botAvatarURL : void 0} fallbackAvatarURL={hostConfig.botAvatarURL} onSelectTag={e3} onExport={e7} onDuplicate={onDuplicateChat} onOpenShareChatPopup={onOpenShareChatPopup} onOpenTagsPopup={e6} showShareMenu={isChatFeatureEnabled("actionButtons.share", hostConfig.chatFeatures)} depth={depth} />}
                         </LazyRenderContainer>}
                     </DataCustomHandlePositionView>)({
             chat: a,
@@ -374,8 +384,8 @@ export function createChatSidebar() {
                   end: Math.min(n + 20, a - 1)
                 }
               }));
-            }} className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === eb ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90" : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90", "flex items-center justify-center w-full py-2 transition-colors text-xs rounded-lg ms-2")}>
-                      {<Translation.O id={"d4CyQZ"} values={{
+            }} className={joinClassNames("always-dark" === eb ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90" : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90", "flex items-center justify-center w-full py-2 transition-colors text-xs rounded-lg ms-2")}>
+                      {<Trans id={"d4CyQZ"} values={{
                 0: a - 1 - n
               }} />}
                     </button>]}
@@ -385,12 +395,12 @@ export function createChatSidebar() {
       tu = (e, t) => <ChatFolder folder={e} depth={e.depth} onProjectSettingsClick={onProjectSettingsClick} onEdit={eZ} onDeleteFolder={tl} onMoveToFolder={eN} dragHandle={t} onAddNewChat={() => onCreateNewChatInFolder(e)} onAddNewFolder={() => {
         var t;
         let s;
-        return t = e.id, s = "fo-" + (0, UuidUtilitiesApi.f)(), void (Q(e => {
+        return t = e.id, s = "fo-" + UuidUtilities_f2(), void (Q(e => {
           let a = [...e].sort((e, t) => (e.order || 0) - (t.order || 0)),
             n = a.findIndex(e => e.id === t);
           if (-1 === n) return [{
             id: s,
-            title: Locale.f._({
+            title: i18n._({
               id: "cD8LMQ"
             }),
             createdAt: new Date(),
@@ -405,7 +415,7 @@ export function createChatSidebar() {
           for (; i < a.length && a[i].parentID === t;) i++;
           let r = {
             id: s,
-            title: Locale.f._({
+            title: i18n._({
               id: "cD8LMQ"
             }),
             createdAt: new Date(),
@@ -435,16 +445,16 @@ export function createChatSidebar() {
               {[tr.filter(t => t.parentID === e.id).map(tm), tc(e.id, e.depth + 1)]}
             </ReactJsxRuntime.Fragment> : null}
         </FolderRenderHeaderView>,
-      th = !(0, ChatUtilitiesApi.isChatFeatureEnabled)("showWorkspaceBar", hostConfig.chatFeatures);
+      th = !isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures);
     return <div onTouchMove={e => {
-      !Y || -100 > (0, RightToLeftLayoutUtilitiesApi.f)(e.touches[0].clientX - Y) && window.getSelection()?.toString?.() === "" && setSidebarOpen(false);
+      !Y || -100 > RightToLeftLayoutUtilities_f(e.touches[0].clientX - Y) && window.getSelection()?.toString?.() === "" && setSidebarOpen(false);
     }} onTouchStart={e => {
       J(e.touches[0].clientX);
     }} onTouchEnd={() => {
       J(null);
     }} className={"jsx-7078ffb922cb3c38 flex min-h-0 flex-1 flex-col bg-gray-800 max-w-[100vw] hide-when-print"}>
         {[<div id={"navbar"} className={"jsx-7078ffb922cb3c38 flex flex-1 flex-col"}>
-            {<nav data-element-id={"side-bar-background"} className={"jsx-7078ffb922cb3c38 " + ((0, ChatUtilitiesApi.joinClassNames)("always-dark" === eb ? "bg-[color:--sidebar-color]" : "text-slate-900 dark:text-white bg-slate-100 dark:bg-[color:--sidebar-color]", "flex flex-col h-[calc(100dvh)] md:h-svh md:ps-[--workspace-width] pb-[--workspace-height] md:pb-0") || "")}>
+            {<nav data-element-id={"side-bar-background"} className={"jsx-7078ffb922cb3c38 " + (joinClassNames("always-dark" === eb ? "bg-[color:--sidebar-color]" : "text-slate-900 dark:text-white bg-slate-100 dark:bg-[color:--sidebar-color]", "flex flex-col h-[calc(100dvh)] md:h-svh md:ps-[--workspace-width] pb-[--workspace-height] md:pb-0") || "")}>
                 {[renderSidebarBeginningPart({
             eb,
             eJ,
@@ -498,7 +508,7 @@ export function createChatSidebar() {
             tc
           }), <div className={"jsx-7078ffb922cb3c38 flex-shrink-0"}>
                     {[<RemindUnsyncedChatsReviewButtonView cloudTokenPayload={cloudTokenPayload} onReview={onReviewUnsyncedChats} />, hostConfig.managed ? null : <OnboardingChecklist setOpenAPIKeysPopup={setOpenAPIKeysPopup} setOpenCloudLoginPopup={setOpenCloudLoginPopup} setOpenBuy={setOpenBuy} licenseVerified={licenseVerified} setSidebarOpen={setSidebarOpen} />, hostConfig.metadata?.isDemoInstance ? <div className={"jsx-7078ffb922cb3c38 text-center text-xs text-gray-500 my-1"}>
-                          {<Translation.O id={"SCsFmd"} />}
+                          {<Trans id={"SCsFmd"} />}
                         </div> : null, <ApiKeysUnlockButtonView setOpenDecrypt={setOpenDecrypt} />, th && setOpenSecurityPopup ? <NavSecuritySectionView hostConfig={hostConfig} isAlwaysDark={"always-dark" === eb} onOpen={() => setOpenSecurityPopup(true)} /> : null, <UpgradeOfferBadgeView hostConfig={hostConfig} licenseVerified={licenseVerified} licensePlan={licensePlan} setOpenBuy={setOpenBuy} />]}
                   </div>]}
               </nav>}

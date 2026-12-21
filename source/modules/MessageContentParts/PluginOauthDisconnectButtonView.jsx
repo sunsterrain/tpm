@@ -1,5 +1,7 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import { LinguiReact, usePluginOAuthTokens, ReactHotToast, ez } from "../MessageContent.jsx";
+import { usePluginOAuthTokens, ez } from "../MessageContent.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function PluginOauthDisconnectButtonView({
@@ -8,7 +10,7 @@ export function PluginOauthDisconnectButtonView({
   let {
       i18n,
       _: a
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [i, l] = React.useState(false),
     [r, o] = React.useState(false),
     [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({}),
@@ -21,11 +23,11 @@ export function PluginOauthDisconnectButtonView({
           },
           method: "DELETE"
         });
-        if (!t.ok) return void ReactHotToast.U.error(i18n._(ez));
+        if (!t.ok) return void toast.error(i18n._(ez));
         let n = await t.json();
         l(n?.authenticated);
       } catch (error) {
-        ReactHotToast.U.error(i18n._(ez)), console.error(error);
+        toast.error(i18n._(ez)), console.error(error);
       } finally {
         o(false);
       } else setPluginOAuthTokens(t => {
@@ -71,9 +73,9 @@ export function PluginOauthDisconnectButtonView({
       {["(", <ConfirmationButton data-element-id={"plugin-oauth-disconnect-button"} onConfirmed={u} className={"text-red-500 italic enabled:hover:underline disabled:opacity-50 disabled:cursor-not-allowed"} confirmText={() => <span data-tooltip-id={"global"} data-tooltip-content={a({
       id: "GdhD7H"
     })} className={"text-red-500 hover:underline"}>
-              {<LinguiReact.O id={"Aqw8Kb"} />}
+              {<Trans id={"Aqw8Kb"} />}
             </span>} disabled={r}>
-          {<LinguiReact.O id={"-K0AvT"} />}
+          {<Trans id={"-K0AvT"} />}
         </ConfirmationButton>, ")"]}
     </ReactJsxRuntime.Fragment> : null;
 }

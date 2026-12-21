@@ -1,7 +1,8 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, pp, pf, GradientBackdrop } from "../ChatPage.jsx";
+import { pp, pf, GradientBackdrop } from "../ChatPage.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
 export function LandingHero({
   title: title2,
@@ -14,7 +15,7 @@ export function LandingHero({
   let {
     i18n,
     _: l
-  } = (0, Translation.z)();
+  } = useLingui();
   return <section className={"relative isolate px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-24 sm:pb-32"}>
       {[<div aria-hidden={"true"} className={"pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] overflow-hidden"}>
           {[<div className={"absolute inset-0 bg-gradient-to-b from-blue-100/80 via-cyan-50/50 to-white"} />, <div className={"absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_55%_45%_at_50%_30%,#000_10%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_55%_45%_at_50%_30%,#000_10%,transparent_100%)]"} />, <div className={"absolute left-1/2 top-48 h-72 w-full max-w-4xl -translate-x-1/2 rounded-full bg-blue-400/20 blur-3xl"} />]}
@@ -25,7 +26,7 @@ export function LandingHero({
         })]}
             </div>, <div className={"mt-6"}>
               {title2 || <h1 className={"text-[length:clamp(2.25rem,11vw,3rem)] leading-[1.1] sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900"}>
-                  {<Translation.O id={"cxx9Mf"} components={{
+                  {<Trans id={"cxx9Mf"} components={{
             0: <span style={{
               color: "#3b82f6",
               backgroundImage: pp,
@@ -35,7 +36,7 @@ export function LandingHero({
                 </h1>}
             </div>, <div className={"mt-5 sm:mt-6"}>
               {description || <p className={"mx-auto max-w-2xl text-lg sm:text-xl text-slate-600 text-balance"}>
-                  {<Translation.O id={"ppDL3t"} />}
+                  {<Trans id={"ppDL3t"} />}
                 </p>}
             </div>, <div className={"mt-8 sm:mt-10 flex flex-col items-center gap-3"}>
               {[<ThemedButton data-element-id={"landing-hero-buy-license-button"} id={"main-buy-license-button"} onClick={onBuyLicense} style={{
@@ -45,7 +46,7 @@ export function LandingHero({
             id: "Wc4YZZ"
           }), <ArrowRightIcon className={"group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0"} />]}
                 </ThemedButton>, <p className={"text-sm text-slate-500"}>
-                  {<Translation.O id={"dgZ_yu"} components={{
+                  {<Trans id={"dgZ_yu"} components={{
             0: <span className={"font-semibold text-red-500"} />
           }} />}
                 </p>]}
@@ -53,7 +54,7 @@ export function LandingHero({
               {[<img decoding={"async"} src={"/assets/landing-page/user-avatars.webp"} alt={l({
           id: "rQ9ctm"
         })} className={"w-[180px] aspect-[628/143] mix-blend-multiply"} />, <p className={"text-sm text-slate-600"}>
-                  {<Translation.O id={"POlfVr"} components={{
+                  {<Trans id={"POlfVr"} components={{
             0: <b className={"text-slate-900"} />
           }} />}
                 </p>]}

@@ -1,4 +1,8 @@
-import { Translation, useLastDismissedSyncErrorAt, SessionApi, DialogApi, DateTimeFormattingApi } from "../ChatPage.jsx";
+import { useLastDismissedSyncErrorAt } from "../ChatPage.jsx";
+import { DateTimeFormatting_f } from "../i18n/DateTimeFormatting.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { Session_S } from "../Session.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function SyncErrorDialogView({
   onOpenSync
@@ -6,13 +10,13 @@ export function SyncErrorDialogView({
   let {
       i18n,
       _: s
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [a, n] = React.useState(false),
     [lastDismissedSyncErrorAt, setLastDismissedSyncErrorAt] = useLastDismissedSyncErrorAt(""),
     {
       syncDetails,
       syncStats
-    } = (0, SessionApi.S)();
+    } = Session_S();
   React.useEffect(() => {
     let e = syncStats?.lastSyncAt,
       t = syncDetails?.pendingChangesCount;
@@ -29,14 +33,14 @@ export function SyncErrorDialogView({
     c = syncStats?.lastSyncAt ? new Date(syncStats.lastSyncAt).toLocaleString() : s({
       id: "eHLI7G"
     });
-  return <DialogApi.f data-element-id={"sync-error-dialog"} open={a} setOpen={n} showCloseButton={false}>
+  return <Dialog_f data-element-id={"sync-error-dialog"} open={a} setOpen={n} showCloseButton={false}>
       {[<h2 className={"text-center text-xl font-semibold"}>
-          {[<span className={"me-1"}>{"⚠️"}</span>, <span>{<Translation.O id={"O7hKeS"} />}</span>]}
+          {[<span className={"me-1"}>{"⚠️"}</span>, <span>{<Trans id={"O7hKeS"} />}</span>]}
         </h2>, <div className={"mt-4"}>
-          {<Translation.O id={"CWC32N"} values={{
+          {<Trans id={"CWC32N"} values={{
         0: syncDetails?.pendingChangesCount,
         lastSyncTime: c,
-        1: (0, DateTimeFormattingApi.f)(syncStats?.lastSyncAt, {
+        1: DateTimeFormatting_f(syncStats?.lastSyncAt, {
           locale: i18n.locale
         })
       }} components={{
@@ -49,10 +53,10 @@ export function SyncErrorDialogView({
           onOpenSync();
         }, 300);
       }} className={"inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"}>
-              {<span>{<Translation.O id={"0Zv01M"} />}</span>}
+              {<span>{<Trans id={"0Zv01M"} />}</span>}
             </button>, <button data-element-id={"sync-error-dismiss-button"} onClick={d} className={"px-3 py-2 text-blue-500 hover:underline"}>
-              {<span>{<Translation.O id={"y_AqEB"} />}</span>}
+              {<span>{<Trans id={"y_AqEB"} />}</span>}
             </button>]}
         </div>]}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

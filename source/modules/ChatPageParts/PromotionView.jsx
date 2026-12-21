@@ -1,4 +1,7 @@
-import { Translation, PromotionPricingRulesApi, ChatUtilitiesApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { P as PromotionPricingRules_P, PromotionPricingRules_B } from "../marketing/PromotionPricingRules.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function PromotionView({
   className,
@@ -8,15 +11,15 @@ export function PromotionView({
     a,
     {
       _: n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [i, r] = React.useState(null),
     l = promotion?.endsAt,
     o = promotion?.advertisedEndDate;
   if (React.useEffect(() => {
-    let e = () => r((l ? new Date((0, PromotionPricingRulesApi.P)({
+    let e = () => r((l ? new Date(PromotionPricingRules_P({
       endsAt: l,
       advertisedEndDate: o
-    })) : (0, PromotionPricingRulesApi.B)()).getTime() - Date.now());
+    })) : PromotionPricingRules_B()).getTime() - Date.now());
     e();
     let t = setInterval(e, 1e3);
     return () => clearInterval(t);
@@ -32,8 +35,8 @@ export function PromotionView({
     minutes: a(Math.floor(s % 3600 / 60)),
     seconds: a(s % 60)
   };
-  return <div className={(0, ChatUtilitiesApi.joinClassNames)(className, "whitespace-nowrap text-pink-600 dark:text-pink-400")}>
-      {[<Translation.O id={"NuXUDA"} />, " ", <span className={"font-semibold tabular-nums"}>
+  return <div className={joinClassNames(className, "whitespace-nowrap text-pink-600 dark:text-pink-400")}>
+      {[<Trans id={"NuXUDA"} />, " ", <span className={"font-semibold tabular-nums"}>
           {n({
         id: "88vBQO",
         values: {

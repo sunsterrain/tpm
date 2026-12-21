@@ -1,6 +1,13 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { LinguiReact, AttachmentContentBuildersApi, ChatStorageSection8, ReactHotToast, ApiErrorTranslationsApi, ChatUtilitiesApi, ChatStorageSection15 } from "../DocumentUploadAndTextInput.jsx";
+import "../DocumentUploadAndTextInput.jsx";
+import { ChatStorage_f2 } from "../../ChatStorage.jsx";
+import { joinClassNames } from "../../ChatUtilities.jsx";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.jsx";
+import { y as ChatStorage_y } from "../../ChatStorage.jsx";
+import { D as AttachmentContentBuilders_D } from "../AttachmentContentBuilders.jsx";
+import { useLingui } from "@lingui/react";
+import { toast } from "react-hot-toast";
 export function createUploadDocumentButtonView() {
   return React.memo(React.forwardRef(function ({
     onAttachmentsParsed,
@@ -10,7 +17,7 @@ export function createUploadDocumentButtonView() {
     let {
         i18n,
         _: d
-      } = (0, LinguiReact.z)(),
+      } = useLingui(),
       [m, g] = React.useState(false),
       inputRef = React.useRef(null);
     React.useImperativeHandle(i, () => ({
@@ -22,13 +29,13 @@ export function createUploadDocumentButtonView() {
       g(true);
       try {
         let n = Array.from(t.target.files),
-          s = await (0, AttachmentContentBuildersApi.D)(n, {
-            saveBlob: ChatStorageSection8.y
+          s = await AttachmentContentBuilders_D(n, {
+            saveBlob: ChatStorage_y
           }),
           i = s.filter(e => e instanceof Error).map(e => e.message);
         if (i.length) {
           let e = i.join(", ");
-          ReactHotToast.c.error(d({
+          toast.error(d({
             id: "n8MJ9m",
             values: {
               unsupportedFileNames: e
@@ -38,11 +45,11 @@ export function createUploadDocumentButtonView() {
         onAttachmentsParsed(s.filter(e => !!e && !(e instanceof Error)));
       } catch (error) {
         console.error("Error while reading file: ", error);
-        let e = (0, ApiErrorTranslationsApi.f)({
+        let e = handleI18nMessage({
           i18n,
           message: error.message
         });
-        ReactHotToast.c.error(d({
+        toast.error(d({
           id: "Uhcg5w",
           values: {
             errorMessage: e
@@ -54,12 +61,12 @@ export function createUploadDocumentButtonView() {
     };
     return <button data-element-id={"upload-document-button"} type={"button"} aria-label={d({
       id: "xfXHtn"
-    })} className={(0, ChatUtilitiesApi.joinClassNames)(className || "rounded-md py-1 px-1 flex items-center justify-center transition-all space-x-2 shrink-0 text-gray-500 hover:text-gray-900 dark:hover:text-white", m ? "cursor-default" : "cursor-pointer")} onClick={() => {
+    })} className={joinClassNames(className || "rounded-md py-1 px-1 flex items-center justify-center transition-all space-x-2 shrink-0 text-gray-500 hover:text-gray-900 dark:hover:text-white", m ? "cursor-default" : "cursor-pointer")} onClick={() => {
       onTrack?.(), inputRef.current?.click();
     }} data-tooltip-content={d({
       id: "xfXHtn"
     })} data-tooltip-id={"global"}>
-        {[m ? <LoadingSpinner /> : <ChatStorageSection15.f className={"w-5 h-5"} />, <input data-element-id={"upload-document-file-input"} ref={inputRef} id={"file-upload"} name={"file-upload"} type={"file"} tabIndex={-1} className={"hidden"} disabled={m} onChange={b} multiple={true} />]}
+        {[m ? <LoadingSpinner /> : <ChatStorage_f2 className={"w-5 h-5"} />, <input data-element-id={"upload-document-file-input"} ref={inputRef} id={"file-upload"} name={"file-upload"} type={"file"} tabIndex={-1} className={"hidden"} disabled={m} onChange={b} multiple={true} />]}
       </button>;
   }));
 }

@@ -12,7 +12,7 @@ const declared = new Set([
 ]);
 const files = fs
   .readdirSync(dir, { recursive: true })
-  .filter((x) => /\.jsx?$/.test(x))
+  .filter((x) => /\.jsx?$/.test(x) && !/^(out|\.next|node_modules|public)\//.test(x))
   .sort();
 const fileSet = new Set(files);
 const errors = [];
@@ -29,7 +29,7 @@ function resolveLocal(from, spec) {
   const base = path.normalize(path.join(path.dirname(from), spec));
   for (const cand of [base, base + ".jsx", base + ".js", base + "/index.jsx", base + "/index.js"])
     if (fileSet.has(cand)) return cand;
-  if (spec.endsWith(".json") && fs.existsSync(path.join(dir, base))) return { json: base };
+  if (/\.(json|css)$/.test(spec) && fs.existsSync(path.join(dir, base))) return { json: base };
   return null;
 }
 function exactCase(file) {
@@ -177,17 +177,39 @@ for (const { from, spec, wants, kind } of pending) {
   if (bad.length) errors.push([from, spec, bad]);
   if (kind !== "dynamic-import") (edges.get(from) || edges.set(from, new Set()).get(from)).add(target);
 }
-// Import cycles are informational: the storage modules legitimately cycle.
-const color = new Map();
+// Tarjan SCCs on static edges. Retain the historical DFS back-edge count
+// (cycles) for comparison; it does not count distinct cycles or components.
+const index = new Map(), low = new Map(), stack = [], active = new Set();
+const cyclic = [], visiting = new Set();
 function dfs(n) {
-  color.set(n, 1);
+  index.set(n, index.size);
+  low.set(n, index.get(n));
+  stack.push(n);
+  active.add(n);
+  visiting.add(n);
   for (const t of edges.get(n) || []) {
-    if (color.get(t) === 1) info.cycles++;
-    else if (!color.has(t)) dfs(t);
+    if (visiting.has(t)) info.cycles++;
+    if (!index.has(t)) {
+      dfs(t);
+      low.set(n, Math.min(low.get(n), low.get(t)));
+    } else if (active.has(t)) {
+      low.set(n, Math.min(low.get(n), index.get(t)));
+    }
   }
-  color.set(n, 2);
+  visiting.delete(n);
+  if (low.get(n) !== index.get(n)) return;
+  const members = [];
+  do {
+    const member = stack.pop();
+    active.delete(member);
+    members.push(member);
+  } while (members.at(-1) !== n);
+  if (members.length > 1 || edges.get(n)?.has(n)) cyclic.push(members.sort());
 }
-for (const f of files) if (!color.has(f)) dfs(f);
+for (const f of files) if (!index.has(f)) dfs(f);
+cyclic.sort((a, b) => b.length - a.length);
+info.cyclicComponentSizes = cyclic.map((members) => members.length);
+if (process.argv.includes("--scc")) console.log("static SCCs:", JSON.stringify(cyclic));
 console.log(files.length, "files", errors.length, "issues", errors.slice(0, 14));
 console.log("checked:", JSON.stringify(info));
 if (errors.length) process.exitCode = 1;

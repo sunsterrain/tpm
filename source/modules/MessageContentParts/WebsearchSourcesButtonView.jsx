@@ -1,4 +1,5 @@
-import { es, LinguiReact } from "../MessageContent.jsx";
+import { es } from "../MessageContent.jsx";
+import { Trans } from "@lingui/react";
 export function WebsearchSourcesButtonView({
   sources,
   onClick
@@ -26,7 +27,7 @@ export function WebsearchSourcesButtonView({
                 {i ? <img src={i} alt={""} className={"w-4 h-4"} loading={"lazy"} /> : <span className={"w-4 h-4"} />}
               </span>;
       })}
-        </span>, <span className={"truncate"}>{<LinguiReact.O id={"sBJ5MF"} />}</span>, i > l.length ? <span className={"text-xs font-bold text-gray-500 dark:text-gray-400"}>
+        </span>, <span className={"truncate"}>{<Trans id={"sBJ5MF"} />}</span>, i > l.length ? <span className={"text-xs font-bold text-gray-500 dark:text-gray-400"}>
             {["+", i - l.length]}
           </span> : null]}
     </button> : null;

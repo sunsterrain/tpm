@@ -1,6 +1,8 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { LinguiReact, u, i, x, ReactIconsLargeSolidPackApi } from "../SpeechPlayer.jsx";
+import { u, i, x } from "../SpeechPlayer.jsx";
+import { ReactIconsLargeSolidPack_S } from "../../icons/ReactIconsLargeSolidPack.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function FetchedAudioPlayer({
@@ -12,7 +14,7 @@ export function FetchedAudioPlayer({
   let {
       i18n,
       _: f
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [p, m] = React.useState(false),
     [g, v] = React.useState(null),
     [b, y] = React.useState(false),
@@ -20,7 +22,7 @@ export function FetchedAudioPlayer({
     audioRef = React.useRef(null),
     C = React.useRef(null),
     S = React.useRef(k);
-  (0, MountEffectHook)(() => {
+  MountEffectHook(() => {
     L();
   }), React.useEffect(() => () => {
     C.current = true;
@@ -120,12 +122,12 @@ export function FetchedAudioPlayer({
       }
     });
   return p ? <div className={"text-xs font-semibold text-gray-500 flex items-center justify-center gap-2 p-2"}>
-      {[<LoadingSpinner />, <div>{<LinguiReact.O id={"kWu0yk"} />}</div>, <button data-element-id={"audio-player-cancel-button"} onClick={onCancelled} className={"text-red-500 hover:underline"}>
-          {<LinguiReact.O id={"dEgA5A"} />}
+      {[<LoadingSpinner />, <div>{<Trans id={"kWu0yk"} />}</div>, <button data-element-id={"audio-player-cancel-button"} onClick={onCancelled} className={"text-red-500 hover:underline"}>
+          {<Trans id={"dEgA5A"} />}
         </button>]}
     </div> : <ReactJsxRuntime.Fragment>
       {[<audio data-element-id={"audio-player-audio"} ref={audioRef} preload={"none"} controls={true} />, allowDownload ? b ? <LoadingSpinner /> : <button data-element-id={"audio-player-download-button"} onClick={N}>
-              {<ReactIconsLargeSolidPackApi.S className={"w-4 h-4"} />}
+              {<ReactIconsLargeSolidPack_S className={"w-4 h-4"} />}
             </button> : null, g ? <div className={"text-xs font-semibold text-red-500"}>{g}</div> : null]}
     </ReactJsxRuntime.Fragment>;
 }

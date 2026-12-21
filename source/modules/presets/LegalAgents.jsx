@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const LegalAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { LegalAgentsApi };
+const LegalAgents = t.exports;
+export { LegalAgents as default };

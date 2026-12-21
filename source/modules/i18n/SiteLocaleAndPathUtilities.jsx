@@ -1,9 +1,10 @@
 import { SupportedLocaleCatalogApi as SupportedLocaleCatalogApiImport } from "../data/SupportedLocaleCatalog.jsx";
+import SupportedLocaleCatalog from "../data/SupportedLocaleCatalog.jsx";
 const t = {
     exports: {}
   },
   exports = t.exports;
-let n = (SupportedLocaleCatalogApiImport.default ?? SupportedLocaleCatalogApiImport).filter(e => !e.hidden),
+let n = (SupportedLocaleCatalog ?? SupportedLocaleCatalogApiImport).filter(e => !e.hidden),
   o = n.map(e => e.locale),
   i = o.filter(e => "en" !== e),
   a = ["/apikey", "/apps", "/buy", "/contact", "/faqs", "/self-host-guide"],
@@ -64,8 +65,10 @@ t.exports = {
   isSiteLocale: c,
   removeSiteLocaleFromPath: y
 };
+const SiteLocaleAndPathUtilities = t.exports;
 const SiteLocaleAndPathUtilitiesApi = {
   ...t.exports,
-  default: t.exports
+  default: SiteLocaleAndPathUtilities
 };
 export { SiteLocaleAndPathUtilitiesApi };
+export { SiteLocaleAndPathUtilities as default };

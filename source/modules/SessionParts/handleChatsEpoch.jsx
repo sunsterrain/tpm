@@ -1,4 +1,6 @@
-import { ChatStorageSection5, N, handleUploadsPatchesEnabled, ChatStorageSection17 } from "../Session.jsx";
+import { ChatStorageSection5, N, handleUploadsPatchesEnabled } from "../Session.jsx";
+import { T as ChatStorage_T } from "../ChatStorage.jsx";
+import { ChatStorage_a, ChatStorage_P, ChatStorage_Y, ChatStorage_$, ChatStorage_S } from "../ChatStorage.jsx";
 export const handleChatsEpoch = async ({
   chats,
   epoch,
@@ -22,26 +24,26 @@ export const handleChatsEpoch = async ({
       })
     };
   }
-  let a = resync ? {} : await ChatStorageSection17.T.getSyncBases(chats.map(N)).catch(e => (console.error("Failed to read the chats sync bases", e), {})),
+  let a = resync ? {} : await ChatStorage_T.getSyncBases(chats.map(N)).catch(e => (console.error("Failed to read the chats sync bases", e), {})),
     o = 0,
     l = chats.map(e => {
       let s = N(e),
         r = a[s],
-        n = (0, ChatStorageSection5.a)(epoch),
-        l = o < ChatStorageSection5.P ? (({
+        n = ChatStorage_a(epoch),
+        l = o < ChatStorage_P ? (({
           chat,
           base,
           epoch: s,
           revision
         }) => {
-          if (!(base && (0, ChatStorageSection5.Y)(base.revision, s) && Array.isArray(base.messageHashes) && Number.isInteger(base.uploadsSinceFull) && base.uploadsSinceFull < ChatStorageSection5.$ && Array.isArray(chat.messages))) return null;
+          if (!(base && ChatStorage_Y(base.revision, s) && Array.isArray(base.messageHashes) && Number.isInteger(base.uploadsSinceFull) && base.uploadsSinceFull < ChatStorage_$ && Array.isArray(chat.messages))) return null;
           try {
             let {
               patch,
               messageHashes,
               patchSize,
               chatSize
-            } = (0, ChatStorageSection5.S)({
+            } = ChatStorage_S({
               chat,
               baseRevision: base.revision,
               baseMessageHashes: base.messageHashes,

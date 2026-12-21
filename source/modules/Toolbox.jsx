@@ -1,34 +1,18 @@
 import "./data/BuiltInPluginCatalog.jsx";
 import "./ChatStorage.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
-import * as JsCookiePackage from "js-cookie";
-const JsCookieImport = {
-  f: JsCookiePackage["default"]
-};
-import { WebCryptoUtilitiesApi as WebCryptoUtilitiesApiImport } from "./account/WebCryptoUtilities.jsx";
+import { ApplicationConstants_B, ApplicationConstants_R } from "./state/ApplicationConstants.jsx";
+import JsCookieJsCookie from "js-cookie";
+import { WebCryptoUtilities_f } from "./account/WebCryptoUtilities.jsx";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "./state/RuntimeEnvironment.jsx";
+import "./state/RuntimeEnvironment.jsx";
 import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./state/SharedEnvironment.jsx";
-let ToolboxSection14;
-let ToolboxSection13;
-let ToolboxSection12;
 let ToolboxSection11;
 let ToolboxSection10;
-let ToolboxSection9;
-let ToolboxSection8;
-let ToolboxSection7;
 let ToolboxSection6;
-let ToolboxSection5;
 let ToolboxApi;
 let ToolboxSection4;
 let ToolboxSection3;
-let ToolboxSection2;
-let ToolboxSection1;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
 let r = ["papaparse", "xlsx", "lodash", "jszip", "pdf-lib", "docx", "pptxgenjs", "jimp", "ffmpeg"];
-ToolboxSection14 = {
-  f: r
-};
 let o = "Always try to reuse an existing session_id for related work. If the response says sessions are unavailable, each call starts fresh; include all required inputs in every call.";
 let a = {
   type: "string",
@@ -51,36 +35,30 @@ let i = String.raw`
       session.libraries.set(library.hash, library.name);
     }
 `;
-ToolboxSection13 = {
-  h: i,
-  q: n,
-  Q: a,
-  E: o,
-  t: function (e) {
-    return `<TOOLBOX_SESSION>
+function Toolbox_t(e) {
+  return `<TOOLBOX_SESSION>
 ${JSON.stringify(e)}
 </TOOLBOX_SESSION>`;
-  },
-  w: function ({
-    session,
-    response,
-    language
-  }) {
-    return session ? {
-      id: session.id,
-      variables: response?.variables || [],
-      ...("python" === language ? {
-        packages: response?.packages || []
-      } : {
-        libraries: response?.libraries || []
-      }),
-      instructions: "python" === language ? `${o} Use toolbox_run_python; listed variables and loaded packages remain available. Declare any additional packages before code.` : `${o} Use toolbox_run_js; access saved variables through SESSION_STATE.`
+}
+function Toolbox_w({
+  session,
+  response,
+  language
+}) {
+  return session ? {
+    id: session.id,
+    variables: response?.variables || [],
+    ...("python" === language ? {
+      packages: response?.packages || []
     } : {
-      persistent: false,
-      instructions: "Persistent sessions are unavailable. Each call starts fresh. Omit session_id; include all required attachments, libraries or packages, and code to recreate the state in every call."
-    };
-  }
-};
+      libraries: response?.libraries || []
+    }),
+    instructions: "python" === language ? `${o} Use toolbox_run_python; listed variables and loaded packages remain available. Declare any additional packages before code.` : `${o} Use toolbox_run_js; access saved variables through SESSION_STATE.`
+  } : {
+    persistent: false,
+    instructions: "Persistent sessions are unavailable. Each call starts fresh. Omit session_id; include all required attachments, libraries or packages, and code to recreate the state in every call."
+  };
+}
 let p = 2e4;
 let s = `${p.toLocaleString("en-US")} characters`;
 let u = "Use output.file to hand over large data.";
@@ -108,23 +86,19 @@ let c = e => {
     return [e.slice(0, r), `[Toolbox cut ${a.toLocaleString("en-US")} of ${e.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${s}. ${u}]`, e.slice(o)].join("\n\n");
   })(e, t.get(r)));
 };
-ToolboxSection12 = {
-  x: d,
-  W: e => {
-    let t = e.filter(e => e?.type === "text"),
-      r = t.map(e => String(e.text ?? "")),
-      o = c(r);
-    if (o === r) return e;
-    let a = new Map(t.map((e, t) => [e, o[t]]));
-    return e.map(e => {
-      let t = a.get(e);
-      return void 0 === t || t === e.text ? e : {
-        ...e,
-        text: t
-      };
-    });
-  },
-  g: c
+const Toolbox_W = e => {
+  let t = e.filter(e => e?.type === "text"),
+    r = t.map(e => String(e.text ?? "")),
+    o = c(r);
+  if (o === r) return e;
+  let a = new Map(t.map((e, t) => [e, o[t]]));
+  return e.map(e => {
+    let t = a.get(e);
+    return void 0 === t || t === e.text ? e : {
+      ...e,
+      text: t
+    };
+  });
 };
 let m = {
   id: "toolbox_run_js",
@@ -201,7 +175,7 @@ Network access is disabled by default and controlled by the Toolbox setting.
         attachmentIDs: {
           type: "array",
           items: {
-            type: ApplicationConstantsApi.B
+            type: ApplicationConstants_B
           },
           description: "Optional attachment IDs to make available as files. Omit when no files are needed."
         }
@@ -519,7 +493,7 @@ Network access is disabled by default and controlled by the Toolbox setting.
         attachmentIDs: {
           type: "array",
           items: {
-            type: ApplicationConstantsApi.B
+            type: ApplicationConstants_B
           },
           description: "Optional attachment IDs to expose in this call's files list and the session's virtual filesystem. Previously loaded files remain accessible by their saved paths; omit this field when no new attachments are needed."
         }
@@ -586,15 +560,6 @@ function handleCodeLine({
   }).join("\n");
 }
 import { ErrorCodeView } from "./ToolboxParts/ErrorCodeView.jsx";
-ToolboxSection9 = {
-  H: y,
-  j: S
-}, ToolboxSection8 = {
-  m: handleCodeLine,
-  y: handleCodeFunctionBody
-}, ToolboxSection7 = {
-  f: ErrorCodeView
-};
 let w = {
   uuid: "43999a74-c4df-4e64-a1ea-c16d22b7a607",
   id: "toolbox_run_js",
@@ -651,17 +616,13 @@ let b = [{
   name: "PLUGIN_OAUTH_CLIENT_SECRET",
   type: "password"
 }];
-ToolboxSection5 = {
-  _: b,
-  P: D,
-  M: (e, t = []) => {
-    let r = {},
-      o = b.map(e => e.name);
-    for (let a of [...(t || []), ...D].filter(e => !o.includes(e?.name))) a.name in e && "" !== e[a.name] ? r[a.name] = e[a.name] : "defaultValue" in a ? r[a.name] = a.defaultValue : "enum" === a.type ? r[a.name] = a.values?.[0] : "number" === a.type ? r[a.name] = 0 : ("text" === a.type || "password" === a.type) && (r[a.name] = "");
-    return r;
-  },
-  H: (e = []) => [...(e || []), ...D].filter(e => e?.type === "password").map(e => e.name)
+const Toolbox_M = (e, t = []) => {
+  let r = {},
+    o = b.map(e => e.name);
+  for (let a of [...(t || []), ...D].filter(e => !o.includes(e?.name))) a.name in e && "" !== e[a.name] ? r[a.name] = e[a.name] : "defaultValue" in a ? r[a.name] = a.defaultValue : "enum" === a.type ? r[a.name] = a.values?.[0] : "number" === a.type ? r[a.name] = 0 : ("text" === a.type || "password" === a.type) && (r[a.name] = "");
+  return r;
 };
+const Toolbox_H = (e = []) => [...(e || []), ...D].filter(e => e?.type === "password").map(e => e.name);
 let T = "__TM_MASKED_SECRET__";
 let I = e => {
   if (!e) return e;
@@ -688,12 +649,10 @@ new Set(b.map(e => e.name)), ToolboxApi = {
   },
   f: e => Object.fromEntries(Object.entries(e || {}).map(([e, t]) => [e, I(t)]))
 };
-var JsCookie = JsCookieImport;
-var WebCryptoUtilitiesApi = WebCryptoUtilitiesApiImport;
 let C = e => {
   if (!e) return null;
   try {
-    return (0, WebCryptoUtilitiesApi.f)(e);
+    return WebCryptoUtilities_f(e);
   } catch {
     return null;
   }
@@ -702,22 +661,22 @@ ToolboxSection4 = {
   f: C
 };
 var ChatStorageSection2 = ChatStorageSection2Import;
-var RuntimeEnvironmentApi = RuntimeEnvironmentApiImport;
 var SharedEnvironmentApi = SharedEnvironmentApiImport;
 let M = e => {
   let t = Number(e);
   return Number.isFinite(t) ? Math.min(100, Math.max(0, t)) : 0;
 };
 let U = e => {
-  let t = JsCookie.f.get(e);
+  let t = JsCookieJsCookie.get(e);
   if (!t) return null;
   let r = C(t)?.user;
   return r?.id ? r : null;
 };
 let A = () => U("typingmindcloud_token")?.externalUserID === "anonymous";
 import { readOVERRIDESYNCENDPOINT } from "./ToolboxParts/readOVERRIDESYNCENDPOINT.jsx";
+const Toolbox_r = () => readOVERRIDESYNCENDPOINT().endpoint;
 ToolboxSection3 = {
-  r: () => readOVERRIDESYNCENDPOINT().endpoint,
+  r: Toolbox_r,
   d: readOVERRIDESYNCENDPOINT,
   V: A
 };
@@ -749,7 +708,7 @@ let handlePathInit = ({
   reason
 }) => {
   let a = new Headers(init.headers);
-  return a.set(ApplicationConstantsApi.R, reason), fetch(path, {
+  return a.set(ApplicationConstants_R, reason), fetch(path, {
     ...init,
     headers: a
   });
@@ -822,31 +781,38 @@ let handlePathInit2 = async ({
 function W(e, t) {
   return e << t | e >>> 32 - t;
 }
-ToolboxSection2 = {
-  f: handlePathInit2
-}, ToolboxSection1 = {
-  f: class {
-    constructor() {
-      this.ids = [];
-    }
-    addItemID(e) {
-      this.ids.push(e);
-    }
-    getShortIDs() {
-      return this.ids.filter(Boolean).map(e => e.substring(0, 18));
-    }
-    getChecksum() {
-      return this.getShortIDs().sort().join("\n");
-    }
-    getChecksumDiff(e) {
-      let t = e.split("\n"),
-        r = this.getShortIDs();
-      return {
-        extra: r.filter(e => !t.includes(e)),
-        missing: t.filter(e => !r.includes(e))
-      };
-    }
+const Toolbox_f = class {
+  constructor() {
+    this.ids = [];
+  }
+  addItemID(e) {
+    this.ids.push(e);
+  }
+  getShortIDs() {
+    return this.ids.filter(Boolean).map(e => e.substring(0, 18));
+  }
+  getChecksum() {
+    return this.getShortIDs().sort().join("\n");
+  }
+  getChecksumDiff(e) {
+    let t = e.split("\n"),
+      r = this.getShortIDs();
+    return {
+      extra: r.filter(e => !t.includes(e)),
+      missing: t.filter(e => !r.includes(e))
+    };
   }
 };
-export { ToolboxSection1, ToolboxSection2, ToolboxSection3, ToolboxSection4, ToolboxApi, ToolboxSection5, ToolboxSection6, ToolboxSection7, ToolboxSection8, ToolboxSection9, ToolboxSection10, ToolboxSection11, ToolboxSection12, ToolboxSection13, ToolboxSection14 };
-export { handleCodeLine, c, A, SharedEnvironmentApi, ChatStorageSection2, U, RuntimeEnvironmentApi, M };
+export { ToolboxSection3, ToolboxSection4, ToolboxApi, ToolboxSection6, ToolboxSection10, ToolboxSection11 };
+export { handleCodeLine, c, A, SharedEnvironmentApi, ChatStorageSection2, U, M };
+export { r as f };
+export { Toolbox_w, Toolbox_t };
+export { Toolbox_W };
+export { g as i };
+export { S as j, y as H };
+export { handleCodeFunctionBody };
+export { ErrorCodeView };
+export { Toolbox_M, Toolbox_H };
+export { A as V, Toolbox_r };
+export { handlePathInit2 };
+export { Toolbox_f };

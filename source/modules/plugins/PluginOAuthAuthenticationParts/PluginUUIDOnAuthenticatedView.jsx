@@ -1,5 +1,6 @@
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { LinguiReact, j } from "../PluginOAuthAuthentication.jsx";
+import { j } from "../PluginOAuthAuthentication.jsx";
+import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { PluginsOauthDisconnectButtonView } from "./PluginsOauthDisconnectButtonView.jsx";
 export function PluginUUIDOnAuthenticatedView({
@@ -8,7 +9,7 @@ export function PluginUUIDOnAuthenticatedView({
 }) {
   let {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [loading, setLoading] = React.useState(true),
     [error, setError] = React.useState(null),
     [authenticated, setAuthenticated] = React.useState(false),
@@ -62,7 +63,7 @@ export function PluginUUIDOnAuthenticatedView({
       }
       setLoading(false);
     };
-  return (0, MountEffectHook)(() => {
+  return MountEffectHook(() => {
     p();
   }), <PluginsOauthDisconnectButtonView loading={loading} authenticated={authenticated} error={error} onAuthenticate={() => {
     let t = window.open(`/api/hosted-users/plugins/${pluginUUID}/redirect-authorize-oauth`, "plugin_oauth", `width=600,height=600,left=${window.screen.width / 2 - 300},top=${window.screen.height / 2 - 300}`),

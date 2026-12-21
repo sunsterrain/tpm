@@ -1,4 +1,5 @@
-import { DecoratorNode, uc, uu, ImageAltTextToggleApi } from "../Canvas.jsx";
+import { DecoratorNode, uc, uu } from "../Canvas.jsx";
+import { ImageAltTextToggle_f } from "../chat/ImageAltTextToggle.jsx";
 export function createImageNode() {
   return class ImageNode extends DecoratorNode {
     constructor(e, t, n) {
@@ -57,7 +58,7 @@ export function createImageNode() {
       return this.__altText;
     }
     decorate() {
-      return <ImageAltTextToggleApi.f src={this.__src} alt={this.__altText} />;
+      return <ImageAltTextToggle_f src={this.__src} alt={this.__altText} />;
     }
   };
 }

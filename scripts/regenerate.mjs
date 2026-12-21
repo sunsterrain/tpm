@@ -74,7 +74,13 @@ step("views", "source/modules");
 step("simplify", "source/modules");
 step("tidy", "source/modules");
 step("check-tags", "flat", "source/modules");
+// Native passes run after check-tags, which compares the pre-native tree.
+step("unbag", "source/modules");
+step("native-imports", "source/modules");
+step("named-exports", "source/modules");
+step("tidy", "source/modules");
 step("check-tree", "source/modules");
+step("orphans", "source", "--strict");
 rename("source/modules/index.json", "source/recovery.json");
 run("node_modules/next/dist/bin/next", "build", "source");
 step("parity");

@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const McpIntegrationCatalogApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { McpIntegrationCatalogApi };
+const McpIntegrationCatalog = t.exports;
+export { McpIntegrationCatalog as default };

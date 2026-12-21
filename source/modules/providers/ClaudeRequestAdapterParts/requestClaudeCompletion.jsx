@@ -1,4 +1,15 @@
-import { ContextWindowTruncationApi, TextRangeExtractorSection1, ChatUtilitiesApi, ProviderToolMessageConversionApi, ProviderCatalogApi, ApplicationConstantsApi, OpenAIChatCompletionsAdapterSection1, OpenAIChatCompletionsAdapterSection2, x, PublicNetworkAddressValidationApi, S, v, A, E, ProviderToolMessageConversionSection1, ProviderToolMessageConversionSection2 } from "../ClaudeRequestAdapter.jsx";
+import { x, S, v, A, E } from "../ClaudeRequestAdapter.jsx";
+import { handleContentEndpoint } from "../ProviderToolMessageConversion.jsx";
+import { ProviderToolMessageConversion_f } from "../ProviderToolMessageConversion.jsx";
+import { PublicNetworkAddressValidation_C } from "../../state/PublicNetworkAddressValidation.jsx";
+import { handleBodyModelParameters, W as OpenAIChatCompletionsAdapter_W } from "../OpenAIChatCompletionsAdapter.jsx";
+import { v as OpenAIChatCompletionsAdapter_v } from "../OpenAIChatCompletionsAdapter.jsx";
+import { ApplicationConstants__, ApplicationConstants_e, ApplicationConstants_l, ApplicationConstants_n } from "../../state/ApplicationConstants.jsx";
+import { ProviderCatalog_P } from "../../ProviderCatalog.jsx";
+import { handleMessagesCacheController } from "../ProviderToolMessageConversion.jsx";
+import { getMessageText, tryParseJson, processMessages } from "../../ChatUtilities.jsx";
+import { v as TextRangeExtractor_v, R as TextRangeExtractor_R } from "../../attachments/TextRangeExtractor.jsx";
+import { ContextWindowTruncation_o, ContextWindowTruncation_x } from "../../chat/ContextWindowTruncation.jsx";
 import * as Lodash from "lodash";
 export async function requestClaudeCompletion({
   endpoint,
@@ -47,14 +58,14 @@ export async function requestClaudeCompletion({
     {
       contextMessages,
       skipped
-    } = (0, ContextWindowTruncationApi.o)({
+    } = ContextWindowTruncation_o({
       messages: messages.filter(o => ed.includes(o.role)),
       contextLimit,
-      allowedContextLength: (0, ContextWindowTruncationApi.x)(contextLengthOverride || modelInfo?.contextLength),
+      allowedContextLength: ContextWindowTruncation_x(contextLengthOverride || modelInfo?.contextLength),
       dependencies: {
-        getEstimatedTokens: TextRangeExtractorSection1.v,
-        getUncachedEstimatedTokens: TextRangeExtractorSection1.R,
-        getTextContent: ChatUtilitiesApi.getMessageText
+        getEstimatedTokens: TextRangeExtractor_v,
+        getUncachedEstimatedTokens: TextRangeExtractor_R,
+        getTextContent: getMessageText
       }
     });
   onContextSkipped?.(skipped);
@@ -76,7 +87,7 @@ export async function requestClaudeCompletion({
           type: "tool_use",
           id: o.id,
           name: o.function.name,
-          input: (0, ChatUtilitiesApi.tryParseJson)(o.function.arguments)
+          input: tryParseJson(o.function.arguments)
         }));
         return {
           role: o.role,
@@ -96,7 +107,7 @@ export async function requestClaudeCompletion({
       content: ""
     };
   try {
-    eu = await (0, ProviderToolMessageConversionApi.f)({
+    eu = await handleMessagesCacheController({
       messages: (o => {
         let s = o.find(o => "system" !== o.role);
         if (!s) return o;
@@ -146,18 +157,18 @@ export async function requestClaudeCompletion({
     }
     return o;
   }).filter(Boolean));
-  let eb = extraModelParamsEnabled && (0, ChatUtilitiesApi.tryParseJson)(extraModelParamsJSON) || {};
+  let eb = extraModelParamsEnabled && tryParseJson(extraModelParamsJSON) || {};
   try {
     let s = (modelInfo.anthropicBetaHeaders || []).concat(modelInfo.thinkingBindingControls ? ["thinking-binding-controls-2026-08-01"] : []).filter(Boolean).join(","),
       u = parseInt(maxTokens) || (({
         model: o,
         modelInfo: s
-      }) => s?.maxOutputTokens || (0, ProviderCatalogApi.P)(o) || ApplicationConstantsApi._)({
+      }) => s?.maxOutputTokens || ProviderCatalog_P(o) || ApplicationConstants__)({
         model,
         modelInfo
       }),
       d = modelInfo?.streamOutputSupported !== false && "u" > typeof TextDecoderStream,
-      p = !stream && d && u > ApplicationConstantsApi.e;
+      p = !stream && d && u > ApplicationConstants_e;
     ec = stream || p;
     let g = {
         "Content-Type": "application/json",
@@ -177,7 +188,7 @@ export async function requestClaudeCompletion({
         stream: ec,
         messages: eu,
         ...(ey ? {
-          tools: [...(0, OpenAIChatCompletionsAdapterSection1.v)({
+          tools: [...OpenAIChatCompletionsAdapter_v({
             providerTools,
             providerToolDefinitions,
             apiType: "claude"
@@ -189,7 +200,7 @@ export async function requestClaudeCompletion({
         } : {})
       };
     try {
-      (0, OpenAIChatCompletionsAdapterSection2.c)({
+      handleBodyModelParameters({
         body: f,
         modelParameters: {
           temperature,
@@ -198,11 +209,11 @@ export async function requestClaudeCompletion({
           maxTokens: u,
           reasoningEffort
         },
-        parameterDefinitions: (0, OpenAIChatCompletionsAdapterSection2.W)(x, parameterDefinitions),
+        parameterDefinitions: OpenAIChatCompletionsAdapter_W(x, parameterDefinitions),
         parameterTransformers: {
           claudeThinkingBudget: () => {
             if (!eh) return null;
-            let o = eh ? Math.max(parseInt((ApplicationConstantsApi.l[reasoningEffort] ?? 0.5) * u), ApplicationConstantsApi.n) : 0;
+            let o = eh ? Math.max(parseInt((ApplicationConstants_l[reasoningEffort] ?? 0.5) * u), ApplicationConstants_n) : 0;
             if (o >= u) {
               let s = Error("Enabling thinking requires increasing max tokens to at least " + (o + 1e3));
               throw s.code = "invalid_parameter", s;
@@ -251,7 +262,7 @@ export async function requestClaudeCompletion({
       ...extras
     }, promptCachingEnabled && modelInfo.promptCachingSupported) {
       let s = "extended" === promptCachingEnabled ? "1h" : "5m";
-      [ef] = (0, ChatUtilitiesApi.vx)({
+      [ef] = processMessages({
         messages: [ef],
         mode: s
       }), (({
@@ -273,7 +284,7 @@ export async function requestClaudeCompletion({
       }) ? f.cache_control = {
         type: "ephemeral",
         ttl: s
-      } : eu = (0, ChatUtilitiesApi.vx)({
+      } : eu = processMessages({
         messages: eu,
         mode: s
       }), f = {
@@ -315,7 +326,7 @@ export async function requestClaudeCompletion({
         });
       } else throw Error("Anthropic Bedrock SDK is not available for use directly in the browser. This limitation is set by Anthropic/AWS. Checkout our team version that support server-side LLMs at https://custom.typingmnd.com");
     } else try {
-      el = await (0, PublicNetworkAddressValidationApi.C)(endpoint, {
+      el = await PublicNetworkAddressValidation_C(endpoint, {
         method: "POST",
         signal,
         headers: g,
@@ -474,7 +485,7 @@ export async function requestClaudeCompletion({
             l = u.replace("event:", "").trim(), u = "";
             continue;
           }
-          (0, ProviderToolMessageConversionSection1.f)(l, s, u, m, d), l = "", u = "";
+          ProviderToolMessageConversion_f(l, s, u, m, d), l = "", u = "";
         }
       }
     } catch (error) {
@@ -487,8 +498,8 @@ export async function requestClaudeCompletion({
     if (eE && !s.stop_reason) return {
       error: "The response from Claude ended before it was complete. Please try again."
     };
-    let h = s.usage?.output_tokens || (0, TextRangeExtractorSection1.v)(s.content),
-      g = s.usage?.input_tokens || (0, TextRangeExtractorSection1.v)(eg.map(o => (0, ChatUtilitiesApi.getMessageText)(o.content)).join("\n")),
+    let h = s.usage?.output_tokens || TextRangeExtractor_v(s.content),
+      g = s.usage?.input_tokens || TextRangeExtractor_v(eg.map(o => getMessageText(o.content)).join("\n")),
       f = s.usage?.cache_creation?.ephemeral_1h_input_tokens || 0,
       y = (s.usage?.cache_creation_input_tokens || 0) - f,
       _ = s.usage?.cache_read_input_tokens || 0;
@@ -545,7 +556,7 @@ export async function requestClaudeCompletion({
   }
   let eI = v(eS.content);
   if (eI && (eS.webSearch = eI), eS.content = E(eS.content), providerTools?.includes("PROVIDER_CODE_EXECUTION")) {
-    let s = await (0, ProviderToolMessageConversionSection2.I)({
+    let s = await handleContentEndpoint({
       content: eS.content,
       endpoint: headers["x-target-endpoint"] || endpoint,
       headers

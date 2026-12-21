@@ -1,4 +1,8 @@
-import { ChatUtilitiesApi, AttachmentTextExtractionApi, g, AttachmentPromptFormatterApi, ContextWindowTruncationSection1 } from "../OpenAIChatCompletionsAdapter.jsx";
+import { g } from "../OpenAIChatCompletionsAdapter.jsx";
+import { ContextWindowTruncation_e } from "../../chat/ContextWindowTruncation.jsx";
+import { s as AttachmentPromptFormatter_s } from "../../attachments/AttachmentPromptFormatter.jsx";
+import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.jsx";
+import { XP as ChatUtilities_XP } from "../../ChatUtilities.jsx";
 export const handleMessagesCacheController = async ({
   messages,
   cacheController,
@@ -9,7 +13,7 @@ export const handleMessagesCacheController = async ({
 }) => {
   let {
       totalSizeInMB
-    } = (0, ChatUtilitiesApi.XP)(messages),
+    } = ChatUtilities_XP(messages),
     _ = pdfSupported && totalSizeInMB <= 50,
     b = async o => {
       let u;
@@ -21,7 +25,7 @@ export const handleMessagesCacheController = async ({
       } else if (!externalImageURLSupported && o.sync?.url) {
         let {
           base64
-        } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(o, {
+        } = await parseAttachmentWithCache(o, {
           cacheController,
           blobStorageController
         });
@@ -48,7 +52,7 @@ export const handleMessagesCacheController = async ({
             if (externalPDFURLSupported && u.sync?.url) o = u.sync.url;else {
               let {
                 base64
-              } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(u, {
+              } = await parseAttachmentWithCache(u, {
                 rawPDF: true,
                 cacheController,
                 blobStorageController
@@ -65,7 +69,7 @@ export const handleMessagesCacheController = async ({
           }
           let {
             text
-          } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(u, {
+          } = await parseAttachmentWithCache(u, {
             cacheController,
             blobStorageController
           });
@@ -74,14 +78,14 @@ export const handleMessagesCacheController = async ({
             text
           } : {
             type: "text",
-            text: (0, AttachmentPromptFormatterApi.s)(u)
+            text: AttachmentPromptFormatter_s(u)
           };
         }
         return u;
       }))).filter(o => "string" != typeof o.text || "" !== o.text.trim());
       return {
         ...o,
-        content: (0, ContextWindowTruncationSection1.e)(u)
+        content: ContextWindowTruncation_e(u)
       };
     }
     if ("assistant" === o.role) {

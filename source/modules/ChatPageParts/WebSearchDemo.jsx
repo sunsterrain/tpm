@@ -1,9 +1,11 @@
-import { Translation, SiteLocaleHookSection1 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { SiteLocaleHook_f2 } from "../i18n/SiteLocaleHook.jsx";
+import { useLingui } from "@lingui/react";
 import { ReversePauseOnHoverView } from "./ReversePauseOnHoverView.jsx";
 export function WebSearchDemo() {
   let {
       _: e
-    } = (0, Translation.z)(),
+    } = useLingui(),
     t = [{
       name: e({
         id: "LnnVIT"
@@ -166,7 +168,7 @@ export function WebSearchDemo() {
     }) => <div className={"cursor-default w-full max-w-xs p-4 rounded-2xl bg-slate-100"}>
         {<div className={"flex items-center gap-3"}>
             {[<div className={"ring-1 ring-slate-200 w-12 h-12 flex items-center justify-center rounded-full overflow-hidden bg-white shrink-0"}>
-                {<SiteLocaleHookSection1.f src={plugin.imageSrc} className={"block w-7 h-7"} alt={plugin.name} />}
+                {<SiteLocaleHook_f2 src={plugin.imageSrc} className={"block w-7 h-7"} alt={plugin.name} />}
               </div>, <div className={"text-start"}>
                 {[<h3 className={"font-medium text-base"}>{plugin.name}</h3>, <p className={"text-sm text-slate-600 line-clamp-1"}>
                     {plugin.description}

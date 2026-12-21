@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const FireworksModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { FireworksModelsApi };
+const FireworksModels = t.exports;
+export { FireworksModels as default };

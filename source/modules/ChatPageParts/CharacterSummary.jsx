@@ -1,5 +1,14 @@
 import * as React from "react";
-import { InstalledModelsHookApi, BuiltInPluginCatalogApi, ApplicationConstantsApi, ToolboxSection6, ChatStorageSection1, AttachmentAndImageViewerSection4, ResolvedImageAndCharacterAvatarApi, Translation, MessageContentApi, DialogApi } from "../ChatPage.jsx";
+import { ToolboxSection6 } from "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { ConversationMessages } from "../MessageContent.jsx";
+import { ResolvedImageAndCharacterAvatar_f } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { AttachmentAndImageViewer_U } from "../chat/AttachmentAndImageViewer.jsx";
+import { ChatStorage_f9 } from "../ChatStorage.jsx";
+import { ApplicationConstants_V, ApplicationConstants_K, H as ApplicationConstants_H } from "../state/ApplicationConstants.jsx";
+import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { Trans } from "@lingui/react";
 import { MessageUserAvatarButtonView } from "./MessageUserAvatarButtonView.jsx";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
@@ -20,7 +29,7 @@ export function CharacterSummary({
     p = chat?.character,
     {
       getModelInfo
-    } = (0, InstalledModelsHookApi.f)(),
+    } = InstalledModelsHook_f(),
     b = (chat?.messages || []).find(e => "system" === e.role),
     j = React.useMemo(() => chat?.linkedPlugins || b?.plugins || [], [chat, b]),
     v = chat.userProfilePicURL || b?.userProfilePicURL || overrideUserAvatar,
@@ -36,22 +45,22 @@ export function CharacterSummary({
       x(t => new Set(t).add(e));
     }, []),
     _ = React.useCallback(e => {
-      let t = [...BuiltInPluginCatalogApi.default, ...j, ApplicationConstantsApi.V, ApplicationConstantsApi.K, ApplicationConstantsApi.H, ToolboxSection6.f];
+      let t = [...BuiltInPluginCatalog, ...j, ApplicationConstants_V, ApplicationConstants_K, ApplicationConstants_H, ToolboxSection6.f];
       if (e.pluginUUID) {
         let s = t.find(t => t.uuid === e.pluginUUID);
         if (s) return s;
       }
-      if (e.function) return t.find(t => Array.isArray(t.mcpDetails?.tools) ? t.mcpDetails.tools.some(t => t === e.function.name) : t.id === e.function.name || (0, ChatStorageSection1.f)(t).some(t => t.openaiSpec?.name === e.function.name));
+      if (e.function) return t.find(t => Array.isArray(t.mcpDetails?.tools) ? t.mcpDetails.tools.some(t => t === e.function.name) : t.id === e.function.name || ChatStorage_f9(t).some(t => t.openaiSpec?.name === e.function.name));
     }, [j]),
     O = React.useCallback(e => ({
       id: e
     }), []),
     S = React.useCallback((t, a) => <MessageUserAvatarButtonView message={t} fallbackCharacter={p} fallbackModel={chat.model} fallbackAvatarURL={a || botAvatar} findCharacterByID={O} userProfilePicURL={v} lookupPluginByCallParam={_} />, [p, chat.model, botAvatar, O, v, _]);
-  return <AttachmentAndImageViewerSection4.U attachmentRegistry={chat.attachmentRegistry}>
+  return <AttachmentAndImageViewer_U attachmentRegistry={chat.attachmentRegistry}>
       {<div>
           {[p ? <div data-element-id={"current-character"} className={"px-4 flex items-center justify-center mb-8 max-w-md mx-auto"}>
                 {<div className={"flex items-center justify-center gap-4 flex-col"}>
-                    {[<ResolvedImageAndCharacterAvatarApi.f character={p} size={"default"} />, <div className={"text-center"}>
+                    {[<ResolvedImageAndCharacterAvatar_f character={p} size={"default"} />, <div className={"text-center"}>
                         {[<div className={"text-lg font-semibold text-balance"}>
                             {p.title}
                           </div>, " ", p.description ? <div data-element-id={"current-character-description"} className={"text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line"}>
@@ -60,10 +69,10 @@ export function CharacterSummary({
                       </div>]}
                   </div>}
               </div> : null, w > 0 && hideTrainingMessages ? <div className={"px-2 flex items-center justify-center mt-8 mb-2 text-gray-500 font-semibold text-sm gap-2"}>
-                {[<Translation.O id={"fmLRjM"} values={{
+                {[<Trans id={"fmLRjM"} values={{
           trainingMessagesCount: w
         }} />, <button data-element-id={"simple-chat-show-training-messages-button"} className={"text-blue-500 hover:underline font-semibold"} onClick={() => setHideTrainingMessages(false)}>
-                    {<Translation.O id={"fNqU0V"} />}
+                    {<Trans id={"fNqU0V"} />}
                   </button>]}
               </div> : null, <div className={"chat-messages-container mx-auto w-full pb-10"}>
               {<ChatAvatarContainerView messages={chat.messages} showThinkingBlock={showThinkingBlock} renderAvatar={S} activityGroupClassName={"px-4 max-w-2xl mx-auto"} lookupPluginByCallParam={_} renderMessage={({
@@ -84,7 +93,7 @@ export function CharacterSummary({
               v = g?.modelInfo || getModelInfo(b),
               w = collapseArtifacts && !m.has(s.uuid);
             return <div className={"mb-2"}>
-                          {<MessageContentApi.f fontSize={"small"} showSystemMessage={!p} hideTrainingMessages={hideTrainingMessages} modelLabel={v?.title || b} message={s} renderOnlyPart={c} showAvatar={showAvatar} invisibleAvatar={u} showActions={false} renderAvatar={e => S({
+                          {<ConversationMessages fontSize={"small"} showSystemMessage={!p} hideTrainingMessages={hideTrainingMessages} modelLabel={v?.title || b} message={s} renderOnlyPart={c} showAvatar={showAvatar} invisibleAvatar={u} showActions={false} renderAvatar={e => S({
                 ...e,
                 model: e.model || b
               }, v?.iconUrl)} functionInfo={s.function_call || "function" === s.role ? j.find(e => e.id === s.function_call?.name || e.id === s.name) : null} lookupPluginByCallParam={_} getToolResultMessage={k} onToolCallClick={N} shouldShowInteractiveHTML={shouldShowInteractiveHTML} artifactsPinned={w} showPinArtifact={w} onArtifactSelect={C} showKnowledgeBaseResults={showKnowledgeBaseResults} showOpenInCodePen={showOpenInCodePen} showThinkingBlock={showThinkingBlock} />}
@@ -99,10 +108,10 @@ export function CharacterSummary({
                       </div>;
         }} />}
             </div>, <div className={"py-10 text-center text-xs text-gray-500"}>
-              {<Translation.O id={"oGPAOk"} />}
-            </div>, <DialogApi.f data-element-id={"simple-chat-tool-call-dialog"} open={toolCall} setOpen={setToolCall} wide2={true} position={"top"}>
+              {<Trans id={"oGPAOk"} />}
+            </div>, <Dialog_f data-element-id={"simple-chat-tool-call-dialog"} open={toolCall} setOpen={setToolCall} wide2={true} position={"top"}>
               {toolCall ? <ToolCallDetails toolCall={toolCall} lookupPluginByCallParam={_} getToolResultMessage={k} /> : null}
-            </DialogApi.f>]}
+            </Dialog_f>]}
         </div>}
-    </AttachmentAndImageViewerSection4.U>;
+    </AttachmentAndImageViewer_U>;
 }

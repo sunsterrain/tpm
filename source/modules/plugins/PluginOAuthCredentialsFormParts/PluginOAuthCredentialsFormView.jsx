@@ -1,14 +1,16 @@
 import { ShieldIcon } from "../../icons/ShieldIcon.jsx";
 import { OpenPackageIcon } from "../../icons/OpenPackageIcon.jsx";
-import { LinguiReact, ChatRuntimeContextApi, b, NameView } from "../PluginOAuthCredentialsForm.jsx";
+import { b, NameView } from "../PluginOAuthCredentialsForm.jsx";
+import { ChatRuntimeContext_s } from "../../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
 export function PluginOAuthCredentialsFormView() {
   let {
       i18n,
       _: a
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     {
       serverHostConfig
-    } = (0, ChatRuntimeContextApi.s)(),
+    } = ChatRuntimeContext_s(),
     n = serverHostConfig?.managed;
   return <div className={"space-y-5"}>
       {[<div className={"flex items-center gap-4 rounded-xl bg-gradient-to-br from-blue-50 to-white p-4 dark:from-blue-500/10 dark:to-white/[0.02]"}>
@@ -16,13 +18,13 @@ export function PluginOAuthCredentialsFormView() {
               {<OpenPackageIcon className={"h-7 w-7"} />}
             </div>, <div>
               {[<h3 className={"m-0 text-lg font-semibold text-slate-900 dark:text-slate-100"}>
-                  {<LinguiReact.O id={"F-LOPH"} />}
+                  {<Trans id={"F-LOPH"} />}
                 </h3>, <p className={"m-0 mt-1 text-sm text-slate-500 dark:text-slate-400"}>
-                  {<LinguiReact.O id={"-IKaP2"} />}
+                  {<Trans id={"-IKaP2"} />}
                 </p>]}
             </div>]}
         </div>, <p className={"m-0 text-sm leading-6 text-slate-600 dark:text-slate-400"}>
-          {[<LinguiReact.O id={"XUSmtV"} />, " ", n ? <LinguiReact.O id={"Srp5ck"} /> : <LinguiReact.O id={"-p1zA3"} />]}
+          {[<Trans id={"XUSmtV"} />, " ", n ? <Trans id={"Srp5ck"} /> : <Trans id={"-p1zA3"} />]}
         </p>, <ul className={"m-0 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2"}>
           {b.map(({
         title,
@@ -39,7 +41,7 @@ export function PluginOAuthCredentialsFormView() {
             </li>)}
         </ul>, <div className={"flex items-start gap-3 border-t border-slate-200 pt-4 dark:border-white/10"}>
           {[<ShieldIcon aria-hidden={"true"} className={"mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400"} />, <p className={"m-0 text-xs leading-6 text-slate-500 dark:text-slate-400"}>
-              {<LinguiReact.O id={"2t4RT4"} />}
+              {<Trans id={"2t4RT4"} />}
             </p>]}
         </div>]}
     </div>;

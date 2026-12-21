@@ -1,5 +1,6 @@
 import * as React from "react";
-import { MessageContentSection1 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { F as MessageContent_F, k as MessageContent_k } from "../MessageContent.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
@@ -20,7 +21,7 @@ export function ResponseDeltaMessageView({
       model: response.model,
       ...deltaMessage
     },
-    u = loading && (0, MessageContentSection1.F)(deltaMessage) && 0 === (0, MessageContentSection1.k)(deltaMessage).length;
+    u = loading && MessageContent_F(deltaMessage) && 0 === MessageContent_k(deltaMessage).length;
   return <ReactJsxRuntime.Fragment>
       {[<ChatAvatarContainerView messages={d} loading={loading} deltaMessage={deltaMessage} renderAvatar={e => renderAvatar(e || c)} showAvatar={showAvatar} showThinkingBlock={showThinkingBlock} contentWidth={contentWidth} lookupPluginByCallParam={lookupPluginByCallParam} renderMessage={({
       message,

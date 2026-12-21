@@ -4,7 +4,48 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import { renderWorkspaceLayout } from "./ChatWorkspaceViews/WorkspaceLayout.jsx";
-import { ServerHostConfigContextApi, ChatUtilitiesApi, ChatStorageSection17, hK, ProviderSettingsHookApi, ModelResponseApi, InstalledModelsHookApi, useLastOpenedChatID, useReopenPreviousChat, useLicenseKey4, useDeletedChatIDs, useLastVerifiedToken, ScreenWakeLockAndIconApi, SessionApi, SessionSection1, useDeletedMemoryIDs, defineProperties, hq, hE, getOwnPropertyDescriptors, hM, h_, hS, hP, hA, hI, hL, ThemeApi, HostedUserProviderApi, useEnabledPluginsMap5, useActivatePlugins2, useChatUniqeTags2, useExtensionURLs, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useRemindBackupDone2, useSyncInitiatedOnDevice, UserCharactersHookApi, useSentFirstMessage2, p$, useResetOpenAIProxyAt, useCurrentCompletionEndpoint, MemoryCommandRuntimeSection3, SentryBrowser, JsCookie, Locale, ChatStorageSection6, ChatStorageSection8, UuidUtilitiesApi, SyncBlobPresigningApi, PresignedResourceFetchApi, AsyncPriorityQueueApi, StorageApi, cg, cj, cv, cw, LocalizationSection1, AccountSection1, SharedEnvironmentApi, ToolboxSection4, ClientCacheApi, ApplicationConstantsApi, RuntimeEnvironmentApi, initializePaddle, RuntimeEnvironmentSection1, tj, tf, LocaleCookieApi, LocalizationApi, ReactHotToast, Translation, DateFns, ReloadAfterDelay, AccountSecuritySectionSection1, ChatRuntimeContextApi, DescriptionIntroView, DialogApi, ReactTooltip, ProviderSettingsApi, ReactIconsLargeSolidPackApi, CloudLoginFormApi, ShareChatDialogView, KbWelcomeDialogView, U } from "../ChatPage.jsx";
+import { hK, useLastOpenedChatID, useReopenPreviousChat, useLicenseKey4, useDeletedChatIDs, useLastVerifiedToken, useDeletedMemoryIDs, defineProperties, hq, hE, getOwnPropertyDescriptors, hM, h_, hS, hP, hA, hI, hL, useEnabledPluginsMap5, useActivatePlugins2, useChatUniqeTags2, useExtensionURLs, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useRemindBackupDone2, useSyncInitiatedOnDevice, useSentFirstMessage2, p$, useResetOpenAIProxyAt, useCurrentCompletionEndpoint, cg, cj, cv, cw, ToolboxSection4, initializePaddle, tj, tf, LocalizationApi, ReloadAfterDelay, DescriptionIntroView, ShareChatDialogView, KbWelcomeDialogView, U } from "../ChatPage.jsx";
+import { CloudLoginForm_f } from "../account/CloudLoginForm.jsx";
+import { ReactIconsLargeSolidPack_h } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { ProviderSettings_f } from "../ProviderSettings.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { ChatRuntimeContext_U } from "../chat/ChatRuntimeContext.jsx";
+import { AccountSecuritySection_N } from "../account/AccountSecuritySection.jsx";
+import { LocaleCookie_D, LocaleCookie_v, V as LocaleCookie_V } from "../LocaleCookie.jsx";
+import { RuntimeEnvironment_V } from "../state/RuntimeEnvironment.jsx";
+import { RuntimeEnvironment_m } from "../state/RuntimeEnvironment.jsx";
+import { y as ApplicationConstants_y } from "../state/ApplicationConstants.jsx";
+import { K as ClientCache_K } from "../state/ClientCache.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
+import { f as Account_f } from "../Account.jsx";
+import { Localization_p } from "../Localization.jsx";
+import { Storage_o, Storage_T } from "../Storage.jsx";
+import { f as AsyncPriorityQueue_f } from "../state/AsyncPriorityQueue.jsx";
+import { p as PresignedResourceFetch_p } from "../attachments/PresignedResourceFetch.jsx";
+import { f as SyncBlobPresigning_f } from "../attachments/SyncBlobPresigning.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { I as ChatStorage_I, W as ChatStorage_W, y as ChatStorage_y } from "../ChatStorage.jsx";
+import { O as ChatStorage_O, q as ChatStorage_q, ChatStorage_U } from "../ChatStorage.jsx";
+import { handleStore2, MemoryCommandRuntime_C } from "../agents/MemoryCommandRuntime.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
+import { Theme_f } from "../Theme.jsx";
+import { f as Session_f } from "../Session.jsx";
+import { Session_S } from "../Session.jsx";
+import { ScreenWakeLockAndIcon_f } from "../state/ScreenWakeLockAndIcon.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { useGenerator } from "../ModelResponse.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { T as ChatStorage_T } from "../ChatStorage.jsx";
+import { createShortId, zB as ChatUtilities_zB, hueToColor, f7 as ChatUtilities_f7, normalizeChats, ZI as ChatUtilities_ZI, xP as ChatUtilities_xP, cloneValue, uploadChatFile, u7 as ChatUtilities_u7, ca as ChatUtilities_ca, h7 as ChatUtilities_h7, verifyLicenseToken, handleKeyAsNewDevice, shareTypes, iy as ChatUtilities_iy, JV as ChatUtilities_JV, isChatFeatureEnabled } from "../ChatUtilities.jsx";
+import { ServerHostConfigContext_H } from "../state/ServerHostConfigContext.jsx";
+import { captureException, setUser } from "@sentry/browser";
+import JsCookieJsCookie from "js-cookie";
+import { i18n } from "@lingui/core";
+import { toast } from "react-hot-toast";
+import { Trans } from "@lingui/react";
+import { format } from "date-fns";
+import { Tooltip } from "react-tooltip";
 import * as React from "react";
 import * as NextRouter from "next/router";
 import { PageMetadata } from "./PageMetadata.jsx";
@@ -55,21 +96,21 @@ import { CloudUserIDHasSentFirstMessageView } from "./CloudUserIDHasSentFirstMes
 export function ChatWorkspace({
   fatalError = false
 }) {
-  let serverHostConfig = (0, ServerHostConfigContextApi.H)(),
-    initialChatIdRef = React.useRef((0, ChatUtilitiesApi.createShortId)()),
-    chatStoreRef = React.useRef(ChatStorageSection17.T),
+  let serverHostConfig = ServerHostConfigContext_H(),
+    initialChatIdRef = React.useRef(createShortId()),
+    chatStoreRef = React.useRef(ChatStorage_T),
     chatControllersRef = React.useRef(hK),
     getChatController = e => chatControllersRef.current.has(e) ? chatControllersRef.current : chatStoreRef.current,
     requiresManagedProvider = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
     {
       hasValidActiveProvider
-    } = (0, ProviderSettingsHookApi.f)(),
+    } = ProviderSettingsHook_f(),
     {
       createGenerator
-    } = (0, ModelResponseApi.f)(),
+    } = useGenerator(),
     {
       getModelInfo
-    } = (0, InstalledModelsHookApi.f)(),
+    } = InstalledModelsHook_f(),
     [c, u] = React.useState(false),
     [m, b] = React.useState(""),
     [lastOpenedChatID, setLastOpenedChatID] = useLastOpenedChatID(),
@@ -100,7 +141,7 @@ export function ChatWorkspace({
     [eO, eS] = React.useState(false),
     [eL, eM] = React.useState(false),
     [globalLoading, setGlobalLoading] = React.useState({});
-  (0, ScreenWakeLockAndIconApi.f)(Object.keys(globalLoading).length > 0);
+  ScreenWakeLockAndIcon_f(Object.keys(globalLoading).length > 0);
   let [eP, eE] = React.useState(false),
     [eT, eU] = React.useState(false),
     {
@@ -108,7 +149,7 @@ export function ChatWorkspace({
       syncEventRef,
       syncDetails,
       syncStats
-    } = (0, SessionApi.S)(),
+    } = Session_S(),
     eW = syncDetails?.unsyncedChats,
     eH = React.useMemo(() => new Map((eW || []).map(({
       chatID: e,
@@ -116,7 +157,7 @@ export function ChatWorkspace({
     }) => [e, reason])), [eW]),
     {
       setUserMemories
-    } = (0, SessionSection1.f)(),
+    } = Session_f(),
     [, eK] = useDeletedMemoryIDs([]),
     eV = React.useRef({}),
     [e$, eY] = React.useState(false),
@@ -226,14 +267,14 @@ export function ChatWorkspace({
     {
       isDarkMode,
       setThemeMode
-    } = (0, ThemeApi.f)("system"),
+    } = Theme_f("system"),
     {
       user,
       loadUser,
       cloudTokenPayload,
       loadCloudSyncTokenFromCookie,
       logout
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     tl = cloudTokenPayload?.user ? `${cloudTokenPayload.user.id}:${cloudTokenPayload.iat}` : null,
     [enabledPluginsMap5, setEnabledPluginsMap5] = useEnabledPluginsMap5({}),
     [activatePlugins2, setActivatePlugins2] = useActivatePlugins2(true),
@@ -262,7 +303,7 @@ export function ChatWorkspace({
     t2 = t1 && !!cloudTokenPayload?.user && !tX && !tQ,
     [t5, t4] = React.useState(""),
     [character, setCharacter] = React.useState(null),
-    [t7] = (0, UserCharactersHookApi.f)(null),
+    [t7] = UserCharactersHook_f(null),
     t9 = React.useMemo(() => hostConfig.systemCharacters || [], [hostConfig.systemCharacters]),
     [currentTab, setCurrentTab] = React.useState("chat"),
     [st, ss] = React.useState(false),
@@ -284,7 +325,7 @@ export function ChatWorkspace({
     [sE, sT] = React.useState(false),
     [sU, sR] = React.useState(false),
     [sz, sF] = React.useState(null),
-    [sB] = p$(ChatUtilitiesApi.zB),
+    [sB] = p$(ChatUtilities_zB),
     [resetOpenAIProxyAt, setResetOpenAIProxyAt] = useResetOpenAIProxyAt(0),
     [currentCompletionEndpoint, setCurrentCompletionEndpoint] = useCurrentCompletionEndpoint("https://api.openai.com/v1/chat/completions"),
     [sK, sV] = React.useState(false),
@@ -294,37 +335,37 @@ export function ChatWorkspace({
       action,
       memory
     } = {}) => {
-      memory?.id && ("delete" === action && eK(e => [...e, memory.id]), setUserMemories(s => "delete" === action ? (0, MemoryCommandRuntimeSection3.n)({
+      memory?.id && ("delete" === action && eK(e => [...e, memory.id]), setUserMemories(s => "delete" === action ? handleStore2({
         store: s,
         id: memory.id
-      }).store : (0, MemoryCommandRuntimeSection3.C)({
+      }).store : MemoryCommandRuntime_C({
         store: s,
         memory
       }).store), scheduleSync());
     }, [setUserMemories, eK, scheduleSync]),
     sZ = React.useMemo(() => ({
-      "--sidebar-menu-color": (0, ChatUtilitiesApi.hueToColor)({
+      "--sidebar-menu-color": hueToColor({
         hue: sY,
         level: 17,
         saturation: 49
       }),
-      "--sidebar-color": (0, ChatUtilitiesApi.hueToColor)({
+      "--sidebar-color": hueToColor({
         hue: sY,
         level: 5,
         saturation: 76
       }),
-      "--popup-color": (0, ChatUtilitiesApi.hueToColor)({
+      "--popup-color": hueToColor({
         hue: sY,
         level: isDarkMode ? 20 : 5
       }),
-      "--workspace-color": (0, ChatUtilitiesApi.hueToColor)({
+      "--workspace-color": hueToColor({
         hue: sY,
         level: 18,
         saturation: 29
       }),
       "--main-dark-color": "#1b1d21",
       "--main-dark-popup-color": "#1A1C1F",
-      "--brand-color": (0, ChatUtilitiesApi.f7)({
+      "--brand-color": ChatUtilities_f7({
         hue: sY
       })
     }), [sY, isDarkMode]),
@@ -333,7 +374,7 @@ export function ChatWorkspace({
       e && (setChats(t => t.map(t => {
         let s = e[t.id];
         if (!s) return t;
-        let a = (0, ChatUtilitiesApi.normalizeChats)([s])[0];
+        let a = normalizeChats([s])[0];
         return {
           ...t,
           ...a
@@ -354,9 +395,9 @@ export function ChatWorkspace({
             withArchived
           }),
           s = false;
-        return setChats(e => (0, ChatUtilitiesApi.ZI)(e, t) ? (s = true, t) : e), setChatsLoaded(true), s && setChatUniqeTags2((0, ChatUtilitiesApi.xP)(t)), t;
+        return setChats(e => ChatUtilities_ZI(e, t) ? (s = true, t) : e), setChatsLoaded(true), s && setChatUniqeTags2(ChatUtilities_xP(t)), t;
       } catch (error) {
-        SentryBrowser.y(error, {
+        captureException(error, {
           extra: {
             source: "load-chat-error"
           }
@@ -364,18 +405,18 @@ export function ChatWorkspace({
       }
     }, [setChatUniqeTags2, viewArchivedChats]),
     s2 = React.useCallback(() => {
-      let e = JsCookie.f.get("typingmindcloud_token");
+      let e = JsCookieJsCookie.get("typingmindcloud_token");
       licenseVerified && hasValidActiveProvider && !remindBackupDone2 && !e && ar();
     }, [licenseVerified, remindBackupDone2, hasValidActiveProvider]),
     s5 = React.useCallback(async e => {
-      initialChatIdRef.current = (0, ChatUtilitiesApi.createShortId)(), await chatControllersRef.current.addChats([{
+      initialChatIdRef.current = createShortId(), await chatControllersRef.current.addChats([{
         id: e,
         messages: [],
         attachmentRegistry: {}
       }]);
     }, []),
     s4 = React.useCallback(async e => {
-      initialChatIdRef.current = (0, ChatUtilitiesApi.createShortId)(), setSentFirstMessage2(true), await chatStoreRef.current.addChats([e]), await s1(), setViewArchivedChats(false), e.title && b(e.title), window.location.hash.startsWith("#chat=") || (window.location.hash = "#chat=" + e.id), s2();
+      initialChatIdRef.current = createShortId(), setSentFirstMessage2(true), await chatStoreRef.current.addChats([e]), await s1(), setViewArchivedChats(false), e.title && b(e.title), window.location.hash.startsWith("#chat=") || (window.location.hash = "#chat=" + e.id), s2();
     }, [s2, b, setSentFirstMessage2, s1]),
     s3 = e => {
       setCurrentTab(e), "chat" === e ? window.history.replaceState(void 0, void 0, window.location.pathname) : (window.history.replaceState(void 0, void 0, "#" + e), setViewArchivedChats(false));
@@ -386,7 +427,7 @@ export function ChatWorkspace({
       character: a
     } = {}) => {
       let n = initialChatIdRef.current;
-      return clonedChat ? (clonedChat.newID ? (n = clonedChat.newID, delete clonedChat.newID) : n = (0, ChatUtilitiesApi.createShortId)(), defaultEditting ? setDefaultEdittingIndex(clonedChat.messages.length - 1) : setDefaultEdittingIndex(-1), b(clonedChat.chatTitle), await s4({
+      return clonedChat ? (clonedChat.newID ? (n = clonedChat.newID, delete clonedChat.newID) : n = createShortId(), defaultEditting ? setDefaultEdittingIndex(clonedChat.messages.length - 1) : setDefaultEdittingIndex(-1), b(clonedChat.chatTitle), await s4({
         ...clonedChat,
         id: n,
         createdAt: new Date()
@@ -395,14 +436,14 @@ export function ChatWorkspace({
       }, 100), n;
     }, [s4, setLastOpenedChatID]),
     s7 = React.useCallback(e => {
-      let t = (0, ChatUtilitiesApi.createShortId)(),
+      let t = createShortId(),
         s = sv?.(e.settings?.assignedAgentID);
       s6({
         clonedChat: {
           newID: t,
           folderID: e.id,
           messages: [],
-          preview: Locale.f._({
+          preview: i18n._({
             id: "hIQkLb"
           }),
           createdAt: new Date(),
@@ -421,7 +462,7 @@ export function ChatWorkspace({
     s9 = React.useCallback(async e => {
       await chatStoreRef.current.getChatsByIDs(e).then(e => {
         e.forEach(e => {
-          (0, ChatStorageSection6.O)(e).forEach(e => (0, ChatStorageSection8.I)(e.localBlobID));
+          ChatStorage_O(e).forEach(e => ChatStorage_I(e.localBlobID));
         });
       }), await chatStoreRef.current.deleteChatsByIDs(e), setDeletedChatIDs(t => [...t, ...e]), await s1(), setChatID(t => (e.includes(t) && s6(), t)), scheduleSync();
     }, [s1, scheduleSync, setDeletedChatIDs, s6]),
@@ -437,10 +478,10 @@ export function ChatWorkspace({
     }, [sQ, scheduleSync]),
     as = React.useCallback(async e => {
       let t,
-        s = (0, ChatUtilitiesApi.cloneValue)(e),
+        s = cloneValue(e),
         a = e.id || e.chatID;
-      (0, ChatStorageSection6.q)(s).forEach(e => {
-        e.uuid = (0, UuidUtilitiesApi.f)(), e.createdAt = new Date(), e.updatedAt = void 0;
+      ChatStorage_q(s).forEach(e => {
+        e.uuid = UuidUtilities_f2(), e.createdAt = new Date(), e.updatedAt = void 0;
       }), s = {
         ...s,
         chatID: null,
@@ -450,20 +491,20 @@ export function ChatWorkspace({
         syncMetadata: void 0,
         tokenUsage: null
       };
-      let n = (0, ChatStorageSection6.O)(s),
+      let n = ChatStorage_O(s),
         i = await Promise.all(n.map(async e => {
-          let t = await (0, ChatStorageSection8.W)(e.localBlobID);
+          let t = await ChatStorage_W(e.localBlobID);
           if (!t) throw Error(`Local blob not found while forking chat, blobID: ${e.localBlobID}, chatID: ${a}`);
           return {
             blobInfo: e,
             fileBlob: t,
-            id: (0, UuidUtilitiesApi.f)()
+            id: UuidUtilities_f2()
           };
         }));
       for (let {
         blobInfo,
         id: t
-      } of i) for (let n of [blobInfo.path, blobInfo.duplicateBlobPath].filter(Boolean)) if (!(0, ObjectPathPatcher)({
+      } of i) for (let n of [blobInfo.path, blobInfo.duplicateBlobPath].filter(Boolean)) if (!ObjectPathPatcher({
         object: s,
         path: n,
         patch: e => ({
@@ -474,25 +515,25 @@ export function ChatWorkspace({
         })
       })) throw Error(`Content not found for the local blob source in chat data, blob path: ${n}, chatID: ${a}`);
       let l = [...i],
-        o = (0, ChatStorageSection6.U)(s),
+        o = ChatStorage_U(s),
         d = new Set(o.filter(e => new URL(e.url).origin !== window.location.origin)),
-        c = new Map((await (0, SyncBlobPresigningApi.f)([...d])).map(e => [e.blobID, e.url]));
+        c = new Map((await SyncBlobPresigning_f([...d])).map(e => [e.blobID, e.url]));
       for (let e of o) {
         let t = d.has(e) ? c.get(e.blobID) : e.url;
         if (!t) throw Error(`Failed to access blob URL: ${e.url}`);
-        let s = await (0, PresignedResourceFetchApi.p)(t);
+        let s = await PresignedResourceFetch_p(t);
         if (!s) throw Error(`Failed to clone blob from URL: ${e.url}`);
         l.push({
           blobInfo: e,
           fileBlob: s,
-          id: (0, UuidUtilitiesApi.f)()
+          id: UuidUtilities_f2()
         });
       }
       if (!requiresManagedProvider) return l.forEach(({
         blobInfo,
         id: t
       }) => {
-        if (!(0, ObjectPathPatcher)({
+        if (!ObjectPathPatcher({
           object: s,
           path: blobInfo.path,
           patch: e => ({
@@ -506,11 +547,11 @@ export function ChatWorkspace({
       }), await Promise.all(l.map(({
         id: e,
         fileBlob
-      }) => (0, ChatStorageSection8.y)({
+      }) => ChatStorage_y({
         id: e,
         blob: fileBlob
       }))), s;
-      let u = new AsyncPriorityQueueApi.f({
+      let u = new AsyncPriorityQueue_f({
         concurrency: 2
       });
       if (u.on("error", e => {
@@ -528,7 +569,7 @@ export function ChatWorkspace({
             blobURL,
             errorMessage,
             blobID
-          } = await (0, ChatUtilitiesApi.uploadChatFile)({
+          } = await uploadChatFile({
             file: n
           });
           if (errorMessage) throw Error(errorMessage);
@@ -537,7 +578,7 @@ export function ChatWorkspace({
             blobID,
             url: blobURL
           };
-          for (let t of [blobInfo.path, blobInfo.duplicateBlobPath].filter(Boolean)) if (!(0, ObjectPathPatcher)({
+          for (let t of [blobInfo.path, blobInfo.duplicateBlobPath].filter(Boolean)) if (!ObjectPathPatcher({
             object: s,
             path: t,
             patch: e => ({
@@ -576,7 +617,7 @@ export function ChatWorkspace({
           defaultEditting
         }), sR(false);
       } catch (error) {
-        console.error("Fork chat error:", error), SentryBrowser.y(error, {
+        console.error("Fork chat error:", error), captureException(error, {
           extra: {
             source: "fork-chat-error",
             chatID
@@ -592,12 +633,12 @@ export function ChatWorkspace({
         t = setTimeout(() => {
           sR(true);
         }, 150);
-        let s = e.chatTitle || Locale.f._({
+        let s = e.chatTitle || i18n._({
             id: "q2-WzE"
           }),
           a = await as({
             ...e,
-            chatTitle: Locale.f._({
+            chatTitle: i18n._({
               id: "gxplCC",
               values: {
                 restoredChatTitle: s
@@ -611,7 +652,7 @@ export function ChatWorkspace({
           clonedChat: a
         }), sR(false);
       } catch (error) {
-        console.error("Restore chat error:", error), SentryBrowser.y(error, {
+        console.error("Restore chat error:", error), captureException(error, {
           extra: {
             source: "restore-chat-error",
             chatID
@@ -625,12 +666,12 @@ export function ChatWorkspace({
       try {
         let t = await chatStoreRef.current.getChatData(e);
         if (!t) return;
-        let s = t.chatTitle || Locale.f._({
+        let s = t.chatTitle || i18n._({
             id: "q2-WzE"
           }),
           n = await as({
             ...t,
-            chatTitle: Locale.f._({
+            chatTitle: i18n._({
               id: "Z9ZxYR",
               values: {
                 duplicatedChatTitle: s
@@ -641,7 +682,7 @@ export function ChatWorkspace({
           clonedChat: n
         });
       } catch (error) {
-        console.error("Duplicate chat error:", error), SentryBrowser.y(error, {
+        console.error("Duplicate chat error:", error), captureException(error, {
           extra: {
             source: "duplicate-chat-error",
             chatID: e
@@ -649,11 +690,11 @@ export function ChatWorkspace({
         }), sF(error), sR(true);
       }
     }, [s6, as]);
-  (0, MountEffectHook)(() => {
+  MountEffectHook(() => {
     let {
         exec,
         returnValues
-      } = (0, ChatUtilitiesApi.u7)(),
+      } = ChatUtilities_u7(),
       n = t1 && !tX ? {
         debounceMs: 200
       } : void 0,
@@ -678,7 +719,7 @@ export function ChatWorkspace({
       });
       autoArchiveOldChats && s8(e.filter(e => !!e.createdAt && !e.archivedAt && !e.favoritedAt && !e.folderID && !e.tags?.length && new Date().getTime() - new Date(e.updatedAt).getTime() > 36e5 * Number(autoArchiveOldChats)).map(e => e.id)), autoDeleteArchivedChats && s9(e.filter(e => !!e.archivedAt && new Date().getTime() - new Date(e.archivedAt).getTime() > 36e5 * Number(autoDeleteArchivedChats)).map(e => e.id));
     }
-    return exec(() => void (serverHostConfig?.defaultDarkTheme && !(0, StorageApi.o)().getItem("TM_useThemeMode") && setThemeMode("dark"))), exec(() => void ((query?.import_character || query?.character) && sm(true))), exec(() => void (query?.import_plugin && eZ(true))), exec(() => {
+    return exec(() => void (serverHostConfig?.defaultDarkTheme && !Storage_o().getItem("TM_useThemeMode") && setThemeMode("dark"))), exec(() => void ((query?.import_character || query?.character) && sm(true))), exec(() => void (query?.import_plugin && eZ(true))), exec(() => {
       let e, s;
       return e = (() => {
         let uRL = new URL(window.location.href);
@@ -707,7 +748,7 @@ export function ChatWorkspace({
         enabled: true
       }]))
     }))))), exec(() => function () {
-      if ((0, ChatUtilitiesApi.ca)()) if ("function" == typeof window.document.hasStorageAccess) window.document.hasStorageAccess().then(function (e) {
+      if (ChatUtilities_ca()) if ("function" == typeof window.document.hasStorageAccess) window.document.hasStorageAccess().then(function (e) {
         tk(!e);
       }, function (e) {
         tk(true);
@@ -719,9 +760,9 @@ export function ChatWorkspace({
         tk(true);
       }
     }()), exec(() => {
-      let e = (0, LocalizationSection1.p)();
-      e && (0, AccountSection1.f)("marketing-arrival", e);
-    }), exec(() => void ("http:" === window.location.protocol && "localhost" !== window.location.hostname && window.location.hostname !== SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME && tC(true))), exec(() => void (ao() && setShowFirstMsgTooltip(true))), exec(() => void (serverHostConfig?.managed && serverHostConfig?.licenseToken && setTimeout(() => {
+      let e = Localization_p();
+      e && Account_f("marketing-arrival", e);
+    }), exec(() => void ("http:" === window.location.protocol && "localhost" !== window.location.hostname && window.location.hostname !== SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME && tC(true))), exec(() => void (ao() && setShowFirstMsgTooltip(true))), exec(() => void (serverHostConfig?.managed && serverHostConfig?.licenseToken && setTimeout(() => {
       ac(serverHostConfig?.licenseToken);
     }, 100))), exec(() => {
       let e;
@@ -733,7 +774,7 @@ export function ChatWorkspace({
     }), exec(() => void ("#pricing" === window.location.hash && (z(true), window.location.hash = ""))), exec(() => void (s1().then(() => r()).then(() => {
       u(true);
     }).catch(e => {
-      SentryBrowser.y(e, {
+      captureException(e, {
         extra: {
           source: "load-main-app-error"
         }
@@ -747,7 +788,7 @@ export function ChatWorkspace({
     }, function (e) {
       console.log("Service Worker registration failed: ", e);
     }))), exec(() => void (serverHostConfig?.managed !== true || serverHostConfig?.requireLicenseKey ? am(licenseKey4) : au())), exec(() => scheduleSync(n)), exec(() => function () {
-      let e = JsCookie.f.get("typingmindcloud_token");
+      let e = JsCookieJsCookie.get("typingmindcloud_token");
       if (e) {
         let t;
         try {
@@ -773,11 +814,11 @@ export function ChatWorkspace({
         window.removeEventListener("open-unsynced-chats", e);
       };
     }), exec(() => void chatStoreRef.current.cleanupZombieBlobs()), exec(() => {
-      (0, ClientCacheApi.K)();
+      ClientCache_K();
     }), exec(() => {
       let e;
       return e = async () => {
-        let e = (0, ChatUtilitiesApi.h7)(window.location.href);
+        let e = ChatUtilities_h7(window.location.href);
         if (e?.chatId) {
           let t = await chatStoreRef.current.getChatData(e.chatId);
           t && ap(t, void 0, {
@@ -787,9 +828,9 @@ export function ChatWorkspace({
       }, window.addEventListener("hashchange", e, false), () => {
         window.removeEventListener("hashchange", e, false);
       };
-    }), exec(() => void (resetOpenAIProxyAt && Date.now() > resetOpenAIProxyAt && (setCurrentCompletionEndpoint(ApplicationConstantsApi.y[0]), setResetOpenAIProxyAt(0)))), exec(() => void ((0, RuntimeEnvironmentApi.m)(window.location.origin) && initializePaddle({
-      environment: (0, RuntimeEnvironmentSection1.V)(),
-      token: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
+    }), exec(() => void (resetOpenAIProxyAt && Date.now() > resetOpenAIProxyAt && (setCurrentCompletionEndpoint(ApplicationConstants_y[0]), setResetOpenAIProxyAt(0)))), exec(() => void (RuntimeEnvironment_m(window.location.origin) && initializePaddle({
+      environment: RuntimeEnvironment_V(),
+      token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
     }))), () => {
       returnValues.forEach(e => e());
     };
@@ -838,7 +879,7 @@ export function ChatWorkspace({
     null !== licenseVerified && (licenseVerified || hostConfig?.managed ? unsubscribe() : registerHandler({
       id: "openModal",
       handler: () => {
-        !window.document.getElementById("headlessui-portal-root") && (licenseVerified || hostConfig?.managed ? unsubscribe() : (0, RuntimeEnvironmentApi.m)(window.location.origin) && sp(true));
+        !window.document.getElementById("headlessui-portal-root") && (licenseVerified || hostConfig?.managed ? unsubscribe() : RuntimeEnvironment_m(window.location.origin) && sp(true));
       }
     }));
   }, [licenseVerified, hostConfig, registerHandler, unsubscribe]);
@@ -855,15 +896,15 @@ export function ChatWorkspace({
         if ("#show-license" === window.location.hash) e1(true), q(true);else {
           let e = () => {
             let e = tj(tf);
-            tP(true), (0, AccountSection1.f)("show-landing-page", {
+            tP(true), Account_f("show-landing-page", {
               [tf]: e
             });
           };
-          if (!((0, RuntimeEnvironmentApi.m)(window.location.origin) && !(0, LocaleCookieApi.D)())) return void e();
-          let t = (0, LocaleCookieApi.v)();
-          if ((0, LocaleCookieApi.V)(t), t === Locale.f.locale) return void e();
+          if (!(RuntimeEnvironment_m(window.location.origin) && !LocaleCookie_D())) return void e();
+          let t = LocaleCookie_v();
+          if (LocaleCookie_V(t), t === i18n.locale) return void e();
           (0, LocalizationApi.f)(t).then(() => {
-            document.documentElement.setAttribute("lang", Locale.f.locale);
+            document.documentElement.setAttribute("lang", i18n.locale);
           }).finally(e);
         }
       }, 500);
@@ -884,7 +925,7 @@ export function ChatWorkspace({
       });
     }, [e2]),
     ac = async e => {
-      setLastVerifiedToken(e), setLicensePayload(await (0, ChatUtilitiesApi.cx)(e));
+      setLastVerifiedToken(e), setLicensePayload(await verifyLicenseToken(e));
     },
     au = React.useCallback(async () => {
       if (serverHostConfig?.managed === true && !serverHostConfig?.requireLicenseKey && user && "anonymous" === user.externalUserID) return void setLicenseVerified(true);
@@ -893,7 +934,7 @@ export function ChatWorkspace({
         return;
       }
       try {
-        let e = await (0, ChatUtilitiesApi.cx)(serverHostConfig?.licenseToken || lastVerifiedToken);
+        let e = await verifyLicenseToken(serverHostConfig?.licenseToken || lastVerifiedToken);
         if (setLicensePayload(e), setLicenseVerified(true), serverHostConfig?.managed === true && !serverHostConfig?.requireLicenseKey && user && !serverHostConfig.licenseToken) {
           let t = e?.payload?.exp;
           if (t) {
@@ -911,7 +952,7 @@ export function ChatWorkspace({
         return;
       }
       try {
-        let t = await (0, ChatUtilitiesApi.ZY)({
+        let t = await handleKeyAsNewDevice({
           key: e
         });
         if (t.status >= 500 || 429 === t.status) return void (await au());
@@ -920,7 +961,7 @@ export function ChatWorkspace({
           setLicenseError(e), e.limitReached ? (setLicenseVerified(false), setLicensePayload(null), setTimeout(() => {
             q(true);
           }, 1e3)) : e.deviceUnlinked ? (setLicenseVerified(false), setLicensePayload(null), setLastVerifiedToken(""), setTimeout(() => {
-            q(true), setLicenseKey4(""), (0, StorageApi.T)().del("INSTANCE_ID");
+            q(true), setLicenseKey4(""), Storage_T().del("INSTANCE_ID");
           }, 1e3)) : (console.error(e), await au());
           return;
         }
@@ -930,8 +971,8 @@ export function ChatWorkspace({
         }
         let s = await t.json();
         try {
-          let e = await (0, ChatUtilitiesApi.cx)(s.token);
-          s.instanceID && (await (0, StorageApi.T)().set("INSTANCE_ID", s.instanceID)), setLastVerifiedToken(s.token), setLicensePayload(e);
+          let e = await verifyLicenseToken(s.token);
+          s.instanceID && (await Storage_T().set("INSTANCE_ID", s.instanceID)), setLastVerifiedToken(s.token), setLicensePayload(e);
         } catch (error) {
           console.error(error), setLicenseVerified(false);
           return;
@@ -961,7 +1002,7 @@ export function ChatWorkspace({
     };
   }, [lastVerifiedToken, licenseKey4, am]), React.useEffect(() => {
     let e = {};
-    cloudTokenPayload?.user?.id && (e.id = cloudTokenPayload.user.id), licensePayload?.payload?.licenseID && (e.licenseID = licensePayload.payload.licenseID), Object.keys(e).length && SentryBrowser.N(e);
+    cloudTokenPayload?.user?.id && (e.id = cloudTokenPayload.user.id), licensePayload?.payload?.licenseID && (e.licenseID = licensePayload.payload.licenseID), Object.keys(e).length && setUser(e);
   }, [licensePayload, cloudTokenPayload]), React.useEffect(() => {
     requiresManagedProvider && cloudTokenPayload?.user && !user && sV(true);
   }, [requiresManagedProvider, cloudTokenPayload, user]);
@@ -995,7 +1036,7 @@ export function ChatWorkspace({
     if (chats.length && !e$ && (eY(true), window.location.hash.startsWith("#chat="))) {
       let {
           chatId
-        } = (0, ChatUtilitiesApi.h7)(window.location.href),
+        } = ChatUtilities_h7(window.location.href),
         t = chats.find(t => t.id === chatId);
       t && ap(t, void 0, {
         replaceURL: false
@@ -1055,7 +1096,7 @@ export function ChatWorkspace({
       eS(true);
     },
     aI = e => {
-      let t = Object.values(ChatUtilitiesApi.shareTypes).includes(e);
+      let t = Object.values(shareTypes).includes(e);
       setInitialType(t ? e : null), t && ee(e => e + 1), Y(true);
     },
     aA = React.useCallback(e => {
@@ -1067,29 +1108,29 @@ export function ChatWorkspace({
           chats: await chatStoreRef.current.getChatsByIDs(e)
         }
       };
-      if (ChatUtilitiesApi.iy) {
-        let e = Locale.f._({
+      if (ChatUtilities_iy) {
+        let e = i18n._({
           id: "N1xAiY"
         });
         try {
-          (0, ReactHotToast.c)(t => <div className={"flex items-center justify-between gap-2 text-red-500 font-semibold"}>
+          toast(t => <div className={"flex items-center justify-between gap-2 text-red-500 font-semibold"}>
                 {[<span className={"text-sm"}>
-                    {<Translation.O id={"p6dT0Z"} />}
+                    {<Trans id={"p6dT0Z"} />}
                   </span>, <button data-element-id={"export-copy-json-button"} className={"whitespace-nowrap inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"} onClick={() => {
-              navigator.clipboard.writeText(JSON.stringify(s)), ReactHotToast.c.dismiss(t.id), ReactHotToast.c.success(e);
+              navigator.clipboard.writeText(JSON.stringify(s)), toast.dismiss(t.id), toast.success(e);
             }}>
-                    {<Translation.O id={"kjMqSj"} />}
+                    {<Trans id={"kjMqSj"} />}
                   </button>]}
               </div>);
         } catch (error) {
-          ReactHotToast.c.error(Locale.f._({
+          toast.error(i18n._({
             id: "txJZaW"
           }));
         }
       } else {
         let date = new Date(),
           a = serverHostConfig?.displayBrand === "TypingMind" || serverHostConfig?.displayBrand === "Typing Mind" ? "_typingmind" : serverHostConfig?.subdomain ? "_" + serverHostConfig?.subdomain : "",
-          n = `${(0, DateFns.f)(date, "yyyyMMdd_HHmmss")}${a}_chats.json`,
+          n = `${format(date, "yyyyMMdd_HHmmss")}${a}_chats.json`,
           i = new Blob([JSON.stringify(s)], {
             type: "application/json"
           }),
@@ -1112,9 +1153,9 @@ export function ChatWorkspace({
         syncedAt: null
       }, e), {}))), scheduleSync();
     }, [scheduleSync, sQ]),
-    aR = React.useCallback(e => !!hostConfig.managed || (0, ChatUtilitiesApi.JV)(e, licensePayload), [licensePayload, hostConfig]),
+    aR = React.useCallback(e => !!hostConfig.managed || ChatUtilities_JV(e, licensePayload), [licensePayload, hostConfig]),
     az = hostConfig.defaultCharacterID ? t9.find(e => e.id === hostConfig.defaultCharacterID) : void 0,
-    aF = (0, ChatUtilitiesApi.isChatFeatureEnabled)("showWorkspaceBar", hostConfig.chatFeatures),
+    aF = isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures),
     aB = React.useMemo(() => ({
       serverHostConfig,
       licensePayload,
@@ -1125,7 +1166,7 @@ export function ChatWorkspace({
     }), [serverHostConfig, licensePayload, aR, lastVerifiedToken, t5]);
   if (fatalError) return <ReloadAfterDelay />;
   if (hostConfig.externalAuthError) {
-    let e = hostConfig.externalAuthConfig?.type || Locale.f._({
+    let e = hostConfig.externalAuthConfig?.type || i18n._({
       id: "rtir7c"
     });
     return <div className={"flex items-center justify-center p-4 min-h-screen bg-[#f2edeb] flex-col gap-2"}>
@@ -1133,16 +1174,16 @@ export function ChatWorkspace({
               {<img src={"/assets/setapp-logo-vector.svg"} className={"h-48"} />}
             </div> : null, <div className={"font-semibold text-gray-500 text-center tracking-wide"}>
             {[<span>
-                {<Translation.O id={"mX4AEN"} values={{
+                {<Trans id={"mX4AEN"} values={{
             externalAuthType: e
           }} />}
               </span>, <br />, <br />, <span className={"inline-flex items-center justify-center gap-2"}>
-                {<Translation.O id={"cQKduU"} />}
-              </span>, <br />, <br />, <Translation.O id={"xZ40r1"} />, <br />, <br />]}
+                {<Trans id={"cQKduU"} />}
+              </span>, <br />, <br />, <Trans id={"xZ40r1"} />, <br />, <br />]}
           </div>, <details className={"max-w-lg mx-auto space-y-2"}>
             {[<summary className={"text-gray-500"}>
                 {<span className={"hover:underline cursor-pointer font-semibold"}>
-                    {<Translation.O id={"dxFcof"} />}
+                    {<Trans id={"dxFcof"} />}
                   </span>}
               </summary>, <div className={"w-full space-y-2 text-black"}>
                 {[<div className={"font-semibold text-sm"}>
@@ -1159,7 +1200,7 @@ export function ChatWorkspace({
               </div>]}
           </details>, hostConfig.externalAuthConfig?.type === "setapp" ? <div className={"p-4 text-center max-w-lg mx-auto space-y-2"}>
               {[<div className={"text-xs text-gray-500 my-4"}>
-                  {<Translation.O id={"M1bUR8"} />}
+                  {<Trans id={"M1bUR8"} />}
                 </div>, <div className={"flex items-center justify-center gap-2 flex-wrap"}>
                   {[<button data-element-id={"setapp-reload-button"} onClick={e => {
             e.currentTarget.disabled = true, setTimeout(() => {
@@ -1168,14 +1209,14 @@ export function ChatWorkspace({
               }, 3e3);
             }, 100);
           }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"}>
-                      {<span>{<Translation.O id={"SkV4Zk"} />}</span>}
+                      {<span>{<Trans id={"SkV4Zk"} />}</span>}
                     </button>, <button data-element-id={"setapp-continue-without-models-button"} onClick={e => {
             e.currentTarget.disabled = true, setTimeout(() => {
               let uRL = new URL(window.location.href);
               uRL.searchParams.set("fallbackAnonymous", "1"), window.location.href = uRL.toString();
             }, 100);
           }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-gray-800 bg-gray-50 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-300 disabled:text-gray-500 gap-2"}>
-                      {<span>{<Translation.O id={"2DF-3B"} />}</span>}
+                      {<span>{<Trans id={"2DF-3B"} />}</span>}
                     </button>]}
                 </div>]}
             </div> : null]}
@@ -1183,15 +1224,15 @@ export function ChatWorkspace({
   }
   if (ty) return <div className={"flex items-center justify-center p-6 min-h-screen bg-gray-100 flex-col gap-4"}>
         {[<div className={"font-medium text-center text-gray-700"}>
-            {<Translation.O id={"F7-g6U"} />}
+            {<Trans id={"F7-g6U"} />}
           </div>, <button data-element-id={"embed-open-popup-button"} onClick={() => {
       window.open(window.location.href, "TypingMind", `width=${window.innerWidth},height=${window.innerHeight}`);
     }} className={"font-medium text-center text-blue-500 hover:underline text-sm"}>
-            {<Translation.O id={"EItKmT"} />}
+            {<Trans id={"EItKmT"} />}
           </button>, <button data-element-id={"embed-open-tab-button"} onClick={() => {
       window.open(window.location.href, "_blank");
     }} className={"font-medium text-center text-blue-500 hover:underline text-sm"}>
-            {<Translation.O id={"3b_hU4"} />}
+            {<Trans id={"3b_hU4"} />}
           </button>]}
       </div>;
   if (tN) {
@@ -1201,21 +1242,21 @@ export function ChatWorkspace({
     } = window.location;
     return <div className={"flex items-center justify-center p-6 min-h-screen bg-gray-100 flex-col gap-4"}>
         {[<div className={"font-medium text-center text-gray-700 max-w-md mx-auto"}>
-            {<Translation.O id={"mtOkiP"} />}
+            {<Trans id={"mtOkiP"} />}
           </div>, <div className={"font-medium text-center text-gray-700 max-w-md mx-auto"}>
             {[<div>
-                {<Translation.O id={"GQEJXn"} values={{
+                {<Trans id={"GQEJXn"} values={{
             protocol
           }} />}
               </div>, <div>
-                {<Translation.O id={"ptSjT1"} values={{
+                {<Trans id={"ptSjT1"} values={{
             hostname
           }} />}
               </div>]}
           </div>]}
       </div>;
   }
-  return (0, AccountSecuritySectionSection1.N)(hostConfig.mfaRequirement) ? <div className={"custom-theme"}>
+  return AccountSecuritySection_N(hostConfig.mfaRequirement) ? <div className={"custom-theme"}>
       {[<PageMetadata hostConfig={hostConfig} />, <MfaRequired requirement={hostConfig.mfaRequirement} workspaceName={hostConfig.name} onLogout={logout} logoutClearsLocalData={true} />]}
     </div> : hostConfig.loginRequired ? <ReactJsxRuntime.Fragment>
       {[<div className={"custom-theme"}>
@@ -1223,7 +1264,7 @@ export function ChatWorkspace({
         </div>, hostConfig.customCode?.bodyCode ? <div dangerouslySetInnerHTML={{
       __html: hostConfig.customCode.bodyCode
     }} /> : null]}
-    </ReactJsxRuntime.Fragment> : <ChatRuntimeContextApi.U value={aB}>
+    </ReactJsxRuntime.Fragment> : <ChatRuntimeContext_U value={aB}>
       {[<InitialContextErrorDialogView findCharacterByID={sv} userCharactersLoaded={null !== t7} onInitialSystemMessageLoaded={setInitialChatSystemMessage} onNewChatRequested={s6} />, <noscript>{<DescriptionIntroView />}</noscript>, renderWorkspaceLayout({
       hostConfig,
       showNotification,
@@ -1358,91 +1399,91 @@ export function ChatWorkspace({
     }} /> : null, <button data-element-id={"nav-buy-button"} type={"button"} id={"nav-buy-button"} className={"hidden"} onClick={() => {
       z(true);
     }}>
-          {<Translation.O id={"nUFPp3"} />}
-        </button>, <PluginsDialogView open={tS} setOpen={tL} plugin={plugin} />, serverHostConfig?.managed ? <AccountDialogView target={t2 ? null : tT} setTarget={tD} opensAfterLogin={true} /> : null, <BackupReminder open={tB} setOpen={tq} setOpenBackupSync={ex} />, <DialogApi.f data-element-id={"fork-chat-dialog"} open={sU} setOpen={() => {}} wide={true} showCloseButton={false}>
+          {<Trans id={"nUFPp3"} />}
+        </button>, <PluginsDialogView open={tS} setOpen={tL} plugin={plugin} />, serverHostConfig?.managed ? <AccountDialogView target={t2 ? null : tT} setTarget={tD} opensAfterLogin={true} /> : null, <BackupReminder open={tB} setOpen={tq} setOpenBackupSync={ex} />, <Dialog_f data-element-id={"fork-chat-dialog"} open={sU} setOpen={() => {}} wide={true} showCloseButton={false}>
           {<div className={"text-center"}>
               {sz ? <ReactJsxRuntime.Fragment>
                   {[<div className={"text-xl font-semibold mb-4 text-center"}>
-                      {<Translation.O id={"jlkjMY"} />}
+                      {<Trans id={"jlkjMY"} />}
                     </div>, <div>
-                      {<Translation.O id={"ofDolX"} components={{
+                      {<Trans id={"ofDolX"} components={{
               0: <br />
             }} />}
                     </div>, <div className={"mt-5 sm:mt-6"}>
                       {<ThemedButton data-element-id={"close-modal-button"} type={"button"} theme={"slate"} onClick={() => {
               sR(false), sF(null);
             }}>
-                          {<Translation.O id={"yz7wBu"} />}
+                          {<Trans id={"yz7wBu"} />}
                         </ThemedButton>}
                     </div>]}
                 </ReactJsxRuntime.Fragment> : <ReactJsxRuntime.Fragment>
                   {[<div className={"text-xl font-semibold mb-4 text-center flex items-center justify-center gap-4"}>
-                      {[<LoadingSpinner />, <span>{<Translation.O id={"WG6tc6"} />}</span>]}
+                      {[<LoadingSpinner />, <span>{<Trans id={"WG6tc6"} />}</span>]}
                     </div>, <div>
-                      {<Translation.O id={"8jBuvz"} components={{
+                      {<Trans id={"8jBuvz"} components={{
               0: <br />
             }} />}
                     </div>]}
                 </ReactJsxRuntime.Fragment>}
             </div>}
-        </DialogApi.f>, <FirstSyncDialogView open={tH && user?.externalUserID !== "anonymous" && !t2} onClose={() => tG(false)} onPutToBackground={() => {
+        </Dialog_f>, <FirstSyncDialogView open={tH && user?.externalUserID !== "anonymous" && !t2} onClose={() => tG(false)} onPutToBackground={() => {
       tG(false), setSyncInitiatedOnDevice(true);
-    }} />, <FirstSyncScreenView open={t2} />, <ReactTooltip.f className={"hidden sm:block"} id={"global"} effect={"solid"} style={{
+    }} />, <FirstSyncScreenView open={t2} />, <Tooltip className={"hidden sm:block"} id={"global"} effect={"solid"} style={{
       zIndex: 9999,
       fontSize: "13px",
       borderRadius: "7px",
       padding: "5px 10px"
-    }} />, <DialogApi.f data-element-id={"share-character-dialog"} wide={true} open={!!character} setOpen={() => setCharacter(null)}>
+    }} />, <Dialog_f data-element-id={"share-character-dialog"} wide={true} open={!!character} setOpen={() => setCharacter(null)}>
           {<ShareAgent character={character} onOpenManageSharedLinks={() => {
         setCharacter(null), aI();
       }} showManageSharedLinks={!!aI} />}
-        </DialogApi.f>, <DialogApi.f data-element-id={"support-dialog"} open={st} setOpen={ss} wide={true}>
+        </Dialog_f>, <Dialog_f data-element-id={"support-dialog"} open={st} setOpen={ss} wide={true}>
           {<FeedbackSupportItemView />}
-        </DialogApi.f>, <DialogApi.f data-element-id={"api-keys-dialog"} open={sa} setOpen={sn} showCloseButton={false} wide2={true}>
+        </Dialog_f>, <Dialog_f data-element-id={"api-keys-dialog"} open={sa} setOpen={sn} showCloseButton={false} wide2={true}>
           {[<h2 className={"text-center text-xl font-bold"}>
-              {<Translation.O id={"faXgrj"} />}
-            </h2>, <ProviderSettingsApi.f isAPIKeyOptional={hostConfig?.isAPIKeyOptional} onCompleted={() => {
+              {<Trans id={"faXgrj"} />}
+            </h2>, <ProviderSettings_f isAPIKeyOptional={hostConfig?.isAPIKeyOptional} onCompleted={() => {
         sn(false);
       }} />]}
-        </DialogApi.f>, <DialogApi.f data-element-id={"data-mode-dialog"} open={si} setOpen={() => {}} showCloseButton={false} wide2={true} position={"top"}>
+        </Dialog_f>, <Dialog_f data-element-id={"data-mode-dialog"} open={si} setOpen={() => {}} showCloseButton={false} wide2={true} position={"top"}>
           {<DataModeSelection licensePayload={licensePayload} savedLicenseKey={licenseKey4} onLocalOnlyModeConfirmed={() => {
         sr(false);
       }} onCloudSyncDone={() => {
         sr(false), loadCloudSyncTokenFromCookie(), scheduleSync();
       }} />}
-        </DialogApi.f>, <DialogApi.f data-element-id={"cloud-login-dialog"} open={sl} setOpen={so} showCloseButton={false} max={true} padding={false}>
+        </Dialog_f>, <Dialog_f data-element-id={"cloud-login-dialog"} open={sl} setOpen={so} showCloseButton={false} max={true} padding={false}>
           {<div className={"flex w-full items-stretch justify-center sm:flex-row flex-col"}>
               {[<div className={"sm:w-1/2"}>
                   {<div className={"text-white p-8 bg-gradient-to-br from-blue-700 to-blue-600 h-full relative flex items-center justify-between flex-col gap-2 sm:gap-8"}>
                       {[<h2 className={"text-xl font-semibold tracking-wide flex items-center justify-start gap-2"}>
-                          {[<ReactIconsLargeSolidPackApi.h className={"w-8 h-8"} />, <span>{<Translation.O id={"Ie5XDH"} />}</span>]}
+                          {[<ReactIconsLargeSolidPack_h className={"w-8 h-8"} />, <span>{<Trans id={"Ie5XDH"} />}</span>]}
                         </h2>, <div className={"hidden sm:block"}>
                           {[<div className={"my-2 flex items-center justify-start gap-2"}>
-                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Translation.O id={"2UeFj9"} />}</div>]}
+                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Trans id={"2UeFj9"} />}</div>]}
                             </div>, <div className={"my-2 flex items-center justify-start gap-2"}>
-                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Translation.O id={"bbwmyn"} />}</div>]}
+                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Trans id={"bbwmyn"} />}</div>]}
                             </div>, <div className={"my-2 flex items-center justify-start gap-2"}>
-                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Translation.O id={"RQg3Qq"} />}</div>]}
+                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Trans id={"RQg3Qq"} />}</div>]}
                             </div>, <div className={"my-2 flex items-center justify-start gap-2"}>
-                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Translation.O id={"sW2vKi"} />}</div>]}
+                              {[<CheckCircleFilledIcon className={"text-green-400"} />, <div>{<Trans id={"sW2vKi"} />}</div>]}
                             </div>]}
                         </div>, <div className={"text-xs opacity-50"}>
                           {[<a data-element-id={"cloud-login-privacy-link"} target={"_blank"} href={"/privacy"} className={"hover:underline"}>
-                              {<Translation.O id={"LcET2C"} />}
+                              {<Trans id={"LcET2C"} />}
                             </a>, " | ", <a data-element-id={"cloud-login-terms-link"} target={"_blank"} href={"/terms"} className={"hover:underline"}>
-                              {<Translation.O id={"xowcRf"} />}
+                              {<Trans id={"xowcRf"} />}
                             </a>]}
                         </div>]}
                     </div>}
                 </div>, <div className={"sm:w-1/2 p-4 flex items-center justify-center"}>
-                  {<CloudLoginFormApi.f defaultEmail={licensePayload?.payload?.email} onLoggedIn={() => {
+                  {<CloudLoginForm_f defaultEmail={licensePayload?.payload?.email} onLoggedIn={() => {
             so(false), loadCloudSyncTokenFromCookie(), scheduleSync({
               debounceMs: 200
             });
           }} />}
                 </div>]}
             </div>}
-        </DialogApi.f>, (0, ChatUtilitiesApi.isChatFeatureEnabled)("useProjectSettings", hostConfig.chatFeatures) ? <ProjectSettingsDialogView currentOpenProjectSettingsPopup={currentOpenProjectSettingsPopup} setCurrentOpenProjectSettingsPopup={setCurrentOpenProjectSettingsPopup} /> : null, <ImportAgentsDialog open={su} setOpen={sm} selectCharacter={e => s6({
+        </Dialog_f>, isChatFeatureEnabled("useProjectSettings", hostConfig.chatFeatures) ? <ProjectSettingsDialogView currentOpenProjectSettingsPopup={currentOpenProjectSettingsPopup} setCurrentOpenProjectSettingsPopup={setCurrentOpenProjectSettingsPopup} /> : null, <ImportAgentsDialog open={su} setOpen={sm} selectCharacter={e => s6({
       character: e
     })} />, <OauthCallbackDialogView />, <ExitIntentDialogView open={sh} setOpen={sp} setOpenBuy={z} />, <ShareChatDialogView chatID={chatID2} open={!!chatID2} setOpen={() => setChatID2(null)} onOpenManageSharedLinks={aI} />, <UnsyncedChatsDialog open={sM} setOpen={sI} onChatSelected={e => {
       s3("chat"), ap(e);
@@ -1455,5 +1496,5 @@ export function ChatWorkspace({
               {[<ReviewWidget requestShowTip={requestShowTip} />, <MobileAppTipDismissButtonView requestShowTip={requestShowTip} />, <CloudUserIDHasSentFirstMessageView cloudUserID={cloudTokenPayload?.user?.id} hasSentFirstMessage={sentFirstMessage2} isStreaming={false} isInCheckout={false} requestShowTip={requestShowTip} />]}
             </ReactJsxRuntime.Fragment>}
         </U>]}
-    </ChatRuntimeContextApi.U>;
+    </ChatRuntimeContext_U>;
 }

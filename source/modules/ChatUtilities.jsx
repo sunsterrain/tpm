@@ -2,152 +2,61 @@ import { ClockSearchAndUtilityIcons } from "./icons/ClockSearchAndUtilityIcons.j
 import { MicrophoneIcon } from "./icons/MicrophoneIcon.jsx";
 import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import { NanoIdAndIcon } from "./icons/NanoIdAndIcon.jsx";
-import * as BufferPackage from "buffer";
-const BufferImport = BufferPackage;
-import * as SentryBrowserPackage from "@sentry/browser";
-const SentryBrowserImport = {
-  y: SentryBrowserPackage["captureException"],
-  T: SentryBrowserPackage["captureMessage"],
-  N: SentryBrowserPackage["setUser"],
-  K: SentryBrowserPackage["flush"]
-};
-import * as SimplewebauthnBrowserPackage from "@simplewebauthn/browser";
-const SimplewebauthnBrowserImport = SimplewebauthnBrowserPackage;
-import * as SimplewebauthnBrowserPackage2 from "@simplewebauthn/browser";
-const SimplewebauthnBrowserImport2 = {
-  f: SimplewebauthnBrowserPackage2["browserSupportsWebAuthnAutofill"]
-};
-import * as ColorHashPackage from "color-hash";
-const ColorHashImport = {
-  f: ColorHashPackage["default"]
-};
-import * as CryptoJsAesPackage from "crypto-js/aes";
-const CryptoJsAesImport = CryptoJsAesPackage;
-import * as CryptoJsEncHexPackage from "crypto-js/enc-hex";
-const CryptoJsEncHexImport = CryptoJsEncHexPackage;
-import * as CryptoJsEncUtf8Package from "crypto-js/enc-utf8";
-const CryptoJsEncUtf8Import = CryptoJsEncUtf8Package;
-import * as CryptoJsSha256Package from "crypto-js/sha256";
-const CryptoJsSha256Import = CryptoJsSha256Package;
-import { ExampleChatDataApi as ExampleChatDataApiImport } from "./data/ExampleChatData.jsx";
+import "buffer";
+import { captureException } from "@sentry/browser";
+import * as SimplewebauthnBrowserImport from "@simplewebauthn/browser";
+import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
+import ColorHashColorHash from "color-hash";
+import * as CryptoJsAes from "crypto-js/aes";
+import * as CryptoJsEncHex from "crypto-js/enc-hex";
+import * as CryptoJsEncUtf8 from "crypto-js/enc-utf8";
+import * as CryptoJsSha256 from "crypto-js/sha256";
+import ExampleChatData from "./data/ExampleChatData.jsx";
 import { WebpAssetFilenameCatalogApi as WebpAssetFilenameCatalogApiImport } from "./data/WebpAssetFilenameCatalog.jsx";
-import * as DateFnsPackage from "date-fns";
-const DateFnsImport = {
-  f: DateFnsPackage["format"]
-};
-import * as DateFnsLocalePackage from "date-fns/locale";
-const DateFnsLocaleImport = {
-  f: DateFnsLocalePackage["de"]
-};
-import * as DateFnsLocalePackage2 from "date-fns/locale";
-const DateFnsLocaleImport2 = {
-  f: DateFnsLocalePackage2["el"]
-};
-import * as DateFnsLocalePackage3 from "date-fns/locale";
-const DateFnsLocaleImport3 = {
-  f: DateFnsLocalePackage3["es"]
-};
-import * as DateFnsLocalePackage4 from "date-fns/locale";
-const DateFnsLocaleImport4 = {
-  f: DateFnsLocalePackage4["fr"]
-};
-import * as DateFnsLocalePackage5 from "date-fns/locale";
-const DateFnsLocaleImport5 = {
-  f: DateFnsLocalePackage5["it"]
-};
-import * as DateFnsLocalePackage6 from "date-fns/locale";
-const DateFnsLocaleImport6 = {
-  f: DateFnsLocalePackage6["lb"]
-};
-import * as DateFnsLocalePackage7 from "date-fns/locale";
-const DateFnsLocaleImport7 = {
-  f: DateFnsLocalePackage7["pt"]
-};
-import * as DateFnsLocalePackage8 from "date-fns/locale";
-const DateFnsLocaleImport8 = {
-  f: DateFnsLocalePackage8["ru"]
-};
-import * as DateFnsLocalePackage9 from "date-fns/locale";
-const DateFnsLocaleImport9 = {
-  f: DateFnsLocalePackage9["uk"]
-};
-import * as DateFnsLocalePackage10 from "date-fns/locale";
-const DateFnsLocaleImport10 = {
-  f: DateFnsLocalePackage10["vi"]
-};
-import * as DateFnsLocalePackage11 from "date-fns/locale";
-const DateFnsLocaleImport11 = {
-  f: DateFnsLocalePackage11["zhCN"]
-};
-import * as JsCookiePackage from "js-cookie";
-const JsCookieImport = {
-  f: JsCookiePackage["default"]
-};
-import { LocaleCookieApi as LocaleCookieApiImport } from "./LocaleCookie.jsx";
-import * as LodashPackage from "lodash";
-const LodashImport = LodashPackage;
-import * as Md5Package from "md5";
-const Md5Import = Md5Package;
-import { NanoIdAndIconApi as NanoIdAndIconApiImport } from "./icons/NanoIdAndIcon.jsx";
-import * as PapaparsePackage from "papaparse";
-const PapaparseImport = PapaparsePackage;
-import * as UaParserJsPackage from "ua-parser-js";
-const UaParserJsImport = UaParserJsPackage;
-import { NanoIdAndIconSection1 as NanoIdAndIconSection1Import } from "./icons/NanoIdAndIcon.jsx";
-import { ChatbotIconApi as ChatbotIconApiImport } from "./icons/ChatbotIcon.jsx";
-import { ClockSearchAndUtilityIconsApi as ClockSearchAndUtilityIconsApiImport } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { ClockSearchAndUtilityIconsSection6 as ClockSearchAndUtilityIconsSection6Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { ClockSearchAndUtilityIconsSection5 as ClockSearchAndUtilityIconsSection5Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { ClockSearchAndUtilityIconsSection4 as ClockSearchAndUtilityIconsSection4Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { ClockSearchAndUtilityIconsSection3 as ClockSearchAndUtilityIconsSection3Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { ClockSearchAndUtilityIconsSection2 as ClockSearchAndUtilityIconsSection2Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { ClockSearchAndUtilityIconsSection1 as ClockSearchAndUtilityIconsSection1Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { MicrophoneIconApi as MicrophoneIconApiImport } from "./icons/MicrophoneIcon.jsx";
-import { ChatStorageApi as ChatStorageApiImport } from "./ChatStorage.jsx";
-import { ChatStorageSection15 as ChatStorageSection15Import } from "./ChatStorage.jsx";
-import { ChatStorageSection14 as ChatStorageSection14Import } from "./ChatStorage.jsx";
-import { ChatStorageSection13 as ChatStorageSection13Import } from "./ChatStorage.jsx";
-import { ChatStorageSection12 as ChatStorageSection12Import } from "./ChatStorage.jsx";
-import { ChatStorageSection11 as ChatStorageSection11Import } from "./ChatStorage.jsx";
-import { ChatStorageSection10 as ChatStorageSection10Import } from "./ChatStorage.jsx";
-import { ChatStorageSection9 as ChatStorageSection9Import } from "./ChatStorage.jsx";
+import { format as DateFnsFormat } from "date-fns";
+import { de, el, es, fr, it, lb, pt, ru, uk, vi, zhCN } from "date-fns/locale";
+import JsCookieJsCookie from "js-cookie";
+import { LocaleCookie_D } from "./LocaleCookie.jsx";
+import * as Lodash from "lodash";
+import * as Md5 from "md5";
+import * as PapaparseImport from "papaparse";
+import * as UaParserJs from "ua-parser-js";
+import { ClockSearchAndUtilityIcons_f4 } from "./icons/ClockSearchAndUtilityIcons.jsx";
+import { ClockSearchAndUtilityIcons_f5 } from "./icons/ClockSearchAndUtilityIcons.jsx";
+import { ChatStorage_f } from "./ChatStorage.jsx";
+import { ChatStorage_f2 } from "./ChatStorage.jsx";
+import { ChatStorage_f3 } from "./ChatStorage.jsx";
+import { ChatStorage_f7 } from "./ChatStorage.jsx";
+import { ChatStorage_f8 } from "./ChatStorage.jsx";
 import { BuiltInPluginCatalogApi as BuiltInPluginCatalogApiImport } from "./data/BuiltInPluginCatalog.jsx";
-import { ChatStorageSection17 as ChatStorageSection17Import } from "./ChatStorage.jsx";
+import { T as ChatStorage_T } from "./ChatStorage.jsx";
 import { ChatStorageSection4 as ChatStorageSection4Import } from "./ChatStorage.jsx";
 import { ChatStorageSection3 as ChatStorageSection3Import } from "./ChatStorage.jsx";
 import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "./attachments/AttachmentContentBuilders.jsx";
+import { AttachmentContentBuilders_F } from "./attachments/AttachmentContentBuilders.jsx";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
 import { ChatStorageSection8 as ChatStorageSection8Import } from "./ChatStorage.jsx";
+import { y as ChatStorage_y, W as ChatStorage_W } from "./ChatStorage.jsx";
 import { ToolboxApi as ToolboxApiImport } from "./Toolbox.jsx";
-import { StorageApi as StorageApiImport } from "./Storage.jsx";
-import { ToolboxSection2 as ToolboxSection2Import } from "./Toolbox.jsx";
-import { ToolboxSection1 as ToolboxSection1Import } from "./Toolbox.jsx";
+import { Storage_o, a as Storage_a, Storage_T } from "./Storage.jsx";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
-import * as UuidPackage from "uuid";
-const UuidImport = {
-  f: UuidPackage["v5"]
-};
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
-import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "./attachments/PresignedResourceFetch.jsx";
+import { UuidUtilities_f2 } from "./state/UuidUtilities.jsx";
+import { v5 } from "uuid";
+import { ApplicationConstants_b, ApplicationConstants_M, d as ApplicationConstants_d, p as ApplicationConstants_p } from "./state/ApplicationConstants.jsx";
+import { p as PresignedResourceFetch_p } from "./attachments/PresignedResourceFetch.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
-import { Base64DataUrlParserApi as Base64DataUrlParserApiImport } from "./attachments/Base64DataUrlParser.jsx";
+import { builtInModels, modelPricing } from "./ProviderCatalog.jsx";
+import "./attachments/Base64DataUrlParser.jsx";
 import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./state/SharedEnvironment.jsx";
-import { ChatStorageSection6 as ChatStorageSection6Import } from "./ChatStorage.jsx";
-import * as JsYamlPackage from "js-yaml";
-const JsYamlImport = {
-  Q: JsYamlPackage["JSON_SCHEMA"],
-  U: JsYamlPackage["default"],
-  z: JsYamlPackage["load"]
-};
-import { FileFormatAndMimeUtilitiesApi as FileFormatAndMimeUtilitiesApiImport } from "./attachments/FileFormatAndMimeUtilities.jsx";
+import SharedEnvironment from "./state/SharedEnvironment.jsx";
+import JsYamlJsYaml from "js-yaml";
+import { M as FileFormatAndMimeUtilities_M, S as FileFormatAndMimeUtilities_S } from "./attachments/FileFormatAndMimeUtilities.jsx";
 import { ToolboxSection6 as ToolboxSection6Import } from "./Toolbox.jsx";
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "./state/RuntimeEnvironment.jsx";
-import { RuntimeEnvironmentSection1 as RuntimeEnvironmentSection1Import } from "./state/RuntimeEnvironment.jsx";
+import { H as RuntimeEnvironment_H, RuntimeEnvironment_l, T as RuntimeEnvironment_T, RuntimeEnvironment_u } from "./state/RuntimeEnvironment.jsx";
+import { o as RuntimeEnvironment_o } from "./state/RuntimeEnvironment.jsx";
 import { ToolboxSection3 as ToolboxSection3Import } from "./Toolbox.jsx";
-import * as JosePackage from "jose";
-const JoseImport = JosePackage;
+import * as JoseImport from "jose";
 let ChatUtilitiesApi;
-let ChatUtilitiesSection2;
 let ChatUtilitiesSection1;
 let t;
 ChatUtilitiesApi = {
@@ -603,75 +512,19 @@ ChatUtilitiesApi = {
     return verifyLicenseToken;
   }
 };
-var Buffer = BufferImport;
-var SentryBrowser = SentryBrowserImport;
 SimplewebauthnBrowserImport;
-var SimplewebauthnBrowser = SimplewebauthnBrowserImport2;
-var ColorHash = ColorHashImport;
-var CryptoJsAes = CryptoJsAesImport;
-var CryptoJsEncHex = CryptoJsEncHexImport;
-var CryptoJsEncUtf8 = CryptoJsEncUtf8Import;
-var CryptoJsSha256 = CryptoJsSha256Import;
-var ExampleChatDataApi = ExampleChatDataApiImport;
 WebpAssetFilenameCatalogApiImport;
-var DateFns = DateFnsImport;
-var DateFnsLocale = DateFnsLocaleImport;
-var DateFnsLocale2 = DateFnsLocaleImport2;
-var DateFnsLocale3 = DateFnsLocaleImport3;
-var DateFnsLocale4 = DateFnsLocaleImport4;
-var DateFnsLocale5 = DateFnsLocaleImport5;
-var DateFnsLocale6 = DateFnsLocaleImport6;
-var DateFnsLocale7 = DateFnsLocaleImport7;
-var DateFnsLocale8 = DateFnsLocaleImport8;
-var DateFnsLocale9 = DateFnsLocaleImport9;
-var DateFnsLocale10 = DateFnsLocaleImport10;
-var DateFnsLocale11 = DateFnsLocaleImport11;
-var JsCookie = JsCookieImport;
-var LocaleCookieApi = LocaleCookieApiImport;
-var Lodash = LodashImport;
-var Md5 = Md5Import;
-var NanoIdAndIconApi = NanoIdAndIconApiImport;
 PapaparseImport;
-var UaParserJs = UaParserJsImport;
-var NanoIdAndIconSection1 = NanoIdAndIconSection1Import;
-var ChatbotIconApi = ChatbotIconApiImport;
-var ClockSearchAndUtilityIconsApi = ClockSearchAndUtilityIconsApiImport;
-var ClockSearchAndUtilityIconsSection6 = ClockSearchAndUtilityIconsSection6Import;
-var ClockSearchAndUtilityIconsSection5 = ClockSearchAndUtilityIconsSection5Import;
-var ClockSearchAndUtilityIconsSection4 = ClockSearchAndUtilityIconsSection4Import;
-var ClockSearchAndUtilityIconsSection3 = ClockSearchAndUtilityIconsSection3Import;
-var ClockSearchAndUtilityIconsSection2 = ClockSearchAndUtilityIconsSection2Import;
-var ClockSearchAndUtilityIconsSection1 = ClockSearchAndUtilityIconsSection1Import;
-var MicrophoneIconApi = MicrophoneIconApiImport;
-var ChatStorageApi = ChatStorageApiImport;
-var ChatStorageSection15 = ChatStorageSection15Import;
-var ChatStorageSection14 = ChatStorageSection14Import;
-var ChatStorageSection13 = ChatStorageSection13Import;
-var ChatStorageSection12 = ChatStorageSection12Import;
-var ChatStorageSection11 = ChatStorageSection11Import;
-var ChatStorageSection10 = ChatStorageSection10Import;
-var ChatStorageSection9 = ChatStorageSection9Import;
 BuiltInPluginCatalogApiImport;
-var ChatStorageSection17 = ChatStorageSection17Import;
 var ChatStorageSection4 = ChatStorageSection4Import;
 var ChatStorageSection3 = ChatStorageSection3Import;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 var ChatStorageSection2 = ChatStorageSection2Import;
 var ChatStorageSection8 = ChatStorageSection8Import;
 ToolboxApiImport;
-var StorageApi = StorageApiImport;
-var ToolboxSection2 = ToolboxSection2Import;
-var ToolboxSection1 = ToolboxSection1Import;
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var Uuid = UuidImport;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
-var PresignedResourceFetchApi = PresignedResourceFetchApiImport;
 var ProviderCatalogApi = ProviderCatalogApiImport;
-var Base64DataUrlParserApi = Base64DataUrlParserApiImport;
 var SharedEnvironmentApi = SharedEnvironmentApiImport;
-var ChatStorageSection6 = ChatStorageSection6Import;
-var JsYaml = JsYamlImport;
-var FileFormatAndMimeUtilitiesApi = FileFormatAndMimeUtilitiesApiImport;
 let ec = async () => (await import("jszip")).default;
 let em = async (e, t) => {
   try {
@@ -734,11 +587,6 @@ let eg = async (e, t) => {
     throw console.error("Error scanning zip file:", error), Error("Could not scan the zip file");
   }
 };
-ChatUtilitiesSection2 = {
-  C: em,
-  y: ec,
-  w: eg
-};
 let eh = "PLUGIN_TYPE_SKILL";
 let ef = "tm_skill_runtime";
 let eS = "00000000-0000-4000-8000-0000000000sk";
@@ -752,10 +600,10 @@ let eb = e => !!e && e.pluginType === eh;
 let eT = e => (e || []).map(e => e?.skill?.name).filter(e => "string" == typeof e && e.length > 0);
 let eI = e => Array.isArray(e?.skill?.resourcesIndex) && e.skill.resourcesIndex.length > 0;
 let eP = Object.freeze({
-  TEXT: FileFormatAndMimeUtilitiesApi.M.TEXT,
-  PDF: FileFormatAndMimeUtilitiesApi.M.PDF,
-  DOCX: FileFormatAndMimeUtilitiesApi.M.DOCX,
-  XLSX: FileFormatAndMimeUtilitiesApi.M.XLSX,
+  TEXT: FileFormatAndMimeUtilities_M.TEXT,
+  PDF: FileFormatAndMimeUtilities_M.PDF,
+  DOCX: FileFormatAndMimeUtilities_M.DOCX,
+  XLSX: FileFormatAndMimeUtilities_M.XLSX,
   IMAGE: "image",
   BINARY: "binary"
 });
@@ -784,7 +632,7 @@ let eR = {
   sh: "application/x-shellscript"
 };
 let eO = e => eR[String(e || "").toLowerCase().split(".").pop()] || "application/octet-stream";
-let eC = e => ("string" == typeof e ? e.toLowerCase() : "").startsWith("image/") ? eP.IMAGE : (0, FileFormatAndMimeUtilitiesApi.S)(e) || eP.BINARY;
+let eC = e => ("string" == typeof e ? e.toLowerCase() : "").startsWith("image/") ? eP.IMAGE : FileFormatAndMimeUtilities_S(e) || eP.BINARY;
 let handleZipSourcePath = async ({
   zipSource,
   path
@@ -803,224 +651,235 @@ let handleZipSourcePath = async ({
     mimeType: a
   };
 };
-ChatUtilitiesSection1 = {
-  I: 0x1900000,
-  i: 500,
-  f: 0x3200000,
-  r: eh,
-  E: 50,
-  s: ef,
-  d: {
-    uuid: eS,
-    id: ef,
-    title: "Skills",
-    internalPlugin: true,
-    userSettings: [],
-    pluginFunctions: [{
+const ChatUtilities_I = 0x1900000;
+const ChatUtilities_i = 500;
+const ChatUtilities_f = 0x3200000;
+const ChatUtilities_E = 50;
+const ChatUtilities_d = {
+  uuid: eS,
+  id: ef,
+  title: "Skills",
+  internalPlugin: true,
+  userSettings: [],
+  pluginFunctions: [{
+    id: "fn_load_skill",
+    name: "Load skill",
+    openaiSpec: {
+      name: ey
+    }
+  }, {
+    id: "fn_read_skill_resource",
+    name: "Read skill resource",
+    openaiSpec: {
+      name: ev
+    }
+  }]
+};
+const ChatUtilities_$ = ({
+  frontmatter,
+  body,
+  resourcesIndex,
+  sourceURL
+}) => {
+  let name = frontmatter.name,
+    n = eD(frontmatter.metadata?.title),
+    i = eD(frontmatter.license),
+    p = eD(frontmatter.compatibility);
+  return {
+    id: name,
+    title: n ? n.trim().slice(0, 200) : String(name || "").replace(/-/g, " ").replace(/\b\w/g, e => e.toUpperCase()),
+    overviewMarkdown: String(frontmatter.description || "").split(/\n\n/)[0].trim().slice(0, 200),
+    pluginType: eh,
+    pluginFunctions: [],
+    skill: {
+      name,
+      description: frontmatter.description,
+      ...("string" == typeof body ? {
+        body
+      } : {}),
+      ...(i ? {
+        license: i
+      } : {}),
+      ...(p ? {
+        compatibility: p
+      } : {}),
+      ...(frontmatter.metadata ? {
+        metadata: frontmatter.metadata
+      } : {}),
+      ...(resourcesIndex ? {
+        resourcesIndex
+      } : {}),
+      ...(sourceURL ? {
+        sourceURL
+      } : {})
+    }
+  };
+};
+const ChatUtilities_v = e => {
+  if (!Array.isArray(e) || 0 === e.length) return null;
+  let t = eT(e),
+    r = eT(e.filter(eI)),
+    o = [{
       id: "fn_load_skill",
       name: "Load skill",
-      openaiSpec: {
-        name: ey
-      }
-    }, {
-      id: "fn_read_skill_resource",
-      name: "Read skill resource",
-      openaiSpec: {
-        name: ev
-      }
-    }]
-  },
-  n: eS,
-  S: ey,
-  t: ev,
-  W: eP,
-  $: ({
-    frontmatter,
-    body,
-    resourcesIndex,
-    sourceURL
-  }) => {
-    let name = frontmatter.name,
-      n = eD(frontmatter.metadata?.title),
-      i = eD(frontmatter.license),
-      p = eD(frontmatter.compatibility);
-    return {
-      id: name,
-      title: n ? n.trim().slice(0, 200) : String(name || "").replace(/-/g, " ").replace(/\b\w/g, e => e.toUpperCase()),
-      overviewMarkdown: String(frontmatter.description || "").split(/\n\n/)[0].trim().slice(0, 200),
-      pluginType: eh,
-      pluginFunctions: [],
-      skill: {
-        name,
-        description: frontmatter.description,
-        ...("string" == typeof body ? {
-          body
-        } : {}),
-        ...(i ? {
-          license: i
-        } : {}),
-        ...(p ? {
-          compatibility: p
-        } : {}),
-        ...(frontmatter.metadata ? {
-          metadata: frontmatter.metadata
-        } : {}),
-        ...(resourcesIndex ? {
-          resourcesIndex
-        } : {}),
-        ...(sourceURL ? {
-          sourceURL
-        } : {})
-      }
-    };
-  },
-  v: e => {
-    if (!Array.isArray(e) || 0 === e.length) return null;
-    let t = eT(e),
-      r = eT(e.filter(eI)),
-      o = [{
-        id: "fn_load_skill",
-        name: "Load skill",
-        implementationType: "tm_internal",
-        outputType: "respond_to_ai",
-        openaiSpec: {
-          name: ey,
-          description: "Load the full instructions and resource manifest for a specialized skill. The list of available skills and when to use each one is provided in the system prompt. Each skill loads at most once per conversation.",
-          parameters: {
-            type: "object",
-            properties: {
-              name: {
-                type: "string",
-                description: "Name of the skill to load.",
-                enum: t
-              }
-            },
-            required: ["name"]
-          }
-        }
-      }];
-    return r.length > 0 && o.push({
-      id: "fn_read_skill_resource",
-      name: "Read skill resource",
       implementationType: "tm_internal",
       outputType: "respond_to_ai",
       openaiSpec: {
-        name: ev,
-        description: "Read a bundled resource (script, reference doc, asset) from a skill that was previously activated via load_skill.",
+        name: ey,
+        description: "Load the full instructions and resource manifest for a specialized skill. The list of available skills and when to use each one is provided in the system prompt. Each skill loads at most once per conversation.",
         parameters: {
           type: "object",
           properties: {
-            skill: {
+            name: {
               type: "string",
-              description: "Name of the skill that owns the resource.",
-              enum: r
-            },
-            path: {
-              type: "string",
-              description: "Relative path to the resource inside the skill (one level deep)."
+              description: "Name of the skill to load.",
+              enum: t
             }
           },
-          required: ["skill", "path"]
+          required: ["name"]
         }
       }
-    }), {
-      uuid: eS,
-      id: ef,
-      title: "Skills",
-      overviewMarkdown: "Loads instructions and resources from installed Agent Skills.",
-      isServerPlugin: false,
-      system: true,
-      internalPlugin: true,
-      hideUsageInUserConversation: true,
-      userSettings: [],
-      pluginFunctions: o
-    };
-  },
-  O: e => {
-    if (!Array.isArray(e) || 0 === e.length) return "";
-    let t = e.map(e => {
-      let t = e?.skill?.name,
-        r = String(e?.skill?.description || "").replace(/\s+/g, " ").trim();
-      return t && r ? `<skill name="${String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">${r}</skill>` : null;
-    }).filter(Boolean);
-    return 0 === t.length ? "" : ["<SKILLS>", 'You have access to one or more "skills" — bundled procedural knowledge for\nspecific tasks. Skills are loaded on demand via the `load_skill` tool. When\na user request matches a skill\'s description below, call `load_skill` with\nits `name`. After loading, follow the returned instructions; if they\nreference resource files, use `read_skill_resource` to fetch them.\n\nDo not load skills that are not relevant to the current request. Each skill\nloads at most once per conversation.', "", "<available_skills>", ...t, "</available_skills>", "</SKILLS>"].join("\n");
-  },
-  Y: eC,
-  q: handleZipSourcePath,
-  A: e => Array.isArray(e) ? e.filter(eb) : [],
-  K: eO,
-  P: e => !!("string" != typeof e || 0 === e.length || e.startsWith(".")) || ek.test(e),
-  U: e => !("string" != typeof e || 0 === e.length || e.startsWith("/") || e.startsWith("\\")) && e.split("/").every(ew),
-  Z: eb,
-  m: e => {
-    let t,
-      r = [];
-    if ("string" != typeof e) return {
-      frontmatter: {},
-      body: "",
-      rawFrontmatter: "",
-      warnings: r
-    };
-    let o = e.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n"),
-      a = o.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-    if (!a) return r.push("No YAML frontmatter found."), {
-      frontmatter: {},
-      body: o.trim(),
-      rawFrontmatter: "",
-      warnings: r
-    };
-    let n = a[1],
-      i = (a[2] || "").trim();
-    try {
-      t = JsYaml.U.load(n, {
-        schema: JsYaml.U.FAILSAFE_SCHEMA
-      });
-    } catch (error) {
-      return r.push(`Failed to parse YAML frontmatter: ${error.message}`), {
-        frontmatter: {},
-        body: i,
-        rawFrontmatter: n,
-        warnings: r
-      };
+    }];
+  return r.length > 0 && o.push({
+    id: "fn_read_skill_resource",
+    name: "Read skill resource",
+    implementationType: "tm_internal",
+    outputType: "respond_to_ai",
+    openaiSpec: {
+      name: ev,
+      description: "Read a bundled resource (script, reference doc, asset) from a skill that was previously activated via load_skill.",
+      parameters: {
+        type: "object",
+        properties: {
+          skill: {
+            type: "string",
+            description: "Name of the skill that owns the resource.",
+            enum: r
+          },
+          path: {
+            type: "string",
+            description: "Relative path to the resource inside the skill (one level deep)."
+          }
+        },
+        required: ["skill", "path"]
+      }
     }
-    return {
-      frontmatter: t && "object" == typeof t && !Array.isArray(t) ? t : {},
+  }), {
+    uuid: eS,
+    id: ef,
+    title: "Skills",
+    overviewMarkdown: "Loads instructions and resources from installed Agent Skills.",
+    isServerPlugin: false,
+    system: true,
+    internalPlugin: true,
+    hideUsageInUserConversation: true,
+    userSettings: [],
+    pluginFunctions: o
+  };
+};
+const ChatUtilities_O = e => {
+  if (!Array.isArray(e) || 0 === e.length) return "";
+  let t = e.map(e => {
+    let t = e?.skill?.name,
+      r = String(e?.skill?.description || "").replace(/\s+/g, " ").trim();
+    return t && r ? `<skill name="${String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">${r}</skill>` : null;
+  }).filter(Boolean);
+  return 0 === t.length ? "" : ["<SKILLS>", 'You have access to one or more "skills" — bundled procedural knowledge for\nspecific tasks. Skills are loaded on demand via the `load_skill` tool. When\na user request matches a skill\'s description below, call `load_skill` with\nits `name`. After loading, follow the returned instructions; if they\nreference resource files, use `read_skill_resource` to fetch them.\n\nDo not load skills that are not relevant to the current request. Each skill\nloads at most once per conversation.', "", "<available_skills>", ...t, "</available_skills>", "</SKILLS>"].join("\n");
+};
+const ChatUtilities_A = e => Array.isArray(e) ? e.filter(eb) : [];
+const ChatUtilities_P = e => !!("string" != typeof e || 0 === e.length || e.startsWith(".")) || ek.test(e);
+const ChatUtilities_U = e => !("string" != typeof e || 0 === e.length || e.startsWith("/") || e.startsWith("\\")) && e.split("/").every(ew);
+const ChatUtilities_m = e => {
+  let t,
+    r = [];
+  if ("string" != typeof e) return {
+    frontmatter: {},
+    body: "",
+    rawFrontmatter: "",
+    warnings: r
+  };
+  let o = e.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n"),
+    a = o.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!a) return r.push("No YAML frontmatter found."), {
+    frontmatter: {},
+    body: o.trim(),
+    rawFrontmatter: "",
+    warnings: r
+  };
+  let n = a[1],
+    i = (a[2] || "").trim();
+  try {
+    t = JsYamlJsYaml.load(n, {
+      schema: JsYamlJsYaml.FAILSAFE_SCHEMA
+    });
+  } catch (error) {
+    return r.push(`Failed to parse YAML frontmatter: ${error.message}`), {
+      frontmatter: {},
       body: i,
       rawFrontmatter: n,
       warnings: r
     };
-  },
-  c: (e, {
-    dirName
-  } = {}) => {
-    let r = [],
-      o = [];
-    if (!e || "object" != typeof e) return o.push("Frontmatter must be an object."), {
-      ok: false,
-      warnings: r,
-      errors: o
-    };
-    let {
-        name,
-        description,
-        compatibility
-      } = e,
-      p = null != name && "" !== name;
-    return p && "string" != typeof name ? o.push("`name` must be text.") : p ? (name.length > 64 && r.push("`name` exceeds 64 characters."), ex.test(name) || r.push("`name` must use only lowercase letters, digits, and single hyphens."), dirName && dirName !== name && r.push(`\`name\` (${name}) does not match parent directory name (${dirName}).`)) : r.push("Frontmatter `name` is missing."), "string" != typeof description || 0 === description.trim().length ? o.push("`description` is required (1-1024 chars, what + when to use).") : description.length > 1024 && r.push("`description` exceeds 1024 characters; it will still be loaded."), "string" == typeof compatibility && compatibility.length > 500 && r.push("`compatibility` exceeds 500 characters."), {
-      ok: 0 === o.length,
-      warnings: r,
-      errors: o
-    };
   }
+  return {
+    frontmatter: t && "object" == typeof t && !Array.isArray(t) ? t : {},
+    body: i,
+    rawFrontmatter: n,
+    warnings: r
+  };
+};
+const ChatUtilities_c = (e, {
+  dirName
+} = {}) => {
+  let r = [],
+    o = [];
+  if (!e || "object" != typeof e) return o.push("Frontmatter must be an object."), {
+    ok: false,
+    warnings: r,
+    errors: o
+  };
+  let {
+      name,
+      description,
+      compatibility
+    } = e,
+    p = null != name && "" !== name;
+  return p && "string" != typeof name ? o.push("`name` must be text.") : p ? (name.length > 64 && r.push("`name` exceeds 64 characters."), ex.test(name) || r.push("`name` must use only lowercase letters, digits, and single hyphens."), dirName && dirName !== name && r.push(`\`name\` (${name}) does not match parent directory name (${dirName}).`)) : r.push("Frontmatter `name` is missing."), "string" != typeof description || 0 === description.trim().length ? o.push("`description` is required (1-1024 chars, what + when to use).") : description.length > 1024 && r.push("`description` exceeds 1024 characters; it will still be loaded."), "string" == typeof compatibility && compatibility.length > 500 && r.push("`compatibility` exceeds 500 characters."), {
+    ok: 0 === o.length,
+    warnings: r,
+    errors: o
+  };
+};
+ChatUtilitiesSection1 = {
+  I: ChatUtilities_I,
+  i: ChatUtilities_i,
+  f: ChatUtilities_f,
+  r: eh,
+  E: ChatUtilities_E,
+  s: ef,
+  d: ChatUtilities_d,
+  n: eS,
+  S: ey,
+  t: ev,
+  W: eP,
+  $: ChatUtilities_$,
+  v: ChatUtilities_v,
+  O: ChatUtilities_O,
+  Y: eC,
+  q: handleZipSourcePath,
+  A: ChatUtilities_A,
+  K: eO,
+  P: ChatUtilities_P,
+  U: ChatUtilities_U,
+  Z: eb,
+  m: ChatUtilities_m,
+  c: ChatUtilities_c
 };
 var ToolboxSection6 = ToolboxSection6Import;
-var RuntimeEnvironmentApi = RuntimeEnvironmentApiImport;
-var RuntimeEnvironmentSection1 = RuntimeEnvironmentSection1Import;
 ToolboxSection3Import;
 import { createPublicKeyBytes } from "./ChatUtilitiesParts/publicKeyBytes.jsx";
 let publicKeyBytes = createPublicKeyBytes();
 let eA = JoseImport.default ?? JoseImport;
-let eB = new ColorHash.f({
+let eB = new ColorHashColorHash({
   lightness: 0.4
 });
 function eG() {
@@ -1060,7 +919,7 @@ let eZ = e => {
   return eY([e.createdAt, ...t]);
 };
 import { normalizeChats } from "./ChatUtilitiesParts/normalizeChats.jsx";
-let resolveApiOrigin = e => ChatStorageSection2.f ? window.location.origin : (0, RuntimeEnvironmentSection1.o)() ? "" : e ? `https://${e}` : (0, RuntimeEnvironmentApi.H)();
+let resolveApiOrigin = e => ChatStorageSection2.f ? window.location.origin : RuntimeEnvironment_o() ? "" : e ? `https://${e}` : RuntimeEnvironment_H();
 let getApiOrigin = e => resolveApiOrigin(e);
 let tryParseJson = e => {
   try {
@@ -1134,18 +993,18 @@ let tr = (e, t) => ({
 import { migrateBlobStorage } from "./migrations/migrateBlobStorage.jsx";
 import { migrateChatAgentReferences } from "./migrations/migrateChatAgentReferences.jsx";
 let tn = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useUserPrompts"));
-  e && Array.isArray(e) && ((await (0, StorageApi.a)()) || (await (0, StorageApi.T)().set("TM_useUserPrompts", e), (0, StorageApi.o)().removeItem("TM_useUserPrompts")));
+  let e = tryParseJson(Storage_o().getItem("TM_useUserPrompts"));
+  e && Array.isArray(e) && ((await Storage_a()) || (await Storage_T().set("TM_useUserPrompts", e), Storage_o().removeItem("TM_useUserPrompts")));
 };
 let ti = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useUserCharacters"));
-  e && Array.isArray(e) && ((await (0, StorageApi.a)()) || (await (0, StorageApi.T)().set("TM_useUserCharacters", e), (0, StorageApi.o)().removeItem("TM_useUserCharacters")));
+  let e = tryParseJson(Storage_o().getItem("TM_useUserCharacters"));
+  e && Array.isArray(e) && ((await Storage_a()) || (await Storage_T().set("TM_useUserCharacters", e), Storage_o().removeItem("TM_useUserCharacters")));
 };
 import { restoreBuiltInAgentTypes } from "./migrations/restoreBuiltInAgentTypes.jsx";
 import { migrateCustomModels } from "./migrations/migrateCustomModels.jsx";
 let tu = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useInstalledPlugins"));
-  e && Array.isArray(e) && ((await (0, StorageApi.a)()) || (await (0, StorageApi.T)().set("TM_useInstalledPlugins", e), (0, StorageApi.o)().removeItem("TM_useInstalledPlugins")));
+  let e = tryParseJson(Storage_o().getItem("TM_useInstalledPlugins"));
+  e && Array.isArray(e) && ((await Storage_a()) || (await Storage_T().set("TM_useInstalledPlugins", e), Storage_o().removeItem("TM_useInstalledPlugins")));
 };
 import { migrateChatList } from "./migrations/migrateChatList.jsx";
 import { migrateFolderList } from "./migrations/migrateFolderList.jsx";
@@ -1155,7 +1014,7 @@ import { migrateDefaultModel } from "./migrations/migrateDefaultModel.jsx";
 import { migrateUserCharacters } from "./migrations/migrateUserCharacters.jsx";
 import { migrateInstalledModelIds } from "./migrations/migrateInstalledModelIds.jsx";
 let tS = async () => {
-  (0, StorageApi.o)().removeItem("TM_useTokenUsage");
+  Storage_o().removeItem("TM_useTokenUsage");
 };
 import { migrateFolderChatIds } from "./migrations/migrateFolderChatIds.jsx";
 import { migrateDefaultModelParameters } from "./migrations/migrateDefaultModelParameters.jsx";
@@ -1260,8 +1119,8 @@ let tC = () => {
 function joinClassNames(...e) {
   return e.filter(Boolean).join(" ");
 }
-Object.fromEntries(Lodash.default.uniq([defaultModelId, ...(t = Object.values(ProviderCatalogApi.x).filter(e => {
-  let t = 1e3 * (ProviderCatalogApi.O[e.id]?.completion || 0);
+Object.fromEntries(Lodash.default.uniq([defaultModelId, ...(t = Object.values(builtInModels).filter(e => {
+  let t = 1e3 * (modelPricing[e.id]?.completion || 0);
   return "openai" === e.providerID && e.id.startsWith("gpt-") && !e.id.includes("codex") && !e.deprecated && !e.bodyParams && e.releaseDate && t >= 2 && t <= 10;
 }), Lodash.default.orderBy(t, "releaseDate", "desc").slice(0, 3).map(e => e.id))]).map(e => [e, true]));
 import { createMessageActions } from "./ChatUtilitiesParts/messageActions.jsx";
@@ -1292,21 +1151,21 @@ let defaultChatFeatures = createDefaultChatFeatures();
   useMemory: false
 });
 let tU = {
-  de: DateFnsLocale.f,
-  zhCN: DateFnsLocale11.f,
-  vi: DateFnsLocale10.f,
-  el: DateFnsLocale2.f,
-  fr: DateFnsLocale4.f,
-  it: DateFnsLocale5.f,
-  ru: DateFnsLocale8.f,
-  uk: DateFnsLocale9.f,
-  es: DateFnsLocale3.f,
-  pt: DateFnsLocale7.f,
-  lb: DateFnsLocale6.f
+  de,
+  zhCN,
+  vi,
+  el,
+  fr,
+  it,
+  ru,
+  uk,
+  es,
+  pt,
+  lb
 };
 let formatLocalizedDate = (e, t) => {
-  let r = (0, LocaleCookieApi.D)();
-  return (0, DateFns.f)(e, t, {
+  let r = LocaleCookie_D();
+  return DateFnsFormat(e, t, {
     locale: tU[r?.replace("-", "")]
   });
 };
@@ -1348,7 +1207,7 @@ let tF = {
   WITH_TAGS: "WITH_TAGS"
 };
 let tV = e => eB.hex(e);
-let createShortId = () => (0, NanoIdAndIcon)(10);
+let createShortId = () => NanoIdAndIcon(10);
 let handleTextFilename = ({
   text,
   filename,
@@ -1365,8 +1224,8 @@ let tW = ({
 let tH = "u" < typeof navigator || (navigator.userAgent || navigator.vendor || window.opera || "").includes("TypingMindMac");
 let tz = ["alloy", "echo", "fable", "onyx", "nova", "shimmer"];
 async function tK() {
-  let e = (await (0, StorageApi.T)().entries()).map(([e, t]) => e);
-  await (0, StorageApi.T)().delMany(e);
+  let e = (await Storage_T().entries()).map(([e, t]) => e);
+  await Storage_T().delMany(e);
 }
 let tQ = {
   elevenStability: 0.75,
@@ -1401,7 +1260,7 @@ let hueToColor = ({
 };
 let tZ = ({
   hue
-}) => hue === ApplicationConstantsApi.b ? ApplicationConstantsApi.M : `hsl(${hue}deg 60% 37%)`;
+}) => hue === ApplicationConstants_b ? ApplicationConstants_M : `hsl(${hue}deg 60% 37%)`;
 let t0 = 221;
 let resourceTypes = {
   CHAT: "CHAT",
@@ -1489,8 +1348,8 @@ ${e.customInstruction || "(Empty)"}
 `;
 let t7 = e => e >= 1e6 ? `${(e / 1e6).toFixed(0)}M` : e >= 1e3 ? `${(e / 1e3).toFixed(0)}K` : e;
 let t9 = async () => {
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useDarkTheme"));
-  null !== e && ((0, StorageApi.o)().setItem("TM_useThemeMode", JSON.stringify(e ? "dark" : "light")), (0, StorageApi.o)().removeItem("TM_useDarkTheme"));
+  let e = tryParseJson(Storage_o().getItem("TM_useDarkTheme"));
+  null !== e && (Storage_o().setItem("TM_useThemeMode", JSON.stringify(e ? "dark" : "light")), Storage_o().removeItem("TM_useDarkTheme"));
 };
 let handleArgsToolInfo = ({
   args,
@@ -1501,7 +1360,7 @@ let handleArgsToolInfo = ({
   try {
     r = JSON.parse(args);
   } catch (error) {}
-  return r ? toolInfo?.id === ApplicationConstantsApi.d ? r.documentName?.trim() || "" : Object.keys(r).map(e => JSON.stringify(r[e])).join(", ") : `(${args.length}) ` + args;
+  return r ? toolInfo?.id === ApplicationConstants_d ? r.documentName?.trim() || "" : Object.keys(r).map(e => JSON.stringify(r[e])).join(", ") : `(${args.length}) ` + args;
 };
 let handlePluginFunctionPluginResponse = ({
   pluginFunction,
@@ -1596,7 +1455,7 @@ let rm = [{
 let rg = () => {
   let e = "new_plugin_id_" + Math.floor(1e8 * Math.random());
   return {
-    uuid: (0, UuidUtilitiesApi.f)(),
+    uuid: UuidUtilities_f2(),
     id: e,
     title: "New Plugin",
     overviewMarkdown: `## New Plugin
@@ -1631,7 +1490,7 @@ let rh = {
   strict: true
 };
 let rf = () => ({
-  id: (0, UuidUtilitiesApi.f)(),
+  id: UuidUtilities_f2(),
   name: "New function",
   implementationType: "javascript",
   outputType: "respond_to_ai",
@@ -1727,7 +1586,7 @@ let rO = () => {
         if ("function" != typeof r && void 0 !== r) throw Error(`Function "${t.name}" must return another function or undefined. Got ${typeof r} instead (${JSON.stringify(r)})`);
         r && e.push(r);
       } catch (error) {
-        console.error("safe executor error ", error), SentryBrowser.y(error);
+        console.error("safe executor error ", error), captureException(error);
       }
     },
     returnValues: e
@@ -1929,7 +1788,7 @@ let r$ = e => {
   let t = "",
     r = [];
   return e && ("string" == typeof e.content ? t = e.content : Array.isArray(e.content) && e.content.forEach(e => {
-    "text" === e.type ? t += e.text + "\n" : e.id && ApplicationConstantsApi.p.includes(e.type) ? r.push({
+    "text" === e.type ? t += e.text + "\n" : e.id && ApplicationConstants_p.includes(e.type) ? r.push({
       id: e.id || "",
       type: e.metadata?.type || "",
       url: e.sync?.url,
@@ -1942,31 +1801,31 @@ let r$ = e => {
     attachments: r
   };
 };
-let rY = async () => (await ChatStorageSection17.T.getAllChatIDs()).filter(e => !ExampleChatDataApi.default.chats.map(e => e.chatID).includes(e)).length;
+let rY = async () => (await ChatStorage_T.getAllChatIDs()).filter(e => !ExampleChatData.chats.map(e => e.chatID).includes(e)).length;
 let rZ = async () => {
   let e,
     t = await fetch(resolveApiOrigin() + "/api/cloud/account/passkeys/register", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+        Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
       }
     });
   if (!t.ok) throw Error("Failed to create passkey. Please try again.");
   let r = await t.json();
   try {
-    e = await (0, SimplewebauthnBrowser.f)({
+    e = await browserSupportsWebAuthnAutofill({
       optionsJSON: r
     });
   } catch (error) {
     if ("InvalidStateError" === error.name) throw Error("Passkey already registered with this device.");
-    throw console.error("create passkey failed", error), SentryBrowser.y(error), Error("Failed to create passkey. Please try again.");
+    throw console.error("create passkey failed", error), captureException(error), Error("Failed to create passkey. Please try again.");
   }
   if (!(await fetch(resolveApiOrigin() + "/api/cloud/account/passkeys/verify-register", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+      Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
     },
     body: JSON.stringify({
       credential: e
@@ -1998,7 +1857,7 @@ let r1 = [{
   titleMsg: {
     id: "MqJtNb"
   },
-  icon: ChatStorageApi.f,
+  icon: ChatStorage_f,
   defaultUnpinned: true
 }, {
   id: "open-output-settings",
@@ -2006,7 +1865,7 @@ let r1 = [{
   titleMsg: {
     id: "WKm6XW"
   },
-  icon: ChatStorageSection10.f,
+  icon: ChatStorage_f7,
   defaultUnpinned: true
 }, {
   id: "upload-files",
@@ -2014,7 +1873,7 @@ let r1 = [{
   titleMsg: {
     id: "HAKBY9"
   },
-  icon: ChatStorageSection15.f
+  icon: ChatStorage_f2
 }, {
   id: "voice-input",
   title: "Send Audio",
@@ -2029,7 +1888,7 @@ let r1 = [{
   titleMsg: {
     id: "-2KIdc"
   },
-  icon: ChatStorageSection14.f,
+  icon: ChatStorage_f3,
   defaultUnpinned: true
 }, {
   id: "toggle-kb",
@@ -2037,7 +1896,7 @@ let r1 = [{
   titleMsg: {
     id: "yWH3P0"
   },
-  icon: ClockSearchAndUtilityIconsSection4.f,
+  icon: ClockSearchAndUtilityIcons_f4,
   isToggle: true,
   defaultUnpinned: true
 }, {
@@ -2046,7 +1905,7 @@ let r1 = [{
   titleMsg: {
     id: "3wI2Ns"
   },
-  icon: ClockSearchAndUtilityIconsSection3.f,
+  icon: ClockSearchAndUtilityIcons_f5,
   isToggle: true
 }, {
   id: "toggle-background-mode",
@@ -2065,23 +1924,23 @@ let r5 = r1.filter(e => e.defaultUnpinned).map(e => e.id);
 let r3 = e => ({
   name: "TypingMind",
   title: "TypingMind - All-in-one AI Workspace",
-  version: ChatStorageSection9.f || "1.0.0",
-  redirectURI: e ? ((0, RuntimeEnvironmentSection1.o)() ? "http://localhost:9571" : ((e, {
+  version: ChatStorage_f8 || "1.0.0",
+  redirectURI: e ? (RuntimeEnvironment_o() ? "http://localhost:9571" : ((e, {
     allowCustomDomain = true
   } = {}) => {
     let r,
       o = "https";
     if (e) {
       if (e.hostname && (allowCustomDomain || ChatStorageSection2.f)) "localhost" === (r = e.hostname).split(":")[0] && (o = "http");else {
-        let t = (0, RuntimeEnvironmentSection1.o)() ? SharedEnvironmentApi.sharedEnv.INSTANCE_BASE_HOSTNAME || "typingcloud.local:18151" : (0, RuntimeEnvironmentApi.l)();
+        let t = RuntimeEnvironment_o() ? SharedEnvironment.sharedEnv.INSTANCE_BASE_HOSTNAME || "typingcloud.local:18151" : RuntimeEnvironment_l();
         r = `${e.subdomain}.${t}`;
       }
     } else {
-      let uRL = new URL((0, RuntimeEnvironmentApi.T)());
+      let uRL = new URL(RuntimeEnvironment_T());
       o = uRL.protocol.replace(":", ""), r = uRL.host;
     }
     return `${o}://${r}`;
-  })(e)) + "/oauth/callback" : (0, RuntimeEnvironmentSection1.o)() ? "http://localhost:8151" : window.location.origin,
+  })(e)) + "/oauth/callback" : RuntimeEnvironment_o() ? "http://localhost:8151" : window.location.origin,
   protocolVersion: "2025-06-18"
 });
 let r4 = (e, t) => {
@@ -2115,8 +1974,8 @@ let r6 = e => (e || []).map(e => ({
   pluginType: "PLUGIN_TYPE_MCP_HTTP"
 }));
 let getProviderTools = () => providerToolDefinitions.filter(e => !e.hidden).map(e => ({
-  id: (0, Uuid.f)(e.id, eF),
-  uuid: (0, Uuid.f)(e.id, eF),
+  id: v5(e.id, eF),
+  uuid: v5(e.id, eF),
   sourceUUID: null,
   title: e.name,
   iconURL: e.iconURL,
@@ -2134,12 +1993,12 @@ let getProviderTools = () => providerToolDefinitions.filter(e => !e.hidden).map(
   providerToolID: e.id
 }));
 let r7 = async (e, t = {}) => {
-  let r = (0, RuntimeEnvironmentApi.u)();
+  let r = RuntimeEnvironment_u();
   return await fetch(r + "/api/mcp-connect/fetch", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+      Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
     },
     body: JSON.stringify({
       url: e,
@@ -2167,22 +2026,22 @@ let oe = async (e, {
 } = {}) => {
   if (!e) return null;
   let o = cloneValue(e);
-  o.id = (0, UuidUtilitiesApi.f)();
+  o.id = UuidUtilities_f2();
   try {
     if (e?.metadata?.base64) {
-      let t = (0, AttachmentContentBuildersApi.F)(e.metadata.base64, e.metadata.name),
+      let t = AttachmentContentBuilders_F(e.metadata.base64, e.metadata.name),
         r = new Blob([t], {
           type: e.metadata.type
         });
-      await (0, ChatStorageSection8.y)({
+      await ChatStorage_y({
         id: o.id,
         blob: r
       }), o.metadata.localBlobID = o.id, o.metadata.base64 = void 0;
     }
     if (e?.metadata?.localBlobID) {
-      let t = await (0, ChatStorageSection8.W)(e.metadata.localBlobID);
+      let t = await ChatStorage_W(e.metadata.localBlobID);
       if (!t) return null;
-      await (0, ChatStorageSection8.y)({
+      await ChatStorage_y({
         id: o.id,
         blob: t
       }), o.metadata = {
@@ -2191,10 +2050,10 @@ let oe = async (e, {
       }, o.sync = null;
     }
     if (e?.sync?.url) {
-      let t = await (0, PresignedResourceFetchApi.p)(e.sync.url);
+      let t = await PresignedResourceFetch_p(e.sync.url);
       if (!t) return null;
-      let r = (0, UuidUtilitiesApi.f)();
-      await (0, ChatStorageSection8.y)({
+      let r = UuidUtilities_f2();
+      await ChatStorage_y({
         id: r,
         blob: t
       }), o.metadata = {
@@ -2203,7 +2062,7 @@ let oe = async (e, {
       }, o.sync = null;
     }
     if (shouldUpload) {
-      let e = await (0, ChatStorageSection8.W)(o.metadata.localBlobID),
+      let e = await ChatStorage_W(o.metadata.localBlobID),
         t = new File([e], o.metadata?.name || `file_${o.metadata.localBlobID}`, {
           type: e.type
         }),
@@ -2251,5 +2110,8 @@ let handleMessagesPercentageToCompress = ({
 function or(e, t) {
   return !!e && (e.uuid === ToolboxSection6.f.uuid || "PROVIDER_WEB_SEARCH" === e.providerToolID || "get_web_search_results" === e.id || "gpt_image_editor" === e.id || "get_calculation_result" === e.id || t);
 }
-export { ChatUtilitiesSection1, ChatUtilitiesSection2, ChatUtilitiesApi };
-export { SharedEnvironmentApi, publicKeyBytes, eA, eZ, eY, getMessageText, tryParseJson, StorageApi, ToolboxSection1, ChatStorageSection17, jsonByteLength, examplesFolderId, e3, ProviderCatalogApi, e7, ChatStorageSection6, Base64DataUrlParserApi, UuidUtilitiesApi, AttachmentContentBuildersApi, SentryBrowser, formatBytes, ChatStorageSection8, rY, tk, RuntimeEnvironmentApi, ChatStorageSection11, ChatStorageSection12, ClockSearchAndUtilityIconsSection1, ClockSearchAndUtilityIconsSection6, NanoIdAndIconSection1, ClockSearchAndUtilityIconsSection5, ChatStorageSection13, ClockSearchAndUtilityIconsSection2, messageActions, ChatStorageSection3, tC, cloneValue, JsCookie, ToolboxSection2 };
+export { ChatUtilitiesSection1, ChatUtilitiesApi };
+export { SharedEnvironmentApi, publicKeyBytes, eA, eZ, eY, getMessageText, tryParseJson, jsonByteLength, examplesFolderId, e3, ProviderCatalogApi, e7, UuidUtilitiesApi, AttachmentContentBuildersApi, formatBytes, ChatStorageSection8, rY, tk, messageActions, ChatStorageSection3, tC, cloneValue };
+export { joinClassNames, characterAvatarPaths, tF as $N, rq as fi, keyboardShortcuts, isMacOS, ChatUtilitiesView3, e6 as hc, isChatFeatureEnabled, migrateDefaultModel, migrateUserCharacters, tn as g0, ti as s1, tu as Ic, migrateChatList, migrateFolderList, migrateAnthropicEndpoint, normalizeUserProfiles, migrateUserProfileHistory, t9 as tf, migrateSearchKeyToPlugin, tS as Ms, migrateFolderChatIds, restoreBuiltInAgentTypes, migrateCustomModels, migrateBlobStorage, migrateChatAgentReferences, migrateDefaultModelParameters, migrateProviderSettings, migrateInstalledModelIds, migrateMessageAnnotations, removeUnusedOpenRouterImages, normalizeChats, resolveApiOrigin, formatLocalizedDate, md5Hash, defaultModelId, rg as A$, speechRecognitionProviders, createSerialQueue, defaultSystemPrompt, defaultUnpinnedActions, suggestedModelIds, chatTitlePrompt, rN as VI, rW as FA, t0 as zB, tk as qk, uploadChatFile, defaultExportSelections, exceedsStorageAllowance, buildSyncChangeSet, tK as ff, e7 as w0, e3 as V, collectMatchingResourceIds, defaultModelParameters, t1 as CE, resourceTypes, getApiOrigin, t5 as rZ, t3 as T4, rZ as hq, shareTypes, tQ as rg, parameterGroups, oe as wq, isWideViewport, tW as q0, rE as tc, rs as B5, r5 as hV, rO as u7, rl as h7, rM as Uj, rC as _3, rx as RW, handleHistoryMessagesResponseID, r_ as pC, rX as ON, e9 as TP, tG as jH, tV as aF, r1 as aq, asArray, tI as Jc, handleTextFilename, createShortId, hueToColor, tZ as f7, rG as ZI, tB as xP, tX as ca, verifyLicenseToken, handleKeyAsNewDevice, tH as iy, tr as JV, tR as O7, decryptPayload, rF as ZL, rP as LT, getProviderTools, rY as mt, rw as Qg, or as Al, tj as Lk, rn as q$, rd as uN, handleArgsToolInfo, rR as Xl, rA as S1, rr as o_, handleQueryData, handlePluginFunctionPluginResponse, r$ as T8, rU as r1, handleMessagesPercentageToCompress, providerToolDefinitions, ro as eN, rh as pz, rJ as o8, r6 as iE, rK as wP, tz as ow, ChatUtilitiesView2, ChatUtilitiesView, rV as JU, r3 as t5, r4 as Xp, r7 as ju, rc as sz, t7 as QS, eG as nG, rm as Ev, rf as iB, processMessages, r2 as XP };
+export { eg as w, ec as y, em as C };
+export { eb as Z, ChatUtilities_d, eh as r, eC as Y, eP as W, eO as K, ChatUtilities_m, ChatUtilities_c, ChatUtilities_$, ChatUtilities_A, ChatUtilities_O, ef as s, ChatUtilities_P, ChatUtilities_U, ChatUtilities_i, ChatUtilities_I, ChatUtilities_f };

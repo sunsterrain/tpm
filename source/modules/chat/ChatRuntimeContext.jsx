@@ -1,18 +1,17 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import "react/jsx-runtime";
+import * as React from "react";
 let ChatRuntimeContextApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport,
-  React = ReactImport;
 let s = (0, React.createContext)();
+function ChatRuntimeContext_U({
+  value,
+  children
+}) {
+  return <s.Provider value={value}>{children}</s.Provider>;
+}
+const ChatRuntimeContext_s = () => React.useContext(s) || {};
 ChatRuntimeContextApi = {
-  U: function ({
-    value,
-    children
-  }) {
-    return <s.Provider value={value}>{children}</s.Provider>;
-  },
-  s: () => React.useContext(s) || {}
+  U: ChatRuntimeContext_U,
+  s: ChatRuntimeContext_s
 };
 export { ChatRuntimeContextApi };
+export { ChatRuntimeContext_s, ChatRuntimeContext_U };

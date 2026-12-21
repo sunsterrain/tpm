@@ -1,22 +1,20 @@
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
+import * as React from "react";
+import "react/jsx-runtime";
 let DirectionProviderApi;
-var React = ReactImport,
-  ReactJsxRuntime = ReactJsxRuntimeImport,
-  i = React.createContext(void 0);
+var i = React.createContext(void 0);
+const Provider = e => {
+  let {
+    dir,
+    children
+  } = e;
+  return <i.Provider value={dir}>{children}</i.Provider>;
+};
+function useDirection(e) {
+  let r = React.useContext(i);
+  return e || r || "ltr";
+}
 DirectionProviderApi = {
-  Provider: e => {
-    let {
-      dir,
-      children
-    } = e;
-    return <i.Provider value={dir}>{children}</i.Provider>;
-  },
-  useDirection: function (e) {
-    let r = React.useContext(i);
-    return e || r || "ltr";
-  }
+  Provider,
+  useDirection
 };
 export { DirectionProviderApi };

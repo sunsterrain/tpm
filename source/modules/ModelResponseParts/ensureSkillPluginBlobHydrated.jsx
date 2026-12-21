@@ -1,4 +1,5 @@
-import { skillPluginNeedsBlobHydration, hydrateSkillPluginBlob, inflightHydrations, persistHydratedBlobID, undefinedBinding17 } from "../ModelResponse.jsx";
+import { skillPluginNeedsBlobHydration, hydrateSkillPluginBlob, inflightHydrations, persistHydratedBlobID } from "../ModelResponse.jsx";
+import { captureException } from "@sentry/browser";
 export const ensureSkillPluginBlobHydrated = async o => {
   if (!(await skillPluginNeedsBlobHydration(o))) return o;
   if (!o?.uuid) return hydrateSkillPluginBlob(o);
@@ -13,7 +14,7 @@ export const ensureSkillPluginBlobHydrated = async o => {
         localBlobID: l
       })), s;
     } catch (error2) {
-      return console.error("Skill blob hydration failed", o?.uuid, error2), undefinedBinding17.y(error2, {
+      return console.error("Skill blob hydration failed", o?.uuid, error2), captureException(error2, {
         extra: {
           source: "skill-blob-hydration",
           pluginUUID: o?.uuid,

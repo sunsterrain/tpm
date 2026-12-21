@@ -5,19 +5,21 @@ import { ModelList } from "../ModelsParts/ModelList.jsx";
 import { ModelDetails } from "../ModelsParts/ModelDetails.jsx";
 import { NewSystemInstructionView } from "../ModelsParts/NewSystemInstructionView.jsx";
 import { CustomModelEditor } from "../ModelsParts/CustomModelEditor.jsx";
+import { Trans } from "@lingui/react";
+import { joinClassNames, defaultModelId, cloneValue } from "../ChatUtilities.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { i18n } from "@lingui/core";
+import { ProviderSettings_f } from "../ProviderSettings.jsx";
+import { Dialog_f } from "../Dialog.jsx";
 export function renderModelsTabContent({
-  LinguiReact,
   H,
-  ThemedButtonApi,
   _,
-  TabBarApi,
   b,
   selectedTab,
   setSelectedTab,
   selectedModelID,
   setSelectedModelID,
   i,
-  ChatUtilitiesApi,
   $,
   selectedProviderID,
   setSelectedProviderID,
@@ -35,18 +37,14 @@ export function renderModelsTabContent({
   setCustomModel,
   customModels,
   setDefaultModel2,
-  UuidUtilitiesApi,
   modelsSettings2,
   setModelsSettings2,
   allModels,
   J,
   V,
-  LinguiCore,
   ModelInfoView,
   getModelInfo,
-  ProviderSettingsApi,
   serverHostConfig,
-  DialogApi,
   U,
   customModel
 }) {
@@ -57,26 +55,26 @@ export function renderModelsTabContent({
                     {[<div className={"flex items-start justify-between gap-2 ps-2"}>
                         {[<div>
                             {<h2 className={"text-3xl font-bold"}>
-                                {<LinguiReact.O id={"__nm2_"} />}
+                                {<Trans id={"__nm2_"} />}
                               </h2>}
                           </div>, <div>
                             {H ? <ThemedButton onClick={() => _(true)} data-element-id={"add-custom-model-button"} className={"whitespace-nowrap"}>
-                                {<span>{<LinguiReact.O id={"QafHeA"} />}</span>}
+                                {<span>{<Trans id={"QafHeA"} />}</span>}
                               </ThemedButton> : null}
                           </div>]}
                       </div>, <div className={"text-slate-600 dark:text-slate-400 text-sm ps-2 sm:mt-0 mt-2"}>
-                        {<LinguiReact.O id={"V7tkSw"} />}
+                        {<Trans id={"V7tkSw"} />}
                       </div>]}
                   </div>, <TabBar data-element-id={"models-tab-list"} tabList={b} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />]}
               </div>, selectedTab?.id === "model-list" ? <div className={"flex flex-col lg:flex-row flex-grow gap-6 min-h-0 w-full"}>
                   {[selectedModelID ? <ThemedButton data-element-id={"models-back-button"} theme={"transparent"} size={"size10"} className={"@[780px]:hidden flex w-fit shrink-0 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"} onClick={() => {
           setSelectedModelID(null);
         }}>
-                        {[<span>{"←"}</span>, <span>{<LinguiReact.O id={"TRmeuY"} />}</span>]}
-                      </ThemedButton> : null, i ? null : <aside className={(0, ChatUtilitiesApi.joinClassNames)("w-full lg:w-[290px] -mt-2 pt-2 flex-shrink-0 sticky -top-6 z-20 bg-white dark:bg-[--main-dark-color] lg:static lg:z-auto lg:bg-transparent dark:lg:bg-transparent", selectedModelID ? "hidden @[780px]:block" : "")}>
+                        {[<span>{"←"}</span>, <span>{<Trans id={"TRmeuY"} />}</span>]}
+                      </ThemedButton> : null, i ? null : <aside className={joinClassNames("w-full lg:w-[290px] -mt-2 pt-2 flex-shrink-0 sticky -top-6 z-20 bg-white dark:bg-[--main-dark-color] lg:static lg:z-auto lg:bg-transparent dark:lg:bg-transparent", selectedModelID ? "hidden @[780px]:block" : "")}>
                         {<ProviderSettingsProviderListView providers={$} selectedProviderID={selectedProviderID} onSelectProvider={setSelectedProviderID} modelsCountByProviderID={Q} installedModelsCountByProviderID={X} settingsByProviderID={providerSettings} checkProviderConfigured={checkProviderConfigured} showConfig={true} onPatchSettings={et} onTestSettings={ee} />}
                       </aside>, <div className={"flex gap-6 flex-grow min-h-0 w-full"}>
-                      {[<div className={(0, ChatUtilitiesApi.joinClassNames)(selectedModelID ? "@[780px]:flex hidden" : "", "w-full @[780px]:w-[320px] flex-shrink-0 flex flex-col h-full")}>
+                      {[<div className={joinClassNames(selectedModelID ? "@[780px]:flex hidden" : "", "w-full @[780px]:w-[320px] flex-shrink-0 flex flex-col h-full")}>
                           {<ModelList selectedModelID={selectedModelID} onModelSelected={e => setSelectedModelID(e.id)} defaultModel={defaultModel2} allModels={q[selectedProviderID] || []} onUpdateInstalledModelsOrder={e => {
               setUserInstalledModelIDs(e);
             }} onToggleModelInstalled={({
@@ -101,9 +99,9 @@ export function renderModelsTabContent({
             Array.isArray(defaultModel2) && defaultModel2.includes(selectedModelID) ? setDefaultModel2(e => {
               if (Array.isArray(e)) {
                 let t = e.filter(e => e !== selectedModelID);
-                return 0 === t.length ? [ChatUtilitiesApi.defaultModelId] : t;
+                return 0 === t.length ? [defaultModelId] : t;
               }
-              return ChatUtilitiesApi.defaultModelId;
+              return defaultModelId;
             }) : (setDefaultModel2(e => Array.isArray(e) ? [...e, selectedModelID] : [e, selectedModelID]), setUserInstalledModelIDs(e => e.includes(selectedModelID) ? e : [...e, selectedModelID]));
           }} isDefault={Array.isArray(defaultModel2) ? defaultModel2.includes(selectedModelID) : defaultModel2 === selectedModelID} multiModelsSelected={Array.isArray(defaultModel2) && defaultModel2.length > 1} onDuplicate={() => {
             let e,
@@ -119,9 +117,9 @@ export function renderModelsTabContent({
               }), t);
             e = 0 === l ? `${a} copy` : `${a} copy (${l + 1})`;
             let i = {
-              ...(0, ChatUtilitiesApi.cloneValue)(s),
+              ...cloneValue(s),
               title: e,
-              id: (0, UuidUtilitiesApi.f)()
+              id: UuidUtilities_f2()
             };
             setCustomModels([...customModels, i]), setSelectedModelID(i.id), modelsSettings2[s.id] && setModelsSettings2(e => ({
               ...e,
@@ -131,7 +129,7 @@ export function renderModelsTabContent({
             }));
           }} modelInfo={allModels.find(e => e.id === selectedModelID)} showModelPricing={!i} enforceDefaultModel={J} extraTabs={V ? [{
             id: "parameters",
-            label: LinguiCore.f._({
+            label: i18n._({
               id: "F18WP3"
             }),
             hasIndicator: G.includes(selectedModelID),
@@ -140,25 +138,25 @@ export function renderModelsTabContent({
                             {[<div className={"w-20 aspect-square dark:opacity-80"}>
                                 {<img src={"/assets/modellist-icon.webp"} />}
                               </div>, <p className={"text-slate-500 text-xs antialiased dark:text-slate-400"}>
-                                {<LinguiReact.O id={"yJwuqX"} />}
+                                {<Trans id={"yJwuqX"} />}
                               </p>]}
                           </div>]}
                     </div>]}
                 </div> : null, selectedTab?.id !== "api-keys" || i ? null : <div className={"max-w-3xl"}>
-                  {<ProviderSettingsApi.f isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional} />}
+                  {<ProviderSettings_f isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional} />}
                 </div>, selectedTab?.id === "global-settings" ? <div className={"sm:px-4 sm:h-full sm:overflow-y-auto custom-scrollbar"}>
                   {<NewSystemInstructionView />}
                 </div> : null]}
-          </div>, <DialogApi.f data-element-id={"models-add-custom-model-dialog"} position={"top"} open={U} setOpen={_} showCloseButton={false} max2={true}>
+          </div>, <Dialog_f data-element-id={"models-add-custom-model-dialog"} position={"top"} open={U} setOpen={_} showCloseButton={false} max2={true}>
             {<CustomModelEditor onAdd={e => {
         setCustomModels([...customModels, ...e]), setUserInstalledModelIDs(t => [...e.map(e => e.id), ...t]);
       }} links={serverHostConfig?.links} onClose={() => _(false)} showIconInput={true} showPricingInput={true} showClaudeBedrockOption={false} />}
-          </DialogApi.f>, <DialogApi.f data-element-id={"models-edit-custom-model-dialog"} position={"top"} open={null !== customModel} setOpen={() => setCustomModel(null)} showCloseButton={false} max2={true}>
+          </Dialog_f>, <Dialog_f data-element-id={"models-edit-custom-model-dialog"} position={"top"} open={null !== customModel} setOpen={() => setCustomModel(null)} showCloseButton={false} max2={true}>
             {customModel ? <div>
                 {<CustomModelEditor customModel={customModel} onUpdate={e => {
           setCustomModels(t => [...t].map(t => t.id === e.id ? e : t));
         }} links={serverHostConfig?.links} onClose={() => setCustomModel(null)} showIconInput={true} showPricingInput={true} showClaudeBedrockOption={false} />}
               </div> : null}
-          </DialogApi.f>]}
+          </Dialog_f>]}
       </div>;
 }

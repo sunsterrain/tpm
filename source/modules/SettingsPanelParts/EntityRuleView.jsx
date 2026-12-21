@@ -1,4 +1,7 @@
-import { LinguiReact, UsageLimitUtilitiesSection1, ChatUtilitiesApi } from "../SettingsPanel.jsx";
+import "../SettingsPanel.jsx";
+import { joinClassNames, formatLocalizedDate } from "../ChatUtilities.jsx";
+import { W as UsageLimitUtilities_W, UsageLimitUtilities_p, UsageLimitUtilities_N } from "../providers/UsageLimitUtilities.jsx";
+import { useLingui } from "@lingui/react";
 export function EntityRuleView({
   entity,
   rule,
@@ -7,18 +10,18 @@ export function EntityRuleView({
   let {
       i18n,
       _: n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     d = (({
       rule: e,
       entity: t,
       i18n: s
-    }) => e.limitBy === UsageLimitUtilitiesSection1.W.MESSAGES_BY_TIME ? t === UsageLimitUtilitiesSection1.p.PLUGIN ? s._({
+    }) => e.limitBy === UsageLimitUtilities_W.MESSAGES_BY_TIME ? t === UsageLimitUtilities_p.PLUGIN ? s._({
       id: "9rnFEa"
     }) : s._({
       id: "PWfg7v"
-    }) : e.limitBy === UsageLimitUtilitiesSection1.W.CHARACTERS_BY_MESSAGE_AND_TIME ? s._({
+    }) : e.limitBy === UsageLimitUtilities_W.CHARACTERS_BY_MESSAGE_AND_TIME ? s._({
       id: "wQoVcC"
-    }) : e.limitBy === UsageLimitUtilitiesSection1.W.TOKENS_BY_TIME ? s._({
+    }) : e.limitBy === UsageLimitUtilities_W.TOKENS_BY_TIME ? s._({
       id: "6RDwJM"
     }) : void 0)({
       rule,
@@ -43,12 +46,12 @@ export function EntityRuleView({
                 i18n: t
               }) => {
                 let s = Number(e.timeValue);
-                return e.timeUnit === UsageLimitUtilitiesSection1.N.HOUR ? t._({
+                return e.timeUnit === UsageLimitUtilities_N.HOUR ? t._({
                   id: "I2Ti3-",
                   values: {
                     timeValue: s
                   }
-                }) : e.timeUnit === UsageLimitUtilitiesSection1.N.DAY ? t._({
+                }) : e.timeUnit === UsageLimitUtilities_N.DAY ? t._({
                   id: "yV35ro",
                   values: {
                     timeValue: s
@@ -64,7 +67,7 @@ export function EntityRuleView({
                 i18n
               })}
                         </span>]}
-                    </div>, <span className={(0, ChatUtilitiesApi.joinClassNames)("shrink-0 font-medium", o >= 100 ? "text-red-600" : "text-slate-900 dark:text-white")}>
+                    </div>, <span className={joinClassNames("shrink-0 font-medium", o >= 100 ? "text-red-600" : "text-slate-900 dark:text-white")}>
                       {o > 0 ? `${Math.max(1, Math.floor(o))}%` : "0%"}
                     </span>]}
                 </div>, <div className={"mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/20"} role={"progressbar"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={o} aria-label={n({
@@ -73,13 +76,13 @@ export function EntityRuleView({
             metricLabel: d
           }
         })}>
-                  {<div className={(0, ChatUtilitiesApi.joinClassNames)("h-full rounded-full transition-all", o >= 100 ? "bg-red-500" : o >= 80 ? "bg-yellow-500" : "bg-green-500")} style={{
+                  {<div className={joinClassNames("h-full rounded-full transition-all", o >= 100 ? "bg-red-500" : o >= 80 ? "bg-yellow-500" : "bg-green-500")} style={{
             width: `${o}%`
           }} />}
                 </div>]}
             </div>}
         </td>, <td className={"p-3 text-start text-sm text-slate-600 dark:text-slate-300 whitespace-nowrap"}>
-          {rule.resetAt ? (0, ChatUtilitiesApi.formatLocalizedDate)(new Date(rule.resetAt), "PPp") : "—"}
+          {rule.resetAt ? formatLocalizedDate(new Date(rule.resetAt), "PPp") : "—"}
         </td>]}
     </tr>;
 }

@@ -6,8 +6,9 @@ const exports = h.exports;
 h.exports = {
   messages: catalogData
 };
+const VietnameseTranslations = h.exports;
 const VietnameseTranslationsApi = {
   ...h.exports,
-  default: h.exports
+  default: VietnameseTranslations
 };
 export { VietnameseTranslationsApi };

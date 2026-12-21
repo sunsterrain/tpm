@@ -1,5 +1,8 @@
 import { WifiIcon } from "../icons/WifiIcon.jsx";
-import { ChatUtilitiesApi, SiteLocaleHookSection1, Translation } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { SiteLocaleHook_f2 } from "../i18n/SiteLocaleHook.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
 export const ConnectorSetupDemo = () => <div className={"relative cursor-default p-6 text-sm flex items-center justify-center h-full"}>
       {[[{
     name: "Figma MCP",
@@ -43,21 +46,21 @@ export const ConnectorSetupDemo = () => <div className={"relative cursor-default
       bottom: "2%",
       right: "5%"
     }
-  }].map(e => <div className={(0, ChatUtilitiesApi.joinClassNames)("z-10 absolute flex items-center gap-1.5 max-w-[120px]", e.position?.transform || "")} style={{
+  }].map(e => <div className={joinClassNames("z-10 absolute flex items-center gap-1.5 max-w-[120px]", e.position?.transform || "")} style={{
     top: e?.position?.top,
     left: e?.position?.left,
     right: e?.position?.right,
     bottom: e?.position?.bottom
   }} key={e.name}>
             {[<span className={"w-8 h-8 rounded-md overflow-hidden shrink-0 block"}>
-                {<SiteLocaleHookSection1.f src={e.logo} alt={e.name} className={"block w-full h-full object-cover"} />}
+                {<SiteLocaleHook_f2 src={e.logo} alt={e.name} className={"block w-full h-full object-cover"} />}
               </span>, <span className={"flex items-start flex-col gap-0.5"}>
                 {<span className={"text-start whitespace-nowrap text-xs font-medium text-slate-500 leading-tight"}>
                     {e.name}
                   </span>}
               </span>]}
           </div>), <span className={"absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[240px] shrink-0 aspect-square"} />, <span className={"absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/80 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[350px] shrink-0 aspect-square"} />, <span className={"absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/60 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[450px] shrink-0 aspect-square"} />, <span className={"flex items-center gap-2 shadow-2xl py-2.5 px-3 bg-slate-900 text-white rounded-xl font-medium relative z-10"}>
-          {[<WifiIcon className={"w-4 h-4"} />, " ", <Translation.O id={"CBXVBx"} />]}
+          {[<WifiIcon className={"w-4 h-4"} />, " ", <Trans id={"CBXVBx"} />]}
         </span>, <span style={{
     background: "#3feefb",
     background: "radial-gradient(circle, rgba(63, 238, 251, 0.2) 0%, rgba(252, 70, 107, 0.02) 40%, rgba(255, 255, 255, 1) 80%)"

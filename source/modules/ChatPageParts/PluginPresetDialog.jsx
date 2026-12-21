@@ -4,7 +4,14 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import * as React from "react";
-import { ChatUtilitiesApi, DialogApi, Locale, Translation, UuidUtilitiesApi, ReactHotToast, PluginIconApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { ZL as ChatUtilities_ZL, joinClassNames } from "../ChatUtilities.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 export function PluginPresetDialog({
   preset,
   onClose,
@@ -22,67 +29,67 @@ export function PluginPresetDialog({
     preset && (o(preset.title), c(preset.pluginUUIDs), p(preset.pluginUUIDs), m(""));
   }, [preset]);
   let b = React.useMemo(() => {
-      let e = (0, ChatUtilitiesApi.ZL)(allPlugins, u);
+      let e = ChatUtilities_ZL(allPlugins, u);
       return [...e.filter(e => x.includes(e.uuid)), ...e.filter(e => !x.includes(e.uuid))];
     }, [allPlugins, u, x]),
     j = l.trim().length > 0 && d.length > 0;
-  return <DialogApi.f data-element-id={"plugin-preset-dialog"} open={i} setOpen={onClose} wide={true} showCloseButton={false} title={r ? Locale.f._({
+  return <Dialog_f data-element-id={"plugin-preset-dialog"} open={i} setOpen={onClose} wide={true} showCloseButton={false} title={r ? i18n._({
     id: "08JbI8"
-  }) : Locale.f._({
+  }) : i18n._({
     id: "M5JYR6"
   })}>
       {[<p className={"mt-2 text-center text-sm text-slate-500 dark:text-slate-400"}>
-          {<Translation.O id={"S6mBhI"} />}
+          {<Trans id={"S6mBhI"} />}
         </p>, <form data-element-id={"plugin-preset-form"} className={"mt-4 flex flex-col gap-3"} onSubmit={s => {
       s.preventDefault(), j && (onSave({
-        id: preset.id || "pp-" + (0, UuidUtilitiesApi.f)(),
+        id: preset.id || "pp-" + UuidUtilities_f2(),
         title: l.trim(),
         pluginUUIDs: d
-      }), ReactHotToast.U.success(Locale.f._({
+      }), toast.success(i18n._({
         id: "kr-qXe",
         values: {
           0: l.trim()
         }
       })), onClose());
     }}>
-          {[<StyledTextInput data-element-id={"plugin-preset-name-input"} autoFocus={true} value={l} onChange={e => o(e.target.value)} placeholder={Locale.f._({
+          {[<StyledTextInput data-element-id={"plugin-preset-name-input"} autoFocus={true} value={l} onChange={e => o(e.target.value)} placeholder={i18n._({
         id: "ppWQhV"
-      })} />, <SearchInput data-element-id={"plugin-preset-search-input"} type={"search"} autoComplete={"off"} value={u} onChange={e => m(e.target.value)} placeholder={Locale.f._({
+      })} />, <SearchInput data-element-id={"plugin-preset-search-input"} type={"search"} autoComplete={"off"} value={u} onChange={e => m(e.target.value)} placeholder={i18n._({
         id: "2nEemi"
       })} />, <div data-element-id={"plugin-preset-plugin-list"} className={"max-h-[45vh] overflow-y-auto custom-scrollbar rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"}>
               {[0 === b.length ? <div className={"text-sm text-center text-slate-500 dark:text-slate-400 py-6"}>
-                    {<Translation.O id={"uLNH6C"} />}
+                    {<Trans id={"uLNH6C"} />}
                   </div> : null, b.map(e => {
           let t = d.includes(e.uuid);
-          return <label data-element-id={"plugin-preset-plugin-item"} data-element-key={e.uuid} className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center gap-3 px-3 py-2 cursor-pointer", t ? "bg-blue-50 dark:bg-blue-500/10" : "hover:bg-slate-50 dark:hover:bg-white/5")} key={e.uuid}>
+          return <label data-element-id={"plugin-preset-plugin-item"} data-element-key={e.uuid} className={joinClassNames("flex items-center gap-3 px-3 py-2 cursor-pointer", t ? "bg-blue-50 dark:bg-blue-500/10" : "hover:bg-slate-50 dark:hover:bg-white/5")} key={e.uuid}>
                       {[<LabeledCheckbox data-element-id={"plugin-preset-plugin-checkbox"} checked={t} onChange={() => {
               var t;
               return t = e.uuid, void c(e => e.includes(t) ? e.filter(e => e !== t) : [...e, t]);
-            }} />, <PluginIconApi.f plugin={e} size={"size6"} />, <span className={"truncate text-sm text-slate-900 dark:text-white"}>
+            }} />, <PluginIcon_f plugin={e} size={"size6"} />, <span className={"truncate text-sm text-slate-900 dark:text-white"}>
                           {e.title}
                         </span>]}
                     </label>;
         })]}
             </div>, <div className={"flex items-center justify-between gap-2 pt-2"}>
               {[<div className={"text-sm text-slate-500 dark:text-slate-400"}>
-                  {<Translation.O id={"R_3nkY"} values={{
+                  {<Trans id={"R_3nkY"} values={{
             0: d.length
           }} />}
                 </div>, <div className={"flex items-center gap-2"}>
-                  {[r ? null : <ConfirmationButton data-element-id={"plugin-preset-delete-button"} className={"h-10 px-3 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"} defaultText={() => <Translation.O id={"cnGeoo"} />} onConfirmed={() => {
-            onDelete(preset.id), ReactHotToast.U.success(Locale.f._({
+                  {[r ? null : <ConfirmationButton data-element-id={"plugin-preset-delete-button"} className={"h-10 px-3 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"} defaultText={() => <Trans id={"cnGeoo"} />} onConfirmed={() => {
+            onDelete(preset.id), toast.success(i18n._({
               id: "ZYqZpv",
               values: {
                 0: preset.title
               }
             })), onClose();
           }} />, <ThemedButton data-element-id={"plugin-preset-cancel-button"} theme={"light-slate"} onClick={onClose}>
-                      {<Translation.O id={"dEgA5A"} />}
+                      {<Trans id={"dEgA5A"} />}
                     </ThemedButton>, <ThemedButton data-element-id={"plugin-preset-save-button"} type={"submit"} disabled={!j}>
-                      {<Translation.O id={"tfDRzk"} />}
+                      {<Trans id={"tfDRzk"} />}
                     </ThemedButton>]}
                 </div>]}
             </div>]}
         </form>]}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

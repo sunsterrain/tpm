@@ -1,5 +1,9 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { Translation, ActivePromotionHookApi, useDismissedUpgradeOfferPromotionIDs, RuntimeEnvironmentApi, PromotionPricingRulesApi, ChatStorageSection2, WidthHeightView20 } from "../ChatPage.jsx";
+import { useDismissedUpgradeOfferPromotionIDs, ChatStorageSection2, WidthHeightView20 } from "../ChatPage.jsx";
+import { PromotionPricingRules_L, Z as PromotionPricingRules_Z, PromotionPricingRules_i } from "../marketing/PromotionPricingRules.jsx";
+import { RuntimeEnvironment_m } from "../state/RuntimeEnvironment.jsx";
+import { ActivePromotionHook_f } from "../marketing/ActivePromotionHook.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function UpgradeOfferBadgeView({
   hostConfig,
@@ -9,33 +13,33 @@ export function UpgradeOfferBadgeView({
 }) {
   let {
       _: n
-    } = (0, Translation.z)(),
-    i = (0, ActivePromotionHookApi.f)(),
+    } = useLingui(),
+    i = ActivePromotionHook_f(),
     [r, l] = React.useState(false),
     [dismissedUpgradeOfferPromotionIDs, setDismissedUpgradeOfferPromotionIDs] = useDismissedUpgradeOfferPromotionIDs({});
   React.useEffect(() => {
-    l((0, RuntimeEnvironmentApi.m)(window.location.origin));
+    l(RuntimeEnvironment_m(window.location.origin));
   }, []);
   let c = i?.promotionId || null,
-    u = c && licensePlan ? (0, PromotionPricingRulesApi.L)({
-      promotion: (0, PromotionPricingRulesApi.Z)(),
+    u = c && licensePlan ? PromotionPricingRules_L({
+      promotion: PromotionPricingRules_Z(),
       plan: licensePlan
     }) : null,
     m = ChatStorageSection2.f || hostConfig.hosted || hostConfig.managed,
     x = !!dismissedUpgradeOfferPromotionIDs?.[c];
   if (!(u && true === licenseVerified && r && !m && !x)) return null;
-  let p = `$${(0, PromotionPricingRulesApi.i)(u.price)}`;
+  let p = `$${PromotionPricingRules_i(u.price)}`;
   return <div className={"relative p-2"} data-element-id={"upgrade-offer-badge"}>
       {[<button type={"button"} data-element-id={"upgrade-offer-badge-open"} onClick={() => setOpenBuy(true)} className={"flex w-full items-center gap-2 rounded-lg border border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 py-2 ps-2 pe-9 text-start text-sm text-white shadow-lg shadow-red-500/25 transition-colors hover:from-pink-800 hover:to-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"}>
           {[<span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25"}>
               {<WidthHeightView20 className={"h-5 w-5"} aria-hidden={"true"} />}
             </span>, <span className={"min-w-0"} dir={"auto"}>
               {[<span className={"block font-semibold"}>
-                  {<Translation.O id={"XZFk-E"} />}
+                  {<Trans id={"XZFk-E"} />}
                 </span>, <span className={"block text-xs text-white"}>
-                  {i.isCyberMonday ? <Translation.O id={"i0NUMm"} values={{
+                  {i.isCyberMonday ? <Trans id={"i0NUMm"} values={{
             price: p
-          }} /> : <Translation.O id={"qjnPvt"} values={{
+          }} /> : <Trans id={"qjnPvt"} values={{
             price: p
           }} />}
                 </span>]}

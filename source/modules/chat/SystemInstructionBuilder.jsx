@@ -1,26 +1,14 @@
-import * as DateFnsPackage from "date-fns";
-const DateFnsImport = {
-  f: DateFnsPackage["format"]
-};
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { ToolboxSection5 as ToolboxSection5Import } from "../Toolbox.jsx";
+import { format } from "date-fns";
+import { defaultSystemPrompt, ChatUtilitiesView2, ChatUtilitiesView, Xl as ChatUtilities_Xl } from "../ChatUtilities.jsx";
+import { Toolbox_M } from "../Toolbox.jsx";
 import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "../agents/MemoryCommandRuntime.jsx";
-import { MemoryCommandRuntimeSection2 as MemoryCommandRuntimeSection2Import } from "../agents/MemoryCommandRuntime.jsx";
-import { AttachmentPromptFormatterApi as AttachmentPromptFormatterApiImport } from "../attachments/AttachmentPromptFormatter.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "../state/ApplicationConstants.jsx";
-import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "../attachments/AttachmentTextExtraction.jsx";
-import { ChatUtilitiesSection1 as ChatUtilitiesSection1Import } from "../ChatUtilities.jsx";
-let SystemInstructionBuilderApi;
-var DateFns = DateFnsImport,
-  ChatUtilitiesApi = ChatUtilitiesApiImport,
-  ToolboxSection5 = ToolboxSection5Import;
+import { MemoryCommandRuntime_n } from "../agents/MemoryCommandRuntime.jsx";
+import { AttachmentPromptFormatter_Y } from "../attachments/AttachmentPromptFormatter.jsx";
+import { H as ApplicationConstants_H } from "../state/ApplicationConstants.jsx";
+import { parseAttachmentWithCache } from "../attachments/AttachmentTextExtraction.jsx";
+import { ChatUtilities_A, ChatUtilities_O } from "../ChatUtilities.jsx";
 MemoryCommandRuntimeApiImport;
-var MemoryCommandRuntimeSection2 = MemoryCommandRuntimeSection2Import,
-  AttachmentPromptFormatterApi = AttachmentPromptFormatterApiImport,
-  ApplicationConstantsApi = ApplicationConstantsApiImport,
-  AttachmentTextExtractionApi = AttachmentTextExtractionApiImport,
-  ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
-let SystemInstructionBuilderView = async (o = ChatUtilitiesApi.defaultSystemPrompt, {
+let SystemInstructionBuilderView = async (o = defaultSystemPrompt, {
   character,
   currentProject,
   currentProfile,
@@ -43,7 +31,7 @@ let SystemInstructionBuilderView = async (o = ChatUtilitiesApi.defaultSystemProm
   let R = async o => {
       let {
         rawText
-      } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(o, {
+      } = await parseAttachmentWithCache(o, {
         cacheController,
         blobStorageController
       });
@@ -84,15 +72,15 @@ let SystemInstructionBuilderView = async (o = ChatUtilitiesApi.defaultSystemProm
     }
   })), character?.trainingFiles?.length) {
     let o = await Promise.all(character.trainingFiles.map(R));
-    M += (0, ChatUtilitiesApi.e9)(o || []);
+    M += ChatUtilitiesView2(o || []);
   }
-  if ((currentProfile?.information || currentProfile?.customInstruction) && (M += ["\n", (0, ChatUtilitiesApi.Lr)(currentProfile), ""].join("\n")), plugins?.length) {
+  if ((currentProfile?.information || currentProfile?.customInstruction) && (M += ["\n", ChatUtilitiesView(currentProfile), ""].join("\n")), plugins?.length) {
     let o = plugins.filter(o => o.dynamicContextEndpoints?.length);
     M += (await Promise.all(o.map(async o => {
       let s = {};
       if (getPluginSettingValuesByUUID) try {
         let l = await getPluginSettingValuesByUUID(o.uuid);
-        s = (0, ToolboxSection5.M)(l, o.userSettings || []);
+        s = Toolbox_M(l, o.userSettings || []);
       } catch (error) {
         console.error("Failed to get plugin setting values", error);
       }
@@ -113,14 +101,14 @@ let SystemInstructionBuilderView = async (o = ChatUtilitiesApi.defaultSystemProm
       };
     }))).map(o => ["\n", `<PLUGIN_CONTEXT name="${o.name}">`, o.context, "</PLUGIN_CONTEXT>\n"].join("\n")).join("\n");
   }
-  let N = (0, ChatUtilitiesSection1.A)(plugins);
+  let N = ChatUtilities_A(plugins);
   if (N.length > 0) {
-    let o = (0, ChatUtilitiesSection1.O)(N);
+    let o = ChatUtilities_O(N);
     o && (M += ["\n", o, ""].join("\n"));
   }
   let {
     tags
-  } = (0, ChatUtilitiesApi.Xl)(character);
+  } = ChatUtilities_Xl(character);
   if (enableKnowledgeBase && (M += ["\n<KNOWLEDGE_BASE_CONTEXT>", await getKnowledgeBaseIndex({
     tags
   }), "</KNOWLEDGE_BASE_CONTEXT>\n"].join("\n"), !modelInfo.pluginSupported)) {
@@ -131,16 +119,16 @@ let SystemInstructionBuilderView = async (o = ChatUtilitiesApi.defaultSystemProm
     }), "</KNOWLEDGE_BASE_QUERY_RESULT>\n"].join("\n");
   }
   if (memoryScopes?.length) {
-    let o = (0, MemoryCommandRuntimeSection2.n)({
+    let o = MemoryCommandRuntime_n({
       store: memoryStore,
       scopes: memoryScopes
     });
     o && (M += ["", o, ""].join("\n"));
   }
   if (modelInfo?.pluginSupported) {
-    let o = (0, AttachmentPromptFormatterApi.Y)({
+    let o = AttachmentPromptFormatter_Y({
       attachments: chatAttachments,
-      isAttachmentCmdAvailable: !!plugins?.some(o => o?.uuid === ApplicationConstantsApi.H.uuid)
+      isAttachmentCmdAvailable: !!plugins?.some(o => o?.uuid === ApplicationConstants_H.uuid)
     });
     o && (M += ["", o, ""].join("\n"));
   }
@@ -152,10 +140,7 @@ let SystemInstructionBuilderView = async (o = ChatUtilitiesApi.defaultSystemProm
   }
   return {
     role: "system",
-    content: M = (M || "").replaceAll("{local_date}", (0, DateFns.f)(date, "eee MMM dd yyyy")).replaceAll("{local_time}", (0, DateFns.f)(date, "HH a"))
+    content: M = (M || "").replaceAll("{local_date}", format(date, "eee MMM dd yyyy")).replaceAll("{local_time}", format(date, "HH a"))
   };
 };
-SystemInstructionBuilderApi = {
-  f: SystemInstructionBuilderView
-};
-export { SystemInstructionBuilderApi };
+export { SystemInstructionBuilderView };

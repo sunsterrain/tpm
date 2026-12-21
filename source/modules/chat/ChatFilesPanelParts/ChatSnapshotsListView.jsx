@@ -1,7 +1,14 @@
 import { CloudFilledIcon } from "../../icons/CloudFilledIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { HostedUserProviderApi, JsCookie, ToolboxSection3, ChatUtilitiesApi, SnapshotErrorTranslationsApi, LinguiCore, U, LinguiReact } from "../ChatFilesPanel.jsx";
+import { U } from "../ChatFilesPanel.jsx";
+import { SnapshotErrorTranslations_f } from "../../i18n/SnapshotErrorTranslations.jsx";
+import { resolveApiOrigin, formatBytes } from "../../ChatUtilities.jsx";
+import { V as Toolbox_V } from "../../Toolbox.jsx";
+import { HostedUserProvider_y } from "../../account/HostedUserProvider.jsx";
+import JsCookieJsCookie from "js-cookie";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 export function ChatSnapshotsListView({
   chatID,
   onRequestCloudLogin,
@@ -12,15 +19,15 @@ export function ChatSnapshotsListView({
     [h, f] = React.useState([]),
     {
       cloudTokenPayload
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     p = !!cloudTokenPayload;
   return (React.useEffect(() => {
     p && chatID && (async () => {
       try {
         let t;
         r(true), x("");
-        let a = JsCookie.f.get("typingmindcloud_token"),
-          l = (0, ToolboxSection3.V)() ? "" : (0, ChatUtilitiesApi.resolveApiOrigin)();
+        let a = JsCookieJsCookie.get("typingmindcloud_token"),
+          l = Toolbox_V() ? "" : resolveApiOrigin();
         try {
           t = await fetch(l + `/api/sync-v2/chats/${chatID}/snapshots`, {
             headers: {
@@ -35,16 +42,16 @@ export function ChatSnapshotsListView({
         if (404 === t.status) return void f([]);
         if (t.status >= 400) {
           let e = await t.json(),
-            a = (0, SnapshotErrorTranslationsApi.f)(e.error);
-          if (a) return void x(LinguiCore.f._(a));
-          x(e.userMessage || LinguiCore.f._(U));
+            a = SnapshotErrorTranslations_f(e.error);
+          if (a) return void x(i18n._(a));
+          x(e.userMessage || i18n._(U));
           return;
         }
-        if (!t.ok) return void x(LinguiCore.f._(U));
+        if (!t.ok) return void x(i18n._(U));
         let i = await t.json();
         f(i.snapshots || []);
       } catch (error) {
-        x(LinguiCore.f._(U)), console.error(error);
+        x(i18n._(U)), console.error(error);
       } finally {
         r(false);
       }
@@ -55,13 +62,13 @@ export function ChatSnapshotsListView({
         {<p className={"text-sm text-red-500"}>{c}</p>}
       </div> : 0 === h.length ? <div className={"flex flex-col items-center justify-center gap-2 py-8 text-center"}>
         {[<p className={"text-sm text-slate-500 dark:text-slate-400"}>
-            {<LinguiReact.O id={"GPB6W-"} />}
+            {<Trans id={"GPB6W-"} />}
           </p>, <p className={"text-xs text-slate-400 dark:text-slate-500"}>
-            {<LinguiReact.O id={"S1f7ll"} />}
+            {<Trans id={"S1f7ll"} />}
           </p>]}
       </div> : <div className={"space-y-2"}>
         {[<div className={"text-sm text-slate-500 dark:text-slate-400 px-2"}>
-            {<LinguiReact.O id={"GsuenF"} values={{
+            {<Trans id={"GsuenF"} values={{
         0: h.length
       }} />}
           </div>, <div data-element-id={"chat-snapshots-list"} className={"flex flex-col divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px] overflow-y-auto"}>
@@ -72,16 +79,16 @@ export function ChatSnapshotsListView({
                       </span>, <span className={"text-slate-400 dark:text-slate-500"}>
                         {"•"}
                       </span>, <span className={"text-slate-500 dark:text-slate-400"}>
-                        {<LinguiReact.O id={"7dDfMK"} values={{
+                        {<Trans id={"7dDfMK"} values={{
               0: e.messagesCount || 0
             }} />}
                       </span>, <span className={"text-slate-400 dark:text-slate-500"}>
                         {"•"}
                       </span>, <span className={"text-slate-500 dark:text-slate-400"}>
-                        {(0, ChatUtilitiesApi.formatBytes)(e.size || 0)}
+                        {formatBytes(e.size || 0)}
                       </span>]}
                   </div>, <button data-element-id={"chat-snapshots-view-button"} type={"button"} onClick={() => onViewSnapshot?.(e.id)} className={"shrink-0 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"}>
-                    {<LinguiReact.O id={"jpctdh"} />}
+                    {<Trans id={"jpctdh"} />}
                   </button>]}
               </div>)}
           </div>]}
@@ -90,12 +97,12 @@ export function ChatSnapshotsListView({
           {<CloudFilledIcon className={"w-8 h-8 text-slate-400 dark:text-slate-500"} />}
         </div>, <div className={"space-y-2"}>
           {[<p className={"font-medium text-slate-900 dark:text-white"}>
-              {<LinguiReact.O id={"j1yyns"} />}
+              {<Trans id={"j1yyns"} />}
             </p>, <p className={"text-sm text-slate-500 dark:text-slate-400 max-w-xs"}>
-              {<LinguiReact.O id={"-sVqkY"} />}
+              {<Trans id={"-sVqkY"} />}
             </p>]}
         </div>, onRequestCloudLogin ? <button data-element-id={"chat-snapshots-cloud-login-button"} type={"button"} onClick={onRequestCloudLogin} className={"px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"}>
-            {<LinguiReact.O id={"c8Vv2J"} />}
+            {<Trans id={"c8Vv2J"} />}
           </button> : null]}
     </div>;
 }

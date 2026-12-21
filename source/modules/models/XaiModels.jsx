@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const XaiModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { XaiModelsApi };
+const XaiModels = t.exports;
+export { XaiModels as default };

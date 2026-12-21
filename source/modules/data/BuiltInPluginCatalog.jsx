@@ -4,8 +4,10 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
+const BuiltInPluginCatalog = t.exports;
 const BuiltInPluginCatalogApi = {
   ...t.exports,
-  default: t.exports
+  default: BuiltInPluginCatalog
 };
 export { BuiltInPluginCatalogApi };
+export { BuiltInPluginCatalog as default };

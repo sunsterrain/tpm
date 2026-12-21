@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const PerplexityModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { PerplexityModelsApi };
+const PerplexityModels = t.exports;
+export { PerplexityModels as default };

@@ -1,22 +1,32 @@
 import { renderSettingsDataCalculateButton } from "./DataSettingsViews/SettingsDataCalculateButton.jsx";
-import { eR, ChatRuntimeContextApi, LinguiReact, SyncResponseParserSection1, UserCharactersHookApi, useFolderList, InstalledPluginsHookApi, useKeyboardShortcuts, ChatUtilitiesApi, useDefaultModel, useDefaultSystemMessage, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles, useCustomModels, useLatestSeenUpdate, useHiddenButtons, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings, usePluginPresets, useCharacterSettings, usePromptSettings, useUserInstalledModelIDs, useExportSelections, HostedUserProviderApi, ChatStorageSection17 } from "../SettingsPanel.jsx";
+import { useFolderList, useKeyboardShortcuts, useDefaultModel, useDefaultSystemMessage, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles, useCustomModels, useLatestSeenUpdate, useHiddenButtons, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings, usePluginPresets, useCharacterSettings, usePromptSettings, useUserInstalledModelIDs, useExportSelections } from "../SettingsPanel.jsx";
+import { T as ChatStorage_T } from "../ChatStorage.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
+import { DefaultModelParametersHook_f } from "../providers/DefaultModelParametersHook.jsx";
+import { keyboardShortcuts as ChatUtilities_keyboardShortcuts, defaultModelId, defaultSystemPrompt, defaultUnpinnedActions, suggestedModelIds } from "../ChatUtilities.jsx";
+import { InstalledPluginsHook_f } from "../plugins/InstalledPluginsHook.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
+import { SyncResponseParser_f } from "../state/SyncResponseParser.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { i18n as CoreI18n } from "@lingui/core";
+import { useLingui } from "@lingui/react";
 import * as React from "react";
 import "object-sizeof";
 import "fast-json-stable-stringify";
 export const DataSettings = ({
   userDataStoreRef,
-  title = eR.f._({
+  title = CoreI18n._({
     id: "dPIVSq"
   }),
   onImportData,
   allowImportFromOpenAI,
   onViewArchivedChats
 }) => {
-  let d = (0, ChatRuntimeContextApi.s)(),
+  let d = ChatRuntimeContext_s(),
     {
       i18n
-    } = (0, LinguiReact.z)(),
-    [c, u] = (0, SyncResponseParserSection1.f)([]),
+    } = useLingui(),
+    [c, u] = SyncResponseParser_f([]),
     [x, m] = React.useState(null),
     [p, g] = React.useState(false),
     [b, j] = React.useState({
@@ -25,15 +35,15 @@ export const DataSettings = ({
       userPrompts: [],
       userCharacters: []
     }),
-    [v, y] = (0, UserCharactersHookApi.f)(null),
+    [v, y] = UserCharactersHook_f(null),
     [folderList, setFolderList] = useFolderList([]),
-    [k, O] = (0, InstalledPluginsHookApi.f)(null),
-    [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(ChatUtilitiesApi.keyboardShortcuts),
-    [defaultModel, setDefaultModel] = useDefaultModel(ChatUtilitiesApi.defaultModelId),
-    [defaultSystemMessage, setDefaultSystemMessage] = useDefaultSystemMessage(ChatUtilitiesApi.defaultSystemPrompt),
+    [k, O] = InstalledPluginsHook_f(null),
+    [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(ChatUtilities_keyboardShortcuts),
+    [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
+    [defaultSystemMessage, setDefaultSystemMessage] = useDefaultSystemMessage(defaultSystemPrompt),
     {
       defaultModelParameters
-    } = (0, DefaultModelParametersHookApi.f)(),
+    } = DefaultModelParametersHook_f(),
     [streaming2, setStreaming2] = useStreaming2(true),
     [automaticTitle2, setAutomaticTitle2] = useAutomaticTitle2(true),
     [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),
@@ -41,7 +51,7 @@ export const DataSettings = ({
     [userProfiles, setUserProfiles] = useUserProfiles([]),
     [customModels, setCustomModels] = useCustomModels([]),
     [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate(),
-    [hiddenButtons, setHiddenButtons] = useHiddenButtons(ChatUtilitiesApi.defaultUnpinnedActions),
+    [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions),
     [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true),
     [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID(""),
     [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey(""),
@@ -49,7 +59,7 @@ export const DataSettings = ({
     [pluginPresets] = usePluginPresets([]),
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
     [promptSettings, setPromptSettings] = usePromptSettings({}),
-    [userInstalledModelIDs] = useUserInstalledModelIDs(ChatUtilitiesApi.suggestedModelIds),
+    [userInstalledModelIDs] = useUserInstalledModelIDs(suggestedModelIds),
     [ec, eu] = React.useState(false),
     [ex, em] = React.useState(""),
     [exportSelections, setExportSelections] = useExportSelections({
@@ -69,13 +79,13 @@ export const DataSettings = ({
     [eL, eI] = React.useState(""),
     {
       clearAllLocalData
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     eT = async () => {
       let t = await userDataStoreRef.current.getAllChats({
         withArchived: true
       });
       return {
-        chats: await ChatStorageSection17.T.getChatsByIDs(t.map(e => e.id)),
+        chats: await ChatStorage_T.getChatsByIDs(t.map(e => e.id)),
         folders: folderList,
         userPrompts: c,
         userCharacters: v,
@@ -107,32 +117,32 @@ export const DataSettings = ({
     },
     eF = b.chats.reduce((e, t) => e + (t?.messages?.length || 0), 0),
     eP = [];
-  return c.length > 0 && eP.push(`<b>${eR.f._({
+  return c.length > 0 && eP.push(`<b>${CoreI18n._({
     id: "YVY9Iw",
     values: {
       0: c.length
     }
-  })}</b>`), k?.length > 0 && eP.push(`<b>${eR.f._({
+  })}</b>`), k?.length > 0 && eP.push(`<b>${CoreI18n._({
     id: "yxF19Y",
     values: {
       0: k.length
     }
-  })}</b>`), customModels.length > 0 && eP.push(`<b>${eR.f._({
+  })}</b>`), customModels.length > 0 && eP.push(`<b>${CoreI18n._({
     id: "ao4ihU",
     values: {
       0: customModels.length
     }
-  })}</b>`), v?.length > 0 && eP.push(`<b>${eR.f._({
+  })}</b>`), v?.length > 0 && eP.push(`<b>${CoreI18n._({
     id: "WOnzNW",
     values: {
       0: v.length
     }
-  })}</b>`), folderList.length > 0 && eP.push(`<b>${eR.f._({
+  })}</b>`), folderList.length > 0 && eP.push(`<b>${CoreI18n._({
     id: "Ftz_t9",
     values: {
       0: folderList.length
     }
-  })}</b>`), eP.push(eR.f._({
+  })}</b>`), eP.push(CoreI18n._({
     id: "FFdlNU",
     values: {
       0: b.chats.length,

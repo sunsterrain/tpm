@@ -129,8 +129,5 @@ t.exports = [{
   welcomeMessage: "Hello, I'm a customer support agent. How may I assist you today?",
   categories: ["Customer Support"]
 }];
-const CustomerSupportAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { CustomerSupportAgentsApi };
+const CustomerSupportAgents = t.exports;
+export { CustomerSupportAgents as default };

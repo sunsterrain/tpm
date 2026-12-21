@@ -80,8 +80,5 @@ t.exports = [{
   }],
   categories: ["Language Learning"]
 }];
-const LanguageLearningAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { LanguageLearningAgentsApi };
+const LanguageLearningAgents = t.exports;
+export { LanguageLearningAgents as default };

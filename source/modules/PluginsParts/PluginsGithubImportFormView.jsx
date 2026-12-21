@@ -1,14 +1,17 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { LinguiReact, PluginImportAndValidationApi, AccountFormStylesApi } from "../Plugins.jsx";
+import "../Plugins.jsx";
+import { AccountFormStyles_w } from "../ui/AccountFormStyles.jsx";
+import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export const PluginsGithubImportFormView = ({
   onSuccess
 }) => {
   let {
       _: a
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [l, i] = React.useState(""),
     [o, c] = React.useState(""),
     [u, m] = React.useState(false),
@@ -16,7 +19,7 @@ export const PluginsGithubImportFormView = ({
       t.preventDefault();
       try {
         c(""), m(true);
-        let t = await (0, PluginImportAndValidationApi.fetchPluginFromGithub)(l);
+        let t = await (0, PluginImportAndValidation.fetchPluginFromGithub)(l);
         onSuccess(t);
       } catch (error) {
         console.error(error), c(a({
@@ -28,11 +31,11 @@ export const PluginsGithubImportFormView = ({
     };
   return <form data-element-id={"plugins-github-import-form"} onSubmit={p} className={"mt-2 space-y-2"}>
       {[<div className={"flex flex-col sm:flex-row sm:items-center gap-2"}>
-          {[<StyledTextInput data-element-id={"plugin-url-input"} name={"url"} required={true} pattern={PluginImportAndValidationApi.GITHUB_PLUGIN_REGEX.source} placeholder={a({
+          {[<StyledTextInput data-element-id={"plugin-url-input"} name={"url"} required={true} pattern={PluginImportAndValidation.GITHUB_PLUGIN_REGEX.source} placeholder={a({
         id: "c6C22d"
       })} value={l} onChange={e => i(e.target.value)} disabled={u} />, <ThemedButton type={"submit"} disabled={u} data-element-id={"continue-import-plugin-button"} className={"shrink-0"}>
-              {[u ? <LoadingSpinner className={"w-4 h-4"} /> : null, <span>{<LinguiReact.O id={"KhmHXQ"} />}</span>]}
+              {[u ? <LoadingSpinner className={"w-4 h-4"} /> : null, <span>{<Trans id={"KhmHXQ"} />}</span>]}
             </ThemedButton>]}
-        </div>, o ? <div className={AccountFormStylesApi.w}>{o}</div> : null]}
+        </div>, o ? <div className={AccountFormStyles_w}>{o}</div> : null]}
     </form>;
 };

@@ -1,5 +1,6 @@
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { SharedEnvironmentApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
 export function createLicensePlans() {
   return [{
     id: "standard",
@@ -25,7 +26,7 @@ export function createLicensePlans() {
       className: "w-6 h-6 shrink-0 text-purple-500 dark:text-purple-400"
     }),
     price: 39,
-    paddlePriceID: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_STANDARD_PRICE_ID,
+    paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_STANDARD_PRICE_ID,
     features: [{
       name: {
         id: "xpoKGG"
@@ -80,7 +81,7 @@ export function createLicensePlans() {
       className: "w-6 h-6 shrink-0 text-yellow-500 dark:text-yellow-400"
     }),
     price: 79,
-    paddlePriceID: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_EXTENDED_PRICE_ID,
+    paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_EXTENDED_PRICE_ID,
     features: [{
       name: {
         id: "AD2cb3"
@@ -137,7 +138,7 @@ export function createLicensePlans() {
     }, {
       className: "w-6 h-6 shrink-0 text-sky-500 dark:text-sky-400"
     }),
-    paddlePriceID: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_PREMIUM_PRICE_ID,
+    paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_PREMIUM_PRICE_ID,
     features: [{
       name: {
         id: "G18e0q"

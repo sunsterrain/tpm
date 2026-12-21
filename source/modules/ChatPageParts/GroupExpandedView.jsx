@@ -1,5 +1,9 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import { Translation, MessageContentSection1, ChatUtilitiesApi, ApplicationConstantsApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { ApplicationConstants_D } from "../state/ApplicationConstants.jsx";
+import { tryParseJson } from "../ChatUtilities.jsx";
+import { k as MessageContent_k } from "../MessageContent.jsx";
+import { useLingui } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function GroupExpandedView({
   group,
@@ -12,7 +16,7 @@ export function GroupExpandedView({
     r,
     {
       _: l
-    } = (0, Translation.z)(),
+    } = useLingui(),
     o = new Date(group.startedAt).getTime(),
     d = new Date(group.finishedAt).getTime() - o,
     c = null != group.startedAt && null != group.finishedAt && Number.isFinite(d) && d > 0,
@@ -31,12 +35,12 @@ export function GroupExpandedView({
     j = null;
   if (b) {
     let t = group.parts.findLast(e => "tools" === e.renderOnly);
-    j = (0, MessageContentSection1.k)(t?.message).at(-1);
+    j = MessageContent_k(t?.message).at(-1);
   }
   let v = j && lookupPluginByCallParam?.(j),
     w = v?.title,
-    y = (0, ChatUtilitiesApi.tryParseJson)(j?.function?.arguments),
-    k = y?.task_description || y?.[ApplicationConstantsApi.D],
+    y = tryParseJson(j?.function?.arguments),
+    k = y?.task_description || y?.[ApplicationConstants_D],
     N = "string" == typeof k && k.trim().length > 0;
   r = group.active ? m || f ? l({
     id: "-VqsyR"

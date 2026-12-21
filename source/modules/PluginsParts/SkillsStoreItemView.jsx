@@ -1,7 +1,9 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { PluginIconApi, LinguiReact } from "../Plugins.jsx";
+import "../Plugins.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { Trans } from "@lingui/react";
 export function SkillsStoreItemView({
   plugin,
   installed,
@@ -16,7 +18,7 @@ export function SkillsStoreItemView({
       {[<div className={"flex items-center justify-between overflow-hidden gap-4"}>
           {[<div className={"flex items-center justify-start gap-4 w-full"}>
               {[<div className={"flex-shrink-0"}>
-                  {<PluginIconApi.f plugin={plugin} size={"medium"} />}
+                  {<PluginIcon_f plugin={plugin} size={"medium"} />}
                 </div>, <div className={"w-full space-y-1"}>
                   {[<p className={"text-sm font-semibold line-clamp-2"}>
                       {plugin.title}
@@ -33,7 +35,7 @@ export function SkillsStoreItemView({
               </p> : <button data-element-id={"skills-store-item-install-button"} onClick={e => {
         e.stopPropagation(), installing || onInstallClick();
       }} disabled={installing} className={"hover:bg-slate-900/20 active:bg-slate-900/25 disabled:bg-transparent disabled:cursor-default disabled:text-slate-500 dark:disabled:text-slate-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 px-3 h-9 text-sm font-semibold flex items-center justify-center gap-2 border rounded-lg whitespace-nowrap"}>
-                {installing ? <LoadingSpinner /> : <LinguiReact.O id={"TKQ7K-"} />}
+                {installing ? <LoadingSpinner /> : <Trans id={"TKQ7K-"} />}
               </button>}
           </div>]}
     </div>;

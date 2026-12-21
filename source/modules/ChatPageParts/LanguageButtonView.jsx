@@ -1,5 +1,12 @@
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
-import { Translation, ChatRuntimeContextApi, LocaleCookieApi, SupportedLocaleCatalogApi, hn, AccountLocaleAndAuthIconsApi, RuntimeEnvironmentApi, m8, LocaleView, DialogApi } from "../ChatPage.jsx";
+import { hn, m8, LocaleView } from "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { RuntimeEnvironment_m } from "../state/RuntimeEnvironment.jsx";
+import { e as AccountLocaleAndAuthIcons_e, _ as AccountLocaleAndAuthIcons__ } from "../i18n/AccountLocaleAndAuthIcons.jsx";
+import SupportedLocaleCatalog from "../data/SupportedLocaleCatalog.jsx";
+import { LocaleCookie_D } from "../LocaleCookie.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LanguageOptionView } from "./LanguageOptionView.jsx";
@@ -9,14 +16,14 @@ export function LanguageButtonView({
 }) {
   let {
       _: s
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [a, n] = React.useState(false),
     [i, r] = React.useState(null),
     {
       enabledLanguages
-    } = (0, ChatRuntimeContextApi.s)().serverHostConfig || {},
-    o = (0, LocaleCookieApi.D)() || "en",
-    d = (languages || enabledLanguages || SupportedLocaleCatalogApi.default).map(e => ({
+    } = ChatRuntimeContext_s().serverHostConfig || {},
+    o = LocaleCookie_D() || "en",
+    d = (languages || enabledLanguages || SupportedLocaleCatalog).map(e => ({
       nativeName: hn[e.locale],
       ...e
     })),
@@ -26,11 +33,11 @@ export function LanguageButtonView({
       n(e), e || r(null);
     },
     p = async e => {
-      (0, AccountLocaleAndAuthIconsApi.e)(e), await (0, AccountLocaleAndAuthIconsApi._)(e);
+      AccountLocaleAndAuthIcons_e(e), await AccountLocaleAndAuthIcons__(e);
     },
     f = async e => {
       if (e === o) {
-        m(false), (0, RuntimeEnvironmentApi.m)(window.location.origin) && (0, AccountLocaleAndAuthIconsApi.e)(e), await (0, AccountLocaleAndAuthIconsApi._)(e);
+        m(false), RuntimeEnvironment_m(window.location.origin) && AccountLocaleAndAuthIcons_e(e), await AccountLocaleAndAuthIcons__(e);
         return;
       }
       r(e), await p(e), window.location.reload();
@@ -47,7 +54,7 @@ export function LanguageButtonView({
           id: "vXIe7J"
         })}
               </span>]}
-          </button>, <DialogApi.f data-element-id={"language-dialog"} open={a} setOpen={m} title={s({
+          </button>, <Dialog_f data-element-id={"language-dialog"} open={a} setOpen={m} title={s({
       id: "MHm_fc"
     })} wide2={true}>
           {<div className={"@container mt-5"}>
@@ -55,6 +62,6 @@ export function LanguageButtonView({
                   {c.map(e => <LanguageOptionView language={e} selected={e.locale === o} switching={e.locale === i} onSelect={f} key={e.locale} />)}
                 </div>}
             </div>}
-        </DialogApi.f>]}
+        </Dialog_f>]}
     </ReactJsxRuntime.Fragment>;
 }

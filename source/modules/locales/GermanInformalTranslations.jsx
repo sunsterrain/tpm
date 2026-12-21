@@ -6,8 +6,9 @@ const exports = n.exports;
 n.exports = {
   messages: catalogData
 };
+const GermanInformalTranslations = n.exports;
 const GermanInformalTranslationsApi = {
   ...n.exports,
-  default: n.exports
+  default: GermanInformalTranslations
 };
 export { GermanInformalTranslationsApi };

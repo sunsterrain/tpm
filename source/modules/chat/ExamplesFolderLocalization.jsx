@@ -1,18 +1,9 @@
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"]
-};
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-let ExamplesFolderLocalizationApi;
-var LinguiCore = LinguiCoreImport,
-  ChatUtilitiesApi = ChatUtilitiesApiImport;
+import { i18n } from "@lingui/core";
+import { examplesFolderId } from "../ChatUtilities.jsx";
 let n = "Examples";
-ExamplesFolderLocalizationApi = {
-  o: n,
-  b: function (e) {
-    return e?.id === ChatUtilitiesApi.Hp && e?.title === n ? LinguiCore.f._({
-      id: "hFthoo"
-    }) : e?.title;
-  }
-};
-export { ExamplesFolderLocalizationApi };
+function ExamplesFolderLocalization_b(e) {
+  return e?.id === examplesFolderId && e?.title === n ? i18n._({
+    id: "hFthoo"
+  }) : e?.title;
+}
+export { ExamplesFolderLocalization_b, n as o };

@@ -1,7 +1,6 @@
 import { StackedDocumentsIcon } from "./icons/StackedDocumentsIcon.jsx";
 import { ScrollIcon } from "./icons/ScrollIcon.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
+import "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
   T: LinguiReactPackage["I18nProvider"],
@@ -30,70 +29,66 @@ const RadixUiReactScrollAreaImport = {
   w: RadixUiReactScrollAreaPackage["ScrollAreaThumb"],
   $: RadixUiReactScrollAreaPackage["ScrollAreaScrollbar"]
 };
-import { ThemedButtonApi as ThemedButtonApiImport } from "./ui/ThemedButton.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import * as ReactDomPackage from "react-dom";
-const ReactDomImport = ReactDomPackage;
-import * as HeadlessuiReactPackage2 from "@headlessui/react";
-const HeadlessuiReactImport2 = HeadlessuiReactPackage2;
+import "./ui/ThemedButton.jsx";
+import * as React from "react";
+import "react-dom";
+import * as HeadlessuiReactImport2 from "@headlessui/react";
 import * as HeadlessuiReactPackage3 from "@headlessui/react";
 const HeadlessuiReactImport3 = {
   I: HeadlessuiReactPackage3["Transition"],
   p: HeadlessuiReactPackage3["TransitionChild"]
 };
-import { ResolvedImageAndCharacterAvatarApi as ResolvedImageAndCharacterAvatarApiImport } from "./attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { ConfirmationButtonApi as ConfirmationButtonApiImport } from "./ui/ConfirmationButton.jsx";
-import { DynamicContextEndpointEditorApi as DynamicContextEndpointEditorApiImport } from "./agents/DynamicContextEndpointEditor.jsx";
+import "./attachments/ResolvedImageAndCharacterAvatar.jsx";
+import "./ui/ConfirmationButton.jsx";
+import "./agents/DynamicContextEndpointEditor.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
-import { PluginIconApi as PluginIconApiImport } from "./plugins/PluginIcon.jsx";
-import { PromptTagsInputApi as PromptTagsInputApiImport } from "./agents/PromptTagsInput.jsx";
+import "./plugins/PluginIcon.jsx";
+import "./agents/PromptTagsInput.jsx";
 import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
 import * as DateFnsPackage from "date-fns";
 const DateFnsImport = {
   f: DateFnsPackage["formatDistanceToNow"]
 };
-import { ModelResponseApi as ModelResponseApiImport } from "./ModelResponse.jsx";
+import "./ModelResponse.jsx";
 import * as ReactHotToastPackage from "react-hot-toast";
 const ReactHotToastImport = {
   K: ReactHotToastPackage["Toaster"],
   c: ReactHotToastPackage["toast"],
   U: ReactHotToastPackage["toast"]
 };
-import { ReactIconsLargeSolidPackApi as ReactIconsLargeSolidPackApiImport } from "./icons/ReactIconsLargeSolidPack.jsx";
+import "./icons/ReactIconsLargeSolidPack.jsx";
 import * as ReactIconsPackage from "react-icons";
 const ReactIconsImport = {
   f: ReactIconsPackage["GenIcon"]
 };
-import { ReactIconsFiveGlyphPackApi as ReactIconsFiveGlyphPackApiImport } from "./icons/ReactIconsFiveGlyphPack.jsx";
-import { DynamicContextEndpointEditorSection1 as DynamicContextEndpointEditorSection1Import } from "./agents/DynamicContextEndpointEditor.jsx";
-import { ReactIconsStrokePackApi as ReactIconsStrokePackApiImport } from "./icons/ReactIconsStrokePack.jsx";
+import "./icons/ReactIconsFiveGlyphPack.jsx";
+import "./icons/ReactIconsStrokePack.jsx";
 import * as ReactTextareaAutosizePackage from "react-textarea-autosize";
 const ReactTextareaAutosizeImport = {
   f: ReactTextareaAutosizePackage["default"]
 };
-import { RadialSpinnerIconApi as RadialSpinnerIconApiImport } from "./icons/RadialSpinnerIcon.jsx";
-import { ChatStorageSection14 as ChatStorageSection14Import } from "./ChatStorage.jsx";
-import { PinOutlineIconApi as PinOutlineIconApiImport } from "./icons/PinOutlineIcon.jsx";
-import { PinFilledIconApi as PinFilledIconApiImport } from "./icons/PinFilledIcon.jsx";
-import { ShuffleIconApi as ShuffleIconApiImport } from "./icons/ShuffleIcon.jsx";
+import "./icons/RadialSpinnerIcon.jsx";
+import "./icons/PinOutlineIcon.jsx";
+import "./icons/PinFilledIcon.jsx";
+import "./icons/ShuffleIcon.jsx";
 import { UsageLimitUtilitiesSection1 as UsageLimitUtilitiesSection1Import } from "./providers/UsageLimitUtilities.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
+import { UsageLimitUtilities_N, W as UsageLimitUtilities_W, UsageLimitUtilities_o } from "./providers/UsageLimitUtilities.jsx";
+import "./state/ApplicationConstants.jsx";
 import { ChatStorageSection8 as ChatStorageSection8Import } from "./ChatStorage.jsx";
 import { ChatUtilitiesSection1 as ChatUtilitiesSection1Import } from "./ChatUtilities.jsx";
-import { LocalStateApi as LocalStateApiImport } from "./LocalState.jsx";
+import { LocalState_f } from "./LocalState.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
+import { joinClassNames, characterAvatarPaths, $N as ChatUtilities_$N } from "./ChatUtilities.jsx";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
-import { TrainingDataFileUploaderApi as TrainingDataFileUploaderApiImport } from "./attachments/TrainingDataFileUploader.jsx";
-import { AttachmentAndImageViewerApi as AttachmentAndImageViewerApiImport } from "./chat/AttachmentAndImageViewer.jsx";
-import { ElevenLabsSpeechSettingsApi as ElevenLabsSpeechSettingsApiImport } from "./audio/ElevenLabsSpeechSettings.jsx";
-import { OpenAISpeechSettingsApi as OpenAISpeechSettingsApiImport } from "./audio/OpenAISpeechSettings.jsx";
-import { BrowserSpeechSettingsApi as BrowserSpeechSettingsApiImport } from "./audio/BrowserSpeechSettings.jsx";
-import { SpeechPlayerApi as SpeechPlayerApiImport } from "./audio/SpeechPlayer.jsx";
+import "./chat/AttachmentAndImageViewer.jsx";
+import "./audio/ElevenLabsSpeechSettings.jsx";
+import "./audio/OpenAISpeechSettings.jsx";
+import "./audio/BrowserSpeechSettings.jsx";
+import "./audio/SpeechPlayer.jsx";
 import { LabeledToggleSwitchApi as LabeledToggleSwitchApiImport } from "./ui/LabeledToggleSwitch.jsx";
-import { ImageUploaderApi as ImageUploaderApiImport } from "./attachments/ImageUploader.jsx";
-import { ModelParametersEditorApi as ModelParametersEditorApiImport } from "./providers/ModelParametersEditor.jsx";
-import { DialogApi as DialogApiImport } from "./Dialog.jsx";
+import "./attachments/ImageUploader.jsx";
+import "./providers/ModelParametersEditor.jsx";
+import { Dialog_f } from "./Dialog.jsx";
 import * as HeadlessuiReactPackage4 from "@headlessui/react";
 const HeadlessuiReactImport4 = {
   N: HeadlessuiReactPackage4["Dialog"],
@@ -102,54 +97,46 @@ const HeadlessuiReactImport4 = {
   F: HeadlessuiReactPackage4["DialogTitle"]
 };
 import { PrefixedSelectApi as PrefixedSelectApiImport } from "./ui/PrefixedSelect.jsx";
-import { StyledTextInputApi as StyledTextInputApiImport } from "./ui/StyledTextInput.jsx";
-import { ChatStorageSection13 as ChatStorageSection13Import } from "./ChatStorage.jsx";
-import { TrashIconApi as TrashIconApiImport } from "./icons/TrashIcon.jsx";
-import { AccountFormStylesApi as AccountFormStylesApiImport } from "./ui/AccountFormStyles.jsx";
-import { SessionApi as SessionApiImport } from "./Session.jsx";
-import { SkillArchiveUtilitiesApi as SkillArchiveUtilitiesApiImport } from "./agents/SkillArchiveUtilities.jsx";
-import { UserCharactersHookApi as UserCharactersHookApiImport } from "./agents/UserCharactersHook.jsx";
+import "./ui/StyledTextInput.jsx";
+import "./icons/TrashIcon.jsx";
+import "./ui/AccountFormStyles.jsx";
+import "./Session.jsx";
+import "./agents/SkillArchiveUtilities.jsx";
+import "./agents/UserCharactersHook.jsx";
 import * as JsCookiePackage from "js-cookie";
 const JsCookieImport = {
   f: JsCookiePackage["default"]
 };
-import { ListLayoutIconApi as ListLayoutIconApiImport } from "./icons/ListLayoutIcon.jsx";
-import { CopyIconApi as CopyIconApiImport } from "./icons/CopyIcon.jsx";
-import { ClockSearchAndUtilityIconsSection6 as ClockSearchAndUtilityIconsSection6Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { HostedUserProviderApi as HostedUserProviderApiImport } from "./account/HostedUserProvider.jsx";
-import { GridIconApi as GridIconApiImport } from "./icons/GridIcon.jsx";
-import { EditPencilIconApi as EditPencilIconApiImport } from "./icons/EditPencilIcon.jsx";
-import { SearchInputApi as SearchInputApiImport } from "./ui/SearchInput.jsx";
-import { BuiltInAgentRegistryApi as BuiltInAgentRegistryApiImport } from "./agents/BuiltInAgentRegistry.jsx";
-import { InteractionHooksApi as InteractionHooksApiImport } from "./ui/InteractionHooks.jsx";
+import "./icons/ListLayoutIcon.jsx";
+import "./icons/CopyIcon.jsx";
+import "./icons/ClockSearchAndUtilityIcons.jsx";
+import "./account/HostedUserProvider.jsx";
+import "./icons/GridIcon.jsx";
+import "./icons/EditPencilIcon.jsx";
+import "./ui/SearchInput.jsx";
+import "./agents/BuiltInAgentRegistry.jsx";
+import "./ui/InteractionHooks.jsx";
 import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./agents/MemoryCommandRuntime.jsx";
-import { MemoryCommandRuntimeSection5 as MemoryCommandRuntimeSection5Import } from "./agents/MemoryCommandRuntime.jsx";
-import { LabeledCheckboxApi as LabeledCheckboxApiImport } from "./ui/LabeledCheckbox.jsx";
-import { CheckIconApi as CheckIconApiImport } from "./icons/CheckIcon.jsx";
-import { ChecklistIconApi as ChecklistIconApiImport } from "./icons/ChecklistIcon.jsx";
-import { TrainingDataFileUploaderSection1 as TrainingDataFileUploaderSection1Import } from "./attachments/TrainingDataFileUploader.jsx";
-import { BookmarkRibbonIconSection1 as BookmarkRibbonIconSection1Import } from "./icons/BookmarkRibbonIcon.jsx";
-import { ScrollIconApi as ScrollIconApiImport } from "./icons/ScrollIcon.jsx";
-import { StackedDocumentsIconApi as StackedDocumentsIconApiImport } from "./icons/StackedDocumentsIcon.jsx";
-import { RightToLeftLayoutUtilitiesApi as RightToLeftLayoutUtilitiesApiImport } from "./i18n/RightToLeftLayoutUtilities.jsx";
-import { StorageApi as StorageApiImport } from "./Storage.jsx";
-import { ReactIconsSevenGlyphPackApi as ReactIconsSevenGlyphPackApiImport } from "./icons/ReactIconsSevenGlyphPack.jsx";
+import "./ui/LabeledCheckbox.jsx";
+import "./icons/CheckIcon.jsx";
+import "./icons/ChecklistIcon.jsx";
+import { TrainingDataFileUploader_f } from "./attachments/TrainingDataFileUploader.jsx";
+import { BookmarkRibbonIcon_f } from "./icons/BookmarkRibbonIcon.jsx";
+import "./i18n/RightToLeftLayoutUtilities.jsx";
+import "./Storage.jsx";
+import "./icons/ReactIconsSevenGlyphPack.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
-import { InstalledModelsHookApi as InstalledModelsHookApiImport } from "./providers/InstalledModelsHook.jsx";
+import "./providers/InstalledModelsHook.jsx";
 let AgentsApi;
 let t;
 let s;
 let i;
 let a;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
 var LinguiReact = LinguiReactImport;
 var LinguiCore = LinguiCoreImport;
 var HeadlessuiReact = HeadlessuiReactImport;
 var HeroiconsReact24Outline = HeroiconsReact24OutlineImport;
 var RadixUiReactScrollArea = RadixUiReactScrollAreaImport;
-var ThemedButtonApi = ThemedButtonApiImport;
-var React = ReactImport;
-var ReactDom = ReactDomImport;
 var {
   Listbox: HeadlessuiReact2,
   ListboxButton: HeadlessuiReact3,
@@ -160,17 +147,10 @@ var {
 var HeadlessuiReact7 = HeadlessuiReactImport3;
 import { createAgentsView } from "./AgentsParts/AgentsView.jsx";
 let AgentsView = createAgentsView();
-var ResolvedImageAndCharacterAvatarApi = ResolvedImageAndCharacterAvatarApiImport;
-var ConfirmationButtonApi = ConfirmationButtonApiImport;
-var DynamicContextEndpointEditorApi = DynamicContextEndpointEditorApiImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var PluginIconApi = PluginIconApiImport;
-var PromptTagsInputApi = PromptTagsInputApiImport;
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 var DateFns = DateFnsImport;
-var ModelResponseApi = ModelResponseApiImport;
 var ReactHotToast = ReactHotToastImport;
-var ReactIconsLargeSolidPackApi = ReactIconsLargeSolidPackApiImport;
 var ReactIcons = ReactIconsImport;
 function AgentsView2(e) {
   return (0, ReactIcons.f)({
@@ -191,21 +171,11 @@ function AgentsView2(e) {
     }]
   })(e);
 }
-var ReactIconsFiveGlyphPackApi = ReactIconsFiveGlyphPackApiImport;
-var DynamicContextEndpointEditorSection1 = DynamicContextEndpointEditorSection1Import;
 import "./AgentsParts/MagicWandIcon.jsx";
-var ReactIconsStrokePackApi = ReactIconsStrokePackApiImport;
 var ReactTextareaAutosize = ReactTextareaAutosizeImport;
-var RadialSpinnerIconApi = RadialSpinnerIconApiImport;
-var ChatStorageSection14 = ChatStorageSection14Import;
-var PinOutlineIconApi = PinOutlineIconApiImport;
-var PinFilledIconApi = PinFilledIconApiImport;
-var ShuffleIconApi = ShuffleIconApiImport;
 var UsageLimitUtilitiesSection1 = UsageLimitUtilitiesSection1Import;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
 var ChatStorageSection8 = ChatStorageSection8Import;
 var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
-var LocalStateApi = LocalStateApiImport;
 let handleTagsOrgUserGroups = ({
   tags,
   orgUserGroups
@@ -231,19 +201,13 @@ new Intl.NumberFormat("en-US", {
 });
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var TrainingDataFileUploaderApi = TrainingDataFileUploaderApiImport;
-var AttachmentAndImageViewerApi = AttachmentAndImageViewerApiImport;
-var ElevenLabsSpeechSettingsApi = ElevenLabsSpeechSettingsApiImport;
-var OpenAISpeechSettingsApi = OpenAISpeechSettingsApiImport;
-var BrowserSpeechSettingsApi = BrowserSpeechSettingsApiImport;
-var SpeechPlayerApi = SpeechPlayerApiImport;
 var LabeledToggleSwitchApi = LabeledToggleSwitchApiImport;
 import "./AgentsParts/SettingsCharacterSpeechSourceSelectView.jsx";
 import "./AgentsParts/AgentsWidgetDirectUrlLinkView.jsx";
 function AgentsView3({
   className
 }) {
-  return <svg className={(0, ChatUtilitiesApi.joinClassNames)(className || "w-5 h-5")} stroke={"currentColor"} fill={"url(#grad456)"} strokeWidth={"0"} viewBox={"0 0 512 512"} xmlns={"http://www.w3.org/2000/svg"}>
+  return <svg className={joinClassNames(className || "w-5 h-5")} stroke={"currentColor"} fill={"url(#grad456)"} strokeWidth={"0"} viewBox={"0 0 512 512"} xmlns={"http://www.w3.org/2000/svg"}>
       {[<defs>
           {<linearGradient id={"grad456"} x1={"0%"} y1={"0%"} x2={"100%"} y2={"100%"}>
               {[<stop offset={"0%"} style={{
@@ -257,9 +221,6 @@ function AgentsView3({
         </defs>, <path d={"M256 288c79.5 0 144-64.5 144-144S335.5 0 256 0 112 64.5 112 144s64.5 144 144 144zm128 32h-55.1c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16H128C57.3 320 0 377.3 0 448v16c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48v-16c0-70.7-57.3-128-128-128z"} />]}
     </svg>;
 }
-var ImageUploaderApi = ImageUploaderApiImport;
-var ModelParametersEditorApi = ModelParametersEditorApiImport;
-var DialogApi = DialogApiImport;
 var HeadlessuiReact8 = HeadlessuiReactImport4;
 function UsedByLimitsView({
   usedByLimits
@@ -273,38 +234,34 @@ function UsedByLimitsView({
     </ul>;
 }
 var PrefixedSelectApi = PrefixedSelectApiImport;
-var StyledTextInputApi = StyledTextInputApiImport;
-var ChatStorageSection13 = ChatStorageSection13Import;
-var TrashIconApi = TrashIconApiImport;
-var AccountFormStylesApi = AccountFormStylesApiImport;
-let tN = [UsageLimitUtilitiesSection1.N.HOUR, UsageLimitUtilitiesSection1.N.DAY, UsageLimitUtilitiesSection1.N.MONTH];
+let tN = [UsageLimitUtilities_N.HOUR, UsageLimitUtilities_N.DAY, UsageLimitUtilities_N.MONTH];
 let tw = [{
-  limitBy: UsageLimitUtilitiesSection1.W.MESSAGES_BY_TIME,
-  limitCheckIn: UsageLimitUtilitiesSection1.o.PERIOD,
+  limitBy: UsageLimitUtilities_W.MESSAGES_BY_TIME,
+  limitCheckIn: UsageLimitUtilities_o.PERIOD,
   label: {
     id: "gHFvtg"
   },
   defaultQuantity: 25,
   defaultTimeValue: 3
 }, {
-  limitBy: UsageLimitUtilitiesSection1.W.TOKENS_BY_TIME,
-  limitCheckIn: UsageLimitUtilitiesSection1.o.PERIOD,
+  limitBy: UsageLimitUtilities_W.TOKENS_BY_TIME,
+  limitCheckIn: UsageLimitUtilities_o.PERIOD,
   label: {
     id: "WOr-hW"
   },
   defaultQuantity: 1e4,
   defaultTimeValue: 1
 }, {
-  limitBy: UsageLimitUtilitiesSection1.W.CHARACTERS_BY_MESSAGE_AND_TIME,
-  limitCheckIn: UsageLimitUtilitiesSection1.o.PERIOD,
+  limitBy: UsageLimitUtilities_W.CHARACTERS_BY_MESSAGE_AND_TIME,
+  limitCheckIn: UsageLimitUtilities_o.PERIOD,
   label: {
     id: "87RRXI"
   },
   defaultQuantity: 2e4,
   defaultTimeValue: 1
 }, {
-  limitBy: UsageLimitUtilitiesSection1.W.CHARACTERS_BY_MESSAGE,
-  limitCheckIn: UsageLimitUtilitiesSection1.o.EVERYTIME,
+  limitBy: UsageLimitUtilities_W.CHARACTERS_BY_MESSAGE,
+  limitCheckIn: UsageLimitUtilities_o.EVERYTIME,
   label: {
     id: "ef61Lo"
   },
@@ -322,12 +279,12 @@ let tE = {
 };
 let tT = "ADD_NEW_LIMIT_GROUP_OPTION";
 import "./AgentsParts/AdminLimitsAssignedLimitItemView.jsx";
-let useModelToAutoFillCharacter = (0, LocalStateApi.f)("useModelToAutoFillCharacter");
+let useModelToAutoFillCharacter = LocalState_f("useModelToAutoFillCharacter");
 let tL = {
   id: "x2knav"
 };
 function tM() {
-  let e = ChatUtilitiesApi.z0[Math.floor(Math.random() * ChatUtilitiesApi.z0.length)];
+  let e = characterAvatarPaths[Math.floor(Math.random() * characterAvatarPaths.length)];
   return e && e.startsWith("/assets/ai-characters") ? window.location.origin + e : e;
 }
 let tR = {
@@ -346,7 +303,7 @@ let tR = {
   isExcludedForUserTags: false,
   defaultModel: null,
   isEnforceDefaultModel: false,
-  trainingDataAcessibility: ChatUtilitiesApi.$N.NONE,
+  trainingDataAcessibility: ChatUtilities_$N.NONE,
   trainingDataTags: [],
   isEnforceAssignedPlugins: false,
   assignedPlugins: {},
@@ -358,14 +315,7 @@ let tR = {
   trainingFiles: []
 };
 import "./AgentsParts/AgentEditor.jsx";
-var SessionApi = SessionApiImport;
-var SkillArchiveUtilitiesApi = SkillArchiveUtilitiesApiImport;
-var UserCharactersHookApi = UserCharactersHookApiImport;
 var JsCookie = JsCookieImport;
-var ListLayoutIconApi = ListLayoutIconApiImport;
-var CopyIconApi = CopyIconApiImport;
-var ClockSearchAndUtilityIconsSection6 = ClockSearchAndUtilityIconsSection6Import;
-var HostedUserProviderApi = HostedUserProviderApiImport;
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -378,7 +328,6 @@ function WidthHeightView({
         </g>}
     </svg>;
 }
-var GridIconApi = GridIconApiImport;
 function WidthHeightView2({
   className = "",
   width = "18px",
@@ -391,15 +340,7 @@ function WidthHeightView2({
         </g>}
     </svg>;
 }
-var EditPencilIconApi = EditPencilIconApiImport;
-var SearchInputApi = SearchInputApiImport;
-var BuiltInAgentRegistryApi = BuiltInAgentRegistryApiImport;
-var InteractionHooksApi = InteractionHooksApiImport;
 MemoryCommandRuntimeApiImport;
-var MemoryCommandRuntimeSection5 = MemoryCommandRuntimeSection5Import;
-var LabeledCheckboxApi = LabeledCheckboxApiImport;
-var CheckIconApi = CheckIconApiImport;
-var ChecklistIconApi = ChecklistIconApiImport;
 import { AgentsStoreSelectAllCheckboxView } from "./AgentsParts/AgentsStoreSelectAllCheckboxView.jsx";
 function AgentsStoreDialogView({
   open,
@@ -407,16 +348,12 @@ function AgentsStoreDialogView({
   onSelected,
   installedIDs
 }) {
-  return <DialogApi.f data-element-id={"agents-store-dialog"} open={open} setOpen={setOpen} max3={true} showCloseButton={false} position={"top"}>
+  return <Dialog_f data-element-id={"agents-store-dialog"} open={open} setOpen={setOpen} max3={true} showCloseButton={false} position={"top"}>
       {<AgentsStoreSelectAllCheckboxView installedIDs={installedIDs} onSelected={e => {
       onSelected(e), setOpen(false);
     }} />}
-    </DialogApi.f>;
+    </Dialog_f>;
 }
-var TrainingDataFileUploaderSection1 = TrainingDataFileUploaderSection1Import;
-var BookmarkRibbonIconSection1 = BookmarkRibbonIconSection1Import;
-var ScrollIconApi = ScrollIconApiImport;
-var StackedDocumentsIconApi = StackedDocumentsIconApiImport;
 let t3 = [{
   icon: function ({
     className = "",
@@ -433,7 +370,7 @@ let t3 = [{
   label: <LinguiReact.O id={"PJ-Oxg"} />,
   gradient: "from-violet-500 to-purple-600"
 }, {
-  icon: TrainingDataFileUploaderSection1.f,
+  icon: TrainingDataFileUploader_f,
   label: <LinguiReact.O id={"JbjO30"} />,
   gradient: "from-slate-500 to-zinc-600"
 }, {
@@ -445,7 +382,7 @@ let t3 = [{
   label: <LinguiReact.O id={"2Aje97"} />,
   gradient: "from-amber-500 to-orange-600"
 }, {
-  icon: BookmarkRibbonIconSection1.f,
+  icon: BookmarkRibbonIcon_f,
   label: <LinguiReact.O id={"u6WP9K"} />,
   gradient: "from-emerald-500 to-teal-600"
 }, {
@@ -465,21 +402,17 @@ let t3 = [{
   gradient: "from-yellow-400 to-amber-500"
 }];
 import "./AgentsParts/AgentsEmptyCreateButtonView.jsx";
-var RightToLeftLayoutUtilitiesApi = RightToLeftLayoutUtilitiesApiImport;
 import "./AgentsParts/AgentsMobileCategoryItemView.jsx";
-var StorageApi = StorageApiImport;
-var ReactIconsSevenGlyphPackApi = ReactIconsSevenGlyphPackApiImport;
 var ProviderCatalogApi = ProviderCatalogApiImport;
 import "./AgentsParts/TrainingExamples.jsx";
-var InstalledModelsHookApi = InstalledModelsHookApiImport;
-let useDeletedCharacterIDs = (0, LocalStateApi.f)("useDeletedCharacterIDs");
-let useCharacterSettings = (0, LocalStateApi.f)("useCharacterSettings");
-let useCharacterListSortBy = (0, LocalStateApi.f)("useCharacterListSortBy");
-let usePinnedCharacterOrder = (0, LocalStateApi.f)("usePinnedCharacterOrder");
-let useCharacterListLayout = (0, LocalStateApi.f)("useCharacterListLayout");
-let useSyncSettingsEnabledMap = (0, LocalStateApi.f)("useSyncSettingsEnabledMap");
-(0, LocalStateApi.f)("useCustomModels");
-let useMemorySettings = (0, LocalStateApi.f)("useMemorySettings");
+let useDeletedCharacterIDs = LocalState_f("useDeletedCharacterIDs");
+let useCharacterSettings = LocalState_f("useCharacterSettings");
+let useCharacterListSortBy = LocalState_f("useCharacterListSortBy");
+let usePinnedCharacterOrder = LocalState_f("usePinnedCharacterOrder");
+let useCharacterListLayout = LocalState_f("useCharacterListLayout");
+let useSyncSettingsEnabledMap = LocalState_f("useSyncSettingsEnabledMap");
+LocalState_f("useCustomModels");
+let useMemorySettings = LocalState_f("useMemorySettings");
 function sx(...e) {
   return e.filter(Boolean).join(" ");
 }
@@ -487,18 +420,19 @@ let sh = {
   id: "fWsBTs"
 };
 import { AgentLibrary } from "./AgentsParts/AgentLibrary.jsx";
-AgentsApi = {
-  default: function ({
-    onCharacterSelected,
-    systemCharacters,
-    onShare
-  }) {
-    let [showAddCharacter, setShowAddCharacter] = React.useState(false),
-      [editingCharacter, setEditingCharacter] = React.useState(null);
-    return <div className={"h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"}>
+function Agents({
+  onCharacterSelected,
+  systemCharacters,
+  onShare
+}) {
+  let [showAddCharacter, setShowAddCharacter] = React.useState(false),
+    [editingCharacter, setEditingCharacter] = React.useState(null);
+  return <div className={"h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"}>
         {<AgentLibrary onCharacterSelected={onCharacterSelected} systemCharacters={systemCharacters} onShare={onShare} showAddCharacter={showAddCharacter} setShowAddCharacter={setShowAddCharacter} editingCharacter={editingCharacter} setEditingCharacter={setEditingCharacter} />}
       </div>;
-  }
+}
+AgentsApi = {
+  default: Agents
 };
 export { AgentsApi };
-export { ReactIcons, LinguiReact, ChatRuntimeContextApi, ChatUtilitiesApi, ElevenLabsSpeechSettingsApi, OpenAISpeechSettingsApi, BrowserSpeechSettingsApi, SpeechPlayerApi, LabeledToggleSwitchApi, DynamicContextEndpointEditorSection1, tw, StyledTextInputApi, PrefixedSelectApi, tN, UsageLimitUtilitiesSection1, TrashIconApi, AccountFormStylesApi, ChatStorageSection13, tO, UuidUtilitiesApi, tS, ReactHotToast, HeadlessuiReact8, UsedByLimitsView, ThemedButtonApi, LoadingSpinnerApi, tE, e9, ConfirmationButtonApi, tT, PromptTagsInputApi, handleTagsOrgUserGroups, e8, ReactIconsLargeSolidPackApi, DialogApi, ModelResponseApi, tR, tM, ChatUtilitiesSection1, useModelToAutoFillCharacter, ChatStorageSection8, tL, ApplicationConstantsApi, ReactIconsStrokePackApi, AgentsView, PluginIconApi, AgentsView2, ResolvedImageAndCharacterAvatarApi, AgentsView3, PinFilledIconApi, PinOutlineIconApi, HeadlessuiReact, HeadlessuiReact7, DateFns, ReactIconsFiveGlyphPackApi, ReactTextareaAutosize, RadialSpinnerIconApi, ChatStorageSection14, ShuffleIconApi, ImageUploaderApi, ModelParametersEditorApi, TrainingDataFileUploaderApi, AttachmentAndImageViewerApi, DynamicContextEndpointEditorApi, BuiltInAgentRegistryApi, InteractionHooksApi, LabeledCheckboxApi, ChecklistIconApi, CheckIconApi, t3, RightToLeftLayoutUtilitiesApi, LinguiCore, ProviderCatalogApi, ReactIconsSevenGlyphPackApi, SessionApi, InstalledModelsHookApi, UserCharactersHookApi, StorageApi, useDeletedCharacterIDs, useCharacterSettings, useCharacterListSortBy, usePinnedCharacterOrder, useCharacterListLayout, useSyncSettingsEnabledMap, HostedUserProviderApi, useMemorySettings, MemoryCommandRuntimeSection5, JsCookie, SkillArchiveUtilitiesApi, SearchInputApi, sh, HeroiconsReact24Outline, RadixUiReactScrollArea, sx, ListLayoutIconApi, GridIconApi, WidthHeightView2, CopyIconApi, EditPencilIconApi, ClockSearchAndUtilityIconsSection6, WidthHeightView, AgentsStoreDialogView };
+export { ReactIcons, LinguiReact, ChatRuntimeContextApi, ChatUtilitiesApi, LabeledToggleSwitchApi, tw, PrefixedSelectApi, tN, UsageLimitUtilitiesSection1, tO, UuidUtilitiesApi, tS, ReactHotToast, HeadlessuiReact8, UsedByLimitsView, LoadingSpinnerApi, tE, e9, tT, handleTagsOrgUserGroups, e8, tR, tM, ChatUtilitiesSection1, useModelToAutoFillCharacter, ChatStorageSection8, tL, AgentsView, AgentsView2, AgentsView3, HeadlessuiReact, HeadlessuiReact7, DateFns, ReactTextareaAutosize, t3, LinguiCore, ProviderCatalogApi, useDeletedCharacterIDs, useCharacterSettings, useCharacterListSortBy, usePinnedCharacterOrder, useCharacterListLayout, useSyncSettingsEnabledMap, useMemorySettings, JsCookie, sh, HeroiconsReact24Outline, RadixUiReactScrollArea, sx, WidthHeightView2, WidthHeightView, AgentsStoreDialogView };

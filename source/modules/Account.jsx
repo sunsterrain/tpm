@@ -1,116 +1,59 @@
 import { JoinClassNames } from "./ui/JoinClassNames.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"]
-};
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  k: HeadlessuiReactPackage["Menu"],
-  b: HeadlessuiReactPackage["MenuButton"],
-  d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"]
-};
-import { JoinClassNamesApi as JoinClassNamesApiImport } from "./ui/JoinClassNames.jsx";
-import { SessionApi as SessionApiImport } from "./Session.jsx";
-import { ModularGridIconApi as ModularGridIconApiImport } from "./icons/ModularGridIcon.jsx";
-import { ChevronDownIconApi as ChevronDownIconApiImport } from "./icons/ChevronDownIcon.jsx";
-import { ChevronRightIconApi as ChevronRightIconApiImport } from "./icons/ChevronRightIcon.jsx";
-import { SidebarIconButtonApi as SidebarIconButtonApiImport } from "./ui/SidebarIconButton.jsx";
-import { ClockSearchAndUtilityIconsSection6 as ClockSearchAndUtilityIconsSection6Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { StackedDocumentsIconApi as StackedDocumentsIconApiImport } from "./icons/StackedDocumentsIcon.jsx";
-import { ChatStorageSection12 as ChatStorageSection12Import } from "./ChatStorage.jsx";
-import { ShuffleIconApi as ShuffleIconApiImport } from "./icons/ShuffleIcon.jsx";
-import { TrashIconApi as TrashIconApiImport } from "./icons/TrashIcon.jsx";
-import { DateTimeFormattingApi as DateTimeFormattingApiImport } from "./i18n/DateTimeFormatting.jsx";
+import "react/jsx-runtime";
+import { Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
+import "@headlessui/react";
+import "./Session.jsx";
+import "./icons/ModularGridIcon.jsx";
+import "./icons/ChevronDownIcon.jsx";
+import "./icons/ChevronRightIcon.jsx";
+import "./ui/SidebarIconButton.jsx";
+import "./icons/ClockSearchAndUtilityIcons.jsx";
+import "./icons/StackedDocumentsIcon.jsx";
+import "./icons/ShuffleIcon.jsx";
+import "./icons/TrashIcon.jsx";
+import "./i18n/DateTimeFormatting.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import { LocalizedFileSizeFormatterApi as LocalizedFileSizeFormatterApiImport } from "./attachments/LocalizedFileSizeFormatter.jsx";
-import { LocalizationSection2 as LocalizationSection2Import } from "./Localization.jsx";
-import { CloudLoginFormApi as CloudLoginFormApiImport } from "./account/CloudLoginForm.jsx";
+import "./attachments/LocalizedFileSizeFormatter.jsx";
+import { f as Localization_f } from "./Localization.jsx";
+import "./account/CloudLoginForm.jsx";
 import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
-import { HostedUserProviderApi as HostedUserProviderApiImport } from "./account/HostedUserProvider.jsx";
-import * as JsCookiePackage from "js-cookie";
-const JsCookieImport = {
-  f: JsCookiePackage["default"]
-};
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"]
-};
-import { ChevronLeftIconApi as ChevronLeftIconApiImport } from "./icons/ChevronLeftIcon.jsx";
-import { WarningTriangleIconApi as WarningTriangleIconApiImport } from "./icons/WarningTriangleIcon.jsx";
-import { TabBarApi as TabBarApiImport } from "./ui/TabBar.jsx";
-import { ServerHostConfigContextApi as ServerHostConfigContextApiImport } from "./state/ServerHostConfigContext.jsx";
-import * as LodashRangePackage from "lodash/range";
-const LodashRangeImport = LodashRangePackage;
-import * as ReactTooltipPackage from "react-tooltip";
-const ReactTooltipImport = {
-  f: ReactTooltipPackage["Tooltip"]
-};
-import { InfoCircleIconApi as InfoCircleIconApiImport } from "./icons/InfoCircleIcon.jsx";
-import { DownloadIconApi as DownloadIconApiImport } from "./icons/DownloadIcon.jsx";
-import { CloseIconApi as CloseIconApiImport } from "./icons/CloseIcon.jsx";
-import { AttachmentBlobUrlHookApi as AttachmentBlobUrlHookApiImport } from "./attachments/AttachmentBlobUrlHook.jsx";
-import { ConfirmationButtonApi as ConfirmationButtonApiImport } from "./ui/ConfirmationButton.jsx";
+import "./account/HostedUserProvider.jsx";
+import "js-cookie";
+import "react";
+import "react-hot-toast";
+import "./icons/ChevronLeftIcon.jsx";
+import "./icons/WarningTriangleIcon.jsx";
+import "./ui/TabBar.jsx";
+import "./state/ServerHostConfigContext.jsx";
+import "lodash/range";
+import "react-tooltip";
+import "./icons/InfoCircleIcon.jsx";
+import "./icons/DownloadIcon.jsx";
+import "./icons/CloseIcon.jsx";
+import "./attachments/AttachmentBlobUrlHook.jsx";
+import "./ui/ConfirmationButton.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
-import * as SentryBrowserPackage from "@sentry/browser";
-const SentryBrowserImport = {
-  y: SentryBrowserPackage["captureException"],
-  T: SentryBrowserPackage["captureMessage"],
-  N: SentryBrowserPackage["setUser"],
-  K: SentryBrowserPackage["flush"]
-};
-import { ApiErrorTranslationsApi as ApiErrorTranslationsApiImport } from "./i18n/ApiErrorTranslations.jsx";
-import { MoreVerticalIconApi as MoreVerticalIconApiImport } from "./icons/MoreVerticalIcon.jsx";
-import { UserOutlineIconApi as UserOutlineIconApiImport } from "./icons/UserOutlineIcon.jsx";
-import { CheckIconApi as CheckIconApiImport } from "./icons/CheckIcon.jsx";
-import { CheckCircleFilledIconApi as CheckCircleFilledIconApiImport } from "./icons/CheckCircleFilledIcon.jsx";
-import { CloudFilledIconApi as CloudFilledIconApiImport } from "./icons/CloudFilledIcon.jsx";
-import { DialogApi as DialogApiImport } from "./Dialog.jsx";
-import { ReactIconsSevenGlyphPackApi as ReactIconsSevenGlyphPackApiImport } from "./icons/ReactIconsSevenGlyphPack.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
-import { ThemedButtonApi as ThemedButtonApiImport } from "./ui/ThemedButton.jsx";
-import { LocalStateApi as LocalStateApiImport } from "./LocalState.jsx";
-import { AccountLocaleAndAuthIconsSection1 as AccountLocaleAndAuthIconsSection1Import } from "./i18n/AccountLocaleAndAuthIcons.jsx";
-import * as ReactIconsPackage from "react-icons";
-const ReactIconsImport = {
-  f: ReactIconsPackage["GenIcon"]
-};
-import { RadialSpinnerIconApi as RadialSpinnerIconApiImport } from "./icons/RadialSpinnerIcon.jsx";
-import { CopyIconApi as CopyIconApiImport } from "./icons/CopyIcon.jsx";
-import { UsageLimitUtilitiesApi as UsageLimitUtilitiesApiImport } from "./providers/UsageLimitUtilities.jsx";
+import "@sentry/browser";
+import "./i18n/ApiErrorTranslations.jsx";
+import "./icons/MoreVerticalIcon.jsx";
+import "./icons/UserOutlineIcon.jsx";
+import "./icons/CheckIcon.jsx";
+import "./icons/CheckCircleFilledIcon.jsx";
+import "./icons/CloudFilledIcon.jsx";
+import "./Dialog.jsx";
+import "./icons/ReactIconsSevenGlyphPack.jsx";
+import { ApplicationConstants_s, ApplicationConstants_T } from "./state/ApplicationConstants.jsx";
+import "./ui/ThemedButton.jsx";
+import { LocalState_f } from "./LocalState.jsx";
+import "./i18n/AccountLocaleAndAuthIcons.jsx";
+import { GenIcon } from "react-icons";
+import "./icons/RadialSpinnerIcon.jsx";
+import "./icons/CopyIcon.jsx";
+import { UsageLimitUtilities_m, UsageLimitUtilities_w } from "./providers/UsageLimitUtilities.jsx";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "./state/RuntimeEnvironment.jsx";
-let AccountSection12;
-let AccountSection11;
-let AccountSection10;
-let AccountSection9;
-let AccountSection8;
-let AccountSection7;
-let AccountSection6;
-let AccountSection5;
-let AccountSection4;
-let AccountSection3;
-let AccountSection2;
-let AccountSection1;
-let AccountApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
-var HeadlessuiReact = HeadlessuiReactImport;
-var JoinClassNamesApi = JoinClassNamesApiImport;
+import { UuidUtilities_f2 } from "./state/UuidUtilities.jsx";
+import { RuntimeEnvironment_o } from "./state/RuntimeEnvironment.jsx";
 function StorageBreakdownLimitUsageBytesView({
   storageBreakdown,
   limitUsageBytes,
@@ -118,19 +61,14 @@ function StorageBreakdownLimitUsageBytesView({
 }) {
   let l = Object.values(storageBreakdown).reduce((e, t) => e + t, 0),
     n = limitUsageBytes > 0 ? l / limitUsageBytes * 100 : 0;
-  return <div className={(0, JoinClassNames)(syncLoading ? "opacity-50" : "", "w-full")}>
+  return <div className={JoinClassNames(syncLoading ? "opacity-50" : "", "w-full")}>
       {<div className={"w-full h-2.5 bg-white ring-1 ring-inset ring-slate-200 dark:ring-white/10 dark:bg-white/20 rounded-lg overflow-hidden"}>
-          {<div className={(0, JoinClassNames)(n > 90 ? "bg-red-500" : n > 60 ? "bg-yellow-500" : "bg-green-500", "h-full rounded-lg")} style={{
+          {<div className={JoinClassNames(n > 90 ? "bg-red-500" : n > 60 ? "bg-yellow-500" : "bg-green-500", "h-full rounded-lg")} style={{
         width: `${Math.min(n, 100)}%`
       }} />}
         </div>}
     </div>;
 }
-AccountSection12 = {
-  f: StorageBreakdownLimitUsageBytesView
-};
-var SessionApi = SessionApiImport;
-var ModularGridIconApi = ModularGridIconApiImport;
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -143,13 +81,6 @@ function WidthHeightView({
         </g>}
     </svg>;
 }
-AccountSection11 = {
-  f: WidthHeightView
-};
-var ChevronDownIconApi = ChevronDownIconApiImport;
-var ChevronRightIconApi = ChevronRightIconApiImport;
-var SidebarIconButtonApi = SidebarIconButtonApiImport;
-var ClockSearchAndUtilityIconsSection6 = ClockSearchAndUtilityIconsSection6Import;
 function WidthHeightView2({
   className = "",
   width = "18px",
@@ -162,7 +93,6 @@ function WidthHeightView2({
         </g>}
     </svg>;
 }
-var StackedDocumentsIconApi = StackedDocumentsIconApiImport;
 function WidthHeightView3({
   className = "",
   width = "18px",
@@ -183,14 +113,6 @@ function WidthHeightView4({
       {<path d={"M12.75 1H5.25C3.733 1 2.5 2.233 2.5 3.75V14.25C2.5 15.767 3.733 17 5.25 17H12.75C14.267 17 15.5 15.767 15.5 14.25V3.75C15.5 2.233 14.267 1 12.75 1ZM6 15.5H5.25C4.561 15.5 4 14.939 4 14.25V3.75C4 3.061 4.561 2.5 5.25 2.5H6V15.5ZM13 6.5C13 6.702 12.878 6.885 12.691 6.962C12.629 6.988 12.564 7 12.5 7C12.37 7 12.242 6.949 12.146 6.854L11 5.708L9.854 6.854C9.71 6.997 9.496 7.041 9.309 6.962C9.122 6.885 9 6.702 9 6.5V2.5H13V6.5Z"} fill={"currentColor"} />}
     </svg>;
 }
-AccountSection10 = {
-  f: WidthHeightView3
-}, AccountSection9 = {
-  f: WidthHeightView4
-};
-var ChatStorageSection12 = ChatStorageSection12Import;
-var ShuffleIconApi = ShuffleIconApiImport;
-var TrashIconApi = TrashIconApiImport;
 function WidthHeightView5({
   className = "",
   width = "18px",
@@ -203,13 +125,7 @@ function WidthHeightView5({
         </g>}
     </svg>;
 }
-AccountSection8 = {
-  f: WidthHeightView5
-};
-var DateTimeFormattingApi = DateTimeFormattingApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var LocalizedFileSizeFormatterApi = LocalizedFileSizeFormatterApiImport;
-var LocalizationSection2 = LocalizationSection2Import;
 let O = {
   day: {
     id: "jhzPKy"
@@ -302,22 +218,10 @@ function R({
   return s ? i18n._(s) : status;
 }
 function T(e) {
-  return (0, LocalizationSection2.f)(e.locale);
+  return Localization_f(e.locale);
 }
 import "./AccountParts/CloudSyncSettings.jsx";
-var CloudLoginFormApi = CloudLoginFormApiImport;
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-var HostedUserProviderApi = HostedUserProviderApiImport;
-var JsCookie = JsCookieImport;
-var React = ReactImport;
-var ReactHotToast = ReactHotToastImport;
-var ChevronLeftIconApi = ChevronLeftIconApiImport;
-var WarningTriangleIconApi = WarningTriangleIconApiImport;
-var TabBarApi = TabBarApiImport;
-var ServerHostConfigContextApi = ServerHostConfigContextApiImport;
-var LodashRange = LodashRangeImport;
-var ReactTooltip = ReactTooltipImport;
-var InfoCircleIconApi = InfoCircleIconApiImport;
 function MirrorInRtlWidthView({
   className = "",
   mirrorInRtl = true,
@@ -344,7 +248,6 @@ function MirrorInRtlWidthView2({
         </g>}
     </svg>;
 }
-var DownloadIconApi = DownloadIconApiImport;
 let FillSecondaryfillView = function ({
   fill = "currentColor",
   secondaryfill,
@@ -358,21 +261,12 @@ let FillSecondaryfillView = function ({
           </g>}
       </svg>;
 };
-AccountSection7 = {
-  f: FillSecondaryfillView
-};
-var CloseIconApi = CloseIconApiImport;
-var AttachmentBlobUrlHookApi = AttachmentBlobUrlHookApiImport;
-var ConfirmationButtonApi = ConfirmationButtonApiImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 let es = {
   id: "fWsBTs"
 };
 let ea = "chat";
 import "./AccountParts/CloudFiles.jsx";
-var SentryBrowser = SentryBrowserImport;
-var ApiErrorTranslationsApi = ApiErrorTranslationsApiImport;
-var MoreVerticalIconApi = MoreVerticalIconApiImport;
 function WidthHeightView6({
   className = "",
   width = "18px",
@@ -385,10 +279,6 @@ function WidthHeightView6({
         </g>}
     </svg>;
 }
-var UserOutlineIconApi = UserOutlineIconApiImport;
-var CheckIconApi = CheckIconApiImport;
-var CheckCircleFilledIconApi = CheckCircleFilledIconApiImport;
-var CloudFilledIconApi = CloudFilledIconApiImport;
 function WidthHeightView7({
   className = "",
   width = "18px",
@@ -401,9 +291,6 @@ function WidthHeightView7({
         </g>}
     </svg>;
 }
-AccountSection6 = {
-  f: WidthHeightView7
-};
 let eh = {
   id: "fWsBTs"
 };
@@ -414,13 +301,6 @@ let ep = {
   id: "b5sUkO"
 };
 import { CloudStorageTitleButtonView } from "./AccountParts/CloudStorageTitleButtonView.jsx";
-AccountSection5 = {
-  f: CloudStorageTitleButtonView
-};
-var DialogApi = DialogApiImport;
-var ReactIconsSevenGlyphPackApi = ReactIconsSevenGlyphPackApiImport;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
-var ThemedButtonApi = ThemedButtonApiImport;
 let ew = {
   id: "fWsBTs"
 };
@@ -437,11 +317,11 @@ function eO(e, t) {
   return `${(t || "USD").toUpperCase()} ${s}`;
 }
 function eS(e) {
-  return ApplicationConstantsApi.s.includes(e) ? LinguiCore.f._({
+  return ApplicationConstants_s.includes(e) ? CoreI18n._({
     id: "8Y3p3U"
-  }) : ApplicationConstantsApi.T.includes(e) ? LinguiCore.f._({
+  }) : ApplicationConstants_T.includes(e) ? CoreI18n._({
     id: "cZ63sX"
-  }) : LinguiCore.f._({
+  }) : CoreI18n._({
     id: "Ef7StM"
   });
 }
@@ -461,9 +341,8 @@ let eT = {
   id: "fWsBTs"
 };
 import "./AccountParts/DeleteCloudSyncAccountDialogView.jsx";
-var LocalStateApi = LocalStateApiImport;
-let useSyncSettingsEnabledMap = (0, LocalStateApi.f)("useSyncSettingsEnabledMap");
-let useSyncSettingsEnabledMapOpen = (0, LocalStateApi.f)("useSyncSettingsEnabledMapOpen");
+let useSyncSettingsEnabledMap = LocalState_f("useSyncSettingsEnabledMap");
+let useSyncSettingsEnabledMapOpen = LocalState_f("useSyncSettingsEnabledMapOpen");
 let eM = [{
   id: "chats",
   label: {
@@ -527,11 +406,9 @@ let eM = [{
   }
 }];
 import "./AccountParts/SettingsSyncOptionCheckboxView.jsx";
-var AccountLocaleAndAuthIconsSection1 = AccountLocaleAndAuthIconsSection1Import;
 import "./AccountParts/SettingsCloudAccountSyncButtonView.jsx";
-var ReactIcons = ReactIconsImport;
 function AccountView2(e) {
-  return (0, ReactIcons.f)({
+  return GenIcon({
     tag: "svg",
     attr: {
       viewBox: "0 0 448 512"
@@ -546,7 +423,7 @@ function AccountView2(e) {
   })(e);
 }
 function AccountView3(e) {
-  return (0, ReactIcons.f)({
+  return GenIcon({
     tag: "svg",
     attr: {
       viewBox: "0 0 512 512"
@@ -560,58 +437,52 @@ function AccountView3(e) {
     }]
   })(e);
 }
-AccountSection4 = {
-  i: function (e) {
-    return (0, ReactIcons.f)({
-      tag: "svg",
+function Account_i(e) {
+  return GenIcon({
+    tag: "svg",
+    attr: {
+      viewBox: "0 0 512 512"
+    },
+    child: [{
+      tag: "path",
       attr: {
-        viewBox: "0 0 512 512"
+        d: "M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17l0 80c0 13.3 10.7 24 24 24l80 0c13.3 0 24-10.7 24-24l0-40 40 0c13.3 0 24-10.7 24-24l0-40 40 0c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
       },
-      child: [{
-        tag: "path",
-        attr: {
-          d: "M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17l0 80c0 13.3 10.7 24 24 24l80 0c13.3 0 24-10.7 24-24l0-40 40 0c13.3 0 24-10.7 24-24l0-40 40 0c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
-        },
-        child: []
-      }]
-    })(e);
-  },
-  t: AccountView2,
-  e: function (e) {
-    return (0, ReactIcons.f)({
-      tag: "svg",
+      child: []
+    }]
+  })(e);
+}
+function Account_e(e) {
+  return GenIcon({
+    tag: "svg",
+    attr: {
+      viewBox: "0 0 512 512"
+    },
+    child: [{
+      tag: "path",
       attr: {
-        viewBox: "0 0 512 512"
+        d: "M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"
       },
-      child: [{
-        tag: "path",
-        attr: {
-          d: "M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"
-        },
-        child: []
-      }]
-    })(e);
-  },
-  $: function (e) {
-    return (0, ReactIcons.f)({
-      tag: "svg",
+      child: []
+    }]
+  })(e);
+}
+function Account_$(e) {
+  return GenIcon({
+    tag: "svg",
+    attr: {
+      viewBox: "0 0 448 512"
+    },
+    child: [{
+      tag: "path",
       attr: {
-        viewBox: "0 0 448 512"
+        d: "M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm297.1 84L257.3 234.6 379.4 396H283.8L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5L313.6 116h47.5zM323.3 367.6L153.4 142.9H125.1L296.9 367.6h26.3z"
       },
-      child: [{
-        tag: "path",
-        attr: {
-          d: "M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm297.1 84L257.3 234.6 379.4 396H283.8L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5L313.6 116h47.5zM323.3 367.6L153.4 142.9H125.1L296.9 367.6h26.3z"
-        },
-        child: []
-      }]
-    })(e);
-  },
-  J: AccountView3
-};
-var RadialSpinnerIconApi = RadialSpinnerIconApiImport;
+      child: []
+    }]
+  })(e);
+}
 import "./AccountParts/TextIsDisabledView.jsx";
-var CopyIconApi = CopyIconApiImport;
 function WidthHeightView8({
   className = "",
   width = "18px",
@@ -634,12 +505,6 @@ function WidthHeightView9({
       {[<path fillRule={"evenodd"} clipRule={"evenodd"} d={"M14.788 4.5H15.25C16.215 4.5 17 5.282 17 6.25C17 7.218 16.215 8 15.25 8H2.75C1.785 8 1 7.224 1 6.25C1 5.276 1.785 4.5 2.75 4.5H3.212C3.077 4.193 3 3.856 3 3.5C3 2.122 4.121 1 5.5 1C7.261 1 8.364 2.232 9 3.339C9.636 2.231 10.739 1 12.5 1C13.879 1 15 2.122 15 3.5C15 3.856 14.923 4.193 14.788 4.5ZM13.5 3.5C13.5 2.949 13.052 2.5 12.5 2.5C11.257 2.5 10.486 3.64 10.081 4.5H12.5C13.052 4.5 13.5 4.051 13.5 3.5ZM5.5 2.5C4.948 2.5 4.5 2.949 4.5 3.5C4.5 4.051 4.948 4.5 5.5 4.5H7.915C7.507 3.64 6.734 2.5 5.5 2.5Z"} fill={"currentColor"} />, <path d={"M3 9.5V14.25C3 15.767 4.233 17 5.75 17H8.25V9.5H3Z"} fill={"currentColor"} />, <path d={"M9.75 9.5V17H12.25C13.767 17 15 15.767 15 14.25V9.5H9.75Z"} fill={"currentColor"} />]}
     </svg>;
 }
-AccountSection3 = {
-  f: WidthHeightView8
-}, AccountSection2 = {
-  f: WidthHeightView9
-};
-var UsageLimitUtilitiesApi = UsageLimitUtilitiesApiImport;
 function eJ() {
   return "u" > typeof window;
 }
@@ -650,7 +515,6 @@ function eX() {
   return "production" === eY();
 }
 var ChatStorageSection2 = ChatStorageSection2Import;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
 let e2 = {
   "show-landing-page": "a0",
   "show-pricing-page": "a1",
@@ -691,7 +555,8 @@ let e5 = {
   path: "h",
   referrer: "f"
 };
-Object.fromEntries(Object.entries(e2).map(([e, t]) => [t, e])), Object.fromEntries(Object.entries(e5).map(([e, t]) => [t, e]));
+Object.fromEntries(Object.entries(e2).map(([e, t]) => [t, e]));
+Object.fromEntries(Object.entries(e5).map(([e, t]) => [t, e]));
 let e4 = (e, t) => {
   if (null == e || "object" != typeof e) return e;
   if (Array.isArray(e)) return e.map(e => e4(e, t));
@@ -708,9 +573,8 @@ let e3 = e => {
     p: e4(e.props, e5)
   };
 };
-var RuntimeEnvironmentApi = RuntimeEnvironmentApiImport;
 let e7 = "tm_tracking_client_id";
-let e9 = () => `${(0, RuntimeEnvironmentApi.o)()}/api/track/event`;
+let e9 = () => `${RuntimeEnvironment_o()}/api/track/event`;
 let e8 = [];
 let te = null;
 let tt = () => {
@@ -721,7 +585,7 @@ let tt = () => {
     try {
       let e = window.localStorage.getItem(e7);
       if (e && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(e)) return e;
-      let t = (0, UuidUtilitiesApi.f)();
+      let t = UuidUtilities_f2();
       return window.localStorage.setItem(e7, t), t;
     } catch {
       return null;
@@ -803,19 +667,16 @@ let ts = (e, t) => {
     }
   }), e8.length >= 20) ? tt() : te || (te = setTimeout(tt, 500)));
 };
-AccountSection1 = {
-  f: ts
-};
-let ta = (0, UsageLimitUtilitiesApi.m)(UsageLimitUtilitiesApi.w);
+let ta = UsageLimitUtilities_m(UsageLimitUtilities_w);
 function AccountView4() {
   return <div className={"flex items-start gap-4 mb-6"}>
       {[<div className={"w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0"}>
           {<WidthHeightView9 width={"24px"} height={"24px"} />}
         </div>, <div className={"flex-1"}>
           {[<h3 className={"text-xl font-bold tracking-tight text-slate-900 dark:text-white"}>
-              {<LinguiReact.O id={"LZs-zg"} />}
+              {<Trans id={"LZs-zg"} />}
             </h3>, <p className={"mt-1 text-sm text-slate-600 dark:text-slate-300"}>
-              {<LinguiReact.O id={"MKp0K0"} components={{
+              {<Trans id={"MKp0K0"} components={{
           0: <span className={"font-semibold text-slate-900 dark:text-white"} />
         }} />}
             </p>]}
@@ -843,14 +704,15 @@ let to = {
   id: "fWsBTs"
 };
 import { CloudSyncTabListView } from "./AccountParts/CloudSyncTabListView.jsx";
-AccountApi = {
-  f: function ({
-    licensePayload,
-    allowCloudSubscription,
-    onNavigateToKB
-  }) {
-    return <CloudSyncTabListView licensePayload={licensePayload} allowCloudSubscription={allowCloudSubscription} onNavigateToKB={onNavigateToKB} />;
-  }
-};
-export { AccountApi, AccountSection1, AccountSection2, AccountSection3, AccountSection4, AccountSection5, AccountSection6, AccountSection7, AccountSection8, AccountSection9, AccountSection10, AccountSection11, AccountSection12 };
-export { LinguiReact, T, SessionApi, SidebarIconButtonApi, DateTimeFormattingApi, ChatStorageSection12, JoinClassNamesApi, HeadlessuiReact, ChevronDownIconApi, ShuffleIconApi, TrashIconApi, LocalizedFileSizeFormatterApi, StorageBreakdownLimitUsageBytesView, WidthHeightView5, ChatUtilitiesApi, WidthHeightView2, WidthHeightView3, WidthHeightView4, WidthHeightView, ModularGridIconApi, StackedDocumentsIconApi, ChevronRightIconApi, ClockSearchAndUtilityIconsSection6, ServerHostConfigContextApi, ea, JsCookie, es, ReactHotToast, LinguiCore, ChevronLeftIconApi, WarningTriangleIconApi, LoadingSpinnerApi, CloseIconApi, ConfirmationButtonApi, FillSecondaryfillView, InfoCircleIconApi, AttachmentBlobUrlHookApi, DownloadIconApi, ReactTooltip, MirrorInRtlWidthView, MirrorInRtlWidthView2, ef, ep, ApiErrorTranslationsApi, eh, CloudFilledIconApi, CheckCircleFilledIconApi, CheckIconApi, WidthHeightView7, ApplicationConstantsApi, handleI18nInterval, ew, ek, S, R, ThemedButtonApi, L, A, DialogApi, ReactIconsSevenGlyphPackApi, eS, e_, eL, eA, eC, eO, eT, SentryBrowser, AccountView, useSyncSettingsEnabledMap, useSyncSettingsEnabledMapOpen, eM, UserOutlineIconApi, MoreVerticalIconApi, AccountLocaleAndAuthIconsSection1, WidthHeightView6, RadialSpinnerIconApi, AccountView4, ts, LabelView, CopyIconApi, WidthHeightView8, AccountView3, AccountView2, WidthHeightView9, ta, ChatRuntimeContextApi, tn, HostedUserProviderApi, to, TabBarApi, CloudLoginFormApi };
+function Account_f({
+  licensePayload,
+  allowCloudSubscription,
+  onNavigateToKB
+}) {
+  return <CloudSyncTabListView licensePayload={licensePayload} allowCloudSubscription={allowCloudSubscription} onNavigateToKB={onNavigateToKB} />;
+}
+export { T, StorageBreakdownLimitUsageBytesView, WidthHeightView5, ChatUtilitiesApi, WidthHeightView2, WidthHeightView3, WidthHeightView4, WidthHeightView, ea, es, LoadingSpinnerApi, FillSecondaryfillView, MirrorInRtlWidthView, MirrorInRtlWidthView2, ef, ep, eh, WidthHeightView7, handleI18nInterval, ew, ek, S, R, L, A, eS, e_, eL, eA, eC, eO, eT, AccountView, useSyncSettingsEnabledMap, useSyncSettingsEnabledMapOpen, eM, WidthHeightView6, AccountView4, ts, LabelView, WidthHeightView8, AccountView3, AccountView2, WidthHeightView9, ta, ChatRuntimeContextApi, tn, to };
+export { CloudStorageTitleButtonView };
+export { Account_$, Account_e, Account_i };
+export { ts as f };
+export { Account_f };

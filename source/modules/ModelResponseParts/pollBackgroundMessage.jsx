@@ -1,4 +1,6 @@
-import { ProviderCatalogApiBinding, GeminiRequestAdapterSection2Binding, PollAbortedError, wait } from "../ModelResponse.jsx";
+import { PollAbortedError, wait } from "../ModelResponse.jsx";
+import { handleEndpointRequestID } from "../providers/GeminiRequestAdapter.jsx";
+import { ProviderCatalog_D } from "../ProviderCatalog.jsx";
 export const pollBackgroundMessage = async ({
   modelInfo,
   providerInfo,
@@ -6,13 +8,13 @@ export const pollBackgroundMessage = async ({
   signal,
   pollProgressCallback
 }) => {
-  let d = (0, ProviderCatalogApiBinding.D)({
+  let d = ProviderCatalog_D({
       providerInfo,
       apiType: modelInfo.apiType
     }),
     p = modelInfo.apiType || d?.type,
     m = Object.fromEntries([...(providerInfo?.headerRows || []), ...(modelInfo?.headerRows || [])].map(o => [o.key, o.value])),
-    h = "openai-response-api" === p ? GeminiRequestAdapterSection2Binding.Y : null;
+    h = "openai-response-api" === p ? handleEndpointRequestID : null;
   if (!h) throw Error(`Unsupported API type: ${p}`);
   let g = 1e3;
   for (;;) try {

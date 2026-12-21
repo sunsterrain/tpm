@@ -2,7 +2,15 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { JsCookie, ToolboxSection3, ChatUtilitiesApi, SnapshotErrorTranslationsApi, Locale, ar, DialogApi, Translation, ChatStorageSection12 } from "../ChatPage.jsx";
+import { ar } from "../ChatPage.jsx";
+import { ChatStorage_f5 } from "../ChatStorage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { SnapshotErrorTranslations_f } from "../i18n/SnapshotErrorTranslations.jsx";
+import { resolveApiOrigin } from "../ChatUtilities.jsx";
+import { V as Toolbox_V } from "../Toolbox.jsx";
+import JsCookieJsCookie from "js-cookie";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import { CharacterSummary } from "./CharacterSummary.jsx";
 export function ChatSnapshotViewerDialogView({
   open,
@@ -18,8 +26,8 @@ export function ChatSnapshotViewerDialogView({
     open && chatID && snapshotID && (async () => {
       try {
         r(true), o(""), c(null);
-        let e = JsCookie.f.get("typingmindcloud_token"),
-          t = (0, ToolboxSection3.V)() ? "" : (0, ChatUtilitiesApi.resolveApiOrigin)(),
+        let e = JsCookieJsCookie.get("typingmindcloud_token"),
+          t = Toolbox_V() ? "" : resolveApiOrigin(),
           n = await fetch(t + `/api/sync-v2/chats/${chatID}/snapshots/${snapshotID}`, {
             headers: {
               "Content-Type": "application/json",
@@ -28,16 +36,16 @@ export function ChatSnapshotViewerDialogView({
           });
         if (n.status >= 400) {
           let e = await n.json(),
-            t = (0, SnapshotErrorTranslationsApi.f)(e.error);
-          if (t) return void o(Locale.f._(t));
-          o(e.userMessage || Locale.f._(ar));
+            t = SnapshotErrorTranslations_f(e.error);
+          if (t) return void o(i18n._(t));
+          o(e.userMessage || i18n._(ar));
           return;
         }
-        if (!n.ok) return void o(Locale.f._(ar));
+        if (!n.ok) return void o(i18n._(ar));
         let i = await n.json();
         c(i.snapshot);
       } catch (error) {
-        o(Locale.f._(ar)), console.error(error);
+        o(i18n._(ar)), console.error(error);
       } finally {
         r(false);
       }
@@ -45,12 +53,12 @@ export function ChatSnapshotViewerDialogView({
   }, [open, chatID, snapshotID]);
   let u = d?.data,
     m = d?.createdAt ? new Date(d.createdAt).toLocaleString() : "";
-  return <DialogApi.f data-element-id={"chat-snapshot-viewer-dialog"} open={open} setOpen={setOpen} max={true} position={"top"} showCloseButton={false}>
+  return <Dialog_f data-element-id={"chat-snapshot-viewer-dialog"} open={open} setOpen={setOpen} max={true} position={"top"} showCloseButton={false}>
       {<div className={"flex flex-col h-[80vh]"}>
           {[<div className={"flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10"}>
               {[<div className={"min-w-0"}>
                   {[<h2 className={"text-lg font-semibold"}>
-                      {<Translation.O id={"VQlqd2"} />}
+                      {<Trans id={"VQlqd2"} />}
                     </h2>, m ? <p className={"text-sm text-slate-500 dark:text-slate-400"}>
                         {m}
                       </p> : null]}
@@ -60,13 +68,13 @@ export function ChatSnapshotViewerDialogView({
               onRestore(u);
             }, 300);
           }} disabled={!u}>
-                      {[<ChatStorageSection12.f className={"w-4 h-4"} />, <span className={"hidden sm:inline"}>
-                          {<Translation.O id={"EHhaDa"} />}
+                      {[<ChatStorage_f5 className={"w-4 h-4"} />, <span className={"hidden sm:inline"}>
+                          {<Trans id={"EHhaDa"} />}
                         </span>, <span className={"sm:hidden"}>
-                          {<Translation.O id={"9UQ730"} />}
+                          {<Trans id={"9UQ730"} />}
                         </span>]}
                     </ThemedButton>, <ThemedButton data-element-id={"chat-snapshot-viewer-close-button"} theme={"transparent"} onClick={() => setOpen(false)}>
-                      {[<CloseIcon className={"w-4 h-4"} />, <Translation.O id={"yz7wBu"} />]}
+                      {[<CloseIcon className={"w-4 h-4"} />, <Trans id={"yz7wBu"} />]}
                     </ThemedButton>]}
                 </div>]}
             </div>, <div className={"flex-1 overflow-y-auto mt-4"}>
@@ -77,5 +85,5 @@ export function ChatSnapshotViewerDialogView({
                 </div> : u ? <CharacterSummary chat={u} showThinkingBlock={true} /> : null}
             </div>]}
         </div>}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

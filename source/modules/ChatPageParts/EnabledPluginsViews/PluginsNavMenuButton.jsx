@@ -3,7 +3,12 @@ import { SettingsGearIcon } from "../../icons/SettingsGearIcon.jsx";
 import { SearchInput } from "../../ui/SearchInput.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ModularGridIcon } from "../../icons/ModularGridIcon.jsx";
-import { HeadlessuiReact, ChatUtilitiesApi, Locale, HeadlessuiReact5, WidthHeightView2, WidthHeightView16, Translation, HeadlessuiReact9, HeroiconsReact24Outline, PlatformShortcut } from "../../ChatPage.jsx";
+import { WidthHeightView2, WidthHeightView16, PlatformShortcut } from "../../ChatPage.jsx";
+import { joinClassNames, nG as ChatUtilities_nG } from "../../ChatUtilities.jsx";
+import { Menu, MenuButton, MenuItems, MenuItem, Transition, Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { ChevronDownIcon as ReactChevronDownIcon } from "@heroicons/react/24/outline";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
@@ -44,22 +49,22 @@ export function renderPluginsNavMenuButton({
   V,
   setActivatePlugins
 }) {
-  return <HeadlessuiReact.k as={"div"} className={(0, ChatUtilitiesApi.joinClassNames)(hidePluginsOnMobile ? "hidden sm:block" : "", "sm:relative")}>
+  return <Menu as={"div"} className={joinClassNames(hidePluginsOnMobile ? "hidden sm:block" : "", "sm:relative")}>
       {({
       open
     }) => <ReactJsxRuntime.Fragment>
-          {[<PluginPresetDialog preset={preset} onClose={() => setPreset(null)} allPlugins={allPlugins} onSave={savePreset} onDelete={deletePreset} />, <HeadlessuiReact.b data-element-id={"plugins-nav-menu-button"} aria-label={Locale.f._({
+          {[<PluginPresetDialog preset={preset} onClose={() => setPreset(null)} allPlugins={allPlugins} onSave={savePreset} onDelete={deletePreset} />, <MenuButton data-element-id={"plugins-nav-menu-button"} aria-label={i18n._({
         id: "QyQQ0D"
-      })} className={(0, ChatUtilitiesApi.joinClassNames)(open ? "bg-slate-900/20 dark:bg-white/20" : "dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25", "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors")}>
+      })} className={joinClassNames(open ? "bg-slate-900/20 dark:bg-white/20" : "dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25", "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors")}>
               {[activatePlugins && Z?.length > 0 ? Y(Z) : activatePlugins && readyToUsePlugins?.length > 0 ? Y(readyToUsePlugins) : <ReactJsxRuntime.Fragment>
-                    {<span className={(0, ChatUtilitiesApi.joinClassNames)(activatePlugins ? "bg-blue-600" : "dark:bg-slate-400 bg-slate-900/50", "flex items-center justify-center rounded-full p-[4px]")}>
+                    {<span className={joinClassNames(activatePlugins ? "bg-blue-600" : "dark:bg-slate-400 bg-slate-900/50", "flex items-center justify-center rounded-full p-[4px]")}>
                         {<ModularGridIcon className={"text-white h-4 w-4"} />}
                       </span>}
                   </ReactJsxRuntime.Fragment>, <ChevronDownIcon className={"w-[18px] h-[18px] dark:text-slate-400 text-slate-600"} />]}
-            </HeadlessuiReact.b>, <HeadlessuiReact5.I as={React.Fragment} beforeEnter={() => w(enabledPluginsMap)} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"} afterEnter={() => {
-        open && y.current && !(0, ChatUtilitiesApi.nG)() && y.current.focus();
+            </MenuButton>, <Transition as={React.Fragment} beforeEnter={() => w(enabledPluginsMap)} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"} afterEnter={() => {
+        open && y.current && !ChatUtilities_nG() && y.current.focus();
       }}>
-              {<HeadlessuiReact.e data-element-id={"plugins-nav-menu"} modal={false} anchor={"top start"} className={(0, ChatUtilitiesApi.joinClassNames)(allPlugins.length > 7 && activatePlugins && allowModifyPlugins ? "h-[calc(100vh-250px)]" : "h-auto", "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] sm:start-auto sm:mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[calc(100vw-2rem)] sm:w-[380px] rounded-[16px] bg-white shadow-lg focus:outline-none")}>
+              {<MenuItems data-element-id={"plugins-nav-menu"} modal={false} anchor={"top start"} className={joinClassNames(allPlugins.length > 7 && activatePlugins && allowModifyPlugins ? "h-[calc(100vh-250px)]" : "h-auto", "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] sm:start-auto sm:mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[calc(100vw-2rem)] sm:w-[380px] rounded-[16px] bg-white shadow-lg focus:outline-none")}>
                   {<div className={"text-slate-900 dark:text-white h-full flex flex-col gap-2"}>
                       {[activatePlugins && allowModifyPlugins ? <div className={"pb-2 border-b border-slate-200 dark:border-slate-700 flex flex-col flex-1 min-h-0"}>
                             {[<div className={"flex-none mb-2 flex items-center gap-1"}>
@@ -68,34 +73,34 @@ export function renderPluginsNavMenuButton({
                     " " === e.key && e.stopPropagation();
                   }} onChange={e => {
                     j(e.target.value);
-                  }} placeholder={Locale.f._({
+                  }} placeholder={i18n._({
                     id: "A1taO8"
                   })} autoComplete={"off"} type={"search"} />}
-                                  </div>, <button type={"button"} data-element-id={"disable-all-plugins-button"} aria-label={Locale.f._({
+                                  </div>, <button type={"button"} data-element-id={"disable-all-plugins-button"} aria-label={i18n._({
                   id: "B4j_x4"
-                })} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+                })} data-tooltip-id={"global"} data-tooltip-content={i18n._({
                   id: "B4j_x4"
                 })} disabled={0 === enabledPluginUUIDs.length} className={"flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400 disabled:cursor-default"} onClick={disableAllPlugins}>
                                     {<WidthHeightView2 className={"w-5 h-5"} />}
-                                  </button>, <button type={"button"} data-element-id={"new-plugin-preset-button"} aria-label={Locale.f._({
+                                  </button>, <button type={"button"} data-element-id={"new-plugin-preset-button"} aria-label={i18n._({
                   id: "dMVx8s"
-                })} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+                })} data-tooltip-id={"global"} data-tooltip-content={i18n._({
                   id: "dMVx8s"
                 })} className={"flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20"} onClick={q}>
                                     {<WidthHeightView16 className={"w-5 h-5"} />}
                                   </button>]}
                               </div>, 0 === allPlugins.length ? <div className={"text-sm text-center text-slate-600 dark:text-slate-400 py-2"}>
-                                  {<Translation.O id={"Eo6Lg5"} />}
+                                  {<Trans id={"Eo6Lg5"} />}
                                 </div> : null, <div className={"overflow-y-auto custom-scrollbar flex-1"}>
-                                {[pluginPresets.length > 0 ? <HeadlessuiReact9.l defaultOpen={true}>
+                                {[pluginPresets.length > 0 ? <Disclosure defaultOpen={true}>
                                       {({
                     open: e
                   }) => <ReactJsxRuntime.Fragment>
-                                          {[<HeadlessuiReact9.b data-element-id={"plugins-nav-presets-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
+                                          {[<DisclosureButton data-element-id={"plugins-nav-presets-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
                                               {[<span>
-                                                  {[<Translation.O id={"_TEOcd"} />, " (", W.length, ")"]}
-                                                </span>, <HeroiconsReact24Outline.f className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
-                                            </HeadlessuiReact9.b>, <HeadlessuiReact9.B role={"group"}>
+                                                  {[<Trans id={"_TEOcd"} />, " (", W.length, ")"]}
+                                                </span>, <ReactChevronDownIcon className={joinClassNames("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
+                                            </DisclosureButton>, <DisclosurePanel role={"group"}>
                                               {W.map(e => {
                         let {
                           members,
@@ -104,70 +109,70 @@ export function renderPluginsNavMenuButton({
                         } = getPresetState(e);
                         return <PluginPresetMenuItemView preset={e} members={members} active={active} disabled={!activatePlugins || !!disabledReason} disabledReason={disabledReason} onApply={applyPreset} onEdit={setPreset} key={e.id} />;
                       })}
-                                            </HeadlessuiReact9.B>]}
+                                            </DisclosurePanel>]}
                                         </ReactJsxRuntime.Fragment>}
-                                    </HeadlessuiReact9.l> : null, O.length > 0 ? <HeadlessuiReact9.l defaultOpen={true}>
+                                    </Disclosure> : null, O.length > 0 ? <Disclosure defaultOpen={true}>
                                       {({
                     open: e
                   }) => <ReactJsxRuntime.Fragment>
-                                          {[<HeadlessuiReact9.b data-element-id={"plugins-nav-enabled-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
+                                          {[<DisclosureButton data-element-id={"plugins-nav-enabled-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
                                               {[<span>
-                                                  {[<Translation.O id={"RxzN1M"} />, " (", O.length, ")"]}
-                                                </span>, <HeroiconsReact24Outline.f className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
-                                            </HeadlessuiReact9.b>, <HeadlessuiReact9.B>{O.map(J)}</HeadlessuiReact9.B>]}
+                                                  {[<Trans id={"RxzN1M"} />, " (", O.length, ")"]}
+                                                </span>, <ReactChevronDownIcon className={joinClassNames("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
+                                            </DisclosureButton>, <DisclosurePanel>{O.map(J)}</DisclosurePanel>]}
                                         </ReactJsxRuntime.Fragment>}
-                                    </HeadlessuiReact9.l> : null, K.length > 0 ? <HeadlessuiReact9.l defaultOpen={true}>
+                                    </Disclosure> : null, K.length > 0 ? <Disclosure defaultOpen={true}>
                                       {({
                     open: e
                   }) => <ReactJsxRuntime.Fragment>
-                                          {[<HeadlessuiReact9.b data-element-id={"plugins-nav-plugins-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
+                                          {[<DisclosureButton data-element-id={"plugins-nav-plugins-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
                                               {[<span>
-                                                  {[<Translation.O id={"ohUJJM"} />, " (", K.length, ")"]}
-                                                </span>, <HeroiconsReact24Outline.f className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
-                                            </HeadlessuiReact9.b>, <HeadlessuiReact9.B>{K.map(J)}</HeadlessuiReact9.B>]}
+                                                  {[<Trans id={"ohUJJM"} />, " (", K.length, ")"]}
+                                                </span>, <ReactChevronDownIcon className={joinClassNames("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
+                                            </DisclosureButton>, <DisclosurePanel>{K.map(J)}</DisclosurePanel>]}
                                         </ReactJsxRuntime.Fragment>}
-                                    </HeadlessuiReact9.l> : null, H.length > 0 ? <HeadlessuiReact9.l defaultOpen={true}>
+                                    </Disclosure> : null, H.length > 0 ? <Disclosure defaultOpen={true}>
                                       {({
                     open: e
                   }) => <ReactJsxRuntime.Fragment>
-                                          {[<HeadlessuiReact9.b data-element-id={"plugins-nav-mcp-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
+                                          {[<DisclosureButton data-element-id={"plugins-nav-mcp-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
                                               {[<span>
-                                                  {[<Translation.O id={"nA8kxD"} />, " (", H.length, ")"]}
-                                                </span>, <HeroiconsReact24Outline.f className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
-                                            </HeadlessuiReact9.b>, <HeadlessuiReact9.B>{H.map(J)}</HeadlessuiReact9.B>]}
+                                                  {[<Trans id={"nA8kxD"} />, " (", H.length, ")"]}
+                                                </span>, <ReactChevronDownIcon className={joinClassNames("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
+                                            </DisclosureButton>, <DisclosurePanel>{H.map(J)}</DisclosurePanel>]}
                                         </ReactJsxRuntime.Fragment>}
-                                    </HeadlessuiReact9.l> : null, G.length > 0 ? <HeadlessuiReact9.l defaultOpen={true}>
+                                    </Disclosure> : null, G.length > 0 ? <Disclosure defaultOpen={true}>
                                       {({
                     open: e
                   }) => <ReactJsxRuntime.Fragment>
-                                          {[<HeadlessuiReact9.b data-element-id={"plugins-nav-skills-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
+                                          {[<DisclosureButton data-element-id={"plugins-nav-skills-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
                                               {[<span>
-                                                  {[<Translation.O id={"PCSkw2"} />, " (", G.length, ")"]}
-                                                </span>, <HeroiconsReact24Outline.f className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
-                                            </HeadlessuiReact9.b>, <HeadlessuiReact9.B>{G.map(J)}</HeadlessuiReact9.B>]}
+                                                  {[<Trans id={"PCSkw2"} />, " (", G.length, ")"]}
+                                                </span>, <ReactChevronDownIcon className={joinClassNames("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
+                                            </DisclosureButton>, <DisclosurePanel>{G.map(J)}</DisclosurePanel>]}
                                         </ReactJsxRuntime.Fragment>}
-                                    </HeadlessuiReact9.l> : null, L.length > 0 ? <HeadlessuiReact9.l defaultOpen={true}>
+                                    </Disclosure> : null, L.length > 0 ? <Disclosure defaultOpen={true}>
                                       {({
                     open: e
                   }) => <ReactJsxRuntime.Fragment>
-                                          {[<HeadlessuiReact9.b data-element-id={"plugins-nav-model-tools-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
+                                          {[<DisclosureButton data-element-id={"plugins-nav-model-tools-section-button"} className={"flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}>
                                               {[<span>
-                                                  {[<Translation.O id={"7vG7kF"} />, " (", L.length, ")"]}
-                                                </span>, <HeroiconsReact24Outline.f className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
-                                            </HeadlessuiReact9.b>, <HeadlessuiReact9.B>{L.map(J)}</HeadlessuiReact9.B>]}
+                                                  {[<Trans id={"7vG7kF"} />, " (", L.length, ")"]}
+                                                </span>, <ReactChevronDownIcon className={joinClassNames("w-4 h-4 transition-transform", e ? "rotate-180" : "")} />]}
+                                            </DisclosureButton>, <DisclosurePanel>{L.map(J)}</DisclosurePanel>]}
                                         </ReactJsxRuntime.Fragment>}
-                                    </HeadlessuiReact9.l> : null, b && 0 === _.length && 0 === W.length ? <div className={"text-sm text-center text-slate-600 dark:text-slate-400 py-4"}>
-                                      {<Translation.O id={"a7C1a-"} values={{
+                                    </Disclosure> : null, b && 0 === _.length && 0 === W.length ? <div className={"text-sm text-center text-slate-600 dark:text-slate-400 py-4"}>
+                                      {<Trans id={"a7C1a-"} values={{
                     searchKeyword: b
                   }} />}
                                     </div> : null]}
                               </div>]}
                           </div> : null, <div className={"antialiased flex flex-col gap-2 flex-none"}>
                           {[allowModifyPlugins ? null : <div className={"p-2 text-sm font-semibold text-gray-600 dark:text-slate-400"}>
-                                {<Translation.O id={"bPwU1X"} />}
+                                {<Trans id={"bPwU1X"} />}
                               </div>, activatePlugins && inactive ? <div className={"p-2 text-sm font-semibold text-gray-600 dark:text-slate-400"}>
-                                {<Translation.O id={"-f7Oe7"} />}
-                              </div> : null, <HeadlessuiReact.d>
+                                {<Trans id={"-f7Oe7"} />}
+                              </div> : null, <MenuItem>
                               {<div data-element-id={"manage-plugins-row"} className={"data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between gap-2 px-2 py-1.5 text-base sm:text-sm cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"} onClick={() => {
                   onOpenPluginSettings();
                 }}>
@@ -175,7 +180,7 @@ export function renderPluginsNavMenuButton({
                                       {[<span className={"flex items-center justify-center w-[24px] h-[24px]"}>
                                           {<SettingsGearIcon className={"w-5 h-5"} />}
                                         </span>, <span className={"truncate"}>
-                                          {<Translation.O id={"ohUJJM"} />}
+                                          {<Trans id={"ohUJJM"} />}
                                         </span>, allowModifyPlugins && V?.togglePlugins ? <span className={"ms-1 text-slate-500 dark:text-slate-400 text-xs"}>
                                             {<PlatformShortcut showBracket={true}>
                                                 {"⌘⌥" + V.togglePlugins}
@@ -185,11 +190,11 @@ export function renderPluginsNavMenuButton({
                                         {<ConfigurableToggleSwitch data-element-id={"plugins-nav-activate-toggle"} enabled={activatePlugins} setEnabled={setActivatePlugins} />}
                                       </span> : null]}
                                 </div>}
-                            </HeadlessuiReact.d>]}
+                            </MenuItem>]}
                         </div>]}
                     </div>}
-                </HeadlessuiReact.e>}
-            </HeadlessuiReact5.I>]}
+                </MenuItems>}
+            </Transition>]}
         </ReactJsxRuntime.Fragment>}
-    </HeadlessuiReact.k>;
+    </Menu>;
 }

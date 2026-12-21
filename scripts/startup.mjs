@@ -1,7 +1,10 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const port = Number(process.env.PORT || 3000);
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  // Service worker requests can bypass Playwright routes. Only loopback goes direct.
+  args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"],
+});
 try {
   for (const host of ["127.0.0.1", "localhost"]) {
     const page = await browser.newPage();

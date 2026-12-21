@@ -1,4 +1,9 @@
-import { undefinedBinding11, MODEL_RESPONSE_STREAM_DELTA_VERSION, EventStreamParserApiBinding, ReactHotToastBinding, LinguiCoreBinding, undefinedBinding13, undefinedBinding12, ChatStorageSection6Binding, BLOB_CACHE } from "../ModelResponse.jsx";
+import { undefinedBinding11, MODEL_RESPONSE_STREAM_DELTA_VERSION, undefinedBinding12, BLOB_CACHE } from "../ModelResponse.jsx";
+import { O as ChatStorage_O } from "../ChatStorage.jsx";
+import { f as EventStreamParser_f } from "../state/EventStreamParser.jsx";
+import { toast } from "react-hot-toast";
+import { i18n } from "@lingui/core";
+import { captureException } from "@sentry/browser";
 import { createModelResponseStreamDecoder } from "./createModelResponseStreamDecoder.jsx";
 export function createRemoteModelResponseGenerator() {
   return class RemoteModelResponseGenerator extends undefinedBinding11.f {
@@ -79,7 +84,7 @@ export function createRemoteModelResponseGenerator() {
           }
           return;
         }
-        let S = new EventStreamParserApiBinding.f({
+        let S = new EventStreamParser_f({
             response: w,
             signal: this.abortController.signal
           }),
@@ -89,7 +94,7 @@ export function createRemoteModelResponseGenerator() {
           if ("ping" === o.event) return;
           let s = v(o);
           if ("saveChatAttachments" === s.event) return void m.push(Promise.resolve(this.saveChatAttachments?.(s.data)).catch(o => {
-            console.error("Failed to save chat attachments", o), ReactHotToastBinding.c.error(LinguiCoreBinding.f._({
+            console.error("Failed to save chat attachments", o), toast.error(i18n._({
               id: "wHEEup"
             }));
           }));
@@ -115,7 +120,7 @@ export function createRemoteModelResponseGenerator() {
         }), S.on("aborted", () => {
           x = true;
         }), S.on("error", o => {
-          u = o, undefinedBinding13.y(u, {
+          u = o, captureException(u, {
             extra: {
               source: "Parse RemoteModelResponseGenerator stream"
             }
@@ -163,7 +168,7 @@ export function createRemoteModelResponseGenerator() {
       messages,
       attachmentRegistry
     }) => {
-      let l = (0, ChatStorageSection6Binding.O)({
+      let l = ChatStorage_O({
         messages,
         attachmentRegistry,
         chatID: "remote-generator"

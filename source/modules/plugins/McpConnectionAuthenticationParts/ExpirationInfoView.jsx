@@ -1,12 +1,12 @@
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
-import { LinguiReact } from "../McpConnectionAuthentication.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ExpirationInfoView({
   expirationInfo
 }) {
   let {
     _: s
-  } = (0, LinguiReact.z)();
+  } = useLingui();
   if (!expirationInfo) return null;
   let {
     remainingTime
@@ -16,10 +16,10 @@ export function ExpirationInfoView({
   })} className={"ms-2 inline-flex items-center gap-1"}>
       {expirationInfo.isExpired ? <ReactJsxRuntime.Fragment>
           {[<WarningTriangleIcon className={"w-3 h-3 text-yellow-500"} />, <span className={"text-yellow-600 dark:text-yellow-400"}>
-              {<LinguiReact.O id={"M1RnFv"} />}
+              {<Trans id={"M1RnFv"} />}
             </span>]}
         </ReactJsxRuntime.Fragment> : <span className={"text-gray-600 dark:text-gray-400"}>
-          {<LinguiReact.O id={"N4l-VD"} values={{
+          {<Trans id={"N4l-VD"} values={{
         remainingTime
       }} />}
         </span>}

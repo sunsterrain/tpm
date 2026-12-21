@@ -1,21 +1,14 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-let ServerHostConfigContextApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport,
-  React = ReactImport;
+import "react/jsx-runtime";
+import * as React from "react";
 let n = (0, React.createContext)(),
   i = {
     displayBrand: "TypingMind"
   };
-ServerHostConfigContextApi = {
-  U: function ({
-    children,
-    value
-  }) {
-    return <n.Provider value={value || i}>{children}</n.Provider>;
-  },
-  H: () => React.useContext(n)
-};
-export { ServerHostConfigContextApi };
+function ServerHostConfigContext_U({
+  children,
+  value
+}) {
+  return <n.Provider value={value || i}>{children}</n.Provider>;
+}
+const ServerHostConfigContext_H = () => React.useContext(n);
+export { ServerHostConfigContext_U, ServerHostConfigContext_H };

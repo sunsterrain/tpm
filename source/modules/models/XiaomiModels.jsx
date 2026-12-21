@@ -261,8 +261,5 @@ t.exports = [{
   maxOutputTokens: 65536,
   providerTools: ["PROVIDER_WEB_SEARCH"]
 }];
-const XiaomiModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { XiaomiModelsApi };
+const XiaomiModels = t.exports;
+export { XiaomiModels as default };

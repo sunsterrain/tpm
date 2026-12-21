@@ -1,4 +1,5 @@
-import { UuidUtilitiesApi } from "../AttachmentContentBuilders.jsx";
+import "../AttachmentContentBuilders.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
 export const handleNameType = ({
   id: t,
   name,
@@ -10,7 +11,7 @@ export const handleNameType = ({
   includeFullText,
   ...l
 }) => ({
-  id: t || (0, UuidUtilitiesApi.f)(),
+  id: t || UuidUtilities_f2(),
   type: "tm_blob_file",
   includeFullText,
   text: `[File Attachment: ${name} (${type || "Unknown Type"})]`,

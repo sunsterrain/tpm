@@ -1,5 +1,15 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { ow, ResolvedImageAndCharacterAvatarApi, Translation, Locale, ChatUtilitiesApi, ReactHotToast, ReactTextareaAutosize, TextRangeExtractorSection1, UuidUtilitiesApi, AttachmentContentBuildersApi, ChatStorageSection8 } from "../../ChatPage.jsx";
+import { ow } from "../../ChatPage.jsx";
+import { y as ChatStorage_y } from "../../ChatStorage.jsx";
+import { i as AttachmentContentBuilders_i } from "../../attachments/AttachmentContentBuilders.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
+import { v as TextRangeExtractor_v } from "../../attachments/TextRangeExtractor.jsx";
+import { isChatFeatureEnabled, isWideViewport } from "../../ChatUtilities.jsx";
+import { ResolvedImageAndCharacterAvatar_f } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
+import { toast } from "react-hot-toast";
+import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";
@@ -74,14 +84,14 @@ export function renderComposerTextArea({
   return <div className={ow("w-full", inert ? "opacity-50 grayscale" : "")} inert={inert}>
                                         {[character ? <div data-element-id={"inline-character-label"} className={"text-sm text-slate-600 dark:text-slate-400 pb-0.5 rounded-t-xl flex space-x-1 w-full truncate -mb-1 bg-slate-100 dark:bg-slate-950"}>
                                               {[<div className={"flex items-center justify-start gap-2 w-full p-2"}>
-                                                  {[<ResolvedImageAndCharacterAvatarApi.f character={character} size={"rounded-small"} />, <span>
-                                                      {<Translation.O id={"9SpTGy"} values={{
+                                                  {[<ResolvedImageAndCharacterAvatar_f character={character} size={"rounded-small"} />, <span>
+                                                      {<Trans id={"9SpTGy"} values={{
             0: character.title
           }} components={{
             0: <b />
           }} />}
                                                     </span>]}
-                                                </div>, <button data-element-id={"chat-input-remove-agent-button"} aria-label={Locale.f._({
+                                                </div>, <button data-element-id={"chat-input-remove-agent-button"} aria-label={i18n._({
         id: "WEzOdk"
       })} onClick={() => setCharacter(null)} className={"p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"}>
                                                   {<CloseIcon className={"h-4 w-4"} />}
@@ -93,7 +103,7 @@ export function renderComposerTextArea({
             reset
           } = {}) => {
             sJ(false), reset && rt(""), rL();
-          }} onSelected={dk} showFooter={false} systemCharacters={systemCharacters} orgPrompts={orgPrompts} systemModels={systemModels} modelEnabledMap={orgModelSettings} allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel} showCharacters={(0, ChatUtilitiesApi.isChatFeatureEnabled)("pickCharacters", chatFeatures) && !orgForcedCharacter} showPromptsLibrary={(0, ChatUtilitiesApi.isChatFeatureEnabled)("promptLibrary", chatFeatures)} showOutputSettings={(0, ChatUtilitiesApi.isChatFeatureEnabled)("outputSettings", chatFeatures)} hasOutputEffect={sC} showModel={(0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures)} showFileUpload={(0, ChatUtilitiesApi.isChatFeatureEnabled)("uploadDocument", chatFeatures)} showVoiceInput={(0, ChatUtilitiesApi.isChatFeatureEnabled)("voiceInput", chatFeatures)} hiddenInputActions={hiddenInputActions} setHiddenInputActions={setHiddenInputActions} showKBToggle={rA} showThinkingToggle={lp} showBackgroundModeToggle={t_?.backgroundSupported && (0, ChatUtilitiesApi.isChatFeatureEnabled)("showBackgroundMode", chatFeatures)} toggleActions={{
+          }} onSelected={dk} showFooter={false} systemCharacters={systemCharacters} orgPrompts={orgPrompts} systemModels={systemModels} modelEnabledMap={orgModelSettings} allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel} showCharacters={isChatFeatureEnabled("pickCharacters", chatFeatures) && !orgForcedCharacter} showPromptsLibrary={isChatFeatureEnabled("promptLibrary", chatFeatures)} showOutputSettings={isChatFeatureEnabled("outputSettings", chatFeatures)} hasOutputEffect={sC} showModel={isChatFeatureEnabled("modelSettings", chatFeatures)} showFileUpload={isChatFeatureEnabled("uploadDocument", chatFeatures)} showVoiceInput={isChatFeatureEnabled("voiceInput", chatFeatures)} hiddenInputActions={hiddenInputActions} setHiddenInputActions={setHiddenInputActions} showKBToggle={rA} showThinkingToggle={lp} showBackgroundModeToggle={t_?.backgroundSupported && isChatFeatureEnabled("showBackgroundMode", chatFeatures)} toggleActions={{
             "toggle-kb": {
               enabled: enableKB,
               setEnabled: d0
@@ -119,7 +129,7 @@ export function renderComposerTextArea({
           } = {}) => {
             sX(false), rL();
           }} onSelected={e => {
-            e.id === fallbackCharacter?.id ? ReactHotToast.c.success(Locale.f._({
+            e.id === fallbackCharacter?.id ? toast.success(i18n._({
               id: "4cp8tX",
               values: {
                 0: fallbackCharacter.title
@@ -138,7 +148,7 @@ export function renderComposerTextArea({
           }} onPreview={e => {
             iB(e), iR(true);
           }} />}
-                                                    </div> : null, <ReactTextareaAutosize.f ref={rw} disabled={inert} onHeightChange={(e, {
+                                                    </div> : null, <ReactTextareaAutosizeReactTextareaAutosize ref={rw} disabled={inert} onHeightChange={(e, {
           rowHeight
         }) => {
           let s = rw.current;
@@ -163,22 +173,22 @@ export function renderComposerTextArea({
                 name: "clipboard.txt",
                 source: "clipboard",
                 characters: t.length,
-                estimatedTokens: (0, TextRangeExtractorSection1.v)(t)
+                estimatedTokens: TextRangeExtractor_v(t)
               },
-              id: (0, UuidUtilitiesApi.f)()
+              id: UuidUtilities_f2()
             }]));
           } else if (e.clipboardData.files.length > 0) {
-            if (e.preventDefault(), e.stopPropagation(), !(0, ChatUtilitiesApi.isChatFeatureEnabled)("uploadDocument", chatFeatures)) return void ReactHotToast.c.error(Locale.f._({
+            if (e.preventDefault(), e.stopPropagation(), !isChatFeatureEnabled("uploadDocument", chatFeatures)) return void toast.error(i18n._({
               id: "Om34YK"
             }));
             try {
-              aO([...a_, ...(await Promise.all(Array.from(e.clipboardData.files).map(e => (0, AttachmentContentBuildersApi.i)(e, {
-                saveBlob: ChatStorageSection8.y
+              aO([...a_, ...(await Promise.all(Array.from(e.clipboardData.files).map(e => AttachmentContentBuilders_i(e, {
+                saveBlob: ChatStorage_y
               }))))].filter(Boolean));
             } catch (error) {
               console.error("error while parsing files from clipboard:", error);
               let message = error.message;
-              ReactHotToast.c.error(Locale.f._({
+              toast.error(i18n._({
                 id: "Uhcg5w",
                 values: {
                   errorMessage: message
@@ -236,18 +246,18 @@ export function renderComposerTextArea({
               return;
             }
           }
-        }} id={"chat-input-textbox"} autoFocus={!sidebarOpen && (0, ChatUtilitiesApi.isWideViewport)()} value={content} dir={"auto"} onChange={e => {
+        }} id={"chat-input-textbox"} autoFocus={!sidebarOpen && isWideViewport()} value={content} dir={"auto"} onChange={e => {
           let t = e.target.value || "";
           "/" === t && -1 === edittingIndex && sJ(true), dz && (t.endsWith(" @") || "@" === t) && -1 === edittingIndex && sX(true), rt(t);
-        }} placeholder={aW ? (0, ChatUtilitiesApi.isChatFeatureEnabled)("commandK", chatFeatures) ? dz ? Locale.f._({
+        }} placeholder={aW ? isChatFeatureEnabled("commandK", chatFeatures) ? dz ? i18n._({
           id: "GxaPa_"
-        }) : Locale.f._({
+        }) : i18n._({
           id: "Kfz6IH"
-        }) : Locale.f._({
+        }) : i18n._({
           id: "CVVC-5"
-        }) : (0, ChatUtilitiesApi.isWideViewport)() ? Locale.f._({
+        }) : isWideViewport() ? i18n._({
           id: "gBJdgA"
-        }) : Locale.f._({
+        }) : i18n._({
           id: "CVVC-5"
         })} data-element-id={"chat-input-textbox"} className={ow("relative p-3 font-normal block w-full rounded-md border-0 text-gray-900 placeholder:text-slate-600 dark:placeholder:text-slate-400 min-h-[36px] resize-none bg-transparent dark:text-white main-chat-input focus:ring-0 max-h-[500px] unicode-plaintext", {
           small: "sm:text-sm sm:leading-5",

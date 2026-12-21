@@ -1,5 +1,6 @@
 import * as React from "react";
-import { h, n, d, i, c, o, LinguiCore, m, u, handleLocaleRenderCount } from "../DocumentPreview.jsx";
+import { h, n, d, i, c, o, m, u, handleLocaleRenderCount } from "../DocumentPreview.jsx";
+import { i18n } from "@lingui/core";
 export function createDocumentPreviewView() {
   return React.forwardRef(function ({
     src,
@@ -64,142 +65,142 @@ export function createDocumentPreviewView() {
           try {
             var s;
             let e, t, r;
-            e = [LinguiCore.f.locale || "en", "en"], t = new Intl.PluralRules(e).resolvedOptions().locale, r = `${LinguiCore.f.locale}:${t}`, m.has(r) || m.set(r, {
+            e = [i18n.locale || "en", "en"], t = new Intl.PluralRules(e).resolvedOptions().locale, r = `${i18n.locale}:${t}`, m.has(r) || m.set(r, {
               locale: s = t,
-              spreadsheetTools: LinguiCore.f._({
+              spreadsheetTools: i18n._({
                 id: "xwMYWT"
               }),
-              findInSheet: LinguiCore.f._({
+              findInSheet: i18n._({
                 id: "qX5q3z"
               }),
-              fullCellValue: LinguiCore.f._({
+              fullCellValue: i18n._({
                 id: "lvR7lB"
               }),
-              cellFormula: LinguiCore.f._({
+              cellFormula: i18n._({
                 id: "EUynFA"
               }),
-              expand: LinguiCore.f._({
+              expand: i18n._({
                 id: "1A3EXy"
               }),
-              collapse: LinguiCore.f._({
+              collapse: i18n._({
                 id: "H86f9p"
               }),
-              gridDescription: LinguiCore.f._({
+              gridDescription: i18n._({
                 id: "7yGU4b"
               }),
-              selectAllCells: LinguiCore.f._({
+              selectAllCells: i18n._({
                 id: "hNjsIA"
               }),
-              resizeHandle: LinguiCore.f._({
+              resizeHandle: i18n._({
                 id: "sFUfu4"
               }),
-              calculating: LinguiCore.f._({
+              calculating: i18n._({
                 id: "uXYtBt"
               }),
-              countStat: LinguiCore.f._({
+              countStat: i18n._({
                 id: "5hmqB9",
                 values: {
                   value: u
                 }
               }),
-              numericCountStat: LinguiCore.f._({
+              numericCountStat: i18n._({
                 id: "J5mmsU",
                 values: {
                   value: u
                 }
               }),
-              sumStat: LinguiCore.f._({
+              sumStat: i18n._({
                 id: "PolCZb",
                 values: {
                   value: u
                 }
               }),
-              averageStat: LinguiCore.f._({
+              averageStat: i18n._({
                 id: "2SApZs",
                 values: {
                   value: u
                 }
               }),
-              minimumStat: LinguiCore.f._({
+              minimumStat: i18n._({
                 id: "lllhSi",
                 values: {
                   value: u
                 }
               }),
-              maximumStat: LinguiCore.f._({
+              maximumStat: i18n._({
                 id: "yMMrDS",
                 values: {
                   value: u
                 }
               }),
-              outOfRange: LinguiCore.f._({
+              outOfRange: i18n._({
                 id: "i3Z-_Z"
               }),
-              wrapText: LinguiCore.f._({
+              wrapText: i18n._({
                 id: "ABs-Wx"
               }),
-              matchPosition: LinguiCore.f._({
+              matchPosition: i18n._({
                 id: "BEuwx9",
                 values: {
                   current: "{current}",
                   total: "{total}"
                 }
               }),
-              previous: LinguiCore.f._({
+              previous: i18n._({
                 id: "DHhJ7s"
               }),
-              next: LinguiCore.f._({
+              next: i18n._({
                 id: "hXzOVo"
               }),
-              searching: LinguiCore.f._({
+              searching: i18n._({
                 id: "SBTElJ"
               }),
-              noMatches: LinguiCore.f._({
+              noMatches: i18n._({
                 id: "4TVVsS"
               }),
-              close: LinguiCore.f._({
+              close: i18n._({
                 id: "yz7wBu"
               }),
-              copyTooManyCells: LinguiCore.f._({
+              copyTooManyCells: i18n._({
                 id: "9EZR5m"
               }),
-              copyTooLarge: LinguiCore.f._({
+              copyTooLarge: i18n._({
                 id: "WXTrYm"
               }),
-              copyUnavailable: LinguiCore.f._({
+              copyUnavailable: i18n._({
                 id: "CZgtoJ"
               }),
-              selectionCopied: LinguiCore.f._({
+              selectionCopied: i18n._({
                 id: "VDCm0b"
               }),
-              copy: LinguiCore.f._({
+              copy: i18n._({
                 id: "he3ygx"
               }),
-              copyFailed: LinguiCore.f._({
+              copyFailed: i18n._({
                 id: "EHtlEQ"
               }),
-              copyFailedUseShortcut: LinguiCore.f._({
+              copyFailedUseShortcut: i18n._({
                 id: "5KcMVi"
               }),
-              viewOptions: LinguiCore.f._({
+              viewOptions: i18n._({
                 id: "J2n2Ss"
               }),
-              fitColumns: LinguiCore.f._({
+              fitColumns: i18n._({
                 id: "2u1hAR"
               }),
-              fitRows: LinguiCore.f._({
+              fitRows: i18n._({
                 id: "gwJHOu"
               }),
-              resetSizes: LinguiCore.f._({
+              resetSizes: i18n._({
                 id: "Lhf-QA"
               }),
-              find: LinguiCore.f._({
+              find: i18n._({
                 id: "KujtjC"
               }),
-              worksheets: LinguiCore.f._({
+              worksheets: i18n._({
                 id: "r57Bdo"
               }),
-              sheetSize: LinguiCore.f._({
+              sheetSize: i18n._({
                 id: "EgG7qi",
                 values: {
                   rows: "{rows}",
@@ -208,7 +209,7 @@ export function createDocumentPreviewView() {
               }),
               rowCount: handleLocaleRenderCount({
                 locale: s,
-                renderCount: e => LinguiCore.f._({
+                renderCount: e => i18n._({
                   id: "dxKZ7P",
                   values: {
                     count: e
@@ -217,7 +218,7 @@ export function createDocumentPreviewView() {
               }),
               columnCount: handleLocaleRenderCount({
                 locale: s,
-                renderCount: e => LinguiCore.f._({
+                renderCount: e => i18n._({
                   id: "OODJK9",
                   values: {
                     count: e

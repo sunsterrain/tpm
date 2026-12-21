@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const MistralModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { MistralModelsApi };
+const MistralModels = t.exports;
+export { MistralModels as default };

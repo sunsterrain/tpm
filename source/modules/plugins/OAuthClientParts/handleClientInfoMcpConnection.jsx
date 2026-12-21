@@ -1,4 +1,7 @@
-import { h, ModelResponseSection9, PendingCallDeduplicationApi, b, f, ModelResponseSection6 } from "../OAuthClient.jsx";
+import { h, b, f } from "../OAuthClient.jsx";
+import { MCPConnectionTokenRefreshError } from "../../ModelResponse.jsx";
+import { PendingCallDeduplication_f } from "../../state/PendingCallDeduplication.jsx";
+import { MCPClient } from "../../ModelResponse.jsx";
 export const handleClientInfoMcpConnection = async ({
   clientInfo,
   mcpConnection,
@@ -12,7 +15,7 @@ export const handleClientInfoMcpConnection = async ({
   let c = new h({
       fetchFn
     }),
-    u = new ModelResponseSection9.U({
+    u = new MCPClient({
       connection: mcpConnection,
       fetchFn,
       clientInfo,
@@ -34,7 +37,7 @@ export const handleClientInfoMcpConnection = async ({
           return new Date().getTime() >= date.getTime() - 6e4;
         })()) return access_token;
         try {
-          return await (0, PendingCallDeduplicationApi.f)({
+          return await PendingCallDeduplication_f({
             pendingCalls: b,
             key: mcpConnection.id,
             fn: async () => {
@@ -49,7 +52,7 @@ export const handleClientInfoMcpConnection = async ({
             }
           });
         } catch (error) {
-          if (error instanceof f) throw new ModelResponseSection6.r({
+          if (error instanceof f) throw new MCPConnectionTokenRefreshError({
             message: error.message,
             connectionName: mcpConnection.name,
             connectionID: mcpConnection.id

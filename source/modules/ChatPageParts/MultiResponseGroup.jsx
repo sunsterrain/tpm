@@ -2,7 +2,13 @@ import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { Translation, useWidenMultiResponse, useContentWidth, ApplicationConstantsApi, ChatUtilitiesApi, FillSecondaryfillView3, ModelAndProviderIconsApi, HeadlessuiReact4, ChatStorageSection13 } from "../ChatPage.jsx";
+import { useWidenMultiResponse, useContentWidth, FillSecondaryfillView3 } from "../ChatPage.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { ModelAndProviderIcons_f } from "../providers/ModelAndProviderIcons.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { ApplicationConstants_j } from "../state/ApplicationConstants.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
@@ -32,9 +38,9 @@ export function MultiResponseGroup({
 }) {
   let {
       _: w
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [widenMultiResponse, setWidenMultiResponse] = useWidenMultiResponse(false),
-    [contentWidth] = useContentWidth(ApplicationConstantsApi.j),
+    [contentWidth] = useContentWidth(ApplicationConstants_j),
     C = React.useMemo(() => (message.responses || []).filter(Boolean), [message.responses]),
     [_, O] = React.useState(searchMatchedResponseID || message.primaryResponseID || C[0]?.id),
     [S, L] = React.useState(!!searchMatchedResponseID || !message.primaryResponseID),
@@ -184,8 +190,8 @@ export function MultiResponseGroup({
     });
   }, [readOnly]), !C.length) return null;
   let ee = B || C.find(e => e.id === _) || C[0];
-  return <div data-element-id={"multi-response-group"} data-element-key={message.uuid} className={(0, ChatUtilitiesApi.joinClassNames)(message.contextClearedAt ? "opacity-50 hover:opacity-100" : "")}>
-      {[<div className={(0, ChatUtilitiesApi.joinClassNames)("mt-2 mb-2 mx-auto")} style={{
+  return <div data-element-id={"multi-response-group"} data-element-key={message.uuid} className={joinClassNames(message.contextClearedAt ? "opacity-50 hover:opacity-100" : "")}>
+      {[<div className={joinClassNames("mt-2 mb-2 mx-auto")} style={{
       maxWidth: contentWidth
     }}>
           {<button data-element-id={"multi-response-select-mode-button"} type={"button"} aria-expanded={S} onClick={() => {
@@ -198,16 +204,16 @@ export function MultiResponseGroup({
           responseID: C[0].id
         }));
       }} className={"inline-flex items-center justify-center gap-2 text-sm text-gray-500 font-medium hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"}>
-              {[S ? <span>{<Translation.O id={"4naYOx"} />}</span> : <span className={"flex items-center justify-start ms-2"}>
-                    {C.map(e => <span className={(0, ChatUtilitiesApi.joinClassNames)("relative -ms-2", e.id === message.primaryResponseID ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600" : "")} key={e.id}>
+              {[S ? <span>{<Trans id={"4naYOx"} />}</span> : <span className={"flex items-center justify-start ms-2"}>
+                    {C.map(e => <span className={joinClassNames("relative -ms-2", e.id === message.primaryResponseID ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600" : "")} key={e.id}>
                         {e.combined ? <span className={"w-4 h-4 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center"}>
                             {<FillSecondaryfillView3 className={"w-3 h-3"} />}
-                          </span> : <ModelAndProviderIconsApi.f model={e.model} size={"extra-small"} defaultURL={X[e.id]?.iconUrl} />}
+                          </span> : <ModelAndProviderIcons_f model={e.model} size={"extra-small"} defaultURL={X[e.id]?.iconUrl} />}
                       </span>)}
                   </span>, S ? <ChevronDownIcon className={"w-4 h-4"} /> : <ChevronRightIcon className={"w-4 h-4"} />]}
             </button>}
         </div>, S ? <ReactJsxRuntime.Fragment>
-            {[<div className={(0, ChatUtilitiesApi.joinClassNames)("sticky top-0 z-[5] mx-auto")} style={{
+            {[<div className={joinClassNames("sticky top-0 z-[5] mx-auto")} style={{
         maxWidth: contentWidth
       }}>
                 {<div className={"px-2 -ms-2 sm:rounded-b-xl bg-white dark:bg-[--main-dark-color] flex items-center justify-start gap-1 sm:gap-2 sm:flex-wrap w-fit max-w-full flex-wrap"}>
@@ -215,25 +221,25 @@ export function MultiResponseGroup({
             id: "ahsC2t"
           }) : "") + X[e.id]?.title || e.model} onClick={() => {
             O(e.id), I(e.id), Q(e.id);
-          }} className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center justify-start gap-2 p-1 sm:p-2 border-b-2 transition-colors whitespace-nowrap", e.id === _ ? "border-blue-500" : "border-transparent hover:border-blue-300")} key={e.id}>
-                          {<span className={(0, ChatUtilitiesApi.joinClassNames)("relative", e.id === message.primaryResponseID ? "outline outline-2 outline-green-500 rounded-full outline-offset-2" : "")}>
+          }} className={joinClassNames("flex items-center justify-start gap-2 p-1 sm:p-2 border-b-2 transition-colors whitespace-nowrap", e.id === _ ? "border-blue-500" : "border-transparent hover:border-blue-300")} key={e.id}>
+                          {<span className={joinClassNames("relative", e.id === message.primaryResponseID ? "outline outline-2 outline-green-500 rounded-full outline-offset-2" : "")}>
                               {[e.combined ? <span className={"w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center"}>
                                     {[<FillSecondaryfillView3 />, <span className={"absolute -bottom-2 -end-2"}>
-                                        {<ModelAndProviderIconsApi.f model={e.model} size={"extra-small"} defaultURL={X[e.id]?.iconUrl} />}
+                                        {<ModelAndProviderIcons_f model={e.model} size={"extra-small"} defaultURL={X[e.id]?.iconUrl} />}
                                       </span>]}
-                                  </span> : <ModelAndProviderIconsApi.f model={e.model} size={"rounded-small"} defaultURL={X[e.id]?.iconUrl} />, e.error ? <span className={"w-2 h-2 rounded-full absolute bg-red-500 bottom-0 end-0"} /> : null, A[e.id] ? <span className={"w-2 h-2 rounded-full absolute bg-green-500 bottom-0 end-0 animate-pulse"} /> : null]}
+                                  </span> : <ModelAndProviderIcons_f model={e.model} size={"rounded-small"} defaultURL={X[e.id]?.iconUrl} />, e.error ? <span className={"w-2 h-2 rounded-full absolute bg-red-500 bottom-0 end-0"} /> : null, A[e.id] ? <span className={"w-2 h-2 rounded-full absolute bg-green-500 bottom-0 end-0 animate-pulse"} /> : null]}
                             </span>}
                         </button>), !readOnly && showModelSelection ? <div className={"ps-4 border-s border-gray-300 dark:border-gray-600 flex items-center justify-center gap-4"}>
-                          {[availableModels.length ? <HeadlessuiReact4.V className={"relative"}>
+                          {[availableModels.length ? <Popover className={"relative"}>
                                 {({
                 open,
                 close
               }) => <ReactJsxRuntime.Fragment>
-                                    {[<HeadlessuiReact4.J data-element-id={"multi-response-add-model-button"} data-tooltip-id={"global"} data-tooltip-content={w({
+                                    {[<PopoverButton data-element-id={"multi-response-add-model-button"} data-tooltip-id={"global"} data-tooltip-content={w({
                   id: "0eL7n8"
-                })} className={(0, ChatUtilitiesApi.joinClassNames)(open ? "bg-gray-200 dark:bg-gray-600" : "hover:bg-gray-100 dark:hover:bg-gray-700 ", "w-7 h-7 border border-gray-500 rounded-full flex items-center justify-center transition-colors text-gray-600 dark:text-gray-300 relative")}>
-                                        {<ChatStorageSection13.f />}
-                                      </HeadlessuiReact4.J>, <HeadlessuiReact4.P data-element-id={"multi-response-add-model-panel"} anchor={"bottom"} className={"z-[100] mt-3 w-[300px] text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-lg p-2"}>
+                })} className={joinClassNames(open ? "bg-gray-200 dark:bg-gray-600" : "hover:bg-gray-100 dark:hover:bg-gray-700 ", "w-7 h-7 border border-gray-500 rounded-full flex items-center justify-center transition-colors text-gray-600 dark:text-gray-300 relative")}>
+                                        {<ChatStorage_f4 />}
+                                      </PopoverButton>, <PopoverPanel data-element-id={"multi-response-add-model-panel"} anchor={"bottom"} className={"z-[100] mt-3 w-[300px] text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-lg p-2"}>
                                         {<ModelSearchInputView onSelected={e => {
                     let s = onAddNewResponseClicked({
                       messageUUID: message.uuid,
@@ -243,18 +249,18 @@ export function MultiResponseGroup({
                       O(s.id), setLoading(true), Q(s.id), I(s.id);
                     }, 100);
                   }} size={"rounded-small"} setModel={() => {}} allModels={availableModels} />}
-                                      </HeadlessuiReact4.P>]}
+                                      </PopoverPanel>]}
                                   </ReactJsxRuntime.Fragment>}
-                              </HeadlessuiReact4.V> : null, Y ? null : <HeadlessuiReact4.V className={"relative"}>
+                              </Popover> : null, Y ? null : <Popover className={"relative"}>
                                 {({
                 close,
                 open
               }) => <ReactJsxRuntime.Fragment>
-                                    {[<HeadlessuiReact4.J data-element-id={"multi-response-add-finalize-button"} data-tooltip-id={"global"} data-tooltip-content={w({
+                                    {[<PopoverButton data-element-id={"multi-response-add-finalize-button"} data-tooltip-id={"global"} data-tooltip-content={w({
                   id: "sXf8fi"
-                })} className={(0, ChatUtilitiesApi.joinClassNames)(open ? "bg-gray-200 dark:bg-gray-600" : "hover:bg-gray-100 dark:hover:bg-gray-700 ", "w-7 h-7 border border-gray-500 rounded-full flex items-center justify-center transition-colors text-gray-600 dark:text-gray-300 relative")}>
+                })} className={joinClassNames(open ? "bg-gray-200 dark:bg-gray-600" : "hover:bg-gray-100 dark:hover:bg-gray-700 ", "w-7 h-7 border border-gray-500 rounded-full flex items-center justify-center transition-colors text-gray-600 dark:text-gray-300 relative")}>
                                         {<FillSecondaryfillView3 />}
-                                      </HeadlessuiReact4.J>, <HeadlessuiReact4.P data-element-id={"multi-response-add-finalize-panel"} anchor={"bottom"} className={"z-[100] mt-3 w-[calc(100vw-2rem)] sm:w-[360px] text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-lg p-4"}>
+                                      </PopoverButton>, <PopoverPanel data-element-id={"multi-response-add-finalize-panel"} anchor={"bottom"} className={"z-[100] mt-3 w-[calc(100vw-2rem)] sm:w-[360px] text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-lg p-4"}>
                                         {<FinalizeResponseResetPromptButtonView availableModels={availableModels} onSelected={({
                     model,
                     finalizePrompt
@@ -266,16 +272,16 @@ export function MultiResponseGroup({
                     });
                     close(), O(a.id), L(false), setLoading(true);
                   }} />}
-                                      </HeadlessuiReact4.P>]}
+                                      </PopoverPanel>]}
                                   </ReactJsxRuntime.Fragment>}
-                              </HeadlessuiReact4.V>]}
+                              </Popover>]}
                         </div> : null]}
                   </div>}
-              </div>, readOnly || message.primaryResponseID ? null : <div className={(0, ChatUtilitiesApi.joinClassNames)("z-[5] mx-auto")} style={{
+              </div>, readOnly || message.primaryResponseID ? null : <div className={joinClassNames("z-[5] mx-auto")} style={{
         maxWidth: contentWidth
       }}>
                   {<div className={"text-xs pt-4 text-gray-500 px-2"}>
-                      {[<InfoCircleIcon className={"inline w-4 h-4 me-1 text-green-500"} />, <Translation.O id={"HHtxz6"} values={{
+                      {[<InfoCircleIcon className={"inline w-4 h-4 me-1 text-green-500"} />, <Trans id={"HHtxz6"} values={{
             0: C.length
           }} />]}
                     </div>}

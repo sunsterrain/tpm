@@ -1,5 +1,9 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { HeadlessuiReact, ChatUtilitiesApi, PluginIconApi, ChatStorageSection1 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { ChatStorage_f9 } from "../ChatStorage.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { joinClassNames, Lk as ChatUtilities_Lk } from "../ChatUtilities.jsx";
+import { MenuItem } from "@headlessui/react";
 export function PluginsNavPluginMenuItemView({
   plugin,
   enabledPluginsMap,
@@ -11,15 +15,15 @@ export function PluginsNavPluginMenuItemView({
   disabledReason
 }) {
   let o = enabledPluginsMap[plugin.id]?.enabled || false;
-  return <HeadlessuiReact.d>
-      {<div data-element-id={"plugins-nav-plugin-menu-item"} data-element-key={plugin.uuid} data-tooltip-id={disabled ? "global" : void 0} data-tooltip-content={disabled ? disabledReason : void 0} className={(0, ChatUtilitiesApi.joinClassNames)("data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between px-2 py-1.5 sm:text-sm font-normal text-base gap-2 transition-colors", disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10")} onClick={() => {
+  return <MenuItem>
+      {<div data-element-id={"plugins-nav-plugin-menu-item"} data-element-key={plugin.uuid} data-tooltip-id={disabled ? "global" : void 0} data-tooltip-content={disabled ? disabledReason : void 0} className={joinClassNames("data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between px-2 py-1.5 sm:text-sm font-normal text-base gap-2 transition-colors", disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10")} onClick={() => {
       disabled || onOpenPluginSettings(plugin);
     }}>
           {<div className={"flex items-center justify-between gap-2 w-full"}>
               {[<div className={"flex items-center justify-center gap-2 truncate"}>
-                  {[<PluginIconApi.f plugin={plugin} size={"size6"} />, <div className={"truncate"}>{plugin.title}</div>, (0, ChatStorageSection1.f)(plugin).find(e => "mcp" === e.implementationType) ? <span className={"bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full"}>
+                  {[<PluginIcon_f plugin={plugin} size={"size6"} />, <div className={"truncate"}>{plugin.title}</div>, ChatStorage_f9(plugin).find(e => "mcp" === e.implementationType) ? <span className={"bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full"}>
                         {"MCP"}
-                      </span> : null, plugin.isOrgPlugin && plugin.isServerPlugin || !enabledPluginsMap[plugin.id]?.enabled || (0, ChatUtilitiesApi.Lk)(plugin, {
+                      </span> : null, plugin.isOrgPlugin && plugin.isServerPlugin || !enabledPluginsMap[plugin.id]?.enabled || ChatUtilities_Lk(plugin, {
             userPluginSettings
           }) ? null : <span className={"w-2 h-2 bg-red-600 dark:bg-red-500 rounded-full"} />]}
                 </div>, <ConfigurableToggleSwitch data-element-id={"plugins-nav-plugin-toggle"} locked={!activatePlugins || disabled} enabled={o} setEnabled={t => {
@@ -32,5 +36,5 @@ export function PluginsNavPluginMenuItemView({
         }} />]}
             </div>}
         </div>}
-    </HeadlessuiReact.d>;
+    </MenuItem>;
 }

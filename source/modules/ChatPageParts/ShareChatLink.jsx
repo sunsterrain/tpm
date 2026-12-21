@@ -1,5 +1,13 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { useUserProfiles6, InstalledModelsHookApi, ChatRuntimeContextApi, StorageApi, Translation, LazyShareChatHtml, FeatureUpgradeNoticeApi, ReactIconsLargeSolidPackApi, DynamicContextEndpointEditorSection1, ChatUtilitiesApi } from "../ChatPage.jsx";
+import { useUserProfiles6, LazyShareChatHtml } from "../ChatPage.jsx";
+import { iy as ChatUtilities_iy } from "../ChatUtilities.jsx";
+import { DynamicContextEndpointEditor_z } from "../agents/DynamicContextEndpointEditor.jsx";
+import { ReactIconsLargeSolidPack_h, ReactIconsLargeSolidPack_i, ReactIconsLargeSolidPack_P } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { FeatureUpgradeNotice_f } from "../account/FeatureUpgradeNotice.jsx";
+import { Storage_T } from "../Storage.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 import { CloudShare } from "./CloudShare.jsx";
 import { TextShareCopyButtonView } from "./TextShareCopyButtonView.jsx";
@@ -17,14 +25,14 @@ export function ShareChatLink({
     [chatData, setChatData] = React.useState(null),
     {
       getModelInfo
-    } = (0, InstalledModelsHookApi.f)(),
-    u = (0, ChatRuntimeContextApi.s)(),
+    } = InstalledModelsHook_f(),
+    u = ChatRuntimeContext_s(),
     {
       chatFeatures
     } = u.serverHostConfig;
-  (0, MountEffectHook)(() => {
+  MountEffectHook(() => {
     (async () => {
-      let t = await (0, StorageApi.T)().get("CHAT_" + chatID);
+      let t = await Storage_T().get("CHAT_" + chatID);
       if (t) {
         let e = e => e && !e.source && !e.system,
           s = getModelInfo(t.model);
@@ -108,40 +116,40 @@ export function ShareChatLink({
     } : null;
   return <div>
       {[<h2 className={"text-xl font-semibold text-center"}>
-          {<Translation.O id={"uD5_Z-"} />}
+          {<Trans id={"uD5_Z-"} />}
         </h2>, "typingmind" === r ? <CloudShare chatData={chatData} showManageSharedLinks={showManageSharedLinks} onOpenManageSharedLinks={onOpenManageSharedLinks} /> : "text" === r ? <TextShareCopyButtonView chatData={p} /> : "html" === r ? <LazyShareChatHtml chatData={p} /> : "json-fine-tune" === r ? <ShareFineTuneCopyButtonView chatData={p} /> : <div>
-            {[x ? <div className={"mt-2"}>{<FeatureUpgradeNoticeApi.f />}</div> : <div className={"text-lg font-semibold text-center"}>
-                  {<Translation.O id={"D0hPsf"} />}
+            {[x ? <div className={"mt-2"}>{<FeatureUpgradeNotice_f />}</div> : <div className={"text-lg font-semibold text-center"}>
+                  {<Trans id={"D0hPsf"} />}
                 </div>, <div className={"my-4"}>
                 {<div className={"grid grid-cols-2 gap-4 items-center"}>
                     {[<div className={"flex items-center justify-end"}>
                         {<button data-element-id={"share-chat-secret-link-button"} disabled={x} onClick={() => l("typingmind")} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<ReactIconsLargeSolidPackApi.h className={"h-5 w-5"} />, <span>{<Translation.O id={"WNypG5"} />}</span>]}
+                            {[<ReactIconsLargeSolidPack_h className={"h-5 w-5"} />, <span>{<Trans id={"WNypG5"} />}</span>]}
                           </button>}
-                      </div>, <div>{<Translation.O id={"qedMtm"} />}</div>, <div className={"flex items-center justify-end"}>
+                      </div>, <div>{<Trans id={"qedMtm"} />}</div>, <div className={"flex items-center justify-end"}>
                         {<button data-element-id={"share-chat-markdown-button"} disabled={x} onClick={() => l("text")} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<ReactIconsLargeSolidPackApi.i className={"h-5 w-5"} />, <span>{<Translation.O id={"yJvxHg"} />}</span>]}
+                            {[<ReactIconsLargeSolidPack_i className={"h-5 w-5"} />, <span>{<Trans id={"yJvxHg"} />}</span>]}
                           </button>}
-                      </div>, <div>{<Translation.O id={"TwWdwu"} />}</div>, <div className={"flex items-center justify-end"}>
+                      </div>, <div>{<Trans id={"TwWdwu"} />}</div>, <div className={"flex items-center justify-end"}>
                         {<button data-element-id={"share-chat-json-button"} disabled={x} onClick={() => l("json-fine-tune")} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<DynamicContextEndpointEditorSection1.z className={"h-5 w-5"} />, <span>{<Translation.O id={"B2Zb_F"} />}</span>]}
+                            {[<DynamicContextEndpointEditor_z className={"h-5 w-5"} />, <span>{<Trans id={"B2Zb_F"} />}</span>]}
                           </button>}
                       </div>, <div>
-                        {<Translation.O id={"XJyskP"} components={{
+                        {<Trans id={"XJyskP"} components={{
               0: <a data-element-id={"share-chat-fine-tuning-docs-link"} href={"https://platform.openai.com/docs/guides/fine-tuning/fine-tuning-examples"} target={"_blank"} rel={"noopener noreferrer"} className={"font-semibold text-blue-500 hover:underline"} />
             }} />}
                       </div>, <div className={"flex items-center justify-end"}>
                         {<button data-element-id={"share-chat-html-button"} disabled={x} onClick={() => l("html")} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<ReactIconsLargeSolidPackApi.i className={"h-5 w-5"} />, <span>{<Translation.O id={"94nlq2"} />}</span>]}
+                            {[<ReactIconsLargeSolidPack_i className={"h-5 w-5"} />, <span>{<Trans id={"94nlq2"} />}</span>]}
                           </button>}
-                      </div>, <div>{<Translation.O id={"5zYChD"} />}</div>, !ChatUtilitiesApi.iy && <ReactJsxRuntime.Fragment>
+                      </div>, <div>{<Trans id={"5zYChD"} />}</div>, !ChatUtilities_iy && <ReactJsxRuntime.Fragment>
                           {[<div className={"flex items-center justify-end"}>
                               {<button data-element-id={"share-chat-print-button"} disabled={x} onClick={onPrint} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                                  {[<ReactIconsLargeSolidPackApi.P className={"h-5 w-5"} />, <span>
-                                      {<Translation.O id={"R3vQ4L"} />}
+                                  {[<ReactIconsLargeSolidPack_P className={"h-5 w-5"} />, <span>
+                                      {<Trans id={"R3vQ4L"} />}
                                     </span>]}
                                 </button>}
-                            </div>, <div>{<Translation.O id={"8AUk5H"} />}</div>]}
+                            </div>, <div>{<Trans id={"8AUk5H"} />}</div>]}
                         </ReactJsxRuntime.Fragment>]}
                   </div>}
               </div>]}

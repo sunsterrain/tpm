@@ -1,5 +1,4 @@
 import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./SharedEnvironment.jsx";
-let PublicNetworkAddressValidationSection1;
 let PublicNetworkAddressValidationApi;
 let e = {};
 SharedEnvironmentApiImport;
@@ -51,20 +50,22 @@ let r = ([t, e, r]) => 0 === t || 10 === t || 127 === t || 100 === t && e >= 64 
     })(address)) ? s : null;
   },
   s = async t => true;
-PublicNetworkAddressValidationSection1 = {
-  Z: s,
-  V: (t, e, r) => {
-    a(t, e).then(n => {
-      if (!n) {
-        let e = Error(`Blocked connection to ${t}: it does not resolve to a public address`);
-        e.code = "EBLOCKEDADDRESS", r(e);
-        return;
-      }
-      e.all ? r(null, n) : r(null, n[0].address, n[0].family);
-    });
-  }
-}, PublicNetworkAddressValidationApi = {
-  A: class extends Error {},
-  C: (t, e) => fetch(t, e)
+const PublicNetworkAddressValidation_V = (t, e, r) => {
+  a(t, e).then(n => {
+    if (!n) {
+      let e = Error(`Blocked connection to ${t}: it does not resolve to a public address`);
+      e.code = "EBLOCKEDADDRESS", r(e);
+      return;
+    }
+    e.all ? r(null, n) : r(null, n[0].address, n[0].family);
+  });
 };
-export { PublicNetworkAddressValidationApi, PublicNetworkAddressValidationSection1 };
+const PublicNetworkAddressValidation_A = class extends Error {};
+const PublicNetworkAddressValidation_C = (t, e) => fetch(t, e);
+PublicNetworkAddressValidationApi = {
+  A: PublicNetworkAddressValidation_A,
+  C: PublicNetworkAddressValidation_C
+};
+export { PublicNetworkAddressValidationApi };
+export { s as Z };
+export { PublicNetworkAddressValidation_C, PublicNetworkAddressValidation_A };

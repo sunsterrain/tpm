@@ -1,6 +1,9 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { DialogApi, Locale, Translation, ClearOutputSettingsButtonView } from "../ChatPage.jsx";
+import { ClearOutputSettingsButtonView } from "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import { OutputFormatSettings } from "./OutputFormatSettings.jsx";
 import { OutputToneSettingContainerView } from "./OutputToneSettingContainerView.jsx";
 import { OutputWritingSettingContainerView } from "./OutputWritingSettingContainerView.jsx";
@@ -28,17 +31,17 @@ export function OutputSettingsDialogView({
   let b = e => {
     e || setOutputCustomInstructions(outputCustomInstructions2.trim()), setOpen(e);
   };
-  return <DialogApi.f data-element-id={"output-settings-dialog"} open={open} setOpen={b} title={Locale.f._({
+  return <Dialog_f data-element-id={"output-settings-dialog"} open={open} setOpen={b} title={i18n._({
     id: "WKm6XW"
   })} showCloseButton={false}>
       {<div className={"space-y-4 my-4"}>
           {[<div className={"text-gray-500 text-sm"}>
-              {<Translation.O id={"Ns55mB"} components={{
+              {<Trans id={"Ns55mB"} components={{
           0: <b />
         }} />}
             </div>, <OutputFormatSettings outputFormat={outputFormat} setOutputFormat={setOutputFormat} />, <OutputToneSettingContainerView outputTone={outputTone} setOutputTone={setOutputTone} />, <OutputWritingSettingContainerView outputStyle={outputStyle} setOutputStyle={setOutputStyle} />, <OutputLanguageSettings outputLanguage={outputLanguage} setOutputLanguage={setOutputLanguage} />, <OutputCustomInstructionsSettingContainerView outputCustomInstructions={outputCustomInstructions2} setOutputCustomInstructions={setOutputCustomInstructions2} maxLength={customInstructionsMaxLength} />, <ClearOutputSettingsButtonView setOutputTone={setOutputTone} setOutputLanguage={setOutputLanguage} setOutputStyle={setOutputStyle} setOutputFormat={setOutputFormat} setOutputCustomInstructions={setOutputCustomInstructions2} />, <ThemedButton data-element-id={"output-settings-done-button"} className={"w-full"} onClick={() => b(false)}>
-              {<Translation.O id={"DPfwMq"} />}
+              {<Trans id={"DPfwMq"} />}
             </ThemedButton>]}
         </div>}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

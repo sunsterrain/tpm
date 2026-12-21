@@ -3,7 +3,11 @@ import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
 import * as React from "react";
-import { MfaVerificationFormSection1, AccountFormStylesApi, LinguiReact, ChatUtilitiesApi } from "../MfaProofForm.jsx";
+import "../MfaProofForm.jsx";
+import { joinClassNames } from "../../ChatUtilities.jsx";
+import { AccountFormStyles_P, AccountFormStyles_k, AccountFormStyles_w } from "../../ui/AccountFormStyles.jsx";
+import { MfaVerificationForm_V } from "../MfaVerificationForm.jsx";
+import { Trans } from "@lingui/react";
 export function UserSecurityPasskeyNameFormView({
   initialName,
   submitLabel,
@@ -19,7 +23,7 @@ export function UserSecurityPasskeyNameFormView({
     w = React.useId(),
     k = React.useId(),
     N = g.trim(),
-    C = N.length > 0 && N.length <= MfaVerificationFormSection1.V;
+    C = N.length > 0 && N.length <= MfaVerificationForm_V;
   return React.useEffect(() => {
     v.current?.focus(), v.current?.select();
   }, [error]), <form data-element-id={"user-security-passkey-name-form"} onSubmit={e => {
@@ -27,11 +31,11 @@ export function UserSecurityPasskeyNameFormView({
       name: N
     });
   }} noValidate={true} className={"flex flex-col gap-2"}>
-        {[<label htmlFor={y} className={AccountFormStylesApi.P}>
-            {<LinguiReact.O id={"6YtxFj"} />}
-          </label>, <div id={w} className={AccountFormStylesApi.k}>
-            {<LinguiReact.O id={"J2UgiK"} />}
-          </div>, <StyledTextInput data-element-id={"user-security-passkey-name-input"} ref={v} id={y} maxLength={MfaVerificationFormSection1.V} autoComplete={"off"} aria-describedby={error ? `${w} ${k}` : w} aria-invalid={!!error || void 0} className={"bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full text-base"} value={g} readOnly={loading} onChange={e => j(e.target.value)} />, error ? <div id={k} role={"alert"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.w, "mt-2 flex items-start gap-2")}>
+        {[<label htmlFor={y} className={AccountFormStyles_P}>
+            {<Trans id={"6YtxFj"} />}
+          </label>, <div id={w} className={AccountFormStyles_k}>
+            {<Trans id={"J2UgiK"} />}
+          </div>, <StyledTextInput data-element-id={"user-security-passkey-name-input"} ref={v} id={y} maxLength={MfaVerificationForm_V} autoComplete={"off"} aria-describedby={error ? `${w} ${k}` : w} aria-invalid={!!error || void 0} className={"bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full text-base"} value={g} readOnly={loading} onChange={e => j(e.target.value)} />, error ? <div id={k} role={"alert"} className={joinClassNames(AccountFormStyles_w, "mt-2 flex items-start gap-2")}>
               {[<WarningTriangleIcon className={"mt-0.5 h-4 w-4 shrink-0"} />, <div className={"min-w-0 flex-1"}>{error}</div>]}
             </div> : null, <div className={"mt-2 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"}>
             {[onCancel ? <ThemedButton data-element-id={"user-security-passkey-name-cancel-button"} theme={"light-slate"} onClick={onCancel} disabled={loading}>

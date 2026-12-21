@@ -1,5 +1,9 @@
 import * as React from "react";
-import { useLicenseKey3, ChatRuntimeContextApi, DialogApi, Translation, ChatUtilitiesApi } from "../ChatPage.jsx";
+import { useLicenseKey3 } from "../ChatPage.jsx";
+import { O7 as ChatUtilities_O7 } from "../ChatUtilities.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function CustomLicenseBuyDialogView({
   open,
@@ -9,7 +13,7 @@ export function CustomLicenseBuyDialogView({
 }) {
   let [n, i] = React.useState(false),
     [licenseKey3, setLicenseKey3] = useLicenseKey3(""),
-    o = (0, ChatRuntimeContextApi.s)();
+    o = ChatRuntimeContext_s();
   React.useEffect(() => {
     open && i(false);
   }, [open]);
@@ -18,23 +22,23 @@ export function CustomLicenseBuyDialogView({
       setOpenLicenseKey(true);
     }, 500);
   };
-  return <DialogApi.f data-element-id={"custom-license-buy-dialog"} max={true} open={open} setOpen={setOpen} showCloseButton={false} customZ={"z-[110]"}>
+  return <Dialog_f data-element-id={"custom-license-buy-dialog"} max={true} open={open} setOpen={setOpen} showCloseButton={false} customZ={"z-[110]"}>
       {licenseKey3 && d && !n ? <div className={"my-2 text-center"}>
           {[<div className={"text-sm text-center my-2"}>
               {[<div className={"text-green-500 font-bold"}>
-                  {<Translation.O id={"nAl9s9"} />}
+                  {<Trans id={"nAl9s9"} />}
                 </div>, <div className={"text-gray-500"}>
-                  {[<Translation.O id={"WQv9_K"} values={{
+                  {[<Trans id={"WQv9_K"} values={{
             0: licenseKey3.slice(-4)
           }} components={{
             0: <code />
           }} />, <button data-element-id={"custom-license-buy-change-key-button"} onClick={d} className={"text-blue-500 hover:underline inline-block"}>
-                      {["(", <Translation.O id={"07FUrc"} />, ")"]}
+                      {["(", <Trans id={"07FUrc"} />, ")"]}
                     </button>]}
                 </div>, licensePayload ? <div>
                     {<div>
-                        {<Translation.O id={"2LLYJB"} values={{
-              0: (0, ChatUtilitiesApi.O7)(licensePayload?.payload?.plan || "?")
+                        {<Trans id={"2LLYJB"} values={{
+              0: ChatUtilities_O7(licensePayload?.payload?.plan || "?")
             }} components={{
               0: <b className={"text-green-500"} />
             }} />}
@@ -44,13 +48,13 @@ export function CustomLicenseBuyDialogView({
               {<button data-element-id={"custom-license-buy-another-button"} onClick={() => i(true)} className={"inline-flex items-center px-3 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 hover:bg-green-500 transition-all group"}>
                   {[<span className={"group-hover:scale-125 transition-all me-2"}>
                       {"→"}
-                    </span>, " ", <Translation.O id={"lAkf2Q"} />]}
+                    </span>, " ", <Trans id={"lAkf2Q"} />]}
                 </button>}
             </div>]}
         </div> : <ReactJsxRuntime.Fragment>
           {o.serverHostConfig?.customPricingEmbedURL ? <iframe src={o.serverHostConfig?.customPricingEmbedURL} style={{
         height: 600
-      }} className={"w-full"} /> : <div>{<Translation.O id={"XrMrNE"} />}</div>}
+      }} className={"w-full"} /> : <div>{<Trans id={"XrMrNE"} />}</div>}
         </ReactJsxRuntime.Fragment>}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

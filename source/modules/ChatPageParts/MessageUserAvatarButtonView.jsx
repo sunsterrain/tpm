@@ -1,5 +1,11 @@
 import { UserFilledIcon } from "../icons/UserFilledIcon.jsx";
-import { Translation, WidthHeightView7, ResolvedImageAndCharacterAvatarApi, PluginIconApi, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, ApplicationConstantsApi } from "../ChatPage.jsx";
+import { WidthHeightView7 } from "../ChatPage.jsx";
+import { ApplicationConstants_x } from "../state/ApplicationConstants.jsx";
+import { ModelAndProviderIcons_f } from "../providers/ModelAndProviderIcons.jsx";
+import { SrcView } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { ResolvedImageAndCharacterAvatar_f } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { useLingui } from "@lingui/react";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function MessageUserAvatarButtonView({
@@ -18,7 +24,7 @@ export function MessageUserAvatarButtonView({
 }) {
   let {
     _: m
-  } = (0, Translation.z)();
+  } = useLingui();
   if ("system" === message.role) return null;
   let x = message.inlineCharacterInfo ? findCharacterByID?.(message.inlineCharacterInfo.id) : null;
   if ("user" === message.role) {
@@ -29,7 +35,7 @@ export function MessageUserAvatarButtonView({
       })} /> : <ReactJsxRuntime.Fragment>
               {[<UserFilledIcon className={(0, Classnames.default)("w-4 h-4 inline-block", onUserProfileClick ? "group-hover:hidden" : "")} />, <WidthHeightView7 className={(0, Classnames.default)("w-4 h-4 hidden", onUserProfileClick ? "group-hover:inline-block" : "")} />]}
             </ReactJsxRuntime.Fragment>, void 0 !== e ? <div className={"absolute -bottom-1 -end-1 w-5 h-5 rounded-full flex items-center justify-center overflow-hidden"}>
-              {<ResolvedImageAndCharacterAvatarApi.f size={"small"} character={{
+              {<ResolvedImageAndCharacterAvatar_f size={"small"} character={{
           avatarURL: e
         }} />}
             </div> : null]}
@@ -43,10 +49,10 @@ export function MessageUserAvatarButtonView({
       }
     });
     if ("function" === message.role) return <div className={"w-8 h-8 bg-gray-200 rounded-full flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"}>
-          {<PluginIconApi.f size={"extra-small"} plugin={t} />}
+          {<PluginIcon_f size={"extra-small"} plugin={t} />}
         </div>;
     if (!t?.hideUsageInUserConversation) return <button data-element-id={"message-plugin-avatar-button"} type={"button"} onClick={() => onPluginClick?.(t)} className={"flex w-8 h-8 bg-gray-200 rounded-full flex-none items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"}>
-          {<PluginIconApi.f size={"extra-small"} plugin={t} />}
+          {<PluginIcon_f size={"extra-small"} plugin={t} />}
         </button>;
   }
   let p = x || fallbackCharacter,
@@ -56,8 +62,8 @@ export function MessageUserAvatarButtonView({
   return p ? j = p.avatarURL : b && (j = b.iconUrl), <button data-element-id={"message-assistant-avatar-button"} type={"button"} aria-label={m({
     id: "aOB_1b"
   })} onClick={() => message.inlineCharacterInfo ? onCharacterAvatarClick?.(message.inlineCharacterInfo) : onBotAvatarClick?.(f)} className={"relative w-8 h-8 flex"}>
-        {message.inlineCharacterInfo ? <ResolvedImageAndCharacterAvatarApi.f size={"rounded-medium"} character={{
+        {message.inlineCharacterInfo ? <ResolvedImageAndCharacterAvatar_f size={"rounded-medium"} character={{
       avatarURL: j
-    }} /> : j ? <ResolvedImageAndCharacterAvatarSection1.f src={j} className={"w-8 h-8 rounded-full flex-none object-cover error-fallback-gray"} /> : <ModelAndProviderIconsApi.f size={"rounded-medium"} model={f} defaultURL={ApplicationConstantsApi.x} />}
+    }} /> : j ? <SrcView src={j} className={"w-8 h-8 rounded-full flex-none object-cover error-fallback-gray"} /> : <ModelAndProviderIcons_f size={"rounded-medium"} model={f} defaultURL={ApplicationConstants_x} />}
       </button>;
 }

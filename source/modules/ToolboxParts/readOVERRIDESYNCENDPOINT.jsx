@@ -1,4 +1,6 @@
-import { A, SharedEnvironmentApi, ChatStorageSection2, U, RuntimeEnvironmentApi, M } from "../Toolbox.jsx";
+import { A, ChatStorageSection2, U, M } from "../Toolbox.jsx";
+import { T as RuntimeEnvironment_T } from "../state/RuntimeEnvironment.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
 export const readOVERRIDESYNCENDPOINT = () => {
   if (A()) return {
     endpoint: "",
@@ -9,8 +11,8 @@ export const readOVERRIDESYNCENDPOINT = () => {
     endpoint: e,
     canFallBack: true
   };
-  if (SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_CLOUD_ENDPOINT) return {
-    endpoint: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_CLOUD_ENDPOINT,
+  if (SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_ENDPOINT) return {
+    endpoint: SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_ENDPOINT,
     canFallBack: false
   };
   let t = (() => {
@@ -22,14 +24,14 @@ export const readOVERRIDESYNCENDPOINT = () => {
       } catch (error) {
         return null;
       }
-    })(SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_DEDICATED_SYNC_ENDPOINT);
+    })(SharedEnvironment.sharedEnv.NEXT_PUBLIC_DEDICATED_SYNC_ENDPOINT);
     if (!e) return "";
     let t = U("typingmindcloud_token");
     if (!t) return "";
     let r = (e => {
-      if (!e.orgID) return window.location.origin === (0, RuntimeEnvironmentApi.T)() ? M(SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_SYNC_ROLLOUT_PERCENT) : 0;
+      if (!e.orgID) return window.location.origin === RuntimeEnvironment_T() ? M(SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_SYNC_ROLLOUT_PERCENT) : 0;
       let t = U("org_token");
-      return t && String(t.id) !== String(e.id) ? 0 : M(SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_ORG_SYNC_ROLLOUT_PERCENT);
+      return t && String(t.id) !== String(e.id) ? 0 : M(SharedEnvironment.sharedEnv.NEXT_PUBLIC_ORG_SYNC_ROLLOUT_PERCENT);
     })(t);
     return r <= 0 ? "" : (e => {
       let t = "dedicated-sync:" + String(e),

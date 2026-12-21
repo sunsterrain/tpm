@@ -1,10 +1,13 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
-import { Translation, testimonials, ChatUtilitiesApi, HandleAltView, SiteLocaleHookSection1 } from "../ChatPage.jsx";
+import { testimonials, HandleAltView } from "../ChatPage.jsx";
+import { SiteLocaleHook_f2 } from "../i18n/SiteLocaleHook.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui } from "@lingui/react";
 import * as React from "react";
 export function TestimonialsCarousel() {
   let {
       _: e
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [t, s] = React.useState(0),
     [a, n] = React.useState(6),
     i = Math.ceil(testimonials.length / a);
@@ -17,13 +20,13 @@ export function TestimonialsCarousel() {
         {[<div className={"ms-auto text-slate-900 flex items-center justify-end gap-2"}>
             {[<button data-element-id={"testimonials-previous-button"} onClick={() => {
         s(e => (e - 1 + i) % i);
-      }} className={(0, ChatUtilitiesApi.joinClassNames)("py-2 transition-all border-slate-200 border rounded-full", 0 === t ? "px-2 opacity-50" : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75")} aria-label={e({
+      }} className={joinClassNames("py-2 transition-all border-slate-200 border rounded-full", 0 === t ? "px-2 opacity-50" : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75")} aria-label={e({
         id: "pRjlio"
       })} disabled={0 === t}>
                 {<ArrowRightIcon className={"-rotate-180 h-6 w-6"} />}
               </button>, <button data-element-id={"testimonials-next-button"} onClick={() => {
         s(e => (e + 1) % i);
-      }} className={(0, ChatUtilitiesApi.joinClassNames)("py-2 transition-all border-slate-200 border rounded-full", t === i - 1 ? "px-2 opacity-50" : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75")} aria-label={e({
+      }} className={joinClassNames("py-2 transition-all border-slate-200 border rounded-full", t === i - 1 ? "px-2 opacity-50" : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75")} aria-label={e({
         id: "AK0FOm"
       })} disabled={t === i - 1}>
                 {<ArrowRightIcon className={"h-6 w-6"} />}
@@ -38,7 +41,7 @@ export function TestimonialsCarousel() {
                                 </div> : <div className={"bg-black h-12 w-12 rounded-full text-white font-semibold flex items-center justify-center aspect-square"}>
                                   {e.author.name.slice(0, 2)}
                                 </div>, <a data-element-id={"testimonials-source-link"} href={e.sourceLink} target={"_blank"} className={"absolute -end-1 -bottom-1 w-fit bg-white border border-white p-0.5 flex items-center justify-center aspect-square rounded-full"}>
-                                {<SiteLocaleHookSection1.f className={"block w-3 h-3 rounded-full"} src={"g2" === e.source ? "/assets/landing-page/g2-logo.svg" : "capterra" === e.source ? "/assets/landing-page/capterra-small-logo.png" : "setapp" === e.source ? "/assets/landing-page/setapp-small-logo.svg" : "producthunt" === e.source ? "/assets/landing-page/product-hunt-small-logo.png" : "trustpilot" === e.source ? "/assets/landing-page/trustpilot-logo.svg" : "twitter" === e.source ? "/assets/landing-page/twitter-logo.webp" : null} />}
+                                {<SiteLocaleHook_f2 className={"block w-3 h-3 rounded-full"} src={"g2" === e.source ? "/assets/landing-page/g2-logo.svg" : "capterra" === e.source ? "/assets/landing-page/capterra-small-logo.png" : "setapp" === e.source ? "/assets/landing-page/setapp-small-logo.svg" : "producthunt" === e.source ? "/assets/landing-page/product-hunt-small-logo.png" : "trustpilot" === e.source ? "/assets/landing-page/trustpilot-logo.svg" : "twitter" === e.source ? "/assets/landing-page/twitter-logo.webp" : null} />}
                               </a>]}
                           </div>, <div>
                             {[<h3 className={"font-medium text-base"}>

@@ -1,18 +1,10 @@
-import { AttachmentTextExtractionSection1 as AttachmentTextExtractionSection1Import } from "./AttachmentTextExtraction.jsx";
-import { TextRangeExtractorApi as TextRangeExtractorApiImport } from "./TextRangeExtractor.jsx";
-import { FileFormatAndMimeUtilitiesApi as FileFormatAndMimeUtilitiesApiImport } from "./FileFormatAndMimeUtilities.jsx";
-import { AttachmentPromptFormatterApi as AttachmentPromptFormatterApiImport } from "./AttachmentPromptFormatter.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "../state/ApplicationConstants.jsx";
-import { AttachmentReferenceResolverApi as AttachmentReferenceResolverApiImport } from "../chat/AttachmentReferenceResolver.jsx";
-import { ModelImageMimeSupportApi as ModelImageMimeSupportApiImport } from "../providers/ModelImageMimeSupport.jsx";
-let AttachmentCommandRuntimeApi;
-var AttachmentTextExtractionSection1 = AttachmentTextExtractionSection1Import,
-  TextRangeExtractorApi = TextRangeExtractorApiImport,
-  FileFormatAndMimeUtilitiesApi = FileFormatAndMimeUtilitiesApiImport,
-  AttachmentPromptFormatterApi = AttachmentPromptFormatterApiImport,
-  ApplicationConstantsApi = ApplicationConstantsApiImport,
-  AttachmentReferenceResolverApi = AttachmentReferenceResolverApiImport,
-  ModelImageMimeSupportApi = ModelImageMimeSupportApiImport;
+import { AttachmentTextExtractionView } from "./AttachmentTextExtraction.jsx";
+import { D as TextRangeExtractor_D, c as TextRangeExtractor_c } from "./TextRangeExtractor.jsx";
+import { M as FileFormatAndMimeUtilities_M, d as FileFormatAndMimeUtilities_d } from "./FileFormatAndMimeUtilities.jsx";
+import { s as AttachmentPromptFormatter_s } from "./AttachmentPromptFormatter.jsx";
+import { k as ApplicationConstants_k } from "../state/ApplicationConstants.jsx";
+import { AttachmentReferenceResolver_L } from "../chat/AttachmentReferenceResolver.jsx";
+import { ModelImageMimeSupport_U } from "../providers/ModelImageMimeSupport.jsx";
 class h extends Error {}
 let g = ({
     value,
@@ -24,20 +16,20 @@ let g = ({
     if (u.length) throw new h(`Unexpected ${name}: ${u.join(", ")}. Allowed: ${allowed.join(", ")}.`);
   },
   f = {
-    [ApplicationConstantsApi.k.GET_URL]: "Get download link",
-    [ApplicationConstantsApi.k.READ]: "Read file",
-    [ApplicationConstantsApi.k.READ_LINES]: "Read file lines",
-    [ApplicationConstantsApi.k.GREP]: "Search file",
-    [ApplicationConstantsApi.k.HELP]: "Help"
+    [ApplicationConstants_k.GET_URL]: "Get download link",
+    [ApplicationConstants_k.READ]: "Read file",
+    [ApplicationConstants_k.READ_LINES]: "Read file lines",
+    [ApplicationConstants_k.GREP]: "Search file",
+    [ApplicationConstants_k.HELP]: "Help"
   },
   y = `Pass the file's id from <CHAT_ATTACHMENTS> as attachmentID (not needed for help).
-- read: preview of the file. Text previews contain up to ${TextRangeExtractorApi.D} lines; images and PDFs may come as native media. Attachments are immutable: the same attachmentID always has the same content. Reuse an earlier read result for that attachmentID if it is still in context; only call read again if the earlier result is no longer available.
+- read: preview of the file. Text previews contain up to ${TextRangeExtractor_D} lines; images and PDFs may come as native media. Attachments are immutable: the same attachmentID always has the same content. Reuse an earlier read result for that attachmentID if it is still in context; only call read again if the earlier result is no longer available.
 - read_lines: readLinesParams.startLine and endLine (1-based, inclusive) select any range of the extracted text. Optional startColumn (1-based UTF-16 offset within startLine) continues a long line.
 - grep: grepParams.pattern is a case-sensitive literal string, not a regular expression (one line, up to 1,000 characters). Optional startLine and endLine limit the search. Returns up to 50 excerpts containing matches.
 - get_url: temporary download URL for the user or another tool. It does not return the content.
 - help: this text.
-read, read_lines and grep work on ${Object.values(FileFormatAndMimeUtilitiesApi.M).join("/")} files; read also works on images. Other files (e.g. zip archives, audio) cannot be read with these commands; use another available tool if there is one.
-Results use FILE_CONTENT XML with the actual range in attributes (startLine, startColumn, endLine, exclusive endColumn), the text, and continuation coordinates. An empty result has lineCount="0". Set includeLineNumbers to true in readLinesParams or grepParams to prefix each line with line:column. Text output is capped at ${TextRangeExtractorApi.c} characters; if truncated, nextStartLine and nextStartColumn identify where the result stopped, and you may read any other range. Attachment metadata includes totalLines when known. Lines refer to extracted text, not document pages.
+read, read_lines and grep work on ${Object.values(FileFormatAndMimeUtilities_M).join("/")} files; read also works on images. Other files (e.g. zip archives, audio) cannot be read with these commands; use another available tool if there is one.
+Results use FILE_CONTENT XML with the actual range in attributes (startLine, startColumn, endLine, exclusive endColumn), the text, and continuation coordinates. An empty result has lineCount="0". Set includeLineNumbers to true in readLinesParams or grepParams to prefix each line with line:column. Text output is capped at ${TextRangeExtractor_c} characters; if truncated, nextStartLine and nextStartColumn identify where the result stopped, and you may read any other range. Attachment metadata includes totalLines when known. Lines refer to extracted text, not document pages.
 Search with grep first, then read relevant ranges with read_lines.`,
   handleAttachment = async ({
     attachment
@@ -60,10 +52,10 @@ Search with grep first, then read relevant ranges with read_lines.`,
       modelInfo: s
     }) => {
       let l = o.metadata?.name || o.id;
-      return "tm_text_file" === o.type || Object.values(FileFormatAndMimeUtilitiesApi.M).includes((0, FileFormatAndMimeUtilitiesApi.d)(o)) ? null : "tm_image_file" === o.type ? s?.visionSupported && (0, ModelImageMimeSupportApi.U)({
+      return "tm_text_file" === o.type || Object.values(FileFormatAndMimeUtilities_M).includes(FileFormatAndMimeUtilities_d(o)) ? null : "tm_image_file" === o.type ? s?.visionSupported && ModelImageMimeSupport_U({
         modelInfo: s,
         mimeType: o.metadata?.type
-      }) ? null : `The current model cannot read the image "${l}" through a tool. Use the "${ApplicationConstantsApi.k.GET_URL}" command to get a download URL instead.` : `The file "${l}" (${o.metadata?.type || "unknown type"}) cannot be read by the current model. Use the "${ApplicationConstantsApi.k.GET_URL}" command to get a download URL instead.`;
+      }) ? null : `The current model cannot read the image "${l}" through a tool. Use the "${ApplicationConstants_k.GET_URL}" command to get a download URL instead.` : `The file "${l}" (${o.metadata?.type || "unknown type"}) cannot be read by the current model. Use the "${ApplicationConstants_k.GET_URL}" command to get a download URL instead.`;
     })({
       attachment,
       modelInfo
@@ -71,9 +63,9 @@ Search with grep first, then read relevant ranges with read_lines.`,
     if (l) throw new h(l);
     return [{
       type: "text",
-      text: (0, AttachmentPromptFormatterApi.s)(attachment)
+      text: AttachmentPromptFormatter_s(attachment)
     }, {
-      ...(0, AttachmentReferenceResolverApi.L)(attachment),
+      ...AttachmentReferenceResolver_L(attachment),
       includeFullText: false
     }];
   },
@@ -83,7 +75,7 @@ Search with grep first, then read relevant ranges with read_lines.`,
     cacheController,
     blobStorageController
   }) => {
-    let m = params.command === ApplicationConstantsApi.k.GREP,
+    let m = params.command === ApplicationConstants_k.GREP,
       {
         startLine = m ? 1 : void 0,
         endLine,
@@ -106,7 +98,7 @@ Search with grep first, then read relevant ranges with read_lines.`,
         blobStorageController
       });
       if ("string" != typeof rawText) throw Error("This file has no extractable text.");
-      return (0, AttachmentTextExtractionSection1.f)(rawText, {
+      return AttachmentTextExtractionView(rawText, {
         ...attachment,
         includeFullText: false,
         command: params.command,
@@ -126,10 +118,10 @@ Search with grep first, then read relevant ranges with read_lines.`,
     }
   },
   S = {
-    [ApplicationConstantsApi.k.GET_URL]: handleAttachment,
-    [ApplicationConstantsApi.k.READ]: handleAttachmentModelInfo,
-    [ApplicationConstantsApi.k.READ_LINES]: handleAttachmentParams,
-    [ApplicationConstantsApi.k.GREP]: handleAttachmentParams
+    [ApplicationConstants_k.GET_URL]: handleAttachment,
+    [ApplicationConstants_k.READ]: handleAttachmentModelInfo,
+    [ApplicationConstants_k.READ_LINES]: handleAttachmentParams,
+    [ApplicationConstants_k.GREP]: handleAttachmentParams
   },
   handleParamsGetAttachmentsByIDs = async ({
     params,
@@ -150,10 +142,10 @@ Search with grep first, then read relevant ranges with read_lines.`,
       attachmentID
     } = p;
     if ("string" != typeof command) throw new h("command must be a string.");
-    if (command === ApplicationConstantsApi.k.HELP) return y;
+    if (command === ApplicationConstants_k.HELP) return y;
     let _ = Object.hasOwn(S, command) && S[command];
-    if (!_) throw new h(`Unknown command "${command}". Supported commands: ${Object.values(ApplicationConstantsApi.k).join(", ")}.`);
-    let b = command === ApplicationConstantsApi.k.READ_LINES ? "readLinesParams" : command === ApplicationConstantsApi.k.GREP ? "grepParams" : null;
+    if (!_) throw new h(`Unknown command "${command}". Supported commands: ${Object.values(ApplicationConstants_k).join(", ")}.`);
+    let b = command === ApplicationConstants_k.READ_LINES ? "readLinesParams" : command === ApplicationConstants_k.GREP ? "grepParams" : null;
     if (g({
       value: p,
       allowed: ["task_description", "command", "attachmentID", ...(b ? [b] : [])],
@@ -173,20 +165,16 @@ Search with grep first, then read relevant ranges with read_lines.`,
       blobStorageController
     });
   };
-AttachmentCommandRuntimeApi = {
-  v: h,
-  g: ({
-    args,
-    attachmentRegistry
-  }) => {
-    let l;
-    try {
-      l = "string" == typeof args ? JSON.parse(args) : args;
-    } catch (error) {
-      return "";
-    }
-    return l ? [f[l.command] || l.command || "", attachmentRegistry?.[l.attachmentID]?.metadata?.name || l.attachmentID || ""].filter(Boolean).join(" · ") : "";
-  },
-  h: handleParamsGetAttachmentsByIDs
+const AttachmentCommandRuntime_g = ({
+  args,
+  attachmentRegistry
+}) => {
+  let l;
+  try {
+    l = "string" == typeof args ? JSON.parse(args) : args;
+  } catch (error) {
+    return "";
+  }
+  return l ? [f[l.command] || l.command || "", attachmentRegistry?.[l.attachmentID]?.metadata?.name || l.attachmentID || ""].filter(Boolean).join(" · ") : "";
 };
-export { AttachmentCommandRuntimeApi };
+export { AttachmentCommandRuntime_g, handleParamsGetAttachmentsByIDs, h as v };

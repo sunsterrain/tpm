@@ -120,8 +120,5 @@ t.exports = {
     "/assets/landing-page/hipaa.webp": ["compliance-badges", 346, 2]
   }
 };
-const SpriteSheetManifestApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { SpriteSheetManifestApi };
+const SpriteSheetManifest = t.exports;
+export { SpriteSheetManifest as default };

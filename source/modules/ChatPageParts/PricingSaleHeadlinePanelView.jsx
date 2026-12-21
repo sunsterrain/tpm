@@ -1,4 +1,7 @@
-import { SaleCouponButtonApi, Translation, SaleCouponButtonSection1 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { SaleCouponButton_f2 } from "../marketing/SaleCouponButton.jsx";
+import { SaleCouponButton_f } from "../marketing/SaleCouponButton.jsx";
+import { Trans } from "@lingui/react";
 export function PricingSaleHeadlinePanelView({
   campaign
 }) {
@@ -12,23 +15,23 @@ export function PricingSaleHeadlinePanelView({
       {[<div dir={"auto"} className={"whitespace-nowrap text-xs font-bold leading-6 min-[360px]:text-sm sm:text-lg"}>
           {[<span className={"hidden min-[360px]:inline"} aria-hidden={"true"}>
               {["🎉", " "]}
-            </span>, <SaleCouponButtonApi.f campaign={campaign} />, " ·", " ", <Translation.O id={"h6P_DK"} values={{
+            </span>, <SaleCouponButton_f campaign={campaign} />, " ·", " ", <Trans id={"h6P_DK"} values={{
         percentOff
       }} />]}
         </div>, <div className={"mt-1 flex items-center justify-center gap-x-1.5 whitespace-nowrap text-xs text-white/90 sm:text-sm"}>
           {[<span className={"inline-flex items-center gap-1.5 whitespace-nowrap"}>
               {[<span className={"hidden sm:inline"}>
-                  {<Translation.O id={"G5u0JQ"} />}
+                  {<Trans id={"G5u0JQ"} />}
                 </span>, <span className={"hidden min-[360px]:inline sm:hidden"}>
-                  {<Translation.O id={"n1gUug"} />}
-                </span>, <SaleCouponButtonSection1.f code={code2} />]}
+                  {<Trans id={"n1gUug"} />}
+                </span>, <SaleCouponButton_f2 code={code2} />]}
             </span>, <span aria-hidden={"true"}>{"·"}</span>, <span className={"whitespace-nowrap"}>
               {[<span className={"hidden sm:inline"}>
-                  {<Translation.O id={"Q-niJN"} values={{
+                  {<Trans id={"Q-niJN"} values={{
             endDate
           }} />}
                 </span>, <span className={"sm:hidden"}>
-                  {<Translation.O id={"Z2PtAw"} values={{
+                  {<Trans id={"Z2PtAw"} values={{
             endDateShort
           }} />}
                 </span>]}

@@ -4,7 +4,13 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { ImportIcon } from "../icons/ImportIcon.jsx";
-import { LinguiReact, eH, ChatStorageSection13, LeadingHiddenView, SearchExpandButtonView, PluginIconApi, PluginOAuthCredentialsFormSection1, PluginUserSettingsFormApi, PluginSettingTranslationsApi, PluginsView } from "../Plugins.jsx";
+import { eH, LeadingHiddenView, SearchExpandButtonView, PluginsView } from "../Plugins.jsx";
+import { PluginSettingTranslations_f } from "../plugins/PluginSettingTranslations.jsx";
+import { PluginUserSettingsForm_f } from "../plugins/PluginUserSettingsForm.jsx";
+import { PluginOAuthCredentialsForm_f2 } from "../plugins/PluginOAuthCredentialsForm.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { SplitButtonMenuButtonView } from "./SplitButtonMenuButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -28,7 +34,7 @@ export function PluginsStoreSelectMultipleButtonView({
   let {
       i18n,
       _: k
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [plugin, setPlugin] = React.useState(null),
     [_, O] = React.useState([]),
     [C, P] = React.useState(""),
@@ -41,7 +47,7 @@ export function PluginsStoreSelectMultipleButtonView({
     U = React.useMemo(() => (A ? I : eH).filter(e => !!showInternalPlugins || !e.internalPlugin).filter(e => "" === T || (e.title || "").toLowerCase().includes(T.toLowerCase()) || (e.description || "").toLowerCase().includes(T.toLowerCase())), [T, A, I, showInternalPlugins]),
     D = onImportPlugin ? [{
       id: "import",
-      label: <LinguiReact.O id={"mggkmp"} />,
+      label: <Trans id={"mggkmp"} />,
       Icon: ImportIcon,
       onClick: onImportPlugin
     }] : [],
@@ -53,24 +59,24 @@ export function PluginsStoreSelectMultipleButtonView({
         {<ChecklistIcon className={"w-5 h-5"} />}
       </button>,
     R = onCreatePlugin ? <SplitButtonMenuButtonView data-element-id={"plugins-store-create-plugin-button"} onClick={() => onCreatePlugin()} items={D} className={"sm:w-fit w-full max-w-sm whitespace-nowrap"}>
-        {[<ChatStorageSection13.f className={"w-4 h-4 shrink-0"} />, <span>{<LinguiReact.O id={"75P1u8"} />}</span>]}
+        {[<ChatStorage_f4 className={"w-4 h-4 shrink-0"} />, <span>{<Trans id={"75P1u8"} />}</span>]}
       </SplitButtonMenuButtonView> : null;
-  return <div className={(0, JoinClassNames)("flex flex-col", embedded && !plugin ? "" : "h-full min-h-0")}>
-      {[<LeadingHiddenView hidden={embedded} title={hideTitle || plugin ? null : <LinguiReact.O id={"ohUJJM"} />} leading={plugin ? null : headerLeading}>
+  return <div className={JoinClassNames("flex flex-col", embedded && !plugin ? "" : "h-full min-h-0")}>
+      {[<LeadingHiddenView hidden={embedded} title={hideTitle || plugin ? null : <Trans id={"ohUJJM"} />} leading={plugin ? null : headerLeading}>
           {plugin ? null : <ReactJsxRuntime.Fragment>
               {[<SearchExpandButtonView data-element-id={"plugins-store-search-input"} type={"search"} placeholder={k({
           id: "A1taO8"
-        })} value={T} onChange={e => P(e.target.value)} containerClassName={(0, JoinClassNames)("flex-1 min-w-0 md:flex-initial", hideTitle ? "md:w-1/2" : "md:w-full")} />, M, R]}
+        })} value={T} onChange={e => P(e.target.value)} containerClassName={JoinClassNames("flex-1 min-w-0 md:flex-initial", hideTitle ? "md:w-1/2" : "md:w-full")} />, M, R]}
             </ReactJsxRuntime.Fragment>}
         </LeadingHiddenView>, plugin ? <div className={"flex-1 min-h-0 flex flex-col"}>
-            {[<div className={(0, JoinClassNames)("shrink-0 pb-4 flex items-center justify-between gap-2 flex-wrap", headerLeading ? "pt-4" : "")}>
+            {[<div className={JoinClassNames("shrink-0 pb-4 flex items-center justify-between gap-2 flex-wrap", headerLeading ? "pt-4" : "")}>
                 {[<div className={"flex items-center gap-2 text-base"}>
                     {[<button data-element-id={"plugins-store-back-button"} onClick={() => L(null)} className={"text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline"}>
-                        {<LinguiReact.O id={"ohUJJM"} />}
+                        {<Trans id={"ohUJJM"} />}
                       </button>, <span className={"text-slate-600 dark:text-slate-400"}>
                         {"/"}
                       </span>, <div className={"flex items-center justify-start gap-2"}>
-                        {[<PluginIconApi.f plugin={plugin} size={"small"} />, <p className={"text-slate-900 font-semibold dark:text-white"}>
+                        {[<PluginIcon_f plugin={plugin} size={"small"} />, <p className={"text-slate-900 font-semibold dark:text-white"}>
                             {plugin.title}
                           </p>]}
                       </div>]}
@@ -79,13 +85,13 @@ export function PluginsStoreSelectMultipleButtonView({
             openSettings: true
           }), O([]), L(null);
         }} type={"submit"} theme={"slate"}>
-                    {[<ChatStorageSection13.f className={"w-4 h-4 shrink-0"} />, <LinguiReact.O id={"TKQ7K-"} />]}
+                    {[<ChatStorage_f4 className={"w-4 h-4 shrink-0"} />, <Trans id={"TKQ7K-"} />]}
                   </ThemedButton>]}
               </div>, <div className={"flex-1 min-h-0 overflow-y-auto custom-scrollbar grid grid-cols-1 sm:grid-cols-2 gap-4"}>
-                {[<PluginOAuthCredentialsFormSection1.f plugin={plugin} />, <div>
+                {[<PluginOAuthCredentialsForm_f2 plugin={plugin} />, <div>
                     {[<div className={"text-xl font-semibold"}>
-                        {<LinguiReact.O id={"xWsR91"} />}
-                      </div>, <PluginUserSettingsFormApi.f entries={{}} onSave={() => {}} userSettings={plugin.userSettings?.map(e => (0, PluginSettingTranslationsApi.f)({
+                        {<Trans id={"xWsR91"} />}
+                      </div>, <PluginUserSettingsForm_f entries={{}} onSave={() => {}} userSettings={plugin.userSettings?.map(e => PluginSettingTranslations_f({
             i18n,
             pluginID: plugin.id,
             setting: e
@@ -103,17 +109,17 @@ export function PluginsStoreSelectMultipleButtonView({
             onSelected(_), O([]), E(false);
           }} type={"submit"} disabled={0 === _.length} theme={"green"}>
                           {<span>
-                              {[<LinguiReact.O id={"TKQ7K-"} />, " (", _.length, ")"]}
+                              {[<Trans id={"TKQ7K-"} />, " (", _.length, ")"]}
                             </span>}
                         </ThemedButton>, <ThemedButton data-element-id={"plugins-store-cancel-selection-button"} onClick={() => {
             O([]), E(false);
           }} type={"submit"} theme={"white"}>
-                          {<span>{<LinguiReact.O id={"dEgA5A"} />}</span>}
+                          {<span>{<Trans id={"dEgA5A"} />}</span>}
                         </ThemedButton>]}
                     </div>]}
                 </div> : null, <div className={"overflow-auto @container"}>
                 {[T && 0 === U.length ? <div className={"text-center text-slate-500 dark:text-slate-400 py-10"}>
-                      {[<LinguiReact.O id={"DRof3a"} />, '"', T, '"']}
+                      {[<Trans id={"DRof3a"} />, '"', T, '"']}
                     </div> : null, <div data-element-id={"plugins-store-list"} className={"grid grid-cols-1 gap-4 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4"}>
                     {[U.map(l => <div data-element-id={"plugins-store-item"} data-element-key={l.uuid} className={"p-4 gap-2 flex items-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"} onClick={() => {
             if (allPlugins && installedUUIDs.includes(l.uuid)) {
@@ -124,7 +130,7 @@ export function PluginsStoreSelectMultipleButtonView({
                           {[<div className={"flex items-center justify-between overflow-hidden gap-4"}>
                               {[<div className={"flex items-center justify-start gap-4 w-full"}>
                                   {[<div className={"flex-shrink-0"}>
-                                      {<PluginIconApi.f plugin={l} size={"medium"} />}
+                                      {<PluginIcon_f plugin={l} size={"medium"} />}
                                     </div>, <div className={"w-full space-y-1"}>
                                       {[<div className={"flex items-center justify-start gap-1 flex-wrap"}>
                                           {[<p className={"text-sm font-semibold line-clamp-2"}>
@@ -151,11 +157,11 @@ export function PluginsStoreSelectMultipleButtonView({
                   openSettings: true
                 }), O([]), L(null);
               }} className={"hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 border-slate-400 dark:border-slate-600 px-3 h-9 text-sm font-semibold flex items-center justify-center gap-2 border rounded-lg"}>
-                                    {<LinguiReact.O id={"TKQ7K-"} />}
+                                    {<Trans id={"TKQ7K-"} />}
                                   </button>}
                               </div>]}
                         </div>), onAddNew && !A ? <PluginsView data-element-id={"plugins-store-add-card-button"} onClick={onAddNew} disabled={locked}>
-                          {<LinguiReact.O id={"ajKGnB"} />}
+                          {<Trans id={"ajKGnB"} />}
                         </PluginsView> : null]}
                   </div>]}
               </div>]}

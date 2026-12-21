@@ -218,8 +218,5 @@ t.exports = [{
   releaseDate: "2025-10-27",
   maxOutputTokens: 131072
 }];
-const MiniMaxModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { MiniMaxModelsApi };
+const MiniMaxModels = t.exports;
+export { MiniMaxModels as default };

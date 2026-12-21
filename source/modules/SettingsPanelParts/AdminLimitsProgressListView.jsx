@@ -1,4 +1,8 @@
-import { LinguiReact, ChatUtilitiesApi, tE, SidebarIconButtonSection1, ChatStorageSection12 } from "../SettingsPanel.jsx";
+import { tE } from "../SettingsPanel.jsx";
+import { ChatStorage_f5 } from "../ChatStorage.jsx";
+import { SidebarIconButton_f2 } from "../ui/SidebarIconButton.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import { EntityView } from "./EntityView.jsx";
 import { EntityRuleView } from "./EntityRuleView.jsx";
 export function AdminLimitsProgressListView({
@@ -8,23 +12,23 @@ export function AdminLimitsProgressListView({
 }) {
   let {
     _: i
-  } = (0, LinguiReact.z)();
+  } = useLingui();
   return <div className={"overflow-x-auto"}>
       {<table data-element-id={"admin-limits-progress-list"} className={"w-full min-w-[540px] divide-y divide-slate-900/10 dark:divide-white/10"}>
           {[<thead>
               {<tr>
-                  {[<th scope={"col"} className={(0, ChatUtilitiesApi.joinClassNames)(tE, "w-28 text-start")}>
-                      {<LinguiReact.O id={"yRkqG9"} />}
-                    </th>, <th scope={"col"} className={(0, ChatUtilitiesApi.joinClassNames)(tE, "text-start")}>
+                  {[<th scope={"col"} className={joinClassNames(tE, "w-28 text-start")}>
+                      {<Trans id={"yRkqG9"} />}
+                    </th>, <th scope={"col"} className={joinClassNames(tE, "text-start")}>
                       {<div className={"mx-auto flex w-full max-w-2xl items-center gap-1"}>
-                          {[<LinguiReact.O id={"7FaY4u"} />, <SidebarIconButtonSection1.f data-element-id={"admin-limits-progress-refresh-button"} type={"button"} onClick={onRefresh} disabled={loading} icon={ChatStorageSection12.f} iconClassName={loading ? "animate-spin" : ""} tooltipContent={i({
+                          {[<Trans id={"7FaY4u"} />, <SidebarIconButton_f2 data-element-id={"admin-limits-progress-refresh-button"} type={"button"} onClick={onRefresh} disabled={loading} icon={ChatStorage_f5} iconClassName={loading ? "animate-spin" : ""} tooltipContent={i({
                 id: "_zZIA3"
               })} aria-label={i({
                 id: "_zZIA3"
               })} size={"small"} followSidebarTheme={false} />]}
                         </div>}
-                    </th>, <th scope={"col"} className={(0, ChatUtilitiesApi.joinClassNames)(tE, "w-48 text-start")}>
-                      {<LinguiReact.O id={"NzGdtw"} />}
+                    </th>, <th scope={"col"} className={joinClassNames(tE, "w-48 text-start")}>
+                      {<Trans id={"NzGdtw"} />}
                     </th>]}
                 </tr>}
             </thead>, entities.map(e => {

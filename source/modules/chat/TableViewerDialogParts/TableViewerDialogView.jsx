@@ -1,7 +1,10 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { OverlappingSquaresIcon } from "../../icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import { LinguiReact, d, HeadlessuiReact2, HeadlessuiReact, AttachmentAndImageViewerSection2 } from "../TableViewerDialog.jsx";
+import { d } from "../TableViewerDialog.jsx";
+import { H as AttachmentAndImageViewer_H, Q as AttachmentAndImageViewer_Q } from "../AttachmentAndImageViewer.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { Transition, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import * as React from "react";
 export function TableViewerDialogView({
   children,
@@ -9,7 +12,7 @@ export function TableViewerDialogView({
 }) {
   let {
       _: l
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     tableRef = React.useRef(null),
     u = React.useRef(false),
     {
@@ -18,23 +21,23 @@ export function TableViewerDialogView({
     } = d(),
     [show, setShow] = React.useState(true),
     S = React.useCallback(() => setShow(false), []);
-  return <HeadlessuiReact2.I appear={true} show={show} afterLeave={onClose}>
-      {<HeadlessuiReact.N onClose={S} className={"relative z-[90]"}>
-          {<HeadlessuiReact.X data-element-id={"table-viewer-dialog"} transition={true} className={"group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"}>
+  return <Transition appear={true} show={show} afterLeave={onClose}>
+      {<Dialog onClose={S} className={"relative z-[90]"}>
+          {<DialogPanel data-element-id={"table-viewer-dialog"} transition={true} className={"group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"}>
               {[<div className={"flex shrink-0 items-center gap-2 px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:gap-3 sm:px-4"}>
-                  {[<HeadlessuiReact.F className={"min-w-0 flex-1 truncate px-1 text-sm font-medium"}>
-                      {<LinguiReact.O id={"4hJhzz"} />}
-                    </HeadlessuiReact.F>, <div className={"flex shrink-0 items-center gap-1"}>
+                  {[<DialogTitle className={"min-w-0 flex-1 truncate px-1 text-sm font-medium"}>
+                      {<Trans id={"4hJhzz"} />}
+                    </DialogTitle>, <div className={"flex shrink-0 items-center gap-1"}>
                       {[<button data-element-id={"table-viewer-copy-button"} type={"button"} onClick={() => copyTable(tableRef.current)} aria-label={l(copied ? {
               id: "PiH3UR"
             } : {
               id: "Q-T9qu"
-            })} className={AttachmentAndImageViewerSection2.H}>
-                          {copied ? <CheckIcon className={AttachmentAndImageViewerSection2.Q} /> : <OverlappingSquaresIcon className={AttachmentAndImageViewerSection2.Q} />}
+            })} className={AttachmentAndImageViewer_H}>
+                          {copied ? <CheckIcon className={AttachmentAndImageViewer_Q} /> : <OverlappingSquaresIcon className={AttachmentAndImageViewer_Q} />}
                         </button>, <button data-element-id={"table-viewer-close-button"} type={"button"} onClick={S} aria-label={l({
               id: "f3PdaA"
-            })} data-autofocus={true} className={AttachmentAndImageViewerSection2.H}>
-                          {<CloseIcon className={AttachmentAndImageViewerSection2.Q} />}
+            })} data-autofocus={true} className={AttachmentAndImageViewer_H}>
+                          {<CloseIcon className={AttachmentAndImageViewer_Q} />}
                         </button>]}
                     </div>]}
                 </div>, <div data-element-id={"table-viewer-backdrop-panel"} onPointerDown={e => {
@@ -48,7 +51,7 @@ export function TableViewerDialogView({
                         </table>}
                     </div>}
                 </div>]}
-            </HeadlessuiReact.X>}
-        </HeadlessuiReact.N>}
-    </HeadlessuiReact2.I>;
+            </DialogPanel>}
+        </Dialog>}
+    </Transition>;
 }

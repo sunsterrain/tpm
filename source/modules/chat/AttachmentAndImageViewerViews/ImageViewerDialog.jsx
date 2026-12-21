@@ -2,11 +2,13 @@ import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../icons/DownloadIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { MinusIcon } from "../../icons/MinusIcon.jsx";
+import { Transition, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { ChatStorage_f4 } from "../../ChatStorage.jsx";
+import { Trans } from "@lingui/react";
+import { joinClassNames } from "../../ChatUtilities.jsx";
 export function renderImageViewerDialog({
-  HeadlessuiReact2,
   show,
   onClose,
-  HeadlessuiReact,
   X,
   Y,
   d,
@@ -14,10 +16,8 @@ export function renderImageViewerDialog({
   V,
   Q,
   N,
-  MinusIconApi,
   C,
   _,
-  ChatStorageSection13,
   et,
   WidthHeightView,
   K,
@@ -25,9 +25,6 @@ export function renderImageViewerDialog({
   z,
   name,
   F,
-  LoadingSpinnerApi,
-  DownloadIconApi,
-  CloseIconApi,
   divRef,
   q,
   S,
@@ -41,21 +38,19 @@ export function renderImageViewerDialog({
   v,
   ea,
   B,
-  LinguiReact,
   alt,
   $,
   O,
-  ChatUtilitiesApi,
   imageClassName,
   H
 }) {
-  return <HeadlessuiReact2.I appear={true} show={show} afterLeave={onClose}>
-        {<HeadlessuiReact.N onClose={X} className={"relative z-[90]"}>
-            {<HeadlessuiReact.X data-element-id={"image-viewer-dialog"} transition={true} className={"group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"}>
+  return <Transition appear={true} show={show} afterLeave={onClose}>
+        {<Dialog onClose={X} className={"relative z-[90]"}>
+            {<DialogPanel data-element-id={"image-viewer-dialog"} transition={true} className={"group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"}>
                 {[<div className={"flex shrink-0 items-center gap-2 px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:gap-3 sm:px-4"}>
-                    {[<HeadlessuiReact.F className={"min-w-0 flex-1 truncate px-1 text-sm font-medium"} title={Y}>
+                    {[<DialogTitle className={"min-w-0 flex-1 truncate px-1 text-sm font-medium"} title={Y}>
                         {Y}
-                      </HeadlessuiReact.F>, <div role={"group"} aria-label={d({
+                      </DialogTitle>, <div role={"group"} aria-label={d({
             id: "ACjxWW"
           })} className={"flex shrink-0 items-center rounded-full bg-white/10 p-0.5"}>
                         {[<button data-element-id={"image-viewer-zoom-out-button"} type={"button"} onClick={() => ee(1 / 1.5)} disabled={"loaded" !== V || !Q} aria-label={d({
@@ -65,7 +60,7 @@ export function renderImageViewerDialog({
                           </button>, <button data-element-id={"image-viewer-zoom-in-button"} type={"button"} onClick={() => ee(1.5)} disabled={"loaded" !== V || _.scale >= 8} aria-label={d({
               id: "AWOSPo"
             })} className={N}>
-                            {<ChatStorageSection13.f className={C} />}
+                            {<ChatStorage_f4 className={C} />}
                           </button>, <button data-element-id={"image-viewer-reset-zoom-button"} type={"button"} onClick={et} disabled={"loaded" !== V || !Q} aria-label={d({
               id: "1xdJD7"
             })} className={N}>
@@ -137,17 +132,17 @@ export function renderImageViewerDialog({
           }
         }} onPointerUp={ea} onPointerCancel={ea} className={"relative flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"}>
                     {["error" === V || B ? <div role={"alert"} className={"px-6 text-center text-sm text-white/80"}>
-                          {<LinguiReact.O id={"0QFf90"} />}
+                          {<Trans id={"0QFf90"} />}
                         </div> : <img ref={imgRef} src={z} alt={alt || name || ""} draggable={false} onLoad={() => $("loaded")} onError={() => $("error")} style={{
             transform: `translate3d(${_.x}px, ${_.y}px, 0) scale(${_.scale})`,
             transition: O ? "transform 150ms ease-out" : "none"
-          }} className={(0, ChatUtilitiesApi.joinClassNames)("max-h-full max-w-full object-contain", imageClassName, "loaded" === V ? "" : "opacity-0", Q ? H ? "cursor-grabbing" : "cursor-grab" : "cursor-zoom-in")} />, "loading" !== V || B ? null : <div role={"status"} className={"absolute inset-0 flex items-center justify-center"}>
+          }} className={joinClassNames("max-h-full max-w-full object-contain", imageClassName, "loaded" === V ? "" : "opacity-0", Q ? H ? "cursor-grabbing" : "cursor-grab" : "cursor-zoom-in")} />, "loading" !== V || B ? null : <div role={"status"} className={"absolute inset-0 flex items-center justify-center"}>
                           {[<LoadingSpinner className={"h-6 w-6"} />, <span className={"sr-only"}>
-                              {<LinguiReact.O id={"YXowJ8"} />}
+                              {<Trans id={"YXowJ8"} />}
                             </span>]}
                         </div>]}
                   </div>]}
-              </HeadlessuiReact.X>}
-          </HeadlessuiReact.N>}
-      </HeadlessuiReact2.I>;
+              </DialogPanel>}
+          </Dialog>}
+      </Transition>;
 }

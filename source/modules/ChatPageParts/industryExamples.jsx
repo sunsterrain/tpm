@@ -1,6 +1,7 @@
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import { OpenBookIcon } from "../icons/OpenBookIcon.jsx";
-import { ModelAndProviderIconsSection1 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { ChipIcon } from "../providers/ModelAndProviderIcons.jsx";
 export function createIndustryExamples() {
   return [{
     name: "E-Commerce",
@@ -40,6 +41,6 @@ export function createIndustryExamples() {
       id: "Y1hz3I"
     },
     link: "https://custom.typingmind.com/industries/technology-development",
-    icon: ModelAndProviderIconsSection1.f
+    icon: ChipIcon
   }];
 }

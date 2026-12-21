@@ -1,4 +1,7 @@
-import { PublicNetworkAddressValidationApi, AttachmentContentBuildersApi, UuidUtilitiesApi } from "../GeminiRequestAdapter.jsx";
+import "../GeminiRequestAdapter.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
+import { AttachmentContentBuilders_C, AttachmentContentBuilders_l } from "../../attachments/AttachmentContentBuilders.jsx";
+import { PublicNetworkAddressValidation_C } from "../../state/PublicNetworkAddressValidation.jsx";
 export const handleContentEndpoint = async ({
   content,
   endpoint,
@@ -24,7 +27,7 @@ export const handleContentEndpoint = async ({
   let p = [];
   for (let o of c) try {
     let s = `${u}/containers/${o.container_id}/files/${o.file_id}/content`,
-      c = await (0, PublicNetworkAddressValidationApi.C)(s, {
+      c = await PublicNetworkAddressValidation_C(s, {
         method: "GET",
         headers
       });
@@ -32,12 +35,12 @@ export const handleContentEndpoint = async ({
       console.error(`Failed to download file ${o.file_id}: ${c.status} ${c.statusText}`);
       continue;
     }
-    let d = c.headers.get("Content-Type") || (0, AttachmentContentBuildersApi.C)(o.filename),
+    let d = c.headers.get("Content-Type") || AttachmentContentBuilders_C(o.filename),
       m = await c.arrayBuffer(),
-      g = (0, AttachmentContentBuildersApi.l)(m),
+      g = AttachmentContentBuilders_l(m),
       f = d?.startsWith("image/") ? "tm_image_file" : "tm_blob_file",
       y = {
-        id: (0, UuidUtilitiesApi.f)(),
+        id: UuidUtilities_f2(),
         type: f,
         text: `[File Attachment: ${o.filename} (${d})]`,
         metadata: {

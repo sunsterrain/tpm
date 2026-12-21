@@ -107,8 +107,5 @@ t.exports = [{
   welcomeMessage: "Hello, I'm a marketing expert. I can help you with your marketing strategies, market research, branding, social media management, and advertising campaigns. What can I help you with today?",
   categories: ["Entertainment"]
 }];
-const GeneralPurposeAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { GeneralPurposeAgentsApi };
+const GeneralPurposeAgents = t.exports;
+export { GeneralPurposeAgents as default };

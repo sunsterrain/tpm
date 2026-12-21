@@ -8,7 +8,23 @@ import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { Translation, useUserProfiles5, ProviderSettingsHookApi, ModelResponseApi, JsCookie, ProviderCatalogApi, ApiErrorTranslationsApi, mO, ChatUtilitiesApi, AccountFormStylesApi, Locale, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, ReactHotToast, WidthHeightView22, AccountLocaleAndAuthIconsSection1, UuidUtilitiesApi, ChatStorageSection13 } from "../ChatPage.jsx";
+import { useUserProfiles5, mO, WidthHeightView22 } from "../ChatPage.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { AccountLocaleAndAuthIcons_f2 } from "../i18n/AccountLocaleAndAuthIcons.jsx";
+import { ApiKeysEncryptCheckboxView } from "../ProviderSettings.jsx";
+import { ProvidersProviderSettingsView } from "../ProviderSettings.jsx";
+import { ImageUploader_f } from "../attachments/ImageUploader.jsx";
+import { AccountFormStyles_k, AccountFormStyles_r, AccountFormStyles_P, AccountFormStyles_T, AccountFormStyles_E } from "../ui/AccountFormStyles.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { ProviderCatalog_e, ProviderCatalog_N, handleProviderInfoWithSettingsTestModel } from "../ProviderCatalog.jsx";
+import { useGenerator } from "../ModelResponse.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
+import { i18n as CoreI18n } from "@lingui/core";
+import { toast } from "react-hot-toast";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ProfileSettings({
@@ -17,17 +33,17 @@ export function ProfileSettings({
 }) {
   let {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
     [i, r] = React.useState(false),
     {
       providers,
       getProviderInfoByID,
       getProviderWithSettingsByID
-    } = (0, ProviderSettingsHookApi.f)(),
+    } = ProviderSettingsHook_f(),
     {
       createGenerator
-    } = (0, ModelResponseApi.f)(),
+    } = useGenerator(),
     u = React.useMemo(() => providers.filter(e => e.settingDefinitions?.some(e => e.required)), [providers]),
     m = (userProfiles5 || []).find(e => e.isCurrent),
     [selectedProfile, setSelectedProfile] = React.useState(null),
@@ -39,7 +55,7 @@ export function ProfileSettings({
     N = React.useId(),
     C = selectedProfile?.id ?? null,
     _ = React.useRef(C),
-    O = !!(JsCookie.f.get("typingmindcloud_token") || JsCookie.f.get("org_token"));
+    O = !!(JsCookieJsCookie.get("typingmindcloud_token") || JsCookieJsCookie.get("org_token"));
   React.useEffect(() => {
     if (_.current === C) return;
     let e = _.current;
@@ -64,9 +80,9 @@ export function ProfileSettings({
     }) => {
       try {
         let s = getProviderInfoByID(providerID),
-          a = (0, ProviderCatalogApi.e)({
+          a = ProviderCatalog_e({
             providerInfo: s,
-            settingValues: (0, ProviderCatalogApi.N)({
+            settingValues: ProviderCatalog_N({
               settingDefinitions: s.settingDefinitions,
               settingsValues: {
                 ...(selectedProfile.providerSettings?.[providerID] || {}),
@@ -77,7 +93,7 @@ export function ProfileSettings({
           n = createGenerator({
             getProviderWithSettingsByID: t => t === providerID ? a : getProviderWithSettingsByID(t)
           });
-        await (0, ProviderCatalogApi.h)({
+        await handleProviderInfoWithSettingsTestModel({
           providerInfoWithSettings: a,
           testModel: ({
             modelID
@@ -90,7 +106,7 @@ export function ProfileSettings({
           })
         });
       } catch (error) {
-        throw Error((0, ApiErrorTranslationsApi.f)({
+        throw Error(handleI18nMessage({
           i18n,
           message: error?.message
         }) || i18n._(mO));
@@ -126,59 +142,59 @@ export function ProfileSettings({
     };
   return <div className={"antialiased"}>
       {[<h2 data-element-id={"profile-setting-title"} className={"text-xl text-center font-semibold text-slate-900 dark:text-white"}>
-          {selectedProfile ? i ? <Translation.O id={"aoFVdB"} /> : <Translation.O id={"9OpVZg"} /> : <Translation.O id={"rguv_K"} />}
+          {selectedProfile ? i ? <Trans id={"aoFVdB"} /> : <Trans id={"9OpVZg"} /> : <Trans id={"rguv_K"} />}
         </h2>, selectedProfile ? <ReactJsxRuntime.Fragment>
-            {[<div data-element-id={"profile-setting-description"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.k, "mt-1")}>
-                {<Translation.O id={"IaRlsW"} />}
+            {[<div data-element-id={"profile-setting-description"} className={joinClassNames(AccountFormStyles_k, "mt-1")}>
+                {<Trans id={"IaRlsW"} />}
               </div>, <div className={"mt-4 space-y-4"}>
                 {[<button data-element-id={"profile-setting-back-button"} disabled={b} onClick={() => {
           setSelectedProfile(null), r(false);
-        }} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.r, "inline-flex items-center gap-1")}>
-                    {[<ChevronLeftIcon className={"w-4 h-4"} />, <span>{<Translation.O id={"tgg7_2"} />}</span>]}
+        }} className={joinClassNames(AccountFormStyles_r, "inline-flex items-center gap-1")}>
+                    {[<ChevronLeftIcon className={"w-4 h-4"} />, <span>{<Trans id={"tgg7_2"} />}</span>]}
                   </button>, <div className={"space-y-2"}>
-                    {[<label data-element-id={"profile-setting-name"} className={AccountFormStylesApi.P} htmlFor={y}>
-                        {<Translation.O id={"q8yluz"} />}
-                      </label>, <StyledTextInput data-element-id={"profile-setting-name-input"} id={y} ref={v} name={"name"} value={selectedProfile.name || ""} placeholder={Locale.f._({
+                    {[<label data-element-id={"profile-setting-name"} className={AccountFormStyles_P} htmlFor={y}>
+                        {<Trans id={"q8yluz"} />}
+                      </label>, <StyledTextInput data-element-id={"profile-setting-name-input"} id={y} ref={v} name={"name"} value={selectedProfile.name || ""} placeholder={CoreI18n._({
             id: "Yo1JjQ"
           })} onChange={e => L("name", e.target.value)} />]}
                   </div>, <div className={"flex items-start gap-4"}>
                     {[<div className={"w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400"}>
                         {selectedProfile.picURL ? <img src={selectedProfile.picURL} alt={""} className={"w-full h-full object-cover error-fallback-gray"} /> : <UserOutlineIcon className={"h-8 w-8"} />}
                       </div>, <div className={"min-w-0 flex-1 space-y-2"}>
-                        {[<label data-element-id={"profile-setting-image"} className={AccountFormStylesApi.P}>
-                            {<Translation.O id={"evVq27"} />}
+                        {[<label data-element-id={"profile-setting-image"} className={AccountFormStyles_P}>
+                            {<Trans id={"evVq27"} />}
                           </label>, <div className={"flex flex-wrap items-center gap-2"}>
-                            {[<ImageUploaderApi.f isPublic={true} disabled={!O} onLoadingStateChanged={j} onUploaded={e => L("picURL", e)} />, selectedProfile.picURL ? <button data-element-id={"profile-setting-remove-image-button"} type={"button"} disabled={b} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.T, "disabled:text-neutral-400 disabled:hover:bg-transparent")} onClick={() => L("picURL", "")}>
-                                  {<Translation.O id={"t_YqKh"} />}
+                            {[<ImageUploader_f isPublic={true} disabled={!O} onLoadingStateChanged={j} onUploaded={e => L("picURL", e)} />, selectedProfile.picURL ? <button data-element-id={"profile-setting-remove-image-button"} type={"button"} disabled={b} className={joinClassNames(AccountFormStyles_T, "disabled:text-neutral-400 disabled:hover:bg-transparent")} onClick={() => L("picURL", "")}>
+                                  {<Trans id={"t_YqKh"} />}
                                 </button> : null]}
-                          </div>, O ? null : <div className={AccountFormStylesApi.E}>
-                              {<Translation.O id={"H7F5bT"} />}
+                          </div>, O ? null : <div className={AccountFormStyles_E}>
+                              {<Trans id={"H7F5bT"} />}
                             </div>]}
                       </div>]}
                   </div>, <div className={"space-y-2"}>
                     {[<div>
-                        {[<label data-element-id={"profile-setting-information"} className={AccountFormStylesApi.P} htmlFor={k}>
-                            {<Translation.O id={"4B4RQ4"} />}
-                          </label>, <div className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.k, "mt-1")}>
-                            {<Translation.O id={"sbk2AF"} />}
+                        {[<label data-element-id={"profile-setting-information"} className={AccountFormStyles_P} htmlFor={k}>
+                            {<Trans id={"4B4RQ4"} />}
+                          </label>, <div className={joinClassNames(AccountFormStyles_k, "mt-1")}>
+                            {<Trans id={"sbk2AF"} />}
                           </div>]}
-                      </div>, <StyledTextarea data-element-id={"profile-setting-information-input"} id={k} rows={5} name={"information"} value={selectedProfile.information || ""} placeholder={Locale.f._({
+                      </div>, <StyledTextarea data-element-id={"profile-setting-information-input"} id={k} rows={5} name={"information"} value={selectedProfile.information || ""} placeholder={CoreI18n._({
             id: "SO1bqa"
           })} onChange={e => L("information", e.target.value)} />]}
                   </div>, <div className={"space-y-2"}>
                     {[<div>
-                        {[<label data-element-id={"profile-setting-custom-instruction"} className={AccountFormStylesApi.P} htmlFor={N}>
-                            {<Translation.O id={"_VY1tU"} />}
-                          </label>, <div className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.k, "mt-1")}>
-                            {<Translation.O id={"A2go2m"} />}
+                        {[<label data-element-id={"profile-setting-custom-instruction"} className={AccountFormStyles_P} htmlFor={N}>
+                            {<Trans id={"_VY1tU"} />}
+                          </label>, <div className={joinClassNames(AccountFormStyles_k, "mt-1")}>
+                            {<Trans id={"A2go2m"} />}
                           </div>]}
-                      </div>, <StyledTextarea data-element-id={"profile-setting-custom-instruction-input"} id={N} rows={3} name={"custom-instruction"} value={selectedProfile.customInstruction || ""} placeholder={Locale.f._({
+                      </div>, <StyledTextarea data-element-id={"profile-setting-custom-instruction-input"} id={N} rows={3} name={"custom-instruction"} value={selectedProfile.customInstruction || ""} placeholder={CoreI18n._({
             id: "7VW6TH"
           })} onChange={e => L("customInstruction", e.target.value)} />]}
                   </div>, !hostConfig.managed || hostConfig.allowUserAPIKey ? <div className={"space-y-4"} key={selectedProfile.id}>
-                      {[<ConfigurableToggleSwitch data-element-id={"profile-setting-assign-api-keys-toggle"} size={"small"} labelOrder={"last"} labelClassName={"text-sm font-semibold"} label={Locale.f._({
+                      {[<ConfigurableToggleSwitch data-element-id={"profile-setting-assign-api-keys-toggle"} size={"small"} labelOrder={"last"} labelClassName={"text-sm font-semibold"} label={CoreI18n._({
             id: "veO8PQ"
-          })} description={Locale.f._({
+          })} description={CoreI18n._({
             id: "tkUj2P"
           })} enabled={!!selectedProfile.providerSettings} setEnabled={() => {
             let e = selectedProfile?.id;
@@ -187,35 +203,35 @@ export function ProfileSettings({
               providerSettings: t.providerSettings ? null : {}
             });
           }} />, selectedProfile.providerSettings ? <div className={"space-y-4"}>
-                            {[<ProviderSettingsSection1.f providers={u} providerSettings={selectedProfile.providerSettings} onPatchSettings={I} onTestSettings={M} />, A(selectedProfile) ? <ProviderSettingsSection5.f selectedProfile={selectedProfile} setSelectedProfile={setSelectedProfile} /> : null]}
+                            {[<ProvidersProviderSettingsView providers={u} providerSettings={selectedProfile.providerSettings} onPatchSettings={I} onTestSettings={M} />, A(selectedProfile) ? <ApiKeysEncryptCheckboxView selectedProfile={selectedProfile} setSelectedProfile={setSelectedProfile} /> : null]}
                           </div> : null]}
                     </div> : null, <div className={"flex justify-end pt-2"}>
                     {<ThemedButton data-element-id={"profile-setting-save-button"} disabled={b} onClick={() => {
             setSelectedProfile(null), r(false);
           }}>
-                        {<Translation.O id={"DPfwMq"} />}
+                        {<Trans id={"DPfwMq"} />}
                       </ThemedButton>}
                   </div>]}
               </div>]}
           </ReactJsxRuntime.Fragment> : <ReactJsxRuntime.Fragment>
-            {[<div data-element-id={"profile-setting-description"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.k, "mt-1 space-y-1")}>
-                {[<div>{<Translation.O id={"2B2riu"} />}</div>, <div className={"pt-6"}>
-                    {userProfiles5?.length ? <Translation.O id={"8vh_DW"} /> : <Translation.O id={"8nSiib"} />}
+            {[<div data-element-id={"profile-setting-description"} className={joinClassNames(AccountFormStyles_k, "mt-1 space-y-1")}>
+                {[<div>{<Trans id={"2B2riu"} />}</div>, <div className={"pt-6"}>
+                    {userProfiles5?.length ? <Trans id={"8vh_DW"} /> : <Trans id={"8nSiib"} />}
                   </div>]}
               </div>, <div data-element-id={"profile-setting-profile-list"} ref={divRef} className={"mt-2 grid grid-cols-3 sm:grid-cols-4 gap-4"}>
                 {[userProfiles5.map(e => {
-          let s = e.name || Locale.f._({
+          let s = e.name || CoreI18n._({
             id: "MEIAzV"
           });
           return <div data-element-id={"profile-setting-profile-item"} data-element-key={e.id} className={"flex flex-col gap-2"} key={e.id}>
                         {[<div className={"relative"}>
-                            {[m?.id === e.id ? <button data-element-id={"profile-setting-deselect-profile-button"} type={"button"} aria-label={Locale.f._({
+                            {[m?.id === e.id ? <button data-element-id={"profile-setting-deselect-profile-button"} type={"button"} aria-label={CoreI18n._({
                 id: "kWdFj-"
-              })} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+              })} data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
                 id: "8J70rq"
               })} className={"absolute top-2 end-2 z-10 -m-2 rounded-full p-2 text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 focus-visible:outline-blue-600"} onClick={P}>
                                   {<CheckCircleFilledIcon className={"h-5 w-5"} />}
-                                </button> : null, <button data-element-id={"profile-setting-select-profile-button"} type={"button"} aria-pressed={m?.id === e.id} aria-label={Locale.f._({
+                                </button> : null, <button data-element-id={"profile-setting-select-profile-button"} type={"button"} aria-pressed={m?.id === e.id} aria-label={CoreI18n._({
                 id: "xv2qIs",
                 values: {
                   profileName: s
@@ -224,12 +240,12 @@ export function ProfileSettings({
                 setUserProfiles5(userProfiles5.map(t => ({
                   ...t,
                   isCurrent: e.id === t.id
-                }))), onDone(), e.id !== m?.id && (e.name ? ReactHotToast.U.success(Locale.f._({
+                }))), onDone(), e.id !== m?.id && (e.name ? toast.success(CoreI18n._({
                   id: "kW6uow",
                   values: {
                     0: e.name
                   }
-                })) : ReactHotToast.U.success(Locale.f._({
+                })) : toast.success(CoreI18n._({
                   id: "qzMmix"
                 })));
               }}>
@@ -237,15 +253,15 @@ export function ProfileSettings({
                               </button>]}
                           </div>, <div className={"flex flex-col items-center gap-1"}>
                             {[<p className={"flex w-full items-center justify-center gap-1 text-sm font-semibold text-slate-900 dark:text-white"}>
-                                {[A(e) ? <span role={"img"} aria-label={Locale.f._({
+                                {[A(e) ? <span role={"img"} aria-label={CoreI18n._({
                   id: "9uPju4"
-                })} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+                })} data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
                   id: "9uPju4"
                 })}>
-                                      {<AccountLocaleAndAuthIconsSection1.f className={"rotate-45 h-4 w-4 text-orange-600 dark:text-orange-400"} />}
+                                      {<AccountLocaleAndAuthIcons_f2 className={"rotate-45 h-4 w-4 text-orange-600 dark:text-orange-400"} />}
                                     </span> : null, <span className={"truncate"}>{s}</span>]}
                               </p>, <div className={"flex items-center justify-center gap-1"}>
-                                {[<button data-element-id={"profile-setting-edit-profile-button"} type={"button"} data-profile-edit-id={e.id} aria-label={Locale.f._({
+                                {[<button data-element-id={"profile-setting-edit-profile-button"} type={"button"} data-profile-edit-id={e.id} aria-label={CoreI18n._({
                   id: "mMR0o_",
                   values: {
                     profileName: s
@@ -254,17 +270,17 @@ export function ProfileSettings({
                   setSelectedProfile(e);
                 }}>
                                     {<EditPencilIcon className={"w-[18px] h-[18px]"} />}
-                                  </button>, <ConfirmationButton data-element-id={"profile-setting-delete-profile-button"} aria-label={Locale.f._({
+                                  </button>, <ConfirmationButton data-element-id={"profile-setting-delete-profile-button"} aria-label={CoreI18n._({
                   id: "EB3Sdu",
                   values: {
                     profileName: s
                   }
                 })} onConfirmed={() => {
                   setUserProfiles5(userProfiles5.filter(t => t.id !== e.id));
-                }} className={"h-9 px-2.5 flex items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"} confirmText={() => <span data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+                }} className={"h-9 px-2.5 flex items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"} confirmText={() => <span data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
                   id: "GdhD7H"
                 })} className={"text-red-500 dark:text-red-400 font-semibold hover:underline"}>
-                                        {<Translation.O id={"Aqw8Kb"} />}
+                                        {<Trans id={"Aqw8Kb"} />}
                                       </span>}>
                                     {<TrashIcon className={"w-[18px] h-[18px]"} />}
                                   </ConfirmationButton>]}
@@ -272,24 +288,24 @@ export function ProfileSettings({
                           </div>]}
                       </div>;
         }), <div className={"flex flex-col items-center gap-2"}>
-                    {[<button data-element-id={"profile-setting-add-profile-button"} aria-label={Locale.f._({
+                    {[<button data-element-id={"profile-setting-add-profile-button"} aria-label={CoreI18n._({
             id: "aoFVdB"
           })} className={"border-dashed border-blue-600 dark:border-blue-400 transition-all flex items-center justify-center w-full aspect-square gap-2 rounded-xl border group cursor-pointer hover:bg-slate-900/5 dark:hover:bg-white/5"} onClick={() => {
             let e = {
-              id: (0, UuidUtilitiesApi.f)()
+              id: UuidUtilities_f2()
             };
             setUserProfiles5([...userProfiles5, e]), setSelectedProfile(e), r(true);
           }}>
-                        {<ChatStorageSection13.f className={"h-6 w-6 text-blue-600 dark:text-blue-400"} />}
+                        {<ChatStorage_f4 className={"h-6 w-6 text-blue-600 dark:text-blue-400"} />}
                       </button>, <p className={"text-sm font-semibold text-slate-900 dark:text-white"}>
-                        {<Translation.O id={"aoFVdB"} />}
+                        {<Trans id={"aoFVdB"} />}
                       </p>]}
                   </div>]}
               </div>, <div className={"mt-6 flex justify-end"}>
                 {<ThemedButton data-element-id={"profile-setting-save-button"} theme={"slate"} onClick={() => {
           onDone && onDone();
         }}>
-                    {<Translation.O id={"yz7wBu"} />}
+                    {<Trans id={"yz7wBu"} />}
                   </ThemedButton>}
               </div>]}
           </ReactJsxRuntime.Fragment>]}

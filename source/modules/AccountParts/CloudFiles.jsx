@@ -4,7 +4,14 @@ import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { renderCloudFilesClearSelectionButton } from "./CloudFilesViews/CloudFilesClearSelectionButton.jsx";
 import { renderCloudFilesSelectAllCheckbox } from "./CloudFilesViews/CloudFilesSelectAllCheckbox.jsx";
-import { SessionApi, LinguiReact, ServerHostConfigContextApi, ea, ChatUtilitiesApi, JsCookie, es, ReactHotToast, LinguiCore } from "../Account.jsx";
+import { ea, es } from "../Account.jsx";
+import { CE as ChatUtilities_CE, resourceTypes, getApiOrigin, rZ as ChatUtilities_rZ, joinClassNames, T4 as ChatUtilities_T4 } from "../ChatUtilities.jsx";
+import { ServerHostConfigContext_H } from "../state/ServerHostConfigContext.jsx";
+import { Session_S } from "../Session.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
+import { toast } from "react-hot-toast";
+import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import "react/jsx-runtime";
 import "lodash/range";
@@ -15,16 +22,16 @@ export function CloudFiles({
   let {
       scheduleSync,
       syncStats
-    } = (0, SessionApi.S)(),
+    } = Session_S(),
     {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     x = new Intl.NumberFormat(i18n.locale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
       useGrouping: false
     }),
-    m = (0, ServerHostConfigContextApi.H)(),
+    m = ServerHostConfigContext_H(),
     [h, f] = React.useState(false),
     [p, b] = React.useState(null),
     [g, j] = React.useState(null),
@@ -45,8 +52,8 @@ export function CloudFiles({
     [ec, eu] = React.useState(""),
     [ex, em] = React.useState(false),
     [eh, ef] = React.useState(false),
-    ep = `delete all ${ChatUtilitiesApi.CE[dataType]?.toLowerCase()}`,
-    eb = dataType === ChatUtilitiesApi.resourceTypes.RECENTLY_DELETED;
+    ep = `delete all ${ChatUtilities_CE[dataType]?.toLowerCase()}`,
+    eb = dataType === resourceTypes.RECENTLY_DELETED;
   React.useEffect(() => {
     (async () => {
       ef(true), await eO({
@@ -94,10 +101,10 @@ export function CloudFiles({
     ew = async t => {
       f(true), B(null);
       try {
-        if (!(await fetch((0, ChatUtilitiesApi.getApiOrigin)(m?.orgURL) + "/api/cloud/storage/delete", {
+        if (!(await fetch(getApiOrigin(m?.orgURL) + "/api/cloud/storage/delete", {
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST",
           body: JSON.stringify({
@@ -107,7 +114,7 @@ export function CloudFiles({
         })).ok) return void B(i18n._(es));
         scheduleSync(), eO({
           selectedType: dataType
-        }), ReactHotToast.U.success(LinguiCore.f._({
+        }), toast.success(CoreI18n._({
           id: "uNTuV6"
         }));
       } catch (error) {
@@ -119,10 +126,10 @@ export function CloudFiles({
     ek = async () => {
       f(true), B(null), em(true);
       try {
-        if (!(await fetch((0, ChatUtilitiesApi.getApiOrigin)(m?.orgURL) + "/api/cloud/storage/delete", {
+        if (!(await fetch(getApiOrigin(m?.orgURL) + "/api/cloud/storage/delete", {
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST",
           body: JSON.stringify({
@@ -133,7 +140,7 @@ export function CloudFiles({
         scheduleSync(), A(0), await eO({
           selectedType: dataType,
           page: 0
-        }), ReactHotToast.U.success(LinguiCore.f._({
+        }), toast.success(CoreI18n._({
           id: "uNTuV6"
         }));
       } catch (error) {
@@ -145,10 +152,10 @@ export function CloudFiles({
     eN = async t => {
       f(true), B(null);
       try {
-        if (!(await fetch((0, ChatUtilitiesApi.getApiOrigin)(m?.orgURL) + "/api/cloud/storage/restore", {
+        if (!(await fetch(getApiOrigin(m?.orgURL) + "/api/cloud/storage/restore", {
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST",
           body: JSON.stringify({
@@ -165,7 +172,7 @@ export function CloudFiles({
           page: L - 1,
           selectedType: dataType,
           selectedDeletedType: ei
-        })), ReactHotToast.U.success(LinguiCore.f._({
+        })), toast.success(CoreI18n._({
           id: "wg0w_G"
         }));
       } catch (error) {
@@ -177,10 +184,10 @@ export function CloudFiles({
     eC = async t => {
       f(true), B(null);
       try {
-        if (!(await fetch((0, ChatUtilitiesApi.getApiOrigin)(m?.orgURL) + "/api/cloud/storage/permanent-delete", {
+        if (!(await fetch(getApiOrigin(m?.orgURL) + "/api/cloud/storage/permanent-delete", {
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST",
           body: JSON.stringify({
@@ -197,7 +204,7 @@ export function CloudFiles({
           page: L - 1,
           selectedType: dataType,
           selectedDeletedType: ei
-        })), ReactHotToast.U.success(LinguiCore.f._({
+        })), toast.success(CoreI18n._({
           id: "WUFbV_"
         }));
       } catch (error) {
@@ -222,10 +229,10 @@ export function CloudFiles({
     }) => {
       try {
         B(null);
-        let l = await fetch((0, ChatUtilitiesApi.getApiOrigin)(m?.orgURL) + "/api/cloud/storage", {
+        let l = await fetch(getApiOrigin(m?.orgURL) + "/api/cloud/storage", {
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST",
           body: JSON.stringify({
@@ -234,12 +241,12 @@ export function CloudFiles({
             orderBy: sort?.sortBy,
             orderDir: sort?.order,
             type: selectedType,
-            deletedType: selectedType === ChatUtilitiesApi.resourceTypes.RECENTLY_DELETED ? selectedDeletedType : null
+            deletedType: selectedType === resourceTypes.RECENTLY_DELETED ? selectedDeletedType : null
           })
         });
         if (!l.ok) throw Error("Error on getting storage data");
         let i = await l.json();
-        return G(i.items), R(i.count), I(i.totalSize), selectedType === ChatUtilitiesApi.resourceTypes.RECENTLY_DELETED && (({
+        return G(i.items), R(i.count), I(i.totalSize), selectedType === resourceTypes.RECENTLY_DELETED && (({
           deletedType,
           files,
           totalResult,
@@ -301,18 +308,18 @@ export function CloudFiles({
           {[<button data-element-id={"cloud-files-back-button"} onClick={() => {
         onBackButtonClicked();
       }} className={"font-medium hover:text-blue-700 dark:hover:text-blue-400 flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400"}>
-              {[<ChevronLeftIcon className={"w-3.5 h-3.5 shrink-0"} />, <LinguiReact.O id={"h4ON-K"} />]}
-            </button>, <h3 className={"text-xl font-bold"}>{i18n._(ChatUtilitiesApi.rZ[dataType])}</h3>]}
-        </div>, P && <p className={"text-sm text-red-500"}>{P}</p>, ed ? <div className={(0, ChatUtilitiesApi.joinClassNames)(h || ex ? "opacity-70" : "", "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl")}>
+              {[<ChevronLeftIcon className={"w-3.5 h-3.5 shrink-0"} />, <Trans id={"h4ON-K"} />]}
+            </button>, <h3 className={"text-xl font-bold"}>{i18n._(ChatUtilities_rZ[dataType])}</h3>]}
+        </div>, P && <p className={"text-sm text-red-500"}>{P}</p>, ed ? <div className={joinClassNames(h || ex ? "opacity-70" : "", "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl")}>
             {<div className={"flex items-start gap-3"}>
                 {[<WarningTriangleIcon className={"h-5 w-5 text-yellow-500 shrink-0"} aria-hidden={"true"} />, <div className={"text-sm text-yellow-700 dark:text-yellow-300 space-y-3"}>
                     {[<p>
-                        {<LinguiReact.O id={"GVmPdt"} values={{
-              0: i18n._(ChatUtilitiesApi.T4[dataType])
+                        {<Trans id={"GVmPdt"} values={{
+              0: i18n._(ChatUtilities_T4[dataType])
             }} />}
                       </p>, <div className={"space-y-1"}>
                         {[<p>
-                            {<LinguiReact.O id={"hUL_8-"} values={{
+                            {<Trans id={"hUL_8-"} values={{
                 deleteAllConfirmPhrase: ep
               }} components={{
                 0: <b />
@@ -320,36 +327,36 @@ export function CloudFiles({
                           </p>, <input data-element-id={"cloud-files-delete-all-confirm-input"} type={"text"} className={"sm:text-sm text-base border border-slate-300 dark:border-white/30 py-2.5 disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 px-3 grow sm:min-w-[300px] h-full rounded-lg"} value={ec} onChange={e => eu(e.target.value)} disabled={h || ex} />]}
                       </div>, <div className={"flex items-center gap-2"}>
                         {[<button data-element-id={"cloud-files-delete-all-confirm-button"} type={"button"} className={"disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"} onClick={() => ek()} disabled={h || ex || ec.trim().toLowerCase() !== ep}>
-                            {[<span className={(0, ChatUtilitiesApi.joinClassNames)(ex ? "opacity-0" : "")}>
-                                {<LinguiReact.O id={"XHovrD"} />}
+                            {[<span className={joinClassNames(ex ? "opacity-0" : "")}>
+                                {<Trans id={"XHovrD"} />}
                               </span>, ex ? <div className={"absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"}>
                                   {<LoadingSpinner />}
                                 </div> : null]}
                           </button>, <button data-element-id={"cloud-files-delete-all-cancel-button"} type={"button"} className={"disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-slate-900 text-white justify-center items-center inline-flex focus-visible:outline-slate-900 focus-visible:outline-offset-2 overflow-hidden relative"} onClick={() => {
               eo(false), eu("");
             }} disabled={h || ex}>
-                            {<LinguiReact.O id={"dEgA5A"} />}
+                            {<Trans id={"dEgA5A"} />}
                           </button>]}
                       </div>]}
                   </div>]}
               </div>}
           </div> : null, eb ? <div className={"flex flex-row gap-2 overflow-x-auto custom-scrollbar pb-2"}>
             {[{
-        label: <LinguiReact.O id={"8Q-lLG"} />,
+        label: <Trans id={"8Q-lLG"} />,
         value: "chat"
       }, {
-        label: <LinguiReact.O id={"uHkL3b"} />,
+        label: <Trans id={"uHkL3b"} />,
         value: "agent"
       }, {
-        label: <LinguiReact.O id={"Qmr3jO"} />,
+        label: <Trans id={"Qmr3jO"} />,
         value: "prompt"
       }, {
-        label: <LinguiReact.O id={"ohUJJM"} />,
+        label: <Trans id={"ohUJJM"} />,
         value: "plugin"
       }, {
-        label: <LinguiReact.O id={"HSh8u_"} />,
+        label: <Trans id={"HSh8u_"} />,
         value: "folder"
-      }].map(e => <div data-element-id={"cloud-files-type-tab"} data-element-key={e.value} className={(0, ChatUtilitiesApi.joinClassNames)("relative flex items-center transition-all rounded-xl flex-shrink-0", ei === e.value ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white" : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300")} key={e.value}>
+      }].map(e => <div data-element-id={"cloud-files-type-tab"} data-element-key={e.value} className={joinClassNames("relative flex items-center transition-all rounded-xl flex-shrink-0", ei === e.value ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white" : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300")} key={e.value}>
                 {<button data-element-id={"cloud-files-type-button"} onClick={() => e_(e.value)} className={"p-2 flex-1 flex items-center gap-2 whitespace-nowrap outline-none text-sm font-medium disabled:pointer-events-none"} disabled={eh}>
                     {e.label}
                   </button>}
@@ -375,8 +382,8 @@ export function CloudFiles({
         eA,
         ex,
         eo
-      }), dataType === ChatUtilitiesApi.resourceTypes.BLOB ? <div className={"w-full text-slate-700 dark:text-slate-300 p-3 bg-slate-100 dark:bg-slate-800 rounded-lg flex gap-2 text-xs"}>
-                  {[<InfoCircleIcon className={"w-5 h-5 flex-shrink-0 text-slate-500"} />, <span>{<LinguiReact.O id={"n4yjgM"} />}</span>]}
+      }), dataType === resourceTypes.BLOB ? <div className={"w-full text-slate-700 dark:text-slate-300 p-3 bg-slate-100 dark:bg-slate-800 rounded-lg flex gap-2 text-xs"}>
+                  {[<InfoCircleIcon className={"w-5 h-5 flex-shrink-0 text-slate-500"} />, <span>{<Trans id={"n4yjgM"} />}</span>]}
                 </div> : null, renderCloudFilesSelectAllCheckbox({
         h,
         eL,
@@ -405,7 +412,7 @@ export function CloudFiles({
           </div> : eh || P ? P ? null : <div className={"pt-8 pb-8 flex items-center justify-center"}>
               {<LoadingSpinner />}
             </div> : <div className={"pb-8 pt-8 text-center text-slate-600 dark:text-slate-400"}>
-            {<LinguiReact.O id={"Ev2r9A"} />}
+            {<Trans id={"Ev2r9A"} />}
           </div>]}
     </div>;
 }

@@ -1,5 +1,4 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
+import "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
   T: LinguiReactPackage["I18nProvider"],
@@ -10,147 +9,112 @@ import * as LinguiCorePackage from "@lingui/core";
 const LinguiCoreImport = {
   f: LinguiCorePackage["i18n"]
 };
-import { ThemeApi as ThemeApiImport } from "./Theme.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
-import { LocalStateApi as LocalStateApiImport } from "./LocalState.jsx";
+import "./Theme.jsx";
+import "./state/ApplicationConstants.jsx";
+import { LocalState_f } from "./LocalState.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import { SidebarThemeHookApi as SidebarThemeHookApiImport } from "./state/SidebarThemeHook.jsx";
+import "./state/SidebarThemeHook.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
-import { ConfirmationButtonApi as ConfirmationButtonApiImport } from "./ui/ConfirmationButton.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { ConfigurableToggleSwitchApi as ConfigurableToggleSwitchApiImport } from "./ui/ConfigurableToggleSwitch.jsx";
+import "./ui/ConfirmationButton.jsx";
+import "react";
+import "./ui/ConfigurableToggleSwitch.jsx";
 import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
-import { InstalledModelsHookApi as InstalledModelsHookApiImport } from "./providers/InstalledModelsHook.jsx";
-import { ChevronRightIconApi as ChevronRightIconApiImport } from "./icons/ChevronRightIcon.jsx";
-import { LinkedDeviceManagementApi as LinkedDeviceManagementApiImport } from "./account/LinkedDeviceManagement.jsx";
-import { WifiIconApi as WifiIconApiImport } from "./icons/WifiIcon.jsx";
-import { ModularGridIconApi as ModularGridIconApiImport } from "./icons/ModularGridIcon.jsx";
-import { McpConnectorProviderApi as McpConnectorProviderApiImport } from "./plugins/McpConnectorProvider.jsx";
-import { MountEffectHookApi as MountEffectHookApiImport } from "./ui/MountEffectHook.jsx";
-import { ThemedButtonApi as ThemedButtonApiImport } from "./ui/ThemedButton.jsx";
-import { CheckIconApi as CheckIconApiImport } from "./icons/CheckIcon.jsx";
-import { HammerIconApi as HammerIconApiImport } from "./icons/HammerIcon.jsx";
-import { EditPencilIconApi as EditPencilIconApiImport } from "./icons/EditPencilIcon.jsx";
-import { ChatStorageSection12 as ChatStorageSection12Import } from "./ChatStorage.jsx";
-import { ChatStorageSection10 as ChatStorageSection10Import } from "./ChatStorage.jsx";
-import { CloseIconApi as CloseIconApiImport } from "./icons/CloseIcon.jsx";
-import { SkillArchiveUtilitiesApi as SkillArchiveUtilitiesApiImport } from "./agents/SkillArchiveUtilities.jsx";
-import { DialogApi as DialogApiImport } from "./Dialog.jsx";
-import { McpSetupPanelApi as McpSetupPanelApiImport } from "./plugins/McpSetupPanel.jsx";
-import { AccountSecuritySectionApi as AccountSecuritySectionApiImport } from "./account/AccountSecuritySection.jsx";
-import { ChevronDownIconApi as ChevronDownIconApiImport } from "./icons/ChevronDownIcon.jsx";
-import { SpeechVolumeSettingsApi as SpeechVolumeSettingsApiImport } from "./audio/SpeechVolumeSettings.jsx";
-import { StorageDebugApi as StorageDebugApiImport } from "./StorageDebug.jsx";
-import { LocalizedFileSizeFormatterApi as LocalizedFileSizeFormatterApiImport } from "./attachments/LocalizedFileSizeFormatter.jsx";
-import { AccountApi as AccountApiImport } from "./Account.jsx";
-import { RecordingApi as RecordingApiImport } from "./Recording.jsx";
-import { HostedUserProviderApi as HostedUserProviderApiImport } from "./account/HostedUserProvider.jsx";
+import "./providers/InstalledModelsHook.jsx";
+import "./icons/ChevronRightIcon.jsx";
+import "./account/LinkedDeviceManagement.jsx";
+import "./icons/WifiIcon.jsx";
+import "./icons/ModularGridIcon.jsx";
+import "./plugins/McpConnectorProvider.jsx";
+import "./ui/MountEffectHook.jsx";
+import "./ui/ThemedButton.jsx";
+import "./icons/CheckIcon.jsx";
+import "./icons/HammerIcon.jsx";
+import "./icons/EditPencilIcon.jsx";
+import "./icons/CloseIcon.jsx";
+import "./agents/SkillArchiveUtilities.jsx";
+import "./Dialog.jsx";
+import "./plugins/McpSetupPanel.jsx";
+import "./account/AccountSecuritySection.jsx";
+import "./icons/ChevronDownIcon.jsx";
+import "./audio/SpeechVolumeSettings.jsx";
+import "./StorageDebug.jsx";
+import "./attachments/LocalizedFileSizeFormatter.jsx";
+import "./Account.jsx";
+import "./Recording.jsx";
+import "./account/HostedUserProvider.jsx";
 import * as ReactHotToastPackage from "react-hot-toast";
 const ReactHotToastImport = {
   K: ReactHotToastPackage["Toaster"],
   c: ReactHotToastPackage["toast"],
   U: ReactHotToastPackage["toast"]
 };
-import { ReactIconsMediumPackApi as ReactIconsMediumPackApiImport } from "./icons/ReactIconsMediumPack.jsx";
-import * as ReactIconsPackage from "react-icons";
-const ReactIconsImport = {
-  f: ReactIconsPackage["GenIcon"]
-};
-import { CloudOutlineIconApi as CloudOutlineIconApiImport } from "./icons/CloudOutlineIcon.jsx";
-import { CommandKeyIconApi as CommandKeyIconApiImport } from "./icons/CommandKeyIcon.jsx";
-import { DatabaseIconApi as DatabaseIconApiImport } from "./icons/DatabaseIcon.jsx";
-import { SettingsGearIconApi as SettingsGearIconApiImport } from "./icons/SettingsGearIcon.jsx";
-import { SunIconApi as SunIconApiImport } from "./icons/SunIcon.jsx";
-import { LockIconApi as LockIconApiImport } from "./icons/LockIcon.jsx";
-import { ModelContextProtocolIconApi as ModelContextProtocolIconApiImport } from "./icons/ModelContextProtocolIcon.jsx";
-import { MicrophoneIconApi as MicrophoneIconApiImport } from "./icons/MicrophoneIcon.jsx";
-import { QuotationAndChatIconsApi as QuotationAndChatIconsApiImport } from "./icons/QuotationAndChatIcons.jsx";
-import { QuotationAndChatIconsSection1 as QuotationAndChatIconsSection1Import } from "./icons/QuotationAndChatIcons.jsx";
-import { PaletteIconApi as PaletteIconApiImport } from "./icons/PaletteIcon.jsx";
-import { PuzzlePieceIconApi as PuzzlePieceIconApiImport } from "./icons/PuzzlePieceIcon.jsx";
-import { UserOutlineIconApi as UserOutlineIconApiImport } from "./icons/UserOutlineIcon.jsx";
+import "./icons/ReactIconsMediumPack.jsx";
+import { GenIcon } from "react-icons";
+import "./icons/CloudOutlineIcon.jsx";
+import "./icons/CommandKeyIcon.jsx";
+import "./icons/DatabaseIcon.jsx";
+import "./icons/SettingsGearIcon.jsx";
+import "./icons/SunIcon.jsx";
+import "./icons/LockIcon.jsx";
+import "./icons/ModelContextProtocolIcon.jsx";
+import "./icons/MicrophoneIcon.jsx";
+import "./icons/QuotationAndChatIcons.jsx";
+import "./icons/PaletteIcon.jsx";
+import "./icons/PuzzlePieceIcon.jsx";
+import "./icons/UserOutlineIcon.jsx";
 import * as DateFnsPackage from "date-fns";
 const DateFnsImport = {
   f: DateFnsPackage["format"]
 };
-import { InstalledPluginsHookApi as InstalledPluginsHookApiImport } from "./plugins/InstalledPluginsHook.jsx";
-import { UserCharactersHookApi as UserCharactersHookApiImport } from "./agents/UserCharactersHook.jsx";
-import { SyncResponseParserSection1 as SyncResponseParserSection1Import } from "./state/SyncResponseParser.jsx";
-import * as FastJsonStableStringifyPackage from "fast-json-stable-stringify";
-const FastJsonStableStringifyImport = FastJsonStableStringifyPackage;
-import { ChatStorageSection17 as ChatStorageSection17Import } from "./ChatStorage.jsx";
-import { ReactIconsLargeSolidPackApi as ReactIconsLargeSolidPackApiImport } from "./icons/ReactIconsLargeSolidPack.jsx";
-import * as JszipPackage from "jszip";
-const JszipImport = JszipPackage;
+import "./plugins/InstalledPluginsHook.jsx";
+import "./agents/UserCharactersHook.jsx";
+import "./state/SyncResponseParser.jsx";
+import "fast-json-stable-stringify";
+import { ReactIconsLargeSolidPack_E } from "./icons/ReactIconsLargeSolidPack.jsx";
+import * as Jszip from "jszip";
 import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "./attachments/PresignedResourceFetch.jsx";
-import { SyncBlobPresigningApi as SyncBlobPresigningApiImport } from "./attachments/SyncBlobPresigning.jsx";
+import { f as SyncBlobPresigning_f } from "./attachments/SyncBlobPresigning.jsx";
 import { ChatStorageSection8 as ChatStorageSection8Import } from "./ChatStorage.jsx";
-import { ChatStorageSection6 as ChatStorageSection6Import } from "./ChatStorage.jsx";
-import { ChatUtilitiesSection2 as ChatUtilitiesSection2Import } from "./ChatUtilities.jsx";
-import * as ObjectSizeofPackage from "object-sizeof";
-const ObjectSizeofImport = ObjectSizeofPackage;
-import { DefaultModelParametersHookApi as DefaultModelParametersHookApiImport } from "./providers/DefaultModelParametersHook.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
-import { ObjectPathPatcherApi as ObjectPathPatcherApiImport } from "./ui/ObjectPathPatcher.jsx";
-import { InlineErrorMessageApi as InlineErrorMessageApiImport } from "./ui/InlineErrorMessage.jsx";
+import { ChatStorage_U } from "./ChatStorage.jsx";
+import "object-sizeof";
+import "./providers/DefaultModelParametersHook.jsx";
+import { UuidUtilities_f2 } from "./state/UuidUtilities.jsx";
+import "./ui/ObjectPathPatcher.jsx";
+import "./ui/InlineErrorMessage.jsx";
 import { UsageLimitUtilitiesSection1 as UsageLimitUtilitiesSection1Import } from "./providers/UsageLimitUtilities.jsx";
-import { SidebarIconButtonSection1 as SidebarIconButtonSection1Import } from "./ui/SidebarIconButton.jsx";
+import "./ui/SidebarIconButton.jsx";
 let SettingsPanelApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
 var LinguiReact = LinguiReactImport;
 var LinguiCore = LinguiCoreImport;
-var ThemeApi = ThemeApiImport;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
-var LocalStateApi = LocalStateApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var SidebarThemeHookApi = SidebarThemeHookApiImport;
-let useSidebarColorHue = (0, LocalStateApi.f)("useSidebarColorHue");
-let useCompactSidebarLine = (0, LocalStateApi.f)("useCompactSidebarLine");
-let useFontSize = (0, LocalStateApi.f)("useFontSize");
-let useContentWidth = (0, LocalStateApi.f)("useContentWidth");
+let useSidebarColorHue = LocalState_f("useSidebarColorHue");
+let useCompactSidebarLine = LocalState_f("useCompactSidebarLine");
+let useFontSize = LocalState_f("useFontSize");
+let useContentWidth = LocalState_f("useContentWidth");
 import "./SettingsPanelParts/SettingsAppearanceThemeSelectView.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ConfirmationButtonApi = ConfirmationButtonApiImport;
-var React = ReactImport;
-let useExtensionURLs = (0, LocalStateApi.f)("useExtensionURLs");
+let useExtensionURLs = LocalState_f("useExtensionURLs");
 import "./SettingsPanelParts/SettingsExtensionsLearnMoreLinkView.jsx";
-var ConfigurableToggleSwitchApi = ConfigurableToggleSwitchApiImport;
-let useSearchEngine = (0, LocalStateApi.f)("useSearchEngine");
-let useSoundMode = (0, LocalStateApi.f)("useSoundMode");
-let useEnterToSend = (0, LocalStateApi.f)("useEnterToSend");
-let useReopenPreviousChat = (0, LocalStateApi.f)("useReopenPreviousChat");
-let useAutoArchiveOldChats = (0, LocalStateApi.f)("useAutoArchiveOldChats");
-let useAutoDeleteArchivedChats = (0, LocalStateApi.f)("useAutoDeleteArchivedChats");
-let useQueueDelaySeconds = (0, LocalStateApi.f)("useQueueDelaySeconds");
+let useSearchEngine = LocalState_f("useSearchEngine");
+let useSoundMode = LocalState_f("useSoundMode");
+let useEnterToSend = LocalState_f("useEnterToSend");
+let useReopenPreviousChat = LocalState_f("useReopenPreviousChat");
+let useAutoArchiveOldChats = LocalState_f("useAutoArchiveOldChats");
+let useAutoDeleteArchivedChats = LocalState_f("useAutoDeleteArchivedChats");
+let useQueueDelaySeconds = LocalState_f("useQueueDelaySeconds");
 import "./SettingsPanelParts/SettingsGeneralSoundNotificationsToggleView.jsx";
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-var InstalledModelsHookApi = InstalledModelsHookApiImport;
-var ChevronRightIconApi = ChevronRightIconApiImport;
 import "./SettingsPanelParts/SettingsTitleGenerationModelSelectView.jsx";
 import "./SettingsPanelParts/SettingsContextSummaryResetButtonView.jsx";
 import "./SettingsPanelParts/SettingsFinalizeResponseResetButtonView.jsx";
 import "./SettingsPanelParts/SettingsInternalPromptsSideChatModelSelectView.jsx";
-let useAutomaticTitle = (0, LocalStateApi.f)("useAutomaticTitle");
-let useTitleGenerationSettings = (0, LocalStateApi.f)("useTitleGenerationSettings");
-let useContextSummarySettings = (0, LocalStateApi.f)("useContextSummarySettings");
-let useFinalizeResponseSettings = (0, LocalStateApi.f)("useFinalizeResponseSettings");
-let useSideChatSettings = (0, LocalStateApi.f)("useSideChatSettings");
+let useAutomaticTitle = LocalState_f("useAutomaticTitle");
+let useTitleGenerationSettings = LocalState_f("useTitleGenerationSettings");
+let useContextSummarySettings = LocalState_f("useContextSummarySettings");
+let useFinalizeResponseSettings = LocalState_f("useFinalizeResponseSettings");
+let useSideChatSettings = LocalState_f("useSideChatSettings");
 import "./SettingsPanelParts/SettingsPanelView.jsx";
-var LinkedDeviceManagementApi = LinkedDeviceManagementApiImport;
-var WifiIconApi = WifiIconApiImport;
-var ModularGridIconApi = ModularGridIconApiImport;
-var McpConnectorProviderApi = McpConnectorProviderApiImport;
-var MountEffectHookApi = MountEffectHookApiImport;
-var ThemedButtonApi = ThemedButtonApiImport;
-var CheckIconApi = CheckIconApiImport;
-var HammerIconApi = HammerIconApiImport;
-var EditPencilIconApi = EditPencilIconApiImport;
-var ChatStorageSection12 = ChatStorageSection12Import;
-var ChatStorageSection10 = ChatStorageSection10Import;
-var CloseIconApi = CloseIconApiImport;
-var SkillArchiveUtilitiesApi = SkillArchiveUtilitiesApiImport;
-let useDraftMCPServersJSON = (0, LocalStateApi.f)("useDraftMCPServersJSON");
+let useDraftMCPServersJSON = LocalState_f("useDraftMCPServersJSON");
 let et = `{
   "mcpServers": {
     "my_mcp_server": {
@@ -160,30 +124,18 @@ let et = `{
   }
 }`;
 import "./SettingsPanelParts/McpServersSetupConnectorButtonView.jsx";
-var DialogApi = DialogApiImport;
-var McpSetupPanelApi = McpSetupPanelApiImport;
 import "./SettingsPanelParts/SettingsMcpSetupButtonView.jsx";
-var AccountSecuritySectionApi = AccountSecuritySectionApiImport;
-let useStreaming = (0, LocalStateApi.f)("useStreaming");
-let useEnhancedRendering = (0, LocalStateApi.f)("useEnhancedRendering");
-let useCustomNumberMessagesToLoad = (0, LocalStateApi.f)("useCustomNumberMessagesToLoad");
-let useEnableFloatingToolbar = (0, LocalStateApi.f)("useEnableFloatingToolbar");
-let useFloatingToolbarPosition = (0, LocalStateApi.f)("useFloatingToolbarPosition");
+let useStreaming = LocalState_f("useStreaming");
+let useEnhancedRendering = LocalState_f("useEnhancedRendering");
+let useCustomNumberMessagesToLoad = LocalState_f("useCustomNumberMessagesToLoad");
+let useEnableFloatingToolbar = LocalState_f("useEnableFloatingToolbar");
+let useFloatingToolbarPosition = LocalState_f("useFloatingToolbarPosition");
 import "./SettingsPanelParts/SettingsDisplayStreamToggleView.jsx";
-var ChevronDownIconApi = ChevronDownIconApiImport;
 import "./SettingsPanelParts/SettingsNavigation.jsx";
-var SpeechVolumeSettingsApi = SpeechVolumeSettingsApiImport;
-var StorageDebugApi = StorageDebugApiImport;
-var LocalizedFileSizeFormatterApi = LocalizedFileSizeFormatterApiImport;
 import "./SettingsPanelParts/StorageStatsReportToggleButtonView.jsx";
-var AccountApi = AccountApiImport;
-var RecordingApi = RecordingApiImport;
-var HostedUserProviderApi = HostedUserProviderApiImport;
 var ReactHotToast = ReactHotToastImport;
-var ReactIconsMediumPackApi = ReactIconsMediumPackApiImport;
-var ReactIcons = ReactIconsImport;
 function eO(e) {
-  return (0, ReactIcons.f)({
+  return GenIcon({
     tag: "svg",
     attr: {
       viewBox: "0 0 24 24",
@@ -200,18 +152,6 @@ function eO(e) {
     }]
   })(e);
 }
-var CloudOutlineIconApi = CloudOutlineIconApiImport;
-var CommandKeyIconApi = CommandKeyIconApiImport;
-var DatabaseIconApi = DatabaseIconApiImport;
-var SettingsGearIconApi = SettingsGearIconApiImport;
-var SunIconApi = SunIconApiImport;
-var LockIconApi = LockIconApiImport;
-var ModelContextProtocolIconApi = ModelContextProtocolIconApiImport;
-var MicrophoneIconApi = MicrophoneIconApiImport;
-var QuotationAndChatIconsApi = QuotationAndChatIconsApiImport;
-var QuotationAndChatIconsSection1 = QuotationAndChatIconsSection1Import;
-var PaletteIconApi = PaletteIconApiImport;
-var PuzzlePieceIconApi = PuzzlePieceIconApiImport;
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -224,25 +164,17 @@ function WidthHeightView({
         </g>}
     </svg>;
 }
-var UserOutlineIconApi = UserOutlineIconApiImport;
 var eR = LinguiCore;
 var DateFns = DateFnsImport;
-var InstalledPluginsHookApi = InstalledPluginsHookApiImport;
-var UserCharactersHookApi = UserCharactersHookApiImport;
-var SyncResponseParserSection1 = SyncResponseParserSection1Import;
-var FastJsonStableStringify = FastJsonStableStringifyImport;
-var ChatStorageSection17 = ChatStorageSection17Import;
-var ReactIconsLargeSolidPackApi = ReactIconsLargeSolidPackApiImport;
 function SettingsArchivedChatsViewButtonView({
   onViewArchivedChats
 }) {
   return <div className={"my-4"}>
       {[<h3 className={"text-xl font-bold"}>{<LinguiReact.O id={"-Lpf4M"} />}</h3>, <button data-element-id={"settings-archived-chats-view-button"} type={"button"} className={"mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} onClick={onViewArchivedChats}>
-          {[<ReactIconsLargeSolidPackApi.E className={"me-2 h-4 w-4 text-white group-hover:text-white"} aria-hidden={"true"} />, <span>{<LinguiReact.O id={"f9_4E5"} />}</span>]}
+          {[<ReactIconsLargeSolidPack_E className={"me-2 h-4 w-4 text-white group-hover:text-white"} aria-hidden={"true"} />, <span>{<LinguiReact.O id={"f9_4E5"} />}</span>]}
         </button>]}
     </div>;
 }
-var Jszip = JszipImport;
 class eQ {
   constructor(e = {}) {
     this.zip = new Jszip.default(), this.pendingFiles = [], this.fileCount = 0, this.batchSize = e.batchSize || 10, this.filename = e.filename || `download_${Date.now()}.zip`, this.metadata = {}, this.includeMetadata = false !== e.includeMetadata;
@@ -333,39 +265,32 @@ class eQ {
   }
 }
 var PresignedResourceFetchApi = PresignedResourceFetchApiImport;
-var SyncBlobPresigningApi = SyncBlobPresigningApiImport;
 var ChatStorageSection8 = ChatStorageSection8Import;
-var ChatStorageSection6 = ChatStorageSection6Import;
-var ChatUtilitiesSection2 = ChatUtilitiesSection2Import;
-var ObjectSizeof = ObjectSizeofImport;
-var DefaultModelParametersHookApi = DefaultModelParametersHookApiImport;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var ObjectPathPatcherApi = ObjectPathPatcherApiImport;
 let e7 = {
   id: "_nDSZq"
 };
 let e3 = "delete all";
-let useFolderList = (0, LocalStateApi.f)("useFolderList");
-let useExportSelections = (0, LocalStateApi.f)("useExportSelections");
-let useKeyboardShortcuts = (0, LocalStateApi.f)("useKeyboardShortcuts");
-let useDefaultModel = (0, LocalStateApi.f)("useDefaultModel");
-let useDefaultSystemMessage = (0, LocalStateApi.f)("useDefaultSystemMessage");
-let useStreaming2 = (0, LocalStateApi.f)("useStreaming");
-let useAutomaticTitle2 = (0, LocalStateApi.f)("useAutomaticTitle");
-let useSuggestKeywords = (0, LocalStateApi.f)("useSuggestKeywords");
-let useSearchEngine2 = (0, LocalStateApi.f)("useSearchEngine");
-let useUserProfiles = (0, LocalStateApi.f)("useUserProfiles");
-let useCustomModels = (0, LocalStateApi.f)("useCustomModels");
-let useLatestSeenUpdate = (0, LocalStateApi.f)("useLatestSeenUpdate");
-let useHiddenButtons = (0, LocalStateApi.f)("useHiddenButtons");
-let useActionButtonsLabel = (0, LocalStateApi.f)("useActionButtonsLabel");
-let useCustomSearchEngineID = (0, LocalStateApi.f)("useCustomSearchEngineID");
-let useCustomSearchAPIKey = (0, LocalStateApi.f)("useCustomSearchAPIKey");
-let useUserPluginSettings = (0, LocalStateApi.f)("useUserPluginSettings");
-let usePluginPresets = (0, LocalStateApi.f)("usePluginPresets");
-let useCharacterSettings = (0, LocalStateApi.f)("useCharacterSettings");
-let usePromptSettings = (0, LocalStateApi.f)("usePromptSettings");
-let useUserInstalledModelIDs = (0, LocalStateApi.f)("useUserInstalledModelIDs");
+let useFolderList = LocalState_f("useFolderList");
+let useExportSelections = LocalState_f("useExportSelections");
+let useKeyboardShortcuts = LocalState_f("useKeyboardShortcuts");
+let useDefaultModel = LocalState_f("useDefaultModel");
+let useDefaultSystemMessage = LocalState_f("useDefaultSystemMessage");
+let useStreaming2 = LocalState_f("useStreaming");
+let useAutomaticTitle2 = LocalState_f("useAutomaticTitle");
+let useSuggestKeywords = LocalState_f("useSuggestKeywords");
+let useSearchEngine2 = LocalState_f("useSearchEngine");
+let useUserProfiles = LocalState_f("useUserProfiles");
+let useCustomModels = LocalState_f("useCustomModels");
+let useLatestSeenUpdate = LocalState_f("useLatestSeenUpdate");
+let useHiddenButtons = LocalState_f("useHiddenButtons");
+let useActionButtonsLabel = LocalState_f("useActionButtonsLabel");
+let useCustomSearchEngineID = LocalState_f("useCustomSearchEngineID");
+let useCustomSearchAPIKey = LocalState_f("useCustomSearchAPIKey");
+let useUserPluginSettings = LocalState_f("useUserPluginSettings");
+let usePluginPresets = LocalState_f("usePluginPresets");
+let useCharacterSettings = LocalState_f("useCharacterSettings");
+let usePromptSettings = LocalState_f("usePromptSettings");
+let useUserInstalledModelIDs = LocalState_f("useUserInstalledModelIDs");
 let tj = [{
   id: "chats",
   label: <LinguiReact.O id={"8Q-lLG"} />
@@ -448,7 +373,7 @@ let ty = async e => {
         return;
       }
       let n = {
-        localBlobID: (0, UuidUtilitiesApi.f)(),
+        localBlobID: UuidUtilities_f2(),
         metadata,
         sync,
         blobPaths: [path2]
@@ -456,7 +381,7 @@ let ty = async e => {
       t.set(blobID, n);
     };
   Array.isArray(e.chats) && e.chats.forEach((e, t) => {
-    (0, ChatStorageSection6.U)(e).forEach(e => {
+    ChatStorage_U(e).forEach(e => {
       let blobID = e.blobID;
       s({
         blobID,
@@ -490,7 +415,7 @@ let ty = async e => {
   });
   let a = Array.from(t.values()).map(e => e.sync).filter(e => e?.url && new URL(e.url).origin !== window.location.origin),
     l = new Map();
-  return (await (0, SyncBlobPresigningApi.f)(a)).forEach(e => {
+  return (await SyncBlobPresigning_f(a)).forEach(e => {
     l.set(e.blobID, e.url);
   }), Array.from(t.values()).map(e => ({
     ...e,
@@ -501,44 +426,43 @@ let ty = async e => {
   }));
 };
 import "./SettingsPanelParts/DataSettings.jsx";
-let useKeyboardShortcuts2 = (0, LocalStateApi.f)("useKeyboardShortcuts");
+let useKeyboardShortcuts2 = LocalState_f("useKeyboardShortcuts");
 let tk = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
 import "./SettingsPanelParts/SettingsShortcutsKeySelectView.jsx";
-var InlineErrorMessageApi = InlineErrorMessageApiImport;
 let tS = {
   id: "fWsBTs"
 };
 var UsageLimitUtilitiesSection1 = UsageLimitUtilitiesSection1Import;
-var SidebarIconButtonSection1 = SidebarIconButtonSection1Import;
 let tE = "font-semibold px-3 py-3.5 text-sm text-slate-900 dark:text-white";
 import "./SettingsPanelParts/EntityView.jsx";
 import "./SettingsPanelParts/EntityRuleView.jsx";
 import "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
 import "./SettingsPanelParts/UserIDView.jsx";
 import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
-SettingsPanelApi = {
-  default: function ({
-    hostConfig,
-    onStartChangeApparanceSettings,
-    chats,
-    onImportData,
-    setOpenSidebarColorPopup,
-    onOpenManageSharedLinks,
-    showManageSharedLinks,
-    licensePayload,
-    allowCloudSubscription,
-    licenseError,
-    verifyLicenseKey,
-    onBuyOrUpgrade,
-    onViewArchivedChats,
-    onPluginShortcutClick,
-    userDataStoreRef,
-    onNavigateToKB
-  }) {
-    return <div className={"p-6 h-screen overflow-y-auto"}>
+function SettingsPanel({
+  hostConfig,
+  onStartChangeApparanceSettings,
+  chats,
+  onImportData,
+  setOpenSidebarColorPopup,
+  onOpenManageSharedLinks,
+  showManageSharedLinks,
+  licensePayload,
+  allowCloudSubscription,
+  licenseError,
+  verifyLicenseKey,
+  onBuyOrUpgrade,
+  onViewArchivedChats,
+  onPluginShortcutClick,
+  userDataStoreRef,
+  onNavigateToKB
+}) {
+  return <div className={"p-6 h-screen overflow-y-auto"}>
         {<UserDataStoreRefOnStartChangeApparanceSettingsView userDataStoreRef={userDataStoreRef} hostConfig={hostConfig} onStartChangeApparanceSettings={onStartChangeApparanceSettings} chats={chats} onImportData={onImportData} setOpenSidebarColorPopup={setOpenSidebarColorPopup} onOpenManageSharedLinks={onOpenManageSharedLinks} showManageSharedLinks={showManageSharedLinks} licensePayload={licensePayload} allowCloudSubscription={allowCloudSubscription} licenseError={licenseError} verifyLicenseKey={verifyLicenseKey} onBuyOrUpgrade={onBuyOrUpgrade} onViewArchivedChats={onViewArchivedChats} onPluginShortcutClick={onPluginShortcutClick} onNavigateToKB={onNavigateToKB} />}
       </div>;
-  }
+}
+SettingsPanelApi = {
+  default: SettingsPanel
 };
 export { SettingsPanelApi };
-export { ThemeApi, useSidebarColorHue, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, useCompactSidebarLine, useFontSize, useContentWidth, LinguiReact, useExtensionURLs, LinguiCore, LoadingSpinnerApi, ConfirmationButtonApi, useSearchEngine, useSoundMode, useEnterToSend, useReopenPreviousChat, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useQueueDelaySeconds, ConfigurableToggleSwitchApi, useAutomaticTitle, useTitleGenerationSettings, useContextSummarySettings, useFinalizeResponseSettings, useSideChatSettings, InstalledModelsHookApi, ChatRuntimeContextApi, ChevronRightIconApi, McpConnectorProviderApi, useDraftMCPServersJSON, SkillArchiveUtilitiesApi, MountEffectHookApi, ThemedButtonApi, WifiIconApi, CloseIconApi, CheckIconApi, ChatStorageSection12, EditPencilIconApi, et, ChatStorageSection10, ModularGridIconApi, HammerIconApi, DialogApi, McpSetupPanelApi, useStreaming, useEnhancedRendering, useCustomNumberMessagesToLoad, useEnableFloatingToolbar, useFloatingToolbarPosition, ChevronDownIconApi, StorageDebugApi, LocalizedFileSizeFormatterApi, eR, SyncResponseParserSection1, UserCharactersHookApi, useFolderList, InstalledPluginsHookApi, useKeyboardShortcuts, useDefaultModel, useDefaultSystemMessage, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles, useCustomModels, useLatestSeenUpdate, useHiddenButtons, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings, usePluginPresets, useCharacterSettings, usePromptSettings, useUserInstalledModelIDs, useExportSelections, HostedUserProviderApi, ChatStorageSection17, ReactIconsMediumPackApi, ChatUtilitiesSection2, e7, tj, tv, DateFns, eQ, ChatStorageSection8, ty, PresignedResourceFetchApi, ObjectPathPatcherApi, e3, SettingsArchivedChatsViewButtonView, useKeyboardShortcuts2, tk, UsageLimitUtilitiesSection1, tE, SidebarIconButtonSection1, tS, InlineErrorMessageApi, DatabaseIconApi, UserOutlineIconApi, AccountSecuritySectionApi, CloudOutlineIconApi, AccountApi, SunIconApi, LockIconApi, LinkedDeviceManagementApi, ReactHotToast, SettingsGearIconApi, QuotationAndChatIconsSection1, PaletteIconApi, CommandKeyIconApi, WidthHeightView, SpeechVolumeSettingsApi, MicrophoneIconApi, RecordingApi, ModelContextProtocolIconApi, QuotationAndChatIconsApi, eO, PuzzlePieceIconApi };
+export { useSidebarColorHue, ChatUtilitiesApi, useCompactSidebarLine, useFontSize, useContentWidth, LinguiReact, useExtensionURLs, LinguiCore, LoadingSpinnerApi, useSearchEngine, useSoundMode, useEnterToSend, useReopenPreviousChat, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useQueueDelaySeconds, useAutomaticTitle, useTitleGenerationSettings, useContextSummarySettings, useFinalizeResponseSettings, useSideChatSettings, ChatRuntimeContextApi, useDraftMCPServersJSON, et, useStreaming, useEnhancedRendering, useCustomNumberMessagesToLoad, useEnableFloatingToolbar, useFloatingToolbarPosition, eR, useFolderList, useKeyboardShortcuts, useDefaultModel, useDefaultSystemMessage, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles, useCustomModels, useLatestSeenUpdate, useHiddenButtons, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings, usePluginPresets, useCharacterSettings, usePromptSettings, useUserInstalledModelIDs, useExportSelections, e7, tj, tv, DateFns, eQ, ChatStorageSection8, ty, PresignedResourceFetchApi, e3, SettingsArchivedChatsViewButtonView, useKeyboardShortcuts2, tk, UsageLimitUtilitiesSection1, tE, tS, ReactHotToast, WidthHeightView, eO };

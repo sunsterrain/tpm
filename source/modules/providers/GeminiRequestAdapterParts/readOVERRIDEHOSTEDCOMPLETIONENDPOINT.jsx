@@ -1,4 +1,10 @@
-import { ProviderCatalogApi, ClaudeRequestAdapterApi, k, OpenAIChatCompletionsAdapterApi, K, et, ChatUtilitiesApi, OpenAIChatCompletionsAdapterSection2, ClaudeRequestAdapterSection2, X, Z, Q, er, en } from "../GeminiRequestAdapter.jsx";
+import { k, K, et, X, Z, Q, er, en } from "../GeminiRequestAdapter.jsx";
+import { ClaudeRequestAdapter_G } from "../ClaudeRequestAdapter.jsx";
+import { OpenAIChatCompletionsAdapter_$, W as OpenAIChatCompletionsAdapter_W } from "../OpenAIChatCompletionsAdapter.jsx";
+import { parameterGroups } from "../../ChatUtilities.jsx";
+import { requestOpenAICompletion } from "../OpenAIChatCompletionsAdapter.jsx";
+import { requestClaudeCompletion } from "../ClaudeRequestAdapter.jsx";
+import { ProviderCatalog_D, ProviderCatalog_T } from "../../ProviderCatalog.jsx";
 export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
   model: model2,
   modelInfo,
@@ -9,12 +15,12 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
   customLLMDependencies = {}
 }) => {
   let f,
-    y = (0, ProviderCatalogApi.D)({
+    y = ProviderCatalog_D({
       providerInfo,
       apiType: modelInfo.apiType
     }),
     _ = modelInfo.apiType || y?.type,
-    b = "claude" === _ || "bedrock-claude" === _ ? ClaudeRequestAdapterApi.f : "gemini" === _ ? k : "openai" === _ || "setapp" === _ ? OpenAIChatCompletionsAdapterApi.f : "openai-response-api" === _ ? K : null;
+    b = "claude" === _ || "bedrock-claude" === _ ? requestClaudeCompletion : "gemini" === _ ? k : "openai" === _ || "setapp" === _ ? requestOpenAICompletion : "openai-response-api" === _ ? K : null;
   if (!b) throw Error("Unsupported API Type");
   let w = window.localStorage.getItem("__OVERRIDE_HOSTED_COMPLETION_ENDPOINT__") || proxyEndpoint || modelInfo.endpoint || y?.endpoint || ("bedrock-claude" === _ ? "tm_internal_bedrock_sdk://" : "");
   if (!w) throw Error("No target API endpoint found");
@@ -61,8 +67,8 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
       proxyEndpoint: proxyEndpoint2,
       ...G
     } = options,
-    W = modelInfo.supportedParameters || y?.supportedParameters || ChatUtilitiesApi.parameterGroups[_] || ChatUtilitiesApi.parameterGroups.global,
-    z = (0, OpenAIChatCompletionsAdapterSection2.$)({
+    W = modelInfo.supportedParameters || y?.supportedParameters || parameterGroups[_] || parameterGroups.global,
+    z = OpenAIChatCompletionsAdapter_$({
       contextLimit,
       temperature,
       presencePenalty,
@@ -78,7 +84,7 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
   return await b({
     ...G,
     ...z,
-    functions: (0, ClaudeRequestAdapterSection2.G)(functions),
+    functions: ClaudeRequestAdapter_G(functions),
     model: model2,
     modelInfo,
     runInBackground: options.runInBackground && modelInfo.backgroundSupported,
@@ -92,7 +98,7 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
         messageModelID,
         currentProviderID,
         currentModelID
-      }) => messageProviderID === ProviderCatalogApi.T.id && currentProviderID === ProviderCatalogApi.T.id ? messageModelID === currentModelID : messageProviderID === currentProviderID)({
+      }) => messageProviderID === ProviderCatalog_T.id && currentProviderID === ProviderCatalog_T.id ? messageModelID === currentModelID : messageProviderID === currentProviderID)({
         messageProviderID: o.provider,
         messageModelID: o.model,
         currentProviderID: providerID,
@@ -105,14 +111,14 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
       return delete u.otherOutputs, delete u.outputOrder, Array.isArray(u.content) && (u.content = u.content.map(o => o && "object" == typeof o ? "thinking" === o.type ? null : Z(o, Q) : o).filter(Boolean)), Array.isArray(u.tool_calls) && (u.tool_calls = u.tool_calls.map(o => o && "object" == typeof o ? Z(o, Q) : o)), delete u.otherGeminiOutputs, delete u.geminiOutputOrder, delete u.metaBlobs, u;
     }) : o)({
       messages: C,
-      providerID: providerInfo?.id || ProviderCatalogApi.T.id,
+      providerID: providerInfo?.id || ProviderCatalog_T.id,
       modelID: modelInfo?.id
     }),
     endpoint: E,
     headers: A,
     proxyEnabled: v,
     orgID: modelInfo.connectionParams?.openAIOrgID,
-    parameterDefinitions: (0, OpenAIChatCompletionsAdapterSection2.W)((({
+    parameterDefinitions: OpenAIChatCompletionsAdapter_W((({
       providerInfo: o,
       apiType
     }) => {

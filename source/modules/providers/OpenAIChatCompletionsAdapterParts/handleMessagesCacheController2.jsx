@@ -1,4 +1,6 @@
-import { AttachmentTextExtractionApi, ChatUtilitiesApi } from "../OpenAIChatCompletionsAdapter.jsx";
+import "../OpenAIChatCompletionsAdapter.jsx";
+import { tryParseJson } from "../../ChatUtilities.jsx";
+import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.jsx";
 import * as Lodash from "lodash";
 export const handleMessagesCacheController2 = async ({
   messages,
@@ -11,11 +13,11 @@ export const handleMessagesCacheController2 = async ({
     try {
       let {
         rawText
-      } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(s, {
+      } = await parseAttachmentWithCache(s, {
         cacheController,
         blobStorageController
       });
-      return (0, ChatUtilitiesApi.tryParseJson)(rawText);
+      return tryParseJson(rawText);
     } catch (error) {
       return console.warn("Unable to read OpenRouter reasoning details, sending the message without them.", error), null;
     }

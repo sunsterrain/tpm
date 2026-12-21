@@ -1,4 +1,6 @@
-import { ChatUtilitiesApi, E, C, ContextWindowTruncationSection1 } from "../ProviderToolMessageConversion.jsx";
+import { E, C } from "../ProviderToolMessageConversion.jsx";
+import { ContextWindowTruncation_e } from "../../chat/ContextWindowTruncation.jsx";
+import { XP as ChatUtilities_XP } from "../../ChatUtilities.jsx";
 import * as Lodash from "lodash";
 import { handleBlockCacheController } from "./handleBlockCacheController.jsx";
 export const handleMessagesCacheController = async ({
@@ -11,7 +13,7 @@ export const handleMessagesCacheController = async ({
   let {
       totalSizeInPages,
       totalSizeInMB
-    } = (0, ChatUtilitiesApi.XP)(messages),
+    } = ChatUtilities_XP(messages),
     f = pdfSupported && totalSizeInPages <= 100 && totalSizeInMB <= 25;
   return ((o = []) => o.map(o => {
     let l = Lodash.default.pickBy(Lodash.default.pick(o, E[o.role] || []), o => null != o);
@@ -27,7 +29,7 @@ export const handleMessagesCacheController = async ({
         pdfSupported: f,
         externalImageURLSupported
       })))).filter(Boolean);
-      return (s = (0, ContextWindowTruncationSection1.e)(s)).some(o => "image" === o.type) && !s.some(o => "text" === o.type && (o.text || "").trim()) && (s = s.map(o => "text" === o.type ? {
+      return (s = ContextWindowTruncation_e(s)).some(o => "image" === o.type) && !s.some(o => "text" === o.type && (o.text || "").trim()) && (s = s.map(o => "text" === o.type ? {
         ...o,
         text: "(Image)"
       } : o)), {

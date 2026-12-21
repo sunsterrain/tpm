@@ -1,7 +1,12 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { ReplyIcon } from "../icons/ReplyIcon.jsx";
-import { useLexicalComposerContext, $getSelection, $isRangeSelection, $convertToMarkdownString, um, $convertFromMarkdownString, $createRangeSelection, $setSelection, ReactHotToast, LinguiCore, LabelActiveView, UNDO_COMMAND, REDO_COMMAND, LinguiReact, HeadlessuiReact, HeadlessuiReact2, $getRoot, $generateHtmlFromNodes, ChatUtilitiesApi } from "../Canvas.jsx";
+import { useLexicalComposerContext, $getSelection, $isRangeSelection, $convertToMarkdownString, um, $convertFromMarkdownString, $createRangeSelection, $setSelection, LabelActiveView, UNDO_COMMAND, REDO_COMMAND, $getRoot, $generateHtmlFromNodes } from "../Canvas.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { toast } from "react-hot-toast";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { Menu, MenuButton, MenuItems, MenuItem, Transition } from "@headlessui/react";
 import * as React from "react";
 import { EditorRefView } from "./EditorRefView.jsx";
 import { LoadingOnRewriteView } from "./LoadingOnRewriteView.jsx";
@@ -44,7 +49,7 @@ export function EditorToolbar({
               e.anchor.set(anchor.key, anchor.offset, anchor.type), e.focus.set(focus.key, focus.offset, focus.type), $setSelection(e), $getSelection().insertText(s);
             });
           } catch (error) {
-            ReactHotToast.U.error(LinguiCore.f._({
+            toast.error(i18n._({
               id: "DIdVXY"
             })), console.error(error);
           } finally {
@@ -56,22 +61,22 @@ export function EditorToolbar({
     h = () => isRaw ? rawContent : lexicalComposerContext.getEditorState().read(() => $convertToMarkdownString(um)),
     [p, m] = React.useState(null),
     _ = [{
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "xTY2A5"
       }),
       prompt: "Make it shorter"
     }, {
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "rRLXT4"
       }),
       prompt: "Make it longer"
     }, {
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "mk1nRo"
       }),
       prompt: "Make it friendlier"
     }, {
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "a0DzB4"
       }),
       prompt: "Make it more professional"
@@ -84,22 +89,22 @@ export function EditorToolbar({
       })} onEnterCustomPrompt={() => m({
         fullyRewrite: false
       })} actions={[{
-        label: LinguiCore.f._({
+        label: i18n._({
           id: "ebxFoX"
         }),
         prompt: "Make it shorter"
       }, {
-        label: LinguiCore.f._({
+        label: i18n._({
           id: "rt3dUx"
         }),
         prompt: "Make it longer"
       }, {
-        label: LinguiCore.f._({
+        label: i18n._({
           id: "gCwTrH"
         }),
         prompt: "Make it friendlier"
       }, {
-        label: LinguiCore.f._({
+        label: i18n._({
           id: "XckBJl"
         }),
         prompt: "Make it more professional"
@@ -107,7 +112,7 @@ export function EditorToolbar({
           </EditorRefView>, <div className={"relative min-h-[44px] flex flex-col justify-center bg-white dark:bg-zinc-900 border-b border-gray-200"}>
           {[<div className={p ? "invisible" : void 0}>
               {<ExtraFormattingRewriteActionsView disabled={loading || isRaw} rewriteActions={onRewrite ? [{
-          label: LinguiCore.f._({
+          label: i18n._({
             id: "HLaotW"
           }),
           onClick: () => f()
@@ -117,7 +122,7 @@ export function EditorToolbar({
             prompt: e.prompt
           })
         })), {
-          label: LinguiCore.f._({
+          label: i18n._({
             id: "9oAIYm"
           }),
           onClick: () => m({
@@ -131,13 +136,13 @@ export function EditorToolbar({
           })} actions={_} />}
                       </ReactJsxRuntime.Fragment> : null}>
                   {[<div className={"flex shrink-0 items-center"}>
-                      {[<LabelActiveView label={LinguiCore.f._({
+                      {[<LabelActiveView label={i18n._({
               id: "hgNOt7"
             })} disabled={loading} onClick={() => {
               isRaw ? onRawUndo() : lexicalComposerContext.dispatchCommand(UNDO_COMMAND);
             }}>
                           {<ReplyIcon className={"h-4 w-4"} />}
-                        </LabelActiveView>, <LabelActiveView label={LinguiCore.f._({
+                        </LabelActiveView>, <LabelActiveView label={i18n._({
               id: "lJLwnC"
             })} disabled={loading} onClick={() => {
               isRaw ? onRawRedo() : lexicalComposerContext.dispatchCommand(REDO_COMMAND);
@@ -146,33 +151,33 @@ export function EditorToolbar({
                         </LabelActiveView>]}
                     </div>, <div className={"ms-auto h-9 shrink-0 flex border border-gray-300 dark:border-gray-500 rounded-md overflow-hidden"}>
                       {[<button type={"button"} onClick={onToggleEditor} disabled={loading} className={"px-2 text-xs whitespace-nowrap enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 font-semibold disabled:opacity-50"}>
-                          {isRaw ? <LinguiReact.O id={"31U9gv"} /> : <LinguiReact.O id={"-VGsS5"} />}
-                        </button>, <div className={"w-[1px] self-stretch bg-gray-300 dark:bg-gray-500"} />, <HeadlessuiReact.k as={"div"} className={"relative flex text-start ms-auto z-10"}>
-                          {[<HeadlessuiReact.b disabled={loading} aria-label={LinguiCore.f._({
+                          {isRaw ? <Trans id={"31U9gv"} /> : <Trans id={"-VGsS5"} />}
+                        </button>, <div className={"w-[1px] self-stretch bg-gray-300 dark:bg-gray-500"} />, <Menu as={"div"} className={"relative flex text-start ms-auto z-10"}>
+                          {[<MenuButton disabled={loading} aria-label={i18n._({
                 id: "xAKWtG"
               })} className={"px-2 enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 disabled:opacity-50"}>
                               {<MoreVerticalIcon className={"w-4 h-4"} />}
-                            </HeadlessuiReact.b>, <HeadlessuiReact2.I as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
-                              {<HeadlessuiReact.e modal={false} portal={true} anchor={"bottom center"} className={"overflow-hidden z-[70] mt-2 origin-top-right divide-y divide-gray-100 dark:divide-gray-700 rounded-md bg-white dark:bg-zinc-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"}>
+                            </MenuButton>, <Transition as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
+                              {<MenuItems modal={false} portal={true} anchor={"bottom center"} className={"overflow-hidden z-[70] mt-2 origin-top-right divide-y divide-gray-100 dark:divide-gray-700 rounded-md bg-white dark:bg-zinc-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"}>
                                   {<div className={"inline-flex flex-col"}>
                                       {[{
-                      label: LinguiCore.f._({
+                      label: i18n._({
                         id: "p3ndmE"
                       }),
                       onClick: () => {
                         let e = h();
                         navigator.clipboard.writeText(e).then(() => {
-                          ReactHotToast.U.success(LinguiCore.f._({
+                          toast.success(i18n._({
                             id: "s4b7mG"
                           }));
                         }).catch(e => {
-                          console.error(e), ReactHotToast.U.error(LinguiCore.f._({
+                          console.error(e), toast.error(i18n._({
                             id: "Lgnubj"
                           }));
                         });
                       }
                     }, {
-                      label: LinguiCore.f._({
+                      label: i18n._({
                         id: "XH5xdq"
                       }),
                       onClick: () => {
@@ -189,11 +194,11 @@ export function EditorToolbar({
                               })
                             });
                           navigator.clipboard.write([r]).then(() => {
-                            ReactHotToast.U.success(LinguiCore.f._({
+                            toast.success(i18n._({
                               id: "1KhOvx"
                             }));
                           }).catch(e => {
-                            console.error(e), ReactHotToast.U.error(LinguiCore.f._({
+                            console.error(e), toast.error(i18n._({
                               id: "bUwdFY"
                             }));
                           });
@@ -201,7 +206,7 @@ export function EditorToolbar({
                       },
                       disabled: isRaw
                     }, {
-                      label: LinguiCore.f._({
+                      label: i18n._({
                         id: "Lp1xU1"
                       }),
                       onClick: () => {
@@ -212,18 +217,18 @@ export function EditorToolbar({
                           n = document.createElement("a");
                         n.href = t, n.download = `message-${Date.now()}.md`, n.click(), URL.revokeObjectURL(t);
                       }
-                    }].map(e => <HeadlessuiReact.d disabled={e.disabled} key={e.label}>
-                                          {<button onClick={e.onClick} disabled={e.disabled} className={(0, ChatUtilitiesApi.joinClassNames)("w-full px-3 py-2 text-sm font-normal cursor-pointer gap-2", "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700", "whitespace-nowrap text-start disabled:opacity-50 disabled:cursor-default", e.className)} key={e.label}>
+                    }].map(e => <MenuItem disabled={e.disabled} key={e.label}>
+                                          {<button onClick={e.onClick} disabled={e.disabled} className={joinClassNames("w-full px-3 py-2 text-sm font-normal cursor-pointer gap-2", "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700", "whitespace-nowrap text-start disabled:opacity-50 disabled:cursor-default", e.className)} key={e.label}>
                                               {e.label}
                                             </button>}
-                                        </HeadlessuiReact.d>)}
+                                        </MenuItem>)}
                                     </div>}
-                                </HeadlessuiReact.e>}
-                            </HeadlessuiReact2.I>]}
-                        </HeadlessuiReact.k>, <div className={"w-[1px] self-stretch bg-gray-300 dark:bg-gray-500"} />, loading ? <div className={"px-2 flex items-center"}>
+                                </MenuItems>}
+                            </Transition>]}
+                        </Menu>, <div className={"w-[1px] self-stretch bg-gray-300 dark:bg-gray-500"} />, loading ? <div className={"px-2 flex items-center"}>
                             {<LoadingSpinner />}
                           </div> : <button type={"button"} onClick={onClose} className={"px-3 text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700"}>
-                            {<LinguiReact.O id={"DPfwMq"} />}
+                            {<Trans id={"DPfwMq"} />}
                           </button>]}
                     </div>]}
                 </ExtraFormattingRewriteActionsView>}

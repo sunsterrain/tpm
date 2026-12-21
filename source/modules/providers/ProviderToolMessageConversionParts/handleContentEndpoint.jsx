@@ -1,4 +1,8 @@
-import { ProviderToolConstantsApi, S, PublicNetworkAddressValidationApi, AttachmentContentBuildersApi, UuidUtilitiesApi } from "../ProviderToolMessageConversion.jsx";
+import { S } from "../ProviderToolMessageConversion.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
+import { AttachmentContentBuilders_C, AttachmentContentBuilders_l } from "../../attachments/AttachmentContentBuilders.jsx";
+import { PublicNetworkAddressValidation_C } from "../../state/PublicNetworkAddressValidation.jsx";
+import { ProviderToolConstants_e } from "../ProviderToolConstants.jsx";
 export const handleContentEndpoint = async ({
   content,
   endpoint,
@@ -7,7 +11,7 @@ export const handleContentEndpoint = async ({
   if (!Array.isArray(content)) return [];
   let u = [],
     c = new Set();
-  for (let s of content.filter(o => o?.type === "bash_code_execution_tool_result" || o?.type === ProviderToolConstantsApi.e && o?.originalResult?.type === "bash_code_execution_tool_result")) for (let o of (s?.type === ProviderToolConstantsApi.e ? s.originalResult?.content?.content : s?.content?.content) || []) o?.type === "bash_code_execution_output" && o?.file_id && !c.has(o.file_id) && (c.add(o.file_id), u.push({
+  for (let s of content.filter(o => o?.type === "bash_code_execution_tool_result" || o?.type === ProviderToolConstants_e && o?.originalResult?.type === "bash_code_execution_tool_result")) for (let o of (s?.type === ProviderToolConstants_e ? s.originalResult?.content?.content : s?.content?.content) || []) o?.type === "bash_code_execution_output" && o?.file_id && !c.has(o.file_id) && (c.add(o.file_id), u.push({
     file_id: o.file_id
   }));
   if (0 === u.length) return [];
@@ -19,7 +23,7 @@ export const handleContentEndpoint = async ({
         fileID: o.file_id
       });
     try {
-      u = await (0, PublicNetworkAddressValidationApi.C)(c, {
+      u = await PublicNetworkAddressValidation_C(c, {
         method: "GET",
         headers: {
           ...headers,
@@ -43,12 +47,12 @@ export const handleContentEndpoint = async ({
       let o = p.match(/filename="?([^";\n]+)"?/);
       o && (m = o[1]);
     }
-    let y = u.headers.get("Content-Type") || (0, AttachmentContentBuildersApi.C)(m),
+    let y = u.headers.get("Content-Type") || AttachmentContentBuilders_C(m),
       _ = await u.arrayBuffer(),
-      b = (0, AttachmentContentBuildersApi.l)(_),
+      b = AttachmentContentBuilders_l(_),
       w = y?.startsWith("image/") ? "tm_image_file" : "tm_blob_file",
       x = {
-        id: (0, UuidUtilitiesApi.f)(),
+        id: UuidUtilities_f2(),
         type: w,
         text: `[File Attachment: ${m} (${y})]`,
         metadata: {

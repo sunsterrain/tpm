@@ -1,5 +1,8 @@
 import * as React from "react";
-import { SiteLocationContextApi, SiteLocaleHookApi, PublicSiteRoutingApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import PublicSiteRouting from "../i18n/PublicSiteRouting.jsx";
+import { SiteLocaleHook_f } from "../i18n/SiteLocaleHook.jsx";
+import { SiteLocationContext_D } from "../state/SiteLocationContext.jsx";
 export function createLocalizedLink() {
   return React.forwardRef(function ({
     href,
@@ -7,11 +10,11 @@ export function createLocalizedLink() {
     children,
     ...a
   }, n) {
-    let i = (0, SiteLocationContextApi.D)(),
+    let i = SiteLocationContext_D(),
       {
         localizeHref,
         rememberPageLocale
-      } = (0, SiteLocaleHookApi.f)(),
+      } = SiteLocaleHook_f(),
       o = "string" == typeof href && href.startsWith("/") && !href.startsWith("//"),
       d = "string" == typeof href && (e => {
         if (!(e.startsWith("/") || /^https?:\/\//.test(e))) return false;
@@ -20,8 +23,8 @@ export function createLocalizedLink() {
               protocol,
               hostname,
               pathname
-            } = new URL(e, PublicSiteRoutingApi.FIRST_PARTY_URL),
-            uRL = new URL(PublicSiteRoutingApi.FIRST_PARTY_URL);
+            } = new URL(e, PublicSiteRouting.FIRST_PARTY_URL),
+            uRL = new URL(PublicSiteRouting.FIRST_PARTY_URL);
           return protocol === uRL.protocol && hostname.replace(/^www\./, "") === uRL.hostname.replace(/^www\./, "") && "/" === pathname;
         } catch {
           return false;

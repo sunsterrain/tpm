@@ -1,11 +1,12 @@
-import { UuidUtilitiesApi } from "../SkillArchiveUtilities.jsx";
+import "../SkillArchiveUtilities.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
 export const handleMetadataSourceUUID = ({
   metadata,
   sourceUUID,
   localBlobID,
   resourcesIndex
 }) => {
-  let o = (0, UuidUtilitiesApi.f)();
+  let o = UuidUtilities_f2();
   return {
     ...metadata,
     id: o,

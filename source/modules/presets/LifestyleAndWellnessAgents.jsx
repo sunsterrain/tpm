@@ -68,8 +68,5 @@ t.exports = [{
   welcomeMessage: "Hello, I'm a travel guide. I can help you with anything related to travel, from destination recommendations to itinerary planning and travel tips. What can I help you with today?",
   categories: ["Lifestyle and Wellness"]
 }];
-const LifestyleAndWellnessAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { LifestyleAndWellnessAgentsApi };
+const LifestyleAndWellnessAgents = t.exports;
+export { LifestyleAndWellnessAgents as default };

@@ -1,14 +1,15 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { Translation, frequentlyAskedQuestions } from "../ChatPage.jsx";
+import { frequentlyAskedQuestions } from "../ChatPage.jsx";
+import { useLingui, Trans } from "@lingui/react";
 export function ShowTitleView({
   showTitle = false
 }) {
   let {
     i18n
-  } = (0, Translation.z)();
+  } = useLingui();
   return <div className={"mx-auto max-w-4xl space-y-8"}>
       {[showTitle && <h2 className={"text-2xl sm:text-4xl font-semibold text-center"}>
-            {<Translation.O id={"a3pVqb"} />}
+            {<Trans id={"a3pVqb"} />}
           </h2>, <div className={"divide-y divide-slate-900/10 dark:divide-white/10"}>
           {frequentlyAskedQuestions.map(e => <details className={"group"} key={e.question}>
               {[<summary className={"py-4 flex w-full cursor-pointer items-start justify-between text-start list-none [&::-webkit-details-marker]:hidden"}>

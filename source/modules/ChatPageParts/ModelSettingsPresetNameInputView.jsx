@@ -1,6 +1,10 @@
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Locale, ChatStorageSection14, ChatStorageSection13, Translation } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { ChatStorage_f3 } from "../ChatStorage.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 export function ModelSettingsPresetNameInputView({
   existingPreset,
   onSave,
@@ -21,17 +25,17 @@ export function ModelSettingsPresetNameInputView({
       }
       "Escape" === e.key && (l(), e.preventDefault(), e.stopPropagation());
     }} /> : <ReactJsxRuntime.Fragment>
-          {[<span className={"truncate"}>{existingPreset.name}</span>, <button data-element-id={"model-settings-preset-rename-button"} type={"button"} className={"flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-slate-700 dark:hover:text-slate-100"} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+          {[<span className={"truncate"}>{existingPreset.name}</span>, <button data-element-id={"model-settings-preset-rename-button"} type={"button"} className={"flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-slate-700 dark:hover:text-slate-100"} data-tooltip-id={"global"} data-tooltip-content={i18n._({
         id: "D75sQI"
       })} onClick={() => {
         existingPreset && (n(!0), r(existingPreset.name || ""));
-      }} aria-label={Locale.f._({
+      }} aria-label={i18n._({
         id: "D75sQI"
       })}>
-              {<ChatStorageSection14.f className={"w-4 h-4"} />}
+              {<ChatStorage_f3 className={"w-4 h-4"} />}
             </button>]}
         </ReactJsxRuntime.Fragment>}
     </div> : <button data-element-id={"model-settings-preset-save-button"} className={"text-sm text-blue-600 dark:text-blue-400 hover:underline focus-visible:outline-blue-600 inline-flex items-center gap-1"} onClick={onSave}>
-      {[<ChatStorageSection13.f className={"w-4 h-4"} />, <Translation.O id={"n818DK"} />]}
+      {[<ChatStorage_f4 className={"w-4 h-4"} />, <Trans id={"n818DK"} />]}
     </button>;
 }

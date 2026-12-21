@@ -1,4 +1,8 @@
-import { LinguiReact, useOpenAISpeechVoice, ChatUtilitiesApi, useOpenAISpeechModel, useOpenAISpeechSpeed, ChatRuntimeContextApi, ProviderSettingsHookApi } from "../SpeechPlayer.jsx";
+import { useOpenAISpeechVoice, useOpenAISpeechModel, useOpenAISpeechSpeed } from "../SpeechPlayer.jsx";
+import { ProviderSettingsHook_f } from "../../providers/ProviderSettingsHook.jsx";
+import { ChatRuntimeContext_s } from "../../chat/ChatRuntimeContext.jsx";
+import { ow as ChatUtilities_ow, isChatFeatureEnabled } from "../../ChatUtilities.jsx";
+import { useLingui } from "@lingui/react";
 import { FetchedAudioPlayer } from "./FetchedAudioPlayer.jsx";
 export function OpenAISpeechPlayer({
   content,
@@ -9,17 +13,17 @@ export function OpenAISpeechPlayer({
 }) {
   let {
       _: s
-    } = (0, LinguiReact.z)(),
-    [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(ChatUtilitiesApi.ow[0]),
+    } = useLingui(),
+    [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(ChatUtilities_ow[0]),
     [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel("tts-1"),
     [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1),
-    h = (0, ChatRuntimeContextApi.s)(),
+    h = ChatRuntimeContext_s(),
     {
       chatFeatures
     } = h.serverHostConfig,
     {
       getProviderSettingsByID
-    } = (0, ProviderSettingsHookApi.f)(),
+    } = ProviderSettingsHook_f(),
     b = getProviderSettingsByID("openai")?.apiKey;
   return <FetchedAudioPlayer onCancelled={onCancelled} onRefused={onRefused} fetchAudio={() => {
     let t = {
@@ -28,7 +32,7 @@ export function OpenAISpeechPlayer({
       voice: speechSettings?.openAISpeechVoice ?? openAISpeechVoice,
       speed: Number(speechSettings?.openAISpeechSpeed ?? openAISpeechSpeed)
     };
-    return useOrgEndpoint || h.serverHostConfig?.managed && h.serverHostConfig?.hasOpenAIAPIKey && (0, ChatUtilitiesApi.isChatFeatureEnabled)("useOpenAITextToSpeech", h.serverHostConfig?.chatFeatures) && !h.serverHostConfig?.requireLicenseKey ? fetch("/api/hosted/voice/openai", {
+    return useOrgEndpoint || h.serverHostConfig?.managed && h.serverHostConfig?.hasOpenAIAPIKey && isChatFeatureEnabled("useOpenAITextToSpeech", h.serverHostConfig?.chatFeatures) && !h.serverHostConfig?.requireLicenseKey ? fetch("/api/hosted/voice/openai", {
       method: "POST",
       body: JSON.stringify(t)
     }) : b ? fetch("https://api.openai.com/v1/audio/speech", {
@@ -43,5 +47,5 @@ export function OpenAISpeechPlayer({
         id: "BLqwK7"
       })
     };
-  }} allowDownload={(0, ChatUtilitiesApi.isChatFeatureEnabled)("downloadTextToSpeech", chatFeatures)} />;
+  }} allowDownload={isChatFeatureEnabled("downloadTextToSpeech", chatFeatures)} />;
 }

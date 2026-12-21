@@ -1,15 +1,6 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-let ModelCapabilityIndicatorsApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport,
-  LinguiReact = LinguiReactImport;
+import "react/jsx-runtime";
+import { useLingui } from "@lingui/react";
+import { QS as ChatUtilities_QS } from "../ChatUtilities.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -42,28 +33,25 @@ function WidthHeightView2({
         </g>, <line x1={"1"} y1={"15"} x2={"15"} y2={"1"} stroke={"currentColor"} strokeWidth={"1.5"} strokeLinecap={"round"} />]}
     </svg>;
 }
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-ModelCapabilityIndicatorsApi = {
-  f: function ({
-    modelInfo
-  }) {
-    let {
-      _: s
-    } = (0, LinguiReact.z)();
-    return <div className={"flex items-center justify-start gap-2"}>
+function ModelCapabilityIndicators_f({
+  modelInfo
+}) {
+  let {
+    _: s
+  } = useLingui();
+  return <div className={"flex items-center justify-start gap-2"}>
         {[modelInfo.pluginSupported ? null : <WidthHeightView2 data-tooltip-id={"global"} data-tooltip-content={s({
-        id: "gfxEEw"
-      })} className={"text-slate-400 w-[15px] h-[15px]"} />, modelInfo.visionSupported ? null : <WidthHeightView data-tooltip-id={"global"} data-tooltip-content={s({
-        id: "AUmn7e"
-      })} className={"text-slate-400 w-4 h-4"} />, <div data-tooltip-id={"global"} data-tooltip-content={s({
-        id: "DsE_2T",
-        values: {
-          0: (0, ChatUtilitiesApi.QS)(modelInfo.contextLength)
-        }
-      })} className={"text-slate-700 dark:text-slate-300 flex items-center justify-start"}>
-            {<span className={"text-xs"}>{(0, ChatUtilitiesApi.QS)(modelInfo.contextLength)}</span>}
+      id: "gfxEEw"
+    })} className={"text-slate-400 w-[15px] h-[15px]"} />, modelInfo.visionSupported ? null : <WidthHeightView data-tooltip-id={"global"} data-tooltip-content={s({
+      id: "AUmn7e"
+    })} className={"text-slate-400 w-4 h-4"} />, <div data-tooltip-id={"global"} data-tooltip-content={s({
+      id: "DsE_2T",
+      values: {
+        0: ChatUtilities_QS(modelInfo.contextLength)
+      }
+    })} className={"text-slate-700 dark:text-slate-300 flex items-center justify-start"}>
+            {<span className={"text-xs"}>{ChatUtilities_QS(modelInfo.contextLength)}</span>}
           </div>]}
       </div>;
-  }
-};
-export { ModelCapabilityIndicatorsApi };
+}
+export { ModelCapabilityIndicators_f };

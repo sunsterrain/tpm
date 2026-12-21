@@ -1,6 +1,8 @@
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { Translation, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, SiteLocaleHookSection1, DelayView } from "../../ChatPage.jsx";
+import { FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, DelayView } from "../../ChatPage.jsx";
+import { SiteLocaleHook_f2 } from "../../i18n/SiteLocaleHook.jsx";
+import { Trans } from "@lingui/react";
 import { ReverseDurationView } from "../ReverseDurationView.jsx";
 export function renderLandingBuyLicenseButton({
   p,
@@ -10,13 +12,13 @@ export function renderLandingBuyLicenseButton({
   return <div className={"px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16"}>
           {[<div className={"items-center mx-auto flex flex-col gap-4"}>
               {[<div className={"w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium"}>
-                  {[<div className={"h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]"} />, <Translation.O id={"8ZThxJ"} />]}
+                  {[<div className={"h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]"} />, <Trans id={"8ZThxJ"} />]}
                 </div>, <h2 className={"text-3xl sm:text-5xl font-semibold text-center"}>
-                  {<Translation.O id={"AQ-gYl"} components={{
+                  {<Trans id={"AQ-gYl"} components={{
           0: <span className={"inline-block"} />
         }} />}
                 </h2>, <p className={"text-slate-700 text-base"}>
-                  {<Translation.O id={"T3k0W8"} />}
+                  {<Trans id={"T3k0W8"} />}
                 </p>, <ThemedButton data-element-id={"landing-buy-license-button"} data-element-key={"customer-count"} onClick={p} className={"group w-fit"}>
                   {[ctaText || m({
           id: "Wc4YZZ"
@@ -33,27 +35,27 @@ export function renderLandingBuyLicenseButton({
                           {<img loading={"lazy"} decoding={"async"} src={"/logo.png"} />}
                         </span>, <ReverseDurationView radius={50} duration={20}>
                           {[<div className={"w-[20px] aspect-square"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/openrouter-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/openrouter-logo.webp"} className={"block w-full h-full"} />}
                             </div>, <div className={"w-[20px] aspect-square"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/mistra-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/mistra-logo.webp"} className={"block w-full h-full"} />}
                             </div>, <div className={"w-[20px] aspect-square"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/meta-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/meta-logo.webp"} className={"block w-full h-full"} />}
                             </div>]}
                         </ReverseDurationView>, <ReverseDurationView radius={100} duration={10} orbitClassName={"border-slate-200"}>
                           {[<div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/openai-gpt-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/openai-gpt-logo.webp"} className={"block w-full h-full"} />}
                             </div>, <div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/google-gemini-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/google-gemini-logo.webp"} className={"block w-full h-full"} />}
                             </div>, <div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/claude-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/claude-logo.webp"} className={"block w-full h-full"} />}
                             </div>, <div className={"w-[40px] aspect-square"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/deepseek-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/deepseek-logo.webp"} className={"block w-full h-full"} />}
                             </div>]}
                         </ReverseDurationView>, <ReverseDurationView radius={150} duration={25} orbitClassName={"border-slate-100"}>
                           {[<div className={"w-[20px] aspect-square rounded-md overflow-hidden"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/replit-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/replit-logo.webp"} className={"block w-full h-full"} />}
                             </div>, <div className={"w-[20px] aspect-square rounded-md overflow-hidden"}>
-                              {<SiteLocaleHookSection1.f src={"/assets/landing-page/qwen-logo.webp"} className={"block w-full h-full"} />}
+                              {<SiteLocaleHook_f2 src={"/assets/landing-page/qwen-logo.webp"} className={"block w-full h-full"} />}
                             </div>]}
                         </ReverseDurationView>]}
                     </div>}

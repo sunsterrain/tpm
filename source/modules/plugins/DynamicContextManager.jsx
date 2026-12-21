@@ -1,16 +1,9 @@
-import * as ProcessPackage from "process";
-const ProcessImport = ProcessPackage;
-import * as Md5Package from "md5";
-const Md5Import = Md5Package;
-import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
-import { PublicNetworkAddressValidationSection1 as PublicNetworkAddressValidationSection1Import } from "../state/PublicNetworkAddressValidation.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-let DynamicContextManagerApi;
+import * as ProcessImport from "process";
+import * as Md5 from "md5";
+import { PublicNetworkAddressValidation_C } from "../state/PublicNetworkAddressValidation.jsx";
+import { Z as PublicNetworkAddressValidation_Z } from "../state/PublicNetworkAddressValidation.jsx";
+import { JU as ChatUtilities_JU } from "../ChatUtilities.jsx";
 ProcessImport;
-var Md5 = Md5Import,
-  PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport,
-  PublicNetworkAddressValidationSection1 = PublicNetworkAddressValidationSection1Import,
-  ChatUtilitiesApi = ChatUtilitiesApiImport;
 let EndpointsVariablesView = async ({
     endpoints,
     variables,
@@ -92,8 +85,8 @@ let EndpointsVariablesView = async ({
       cacheGroup: "DCE-" + endpoint.id,
       expireInSeconds: x,
       fn: async () => {
-        if (!(await (0, PublicNetworkAddressValidationSection1.Z)(_))) throw Error(`URL not allowed for endpoint ${endpoint.name} (${_})`);
-        let s = await (0, PublicNetworkAddressValidationApi.C)(_, b),
+        if (!(await PublicNetworkAddressValidation_Z(_))) throw Error(`URL not allowed for endpoint ${endpoint.name} (${_})`);
+        let s = await PublicNetworkAddressValidation_C(_, b),
           c = await s.text();
         if (!s.ok) throw Error("Request failed: " + (c || "(No response)") + "\nOpen the web console for more info.");
         return c;
@@ -101,12 +94,8 @@ let EndpointsVariablesView = async ({
     });
   },
   m = (o, s) => o ? o.replace(/{(.+?)}/g, (o, l) => {
-    let u = "string" == typeof s[l] ? (0, ChatUtilitiesApi.JU)(s[l]) : "object" == typeof s[l] || "array" == typeof s[l] ? JSON.stringify(s[l]) : s[l];
+    let u = "string" == typeof s[l] ? ChatUtilities_JU(s[l]) : "object" == typeof s[l] || "array" == typeof s[l] ? JSON.stringify(s[l]) : s[l];
     return void 0 !== u ? u : o;
   }) : o;
-DynamicContextManagerApi = {
-  S: 10,
-  i: EndpointsVariablesView,
-  V: handleEndpointVariables
-};
-export { DynamicContextManagerApi };
+const DynamicContextManager_S = 10;
+export { EndpointsVariablesView, handleEndpointVariables, DynamicContextManager_S };

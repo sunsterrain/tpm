@@ -1,13 +1,16 @@
-import { JsCookie, ChatUtilitiesApi, LinguiCore, k, j } from "../SkillArchiveUtilities.jsx";
+import { k, j } from "../SkillArchiveUtilities.jsx";
+import { resolveApiOrigin } from "../../ChatUtilities.jsx";
+import JsCookieJsCookie from "js-cookie";
+import { i18n } from "@lingui/core";
 export const handleUrls = async ({
   urls
 }) => {
   let t,
     r = Array.isArray(urls) ? urls : [urls];
   if (0 === r.length) throw Error("At least one GitHub URL is required.");
-  let n = JsCookie.f.get("typingmindcloud_token") || JsCookie.f.get("org_token");
+  let n = JsCookieJsCookie.get("typingmindcloud_token") || JsCookieJsCookie.get("org_token");
   try {
-    t = await fetch(`${(0, ChatUtilitiesApi.resolveApiOrigin)()}/api/cloud/skills/from-github`, {
+    t = await fetch(`${resolveApiOrigin()}/api/cloud/skills/from-github`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -20,17 +23,17 @@ export const handleUrls = async ({
       })
     });
   } catch (error) {
-    throw Error(LinguiCore.f._({
+    throw Error(i18n._({
       id: "zMpv2N"
     }));
   }
   if (401 === t.status) {
     let e;
-    throw (e = Error(LinguiCore.f._({
+    throw (e = Error(i18n._({
       id: "M5GKoe"
     }))).code = k, e;
   }
-  if (!t.ok) throw Error(await j(t, LinguiCore.f._({
+  if (!t.ok) throw Error(await j(t, i18n._({
     id: "TPr8U_",
     values: {
       0: t.status

@@ -1,13 +1,19 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, useLicenseKey, ApiErrorTranslationsApi, eO, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, RuntimeEnvironmentApi, PromotionPricingRulesApi } from "../ChatPage.jsx";
+import { useLicenseKey, eO, initializePaddle } from "../ChatPage.jsx";
+import { PromotionPricingRules_L, Z as PromotionPricingRules_Z } from "../marketing/PromotionPricingRules.jsx";
+import { RuntimeEnvironment_m, RuntimeEnvironment_V2 } from "../state/RuntimeEnvironment.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
+import { RuntimeEnvironment_V } from "../state/RuntimeEnvironment.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function UpgradeLicenseButtonView() {
   let {
       i18n,
       _: t
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [licenseKey] = useLicenseKey(""),
     [a, n] = React.useState(false),
     [i, r] = React.useState(null),
@@ -25,7 +31,7 @@ export function UpgradeLicenseButtonView() {
         });
         if (a.status >= 400) {
           let t = await a.json();
-          r((0, ApiErrorTranslationsApi.f)({
+          r(handleI18nMessage({
             i18n,
             message: t.userMessage
           }) || i18n._(eO)), n(false);
@@ -38,16 +44,16 @@ export function UpgradeLicenseButtonView() {
         let i = await a.json();
         if ("paddle" === i.paymentProvider || "migrate-from-stripe" === i.paymentProvider) {
           let e = await initializePaddle({
-            environment: (0, RuntimeEnvironmentSection1.V)(),
-            token: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
+            environment: RuntimeEnvironment_V(),
+            token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
             eventCallback: function (e) {
               "checkout.completed" === e.name && window.alert(t({
                 id: "AuQKQz"
               }));
             }
           });
-          if (!(0, RuntimeEnvironmentApi.m)(window.location.origin)) {
-            let e = (0, RuntimeEnvironmentApi.V)();
+          if (!RuntimeEnvironment_m(window.location.origin)) {
+            let e = RuntimeEnvironment_V2();
             window.alert(t({
               id: "KSJ7kd",
               values: {
@@ -56,8 +62,8 @@ export function UpgradeLicenseButtonView() {
             })), n(false);
             return;
           }
-          let s = (0, PromotionPricingRulesApi.L)({
-            promotion: (0, PromotionPricingRulesApi.Z)(),
+          let s = PromotionPricingRules_L({
+            promotion: PromotionPricingRules_Z(),
             plan: i.plan
           });
           e.Checkout.open({
@@ -86,7 +92,7 @@ export function UpgradeLicenseButtonView() {
     };
   return <div>
       {[<ThemedButton data-element-id={"upgrade-license-button"} onClick={l} disabled={a} className={"!text-sm"}>
-          {[<span>{<Translation.O id={"XZFk-E"} />}</span>, a ? <LoadingSpinner /> : <ArrowRightIcon className={"w-4 h-4"} />]}
+          {[<span>{<Trans id={"XZFk-E"} />}</span>, a ? <LoadingSpinner /> : <ArrowRightIcon className={"w-4 h-4"} />]}
         </ThemedButton>, i && <div className={"text-red-600 dark:text-red-400 text-sm"}>{i}</div>]}
     </div>;
 }

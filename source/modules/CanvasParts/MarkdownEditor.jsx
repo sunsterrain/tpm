@@ -1,6 +1,10 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { ChatUtilitiesApi, LexicalComposer, uZ, u0, $convertFromMarkdownString, um, ListNode, ListItemNode, TableNode, TableCellNode, TableRowNode, HorizontalRuleNode, CodeNode, HeadingNode, QuoteNode, CodeHighlightNode, ImageNode, LinkNode, CustomBlockNode, DialogApi, LinguiReact, LinguiCore, RichTextPlugin, ContentEditable, LexicalErrorBoundary, MarkdownShortcutPlugin, HistoryPlugin, AutoFocusPlugin, TablePlugin, ListPlugin, LinkPlugin, CodeHighlightPlugin } from "../Canvas.jsx";
+import { LexicalComposer, uZ, u0, $convertFromMarkdownString, um, ListNode, ListItemNode, TableNode, TableCellNode, TableRowNode, HorizontalRuleNode, CodeNode, HeadingNode, QuoteNode, CodeHighlightNode, ImageNode, LinkNode, CustomBlockNode, RichTextPlugin, ContentEditable, LexicalErrorBoundary, MarkdownShortcutPlugin, HistoryPlugin, AutoFocusPlugin, TablePlugin, ListPlugin, LinkPlugin, CodeHighlightPlugin } from "../Canvas.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { EditorToolbar } from "./EditorToolbar.jsx";
 import { DraftSync } from "./DraftSync.jsx";
@@ -41,7 +45,7 @@ export const MarkdownEditor = ({
       t[e].length && (t["undo" === e ? "redo" : "undo"].push(b), v(t[e].pop()), t.lastEdit = null, textareaRef.current?.focus());
     },
     [C, w] = React.useState(0);
-  return <div className={(0, ChatUtilitiesApi.joinClassNames)(className, "flex flex-col")} onKeyDownCapture={e => {
+  return <div className={joinClassNames(className, "flex flex-col")} onKeyDownCapture={e => {
     if (e.stopPropagation(), isRaw && (e.metaKey || e.ctrlKey) && !e.altKey) {
       let t = e.key.toLowerCase();
       ("z" === t || "y" === t) && (e.preventDefault(), S(e.shiftKey || "y" === t ? "redo" : "undo"));
@@ -60,21 +64,21 @@ export const MarkdownEditor = ({
           redo: [],
           lastEdit: null
         }, setIsRaw(e => !e);
-      }} onRawUndo={() => S("undo")} onRawRedo={() => S("redo")} />, <DialogApi.f data-element-id={"markdown-editor-normalize-dialog"} open={!!h} setOpen={m} showCloseButton={false}>
+      }} onRawUndo={() => S("undo")} onRawRedo={() => S("redo")} />, <Dialog_f data-element-id={"markdown-editor-normalize-dialog"} open={!!h} setOpen={m} showCloseButton={false}>
               {<div className={"space-y-4"}>
                   {[<h2 className={"text-lg font-semibold"}>
-                      {<LinguiReact.O id={"tr6oTt"} />}
-                    </h2>, <p className={"text-sm"}>{<LinguiReact.O id={"kq_m9u"} />}</p>, <div className={"flex flex-wrap justify-end gap-2"}>
+                      {<Trans id={"tr6oTt"} />}
+                    </h2>, <p className={"text-sm"}>{<Trans id={"kq_m9u"} />}</p>, <div className={"flex flex-wrap justify-end gap-2"}>
                       {[<ThemedButton data-element-id={"markdown-editor-keep-original-button"} theme={"transparent"} onClick={m}>
-                          {<LinguiReact.O id={"u1ugSu"} />}
+                          {<Trans id={"u1ugSu"} />}
                         </ThemedButton>, <ThemedButton data-element-id={"markdown-editor-continue-button"} onClick={() => {
               h?.source === b && h.onContinue(), p(null);
             }}>
-                          {<LinguiReact.O id={"H6igrZ"} />}
+                          {<Trans id={"H6igrZ"} />}
                         </ThemedButton>]}
                     </div>]}
                 </div>}
-            </DialogApi.f>, isRaw ? <textarea data-element-id={"markdown-editor-raw-textarea"} ref={textareaRef} aria-label={LinguiCore.f._({
+            </Dialog_f>, isRaw ? <textarea data-element-id={"markdown-editor-raw-textarea"} ref={textareaRef} aria-label={i18n._({
         id: "-VGsS5"
       })} autoFocus={true} spellCheck={false} value={b} maxLength={maxLength} onChange={e => {
         let t = c.current,
@@ -85,7 +89,7 @@ export const MarkdownEditor = ({
           time: r
         }, v(e.target.value);
       }} className={"mt-4 min-h-[240px] w-full grow resize-none border-0 bg-transparent p-2 font-mono text-sm text-inherit outline-none focus:ring-0"} /> : null, (0, ReactJsxRuntime.jsx)(RichTextPlugin, {
-        contentEditable: <div data-element-id={"markdown-editor-rich-panel"} ref={divRef} className={(0, ChatUtilitiesApi.joinClassNames)("markdown-editor mt-4 relative grow", isRaw ? "hidden" : "")} onClick={() => {
+        contentEditable: <div data-element-id={"markdown-editor-rich-panel"} ref={divRef} className={joinClassNames("markdown-editor mt-4 relative grow", isRaw ? "hidden" : "")} onClick={() => {
           w(e => e + 1);
         }}>
                   {(0, ReactJsxRuntime.jsx)(ContentEditable, {

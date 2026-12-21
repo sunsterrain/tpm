@@ -5,11 +5,11 @@ let WebCryptoUtilitiesSection4;
 let WebCryptoUtilitiesSection3;
 let WebCryptoUtilitiesSection2;
 let WebCryptoUtilitiesSection1;
-let WebCryptoUtilitiesApi;
 let t = crypto;
+const WebCryptoUtilities_L = e => e instanceof CryptoKey;
 WebCryptoUtilitiesSection7 = {
   U: t,
-  L: e => e instanceof CryptoKey
+  L: WebCryptoUtilities_L
 };
 let r = async (e, r) => {
   let o = `SHA-${e.slice(-3)}`;
@@ -45,23 +45,26 @@ async function s(e, t, o) {
   }
   return n.slice(0, t >> 3);
 }
+function WebCryptoUtilities_F(e) {
+  return n(p(e.length), e);
+}
+function WebCryptoUtilities_r(e, t) {
+  return n(textEncoder.encode(e), new Uint8Array([0]), t);
+}
+function WebCryptoUtilities_U(e) {
+  let t = Math.floor(e / 0x100000000),
+    r = new Uint8Array(8);
+  return i(r, t, 0), i(r, e % 0x100000000, 4), r;
+}
 WebCryptoUtilitiesSection5 = {
   w: n,
   p: s,
   P: textDecoder,
   h: textEncoder,
-  F: function (e) {
-    return n(p(e.length), e);
-  },
-  r: function (e, t) {
-    return n(textEncoder.encode(e), new Uint8Array([0]), t);
-  },
+  F: WebCryptoUtilities_F,
+  r: WebCryptoUtilities_r,
   T: p,
-  U: function (e) {
-    let t = Math.floor(e / 0x100000000),
-      r = new Uint8Array(8);
-    return i(r, t, 0), i(r, e % 0x100000000, 4), r;
-  }
+  U: WebCryptoUtilities_U
 };
 let u = e => {
     let t = e;
@@ -98,10 +101,12 @@ WebCryptoUtilitiesSection4 = {
   F: l,
   q: d,
   Y: u
-}, WebCryptoUtilitiesSection3 = {
+};
+WebCryptoUtilitiesSection3 = {
   decode: c,
   encode: d
-}, WebCryptoUtilitiesSection2 = {
+};
+WebCryptoUtilitiesSection2 = {
   f: m
 };
 class g extends Error {
@@ -205,7 +210,8 @@ class R extends g {
     super(e, t), this.code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
   }
 }
-R.code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED", WebCryptoUtilitiesSection1 = {
+R.code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
+WebCryptoUtilitiesSection1 = {
   JOSEAlgNotAllowed: S,
   JOSEError: g,
   JOSENotSupported: y,
@@ -221,29 +227,29 @@ R.code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED", WebCryptoUtilitiesSection1 = {
   JWTClaimValidationFailed: h,
   JWTExpired: f,
   JWTInvalid: w
-}, WebCryptoUtilitiesApi = {
-  f: function (e) {
-    let t, r;
-    if ("string" != typeof e) throw new w("JWTs must use Compact JWS serialization, JWT must be a string");
-    let {
-      1: o,
-      length
-    } = e.split(".");
-    if (5 === length) throw new w("Only JWTs using Compact JWS serialization can be decoded");
-    if (3 !== length) throw new w("Invalid JWT");
-    if (!o) throw new w("JWTs must contain a payload");
-    try {
-      t = c(o);
-    } catch {
-      throw new w("Failed to base64url decode the payload");
-    }
-    try {
-      r = JSON.parse(textDecoder.decode(t));
-    } catch {
-      throw new w("Failed to parse the decoded payload as JSON");
-    }
-    if (!m(r)) throw new w("Invalid JWT Claims Set");
-    return r;
-  }
 };
-export { WebCryptoUtilitiesApi, WebCryptoUtilitiesSection1, WebCryptoUtilitiesSection2, WebCryptoUtilitiesSection3, WebCryptoUtilitiesSection4, WebCryptoUtilitiesSection5, WebCryptoUtilitiesSection6, WebCryptoUtilitiesSection7 };
+function WebCryptoUtilities_f(e) {
+  let t, r;
+  if ("string" != typeof e) throw new w("JWTs must use Compact JWS serialization, JWT must be a string");
+  let {
+    1: o,
+    length
+  } = e.split(".");
+  if (5 === length) throw new w("Only JWTs using Compact JWS serialization can be decoded");
+  if (3 !== length) throw new w("Invalid JWT");
+  if (!o) throw new w("JWTs must contain a payload");
+  try {
+    t = c(o);
+  } catch {
+    throw new w("Failed to base64url decode the payload");
+  }
+  try {
+    r = JSON.parse(textDecoder.decode(t));
+  } catch {
+    throw new w("Failed to parse the decoded payload as JSON");
+  }
+  if (!m(r)) throw new w("Invalid JWT Claims Set");
+  return r;
+}
+export { WebCryptoUtilitiesSection1, WebCryptoUtilitiesSection2, WebCryptoUtilitiesSection3, WebCryptoUtilitiesSection4, WebCryptoUtilitiesSection5, WebCryptoUtilitiesSection6, WebCryptoUtilitiesSection7 };
+export { WebCryptoUtilities_f };

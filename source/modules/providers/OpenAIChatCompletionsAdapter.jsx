@@ -1,38 +1,24 @@
-import * as LodashPackage from "lodash";
-const LodashImport = LodashPackage;
-import { TextRangeExtractorSection1 as TextRangeExtractorSection1Import } from "../attachments/TextRangeExtractor.jsx";
-import { ContextWindowTruncationApi as ContextWindowTruncationApiImport } from "../chat/ContextWindowTruncation.jsx";
-import { Base64DataUrlParserApi as Base64DataUrlParserApiImport } from "../attachments/Base64DataUrlParser.jsx";
-import { ContextWindowTruncationSection2 as ContextWindowTruncationSection2Import } from "../chat/ContextWindowTruncation.jsx";
-import { ContextWindowTruncationSection1 as ContextWindowTruncationSection1Import } from "../chat/ContextWindowTruncation.jsx";
-import { AttachmentPromptFormatterApi as AttachmentPromptFormatterApiImport } from "../attachments/AttachmentPromptFormatter.jsx";
-import { FileFormatAndMimeUtilitiesApi as FileFormatAndMimeUtilitiesApiImport } from "../attachments/FileFormatAndMimeUtilities.jsx";
+import "lodash";
+import "../attachments/TextRangeExtractor.jsx";
+import { Base64DataUrlParser_f } from "../attachments/Base64DataUrlParser.jsx";
+import "../chat/ContextWindowTruncation.jsx";
+import { s as AttachmentPromptFormatter_s } from "../attachments/AttachmentPromptFormatter.jsx";
+import { D as FileFormatAndMimeUtilities_D } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "../attachments/AttachmentTextExtraction.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "../state/ApplicationConstants.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import "../state/ApplicationConstants.jsx";
 import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
 import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "../attachments/AttachmentContentBuilders.jsx";
-let OpenAIChatCompletionsAdapterSection3;
-let OpenAIChatCompletionsAdapterSection2;
-let OpenAIChatCompletionsAdapterSection1;
-let OpenAIChatCompletionsAdapterApi;
-var Lodash = LodashImport;
-var TextRangeExtractorSection1 = TextRangeExtractorSection1Import;
-var ContextWindowTruncationApi = ContextWindowTruncationApiImport;
-var Base64DataUrlParserApi = Base64DataUrlParserApiImport;
-var ContextWindowTruncationSection2 = ContextWindowTruncationSection2Import;
-var ContextWindowTruncationSection1 = ContextWindowTruncationSection1Import;
-var AttachmentPromptFormatterApi = AttachmentPromptFormatterApiImport;
-var FileFormatAndMimeUtilitiesApi = FileFormatAndMimeUtilitiesApiImport;
 let g = o => {
   if (!["tm_image_file", "image_url"].includes(o.type)) return null;
   let s = o.metadata || {},
     l = s.type?.split(";")[0].trim().toLowerCase(),
     u = o.image_url?.url || o.sync?.url || s.base64;
-  return "image/gif" === l || "gif" === (0, FileFormatAndMimeUtilitiesApi.D)(s.name) || "string" == typeof u && (/^data:image\/gif[;,]/i.test(u) || /\.gif(?:[?#]|$)/i.test(u)) ? {
+  return "image/gif" === l || "gif" === FileFormatAndMimeUtilities_D(s.name) || "string" == typeof u && (/^data:image\/gif[;,]/i.test(u) || /\.gif(?:[?#]|$)/i.test(u)) ? {
     type: "text",
-    text: `${(0, AttachmentPromptFormatterApi.s)({
+    text: `${AttachmentPromptFormatter_s({
       ...o,
       metadata: {
         ...s,
@@ -41,9 +27,6 @@ let g = o => {
     })}
 [GIF image content omitted because it may be animated. The original file remains available as an attachment.]`
   } : null;
-};
-OpenAIChatCompletionsAdapterSection3 = {
-  f: g
 };
 var AttachmentTextExtractionApi = AttachmentTextExtractionApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
@@ -69,7 +52,6 @@ let w = {
 import "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController.jsx";
 import "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController2.jsx";
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
 var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 let I = (o = []) => o.map(o => "string" == typeof o ? o : o?.name ? o.name : null).filter(Boolean);
@@ -80,21 +62,16 @@ let C = (...o) => {
   }), Array.from(s.values());
 };
 import { handleBodyModelParameters } from "./OpenAIChatCompletionsAdapterParts/handleBodyModelParameters.jsx";
-OpenAIChatCompletionsAdapterSection2 = {
-  c: handleBodyModelParameters,
-  $: (o = {}, s) => {
-    let l = {},
-      u = I(s);
-    return Object.keys(o).forEach(s => {
-      u.includes(s) && (l[s] = o[s]);
-    }), l;
-  },
-  f: function (o) {
-    return o?.isEnforceDefaultModel && o?.isEnforceModelParameters ? o?.modelParameters : null;
-  },
-  m: I,
-  W: C
+const OpenAIChatCompletionsAdapter_$ = (o = {}, s) => {
+  let l = {},
+    u = I(s);
+  return Object.keys(o).forEach(s => {
+    u.includes(s) && (l[s] = o[s]);
+  }), l;
 };
+function OpenAIChatCompletionsAdapter_f(o) {
+  return o?.isEnforceDefaultModel && o?.isEnforceModelParameters ? o?.modelParameters : null;
+}
 let P = {
   "openai-response-api": {
     PROVIDER_WEB_SEARCH: [{
@@ -143,10 +120,7 @@ let D = ({
   let u = providerToolDefinitions?.find(s => s.name === o);
   return u?.definition ? u.definition : P[apiType]?.[o] || [];
 }) : [];
-OpenAIChatCompletionsAdapterSection1 = {
-  v: D,
-  J: o => !!P[o]
-};
+const OpenAIChatCompletionsAdapter_J = o => !!P[o];
 let O = "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
 let R = [{
   name: "temperature",
@@ -192,11 +166,11 @@ function M(o) {
     if (l.startsWith("data:")) try {
       let {
         mimeType
-      } = (0, Base64DataUrlParserApi.f)(l);
+      } = Base64DataUrlParser_f(l);
       u = mimeType;
     } catch (error) {}
     s.push({
-      id: (0, UuidUtilitiesApi.f)(),
+      id: UuidUtilities_f2(),
       type: "tm_image_file",
       metadata: {
         type: u,
@@ -217,8 +191,8 @@ function U(o) {
   return s ? `${s} (${p})` : p;
 }
 import { requestOpenAICompletion } from "./OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx";
-OpenAIChatCompletionsAdapterApi = {
-  f: requestOpenAICompletion
-};
-export { OpenAIChatCompletionsAdapterApi, OpenAIChatCompletionsAdapterSection1, OpenAIChatCompletionsAdapterSection2, OpenAIChatCompletionsAdapterSection3 };
-export { ChatUtilitiesApi, AttachmentTextExtractionApi, g, AttachmentPromptFormatterApi, ContextWindowTruncationSection1, C, ApplicationConstantsApi, ContextWindowTruncationApi, TextRangeExtractorSection1, _, b, w, D, R, PublicNetworkAddressValidationApi, U, O, ContextWindowTruncationSection2, M, UuidUtilitiesApi, AttachmentContentBuildersApi };
+export { ChatUtilitiesApi, AttachmentTextExtractionApi, g, C, _, b, w, D, R, PublicNetworkAddressValidationApi, U, O, M, UuidUtilitiesApi, AttachmentContentBuildersApi };
+export { g as f };
+export { OpenAIChatCompletionsAdapter_f, C as W, handleBodyModelParameters, I as m, OpenAIChatCompletionsAdapter_$ };
+export { OpenAIChatCompletionsAdapter_J, D as v };
+export { requestOpenAICompletion };

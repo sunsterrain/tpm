@@ -3,7 +3,10 @@ import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
-import { Translation, ah, handlePathBody, AccountFormStylesApi, ChatUtilitiesApi } from "../ChatPage.jsx";
+import { ah, handlePathBody } from "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { AccountFormStyles_K, AccountFormStyles_E, AccountFormStyles_k, AccountFormStyles_P, AccountFormStyles_r, AccountFormStyles_w } from "../ui/AccountFormStyles.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function TrustConnection({
   maskedEmail,
@@ -14,7 +17,7 @@ export function TrustConnection({
 }) {
   let {
       _: i
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [r, l] = React.useState(""),
     [readOnly, setReadOnly] = React.useState(false),
     [c, u] = React.useState(false),
@@ -84,16 +87,16 @@ export function TrustConnection({
     };
   return <div data-element-id={"login-connection-trust-panel"} className={"my-4"}>
       {[<div className={"mb-4 flex items-start gap-3"}>
-          {[<ShieldIcon className={"mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"} aria-hidden={"true"} />, <h3 className={AccountFormStylesApi.K}>{<Translation.O id={"6uNoaV"} />}</h3>]}
+          {[<ShieldIcon className={"mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"} aria-hidden={"true"} />, <h3 className={AccountFormStyles_K}>{<Trans id={"6uNoaV"} />}</h3>]}
         </div>, b ? <div>
-            {[<div role={"alert"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.E, "flex items-start gap-2")}>
+            {[<div role={"alert"} className={joinClassNames(AccountFormStyles_E, "flex items-start gap-2")}>
                 {[<WarningTriangleIcon className={"mt-0.5 h-4 w-4 shrink-0"} />, <span>{m}</span>]}
               </div>, <ThemedButton data-element-id={"login-connection-trust-start-over-button"} className={"mt-4 !h-11 w-full !text-sm"} theme={"slate"} onClick={onStartOver}>
-                {<Translation.O id={"i88wdJ"} />}
+                {<Trans id={"i88wdJ"} />}
               </ThemedButton>]}
           </div> : <form data-element-id={"login-connection-trust-form"} onSubmit={S} noValidate={true} className={"flex flex-col gap-2"}>
-            {[<p id={y} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.k, "mb-2")}>
-                {<Translation.O id={"Q_P2Af"} values={{
+            {[<p id={y} className={joinClassNames(AccountFormStyles_k, "mb-2")}>
+                {<Trans id={"Q_P2Af"} values={{
           connectionName,
           connectionKind: C,
           maskedEmail
@@ -101,21 +104,21 @@ export function TrustConnection({
           0: <strong className={"break-words font-semibold text-slate-900 dark:text-white"} />,
           1: <strong className={"break-all font-semibold text-slate-900 dark:text-white"} />
         }} />}
-              </p>, <label htmlFor={w} className={AccountFormStylesApi.P}>
-                {<Translation.O id={"4rEOLU"} />}
+              </p>, <label htmlFor={w} className={AccountFormStyles_P}>
+                {<Trans id={"4rEOLU"} />}
               </label>, <StyledTextInput data-element-id={"login-connection-trust-code-input"} ref={v} id={w} name={"one-time-code"} inputMode={"numeric"} autoComplete={"one-time-code"} autoCapitalize={"off"} spellCheck={false} placeholder={"12345678"} aria-describedby={m ? `${y} ${k}` : y} aria-invalid={!!m || void 0} className={"font-mono tracking-widest"} value={r} readOnly={readOnly} onChange={e => l(e.target.value.replace(/\D/g, "").slice(0, 8))} />, <div className={"flex flex-col items-start"}>
-                {<button type={"button"} data-element-id={"login-connection-trust-resend-button"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.r, "-my-2.5 py-2.5")} onClick={L} disabled={c || readOnly}>
-                    {<Translation.O id={"YQG-gM"} />}
+                {<button type={"button"} data-element-id={"login-connection-trust-resend-button"} className={joinClassNames(AccountFormStyles_r, "-my-2.5 py-2.5")} onClick={L} disabled={c || readOnly}>
+                    {<Trans id={"YQG-gM"} />}
                   </button>}
               </div>, <div aria-live={"polite"}>
-                {[m ? <div id={k} role={"alert"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.w, "mt-2 flex items-start gap-2")}>
+                {[m ? <div id={k} role={"alert"} className={joinClassNames(AccountFormStyles_w, "mt-2 flex items-start gap-2")}>
                       {[<WarningTriangleIcon className={"mt-0.5 h-4 w-4 shrink-0"} />, <div className={"min-w-0 flex-1"}>{m}</div>]}
-                    </div> : null, p && !m ? <div className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.k, "mt-2")}>{p}</div> : null]}
+                    </div> : null, p && !m ? <div className={joinClassNames(AccountFormStyles_k, "mt-2")}>{p}</div> : null]}
               </div>, <div className={"mt-2 flex flex-col gap-2"}>
                 {[<ThemedButton data-element-id={"login-connection-trust-submit-button"} type={"submit"} theme={"slate"} className={"w-full !h-11 !text-sm"} disabled={!_}>
-                    {[readOnly ? <LoadingSpinner /> : null, <Translation.O id={"xGVfLh"} />]}
+                    {[readOnly ? <LoadingSpinner /> : null, <Trans id={"xGVfLh"} />]}
                   </ThemedButton>, <ThemedButton data-element-id={"login-connection-trust-cancel-button"} theme={"transparent"} className={"w-full !h-11 !text-sm"} onClick={onStartOver} disabled={readOnly}>
-                    {<Translation.O id={"dEgA5A"} />}
+                    {<Trans id={"dEgA5A"} />}
                   </ThemedButton>]}
               </div>]}
           </form>]}

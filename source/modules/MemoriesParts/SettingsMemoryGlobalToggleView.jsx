@@ -1,18 +1,21 @@
 import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { useMemorySettings, MemoryCommandRuntimeSection5, LinguiCore, MemoryDetailDialogSection1 } from "../Memories.jsx";
+import { useMemorySettings } from "../Memories.jsx";
+import { WidthHeightView } from "../agents/MemoryDetailDialog.jsx";
+import { MemoryCommandRuntime_l } from "../agents/MemoryCommandRuntime.jsx";
+import { i18n } from "@lingui/core";
 export function SettingsMemoryGlobalToggleView() {
   let [memorySettings, setMemorySettings] = useMemorySettings({
-      ...MemoryCommandRuntimeSection5.l
+      ...MemoryCommandRuntime_l
     }),
     m = {
-      ...MemoryCommandRuntimeSection5.l,
+      ...MemoryCommandRuntime_l,
       ...(memorySettings || {})
     },
     c = e => {
       setMemorySettings(s => ({
-        ...MemoryCommandRuntimeSection5.l,
+        ...MemoryCommandRuntime_l,
         ...(s || {}),
         ...e
       }));
@@ -23,14 +26,14 @@ export function SettingsMemoryGlobalToggleView() {
               {[<div className={"min-w-0 self-start"}>
                   {[<ConfigurableToggleSwitch data-element-id={"settings-memory-global-toggle"} className={"w-fit"} allowShrink={true} size={"small"} labelClassName={"text-base font-semibold min-w-[220px]"} label={<div className={"flex items-center gap-x-2 pe-2"}>
                           {[<GlobeIcon className={"h-6 w-6 shrink-0 text-green-500"} aria-hidden={"true"} />, <div>
-                              {LinguiCore.f._({
+                              {i18n._({
                 id: "MqHdML"
               })}
                             </div>]}
                         </div>} enabled={m.enableGlobal} setEnabled={e => c({
             enableGlobal: e
           })} />, <div className={"mt-2 text-sm font-normal text-slate-600 dark:text-slate-400"}>
-                      {LinguiCore.f._({
+                      {i18n._({
               id: "Rx6gcY"
             })}
                     </div>]}
@@ -43,14 +46,14 @@ export function SettingsMemoryGlobalToggleView() {
               {[<div className={"min-w-0 self-start"}>
                   {[<ConfigurableToggleSwitch data-element-id={"settings-memory-agent-toggle"} className={"w-fit"} allowShrink={true} size={"small"} labelClassName={"text-base font-semibold min-w-[220px]"} label={<div className={"flex items-center gap-x-2 pe-2"}>
                           {[<ChatbotIcon className={"h-6 w-6 shrink-0 text-purple-600 dark:text-purple-400"} aria-hidden={"true"} />, <div>
-                              {LinguiCore.f._({
+                              {i18n._({
                 id: "Ly46Ke"
               })}
                             </div>]}
                         </div>} enabled={m.enableAgent} setEnabled={e => c({
             enableAgent: e
           })} />, <div className={"mt-2 text-sm font-normal text-slate-600 dark:text-slate-400"}>
-                      {LinguiCore.f._({
+                      {i18n._({
               id: "Ha1Lvj"
             })}
                     </div>]}
@@ -62,15 +65,15 @@ export function SettingsMemoryGlobalToggleView() {
           {<div className={"grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]"}>
               {[<div className={"min-w-0 self-start"}>
                   {[<ConfigurableToggleSwitch data-element-id={"settings-memory-project-toggle"} className={"w-fit"} allowShrink={true} size={"small"} labelClassName={"text-base font-semibold min-w-[220px]"} label={<div className={"flex items-center gap-x-2 pe-2"}>
-                          {[<MemoryDetailDialogSection1.f className={"h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400"} aria-hidden={"true"} />, <div>
-                              {LinguiCore.f._({
+                          {[<WidthHeightView className={"h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400"} aria-hidden={"true"} />, <div>
+                              {i18n._({
                 id: "S57Hbx"
               })}
                             </div>]}
                         </div>} enabled={m.enableProject} setEnabled={e => c({
             enableProject: e
           })} />, <div className={"mt-2 text-sm font-normal text-slate-600 dark:text-slate-400"}>
-                      {LinguiCore.f._({
+                      {i18n._({
               id: "EN3KdA"
             })}
                     </div>]}

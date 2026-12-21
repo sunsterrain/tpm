@@ -1,6 +1,6 @@
-import { ReactIcons } from "../Agents.jsx";
+import { GenIcon } from "react-icons";
 export function MagicWandIcon(e) {
-  return (0, ReactIcons.f)({
+  return GenIcon({
     tag: "svg",
     attr: {
       viewBox: "0 0 256 256",

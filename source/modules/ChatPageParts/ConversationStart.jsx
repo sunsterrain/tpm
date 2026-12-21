@@ -3,7 +3,14 @@ import { PinOutlineIcon } from "../icons/PinOutlineIcon.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as React from "react";
-import { ne, nt, useKeyboardShortcuts2, ChatUtilitiesApi, useHiddenButtons, ChatRuntimeContextApi, useShowEstimatedCost, useShowContextLengthIndicator, aJ, Translation, ContextUsageCalculatorApi, nr, AccountSection1, Locale, WidthHeightView11, FillSecondaryfillView2, WidthHeightView12, WidthHeightView9, WidthHeightView10, a2, HeadlessuiReact, HeadlessuiReact5, PlatformShortcut } from "../ChatPage.jsx";
+import { ne, nt, useKeyboardShortcuts2, useHiddenButtons, useShowEstimatedCost, useShowContextLengthIndicator, aJ, nr, WidthHeightView11, FillSecondaryfillView2, WidthHeightView12, WidthHeightView9, WidthHeightView10, a2, PlatformShortcut } from "../ChatPage.jsx";
+import { f as Account_f } from "../Account.jsx";
+import { ContextUsageCalculator_f } from "../chat/ContextUsageCalculator.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { keyboardShortcuts, defaultUnpinnedActions, isChatFeatureEnabled, joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
+import { Menu, MenuButton, MenuItems, MenuItem, Transition } from "@headlessui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { HostConfigSmallView } from "./HostConfigSmallView.jsx";
@@ -36,9 +43,9 @@ export function createConversationStart() {
     isChatInfoOpen,
     onToggleChatInfo
   }) {
-    let [keyboardShortcuts2] = useKeyboardShortcuts2(ChatUtilitiesApi.keyboardShortcuts),
-      [hiddenButtons, setHiddenButtons] = useHiddenButtons(ChatUtilitiesApi.defaultUnpinnedActions),
-      I = (0, ChatRuntimeContextApi.s)(),
+    let [keyboardShortcuts2] = useKeyboardShortcuts2(keyboardShortcuts),
+      [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions),
+      I = ChatRuntimeContext_s(),
       {
         chatFeatures
       } = I.serverHostConfig || {},
@@ -49,10 +56,10 @@ export function createConversationStart() {
       } = aJ(),
       {
         i18n
-      } = (0, Translation.z)(),
+      } = useLingui(),
       [R, z] = React.useState(false),
       F = {
-        ...ChatUtilitiesApi.keyboardShortcuts,
+        ...keyboardShortcuts,
         ...keyboardShortcuts2
       },
       B = React.useRef(null),
@@ -64,35 +71,35 @@ export function createConversationStart() {
       }, []),
       {
         contextLengthImage
-      } = (0, ContextUsageCalculatorApi.f)({
+      } = ContextUsageCalculator_f({
         messages,
         modelInfo,
         selectedMultimodelIDs
       }),
       G = !persisted && 0 === messages.length && !currentFolder,
-      K = (0, ChatUtilitiesApi.isChatFeatureEnabled)("actionButtons", chatFeatures),
-      V = (0, ChatUtilitiesApi.isChatFeatureEnabled)("showChatInfo", chatFeatures),
-      Y = nr.filter(e => "chat-info" === e.id ? V : "select-mode" === e.id ? null != onToggleSelectMode : !!K && !!(0, ChatUtilitiesApi.isChatFeatureEnabled)(`actionButtons.${e.id}`, chatFeatures)),
+      K = isChatFeatureEnabled("actionButtons", chatFeatures),
+      V = isChatFeatureEnabled("showChatInfo", chatFeatures),
+      Y = nr.filter(e => "chat-info" === e.id ? V : "select-mode" === e.id ? null != onToggleSelectMode : !!K && !!isChatFeatureEnabled(`actionButtons.${e.id}`, chatFeatures)),
       J = (e, t) => {
-        if ("share" === e) return (0, AccountSection1.f)("action-buttons", {
+        if ("share" === e) return Account_f("action-buttons", {
           type: "share"
         }), onShareChat();
-        if ("reset-chat" === e) return (0, AccountSection1.f)("action-buttons", {
+        if ("reset-chat" === e) return Account_f("action-buttons", {
           type: "reset-chat"
         }), onResetChat();
-        if ("clear-context" === e) return (0, AccountSection1.f)("action-buttons", {
+        if ("clear-context" === e) return Account_f("action-buttons", {
           type: "clear-context"
         }), onClearContext();
-        if ("minimap" === e) return (0, AccountSection1.f)("action-buttons", {
+        if ("minimap" === e) return Account_f("action-buttons", {
           type: "minimap"
         }), q(t);
         if ("chat-info" === e) {
-          (0, AccountSection1.f)("action-buttons", {
+          Account_f("action-buttons", {
             type: "chat-info"
           }), onToggleChatInfo();
           return;
         }
-        if ("select-mode" === e) return ((0, AccountSection1.f)("action-buttons", {
+        if ("select-mode" === e) return (Account_f("action-buttons", {
           type: "select-mode"
         }), onToggleSelectMode) ? onToggleSelectMode() : void 0;
       };
@@ -121,29 +128,29 @@ export function createConversationStart() {
       "clear-context": "clearContext"
     };
     return <div data-element-id={"chat-space-beginning-part"} className={"min-h-[54px] flex items-center justify-center w-full p-2 border-bottom-2 border-gray-200 flex-col min-w-0 backdrop-blur-md"}>
-        {[<div data-element-id={"current-chat-title"} className={(0, ChatUtilitiesApi.joinClassNames)("ms-auto font-semibold w-full ps-[52px] text-black dark:text-white flex items-center justify-end gap-x-2", showBuyButton && hasSaleBuyButton ? "pe-40 sm:pe-52" : "", showBuyButton && !hasSaleBuyButton ? "pe-32 sm:pe-48" : "")}>
+        {[<div data-element-id={"current-chat-title"} className={joinClassNames("ms-auto font-semibold w-full ps-[52px] text-black dark:text-white flex items-center justify-end gap-x-2", showBuyButton && hasSaleBuyButton ? "pe-40 sm:pe-52" : "", showBuyButton && !hasSaleBuyButton ? "pe-32 sm:pe-48" : "")}>
             {<div className={"flex items-center justify-center gap-2 @[400px]:gap-2"}>
-                {[showTemporaryChatToggle && (G || isTemporaryChat) ? <button data-element-id={"chat-header-temporary-chat-button"} data-tooltip-id={"global"} data-tooltip-content={G ? Locale.f._({
+                {[showTemporaryChatToggle && (G || isTemporaryChat) ? <button data-element-id={"chat-header-temporary-chat-button"} data-tooltip-id={"global"} data-tooltip-content={G ? CoreI18n._({
             id: "UmV2MO",
             values: {
               0: renderShortcut("toggleTempChat")
             }
-          }) : null} disabled={!G} className={(0, ChatUtilitiesApi.joinClassNames)("gap-2 text-sm relative inline-flex items-center justify-center rounded-lg h-9 transition-all group font-semibold disabled:cursor-default focus-visible:outline-offset-2 focus-visible:outline-slate-500", G ? "hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25" : "", isTemporaryChat ? "px-2 text-slate-900 dark:text-white bg-slate-900/20 dark:bg-white/20" : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white")} onClick={() => {
+          }) : null} disabled={!G} className={joinClassNames("gap-2 text-sm relative inline-flex items-center justify-center rounded-lg h-9 transition-all group font-semibold disabled:cursor-default focus-visible:outline-offset-2 focus-visible:outline-slate-500", G ? "hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25" : "", isTemporaryChat ? "px-2 text-slate-900 dark:text-white bg-slate-900/20 dark:bg-white/20" : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white")} onClick={() => {
             G && setIsTemporaryChat(!isTemporaryChat);
           }}>
                       {[isTemporaryChat ? <WidthHeightView11 className={"w-[18px] h-[18px] shrink-0"} /> : <FillSecondaryfillView2 className={"w-[18px] h-[18px] shrink-0"} />, isTemporaryChat ? <span className={"hidden sm:inline-block"}>
-                            {<Translation.O id={"P_2ChW"} />}
+                            {<Trans id={"P_2ChW"} />}
                           </span> : null]}
-                    </button> : null, pinnedMessages.length > 0 && <button data-element-id={"chat-header-pinned-messages-button"} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+                    </button> : null, pinnedMessages.length > 0 && <button data-element-id={"chat-header-pinned-messages-button"} data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
             id: "6dGmJN"
           })} onClick={onOpenPinnedMessages} className={"relative inline-flex items-center justify-center rounded-lg h-9 transition-all group font-semibold text-xs w-9 aspect-square dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white"}>
                       {[<WidthHeightView12 className={"w-[18px] h-[18px] shrink-0"} />, <span className={"font-normal text-xs bg-slate-500 text-white rounded-full w-4 h-4 -bottom-0.5 -end-0.5 absolute"}>
                           {pinnedMessages.length}
                         </span>]}
                     </button>, Y.length > 0 && messages?.length > 0 ? <ReactJsxRuntime.Fragment>
-                      {[Y.filter(e => !hiddenButtons.includes(e.id)).map(e => "chat-info" === e.id ? <button data-element-id={"chat-info-button"} data-element-key={e.id} onClick={t => J(e.id, t)} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+                      {[Y.filter(e => !hiddenButtons.includes(e.id)).map(e => "chat-info" === e.id ? <button data-element-id={"chat-info-button"} data-element-key={e.id} onClick={t => J(e.id, t)} data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
               id: "B8fJxx"
-            })} aria-label={Locale.f._({
+            })} aria-label={CoreI18n._({
               id: "B8fJxx"
             })} aria-pressed={isChatInfoOpen} className={"aria-pressed:bg-slate-900/10 dark:aria-pressed:bg-white/10 gap-2 h-9 w-auto px-2 rounded-lg text-slate-900 dark:text-white inline-flex items-center justify-center shrink-0 relative dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500"} key={e.id}>
                               {[showCostEstimation && showEstimatedCost && estimatedCost?.totalCostUSD > 0 ? <span className={"text-slate-500 dark:text-slate-400 text-xs font-normal"}>{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span> : null, showContextLengthIndicator ? <span style={{
@@ -155,18 +162,18 @@ export function createConversationStart() {
                                   </span> : <WidthHeightView10 className={"w-[18px] h-[18px] shrink-0"} />]}
                             </button> : <button ref={"minimap" === e.id ? B : null} onClick={t => J(e.id, t)} data-element-key={e.id} data-element-id={e.dataElementID || e.id} className={"w-9 justify-center dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white inline-flex items-center rounded-lg h-9 transition-all group font-semibold text-xs"} data-tooltip-id={"global"} data-tooltip-content={i18n._(a2[e.label]) + (F[Z[e.id]] ? ` (${renderShortcut(Z[e.id])})` : "")} key={e.id}>
                               {<e.icon className={"w-[18px] h-[18px]"} />}
-                            </button>), <HeadlessuiReact.k>
+                            </button>), <Menu>
                           {({
                 open,
                 close
               }) => <div>
-                              {[<HeadlessuiReact.b data-element-id={"chat-header-more-button"} className={(0, ChatUtilitiesApi.joinClassNames)(open ? "bg-slate-900/20 dark:bg-white/20" : "dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25", "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 inline-flex items-center justify-center w-9 aspect-square rounded-lg transition-colors")} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+                              {[<MenuButton data-element-id={"chat-header-more-button"} className={joinClassNames(open ? "bg-slate-900/20 dark:bg-white/20" : "dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25", "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 inline-flex items-center justify-center w-9 aspect-square rounded-lg transition-colors")} data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
                   id: "JcD7qf"
                 })}>
                                   {<ChevronDownIcon className={"w-[18px] h-[18px] shrink-0"} />}
-                                </HeadlessuiReact.b>, <HeadlessuiReact5.I as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
-                                  {<HeadlessuiReact.e data-element-id={"chat-header-more-menu"} anchor={"bottom end"} className={"flex flex-col justify-center w-64 mt-2 z-50 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] absolute top-full rounded-xl bg-white shadow-lg focus:outline-none"}>
-                                      {Y.map(e => <HeadlessuiReact.d key={e.id}>
+                                </MenuButton>, <Transition as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
+                                  {<MenuItems data-element-id={"chat-header-more-menu"} anchor={"bottom end"} className={"flex flex-col justify-center w-64 mt-2 z-50 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] absolute top-full rounded-xl bg-white shadow-lg focus:outline-none"}>
+                                      {Y.map(e => <MenuItem key={e.id}>
                                           {<div onClick={s => {
                         J(e.id, s), "minimap" === e.id && close();
                       }} data-element-key={e.id} data-element-id={e.dataElementID || e.id} className={"data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full justify-between text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-1 flex items-center gap-x-1"}>
@@ -181,20 +188,20 @@ export function createConversationStart() {
                                                 </div>, <div className={"flex items-center gap-x-1"}>
                                                   {[e.note ? <InfoCircleIcon data-tooltip-id={"global"} data-tooltip-content={i18n._(e.note)} className={"hidden sm:block w-[18px] h-[18px] text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-100"} /> : null, <button data-element-id={"chat-header-hide-action-button"} data-element-key={e.id} onClick={t => {
                             t.stopPropagation(), setHiddenButtons(t => t.includes(e.id) ? t.filter(t => t !== e.id) : [...t, e.id]);
-                          }} className={"transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white p-2 rounded-lg inline-flex justify-center items-center"} aria-label={hiddenButtons.includes(e.id) ? Locale.f._({
+                          }} className={"transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white p-2 rounded-lg inline-flex justify-center items-center"} aria-label={hiddenButtons.includes(e.id) ? CoreI18n._({
                             id: "YjjeDr"
-                          }) : Locale.f._({
+                          }) : CoreI18n._({
                             id: "t0_3n1"
                           })}>
                                                       {hiddenButtons.includes(e.id) ? <PinOutlineIcon className={"w-[18px] h-[18px] shrink-0"} /> : <PinFilledIcon className={"w-[18px] h-[18px] shrink-0"} />}
                                                     </button>]}
                                                 </div>]}
                                             </div>}
-                                        </HeadlessuiReact.d>)}
-                                    </HeadlessuiReact.e>}
-                                </HeadlessuiReact5.I>]}
+                                        </MenuItem>)}
+                                    </MenuItems>}
+                                </Transition>]}
                             </div>}
-                        </HeadlessuiReact.k>]}
+                        </Menu>]}
                     </ReactJsxRuntime.Fragment> : null, I.serverHostConfig?.allowAnonymousUse && I.serverHostConfig?.publicModeAllowLogin ? <HostConfigSmallView small={true} hostConfig={I.serverHostConfig} /> : null]}
               </div>}
           </div>, R ? <ChatMinimap onRegenerateTitleClicked={onRegenerateTitleClicked} onClose={W} buttonRef={B} chatTitle={chatTitle} messages={messages} onMessageSelected={onMessageSelected} userProfilePicURL={userProfilePicURL} /> : null]}

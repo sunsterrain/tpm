@@ -10,7 +10,19 @@ import { SunIcon } from "../icons/SunIcon.jsx";
 import { CloudOutlineIcon } from "../icons/CloudOutlineIcon.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { DatabaseIcon } from "../icons/DatabaseIcon.jsx";
-import { ChatUtilitiesApi, HostedUserProviderApi, LinguiCore, LinguiReact, ReactIconsMediumPackApi, AccountSecuritySectionApi, AccountApi, LinkedDeviceManagementApi, ReactHotToast, QuotationAndChatIconsSection1, WidthHeightView, SpeechVolumeSettingsApi, RecordingApi, eO } from "../SettingsPanel.jsx";
+import { WidthHeightView, eO } from "../SettingsPanel.jsx";
+import { Recording_f } from "../Recording.jsx";
+import { SpeechVolumeSettings_f } from "../audio/SpeechVolumeSettings.jsx";
+import { QuotationAndChatIcons_f2 } from "../icons/QuotationAndChatIcons.jsx";
+import { LinkedDeviceManagement_f } from "../account/LinkedDeviceManagement.jsx";
+import { Account_f } from "../Account.jsx";
+import { AccountSecuritySection_f } from "../account/AccountSecuritySection.jsx";
+import { ReactIconsMediumPack_n } from "../icons/ReactIconsMediumPack.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
+import { uN as ChatUtilities_uN, isChatFeatureEnabled } from "../ChatUtilities.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import { SettingsNavigation } from "./SettingsNavigation.jsx";
 import { DataSettings } from "./DataSettings.jsx";
 import { StorageStatsReportToggleButtonView } from "./StorageStatsReportToggleButtonView.jsx";
@@ -41,88 +53,88 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
 }) {
   let {
       showLicenseKeyButton
-    } = (0, ChatUtilitiesApi.uN)(hostConfig),
+    } = ChatUtilities_uN(hostConfig),
     {
       user
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     N = user || hostConfig.currentUser,
     k = !!hostConfig.managed && !hostConfig.allowGuests && !!N && "anonymous" !== N.externalUserID;
   return <div className={"text-sm max-w-4xl"}>
       {<SettingsNavigation sections={[{
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "FMUJSP"
       }),
       type: "group-header"
     }, {
       id: "data",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "2BpVx_"
       }),
       icon: DatabaseIcon,
       renderSection: () => <div>
-                  {[<DataSettings userDataStoreRef={userDataStoreRef} title={""} onImportData={onImportData} allowImportFromOpenAI={(0, ChatUtilitiesApi.isChatFeatureEnabled)("importFromOpenAI", hostConfig.chatFeatures)} onViewArchivedChats={onViewArchivedChats} />, showManageSharedLinks ? <div className={"my-4"}>
+                  {[<DataSettings userDataStoreRef={userDataStoreRef} title={""} onImportData={onImportData} allowImportFromOpenAI={isChatFeatureEnabled("importFromOpenAI", hostConfig.chatFeatures)} onViewArchivedChats={onViewArchivedChats} />, showManageSharedLinks ? <div className={"my-4"}>
                         {[<h3 className={"text-xl font-bold"}>
-                            {<LinguiReact.O id={"xMp08Q"} />}
+                            {<Trans id={"xMp08Q"} />}
                           </h3>, <button data-element-id={"settings-data-manage-shared-links-button"} type={"button"} className={"mt-2 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} onClick={onOpenManageSharedLinks}>
-                            {[<ReactIconsMediumPackApi.n className={"me-2 h-5 w-5 text-white/90 group-hover:text-white"} aria-hidden={"true"} />, <span>{<LinguiReact.O id={"2Q43sq"} />}</span>]}
+                            {[<ReactIconsMediumPack_n className={"me-2 h-5 w-5 text-white/90 group-hover:text-white"} aria-hidden={"true"} />, <span>{<Trans id={"2Q43sq"} />}</span>]}
                           </button>]}
                       </div> : null, <StorageStatsReportToggleButtonView />]}
                 </div>
     }, ...(k ? [{
       id: "account",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "AeXO77"
       }),
       icon: UserOutlineIcon,
-      renderSection: () => <AccountSecuritySectionApi.f showSecurity={true} key={user?.id || ""} />
+      renderSection: () => <AccountSecuritySection_f showSecurity={true} key={user?.id || ""} />
     }] : []), {
       hideLabel: true,
       id: "cloud-sync",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "UbVRmW"
       }),
       icon: CloudOutlineIcon,
-      renderSection: () => <AccountApi.f licensePayload={licensePayload} allowCloudSubscription={allowCloudSubscription} onNavigateToKB={onNavigateToKB} />
+      renderSection: () => <Account_f licensePayload={licensePayload} allowCloudSubscription={allowCloudSubscription} onNavigateToKB={onNavigateToKB} />
     }, ...(hostConfig.hasUsageLimits && hostConfig.currentUser?.id ? [{
       id: "usage",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "7FaY4u"
       }),
       icon: SunIcon,
       renderSection: () => <UserIDView />
     }] : []), ...(showLicenseKeyButton ? [{
       id: "license",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "x2eJEV"
       }),
       icon: LockIcon,
-      renderSection: () => <LinkedDeviceManagementApi.f licenseError={licenseError} verifyLicenseKey={verifyLicenseKey} licensePayload={licensePayload} onActivated={() => {
-        ReactHotToast.c.success(LinguiCore.f._({
+      renderSection: () => <LinkedDeviceManagement_f licenseError={licenseError} verifyLicenseKey={verifyLicenseKey} licensePayload={licensePayload} onActivated={() => {
+        toast.success(i18n._({
           id: "iYRN9M"
         }));
       }} onBuyOrUpgrade={onBuyOrUpgrade} />
     }] : []), {
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "Q6hhn8"
       }),
       type: "group-header"
     }, {
       id: "general",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "Weq9zb"
       }),
       icon: SettingsGearIcon,
-      renderSection: () => <SettingsGeneralSoundNotificationsToggleView showSuggestKeywords={(0, ChatUtilitiesApi.isChatFeatureEnabled)("useAutoSuggestKeywords", hostConfig.chatFeatures)} />
+      renderSection: () => <SettingsGeneralSoundNotificationsToggleView showSuggestKeywords={isChatFeatureEnabled("useAutoSuggestKeywords", hostConfig.chatFeatures)} />
     }, {
       id: "message-display",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "_pAZpF"
       }),
-      icon: QuotationAndChatIconsSection1.f,
+      icon: QuotationAndChatIcons_f2,
       renderSection: () => <SettingsDisplayStreamToggleView />
     }, {
       id: "appearance",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "aAIQg2"
       }),
       icon: PaletteIcon,
@@ -133,73 +145,73 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
       }} />
     }, {
       id: "keyboard-shortcuts",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "h7MgpO"
       }),
       icon: CommandKeyIcon,
       renderSection: () => <SettingsShortcutsKeySelectView />
-    }, ...((0, ChatUtilitiesApi.isChatFeatureEnabled)("textToSpeech", hostConfig.chatFeatures) ? [{
+    }, ...(isChatFeatureEnabled("textToSpeech", hostConfig.chatFeatures) ? [{
       id: "text-to-speech",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "TTBVi5"
       }),
       icon: WidthHeightView,
-      renderSection: () => <SpeechVolumeSettingsApi.f showOpenAI={!hostConfig?.managed || (0, ChatUtilitiesApi.isChatFeatureEnabled)("useOpenAITextToSpeech", hostConfig?.chatFeatures)} showElevenLabs={!hostConfig?.managed || (0, ChatUtilitiesApi.isChatFeatureEnabled)("useElevenLabsTextToSpeech", hostConfig?.chatFeatures)} />
-    }] : []), ...((0, ChatUtilitiesApi.isChatFeatureEnabled)("voiceInput", hostConfig.chatFeatures) ? [{
+      renderSection: () => <SpeechVolumeSettings_f showOpenAI={!hostConfig?.managed || isChatFeatureEnabled("useOpenAITextToSpeech", hostConfig?.chatFeatures)} showElevenLabs={!hostConfig?.managed || isChatFeatureEnabled("useElevenLabsTextToSpeech", hostConfig?.chatFeatures)} />
+    }] : []), ...(isChatFeatureEnabled("voiceInput", hostConfig.chatFeatures) ? [{
       id: "voice-input",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "8YQMY4"
       }),
       icon: MicrophoneIcon,
-      renderSection: () => <RecordingApi.f showTitle={false} showRecord={false} />
+      renderSection: () => <Recording_f showTitle={false} showRecord={false} />
     }] : []), ...(hostConfig.managed ? hostConfig.externalAuthConfig?.type === "setapp" ? [{
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "JiIKww"
       }),
       type: "group-header"
     }, {
       id: "mcp",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "9AemJ7"
       }),
       icon: ModelContextProtocolIcon,
       renderSection: () => <SettingsMcpSetupButtonView onPluginShortcutClick={onPluginShortcutClick} />
     }, {
       id: "internal-prompts",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "jciWez"
       }),
       icon: QuotationAndChatIcons,
       renderSection: () => <SettingsPanelView />
     }, {
       id: "extensions",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "COlIpI"
       }),
       icon: eO,
       renderSection: () => <SettingsExtensionsLearnMoreLinkView />
     }] : [] : [{
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "JiIKww"
       }),
       type: "group-header"
     }, {
       id: "mcp",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "9AemJ7"
       }),
       icon: ModelContextProtocolIcon,
       renderSection: () => <SettingsMcpSetupButtonView onPluginShortcutClick={onPluginShortcutClick} />
     }, {
       id: "internal-prompts",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "jciWez"
       }),
       icon: QuotationAndChatIcons,
       renderSection: () => <SettingsPanelView />
     }, {
       id: "extensions",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "COlIpI"
       }),
       icon: PuzzlePieceIcon,

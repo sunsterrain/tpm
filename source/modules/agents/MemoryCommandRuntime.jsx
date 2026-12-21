@@ -1,17 +1,8 @@
-import * as JsYamlPackage from "js-yaml";
-const JsYamlImport = {
-  Q: JsYamlPackage["JSON_SCHEMA"],
-  U: JsYamlPackage["default"],
-  z: JsYamlPackage["load"]
-};
+import { load, JSON_SCHEMA } from "js-yaml";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
 let MemoryCommandRuntimeSection5;
-let MemoryCommandRuntimeSection4;
 let MemoryCommandRuntimeSection3;
-let MemoryCommandRuntimeSection2;
-let MemoryCommandRuntimeSection1;
 let MemoryCommandRuntimeApi;
-var JsYaml = JsYamlImport;
 let r = 4e3;
 let n = 20;
 let i = "fn_memory_cmd";
@@ -25,23 +16,29 @@ let o = {
 };
 let s = "tm_memory_runtime";
 let a = "00000000-0000-4000-8000-0000000000mm";
+const MemoryCommandRuntime_l = {
+  enableGlobal: false,
+  enableAgent: false,
+  enableProject: false
+};
+const MemoryCommandRuntime_u = [];
+const MemoryCommandRuntime_$ = 300;
+const MemoryCommandRuntime_M = 1e3;
+const MemoryCommandRuntime_N = 1e5;
+const MemoryCommandRuntime_T = 100;
 MemoryCommandRuntimeSection5 = {
-  l: {
-    enableGlobal: false,
-    enableAgent: false,
-    enableProject: false
-  },
-  u: [],
+  l: MemoryCommandRuntime_l,
+  u: MemoryCommandRuntime_u,
   h: i,
   c: o,
-  $: 300,
-  M: 1e3,
+  $: MemoryCommandRuntime_$,
+  M: MemoryCommandRuntime_M,
   d: r,
-  N: 1e5,
+  N: MemoryCommandRuntime_N,
   V: s,
   j: a,
   z: n,
-  T: 100
+  T: MemoryCommandRuntime_T
 };
 let l = e => {
   let r;
@@ -49,8 +46,8 @@ let l = e => {
   let n = e.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!n) throw Error("Memory page must start with YAML frontmatter containing title and description, enclosed in --- lines.");
   try {
-    r = (0, JsYaml.z)(n[1], {
-      schema: JsYaml.Q
+    r = load(n[1], {
+      schema: JSON_SCHEMA
     });
   } catch (error) {
     throw Error(`Invalid memory frontmatter: ${error.message}`);
@@ -81,10 +78,6 @@ let c = e => {
     title,
     description
   };
-};
-MemoryCommandRuntimeSection4 = {
-  i: c,
-  o: l
 };
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 let u = e => (e || []).map(e => ({
@@ -171,6 +164,44 @@ let w = e => {
   let t = new Set((e || []).map(e => e.scope));
   return b.filter(e => t.has(e));
 };
+const MemoryCommandRuntime_g = ({
+  memorySettings,
+  character,
+  project
+}) => {
+  let n = [];
+  return memorySettings?.enableGlobal && n.push({
+    scope: "global",
+    entityID: null
+  }), memorySettings?.enableAgent && character?.id && character.memoryEnabled && n.push({
+    scope: "agent",
+    entityID: character.id
+  }), memorySettings?.enableProject && project?.id && project.settings?.memoryEnabled && n.push({
+    scope: "project",
+    entityID: project.id
+  }), n;
+};
+const MemoryCommandRuntime_C = ({
+  store,
+  memory
+}) => {
+  let r = u(store),
+    n = r.findIndex(e => e.id === memory.id),
+    i = {
+      ...memory,
+      syncedAt: null
+    };
+  return n >= 0 ? (r[n] = {
+    ...r[n],
+    ...i
+  }, {
+    store: r,
+    memory: r[n]
+  }) : (r.push(i), {
+    store: r,
+    memory: i
+  });
+};
 MemoryCommandRuntimeSection3 = {
   u: handleStoreDetail,
   n: handleStore2,
@@ -178,45 +209,9 @@ MemoryCommandRuntimeSection3 = {
   $: f,
   i: w,
   E: handleGetMemoriesByEntityScopes,
-  g: ({
-    memorySettings,
-    character,
-    project
-  }) => {
-    let n = [];
-    return memorySettings?.enableGlobal && n.push({
-      scope: "global",
-      entityID: null
-    }), memorySettings?.enableAgent && character?.id && character.memoryEnabled && n.push({
-      scope: "agent",
-      entityID: character.id
-    }), memorySettings?.enableProject && project?.id && project.settings?.memoryEnabled && n.push({
-      scope: "project",
-      entityID: project.id
-    }), n;
-  },
+  g: MemoryCommandRuntime_g,
   l: handleStoreDetail2,
-  C: ({
-    store,
-    memory
-  }) => {
-    let r = u(store),
-      n = r.findIndex(e => e.id === memory.id),
-      i = {
-        ...memory,
-        syncedAt: null
-      };
-    return n >= 0 ? (r[n] = {
-      ...r[n],
-      ...i
-    }, {
-      store: r,
-      memory: r[n]
-    }) : (r.push(i), {
-      store: r,
-      memory: i
-    });
-  }
+  C: MemoryCommandRuntime_C
 };
 let E = `Use memory for continuity across conversations.
 
@@ -258,40 +253,37 @@ let MemoryCommandRuntimeView = e => {
 };
 import "./MemoryCommandRuntimeParts/handleTextQuery.jsx";
 import { handleStoreQuery } from "./MemoryCommandRuntimeParts/handleStoreQuery.jsx";
-MemoryCommandRuntimeSection2 = {
-  n: ({
+const MemoryCommandRuntime_n = ({
+  store,
+  scopes
+}) => {
+  if (!scopes || 0 === scopes.length) return "";
+  let n = w(scopes),
+    s = n.includes("agent"),
+    a = n.includes("project"),
+    l = [`Available scopes: ${n.join(", ")}. This is the complete list for this chat; a project or agent name cannot enable an unlisted scope.`];
+  return s && l.push('- agent = only this agent across chats; use for "only you" or agent-specific preferences, not broadly applicable preferences for every chat.'), a && l.push("- project = this project across chats and agents; use for project-specific context."), n.includes("global") && l.push('- global = every chat and agent; use for broadly applicable facts or preferences. "In every chat", "in all chats", and "for all future chats" mean global unless the user restricts them to a particular agent or project.'), l.push("- Match scope to relevance and user restrictions, not the order of the available scopes. If scope is unclear, skip proactive saves or clarify explicit requests.", "- If the requested scope is not listed, explain that it is unavailable and make no memory changes. Never substitute global for agent-only or project-only requests, even with a note restricting its use. For an unavailable move destination, leave the source unchanged; do not ask for a name as though that would enable the scope.", "- Move memories only on explicit request, using separate tool turns: (1) read the source and any related destination page; (2) add or edit the destination, preserving all facts; (3) wait for the destination tool result with ok=true, then delete the source in the NEXT turn. Never issue destination save and source delete together, even if the save is listed first. If the save fails, keep the source. A move creates or uses a different memory ID."), ["<MEMORY_CONTEXT>\n<MEMORY_INSTRUCTIONS>", E, "", l.join("\n"), "</MEMORY_INSTRUCTIONS>\n<MEMORY_INDEX>", (({
+    store: e,
+    scopes: t,
+    budget = r
+  }) => {
+    let s = f({
+        store: e,
+        scopes: t
+      }).sort((e, t) => new Date(t.updatedAt) - new Date(e.updatedAt)).map(MemoryCommandRuntimeView),
+      a = "",
+      l = 0,
+      c = 0;
+    for (let e of s) {
+      if (l + e.length + 1 > budget) break;
+      a += (a ? "\n" : "") + e, l += e.length + 1, c += 1;
+    }
+    let d = s.length - c;
+    return d > 0 && (a += (a ? "\n" : "") + `<MORE count="${d}" tool="${i}" command="${o.SEARCH}" />`), a;
+  })({
     store,
     scopes
-  }) => {
-    if (!scopes || 0 === scopes.length) return "";
-    let n = w(scopes),
-      s = n.includes("agent"),
-      a = n.includes("project"),
-      l = [`Available scopes: ${n.join(", ")}. This is the complete list for this chat; a project or agent name cannot enable an unlisted scope.`];
-    return s && l.push('- agent = only this agent across chats; use for "only you" or agent-specific preferences, not broadly applicable preferences for every chat.'), a && l.push("- project = this project across chats and agents; use for project-specific context."), n.includes("global") && l.push('- global = every chat and agent; use for broadly applicable facts or preferences. "In every chat", "in all chats", and "for all future chats" mean global unless the user restricts them to a particular agent or project.'), l.push("- Match scope to relevance and user restrictions, not the order of the available scopes. If scope is unclear, skip proactive saves or clarify explicit requests.", "- If the requested scope is not listed, explain that it is unavailable and make no memory changes. Never substitute global for agent-only or project-only requests, even with a note restricting its use. For an unavailable move destination, leave the source unchanged; do not ask for a name as though that would enable the scope.", "- Move memories only on explicit request, using separate tool turns: (1) read the source and any related destination page; (2) add or edit the destination, preserving all facts; (3) wait for the destination tool result with ok=true, then delete the source in the NEXT turn. Never issue destination save and source delete together, even if the save is listed first. If the save fails, keep the source. A move creates or uses a different memory ID."), ["<MEMORY_CONTEXT>\n<MEMORY_INSTRUCTIONS>", E, "", l.join("\n"), "</MEMORY_INSTRUCTIONS>\n<MEMORY_INDEX>", (({
-      store: e,
-      scopes: t,
-      budget = r
-    }) => {
-      let s = f({
-          store: e,
-          scopes: t
-        }).sort((e, t) => new Date(t.updatedAt) - new Date(e.updatedAt)).map(MemoryCommandRuntimeView),
-        a = "",
-        l = 0,
-        c = 0;
-      for (let e of s) {
-        if (l + e.length + 1 > budget) break;
-        a += (a ? "\n" : "") + e, l += e.length + 1, c += 1;
-      }
-      let d = s.length - c;
-      return d > 0 && (a += (a ? "\n" : "") + `<MORE count="${d}" tool="${i}" command="${o.SEARCH}" />`), a;
-    })({
-      store,
-      scopes
-    }) || "(no memories yet)", "</MEMORY_INDEX>\n</MEMORY_CONTEXT>"].join("\n");
-  },
-  D: handleStoreQuery
+  }) || "(no memories yet)", "</MEMORY_INDEX>\n</MEMORY_CONTEXT>"].join("\n");
 };
 let _ = {
   uuid: a,
@@ -307,100 +299,98 @@ let _ = {
     }
   }]
 };
-MemoryCommandRuntimeSection1 = {
-  N: _,
-  e: ({
-    allowedScopes
-  }) => ({
-    ..._,
-    overviewMarkdown: "Built-in memory commands.",
-    isServerPlugin: false,
-    system: true,
-    hideUsageInUserConversation: false,
-    outputType: "respond_to_ai",
-    pluginFunctions: [{
-      ..._.pluginFunctions[0],
-      openaiSpec: {
-        name: i,
-        description: `Manage saved Markdown memories. Call command="${o.HELP}" for command instructions, parameters, page format and limits. Follow MEMORY_INSTRUCTIONS.`,
-        parameters: {
-          type: "object",
-          required: ["command"],
-          properties: {
-            command: {
-              type: "string",
-              enum: Object.values(o)
-            },
-            id: {
-              type: "string",
-              description: `Memory ID for ${o.READ}, ${o.EDIT} or ${o.DELETE}.`
-            },
-            query: {
-              type: "string",
-              description: `Required for ${o.SEARCH}; literal case-insensitive substring.`
-            },
-            scope: {
-              type: "string",
-              enum: allowedScopes,
-              description: `Required for ${o.ADD}; optional ${o.SEARCH} filter.`
-            },
-            from: {
-              type: "integer",
-              minimum: 1,
-              description: `First line for ${o.READ} (default 1).`
-            },
-            to: {
-              type: "integer",
-              minimum: 1,
-              description: `Last inclusive line for ${o.READ} (default from + 999).`
-            },
-            detail: {
-              type: "string",
-              description: `Required for ${o.ADD}: Markdown page with YAML title and description frontmatter.`
-            },
-            edits: {
-              type: "array",
-              minItems: 1,
-              description: `Required for ${o.EDIT}: ordered exact replacements in the page, including frontmatter.`,
-              items: {
-                type: "object",
-                required: ["oldText", "newText"],
-                properties: {
-                  oldText: {
-                    type: "string"
-                  },
-                  newText: {
-                    type: "string"
-                  }
+const MemoryCommandRuntime_e = ({
+  allowedScopes
+}) => ({
+  ..._,
+  overviewMarkdown: "Built-in memory commands.",
+  isServerPlugin: false,
+  system: true,
+  hideUsageInUserConversation: false,
+  outputType: "respond_to_ai",
+  pluginFunctions: [{
+    ..._.pluginFunctions[0],
+    openaiSpec: {
+      name: i,
+      description: `Manage saved Markdown memories. Call command="${o.HELP}" for command instructions, parameters, page format and limits. Follow MEMORY_INSTRUCTIONS.`,
+      parameters: {
+        type: "object",
+        required: ["command"],
+        properties: {
+          command: {
+            type: "string",
+            enum: Object.values(o)
+          },
+          id: {
+            type: "string",
+            description: `Memory ID for ${o.READ}, ${o.EDIT} or ${o.DELETE}.`
+          },
+          query: {
+            type: "string",
+            description: `Required for ${o.SEARCH}; literal case-insensitive substring.`
+          },
+          scope: {
+            type: "string",
+            enum: allowedScopes,
+            description: `Required for ${o.ADD}; optional ${o.SEARCH} filter.`
+          },
+          from: {
+            type: "integer",
+            minimum: 1,
+            description: `First line for ${o.READ} (default 1).`
+          },
+          to: {
+            type: "integer",
+            minimum: 1,
+            description: `Last inclusive line for ${o.READ} (default from + 999).`
+          },
+          detail: {
+            type: "string",
+            description: `Required for ${o.ADD}: Markdown page with YAML title and description frontmatter.`
+          },
+          edits: {
+            type: "array",
+            minItems: 1,
+            description: `Required for ${o.EDIT}: ordered exact replacements in the page, including frontmatter.`,
+            items: {
+              type: "object",
+              required: ["oldText", "newText"],
+              properties: {
+                oldText: {
+                  type: "string"
+                },
+                newText: {
+                  type: "string"
                 }
               }
             }
           }
         }
       }
-    }]
-  }),
-  S: ({
-    store,
-    params,
-    scopes,
-    allowedScopes,
-    sourceChatID,
-    agentID,
-    projectID
-  }) => {
-    let d,
-      u = "string" == typeof params ? JSON.parse(params) : params;
-    if (!u || "object" != typeof u || Array.isArray(u)) throw Error("Memory command parameters must be an object.");
-    let {
-        command
-      } = u,
-      m = f({
-        store,
-        scopes
-      });
-    if (command === o.HELP) return {
-      content: `Call ${i} with command and its parameters at the top level.
+    }
+  }]
+});
+const MemoryCommandRuntime_S = ({
+  store,
+  params,
+  scopes,
+  allowedScopes,
+  sourceChatID,
+  agentID,
+  projectID
+}) => {
+  let d,
+    u = "string" == typeof params ? JSON.parse(params) : params;
+  if (!u || "object" != typeof u || Array.isArray(u)) throw Error("Memory command parameters must be an object.");
+  let {
+      command
+    } = u,
+    m = f({
+      store,
+      scopes
+    });
+  if (command === o.HELP) return {
+    content: `Call ${i} with command and its parameters at the top level.
 - ${o.HELP}: no other parameters. Returns these instructions.
 - ${o.SEARCH}: query (required non-empty string), scope (optional). Searches titles and pages by literal case-insensitive substring. Results include IDs and numbered snippets; line numbers match ${o.READ}.
 - ${o.READ}: id (required), from (default 1), to (default from + 999). Lines are 1-based and inclusive, including frontmatter. Returns at most 1000 lines; use totalLines and to to continue reading.
@@ -418,117 +408,122 @@ description: "Food allergies and preferred alternatives."
 - User avoids shellfish.
 
 Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual IDs from the index/${o.SEARCH}/${o.ADD} result, never guessed titles or IDs. Only link entries accessible in the current scopes; links do not grant access to other scopes. Follow links with ${o.READ} when relevant.`
-    };
-    if (command === o.SEARCH) {
-      if ("string" != typeof u.query || !u.query.trim()) throw Error("query is required.");
-      if (void 0 !== u.scope && !allowedScopes.includes(u.scope)) throw Error("Search scope is unavailable.");
-      let e = handleStoreQuery({
-        store: m,
-        query: u.query,
-        scope: u.scope
-      });
-      return {
-        content: JSON.stringify({
-          matches: e,
-          count: e.length
-        })
-      };
-    }
-    if (command === o.ADD) {
-      let scope = u.scope;
-      if (!allowedScopes.includes(scope)) throw Error(`scope is required and must be one of: ${allowedScopes.join(", ")}`);
-      let r = "agent" === scope ? agentID : "project" === scope ? projectID : null;
-      if ("global" !== scope && !r) throw Error(`No ${scope} in this chat for ${scope}-scoped memory`);
-      d = handleStoreDetail({
-        store,
-        detail: u.detail,
-        scope,
-        entityID: r,
-        sourceChatID
-      });
-    } else if ([o.READ, o.EDIT, o.DELETE].includes(command)) {
-      if ("string" != typeof u.id || !u.id) throw Error("id is required.");
-      let t = handleStore({
-        store: m,
-        id: u.id
-      });
-      if (!t) throw Error(`Memory not found: ${u.id}`);
-      if (command === o.READ) return {
-        content: (({
-          store: e,
-          params: t
-        }) => {
-          let r = handleStore({
-            store: e,
-            id: t.id
-          });
-          if (!r) throw Error(`Memory not found: ${t.id}`);
-          let n = t.from ?? 1,
-            i = t.to ?? n + 1e3 - 1;
-          if (!Number.isInteger(n) || !Number.isInteger(i) || n < 1 || i < n) throw Error("`from` and `to` must be 1-based line numbers with from <= to.");
-          let o = r.memory.detail.split("\n");
-          if (n > o.length) throw Error(`\`from\` ${n} is past the end of the detail (${o.length} lines).`);
-          let s = Math.min(i, n + 1e3 - 1, o.length);
-          return JSON.stringify({
-            id: r.memory.id,
-            title: c(r.memory).title,
-            from: n,
-            to: s,
-            totalLines: o.length,
-            truncated: s < Math.min(i, o.length),
-            content: o.slice(n - 1, s).map((e, t) => `${n + t}|${e}`).join("\n")
-          });
-        })({
-          store: m,
-          params: u
-        })
-      };
-      d = command === o.EDIT ? handleStoreDetail2({
-        store,
-        id: u.id,
-        detail: (({
-          detail,
-          edits
-        }) => {
-          if (!Array.isArray(edits) || 0 === edits.length) throw Error("`edits` must be a non-empty array of {oldText, newText} objects.");
-          let r = detail;
-          for (let e = 0; e < edits.length; e++) {
-            let {
-                oldText,
-                newText
-              } = edits[e] || {},
-              a = `Edit #${e + 1}`;
-            if ("string" != typeof oldText || "string" != typeof newText) throw Error(`${a} must have string \`oldText\` and \`newText\` properties.`);
-            if (!oldText.length) throw Error(`${a} has an empty \`oldText\`. Provide a non-empty substring to match.`);
-            let l = r.indexOf(oldText);
-            if (-1 === l) throw Error(`${a}: \`oldText\` was not found in the memory page. Call ${i} with command="${o.READ}" and copy exact text without line-number prefixes.`);
-            if (l !== r.lastIndexOf(oldText)) throw Error(`${a}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`);
-            r = r.slice(0, l) + newText + r.slice(l + oldText.length);
-          }
-          return r;
-        })({
-          detail: t.memory.detail,
-          edits: u.edits
-        })
-      }) : handleStore2({
-        store,
-        id: u.id
-      });
-    } else throw Error(`Unknown memory command "${command}". Use ${Object.values(o).join(", ")}.`);
+  };
+  if (command === o.SEARCH) {
+    if ("string" != typeof u.query || !u.query.trim()) throw Error("query is required.");
+    if (void 0 !== u.scope && !allowedScopes.includes(u.scope)) throw Error("Search scope is unavailable.");
+    let e = handleStoreQuery({
+      store: m,
+      query: u.query,
+      scope: u.scope
+    });
     return {
-      ...d,
-      action: {
-        [o.ADD]: "add",
-        [o.EDIT]: "update",
-        [o.DELETE]: "delete"
-      }[command],
       content: JSON.stringify({
-        ok: true,
-        id: d.memory.id,
-        title: c(d.memory).title
+        matches: e,
+        count: e.length
       })
     };
   }
-}, MemoryCommandRuntimeApi = {};
-export { MemoryCommandRuntimeApi, MemoryCommandRuntimeSection1, MemoryCommandRuntimeSection2, MemoryCommandRuntimeSection3, MemoryCommandRuntimeSection4, MemoryCommandRuntimeSection5 };
+  if (command === o.ADD) {
+    let scope = u.scope;
+    if (!allowedScopes.includes(scope)) throw Error(`scope is required and must be one of: ${allowedScopes.join(", ")}`);
+    let r = "agent" === scope ? agentID : "project" === scope ? projectID : null;
+    if ("global" !== scope && !r) throw Error(`No ${scope} in this chat for ${scope}-scoped memory`);
+    d = handleStoreDetail({
+      store,
+      detail: u.detail,
+      scope,
+      entityID: r,
+      sourceChatID
+    });
+  } else if ([o.READ, o.EDIT, o.DELETE].includes(command)) {
+    if ("string" != typeof u.id || !u.id) throw Error("id is required.");
+    let t = handleStore({
+      store: m,
+      id: u.id
+    });
+    if (!t) throw Error(`Memory not found: ${u.id}`);
+    if (command === o.READ) return {
+      content: (({
+        store: e,
+        params: t
+      }) => {
+        let r = handleStore({
+          store: e,
+          id: t.id
+        });
+        if (!r) throw Error(`Memory not found: ${t.id}`);
+        let n = t.from ?? 1,
+          i = t.to ?? n + 1e3 - 1;
+        if (!Number.isInteger(n) || !Number.isInteger(i) || n < 1 || i < n) throw Error("`from` and `to` must be 1-based line numbers with from <= to.");
+        let o = r.memory.detail.split("\n");
+        if (n > o.length) throw Error(`\`from\` ${n} is past the end of the detail (${o.length} lines).`);
+        let s = Math.min(i, n + 1e3 - 1, o.length);
+        return JSON.stringify({
+          id: r.memory.id,
+          title: c(r.memory).title,
+          from: n,
+          to: s,
+          totalLines: o.length,
+          truncated: s < Math.min(i, o.length),
+          content: o.slice(n - 1, s).map((e, t) => `${n + t}|${e}`).join("\n")
+        });
+      })({
+        store: m,
+        params: u
+      })
+    };
+    d = command === o.EDIT ? handleStoreDetail2({
+      store,
+      id: u.id,
+      detail: (({
+        detail,
+        edits
+      }) => {
+        if (!Array.isArray(edits) || 0 === edits.length) throw Error("`edits` must be a non-empty array of {oldText, newText} objects.");
+        let r = detail;
+        for (let e = 0; e < edits.length; e++) {
+          let {
+              oldText,
+              newText
+            } = edits[e] || {},
+            a = `Edit #${e + 1}`;
+          if ("string" != typeof oldText || "string" != typeof newText) throw Error(`${a} must have string \`oldText\` and \`newText\` properties.`);
+          if (!oldText.length) throw Error(`${a} has an empty \`oldText\`. Provide a non-empty substring to match.`);
+          let l = r.indexOf(oldText);
+          if (-1 === l) throw Error(`${a}: \`oldText\` was not found in the memory page. Call ${i} with command="${o.READ}" and copy exact text without line-number prefixes.`);
+          if (l !== r.lastIndexOf(oldText)) throw Error(`${a}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`);
+          r = r.slice(0, l) + newText + r.slice(l + oldText.length);
+        }
+        return r;
+      })({
+        detail: t.memory.detail,
+        edits: u.edits
+      })
+    }) : handleStore2({
+      store,
+      id: u.id
+    });
+  } else throw Error(`Unknown memory command "${command}". Use ${Object.values(o).join(", ")}.`);
+  return {
+    ...d,
+    action: {
+      [o.ADD]: "add",
+      [o.EDIT]: "update",
+      [o.DELETE]: "delete"
+    }[command],
+    content: JSON.stringify({
+      ok: true,
+      id: d.memory.id,
+      title: c(d.memory).title
+    })
+  };
+};
+MemoryCommandRuntimeApi = {};
+export { MemoryCommandRuntimeApi, MemoryCommandRuntimeSection3, MemoryCommandRuntimeSection5 };
 export { l, u, p, c, UuidUtilitiesApi, n, f };
+export { MemoryCommandRuntime_l, MemoryCommandRuntime_u, i as h, a as j, s as V };
+export { c as i };
+export { f as $, handleStore2, MemoryCommandRuntime_C, MemoryCommandRuntime_g, handleGetMemoriesByEntityScopes };
+export { MemoryCommandRuntime_n };
+export { _ as N, MemoryCommandRuntime_e, MemoryCommandRuntime_S };

@@ -1,13 +1,11 @@
 import { ToolboxSection11 as ToolboxSection11Import } from "./Toolbox.jsx";
-import { ToolboxSection14 as ToolboxSection14Import } from "./Toolbox.jsx";
-import { ToolboxSection9 as ToolboxSection9Import } from "./Toolbox.jsx";
+import { i as Toolbox_i } from "./Toolbox.jsx";
+import { f as Toolbox_f } from "./Toolbox.jsx";
+import { j as Toolbox_j, H as Toolbox_H } from "./Toolbox.jsx";
 import { ToolboxSection10 as ToolboxSection10Import } from "./Toolbox.jsx";
 import "./providers/UsageLimitUtilities.jsx";
-let ToolboxPayloadsApi;
-let ToolboxPayloadsSection2;
 let ToolboxPayloadsSection1;
-var ToolboxSection11 = ToolboxSection11Import,
-  ToolboxSection14 = ToolboxSection14Import;
+var ToolboxSection11 = ToolboxSection11Import;
 let u = {
   papaparse: () => fetch("/payloads/100703.json").then(r => r.json()).then(value => ({
     default: value
@@ -39,8 +37,8 @@ let u = {
 };
 async function c(o = []) {
   if (!Array.isArray(o) || o.some(o => "string" != typeof o)) throw Error("libraries must be an array of library names.");
-  let s = o.filter(o => !ToolboxSection14.f.includes(o));
-  if (s.length) throw Error(`Unsupported Toolbox libraries: ${s.join(", ")}. Available libraries: ${ToolboxSection14.f.join(", ")}.`);
+  let s = o.filter(o => !Toolbox_f.includes(o));
+  if (s.length) throw Error(`Unsupported Toolbox libraries: ${s.join(", ")}. Available libraries: ${Toolbox_f.join(", ")}.`);
   if (new Set(o).size !== o.length) throw Error("libraries must not contain duplicate names.");
   return (await Promise.all(o.map(o => u[o]()))).flatMap(({
     default: o
@@ -50,8 +48,7 @@ async function c(o = []) {
     code: o.code
   }]);
 }
-var ToolboxSection9 = ToolboxSection9Import,
-  ToolboxSection10 = ToolboxSection10Import;
+var ToolboxSection10 = ToolboxSection10Import;
 let m = {
   numpy: () => fetch("/payloads/586318.json").then(r => r.json()).then(value => ({
     default: value
@@ -113,15 +110,15 @@ async function handleFunctionNameParams({
 }) {
   if (functionName === ToolboxSection11.h.id) return {
     language: "javascript",
-    code: ToolboxSection11.i,
+    code: Toolbox_i,
     params: {
       code: params.code
     },
     libraries: await c(params.libraries)
   };
-  if (functionName === ToolboxSection9.j.id) return {
+  if (functionName === Toolbox_j.id) return {
     language: "python",
-    code: ToolboxSection9.H,
+    code: Toolbox_H,
     params: {
       code: params.code,
       packages: params.packages || []
@@ -130,37 +127,36 @@ async function handleFunctionNameParams({
   };
   throw Error(`Unsupported Toolbox function: ${functionName}`);
 }
-ToolboxPayloadsApi = {
-  f: handleFunctionNameParams
-};
 let f = o => `${(3 * o / 4 / 1e6).toFixed(1)} MB`;
-ToolboxPayloadsSection2 = {
-  Z: function ({
-    attachmentsLength,
-    executionLength,
-    maxRequestLength
-  }) {
-    if (executionLength + attachmentsLength <= maxRequestLength) return;
-    let u = Math.max(0, maxRequestLength - executionLength),
-      c = Error(`The selected attachments are too large for one Toolbox call. They total about ${f(attachmentsLength)}, but this call can accept at most ${f(u)} of attachments; the selected libraries or packages share the same request limit. Select fewer or smaller attachments per call, request only libraries or packages that are not already loaded in the session, or ask the user for a smaller file.`);
-    throw c.code = "ATTACHMENTS_TOO_LARGE", c;
-  },
-  K: o => 4 * Math.ceil(o / 3) + 128,
-  Q: o => o.code.length + JSON.stringify(o.params).length + o.libraries.reduce((o, s) => o + s.code.length + 3, 0),
-  d: ({
-    runsOnServer
-  }) => (runsOnServer ? 0x6400000 : 0x10000000) - 4194304
-};
+function ToolboxPayloads_Z({
+  attachmentsLength,
+  executionLength,
+  maxRequestLength
+}) {
+  if (executionLength + attachmentsLength <= maxRequestLength) return;
+  let u = Math.max(0, maxRequestLength - executionLength),
+    c = Error(`The selected attachments are too large for one Toolbox call. They total about ${f(attachmentsLength)}, but this call can accept at most ${f(u)} of attachments; the selected libraries or packages share the same request limit. Select fewer or smaller attachments per call, request only libraries or packages that are not already loaded in the session, or ask the user for a smaller file.`);
+  throw c.code = "ATTACHMENTS_TOO_LARGE", c;
+}
+const ToolboxPayloads_K = o => 4 * Math.ceil(o / 3) + 128;
+const ToolboxPayloads_Q = o => o.code.length + JSON.stringify(o.params).length + o.libraries.reduce((o, s) => o + s.code.length + 3, 0);
+const ToolboxPayloads_d = ({
+  runsOnServer
+}) => (runsOnServer ? 0x6400000 : 0x10000000) - 4194304;
 let y = new Set(["http:", "https:"]);
-ToolboxPayloadsSection1 = {
-  f: o => {
-    let s;
-    try {
-      s = new URL(o);
-    } catch {
-      return "[invalid URL]";
-    }
-    return y.has(s.protocol) ? `${s.origin}${s.pathname}` : `[${s.protocol} URL]`;
+const ToolboxPayloads_f = o => {
+  let s;
+  try {
+    s = new URL(o);
+  } catch {
+    return "[invalid URL]";
   }
+  return y.has(s.protocol) ? `${s.origin}${s.pathname}` : `[${s.protocol} URL]`;
 };
-export { ToolboxPayloadsSection1, ToolboxPayloadsSection2, ToolboxPayloadsApi };
+ToolboxPayloadsSection1 = {
+  f: ToolboxPayloads_f
+};
+export { ToolboxPayloadsSection1 };
+export { handleFunctionNameParams };
+export { ToolboxPayloads_Q, ToolboxPayloads_d, ToolboxPayloads_Z, ToolboxPayloads_K };
+export { ToolboxPayloads_f };

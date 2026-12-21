@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const VercelGatewayModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { VercelGatewayModelsApi };
+const VercelGatewayModels = t.exports;
+export { VercelGatewayModels as default };

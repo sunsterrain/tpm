@@ -6,8 +6,10 @@ const exports = t.exports;
 t.exports = {
   messages: catalogData
 };
+const English = t.exports;
 const EnglishApi = {
   ...t.exports,
-  default: t.exports
+  default: English
 };
 export { EnglishApi };
+export { English as default };

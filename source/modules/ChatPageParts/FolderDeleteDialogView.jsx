@@ -1,5 +1,8 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, DialogApi, ExamplesFolderLocalizationApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { ExamplesFolderLocalization_b } from "../chat/ExamplesFolderLocalization.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { Trans } from "@lingui/react";
 export function FolderDeleteDialogView({
   open,
   setOpen,
@@ -16,18 +19,18 @@ export function FolderDeleteDialogView({
       subfoldersCount: 0
     },
     l = null;
-  return subfoldersCount > 0 && chatsCount > 0 ? l = <Translation.O id={"8oH0sZ"} values={{
+  return subfoldersCount > 0 && chatsCount > 0 ? l = <Trans id={"8oH0sZ"} values={{
     subfoldersCount,
     chatsCount
-  }} /> : subfoldersCount > 0 ? l = <Translation.O id={"Uk3MeX"} values={{
+  }} /> : subfoldersCount > 0 ? l = <Trans id={"Uk3MeX"} values={{
     subfoldersCount
-  }} /> : chatsCount > 0 && (l = <Translation.O id={"l_Y5BD"} values={{
+  }} /> : chatsCount > 0 && (l = <Trans id={"l_Y5BD"} values={{
     chatsCount
-  }} />), <DialogApi.f data-element-id={"folder-delete-dialog"} showCloseButton={false} open={open} setOpen={setOpen}>
+  }} />), <Dialog_f data-element-id={"folder-delete-dialog"} showCloseButton={false} open={open} setOpen={setOpen}>
         {<div className={"flex flex-col space-y-2"}>
             {[<span className={"text-center text-base"}>
-                {<Translation.O id={"iByrXX"} values={{
-          0: (0, ExamplesFolderLocalizationApi.b)(folder)
+                {<Trans id={"iByrXX"} values={{
+          0: ExamplesFolderLocalization_b(folder)
         }} components={{
           0: <br />,
           1: <b />
@@ -37,10 +40,10 @@ export function FolderDeleteDialogView({
               </div>, <ThemedButton data-element-id={"folder-delete-confirm-button"} onClick={() => {
         onConfirmed && onConfirmed(), setOpen(false);
       }} theme={"red"} className={"w-full cursor-default"}>
-                {<Translation.O id={"cnGeoo"} />}
+                {<Trans id={"cnGeoo"} />}
               </ThemedButton>, <ThemedButton data-element-id={"folder-delete-cancel-button"} onClick={() => setOpen(false)} theme={"transparent"} className={"w-full cursor-default"}>
-                {<Translation.O id={"dEgA5A"} />}
+                {<Trans id={"dEgA5A"} />}
               </ThemedButton>]}
           </div>}
-      </DialogApi.f>;
+      </Dialog_f>;
 }

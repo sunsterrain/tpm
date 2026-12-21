@@ -1,5 +1,6 @@
 import * as React from "react";
-import { IntersectionObserverUtilitiesApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { IntersectionObserverUtilities_E } from "../ui/IntersectionObserverUtilities.jsx";
 export function ForceRenderView({
   children,
   className,
@@ -11,7 +12,7 @@ export function ForceRenderView({
     {
       ref,
       inView
-    } = (0, IntersectionObserverUtilitiesApi.E)({
+    } = IntersectionObserverUtilities_E({
       threshold: 0,
       rootMargin: "200px 0px 200px 0px"
     });

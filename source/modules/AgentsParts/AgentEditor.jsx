@@ -5,7 +5,24 @@ import { renderAgentHeader } from "./AgentEditorViews/AgentHeader.jsx";
 import { renderAgentIdentity } from "./AgentEditorViews/AgentIdentity.jsx";
 import { renderAgentsEditorAssignPluginsCheckbox } from "./AgentEditorViews/AgentsEditorAssignPluginsCheckbox.jsx";
 import { renderAgentMemory } from "./AgentEditorViews/AgentMemory.jsx";
-import { LinguiReact, ModelResponseApi, tR, tM, ChatUtilitiesSection1, ChatUtilitiesApi, useModelToAutoFillCharacter, ChatRuntimeContextApi, UuidUtilitiesApi, ChatStorageSection8, ReactHotToast, e8, tL, ApplicationConstantsApi, ReactIconsStrokePackApi, DynamicContextEndpointEditorSection1, AgentsView, PluginIconApi, AgentsView2, ReactIconsLargeSolidPackApi, ReactTextareaAutosize, PromptTagsInputApi, ModelParametersEditorApi, handleTagsOrgUserGroups, UsageLimitUtilitiesSection1 } from "../Agents.jsx";
+import { tR, tM, ChatUtilitiesApi, useModelToAutoFillCharacter, e8, tL, AgentsView, AgentsView2, handleTagsOrgUserGroups } from "../Agents.jsx";
+import { UsageLimitUtilities_p } from "../providers/UsageLimitUtilities.jsx";
+import { ModelParametersEditor_f } from "../providers/ModelParametersEditor.jsx";
+import { PromptTagsInput_f } from "../agents/PromptTagsInput.jsx";
+import { ReactIconsLargeSolidPack_G, ReactIconsLargeSolidPack_B } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { DynamicContextEndpointEditor_o } from "../agents/DynamicContextEndpointEditor.jsx";
+import { ReactIconsStrokePack_Q } from "../icons/ReactIconsStrokePack.jsx";
+import { ApplicationConstants_r } from "../state/ApplicationConstants.jsx";
+import { y as ChatStorage_y } from "../ChatStorage.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { rg as ChatUtilities_rg, defaultModelParameters, tryParseJson, getMessageText, joinClassNames, parameterGroups } from "../ChatUtilities.jsx";
+import { Z as ChatUtilities_Z } from "../ChatUtilities.jsx";
+import { useGenerator } from "../ModelResponse.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
+import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import * as React from "react";
 import { MagicWandIcon } from "./MagicWandIcon.jsx";
 import * as HeadlessuiReact2 from "@headlessui/react";
@@ -50,10 +67,10 @@ export function AgentEditor({
   let {
       i18n,
       _: D
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     {
       getSimpleCompletion
-    } = (0, ModelResponseApi.f)(),
+    } = useGenerator(),
     B = !!character,
     [F, U] = React.useState(character?.title || tR.title),
     [H, V] = React.useState(character?.avatarURL || tM()),
@@ -90,13 +107,13 @@ export function AgentEditor({
       return {
         modelTools: e.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType),
         mcp: e.filter(e => "PLUGIN_TYPE_MCP" === e.pluginType || "PLUGIN_TYPE_MCP_HTTP" === e.pluginType),
-        skills: e.filter(e => (0, ChatUtilitiesSection1.Z)(e)),
-        plugins: e.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && !(0, ChatUtilitiesSection1.Z)(e)).sort((e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin))
+        skills: e.filter(e => ChatUtilities_Z(e)),
+        plugins: e.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && !ChatUtilities_Z(e)).sort((e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin))
       };
     }, [allPlugins]),
     [enabled4, setEnabled4] = React.useState(character?.isEnforceSpeechSettings || tR.isEnforceSpeechSettings),
     [speechSettings, setSpeechSettings] = React.useState(character?.speechSettings || {
-      ...ChatUtilitiesApi.rg,
+      ...ChatUtilities_rg,
       speechSource: "elevenlabs"
     }),
     [enabled5, setEnabled5] = React.useState(character?.isEnforceModelParameters || tR.isEnforceModelParameters),
@@ -104,7 +121,7 @@ export function AgentEditor({
       ...e,
       ...t
     }), {
-      ...ChatUtilitiesApi.defaultModelParameters,
+      ...defaultModelParameters,
       ...character?.modelParameters
     }),
     [tg, tf] = React.useState(character ? character.trainingDataAcessibility : tR.trainingDataAcessibility),
@@ -123,7 +140,7 @@ export function AgentEditor({
     inputRef = React.useRef(null),
     textareaRef = React.useRef(null),
     tV = React.useRef(null),
-    tQ = (0, ChatRuntimeContextApi.s)().userCanUse("fillContentWithAI"),
+    tQ = ChatRuntimeContext_s().userCanUse("fillContentWithAI"),
     tW = showModelSection || character?.trainingFiles?.length > 0;
   React.useEffect(() => {
     inputRef.current?.focus();
@@ -166,7 +183,7 @@ export function AgentEditor({
         let s,
           i = e.metadata?.memoryBlobURL;
         if (!i) return e;
-        let a = e.metadata?.localBlobID || e.id || (0, UuidUtilitiesApi.f)(),
+        let a = e.metadata?.localBlobID || e.id || UuidUtilities_f2(),
           l = e.metadata?.name || D({
             id: "-K1Lj4"
           });
@@ -192,7 +209,7 @@ export function AgentEditor({
             }
           })
         };
-        return await (0, ChatStorageSection8.y)({
+        return await ChatStorage_y({
           id: a,
           blob: s
         }), t.push(i), {
@@ -215,16 +232,16 @@ export function AgentEditor({
       });
     },
     tq = async () => {
-      if (!F || !Y) return void ReactHotToast.c.error(D({
+      if (!F || !Y) return void toast.error(D({
         id: "Q9vh8b"
       }));
-      if (limits.some(e8)) return void ReactHotToast.c.error(D({
+      if (limits.some(e8)) return void toast.error(D({
         id: "nNcJGb"
       }));
-      if (H && !H.startsWith("http://") && !H.startsWith("https://")) return void ReactHotToast.c.error(D({
+      if (H && !H.startsWith("http://") && !H.startsWith("https://")) return void toast.error(D({
         id: "NI0r0N"
       }));
-      if ((dynamicContextEndpoints || []).some(e => !e.name || e?.source !== "static" && !e.url)) return void ReactHotToast.c.error(D({
+      if ((dynamicContextEndpoints || []).some(e => !e.name || e?.source !== "static" && !e.url)) return void toast.error(D({
         id: "NdMF3Q"
       }));
       try {
@@ -238,20 +255,20 @@ export function AgentEditor({
       } catch (error) {
         console.error("Error adding character:", error);
         let e = error.userMessage || i18n._(tL);
-        ReactHotToast.c.error(e);
+        toast.error(e);
       }
     },
     tJ = async () => {
-      if (!F || !Y) return void ReactHotToast.c.error(D({
+      if (!F || !Y) return void toast.error(D({
         id: "Q9vh8b"
       }));
-      if (limits.some(e8)) return void ReactHotToast.c.error(D({
+      if (limits.some(e8)) return void toast.error(D({
         id: "nNcJGb"
       }));
-      if (H && !H.startsWith("http://") && !H.startsWith("https://") && !H.startsWith("/assets/ai-characters")) return void ReactHotToast.c.error(D({
+      if (H && !H.startsWith("http://") && !H.startsWith("https://") && !H.startsWith("/assets/ai-characters")) return void toast.error(D({
         id: "NI0r0N"
       }));
-      if ((dynamicContextEndpoints || []).some(e => !e.name || e?.source !== "static" && !e.url)) return void ReactHotToast.c.error(D({
+      if ((dynamicContextEndpoints || []).some(e => !e.name || e?.source !== "static" && !e.url)) return void toast.error(D({
         id: "NdMF3Q"
       }));
       try {
@@ -268,7 +285,7 @@ export function AgentEditor({
       } catch (error) {
         console.error("Error updating character:", error);
         let e = error.userMessage || i18n._(tL);
-        ReactHotToast.c.error(e);
+        toast.error(e);
       }
     },
     tZ = e => {
@@ -282,7 +299,7 @@ export function AgentEditor({
       }
     },
     t$ = async e => {
-      if (!tQ) return void ReactHotToast.c.error(D({
+      if (!tQ) return void toast.error(D({
         id: "GhBsU-"
       }));
       er(true);
@@ -325,11 +342,11 @@ Only output the JSON object for the new character. Your answer must be a strictl
             modelID: t,
             messages: s
           }),
-          a = (0, ChatUtilitiesApi.tryParseJson)((0, ChatUtilitiesApi.getMessageText)(i.content));
+          a = tryParseJson(getMessageText(i.content));
         if (!a) throw console.error("Error on auto-filling content", i.content), Error("Error on auto-filling content");
         "description" === e && W(Q || a.description || ""), "system-instruction" === e && K(Y || a.instruction || ""), "welcome-message" === e && el(ea || a.welcomeMessage || "");
       } catch (error) {
-        console.error(error), ReactHotToast.c.error(i18n._(tL));
+        console.error(error), toast.error(i18n._(tL));
       } finally {
         er(false);
       }
@@ -355,19 +372,19 @@ Only output the JSON object for the new character. Your answer must be a strictl
       window.removeEventListener("beforeunload", e);
     };
   }, [t5]);
-  let t4 = [...userCategories.filter(e => !ApplicationConstantsApi.r.includes(e)), ...ApplicationConstantsApi.r].map(e => ({
+  let t4 = [...userCategories.filter(e => !ApplicationConstants_r.includes(e)), ...ApplicationConstants_r].map(e => ({
       id: e,
       name: e
     })),
     t6 = e => <fieldset data-element-id={"agents-editor-auto-fill-panel"} data-element-key={e} className={"inline-flex items-center rounded-lg disabled:opacity-50"} disabled={!F.trim() || en}>
-        {[<button data-element-id={"agents-editor-auto-fill-button"} onClick={() => t$(e)} className={(0, ChatUtilitiesApi.joinClassNames)("whitespace-nowrap h-fit relative flex gap-1 items-center rounded-s-md bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900", allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md")}>
-            {[en ? <ReactIconsStrokePackApi.Q className={"h-4 w-4 animate-spin"} /> : <MagicWandIcon className={"h-4 w-4"} />, <span>
-                {[<LinguiReact.O id={"xBo-m8"} />, tQ ? null : <span className={"ms-1"}>{"🔒"}</span>]}
+        {[<button data-element-id={"agents-editor-auto-fill-button"} onClick={() => t$(e)} className={joinClassNames("whitespace-nowrap h-fit relative flex gap-1 items-center rounded-s-md bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900", allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md")}>
+            {[en ? <ReactIconsStrokePack_Q className={"h-4 w-4 animate-spin"} /> : <MagicWandIcon className={"h-4 w-4"} />, <span>
+                {[<Trans id={"xBo-m8"} />, tQ ? null : <span className={"ms-1"}>{"🔒"}</span>]}
               </span>]}
           </button>, allowSelectModelAutoFill ? <HeadlessuiReact2 value={tF} onChange={setModelToAutoFillCharacter}>
               {<div className={"relative h-fit"}>
                   {[<HeadlessuiReact3 data-element-id={"agents-editor-auto-fill-model-button"} className={"h-fit relative flex gap-1 items-center rounded-e-md border-s border-blue-800 bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900"}>
-                      {<DynamicContextEndpointEditorSection1.o aria-hidden={"true"} className={"h-4 w-4"} />}
+                      {<DynamicContextEndpointEditor_o aria-hidden={"true"} className={"h-4 w-4"} />}
                     </HeadlessuiReact3>, <HeadlessuiReact4 data-element-id={"agents-editor-auto-fill-model-list"} transition={true} className={"absolute z-10 end-0 mt-2 h-52 w-64 overflow-auto rounded-md bg-white dark:bg-gray-800 dark:border-zinc-700 p-1 text-base shadow-lg border focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"}>
                       {tX.map(e => <HeadlessuiReact5 data-element-id={"agents-editor-auto-fill-model-item"} data-element-key={e.id} value={e.id} className={"text-sm group relative cursor-default select-none py-1.5 ps-6 pe-4 text-gray-900 dark:text-white dark:data-[focus]:bg-gray-700 data-[focus]:bg-gray-100 rounded-md transition-all"} key={e.id}>
                           {[<span className={"block truncate font-normal group-data-[selected]:font-semibold"}>
@@ -387,7 +404,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
     t8 = e => {
       let t = eN[e.id],
         s = !!t && (!t.uuid || t.uuid === e.uuid);
-      return <LabeledToggleSwitch data-element-id={"agents-editor-plugin-checkbox"} data-element-key={e.uuid || e.id} label={<span>{[<PluginIconApi.f plugin={e} />, " ", e.title]}</span>} enabled={s} setEnabled={t => {
+      return <LabeledToggleSwitch data-element-id={"agents-editor-plugin-checkbox"} data-element-key={e.uuid || e.id} label={<span>{[<PluginIcon_f plugin={e} />, " ", e.title]}</span>} enabled={s} setEnabled={t => {
         ew(s => {
           if (!t) {
             let t = {
@@ -437,7 +454,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
       {[showPreview ? <div className={"flex justify-center mb-4"}>
             {<button data-element-id={"agents-editor-preview-button"} className={"w-full border border-gray-200 rounded-xl overflow-hidden shadow-sm p-4 text-start flex items-start justify-start flex-col dark:border-gray-600"}>
                 {[<div className={"text-lg font-semibold mb-2 flex items-center justify-center space-x-2 leading-6"}>
-                    {[<ReactIconsLargeSolidPackApi.G className={"w-4 h-4"} />, <span>
+                    {[<ReactIconsLargeSolidPack_G className={"w-4 h-4"} />, <span>
                         {F || D({
               id: "abiI8L"
             })}
@@ -448,7 +465,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
           })}
                   </div>]}
               </button>}
-          </div> : null, <div className={(0, ChatUtilitiesApi.joinClassNames)(editorClassName || "overflow-y-auto", "h-full bg-white dark:bg-transparent")}>
+          </div> : null, <div className={joinClassNames(editorClassName || "overflow-y-auto", "h-full bg-white dark:bg-transparent")}>
           {[renderAgentHeader({
         editorHeaderClassName,
         H,
@@ -504,7 +521,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                           {[showModelSection ? <ReactJsxRuntime.Fragment>
                                 {[<div className={"flex flex-col gap-1"}>
                                     {[<p className={"px-2 text-sm cursor-default text-gray-500 font-semibold"}>
-                                        {<LinguiReact.O id={"MjtRXA"} />}
+                                        {<Trans id={"MjtRXA"} />}
                                       </p>, se({
                     sectionCode: "model-parameters",
                     title: allowSettingModelParameters ? D({
@@ -549,7 +566,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                             id: "Yokrq5"
                           })} enabled={enabled5} setEnabled={setEnabled5} />}
                                                     </div>, enabled5 ? <div className={"ps-4 border-s-2 dark:border-zinc-600"}>
-                                                        {<ModelParametersEditorApi.f modelParameters={modelParameters} onPatchModelParameters={setModelParameters} supportedParameters={ChatUtilitiesApi.parameterGroups.global} allowCustomParams={true} />}
+                                                        {<ModelParametersEditor_f modelParameters={modelParameters} onPatchModelParameters={setModelParameters} supportedParameters={parameterGroups.global} allowCustomParams={true} />}
                                                       </div> : null]}
                                                 </div> : null]}
                                           </ReactJsxRuntime.Fragment>
@@ -606,7 +623,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                 tZ
               }), t7(), <div className={"flex flex-col gap-1"}>
                               {[<p className={"px-2 text-sm cursor-default text-gray-500 font-semibold"}>
-                                  {<LinguiReact.O id={"TFf1iY"} />}
+                                  {<Trans id={"TFf1iY"} />}
                                 </p>, showTemporaryChatSection ? se({
                   sectionCode: "temporary-chat",
                   title: D({
@@ -639,9 +656,9 @@ Only output the JSON object for the new character. Your answer must be a strictl
                   children: <div className={"space-y-2"}>
                                       {[<div className={"flex items-center justify-between gap-3"}>
                                           {[<div className={"text-xs text-gray-500"}>
-                                              {<LinguiReact.O id={"jherDw"} />}
+                                              {<Trans id={"jherDw"} />}
                                             </div>, t6("welcome-message")]}
-                                        </div>, <ReactTextareaAutosize.f ref={tV} data-element-id={"ai-characters-welcome-message-input"} disabled={en || isUpdating} className={"block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"} rows={3} placeholder={D({
+                                        </div>, <ReactTextareaAutosizeReactTextareaAutosize ref={tV} data-element-id={"ai-characters-welcome-message-input"} disabled={en || isUpdating} className={"block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"} rows={3} placeholder={D({
                       id: "C9r-t2"
                     })} value={ea} onChange={e => el(e.target.value)} onKeyDown={tZ} />]}
                                     </div>
@@ -656,7 +673,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                   dataElementId: "ai-characters-conversation-starters",
                   children: <ReactJsxRuntime.Fragment>
                                       {[<div className={"text-xs text-gray-500"}>
-                                          {<LinguiReact.O id={"yAyOUJ"} />}
+                                          {<Trans id={"yAyOUJ"} />}
                                         </div>, <div className={"space-y-4"}>
                                           {[$.map((e, t) => <div className={"flex items-center justify-between gap-2"} key={e.id}>
                                                 {[<input data-element-id={"agents-editor-conversation-starter-input"} data-element-key={e.id} type={"text"} placeholder={D({
@@ -672,16 +689,16 @@ Only output the JSON object for the new character. Your answer must be a strictl
                             return s.splice(t, 1), s;
                           });
                         }} className={"text-red-500 font-semibold hover:underline"}>
-                                                    {<LinguiReact.O id={"t_YqKh"} />}
+                                                    {<Trans id={"t_YqKh"} />}
                                                   </ConfirmationButton>]}
                                               </div>), <button data-element-id={"agents-editor-conversation-starter-add-button"} onClick={() => {
                         X(e => [...e, {
-                          id: (0, UuidUtilitiesApi.f)(),
+                          id: UuidUtilities_f2(),
                           text: ""
                         }]);
                       }} className={"text-blue-500 font-semibold flex items-center justify-center gap-1 hover:underline"}>
-                                              {[<ReactIconsLargeSolidPackApi.B className={"w-4 h-4"} />, <span>
-                                                  {<LinguiReact.O id={"-7MTQz"} />}
+                                              {[<ReactIconsLargeSolidPack_B className={"w-4 h-4"} />, <span>
+                                                  {<Trans id={"-7MTQz"} />}
                                                 </span>]}
                                             </button>]}
                                         </div>]}
@@ -690,7 +707,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                             </div>, showUserTags || showUsageLimits || character?.id && instanceBaseURL || historyVersions?.length > 0 ? <ReactJsxRuntime.Fragment>
                                 {[t7(), <div className={"flex flex-col gap-1"}>
                                     {[<p className={"px-2 text-sm cursor-default text-gray-500 font-semibold"}>
-                                        {<LinguiReact.O id={"7FaY4u"} />}
+                                        {<Trans id={"7FaY4u"} />}
                                       </p>, showUserTags ? se({
                     sectionCode: "visibility",
                     title: D({
@@ -710,17 +727,17 @@ Only output the JSON object for the new character. Your answer must be a strictl
                         "exceptTags" === value ? ef(true) : ef(false), "all" == value ? (eo(false), ex([])) : eo(true);
                       }}>
                                                     {[<option value={"all"}>
-                                                        {<LinguiReact.O id={"tIbOVw"} />}
+                                                        {<Trans id={"tIbOVw"} />}
                                                       </option>, <option value={"onlyTags"}>
-                                                        {<LinguiReact.O id={"29GlL_"} />}
+                                                        {<Trans id={"29GlL_"} />}
                                                       </option>, <option value={"exceptTags"}>
-                                                        {<LinguiReact.O id={"wZORIX"} />}
+                                                        {<Trans id={"wZORIX"} />}
                                                       </option>]}
                                                   </select>, ed ? <div className={"space-y-3"}>
                                                       {[<div className={"font-semibold"}>
-                                                          {<LinguiReact.O id={"FLoqsu"} />}
+                                                          {<Trans id={"FLoqsu"} />}
                                                         </div>, <div className={"relative z-10"}>
-                                                          {<PromptTagsInputApi.f data-element-id={"agents-editor-user-groups-input"} tags={handleTagsOrgUserGroups({
+                                                          {<PromptTagsInput_f data-element-id={"agents-editor-user-groups-input"} tags={handleTagsOrgUserGroups({
                             tags: em,
                             orgUserGroups
                           })} setTags={ex} allowNew={false} suggestions={orgUserGroups?.map(e => ({
@@ -730,7 +747,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                             id: "H7uKqh"
                           })} />}
                                                         </div>, orgUserGroups?.length ? null : <p className={"text-red-500 text-sm mt-1"}>
-                                                            {<LinguiReact.O id={"lhVh7O"} />}
+                                                            {<Trans id={"lhVh7O"} />}
                                                           </p>]}
                                                     </div> : null]}
                                               </ReactJsxRuntime.Fragment>
@@ -745,7 +762,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                                                       {<LoadingSpinner className={"h-4 w-4"} />}
                                                     </span> : null, limits?.length > 0 ? t3(limits.length) : null]}
                                               </ReactJsxRuntime.Fragment>,
-                    children: <AdminLimitsAssignedLimitItemView limits={limits} setLimits={setLimits} orgUserGroups={orgUserGroups} entity={UsageLimitUtilitiesSection1.p.CHARACTER} entityID={character?.id} isNewEntity={!character} disabled={en || isUpdating} onLimitsFetching={() => {
+                    children: <AdminLimitsAssignedLimitItemView limits={limits} setLimits={setLimits} orgUserGroups={orgUserGroups} entity={UsageLimitUtilities_p.CHARACTER} entityID={character?.id} isNewEntity={!character} disabled={en || isUpdating} onLimitsFetching={() => {
                       tD(true);
                     }} onLimitsFetched={e => {
                       tD(false), e && character && (character.appliedLimits = e);

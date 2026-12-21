@@ -1,11 +1,13 @@
-import { LinguiReact, UsageLimitUtilitiesSection1 } from "../SettingsPanel.jsx";
+import "../SettingsPanel.jsx";
+import { UsageLimitUtilities_p } from "../providers/UsageLimitUtilities.jsx";
+import { useLingui } from "@lingui/react";
 export function EntityView({
   entity
 }) {
   let {
     i18n,
     _: l
-  } = (0, LinguiReact.z)();
+  } = useLingui();
   return <tr className={"bg-slate-50 dark:bg-white/5"}>
       {<th scope={"colgroup"} colSpan={3} className={"truncate px-3 py-3 text-start text-sm font-semibold text-slate-900 dark:text-white"}>
           {(({
@@ -15,21 +17,21 @@ export function EntityView({
         let s = (({
           entity: e,
           i18n: t
-        }) => e === UsageLimitUtilitiesSection1.p.ORG ? t._({
+        }) => e === UsageLimitUtilities_p.ORG ? t._({
           id: "2GT3Hf"
-        }) : e === UsageLimitUtilitiesSection1.p.USER ? t._({
+        }) : e === UsageLimitUtilities_p.USER ? t._({
           id: "7PzzBU"
-        }) : e === UsageLimitUtilitiesSection1.p.MODEL ? t._({
+        }) : e === UsageLimitUtilities_p.MODEL ? t._({
           id: "scu3wk"
-        }) : e === UsageLimitUtilitiesSection1.p.CHARACTER ? t._({
+        }) : e === UsageLimitUtilities_p.CHARACTER ? t._({
           id: "MnmJG1"
-        }) : e === UsageLimitUtilitiesSection1.p.PLUGIN ? t._({
+        }) : e === UsageLimitUtilities_p.PLUGIN ? t._({
           id: "fOuPPd"
         }) : void 0)({
           entity: e.entity,
           i18n: t
         });
-        return e.entity === UsageLimitUtilitiesSection1.p.ORG || e.entity === UsageLimitUtilitiesSection1.p.USER ? s : t._({
+        return e.entity === UsageLimitUtilities_p.ORG || e.entity === UsageLimitUtilities_p.USER ? s : t._({
           id: "AhaA6B",
           values: {
             typeLabel: s,

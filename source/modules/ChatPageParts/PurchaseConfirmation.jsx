@@ -1,6 +1,12 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { Translation, py, ApiErrorTranslationsApi, pw, Locale, AccountSection1, tf, tb, tg, DialogApi, ConfettiExplosion, AccountSection4, ThankYouLicenseLinkNotFoundView } from "../ChatPage.jsx";
+import { py, pw, tf, tb, tg, ConfettiExplosion, ThankYouLicenseLinkNotFoundView } from "../ChatPage.jsx";
+import { Account_e } from "../Account.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { f as Account_f } from "../Account.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 export function PurchaseConfirmation({
   verifyLicenseKey,
@@ -8,7 +14,7 @@ export function PurchaseConfirmation({
 }) {
   let {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [a, n] = React.useState(false),
     [i, r] = React.useState(false),
     [l, o] = React.useState(""),
@@ -20,7 +26,7 @@ export function PurchaseConfirmation({
     y = React.useRef(false);
   React.useEffect(() => (y.current = false, () => {
     y.current = true;
-  }), []), (0, MountEffectHook)(() => {
+  }), []), MountEffectHook(() => {
     let e = new URLSearchParams(window.location.search).get("paddle_transaction_id");
     e && (k(e), n(true));
   }, []);
@@ -49,7 +55,7 @@ export function PurchaseConfirmation({
         }
         if (t.status >= 400) {
           let e = await t.json();
-          o((0, ApiErrorTranslationsApi.f)({
+          o(handleI18nMessage({
             i18n,
             message: e.userMessage
           }) || i18n._(pw)), p(false);
@@ -67,26 +73,26 @@ export function PurchaseConfirmation({
       p(false);
     },
     N = async t => {
-      (await verifyLicenseKey(t)) ? (j(true), r(true)) : o(Locale.f._({
+      (await verifyLicenseKey(t)) ? (j(true), r(true)) : o(CoreI18n._({
         id: "lYgpBY"
       }));
     };
   return React.useEffect(() => {
-    u && (0, AccountSection1.f)("license-purchased", {
+    u && Account_f("license-purchased", {
       [tf]: tb(tf),
       [tg]: tb(tg)
     });
-  }, [u]), <DialogApi.f data-element-id={"paddle-thank-you-dialog"} wide={true} open={a} setOpen={() => {}} showCloseButton={false}>
+  }, [u]), <Dialog_f data-element-id={"paddle-thank-you-dialog"} wide={true} open={a} setOpen={() => {}} showCloseButton={false}>
         {[<h2 className={"text-center text-xl font-bold relative"}>
-            {<Translation.O id={"V5NyVB"} />}
+            {<Trans id={"V5NyVB"} />}
           </h2>, <div className={"my-2"}>
             {[d ? null : <div className={"my-2 text-center"}>
-                  {<Translation.O id={"-PVlCU"} components={{
+                  {<Trans id={"-PVlCU"} components={{
           0: <b />,
           1: <b />
         }} />}
                 </div>, <div className={"text-center flex items-center justify-center gap-2"}>
-                {x ? <div role={"status"} aria-label={Locale.f._({
+                {x ? <div role={"status"} aria-label={CoreI18n._({
           id: "yQE2r9"
         })} className={"flex items-center justify-center h-16"}>
                     {<LoadingSpinner />}
@@ -98,12 +104,12 @@ export function PurchaseConfirmation({
               {[a && i && <div className={"flex items-center justify-center z-[9999] relative"}>
                     {<ConfettiExplosion zIndex={9999} />}
                   </div>, <div className={"flex items-center justify-center gap-2 my-4"}>
-                  {[<AccountSection4.e className={"text-green-500 w-8 h-8"} />, <div className={"text-lg font-semibold"}>
-                      {<Translation.O id={"PnL_Iu"} />}
+                  {[<Account_e className={"text-green-500 w-8 h-8"} />, <div className={"text-lg font-semibold"}>
+                      {<Trans id={"PnL_Iu"} />}
                     </div>]}
                 </div>, v && u?.licenseKey ? <div className={"my-4"}>
                     {[<div className={"my-2"}>
-                        {<Translation.O id={"WW8EoW"} components={{
+                        {<Trans id={"WW8EoW"} components={{
             0: <b />
           }} />}
                       </div>, <div data-element-id={"paddle-thank-you-copy-license-key-button"} className={"text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"} onClick={() => navigator.clipboard.writeText(u?.licenseKey)}>
@@ -111,13 +117,13 @@ export function PurchaseConfirmation({
                       </div>]}
                   </div> : <div className={"text-center"}>
                     {<button data-element-id={"paddle-thank-you-view-license-key-button"} onClick={() => w(true)} className={"text-blue-500 hover:underline"}>
-                        {<Translation.O id={"P9hq9D"} />}
+                        {<Trans id={"P9hq9D"} />}
                       </button>}
                   </div>, <div className={"mt-4 text-center"}>
                   {<button data-element-id={"paddle-thank-you-continue-button"} onClick={() => {
           n(false), onActivated();
         }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"}>
-                      {[<span>{"→"}</span>, <span>{<Translation.O id={"c3b0B0"} />}</span>]}
+                      {[<span>{"→"}</span>, <span>{<Trans id={"c3b0B0"} />}</span>]}
                     </button>}
                 </div>]}
             </div> : d ? <ThankYouLicenseLinkNotFoundView onClose={() => n(false)} /> : l ? <div role={"alert"} className={"text-center text-red-500"}>
@@ -125,7 +131,7 @@ export function PurchaseConfirmation({
             </div> : x || !u ? null : <div>
               {[<div className={"my-4"}>
                   {[<div className={"my-2"}>
-                      {<Translation.O id={"WW8EoW"} components={{
+                      {<Trans id={"WW8EoW"} components={{
             0: <b />
           }} />}
                     </div>, <div data-element-id={"paddle-thank-you-copy-license-key-button"} className={"text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"} onClick={() => navigator.clipboard.writeText(u?.licenseKey)}>
@@ -135,9 +141,9 @@ export function PurchaseConfirmation({
                   {<button data-element-id={"paddle-thank-you-continue-button"} onClick={() => {
           n(false), onActivated();
         }} type={"submit"} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"}>
-                      {[<span>{"→"}</span>, <span>{<Translation.O id={"xGVfLh"} />}</span>]}
+                      {[<span>{"→"}</span>, <span>{<Trans id={"xGVfLh"} />}</span>]}
                     </button>}
                 </div>]}
             </div>]}
-      </DialogApi.f>;
+      </Dialog_f>;
 }

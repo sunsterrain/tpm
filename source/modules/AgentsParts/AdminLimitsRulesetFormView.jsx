@@ -1,7 +1,13 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { tO, LinguiReact, UuidUtilitiesApi, tS, ReactHotToast, ChatUtilitiesApi, HeadlessuiReact8, AccountFormStylesApi, UsedByLimitsView } from "../Agents.jsx";
+import { tO, tS, UsedByLimitsView } from "../Agents.jsx";
+import { AccountFormStyles_K, AccountFormStyles_k, AccountFormStyles_r } from "../ui/AccountFormStyles.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
+import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
 import { AdminLimitsRuleItemView } from "./AdminLimitsRuleItemView.jsx";
 export const AdminLimitsRulesetFormView = ({
@@ -17,7 +23,7 @@ export const AdminLimitsRulesetFormView = ({
   let {
       i18n,
       _: m
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [x, p] = React.useState(group.name),
     [rules, setRules] = React.useState(group.rules || []),
     [b, v] = React.useState(""),
@@ -31,7 +37,7 @@ export const AdminLimitsRulesetFormView = ({
           id: "K94kXQ"
         }));
         let t = {
-          id: group.id || group.tempID || (0, UuidUtilitiesApi.f)(),
+          id: group.id || group.tempID || UuidUtilities_f2(),
           name: x,
           rules: (0, tO.s)(rules)
         };
@@ -48,7 +54,7 @@ export const AdminLimitsRulesetFormView = ({
           method: "POST",
           body: JSON.stringify(t)
         })).ok) return void v(i18n._(tS));
-        ReactHotToast.U.success(m({
+        toast.success(m({
           id: "AKZN8U"
         })), onSaved?.(t);
       } catch (error) {
@@ -59,21 +65,21 @@ export const AdminLimitsRulesetFormView = ({
     };
   return <form data-element-id={"admin-limits-ruleset-form"} onSubmit={e => {
     e.preventDefault(), O();
-  }} className={(0, ChatUtilitiesApi.joinClassNames)("antialiased border border-slate-200 rounded-xl p-4 bg-white space-y-6", className)}>
-        {[title ? <HeadlessuiReact8.F as={"h3"} className={"text-2xl text-center font-semibold text-slate-900 dark:text-white"}>
+  }} className={joinClassNames("antialiased border border-slate-200 rounded-xl p-4 bg-white space-y-6", className)}>
+        {[title ? <DialogTitle as={"h3"} className={"text-2xl text-center font-semibold text-slate-900 dark:text-white"}>
               {title}
-            </HeadlessuiReact8.F> : null, <label className={"flex flex-col gap-2"}>
-            {[<span className={AccountFormStylesApi.K}>{<LinguiReact.O id={"nUY_TW"} />}</span>, <StyledTextInput data-element-id={"admin-limits-ruleset-form-name-input"} placeholder={m({
+            </DialogTitle> : null, <label className={"flex flex-col gap-2"}>
+            {[<span className={AccountFormStyles_K}>{<Trans id={"nUY_TW"} />}</span>, <StyledTextInput data-element-id={"admin-limits-ruleset-form-name-input"} placeholder={m({
         id: "nUY_TW"
       })} value={x} onChange={e => p(e.target.value)} required={true} />]}
           </label>, usedByLimits.length > 0 ? <div className={"space-y-2"}>
-              {[<p className={AccountFormStylesApi.k}>
+              {[<p className={AccountFormStyles_k}>
                   {[m({
           id: "yG8LKz",
           values: {
             usedByLimitsCount: k
           }
-        }), " ", <button data-element-id={"admin-limits-ruleset-used-by-toggle-button"} type={"button"} className={AccountFormStylesApi.r} aria-expanded={N} onClick={() => w(e => !e)}>
+        }), " ", <button data-element-id={"admin-limits-ruleset-used-by-toggle-button"} type={"button"} className={AccountFormStyles_r} aria-expanded={N} onClick={() => w(e => !e)}>
                       {N ? m({
             id: "VwziL4"
           }) : m({
@@ -82,14 +88,14 @@ export const AdminLimitsRulesetFormView = ({
                     </button>]}
                 </p>, N ? <UsedByLimitsView usedByLimits={usedByLimits} /> : null]}
             </div> : null, <div className={"space-y-2"}>
-            {[<div className={AccountFormStylesApi.K}>{<LinguiReact.O id={"4EZrJN"} />}</div>, <AdminLimitsRuleItemView rules={rules} setRules={setRules} supportedLimitTypes={supportedLimitTypes} disabled={!!j} />]}
+            {[<div className={AccountFormStyles_K}>{<Trans id={"4EZrJN"} />}</div>, <AdminLimitsRuleItemView rules={rules} setRules={setRules} supportedLimitTypes={supportedLimitTypes} disabled={!!j} />]}
           </div>, <div className={"flex flex-wrap items-center justify-end gap-2"}>
             {[b ? <p role={"alert"} className={"w-full text-sm text-red-600 dark:text-red-400"}>
                   {b}
                 </p> : null, <ThemedButton data-element-id={"admin-limits-ruleset-form-cancel-button"} disabled={!!j} onClick={onCancel} theme={"light-slate"}>
-                {<span>{<LinguiReact.O id={"dEgA5A"} />}</span>}
+                {<span>{<Trans id={"dEgA5A"} />}</span>}
               </ThemedButton>, <ThemedButton data-element-id={"admin-limits-ruleset-form-save-button"} type={"submit"} disabled={j}>
-                {["save" === j ? <LoadingSpinner /> : null, group.id ? <span>{<LinguiReact.O id={"EkH9pt"} />}</span> : <span>{<LinguiReact.O id={"tfDRzk"} />}</span>]}
+                {["save" === j ? <LoadingSpinner /> : null, group.id ? <span>{<Trans id={"EkH9pt"} />}</span> : <span>{<Trans id={"tfDRzk"} />}</span>]}
               </ThemedButton>]}
           </div>]}
       </form>;

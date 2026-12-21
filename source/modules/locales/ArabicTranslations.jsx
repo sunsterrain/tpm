@@ -6,8 +6,9 @@ const exports = o.exports;
 o.exports = {
   messages: catalogData
 };
+const ArabicTranslations = o.exports;
 const ArabicTranslationsApi = {
   ...o.exports,
-  default: o.exports
+  default: ArabicTranslations
 };
 export { ArabicTranslationsApi };

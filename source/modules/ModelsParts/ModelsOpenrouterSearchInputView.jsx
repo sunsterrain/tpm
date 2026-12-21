@@ -1,6 +1,6 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
-import { LinguiReact } from "../Models.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ModelsOpenrouterSearchInputView({
@@ -10,7 +10,7 @@ export function ModelsOpenrouterSearchInputView({
 }) {
   let {
       _: i
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [d, r] = React.useState(""),
     n = React.useMemo(() => "" === d ? models : models.filter(e => e?.title?.toLowerCase().includes(d.toLowerCase()) || e?.modelID?.toLowerCase().includes(d.toLowerCase())), [models, d]),
     u = n.length > 0 && n.every(e => selectedOrModels.includes(e));
@@ -18,7 +18,7 @@ export function ModelsOpenrouterSearchInputView({
       {[<SearchInput data-element-id={"models-openrouter-search-input"} placeholder={i({
       id: "cxgWdM"
     })} value={d} onChange={e => r(e.target.value)} />, <div className={"text-xs text-slate-600 dark:text-slate-400"}>
-          {<LinguiReact.O id={"_-P8vA"} values={{
+          {<Trans id={"_-P8vA"} values={{
         0: n.length,
         1: models.length
       }} />}
@@ -31,11 +31,11 @@ export function ModelsOpenrouterSearchInputView({
                 e.target.checked ? setSelectedOrModels(n) : setSelectedOrModels([]);
               }} />}
                         </th>, <th className={"py-2 px-4 text-start font-semibold"}>
-                          {<LinguiReact.O id={"6YtxFj"} />}
+                          {<Trans id={"6YtxFj"} />}
                         </th>, <th className={"py-2 px-4 text-start font-semibold"}>
-                          {<LinguiReact.O id={"wmnTZp"} />}
+                          {<Trans id={"wmnTZp"} />}
                         </th>, <th className={"py-2 px-4 text-start font-semibold"}>
-                          {<LinguiReact.O id={"a7u1N9"} />}
+                          {<Trans id={"a7u1N9"} />}
                         </th>]}
                     </tr>}
                 </thead>, <tbody className={"overflow-y-auto"}>
@@ -55,23 +55,23 @@ export function ModelsOpenrouterSearchInputView({
                                 {(e.contextLength || 0).toLocaleString()}
                               </div>}
                           </td>, <td className={"py-2 px-4 text-sm whitespace-nowrap text-slate-700 dark:text-slate-300"}>
-                            {e.pricePerMillionTokens ? 0 === e.pricePerMillionTokens.prompt && 0 === e.pricePerMillionTokens.completion ? <LinguiReact.O id={"2POOFK"} /> : <ReactJsxRuntime.Fragment>
+                            {e.pricePerMillionTokens ? 0 === e.pricePerMillionTokens.prompt && 0 === e.pricePerMillionTokens.completion ? <Trans id={"2POOFK"} /> : <ReactJsxRuntime.Fragment>
                                   {[<p>
-                                      {["$", e.pricePerMillionTokens.prompt.toLocaleString(), " ", <LinguiReact.O id={"JpDzEJ"} />]}
+                                      {["$", e.pricePerMillionTokens.prompt.toLocaleString(), " ", <Trans id={"JpDzEJ"} />]}
                                     </p>, <p>
-                                      {["$", e.pricePerMillionTokens.completion.toLocaleString(), " ", <LinguiReact.O id={"eUWcyZ"} />]}
+                                      {["$", e.pricePerMillionTokens.completion.toLocaleString(), " ", <Trans id={"eUWcyZ"} />]}
                                     </p>]}
-                                </ReactJsxRuntime.Fragment> : <LinguiReact.O id={"5ELsGs"} />}
+                                </ReactJsxRuntime.Fragment> : <Trans id={"5ELsGs"} />}
                           </td>]}
                       </tr>) : d ? <tr>
                       {<td colSpan={4} className={"p-4 text-slate-600 dark:text-slate-400 text-center"}>
-                          {<LinguiReact.O id={"EjHlKW"} values={{
+                          {<Trans id={"EjHlKW"} values={{
                 query: d
               }} />}
                         </td>}
                     </tr> : <tr>
                       {<td colSpan={4} className={"p-4 text-slate-600 dark:text-slate-400 text-center"}>
-                          {<LinguiReact.O id={"1xVZkL"} />}
+                          {<Trans id={"1xVZkL"} />}
                         </td>}
                     </tr>}
                 </tbody>]}

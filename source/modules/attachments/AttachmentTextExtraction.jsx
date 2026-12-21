@@ -1,16 +1,10 @@
-import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "./PresignedResourceFetch.jsx";
-import { PdfTextExtractionApi as PdfTextExtractionApiImport } from "./PdfTextExtraction.jsx";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "./AttachmentContentBuilders.jsx";
-import { FileFormatAndMimeUtilitiesApi as FileFormatAndMimeUtilitiesApiImport } from "./FileFormatAndMimeUtilities.jsx";
-import { TextRangeExtractorApi as TextRangeExtractorApiImport } from "./TextRangeExtractor.jsx";
-let AttachmentTextExtractionSection1;
+import { PresignedResourceFetch_D, E as PresignedResourceFetch_E } from "./PresignedResourceFetch.jsx";
+import { f as PdfTextExtraction_f } from "./PdfTextExtraction.jsx";
+import { AttachmentContentBuilders_F, E as AttachmentContentBuilders_E } from "./AttachmentContentBuilders.jsx";
+import { M as FileFormatAndMimeUtilities_M, d as FileFormatAndMimeUtilities_d } from "./FileFormatAndMimeUtilities.jsx";
+import { TextRangeExtractor_I } from "./TextRangeExtractor.jsx";
 let AttachmentTextExtractionApi;
-var PresignedResourceFetchApi = PresignedResourceFetchApiImport,
-  PdfTextExtractionApi = PdfTextExtractionApiImport,
-  AttachmentContentBuildersApi = AttachmentContentBuildersApiImport,
-  FileFormatAndMimeUtilitiesApi = FileFormatAndMimeUtilitiesApiImport,
-  TextRangeExtractorApi = TextRangeExtractorApiImport;
-let i = new Set([FileFormatAndMimeUtilitiesApi.M.PPTX, FileFormatAndMimeUtilitiesApi.M.DOCX, FileFormatAndMimeUtilitiesApi.M.XLSX]),
+let i = new Set([FileFormatAndMimeUtilities_M.PPTX, FileFormatAndMimeUtilities_M.DOCX, FileFormatAndMimeUtilities_M.XLSX]),
   AttachmentTextExtractionView = (e, {
     metadata,
     id: a,
@@ -19,10 +13,10 @@ let i = new Set([FileFormatAndMimeUtilitiesApi.M.PPTX, FileFormatAndMimeUtilitie
     includeLineNumbers = false,
     includeFullText = false
   } = {}) => {
-    let c = i.has((0, FileFormatAndMimeUtilitiesApi.d)({
+    let c = i.has(FileFormatAndMimeUtilities_d({
         metadata
       })) ? "Text extraction only. Use other available tools to inspect the original file for images, charts, or layout." : null,
-      u = (0, TextRangeExtractorApi.I)({
+      u = TextRangeExtractor_I({
         text: String(e ?? ""),
         ...range,
         ...(includeFullText && {
@@ -68,9 +62,6 @@ ${b.replaceAll("</FILE_CONTENT>", "&lt;/FILE_CONTENT>")}
 </FILE_CONTENT>
 `;
   };
-AttachmentTextExtractionSection1 = {
-  f: AttachmentTextExtractionView
-};
 class d extends Error {}
 async function o(n, {
   blobStorageController,
@@ -85,14 +76,14 @@ async function o(n, {
   }
   switch (n.type) {
     case "tm_image_file":
-      return n.sync?.url && (u = await (0, PresignedResourceFetchApi.D)(n.sync?.url)), {
+      return n.sync?.url && (u = await PresignedResourceFetch_D(n.sync?.url)), {
         base64: u
       };
     case "tm_text_file":
       {
         let text = n.text;
         if (!text && n.sync?.url) try {
-          text = await (0, PresignedResourceFetchApi.E)(n.sync.url);
+          text = await PresignedResourceFetch_E(n.sync.url);
         } catch (error) {
           throw console.error("error fetching attachment", error), new d(`Unable to access the attachment "${n.metadata?.name || n.sync.url}", it may have been deleted or became unaccessible. Please try again or remove the attachments to continue the chat.`);
         }
@@ -104,27 +95,27 @@ async function o(n, {
     case "tm_blob_file":
       {
         if (!u && n.sync?.url) try {
-          u = await (0, PresignedResourceFetchApi.D)(n.sync?.url);
+          u = await PresignedResourceFetch_D(n.sync?.url);
         } catch (error) {
           throw console.error("error fetching attachment", error), new d(`Unable to retrieve the attachment "${n.metadata?.name || n.sync.url}". Please try again or check your attachments.`);
         }
-        let i = (0, FileFormatAndMimeUtilitiesApi.d)(n);
-        if (i === FileFormatAndMimeUtilitiesApi.M.PPTX) {
+        let i = FileFormatAndMimeUtilities_d(n);
+        if (i === FileFormatAndMimeUtilities_M.PPTX) {
           let {
               pptxToText
             } = await import("../PowerPoint.js"),
-            a = await pptxToText(await (0, AttachmentContentBuildersApi.F)(u, n.metadata?.name).arrayBuffer());
+            a = await pptxToText(await AttachmentContentBuilders_F(u, n.metadata?.name).arrayBuffer());
           return {
             text: AttachmentTextExtractionView(a, n),
             rawText: a,
             base64: u
           };
         }
-        if (i === FileFormatAndMimeUtilitiesApi.M.PDF) {
+        if (i === FileFormatAndMimeUtilities_M.PDF) {
           if (rawPDF) return {
             base64: u
           };
-          let e = await (0, PdfTextExtractionApi.f)((0, AttachmentContentBuildersApi.F)(u, n.metadata?.name)),
+          let e = await PdfTextExtraction_f(AttachmentContentBuilders_F(u, n.metadata?.name)),
             t = "";
           return {
             ...((t = "success" === e.state ? e.content : "[Could not read PDF text content]") ? {
@@ -134,12 +125,12 @@ async function o(n, {
             base64: u
           };
         }
-        if (i === FileFormatAndMimeUtilitiesApi.M.XLSX) {
+        if (i === FileFormatAndMimeUtilities_M.XLSX) {
           let {
               read,
               utils
             } = await import("xlsx"),
-            l = (0, AttachmentContentBuildersApi.F)(u, n.metadata?.name),
+            l = AttachmentContentBuilders_F(u, n.metadata?.name),
             i = read(await l.arrayBuffer()),
             d = "";
           return i.SheetNames.forEach(e => {
@@ -152,11 +143,11 @@ async function o(n, {
             base64: u
           };
         }
-        if (i === FileFormatAndMimeUtilitiesApi.M.DOCX) {
+        if (i === FileFormatAndMimeUtilities_M.DOCX) {
           let {
               extractRawText
             } = await import("mammoth/mammoth.browser"),
-            a = await (0, AttachmentContentBuildersApi.F)(u, n.metadata?.name).arrayBuffer(),
+            a = await AttachmentContentBuilders_F(u, n.metadata?.name).arrayBuffer(),
             l = await extractRawText({
               arrayBuffer: a
             });
@@ -167,9 +158,9 @@ async function o(n, {
           };
           throw new d("Could not read the file.");
         }
-        if (i === FileFormatAndMimeUtilitiesApi.M.TEXT) {
-          let e = (0, AttachmentContentBuildersApi.F)(u, n.metadata?.name),
-            t = await (0, AttachmentContentBuildersApi.E)(e);
+        if (i === FileFormatAndMimeUtilities_M.TEXT) {
+          let e = AttachmentContentBuilders_F(u, n.metadata?.name),
+            t = await AttachmentContentBuilders_E(e);
           if ("string" == typeof t) return {
             text: AttachmentTextExtractionView(t, n),
             rawText: t,
@@ -187,15 +178,15 @@ async function o(n, {
 }
 let c = "attachment_parser",
   u = e => {
-    let t = (0, FileFormatAndMimeUtilitiesApi.d)(e);
-    return [FileFormatAndMimeUtilitiesApi.M.PPTX, FileFormatAndMimeUtilitiesApi.M.DOCX, FileFormatAndMimeUtilitiesApi.M.XLSX].includes(t) ? `-${t}-v3` : "";
+    let t = FileFormatAndMimeUtilities_d(e);
+    return [FileFormatAndMimeUtilities_M.PPTX, FileFormatAndMimeUtilities_M.DOCX, FileFormatAndMimeUtilities_M.XLSX].includes(t) ? `-${t}-v3` : "";
   },
   x = async (e, {
     cacheController,
     blobStorageController,
     rawPDF = false
   } = {}) => {
-    if ("tm_blob_file" === e.type && (0, FileFormatAndMimeUtilitiesApi.d)(e) === FileFormatAndMimeUtilitiesApi.M.PDF) {
+    if ("tm_blob_file" === e.type && FileFormatAndMimeUtilities_d(e) === FileFormatAndMimeUtilities_M.PDF) {
       if (rawPDF) return o(e, {
         blobStorageController,
         rawPDF
@@ -230,29 +221,32 @@ let c = "attachment_parser",
       blobStorageController
     }));
   };
-AttachmentTextExtractionApi = {
-  parseAttachmentTextWithCache: (e, {
-    cacheController,
-    blobStorageController
-  } = {}) => {
-    let s = async () => {
-      let {
-        rawText
-      } = await x(e, {
-        cacheController,
-        blobStorageController
-      });
-      return {
-        rawText
-      };
+const parseAttachmentTextWithCache = (e, {
+  cacheController,
+  blobStorageController
+} = {}) => {
+  let s = async () => {
+    let {
+      rawText
+    } = await x(e, {
+      cacheController,
+      blobStorageController
+    });
+    return {
+      rawText
     };
-    return "function" == typeof cacheController && e.id ? cacheController({
-      cacheKey: "attachment-text-" + e.id + u(e),
-      cacheGroup: c,
-      fn: s,
-      expireInSeconds: 864e4
-    }) : s();
-  },
+  };
+  return "function" == typeof cacheController && e.id ? cacheController({
+    cacheKey: "attachment-text-" + e.id + u(e),
+    cacheGroup: c,
+    fn: s,
+    expireInSeconds: 864e4
+  }) : s();
+};
+AttachmentTextExtractionApi = {
+  parseAttachmentTextWithCache,
   parseAttachmentWithCache: x
 };
-export { AttachmentTextExtractionApi, AttachmentTextExtractionSection1 };
+export { AttachmentTextExtractionApi };
+export { AttachmentTextExtractionView };
+export { x as parseAttachmentWithCache };

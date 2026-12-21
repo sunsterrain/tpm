@@ -1,5 +1,15 @@
 import * as React from "react";
-import { Translation, ChatRuntimeContextApi, SkillArchiveUtilitiesApi, BuiltInPluginCatalogApi, ChatUtilitiesApi, JsCookie, mn, FeatureUpgradeNoticeApi, PublicShareLinkPanelApi, ReactIconsLargeSolidPackApi, DynamicContextEndpointEditorSection1 } from "../ChatPage.jsx";
+import { mn } from "../ChatPage.jsx";
+import { DynamicContextEndpointEditor_z } from "../agents/DynamicContextEndpointEditor.jsx";
+import { ReactIconsLargeSolidPack_h } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { PublicShareLinkPanel_f } from "../chat/PublicShareLinkPanel.jsx";
+import { FeatureUpgradeNotice_f } from "../account/FeatureUpgradeNotice.jsx";
+import { getApiOrigin, md5Hash } from "../ChatUtilities.jsx";
+import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
+import { SkillArchiveUtilities_f } from "../agents/SkillArchiveUtilities.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
 import * as LodashSnakeCase from "lodash/snakeCase";
 export function ShareAgent({
   character,
@@ -11,16 +21,16 @@ export function ShareAgent({
     [r, l] = React.useState(""),
     {
       i18n
-    } = (0, Translation.z)(),
-    d = (0, ChatRuntimeContextApi.s)(),
+    } = useLingui(),
+    d = ChatRuntimeContext_s(),
     [link2, setLink2] = React.useState(""),
     [deleteLink, setDeleteLink] = React.useState(""),
     {
       allPlugins
-    } = (0, SkillArchiveUtilitiesApi.f)(),
+    } = SkillArchiveUtilities_f(),
     f = !d.userCanUse("share"),
     b = () => {
-      let t = Object.values(character.assignedPlugins || {}).filter(e => !BuiltInPluginCatalogApi.default.find(t => t.id === e.id)).map(e => allPlugins.find(t => t.id === e.id)).filter(Boolean),
+      let t = Object.values(character.assignedPlugins || {}).filter(e => !BuiltInPluginCatalog.find(t => t.id === e.id)).map(e => allPlugins.find(t => t.id === e.id)).filter(Boolean),
         s = {
           ...character,
           attachedPlugins: t
@@ -30,7 +40,7 @@ export function ShareAgent({
     j = async () => {
       i(true), l("");
       try {
-        let e = await fetch((0, ChatUtilitiesApi.getApiOrigin)(d.serverHostConfig?.orgURL) + "/api/shared_characters", {
+        let e = await fetch(getApiOrigin(d.serverHostConfig?.orgURL) + "/api/shared_characters", {
           body: JSON.stringify({
             character: b(),
             isOrgAdmin
@@ -38,7 +48,7 @@ export function ShareAgent({
           headers: {
             "Content-Type": "application/json",
             "x-license-token": d.lastVerifiedToken || "",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST"
         });
@@ -52,7 +62,7 @@ export function ShareAgent({
           return;
         }
         let t = await e.json(),
-          s = (0, ChatUtilitiesApi.getApiOrigin)(d.serverHostConfig?.orgURL) + "/characters/" + t.id;
+          s = getApiOrigin(d.serverHostConfig?.orgURL) + "/characters/" + t.id;
         setLink2(s), setDeleteLink(`${s}?delete=${t.deleteToken}`);
       } catch (error) {
         l(i18n._(mn)), console.error(error);
@@ -61,17 +71,17 @@ export function ShareAgent({
     };
   return <div>
       {[<h2 className={"text-xl font-semibold text-center"}>
-          {<Translation.O id={"h-U8sH"} values={{
+          {<Trans id={"h-U8sH"} values={{
         0: character?.title
       }} />}
-        </h2>, f ? <div className={"mt-2"}>{<FeatureUpgradeNoticeApi.f />}</div> : null, link2 ? <PublicShareLinkPanelApi.f link={link2} deleteLink={deleteLink} onOpenManageSharedLinks={onOpenManageSharedLinks} showManageSharedLinks={showManageSharedLinks} /> : <div>
+        </h2>, f ? <div className={"mt-2"}>{<FeatureUpgradeNotice_f />}</div> : null, link2 ? <PublicShareLinkPanel_f link={link2} deleteLink={deleteLink} onOpenManageSharedLinks={onOpenManageSharedLinks} showManageSharedLinks={showManageSharedLinks} /> : <div>
             {<div className={"my-4"}>
                 {<div className={"grid grid-cols-1 items-center gap-4 sm:grid-cols-[auto,1fr]"}>
                     {[<div className={"flex items-center justify-start sm:justify-end"}>
                         {<button data-element-id={"agents-share-cloud-button"} disabled={n || f} onClick={j} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<ReactIconsLargeSolidPackApi.h className={"h-5 w-5"} />, <span>{<Translation.O id={"WNypG5"} />}</span>]}
+                            {[<ReactIconsLargeSolidPack_h className={"h-5 w-5"} />, <span>{<Trans id={"WNypG5"} />}</span>]}
                           </button>}
-                      </div>, <div>{<Translation.O id={"HlMu3W"} />}</div>, <div className={"flex items-center justify-start sm:justify-end"}>
+                      </div>, <div>{<Trans id={"HlMu3W"} />}</div>, <div className={"flex items-center justify-start sm:justify-end"}>
                         {<button data-element-id={"agents-share-download-json-button"} disabled={n} onClick={() => (() => {
               let t = window.document.createElement("a"),
                 {
@@ -84,15 +94,15 @@ export function ShareAgent({
                   ...o
                 } = b(),
                 d = JSON.stringify(o),
-                c = (0, ChatUtilitiesApi.md5Hash)(d);
+                c = md5Hash(d);
               t.setAttribute("href", "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
                 checksum: c,
                 data: o
               }))), t.setAttribute("download", `${(0, LodashSnakeCase.default)(character.title)}.json`), t.click();
             })()} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                            {[<DynamicContextEndpointEditorSection1.z className={"h-5 w-5"} />, <span>{<Translation.O id={"B2Zb_F"} />}</span>]}
+                            {[<DynamicContextEndpointEditor_z className={"h-5 w-5"} />, <span>{<Trans id={"B2Zb_F"} />}</span>]}
                           </button>}
-                      </div>, <div>{<Translation.O id={"A-GBJc"} />}</div>]}
+                      </div>, <div>{<Trans id={"A-GBJc"} />}</div>]}
                   </div>}
               </div>}
           </div>, r ? <div className={"text-sm font-semibold text-red-500 text-center"}>

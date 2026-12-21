@@ -1,4 +1,5 @@
-import { undefinedBinding5, undefinedBinding4 } from "../ModelResponse.jsx";
+import { undefinedBinding5 } from "../ModelResponse.jsx";
+import { captureException } from "@sentry/browser";
 export const refreshOAuthAccessToken = async ({
   oauthCredentials,
   oauthConfig,
@@ -27,6 +28,6 @@ export const refreshOAuthAccessToken = async ({
     if (!d.ok) return;
     return await d.json();
   } catch (error2) {
-    console.error("Failed to refresh oauth access token", error2), undefinedBinding4.y(error2);
+    console.error("Failed to refresh oauth access token", error2), captureException(error2);
   }
 };

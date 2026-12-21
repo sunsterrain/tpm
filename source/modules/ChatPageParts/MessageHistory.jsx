@@ -1,5 +1,12 @@
 import * as React from "react";
-import { useFontSize, useContentWidth2, ApplicationConstantsApi, useCustomNumberMessagesToLoad, ChatUtilitiesApi, ReactIconsSevenGlyphPackApi, Translation, MessageContentSection1, ArtifactCardsAndSearchSourcesSection5, MessageContentApi } from "../ChatPage.jsx";
+import { useFontSize, useContentWidth2, useCustomNumberMessagesToLoad } from "../ChatPage.jsx";
+import { ConversationMessages } from "../MessageContent.jsx";
+import { f as ArtifactCardsAndSearchSources_f } from "../chat/ArtifactCardsAndSearchSources.jsx";
+import { F as MessageContent_F } from "../MessageContent.jsx";
+import { ReactIconsSevenGlyphPack_N, ReactIconsSevenGlyphPack_G } from "../icons/ReactIconsSevenGlyphPack.jsx";
+import { VI as ChatUtilities_VI, isChatFeatureEnabled, formatLocalizedDate, B5 as ChatUtilities_B5 } from "../ChatUtilities.jsx";
+import { ApplicationConstants_j } from "../state/ApplicationConstants.jsx";
+import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as Classnames from "classnames";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
@@ -61,10 +68,10 @@ export function createMessageHistory() {
     onShareArtifact
   }, et) {
     let [fontSize] = useFontSize("small"),
-      [contentWidth2] = useContentWidth2(ApplicationConstantsApi.j),
-      [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad(ChatUtilitiesApi.VI),
+      [contentWidth2] = useContentWidth2(ApplicationConstants_j),
+      [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad(ChatUtilities_VI),
       ei = parseInt(customNumberMessagesToLoad),
-      er = (0, ChatUtilitiesApi.isChatFeatureEnabled)("showThinkingProcess", chatFeatures),
+      er = isChatFeatureEnabled("showThinkingProcess", chatFeatures),
       [visibleRange, setVisibleRange] = React.useState(ei ? {
         start: Math.max(messages.length - ei, 0),
         end: 1 / 0
@@ -136,14 +143,14 @@ export function createMessageHistory() {
         maxWidth: contentWidth2
       }}>
               {[<div className={"border-t flex-grow border-slate-200 dark:border-slate-700"} />, <span className={"antialiased min-w-none sm:min-w-[240px] text-xs text-center px-2 leading-[18px] text-slate-600 dark:text-slate-400"}>
-                  {messages[0].createdAt ? (0, ChatUtilitiesApi.formatLocalizedDate)(new Date(messages[0].createdAt), "dd MMM yyyy") : null}
+                  {messages[0].createdAt ? formatLocalizedDate(new Date(messages[0].createdAt), "dd MMM yyyy") : null}
                 </span>, <div className={"border-t flex-grow border-slate-200 dark:border-slate-700"} />]}
             </div> : null, visibleRange.start > 0 ? <div className={"flex justify-center items-center mx-auto"} style={{
         maxWidth: contentWidth2
       }} key={visibleRange.start}>
               {<button data-element-id={"chat-show-previous-messages-button"} className={(0, Classnames.default)("antialiased text-center text-sm font-semibold leading-5", "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white")} onClick={() => ep("previous")}>
-                  {[<ReactIconsSevenGlyphPackApi.N size={18} />, <span>
-                      {<Translation.O id={"71j7aG"} values={{
+                  {[<ReactIconsSevenGlyphPack_N size={18} />, <span>
+                      {<Trans id={"71j7aG"} values={{
               count: start
             }} />}
                     </span>]}
@@ -156,7 +163,7 @@ export function createMessageHistory() {
         streaming = false
       }) => {
         let E = streaming ? eh : message,
-          Q = streaming && "content" === renderOnly && (0, MessageContentSection1.F)(E) && E.content === em?.content;
+          Q = streaming && "content" === renderOnly && MessageContent_F(E) && E.content === em?.content;
         if (index > visibleRange.end || index < visibleRange.start) return null;
         let et = index === messages.length - 1,
           en = "tm_multi_responses" === E.type,
@@ -172,27 +179,27 @@ export function createMessageHistory() {
           }) => {
             let y = (e.inlineCharacterInfo ? findCharacterByID(e.inlineCharacterInfo?.id) : null) || character,
               C = ["thinking", "provider-tools"].includes(o);
-            return <ArtifactCardsAndSearchSourcesSection5.f>
-                      {<MessageContentApi.f onlyShowActions={en ? ex : void 0} showAvatar={showAvatar} renderOnlyPart={o} showActions={!isStreaming && !C && void 0} invisibleAvatar={m} index={index} isEditting={!isStreaming && index === edittingIndex} renderAvatar={renderAvatar} modelLabel={`${modelInfo.title} (${modelInfo.modelID})`} lookupPluginByCallParam={lookupPluginByCallParam} functionInfo={e.function_call || "function" === e.role ? allPlugins.find(t => t.id === e.function_call?.name || t.id === e.name) : null} message={e} onWebSearchSourcesClick={onWebSearchSourcesClick} onDeleteMessage={onDeleteMessage} onEditMessage={onEditMessage} onForkChat={en ? (e, t) => onForkChat(e, {
+            return <ArtifactCardsAndSearchSources_f>
+                      {<ConversationMessages onlyShowActions={en ? ex : void 0} showAvatar={showAvatar} renderOnlyPart={o} showActions={!isStreaming && !C && void 0} invisibleAvatar={m} index={index} isEditting={!isStreaming && index === edittingIndex} renderAvatar={renderAvatar} modelLabel={`${modelInfo.title} (${modelInfo.modelID})`} lookupPluginByCallParam={lookupPluginByCallParam} functionInfo={e.function_call || "function" === e.role ? allPlugins.find(t => t.id === e.function_call?.name || t.id === e.name) : null} message={e} onWebSearchSourcesClick={onWebSearchSourcesClick} onDeleteMessage={onDeleteMessage} onEditMessage={onEditMessage} onForkChat={en ? (e, t) => onForkChat(e, {
                 ...t,
                 responseID,
                 responseMessageIndex: indexInGroup
-              }) : onForkChat} defaultShowAudio={!isStreaming && !C && (showPlayButton || y?.isEnforceSpeechSettings && y?.speechSettings?.autoSpeech)} onSpeechSettingClick={y?.isEnforceSpeechSettings ? null : onSpeechSettingClick} speechSettings={y?.speechSettings} audioEnabled={audioEnabled} fontSize={fontSize} onPinMessage={onPinMessage} isPinned={e.isPinned} artifactsPinned={artifactsPinned && (0, ChatUtilitiesApi.B5)(e)} onPinArtifact={eb} onArtifactSelect={selectArtifact} artifactVersion={artifactVersions.get(e.uuid)} showPinArtifact={!isStreaming} onShareArtifact={onShareArtifact} onToolCallClick={onToolCallClick} getToolResultMessage={getToolResultMessage} contentWidth={contentWidth2} onRegenerateMessage={en ? responseID ? e => onRegenerateResponseMessage({
+              }) : onForkChat} defaultShowAudio={!isStreaming && !C && (showPlayButton || y?.isEnforceSpeechSettings && y?.speechSettings?.autoSpeech)} onSpeechSettingClick={y?.isEnforceSpeechSettings ? null : onSpeechSettingClick} speechSettings={y?.speechSettings} audioEnabled={audioEnabled} fontSize={fontSize} onPinMessage={onPinMessage} isPinned={e.isPinned} artifactsPinned={artifactsPinned && ChatUtilities_B5(e)} onPinArtifact={eb} onArtifactSelect={selectArtifact} artifactVersion={artifactVersions.get(e.uuid)} showPinArtifact={!isStreaming} onShareArtifact={onShareArtifact} onToolCallClick={onToolCallClick} getToolResultMessage={getToolResultMessage} contentWidth={contentWidth2} onRegenerateMessage={en ? responseID ? e => onRegenerateResponseMessage({
                 messageUUID: uuid,
                 responseID,
                 responseMessageUUID: e.uuid
-              }) : void 0 : onRegenerateMessage} onSetMessageThreadIndex={onSetMessageThreadIndex} disabled={!isStreaming && loading} showKnowledgeBaseResults={showKnowledgeBaseResults} showOpenInCodePen={showOpenInCodePen} showThinkingBlock={er} showContextSummary={(0, ChatUtilitiesApi.isChatFeatureEnabled)("showContextSummary", chatFeatures)} changeExcludeContextStatus={onExcludeFromContext} selectMode={!isStreaming && selectMode} responseSelected={selectedMessageUUIDs.has(e.uuid)} onResponseSelected={eg} onToggleSelectMode={onToggleSelectMode} />}
-                    </ArtifactCardsAndSearchSourcesSection5.f>;
+              }) : void 0 : onRegenerateMessage} onSetMessageThreadIndex={onSetMessageThreadIndex} disabled={!isStreaming && loading} showKnowledgeBaseResults={showKnowledgeBaseResults} showOpenInCodePen={showOpenInCodePen} showThinkingBlock={er} showContextSummary={isChatFeatureEnabled("showContextSummary", chatFeatures)} changeExcludeContextStatus={onExcludeFromContext} selectMode={!isStreaming && selectMode} responseSelected={selectedMessageUUIDs.has(e.uuid)} onResponseSelected={eg} onToggleSelectMode={onToggleSelectMode} />}
+                    </ArtifactCardsAndSearchSources_f>;
           },
           ep = () => {
             let e;
             return <div data-element-id={streaming ? "streaming-block" : void 0} className={(0, Classnames.default)("-mx-2 rounded-lg", Q ? "opacity-0" : "", edittingIndex > -1 && index > edittingIndex ? "opacity-50" : "", `message-index-${index}`, `message-id-${E.uuid}`)} id={index === highlightedMessageIndex ? "highlighted-message" : void 0} key={void 0}>
-                      {[en ? <MultiResponseGroup searchMatchedResponseID={index === highlightedMessageIndex ? matchedResponseID : void 0} showThinkingBlock={er} lookupPluginByCallParam={lookupPluginByCallParam} getGenerator={getGeneratorByResponseID} getModelInfo={getModelInfo} availableModels={installedModels} message={E} onSetPrimaryResponse={setPrimaryResponse} onDeleteResponseItem={onDeleteResponseItem} onAddFinalizeResponseClicked={onAddFinalizeResponseClicked} onAddNewResponseClicked={onAddNewResponseClicked} showModelSelection={(0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures)} onResponseReplied={onResponseReplied} onShowResponseInfo={onShowResponseInfo} showMultiResponseInfo={showMultiResponseInfo} isLastMessageInThread={et} renderMessage={ec} renderAvatar={renderAvatar} /> : ec({
+                      {[en ? <MultiResponseGroup searchMatchedResponseID={index === highlightedMessageIndex ? matchedResponseID : void 0} showThinkingBlock={er} lookupPluginByCallParam={lookupPluginByCallParam} getGenerator={getGeneratorByResponseID} getModelInfo={getModelInfo} availableModels={installedModels} message={E} onSetPrimaryResponse={setPrimaryResponse} onDeleteResponseItem={onDeleteResponseItem} onAddFinalizeResponseClicked={onAddFinalizeResponseClicked} onAddNewResponseClicked={onAddNewResponseClicked} showModelSelection={isChatFeatureEnabled("modelSettings", chatFeatures)} onResponseReplied={onResponseReplied} onShowResponseInfo={onShowResponseInfo} showMultiResponseInfo={showMultiResponseInfo} isLastMessageInThread={et} renderMessage={ec} renderAvatar={renderAvatar} /> : ec({
                 message: E,
                 renderOnly,
                 suppressAvatar,
                 isStreaming: streaming
-              }), streaming && "content" === renderOnly ? (e = !!(eu?.tool_calls?.length || eu?.function_call), loading && (0, MessageContentSection1.F)(eu) && !e ? <div className={"mx-auto mt-4"} style={{
+              }), streaming && "content" === renderOnly ? (e = !!(eu?.tool_calls?.length || eu?.function_call), loading && MessageContent_F(eu) && !e ? <div className={"mx-auto mt-4"} style={{
                 maxWidth: contentWidth2
               }}>
                                 {<LoadingIsAssistantTypingView loading={loading} isAssistantTyping={true} assistantTitle={assistantTitle} />}
@@ -206,8 +213,8 @@ export function createMessageHistory() {
         maxWidth: contentWidth2
       }} key={visibleRange.end}>
               {<button data-element-id={"chat-show-next-messages-button"} className={(0, Classnames.default)("antialiased text-center text-sm font-semibold leading-5", "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white")} onClick={() => ep("next")}>
-                  {[<ReactIconsSevenGlyphPackApi.G size={18} />, <span>
-                      {<Translation.O id={"71j7aG"} values={{
+                  {[<ReactIconsSevenGlyphPack_G size={18} />, <span>
+                      {<Trans id={"71j7aG"} values={{
               count: ev
             }} />}
                     </span>]}

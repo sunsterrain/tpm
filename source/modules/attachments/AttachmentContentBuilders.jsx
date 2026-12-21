@@ -1,14 +1,11 @@
-import { TextRangeExtractorApi as TextRangeExtractorApiImport } from "./TextRangeExtractor.jsx";
+import { S as TextRangeExtractor_S } from "./TextRangeExtractor.jsx";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import { TextRangeExtractorSection1 as TextRangeExtractorSection1Import } from "./TextRangeExtractor.jsx";
-import { PdfTextExtractionApi as PdfTextExtractionApiImport } from "./PdfTextExtraction.jsx";
-import { FileFormatAndMimeUtilitiesApi as FileFormatAndMimeUtilitiesApiImport } from "./FileFormatAndMimeUtilities.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { v as TextRangeExtractor_v } from "./TextRangeExtractor.jsx";
+import { f as PdfTextExtraction_f } from "./PdfTextExtraction.jsx";
+import { T as FileFormatAndMimeUtilities_T, M as FileFormatAndMimeUtilities_M } from "./FileFormatAndMimeUtilities.jsx";
 let AttachmentContentBuildersApi;
-var TextRangeExtractorApi = TextRangeExtractorApiImport;
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var TextRangeExtractorSection1 = TextRangeExtractorSection1Import;
-var PdfTextExtractionApi = PdfTextExtractionApiImport;
-var FileFormatAndMimeUtilitiesApi = FileFormatAndMimeUtilitiesApiImport;
 let a = {
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   csv: "text/csv",
@@ -36,7 +33,7 @@ let l = async (a, {
   try {
     let h,
       p,
-      g = (0, UuidUtilitiesApi.f)();
+      g = UuidUtilities_f2();
     if (saveBlob) {
       let t = new Blob([a], {
         type: a.type
@@ -78,37 +75,37 @@ let l = async (a, {
       }
       return handleNameType2({
         ...y,
-        id: (0, UuidUtilitiesApi.f)(),
+        id: UuidUtilities_f2(),
         width: t?.width,
         height: t?.height
       });
     }
-    let d = (0, FileFormatAndMimeUtilitiesApi.T)({
+    let d = FileFormatAndMimeUtilities_T({
       mimeType: a.type,
       name: a.name
     });
-    if (d === FileFormatAndMimeUtilitiesApi.M.PDF) {
-      let t = await (0, PdfTextExtractionApi.f)(a);
+    if (d === FileFormatAndMimeUtilities_M.PDF) {
+      let t = await PdfTextExtraction_f(a);
       if ("success" === t.state) {
         let content = t.content;
         return handleNameType({
           ...y,
-          fileFormat: FileFormatAndMimeUtilitiesApi.M.PDF,
+          fileFormat: FileFormatAndMimeUtilities_M.PDF,
           characters: content?.length,
-          totalLines: (0, TextRangeExtractorApi.S)(content).length,
-          estimatedTokens: (0, TextRangeExtractorSection1.v)(content),
+          totalLines: TextRangeExtractor_S(content).length,
+          estimatedTokens: TextRangeExtractor_v(content),
           thumbnailBase64: t.thumbnailBase64,
           numPages: t.numPages
         });
       }
       return handleNameType({
         ...y,
-        fileFormat: FileFormatAndMimeUtilitiesApi.M.PDF,
+        fileFormat: FileFormatAndMimeUtilities_M.PDF,
         thumbnailBase64: t.thumbnailBase64,
         numPages: t.numPages
       });
     }
-    if (d === FileFormatAndMimeUtilitiesApi.M.PPTX) {
+    if (d === FileFormatAndMimeUtilities_M.PPTX) {
       let {
           pptxToText
         } = await import("../PowerPoint.js"),
@@ -117,11 +114,11 @@ let l = async (a, {
         ...y,
         fileFormat: d,
         characters: i.length,
-        totalLines: (0, TextRangeExtractorApi.S)(i).length,
-        estimatedTokens: (0, TextRangeExtractorSection1.v)(i)
+        totalLines: TextRangeExtractor_S(i).length,
+        estimatedTokens: TextRangeExtractor_v(i)
       });
     }
-    if (d === FileFormatAndMimeUtilitiesApi.M.DOCX) try {
+    if (d === FileFormatAndMimeUtilities_M.DOCX) try {
       let {
           extractRawText
         } = await import("mammoth/mammoth.browser"),
@@ -133,17 +130,17 @@ let l = async (a, {
         let value = f.value;
         return handleNameType({
           ...y,
-          fileFormat: FileFormatAndMimeUtilitiesApi.M.DOCX,
+          fileFormat: FileFormatAndMimeUtilities_M.DOCX,
           characters: value.length,
-          totalLines: (0, TextRangeExtractorApi.S)(value).length,
-          estimatedTokens: (0, TextRangeExtractorSection1.v)(value)
+          totalLines: TextRangeExtractor_S(value).length,
+          estimatedTokens: TextRangeExtractor_v(value)
         });
       }
       throw Error();
     } catch (error) {
       throw console.error("Error on parsing .docx file", error), Error("Could not read the file.");
     }
-    if (d === FileFormatAndMimeUtilitiesApi.M.XLSX) try {
+    if (d === FileFormatAndMimeUtilities_M.XLSX) try {
       let {
           read,
           utils
@@ -157,10 +154,10 @@ let l = async (a, {
         u += r;
       }), handleNameType({
         ...y,
-        fileFormat: FileFormatAndMimeUtilitiesApi.M.XLSX,
+        fileFormat: FileFormatAndMimeUtilities_M.XLSX,
         characters: u.length,
-        totalLines: (0, TextRangeExtractorApi.S)(u).length,
-        estimatedTokens: (0, TextRangeExtractorSection1.v)(u)
+        totalLines: TextRangeExtractor_S(u).length,
+        estimatedTokens: TextRangeExtractor_v(u)
       });
     } catch (error) {
       throw console.error("Error on parsing .xlsx file", error), Error("Could not read the file.");
@@ -168,10 +165,10 @@ let l = async (a, {
     let m = await u(a);
     if ("string" == typeof m) return handleNameType({
       ...y,
-      fileFormat: FileFormatAndMimeUtilitiesApi.M.TEXT,
+      fileFormat: FileFormatAndMimeUtilities_M.TEXT,
       characters: m?.length,
-      totalLines: (0, TextRangeExtractorApi.S)(m).length,
-      estimatedTokens: (0, TextRangeExtractorSection1.v)(m)
+      totalLines: TextRangeExtractor_S(m).length,
+      estimatedTokens: TextRangeExtractor_v(m)
     });
     return handleNameType({
       ...y,
@@ -227,45 +224,50 @@ let g = t => {
   let e = Object.entries(a).find(([, e]) => e === t);
   return e?.[0];
 };
-AttachmentContentBuildersApi = {
-  l: t => {
-    let e = new Uint8Array(t),
+const AttachmentContentBuilders_l = t => {
+  let e = new Uint8Array(t),
+    r = "";
+  for (let t = 0; t < e.byteLength; t++) r += String.fromCharCode(e[t]);
+  return btoa(r);
+};
+function AttachmentContentBuilders_F(t, e = "") {
+  let n = t.split(";base64,"),
+    i = n[0].split(":")[1],
+    o = atob(n[1]),
+    a = o.length,
+    s = i.split(";")[0].trim().toLowerCase(),
+    f = g(s) || s.split("/")[1],
+    l = `${e || UuidUtilities_f2()}.${f}`,
+    u = new Uint8Array(a);
+  for (let t = 0; t < a; ++t) u[t] = o.charCodeAt(t);
+  return new File([u], l, {
+    type: i
+  });
+}
+const AttachmentContentBuilders_e = (t, e = "text/plain") => {
+  if (!t) throw Error("No text provided for base64 conversion");
+  let r = function (t) {
+    let e = new TextEncoder().encode(t),
       r = "";
-    for (let t = 0; t < e.byteLength; t++) r += String.fromCharCode(e[t]);
+    for (let t of e) r += String.fromCharCode(t);
     return btoa(r);
-  },
-  F: function (t, e = "") {
-    let n = t.split(";base64,"),
-      i = n[0].split(":")[1],
-      o = atob(n[1]),
-      a = o.length,
-      s = i.split(";")[0].trim().toLowerCase(),
-      f = g(s) || s.split("/")[1],
-      l = `${e || (0, UuidUtilitiesApi.f)()}.${f}`,
-      u = new Uint8Array(a);
-    for (let t = 0; t < a; ++t) u[t] = o.charCodeAt(t);
-    return new File([u], l, {
-      type: i
-    });
-  },
+  }(t);
+  return `data:${e};base64,${r}`;
+};
+const AttachmentContentBuilders_C = t => a[(t || "").split(".").pop()?.toLowerCase()] || "application/octet-stream";
+AttachmentContentBuildersApi = {
+  l: AttachmentContentBuilders_l,
+  F: AttachmentContentBuilders_F,
   L: c,
-  e: (t, e = "text/plain") => {
-    if (!t) throw Error("No text provided for base64 conversion");
-    let r = function (t) {
-      let e = new TextEncoder().encode(t),
-        r = "";
-      for (let t of e) r += String.fromCharCode(t);
-      return btoa(r);
-    }(t);
-    return `data:${e};base64,${r}`;
-  },
+  e: AttachmentContentBuilders_e,
   o: handleNameType,
   r: handleNameType2,
   U: g,
-  C: t => a[(t || "").split(".").pop()?.toLowerCase()] || "application/octet-stream",
+  C: AttachmentContentBuilders_C,
   i: l,
   E: u,
   D: h
 };
 export { AttachmentContentBuildersApi };
 export { UuidUtilitiesApi };
+export { AttachmentContentBuilders_F, h as D, c as L, g as U, AttachmentContentBuilders_e, handleNameType2, handleNameType, u as E, l as i, AttachmentContentBuilders_C, AttachmentContentBuilders_l };

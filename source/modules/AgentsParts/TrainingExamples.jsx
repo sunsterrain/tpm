@@ -1,4 +1,12 @@
-import { ProviderCatalogApi, LinguiReact, handleTagsOrgUserGroups, ReactIconsSevenGlyphPackApi, ModelParametersEditorApi, ChatUtilitiesApi, PluginIconApi, AttachmentAndImageViewerApi, DynamicContextEndpointEditorApi } from "../Agents.jsx";
+import { handleTagsOrgUserGroups } from "../Agents.jsx";
+import { DynamicContextEndpointEditor_f } from "../agents/DynamicContextEndpointEditor.jsx";
+import { AttachmentAndImageViewer_f } from "../chat/AttachmentAndImageViewer.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { parameterGroups, $N as ChatUtilities_$N } from "../ChatUtilities.jsx";
+import { ModelParametersEditor_f } from "../providers/ModelParametersEditor.jsx";
+import { ReactIconsSevenGlyphPack_e } from "../icons/ReactIconsSevenGlyphPack.jsx";
+import { Q as ProviderCatalog_Q } from "../ProviderCatalog.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export const TrainingExamples = ({
   character,
@@ -6,11 +14,11 @@ export const TrainingExamples = ({
   showUsageLimitsSection,
   limitGroups,
   orgUserGroups,
-  allModels = ProviderCatalogApi.Q
+  allModels = ProviderCatalog_Q
 }) => {
   let {
     _: d
-  } = (0, LinguiReact.z)();
+  } = useLingui();
   if (!character) return null;
   let o = (character.appliedLimits || []).filter(e => limitGroups?.find(t => t.id === e.limitGroupID)).map(e => {
       let t = limitGroups.find(t => t.id === e.limitGroupID).name || d({
@@ -42,7 +50,7 @@ export const TrainingExamples = ({
     }) => <ReactJsxRuntime.Fragment>
         {[<div className={"h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden"} />, <details open={true} className={"group no-marker space-y-2"}>
             {[<summary className={"cursor-default w-full hover:bg-gray-200 dark:hover:bg-gray-800 rounded-md px-2 py-2 flex items-center gap-1 text-lg font-bold [&[data-state=open]>svg]:rotate-90 transition-all"}>
-                {[<ReactIconsSevenGlyphPackApi.e className={"h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90"} />, <span>{title}</span>]}
+                {[<ReactIconsSevenGlyphPack_e className={"h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90"} />, <span>{title}</span>]}
               </summary>, <div className={"ps-7 pe-2"}>{content}</div>]}
           </details>]}
       </ReactJsxRuntime.Fragment>;
@@ -54,41 +62,41 @@ export const TrainingExamples = ({
       content: <div className={"pb-5 flex flex-col gap-5"}>
               {[<div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"M8er_5"} />}
+                      {<Trans id={"M8er_5"} />}
                     </label>, <div className={"whitespace-pre-line"}>
                       {character?.title || <span className={"text-gray-500 italic"}>
-                          {<LinguiReact.O id={"EdQY6l"} />}
+                          {<Trans id={"EdQY6l"} />}
                         </span>}
                     </div>]}
                 </div>, <div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"Dvc8Qg"} />}
+                      {<Trans id={"Dvc8Qg"} />}
                     </label>, <div className={"whitespace-pre-line"}>
                       {character?.description || <span className={"text-gray-500 italic"}>
-                          {<LinguiReact.O id={"EdQY6l"} />}
+                          {<Trans id={"EdQY6l"} />}
                         </span>}
                     </div>]}
                 </div>, <div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"U3s1Np"} />}
+                      {<Trans id={"U3s1Np"} />}
                     </label>, <div className={"whitespace-pre-line"}>
                       {character?.categories?.join(", ") || <span className={"text-gray-500 italic"}>
-                          {<LinguiReact.O id={"EdQY6l"} />}
+                          {<Trans id={"EdQY6l"} />}
                         </span>}
                     </div>]}
                 </div>, <div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"xvRniw"} />}
+                      {<Trans id={"xvRniw"} />}
                     </label>, <div className={"whitespace-pre-line"}>
                       {character?.avatarURL || <span className={"text-gray-500 italic"}>
-                          {<LinguiReact.O id={"EdQY6l"} />}
+                          {<Trans id={"EdQY6l"} />}
                         </span>}
                     </div>]}
                 </div>, <div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"VKWKHR"} />}
+                      {<Trans id={"VKWKHR"} />}
                     </label>, <div className={"whitespace-pre-line"}>
-                      {character?.pinned ? <LinguiReact.O id={"l75CjT"} /> : <LinguiReact.O id={"1UzENP"} />}
+                      {character?.pinned ? <Trans id={"l75CjT"} /> : <Trans id={"1UzENP"} />}
                     </div>]}
                 </div>]}
             </div>
@@ -99,17 +107,17 @@ export const TrainingExamples = ({
       content: <div className={"pb-5 flex flex-col gap-5"}>
               {[<div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"7RHUPf"} />}
+                      {<Trans id={"7RHUPf"} />}
                     </label>, <div className={"whitespace-pre-line"}>
                       {character?.instruction || <span className={"text-gray-500 italic"}>
-                          {<LinguiReact.O id={"EdQY6l"} />}
+                          {<Trans id={"EdQY6l"} />}
                         </span>}
                     </div>]}
                 </div>, <div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"6lc3sN"} />}
+                      {<Trans id={"6lc3sN"} />}
                     </label>, <div className={"whitespace-pre-line"}>
-                      {character?.overrideSystemInstruction ? <LinguiReact.O id={"l75CjT"} /> : <LinguiReact.O id={"1UzENP"} />}
+                      {character?.overrideSystemInstruction ? <Trans id={"l75CjT"} /> : <Trans id={"1UzENP"} />}
                     </div>]}
                 </div>]}
             </div>
@@ -120,21 +128,21 @@ export const TrainingExamples = ({
       content: <div className={"pb-5 flex flex-col gap-5"}>
               {[<div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"hDkkvu"} />}
+                      {<Trans id={"hDkkvu"} />}
                     </label>, <div className={"whitespace-pre-line"}>
                       {character.isEnforceDefaultModel && character?.defaultModel ? allModels.find(t => t.id === character.defaultModel)?.title || d({
               id: "hedKHR"
             }) : <span className={"text-gray-500 italic"}>
-                          {<LinguiReact.O id={"EdQY6l"} />}
+                          {<Trans id={"EdQY6l"} />}
                         </span>}
                     </div>]}
                 </div>, <div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"n90Qyc"} />}
+                      {<Trans id={"n90Qyc"} />}
                     </label>, character.isEnforceDefaultModel && character.isEnforceModelParameters ? <div className={"p-4 border-s-2 dark:border-zinc-600"}>
-                        {<ModelParametersEditorApi.f modelParameters={character?.modelParameters} supportedParameters={ChatUtilitiesApi.parameterGroups.global} allowCustomParams={true} readOnly={true} />}
+                        {<ModelParametersEditor_f modelParameters={character?.modelParameters} supportedParameters={parameterGroups.global} allowCustomParams={true} readOnly={true} />}
                       </div> : <div className={"whitespace-pre-line text-gray-500 italic"}>
-                        {<LinguiReact.O id={"EdQY6l"} />}
+                        {<Trans id={"EdQY6l"} />}
                       </div>]}
                 </div>]}
             </div>
@@ -145,10 +153,10 @@ export const TrainingExamples = ({
       content: <div className={"pb-5 flex flex-col gap-5"}>
               {Object.values(character?.assignedPlugins || {})?.length ? <ol className={"list-decimal space-y-2"}>
                   {Object.values(character?.assignedPlugins || {})?.map((e, t) => <li className={"whitespace-pre-line flex items-center gap-2"} key={t}>
-                      {[<span>{[t + 1, "."]}</span>, <PluginIconApi.f plugin={e} />, <span>{e.title}</span>]}
+                      {[<span>{[t + 1, "."]}</span>, <PluginIcon_f plugin={e} />, <span>{e.title}</span>]}
                     </li>)}
                 </ol> : <div className={"text-gray-500 italic"}>
-                  {<LinguiReact.O id={"EdQY6l"} />}
+                  {<Trans id={"EdQY6l"} />}
                 </div>}
             </div>
     }), c({
@@ -158,9 +166,9 @@ export const TrainingExamples = ({
       content: <div className={"pb-5 flex flex-col gap-5"}>
               {<div>
                   {[<label className={"text-base font-semibold"}>
-                      {<LinguiReact.O id={"GPIMoy"} />}
-                    </label>, character?.isEnforceSpeechSettings ? character.speechSettings?.speechSource === "openai-text-to-speech" ? <div>{<LinguiReact.O id={"lKxYcA"} />}</div> : character.speechSettings?.speechSource === "elevenlabs" ? <div>{<LinguiReact.O id={"8wFbC2"} />}</div> : character.speechSettings?.speechSource === "browser" ? <div>{<LinguiReact.O id={"ZtCLxJ"} />}</div> : <div>{<LinguiReact.O id={"E_QGRL"} />}</div> : <div className={"text-gray-500 italic"}>
-                        {<LinguiReact.O id={"EdQY6l"} />}
+                      {<Trans id={"GPIMoy"} />}
+                    </label>, character?.isEnforceSpeechSettings ? character.speechSettings?.speechSource === "openai-text-to-speech" ? <div>{<Trans id={"lKxYcA"} />}</div> : character.speechSettings?.speechSource === "elevenlabs" ? <div>{<Trans id={"8wFbC2"} />}</div> : character.speechSettings?.speechSource === "browser" ? <div>{<Trans id={"ZtCLxJ"} />}</div> : <div>{<Trans id={"E_QGRL"} />}</div> : <div className={"text-gray-500 italic"}>
+                        {<Trans id={"EdQY6l"} />}
                       </div>]}
                 </div>}
             </div>
@@ -169,8 +177,8 @@ export const TrainingExamples = ({
         id: "cy9hKy"
       }),
       content: <div className={"pb-5 flex flex-wrap gap-2"}>
-              {character?.trainingFiles?.length ? character?.trainingFiles.map(e => <AttachmentAndImageViewerApi.f attachmentFile={e} key={e.id} />) : <div className={"text-gray-500 italic"}>
-                  {<LinguiReact.O id={"EdQY6l"} />}
+              {character?.trainingFiles?.length ? character?.trainingFiles.map(e => <AttachmentAndImageViewer_f attachmentFile={e} key={e.id} />) : <div className={"text-gray-500 italic"}>
+                  {<Trans id={"EdQY6l"} />}
                 </div>}
             </div>
     }), showKnowledgeBaseSection ? c({
@@ -180,16 +188,16 @@ export const TrainingExamples = ({
       content: <div className={"pb-5 flex flex-col gap-5"}>
                   {[<div>
                       {[<label className={"text-base font-semibold"}>
-                          {<LinguiReact.O id={"i192JR"} />}
+                          {<Trans id={"i192JR"} />}
                         </label>, <div className={"whitespace-pre-line"}>
-                          {character.trainingDataAcessibility === ChatUtilitiesApi.$N.NONE ? <LinguiReact.O id={"F4BUzD"} /> : character.trainingDataAcessibility === ChatUtilitiesApi.$N.WITH_TAGS ? <LinguiReact.O id={"TnJB0v"} /> : <LinguiReact.O id={"u6njmO"} />}
+                          {character.trainingDataAcessibility === ChatUtilities_$N.NONE ? <Trans id={"F4BUzD"} /> : character.trainingDataAcessibility === ChatUtilities_$N.WITH_TAGS ? <Trans id={"TnJB0v"} /> : <Trans id={"u6njmO"} />}
                         </div>]}
-                    </div>, character.trainingDataAcessibility === ChatUtilitiesApi.$N.WITH_TAGS ? <div>
+                    </div>, character.trainingDataAcessibility === ChatUtilities_$N.WITH_TAGS ? <div>
                         {[<label className={"text-base font-semibold"}>
-                            {<LinguiReact.O id={"CXbH0B"} />}
+                            {<Trans id={"CXbH0B"} />}
                           </label>, <div className={"whitespace-pre-line"}>
                             {character?.trainingDataTags?.join(", ") || <span className={"text-gray-500 italic"}>
-                                {<LinguiReact.O id={"EdQY6l"} />}
+                                {<Trans id={"EdQY6l"} />}
                               </span>}
                           </div>]}
                       </div> : null]}
@@ -200,9 +208,9 @@ export const TrainingExamples = ({
       }),
       content: <div className={"pb-5 flex flex-col gap-5"}>
               {character?.dynamicContextEndpoints?.length ? <div>
-                  {<DynamicContextEndpointEditorApi.f dynamicContextEndpoints={character?.dynamicContextEndpoints || []} readOnly={true} />}
+                  {<DynamicContextEndpointEditor_f dynamicContextEndpoints={character?.dynamicContextEndpoints || []} readOnly={true} />}
                 </div> : <div className={"text-gray-500 italic"}>
-                  {<LinguiReact.O id={"EdQY6l"} />}
+                  {<Trans id={"EdQY6l"} />}
                 </div>}
             </div>
     }), c({
@@ -215,17 +223,17 @@ export const TrainingExamples = ({
                       {[<div>
                           {[<div className={"flex items-center justify-between gap-2"}>
                               {<div className={"font-semibold mb-1"}>
-                                  {[<LinguiReact.O id={"y9LVx0"} />, ":"]}
+                                  {[<Trans id={"y9LVx0"} />, ":"]}
                                 </div>}
                             </div>, <p className={"mt-1"}>{e.userText}</p>]}
                         </div>, <div className={"mt-4"}>
                           {[<div className={"font-semibold"}>
-                              {<LinguiReact.O id={"fyOcj3"} />}
+                              {<Trans id={"fyOcj3"} />}
                             </div>, <p className={"mt-1"}>{e.assistantText}</p>]}
                         </div>]}
                     </div>)}
                 </div> : <div className={"text-gray-500 italic"}>
-                  {<LinguiReact.O id={"EdQY6l"} />}
+                  {<Trans id={"EdQY6l"} />}
                 </div>}
             </div>
     }), c({
@@ -238,7 +246,7 @@ export const TrainingExamples = ({
                       {<p className={"mt-1"}>{character.welcomeMessage}</p>}
                     </div>}
                 </div> : <div className={"text-gray-500 italic"}>
-                  {<LinguiReact.O id={"EdQY6l"} />}
+                  {<Trans id={"EdQY6l"} />}
                 </div>}
             </div>
     }), c({
@@ -251,7 +259,7 @@ export const TrainingExamples = ({
                       {<div>{<p className={"mt-1"}>{e.text}</p>}</div>}
                     </div>)}
                 </div> : <div className={"text-gray-500 italic"}>
-                  {<LinguiReact.O id={"EdQY6l"} />}
+                  {<Trans id={"EdQY6l"} />}
                 </div>}
             </div>
     }), showUsageLimitsSection ? c({
@@ -264,23 +272,23 @@ export const TrainingExamples = ({
                           {[<div>
                               {[<div className={"flex items-center justify-between gap-2"}>
                                   {<div className={"font-semibold mb-1"}>
-                                      {[<LinguiReact.O id={"p1R7Bt"} values={{
+                                      {[<Trans id={"p1R7Bt"} values={{
                     0: t + 1
                   }} />, ":"]}
                                     </div>}
                                 </div>, <p className={"mt-1"}>{e.limitGroup}</p>]}
                             </div>, <div className={"mt-4"}>
                               {[<div className={"font-semibold"}>
-                                  {<LinguiReact.O id={"LAoKgo"} />}
+                                  {<Trans id={"LAoKgo"} />}
                                 </div>, <p className={"mt-1"}>{e.applyForUsers}</p>]}
                             </div>, "all" != e.appliedRule ? <div className={"mt-4"}>
                                 {[<div className={"font-semibold"}>
-                                    {<LinguiReact.O id={"or5TTa"} />}
+                                    {<Trans id={"or5TTa"} />}
                                   </div>, <p className={"mt-1"}>{e.userGroups}</p>]}
                               </div> : null]}
                         </div>)}
                     </div> : <div className={"text-gray-500 italic"}>
-                      {<LinguiReact.O id={"EdQY6l"} />}
+                      {<Trans id={"EdQY6l"} />}
                     </div>}
                 </div>
     }) : null]}

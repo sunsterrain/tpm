@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const GroqModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { GroqModelsApi };
+const GroqModels = t.exports;
+export { GroqModels as default };

@@ -1,5 +1,8 @@
 import * as React from "react";
-import { cP, ReactHotToast, Locale, SidebarChatItem, Dragging2, cA, DndKitCore } from "../ChatPage.jsx";
+import { cP, SidebarChatItem, Dragging2, cA } from "../ChatPage.jsx";
+import { toast } from "react-hot-toast";
+import { i18n } from "@lingui/core";
+import { DragOverlay } from "@dnd-kit/core";
 import { ChatFolder } from "./ChatFolder.jsx";
 export const SetFolderOpenStateSetFolderListView = ({
   children,
@@ -65,7 +68,7 @@ export const SetFolderOpenStateSetFolderListView = ({
       if (l && l !== r.folderID) try {
         await moveChatsToFolder([active.id], "ROOT" === r.folderID ? null : r.folderID);
       } catch (error) {
-        console.error(error), ReactHotToast.c.error(Locale.f._({
+        console.error(error), toast.error(i18n._({
           id: "nj_JZK"
         }));
       }
@@ -85,7 +88,7 @@ export const SetFolderOpenStateSetFolderListView = ({
   return <Dragging2.f onDragStart={({
     active
   }) => i(active)} onDragEnd={r} onDragCancel={l} collisionDetection={cA}>
-        {[<div className={n ? "pointer-events-none" : void 0}>{children}</div>, <DndKitCore.N dropAnimation={null} style={{
+        {[<div className={n ? "pointer-events-none" : void 0}>{children}</div>, <DragOverlay dropAnimation={null} style={{
       pointerEvents: "none"
     }}>
             {<div style={{
@@ -93,6 +96,6 @@ export const SetFolderOpenStateSetFolderListView = ({
       }}>
                 {o}
               </div>}
-          </DndKitCore.N>]}
+          </DragOverlay>]}
       </Dragging2.f>;
 };

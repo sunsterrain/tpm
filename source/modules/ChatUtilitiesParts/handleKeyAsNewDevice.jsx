@@ -1,11 +1,13 @@
-import { StorageApi, RuntimeEnvironmentApi, ChatStorageSection3, tC } from "../ChatUtilities.jsx";
+import { ChatStorageSection3, tC } from "../ChatUtilities.jsx";
+import { RuntimeEnvironment_x, RuntimeEnvironment_v } from "../state/RuntimeEnvironment.jsx";
+import { Storage_T } from "../Storage.jsx";
 export async function handleKeyAsNewDevice({
   key,
   asNewDevice = false
 }) {
-  let r = asNewDevice ? null : await (0, StorageApi.T)().get("INSTANCE_ID");
+  let r = asNewDevice ? null : await Storage_T().get("INSTANCE_ID");
   try {
-    let t = (0, RuntimeEnvironmentApi.x)(),
+    let t = RuntimeEnvironment_x(),
       o = await (0, ChatStorageSection3.q)(t + "/api/license", {
         method: "POST",
         headers: {
@@ -24,7 +26,7 @@ export async function handleKeyAsNewDevice({
   } catch (error) {
     console.error("checking license failed on the first try", error);
   }
-  return await (0, ChatStorageSection3.q)((0, RuntimeEnvironmentApi.v)() + "/api/license", {
+  return await (0, ChatStorageSection3.q)(RuntimeEnvironment_v() + "/api/license", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"

@@ -1,4 +1,8 @@
-import { AttachmentAndImageViewerSection4, AttachmentReferenceResolverApi, ApplicationConstantsApi, ImageContentBlockSection1 } from "../MessageContent.jsx";
+import "../MessageContent.jsx";
+import { BlockAllowPreviewView } from "../chat/ImageContentBlock.jsx";
+import { P as ApplicationConstants_P } from "../state/ApplicationConstants.jsx";
+import { handleContentAttachments, U as AttachmentReferenceResolver_U } from "../chat/AttachmentReferenceResolver.jsx";
+import { B as AttachmentAndImageViewer_B } from "../chat/AttachmentAndImageViewer.jsx";
 export function UserMessageView({
   content,
   isEditting,
@@ -6,15 +10,15 @@ export function UserMessageView({
 }) {
   let {
       attachmentRegistry
-    } = (0, AttachmentAndImageViewerSection4.B)(),
-    i = Array.isArray(content) ? (0, AttachmentReferenceResolverApi.I)({
+    } = AttachmentAndImageViewer_B(),
+    i = Array.isArray(content) ? handleContentAttachments({
       content,
       attachments: attachmentRegistry
-    }).filter(e => ApplicationConstantsApi.P.includes(e.type) || e.type === AttachmentReferenceResolverApi.U) : [],
+    }).filter(e => ApplicationConstants_P.includes(e.type) || e.type === AttachmentReferenceResolver_U) : [],
     l = Array.isArray(content) ? content.find(e => "text" === e.type)?.text : content.trim() || "";
   return <div className={"flex items-start min-h-8 flex-col w-full"}>
       {[i.length ? <div className={"mt-1 flex items-start justify-start flex-col gap-2 mb-2 w-full"}>
-            {i.map((e, s) => <ImageContentBlockSection1.f block={e} allowPreview={!isEditting} key={e.id || s} />)}
+            {i.map((e, s) => <BlockAllowPreviewView block={e} allowPreview={!isEditting} key={e.id || s} />)}
           </div> : null, l ? <div data-element-id={"user-message"} dir={"auto"} className={function (...e) {
       return e.filter(Boolean).join(" ");
     }("break-words whitespace-pre-wrap space-y-2 w-fit unicode-plaintext", "text-white font-normal px-2.5 py-1.5 rounded-[13px] max-w-full overflow-auto highlight-darkblue focus:outline", {

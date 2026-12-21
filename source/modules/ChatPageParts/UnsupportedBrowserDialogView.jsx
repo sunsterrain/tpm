@@ -1,34 +1,38 @@
 import * as React from "react";
-import { ServerHostConfigContextApi, StorageApi, DialogApi, Translation } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { y as Storage_y } from "../Storage.jsx";
+import { ServerHostConfigContext_H } from "../state/ServerHostConfigContext.jsx";
+import { Trans } from "@lingui/react";
 export function UnsupportedBrowserDialogView() {
   let [e, t] = React.useState(false),
-    s = (0, ServerHostConfigContextApi.H)(),
+    s = ServerHostConfigContext_H(),
     a = s?.managed;
   return React.useEffect(() => {
     let e = true;
     return (async () => {
-      let s = await (0, StorageApi.y)();
+      let s = await Storage_y();
       e && !s && t(true);
     })(), () => {
       e = false;
     };
-  }, []), <DialogApi.f data-element-id={"unsupported-browser-dialog"} open={e} setOpen={t} wide={true} showCloseButton={true}>
+  }, []), <Dialog_f data-element-id={"unsupported-browser-dialog"} open={e} setOpen={t} wide={true} showCloseButton={true}>
         {[<h2 className={"text-center text-xl font-bold flex items-center justify-center space-x-2"}>
-            {<span>{<Translation.O id={"R5Gu8_"} />}</span>}
+            {<span>{<Trans id={"R5Gu8_"} />}</span>}
           </h2>, <div className={"my-2 text-sm"}>
-            {<Translation.O id={"XsE9yb"} />}
+            {<Trans id={"XsE9yb"} />}
           </div>, <ol className={"mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-200 list-decimal list-inside"}>
             {[<li>
-                {<Translation.O id={"qcA9Pi"} components={{
+                {<Trans id={"qcA9Pi"} components={{
           0: <b />
         }} />}
-              </li>, <li>{<Translation.O id={"ru9KKl"} />}</li>, <li>
-                {a ? <Translation.O id={"TXFHfk"} /> : <Translation.O id={"b2RF6I"} />}
+              </li>, <li>{<Trans id={"ru9KKl"} />}</li>, <li>
+                {a ? <Trans id={"TXFHfk"} /> : <Trans id={"b2RF6I"} />}
               </li>, <li>
-                {a ? <Translation.O id={"HcUUHG"} /> : <Translation.O id={"jEEvA9"} components={{
+                {a ? <Trans id={"HcUUHG"} /> : <Trans id={"jEEvA9"} components={{
           0: <a data-element-id={"unsupported-browser-support-email-link"} href={"mailto:support@typingmind.com"} className={"text-blue-600 hover:underline"} />
         }} />}
               </li>]}
           </ol>]}
-      </DialogApi.f>;
+      </Dialog_f>;
 }

@@ -1,7 +1,14 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
-import { LinguiReact, ChatRuntimeContextApi, ProviderSettingsHookApi, useGroqAPIKey, useWhisperPrompt, useGroqWhisperPrompt, useGroqWhisperModel, useAzureWhisperAPIKey, useAzureWhisperEndpoint, useAzureWhisperPrompt, ChatUtilitiesApi, LinguiCore, j, ReactIconsLargeSolidPackApi, RecordingView, DialogSection1 } from "../Recording.jsx";
+import { useGroqAPIKey, useWhisperPrompt, useGroqWhisperPrompt, useGroqWhisperModel, useAzureWhisperAPIKey, useAzureWhisperEndpoint, useAzureWhisperPrompt, j, RecordingView } from "../Recording.jsx";
+import { Dialog_D } from "../Dialog.jsx";
+import { ReactIconsLargeSolidPack_F, ReactIconsLargeSolidPack_W, ReactIconsLargeSolidPack_q, ReactIconsLargeSolidPack_t } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { speechRecognitionProviders, isChatFeatureEnabled, uploadChatFile } from "../ChatUtilities.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function WhisperRecorderDownloadLinkView({
   onTextAvailable,
@@ -17,15 +24,15 @@ export function WhisperRecorderDownloadLinkView({
     [P, B] = React.useState(null),
     {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     M = React.useRef(null),
     D = React.useRef(null),
     U = React.useRef(true),
     inputRef = React.useRef(null),
-    W = (0, ChatRuntimeContextApi.s)(),
+    W = ChatRuntimeContext_s(),
     {
       getProviderSettingsByID
-    } = (0, ProviderSettingsHookApi.f)(),
+    } = ProviderSettingsHook_f(),
     [groqAPIKey] = useGroqAPIKey(),
     [whisperPrompt] = useWhisperPrompt(""),
     [groqWhisperPrompt] = useGroqWhisperPrompt(""),
@@ -36,7 +43,7 @@ export function WhisperRecorderDownloadLinkView({
     [azureWhisperPrompt, setAzureWhisperPrompt] = useAzureWhisperPrompt("");
   React.useEffect(() => (U.current = true, () => {
     U.current = false;
-  }), []), (0, MountEffectHook)(() => {
+  }), []), MountEffectHook(() => {
     (async () => {
       await et(), startRecordOnMount && es();
     })();
@@ -47,7 +54,7 @@ export function WhisperRecorderDownloadLinkView({
     await import("../Recorder.js");
   };
   function es() {
-    (B(""), transcribeService !== ChatUtilitiesApi.speechRecognitionProviders.OPENAI_WHISPER || openAIAPIKey || W.serverHostConfig?.managed && W.serverHostConfig?.externalAuthConfig?.type !== "setapp") ? window.navigator.mediaDevices ? (m(true), window.navigator.mediaDevices.getUserMedia({
+    (B(""), transcribeService !== speechRecognitionProviders.OPENAI_WHISPER || openAIAPIKey || W.serverHostConfig?.managed && W.serverHostConfig?.externalAuthConfig?.type !== "setapp") ? window.navigator.mediaDevices ? (m(true), window.navigator.mediaDevices.getUserMedia({
       audio: true,
       video: false
     }).then(function (e) {
@@ -78,15 +85,15 @@ export function WhisperRecorderDownloadLinkView({
       }), M.current.startRecording(), console.log("Recording started");
     }).catch(function (e) {
       console.log(e);
-    })) : B(LinguiCore.f._({
+    })) : B(CoreI18n._({
       id: "-IoUcJ"
-    })) : B(LinguiCore.f._({
+    })) : B(CoreI18n._({
       id: "1H-Sc2"
     }));
   }
   function ea() {
     if (!D.current) {
-      B(LinguiCore.f._({
+      B(CoreI18n._({
         id: "fWsBTs"
       })), m(false);
       return;
@@ -95,18 +102,18 @@ export function WhisperRecorderDownloadLinkView({
   }
   async function el(e, t, s) {
     A(true);
-    let l = transcribeService === ChatUtilitiesApi.speechRecognitionProviders.GROQ_WHISPER ? groqWhisperModel : "whisper-1",
-      r = transcribeService === ChatUtilitiesApi.speechRecognitionProviders.OPENAI_WHISPER ? whisperPrompt : transcribeService === ChatUtilitiesApi.speechRecognitionProviders.GROQ_WHISPER ? groqWhisperPrompt : azureWhisperPrompt;
+    let l = transcribeService === speechRecognitionProviders.GROQ_WHISPER ? groqWhisperModel : "whisper-1",
+      r = transcribeService === speechRecognitionProviders.OPENAI_WHISPER ? whisperPrompt : transcribeService === speechRecognitionProviders.GROQ_WHISPER ? groqWhisperPrompt : azureWhisperPrompt;
     try {
       let d;
-      if (transcribeService === ChatUtilitiesApi.speechRecognitionProviders.OPENAI_WHISPER && (0, ChatUtilitiesApi.isChatFeatureEnabled)("useOpenAIWhisper", W.serverHostConfig?.chatFeatures) && !W.serverHostConfig?.requireLicenseKey || transcribeService === ChatUtilitiesApi.speechRecognitionProviders.GROQ_WHISPER && W.serverHostConfig?.hasGroqAPIKey || transcribeService === ChatUtilitiesApi.speechRecognitionProviders.AZURE_WHISPER && W.serverHostConfig?.hasAzureWhisperAPIKey) {
+      if (transcribeService === speechRecognitionProviders.OPENAI_WHISPER && isChatFeatureEnabled("useOpenAIWhisper", W.serverHostConfig?.chatFeatures) && !W.serverHostConfig?.requireLicenseKey || transcribeService === speechRecognitionProviders.GROQ_WHISPER && W.serverHostConfig?.hasGroqAPIKey || transcribeService === speechRecognitionProviders.AZURE_WHISPER && W.serverHostConfig?.hasAzureWhisperAPIKey) {
         let s = e instanceof File ? e : new File([e], `input.${t || "mp3"}`, {
             type: e?.type || "audio/mpeg"
           }),
           {
             errorMessage,
             blobKey
-          } = await (0, ChatUtilitiesApi.uploadChatFile)({
+          } = await uploadChatFile({
             file: s,
             temporary: true
           });
@@ -130,11 +137,11 @@ export function WhisperRecorderDownloadLinkView({
         });
       } else {
         let formData = new FormData();
-        if (formData.append("file", e, e.name || "input.mp3"), transcribeService !== ChatUtilitiesApi.speechRecognitionProviders.AZURE_WHISPER && formData.append("model", l), r && formData.append("prompt", r), transcribeService === ChatUtilitiesApi.speechRecognitionProviders.AZURE_WHISPER) {
-          if (!azureWhisperEndpoint || !azureWhisperAPIKey) throw Error(LinguiCore.f._({
+        if (formData.append("file", e, e.name || "input.mp3"), transcribeService !== speechRecognitionProviders.AZURE_WHISPER && formData.append("model", l), r && formData.append("prompt", r), transcribeService === speechRecognitionProviders.AZURE_WHISPER) {
+          if (!azureWhisperEndpoint || !azureWhisperAPIKey) throw Error(CoreI18n._({
             id: "9jE74n"
           }));
-          if (!azureWhisperEndpoint.startsWith("https://")) throw Error(LinguiCore.f._({
+          if (!azureWhisperEndpoint.startsWith("https://")) throw Error(CoreI18n._({
             id: "cTxEen"
           }));
           d = await fetch(azureWhisperEndpoint, {
@@ -144,10 +151,10 @@ export function WhisperRecorderDownloadLinkView({
             },
             body: formData
           });
-        } else d = await fetch(transcribeService === ChatUtilitiesApi.speechRecognitionProviders.GROQ_WHISPER ? "https://api.groq.com/openai/v1/audio/transcriptions" : V, {
+        } else d = await fetch(transcribeService === speechRecognitionProviders.GROQ_WHISPER ? "https://api.groq.com/openai/v1/audio/transcriptions" : V, {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${transcribeService === ChatUtilitiesApi.speechRecognitionProviders.GROQ_WHISPER ? groqAPIKey : openAIAPIKey}`
+            Authorization: `Bearer ${transcribeService === speechRecognitionProviders.GROQ_WHISPER ? groqAPIKey : openAIAPIKey}`
           },
           body: formData
         });
@@ -179,41 +186,41 @@ export function WhisperRecorderDownloadLinkView({
                         {<animate attributeName={"stroke-dasharray"} values={"0,282.6;282.6,0"} dur={"120s"} repeatCount={1} />}
                       </circle>}
                   </svg>, <div className={"rounded-full bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 p-6 inline-flex items-center justify-center transition-all hover:bg-gray-200 space-x-2"}>
-                    {<ReactIconsLargeSolidPackApi.F className={"w-8 h-8 animate-listening"} />}
+                    {<ReactIconsLargeSolidPack_F className={"w-8 h-8 animate-listening"} />}
                   </div>]}
               </div>, <div className={" animate-listening"}>
-                {<LinguiReact.O id={"95r17U"} />}
+                {<Trans id={"95r17U"} />}
               </div>, <RecordingView />]}
           </div> : <div className={"text-gray-500 text-sm p-4 text-center"}>
-            {transcribeService === ChatUtilitiesApi.speechRecognitionProviders.GROQ_WHISPER ? <LinguiReact.O id={"NpzMnQ"} /> : transcribeService === ChatUtilitiesApi.speechRecognitionProviders.AZURE_WHISPER ? <LinguiReact.O id={"h3L8-6"} /> : <LinguiReact.O id={"mWkeNy"} />}
+            {transcribeService === speechRecognitionProviders.GROQ_WHISPER ? <Trans id={"NpzMnQ"} /> : transcribeService === speechRecognitionProviders.AZURE_WHISPER ? <Trans id={"h3L8-6"} /> : <Trans id={"mWkeNy"} />}
           </div>, L ? <div className={"text-gray-500 text-lg font-light p-4 flex items-center justify-center gap-2"}>
-            {[<LoadingSpinner />, <span>{<LinguiReact.O id={"fp5rKh"} />}</span>]}
+            {[<LoadingSpinner />, <span>{<Trans id={"fp5rKh"} />}</span>]}
           </div> : null, T ? <div className={"text-start py-2 px-4 bg-gray-100 rounded-md max-w-lg"}>
             {T}
           </div> : null, P ? <div className={"text-red-500 text-sm"}>{P}</div> : null, href && <a data-element-id={"whisper-recorder-download-link"} href={href} download={true} className={"text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default flex items-center space-x-1"}>
-            {[<DialogSection1.D size={16} />, <span>{<LinguiReact.O id={"uOcnoU"} />}</span>]}
+            {[<Dialog_D size={16} />, <span>{<Trans id={"uOcnoU"} />}</span>]}
           </a>, <div className={"flex items-center justify-center gap-2 flex-wrap"}>
           {x ? <ReactJsxRuntime.Fragment>
               {[<button data-element-id={"whisper-recorder-finish-button"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"} onClick={() => {
           ea();
         }} autoFocus={true} data-autofocus={true}>
-                  {[<ReactIconsLargeSolidPackApi.W className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"JmZ_-d"} />}</span>]}
+                  {[<ReactIconsLargeSolidPack_W className={"w-4 h-4"} />, <span>{<Trans id={"JmZ_-d"} />}</span>]}
                 </button>, <button data-element-id={"whisper-recorder-cancel-button"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:bg-gray-400 gap-2"} onClick={onCancel}>
-                  {[<ReactIconsLargeSolidPackApi.q className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"dEgA5A"} />}</span>]}
+                  {[<ReactIconsLargeSolidPack_q className={"w-4 h-4"} />, <span>{<Trans id={"dEgA5A"} />}</span>]}
                 </button>]}
             </ReactJsxRuntime.Fragment> : L ? null : <button data-element-id={"whisper-recorder-start-button"} className={"inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"} onClick={() => {
         I(""), setHref(null), es();
       }} autoFocus={true} data-autofocus={true}>
-              {[<ReactIconsLargeSolidPackApi.t className={"w-4 h-4"} />, <span>
-                  {T || href ? LinguiCore.f._({
+              {[<ReactIconsLargeSolidPack_t className={"w-4 h-4"} />, <span>
+                  {T || href ? CoreI18n._({
             id: "GyaNUA"
-          }) : LinguiCore.f._({
+          }) : CoreI18n._({
             id: "w80YWM"
           })}
                 </span>]}
             </button>}
         </div>, !L && !x && <div>
-            {[<LinguiReact.O id={"mp5yqd"} components={{
+            {[<Trans id={"mp5yqd"} components={{
         0: <button data-element-id={"whisper-recorder-upload-button"} className={"text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default"} onClick={() => inputRef.current?.click()} disabled={x || L} />
       }} />, <input data-element-id={"whisper-recorder-file-input"} ref={inputRef} type={"file"} accept={".flac,.mp3,.mp4,.mpeg,.mpga,.m4a,.ogg,.wav,.webm"} className={"hidden"} onChange={e => {
         B("");

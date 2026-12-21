@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const OpenCodeGoModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { OpenCodeGoModelsApi };
+const OpenCodeGoModels = t.exports;
+export { OpenCodeGoModels as default };

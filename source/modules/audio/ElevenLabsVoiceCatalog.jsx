@@ -185,8 +185,5 @@ t.exports = {
     settings: null
   }]
 };
-const ElevenLabsVoiceCatalogApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { ElevenLabsVoiceCatalogApi };
+const ElevenLabsVoiceCatalog = t.exports;
+export { ElevenLabsVoiceCatalog as default };

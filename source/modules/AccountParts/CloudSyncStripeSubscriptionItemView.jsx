@@ -1,12 +1,16 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { LinguiReact, T, eS, e_, handleI18nInterval, eL, eA, ChatUtilitiesApi, JsCookie, ApiErrorTranslationsApi, eC, R, eO } from "../Account.jsx";
+import { T, eS, e_, handleI18nInterval, eL, eA, eC, R, eO } from "../Account.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { resolveApiOrigin } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 export function CloudSyncStripeSubscriptionItemView({
   subscription
 }) {
   let {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     l = T(i18n),
     [i, r] = React.useState(false),
     [n, d] = React.useState(""),
@@ -30,19 +34,19 @@ export function CloudSyncStripeSubscriptionItemView({
     w = async () => {
       r(true), d("");
       try {
-        let e = await fetch((0, ChatUtilitiesApi.resolveApiOrigin)() + "/api/cloud/subscriptions/manage", {
+        let e = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/manage", {
           body: JSON.stringify({
             redirect: window.location.href
           }),
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + JsCookie.f.get("typingmindcloud_token")
+            Authorization: "Bearer " + JsCookieJsCookie.get("typingmindcloud_token")
           },
           method: "POST"
         });
         if (e.status >= 400) {
           let t = await e.json();
-          d((0, ApiErrorTranslationsApi.f)({
+          d(handleI18nMessage({
             i18n,
             message: t.userMessage
           }) || i18n._(eC)), r(false);
@@ -66,10 +70,10 @@ export function CloudSyncStripeSubscriptionItemView({
   return <div data-element-id={"cloud-sync-stripe-subscription-item"} data-element-key={subscription.id} className={"rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 flex flex-col gap-1"}>
       {[<div className={"flex flex-row items-start justify-between gap-3"}>
           {[<div className={"text-sm font-medium inline-flex items-center flex-wrap gap-2"}>
-              {[<span>{c ? <LinguiReact.O id={"Ie5XDH"} /> : p}</span>, !c && b > 1 ? ` x ${b}` : null, h ? <div className={"text-xs text-white px-2 py-1 bg-red-500 rounded-md inline-block"}>
-                    {<LinguiReact.O id={"vv7kpg"} />}
+              {[<span>{c ? <Trans id={"Ie5XDH"} /> : p}</span>, !c && b > 1 ? ` x ${b}` : null, h ? <div className={"text-xs text-white px-2 py-1 bg-red-500 rounded-md inline-block"}>
+                    {<Trans id={"vv7kpg"} />}
                   </div> : f ? <div className={"text-xs text-white px-2 py-1 bg-green-500 rounded-md inline-block"}>
-                    {<LinguiReact.O id={"F6pfE9"} />}
+                    {<Trans id={"F6pfE9"} />}
                   </div> : <div className={"text-xs text-white px-2 py-1 bg-gray-500 rounded-md inline-block"}>
                     {R({
             i18n,
@@ -77,13 +81,13 @@ export function CloudSyncStripeSubscriptionItemView({
           })}
                   </div>]}
             </div>, <button data-element-id={"cloud-sync-stripe-subscription-manage-billing-button"} type={"button"} onClick={w} disabled={i} className={"shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline transition-colors"}>
-              {[i ? <LoadingSpinner /> : null, <span>{<LinguiReact.O id={"2Eoi_a"} />}</span>]}
+              {[i ? <LoadingSpinner /> : null, <span>{<Trans id={"2Eoi_a"} />}</span>]}
             </button>]}
         </div>, !c && u ? <div className={"text-xs text-slate-600 dark:text-slate-300"}>
-            {[<LinguiReact.O id={"a7u1N9"} />, ":", " ", eO(eL(u), eA(u) || v), b > 1 ? ` x ${b}` : null, g]}
+            {[<Trans id={"a7u1N9"} />, ":", " ", eO(eL(u), eA(u) || v), b > 1 ? ` x ${b}` : null, g]}
           </div> : null, c ? <div className={"text-xs text-slate-600 dark:text-slate-300 flex flex-col gap-1"}>
             {[<p className={"font-medium text-slate-800 dark:text-slate-100"}>
-                {<LinguiReact.O id={"GuBBqJ"} />}
+                {<Trans id={"GuBBqJ"} />}
               </p>, o.map((e, s) => <div className={"flex items-start justify-between gap-2 ps-2"} key={e.id || s}>
                   {[<span className={"min-w-0 break-words"}>
                       {[eS(e_(e)), e.quantity > 1 ? ` x ${e.quantity}` : null]}
@@ -91,12 +95,12 @@ export function CloudSyncStripeSubscriptionItemView({
                       {eO(eL(e) * (e.quantity || 1), eA(e) || v)}
                     </span>]}
                 </div>), <div className={"flex items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-white/10 font-medium text-slate-800 dark:text-slate-100"}>
-                {[<span>{<LinguiReact.O id={"72c5Qo"} />}</span>, <span className={"tabular-nums"}>{[eO(j, v), g]}</span>]}
+                {[<span>{<Trans id={"72c5Qo"} />}</span>, <span className={"tabular-nums"}>{[eO(j, v), g]}</span>]}
               </div>]}
           </div> : null, h && y ? <div className={"text-xs text-slate-600 dark:text-slate-300"}>
-            {[<LinguiReact.O id={"FP9FYD"} />, ":", " ", new Date(1e3 * y).toLocaleString(l)]}
+            {[<Trans id={"FP9FYD"} />, ":", " ", new Date(1e3 * y).toLocaleString(l)]}
           </div> : null, !h && y ? <div className={"text-xs text-slate-600 dark:text-slate-300"}>
-            {[<LinguiReact.O id={"nusEoP"} />, ":", " ", new Date(1e3 * y).toLocaleString(l)]}
+            {[<Trans id={"nusEoP"} />, ":", " ", new Date(1e3 * y).toLocaleString(l)]}
           </div> : null, n ? <div className={"text-sm text-red-500 text-center"}>{n}</div> : null]}
     </div>;
 }

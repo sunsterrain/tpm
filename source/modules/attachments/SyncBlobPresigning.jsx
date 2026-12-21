@@ -1,24 +1,14 @@
-import * as JsCookiePackage from "js-cookie";
-const JsCookieImport = {
-  f: JsCookiePackage["default"]
-};
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { ToolboxSection3 as ToolboxSection3Import } from "../Toolbox.jsx";
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "../state/RuntimeEnvironment.jsx";
-import { RuntimeEnvironmentSection1 as RuntimeEnvironmentSection1Import } from "../state/RuntimeEnvironment.jsx";
-import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "../state/SharedEnvironment.jsx";
-let SyncBlobPresigningApi;
-var JsCookie = JsCookieImport,
-  ChatUtilitiesApi = ChatUtilitiesApiImport,
-  ToolboxSection3 = ToolboxSection3Import,
-  RuntimeEnvironmentApi = RuntimeEnvironmentApiImport,
-  RuntimeEnvironmentSection1 = RuntimeEnvironmentSection1Import,
-  SharedEnvironmentApi = SharedEnvironmentApiImport;
+import JsCookieJsCookie from "js-cookie";
+import { resolveApiOrigin } from "../ChatUtilities.jsx";
+import { Toolbox_r } from "../Toolbox.jsx";
+import { T as RuntimeEnvironment_T, RuntimeEnvironment_l } from "../state/RuntimeEnvironment.jsx";
+import { C as RuntimeEnvironment_C } from "../state/RuntimeEnvironment.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
 let l = {},
   o = {},
   c = e => {
-    if ([window.location.origin, (0, ChatUtilitiesApi.resolveApiOrigin)(), (0, ToolboxSection3.r)(), SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_LOCAL_TUNNEL_BASE_URL, (0, RuntimeEnvironmentApi.T)(), ...((0, RuntimeEnvironmentSection1.C)() ? ["https://www.typingmind.com", "https://cloud2.typingmind.com"] : [])].filter(Boolean).includes(e)) return true;
-    let t = [...((0, RuntimeEnvironmentSection1.C)() ? ["typingcloud.com"] : []), (0, RuntimeEnvironmentApi.l)().split(":")[0]];
+    if ([window.location.origin, resolveApiOrigin(), Toolbox_r(), SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_TUNNEL_BASE_URL, RuntimeEnvironment_T(), ...(RuntimeEnvironment_C() ? ["https://www.typingmind.com", "https://cloud2.typingmind.com"] : [])].filter(Boolean).includes(e)) return true;
+    let t = [...(RuntimeEnvironment_C() ? ["typingcloud.com"] : []), RuntimeEnvironment_l().split(":")[0]];
     try {
       let {
         hostname
@@ -36,7 +26,7 @@ let l = {},
         let e = await fetch(`${r}/api/sync-v2/blobs/presign`, {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${JsCookie.f.get("typingmindcloud_token")}`
+            Authorization: `Bearer ${JsCookieJsCookie.get("typingmindcloud_token")}`
           }
         });
         if (!e.ok) return console.error("Failed to get presign token from", r, e.status), null;
@@ -76,7 +66,4 @@ let l = {},
       } : (console.warn("No presign token for baseURL", origin), null);
     }).filter(Boolean);
   };
-SyncBlobPresigningApi = {
-  f: u
-};
-export { SyncBlobPresigningApi };
+export { u as f };

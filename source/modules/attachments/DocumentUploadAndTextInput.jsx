@@ -1,40 +1,20 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import { AttachmentAndImageViewerApi as AttachmentAndImageViewerApiImport } from "../chat/AttachmentAndImageViewer.jsx";
-import * as ReactTextareaAutosizePackage from "react-textarea-autosize";
-const ReactTextareaAutosizeImport = {
-  f: ReactTextareaAutosizePackage["default"]
-};
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"]
-};
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import { ThemedButtonApi as ThemedButtonApiImport } from "../ui/ThemedButton.jsx";
+import "react/jsx-runtime";
+import { AttachmentAndImageViewer_f } from "../chat/AttachmentAndImageViewer.jsx";
+import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
+import { toast } from "react-hot-toast";
+import { useLingui, Trans } from "@lingui/react";
 import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "./AttachmentContentBuilders.jsx";
-import { TextRangeExtractorSection1 as TextRangeExtractorSection1Import } from "./TextRangeExtractor.jsx";
+import { i as AttachmentContentBuilders_i } from "./AttachmentContentBuilders.jsx";
+import { v as TextRangeExtractor_v } from "./TextRangeExtractor.jsx";
 import { ChatStorageSection8 as ChatStorageSection8Import } from "../ChatStorage.jsx";
+import { y as ChatStorage_y } from "../ChatStorage.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import * as React from "react";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
-import { ChatStorageSection15 as ChatStorageSection15Import } from "../ChatStorage.jsx";
-import { ApiErrorTranslationsApi as ApiErrorTranslationsApiImport } from "../i18n/ApiErrorTranslations.jsx";
-let DocumentUploadAndTextInputSection1;
-let DocumentUploadAndTextInputApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var AttachmentAndImageViewerApi = AttachmentAndImageViewerApiImport;
-var ReactTextareaAutosize = ReactTextareaAutosizeImport;
-var ReactHotToast = ReactHotToastImport;
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -47,22 +27,12 @@ function WidthHeightView({
         </g>}
     </svg>;
 }
-var LinguiReact = LinguiReactImport;
-var ThemedButtonApi = ThemedButtonApiImport;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
-var TextRangeExtractorSection1 = TextRangeExtractorSection1Import;
 var ChatStorageSection8 = ChatStorageSection8Import;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var React = ReactImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ChatStorageSection15 = ChatStorageSection15Import;
-var ApiErrorTranslationsApi = ApiErrorTranslationsApiImport;
 import { createUploadDocumentButtonView } from "./DocumentUploadAndTextInputParts/UploadDocumentButtonView.jsx";
 let UploadDocumentButtonView = createUploadDocumentButtonView();
-DocumentUploadAndTextInputSection1 = {
-  f: UploadDocumentButtonView
-};
 let y = React.forwardRef(function ({
   onSend,
   disabled,
@@ -74,7 +44,7 @@ let y = React.forwardRef(function ({
   let {
       i18n,
       _: k
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [N, _] = React.useState([]),
     [A, C] = React.useState(defaultInputText || ""),
     O = React.useRef();
@@ -108,26 +78,26 @@ let y = React.forwardRef(function ({
             name: "clipboard.txt",
             source: "clipboard",
             characters: t.length,
-            estimatedTokens: (0, TextRangeExtractorSection1.v)(t)
+            estimatedTokens: TextRangeExtractor_v(t)
           },
-          id: (0, UuidUtilitiesApi.f)()
+          id: UuidUtilities_f2()
         }]);
         return;
       }
       if (e.clipboardData.files.length) {
         e.preventDefault(), e.stopPropagation();
         try {
-          let t = await Promise.all(Array.from(e.clipboardData.files).map(e => (0, AttachmentContentBuildersApi.i)(e, {
-            saveBlob: ChatStorageSection8.y
+          let t = await Promise.all(Array.from(e.clipboardData.files).map(e => AttachmentContentBuilders_i(e, {
+            saveBlob: ChatStorage_y
           })));
           _(e => [...e, ...t].filter(Boolean));
         } catch (error) {
           console.error("error while parsing files from clipboard:", error);
-          let e = (0, ApiErrorTranslationsApi.f)({
+          let e = handleI18nMessage({
             i18n,
             message: error.message
           });
-          ReactHotToast.c.error(k({
+          toast.error(k({
             id: "Uhcg5w",
             values: {
               errorMessage: e
@@ -137,8 +107,8 @@ let y = React.forwardRef(function ({
       }
     };
   return <div>
-      {[N.length ? <div className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center justify-start gap-2 flex-wrap mb-2")}>
-            {N.map(e => <AttachmentAndImageViewerApi.f attachmentFile={e} onRemove={() => _(N.filter(t => t.id !== e.id))} onPasteAsText={() => (e => {
+      {[N.length ? <div className={joinClassNames("flex items-center justify-start gap-2 flex-wrap mb-2")}>
+            {N.map(e => <AttachmentAndImageViewer_f attachmentFile={e} onRemove={() => _(N.filter(t => t.id !== e.id))} onPasteAsText={() => (e => {
         let t = e.text || "",
           n = O.current,
           s = n?.selectionStart,
@@ -160,14 +130,14 @@ let y = React.forwardRef(function ({
               {<UploadDocumentButtonView onAttachmentsParsed={e => {
           _(t => [...t, ...e]);
         }} />}
-            </div>, <ReactTextareaAutosize.f data-element-id={"simple-chat-message-input"} className={"bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full resize-none max-h-[200px] sm:text-sm"} ref={O} autoFocus={true} placeholder={k({
+            </div>, <ReactTextareaAutosizeReactTextareaAutosize data-element-id={"simple-chat-message-input"} className={"bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full resize-none max-h-[200px] sm:text-sm"} ref={O} autoFocus={true} placeholder={k({
         id: "Dqo8sL"
       })} value={A} onChange={e => C(e.target.value)} disabled={disabled} onPaste={T} onKeyDown={e => {
         "Enter" !== e.key || e.shiftKey || (e.preventDefault(), S()), "Escape" === e.key && 0 === A.length && onEscapeWithoutContent?.();
       }} />, <ThemedButton data-element-id={"simple-chat-send-button"} className={"h-[36px]"} disabled={disabled} type={"submit"} onClick={() => {
         S();
       }}>
-              {<LinguiReact.O id={"JlFcis"} />}
+              {<Trans id={"JlFcis"} />}
             </ThemedButton>, showRegenerate ? <ThemedButton data-element-id={"simple-chat-regenerate-button"} disabled={disabled} type={"submit"} onClick={onRegenerate} data-tooltip-id={"global"} data-tooltip-content={k({
         id: "6exX-8"
       })}>
@@ -176,8 +146,6 @@ let y = React.forwardRef(function ({
         </div>]}
     </div>;
 });
-DocumentUploadAndTextInputApi = {
-  f: y
-};
-export { DocumentUploadAndTextInputApi, DocumentUploadAndTextInputSection1 };
-export { LinguiReact, AttachmentContentBuildersApi, ChatStorageSection8, ReactHotToast, ApiErrorTranslationsApi, ChatUtilitiesApi, LoadingSpinnerApi, ChatStorageSection15 };
+export { AttachmentContentBuildersApi, ChatStorageSection8, ChatUtilitiesApi, LoadingSpinnerApi };
+export { UploadDocumentButtonView };
+export { y as f };

@@ -2,7 +2,22 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import { renderResponseBlock } from "./ConversationMessagesViews/ResponseBlock.jsx";
 import * as React from "react";
-import { ApplicationConstantsApi, LinguiReact, eb, ey, AttachmentAndImageViewerSection4, AttachmentAndImageViewerSection1, em, ChatUtilitiesApi, AttachmentReferenceResolverApi, IntersectionObserverUtilitiesApi, ProviderToolConstantsApi, eH, MessageRenderingApi, eF, U, ChatStorageSection10, MathRendererApi, ImageContentBlockApi, AttachmentBlobUrlHookApi, ArtifactCardsAndSearchSourcesSection1, ImageContentBlockSection1 } from "../MessageContent.jsx";
+import { eb, ey, em, eH, eF, U } from "../MessageContent.jsx";
+import { BlockAllowPreviewView } from "../chat/ImageContentBlock.jsx";
+import { ArtifactCardsAndSearchSources_f5 } from "../chat/ArtifactCardsAndSearchSources.jsx";
+import { AttachmentBlobUrlHook_f } from "../attachments/AttachmentBlobUrlHook.jsx";
+import { ImageContentBlock_f } from "../chat/ImageContentBlock.jsx";
+import { MathRenderer_f } from "../MathRenderer.jsx";
+import { ChatStorage_f7 } from "../ChatStorage.jsx";
+import { MessageRenderingView, a as MessageRendering_a, u as MessageRendering_u } from "../MessageRendering.jsx";
+import { m as ProviderToolConstants_m, ProviderToolConstants_e, ProviderToolConstants_o } from "../providers/ProviderToolConstants.jsx";
+import { IntersectionObserverUtilities_E } from "../ui/IntersectionObserverUtilities.jsx";
+import { handleContentAttachments, U as AttachmentReferenceResolver_U } from "../chat/AttachmentReferenceResolver.jsx";
+import { md5Hash, getMessageText, handleArgsToolInfo, h7 as ChatUtilities_h7 } from "../ChatUtilities.jsx";
+import { f as AttachmentAndImageViewer_f } from "../chat/AttachmentAndImageViewer.jsx";
+import { B as AttachmentAndImageViewer_B } from "../chat/AttachmentAndImageViewer.jsx";
+import { ApplicationConstants_j, ApplicationConstants_V, ApplicationConstants_K, ApplicationConstants_m, P as ApplicationConstants_P } from "../state/ApplicationConstants.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import { PluginOauthDisconnectButtonView } from "./PluginOauthDisconnectButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
@@ -43,7 +58,7 @@ export function createConversationMessages() {
     onToolCallClick,
     getToolResultMessage,
     onlyShowActions,
-    contentWidth = ApplicationConstantsApi.j,
+    contentWidth = ApplicationConstants_j,
     showAvatar = true,
     onRegenerateMessage,
     changeExcludeContextStatus,
@@ -63,7 +78,7 @@ export function createConversationMessages() {
   }) {
     let {
         _: eU
-      } = (0, LinguiReact.z)(),
+      } = useLingui(),
       ez = !renderOnlyPart || "content" === renderOnlyPart,
       eG = ez && eb(message),
       eW = eG ? ey(message) : null,
@@ -72,10 +87,10 @@ export function createConversationMessages() {
       eK = !renderOnlyPart || "provider-tools" === renderOnlyPart,
       {
         attachmentRegistry
-      } = (0, AttachmentAndImageViewerSection4.B)(),
+      } = AttachmentAndImageViewer_B(),
       {
         getImageProps
-      } = (0, AttachmentAndImageViewerSection1.f)(),
+      } = AttachmentAndImageViewer_f(),
       [showRaw, setShowRaw] = React.useState(false),
       [eQ, e0] = React.useState(defaultShowAudio),
       [playOnMount, setPlayOnMount] = React.useState(false),
@@ -147,7 +162,7 @@ export function createConversationMessages() {
           } else {
             let r = s.find(t => t?.metadata?.fileID === e || a && t?.metadata?.name === a);
             n.set(l, {
-              id: `tm_file_${(0, ChatUtilitiesApi.md5Hash)(l)}`,
+              id: `tm_file_${md5Hash(l)}`,
               fileID: e,
               fileName: a,
               apiType: i,
@@ -158,7 +173,7 @@ export function createConversationMessages() {
         }
         return Array.from(n.values());
       }({
-        contentBlocks: (0, AttachmentReferenceResolverApi.I)({
+        contentBlocks: handleContentAttachments({
           content: message?.content,
           attachments: attachmentRegistry
         })
@@ -166,11 +181,11 @@ export function createConversationMessages() {
       {
         ref,
         inView
-      } = (0, IntersectionObserverUtilitiesApi.E)(),
+      } = IntersectionObserverUtilities_E(),
       te = React.useRef(null),
-      tt = React.useMemo(() => Array.isArray(message.content) ? message.content.filter(e => "thinking" === e.type ? eq : e.type === ProviderToolConstantsApi.m ? eK : !(e.type === ProviderToolConstantsApi.e || !ez || ["server_tool_use", "web_search_tool_result", "web_fetch_tool_result", "text_editor_code_execution_tool_result", "bash_code_execution_tool_result", "redacted_thinking"].includes(e.type))) : message.content, [message.content, ez, eq, eK]),
-      tn = ez ? (0, ChatUtilitiesApi.getMessageText)(message.content) : "";
-    "assistant" === message.role && (tn = eH(tn)), (0, MountEffectHook)(() => {
+      tt = React.useMemo(() => Array.isArray(message.content) ? message.content.filter(e => "thinking" === e.type ? eq : e.type === ProviderToolConstants_m ? eK : !(e.type === ProviderToolConstants_e || !ez || ["server_tool_use", "web_search_tool_result", "web_fetch_tool_result", "text_editor_code_execution_tool_result", "bash_code_execution_tool_result", "redacted_thinking"].includes(e.type))) : message.content, [message.content, ez, eq, eK]),
+      tn = ez ? getMessageText(message.content) : "";
+    "assistant" === message.role && (tn = eH(tn)), MountEffectHook(() => {
       if (!animateCharacters) return;
       let e = setInterval(() => {
         e4(t => {
@@ -186,21 +201,21 @@ export function createConversationMessages() {
       };
     });
     let ts = !!tn,
-      ta = React.useMemo(() => message.function_call?.arguments ? (0, ChatUtilitiesApi.PY)({
+      ta = React.useMemo(() => message.function_call?.arguments ? handleArgsToolInfo({
         args: message.function_call.arguments,
         toolInfo: functionInfo
       }) : "", [functionInfo, message]),
       ti = React.useCallback(() => {
         onPinArtifact(message.uuid);
       }, [message.uuid, onPinArtifact]),
-      tl = React.useMemo(() => (0, MessageRenderingApi.H)({
+      tl = React.useMemo(() => MessageRenderingView({
         showTableActions: true,
         showOpenInCodePen
       }), [showOpenInCodePen]),
       tr = React.useCallback(() => {
         let {
           chatId
-        } = (0, ChatUtilitiesApi.h7)(window.location.href);
+        } = ChatUtilities_h7(window.location.href);
         window.location.href = `${window.location.origin}/#chat=${chatId}&messageId=${message.uuid}`;
       }, [message]);
     if ("system" === message.role && !showSystemMessage || "training-message" === message.type) return null;
@@ -209,7 +224,7 @@ export function createConversationMessages() {
       } = {}) => {
         if (!e) return false;
         let n = e?.uuid ? e : lookupPluginByCallParam?.(e);
-        return (n?.id !== ApplicationConstantsApi.V.id && n?.id !== ApplicationConstantsApi.K.id || !!showKnowledgeBaseResults) && (!!alwaysShowRichContent && n?.outputType !== "respond_to_ai" || !n?.hideUsageInUserConversation);
+        return (n?.id !== ApplicationConstants_V.id && n?.id !== ApplicationConstants_K.id || !!showKnowledgeBaseResults) && (!!alwaysShowRichContent && n?.outputType !== "respond_to_ai" || !n?.hideUsageInUserConversation);
       },
       td = "tool" === message.role && lookupPluginByCallParam?.({
         pluginUUID: message.pluginUUID,
@@ -221,20 +236,20 @@ export function createConversationMessages() {
     if ("tool-response" === message.type && "error" === message.format) return null;
     if (tc) return <div className={"overflow-x-clip"}>
         {<div className={"text-start text-xs italic px-2 ps-[56px] bg-white dark:bg-gray-950 text-gray-500 [box-shadow:--shadow] dark:[box-shadow:--shadow-dark]"}>
-            {<LinguiReact.O id={"mo4Tok"} values={{
+            {<Trans id={"mo4Tok"} values={{
           0: td.title
         }} components={{
           0: <PluginOauthDisconnectButtonView plugin={td} />
         }} />}
           </div>}
       </div>;
-    if ("tool" === message.role && (!message.content || message.content.startsWith?.(`<${ApplicationConstantsApi.m}`) || td && false === to(td, {
+    if ("tool" === message.role && (!message.content || message.content.startsWith?.(`<${ApplicationConstants_m}`) || td && false === to(td, {
       alwaysShowRichContent: true
-    }) || message?.pluginResponse?.type === "hidden") || "tool-response" === message.type && message?.pluginResponse?.type === "respond_to_ai" || eV && !eG && !(ez && (0, ChatUtilitiesApi.getMessageText)(message.content)) && !(eK && (0, ProviderToolConstantsApi.o)(message)) && message.tool_calls && message.tool_calls.filter(Boolean).every(e => false === to(e))) return null;
+    }) || message?.pluginResponse?.type === "hidden") || "tool-response" === message.type && message?.pluginResponse?.type === "respond_to_ai" || eV && !eG && !(ez && getMessageText(message.content)) && !(eK && ProviderToolConstants_o(message)) && message.tool_calls && message.tool_calls.filter(Boolean).every(e => false === to(e))) return null;
     if ("clear-context" === message.type) return <div data-element-id={"clear-context-divider"} data-element-key={message.uuid} className={eF("relative group response-block text-xs text-gray-400 text-center my-10 border-b border-gray-300 p-2 dark:border-zinc-700 dark:text-zinc-500 hover:bg-gray-50 dark:hover:bg-gray-900 mx-auto")} style={{
       maxWidth: contentWidth
     }}>
-        {[<div className={"font-semibold"}>{<LinguiReact.O id={"CBvQ0G"} />}</div>, <U showCopy={false} index={index} textContent={""} showEdit={false} showRawButton={false} showPlayButton={false} showRaw={false} showFork={false} setShowRaw={setShowRaw} showDeleteButton={showActions} onDelete={onDeleteMessage} onEditMessage={() => {}} onPlay={() => {}} showPinArtifact={false} message={message} onlyShowActions={["delete"]} />]}
+        {[<div className={"font-semibold"}>{<Trans id={"CBvQ0G"} />}</div>, <U showCopy={false} index={index} textContent={""} showEdit={false} showRawButton={false} showPlayButton={false} showRaw={false} showFork={false} setShowRaw={setShowRaw} showDeleteButton={showActions} onDelete={onDeleteMessage} onEditMessage={() => {}} onPlay={() => {}} showPinArtifact={false} message={message} onlyShowActions={["delete"]} />]}
       </div>;
     if ("tm_context_summary" === message.type) {
       if (!showContextSummary) return null;
@@ -244,31 +259,31 @@ export function createConversationMessages() {
       }}>
         {[<div className={"font-semibold"}>
             {s ? <ReactJsxRuntime.Fragment>
-                {[<LoadingSpinner className={"w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500"} />, <LinguiReact.O id={"y9yTo2"} />]}
+                {[<LoadingSpinner className={"w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500"} />, <Trans id={"y9yTo2"} />]}
               </ReactJsxRuntime.Fragment> : <span>
-                {[<ChatStorageSection10.f className={"w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500"} />, <span data-tooltip-id={"global"} data-tooltip-content={eU({
+                {[<ChatStorage_f7 className={"w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500"} />, <span data-tooltip-id={"global"} data-tooltip-content={eU({
               id: "QodY4d",
               values: {
                 0: message.contextSummary?.summarizedMessagesCount || "Some"
               }
             })}>
-                    {[<LinguiReact.O id={"Gn62Xj"} />, " "]}
+                    {[<Trans id={"Gn62Xj"} />, " "]}
                   </span>, showRaw ? <button data-element-id={"response-collapse-raw-button"} onClick={() => setShowRaw(false)} className={"underline font-normal"}>
-                      {<LinguiReact.O id={"-53zPu"} />}
+                      {<Trans id={"-53zPu"} />}
                     </button> : null]}
               </span>}
           </div>, showRaw && !s ? <div>
               {[<div className={"text-gray-500 mt-2 p-2 mx-2 border border-gray-200 rounded-md bg-gray-50 dark:bg-gray-800 dark:border-zinc-600 text-xs italic"}>
-                  {<LinguiReact.O id={"cJPJA9"} />}
+                  {<Trans id={"cJPJA9"} />}
                 </div>, <div className={"mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-line text-start p-4"}>
                   {message.contextSummary?.content}
                 </div>]}
             </div> : null, s ? null : <U showCopy={false} index={index} textContent={""} showEdit={false} showRawButton={true} showPlayButton={false} showFork={false} showRaw={showRaw} setShowRaw={setShowRaw} showDeleteButton={showActions} onDelete={onDeleteMessage} onEditMessage={onEditMessage} onPlay={() => {}} showPinArtifact={false} message={message} onlyShowActions={["edit", "show-raw", "delete"]} />]}
       </div>;
     }
-    let tu = (e, n) => <MathRendererApi.f remarkPlugins={MessageRenderingApi.a} rehypePlugins={MessageRenderingApi.u} components={tl} key={n}>
+    let tu = (e, n) => <MathRenderer_f remarkPlugins={MessageRendering_a} rehypePlugins={MessageRendering_u} components={tl} key={n}>
         {null !== e2 ? e2 : eH(e)}
-      </MathRendererApi.f>,
+      </MathRenderer_f>,
       tm = (e, s) => "text" === e.type ? tu(e.textAnnotations ? function ({
         block,
         webSearchSources,
@@ -323,13 +338,13 @@ export function createConversationMessages() {
         block: e,
         webSearchSources: e7,
         fileAttachments: e8
-      }) : e.text, s) : "thinking" === e.type ? showThinkingBlock && e.thinking ? <ThinkingBlockView durationSeconds={Math.round((e._reasoning_finish - e._reasoning_start) / 1e3)} renderTextContent={tu} content={e.thinking} key={s} /> : null : "tool_use" === e.type ? null : e.type === AttachmentReferenceResolverApi.U ? <ImageContentBlockApi.f attachmentID={e.id} key={e.id || s} /> : "image_url" === e.type ? <div className={"w-full"}>
+      }) : e.text, s) : "thinking" === e.type ? showThinkingBlock && e.thinking ? <ThinkingBlockView durationSeconds={Math.round((e._reasoning_finish - e._reasoning_start) / 1e3)} renderTextContent={tu} content={e.thinking} key={s} /> : null : "tool_use" === e.type ? null : e.type === AttachmentReferenceResolver_U ? <ImageContentBlock_f attachmentID={e.id} key={e.id || s} /> : "image_url" === e.type ? <div className={"w-full"}>
           {<img src={e.image_url?.url} {...getImageProps({
           src: e.image_url?.url,
           className: "max-w-full rounded-md !my-0"
         })} />}
         </div> : "tm_image_file" === e.type ? <div className={"w-full"}>
-          {<AttachmentBlobUrlHookApi.f attachment={e}>
+          {<AttachmentBlobUrlHook_f attachment={e}>
               {({
             blobURL
           }) => <img src={blobURL || e.metadata?.base64} {...getImageProps({
@@ -338,11 +353,11 @@ export function createConversationMessages() {
             name: e.metadata?.name,
             className: "max-w-full rounded-md !my-0"
           })} />}
-            </AttachmentBlobUrlHookApi.f>}
-        </div> : e.type === ProviderToolConstantsApi.m ? <ArtifactCardsAndSearchSourcesSection1.f block={e} content={message.content} key={e.id || s} /> : e.type === ProviderToolConstantsApi.e ? null : ApplicationConstantsApi.P.includes(e.type) ? <div className={"mt-1 flex items-start justify-start flex-col gap-2 mb-2 w-full"}>
-          {<ImageContentBlockSection1.f block={e} />}
+            </AttachmentBlobUrlHook_f>}
+        </div> : e.type === ProviderToolConstants_m ? <ArtifactCardsAndSearchSources_f5 block={e} content={message.content} key={e.id || s} /> : e.type === ProviderToolConstants_e ? null : ApplicationConstants_P.includes(e.type) ? <div className={"mt-1 flex items-start justify-start flex-col gap-2 mb-2 w-full"}>
+          {<BlockAllowPreviewView block={e} />}
         </div> : <div className={"text-gray-500 text-xs my-2 italic p-2 bg-gray-100 dark:bg-gray-800 rounded-md w-fit"} key={s}>
-          {<LinguiReact.O id={"Orqrxx"} />}
+          {<Trans id={"Orqrxx"} />}
         </div>,
       tx = !(eV && (message.function_call || message.tool_calls)) && "attachment" !== message.type && "tool-response" !== message.type && message.content,
       tp = "assistant" === message.role && Array.isArray(message.content) && 1 !== message.content.filter(e => "text" === e.type).length,

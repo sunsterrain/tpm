@@ -2,7 +2,12 @@ import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { QuotationAndChatIcons } from "../icons/QuotationAndChatIcons.jsx";
 import * as React from "react";
-import { useFloatingToolbarPosition, useEnableFloatingToolbar, ReactHotToast, Locale, iy, Translation, QuotationAndChatIconsSection1, HeadlessuiReact, HeadlessuiReact5 } from "../ChatPage.jsx";
+import { useFloatingToolbarPosition, useEnableFloatingToolbar, iy } from "../ChatPage.jsx";
+import { QuotationAndChatIcons_f2 } from "../icons/QuotationAndChatIcons.jsx";
+import { toast } from "react-hot-toast";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { Menu, MenuButton, MenuItems, MenuItem, Transition } from "@headlessui/react";
 export function SelectionPanel({
   cssSelector = "body",
   onQuote,
@@ -18,7 +23,7 @@ export function SelectionPanel({
     [, c] = useEnableFloatingToolbar(true),
     divRef = React.useRef(null),
     m = () => {
-      c(false), n(false), window.getSelection().removeAllRanges(), ReactHotToast.c.success(Locale.f._({
+      c(false), n(false), window.getSelection().removeAllRanges(), toast.success(i18n._({
         id: "XdXFN1"
       }));
     };
@@ -78,7 +83,7 @@ export function SelectionPanel({
         onQuote(l), n(false), window.getSelection().removeAllRanges();
       }}>
               {[<QuotationAndChatIcons width={"18px"} height={"18px"} className={"shrink-0 text-slate-500 dark:text-slate-400"} />, <span className={"text-sm whitespace-nowrap"}>
-                  {<Translation.O id={"ZhhOwV"} />}
+                  {<Trans id={"ZhhOwV"} />}
                 </span>]}
             </button>, <button data-element-id={"text-selection-ask-button"} className={"flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"} onClick={() => {
         onAsk({
@@ -86,28 +91,28 @@ export function SelectionPanel({
           position: i
         }), n(false), window.getSelection().removeAllRanges();
       }}>
-              {[<QuotationAndChatIconsSection1.f className={"shrink-0 text-slate-500 dark:text-slate-400"} />, <span className={"text-sm whitespace-nowrap"}>
-                  {<Translation.O id={"EaH0Xm"} />}
+              {[<QuotationAndChatIcons_f2 className={"shrink-0 text-slate-500 dark:text-slate-400"} />, <span className={"text-sm whitespace-nowrap"}>
+                  {<Trans id={"EaH0Xm"} />}
                 </span>]}
-            </button>, <div className={"h-4 w-px shrink-0 bg-slate-200 dark:bg-white/15"} />, <HeadlessuiReact.k as={"div"} className={"relative"}>
-              {[<HeadlessuiReact.b data-element-id={"text-selection-more-menu-button"} className={"flex h-8 w-8 touch-manipulation items-center justify-center rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 data-[open]:bg-slate-900/10 dark:text-slate-400 dark:hover:bg-white/10 dark:active:bg-white/15 dark:data-[open]:bg-white/10"}>
+            </button>, <div className={"h-4 w-px shrink-0 bg-slate-200 dark:bg-white/15"} />, <Menu as={"div"} className={"relative"}>
+              {[<MenuButton data-element-id={"text-selection-more-menu-button"} className={"flex h-8 w-8 touch-manipulation items-center justify-center rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 data-[open]:bg-slate-900/10 dark:text-slate-400 dark:hover:bg-white/10 dark:active:bg-white/15 dark:data-[open]:bg-white/10"}>
                   {<MoreVerticalIcon />}
-                </HeadlessuiReact.b>, <HeadlessuiReact5.I as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
-                  {<HeadlessuiReact.e data-element-id={"text-selection-more-menu"} anchor={{
+                </MenuButton>, <Transition as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
+                  {<MenuItems data-element-id={"text-selection-more-menu"} anchor={{
             to: "bottom end"
           }} className={"absolute z-[301] mt-2 focus:outline-none"}>
                       {<div className={"p-1 rounded-xl bg-white text-slate-900 dark:bg-[--main-dark-popup-color] dark:text-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%]"}>
-                          {<HeadlessuiReact.d>
+                          {<MenuItem>
                               {({
                   focus
                 }) => <button data-element-id={"text-selection-hide-menu-item"} onClick={m} className={`${focus ? "bg-slate-900/10 dark:bg-white/10" : ""} group flex min-h-8 w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm whitespace-nowrap transition-colors`}>
-                                  {[<EyeOffIcon width={"16px"} height={"16px"} className={"shrink-0 text-slate-500 dark:text-slate-400"} />, <Translation.O id={"qPpLAS"} />]}
+                                  {[<EyeOffIcon width={"16px"} height={"16px"} className={"shrink-0 text-slate-500 dark:text-slate-400"} />, <Trans id={"qPpLAS"} />]}
                                 </button>}
-                            </HeadlessuiReact.d>}
+                            </MenuItem>}
                         </div>}
-                    </HeadlessuiReact.e>}
-                </HeadlessuiReact5.I>]}
-            </HeadlessuiReact.k>]}
+                    </MenuItems>}
+                </Transition>]}
+            </Menu>]}
         </div>}
     </div> : null;
 }

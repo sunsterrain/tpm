@@ -1,6 +1,10 @@
 import { renderChatItemSelectPanel } from "./SidebarChatItemViews/ChatItemSelectPanel.jsx";
 import * as React from "react";
-import { Locale, SidebarThemeHookApi, ApplicationConstantsApi, ChatUtilitiesApi, DepthView } from "../ChatPage.jsx";
+import { DepthView } from "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { ApplicationConstants_$ } from "../state/ApplicationConstants.jsx";
+import { SidebarThemeHook_f } from "../state/SidebarThemeHook.jsx";
+import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function createSidebarChatItem() {
   return React.memo(function ({
@@ -31,12 +35,12 @@ export function createSidebarChatItem() {
     depth = 0
   }) {
     let [S, L] = React.useState(false),
-      [M, I] = React.useState(chat.title || Locale.f._({
+      [M, I] = React.useState(chat.title || i18n._({
         id: "q2-WzE"
       })),
       A = React.useRef(null);
     React.useEffect(() => {
-      I(chat.title || Locale.f._({
+      I(chat.title || i18n._({
         id: "q2-WzE"
       }));
     }, [chat.title]);
@@ -54,14 +58,14 @@ export function createSidebarChatItem() {
       R = () => {
         M && (L(false), onEditName(chat.id, M));
       },
-      [z] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$),
-      F = () => "too_large" === syncFailureReason ? Locale.f._({
+      [z] = SidebarThemeHook_f(ApplicationConstants_$),
+      F = () => "too_large" === syncFailureReason ? i18n._({
         id: "JaOTT3"
-      }) : Locale.f._({
+      }) : i18n._({
         id: "PagRX_"
       });
     return <ReactJsxRuntime.Fragment>
-        {<div data-element-id={"sidebar-chat-item"} data-element-key={chat.id} className={(0, ChatUtilitiesApi.joinClassNames)("relative justify-start items-start gap-x-2 inline-flex transition-colors group text-sm font-medium w-full select-none min-h-full", thin ? "rounded-lg" : "rounded-xl")} style={{
+        {<div data-element-id={"sidebar-chat-item"} data-element-key={chat.id} className={joinClassNames("relative justify-start items-start gap-x-2 inline-flex transition-colors group text-sm font-medium w-full select-none min-h-full", thin ? "rounded-lg" : "rounded-xl")} style={{
         paddingInlineStart: `calc(${16 * depth}px)`
       }}>
             {[<DepthView depth={depth} />, renderChatItemSelectPanel({

@@ -137,8 +137,5 @@ t.exports = [{
   deletedAt: null,
   categories: ["Entertainment"]
 }];
-const FictionalCharacterAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { FictionalCharacterAgentsApi };
+const FictionalCharacterAgents = t.exports;
+export { FictionalCharacterAgents as default };

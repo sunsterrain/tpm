@@ -1,4 +1,12 @@
-import { ApplicationConstantsApi, ContextWindowTruncationApi, TextRangeExtractorSection1, ChatUtilitiesApi, _, b, w, D, C, R, PublicNetworkAddressValidationApi, U, O, ContextWindowTruncationSection2, M, UuidUtilitiesApi, AttachmentContentBuildersApi } from "../OpenAIChatCompletionsAdapter.jsx";
+import { _, b, w, D, C, R, U, O, M } from "../OpenAIChatCompletionsAdapter.jsx";
+import { AttachmentContentBuilders_e } from "../../attachments/AttachmentContentBuilders.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
+import { ContextWindowTruncation_f } from "../../chat/ContextWindowTruncation.jsx";
+import { PublicNetworkAddressValidation_C } from "../../state/PublicNetworkAddressValidation.jsx";
+import { getMessageText, tryParseJson } from "../../ChatUtilities.jsx";
+import { v as TextRangeExtractor_v, R as TextRangeExtractor_R } from "../../attachments/TextRangeExtractor.jsx";
+import { ContextWindowTruncation_o, ContextWindowTruncation_x } from "../../chat/ContextWindowTruncation.jsx";
+import { p as ApplicationConstants_p, ApplicationConstants_f } from "../../state/ApplicationConstants.jsx";
 import * as Lodash from "lodash";
 import { handleMessagesCacheController } from "./handleMessagesCacheController.jsx";
 import { handleMessagesCacheController2 } from "./handleMessagesCacheController2.jsx";
@@ -39,12 +47,12 @@ export async function requestOpenAICompletion({
 } = {}) {
   let eo,
     es,
-    el = ["text", "image_url", "input_audio", "refusal", "audio", "file", ...ApplicationConstantsApi.p],
+    el = ["text", "image_url", "input_audio", "refusal", "audio", "file", ...ApplicationConstants_p],
     eu = ["system", "user", "assistant", "function", "tool"],
     {
       contextMessages,
       skipped
-    } = (0, ContextWindowTruncationApi.o)({
+    } = ContextWindowTruncation_o({
       messages: messages.filter(o => eu.includes(o.role)).map(o => o.tool_calls ? {
         ...o,
         tool_calls: o.tool_calls.map(o => Lodash.default.omit(o, ["index", "pluginUUID", "pluginFunctionID", "thoughtSignature", "output_item_id", "call_id", "annotations"]))
@@ -71,17 +79,17 @@ export async function requestOpenAICompletion({
         role: "user"
       } : o),
       contextLimit,
-      allowedContextLength: (0, ContextWindowTruncationApi.x)(contextLengthOverride || modelInfo?.contextLength),
+      allowedContextLength: ContextWindowTruncation_x(contextLengthOverride || modelInfo?.contextLength),
       dependencies: {
-        getEstimatedTokens: TextRangeExtractorSection1.v,
-        getUncachedEstimatedTokens: TextRangeExtractorSection1.R,
-        getTextContent: ChatUtilitiesApi.getMessageText
+        getEstimatedTokens: TextRangeExtractor_v,
+        getUncachedEstimatedTokens: TextRangeExtractor_R,
+        getTextContent: getMessageText
       }
     });
   if (onContextSkipped?.(skipped), modelInfo?.streamOutputSupported === false && stream) return {
     error: `The model you are using (${modelInfo.title}) doesn't support streaming output. Please disable output streaming and try again.`
   };
-  let ep = extraModelParamsEnabled && (0, ChatUtilitiesApi.tryParseJson)(extraModelParamsJSON) || {};
+  let ep = extraModelParamsEnabled && tryParseJson(extraModelParamsJSON) || {};
   try {
     let l = "https://openrouter.ai/api/v1/chat/completions" === endpoint,
       u = [...(l ? ["reasoning_details"] : []), ...("https://api.moonshot.ai/v1/chat/completions" === endpoint || "https://api.deepseek.com/chat/completions" === endpoint || "https://api.deepseek.com/v1/chat/completions" === endpoint ? ["reasoning_content"] : [])],
@@ -198,7 +206,7 @@ export async function requestOpenAICompletion({
       body: l
     });
     try {
-      eo = await (0, PublicNetworkAddressValidationApi.C)(endpoint, {
+      eo = await PublicNetworkAddressValidation_C(endpoint, {
         method: "POST",
         signal,
         headers: s,
@@ -333,7 +341,7 @@ export async function requestOpenAICompletion({
             u = true, l = "";
             break;
           }
-          let o = (0, ContextWindowTruncationSection2.f)(s, l, o => {
+          let o = ContextWindowTruncation_f(s, l, o => {
             onStreamTextChunk(M({
               ...o
             }));
@@ -352,8 +360,8 @@ export async function requestOpenAICompletion({
         }
       } : {})
     }), s.usage) ef = s.usage;else {
-      let o = (0, TextRangeExtractorSection1.v)(s.content),
-        u = (0, TextRangeExtractorSection1.v)(contextMessages.map(o => (0, ChatUtilitiesApi.getMessageText)(o.content)).join("\n"));
+      let o = TextRangeExtractor_v(s.content),
+        u = TextRangeExtractor_v(contextMessages.map(o => getMessageText(o.content)).join("\n"));
       ef = {
         completion_tokens: o,
         prompt_tokens: u,
@@ -404,15 +412,15 @@ export async function requestOpenAICompletion({
   })));
   let ew = [],
     eS = JSON.stringify(message?.reasoning_details);
-  if (message?.reasoning_details && eS.length > ApplicationConstantsApi.f) {
-    let o = (0, UuidUtilitiesApi.f)();
+  if (message?.reasoning_details && eS.length > ApplicationConstants_f) {
+    let o = UuidUtilities_f2();
     ew.push({
       id: o,
       type: "tm_blob_file",
       text: "[Openrouter reasoning details]",
       metadata: {
-        name: `reasoning_details_${message?.id || (0, UuidUtilitiesApi.f)()}.txt`,
-        base64: (0, AttachmentContentBuildersApi.e)(eS),
+        name: `reasoning_details_${message?.id || UuidUtilities_f2()}.txt`,
+        base64: AttachmentContentBuilders_e(eS),
         fileFormat: "text",
         size: eS.length
       }

@@ -1,7 +1,12 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { useProviderSettings, useUserProfiles, ProviderSettingsHookApi, ChatUtilitiesApi, LinguiCore, WidthHeightView, LinguiReact, AccountFormStylesApi } from "../ProviderSettings.jsx";
+import { useProviderSettings, useUserProfiles, WidthHeightView } from "../ProviderSettings.jsx";
+import { AccountFormStyles_k, AccountFormStyles_E, AccountFormStyles_P, AccountFormStyles_w } from "../ui/AccountFormStyles.jsx";
+import { o8 as ChatUtilities_o8, decryptPayload, joinClassNames } from "../ChatUtilities.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 export function ApiKeysEncryptCheckboxView({
   selectedProfile,
@@ -11,7 +16,7 @@ export function ApiKeysEncryptCheckboxView({
     [userProfiles, setUserProfiles] = useUserProfiles([]),
     {
       providers
-    } = (0, ProviderSettingsHookApi.f)(),
+    } = ProviderSettingsHook_f(),
     w = providers.flatMap(e => {
       let t = e.settingDefinitions || [];
       return t.length ? t.filter(e => "password" === e.type).map(t => ({
@@ -37,7 +42,7 @@ export function ApiKeysEncryptCheckboxView({
     }),
     [M, O] = React.useState(""),
     R = selectedProfile ? C.filter(Boolean).length > 0 : k.length > 0,
-    T = e => (0, ChatUtilitiesApi.o8)(e, M),
+    T = e => ChatUtilities_o8(e, M),
     I = async () => {
       E("");
       let t = [...k];
@@ -45,11 +50,11 @@ export function ApiKeysEncryptCheckboxView({
         e?.providerSettings && t.push(...j(e.providerSettings));
       }), t.filter(e => e && "string" == typeof e && e.startsWith("encrypted-")).some(e => !((e, t) => {
         try {
-          return (0, ChatUtilitiesApi.fB)(e, t);
+          return decryptPayload(e, t);
         } catch (error) {
           return console.error(error), false;
         }
-      })(e, M))) return void E(LinguiCore.f._({
+      })(e, M))) return void E(i18n._({
         id: "VoO3VA"
       }));
       if (selectedProfile) {
@@ -108,29 +113,29 @@ export function ApiKeysEncryptCheckboxView({
     z && N(true);
   }, [z]), R) ? B ? <div className={"space-y-1 text-center"}>
         {[<div className={"flex items-center justify-center gap-1 text-sm font-semibold text-green-600 dark:text-green-400"}>
-            {[<WidthHeightView className={"h-4 w-4 shrink-0"} />, <LinguiReact.O id={"uxcgu1"} />]}
-          </div>, <div className={AccountFormStylesApi.k}>{<LinguiReact.O id={"iK_LRS"} />}</div>]}
+            {[<WidthHeightView className={"h-4 w-4 shrink-0"} />, <Trans id={"uxcgu1"} />]}
+          </div>, <div className={AccountFormStyles_k}>{<Trans id={"iK_LRS"} />}</div>]}
       </div> : <div className={"space-y-4"}>
-        {[z && F ? <div className={AccountFormStylesApi.E}>
-              {<LinguiReact.O id={"Ud2w4n"} values={{
+        {[z && F ? <div className={AccountFormStyles_E}>
+              {<Trans id={"Ud2w4n"} values={{
         unencryptedKeys: W
       }} />}
-            </div> : null, z ? null : <LabeledCheckbox data-element-id={"api-keys-encrypt-checkbox"} containerClassName={"justify-center"} checked={S} onChange={e => N(e.target.checked)} label={<LinguiReact.O id={"6NbliF"} />} />, S ? <div className={"space-y-2"}>
+            </div> : null, z ? null : <LabeledCheckbox data-element-id={"api-keys-encrypt-checkbox"} containerClassName={"justify-center"} checked={S} onChange={e => N(e.target.checked)} label={<Trans id={"6NbliF"} />} />, S ? <div className={"space-y-2"}>
               {[<div>
-                  {[<label className={AccountFormStylesApi.P} htmlFor={L}>
-                      {<LinguiReact.O id={"f7sXvi"} />}
-                    </label>, <div className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.k, "mt-1")}>
-                      {<LinguiReact.O id={"OnFMha"} />}
+                  {[<label className={AccountFormStyles_P} htmlFor={L}>
+                      {<Trans id={"f7sXvi"} />}
+                    </label>, <div className={joinClassNames(AccountFormStyles_k, "mt-1")}>
+                      {<Trans id={"OnFMha"} />}
                     </div>]}
-                </div>, <StyledTextInput data-element-id={"api-keys-encrypt-password-input"} id={L} type={"password"} placeholder={LinguiCore.f._({
+                </div>, <StyledTextInput data-element-id={"api-keys-encrypt-password-input"} id={L} type={"password"} placeholder={i18n._({
         id: "f7sXvi"
       })} value={M} autoComplete={"off"} onChange={e => O(e.target.value)} onKeyDown={e => {
         "Enter" === e.key && (e.preventDefault(), I());
-      }} />, D ? <div role={"alert"} className={AccountFormStylesApi.w}>
+      }} />, D ? <div role={"alert"} className={AccountFormStyles_w}>
                     {D}
                   </div> : null, <div className={"flex justify-center"}>
                   {<ThemedButton data-element-id={"api-keys-encrypt-lock-button"} onClick={I} disabled={!M} type={"submit"}>
-                      {[<WidthHeightView className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"HD2Tiz"} />}</span>]}
+                      {[<WidthHeightView className={"w-4 h-4"} />, <span>{<Trans id={"HD2Tiz"} />}</span>]}
                     </ThemedButton>}
                 </div>]}
             </div> : null]}

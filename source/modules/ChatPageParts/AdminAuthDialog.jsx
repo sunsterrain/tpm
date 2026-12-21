@@ -1,6 +1,8 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { HostedUserProviderApi, DialogApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
 import * as React from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 export function AdminAuthDialog({
@@ -11,7 +13,7 @@ export function AdminAuthDialog({
 }) {
   let {
       user
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     i = !!hostConfig.orgHadTrial;
   React.useEffect(() => {
     open && r();
@@ -28,7 +30,7 @@ export function AdminAuthDialog({
       console.error(error);
     }
   };
-  return <DialogApi.f data-element-id={"admin-unauth-dialog"} wide={true} open={open} setOpen={setOpen} showCloseButton={false}>
+  return <Dialog_f data-element-id={"admin-unauth-dialog"} wide={true} open={open} setOpen={setOpen} showCloseButton={false}>
       {orgActive ? user ? <div>
             {[<h2 className={"text-center text-xl font-bold"}>
                 {"⛔ Server License Expired"}
@@ -70,5 +72,5 @@ export function AdminAuthDialog({
                 {"Got it"}
               </ThemedButton>]}
         </div>}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

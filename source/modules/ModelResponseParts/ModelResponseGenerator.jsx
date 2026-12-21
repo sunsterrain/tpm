@@ -1,4 +1,35 @@
-import { EventEmitterAdapterApiBinding, ApplicationConstantsApiBinding, MemoryCommandRuntimeSection5Binding, DynamicContextManager, MAX_EXECUTION_COUNT, getLastHumanMessage, resolveEffectiveAgentAndModel, ChatUtilitiesApiBinding, undefinedBinding8, MemoryCommandRuntimeSection3Binding, MemoryCommandRuntimeSection1Binding, ChatStorageSection7Binding, ToolboxSection6Binding, AttachmentParameterUtilitiesApiBinding, SystemInstructionBuilderApiBinding, GeminiRequestAdapterSection1Binding, GeminiRequestAdapterApiBinding, undefinedBinding3, PluginTimeoutError, PluginAuthRequiredError, toPluginAuthRequiredDescriptor, PluginMCPConnectionError, NoMCPConnectorError, McpConnectorClientApiBinding, MCPConnectionTokenRefreshError, UnsupportedPluginModelError, UsageLimitUtilitiesSection1Binding, SentryBrowserBinding, INTERNAL_MESSAGES_ADDED, ChatStorageSection1Binding, AttachmentCommandRuntimeApiBinding, ToolboxPayloadsApiBinding, ToolboxPayloadsSection2Binding, ToolboxSection13Binding, ToolboxSection12Binding, ToolboxSection7Binding, AttachmentContentBuildersApiBinding, SentryBrowserBinding2, AttachmentReferenceResolverApiBinding, ToolboxSection5Binding, PublicNetworkAddressValidationSection1Binding, ToolboxPayloadsSection1Binding, parseContentBlocksHTTPResponse, AuthenticationRequiredError, AttachmentPromptFormatterApiBinding, PluginOutputUploadError, PresignedResourceFetchApiBinding, AttachmentTextExtractionApiBinding, undefinedBinding2, BackgroundRequestTimeoutError, PollAbortedError, undefinedBinding10, FileFormatAndMimeUtilitiesApiBinding, TextRangeExtractorApiBinding, CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD } from "../ModelResponse.jsx";
+import { DynamicContextManager, MAX_EXECUTION_COUNT, getLastHumanMessage, resolveEffectiveAgentAndModel, undefinedBinding8, MemoryCommandRuntimeSection3Binding, ToolboxSection6Binding, undefinedBinding3, PluginTimeoutError, PluginAuthRequiredError, toPluginAuthRequiredDescriptor, PluginMCPConnectionError, NoMCPConnectorError, MCPConnectionTokenRefreshError, UnsupportedPluginModelError, INTERNAL_MESSAGES_ADDED, parseContentBlocksHTTPResponse, AuthenticationRequiredError, PluginOutputUploadError, undefinedBinding2, BackgroundRequestTimeoutError, PollAbortedError, undefinedBinding10, CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD } from "../ModelResponse.jsx";
+import { S as TextRangeExtractor_S } from "../attachments/TextRangeExtractor.jsx";
+import { S as FileFormatAndMimeUtilities_S, M as FileFormatAndMimeUtilities_M } from "../attachments/FileFormatAndMimeUtilities.jsx";
+import { parseAttachmentWithCache } from "../attachments/AttachmentTextExtraction.jsx";
+import { PresignedResourceFetch_D } from "../attachments/PresignedResourceFetch.jsx";
+import { s as AttachmentPromptFormatter_s } from "../attachments/AttachmentPromptFormatter.jsx";
+import { ToolboxPayloads_f } from "../ToolboxPayloads.jsx";
+import { Z as PublicNetworkAddressValidation_Z } from "../state/PublicNetworkAddressValidation.jsx";
+import { Toolbox_M, Toolbox_H } from "../Toolbox.jsx";
+import { AttachmentReferenceResolver_L, U as AttachmentReferenceResolver_U, handleMessagesGetAttachmentsByIDs } from "../chat/AttachmentReferenceResolver.jsx";
+import { AttachmentContentBuilders_F, U as AttachmentContentBuilders_U, AttachmentContentBuilders_e, handleNameType2, handleNameType } from "../attachments/AttachmentContentBuilders.jsx";
+import { ErrorCodeView } from "../Toolbox.jsx";
+import { Toolbox_W } from "../Toolbox.jsx";
+import { Toolbox_w, Toolbox_t } from "../Toolbox.jsx";
+import { ToolboxPayloads_Q, ToolboxPayloads_d, ToolboxPayloads_Z, ToolboxPayloads_K } from "../ToolboxPayloads.jsx";
+import { handleFunctionNameParams } from "../ToolboxPayloads.jsx";
+import { handleParamsGetAttachmentsByIDs, v as AttachmentCommandRuntime_v } from "../attachments/AttachmentCommandRuntime.jsx";
+import { ChatStorage_f9 } from "../ChatStorage.jsx";
+import { UsageLimitUtilities_$ } from "../providers/UsageLimitUtilities.jsx";
+import { f as McpConnectorClient_f, McpConnectorClient_U } from "../plugins/McpConnectorClient.jsx";
+import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "../providers/GeminiRequestAdapter.jsx";
+import { GeminiRequestAdapter_f } from "../providers/GeminiRequestAdapter.jsx";
+import { SystemInstructionBuilderView } from "../chat/SystemInstructionBuilder.jsx";
+import { AttachmentParameterUtilities_M, c as AttachmentParameterUtilities_c, AttachmentParameterUtilities_j } from "../plugins/AttachmentParameterUtilities.jsx";
+import { z as ChatStorage_z, ChatStorage_K } from "../ChatStorage.jsx";
+import { MemoryCommandRuntime_e, MemoryCommandRuntime_S } from "../agents/MemoryCommandRuntime.jsx";
+import { MemoryCommandRuntime_g, handleGetMemoriesByEntityScopes } from "../agents/MemoryCommandRuntime.jsx";
+import { Xl as ChatUtilities_Xl, S1 as ChatUtilities_S1, ON as ChatUtilities_ON, getMessageText, o_ as ChatUtilities_o_, handleQueryData, tryParseJson, Lk as ChatUtilities_Lk, handlePluginFunctionPluginResponse, cloneValue, T8 as ChatUtilities_T8, r1 as ChatUtilities_r1, tc as ChatUtilities_tc, handleMessagesPercentageToCompress } from "../ChatUtilities.jsx";
+import { j as MemoryCommandRuntime_j, h as MemoryCommandRuntime_h } from "../agents/MemoryCommandRuntime.jsx";
+import { J as ApplicationConstants_J, ApplicationConstants_V, ApplicationConstants_K, H as ApplicationConstants_H, ApplicationConstants_U, ApplicationConstants_o, q as ApplicationConstants_q, p as ApplicationConstants_p } from "../state/ApplicationConstants.jsx";
+import { f as EventEmitterAdapter_f } from "../state/EventEmitterAdapter.jsx";
+import { captureException, metrics } from "@sentry/browser";
 import { createModelResponseStreamEmitter } from "./createModelResponseStreamEmitter.jsx";
 import { buildSkillResourceContent } from "./buildSkillResourceContent.jsx";
 import { runHTTPAction } from "./runHTTPAction.jsx";
@@ -6,7 +37,7 @@ import * as LodashMergeBinding from "lodash/merge";
 import { getPluginOAuthAccessToken } from "./getPluginOAuthAccessToken.jsx";
 import { pollBackgroundMessage } from "./pollBackgroundMessage.jsx";
 export function createModelResponseGenerator() {
-  return class ModelResponseGenerator extends EventEmitterAdapterApiBinding.f {
+  return class ModelResponseGenerator extends EventEmitterAdapter_f {
     constructor({
       id: o,
       metadata = {},
@@ -36,7 +67,7 @@ export function createModelResponseGenerator() {
       checkTokenUsageLimit,
       getContextSummarySettings = async () => ({
         enabled: true,
-        prompt: ApplicationConstantsApiBinding.J
+        prompt: ApplicationConstants_J
       }),
       cacheController,
       blobStorageController,
@@ -60,7 +91,7 @@ export function createModelResponseGenerator() {
       }) : null, this.getChatAttachmentRegistry = getChatAttachmentRegistry, this._savedAttachments = {}, this.getAttachmentsByIDs = async o => {
         let s = (await this.getChatAttachmentRegistry?.()) || {};
         return o.map(o => this._savedAttachments[o] || s[o]).filter(Boolean);
-      }, this.pluginExecutionTimeout = pluginExecutionTimeout, this.backgroundRequestTimeout = backgroundRequestTimeout, this.backgroundRequest = null, this.getPluginByUUID = async o => o === ApplicationConstantsApiBinding.V.uuid ? ApplicationConstantsApiBinding.V : o === ApplicationConstantsApiBinding.K.uuid ? ApplicationConstantsApiBinding.K : o === ApplicationConstantsApiBinding.H.uuid ? ApplicationConstantsApiBinding.H : o === MemoryCommandRuntimeSection5Binding.j ? this._memoryRuntimePlugin : await getPluginByUUID(o), this.getPluginByFunctionName = getPluginByFunctionName, this.getPluginSettingValuesByUUID = getPluginSettingValuesByUUID, this.getPluginUserCredentialsByUUID = getPluginUserCredentialsByUUID, this.getPluginOAuthConfig = getPluginOAuthConfig, this.getModelByID = getModelByID, this.getAgentByID = getAgentByID, this.getModelOverrideParamsByID = getModelOverrideParamsByID, this.getPrefillMessages = getPrefillMessages, this.getAgentByName = getAgentByName, this.onEventSent = onEventSent, this.onRequestPrepared = onRequestPrepared, this.getSystemPrompt = getSystemPrompt, this.getPostMessageReminder = getPostMessageReminder, this.getKnowledgeBaseIndex = getKnowledgeBaseIndex, this.getKnowledgeBaseQueryResult = getKnowledgeBaseQueryResult, this.getKnowledgeBaseChunksContent = getKnowledgeBaseChunksContent, this.getMemoriesByEntity = getMemoriesByEntity, this.substituteConcealedTexts = substituteConcealedTexts, this.getConcealPluginOutputID = getConcealPluginOutputID, this.getPriorityModelParams = getPriorityModelParams, this.getDefaultSystemModel = getDefaultSystemModel, this.getMCPClientWithLock = getMCPClientWithLock, this.getProviderWithSettingsByID = getProviderWithSettingsByID, this.checkPluginUsageLimit = checkPluginUsageLimit, this.checkTokenUsageLimit = checkTokenUsageLimit, this.getContextSummarySettings = getContextSummarySettings, this.customLLMDependencies = customLLMDependencies, this.cacheController = cacheController, this.blobStorageController = blobStorageController, this.loadSkillResource = loadSkillResource, this.pluginRunner = pluginRunner, this.createPresignedBlobURLs = createPresignedBlobURLs, this.saveChatAttachments = saveChatAttachments, this.remainingQueuedMessages = [], this.activatedSkillNames = new Set(), this.abortController = new AbortController(), this.dynamicContextManager = new DynamicContextManager({
+      }, this.pluginExecutionTimeout = pluginExecutionTimeout, this.backgroundRequestTimeout = backgroundRequestTimeout, this.backgroundRequest = null, this.getPluginByUUID = async o => o === ApplicationConstants_V.uuid ? ApplicationConstants_V : o === ApplicationConstants_K.uuid ? ApplicationConstants_K : o === ApplicationConstants_H.uuid ? ApplicationConstants_H : o === MemoryCommandRuntime_j ? this._memoryRuntimePlugin : await getPluginByUUID(o), this.getPluginByFunctionName = getPluginByFunctionName, this.getPluginSettingValuesByUUID = getPluginSettingValuesByUUID, this.getPluginUserCredentialsByUUID = getPluginUserCredentialsByUUID, this.getPluginOAuthConfig = getPluginOAuthConfig, this.getModelByID = getModelByID, this.getAgentByID = getAgentByID, this.getModelOverrideParamsByID = getModelOverrideParamsByID, this.getPrefillMessages = getPrefillMessages, this.getAgentByName = getAgentByName, this.onEventSent = onEventSent, this.onRequestPrepared = onRequestPrepared, this.getSystemPrompt = getSystemPrompt, this.getPostMessageReminder = getPostMessageReminder, this.getKnowledgeBaseIndex = getKnowledgeBaseIndex, this.getKnowledgeBaseQueryResult = getKnowledgeBaseQueryResult, this.getKnowledgeBaseChunksContent = getKnowledgeBaseChunksContent, this.getMemoriesByEntity = getMemoriesByEntity, this.substituteConcealedTexts = substituteConcealedTexts, this.getConcealPluginOutputID = getConcealPluginOutputID, this.getPriorityModelParams = getPriorityModelParams, this.getDefaultSystemModel = getDefaultSystemModel, this.getMCPClientWithLock = getMCPClientWithLock, this.getProviderWithSettingsByID = getProviderWithSettingsByID, this.checkPluginUsageLimit = checkPluginUsageLimit, this.checkTokenUsageLimit = checkTokenUsageLimit, this.getContextSummarySettings = getContextSummarySettings, this.customLLMDependencies = customLLMDependencies, this.cacheController = cacheController, this.blobStorageController = blobStorageController, this.loadSkillResource = loadSkillResource, this.pluginRunner = pluginRunner, this.createPresignedBlobURLs = createPresignedBlobURLs, this.saveChatAttachments = saveChatAttachments, this.remainingQueuedMessages = [], this.activatedSkillNames = new Set(), this.abortController = new AbortController(), this.dynamicContextManager = new DynamicContextManager({
         withCache: cacheController,
         signal: this.abortController.signal
       }), this.dynamicContextManager.onEndpointsChange(o => {
@@ -154,7 +185,7 @@ export function createModelResponseGenerator() {
             $ = effectiveAgent?.id || null,
             B = this.getProviderWithSettingsByID(effectiveModelInfo.providerID);
           if (!!effectiveModelInfo.isOrgRemoteModel !== A) throw Error("Model source mismatch. Client-side models and server-side models cannot be mixed in the same conversation.");
-          let L = effectiveAgent ? (0, ChatUtilitiesApiBinding.Xl)(effectiveAgent).shouldQueryTrainingData : !knowledgeBaseOnlyForAgents,
+          let L = effectiveAgent ? ChatUtilities_Xl(effectiveAgent).shouldQueryTrainingData : !knowledgeBaseOnlyForAgents,
             j = enableKnowledgeBase && L;
           if (j && (!this.getKnowledgeBaseIndex || !this.getKnowledgeBaseQueryResult)) throw Error("Knowledge base is enabled but not provided with the required functions.");
           let F = effectiveModelInfo.pluginSupported ? effectiveAgent?.isEnforceAssignedPlugins ? await Promise.all(Object.values(effectiveAgent.assignedPlugins).filter(Boolean).map(async o => o.uuid ? await this.getPluginByUUID(o.uuid) : await this.getPluginByFunctionName(o.id))) : T : [],
@@ -164,7 +195,7 @@ export function createModelResponseGenerator() {
             message: `Too many skills enabled in this chat (${H.length}/${undefinedBinding8.E}). Please disable some skills in the Plugins panel before sending another message.`
           });
           this._advertisedSkillsByName = new Map(H.map(o => [o.skill?.name, o]));
-          let q = effectiveModelInfo.pluginSupported && memorySettings && this.getMemoriesByEntity ? (0, MemoryCommandRuntimeSection3Binding.g)({
+          let q = effectiveModelInfo.pluginSupported && memorySettings && this.getMemoriesByEntity ? MemoryCommandRuntime_g({
               memorySettings,
               character: effectiveAgent,
               project
@@ -176,17 +207,17 @@ export function createModelResponseGenerator() {
               scope
             }) => "agent" === scope);
           J?.entityID !== G?.entityID && (this._memoryStore = null), this._memoryScopes = q, this._memoryAllowedScopes = (0, MemoryCommandRuntimeSection3Binding.i)(this._memoryScopes), this._memoryAgentID = effectiveAgent?.id || null;
-          let W = this._memoryScopes.length ? (0, MemoryCommandRuntimeSection1Binding.e)({
+          let W = this._memoryScopes.length ? MemoryCommandRuntime_e({
             allowedScopes: this._memoryAllowedScopes
           }) : null;
           this._memoryRuntimePlugin = W;
           let z = Object.values({
               ...(await this.getChatAttachmentRegistry?.()),
               ...this._savedAttachments
-            }).filter(o => o.source?.kind !== ChatStorageSection7Binding.z.INTERNAL),
+            }).filter(o => o.source?.kind !== ChatStorage_z.INTERNAL),
             K = F.some(o => o?.uuid === ToolboxSection6Binding.f.uuid),
-            V = [ApplicationConstantsApiBinding.V.uuid, ApplicationConstantsApiBinding.K.uuid],
-            Y = effectiveModelInfo.pluginSupported ? [...F.filter(o => !V.includes(o?.uuid)), ...(j ? [ApplicationConstantsApiBinding.V, ApplicationConstantsApiBinding.K] : []), ...(K && z.length > 0 ? [ApplicationConstantsApiBinding.H] : []), ...(H.length > 0 ? [(0, undefinedBinding8.v)(H)] : []), ...(W ? [W] : [])].filter(Boolean) : [],
+            V = [ApplicationConstants_V.uuid, ApplicationConstants_K.uuid],
+            Y = effectiveModelInfo.pluginSupported ? [...F.filter(o => !V.includes(o?.uuid)), ...(j ? [ApplicationConstants_V, ApplicationConstants_K] : []), ...(K && z.length > 0 ? [ApplicationConstants_H] : []), ...(H.length > 0 ? [(0, undefinedBinding8.v)(H)] : []), ...(W ? [W] : [])].filter(Boolean) : [],
             X = (await Promise.all(Y.filter(o => "PLUGIN_TYPE_PROVIDER_TOOL" === o.pluginType && effectiveModelInfo?.providerTools?.includes(o.providerToolID)).map(async o => !this.checkPluginUsageLimit || (await this.checkPluginUsageLimit(o.uuid)) ? o : null))).filter(Boolean).map(o => o.providerToolID),
             Q = (await Promise.all(Y.map(async o => ({
               uuid: o.uuid,
@@ -213,7 +244,7 @@ export function createModelResponseGenerator() {
               properties: {}
             }), {
               ...o,
-              parameters: (0, AttachmentParameterUtilitiesApiBinding.M)(o.parameters)
+              parameters: AttachmentParameterUtilities_M(o.parameters)
             })).filter((o, s, l) => l.findIndex(s => s.name === o.name) === s || (console.warn(`Duplicate function name detected: ${o.name}. Ignoring duplicate.`), false)),
             ee = {};
           for (let o of Q) for (let s of o.extractedPluginFunctions) for (let l of s.extractedOpenaiSpecs) ee[l.name] || (ee[l.name] = {
@@ -225,7 +256,7 @@ export function createModelResponseGenerator() {
             } : {})
           });
           for (let [o, s] of Object.entries(D)) ee[s] || (ee[s] = ee[o]);
-          let et = Q.some(o => o.extractedPluginFunctions.some(o => o.extractedOpenaiSpecs.some(o => (0, AttachmentParameterUtilitiesApiBinding.c)(o.parameters).length > 0))),
+          let et = Q.some(o => o.extractedPluginFunctions.some(o => o.extractedOpenaiSpecs.some(o => AttachmentParameterUtilities_c(o.parameters).length > 0))),
             er = K || et,
             en = [...(effectiveAgent?.trainingExamples?.length ? effectiveAgent.trainingExamples.map(o => [{
               role: "user",
@@ -240,7 +271,7 @@ export function createModelResponseGenerator() {
               agent: effectiveAgent,
               modelInfo: effectiveModelInfo
             })) || (effectiveAgent?.isEnforceDefaultModel && effectiveAgent?.isEnforceModelParameters ? effectiveAgent?.modelParameters : null) || generationParams,
-            ei = await (0, SystemInstructionBuilderApiBinding.f)(await this.getSystemPrompt?.(), {
+            ei = await SystemInstructionBuilderView(await this.getSystemPrompt?.(), {
               contextVariables: {
                 ...(contextVariables || {}),
                 lastUserMessage: text
@@ -267,14 +298,14 @@ export function createModelResponseGenerator() {
             es = await this._convertMultiResponseMessages(l, {
               modelID: E.id
             }),
-            el = (0, ChatUtilitiesApiBinding.S1)([this._subtituteTextFromMessages, this._resolveAttachmentRefs, this._resolveSkillResources, this._filterOutEmptySystemMessage, this._createPresignedURLsForMessageAttachments, o => o.filter(o => !o.contextClearedAt || "training-message" === o.type), this._cutOffContextSummaries]),
+            el = ChatUtilities_S1([this._subtituteTextFromMessages, this._resolveAttachmentRefs, this._resolveSkillResources, this._filterOutEmptySystemMessage, this._createPresignedURLsForMessageAttachments, o => o.filter(o => !o.contextClearedAt || "training-message" === o.type), this._cutOffContextSummaries]),
             eu = await el([ei, ...I, ...en, ...this._appendOutputInstructions({
               messages: es,
               generationParams,
               postMessageReminder: C
             })]),
             ec = eu[eu.length - 1];
-          if ((0, ChatUtilitiesApiBinding.ON)(ec).length) {
+          if (ChatUtilities_ON(ec).length) {
             if (pluginDeadlineAt && Date.now() >= new Date(pluginDeadlineAt).getTime()) return void this._sendEvent("continuationRequired", {
               lastMessage: l.at(-1)
             });
@@ -337,12 +368,12 @@ export function createModelResponseGenerator() {
               break;
             }
           }
-          let ep = (0, GeminiRequestAdapterSection1Binding.f)();
+          let ep = GeminiRequestAdapter_f();
           try {
             if (await this._checkTokenUsageLimit({
               modelID: effectiveModelInfo.id,
               characterID: $
-            }), o = await (0, GeminiRequestAdapterApiBinding.f)({
+            }), o = await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
               model: effectiveModelInfo.modelID,
               modelInfo: effectiveModelInfo,
               providerInfo: B,
@@ -436,14 +467,14 @@ export function createModelResponseGenerator() {
           }
           if (O = [...O, s], effectiveAgent?.isEnforceSpeechSettings && effectiveAgent.speechSettings?.autoSpeech && this._sendEvent("playAudioRequested", {
             messageUUID: s.uuid
-          }), !(0, ChatUtilitiesApiBinding.ON)(s).length) {
+          }), !ChatUtilities_ON(s).length) {
             if (this.remainingQueuedMessages.length) {
               let o = {
                   ...this.remainingQueuedMessages.shift(),
                   uuid: (0, undefinedBinding3.f)(),
                   createdAt: new Date()
                 },
-                s = (0, ChatUtilitiesApiBinding.getMessageText)(o.content),
+                s = getMessageText(o.content),
                 l = s.match(/@\[([^\]]+)\]/)?.[1],
                 u = l && (await this.getAgentByName(l));
               u && (o.inlineCharacterInfo = {
@@ -478,7 +509,7 @@ export function createModelResponseGenerator() {
           code: "mcp_connector_error",
           message: error2.message
         });
-        if (error2 instanceof McpConnectorClientApiBinding.f) return void this._sendEvent("error", {
+        if (error2 instanceof McpConnectorClient_f) return void this._sendEvent("error", {
           code: "mcp_connector_fetch_error",
           message: error2.message
         });
@@ -490,7 +521,7 @@ export function createModelResponseGenerator() {
           code: "unsupported_plugin_model",
           message: error2.message
         });
-        if (error2 instanceof UsageLimitUtilitiesSection1Binding.$) return void this._sendEvent("error", {
+        if (error2 instanceof UsageLimitUtilities_$) return void this._sendEvent("error", {
           code: "reached_limit",
           message: error2.message
         });
@@ -502,7 +533,7 @@ export function createModelResponseGenerator() {
         })), this._sendEvent("error", {
           code: "internal",
           message: "Internal error. Please try again or contact support if the error persists. Technical details: " + error2.message
-        }), SentryBrowserBinding.y(Error("ModelResponseGeneratorError: " + error2.message, {
+        }), captureException(Error("ModelResponseGeneratorError: " + error2.message, {
           cause: error2
         }));
       } finally {
@@ -543,7 +574,7 @@ export function createModelResponseGenerator() {
       }
     }) => {
       let h,
-        g = (0, ChatUtilitiesApiBinding.ON)(message);
+        g = ChatUtilities_ON(message);
       class f extends Error {}
       let y = new Promise((o, s) => {
           h = setInterval(() => {
@@ -561,22 +592,22 @@ export function createModelResponseGenerator() {
               let y = f && plugins.find(o => o.uuid === f);
               if (!y) throw Error(`Handler for function ${g} not found.`);
               let _ = {
-                  [ApplicationConstantsApiBinding.V.uuid]: {
-                    [ApplicationConstantsApiBinding.V.id]: this._knowledgeBaseHandler
+                  [ApplicationConstants_V.uuid]: {
+                    [ApplicationConstants_V.id]: this._knowledgeBaseHandler
                   },
-                  [ApplicationConstantsApiBinding.K.uuid]: {
-                    [ApplicationConstantsApiBinding.K.id]: this._knowledgeBaseChunksContentHandler
+                  [ApplicationConstants_K.uuid]: {
+                    [ApplicationConstants_K.id]: this._knowledgeBaseChunksContentHandler
                   },
-                  [ApplicationConstantsApiBinding.H.uuid]: {
-                    [ApplicationConstantsApiBinding.H.id]: this._attachmentCmdHandler
+                  [ApplicationConstants_H.uuid]: {
+                    [ApplicationConstants_H.id]: this._attachmentCmdHandler
                   },
                   [ToolboxSection6Binding.f.uuid]: Object.fromEntries(ToolboxSection6Binding.f.pluginFunctions.map(o => [o.openaiSpec.name, this._toolboxHandler])),
                   [undefinedBinding8.n]: {
                     [undefinedBinding8.S]: this._loadSkillHandler,
                     [undefinedBinding8.t]: this._readSkillResourceHandler
                   },
-                  [MemoryCommandRuntimeSection5Binding.j]: {
-                    [MemoryCommandRuntimeSection5Binding.h]: this._memoryCmdHandler
+                  [MemoryCommandRuntime_j]: {
+                    [MemoryCommandRuntime_h]: this._memoryCmdHandler
                   }
                 },
                 b = _[y.uuid]?.[g] || this._pluginHandler;
@@ -586,7 +617,7 @@ export function createModelResponseGenerator() {
                 message: `Error: Plugin "${y.title || y.id}" has reached its usage limit. Please try again later.`,
                 pluginUUID: y.uuid
               });
-              let w = (0, ChatStorageSection1Binding.f)(y),
+              let w = ChatStorage_f9(y),
                 S = w.map(o => o.openaiSpec?.name).filter(Boolean),
                 x = activeMessages.findLast(o => "tool" === o.role && o.pluginResponse && !["respond_to_ai", "hidden"].includes(o.pluginResponse.type || o.format) && (y.uuid && y.uuid === o.pluginUUID || !o.pluginUUID && [y.id, ...S].includes(o.name))),
                 v = w.find(o => o.id === functionNamePluginMap[g].pluginFunctionID);
@@ -601,7 +632,7 @@ export function createModelResponseGenerator() {
                 modelInfo,
                 resources: {
                   lastUserMessage,
-                  previousRunOutput: (0, ChatUtilitiesApiBinding.o_)(x)
+                  previousRunOutput: ChatUtilities_o_(x)
                 }
               });
             },
@@ -641,7 +672,7 @@ export function createModelResponseGenerator() {
       agent
     }) => {
       let u = s => this._toolErrorMessage({
-        name: ApplicationConstantsApiBinding.V.id,
+        name: ApplicationConstants_V.id,
         callID,
         message: s || "Unable to search for training data. Please try again or contact support."
       });
@@ -649,16 +680,16 @@ export function createModelResponseGenerator() {
         let query = JSON.parse(params).query,
           {
             tags
-          } = (0, ChatUtilitiesApiBinding.Xl)(agent),
+          } = ChatUtilities_Xl(agent),
           d = await this.getKnowledgeBaseQueryResult({
             query,
             tags
           });
         return this._toolMessage({
-          name: ApplicationConstantsApiBinding.U,
+          name: ApplicationConstants_U,
           callID,
           content: d,
-          pluginResponse: (0, ChatUtilitiesApiBinding.DN)({
+          pluginResponse: handleQueryData({
             query,
             data: d
           })
@@ -672,7 +703,7 @@ export function createModelResponseGenerator() {
       params
     }) => {
       let l = s => this._toolErrorMessage({
-        name: ApplicationConstantsApiBinding.K.id,
+        name: ApplicationConstants_K.id,
         callID,
         message: s || "Unable to get chunks content from the knowledge base. Please try again or contact support."
       });
@@ -689,7 +720,7 @@ export function createModelResponseGenerator() {
             chunkCount
           });
         return this._toolMessage({
-          name: ApplicationConstantsApiBinding.K.id,
+          name: ApplicationConstants_K.id,
           callID,
           content: p,
           pluginResponse: {
@@ -707,9 +738,9 @@ export function createModelResponseGenerator() {
       params,
       modelInfo
     }) => {
-      let u = "string" == typeof params ? (0, ChatUtilitiesApiBinding.tryParseJson)(params) : params;
+      let u = "string" == typeof params ? tryParseJson(params) : params;
       try {
-        let s = await (0, AttachmentCommandRuntimeApiBinding.h)({
+        let s = await handleParamsGetAttachmentsByIDs({
           params: u,
           getAttachmentsByIDs: async o => await this._createPresignedURLsForAttachments(await this.getAttachmentsByIDs(o)),
           modelInfo,
@@ -717,21 +748,21 @@ export function createModelResponseGenerator() {
           blobStorageController: this.blobStorageController
         });
         return this._toolMessage({
-          name: ApplicationConstantsApiBinding.H.id,
+          name: ApplicationConstants_H.id,
           callID,
           content: s,
-          pluginUUID: ApplicationConstantsApiBinding.H.uuid,
+          pluginUUID: ApplicationConstants_H.uuid,
           pluginResponse: {
             type: "respond_to_ai",
             inputParams: u
           }
         });
       } catch (error2) {
-        return error2 instanceof AttachmentCommandRuntimeApiBinding.v || console.error("attachment_cmd error", error2), this._toolErrorMessage({
-          name: ApplicationConstantsApiBinding.H.id,
+        return error2 instanceof AttachmentCommandRuntime_v || console.error("attachment_cmd error", error2), this._toolErrorMessage({
+          name: ApplicationConstants_H.id,
           callID,
-          message: error2 instanceof AttachmentCommandRuntimeApiBinding.v ? error2.message : "Unable to run the attachment command. Please try again.",
-          pluginUUID: ApplicationConstantsApiBinding.H.uuid
+          message: error2 instanceof AttachmentCommandRuntime_v ? error2.message : "Unable to run the attachment command. Please try again.",
+          pluginUUID: ApplicationConstants_H.uuid
         });
       }
     };
@@ -750,19 +781,19 @@ export function createModelResponseGenerator() {
         let m = await this.getPluginSettingValuesByUUID?.(ToolboxSection6Binding.f.uuid),
           {
             libraries
-          } = d = await (0, ToolboxPayloadsApiBinding.f)({
+          } = d = await handleFunctionNameParams({
             functionName: targetPluginFunction.openaiSpec.name,
             params: c
           }),
-          g = (0, ToolboxPayloadsSection2Binding.Q)(d),
-          f = (0, ToolboxPayloadsSection2Binding.d)({
+          g = ToolboxPayloads_Q(d),
+          f = ToolboxPayloads_d({
             runsOnServer: false
           }),
           y = await this._resolveAttachmentParamsForPlugin({
             parameters: targetPluginFunction.openaiSpec.parameters,
             params: c,
             inlineContent: true,
-            validateInlineContentLength: o => (0, ToolboxPayloadsSection2Binding.Z)({
+            validateInlineContentLength: o => ToolboxPayloads_Z({
               attachmentsLength: o,
               executionLength: g,
               maxRequestLength: f
@@ -797,7 +828,7 @@ export function createModelResponseGenerator() {
             networkAccess: m?.networkAccess === "Enabled",
             timeout: this.pluginExecutionTimeout
           });
-        if (p = (0, ToolboxSection13Binding.w)({
+        if (p = Toolbox_w({
           session: _?.session,
           response: _?.response,
           language: d.language
@@ -808,17 +839,17 @@ export function createModelResponseGenerator() {
         if (_?.response?.error) throw _.response.error;
         if (!Array.isArray(_?.response?.content)) throw Error("Toolbox returned invalid content.");
         let b = await this._processToolContentBlocks({
-          content: (0, ToolboxSection12Binding.W)(_.response.content),
+          content: Toolbox_W(_.response.content),
           callID,
           pluginItem: ToolboxSection6Binding.f,
           source: {
-            kind: ChatStorageSection7Binding.z.ASSISTANT_OUTPUT,
+            kind: ChatStorage_z.ASSISTANT_OUTPUT,
             model: modelInfo?.id
           }
         });
         p && b.push({
           type: "text",
-          text: (0, ToolboxSection13Binding.t)(p)
+          text: Toolbox_t(p)
         });
         let w = [];
         return this._toolMessage({
@@ -835,14 +866,14 @@ export function createModelResponseGenerator() {
           }
         });
       } catch (error2) {
-        let s = await (0, ToolboxSection7Binding.f)({
+        let s = await ErrorCodeView({
           error: error2,
           code: c?.code,
           language: d?.language
         });
         return p && (s += `
 
-${(0, ToolboxSection13Binding.t)(p)}`), this._toolErrorMessage({
+${Toolbox_t(p)}`), this._toolErrorMessage({
           name: targetPluginFunction.openaiSpec.name,
           callID,
           message: s,
@@ -850,7 +881,7 @@ ${(0, ToolboxSection13Binding.t)(p)}`), this._toolErrorMessage({
         });
       }
     };
-    _getMemoryStore = async () => (this._memoryStore || (this._memoryStore = await (0, MemoryCommandRuntimeSection3Binding.E)({
+    _getMemoryStore = async () => (this._memoryStore || (this._memoryStore = await handleGetMemoriesByEntityScopes({
       getMemoriesByEntity: this.getMemoriesByEntity,
       scopes: this._memoryScopes
     })), this._memoryStore);
@@ -859,7 +890,7 @@ ${(0, ToolboxSection13Binding.t)(p)}`), this._toolErrorMessage({
       params
     }) => {
       try {
-        let l = (0, MemoryCommandRuntimeSection1Binding.S)({
+        let l = MemoryCommandRuntime_S({
           store: await this._getMemoryStore(),
           params,
           scopes: this._memoryScopes,
@@ -872,21 +903,21 @@ ${(0, ToolboxSection13Binding.t)(p)}`), this._toolErrorMessage({
           action: l.action,
           memory: l.memory
         })), this._toolMessage({
-          name: MemoryCommandRuntimeSection5Binding.h,
+          name: MemoryCommandRuntime_h,
           callID,
           content: l.content,
-          pluginUUID: MemoryCommandRuntimeSection5Binding.j,
+          pluginUUID: MemoryCommandRuntime_j,
           pluginResponse: {
             type: "respond_to_ai",
-            inputParams: "string" == typeof params ? (0, ChatUtilitiesApiBinding.tryParseJson)(params) : params
+            inputParams: "string" == typeof params ? tryParseJson(params) : params
           }
         });
       } catch (error2) {
         return console.error("memory command error", error2), this._toolErrorMessage({
-          name: MemoryCommandRuntimeSection5Binding.h,
+          name: MemoryCommandRuntime_h,
           callID,
           message: error2.message || "Unable to run memory command.",
-          pluginUUID: MemoryCommandRuntimeSection5Binding.j
+          pluginUUID: MemoryCommandRuntime_j
         });
       }
     };
@@ -1022,7 +1053,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         name: undefinedBinding8.t,
         callID,
         content: [{
-          type: ApplicationConstantsApiBinding.o,
+          type: ApplicationConstants_o,
           skillUUID: d.uuid,
           skill: l,
           path: u
@@ -1063,8 +1094,8 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       return `[Skill resource not available: ${skill}/${path}]`;
     };
     _resolveSkillResources = async o => await Promise.all(o.map(async o => {
-      if (!Array.isArray(o.content) || !o.content.some(o => o?.type === ApplicationConstantsApiBinding.o)) return o;
-      let s = (await Promise.all(o.content.map(o => o?.type === ApplicationConstantsApiBinding.o ? this._loadSkillResourceContent(o) : o))).flatMap(o => "string" == typeof o ? [{
+      if (!Array.isArray(o.content) || !o.content.some(o => o?.type === ApplicationConstants_o)) return o;
+      let s = (await Promise.all(o.content.map(o => o?.type === ApplicationConstants_o ? this._loadSkillResourceContent(o) : o))).flatMap(o => "string" == typeof o ? [{
         type: "text",
         text: o
       }] : o);
@@ -1084,21 +1115,21 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       let l = [],
         u = [];
       for (let c of blocks) {
-        if (!ApplicationConstantsApiBinding.q.includes(c?.type)) {
+        if (!ApplicationConstants_q.includes(c?.type)) {
           u.push(c);
           continue;
         }
         if (c.metadata?.base64) try {
-          (0, AttachmentContentBuildersApiBinding.F)(c.metadata.base64);
+          AttachmentContentBuilders_F(c.metadata.base64);
         } catch (error2) {
-          console.error("Discarding invalid inline base64 content block", error2), SentryBrowserBinding2.f.count("invalid_inline_base64_content_block", 1);
+          console.error("Discarding invalid inline base64 content block", error2), metrics.count("invalid_inline_base64_content_block", 1);
           continue;
         }
-        let o = (0, ChatStorageSection7Binding.K)({
+        let o = ChatStorage_K({
           block: c,
           source
         });
-        l.push(o), u.push((0, AttachmentReferenceResolverApiBinding.L)(o));
+        l.push(o), u.push(AttachmentReferenceResolver_L(o));
       }
       if (!l.length) return {
         blocks: u,
@@ -1129,7 +1160,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           f,
           y = await this.getPluginSettingValuesByUUID(plugin.uuid),
           _ = {
-            ...(0, ToolboxSection5Binding.M)(y, plugin.userSettings || []),
+            ...Toolbox_M(y, plugin.userSettings || []),
             OAUTH_PLUGIN_ACCESS_TOKEN: "",
             USER_ID: contextVariables?.USER_ID,
             CHAT_ID: contextVariables?.CHAT_ID
@@ -1146,16 +1177,16 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           mcpConnectionID
         } = targetPluginFunction;
         if ("http" === implementationType) try {
-          if (!(0, ChatUtilitiesApiBinding.Lk)(plugin, {
+          if (!ChatUtilities_Lk(plugin, {
             userPluginSettings: {
               [plugin.uuid]: y,
               [plugin.id]: y
             }
           })) throw Error(`Missing required settings for plugin ${plugin.title}. Please set up the missing settings and try again.`);
           let o = await runHTTPAction(httpAction, (0, LodashMergeBinding.default)(JSON.parse(params), _), {
-            passwordVariableNames: (0, ToolboxSection5Binding.H)(plugin.userSettings),
+            passwordVariableNames: Toolbox_H(plugin.userSettings),
             preRunCheck: async o => {
-              if (!(await (0, PublicNetworkAddressValidationSection1Binding.Z)(o.url))) throw console.error("error checking endpoint run plugins", (0, ToolboxPayloadsSection1Binding.f)(o.url)), Error("Invalid endpoint");
+              if (!(await PublicNetworkAddressValidation_Z(o.url))) throw console.error("error checking endpoint run plugins", ToolboxPayloads_f(o.url)), Error("Invalid endpoint");
             }
           });
           g = {
@@ -1241,7 +1272,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           });
           (plugin.permissions || []).includes("read_chat_attachments") && (l.attachments = await this._resolveAttachmentParamsForPlugin({
             parameters: openaiSpec?.parameters,
-            params: (0, ChatUtilitiesApiBinding.tryParseJson)(params),
+            params: tryParseJson(params),
             inlineContent: !networkAccess
           })), g = await this.pluginRunner.runPlugin({
             id: callID,
@@ -1258,7 +1289,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         let {
             outputType,
             response
-          } = (0, ChatUtilitiesApiBinding.AU)({
+          } = handlePluginFunctionPluginResponse({
             pluginFunction: targetPluginFunction,
             pluginResponse: g.response
           }),
@@ -1273,7 +1304,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
               callID,
               pluginItem: plugin,
               source: {
-                kind: ChatStorageSection7Binding.z.PLUGIN_OUTPUT,
+                kind: ChatStorage_z.PLUGIN_OUTPUT,
                 pluginUUID: plugin.uuid,
                 pluginTitle: plugin.title,
                 toolCallID: callID
@@ -1287,7 +1318,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
               if ("image" !== s.type || !s.image?.url?.startsWith("data:image/")) return s;
               let l = "string" == typeof s.image.filename && s.image.filename.trim() ? s.image.filename.trim().replace(/[/\\]/g, "-").replace(/\.[a-z0-9]+$/i, "") : "plugin-output-" + callID,
                 u = s.image.url.split(";")[0].split(":")[1].trim().toLowerCase(),
-                c = (0, AttachmentContentBuildersApiBinding.U)(u) || u.split("/")[1];
+                c = AttachmentContentBuilders_U(u) || u.split("/")[1];
               return {
                 id: (0, undefinedBinding3.f)(),
                 type: "tm_image_file",
@@ -1305,18 +1336,18 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             } = await this._saveOutputAttachments({
               blocks: l,
               source: {
-                kind: ChatStorageSection7Binding.z.PLUGIN_OUTPUT,
+                kind: ChatStorage_z.PLUGIN_OUTPUT,
                 pluginUUID: plugin.uuid,
                 pluginTitle: plugin.title,
                 toolCallID: callID
               }
             });
-          response.cards = blocks.map(o => o.type === AttachmentReferenceResolverApiBinding.U ? {
+          response.cards = blocks.map(o => o.type === AttachmentReferenceResolver_U ? {
             ...o,
             image: {
               alt: records.find(s => s.id === o.id)?.metadata?.alt
             }
-          } : o), records.length && (f += ["", "Files created by this call:", ...records.map(AttachmentPromptFormatterApiBinding.s)].join("\n"));
+          } : o), records.length && (f += ["", "Files created by this call:", ...records.map(AttachmentPromptFormatter_s)].join("\n"));
         } catch (error2) {
           throw console.error("plugin output upload error", error2), new PluginOutputUploadError(`Unable to save plugin output for "${plugin.title}": ${error2.message}`);
         }
@@ -1331,7 +1362,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             }),
             options: null,
             type: T,
-            inputParams: (0, ChatUtilitiesApiBinding.tryParseJson)(params),
+            inputParams: tryParseJson(params),
             ...(D.length ? {
               files: D
             } : {})
@@ -1355,7 +1386,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       inlineContent = false,
       validateInlineContentLength
     }) => {
-      let c = [...new Set((0, AttachmentParameterUtilitiesApiBinding.j)({
+      let c = [...new Set(AttachmentParameterUtilities_j({
         parameters,
         params
       }))];
@@ -1363,7 +1394,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       let d = (await this.getAttachmentsByIDs?.(c)) || [],
         p = c.filter(o => !d.some(s => s.id === o));
       if (p.length) throw Error(`Attachment not found: ${p.join(", ")}. Use an attachment id from the <CHAT_ATTACHMENTS> list.`);
-      inlineContent && validateInlineContentLength && validateInlineContentLength(d.reduce((o, s) => o + (0, ToolboxPayloadsSection2Binding.K)(s.metadata?.size || 0), 0));
+      inlineContent && validateInlineContentLength && validateInlineContentLength(d.reduce((o, s) => o + ToolboxPayloads_K(s.metadata?.size || 0), 0));
       let m = await this._createPresignedURLsForAttachments(d),
         h = await Promise.all(m.map(async o => {
           let s = "tm_text_file" === o.type && "string" == typeof o.text,
@@ -1372,11 +1403,11 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             if (!this.blobStorageController) throw Error("Blob file found but blobStorageController is not provided.");
             u = await this.blobStorageController.getBlobBase64(o.metadata.localBlobID);
           }
-          if (!u && s && (u = "" === o.text ? "data:text/plain;base64," : (0, AttachmentContentBuildersApiBinding.e)(o.text)), inlineContent) {
+          if (!u && s && (u = "" === o.text ? "data:text/plain;base64," : AttachmentContentBuilders_e(o.text)), inlineContent) {
             if (!u) throw Error(`Unable to load attachment: ${o.id}`);
             if (!u.startsWith("data:")) {
-              if (!(await (0, PublicNetworkAddressValidationSection1Binding.Z)(u))) throw Error(`Attachment URL is not allowed: ${o.id}`);
-              u = await (0, PresignedResourceFetchApiBinding.D)(u, {
+              if (!(await PublicNetworkAddressValidation_Z(u))) throw Error(`Attachment URL is not allowed: ${o.id}`);
+              u = await PresignedResourceFetch_D(u, {
                 signal: this.abortController.signal,
                 redirect: "error"
               });
@@ -1394,14 +1425,14 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
     };
     _processAuthorizedResourcesBeforeExposing = async o => {
       if (!o) return o;
-      let s = (0, ChatUtilitiesApiBinding.cloneValue)(o),
+      let s = cloneValue(o),
         {
           userMessage,
           previousRunOutput
         } = s;
       if (userMessage) {
         let [o] = await this._createPresignedURLsForMessageAttachments(await this._resolveAttachmentRefs([userMessage])),
-          u = (0, ChatUtilitiesApiBinding.T8)(o);
+          u = ChatUtilities_T8(o);
         u.attachments = await Promise.all(u.attachments.map(async o => {
           if (!o.localBlobID) return o;
           if (!this.blobStorageController) throw Error("Blob file found but blobStorageController is not provided.");
@@ -1410,10 +1441,10 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         })), s.userMessage = u;
       }
       if (Array.isArray(previousRunOutput?.cards)) {
-        let o = previousRunOutput.cards.filter(o => o?.type === AttachmentReferenceResolverApiBinding.U).map(o => o.id),
+        let o = previousRunOutput.cards.filter(o => o?.type === AttachmentReferenceResolver_U).map(o => o.id),
           s = o.length && (await this.getAttachmentsByIDs?.(o)) || [],
           l = previousRunOutput.cards.map(o => {
-            if (o?.type === AttachmentReferenceResolverApiBinding.U) {
+            if (o?.type === AttachmentReferenceResolver_U) {
               let l = s.find(s => s.id === o.id);
               return l ? {
                 ...l,
@@ -1436,7 +1467,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             if ("tm_image_file" !== o.type) return o;
             let {
               base64
-            } = await (0, AttachmentTextExtractionApiBinding.parseAttachmentWithCache)(o, {
+            } = await parseAttachmentWithCache(o, {
               cacheController: this.cacheController,
               blobStorageController: this.blobStorageController
             });
@@ -1489,7 +1520,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         if (!d && !p) return o;
         let m = o.outputSettings || (d ? generationParams : null),
           h = [this._getOutputInstructions(m || {}), postMessageReminder].filter(Boolean).join("\n\n");
-        return (0, ChatUtilitiesApiBinding.r1)(o, h);
+        return ChatUtilities_r1(o, h);
       });
     };
     _getOutputInstructions = o => {
@@ -1500,7 +1531,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           outputStyle,
           outputFormat
         } = o;
-      return ((outputTone || outputLanguage || outputStyle) && (s += `Please respond in ${[outputLanguage, outputTone ? outputTone + " tone" : "", outputStyle ? outputStyle + " style" : ""].filter(Boolean).join(", ")}.`), outputFormat && (s += ` ${outputFormat}.`), s = [s.trim(), (0, ChatUtilitiesApiBinding.tc)(o)].filter(Boolean).join("\n\n")) ? "\n\n" + s : "";
+      return ((outputTone || outputLanguage || outputStyle) && (s += `Please respond in ${[outputLanguage, outputTone ? outputTone + " tone" : "", outputStyle ? outputStyle + " style" : ""].filter(Boolean).join(", ")}.`), outputFormat && (s += ` ${outputFormat}.`), s = [s.trim(), ChatUtilities_tc(o)].filter(Boolean).join("\n\n")) ? "\n\n" + s : "";
     };
     _convertMultiResponseMessages = async (o, {
       modelID
@@ -1512,7 +1543,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       }
       return o;
     }).flat();
-    _resolveAttachmentRefs = async o => await (0, AttachmentReferenceResolverApiBinding.s)({
+    _resolveAttachmentRefs = async o => await handleMessagesGetAttachmentsByIDs({
       messages: o,
       getAttachmentsByIDs: this.getAttachmentsByIDs
     });
@@ -1539,7 +1570,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       blobSource
     } = {}) => {
       if (!this.createPresignedBlobURLs || !o.length) return o;
-      let l = o.filter(o => ApplicationConstantsApiBinding.p.includes(o.type) && o.sync?.url && o.sync?.blobID),
+      let l = o.filter(o => ApplicationConstants_p.includes(o.type) && o.sync?.url && o.sync?.blobID),
         u = l.map(o => o.sync.blobID);
       if (!u.length) return o;
       try {
@@ -1560,13 +1591,13 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           } : o;
         });
       } catch (error2) {
-        return console.error("Attempt to create signed URLs for attachments but failed. Error:", error2), SentryBrowserBinding.y(error2), o;
+        return console.error("Attempt to create signed URLs for attachments but failed. Error:", error2), captureException(error2), o;
       }
     };
     _createPresignedURLsForMessageAttachments = async o => {
       let s;
       if (!this.createPresignedBlobURLs) return o;
-      let l = o.flatMap(o => [...(Array.isArray(o.content) ? o.content : []), ...(Array.isArray(o.metaBlobs) ? o.metaBlobs : [])]).filter(o => ApplicationConstantsApiBinding.p.includes(o.type) && o.sync?.url && o.sync?.blobID),
+      let l = o.flatMap(o => [...(Array.isArray(o.content) ? o.content : []), ...(Array.isArray(o.metaBlobs) ? o.metaBlobs : [])]).filter(o => ApplicationConstants_p.includes(o.type) && o.sync?.url && o.sync?.blobID),
         u = l.map(o => o.sync.blobID);
       if (!u.length) return o;
       try {
@@ -1576,7 +1607,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         });
         s = new Map(o.map(o => [o.blobID, o.url]));
       } catch (error2) {
-        return console.error("Attempt to create signed URLs for message attachments but failed. Error:", error2), SentryBrowserBinding.y(error2), o;
+        return console.error("Attempt to create signed URLs for message attachments but failed. Error:", error2), captureException(error2), o;
       }
       let c = o => o.map(o => {
         let l = s.get(o.sync?.blobID);
@@ -1630,7 +1661,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         l = [],
         u = [];
       if ("org" === o.blobSource) {
-        let c = o => ApplicationConstantsApiBinding.p.includes(o.type) && o.sync?.url && !o.sync?.blobID && o.blobID,
+        let c = o => ApplicationConstants_p.includes(o.type) && o.sync?.url && !o.sync?.blobID && o.blobID,
           d = o => o?.includes("/hosted/blobs/"),
           p = (o.trainingFiles || []).filter(c);
         l = p.filter(o => d(o.sync.url)).map(o => ({
@@ -1670,7 +1701,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
     };
     _checkDuplicatePlugins = o => {
       let s = new Map();
-      for (let l of o) for (let o of (0, ChatStorageSection1Binding.f)(l)) {
+      for (let l of o) for (let o of ChatStorage_f9(l)) {
         let u = "mcp" === o.implementationType ? o?.mcpDetails?.id : o?.openaiSpec?.name;
         u && (s.has(u) || s.set(u, []), s.get(u).push(l.title));
       }
@@ -1684,7 +1715,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
     _extractFunctionsFromPlugin = async ({
       plugin,
       contextVariables
-    }) => (await Promise.all((0, ChatStorageSection1Binding.f)(plugin).map(async l => {
+    }) => (await Promise.all(ChatStorage_f9(plugin).map(async l => {
       if ("http" === l.implementationType || "javascript" === l.implementationType || "tm_internal" === l.implementationType || !l.implementationType) {
         if (!l.openaiSpec) throw Error(`Plugin function missing openaiSpec: ${plugin.title}`);
         return {
@@ -1754,7 +1785,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           authToken
         } = o.mcpDetails?.connector || {};
         if (!url || !authToken) throw new PluginMCPConnectionError(`Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${o.title})`);
-        return new McpConnectorClientApiBinding.U({
+        return new McpConnectorClient_U({
           url,
           authToken
         });
@@ -1765,7 +1796,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           MCP_CONNECTOR_AUTH_TOKEN
         } = (await this.getPluginSettingValuesByUUID(o.uuid)) || {};
         if (!MCP_CONNECTOR_URL || !MCP_CONNECTOR_AUTH_TOKEN) throw new PluginMCPConnectionError(`Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${o.title} / ${o.id})`);
-        return new McpConnectorClientApiBinding.U({
+        return new McpConnectorClient_U({
           url: MCP_CONNECTOR_URL,
           authToken: MCP_CONNECTOR_AUTH_TOKEN
         });
@@ -1783,7 +1814,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       let d = await this.getPluginSettingValuesByUUID(plugin.uuid),
         p = {
           ...contextVariables,
-          ...(0, ToolboxSection5Binding.M)(d, plugin.userSettings || []),
+          ...Toolbox_M(d, plugin.userSettings || []),
           ...(oauthToken ? {
             OAUTH_PLUGIN_ACCESS_TOKEN: oauthToken
           } : {})
@@ -1846,7 +1877,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           this._sendEvent("error", {
             code: "internal",
             message: "Internal error. Please try again or contact support. Technical details: " + error2?.message
-          }), SentryBrowserBinding.y(Error("ModelResponseGeneratorError: " + error2.message, {
+          }), captureException(Error("ModelResponseGeneratorError: " + error2.message, {
             cause: error2
           }));
         } finally {
@@ -1889,13 +1920,13 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       if (!h.tmMetadata?.incomplete || !h.tool_calls) return h.content = (await this._saveOutputAttachments({
         blocks: h.content,
         source: {
-          kind: ChatStorageSection7Binding.z.ASSISTANT_OUTPUT,
+          kind: ChatStorage_z.ASSISTANT_OUTPUT,
           model: h.model
         }
       })).blocks, h.metaBlobs = (await this._saveOutputAttachments({
         blocks: h.metaBlobs,
         source: {
-          kind: ChatStorageSection7Binding.z.INTERNAL
+          kind: ChatStorage_z.INTERNAL
         }
       })).blocks, this._sendEvent("messagesAdded", [h]), ["max_tokens", "length", "model_context_window_exceeded"].includes(finish) && this._sendEvent("maxTokensReached"), h;
     };
@@ -1915,7 +1946,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         callID,
         pluginItem,
         source: {
-          kind: ChatStorageSection7Binding.z.PLUGIN_OUTPUT,
+          kind: ChatStorage_z.PLUGIN_OUTPUT,
           pluginUUID: pluginItem.uuid,
           pluginTitle: pluginItem.title,
           toolCallID: callID
@@ -1936,7 +1967,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           } catch {
             return l;
           }
-          let u = (0, AttachmentContentBuildersApiBinding.U)(o) || "bin";
+          let u = AttachmentContentBuilders_U(o) || "bin";
           return `mcp-output-${callID}.${u}`;
         },
         m = content.map(o => {
@@ -1946,17 +1977,17 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           };
           if ("image" === o.type && o.data) {
             let s = o.mimeType?.split(";")[0].trim().toLowerCase();
-            return (0, AttachmentContentBuildersApiBinding.r)({
+            return handleNameType2({
               name: p(s),
               type: s,
               base64: `data:${s};base64,${o.data}`
             });
           }
-          if ("audio" === o.type && o.data) return (0, AttachmentContentBuildersApiBinding.o)({
+          if ("audio" === o.type && o.data) return handleNameType({
             name: p(o.mimeType),
             type: o.mimeType,
             base64: `data:${o.mimeType};base64,${o.data}`,
-            fileFormat: (0, FileFormatAndMimeUtilitiesApiBinding.S)(o.mimeType)
+            fileFormat: FileFormatAndMimeUtilities_S(o.mimeType)
           });
           if ("resource" === o.type && o.resource) {
             let {
@@ -1967,26 +1998,26 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             } = o.resource;
             if ("string" == typeof text) {
               let o = mimeType || "text/plain";
-              return (0, AttachmentContentBuildersApiBinding.o)({
+              return handleNameType({
                 name: p(o, uri?.split("/").pop()),
                 type: o,
                 size: new TextEncoder().encode(text).length,
-                base64: text ? (0, AttachmentContentBuildersApiBinding.e)(text, o) : `data:${o};base64,`,
-                fileFormat: FileFormatAndMimeUtilitiesApiBinding.M.TEXT,
-                totalLines: (0, TextRangeExtractorApiBinding.S)(text).length
+                base64: text ? AttachmentContentBuilders_e(text, o) : `data:${o};base64,`,
+                fileFormat: FileFormatAndMimeUtilities_M.TEXT,
+                totalLines: TextRangeExtractor_S(text).length
               });
             }
             if ("string" == typeof blob) {
               let o = mimeType?.split(";")[0].trim().toLowerCase();
-              return ["image/png", "image/jpeg", "image/gif", "image/webp", "image/svg+xml"].includes(o) ? (0, AttachmentContentBuildersApiBinding.r)({
+              return ["image/png", "image/jpeg", "image/gif", "image/webp", "image/svg+xml"].includes(o) ? handleNameType2({
                 name: p(o, uri?.split("/").pop()),
                 type: o,
                 base64: `data:${o};base64,${blob}`
-              }) : (0, AttachmentContentBuildersApiBinding.o)({
+              }) : handleNameType({
                 name: p(mimeType, uri?.split("/").pop()),
                 type: mimeType,
                 base64: `data:${mimeType || "application/octet-stream"};base64,${blob}`,
-                fileFormat: (0, FileFormatAndMimeUtilitiesApiBinding.S)(mimeType)
+                fileFormat: FileFormatAndMimeUtilities_S(mimeType)
               });
             }
           }
@@ -1995,7 +2026,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             text: `[Unsupported content type: ${o.type}]`
           };
         });
-      if (!m.some(o => ApplicationConstantsApiBinding.q.includes(o.type))) return m;
+      if (!m.some(o => ApplicationConstants_q.includes(o.type))) return m;
       try {
         ({
           blocks,
@@ -2008,10 +2039,10 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         throw console.error("Tool output upload error", error2), new PluginOutputUploadError(`Unable to save tool output for "${pluginItem.title}": ${error2.message}`);
       }
       return blocks.flatMap(o => {
-        let s = o.type === AttachmentReferenceResolverApiBinding.U && records.find(s => s.id === o.id);
+        let s = o.type === AttachmentReferenceResolver_U && records.find(s => s.id === o.id);
         return s ? [o, {
           type: "text",
-          text: (0, AttachmentPromptFormatterApiBinding.s)(s)
+          text: AttachmentPromptFormatter_s(s)
         }] : [o];
       });
     };
@@ -2038,25 +2069,25 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       };
       let m = messages.findLastIndex(o => o.usage?.total_tokens),
         h = messages[m];
-      if (!h || h.usage.total_tokens / modelInfo.contextLength < CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD || "tm_context_summary" === p.type || messages.filter(o => "system" === o.role).map(o => (0, ChatUtilitiesApiBinding.getMessageText)(o.content).length).reduce((o, s) => o + s, 0) > messages.filter(o => "system" !== o.role).map(o => (0, ChatUtilitiesApiBinding.getMessageText)(o.content).length).reduce((o, s) => o + s, 0)) return {
+      if (!h || h.usage.total_tokens / modelInfo.contextLength < CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD || "tm_context_summary" === p.type || messages.filter(o => "system" === o.role).map(o => getMessageText(o.content).length).reduce((o, s) => o + s, 0) > messages.filter(o => "system" !== o.role).map(o => getMessageText(o.content).length).reduce((o, s) => o + s, 0)) return {
         result: "no_action_needed"
       };
       let {
           messages: messages2,
           summarizedMessagesCount,
           endingMessageUUID
-        } = (0, ChatUtilitiesApiBinding.eJ)({
+        } = handleMessagesPercentageToCompress({
           messages
         }),
         _ = [...messages2, {
           role: "user",
-          content: contextSummarySettings?.prompt || ApplicationConstantsApiBinding.J
+          content: contextSummarySettings?.prompt || ApplicationConstants_J
         }];
       try {
         await this._checkTokenUsageLimit({
           modelID: modelInfo.id,
           characterID
-        }), d = await (0, GeminiRequestAdapterApiBinding.f)({
+        }), d = await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
           model: modelInfo.modelID,
           modelInfo,
           providerInfo,
@@ -2086,7 +2117,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         code: d.code,
         providerStatus: d.status
       };
-      let b = ["<CONVERSATION_SUMMARY>", (0, ChatUtilitiesApiBinding.getMessageText)(d.response.content)?.replace(/<\/?CONVERSATION_SUMMARY>/g, ""), "</CONVERSATION_SUMMARY>"].join("\n");
+      let b = ["<CONVERSATION_SUMMARY>", getMessageText(d.response.content)?.replace(/<\/?CONVERSATION_SUMMARY>/g, ""), "</CONVERSATION_SUMMARY>"].join("\n");
       return {
         result: "context_summary_added",
         summaryMessage: {

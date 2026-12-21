@@ -3,7 +3,22 @@ import { ModelContextProtocolIcon } from "../icons/ModelContextProtocolIcon.jsx"
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import { renderPluginsManagerStoreTab } from "./PluginManagerViews/PluginsManagerStoreTab.jsx";
 import { renderPluginsManagerBackButton } from "./PluginManagerViews/PluginsManagerBackButton.jsx";
-import { UserMcpConnectionsHookApi, InstalledPluginsHookApi, useEnabledPluginsMap, useDeletedPluginIDs, useUserPluginSettings, ChatRuntimeContextApi, SessionApi, SkillArchiveUtilitiesApi, ChatUtilitiesApi, ChatUtilitiesSection1, ModelResponseSection2, BuiltInPluginCatalogApi, ReactHotToast, LinguiCore, SkillArchiveUtilitiesSection2, LinguiReact, ProhibitedAndGridIconsSection1, SkillArchiveUploaderApi } from "../Plugins.jsx";
+import { useEnabledPluginsMap, useDeletedPluginIDs, useUserPluginSettings } from "../Plugins.jsx";
+import { SkillArchiveUploader_f } from "../agents/SkillArchiveUploader.jsx";
+import { ProhibitedAndGridIcons_f2 } from "../icons/ProhibitedAndGridIcons.jsx";
+import { h as SkillArchiveUtilities_h } from "../agents/SkillArchiveUtilities.jsx";
+import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
+import { deleteSkillPluginBlobs, deleteSkillPluginBlobsForPlugins } from "../ModelResponse.jsx";
+import { r as ChatUtilities_r } from "../ChatUtilities.jsx";
+import { ZL as ChatUtilities_ZL, isWideViewport } from "../ChatUtilities.jsx";
+import { SkillArchiveUtilities_f } from "../agents/SkillArchiveUtilities.jsx";
+import { Session_S } from "../Session.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { InstalledPluginsHook_f } from "../plugins/InstalledPluginsHook.jsx";
+import { UserMcpConnectionsHook_f } from "../plugins/UserMcpConnectionsHook.jsx";
+import { toast } from "react-hot-toast";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import "./PluginsListItemView.jsx";
@@ -19,24 +34,24 @@ export function PluginManager({
   onImportPlugin,
   onLoginCloudSync
 }) {
-  let [p, h] = (0, UserMcpConnectionsHookApi.f)(),
-    [g, f] = (0, InstalledPluginsHookApi.f)(null),
+  let [p, h] = UserMcpConnectionsHook_f(),
+    [g, f] = InstalledPluginsHook_f(null),
     [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({}),
     [selectedUUID, setSelectedUUID] = React.useState(null),
     [isEditMode, setIsEditMode] = React.useState(false),
     [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
-    E = (0, ChatRuntimeContextApi.s)(),
+    E = ChatRuntimeContext_s(),
     {
       chatFeatures
     } = E.serverHostConfig || {},
     {
       scheduleSync
-    } = (0, SessionApi.S)(),
+    } = Session_S(),
     {
       allPlugins,
       installBuiltInPlugins
-    } = (0, SkillArchiveUtilitiesApi.f)(),
+    } = SkillArchiveUtilities_f(),
     z = E?.serverHostConfig?.managed && !E?.serverHostConfig?.allowUserAPIKey,
     [Y, H] = React.useState(""),
     [isBulkActionMode, setIsBulkActionMode] = React.useState(false),
@@ -44,7 +59,7 @@ export function PluginManager({
     [q, V] = React.useState(false),
     [Q, X] = React.useState(false),
     [W, $] = React.useState(false),
-    ee = React.useMemo(() => (0, ChatUtilitiesApi.ZL)(allPlugins, Y).sort((e, t) => {
+    ee = React.useMemo(() => ChatUtilities_ZL(allPlugins, Y).sort((e, t) => {
       let s = Number(!!t.internalPlugin) - Number(!!e.internalPlugin);
       if (s) return s;
       let a = e.createdAt ? new Date(e.createdAt).getTime() : 0;
@@ -52,21 +67,21 @@ export function PluginManager({
     }), [allPlugins, Y]),
     et = React.useMemo(() => ee.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType), [ee]),
     es = React.useMemo(() => ee.filter(e => "PLUGIN_TYPE_MCP" === e.pluginType || "PLUGIN_TYPE_MCP_HTTP" === e.pluginType), [ee]),
-    ea = React.useMemo(() => ee.filter(e => e.pluginType === ChatUtilitiesSection1.r), [ee]),
-    el = React.useMemo(() => ee.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilitiesSection1.r), [ee]);
+    ea = React.useMemo(() => ee.filter(e => e.pluginType === ChatUtilities_r), [ee]),
+    el = React.useMemo(() => ee.filter(e => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType && "PLUGIN_TYPE_MCP" !== e.pluginType && "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType && e.pluginType !== ChatUtilities_r), [ee]);
   React.useEffect(() => {
     preSelectedPlugin && allPlugins.find(e => e.uuid === preSelectedPlugin.uuid) && setSelectedUUID(preSelectedPlugin.uuid);
   }, [preSelectedPlugin, allPlugins]), React.useEffect(() => {
     selectedUUID && document.querySelector("#plugins-popup-title")?.scrollIntoView({
       behavior: "smooth"
     });
-  }, [selectedUUID]), (0, MountEffectHook)(() => {
-    (0, ChatUtilitiesApi.isWideViewport)() && showPluginsStore && setSelectedUUID("STORE");
+  }, [selectedUUID]), MountEffectHook(() => {
+    isWideViewport() && showPluginsStore && setSelectedUUID("STORE");
   });
   let ei = async () => {
       $(true);
       try {
-        en && (await (0, ModelResponseSection2.c)({
+        en && (await deleteSkillPluginBlobs({
           plugin: en
         })), h(e => e.filter(e => e.id !== selectedUUID)), f(e => e.filter(e => e.uuid !== selectedUUID)), (en?.id || en?.uuid) && (setUserPluginSettings((e = {}) => {
           let t = {
@@ -94,13 +109,13 @@ export function PluginManager({
           onSignInRequired,
           throwOnError = false
         } = l,
-        d = BuiltInPluginCatalogApi.default.filter(t => e.includes(t.uuid) && t.pluginType === ChatUtilitiesSection1.r).length,
-        o = d > 0 ? ReactHotToast.U.loading(d > 1 ? LinguiCore.f._({
+        d = BuiltInPluginCatalog.filter(t => e.includes(t.uuid) && t.pluginType === ChatUtilities_r).length,
+        o = d > 0 ? toast.loading(d > 1 ? i18n._({
           id: "_Lm3RO",
           values: {
             skillCount: d
           }
-        }) : LinguiCore.f._({
+        }) : i18n._({
           id: "ETSnTt"
         })) : null,
         c = [];
@@ -112,18 +127,18 @@ export function PluginManager({
           loadingToastID,
           onSignInRequired: i
         }) => {
-          let n = e?.userMessage || e?.message || LinguiCore.f._({
+          let n = e?.userMessage || e?.message || i18n._({
             id: "ruPS0I"
           });
-          if (e?.code !== SkillArchiveUtilitiesSection2.h || "function" != typeof i) return loadingToastID ? ReactHotToast.U.error(n, {
+          if (e?.code !== SkillArchiveUtilities_h || "function" != typeof i) return loadingToastID ? toast.error(n, {
             id: loadingToastID
-          }) : ReactHotToast.U.error(n);
+          }) : toast.error(n);
           let r = loadingToastID || "skill-install-sign-in-required";
-          ReactHotToast.U.error(<div className={"flex flex-col items-start gap-3"}>
+          toast.error(<div className={"flex flex-col items-start gap-3"}>
                 {[<div>{n}</div>, <button data-element-id={"plugins-manager-skill-sign-in-button"} type={"button"} onClick={() => {
-              ReactHotToast.U.dismiss(r), i();
+              toast.dismiss(r), i();
             }} className={"rounded-lg bg-white/95 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-white"}>
-                    {<LinguiReact.O id={"ODLze2"} />}
+                    {<Trans id={"ODLze2"} />}
                   </button>]}
               </div>, {
             id: r,
@@ -136,19 +151,19 @@ export function PluginManager({
         }), throwOnError) throw error;
         return;
       }
-      o && ReactHotToast.U.success(d > 1 ? LinguiCore.f._({
+      o && toast.success(d > 1 ? i18n._({
         id: "kTdqlS",
         values: {
           skillCount: d
         }
-      }) : LinguiCore.f._({
+      }) : i18n._({
         id: "eoMfA7"
       }), {
         id: o
       }), openSettings && 1 === c.length && setSelectedUUID(c[0].uuid), scheduleSync();
     },
     ed = () => {
-      (0, ChatUtilitiesApi.isWideViewport)() ? setSelectedUUID("STORE") : setSelectedUUID(null);
+      isWideViewport() ? setSelectedUUID("STORE") : setSelectedUUID(null);
     },
     ec = e => p.find(t => t.id === e),
     eu = e => {
@@ -164,7 +179,7 @@ export function PluginManager({
         let e = Array.from(G),
           t = allPlugins.filter(t => e.includes(t.uuid) && !t.internalPlugin && "PLUGIN_TYPE_PROVIDER_TOOL" !== t.pluginType),
           s = t.map(e => e.uuid);
-        await (0, ModelResponseSection2.C)({
+        await deleteSkillPluginBlobsForPlugins({
           plugins: t
         }), h(e => e.filter(e => !s.includes(e.id))), f(e => e.filter(e => !s.includes(e.uuid))), setUserPluginSettings((e = {}) => {
           let s = {
@@ -194,19 +209,19 @@ export function PluginManager({
     },
     ek = [{
       id: "STORE",
-      title: LinguiCore.f._({
+      title: i18n._({
         id: "ohUJJM"
       }),
-      icon: <ProhibitedAndGridIconsSection1.f className={"w-4 h-4"} />
+      icon: <ProhibitedAndGridIcons_f2 className={"w-4 h-4"} />
     }, {
       id: "MCP_STORE",
-      title: LinguiCore.f._({
+      title: i18n._({
         id: "-45XiS"
       }),
       icon: <ModelContextProtocolIcon className={"w-4 h-4"} />
     }, {
       id: "SKILL_STORE",
-      title: LinguiCore.f._({
+      title: i18n._({
         id: "PCSkw2"
       }),
       icon: <SparkleHexagonIcon className={"w-4 h-4"} />
@@ -269,6 +284,6 @@ export function PluginManager({
       W,
       ei,
       q
-    }), <SkillArchiveUploaderApi.f open={Q} setOpen={X} onInstalled={e => setSelectedUUID(e.uuid)} />]}
+    }), <SkillArchiveUploader_f open={Q} setOpen={X} onInstalled={e => setSelectedUUID(e.uuid)} />]}
     </div>;
 }

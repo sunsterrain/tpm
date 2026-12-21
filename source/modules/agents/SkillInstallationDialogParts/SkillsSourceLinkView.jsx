@@ -1,5 +1,6 @@
 import * as React from "react";
-import { ReactIconsLargeSolidPackApi } from "../SkillInstallationDialog.jsx";
+import "../SkillInstallationDialog.jsx";
+import { ReactIconsLargeSolidPack_M } from "../../icons/ReactIconsLargeSolidPack.jsx";
 export function SkillsSourceLinkView({
   sourceURL,
   className = ""
@@ -34,7 +35,7 @@ export function SkillsSourceLinkView({
   if (!sourceURL || !a) return null;
   let r = "inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline truncate " + className;
   return a?.kind === "github" ? <a data-element-id={"skills-source-link"} href={sourceURL} target={"_blank"} rel={"noopener noreferrer"} title={sourceURL} className={r}>
-      {[<ReactIconsLargeSolidPackApi.M className={"w-4 h-4 shrink-0"} aria-hidden={"true"} />, <span className={"truncate"}>{[a.user, "/", a.repo]}</span>]}
+      {[<ReactIconsLargeSolidPack_M className={"w-4 h-4 shrink-0"} aria-hidden={"true"} />, <span className={"truncate"}>{[a.user, "/", a.repo]}</span>]}
     </a> : <a data-element-id={"skills-source-link"} href={sourceURL} target={"_blank"} rel={"noopener noreferrer"} title={sourceURL} className={r}>
       {<span className={"truncate"}>{a?.hostname || sourceURL}</span>}
     </a>;

@@ -1,4 +1,4 @@
-import { Translation } from "../ChatPage.jsx";
+import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function OutputWritingSettingContainerView({
   outputStyle,
@@ -6,52 +6,52 @@ export function OutputWritingSettingContainerView({
 }) {
   return <div data-element-id={"output-writing-setting-container"} className={"flex flex-col gap-y-1"}>
       {[<label data-element-id={"output-writing-setting-title"} htmlFor={"name"} className={"text-slate-900 dark:text-white text-base font-semibold leading-normal flex items-center justify-start gap-2"}>
-          {[<span>{<Translation.O id={"R2ZXpR"} />}</span>, "" !== outputStyle ? <ReactJsxRuntime.Fragment>
+          {[<span>{<Trans id={"R2ZXpR"} />}</span>, "" !== outputStyle ? <ReactJsxRuntime.Fragment>
                 {[<span className={"bg-orange-500 w-2 h-2 rounded-full inline-block"} />, <button data-element-id={"output-writing-setting-reset-button"} onClick={() => {
           setOutputStyle("");
         }} className={"text-blue-500 font-semibold hover:underline text-sm"}>
-                    {<Translation.O id={"OfhWJH"} />}
+                    {<Trans id={"OfhWJH"} />}
                   </button>]}
               </ReactJsxRuntime.Fragment> : null]}
         </label>, <select data-element-id={"output-writing-setting-options"} value={outputStyle} onChange={e => {
       setOutputStyle(e.target.value);
     }} className={"dark:bg-slate-950 focus:outline-blue-600 focus:outline-offset-0 text-slate-900 dark:text-white text-base font-normal leading-normal py-2 ps-4 pe-2 bg-slate-100 rounded-xl border-0"}>
-          {[<option value={""}>{<Translation.O id={"ovBPCi"} />}</option>, <option value={"Academic"}>
-              {<Translation.O id={"ChasOQ"} />}
+          {[<option value={""}>{<Trans id={"ovBPCi"} />}</option>, <option value={"Academic"}>
+              {<Trans id={"ChasOQ"} />}
             </option>, <option value={"Analytical"}>
-              {<Translation.O id={"-Bu_ke"} />}
+              {<Trans id={"-Bu_ke"} />}
             </option>, <option value={"Argumentative"}>
-              {<Translation.O id={"JeWEj-"} />}
+              {<Trans id={"JeWEj-"} />}
             </option>, <option value={"Conversational"}>
-              {<Translation.O id={"hzExWo"} />}
+              {<Trans id={"hzExWo"} />}
             </option>, <option value={"Creative"}>
-              {<Translation.O id={"0xD_Jm"} />}
+              {<Trans id={"0xD_Jm"} />}
             </option>, <option value={"Critical"}>
-              {<Translation.O id={"J5nbej"} />}
+              {<Trans id={"J5nbej"} />}
             </option>, <option value={"Descriptive"}>
-              {<Translation.O id={"42aQMm"} />}
+              {<Trans id={"42aQMm"} />}
             </option>, <option value={"Epigrammatic"}>
-              {<Translation.O id={"npLws9"} />}
+              {<Trans id={"npLws9"} />}
             </option>, <option value={"Epistolary"}>
-              {<Translation.O id={"QhCUtA"} />}
+              {<Trans id={"QhCUtA"} />}
             </option>, <option value={"Expository"}>
-              {<Translation.O id={"MHwMyE"} />}
+              {<Trans id={"MHwMyE"} />}
             </option>, <option value={"Informative"}>
-              {<Translation.O id={"xazJTP"} />}
+              {<Trans id={"xazJTP"} />}
             </option>, <option value={"Instructive"}>
-              {<Translation.O id={"2oyZ_L"} />}
+              {<Trans id={"2oyZ_L"} />}
             </option>, <option value={"Journalistic"}>
-              {<Translation.O id={"lulNQ0"} />}
+              {<Trans id={"lulNQ0"} />}
             </option>, <option value={"Metaphorical"}>
-              {<Translation.O id={"Uo2nri"} />}
+              {<Trans id={"Uo2nri"} />}
             </option>, <option value={"Narrative"}>
-              {<Translation.O id={"Sn9236"} />}
+              {<Trans id={"Sn9236"} />}
             </option>, <option value={"Persuasive"}>
-              {<Translation.O id={"jAz6__"} />}
-            </option>, <option value={"Poetic"}>{<Translation.O id={"mcGYQP"} />}</option>, <option value={"Satirical"}>
-              {<Translation.O id={"4uPDxA"} />}
+              {<Trans id={"jAz6__"} />}
+            </option>, <option value={"Poetic"}>{<Trans id={"mcGYQP"} />}</option>, <option value={"Satirical"}>
+              {<Trans id={"4uPDxA"} />}
             </option>, <option value={"Technical"}>
-              {<Translation.O id={"wanXT9"} />}
+              {<Trans id={"wanXT9"} />}
             </option>]}
         </select>]}
     </div>;

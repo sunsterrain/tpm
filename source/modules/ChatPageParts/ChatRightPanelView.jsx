@@ -1,4 +1,8 @@
-import { useChatRightPanelWidth, HeadlessuiReact5, ChatUtilitiesApi, Locale, RightToLeftLayoutUtilitiesApi } from "../ChatPage.jsx";
+import { useChatRightPanelWidth } from "../ChatPage.jsx";
+import { RightToLeftLayoutUtilities_f, i as RightToLeftLayoutUtilities_i } from "../i18n/RightToLeftLayoutUtilities.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { Transition } from "@headlessui/react";
+import { i18n } from "@lingui/core";
 import * as React from "react";
 export function ChatRightPanelView({
   open,
@@ -35,12 +39,12 @@ export function ChatRightPanelView({
       let t = x.current;
       t && t.pointerId === e.pointerId && (x.current = null, c(null), "pointerup" === e.type && t.width !== t.startWidth && setChatRightPanelWidth(b(t.width)));
     };
-  return <HeadlessuiReact5.I show={open} afterLeave={() => r(null)}>
+  return <Transition show={open} afterLeave={() => r(null)}>
       {<div data-element-id={"chat-right-panel"} ref={m} inert={!open} style={{
       "--panel-max-width": i?.maxWidth == null ? "100cqw" : `${i.maxWidth}px`,
       "--panel-width": l ? `${w}px` : "min(50cqw,var(--panel-max-width))"
-    }} className={(0, ChatUtilitiesApi.joinClassNames)("transition-[width,flex-basis,opacity,transform] duration-300 ease-in-out motion-reduce:duration-0 shadow-lg fixed z-[70] w-[min(100%,var(--panel-max-width))] h-full top-0 end-0 lg:relative lg:z-20 lg:block lg:w-0 min-w-0 shrink-0 overflow-hidden lg:basis-[var(--panel-width)] bg-white dark:bg-zinc-900 data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0", null !== d ? "!transition-none select-none" : "")}>
-          {[<div data-element-id={"chat-right-panel-resize-button"} role={"separator"} aria-label={Locale.f._({
+    }} className={joinClassNames("transition-[width,flex-basis,opacity,transform] duration-300 ease-in-out motion-reduce:duration-0 shadow-lg fixed z-[70] w-[min(100%,var(--panel-max-width))] h-full top-0 end-0 lg:relative lg:z-20 lg:block lg:w-0 min-w-0 shrink-0 overflow-hidden lg:basis-[var(--panel-width)] bg-white dark:bg-zinc-900 data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0", null !== d ? "!transition-none select-none" : "")}>
+          {[<div data-element-id={"chat-right-panel-resize-button"} role={"separator"} aria-label={i18n._({
         id: "EOU1hb"
       })} aria-orientation={"vertical"} aria-valuemin={g} aria-valuemax={Math.round(p)} aria-valuenow={w} tabIndex={open ? 0 : -1} className={"absolute inset-y-0 start-0 z-20 hidden w-1.5 touch-none cursor-col-resize lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"} onPointerDown={e => {
         if (0 !== e.button) return;
@@ -57,7 +61,7 @@ export function ChatRightPanelView({
       }} onPointerMove={e => {
         let t = x.current;
         if (!t || t.pointerId !== e.pointerId) return;
-        let s = (0, RightToLeftLayoutUtilitiesApi.f)(e.clientX - t.startX);
+        let s = RightToLeftLayoutUtilities_f(e.clientX - t.startX);
         t.width = b(t.startWidth - s), c(t.width);
       }} onPointerUp={y} onPointerCancel={y} onLostPointerCapture={y} onDoubleClick={() => setChatRightPanelWidth(null)} onKeyDown={e => {
         let t;
@@ -67,8 +71,8 @@ export function ChatRightPanelView({
         }
         if (x.current) return;
         let s = e.shiftKey ? 50 : 10,
-          a = (0, RightToLeftLayoutUtilitiesApi.i)() ? "ArrowRight" : "ArrowLeft",
-          i = (0, RightToLeftLayoutUtilitiesApi.i)() ? "ArrowLeft" : "ArrowRight";
+          a = RightToLeftLayoutUtilities_i() ? "ArrowRight" : "ArrowLeft",
+          i = RightToLeftLayoutUtilities_i() ? "ArrowLeft" : "ArrowRight";
         if (e.key === a) t = w + s;else if (e.key === i) t = w - s;else if ("Home" === e.key) t = g;else {
           if ("End" !== e.key) return;
           t = p;
@@ -78,5 +82,5 @@ export function ChatRightPanelView({
               {i?.children}
             </div>]}
         </div>}
-    </HeadlessuiReact5.I>;
+    </Transition>;
 }

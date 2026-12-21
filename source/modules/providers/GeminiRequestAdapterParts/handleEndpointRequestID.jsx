@@ -1,4 +1,6 @@
-import { PublicNetworkAddressValidationApi, SentryBrowser, G, F } from "../GeminiRequestAdapter.jsx";
+import { G, F } from "../GeminiRequestAdapter.jsx";
+import { PublicNetworkAddressValidation_C } from "../../state/PublicNetworkAddressValidation.jsx";
+import { captureException } from "@sentry/browser";
 export const handleEndpointRequestID = async ({
   endpoint = "https://api.openai.com/v1/responses",
   requestID,
@@ -11,7 +13,7 @@ export const handleEndpointRequestID = async ({
       "Content-Type": "application/json",
       ...headers
     };
-    c = await (0, PublicNetworkAddressValidationApi.C)(`${endpoint}/${requestID}`, {
+    c = await PublicNetworkAddressValidation_C(`${endpoint}/${requestID}`, {
       method: "GET",
       signal,
       headers: d
@@ -57,7 +59,7 @@ export const handleEndpointRequestID = async ({
         error: "Sorry, the model provider has rejected your request. Here is the error message from the model provider: " + message
       };
     }
-    return console.error("Unknown error from OpenAI API:", o), SentryBrowser.y(o), {
+    return console.error("Unknown error from OpenAI API:", o), captureException(o), {
       status: "failed",
       error: G + " Technical details: Not OK."
     };

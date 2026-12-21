@@ -1,6 +1,14 @@
 import { ObjectPathPatcher } from "../../ui/ObjectPathPatcher.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { eR, LinguiReact, ReactIconsMediumPackApi, ChatUtilitiesSection2, e7, tj, tv, ChatUtilitiesApi, DateFns, eQ, ChatStorageSection8, ty, PresignedResourceFetchApi, e3, SettingsArchivedChatsViewButtonView } from "../../SettingsPanel.jsx";
+import { e7, tj, tv, eQ, ty, e3, SettingsArchivedChatsViewButtonView } from "../../SettingsPanel.jsx";
+import { p as PresignedResourceFetch_p } from "../../attachments/PresignedResourceFetch.jsx";
+import { G as ChatStorage_G, W as ChatStorage_W } from "../../ChatStorage.jsx";
+import { iy as ChatUtilities_iy } from "../../ChatUtilities.jsx";
+import { C as ChatUtilities_C } from "../../ChatUtilities.jsx";
+import { ReactIconsMediumPack_P, ReactIconsMediumPack_C, ReactIconsMediumPack_R, ReactIconsMediumPack_Y } from "../../icons/ReactIconsMediumPack.jsx";
+import { i18n as CoreI18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { format } from "date-fns";
 import * as ObjectSizeof from "object-sizeof";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 export function renderSettingsDataCalculateButton({
@@ -42,7 +50,7 @@ export function renderSettingsDataCalculateButton({
 }) {
   return <div>
           {[title ? <h3 className={"text-xl font-bold mb-4"}>{title}</h3> : null, x ? <div className={"mb-4"} dangerouslySetInnerHTML={{
-      __html: eR.f._({
+      __html: CoreI18n._({
         id: "tdX-tp"
       }) + " " + eP.join(", ")
     }} /> : <button data-element-id={"settings-data-calculate-button"} onClick={() => {
@@ -50,10 +58,10 @@ export function renderSettingsDataCalculateButton({
         eD();
       }, 500);
     }} className={"text-blue-500 font-semibold hover:underline inline-flex items-center justify-start gap-2 disabled:text-gray-500 disabled:hover:no-underline"} disabled={p}>
-                {[p ? <LoadingSpinner /> : <span>{"→"}</span>, <span>{<LinguiReact.O id={"k4hw1m"} />}</span>]}
+                {[p ? <LoadingSpinner /> : <span>{"→"}</span>, <span>{<Trans id={"k4hw1m"} />}</span>]}
               </button>, <div className={"my-4 flex items-center flex-wrap gap-2"}>
               {[<button data-element-id={"settings-data-export-button"} onClick={() => eg(e => !e)} type={"button"} className={"inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} disabled={eC}>
-                  {[<ReactIconsMediumPackApi.P className={"w-4 h-4 me-2"} />, <span>{<LinguiReact.O id={"GS-Mus"} />}</span>]}
+                  {[<ReactIconsMediumPack_P className={"w-4 h-4 me-2"} />, <span>{<Trans id={"GS-Mus"} />}</span>]}
                 </button>, <button data-element-id={"settings-data-import-button"} type={"button"} onClick={() => {
         let e = document.createElement("input");
         e.type = "file", e.accept = ["application/json", "application/zip"], e.onchange = async e => {
@@ -62,13 +70,13 @@ export function renderSettingsDataCalculateButton({
             eS(true), eM("");
             try {
               if (t.name.endsWith(".zip") || "application/zip" === t.type) {
-                let e = await (0, ChatUtilitiesSection2.C)(t, "data.json");
+                let e = await ChatUtilities_C(t, "data.json");
                 try {
                   let s = JSON.parse(e);
                   if (s.data?.chats?.chunks) {
                     let e = [];
                     for (let a of s.data.chats.chunks) {
-                      let s = await (0, ChatUtilitiesSection2.C)(t, a);
+                      let s = await ChatUtilities_C(t, a);
                       try {
                         let t = JSON.parse(s);
                         Array.isArray(t) ? e.push(...t) : console.warn("Invalid chunk data, expected array:", t);
@@ -110,9 +118,9 @@ export function renderSettingsDataCalculateButton({
           }
         }, e.click();
       }} className={"inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} disabled={eC}>
-                  {[<ReactIconsMediumPackApi.C className={"w-4 h-4 me-2"} />, <span>{<LinguiReact.O id={"l3s5ri"} />}</span>]}
+                  {[<ReactIconsMediumPack_C className={"w-4 h-4 me-2"} />, <span>{<Trans id={"l3s5ri"} />}</span>]}
                 </button>, <button data-element-id={"settings-data-delete-all-button"} type={"button"} onClick={() => eu(true)} className={"inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} disabled={eC}>
-                  {[<ReactIconsMediumPackApi.R className={"w-4 h-4 me-2"} />, <span>{<LinguiReact.O id={"mP_ptm"} />}</span>]}
+                  {[<ReactIconsMediumPack_R className={"w-4 h-4 me-2"} />, <span>{<Trans id={"mP_ptm"} />}</span>]}
                 </button>, allowImportFromOpenAI ? <div className={"w-full flex items-center gap-2 flex-wrap"}>
                     {[<button data-element-id={"settings-data-import-openai-button"} type={"button"} onClick={() => {
           let e = document.createElement("input");
@@ -186,17 +194,17 @@ export function renderSettingsDataCalculateButton({
             }, fileReader.readAsText(t);
           }, e.click();
         }} className={"inline-flex whitespace-nowrap items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} disabled={eC}>
-                        {[<ReactIconsMediumPackApi.C className={"w-4 h-4 me-2"} />, <span>{<LinguiReact.O id={"-wwQdk"} />}</span>]}
+                        {[<ReactIconsMediumPack_C className={"w-4 h-4 me-2"} />, <span>{<Trans id={"-wwQdk"} />}</span>]}
                       </button>, <button data-element-id={"settings-data-openai-guide-button"} onClick={() => ej(e => !e)} className={"text-blue-500 hover:text-blue-700 text-center"}>
-                        {<LinguiReact.O id={"IHD_ra"} />}
+                        {<Trans id={"IHD_ra"} />}
                       </button>]}
                   </div> : null]}
             </div>, eb && <div className={"my-4"}>
-                {[<h3 className={"font-bold"}>{<LinguiReact.O id={"7ONgDR"} />}</h3>, <div className={"mt-2 flex flex-wrap items-center gap-x-6 gap-y-2"}>
+                {[<h3 className={"font-bold"}>{<Trans id={"7ONgDR"} />}</h3>, <div className={"mt-2 flex flex-wrap items-center gap-x-6 gap-y-2"}>
                     {[<img src={"/assets/openai-guide/1.png"} width={3136} height={1764} />, <img src={"/assets/openai-guide/2.png"} width={3136} height={1764} />, <img src={"/assets/openai-guide/3.png"} width={3136} height={1764} />]}
                   </div>]}
               </div>, eC && eL ? <div className={"my-2 text-sm text-blue-500"}>{eL}</div> : null, ef && <div className={"my-4"}>
-                {[<h3 className={"font-bold"}>{<LinguiReact.O id={"iTDzyV"} />}</h3>, <div className={"mt-2 w-full grid grid-cols-1 xs:grid-cols-2 gap-x-6 gap-y-2"}>
+                {[<h3 className={"font-bold"}>{<Trans id={"iTDzyV"} />}</h3>, <div className={"mt-2 w-full grid grid-cols-1 xs:grid-cols-2 gap-x-6 gap-y-2"}>
                     {tj.map(e => <label className={"flex items-center space-x-2"} key={e.id}>
                         {[<input data-element-id={"settings-data-export-option-checkbox"} data-element-key={e.id} type={"checkbox"} className={"h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 disabled:bg-gray-400 disabled:cursor-default disabled:hover:bg-gray-400"} checked={exportSelections[e.id] ?? false} onChange={() => {
             var t;
@@ -207,7 +215,7 @@ export function renderSettingsDataCalculateButton({
           }} disabled={eC} />, <span>{e.label}</span>]}
                       </label>)}
                   </div>, <button data-element-id={"settings-data-download-button"} onClick={() => {
-        eS(true), eA([]), eM(""), eI(eR.f._({
+        eS(true), eA([]), eM(""), eI(CoreI18n._({
           id: "lWjDDe"
         })), setTimeout(async () => {
           try {
@@ -217,25 +225,25 @@ export function renderSettingsDataCalculateButton({
               exportSelections[s.section] && s.data.forEach(s => {
                 t[s] = e[s];
               });
-            }), !Object.keys(t).some(e => Array.isArray(t[e]) ? t[e].length > 0 : !!t[e])) return void eM(eR.f._({
+            }), !Object.keys(t).some(e => Array.isArray(t[e]) ? t[e].length > 0 : !!t[e])) return void eM(CoreI18n._({
               id: "Amd0C9"
             }));
             let s = {
               data: t
             };
-            if (ChatUtilitiesApi.iy) ew(s);else {
+            if (ChatUtilities_iy) ew(s);else {
               let date = new Date(),
                 t = d.serverHostConfig?.displayBrand === "TypingMind" || d.serverHostConfig?.displayBrand === "Typing Mind" ? "_typingmind" : d.serverHostConfig?.subdomain ? "_" + d.serverHostConfig?.subdomain : "",
-                a = `${(0, DateFns.f)(date, "yyyyMMdd_HHmmss")}${t}_export.zip`,
+                a = `${format(date, "yyyyMMdd_HHmmss")}${t}_export.zip`,
                 l = new eQ();
               if (exportSelections.attachments) {
-                for (let e of (eI(eR.f._({
+                for (let e of (eI(CoreI18n._({
                   id: "HSySZo"
-                })), await (0, ChatStorageSection8.G)())) l.queueFile(`attachments/${e}.blob`, async () => await (0, ChatStorageSection8.W)(e));
+                })), await ChatStorage_G())) l.queueFile(`attachments/${e}.blob`, async () => await ChatStorage_W(e));
                 let e = await ty(s.data);
                 for (let t = 0; t < e.length; t += 10) {
                   let a = e.length;
-                  eI(eR.f._({
+                  eI(CoreI18n._({
                     id: "EZadyq",
                     values: {
                       batchStart: t,
@@ -246,13 +254,13 @@ export function renderSettingsDataCalculateButton({
                   await Promise.all(i.map(async e => {
                     if (!e.sync?.url) return void console.warn("Skipping synced attachment export because access URL is missing:", e);
                     try {
-                      let t = await (0, PresignedResourceFetchApi.p)(e.sync.url),
+                      let t = await PresignedResourceFetch_p(e.sync.url),
                         {
                           localBlobID,
                           metadata,
                           blobPaths
                         } = e;
-                      for (let e of blobPaths) (0, ObjectPathPatcher)({
+                      for (let e of blobPaths) ObjectPathPatcher({
                         object: s.data,
                         path: e,
                         patch: () => ({
@@ -304,13 +312,13 @@ export function renderSettingsDataCalculateButton({
                     total,
                     percentage
                   } = e;
-                  "processing" === e.phase ? eI(eR.f._({
+                  "processing" === e.phase ? eI(CoreI18n._({
                     id: "C8nTYz",
                     values: {
                       processed,
                       total
                     }
-                  })) : eI(eR.f._({
+                  })) : eI(CoreI18n._({
                     id: "9SHEAF",
                     values: {
                       percentage
@@ -326,30 +334,30 @@ export function renderSettingsDataCalculateButton({
           }
         }, 100);
       }} type={"button"} className={"mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} disabled={eC}>
-                    {[<ReactIconsMediumPackApi.Y className={"w-4 h-4 me-2"} />, <span>{<LinguiReact.O id={"IFNYKF"} />}</span>]}
+                    {[<ReactIconsMediumPack_Y className={"w-4 h-4 me-2"} />, <span>{<Trans id={"IFNYKF"} />}</span>]}
                   </button>, ev ? <div className={"mt-4"}>
                       {[<div className={"text-red-500"}>
-                          {<LinguiReact.O id={"oyye2v"} />}
+                          {<Trans id={"oyye2v"} />}
                         </div>, <div className={"mt-1"}>
                           {<button data-element-id={"settings-data-copy-button"} className={"inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} onClick={() => {
             navigator.clipboard.writeText((0, FastJsonStableStringify.default)(ev, {
               space: 2
             })), eO(true);
           }}>
-                              {ek ? <span>{<LinguiReact.O id={"PiH3UR"} />}</span> : <span>{<LinguiReact.O id={"CI0KMI"} />}</span>}
+                              {ek ? <span>{<Trans id={"PiH3UR"} />}</span> : <span>{<Trans id={"CI0KMI"} />}</span>}
                             </button>}
                         </div>]}
                     </div> : null]}
               </div>, e_.length ? <div>
                 {[<h3 className={"font-bold text-orange-500"}>
-                    {<LinguiReact.O id={"MggrI5"} />}
+                    {<Trans id={"MggrI5"} />}
                   </h3>, <ul className={"mt-2 space-y-2"}>
                     {e_.map(({
           url,
           fileName
         }, l) => <li key={url}>
                         {<a data-element-id={"settings-data-export-part-link"} data-element-key={fileName} href={url} download={fileName} className={"text-blue-500 hover:text-blue-700 hover:underline"}>
-                            {<LinguiReact.O id={"Dr0LZI"} values={{
+                            {<Trans id={"Dr0LZI"} values={{
               0: l + 1
             }} />}
                           </a>}
@@ -357,11 +365,11 @@ export function renderSettingsDataCalculateButton({
                   </ul>]}
               </div> : null, ec ? <div className={"my-4"}>
                 {[<div className={"text-sm text-red-500 my-4"}>
-                    {<LinguiReact.O id={"GQvvxI"} values={{
+                    {<Trans id={"GQvvxI"} values={{
           DELETE_ALL_CONFIRM_TEXT: e3
         }} />}
                   </div>, <div className={"my-2"}>
-                    {<input data-element-id={"settings-data-delete-confirm-input"} type={"text"} className={"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"} placeholder={eR.f._({
+                    {<input data-element-id={"settings-data-delete-confirm-input"} type={"text"} className={"w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"} placeholder={CoreI18n._({
           id: "lK8-TC",
           values: {
             DELETE_ALL_CONFIRM_TEXT: e3
@@ -370,7 +378,7 @@ export function renderSettingsDataCalculateButton({
                   </div>, <button data-element-id={"settings-data-delete-confirm-button"} type={"button"} onClick={async () => {
         await clearAllLocalData(), window.location.reload();
       }} className={"inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"} disabled={ex !== e3}>
-                    {[<ReactIconsMediumPackApi.R className={"w-4 h-4 me-2"} />, <span>{<LinguiReact.O id={"lcqFCW"} />}</span>]}
+                    {[<ReactIconsMediumPack_R className={"w-4 h-4 me-2"} />, <span>{<Trans id={"lcqFCW"} />}</span>]}
                   </button>]}
               </div> : null, eE && <div className={"text-red-500 my-4"}>{eE}</div>, onViewArchivedChats ? <SettingsArchivedChatsViewButtonView onViewArchivedChats={onViewArchivedChats} /> : null]}
         </div>;

@@ -1,33 +1,15 @@
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"]
-};
-import { McpConnectorProviderApi as McpConnectorProviderApiImport } from "./McpConnectorProvider.jsx";
-import { CloudTokenHookApi as CloudTokenHookApiImport } from "../account/CloudTokenHook.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { ModelResponseSection6 as ModelResponseSection6Import } from "../ModelResponse.jsx";
-import { ModelResponseSection9 as ModelResponseSection9Import } from "../ModelResponse.jsx";
-import * as BufferPackage from "buffer";
-const BufferImport = BufferPackage;
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import * as AuthHeaderPackage from "auth-header";
-const AuthHeaderImport = AuthHeaderPackage;
-import { PendingCallDeduplicationApi as PendingCallDeduplicationApiImport } from "../state/PendingCallDeduplication.jsx";
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { UserMcpConnectionsHookApi as UserMcpConnectionsHookApiImport } from "./UserMcpConnectionsHook.jsx";
-let OAuthClientSection1;
-let OAuthClientApi;
-var LinguiCore = LinguiCoreImport;
-var McpConnectorProviderApi = McpConnectorProviderApiImport;
-var CloudTokenHookApi = CloudTokenHookApiImport;
-var React = ReactImport;
-var ModelResponseSection6 = ModelResponseSection6Import;
-var ModelResponseSection9 = ModelResponseSection9Import;
-var Buffer = BufferImport;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var AuthHeader = AuthHeaderImport;
+import { i18n } from "@lingui/core";
+import { McpConnectorProvider_x } from "./McpConnectorProvider.jsx";
+import { CloudTokenHook_f } from "../account/CloudTokenHook.jsx";
+import * as React from "react";
+import { NoMCPConnectorError } from "../ModelResponse.jsx";
+import * as Buffer from "buffer";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import * as AuthHeader from "auth-header";
+import "../state/PendingCallDeduplication.jsx";
+import { LocalState_f } from "../LocalState.jsx";
+import { ju as ChatUtilities_ju, t5 as ChatUtilities_t5 } from "../ChatUtilities.jsx";
+import { UserMcpConnectionsHook_f } from "./UserMcpConnectionsHook.jsx";
 let c = () => {
   if ("u" > typeof globalThis && globalThis.crypto) return globalThis.crypto;
   if (window.crypto) return window.crypto;
@@ -121,7 +103,7 @@ class h {
           resource
         } : {}),
         redirectURI: j,
-        state: (0, UuidUtilitiesApi.f)(),
+        state: UuidUtilities_f2(),
         oauthInfo
       },
       y = "accounts.google.com" === new URL(authorization_endpoint).hostname,
@@ -319,106 +301,95 @@ class h {
     };
   };
 }
-OAuthClientSection1 = {
-  $: h,
-  k: x,
-  G: p,
-  v: f,
-  D: ({
-    userOauthClient,
-    tokenData
-  }) => !!(userOauthClient?.clientID && userOauthClient?.clientSecret && !tokenData?.access_token)
-};
-var PendingCallDeduplicationApi = PendingCallDeduplicationApiImport;
+const OAuthClient_D = ({
+  userOauthClient,
+  tokenData
+}) => !!(userOauthClient?.clientID && userOauthClient?.clientSecret && !tokenData?.access_token);
 let b = new Map();
 import { handleClientInfoMcpConnection } from "./OAuthClientParts/handleClientInfoMcpConnection.jsx";
-var LocalStateApi = LocalStateApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var UserMcpConnectionsHookApi = UserMcpConnectionsHookApiImport;
-let useUserPreferredConnectorID = (0, LocalStateApi.f)("useUserPreferredConnectorID");
+let useUserPreferredConnectorID = LocalState_f("useUserPreferredConnectorID");
 let _ = {};
-OAuthClientApi = {
-  f: function () {
-    let [e, i, l, o] = (0, UserMcpConnectionsHookApi.f)(),
-      [userPreferredConnectorID, setUserPreferredConnectorID] = useUserPreferredConnectorID(""),
-      {
-        mcpConnectFetch,
-        getReadyStatus
-      } = (0, McpConnectorProviderApi.x)(),
-      {
-        cloudTokenPayload
-      } = (0, CloudTokenHookApi.f)(),
-      x = React.useCallback(() => [{
-        id: "MCP_CONNECTOR_TM_CLOUD",
-        name: "TypingMind Cloud",
-        description: LinguiCore.f._({
-          id: "TIC0rO"
+function OAuthClient_f() {
+  let [e, i, l, o] = UserMcpConnectionsHook_f(),
+    [userPreferredConnectorID, setUserPreferredConnectorID] = useUserPreferredConnectorID(""),
+    {
+      mcpConnectFetch,
+      getReadyStatus
+    } = McpConnectorProvider_x(),
+    {
+      cloudTokenPayload
+    } = CloudTokenHook_f(),
+    x = React.useCallback(() => [{
+      id: "MCP_CONNECTOR_TM_CLOUD",
+      name: "TypingMind Cloud",
+      description: i18n._({
+        id: "TIC0rO"
+      }),
+      fetchFn: ChatUtilities_ju,
+      getReadyStatus: async () => cloudTokenPayload?.user
+    }, {
+      id: "MCP_CONNECTOR_PRIVATE",
+      name: i18n._({
+        id: "DXN96h"
+      }),
+      description: i18n._({
+        id: "gfp0Pp"
+      }),
+      fetchFn: mcpConnectFetch,
+      getReadyStatus: async () => await getReadyStatus()
+    }], [mcpConnectFetch, getReadyStatus, cloudTokenPayload]),
+    f = React.useCallback(e => x().find(t => t.id === e), [x]),
+    g = React.useMemo(() => userPreferredConnectorID ? f(userPreferredConnectorID) : null, [userPreferredConnectorID, f]),
+    b = React.useCallback(e => {
+      let s = f(e.connectorID || userPreferredConnectorID);
+      if (!s) throw new NoMCPConnectorError(i18n._({
+        id: "5hyMKr"
+      }));
+      return s.fetchFn;
+    }, [f, userPreferredConnectorID]),
+    v = React.useCallback(e => new h({
+      fetchFn: b(e)
+    }), [b]);
+  return {
+    getClientSideMCPClient: React.useCallback(async ({
+      mcpConnection,
+      key,
+      autoDisconnect = true,
+      fn: a
+    }) => {
+      let r = `k=${key}:c=${mcpConnection.id}`,
+        n = ChatUtilities_t5(),
+        l = b(mcpConnection),
+        d = await handleClientInfoMcpConnection({
+          mcpConnection,
+          getLatestMCPConnection: async () => (await o()).find(t => t.id === mcpConnection.id),
+          clientInfo: n,
+          fetchFn: l,
+          onTokenRefreshed: async t => {
+            let s = new Date().toISOString();
+            await i(a => a.map(a => a.id === mcpConnection.id ? {
+              ...a,
+              tokenData: t,
+              tokenCreatedAt: s
+            } : a));
+          },
+          saveSessionData: async e => {
+            _[r] = e;
+          },
+          getSessionData: async () => _[r]
         }),
-        fetchFn: ChatUtilitiesApi.ju,
-        getReadyStatus: async () => cloudTokenPayload?.user
-      }, {
-        id: "MCP_CONNECTOR_PRIVATE",
-        name: LinguiCore.f._({
-          id: "DXN96h"
-        }),
-        description: LinguiCore.f._({
-          id: "gfp0Pp"
-        }),
-        fetchFn: mcpConnectFetch,
-        getReadyStatus: async () => await getReadyStatus()
-      }], [mcpConnectFetch, getReadyStatus, cloudTokenPayload]),
-      f = React.useCallback(e => x().find(t => t.id === e), [x]),
-      g = React.useMemo(() => userPreferredConnectorID ? f(userPreferredConnectorID) : null, [userPreferredConnectorID, f]),
-      b = React.useCallback(e => {
-        let s = f(e.connectorID || userPreferredConnectorID);
-        if (!s) throw new ModelResponseSection6.g(LinguiCore.f._({
-          id: "5hyMKr"
-        }));
-        return s.fetchFn;
-      }, [f, userPreferredConnectorID]),
-      v = React.useCallback(e => new h({
-        fetchFn: b(e)
-      }), [b]);
-    return {
-      getClientSideMCPClient: React.useCallback(async ({
-        mcpConnection,
-        key,
-        autoDisconnect = true,
-        fn: a
-      }) => {
-        let r = `k=${key}:c=${mcpConnection.id}`,
-          n = (0, ChatUtilitiesApi.t5)(),
-          l = b(mcpConnection),
-          d = await handleClientInfoMcpConnection({
-            mcpConnection,
-            getLatestMCPConnection: async () => (await o()).find(t => t.id === mcpConnection.id),
-            clientInfo: n,
-            fetchFn: l,
-            onTokenRefreshed: async t => {
-              let s = new Date().toISOString();
-              await i(a => a.map(a => a.id === mcpConnection.id ? {
-                ...a,
-                tokenData: t,
-                tokenCreatedAt: s
-              } : a));
-            },
-            saveSessionData: async e => {
-              _[r] = e;
-            },
-            getSessionData: async () => _[r]
-          }),
-          c = await a(d);
-        return autoDisconnect && d.disconnect(), c;
-      }, [b, i, o]),
-      mcpConnections: e,
-      setMCPConnections: i,
-      userPreferredConnector: g,
-      setUserPreferredConnectorID,
-      getAvailableConnectors: x,
-      getConnectorByID: f,
-      getMCPOAuthUtils: v
-    };
-  }
-};
-export { OAuthClientApi, OAuthClientSection1 };
-export { h, ModelResponseSection9, PendingCallDeduplicationApi, b, f, ModelResponseSection6 };
+        c = await a(d);
+      return autoDisconnect && d.disconnect(), c;
+    }, [b, i, o]),
+    mcpConnections: e,
+    setMCPConnections: i,
+    userPreferredConnector: g,
+    setUserPreferredConnectorID,
+    getAvailableConnectors: x,
+    getConnectorByID: f,
+    getMCPOAuthUtils: v
+  };
+}
+export { h, b, f };
+export { OAuthClient_D, p as G, x as k, f as v };
+export { OAuthClient_f };

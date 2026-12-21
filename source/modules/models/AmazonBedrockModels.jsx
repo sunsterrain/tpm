@@ -69,8 +69,5 @@ t.exports = [{
   knowledgeCutoffDate: "2026-05",
   maxOutputTokens: 131072
 }];
-const AmazonBedrockModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { AmazonBedrockModelsApi };
+const AmazonBedrockModels = t.exports;
+export { AmazonBedrockModels as default };

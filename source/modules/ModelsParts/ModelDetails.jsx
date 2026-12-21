@@ -8,7 +8,10 @@ import { PuzzlePieceIcon } from "../icons/PuzzlePieceIcon.jsx";
 import { HistoryRefreshIcon } from "../icons/HistoryRefreshIcon.jsx";
 import { ArrowUpIcon } from "../icons/ArrowUpIcon.jsx";
 import { renderModelsDetailEditButton } from "./ModelDetailsViews/ModelsDetailEditButton.jsx";
-import { LinguiReact, ProviderCatalogApi, ChatUtilitiesApi, WidthHeightView2, WidthHeightView } from "../Models.jsx";
+import { WidthHeightView2, WidthHeightView } from "../Models.jsx";
+import { joinClassNames, providerToolDefinitions } from "../ChatUtilities.jsx";
+import { modelPricing } from "../ProviderCatalog.jsx";
+import { useLingui } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 export function ModelDetails({
@@ -28,7 +31,7 @@ export function ModelDetails({
 }) {
   let {
       _: b
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     v = [{
       id: "overview",
       label: b({
@@ -51,13 +54,13 @@ export function ModelDetails({
   let T = async () => {
       I(true), await onDuplicate(), I(false);
     },
-    D = ProviderCatalogApi.O[modelInfo?.id] || {},
+    D = modelPricing[modelInfo?.id] || {},
     P = ({
       price,
       label: label2,
       tooltip,
       id: l
-    }) => <span className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center gap-1 cursor-default", tooltip ? "underline underline-offset-2 decoration-dashed decoration-slate-400" : "")} data-tooltip-id={"global"} data-tooltip-content={label2 + (tooltip ? ` (${tooltip})` : "")}>
+    }) => <span className={joinClassNames("flex items-center gap-1 cursor-default", tooltip ? "underline underline-offset-2 decoration-dashed decoration-slate-400" : "")} data-tooltip-id={"global"} data-tooltip-content={label2 + (tooltip ? ` (${tooltip})` : "")}>
         {["input_price" === l ? <WidthHeightView2 className={"rotate-180 w-3.5 h-3.5 text-slate-600 dark:text-slate-400"} /> : "output_price" === l ? <ArrowUpIcon className={"w-3.5 h-3.5 text-slate-600 dark:text-slate-400"} /> : "cache_read_price" === l ? <HistoryRefreshIcon className={"w-3.5 h-3.5 text-slate-600 dark:text-slate-400"} /> : "cache_creation_price" === l ? <WidthHeightView className={"w-3.5 h-3.5 text-slate-600 dark:text-slate-400"} /> : null, <span>{["$", price]}</span>]}
       </span>,
     E = [{
@@ -103,7 +106,7 @@ export function ModelDetails({
       isSupported: modelInfo?.backgroundSupported,
       icon: ClockHistoryIcon
     }],
-    L = (modelInfo?.providerTools || []).map(e => ChatUtilitiesApi.LI.find(t => t.id === e)).filter(Boolean);
+    L = (modelInfo?.providerTools || []).map(e => providerToolDefinitions.find(t => t.id === e)).filter(Boolean);
   if (O) return <div className={"w-full flex items-center justify-center h-full"}>
         {<LoadingSpinner />}
       </div>;

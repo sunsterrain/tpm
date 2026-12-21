@@ -1,6 +1,12 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { SortableItem } from "../ui/SortableItem.jsx";
-import { UserCharactersHookApi, useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, ChatUtilitiesApi, ApplicationConstantsApi, Translation, LayoutSwitcherOptionButtonView, Dragging2, DndKitSortable, Dragging, ResolvedImageAndCharacterAvatarApi } from "../ChatPage.jsx";
+import { useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, LayoutSwitcherOptionButtonView, Dragging2, Dragging } from "../ChatPage.jsx";
+import { ResolvedImageAndCharacterAvatar_f } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { ApplicationConstants_j } from "../state/ApplicationConstants.jsx";
+import { q0 as ChatUtilities_q0, joinClassNames } from "../ChatUtilities.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
+import { Trans } from "@lingui/react";
+import { arrayMove, SortableContext, rectSortingStrategy } from "@dnd-kit/sortable";
 import * as React from "react";
 import * as LodashSortBy from "lodash/sortBy";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -11,7 +17,7 @@ export function PinnedCharacters({
   allowOpen,
   showDefaultCharacters
 }) {
-  let [i, r] = (0, UserCharactersHookApi.f)(null),
+  let [i, r] = UserCharactersHook_f(null),
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
     [pinnedCharacterLayout, setPinnedCharacterLayout] = usePinnedCharacterLayout("list"),
     [pinnedCharacterOrder, setPinnedCharacterOrder] = usePinnedCharacterOrder(null),
@@ -19,7 +25,7 @@ export function PinnedCharacters({
     [f, b] = React.useState([]),
     [j, v] = React.useState({}),
     w = (React.useMemo(() => showDefaultCharacters ? i : (i || []).filter(e => "system" !== e.type), [showDefaultCharacters, i]) || []).length + (systemCharacters || []).length,
-    y = React.useMemo(() => [...(i || []), ...(systemCharacters || [])].filter(Boolean).filter(e => (0, ChatUtilitiesApi.q0)({
+    y = React.useMemo(() => [...(i || []), ...(systemCharacters || [])].filter(Boolean).filter(e => ChatUtilities_q0({
       character: e,
       characterSettings
     })), [i, systemCharacters, characterSettings]),
@@ -36,21 +42,21 @@ export function PinnedCharacters({
     onCharacterSelected(e);
   };
   return y.length ? <div data-element-id={"pinned-characters-container"} className={"@container mx-auto antialiased mb-4"} style={{
-    maxWidth: ApplicationConstantsApi.j
+    maxWidth: ApplicationConstants_j
   }}>
       {<div className={"pt-8 flex items-center justify-center flex-col gap-y-4"}>
-          {[<div data-element-id={"pinned-characters-header"} className={(0, ChatUtilitiesApi.joinClassNames)("w-full justify-between inline-flex", x ? "" : "items-center")}>
-              {[<div className={(0, ChatUtilitiesApi.joinClassNames)("group flex", x ? "flex-col space-y-0.5 items-start" : "items-center gap-2 sm:gap-4")}>
+          {[<div data-element-id={"pinned-characters-header"} className={joinClassNames("w-full justify-between inline-flex", x ? "" : "items-center")}>
+              {[<div className={joinClassNames("group flex", x ? "flex-col space-y-0.5 items-start" : "items-center gap-2 sm:gap-4")}>
                   {[<div className={"whitespace-nowrap text-base md:text-lg font-semibold leading-7 flex items-center font-inter"}>
-                      {<Translation.O id={"NTiTcj"} />}
+                      {<Trans id={"NTiTcj"} />}
                     </div>, x ? <div className={"text-xs text-slate-600 dark:text-slate-400 leading-4"}>
-                        {<Translation.O id={"CjQccY"} />}
+                        {<Trans id={"CjQccY"} />}
                       </div> : null, allowOpen && !x ? <LayoutSwitcherOptionButtonView onLayoutChange={setPinnedCharacterLayout} defaultLayout={pinnedCharacterLayout} className={"opacity-100 group-hover:opacity-100 sm:opacity-0"} /> : null]}
                 </div>, allowOpen ? x ? <div className={"flex gap-x-2"}>
                       {[<button data-element-id={"agents-pinned-cancel-button"} onClick={() => {
             b(pinnedCharacterOrder), v({}), p(false);
           }} className={"h-9 rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 leading-5 text-sm font-semibold text-slate-900 dark:text-white px-3.5 flex items-center  focus-visible:outline-slate-600 focus-visible:outline-offset-2 dark:outline-slate-400"}>
-                          {<Translation.O id={"dEgA5A"} />}
+                          {<Trans id={"dEgA5A"} />}
                         </button>, <button data-element-id={"agents-pinned-save-button"} onClick={() => {
             let t;
             setPinnedCharacterOrder(f), t = {
@@ -68,15 +74,15 @@ export function PinnedCharacters({
               p(false);
             }, 100);
           }} className={"h-9 leading-5 text-sm font-semibold flex items-center px-3.5 rounded-lg bg-blue-600 text-white hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 focus-visible:outline-offset-2"}>
-                          {<Translation.O id={"tfDRzk"} />}
+                          {<Trans id={"tfDRzk"} />}
                         </button>]}
                     </div> : <div className={"h-6 justify-start items-center gap-4 flex"}>
                       {[<button data-element-id={"agents-pinned-edit-button"} onClick={() => {
             b(pinnedCharacterOrder), v({}), p(true);
           }} className={"text-center text-sm md:text-base font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors leading-normal font-inter"}>
-                          {<Translation.O id={"ePK91l"} />}
+                          {<Trans id={"ePK91l"} />}
                         </button>, <div className={"h-6 w-[1px] bg-slate-200 dark:bg-slate-700"} />, <button data-element-id={"agents-pinned-view-all-button"} onClick={onOpen} className={"text-center text-sm md:text-base font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors leading-normal font-inter"}>
-                          {<Translation.O id={"nDMP_Q"} values={{
+                          {<Trans id={"nDMP_Q"} values={{
               count: w
             }} />}
                         </button>]}
@@ -89,19 +95,19 @@ export function PinnedCharacters({
           let s = C.map(e => e.id),
             a = s.indexOf(active.id),
             n = s.indexOf(over.id);
-          b((0, DndKitSortable.e)(s, a, n));
+          b(arrayMove(s, a, n));
         }
       }}>
-              {<DndKitSortable.V items={C} strategy={DndKitSortable.m} disabled={!x}>
-                  {<div data-element-id={"pinned-characters-list"} className={(0, ChatUtilitiesApi.joinClassNames)("list" === pinnedCharacterLayout ? "w-full grid grid-cols-1 @[641px]:grid-cols-2 gap-4" : "grid grid-cols-2 @[641px]:grid-cols-3 @[769px]:grid-cols-4 gap-x-4 gap-y-8 w-full")}>
+              {<SortableContext items={C} strategy={rectSortingStrategy} disabled={!x}>
+                  {<div data-element-id={"pinned-characters-list"} className={joinClassNames("list" === pinnedCharacterLayout ? "w-full grid grid-cols-1 @[641px]:grid-cols-2 gap-4" : "grid grid-cols-2 @[641px]:grid-cols-3 @[769px]:grid-cols-4 gap-x-4 gap-y-8 w-full")}>
                       {C.map(e => <SortableItem id={e.id} key={e.id}>
                           {<div data-element-id={"single-character-container"} data-element-key={e.id} tabIndex={"0"} onKeyDown={t => {
                 "Enter" === t.key && _(e);
               }} onClick={() => {
                 x || _(e);
-              }} className={(0, ChatUtilitiesApi.joinClassNames)("h-full min-h-[76px]", "list" === pinnedCharacterLayout ? "w-full inline-flex justify-start relative group rounded-lg" : "w-full inline-flex justify-center items-center relative group rounded-lg", x ? "hover:bg-slate-900/10 dark:hover:bg-white/20 border border-solid shadow-sm border-slate-200 dark:border-slate-700 cursor-grab" : "cursor-pointer", x ? "list" === pinnedCharacterLayout ? "py-[calc(0.5rem-1px)] ps-[29px] pe-7" : "p-[calc(0.5rem-1px)]" : "")}>
-                              {[x ? null : <span className={(0, ChatUtilitiesApi.joinClassNames)("list" === pinnedCharacterLayout ? "w-[calc(100%+16px)] h-[calc(100%+8px)] -mx-2 -my-1" : "w-[calc(100%+16px)] h-[calc(100%+16px)] -m-2", "absolute inset-0 -z-0 rounded-lg group-hover:bg-slate-900/10 transition-colors dark:group-hover:bg-white/20")} />, allowOpen && x ? <ReactJsxRuntime.Fragment>
-                                    {[<div className={(0, ChatUtilitiesApi.joinClassNames)("absolute rounded-full text-slate-600 dark:text-slate-400 items-center justify-center flex", "list" === pinnedCharacterLayout ? "top-1/2 -translate-y-1/2 start-1" : "top-1.5 start-1.5")}>
+              }} className={joinClassNames("h-full min-h-[76px]", "list" === pinnedCharacterLayout ? "w-full inline-flex justify-start relative group rounded-lg" : "w-full inline-flex justify-center items-center relative group rounded-lg", x ? "hover:bg-slate-900/10 dark:hover:bg-white/20 border border-solid shadow-sm border-slate-200 dark:border-slate-700 cursor-grab" : "cursor-pointer", x ? "list" === pinnedCharacterLayout ? "py-[calc(0.5rem-1px)] ps-[29px] pe-7" : "p-[calc(0.5rem-1px)]" : "")}>
+                              {[x ? null : <span className={joinClassNames("list" === pinnedCharacterLayout ? "w-[calc(100%+16px)] h-[calc(100%+8px)] -mx-2 -my-1" : "w-[calc(100%+16px)] h-[calc(100%+16px)] -m-2", "absolute inset-0 -z-0 rounded-lg group-hover:bg-slate-900/10 transition-colors dark:group-hover:bg-white/20")} />, allowOpen && x ? <ReactJsxRuntime.Fragment>
+                                    {[<div className={joinClassNames("absolute rounded-full text-slate-600 dark:text-slate-400 items-center justify-center flex", "list" === pinnedCharacterLayout ? "top-1/2 -translate-y-1/2 start-1" : "top-1.5 start-1.5")}>
                                         {<Dragging.f className={"w-[18px] h-[18px] shrink-0"} />}
                                       </div>, <button data-element-id={"agents-pinned-unpin-button"} data-element-key={e.id} onClick={t => {
                     t.preventDefault(), t.stopPropagation(), v(t => ({
@@ -111,13 +117,13 @@ export function PinnedCharacters({
                   }} className={"top-1 end-1 absolute p-0.5 rounded-full hover:bg-slate-900/10 active:bg-slate-900/25 text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 items-center justify-center flex"}>
                                         {<CloseIcon className={"w-[18px] h-[18px]"} />}
                                       </button>]}
-                                  </ReactJsxRuntime.Fragment> : null, <div className={(0, ChatUtilitiesApi.joinClassNames)("h-full", "list" === pinnedCharacterLayout ? "flex items-center justify-start gap-4" : "inline-flex flex-col justify-start items-center gap-2")}>
-                                  {[<div className={(0, ChatUtilitiesApi.joinClassNames)("list" === pinnedCharacterLayout ? "flex-shrink-0 flex-col justify-start items-start inline-flex" : "shrink basis-0 flex-col justify-start items-start flex")}>
-                                      {<ResolvedImageAndCharacterAvatarApi.f character={e} size={"list" === pinnedCharacterLayout ? "size10" : "size16"} />}
-                                    </div>, <div className={(0, ChatUtilitiesApi.joinClassNames)("list" === pinnedCharacterLayout ? "flex-col justify-start items-start gap-1 inline-flex" : "flex-col justify-start items-start gap-1 flex")}>
-                                      {[<div data-element-id={"character-title"} className={(0, ChatUtilitiesApi.joinClassNames)("list" === pinnedCharacterLayout ? "font-semibold text-slate-900 dark:text-white text-base font-inter line-clamp-1" : "font-semibold text-slate-900 dark:text-white text-base font-inter text-center self-stretch line-clamp-1")}>
+                                  </ReactJsxRuntime.Fragment> : null, <div className={joinClassNames("h-full", "list" === pinnedCharacterLayout ? "flex items-center justify-start gap-4" : "inline-flex flex-col justify-start items-center gap-2")}>
+                                  {[<div className={joinClassNames("list" === pinnedCharacterLayout ? "flex-shrink-0 flex-col justify-start items-start inline-flex" : "shrink basis-0 flex-col justify-start items-start flex")}>
+                                      {<ResolvedImageAndCharacterAvatar_f character={e} size={"list" === pinnedCharacterLayout ? "size10" : "size16"} />}
+                                    </div>, <div className={joinClassNames("list" === pinnedCharacterLayout ? "flex-col justify-start items-start gap-1 inline-flex" : "flex-col justify-start items-start gap-1 flex")}>
+                                      {[<div data-element-id={"character-title"} className={joinClassNames("list" === pinnedCharacterLayout ? "font-semibold text-slate-900 dark:text-white text-base font-inter line-clamp-1" : "font-semibold text-slate-900 dark:text-white text-base font-inter text-center self-stretch line-clamp-1")}>
                                           {e.title}
-                                        </div>, <div data-element-id={"character-description"} className={(0, ChatUtilitiesApi.joinClassNames)("list" === pinnedCharacterLayout ? "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter" : "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter text-center")}>
+                                        </div>, <div data-element-id={"character-description"} className={joinClassNames("list" === pinnedCharacterLayout ? "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter" : "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter text-center")}>
                                           {e.description}
                                         </div>]}
                                     </div>]}
@@ -125,7 +131,7 @@ export function PinnedCharacters({
                             </div>}
                         </SortableItem>)}
                     </div>}
-                </DndKitSortable.V>}
+                </SortableContext>}
             </Dragging2.f>]}
         </div>}
     </div> : null;

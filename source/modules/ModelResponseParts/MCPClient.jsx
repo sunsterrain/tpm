@@ -1,4 +1,6 @@
-import { UuidUtilitiesApiBinding, MCPSessionTerminatedError, AuthenticationRequiredError, MCPClientError, SharedEnvironmentApiBinding } from "../ModelResponse.jsx";
+import { MCPSessionTerminatedError, AuthenticationRequiredError, MCPClientError } from "../ModelResponse.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
 export function createMCPClient() {
   return class MCPClient {
     constructor({
@@ -16,7 +18,7 @@ export function createMCPClient() {
     }) {
       this.id = o, this.fetchFn = fetchFn, this.getAccessToken = getAccessToken, this.onDisconnect = onDisconnect, this.onSessionUpdated = onSessionUpdated, this.clientInfo = clientInfo, this.useNumericCommandID = useNumericCommandID, this.url = url, this.userHeaders = userHeaders || {}, this.sessionID = null, this.disconnected = false, this.cachedAccessToken = null, this.transport = "http", this.sseSessionEndpoint = "", this.pendingSSEResponses = new Map(), this.sseReader = null, this.sseReconnecting = false, this.sseReconnectAttempts = 0, this.maxReconnectAttempts = 10, this.sseReconnectDelay = 1e3, this.sseReconnectTimeout = null, this.sseShouldReconnect = true, this.lastEventID = null;
     }
-    _getCommandID = () => this.useNumericCommandID ? Date.now() + Math.floor(1e3 * Math.random()) : (0, UuidUtilitiesApiBinding.f)();
+    _getCommandID = () => this.useNumericCommandID ? Date.now() + Math.floor(1e3 * Math.random()) : UuidUtilities_f2();
     _buildHeaders = async () => (this.cachedAccessToken = this.cachedAccessToken || (await this.getAccessToken()), {
       "MCP-Protocol-Version": this.clientInfo.protocolVersion,
       "Content-Type": "application/json",
@@ -334,7 +336,7 @@ export function createMCPClient() {
       }
     };
     _log = (...o) => {
-      SharedEnvironmentApiBinding.sharedEnv.MCP_LOG && console.log("[❇️ MCPClient]", this.id, ...o);
+      SharedEnvironment.sharedEnv.MCP_LOG && console.log("[❇️ MCPClient]", this.id, ...o);
     };
     connect = async () => {
       this._log("Connect", this.url);

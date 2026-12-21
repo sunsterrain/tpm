@@ -1,4 +1,10 @@
-import { Translation, ThemeApi, SiteLocationContextApi, PublicSiteRoutingApi, SiteLocaleAndPathUtilitiesApi, ml, md, mo, RuntimeEnvironmentApi } from "../ChatPage.jsx";
+import { ml, md, mo } from "../ChatPage.jsx";
+import { RuntimeEnvironment_l } from "../state/RuntimeEnvironment.jsx";
+import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.jsx";
+import PublicSiteRouting from "../i18n/PublicSiteRouting.jsx";
+import { e as SiteLocationContext_e, SiteLocationContext_G } from "../state/SiteLocationContext.jsx";
+import { Theme_f } from "../Theme.jsx";
+import { useLingui } from "@lingui/react";
 import * as NextRouter from "next/router";
 import * as NextHead from "next/head";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -13,28 +19,28 @@ export function PageMetadata({
 }) {
   let {
       _: l
-    } = (0, Translation.z)(),
+    } = useLingui(),
     {
       isDarkMode
-    } = (0, ThemeApi.f)(),
+    } = Theme_f(),
     d = (0, NextRouter.useRouter)(),
-    c = (0, SiteLocationContextApi.e)(),
+    c = SiteLocationContext_e(),
     u = c && !hostConfig ? (({
       path: path2,
       canonicalURL: t,
       siteLocale
     }) => {
       var a;
-      let n = t || PublicSiteRoutingApi.FIRST_PARTY_URL + (e => {
+      let n = t || PublicSiteRouting.FIRST_PARTY_URL + (e => {
           let {
               pathname,
               searchParams
-            } = new URL(e, PublicSiteRoutingApi.FIRST_PARTY_URL),
+            } = new URL(e, PublicSiteRouting.FIRST_PARTY_URL),
             a = Number(searchParams.get("page"));
           return a > 1 ? `${pathname}?page=${a}` : pathname;
         })(path2),
-        i = (0, SiteLocationContextApi.G)(n, siteLocale),
-        r = (a = (0, SiteLocaleAndPathUtilitiesApi.removeSiteLocaleFromPath)(path2)) && ml.some(e => function ({
+        i = SiteLocationContext_G(n, siteLocale),
+        r = (a = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(path2)) && ml.some(e => function ({
           route,
           path: t
         }) {
@@ -44,11 +50,11 @@ export function PageMetadata({
         }({
           route: e,
           path: a
-        })) ? SiteLocaleAndPathUtilitiesApi.INDEXABLE_LOCALES.filter(e => e === SiteLocaleAndPathUtilitiesApi.DEFAULT_SITE_LOCALE) : SiteLocaleAndPathUtilitiesApi.INDEXABLE_LOCALES,
-        l = r.map(e => <link rel={"alternate"} hrefLang={e} href={(0, SiteLocationContextApi.G)(i, e)} key={`alternate-${e}`} />);
+        })) ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(e => e === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE) : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES,
+        l = r.map(e => <link rel={"alternate"} hrefLang={e} href={SiteLocationContext_G(i, e)} key={`alternate-${e}`} />);
       return {
         selfURL: i,
-        tags: [<link rel={"canonical"} href={i} key={"canonical"} />, ...l, <link rel={"alternate"} hrefLang={"x-default"} href={(0, SiteLocationContextApi.G)(i, SiteLocaleAndPathUtilitiesApi.DEFAULT_SITE_LOCALE)} key={"alternate-x-default"} />, r.includes(siteLocale) ? null : <meta name={"robots"} content={"noindex, follow"} key={"site-locale-robots"} />]
+        tags: [<link rel={"canonical"} href={i} key={"canonical"} />, ...l, <link rel={"alternate"} hrefLang={"x-default"} href={SiteLocationContext_G(i, SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE)} key={"alternate-x-default"} />, r.includes(siteLocale) ? null : <meta name={"robots"} content={"noindex, follow"} key={"site-locale-robots"} />]
       };
     })({
       path: d.asPath,
@@ -61,7 +67,7 @@ export function PageMetadata({
       id: "dHGVsO"
     }),
     x = (showNotification ? "(*) " : "") + (title2 || m),
-    p = hostConfig ? hostConfig.hostname ? "https://" + hostConfig.hostname + "/" : `https://${hostConfig.subdomain}.${(0, RuntimeEnvironmentApi.l)()}/` : u?.selfURL || "https://www.typingmind.com",
+    p = hostConfig ? hostConfig.hostname ? "https://" + hostConfig.hostname + "/" : `https://${hostConfig.subdomain}.${RuntimeEnvironment_l()}/` : u?.selfURL || "https://www.typingmind.com",
     f = hostConfig && `${p}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`,
     b = overridePosterURL || hostConfig?.posterURL || f || "https://image.social/get?url=typingmind.com",
     j = l({

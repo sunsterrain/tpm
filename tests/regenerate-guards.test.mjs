@@ -58,3 +58,22 @@ test("a run interrupted early leaves no success marker", { skip: !have || proces
   assert.equal(fs.existsSync(path.join(out, "verified.sha256")), false);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test("a symlinked parent that points into the project is refused", { skip: !have }, () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tpm-guard-"));
+  const link = path.join(tmp, "alias");
+  fs.symlinkSync(project, link, "dir");
+  const r = run(path.join(link, "new-out"));
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /Refusing to write inside project\/input/);
+  assert.equal(fs.existsSync(path.join(project, "new-out")), false);
+});
+
+test("a symlinked parent that points into the input export is refused", { skip: !have }, () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tpm-guard-"));
+  const link = path.join(tmp, "alias");
+  fs.symlinkSync(fs.realpathSync(input), link, "dir");
+  const r = run(path.join(link, "new-out"));
+  assert.notEqual(r.status, 0);
+  assert.equal(fs.existsSync(path.join(fs.realpathSync(input), "new-out")), false);
+});

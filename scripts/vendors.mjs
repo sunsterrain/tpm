@@ -21,7 +21,7 @@ export const vendor = {
   159008: "pdfjs-dist",
   164879:
     "@radix-ui/react-scroll-area F:Root n:Viewport w:ScrollAreaThumb $:ScrollAreaScrollbar",
-  169225: "@dnd-kit/utilities",
+  169225: "@dnd-kit/utilities r:CSS",
   182952: "@headlessui/react J:Radio x:RadioGroup",
   199244: "@headlessui/react l:Disclosure b:DisclosureButton B:DisclosurePanel",
   203537: "prop-types",

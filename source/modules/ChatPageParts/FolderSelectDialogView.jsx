@@ -1,4 +1,8 @@
-import { DialogApi, Translation, FolderOptionIcon, DepthView, ExamplesFolderLocalizationApi, Locale } from "../ChatPage.jsx";
+import { FolderOptionIcon, DepthView } from "../ChatPage.jsx";
+import { ExamplesFolderLocalization_b } from "../chat/ExamplesFolderLocalization.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
 export function FolderSelectDialogView({
   open,
   setOpen,
@@ -9,12 +13,12 @@ export function FolderSelectDialogView({
   let i = async e => {
     onFolderSelected && (await onFolderSelected(e)), setOpen(false);
   };
-  return <DialogApi.f data-element-id={"folder-select-dialog"} open={open} setOpen={setOpen} title={<Translation.O id={"JCPOml"} />}>
+  return <Dialog_f data-element-id={"folder-select-dialog"} open={open} setOpen={setOpen} title={<Trans id={"JCPOml"} />}>
       {<div data-element-id={"folder-select-list"} className={"mt-4 flex flex-col max-h-[calc(100vh-400px)] overflow-y-auto"}>
           {[<button data-element-id={"folder-select-root-button"} className={"hover:bg-gray-300 hover:dark:bg-gray-700 duration-300 p-2 rounded-md text-start"} onClick={() => i("ROOT")}>
               {<span className={"w-full flex items-center space-x-2"}>
                   {[<FolderOptionIcon className={"w-6 h-6 shrink-0"} />, <span className={"truncate min-w-0"}>
-                      {<Translation.O id={"8uJpao"} />}
+                      {<Trans id={"8uJpao"} />}
                     </span>]}
                 </span>}
             </button>, folders.map(e => {
@@ -31,7 +35,7 @@ export function FolderSelectDialogView({
           }}>
                       {<span className={"w-full flex items-center space-x-2"}>
                           {[<FolderOptionIcon className={"w-6 h-6 shrink-0"} />, <span className={"truncate min-w-0"}>
-                              {(0, ExamplesFolderLocalizationApi.b)(e) || Locale.f._({
+                              {ExamplesFolderLocalization_b(e) || i18n._({
                   id: "e43Ana"
                 })}
                             </span>]}
@@ -40,5 +44,5 @@ export function FolderSelectDialogView({
                 </div>;
       })]}
         </div>}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

@@ -6,135 +6,53 @@ import { CodeFileIcon } from "./icons/CodeFileIcon.jsx";
 import { TrashIcon } from "./icons/TrashIcon.jsx";
 import { PinOutlineIcon } from "./icons/PinOutlineIcon.jsx";
 import { renderResponseTimestampButton } from "./MessageContentViews/ResponseTimestampButton.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import { ArtifactCardsAndSearchSourcesApi as ArtifactCardsAndSearchSourcesApiImport } from "./chat/ArtifactCardsAndSearchSources.jsx";
-import { ImageContentBlockApi as ImageContentBlockApiImport } from "./chat/ImageContentBlock.jsx";
-import { SpeechPlayerApi as SpeechPlayerApiImport } from "./audio/SpeechPlayer.jsx";
-import { ArtifactCardsAndSearchSourcesSection6 as ArtifactCardsAndSearchSourcesSection6Import } from "./chat/ArtifactCardsAndSearchSources.jsx";
-import { ArtifactCardsAndSearchSourcesSection5 as ArtifactCardsAndSearchSourcesSection5Import } from "./chat/ArtifactCardsAndSearchSources.jsx";
-import { ArtifactCardsAndSearchSourcesSection3 as ArtifactCardsAndSearchSourcesSection3Import } from "./chat/ArtifactCardsAndSearchSources.jsx";
-import { ImageContentBlockSection1 as ImageContentBlockSection1Import } from "./chat/ImageContentBlock.jsx";
+import "react/jsx-runtime";
+import { useLingui, Trans } from "@lingui/react";
+import { ImageContentBlock_f } from "./chat/ImageContentBlock.jsx";
+import "./audio/SpeechPlayer.jsx";
+import "./chat/ArtifactCardsAndSearchSources.jsx";
+import { BlockAllowPreviewView } from "./chat/ImageContentBlock.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
-import { MathRendererApi as MathRendererApiImport } from "./MathRenderer.jsx";
-import { PluginIconApi as PluginIconApiImport } from "./plugins/PluginIcon.jsx";
-import { ArtifactCardsAndSearchSourcesSection2 as ArtifactCardsAndSearchSourcesSection2Import } from "./chat/ArtifactCardsAndSearchSources.jsx";
-import { ArtifactCardsAndSearchSourcesSection1 as ArtifactCardsAndSearchSourcesSection1Import } from "./chat/ArtifactCardsAndSearchSources.jsx";
-import { ReactIconsSingleGlyphSection1 as ReactIconsSingleGlyphSection1Import } from "./icons/ReactIconsSingleGlyph.jsx";
-import { ArtifactPreviewAndToolbarApi as ArtifactPreviewAndToolbarApiImport } from "./chat/ArtifactPreviewAndToolbar.jsx";
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  k: HeadlessuiReactPackage["Menu"],
-  b: HeadlessuiReactPackage["MenuButton"],
-  d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"]
-};
-import * as HeadlessuiReactPackage2 from "@headlessui/react";
-const HeadlessuiReactImport2 = {
-  I: HeadlessuiReactPackage2["Transition"],
-  p: HeadlessuiReactPackage2["TransitionChild"]
-};
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import * as ReactTooltipPackage from "react-tooltip";
-const ReactTooltipImport = {
-  f: ReactTooltipPackage["Tooltip"]
-};
-import { EditChatAndExternalLinkIconsApi as EditChatAndExternalLinkIconsApiImport } from "./icons/EditChatAndExternalLinkIcons.jsx";
-import { ClipboardCheckIconApi as ClipboardCheckIconApiImport } from "./icons/ClipboardCheckIcon.jsx";
-import { OverlappingSquaresIconApi as OverlappingSquaresIconApiImport } from "./icons/OverlappingSquaresIcon.jsx";
-import { CodeFileIconApi as CodeFileIconApiImport } from "./icons/CodeFileIcon.jsx";
-import { MoreVerticalIconApi as MoreVerticalIconApiImport } from "./icons/MoreVerticalIcon.jsx";
-import { EyeIconApi as EyeIconApiImport } from "./icons/EyeIcon.jsx";
-import { EyeOffIconApi as EyeOffIconApiImport } from "./icons/EyeOffIcon.jsx";
-import { ClockSearchAndUtilityIconsSection2 as ClockSearchAndUtilityIconsSection2Import } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { PlayIconApi as PlayIconApiImport } from "./icons/PlayIcon.jsx";
-import { EditPencilIconApi as EditPencilIconApiImport } from "./icons/EditPencilIcon.jsx";
-import { PinOutlineIconApi as PinOutlineIconApiImport } from "./icons/PinOutlineIcon.jsx";
-import { ChatStorageSection12 as ChatStorageSection12Import } from "./ChatStorage.jsx";
-import { EditChatAndExternalLinkIconsSection1 as EditChatAndExternalLinkIconsSection1Import } from "./icons/EditChatAndExternalLinkIcons.jsx";
-import { TrashIconApi as TrashIconApiImport } from "./icons/TrashIcon.jsx";
+import "./MathRenderer.jsx";
+import "./plugins/PluginIcon.jsx";
+import { ReactIconsSingleGlyph_f2 } from "./icons/ReactIconsSingleGlyph.jsx";
+import "./chat/ArtifactPreviewAndToolbar.jsx";
+import { ChatRuntimeContext_s } from "./chat/ChatRuntimeContext.jsx";
+import * as React from "react";
+import "react-tooltip";
+import "./icons/OverlappingSquaresIcon.jsx";
+import "./icons/MoreVerticalIcon.jsx";
+import { ClockSearchAndUtilityIcons_f6 } from "./icons/ClockSearchAndUtilityIcons.jsx";
+import "./icons/EditPencilIcon.jsx";
+import { EditChatAndExternalLinkIcons_f2 } from "./icons/EditChatAndExternalLinkIcons.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import { TextDirectionHookApi as TextDirectionHookApiImport } from "./i18n/TextDirectionHook.jsx";
-import { ChevronDownIconApi as ChevronDownIconApiImport } from "./icons/ChevronDownIcon.jsx";
-import { ChatStorageSection15 as ChatStorageSection15Import } from "./ChatStorage.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./state/ApplicationConstants.jsx";
-import { AttachmentReferenceResolverApi as AttachmentReferenceResolverApiImport } from "./chat/AttachmentReferenceResolver.jsx";
-import { AlertCircleIconApi as AlertCircleIconApiImport } from "./icons/AlertCircleIcon.jsx";
-import { AttachmentAndImageViewerSection4 as AttachmentAndImageViewerSection4Import } from "./chat/AttachmentAndImageViewer.jsx";
-import { AttachmentCommandRuntimeApi as AttachmentCommandRuntimeApiImport } from "./attachments/AttachmentCommandRuntime.jsx";
-import { AttachmentParameterUtilitiesApi as AttachmentParameterUtilitiesApiImport } from "./plugins/AttachmentParameterUtilities.jsx";
-import { ChatStorageSection1 as ChatStorageSection1Import } from "./ChatStorage.jsx";
+import { isChatFeatureEnabled, formatLocalizedDate, md5Hash } from "./ChatUtilities.jsx";
+import { TextDirectionHook_f } from "./i18n/TextDirectionHook.jsx";
+import "./icons/ChevronDownIcon.jsx";
+import { ChatStorage_f2 } from "./ChatStorage.jsx";
+import { ApplicationConstants_o, P as ApplicationConstants_P } from "./state/ApplicationConstants.jsx";
+import { U as AttachmentReferenceResolver_U } from "./chat/AttachmentReferenceResolver.jsx";
+import "./icons/AlertCircleIcon.jsx";
+import "./attachments/AttachmentCommandRuntime.jsx";
+import "./plugins/AttachmentParameterUtilities.jsx";
 import { MemoryCommandRuntimeSection5 as MemoryCommandRuntimeSection5Import } from "./agents/MemoryCommandRuntime.jsx";
-import { MemoryCommandRuntimeSection4 as MemoryCommandRuntimeSection4Import } from "./agents/MemoryCommandRuntime.jsx";
-import { WebSearchActionLabelsApi as WebSearchActionLabelsApiImport } from "./chat/WebSearchActionLabels.jsx";
-import { AttachmentAndImageViewerSection1 as AttachmentAndImageViewerSection1Import } from "./chat/AttachmentAndImageViewer.jsx";
-import { MountEffectHookApi as MountEffectHookApiImport } from "./ui/MountEffectHook.jsx";
-import { IntersectionObserverUtilitiesApi as IntersectionObserverUtilitiesApiImport } from "./ui/IntersectionObserverUtilities.jsx";
-import { LabeledCheckboxApi as LabeledCheckboxApiImport } from "./ui/LabeledCheckbox.jsx";
-import { ChevronRightIconApi as ChevronRightIconApiImport } from "./icons/ChevronRightIcon.jsx";
-import { PinFilledIconApi as PinFilledIconApiImport } from "./icons/PinFilledIcon.jsx";
-import { ChatStorageSection10 as ChatStorageSection10Import } from "./ChatStorage.jsx";
-import { MessageRenderingApi as MessageRenderingApiImport } from "./MessageRendering.jsx";
-import { ProviderToolConstantsApi as ProviderToolConstantsApiImport } from "./providers/ProviderToolConstants.jsx";
-import { AttachmentBlobUrlHookApi as AttachmentBlobUrlHookApiImport } from "./attachments/AttachmentBlobUrlHook.jsx";
-import { IsHttpUrlApi as IsHttpUrlApiImport } from "./state/IsHttpUrl.jsx";
-import { ReactIconsMediumPackApi as ReactIconsMediumPackApiImport } from "./icons/ReactIconsMediumPack.jsx";
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"]
-};
-import { LocalStateApi as LocalStateApiImport } from "./LocalState.jsx";
-import { ConfirmationButtonApi as ConfirmationButtonApiImport } from "./ui/ConfirmationButton.jsx";
-let MessageContentSection2;
-let MessageContentSection1;
-let MessageContentApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var LinguiReact = LinguiReactImport;
-var ArtifactCardsAndSearchSourcesApi = ArtifactCardsAndSearchSourcesApiImport;
-var ImageContentBlockApi = ImageContentBlockApiImport;
-var SpeechPlayerApi = SpeechPlayerApiImport;
-var ArtifactCardsAndSearchSourcesSection6 = ArtifactCardsAndSearchSourcesSection6Import;
-var ArtifactCardsAndSearchSourcesSection5 = ArtifactCardsAndSearchSourcesSection5Import;
-var ArtifactCardsAndSearchSourcesSection3 = ArtifactCardsAndSearchSourcesSection3Import;
-var ImageContentBlockSection1 = ImageContentBlockSection1Import;
+import "./chat/WebSearchActionLabels.jsx";
+import "./chat/AttachmentAndImageViewer.jsx";
+import "./ui/MountEffectHook.jsx";
+import "./ui/IntersectionObserverUtilities.jsx";
+import "./ui/LabeledCheckbox.jsx";
+import "./icons/ChevronRightIcon.jsx";
+import "./icons/PinFilledIcon.jsx";
+import "./MessageRendering.jsx";
+import { ProviderToolConstants_o, m as ProviderToolConstants_m, ProviderToolConstants_e } from "./providers/ProviderToolConstants.jsx";
+import "./attachments/AttachmentBlobUrlHook.jsx";
+import "./state/IsHttpUrl.jsx";
+import { ReactIconsMediumPack_I } from "./icons/ReactIconsMediumPack.jsx";
+import "react-hot-toast";
+import { LocalState_f } from "./LocalState.jsx";
+import "./ui/ConfirmationButton.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var MathRendererApi = MathRendererApiImport;
-var PluginIconApi = PluginIconApiImport;
-var ArtifactCardsAndSearchSourcesSection2 = ArtifactCardsAndSearchSourcesSection2Import;
-var ArtifactCardsAndSearchSourcesSection1 = ArtifactCardsAndSearchSourcesSection1Import;
-var ReactIconsSingleGlyphSection1 = ReactIconsSingleGlyphSection1Import;
-var ArtifactPreviewAndToolbarApi = ArtifactPreviewAndToolbarApiImport;
-var HeadlessuiReact = HeadlessuiReactImport;
-var HeadlessuiReact2 = HeadlessuiReactImport2;
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-var React = ReactImport;
-var ReactTooltip = ReactTooltipImport;
-var EditChatAndExternalLinkIconsApi = EditChatAndExternalLinkIconsApiImport;
-var ClipboardCheckIconApi = ClipboardCheckIconApiImport;
-var OverlappingSquaresIconApi = OverlappingSquaresIconApiImport;
-var CodeFileIconApi = CodeFileIconApiImport;
-var MoreVerticalIconApi = MoreVerticalIconApiImport;
-var EyeIconApi = EyeIconApiImport;
-var EyeOffIconApi = EyeOffIconApiImport;
-var ClockSearchAndUtilityIconsSection2 = ClockSearchAndUtilityIconsSection2Import;
-var PlayIconApi = PlayIconApiImport;
-var EditPencilIconApi = EditPencilIconApiImport;
-var PinOutlineIconApi = PinOutlineIconApiImport;
-var ChatStorageSection12 = ChatStorageSection12Import;
-var EditChatAndExternalLinkIconsSection1 = EditChatAndExternalLinkIconsSection1Import;
-var TrashIconApi = TrashIconApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var TextDirectionHookApi = TextDirectionHookApiImport;
 let L = ["edit", "delete", "copy", "show-raw", "play", "fork", "pin", "regenerate", "exclude-context"];
 let U = React.memo(function ({
   index,
@@ -167,13 +85,13 @@ let U = React.memo(function ({
 }) {
   let {
       _: J
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     {
       inlineStartPlace
-    } = (0, TextDirectionHookApi.f)(),
+    } = TextDirectionHook_f(),
     {
       chatFeatures
-    } = (0, ChatRuntimeContextApi.s)().serverHostConfig || {},
+    } = ChatRuntimeContext_s().serverHostConfig || {},
     [ee, et] = React.useState(false),
     [en, es] = React.useState(false);
   if (React.useEffect(() => {
@@ -190,8 +108,8 @@ let U = React.memo(function ({
       }, 2e3);
       return () => clearTimeout(e);
     }
-  }, [ee]), !(0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions", chatFeatures)) return null;
-  let ea = [(0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions.pin", chatFeatures) && showPin && onlyShowActions.includes("pin") ? {
+  }, [ee]), !isChatFeatureEnabled("messageActions", chatFeatures)) return null;
+  let ea = [isChatFeatureEnabled("messageActions.pin", chatFeatures) && showPin && onlyShowActions.includes("pin") ? {
       Icon: PinOutlineIcon,
       onClick: () => onPin(index),
       id: "pin-message-button",
@@ -200,7 +118,7 @@ let U = React.memo(function ({
       }) : J({
         id: "qVkGWK"
       })
-    } : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions.delete", chatFeatures) && showDeleteButton && onlyShowActions.includes("delete") ? {
+    } : null, isChatFeatureEnabled("messageActions.delete", chatFeatures) && showDeleteButton && onlyShowActions.includes("delete") ? {
       Icon: TrashIcon,
       id: "delete-message-button",
       onClick: e => {
@@ -212,7 +130,7 @@ let U = React.memo(function ({
         id: "cnGeoo"
       }),
       className: en && "!bg-red-500 text-white"
-    } : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions.show-raw", chatFeatures) && showRawButton && onlyShowActions.includes("show-raw") ? {
+    } : null, isChatFeatureEnabled("messageActions.show-raw", chatFeatures) && showRawButton && onlyShowActions.includes("show-raw") ? {
       Icon: CodeFileIcon,
       onClick: () => setShowRaw(!showRaw),
       id: "show-raw-message-button",
@@ -221,21 +139,21 @@ let U = React.memo(function ({
       }) : J({
         id: "rlNC9x"
       })
-    } : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions.play", chatFeatures) && showPlayButton && onlyShowActions.includes("play") ? {
+    } : null, isChatFeatureEnabled("messageActions.play", chatFeatures) && showPlayButton && onlyShowActions.includes("play") ? {
       Icon: PlayIcon,
       onClick: () => onPlay(index),
       id: "play-message-button",
       label: J({
         id: "T91vKp"
       })
-    } : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions.fork", chatFeatures) && showFork && onlyShowActions.includes("fork") ? {
-      Icon: EditChatAndExternalLinkIconsSection1.f,
+    } : null, isChatFeatureEnabled("messageActions.fork", chatFeatures) && showFork && onlyShowActions.includes("fork") ? {
+      Icon: EditChatAndExternalLinkIcons_f2,
       onClick: () => onForkChat(index),
       id: "fork-chat-message-button",
       label: J({
         id: "uNHU5d"
       })
-    } : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions.copy", chatFeatures) && showCopy && onlyShowActions.includes("copy") ? {
+    } : null, isChatFeatureEnabled("messageActions.copy", chatFeatures) && showCopy && onlyShowActions.includes("copy") ? {
       Icon: ClipboardCheckIcon,
       id: "copy-with-formatting-button",
       onClick: () => {
@@ -259,7 +177,7 @@ let U = React.memo(function ({
       label: J({
         id: "6SPXYg"
       })
-    } : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("messageActions.exclude-context", chatFeatures) && onlyShowActions.includes("exclude-context") ? {
+    } : null, isChatFeatureEnabled("messageActions.exclude-context", chatFeatures) && onlyShowActions.includes("exclude-context") ? {
       Icon: message.contextClearedAt ? EyeIcon : EyeOffIcon,
       id: "toggle-exclude-from-context-button",
       onClick: () => changeExcludeContextStatus({
@@ -277,7 +195,7 @@ let U = React.memo(function ({
         id: "ljqaqs"
       })
     } : null, onToggleSelectMode ? {
-      Icon: ClockSearchAndUtilityIconsSection2.f,
+      Icon: ClockSearchAndUtilityIcons_f6,
       id: "toggle-select-mode-button",
       onClick: () => onToggleSelectMode(message.uuid),
       label: selectMode ? J({
@@ -286,86 +204,51 @@ let U = React.memo(function ({
         id: "XZ1uwK"
       })
     } : null].filter(Boolean),
-    ei = showTimestamp && message.createdAt ? (0, ChatUtilitiesApi.formatLocalizedDate)(new Date(message.createdAt), "dd MMM yyyy, HH:mm:ss") : null,
-    el = showTimestamp && message.updatedAt ? (0, ChatUtilitiesApi.formatLocalizedDate)(new Date(message.updatedAt), "dd MMM yyyy, HH:mm:ss") : null;
+    ei = showTimestamp && message.createdAt ? formatLocalizedDate(new Date(message.createdAt), "dd MMM yyyy, HH:mm:ss") : null,
+    el = showTimestamp && message.updatedAt ? formatLocalizedDate(new Date(message.updatedAt), "dd MMM yyyy, HH:mm:ss") : null;
   return renderResponseTimestampButton({
-    HeadlessuiReact,
     J,
-    ChatUtilitiesApi,
     showTimestamp,
     message,
-    ReactTooltip,
-    LinguiReact,
     ei,
     el,
     pinMessageToUrl,
-    ReactJsxRuntime,
-    EditChatAndExternalLinkIconsApi,
     chatFeatures,
     showRegenerate,
     onlyShowActions,
     onRegenerateMessage,
-    ChatStorageSection12,
     showEdit,
     editDisabled,
     onEditMessage,
     index,
-    EditPencilIconApi,
     showCopy,
     ee,
     textContent,
     et,
-    OverlappingSquaresIconApi,
     ea,
-    MoreVerticalIconApi,
-    HeadlessuiReact2,
-    React,
     inlineStartPlace
   });
 });
-var ChevronDownIconApi = ChevronDownIconApiImport;
 import "./MessageContentParts/ThinkingBlockView.jsx";
-var ChatStorageSection15 = ChatStorageSection15Import;
-var ApplicationConstantsApi = ApplicationConstantsApiImport;
-var AttachmentReferenceResolverApi = AttachmentReferenceResolverApiImport;
 function BlockView({
   block
 }) {
-  return "text" === block.type ? <ReactIconsSingleGlyphSection1.f rawContent={block.text} /> : block.type === AttachmentReferenceResolverApi.U ? <ImageContentBlockApi.f attachmentID={block.id} /> : block.type === ApplicationConstantsApi.o ? <span className={"inline-flex items-center gap-1 text-gray-500 dark:text-gray-400 text-xs"}>
-      {[<ChatStorageSection15.f className={"w-3 h-3 flex-shrink-0"} />, <span className={"break-all"}>{[block.skill, "/", block.path]}</span>]}
-    </span> : ApplicationConstantsApi.P.includes(block.type) ? <ImageContentBlockSection1.f block={block} /> : <i className={"text-gray-500 text-xs"}>{<LinguiReact.O id={"Orqrxx"} />}</i>;
+  return "text" === block.type ? <ReactIconsSingleGlyph_f2 rawContent={block.text} /> : block.type === AttachmentReferenceResolver_U ? <ImageContentBlock_f attachmentID={block.id} /> : block.type === ApplicationConstants_o ? <span className={"inline-flex items-center gap-1 text-gray-500 dark:text-gray-400 text-xs"}>
+      {[<ChatStorage_f2 className={"w-3 h-3 flex-shrink-0"} />, <span className={"break-all"}>{[block.skill, "/", block.path]}</span>]}
+    </span> : ApplicationConstants_P.includes(block.type) ? <BlockAllowPreviewView block={block} /> : <i className={"text-gray-500 text-xs"}>{<Trans id={"Orqrxx"} />}</i>;
 }
-MessageContentSection2 = {
-  f: BlockView
-};
-var AlertCircleIconApi = AlertCircleIconApiImport;
-var AttachmentAndImageViewerSection4 = AttachmentAndImageViewerSection4Import;
-var AttachmentCommandRuntimeApi = AttachmentCommandRuntimeApiImport;
-var AttachmentParameterUtilitiesApi = AttachmentParameterUtilitiesApiImport;
-var ChatStorageSection1 = ChatStorageSection1Import;
 var MemoryCommandRuntimeSection5 = MemoryCommandRuntimeSection5Import;
-var MemoryCommandRuntimeSection4 = MemoryCommandRuntimeSection4Import;
 import "./MessageContentParts/ToolUseDetailsButtonView.jsx";
 import "./MessageContentParts/UserMessageView.jsx";
-var WebSearchActionLabelsApi = WebSearchActionLabelsApiImport;
 import "./MessageContentParts/WebsearchCallsBlockView.jsx";
 function es(...e) {
   return e.filter(Boolean).join(" ");
 }
 import "./MessageContentParts/WebsearchSourcesButtonView.jsx";
-var AttachmentAndImageViewerSection1 = AttachmentAndImageViewerSection1Import;
-var MountEffectHookApi = MountEffectHookApiImport;
-var IntersectionObserverUtilitiesApi = IntersectionObserverUtilitiesApiImport;
-var LabeledCheckboxApi = LabeledCheckboxApiImport;
-var ChevronRightIconApi = ChevronRightIconApiImport;
-var PinFilledIconApi = PinFilledIconApiImport;
-var ChatStorageSection10 = ChatStorageSection10Import;
 let em = ({
   prefix,
   url
-}) => url && "string" == typeof url ? `${prefix}_${(0, ChatUtilitiesApi.md5Hash)(url)}` : null;
-var MessageRenderingApi = MessageRenderingApiImport;
-var ProviderToolConstantsApi = ProviderToolConstantsApiImport;
+}) => url && "string" == typeof url ? `${prefix}_${md5Hash(url)}` : null;
 let eh = e => {
   let t = Array.isArray(e?.tool_calls) ? e.tool_calls.filter(Boolean) : [];
   return t.length > 0 ? t : e?.function_call ? [{
@@ -377,9 +260,9 @@ let ef = e => {
   return "string" == typeof t ? !!t.trim() : !!Array.isArray(t) && t.some(e => e?.type === "text" && !!e.text?.trim());
 };
 let eg = e => !!e?.reasoning_content || !!Array.isArray(e?.content) && e.content.some(e => "thinking" === e.type && e.thinking);
-let ey = e => e?.finish === "model_context_window_exceeded" ? "context-window" : e?.finish !== "length" ? null : ej(e) || (0, ProviderToolConstantsApi.o)(e) || eh(e).length > 0 ? "answer" : e?.reasoning_content || Array.isArray(e?.content) && e.content.some(e => e?.type === "thinking" || e?.type === "redacted_thinking") ? "thinking" : "no-answer";
+let ey = e => e?.finish === "model_context_window_exceeded" ? "context-window" : e?.finish !== "length" ? null : ej(e) || ProviderToolConstants_o(e) || eh(e).length > 0 ? "answer" : e?.reasoning_content || Array.isArray(e?.content) && e.content.some(e => e?.type === "thinking" || e?.type === "redacted_thinking") ? "thinking" : "no-answer";
 let eb = e => "incomplete" === e.finish || !!ey(e);
-let ej = e => !!ef(e) || Array.isArray(e.content) && e.content.some(e => !["text", "thinking", "tool_use", ProviderToolConstantsApi.m, ProviderToolConstantsApi.e, "server_tool_use", "web_search_tool_result", "web_fetch_tool_result", "text_editor_code_execution_tool_result", "bash_code_execution_tool_result", "redacted_thinking"].includes(e.type));
+let ej = e => !!ef(e) || Array.isArray(e.content) && e.content.some(e => !["text", "thinking", "tool_use", ProviderToolConstants_m, ProviderToolConstants_e, "server_tool_use", "web_search_tool_result", "web_fetch_tool_result", "text_editor_code_execution_tool_result", "bash_code_execution_tool_result", "redacted_thinking"].includes(e.type));
 let ev = ({
   activityGroup,
   startedAt,
@@ -445,7 +328,7 @@ let eN = (e, t) => {
   if ("tool" === s || "function" === s) return void ew(e, t);
   let l = eg(message),
     r = eh(message).length > 0,
-    o = (0, ProviderToolConstantsApi.o)(message),
+    o = ProviderToolConstants_o(message),
     d = ej(message) || !l && !r && !o;
   l && ew(e, {
     ...t,
@@ -458,71 +341,63 @@ let eN = (e, t) => {
     renderOnly: "tools"
   }), !d && eb(message) && ek(e, t);
 };
-MessageContentSection1 = {
-  d: ({
-    displayPlan,
-    loading,
-    deltaMessage
-  }) => {
-    if (!loading) return displayPlan;
-    let s = displayPlan.at(-1),
-      a = s?.kind === "activity-group",
-      i = a ? s.parts.at(-1) : s;
-    if (i?.message.type === "tm_multi_responses") return displayPlan;
-    let l = (i?.index ?? -1) + 1,
-      r = i ? `message-${i.index}` : "new",
-      o = i?.message.uuid || r,
-      d = {
-        displayPlan: [...displayPlan],
-        currentActivityGroup: null,
-        activityGroupAnchor: o
-      };
-    if (a) {
-      let e = {
-        ...s,
-        parts: [...s.parts]
-      };
-      d.displayPlan[d.displayPlan.length - 1] = e, d.currentActivityGroup = e;
-    }
-    deltaMessage && (ej(deltaMessage) || eb(deltaMessage) || eg(deltaMessage) || (0, ProviderToolConstantsApi.o)(deltaMessage) || eh(deltaMessage).length > 0) && eN(d, {
-      message: deltaMessage,
-      index: l,
-      streaming: true
-    });
-    let currentActivityGroup = d.currentActivityGroup,
-      u = d.displayPlan.length > displayPlan.length,
-      m = s?.kind === "message" && "content" === s.renderOnly;
-    return currentActivityGroup ? (currentActivityGroup.active = true, currentActivityGroup.finishedAt = void 0) : u || m || d.displayPlan.push({
-      kind: "activity-group",
-      id: `activity-${o}`,
-      index: l,
-      parts: [],
-      active: true
-    }), d.displayPlan;
-  },
-  _: ({
-    messages
-  }) => {
-    let t = {
-      displayPlan: [],
-      currentActivityGroup: null
+const MessageContent_d = ({
+  displayPlan,
+  loading,
+  deltaMessage
+}) => {
+  if (!loading) return displayPlan;
+  let s = displayPlan.at(-1),
+    a = s?.kind === "activity-group",
+    i = a ? s.parts.at(-1) : s;
+  if (i?.message.type === "tm_multi_responses") return displayPlan;
+  let l = (i?.index ?? -1) + 1,
+    r = i ? `message-${i.index}` : "new",
+    o = i?.message.uuid || r,
+    d = {
+      displayPlan: [...displayPlan],
+      currentActivityGroup: null,
+      activityGroupAnchor: o
     };
-    return messages.forEach((n, s) => {
-      let a = s - 1,
-        i = messages[a],
-        l = s > 0 ? `message-${a}` : "new";
-      t.activityGroupAnchor = i?.uuid || l, eN(t, {
-        message: n,
-        index: s
-      });
-    }), t.displayPlan;
-  },
-  k: eh,
-  X: ey,
-  F: ef,
-  j: eg,
-  K: eb,
-  I: ej
+  if (a) {
+    let e = {
+      ...s,
+      parts: [...s.parts]
+    };
+    d.displayPlan[d.displayPlan.length - 1] = e, d.currentActivityGroup = e;
+  }
+  deltaMessage && (ej(deltaMessage) || eb(deltaMessage) || eg(deltaMessage) || ProviderToolConstants_o(deltaMessage) || eh(deltaMessage).length > 0) && eN(d, {
+    message: deltaMessage,
+    index: l,
+    streaming: true
+  });
+  let currentActivityGroup = d.currentActivityGroup,
+    u = d.displayPlan.length > displayPlan.length,
+    m = s?.kind === "message" && "content" === s.renderOnly;
+  return currentActivityGroup ? (currentActivityGroup.active = true, currentActivityGroup.finishedAt = void 0) : u || m || d.displayPlan.push({
+    kind: "activity-group",
+    id: `activity-${o}`,
+    index: l,
+    parts: [],
+    active: true
+  }), d.displayPlan;
+};
+const MessageContent__ = ({
+  messages
+}) => {
+  let t = {
+    displayPlan: [],
+    currentActivityGroup: null
+  };
+  return messages.forEach((n, s) => {
+    let a = s - 1,
+      i = messages[a],
+      l = s > 0 ? `message-${a}` : "new";
+    t.activityGroupAnchor = i?.uuid || l, eN(t, {
+      message: n,
+      index: s
+    });
+  }), t.displayPlan;
 };
 let e_ = /^[ \t]*(`{3,}|~{3,})(.*)$/;
 let eA = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
@@ -532,21 +407,15 @@ let eS = /\\\((\s*[\s\S]*?)\\\)/g;
 function eT(e) {
   return e.replace(eO, (e, t) => "$$" + t + "$$").replace(eS, (e, t) => "$$" + t + "$$");
 }
-var AttachmentBlobUrlHookApi = AttachmentBlobUrlHookApiImport;
-var IsHttpUrlApi = IsHttpUrlApiImport;
 import "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
-var ReactIconsMediumPackApi = ReactIconsMediumPackApiImport;
 function MessageContentView() {
   return <div className={"text-yellow-600 text-xs text-start"}>
       {[<div className={"font-semibold flex items-center mb-1"}>
-          {[<ReactIconsMediumPackApi.I className={"inline-block me-1 w-4 h-4"} />, <LinguiReact.O id={"0OOM9Q"} />]}
-        </div>, <div>{<LinguiReact.O id={"5s_HP0"} />}</div>]}
+          {[<ReactIconsMediumPack_I className={"inline-block me-1 w-4 h-4"} />, <Trans id={"0OOM9Q"} />]}
+        </div>, <div>{<Trans id={"5s_HP0"} />}</div>]}
     </div>;
 }
-var ReactHotToast = ReactHotToastImport;
-var LocalStateApi = LocalStateApiImport;
-var ConfirmationButtonApi = ConfirmationButtonApiImport;
-let usePluginOAuthTokens = (0, LocalStateApi.f)("usePluginOAuthTokens");
+let usePluginOAuthTokens = LocalState_f("usePluginOAuthTokens");
 let ez = {
   id: "lkE00_"
 };
@@ -612,8 +481,6 @@ ${t}
 }
 import { createConversationMessages } from "./MessageContentParts/ConversationMessages.jsx";
 let ConversationMessages = createConversationMessages();
-MessageContentApi = {
-  f: ConversationMessages
-};
-export { MessageContentApi, MessageContentSection1, MessageContentSection2 };
-export { LinguiReact, ChevronDownIconApi, ChatUtilitiesApi, ApplicationConstantsApi, AttachmentAndImageViewerSection4, ChatStorageSection1, AttachmentCommandRuntimeApi, AttachmentParameterUtilitiesApi, MemoryCommandRuntimeSection5, MemoryCommandRuntimeSection4, PluginIconApi, AlertCircleIconApi, AttachmentReferenceResolverApi, ImageContentBlockSection1, WebSearchActionLabelsApi, es, IsHttpUrlApi, usePluginOAuthTokens, ReactHotToast, ez, ConfirmationButtonApi, eb, ey, AttachmentAndImageViewerSection1, em, IntersectionObserverUtilitiesApi, ProviderToolConstantsApi, eH, MountEffectHookApi, MessageRenderingApi, eF, U, LoadingSpinnerApi, ChatStorageSection10, MathRendererApi, ImageContentBlockApi, AttachmentBlobUrlHookApi, ArtifactCardsAndSearchSourcesSection1, ArtifactCardsAndSearchSourcesSection5, LabeledCheckboxApi, PinFilledIconApi, ChatStorageSection15, EditChatAndExternalLinkIconsSection1, ReactTooltip, ReactIconsSingleGlyphSection1, ArtifactCardsAndSearchSourcesApi, ArtifactPreviewAndToolbarApi, ArtifactCardsAndSearchSourcesSection2, BlockView, SpeechPlayerApi, ChevronRightIconApi, ArtifactCardsAndSearchSourcesSection6, MessageContentView, ArtifactCardsAndSearchSourcesSection3 };
+export { ChatUtilitiesApi, MemoryCommandRuntimeSection5, es, usePluginOAuthTokens, ez, eb, ey, em, eH, eF, U, LoadingSpinnerApi, BlockView, MessageContentView };
+export { MessageContent__, MessageContent_d, eh as k, ef as F, ej as I, eg as j, eb as K };
+export { ConversationMessages };

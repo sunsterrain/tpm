@@ -1,4 +1,7 @@
-import { useElevenStability, useElevenClarity, useElevenVoice, useElevenModelID, ChatStorageSection4, useElevenAPIKey, ChatRuntimeContextApi, ChatUtilitiesApi } from "../SpeechPlayer.jsx";
+import { useElevenStability, useElevenClarity, useElevenVoice, useElevenModelID, ChatStorageSection4, useElevenAPIKey } from "../SpeechPlayer.jsx";
+import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
+import { ChatRuntimeContext_s } from "../../chat/ChatRuntimeContext.jsx";
+import { ChatStorage_Y2 } from "../../ChatStorage.jsx";
 import { FetchedAudioPlayer } from "./FetchedAudioPlayer.jsx";
 export function ElevenLabsSpeechPlayer({
   content,
@@ -12,7 +15,7 @@ export function ElevenLabsSpeechPlayer({
     [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL"),
     [elevenModelID] = useElevenModelID(ChatStorageSection4.z),
     [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey(""),
-    x = (0, ChatRuntimeContextApi.s)(),
+    x = ChatRuntimeContext_s(),
     {
       chatFeatures
     } = x.serverHostConfig;
@@ -26,12 +29,12 @@ export function ElevenLabsSpeechPlayer({
       method: "POST",
       body: JSON.stringify({
         text: content,
-        model_id: (0, ChatStorageSection4.Y)(speechSettings?.elevenModelID ?? elevenModelID),
+        model_id: ChatStorage_Y2(speechSettings?.elevenModelID ?? elevenModelID),
         voice_settings: {
           stability: Number(speechSettings?.elevenStability ?? elevenStability),
           similarity_boost: Number(speechSettings?.elevenClarity ?? elevenClarity)
         }
       })
     });
-  }} allowDownload={(0, ChatUtilitiesApi.isChatFeatureEnabled)("downloadTextToSpeech", chatFeatures)} />;
+  }} allowDownload={isChatFeatureEnabled("downloadTextToSpeech", chatFeatures)} />;
 }

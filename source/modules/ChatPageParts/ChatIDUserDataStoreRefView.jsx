@@ -1,5 +1,8 @@
 import * as React from "react";
-import { UserCharactersHookApi, InstalledPluginsHookApi, ChatStorageSection16 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { n as ChatStorage_n, k as ChatStorage_k } from "../ChatStorage.jsx";
+import { InstalledPluginsHook_f } from "../plugins/InstalledPluginsHook.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
 export function ChatIDUserDataStoreRefView({
   chatID,
   children,
@@ -9,8 +12,8 @@ export function ChatIDUserDataStoreRefView({
 }) {
   let [i, r] = React.useState(void 0),
     [l, o] = React.useState(void 0),
-    [d] = (0, UserCharactersHookApi.f)(null),
-    [c] = (0, InstalledPluginsHookApi.f)(null);
+    [d] = UserCharactersHook_f(null),
+    [c] = InstalledPluginsHook_f(null);
   React.useEffect(() => {
     (async () => {
       try {
@@ -33,7 +36,7 @@ export function ChatIDUserDataStoreRefView({
   }, [d, c]);
   let u = React.useMemo(() => {
     let e = history.state?.search?.trim();
-    return i && e && shouldScrollToMessage ? (0, ChatStorageSection16.n)(i, (0, ChatStorageSection16.k)(e)) : null;
+    return i && e && shouldScrollToMessage ? ChatStorage_n(i, ChatStorage_k(e)) : null;
   }, [i, shouldScrollToMessage]);
   return void 0 === i || void 0 === l ? null : children({
     preloadChatData: i,

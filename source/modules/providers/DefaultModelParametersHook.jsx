@@ -1,22 +1,15 @@
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-let DefaultModelParametersHookApi;
-var React = ReactImport,
-  LocalStateApi = LocalStateApiImport,
-  ChatUtilitiesApi = ChatUtilitiesApiImport;
-let useDefaultModelParameters = (0, LocalStateApi.f)("useDefaultModelParameters");
-DefaultModelParametersHookApi = {
-  f: function () {
-    let [defaultModelParameters, setDefaultModelParameters] = useDefaultModelParameters(ChatUtilitiesApi.defaultModelParameters);
-    return {
-      defaultModelParameters: React.useMemo(() => ({
-        ...ChatUtilitiesApi.defaultModelParameters,
-        ...defaultModelParameters
-      }), [defaultModelParameters]),
-      setDefaultModelParameters
-    };
-  }
-};
-export { DefaultModelParametersHookApi };
+import * as React from "react";
+import { LocalState_f } from "../LocalState.jsx";
+import { defaultModelParameters as ChatUtilities_defaultModelParameters } from "../ChatUtilities.jsx";
+let useDefaultModelParameters = LocalState_f("useDefaultModelParameters");
+function DefaultModelParametersHook_f() {
+  let [defaultModelParameters, setDefaultModelParameters] = useDefaultModelParameters(ChatUtilities_defaultModelParameters);
+  return {
+    defaultModelParameters: React.useMemo(() => ({
+      ...ChatUtilities_defaultModelParameters,
+      ...defaultModelParameters
+    }), [defaultModelParameters]),
+    setDefaultModelParameters
+  };
+}
+export { DefaultModelParametersHook_f };

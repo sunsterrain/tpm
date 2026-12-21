@@ -3,7 +3,10 @@ import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { Translation, Locale, FillSecondaryfillView6, ow, PlatformShortcut, HeadlessuiReact } from "../../ChatPage.jsx";
+import { FillSecondaryfillView6, ow, PlatformShortcut } from "../../ChatPage.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
+import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderSendControls({
   loading,
@@ -29,18 +32,18 @@ export function renderSendControls({
   return <div className={"flex items-center justify-end gap-1"}>
                                             {[loading && -1 === edittingIndex && !dF ? <ThemedButton theme={"red"} size={"compact"} onClick={oi} data-element-id={"stop-button"}>
                                                   {<span>
-                                                      {<Translation.O id={"ygCKqB"} />}
+                                                      {<Trans id={"ygCKqB"} />}
                                                     </span>}
                                                 </ThemedButton> : null, inert ? <div className={"inline-flex rounded-md items-stretch"}>
                                                   {[<button type={"button"} disabled={true} data-element-id={"send-button"} className={"antialiased inline-flex h-9 items-center justify-center gap-1.5 rounded-s-lg px-3 text-sm font-medium leading-5 text-slate-600 dark:text-slate-300 sm:px-3.5"}>
                                                       {[<LoadingSpinner aria-hidden={"true"} className={"h-4 w-4 shrink-0"} />, <span role={"status"}>
-                                                          {[<Translation.O id={"GxkJXS"} />, <span className={"ms-1 tabular-nums"}>
+                                                          {[<Trans id={"GxkJXS"} />, <span className={"ms-1 tabular-nums"}>
                                                               {[aD, "%"]}
                                                             </span>]}
                                                         </span>]}
-                                                    </button>, <button type={"button"} aria-label={Locale.f._({
+                                                    </button>, <button type={"button"} aria-label={i18n._({
         id: "dEgA5A"
-      })} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+      })} data-tooltip-id={"global"} data-tooltip-content={i18n._({
         id: "dEgA5A"
       })} data-element-id={"cancel-pending-send-button"} onClick={() => {
         aF(), requestAnimationFrame(() => rL(true));
@@ -48,35 +51,35 @@ export function renderSendControls({
                                                       {<CloseIcon aria-hidden={"true"} className={"h-4 w-4"} />}
                                                     </button>]}
                                                 </div> : loading ? dF && -1 === edittingIndex && lF ? <ThemedButton size={"compact"} onClick={l6} disabled={!dF || inert} data-element-id={"send-button"} className={"truncate"}>
-                                                    {[<FillSecondaryfillView6 className={"w-4 h-4"} />, <Translation.O id={"b24kPi"} />]}
+                                                    {[<FillSecondaryfillView6 className={"w-4 h-4"} />, <Trans id={"b24kPi"} />]}
                                                   </ThemedButton> : null : edittingIndex > -1 || dF ? <div>
                                                   {<div className={"inline-flex rounded-md items-stretch"}>
                                                       {[<ThemedButton size={"compact"} onClick={l6} disabled={!dF || inert} data-element-id={"send-button"} className={ow(-1 === edittingIndex ? "rounded-e-none" : "", "truncate")}>
                                                           {edittingIndex > -1 ? <ReactJsxRuntime.Fragment>
                                                               {"user" === messages[edittingIndex].role ? <span>
-                                                                  {[<Translation.O id={"6exX-8"} />, " ", <PlatformShortcut>
+                                                                  {[<Trans id={"6exX-8"} />, " ", <PlatformShortcut>
                                                                       {"↵"}
                                                                     </PlatformShortcut>]}
                                                                 </span> : <span>
-                                                                  {[<Translation.O id={"EkH9pt"} />, " ", <PlatformShortcut>
+                                                                  {[<Trans id={"EkH9pt"} />, " ", <PlatformShortcut>
                                                                       {"↵"}
                                                                     </PlatformShortcut>]}
                                                                 </span>}
-                                                            </ReactJsxRuntime.Fragment> : Locale.f._({
+                                                            </ReactJsxRuntime.Fragment> : i18n._({
             id: "JlFcis"
           })}
-                                                        </ThemedButton>, -1 === edittingIndex ? <HeadlessuiReact.k as={"div"} className={"relative flex"}>
-                                                            {[<ThemedButton as={HeadlessuiReact.b} size={"compact"} data-element-id={"more-options-button"} disabled={!dF || inert} className={"data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"}>
+                                                        </ThemedButton>, -1 === edittingIndex ? <Menu as={"div"} className={"relative flex"}>
+                                                            {[<ThemedButton as={MenuButton} size={"compact"} data-element-id={"more-options-button"} disabled={!dF || inert} className={"data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"}>
                                                                 {[<span className={"sr-only"}>
-                                                                    {<Translation.O id={"aR3Jrq"} />}
+                                                                    {<Trans id={"aR3Jrq"} />}
                                                                   </span>, <ChevronUpIcon aria-hidden={"true"} className={"h-5 w-5"} />]}
-                                                              </ThemedButton>, <HeadlessuiReact.e data-element-id={"chat-input-options-menu"} transition={true} anchor={"top end"} className={"z-50 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"}>
+                                                              </ThemedButton>, <MenuItems data-element-id={"chat-input-options-menu"} transition={true} anchor={"top end"} className={"z-50 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"}>
                                                                 {<div className={"mb-1 w-[200px] ring-inset ring-1 ring-black/5 dark:ring-white/[15%] rounded-xl bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.06)] p-1 grid grid-cols-1 dark:bg-[--main-dark-popup-color]"}>
-                                                                    {[<HeadlessuiReact.d>
-                                                                        {<ConfigurableToggleSwitch data-element-id={"chat-input-enter-to-send-toggle"} enabled={enterToSend} setEnabled={setEnterToSend} label={Locale.f._({
+                                                                    {[<MenuItem>
+                                                                        {<ConfigurableToggleSwitch data-element-id={"chat-input-enter-to-send-toggle"} enabled={enterToSend} setEnabled={setEnterToSend} label={i18n._({
                   id: "hOnuPw"
                 })} className={"antialiased px-2 py-0.5 text-slate-900 dark:text-white text-sm font-normal leading-5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/20 dark:active:bg-white/25 w-full flex items-center justify-between gap-1"} />}
-                                                                      </HeadlessuiReact.d>, <HeadlessuiReact.d>
+                                                                      </MenuItem>, <MenuItem>
                                                                         {<button data-element-id={"chat-input-insert-separator-button"} onClick={() => {
                   rt(e => {
                     let t = e + "\n----\n";
@@ -86,13 +89,13 @@ export function renderSendControls({
                   });
                 }} className={"antialiased p-2 text-slate-900 dark:text-white rounded-lg text-sm font-normal leading-5 data-[focus]:bg-slate-100 dark:data-[focus]:bg-white/20 dark:active:bg-white/25 w-full flex items-center justify-start gap-2"}>
                                                                             {<span>
-                                                                                {<Translation.O id={"RQWuCs"} />}
+                                                                                {<Trans id={"RQWuCs"} />}
                                                                               </span>}
                                                                           </button>}
-                                                                      </HeadlessuiReact.d>]}
+                                                                      </MenuItem>]}
                                                                   </div>}
-                                                              </HeadlessuiReact.e>]}
-                                                          </HeadlessuiReact.k> : null]}
+                                                              </MenuItems>]}
+                                                          </Menu> : null]}
                                                     </div>}
                                                 </div> : null, !inert && edittingIndex > -1 ? <ReactJsxRuntime.Fragment>
                                                   {["user" === messages[edittingIndex].role ? <ThemedButton theme={"slate"} size={"compact"} data-element-id={"replace-only-button"} onClick={() => l3({
@@ -100,16 +103,16 @@ export function renderSendControls({
         content,
         attachmentFiles: a_,
         regenerate: false
-      })} disabled={loading || !dF} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+      })} disabled={loading || !dF} data-tooltip-id={"global"} data-tooltip-content={i18n._({
         id: "alTZor"
       })} className={"truncate"}>
                                                         {<span>
-                                                            {[<Translation.O id={"fqSfXY"} />, " ", <PlatformShortcut>
+                                                            {[<Trans id={"fqSfXY"} />, " ", <PlatformShortcut>
                                                                 {"⌥↵"}
                                                               </PlatformShortcut>]}
                                                           </span>}
                                                       </ThemedButton> : null, <ThemedButton theme={"transparent"} size={"compact"} onClick={on} disabled={loading} data-element-id={"cancel-edit-message-button"} className={"truncate"}>
-                                                      {[<Translation.O id={"dEgA5A"} />, " ", <PlatformShortcut>
+                                                      {[<Trans id={"dEgA5A"} />, " ", <PlatformShortcut>
                                                           {"⎋"}
                                                         </PlatformShortcut>]}
                                                     </ThemedButton>]}

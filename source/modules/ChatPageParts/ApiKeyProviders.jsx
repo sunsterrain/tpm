@@ -1,6 +1,13 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { ProviderSettingsHookApi, ModelResponseApi, useProviderSettings, ProviderCatalogApi, Locale, Translation, ConfettiExplosion, DialogApi, ModelAndProviderIconsApi } from "../ChatPage.jsx";
+import { useProviderSettings, ConfettiExplosion } from "../ChatPage.jsx";
+import { ModelAndProviderIcons_f } from "../providers/ModelAndProviderIcons.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { ProviderCatalog_e, ProviderCatalog_N, handleProviderInfoWithSettingsTestModel } from "../ProviderCatalog.jsx";
+import { useGenerator } from "../ModelResponse.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderFormField } from "./ProviderFormField.jsx";
@@ -11,7 +18,7 @@ export const ApiKeyProviders = ({
   let {
       getProviderInfoByID,
       getProviderSettingsByID
-    } = (0, ProviderSettingsHookApi.f)(),
+    } = ProviderSettingsHook_f(),
     [autoFocus, setAutoFocus] = React.useState(false),
     [r, l] = React.useState(""),
     [o, d] = React.useState(false),
@@ -19,7 +26,7 @@ export const ApiKeyProviders = ({
     [draftSettings, setDraftSettings] = React.useState({}),
     {
       createGenerator
-    } = (0, ModelResponseApi.f)(),
+    } = useGenerator(),
     b = getProviderInfoByID(providerID),
     j = async () => {
       setDraftSettings({}), l(""), setAutoFocus(true);
@@ -28,9 +35,9 @@ export const ApiKeyProviders = ({
     y = async () => {
       l(""), d(true);
       try {
-        let t = (0, ProviderCatalogApi.e)({
+        let t = ProviderCatalog_e({
             providerInfo: b,
-            settingValues: (0, ProviderCatalogApi.N)({
+            settingValues: ProviderCatalog_N({
               settingDefinitions: b.settingDefinitions,
               settingsValues: {
                 ...(getProviderSettingsByID(providerID) || {}),
@@ -44,13 +51,13 @@ export const ApiKeyProviders = ({
               if (!i) return null;
               if (n === providerID) return t;
               let r = getProviderSettingsByID(n) || {};
-              return (0, ProviderCatalogApi.e)({
+              return ProviderCatalog_e({
                 providerInfo: i,
                 settingValues: r
               });
             }
           });
-        return await (0, ProviderCatalogApi.h)({
+        return await handleProviderInfoWithSettingsTestModel({
           providerInfoWithSettings: t,
           testModel: ({
             modelID
@@ -63,7 +70,7 @@ export const ApiKeyProviders = ({
           })
         }), d(false), true;
       } catch (error) {
-        return l(error.message || Locale.f._({
+        return l(error.message || i18n._({
           id: "MLMCnb"
         })), console.error(error), d(false), false;
       }
@@ -85,25 +92,25 @@ export const ApiKeyProviders = ({
   return b ? <ReactJsxRuntime.Fragment>
         {[c ? <div className={"flex items-center justify-center "}>
               {[<div className={"text-green-500 text-sm font-semibold my-2"}>
-                  {<Translation.O id={"f0rbKh"} />}
+                  {<Trans id={"f0rbKh"} />}
                 </div>, <ConfettiExplosion />]}
-            </div> : null, <button data-element-id={"api-keys-provider-open-button"} id={"enter-api-key-btn"} className={"hidden"} onClick={j} />, <DialogApi.f data-element-id={"api-keys-provider-dialog"} open={autoFocus} setOpen={N} showCloseButton={false}>
+            </div> : null, <button data-element-id={"api-keys-provider-open-button"} id={"enter-api-key-btn"} className={"hidden"} onClick={j} />, <Dialog_f data-element-id={"api-keys-provider-dialog"} open={autoFocus} setOpen={N} showCloseButton={false}>
             {<form data-element-id={"api-keys-provider-form"} onSubmit={k}>
                 {[<h2 className={"text-center text-xl font-bold flex items-center justify-center gap-2"}>
-                    {[<ModelAndProviderIconsApi.f defaultURL={b.iconURL} />, " ", <span>
-                        {[<Translation.O id={"GdTaUb"} values={{
+                    {[<ModelAndProviderIcons_f defaultURL={b.iconURL} />, " ", <span>
+                        {[<Trans id={"GdTaUb"} values={{
               0: b.title
             }} />, ":"]}
                       </span>]}
                   </h2>, <div className={"mt-8"}>
-                    {<Translation.O id={"7Ejg2r"} values={{
+                    {<Trans id={"7Ejg2r"} values={{
             0: b.title
           }} />}
                   </div>, <div className={"mt-4"}>
-                    {<Translation.O id={"yX4ZJX"} />}
+                    {<Trans id={"yX4ZJX"} />}
                   </div>, b.guideURL ? <div className={"mt-4"}>
                       {<a data-element-id={"api-keys-provider-get-key-link"} className={"text-blue-500 text-sm hover:underline"} target={"_blank"} rel={"noopener noreferrer"} href={b.guideURL}>
-                          {["→ ", <Translation.O id={"MTb8vU"} />]}
+                          {["→ ", <Trans id={"MTb8vU"} />]}
                         </a>}
                     </div> : null, <div className={"mt-8 space-y-2"}>
                     {<ProviderFormField provider={b} settings={providerSettings[providerID] || {}} draftSettings={draftSettings} onSettingFieldChange={(e, t) => {
@@ -121,18 +128,18 @@ export const ApiKeyProviders = ({
                       {r}
                     </div> : null, <div className={"mt-4 text-center space-x-2 flex items-center justify-center"}>
                     {[<button data-element-id={"api-keys-provider-save-button"} disabled={o} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"}>
-                        {[o ? <LoadingSpinner /> : <CheckIcon className={"w-4 h-4"} />, <span>{<Translation.O id={"S7g7Xb"} />}</span>]}
+                        {[o ? <LoadingSpinner /> : <CheckIcon className={"w-4 h-4"} />, <span>{<Trans id={"S7g7Xb"} />}</span>]}
                       </button>, <button data-element-id={"api-keys-provider-cancel-button"} type={"button"} disabled={o} onClick={N} className={"inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1"}>
-                        {<span>{<Translation.O id={"dEgA5A"} />}</span>}
+                        {<span>{<Trans id={"dEgA5A"} />}</span>}
                       </button>]}
                   </div>, <div className={"mt-4 text-xs text-center"}>
-                    {<Translation.O id={"KpxJap"} values={{
+                    {<Trans id={"KpxJap"} values={{
             0: b.title
           }} components={{
             0: <br />
           }} />}
                   </div>]}
               </form>}
-          </DialogApi.f>]}
+          </Dialog_f>]}
       </ReactJsxRuntime.Fragment> : null;
 };

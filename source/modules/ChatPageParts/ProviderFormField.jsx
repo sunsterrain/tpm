@@ -3,7 +3,12 @@ import { ChevronUpIcon } from "../icons/ChevronUpIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ExternalLinkIcon } from "../icons/ExternalLinkIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { Translation, ProviderCatalogApi, ProviderSettingsSection3, Locale, ChatUtilitiesApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { handleI18nText } from "../ProviderSettings.jsx";
+import { b as ProviderCatalog_b, ProviderCatalog_C } from "../ProviderCatalog.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 export function ProviderFormField({
   provider,
@@ -16,13 +21,13 @@ export function ProviderFormField({
 }) {
   let {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [o, d] = React.useState(false),
     c = React.useRef(null),
     {
       optionalSettings,
       requiredSettings
-    } = React.useMemo(() => (0, ProviderCatalogApi.b)(provider), [provider]),
+    } = React.useMemo(() => ProviderCatalog_b(provider), [provider]),
     x = optionalSettings.length,
     p = ({
       field,
@@ -45,7 +50,7 @@ export function ProviderFormField({
       j = draftSettings?.[setting.name],
       v = x ? void 0 !== j ? j : "" : m,
       w = m && !x,
-      y = b ? (0, ProviderCatalogApi.C)(m) : m,
+      y = b ? ProviderCatalog_C(m) : m,
       k = m && !x;
     if ("boolean" === setting.type) {
       let s = settings?.[setting.name],
@@ -53,12 +58,12 @@ export function ProviderFormField({
       return <div data-element-id={"provider-settings-form-field-item"} data-element-key={setting.name} className={"flex items-center gap-3 py-2"} key={setting.name}>
           {[<div className={"flex flex-col flex-1"}>
               {[<label htmlFor={provider.id + setting.name} className={"antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"}>
-                  {[(0, ProviderSettingsSection3.f)({
+                  {[handleI18nText({
               i18n,
               text: setting.label
             }), required ? <span className={"text-red-500 ms-1"}>{"*"}</span> : null]}
                 </label>, setting.description ? <p className={"text-xs text-slate-600 dark:text-slate-400 leading-5 text-balance"}>
-                    {(0, ProviderSettingsSection3.f)({
+                    {handleI18nText({
               i18n,
               text: setting.description
             })}
@@ -72,19 +77,19 @@ export function ProviderFormField({
     return <div data-element-id={"provider-settings-form-field-item"} data-element-key={setting.name} className={"flex flex-col"} key={setting.name}>
         {[<label htmlFor={provider.id + setting.name} className={"flex items-center gap-2 antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"}>
             {[<span>
-                {[(0, ProviderSettingsSection3.f)({
+                {[handleI18nText({
             i18n,
             text: setting.label
           }), required ? <span className={"text-red-500 ms-1"}>{"*"}</span> : null]}
-              </span>, provider.guideURL && showGuideURL ? <a data-element-id={"provider-settings-form-guide-link"} href={provider.guideURL} target={"_blank"} rel={"noopener noreferrer"} className={"shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
+              </span>, provider.guideURL && showGuideURL ? <a data-element-id={"provider-settings-form-guide-link"} href={provider.guideURL} target={"_blank"} rel={"noopener noreferrer"} className={"shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"} data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
           id: "R70oN4"
-        })} aria-label={Locale.f._({
+        })} aria-label={CoreI18n._({
           id: "R70oN4"
         })}>
                   {<ExternalLinkIcon width={14} height={14} />}
                 </a> : null]}
           </label>, setting.description ? <p className={"text-xs text-slate-600 dark:text-slate-400 leading-5"}>
-              {(0, ProviderSettingsSection3.f)({
+              {handleI18nText({
           i18n,
           text: setting.description
         })}
@@ -99,8 +104,8 @@ export function ProviderFormField({
         })({
           field: setting.name,
           isPassword: b
-        })} className={(0, ChatUtilitiesApi.joinClassNames)("ms-auto text-blue-500 whitespace-nowrap disabled:opacity-50", disabled ? "" : "hover:underline")}>
-                    {<Translation.O id={"o-XJ9D"} />}
+        })} className={joinClassNames("ms-auto text-blue-500 whitespace-nowrap disabled:opacity-50", disabled ? "" : "hover:underline")}>
+                    {<Trans id={"o-XJ9D"} />}
                   </button> : null]}
             </div> : <div className={"mt-2 flex gap-2"}>
               {[<input dir={"ltr"} data-element-id={"provider-settings-form-field-input"} id={provider.id + setting.name} ref={d ? c : null} className={"px-4 h-11 grow w-full text-sm bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 "} value={v} onChange={e => p({
@@ -113,7 +118,7 @@ export function ProviderFormField({
         })({
           field: setting.name
         })} theme={"slate"} className={"h-11"}>
-                    {<Translation.O id={"dEgA5A"} />}
+                    {<Trans id={"dEgA5A"} />}
                   </ThemedButton> : null]}
             </div>]}
       </div>;
@@ -127,9 +132,9 @@ export function ProviderFormField({
         showGuideURL: 0 === t
       }))}
         </div>, optionalSettings.length > 0 ? <div className={"space-y-2"}>
-            {[<button data-element-id={"provider-settings-form-optional-fields-button"} type={"button"} onClick={() => d(e => !e)} disabled={disabled} className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center gap-2 transition-colors antialiased text-blue-600 dark:text-blue-500 font-semibold text-xs disabled:opacity-50", disabled ? "" : "hover:underline")}>
+            {[<button data-element-id={"provider-settings-form-optional-fields-button"} type={"button"} onClick={() => d(e => !e)} disabled={disabled} className={joinClassNames("flex items-center gap-2 transition-colors antialiased text-blue-600 dark:text-blue-500 font-semibold text-xs disabled:opacity-50", disabled ? "" : "hover:underline")}>
                 {[<span>
-                    {o ? <Translation.O id={"6lGV3K"} /> : <Translation.O id={"DdOZKu"} values={{
+                    {o ? <Trans id={"6lGV3K"} /> : <Trans id={"DdOZKu"} values={{
             optionalSettingsCount: x
           }} />}
                   </span>, o ? <ChevronUpIcon width={12} height={12} /> : <ChevronDownIcon width={12} height={12} />]}

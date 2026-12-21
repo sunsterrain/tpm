@@ -1,5 +1,8 @@
 import * as React from "react";
-import { useOAuthStateStore, usePluginOAuthTokens, useUserPluginSettings, ModelResponseSection7, UuidUtilitiesApi, ChatUtilitiesApi } from "../PluginOAuthAuthentication.jsx";
+import { useOAuthStateStore, usePluginOAuthTokens, useUserPluginSettings } from "../PluginOAuthAuthentication.jsx";
+import { sz as ChatUtilities_sz } from "../../ChatUtilities.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
+import { getPluginOAuthAccessToken, getOAuthAuthorizeURL, initiateOAuthAndWaitForCallback } from "../../ModelResponse.jsx";
 import { PluginsOauthDisconnectButtonView } from "./PluginsOauthDisconnectButtonView.jsx";
 export function PluginUserSettingEntriesView({
   plugin,
@@ -15,7 +18,7 @@ export function PluginUserSettingEntriesView({
     k = async () => {
       setLoading(true);
       let t = pluginOAuthTokens?.[plugin.uuid] || {},
-        s = await (0, ModelResponseSection7.u)({
+        s = await getPluginOAuthAccessToken({
           oauthConfig: plugin.oauthConfig,
           oauthCredentials: userPluginSettings?.[plugin.id] || {},
           pluginCredentials: t,
@@ -110,9 +113,9 @@ export function PluginUserSettingEntriesView({
     k();
   }, [pluginOAuthTokens]);
   let S = async () => {
-    let t = (0, UuidUtilitiesApi.f)(),
-      r = (0, ModelResponseSection7.L)({
-        redirectURI: (0, ChatUtilitiesApi.sz)(),
+    let t = UuidUtilities_f2(),
+      r = getOAuthAuthorizeURL({
+        redirectURI: ChatUtilities_sz(),
         scope: plugin.oauthConfig.scopes,
         state: t,
         responseType: "code",
@@ -123,7 +126,7 @@ export function PluginUserSettingEntriesView({
       }),
       n = {
         pluginUUID: plugin.uuid,
-        redirectURI: (0, ChatUtilitiesApi.sz)(),
+        redirectURI: ChatUtilities_sz(),
         scope: plugin.oauthConfig.scopes
       };
     setOAuthStateStore(e => ({
@@ -131,7 +134,7 @@ export function PluginUserSettingEntriesView({
       [t]: n
     }));
     try {
-      let e = await (0, ModelResponseSection7.Z)(r);
+      let e = await initiateOAuthAndWaitForCallback(r);
       if (e.error) {
         console.error("OAuth error:", e.error), setOAuthStateStore(e => {
           let s = {

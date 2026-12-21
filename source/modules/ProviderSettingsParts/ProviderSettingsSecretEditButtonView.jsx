@@ -1,5 +1,8 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { LinguiReact, ProviderCatalogApi, ChatUtilitiesApi, M } from "../ProviderSettings.jsx";
+import { M } from "../ProviderSettings.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { ProviderCatalog_C } from "../ProviderCatalog.jsx";
+import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { handleI18nText } from "./handleI18nText.jsx";
 export function ProviderSettingsSecretEditButtonView({
@@ -15,15 +18,15 @@ export function ProviderSettingsSecretEditButtonView({
   let {
       i18n,
       _: f
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     inputRef = React.useRef(null),
     g = void 0 !== draftValue;
   return (React.useEffect(() => {
     autoFocus && inputRef.current?.focus();
   }, [autoFocus]), savedValue && !g) ? <div className={"flex items-center gap-2 rounded-xl h-11 px-3 text-neutral-400 bg-gray-200 dark:bg-gray-700 dark:text-neutral-500"}>
       {[<span dir={"ltr"} className={"min-w-0 flex-1 truncate text-sm text-slate-900 dark:text-white"}>
-          {(0, ProviderCatalogApi.C)(savedValue)}
-        </span>, showEditButton ? <button data-element-id={"provider-settings-secret-edit-button"} data-element-key={setting.name} type={"button"} disabled={disabled} onClick={() => onChange("")} className={(0, ChatUtilitiesApi.joinClassNames)("shrink-0 -me-2", M)} data-tooltip-id={"global"} data-tooltip-content={f({
+          {ProviderCatalog_C(savedValue)}
+        </span>, showEditButton ? <button data-element-id={"provider-settings-secret-edit-button"} data-element-key={setting.name} type={"button"} disabled={disabled} onClick={() => onChange("")} className={joinClassNames("shrink-0 -me-2", M)} data-tooltip-id={"global"} data-tooltip-content={f({
       id: "ePK91l"
     })} aria-label={f({
       id: "ePK91l"

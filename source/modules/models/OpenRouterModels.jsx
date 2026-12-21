@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const OpenRouterModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { OpenRouterModelsApi };
+const OpenRouterModels = t.exports;
+export { OpenRouterModels as default };

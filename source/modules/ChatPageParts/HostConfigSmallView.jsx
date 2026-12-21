@@ -1,5 +1,6 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { HostedUserProviderApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
 import { LoginButtonView } from "./LoginButtonView.jsx";
 import { AdminAccountMenuButtonView } from "./AdminAccountMenuButtonView.jsx";
 export function HostConfigSmallView({
@@ -12,7 +13,7 @@ export function HostConfigSmallView({
     setUser,
     loading,
     loadUser
-  } = (0, HostedUserProviderApi.y)();
+  } = HostedUserProvider_y();
   return (0, MountEffectHook)(() => {
     hostConfig.currentUser && setUser(hostConfig.currentUser), loadUser();
   }), loading && !user ? null : <div>

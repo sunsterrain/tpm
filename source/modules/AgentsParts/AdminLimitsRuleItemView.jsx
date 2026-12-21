@@ -1,7 +1,12 @@
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { PrefixedSelect } from "../ui/PrefixedSelect.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { LinguiReact, tw, tN, UsageLimitUtilitiesSection1, ChatUtilitiesApi, AccountFormStylesApi, ChatStorageSection13 } from "../Agents.jsx";
+import { tw, tN } from "../Agents.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { AccountFormStyles_r } from "../ui/AccountFormStyles.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { UsageLimitUtilities_o, UsageLimitUtilities_P, UsageLimitUtilities_N, UsageLimitUtilities_V2 } from "../providers/UsageLimitUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function AdminLimitsRuleItemView({
   rules,
@@ -12,7 +17,7 @@ export function AdminLimitsRuleItemView({
   let {
       i18n,
       _: r
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     d = tw.filter(e => supportedLimitTypes.includes(e.limitBy)),
     o = rules.filter(e => supportedLimitTypes.includes(e.limitBy)),
     c = d.find(t => !rules.some(e => e.limitBy === t.limitBy)) || d[0],
@@ -29,7 +34,7 @@ export function AdminLimitsRuleItemView({
           quantity: t.target.value
         })} disabled={disabled} required={true} min={1} />}
               </div>, <label className={"grow min-w-0 w-36"}>
-                {[<span className={"sr-only"}>{<LinguiReact.O id={"CgohER"} />}</span>, <PrefixedSelect data-element-id={"admin-limits-rule-type-select"} value={e.limitBy} onChange={t => (({
+                {[<span className={"sr-only"}>{<Trans id={"CgohER"} />}</span>, <PrefixedSelect data-element-id={"admin-limits-rule-type-select"} value={e.limitBy} onChange={t => (({
           rule,
           limitBy
         }) => {
@@ -47,19 +52,19 @@ export function AdminLimitsRuleItemView({
           value: e.limitBy,
           label: i18n._(e.label)
         }))} />]}
-              </label>, e.limitCheckIn === UsageLimitUtilitiesSection1.o.PERIOD ? <ReactJsxRuntime.Fragment>
+              </label>, e.limitCheckIn === UsageLimitUtilities_o.PERIOD ? <ReactJsxRuntime.Fragment>
                   {[<span className={"text-sm text-slate-600"}>
-                      {<LinguiReact.O id={"m8lilg"} />}
+                      {<Trans id={"m8lilg"} />}
                     </span>, <div className={"w-20 shrink-0"}>
                       {<StyledTextInput data-element-id={"admin-limits-rule-period-input"} type={"number"} aria-label={r({
             id: "W9ltLT"
           })} value={e.timeValue} onChange={t => u({
             ...e,
             timeValue: t.target.value
-          })} disabled={disabled} required={true} min={1} max={UsageLimitUtilitiesSection1.P[e.timeUnit]} />}
+          })} disabled={disabled} required={true} min={1} max={UsageLimitUtilities_P[e.timeUnit]} />}
                     </div>, <label className={"w-28 shrink-0"}>
                       {[<span className={"sr-only"}>
-                          {<LinguiReact.O id={"D6Omt7"} />}
+                          {<Trans id={"D6Omt7"} />}
                         </span>, <PrefixedSelect data-element-id={"admin-limits-rule-period-unit-select"} value={e.timeUnit} onChange={t => u({
             ...e,
             timeUnit: t.target.value
@@ -70,17 +75,17 @@ export function AdminLimitsRuleItemView({
               timeValue
             }) => {
               let s = Number(timeValue);
-              return unit === UsageLimitUtilitiesSection1.N.HOUR ? r({
+              return unit === UsageLimitUtilities_N.HOUR ? r({
                 id: "wlYdUk",
                 values: {
                   count: s
                 }
-              }) : unit === UsageLimitUtilitiesSection1.N.DAY ? r({
+              }) : unit === UsageLimitUtilities_N.DAY ? r({
                 id: "Vmvp5H",
                 values: {
                   count: s
                 }
-              }) : unit === UsageLimitUtilitiesSection1.N.MONTH ? r({
+              }) : unit === UsageLimitUtilities_N.MONTH ? r({
                 id: "pyg9p5",
                 values: {
                   count: s
@@ -95,10 +100,10 @@ export function AdminLimitsRuleItemView({
                 </ReactJsxRuntime.Fragment> : null, <button data-element-id={"admin-limits-rule-remove-button"} type={"button"} disabled={disabled} onClick={() => setRules(t => t.filter(t => t.id !== e.id))} className={"h-11 min-w-11 px-2 rounded-xl flex justify-center items-center shrink-0 text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"} data-tooltip-id={"global"} data-tooltip-content={r({
         id: "cnGeoo"
       })}>
-                {[<TrashIcon className={"w-5 h-5"} aria-hidden={"true"} />, <span className={"sr-only"}>{<LinguiReact.O id={"cnGeoo"} />}</span>]}
+                {[<TrashIcon className={"w-5 h-5"} aria-hidden={"true"} />, <span className={"sr-only"}>{<Trans id={"cnGeoo"} />}</span>]}
               </button>]}
           </div>), <button data-element-id={"admin-limits-rule-add-button"} type={"button"} disabled={disabled} onClick={() => {
-      setRules(e => [...e, (0, UsageLimitUtilitiesSection1.V)({
+      setRules(e => [...e, UsageLimitUtilities_V2({
         limitBy: c.limitBy,
         limitCheckIn: c.limitCheckIn,
         timeUnit: (({
@@ -114,8 +119,8 @@ export function AdminLimitsRuleItemView({
         timeValue: c.defaultTimeValue,
         quantity: c.defaultQuantity
       })]);
-    }} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.r, "inline-flex items-center gap-1 py-2")}>
-          {[<ChatStorageSection13.f className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"O8tK4v"} />}</span>]}
+    }} className={joinClassNames(AccountFormStyles_r, "inline-flex items-center gap-1 py-2")}>
+          {[<ChatStorage_f4 className={"w-4 h-4"} />, <span>{<Trans id={"O8tK4v"} />}</span>]}
         </button>]}
     </div>;
 }

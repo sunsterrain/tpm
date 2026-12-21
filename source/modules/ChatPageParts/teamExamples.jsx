@@ -1,5 +1,6 @@
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
-import { ClockSearchAndUtilityIconsSection3 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { ClockSearchAndUtilityIcons_f5 } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { CoinsIcon } from "./CoinsIcon.jsx";
 export function createTeamExamples() {
   return [{
@@ -15,7 +16,7 @@ export function createTeamExamples() {
       id: "vo2a-a"
     },
     link: "https://custom.typingmind.com/use-cases/marketing",
-    icon: ClockSearchAndUtilityIconsSection3.f
+    icon: ClockSearchAndUtilityIcons_f5
   }, {
     name: "Sales",
     nameMsg: {

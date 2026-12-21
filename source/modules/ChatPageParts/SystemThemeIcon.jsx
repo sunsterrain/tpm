@@ -1,6 +1,6 @@
-import { ReactIcons } from "../ChatPage.jsx";
+import { GenIcon } from "react-icons";
 export function SystemThemeIcon(e) {
-  return (0, ReactIcons.f)({
+  return GenIcon({
     tag: "svg",
     attr: {
       viewBox: "0 0 24 24",

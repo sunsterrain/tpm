@@ -1,8 +1,5 @@
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-let IntersectionObserverUtilitiesApi;
-var React = ReactImport,
-  defineProperty = Object.defineProperty,
+import * as React from "react";
+var defineProperty = Object.defineProperty,
   i = (e, t, i) => {
     let o;
     return (o = "symbol" != typeof t ? t + "" : t) in e ? defineProperty(e, o, {
@@ -146,52 +143,49 @@ var u = class extends React.Component {
     }, children);
   }
 };
-IntersectionObserverUtilitiesApi = {
-  z: u,
-  E: function ({
-    threshold,
-    delay,
-    trackVisibility,
-    rootMargin,
-    root,
-    triggerOnce,
-    skip,
-    initialInView,
-    fallbackInView,
-    onChange
-  } = {}) {
-    var p;
-    let [h, f] = React.useState(null),
-      m = React.useRef(onChange),
-      [v, g] = React.useState({
-        inView: !!initialInView,
-        entry: void 0
-      });
-    m.current = onChange, React.useEffect(() => {
-      let t;
-      if (!skip && h) return t = a(h, (e, n) => {
-        g({
-          inView: e,
-          entry: n
-        }), m.current && m.current(e, n), n.isIntersecting && triggerOnce && t && (t(), t = void 0);
-      }, {
-        root,
-        rootMargin,
-        threshold,
-        trackVisibility,
-        delay
-      }, fallbackInView), () => {
-        t && t();
-      };
-    }, [Array.isArray(threshold) ? threshold.toString() : threshold, h, root, rootMargin, triggerOnce, skip, trackVisibility, fallbackInView, delay]);
-    let b = null == (p = v.entry) ? void 0 : p.target,
-      x = React.useRef(void 0);
-    h || !b || triggerOnce || skip || x.current === b || (x.current = b, g({
+function IntersectionObserverUtilities_E({
+  threshold,
+  delay,
+  trackVisibility,
+  rootMargin,
+  root,
+  triggerOnce,
+  skip,
+  initialInView,
+  fallbackInView,
+  onChange
+} = {}) {
+  var p;
+  let [h, f] = React.useState(null),
+    m = React.useRef(onChange),
+    [v, g] = React.useState({
       inView: !!initialInView,
       entry: void 0
-    }));
-    let O = [f, v.inView, v.entry];
-    return O.ref = O[0], O.inView = O[1], O.entry = O[2], O;
-  }
-};
-export { IntersectionObserverUtilitiesApi };
+    });
+  m.current = onChange, React.useEffect(() => {
+    let t;
+    if (!skip && h) return t = a(h, (e, n) => {
+      g({
+        inView: e,
+        entry: n
+      }), m.current && m.current(e, n), n.isIntersecting && triggerOnce && t && (t(), t = void 0);
+    }, {
+      root,
+      rootMargin,
+      threshold,
+      trackVisibility,
+      delay
+    }, fallbackInView), () => {
+      t && t();
+    };
+  }, [Array.isArray(threshold) ? threshold.toString() : threshold, h, root, rootMargin, triggerOnce, skip, trackVisibility, fallbackInView, delay]);
+  let b = null == (p = v.entry) ? void 0 : p.target,
+    x = React.useRef(void 0);
+  h || !b || triggerOnce || skip || x.current === b || (x.current = b, g({
+    inView: !!initialInView,
+    entry: void 0
+  }));
+  let O = [f, v.inView, v.entry];
+  return O.ref = O[0], O.inView = O[1], O.entry = O[2], O;
+}
+export { IntersectionObserverUtilities_E, u as z };

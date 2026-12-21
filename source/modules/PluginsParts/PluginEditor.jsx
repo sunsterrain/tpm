@@ -6,7 +6,20 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { OpenBookIcon } from "../icons/OpenBookIcon.jsx";
 import { renderPluginsEditorModeTab } from "./PluginEditorViews/PluginsEditorModeTab.jsx";
-import { LinguiReact, ec, ChatRuntimeContextApi, ToolboxSection5, PluginImportAndValidationApi, ModelResponseSection8, ChatStorageSection1, eu, ChatUtilitiesApi, ApiErrorTranslationsApi, ReactHotToast, UuidUtilitiesApi, AccountFormStylesApi, ChatStorageSection13, ChatStorageSection12 } from "../Plugins.jsx";
+import { ec, eu } from "../Plugins.jsx";
+import { ChatStorage_f5 } from "../ChatStorage.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { AccountFormStyles_Y, AccountFormStyles_w, AccountFormStyles_E } from "../ui/AccountFormStyles.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { eN as ChatUtilities_eN, joinClassNames } from "../ChatUtilities.jsx";
+import { ChatStorage_f9 } from "../ChatStorage.jsx";
+import { runHTTPAction } from "../ModelResponse.jsx";
+import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
+import { Toolbox_M } from "../Toolbox.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import * as React from "react";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -32,7 +45,7 @@ export function PluginEditor({
   let {
       i18n,
       _: U
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     D = ec.map(({
       labelMsg,
       ...t
@@ -69,7 +82,7 @@ export function PluginEditor({
     [eL, eI] = React.useState(plugin ? JSON.stringify(plugin, null, 2) : ""),
     {
       links
-    } = (0, ChatRuntimeContextApi.s)().serverHostConfig || {},
+    } = ChatRuntimeContext_s().serverHostConfig || {},
     eD = async (e, t = {}) => {
       let s;
       try {
@@ -80,12 +93,12 @@ export function PluginEditor({
         }));
       }
       let a = {
-        ...(0, ToolboxSection5.M)({}, s || []),
+        ...Toolbox_M({}, s || []),
         ...t
       };
-      return ((0, PluginImportAndValidationApi.validateHTTPAction)(e), httpActionTestFunction) ? await httpActionTestFunction(e, a) : await (0, ModelResponseSection8.f)(e, a);
+      return ((0, PluginImportAndValidation.validateHTTPAction)(e), httpActionTestFunction) ? await httpActionTestFunction(e, a) : await runHTTPAction(e, a);
     },
-    eM = React.useMemo(() => (0, ChatStorageSection1.f)({
+    eM = React.useMemo(() => ChatStorage_f9({
       ...plugin,
       pluginFunctions: Q
     }), [Q, plugin]),
@@ -124,7 +137,7 @@ export function PluginEditor({
       } else {
         title = ex, iconURL = eh, overviewMarkdown = ef, d = dynamicContextEndpoints, o = permissions, authenticationType = ey, r = oauthConfig, c = sharedOAuthConnectionID, pluginFunctions = eM, t = plugin.id || plugin.uuid, plugin.id || Q?.length !== 1 || "LEGACY_DEFAULT_FUNCTION" !== Q[0].id || (t = Q[0].openaiSpec?.name || plugin.uuid);
         try {
-          eb?.trim() && (userSettings = JSON.parse(eb), (0, ChatUtilitiesApi.eN)(userSettings));
+          eb?.trim() && (userSettings = JSON.parse(eb), ChatUtilities_eN(userSettings));
         } catch (e) {
           throw console.error(e), new eu(U({
             id: "Tri-cM"
@@ -134,11 +147,11 @@ export function PluginEditor({
       if (!title) throw new eu(U({
         id: "4od74D"
       }));
-      if ((0, PluginImportAndValidationApi.parsedVariablesFromSpec)({}, userSettings).map(e => `{${e}}`).some(e => !e.match(PluginImportAndValidationApi.PLUGIN_VARIABLES_REGEX))) throw new eu(U({
+      if ((0, PluginImportAndValidation.parsedVariablesFromSpec)({}, userSettings).map(e => `{${e}}`).some(e => !e.match(PluginImportAndValidation.PLUGIN_VARIABLES_REGEX))) throw new eu(U({
         id: "0PQOqS"
       }));
       if (userSettings) try {
-        (0, ChatUtilitiesApi.eN)(userSettings);
+        ChatUtilities_eN(userSettings);
       } catch (e) {
         throw new eu(e.message);
       }
@@ -173,14 +186,14 @@ export function PluginEditor({
         let e = eR();
         onSaved(e);
       } catch (e) {
-        if (e instanceof eu) return void setError((0, ApiErrorTranslationsApi.f)({
+        if (e instanceof eu) return void setError(handleI18nMessage({
           i18n,
           message: e.message
         }));
         throw e;
       }
     },
-    ez = [...(0, PluginImportAndValidationApi.parsedVariablesFromSpec)(null, eb), ...extraHTTPActionVariables, ...("AUTH_TYPE_OAUTH" === ey ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : [])],
+    ez = [...(0, PluginImportAndValidation.parsedVariablesFromSpec)(null, eb), ...extraHTTPActionVariables, ...("AUTH_TYPE_OAUTH" === ey ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : [])],
     eY = React.useMemo(() => {
       try {
         return eR();
@@ -194,10 +207,10 @@ export function PluginEditor({
       try {
         e = eR();
       } catch (e) {
-        if (e instanceof eu) return void ReactHotToast.c.error(U({
+        if (e instanceof eu) return void toast.error(U({
           id: "rlmIaD",
           values: {
-            0: (0, ApiErrorTranslationsApi.f)({
+            0: handleI18nMessage({
               i18n,
               message: e.message
             })
@@ -205,21 +218,21 @@ export function PluginEditor({
         }));
         throw e;
       }
-      setPlugin2(e), H((0, UuidUtilitiesApi.f)());
+      setPlugin2(e), H(UuidUtilities_f2());
     };
   return <div className={"space-y-6 px-0.5"}>
       {[<div className={"flex flex-wrap items-center justify-between gap-3"}>
           {[<div className={"flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-slate-600 dark:text-slate-400"}>
-              {[<OpenBookIcon className={"w-4 h-4 shrink-0"} />, <span>{<LinguiReact.O id={"KwhrYp"} />}</span>, <a data-element-id={"plugins-editor-docs-link"} className={AccountFormStylesApi.Y} href={links?.pluginsDocs || "/plugins-docs"} target={"_blank"} rel={"noreferrer"}>
-                  {<LinguiReact.O id={"MWCRtg"} />}
+              {[<OpenBookIcon className={"w-4 h-4 shrink-0"} />, <span>{<Trans id={"KwhrYp"} />}</span>, <a data-element-id={"plugins-editor-docs-link"} className={AccountFormStyles_Y} href={links?.pluginsDocs || "/plugins-docs"} target={"_blank"} rel={"noreferrer"}>
+                  {<Trans id={"MWCRtg"} />}
                 </a>]}
             </div>, isAdmin ? <div className={"flex flex-wrap items-center gap-2"}>
-                {[error ? <div className={AccountFormStylesApi.w}>{error}</div> : null, <div className={"flex flex-wrap items-center gap-2"}>
-                    {plugin.system ? <span className={AccountFormStylesApi.E}>{<LinguiReact.O id={"XmhWD2"} />}</span> : <ReactJsxRuntime.Fragment>
+                {[error ? <div className={AccountFormStyles_w}>{error}</div> : null, <div className={"flex flex-wrap items-center gap-2"}>
+                    {plugin.system ? <span className={AccountFormStyles_E}>{<Trans id={"XmhWD2"} />}</span> : <ReactJsxRuntime.Fragment>
                         {[<ThemedButton data-element-id={"plugins-editor-header-cancel-button"} theme={"light-slate"} onClick={onCanceled}>
-                            {[<CloseIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"dEgA5A"} />}</span>]}
+                            {[<CloseIcon className={"w-4 h-4"} />, <span>{<Trans id={"dEgA5A"} />}</span>]}
                           </ThemedButton>, <ThemedButton data-element-id={"plugins-editor-header-save-button"} onClick={eF} type={"submit"} disabled={loading || readOnly}>
-                            {[loading ? <LoadingSpinner className={"w-4 h-4"} /> : plugin.id ? null : <ChatStorageSection13.f className={"w-4 h-4"} />, <span>
+                            {[loading ? <LoadingSpinner className={"w-4 h-4"} /> : plugin.id ? null : <ChatStorage_f4 className={"w-4 h-4"} />, <span>
                                 {"create" === isAdmin ? U({
                   id: "tZF1VG"
                 }) : U({
@@ -232,17 +245,17 @@ export function PluginEditor({
               </div> : <ReactJsxRuntime.Fragment>
                 {[<div className={"flex flex-wrap items-center gap-2"}>
                     {[isSystemPlugin && !plugin.internalPlugin ? <ConfirmationButton data-element-id={"plugins-editor-duplicate-button"} onConfirmed={onDuplicated} confirmText={() => <ThemedButton data-element-id={"plugins-editor-duplicate-confirm-button"} as={"span"} theme={"light-slate"}>
-                              {[<OverlappingSquaresIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"Aqw8Kb"} />}</span>]}
+                              {[<OverlappingSquaresIcon className={"w-4 h-4"} />, <span>{<Trans id={"Aqw8Kb"} />}</span>]}
                             </ThemedButton>}>
                           {<ThemedButton data-element-id={"plugins-editor-duplicate-initial-button"} as={"span"} theme={"light-slate"}>
-                              {[<OverlappingSquaresIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"euc6Ns"} />}</span>]}
+                              {[<OverlappingSquaresIcon className={"w-4 h-4"} />, <span>{<Trans id={"euc6Ns"} />}</span>]}
                             </ThemedButton>}
                         </ConfirmationButton> : null, <ThemedButton data-element-id={"plugins-editor-cancel-button"} theme={"light-slate"} onClick={onCanceled}>
-                        {[<CloseIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"dEgA5A"} />}</span>]}
+                        {[<CloseIcon className={"w-4 h-4"} />, <span>{<Trans id={"dEgA5A"} />}</span>]}
                       </ThemedButton>, isSystemPlugin ? null : <ThemedButton data-element-id={"plugins-editor-save-button"} onClick={eF}>
-                          {[<CheckIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"tfDRzk"} />}</span>]}
+                          {[<CheckIcon className={"w-4 h-4"} />, <span>{<Trans id={"tfDRzk"} />}</span>]}
                         </ThemedButton>]}
-                  </div>, error ? <div className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.w, "w-full")}>{error}</div> : null]}
+                  </div>, error ? <div className={joinClassNames(AccountFormStyles_w, "w-full")}>{error}</div> : null]}
               </ReactJsxRuntime.Fragment>]}
         </div>, <div className={"grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8"}>
           {[renderPluginsEditorModeTab({
@@ -292,18 +305,18 @@ export function PluginEditor({
       }), <div className={"w-full min-h-[calc(100vh-50px)] pb-2"}>
               {<div className={"flex flex-col h-full gap-4"}>
                   {[<div className={"text-base font-semibold text-slate-900 dark:text-white"}>
-                      {<LinguiReact.O id={"A7RLct"} />}
+                      {<Trans id={"A7RLct"} />}
                     </div>, plugin2 ? <div className={"relative flex-1 min-h-[calc(100vh-50px)]"}>
                         {[eH ? <div className={"absolute inset-0 z-10 flex flex-wrap items-center justify-center gap-3 rounded-xl bg-white/60 dark:bg-black/60 backdrop-blur-sm text-sm"}>
                               {[<span className={"font-semibold text-amber-600 dark:text-amber-400"}>
-                                  {<LinguiReact.O id={"ZSVW8C"} />}
+                                  {<Trans id={"ZSVW8C"} />}
                                 </span>, <ThemedButton data-element-id={"plugins-editor-refresh-preview-button"} theme={"light-slate"} onClick={eK}>
-                                  {[<ChatStorageSection12.f className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"HpK_8d"} />}</span>]}
+                                  {[<ChatStorage_f5 className={"w-4 h-4"} />, <span>{<Trans id={"HpK_8d"} />}</span>]}
                                 </ThemedButton>]}
                             </div> : null, <PluginsPreviewSettingsButtonView plugin={plugin2} key={z} />]}
                       </div> : <div className={"flex-1 min-h-[calc(100vh-50px)] flex flex-col items-center justify-center gap-3 rounded-xl bg-slate-100 dark:bg-white/10 p-6"}>
                         {<ThemedButton data-element-id={"plugins-editor-show-preview-button"} theme={"slate"} onClick={eK}>
-                            {<LinguiReact.O id={"Ytze2W"} />}
+                            {<Trans id={"Ytze2W"} />}
                           </ThemedButton>}
                       </div>]}
                 </div>}

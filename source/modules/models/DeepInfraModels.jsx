@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const DeepInfraModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { DeepInfraModelsApi };
+const DeepInfraModels = t.exports;
+export { DeepInfraModels as default };

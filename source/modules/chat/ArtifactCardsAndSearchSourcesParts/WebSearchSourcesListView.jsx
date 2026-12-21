@@ -1,5 +1,6 @@
 import { OpenInSquareIcon } from "../../icons/OpenInSquareIcon.jsx";
-import { u, m, IsHttpUrlApi } from "../ArtifactCardsAndSearchSources.jsx";
+import { u, m } from "../ArtifactCardsAndSearchSources.jsx";
+import { IsHttpUrl_f } from "../../state/IsHttpUrl.jsx";
 export function WebSearchSourcesListView({
   sources,
   compact = false,
@@ -28,7 +29,7 @@ export function WebSearchSourcesListView({
         o = m(i),
         snippets = e.snippets;
       return <div data-element-id={"web-search-sources-item"} data-element-key={i} className={u("w-full rounded-xl", compact ? "p-2 hover:bg-gray-100 dark:hover:bg-zinc-700" : "p-3 border border-gray-200 dark:border-zinc-800")} key={i || s}>
-            {[<a data-element-id={"web-search-sources-item-link"} href={(0, IsHttpUrlApi.f)(i) ? i : void 0} target={"_blank"} rel={"noreferrer"} className={u("flex items-start gap-2 group no-underline", "hover:opacity-80 transition-opacity")}>
+            {[<a data-element-id={"web-search-sources-item-link"} href={IsHttpUrl_f(i) ? i : void 0} target={"_blank"} rel={"noreferrer"} className={u("flex items-start gap-2 group no-underline", "hover:opacity-80 transition-opacity")}>
                 {[<div className={u("flex-none rounded-lg flex items-center justify-center overflow-hidden", compact ? "w-5 h-5" : "w-9 h-9 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800")}>
                     {r ? <img src={r} alt={""} className={compact ? "w-4 h-4" : "w-5 h-5"} loading={"lazy"} /> : <span className={compact ? "w-4 h-4" : "w-5 h-5"} />}
                   </div>, <div className={"min-w-0 flex-1"}>

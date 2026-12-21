@@ -1,8 +1,6 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
+import "react/jsx-runtime";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
+import { joinClassNames, getMessageText } from "./ChatUtilities.jsx";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
   T: LinguiReactPackage["I18nProvider"],
@@ -13,9 +11,8 @@ import * as LinguiCorePackage from "@lingui/core";
 const LinguiCoreImport = {
   f: LinguiCorePackage["i18n"]
 };
-import * as ReactDomPackage from "react-dom";
-const ReactDomImport = ReactDomPackage;
-import { ImageAltTextToggleApi as ImageAltTextToggleApiImport } from "./chat/ImageAltTextToggle.jsx";
+import "react-dom";
+import "./chat/ImageAltTextToggle.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
 import * as HeadlessuiReactPackage from "@headlessui/react";
 const HeadlessuiReactImport = {
@@ -29,22 +26,22 @@ const HeadlessuiReactImport2 = {
   I: HeadlessuiReactPackage2["Transition"],
   p: HeadlessuiReactPackage2["TransitionChild"]
 };
-import { ChevronDownIconApi as ChevronDownIconApiImport } from "./icons/ChevronDownIcon.jsx";
-import { ChatStorageSection10 as ChatStorageSection10Import } from "./ChatStorage.jsx";
-import { CodeFileIconApi as CodeFileIconApiImport } from "./icons/CodeFileIcon.jsx";
-import { LinkIconApi as LinkIconApiImport } from "./icons/LinkIcon.jsx";
-import { CheckIconApi as CheckIconApiImport } from "./icons/CheckIcon.jsx";
-import { ReplyIconApi as ReplyIconApiImport } from "./icons/ReplyIcon.jsx";
+import "./icons/ChevronDownIcon.jsx";
+import "./ChatStorage.jsx";
+import "./icons/CodeFileIcon.jsx";
+import "./icons/LinkIcon.jsx";
+import "./icons/CheckIcon.jsx";
+import "./icons/ReplyIcon.jsx";
 import * as ReactHotToastPackage from "react-hot-toast";
 const ReactHotToastImport = {
   K: ReactHotToastPackage["Toaster"],
   c: ReactHotToastPackage["toast"],
   U: ReactHotToastPackage["toast"]
 };
-import { MoreVerticalIconApi as MoreVerticalIconApiImport } from "./icons/MoreVerticalIcon.jsx";
-import { DialogApi as DialogApiImport } from "./Dialog.jsx";
-import { ThemedButtonApi as ThemedButtonApiImport } from "./ui/ThemedButton.jsx";
-import { LocalStateApi as LocalStateApiImport } from "./LocalState.jsx";
+import "./icons/MoreVerticalIcon.jsx";
+import "./Dialog.jsx";
+import "./ui/ThemedButton.jsx";
+import { LocalState_f } from "./LocalState.jsx";
 import { DecoratorNode, $applyNodeReplacement, $isParagraphNode, $isTextNode, $setSelection, $getSelection, $isRangeSelection, SELECTION_CHANGE_COMMAND, $createParagraphNode, FORMAT_TEXT_COMMAND, $createRangeSelection, UNDO_COMMAND, REDO_COMMAND, $getRoot, ElementNode } from "lexical";
 import { $createTableCellNode, TableNode, TableRowNode, TableCellNode, $isTableNode, $isTableRowNode, $isTableCellNode, $createTableNode, $createTableRowNode } from "@lexical/table";
 import { $convertFromMarkdownString, $convertToMarkdownString, UNORDERED_LIST, CODE, HEADING, ORDERED_LIST, QUOTE, BOLD_ITALIC_STAR, BOLD_ITALIC_UNDERSCORE, BOLD_STAR, BOLD_UNDERSCORE, INLINE_CODE, ITALIC_STAR, ITALIC_UNDERSCORE, STRIKETHROUGH, LINK } from "@lexical/markdown";
@@ -74,13 +71,9 @@ function CodeHighlightPlugin() {
   return null;
 }
 let CanvasApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var React = ReactImport;
 var LinguiReact = LinguiReactImport;
 var LinguiCore = LinguiCoreImport;
-var ReactDom = ReactDomImport;
-var ImageAltTextToggleApi = ImageAltTextToggleApiImport;
 function uu(e) {
   let {
     alt,
@@ -205,8 +198,6 @@ var LoadingSpinnerApi = LoadingSpinnerApiImport;
 import "./CanvasParts/EditorRefView.jsx";
 var HeadlessuiReact = HeadlessuiReactImport;
 var HeadlessuiReact2 = HeadlessuiReactImport2;
-var ChevronDownIconApi = ChevronDownIconApiImport;
-var ChatStorageSection10 = ChatStorageSection10Import;
 import "./CanvasParts/LoadingOnRewriteView.jsx";
 import "./CanvasParts/OnSubmitOnCancelView.jsx";
 function CanvasView(e) {
@@ -251,13 +242,11 @@ function CanvasView6(e) {
       {<path d={"M4 3v18M10 5h11M10 12h8M10 19h11"} />}
     </svg>;
 }
-var CodeFileIconApi = CodeFileIconApiImport;
 function CanvasView7(e) {
   return <svg width={"20"} height={"20"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"} {...e}>
       {<path d={"M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M14 3l-3 4 3 4M19 3l3 4-3 4M7 16h7"} />}
     </svg>;
 }
-var LinkIconApi = LinkIconApiImport;
 function LabelActiveView({
   label,
   active,
@@ -265,7 +254,7 @@ function LabelActiveView({
   onClick,
   children
 }) {
-  return <button type={"button"} aria-label={label} aria-pressed={active} disabled={disabled} data-tooltip-id={"global"} data-tooltip-content={label} onMouseDown={e => e.preventDefault()} onClick={onClick} className={(0, ChatUtilitiesApi.joinClassNames)("flex h-7 w-7 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50", active ? "bg-gray-200 dark:bg-zinc-700" : "")}>
+  return <button type={"button"} aria-label={label} aria-pressed={active} disabled={disabled} data-tooltip-id={"global"} data-tooltip-content={label} onMouseDown={e => e.preventDefault()} onClick={onClick} className={joinClassNames("flex h-7 w-7 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50", active ? "bg-gray-200 dark:bg-zinc-700" : "")}>
       {children}
     </button>;
 }
@@ -300,14 +289,11 @@ function uz() {
     preview: "text-sm font-semibold"
   }];
 }
-var CheckIconApi = CheckIconApiImport;
 import "./CanvasParts/BlockTypeOnSelectView.jsx";
 import "./CanvasParts/MarkdownEditor$.jsx";
 let uK = ["@[28rem]/editor-toolbar:flex", "@[32rem]/editor-toolbar:flex", "@[36rem]/editor-toolbar:flex", "@[42rem]/editor-toolbar:flex"];
 import "./CanvasParts/ExtraFormattingRewriteActionsView.jsx";
-var ReplyIconApi = ReplyIconApiImport;
 var ReactHotToast = ReactHotToastImport;
-var MoreVerticalIconApi = MoreVerticalIconApiImport;
 import "./CanvasParts/EditorToolbar.jsx";
 let uV = [];
 import { createCustomBlockNode } from "./CanvasParts/CustomBlockNode.jsx";
@@ -363,44 +349,43 @@ let uZ = {
     inserted: "token inserted"
   }
 };
-var DialogApi = DialogApiImport;
-var ThemedButtonApi = ThemedButtonApiImport;
 function u0(e) {
   console.error(e);
 }
 import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
-let useCanvasPrompts = (0, LocalStateApiImport.f)("useCanvasPrompts");
-CanvasApi = {
-  default: ({
-    onMessageContentUpdate,
-    onGetAIResponse,
-    onClose,
-    value,
-    maxLength
-  }) => {
-    let [{
-        partialRewrite = 'Rewrite the following selected content from the previous message: "{selectedText}". Reply strictly with the rewritten text and nothing else. For code, if it\'s in an existing codeblock you **must not** reply with this format ```language\n{code}\n```, only the {code} itself. Do not include any additional commentary or explanations.',
-        fullRewrite = "Rewrite the entire previous message.  Reply strictly with the rewritten text and nothing else. Do not include any additional commentary or explanations."
-      }] = useCanvasPrompts({}),
-      u = async ({
-        prompt,
-        selectedText,
-        content
-      }) => {
-        let l = await onGetAIResponse({
-          content,
-          prompt: [selectedText ? partialRewrite.replace("{selectedText}", selectedText) : fullRewrite, prompt].filter(Boolean).join(" ")
-        });
-        if (l?.content) return (0, ChatUtilitiesApi.getMessageText)(l.content);
-        throw Error("Failed to get AI response");
-      };
-    return <div className={"relative h-full"}>
+let useCanvasPrompts = LocalState_f("useCanvasPrompts");
+const Canvas = ({
+  onMessageContentUpdate,
+  onGetAIResponse,
+  onClose,
+  value,
+  maxLength
+}) => {
+  let [{
+      partialRewrite = 'Rewrite the following selected content from the previous message: "{selectedText}". Reply strictly with the rewritten text and nothing else. For code, if it\'s in an existing codeblock you **must not** reply with this format ```language\n{code}\n```, only the {code} itself. Do not include any additional commentary or explanations.',
+      fullRewrite = "Rewrite the entire previous message.  Reply strictly with the rewritten text and nothing else. Do not include any additional commentary or explanations."
+    }] = useCanvasPrompts({}),
+    u = async ({
+      prompt,
+      selectedText,
+      content
+    }) => {
+      let l = await onGetAIResponse({
+        content,
+        prompt: [selectedText ? partialRewrite.replace("{selectedText}", selectedText) : fullRewrite, prompt].filter(Boolean).join(" ")
+      });
+      if (l?.content) return getMessageText(l.content);
+      throw Error("Failed to get AI response");
+    };
+  return <div className={"relative h-full"}>
         {<MarkdownEditor value={value} maxLength={maxLength} onChange={onMessageContentUpdate} toolbarProps={{
-        onRewrite: onGetAIResponse ? u : void 0,
-        onClose
-      }} className={"h-full max-h-screen p-4 py-0 overflow-auto"} />}
+      onRewrite: onGetAIResponse ? u : void 0,
+      onClose
+    }} className={"h-full max-h-screen p-4 py-0 overflow-auto"} />}
       </div>;
-  }
+};
+CanvasApi = {
+  default: Canvas
 };
 export { CanvasApi };
-export { DecoratorNode, uc, uu, ImageAltTextToggleApi, useLexicalComposerContext, $convertToMarkdownString, um, $convertFromMarkdownString, $setSelection, u_, $restoreEditorState, $getSelection, $isRangeSelection, mergeRegister, ChatUtilitiesApi, ChatStorageSection10, LinguiReact, HeadlessuiReact, LinguiCore, ChevronDownIconApi, HeadlessuiReact2, markSelection, uz, CheckIconApi, $findMatchingParent, $isListNode, $isHeadingNode, $isLinkNode, SELECTION_CHANGE_COMMAND, $setBlocksType, $createParagraphNode, $createHeadingNode, TOGGLE_LINK_COMMAND, CanvasView, CanvasView2, CanvasView3, CanvasView4, LinkIconApi, CanvasView5, WidthHeightView, CanvasView6, CodeFileIconApi, CanvasView7, FORMAT_TEXT_COMMAND, REMOVE_LIST_COMMAND, INSERT_UNORDERED_LIST_COMMAND, INSERT_ORDERED_LIST_COMMAND, $createQuoteNode, $createCodeNode, uK, LabelActiveView, $createRangeSelection, ReactHotToast, UNDO_COMMAND, ReplyIconApi, REDO_COMMAND, MoreVerticalIconApi, $getRoot, $generateHtmlFromNodes, LoadingSpinnerApi, ElementNode, uG, uV, addClassNamesToElement, removeClassNamesFromElement, LexicalComposer, uZ, u0, ListNode, ListItemNode, TableNode, TableCellNode, TableRowNode, HorizontalRuleNode, CodeNode, HeadingNode, QuoteNode, CodeHighlightNode, ImageNode, LinkNode, CustomBlockNode, DialogApi, ThemedButtonApi, RichTextPlugin, ContentEditable, LexicalErrorBoundary, MarkdownShortcutPlugin, HistoryPlugin, AutoFocusPlugin, TablePlugin, ListPlugin, LinkPlugin, CodeHighlightPlugin };
+export { DecoratorNode, uc, uu, useLexicalComposerContext, $convertToMarkdownString, um, $convertFromMarkdownString, $setSelection, u_, $restoreEditorState, $getSelection, $isRangeSelection, mergeRegister, ChatUtilitiesApi, LinguiReact, HeadlessuiReact, LinguiCore, HeadlessuiReact2, markSelection, uz, $findMatchingParent, $isListNode, $isHeadingNode, $isLinkNode, SELECTION_CHANGE_COMMAND, $setBlocksType, $createParagraphNode, $createHeadingNode, TOGGLE_LINK_COMMAND, CanvasView, CanvasView2, CanvasView3, CanvasView4, CanvasView5, WidthHeightView, CanvasView6, CanvasView7, FORMAT_TEXT_COMMAND, REMOVE_LIST_COMMAND, INSERT_UNORDERED_LIST_COMMAND, INSERT_ORDERED_LIST_COMMAND, $createQuoteNode, $createCodeNode, uK, LabelActiveView, $createRangeSelection, ReactHotToast, UNDO_COMMAND, REDO_COMMAND, $getRoot, $generateHtmlFromNodes, LoadingSpinnerApi, ElementNode, uG, uV, addClassNamesToElement, removeClassNamesFromElement, LexicalComposer, uZ, u0, ListNode, ListItemNode, TableNode, TableCellNode, TableRowNode, HorizontalRuleNode, CodeNode, HeadingNode, QuoteNode, CodeHighlightNode, ImageNode, LinkNode, CustomBlockNode, RichTextPlugin, ContentEditable, LexicalErrorBoundary, MarkdownShortcutPlugin, HistoryPlugin, AutoFocusPlugin, TablePlugin, ListPlugin, LinkPlugin, CodeHighlightPlugin };

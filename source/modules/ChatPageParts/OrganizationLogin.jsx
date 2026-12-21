@@ -1,6 +1,14 @@
 import { renderOrgLoginPanel } from "./OrganizationLoginViews/OrgLoginPanel.jsx";
 import * as React from "react";
-import { ChatRuntimeContextApi, HostedUserProviderApi, Translation, MfaVerificationFormSection1, aF, ChatUtilitiesApi, ApiErrorTranslationsApi, az, aE, SimplewebauthnBrowser3, aP, SimplewebauthnBrowser, aT, SimplewebauthnBrowser2, CloudLoginFormSection1 } from "../ChatPage.jsx";
+import { aF, az, aE, aP, aT } from "../ChatPage.jsx";
+import { handleIsReadyIsBusy } from "../account/CloudLoginForm.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { ff as ChatUtilities_ff } from "../ChatUtilities.jsx";
+import { handlePathBody, MfaVerificationForm_h } from "../account/MfaVerificationForm.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { startRegistration, startAuthentication, WebAuthnAbortService } from "@simplewebauthn/browser";
 import { handlePathBody2 } from "./handlePathBody2.jsx";
 import { TrustConnection } from "./TrustConnection.jsx";
 import { MfaLogin } from "./MfaLogin.jsx";
@@ -25,14 +33,14 @@ export function OrganizationLogin({
     [N, C] = React.useState(false),
     [_, O] = React.useState(null),
     [S, L] = React.useState(null),
-    M = (0, ChatRuntimeContextApi.s)(),
+    M = ChatRuntimeContext_s(),
     {
       user
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     {
       i18n,
       _: P
-    } = (0, Translation.z)(),
+    } = useLingui(),
     D = !!hostConfig.emailLoginCaptchaRequired,
     [U, R] = React.useState(""),
     [z, F] = React.useState(false),
@@ -56,7 +64,7 @@ export function OrganizationLogin({
     let {
       ok: e,
       json
-    } = await (0, MfaVerificationFormSection1.K)({
+    } = await handlePathBody({
       path: "/login",
       method: "GET"
     });
@@ -113,7 +121,7 @@ export function OrganizationLogin({
       uRL.searchParams.has("mfa") && (uRL.searchParams.delete("mfa"), window.history.replaceState(null, "", uRL.toString()));
     },
     ea = async () => {
-      user?.externalUserID === "anonymous" && M?.serverHostConfig?.publicModeAllowLogin && (window.localStorage.clear(), await (0, ChatUtilitiesApi.ff)()), setTimeout(() => {
+      user?.externalUserID === "anonymous" && M?.serverHostConfig?.publicModeAllowLogin && (window.localStorage.clear(), await ChatUtilities_ff()), setTimeout(() => {
         onLoggedIn?.();
       }, 2e3);
     },
@@ -147,7 +155,7 @@ export function OrganizationLogin({
               }), x(false);
               return;
             }
-            i((0, ApiErrorTranslationsApi.f)({
+            i(handleI18nMessage({
               i18n,
               message: e.userMessage
             }) || i18n._(az)), x(false);
@@ -251,7 +259,7 @@ export function OrganizationLogin({
       p.current = onAttemptStart;
       let f = React.useCallback(() => c(e => e + 1), []);
       React.useEffect(() => {
-        n((0, MfaVerificationFormSection1.h)());
+        n(MfaVerificationForm_h());
       }, []);
       let g = !!enabled && a,
         b = React.useCallback(async e => {
@@ -282,7 +290,7 @@ export function OrganizationLogin({
           };
         return (async () => {
           let e;
-          if (!(await (0, SimplewebauthnBrowser3.f)()) || s()) return;
+          if (!(await startRegistration()) || s()) return;
           let {
             ok: t,
             json
@@ -293,7 +301,7 @@ export function OrganizationLogin({
           let r = setTimeout(a, 1e3 * i);
           h.current = r;
           try {
-            e = await (0, SimplewebauthnBrowser.f)({
+            e = await startAuthentication({
               optionsJSON: json.options,
               useBrowserAutofill: true
             });
@@ -303,14 +311,14 @@ export function OrganizationLogin({
           }
           clearTimeout(r), s() || (await b(e));
         })(), () => {
-          e = true, clearTimeout(h.current), document.removeEventListener("visibilitychange", a), SimplewebauthnBrowser2.f.cancelCeremony();
+          e = true, clearTimeout(h.current), document.removeEventListener("visibilitychange", a), WebAuthnAbortService.cancelCeremony();
         };
       }, [g, d, f, b]), {
         available: g,
         signingIn: i,
         error: l,
         signInWithPasskey: async () => {
-          u.current += 1, m.current = true, clearTimeout(h.current), r(true), o(""), p.current?.(), SimplewebauthnBrowser2.f.cancelCeremony();
+          u.current += 1, m.current = true, clearTimeout(h.current), r(true), o(""), p.current?.(), WebAuthnAbortService.cancelCeremony();
           let e = false;
           try {
             let t,
@@ -323,7 +331,7 @@ export function OrganizationLogin({
               return;
             }
             try {
-              t = await (0, SimplewebauthnBrowser.f)({
+              t = await startAuthentication({
                 optionsJSON: json.options
               });
             } catch (error) {
@@ -347,7 +355,7 @@ export function OrganizationLogin({
       isQueued,
       requestSend,
       cancelQueuedSend
-    } = (0, CloudLoginFormSection1.f)({
+    } = handleIsReadyIsBusy({
       isReady: Y,
       isBusy: m || W || ec.signingIn,
       send: () => {
@@ -362,8 +370,8 @@ export function OrganizationLogin({
     }, [cancelQueuedSend]),
     eg = m || ec.signingIn,
     eb = hostConfig.allowPublicUse && hostConfig.publicModeAllowSignUp,
-    ej = <Translation.O id={"11JwGr"} />;
-  isQueued ? ej = <Translation.O id={"QOq-NN"} /> : eb && (ej = <Translation.O id={"FK_gUg"} />);
+    ej = <Trans id={"11JwGr"} />;
+  isQueued ? ej = <Trans id={"QOq-NN"} /> : eb && (ej = <Trans id={"FK_gUg"} />);
   let ev = n || ec.error;
   return S ? <div className={"mx-auto w-full max-w-md"}>
       {<TrustConnection maskedEmail={S.maskedEmail} connectionType={S.connectionType} connectionName={S.connectionName} onVerified={ee} onStartOver={() => {

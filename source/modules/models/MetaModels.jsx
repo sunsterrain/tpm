@@ -199,8 +199,5 @@ t.exports = [{
   maxOutputTokens: 131072,
   providerTools: ["PROVIDER_WEB_SEARCH"]
 }];
-const MetaModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { MetaModelsApi };
+const MetaModels = t.exports;
+export { MetaModels as default };

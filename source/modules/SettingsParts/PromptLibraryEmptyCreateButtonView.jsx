@@ -1,5 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { LinguiReact, et } from "../Settings.jsx";
+import { et } from "../Settings.jsx";
+import { Trans } from "@lingui/react";
 export function PromptLibraryEmptyCreateButtonView({
   canAddNew,
   onAddClick,
@@ -9,15 +10,15 @@ export function PromptLibraryEmptyCreateButtonView({
   return <div className={"w-full max-w-md mx-auto px-4"}>
       {[<div className={"text-center mb-6"}>
           {[<h3 className={"text-xl font-bold text-gray-800 dark:text-white mb-2"}>
-              {<LinguiReact.O id={"Mr4Pln"} />}
+              {<Trans id={"Mr4Pln"} />}
             </h3>, <p className={"text-gray-500 dark:text-gray-400 text-sm"}>
-              {<LinguiReact.O id={"WiOE_C"} />}
+              {<Trans id={"WiOE_C"} />}
             </p>]}
         </div>, canAddNew || canBrowse ? <div className={"hidden sm:flex justify-center gap-2 mb-6"}>
             {[canAddNew ? <ThemedButton data-element-id={"prompt-library-empty-create-button"} onClick={onAddClick}>
-                  {<LinguiReact.O id={"fqLhAY"} />}
+                  {<Trans id={"fqLhAY"} />}
                 </ThemedButton> : null, canBrowse ? <ThemedButton data-element-id={"prompt-library-empty-browse-button"} onClick={onBrowseClick} theme={"slate"}>
-                  {<LinguiReact.O id={"YYt3fR"} />}
+                  {<Trans id={"YYt3fR"} />}
                 </ThemedButton> : null]}
           </div> : null, <div className={"grid grid-cols-1 sm:grid-cols-2 gap-2 mt-20"}>
           {et.map((e, a) => <div className={"bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-gray-100 dark:border-zinc-700 px-3 py-2.5 flex items-center gap-2"} key={a}>

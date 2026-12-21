@@ -1,7 +1,17 @@
 import { InlineErrorMessage } from "../../ui/InlineErrorMessage.jsx";
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
 import { TabBar } from "../../ui/TabBar.jsx";
-import { LinguiReact, w, SkillArchiveUtilitiesSection3, SkillArchiveUtilitiesSection2, ApiErrorTranslationsApi, ReactHotToast, DialogApi, SkillInstallationDialogSection5, SkillInstallationDialogSection3, SkillInstallationDialogSection2, SkillInstallationDialogApi } from "../SkillArchiveUploader.jsx";
+import { w } from "../SkillArchiveUploader.jsx";
+import { SkillInstallationDialog_f } from "../SkillInstallationDialog.jsx";
+import { SkillInstallationDialog_f4 } from "../SkillInstallationDialog.jsx";
+import { SkillInstallationDialog_f3 } from "../SkillInstallationDialog.jsx";
+import { SkillInstallationDialog_f2 } from "../SkillInstallationDialog.jsx";
+import { Dialog_f } from "../../Dialog.jsx";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.jsx";
+import { h as SkillArchiveUtilities_h } from "../SkillArchiveUtilities.jsx";
+import { handleFile, handleFile2 } from "../SkillArchiveUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import * as React from "react";
 import { SkillsZipFileInputView } from "./SkillsZipFileInputView.jsx";
 export function SkillsAddDialogView({
@@ -16,7 +26,7 @@ export function SkillsAddDialogView({
   let {
       i18n,
       _: S
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [C, O] = React.useState(w),
     [I, P] = React.useState(""),
     [file, setFile] = React.useState(null),
@@ -44,9 +54,9 @@ export function SkillsAddDialogView({
       if (!validating && !installing && (s ? !!githubUrl.trim() : !!file)) {
         setMessage(""), X(false), setValidating(true);
         try {
-          let e = s ? await onFetchFromGithub(githubUrl.trim()) : "SKILL.md" === file.name ? [await (0, SkillArchiveUtilitiesSection3.S)({
+          let e = s ? await onFetchFromGithub(githubUrl.trim()) : "SKILL.md" === file.name ? [await handleFile({
             file
-          })] : await (0, SkillArchiveUtilitiesSection3.x)({
+          })] : await handleFile2({
             file
           });
           if (!e?.length) throw Error(S({
@@ -54,8 +64,8 @@ export function SkillsAddDialogView({
           }));
           setCompletedNames(new Set()), setFailedName(null), setPreviews(e), setSelectedNames(new Set(e.map(e => e.catalogueEntry?.skill?.name).filter(Boolean)));
         } catch (error) {
-          if (setPreviews([]), setSelectedNames(new Set()), error?.code === SkillArchiveUtilitiesSection2.h && "function" == typeof onSignIn) return void X(true);
-          console.error("Skill validation failed", error), setMessage((0, ApiErrorTranslationsApi.f)({
+          if (setPreviews([]), setSelectedNames(new Set()), error?.code === SkillArchiveUtilities_h && "function" == typeof onSignIn) return void X(true);
+          console.error("Skill validation failed", error), setMessage(handleI18nMessage({
             i18n,
             message: error?.message
           }) || S({
@@ -94,7 +104,7 @@ export function SkillsAddDialogView({
             let a = s.catalogueEntry?.title || e || S({
                 id: "xFUrXM"
               }),
-              r = (0, ApiErrorTranslationsApi.f)({
+              r = handleI18nMessage({
                 i18n,
                 message: error?.message
               }) || S({
@@ -112,7 +122,7 @@ export function SkillsAddDialogView({
             return;
           }
         }
-        ReactHotToast.U.success(1 === t ? S({
+        toast.success(1 === t ? S({
           id: "eoMfA7"
         }) : S({
           id: "ijWJPx",
@@ -137,7 +147,7 @@ export function SkillsAddDialogView({
     }],
     en = er.find(e => e.id === C) || er[0],
     ei = previews.length > 0;
-  return <DialogApi.f data-element-id={"skills-add-dialog"} wide2={true} open={open} setOpen={() => {
+  return <Dialog_f data-element-id={"skills-add-dialog"} wide2={true} open={open} setOpen={() => {
     installing || setOpen(false);
   }} title={S({
     id: "StFqiS"
@@ -146,18 +156,18 @@ export function SkillsAddDialogView({
       id: "7sJZG3"
     })}>
           {[<p className={"text-sm text-slate-600 dark:text-slate-400"}>
-              {<LinguiReact.O id={"F_LM96"} components={{
+              {<Trans id={"F_LM96"} components={{
           0: <a data-element-id={"skills-add-format-docs-link"} href={"https://agentskills.io"} target={"_blank"} rel={"noopener noreferrer"} className={"text-blue-600 dark:text-blue-400 hover:underline"} />
         }} />}
             </p>, <TabBar data-element-id={"skills-add-source-tab"} tabList={er} selectedTab={en} setSelectedTab={e => {
         O(e.id), Y();
-      }} disabled={validating || installing} />, C === w ? <SkillInstallationDialogSection5.f url={I} setUrl={e => {
+      }} disabled={validating || installing} />, C === w ? <SkillInstallationDialog_f2 url={I} setUrl={e => {
         P(e), Y();
       }} disabled={validating || installing} /> : <SkillsZipFileInputView file={file} setFile={e => {
         setFile(e), Y();
       }} disabled={validating || installing} />, J ? <div data-element-id={"skills-add-sign-in-notice"} className={"flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-blue-500/10 px-3 py-2 text-sm text-blue-700 dark:text-blue-400"}>
-                {[<InfoCircleIcon className={"mt-0.5 h-4 w-4 shrink-0"} />, <p>{<LinguiReact.O id={"EMlHLP"} />}</p>]}
-              </div> : null, message ? <InlineErrorMessage message={message} /> : null, ei ? 1 === previews.length ? <SkillInstallationDialogSection3.f preview={previews[0]} /> : <SkillInstallationDialogSection2.f previews={previews} selectedNames={selectedNames} setSelectedNames={setSelectedNames} disabled={installing} installingName={installingName} completedNames={completedNames} failedName={failedName} /> : null, <SkillInstallationDialogApi.f hasPreviews={ei} canSubmit={Z} validating={validating} installing={installing} installCount={es.length} totalCount={previews.length} completedCount={completedNames.size} onCancel={() => setOpen(false)} onInstall={ea} onSignIn={J ? onSignIn : null} />]}
+                {[<InfoCircleIcon className={"mt-0.5 h-4 w-4 shrink-0"} />, <p>{<Trans id={"EMlHLP"} />}</p>]}
+              </div> : null, message ? <InlineErrorMessage message={message} /> : null, ei ? 1 === previews.length ? <SkillInstallationDialog_f3 preview={previews[0]} /> : <SkillInstallationDialog_f4 previews={previews} selectedNames={selectedNames} setSelectedNames={setSelectedNames} disabled={installing} installingName={installingName} completedNames={completedNames} failedName={failedName} /> : null, <SkillInstallationDialog_f hasPreviews={ei} canSubmit={Z} validating={validating} installing={installing} installCount={es.length} totalCount={previews.length} completedCount={completedNames.size} onCancel={() => setOpen(false)} onInstall={ea} onSignIn={J ? onSignIn : null} />]}
         </form>}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

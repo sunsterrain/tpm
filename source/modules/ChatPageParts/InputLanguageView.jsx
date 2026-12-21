@@ -1,6 +1,8 @@
 import { CopyContentButton } from "../ui/CopyContentButton.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Translation, ImageContentBlockApi, Highlight } from "../ChatPage.jsx";
+import { Highlight } from "../ChatPage.jsx";
+import { ImageContentBlock_f } from "../chat/ImageContentBlock.jsx";
+import { Trans } from "@lingui/react";
 export function InputLanguageView({
   input: input2,
   language
@@ -16,19 +18,19 @@ export function InputLanguageView({
                 {input2.task_description}
               </p> : null, <dl className={"grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2"}>
               {[n.length ? <ReactJsxRuntime.Fragment>
-                    {[<dt className={r}>{<Translation.O id={"sER-bs"} />}</dt>, <dd className={"flex min-w-0 flex-wrap gap-1.5"}>
-                        {n.map(e => <ImageContentBlockApi.f attachmentID={e} inline={true} key={e} />)}
+                    {[<dt className={r}>{<Trans id={"sER-bs"} />}</dt>, <dd className={"flex min-w-0 flex-wrap gap-1.5"}>
+                        {n.map(e => <ImageContentBlock_f attachmentID={e} inline={true} key={e} />)}
                       </dd>]}
                   </ReactJsxRuntime.Fragment> : null, a.length ? <ReactJsxRuntime.Fragment>
                     {[<dt className={r}>
-                        {"python" === language ? <Translation.O id={"IzOaIb"} /> : <Translation.O id={"o2Ucvk"} />}
+                        {"python" === language ? <Trans id={"IzOaIb"} /> : <Trans id={"o2Ucvk"} />}
                       </dt>, <dd className={"flex min-w-0 flex-wrap gap-1.5"}>
                         {a.map(e => <code className={"max-w-full break-all rounded bg-gray-100 px-1.5 py-0.5 text-gray-700 dark:bg-gray-800 dark:text-gray-200"} key={e}>
                             {e}
                           </code>)}
                       </dd>]}
                   </ReactJsxRuntime.Fragment> : null, "string" == typeof input2.session_id && input2.session_id ? <ReactJsxRuntime.Fragment>
-                    {[<dt className={r}>{<Translation.O id={"CqO9qC"} />}</dt>, <dd className={"min-w-0 break-all font-mono text-gray-700 dark:text-gray-200"}>
+                    {[<dt className={r}>{<Trans id={"CqO9qC"} />}</dt>, <dd className={"min-w-0 break-all font-mono text-gray-700 dark:text-gray-200"}>
                         {input2.session_id}
                       </dd>]}
                   </ReactJsxRuntime.Fragment> : null]}

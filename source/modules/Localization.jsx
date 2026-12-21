@@ -1,16 +1,9 @@
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"]
-};
-import { SupportedLocaleCatalogApi as SupportedLocaleCatalogApiImport } from "./data/SupportedLocaleCatalog.jsx";
-import { RuntimeEnvironmentSection1 as RuntimeEnvironmentSection1Import } from "./state/RuntimeEnvironment.jsx";
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "./state/RuntimeEnvironment.jsx";
-import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } from "./i18n/SiteLocaleAndPathUtilities.jsx";
-let LocalizationSection2;
+import { i18n } from "@lingui/core";
+import SupportedLocaleCatalog from "./data/SupportedLocaleCatalog.jsx";
+import { o as RuntimeEnvironment_o } from "./state/RuntimeEnvironment.jsx";
+import { RuntimeEnvironment_m } from "./state/RuntimeEnvironment.jsx";
+import SiteLocaleAndPathUtilities from "./i18n/SiteLocaleAndPathUtilities.jsx";
 let LocalizationApi;
-let LocalizationSection1;
-var LinguiCore = LinguiCoreImport;
-var SupportedLocaleCatalogApi = SupportedLocaleCatalogApiImport;
 let a = {
   dx: "de",
   lb: "de-LU"
@@ -18,7 +11,7 @@ let a = {
 let s = e => a[e] || e || "en";
 async function i(a) {
   try {
-    if (console.log("Load locale", a), SupportedLocaleCatalogApi.default.find(e => e.locale === a)) {
+    if (console.log("Load locale", a), SupportedLocaleCatalog.find(e => e.locale === a)) {
       let r = await (entries => ({
         import: key => entries[key].module()
       }))({
@@ -87,21 +80,16 @@ async function i(a) {
           module: () => import("./locales/SimplifiedChineseTranslations.jsx").then(m => m.SimplifiedChineseTranslationsApi)
         }
       }).import(`locale/${a}/messages.js`);
-      return LinguiCore.f.load(a, r.messages), LinguiCore.f.activate(a, s(a)), true;
+      return i18n.load(a, r.messages), i18n.activate(a, s(a)), true;
     }
     console.error("Locale not found", a);
   } catch (error) {
     console.error("Failed to load locale", a, error);
   }
 }
-LocalizationSection2 = {
-  f: s
-}, LocalizationApi = {
+LocalizationApi = {
   f: i
 };
-var RuntimeEnvironmentSection1 = RuntimeEnvironmentSection1Import;
-var RuntimeEnvironmentApi = RuntimeEnvironmentApiImport;
-var SiteLocaleAndPathUtilitiesApi = SiteLocaleAndPathUtilitiesApiImport;
 let d = ["utm_source", "utm_medium", "utm_campaign"];
 let c = "first_";
 let u = e => e.map(e => c + e);
@@ -146,14 +134,14 @@ let b = e => {
 let w = e => {
   if ("string" != typeof e || !e.startsWith("/")) return;
   let t = e.split(/[?#]/)[0].replace(/(.)\/+$/, "$1"),
-    r = (0, SiteLocaleAndPathUtilitiesApi.removeSiteLocaleFromPath)(t);
-  if (g.includes(t) || (0, SiteLocaleAndPathUtilitiesApi.isLocalizedMarketingPath)(r)) return t;
+    r = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(t);
+  if (g.includes(t) || (0, SiteLocaleAndPathUtilities.isLocalizedMarketingPath)(r)) return t;
   let a = y.find(({
     pattern
   }) => pattern.test(t));
   return a?.template || "/:other";
 };
-let v = () => (0, RuntimeEnvironmentApi.m)(window.location.origin) || (0, RuntimeEnvironmentSection1.o)();
+let v = () => RuntimeEnvironment_m(window.location.origin) || RuntimeEnvironment_o();
 let j = "tm_last_utm";
 let k = "tm_first_utm";
 let N = f[0];
@@ -209,121 +197,121 @@ let I = e => _({
   keys: [e]
 })?.[e];
 let T = new Map();
-LocalizationSection1 = {
-  K: () => {
-    let e, t;
-    if (!v()) return {};
-    let uRLSearchParams = new URLSearchParams(window.location.search),
-      a = (e = C(j), ((t = _({
-        input: Object.fromEntries(d.map(e => [e, A(e)])),
-        keys: d
-      })) && JSON.stringify(t) !== JSON.stringify(e) ? t : e) || E({
-        searchParams: uRLSearchParams,
-        keys: d
-      })),
-      s = I("ref") || E({
-        searchParams: uRLSearchParams,
-        keys: ["ref"]
-      })?.ref,
-      i = I(N);
-    return b({
-      ...a,
-      ...(s ? {
-        ref: s
-      } : {}),
-      ...Object.fromEntries(Object.entries(C(k) || {}).map(([e, t]) => [c + e, t])),
-      ...(i ? {
-        [N]: i
-      } : {}),
-      ...(() => {
-        try {
-          let e = JSON.parse(window.localStorage.getItem(p));
-          if (!e || "object" != typeof e) return {};
-          let date = new Date(e.ts),
-            r = "number" == typeof e.ts && !Number.isNaN(date.getTime());
-          return {
-            landing_page: w(e.landingPath),
-            landing_referrer: e.referrerHost,
-            ...(r ? {
-              landing_at: date.toISOString().slice(0, 10)
-            } : {})
-          };
-        } catch {
-          return {};
-        }
-      })()
-    }) || {};
-  },
-  p: () => {
-    var e;
-    if (!v()) return null;
-    let {
-      search
-    } = window.location;
-    if (T.has(search)) return T.get(search);
-    let uRLSearchParams = new URLSearchParams(search),
-      a = E({
-        searchParams: uRLSearchParams,
-        keys: d
-      }),
-      s = E({
-        searchParams: uRLSearchParams,
-        keys: ["ref"]
-      });
-    a && (e => {
-      S({
-        key: j,
-        value: JSON.stringify(e)
-      });
-      O();
+const Localization_K = () => {
+  let e, t;
+  if (!v()) return {};
+  let uRLSearchParams = new URLSearchParams(window.location.search),
+    a = (e = C(j), ((t = _({
+      input: Object.fromEntries(d.map(e => [e, A(e)])),
+      keys: d
+    })) && JSON.stringify(t) !== JSON.stringify(e) ? t : e) || E({
+      searchParams: uRLSearchParams,
+      keys: d
+    })),
+    s = I("ref") || E({
+      searchParams: uRLSearchParams,
+      keys: ["ref"]
+    })?.ref,
+    i = I(N);
+  return b({
+    ...a,
+    ...(s ? {
+      ref: s
+    } : {}),
+    ...Object.fromEntries(Object.entries(C(k) || {}).map(([e, t]) => [c + e, t])),
+    ...(i ? {
+      [N]: i
+    } : {}),
+    ...(() => {
       try {
-        Object.entries(e).forEach(([e, t]) => window.localStorage.setItem(e, t));
-      } catch {
-        O();
-      }
-      A(k) || S({
-        key: k,
-        value: JSON.stringify(e)
-      });
-    })(a), s && (S({
-      key: "ref",
-      value: e = s.ref
-    }), A(N) || S({
-      key: N,
-      value: e
-    })), (() => {
-      try {
-        if (window.localStorage.getItem(p)) return;
-        let e = (() => {
-          try {
-            let e = window.document.referrer ? new URL(window.document.referrer).hostname : "";
-            return e && e !== window.location.hostname ? e : null;
-          } catch {
-            return null;
-          }
-        })();
-        window.localStorage.setItem(p, JSON.stringify({
-          landingPath: w(window.location.pathname),
-          ts: Date.now(),
-          ...(e ? {
-            referrerHost: e
+        let e = JSON.parse(window.localStorage.getItem(p));
+        if (!e || "object" != typeof e) return {};
+        let date = new Date(e.ts),
+          r = "number" == typeof e.ts && !Number.isNaN(date.getTime());
+        return {
+          landing_page: w(e.landingPath),
+          landing_referrer: e.referrerHost,
+          ...(r ? {
+            landing_at: date.toISOString().slice(0, 10)
           } : {})
-        }));
+        };
       } catch {
-        return;
+        return {};
       }
-    })(), (() => {
-      try {
-        window.document.referrer && window.document.referrer !== window.location.origin + "/" && window.localStorage.setItem("referrer", window.document.referrer);
-      } catch {
-        return;
-      }
-    })();
-    let i = b({
-      ...a,
-      ...s
-    });
-    return T.set(search, i), i;
-  }
+    })()
+  }) || {};
 };
-export { LocalizationSection1, LocalizationApi, LocalizationSection2 };
+const Localization_p = () => {
+  var e;
+  if (!v()) return null;
+  let {
+    search
+  } = window.location;
+  if (T.has(search)) return T.get(search);
+  let uRLSearchParams = new URLSearchParams(search),
+    a = E({
+      searchParams: uRLSearchParams,
+      keys: d
+    }),
+    s = E({
+      searchParams: uRLSearchParams,
+      keys: ["ref"]
+    });
+  a && (e => {
+    S({
+      key: j,
+      value: JSON.stringify(e)
+    });
+    O();
+    try {
+      Object.entries(e).forEach(([e, t]) => window.localStorage.setItem(e, t));
+    } catch {
+      O();
+    }
+    A(k) || S({
+      key: k,
+      value: JSON.stringify(e)
+    });
+  })(a), s && (S({
+    key: "ref",
+    value: e = s.ref
+  }), A(N) || S({
+    key: N,
+    value: e
+  })), (() => {
+    try {
+      if (window.localStorage.getItem(p)) return;
+      let e = (() => {
+        try {
+          let e = window.document.referrer ? new URL(window.document.referrer).hostname : "";
+          return e && e !== window.location.hostname ? e : null;
+        } catch {
+          return null;
+        }
+      })();
+      window.localStorage.setItem(p, JSON.stringify({
+        landingPath: w(window.location.pathname),
+        ts: Date.now(),
+        ...(e ? {
+          referrerHost: e
+        } : {})
+      }));
+    } catch {
+      return;
+    }
+  })(), (() => {
+    try {
+      window.document.referrer && window.document.referrer !== window.location.origin + "/" && window.localStorage.setItem("referrer", window.document.referrer);
+    } catch {
+      return;
+    }
+  })();
+  let i = b({
+    ...a,
+    ...s
+  });
+  return T.set(search, i), i;
+};
+export { LocalizationApi };
+export { s as f };
+export { Localization_p, Localization_K };

@@ -1,5 +1,7 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { PluginIconApi, ChatUtilitiesApi } from "../Plugins.jsx";
+import "../Plugins.jsx";
+import { Lk as ChatUtilities_Lk } from "../ChatUtilities.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
 export function PluginsListItemView({
   plugin,
   isEditMode,
@@ -22,11 +24,11 @@ export function PluginsListItemView({
             {<LabeledCheckbox data-element-id={"plugins-list-item-checkbox"} checked={isSelected} disabled={m} onChange={() => {}} />}
           </span> : null, <span className={"flex flex-row items-center justify-start gap-2 min-w-0 flex-1"}>
           {[<span className={"flex items-center justify-center w-4 h-4 text-base flex-shrink-0"}>
-              {<PluginIconApi.f plugin={plugin} />}
+              {<PluginIcon_f plugin={plugin} />}
             </span>, <span className={"text-sm text-slate-900 dark:text-white transition-colors truncate"}>
               {plugin.title}
             </span>]}
-        </span>, isBulkActionMode ? null : enabledPluginsMap[plugin.id]?.enabled ? plugin.mcpHttpPlugin ? getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" || "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType ? <span className={"w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0"} /> : <span className={"w-2 h-2 bg-orange-500 rounded-full shrink-0"} /> : plugin.isOrgPlugin && plugin.isServerPlugin || (0, ChatUtilitiesApi.Lk)(plugin, {
+        </span>, isBulkActionMode ? null : enabledPluginsMap[plugin.id]?.enabled ? plugin.mcpHttpPlugin ? getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" || "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType ? <span className={"w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0"} /> : <span className={"w-2 h-2 bg-orange-500 rounded-full shrink-0"} /> : plugin.isOrgPlugin && plugin.isServerPlugin || ChatUtilities_Lk(plugin, {
       userPluginSettings
     }) ? <span className={"w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0"} /> : <span className={"w-2 h-2 bg-red-500 rounded-full shrink-0"} /> : <span className={"w-2 h-2 bg-gray-500 rounded-full shrink-0"} />]}
     </button>;

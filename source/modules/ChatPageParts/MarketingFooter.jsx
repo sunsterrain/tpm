@@ -1,6 +1,15 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { Translation, SiteLocaleHookApi, ReactHotToast, ApiErrorTranslationsApi, TeamPromotionPanelApi, LandingSpacer, xa, ApplicationConstantsApi, SiteLocaleHookSection1, ReactIconsLargeSolidPackApi, ChatUtilitiesApi, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl } from "../ChatPage.jsx";
+import { LandingSpacer, xa, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl } from "../ChatPage.jsx";
+import { LT as ChatUtilities_LT } from "../ChatUtilities.jsx";
+import { ReactIconsLargeSolidPack_H } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { SiteLocaleHook_f2 } from "../i18n/SiteLocaleHook.jsx";
+import { ApplicationConstants_I } from "../state/ApplicationConstants.jsx";
+import { TeamPromotionPanel_f } from "../marketing/TeamPromotionPanel.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { SiteLocaleHook_f } from "../i18n/SiteLocaleHook.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
@@ -19,11 +28,11 @@ export function MarketingFooter({
     {
       i18n,
       _: f
-    } = (0, Translation.z)(),
+    } = useLingui(),
     {
       localizeHref,
       rememberPageLocale
-    } = (0, SiteLocaleHookApi.f)(),
+    } = SiteLocaleHook_f(),
     v = async e => {
       if (e.preventDefault(), !r && o) try {
         l(true);
@@ -40,7 +49,7 @@ export function MarketingFooter({
         if (!e.ok) {
           l(false);
           let t = await e.json();
-          ReactHotToast.U.error((0, ApiErrorTranslationsApi.f)({
+          toast.error(handleI18nMessage({
             i18n,
             message: t.userMessage
           }) || f({
@@ -50,13 +59,13 @@ export function MarketingFooter({
           });
           return;
         }
-        l(false), i(""), ReactHotToast.U.success(f({
+        l(false), i(""), toast.success(f({
           id: "hIaynT"
         }), {
           duration: 5e3
         });
       } catch (error) {
-        console.error("Error subscribing to newsletter:", error), l(false), ReactHotToast.U.error(f({
+        console.error("Error subscribing to newsletter:", error), l(false), toast.error(f({
           id: "kXRNtI"
         }), {
           duration: 5e3
@@ -66,27 +75,27 @@ export function MarketingFooter({
       }
     };
   return <ReactJsxRuntime.Fragment>
-      {[showTeamAdCTA ? <TeamPromotionPanelApi.f /> : null, showBuyCTA ? <ReactJsxRuntime.Fragment>
+      {[showTeamAdCTA ? <TeamPromotionPanel_f /> : null, showBuyCTA ? <ReactJsxRuntime.Fragment>
             {[<LandingSpacer />, <section className={"max-w-5xl px-4 sm:px-6 mx-auto"}>
                 {<div className={"overflow-hidden relative bg-neutral-900 p-6 sm:p-16 rounded-3xl"}>
                     {[<div className={"z-10 relative grid grid-cols-1 md:grid-cols-5 gap-6"}>
                         {[<div className={"md:col-span-3 space-y-5"}>
                             {[<h2 className={"md:text-start text-4xl sm:text-5xl tracking-tight font-medium text-white"}>
-                                {<Translation.O id={"1q5uLv"} components={{
+                                {<Trans id={"1q5uLv"} components={{
                   0: <span className={"inline-block"} />
                 }} />}
                               </h2>, <div className={"justify-center md:justify-start flex items-center gap-2"}>
                                 {[<ThemedButton data-element-id={"page-footer-buy-license-button"} onClick={() => {
                   rememberPageLocale(), handleBuyLicenseKey?.();
                 }} className={"group w-fit"}>
-                                    {<Translation.O id={"Wc4YZZ"} />}
+                                    {<Trans id={"Wc4YZZ"} />}
                                   </ThemedButton>, handleTryForFree ? <ThemedButton data-element-id={"page-footer-try-free-button"} onClick={handleTryForFree} className={"group w-fit"} theme={"white"}>
-                                      {<Translation.O id={"XjMylT"} />}
+                                      {<Trans id={"XjMylT"} />}
                                     </ThemedButton> : null]}
                               </div>]}
                           </div>, <div className={"md:col-span-2 flex flex-col gap-2 lg:gap-4"}>
                             {[<p className={"text-start text-sm text-slate-200"}>
-                                {<Translation.O id={"1eJWrj"} />}
+                                {<Trans id={"1eJWrj"} />}
                               </p>, <form data-element-id={"page-footer-newsletter-form"} onSubmit={v} className={"flex flex-wrap gap-2 items-center w-full"}>
                                 {[<input data-element-id={"page-footer-newsletter-email-input"} className={"w-full sm:flex-1 sm:min-w-0 placeholder:text-sm block rounded-lg bg-neutral-800 text-white px-3.5 py-2 shadow-sm border border-slate-600 placeholder:text-slate-300 focus:outline-blue-600 focus:outline-offset-0 focus:border-transparent focus:ring-0 sm:leading-6"} placeholder={f({
                   id: "C3nD_1"
@@ -118,7 +127,7 @@ export function MarketingFooter({
                                     </span>]}
                                 </span>]}
                             </div>, <p className={"text-start text-gray-300 text-sm"}>
-                              {<Translation.O id={"Y5Q-jJ"} />}
+                              {<Trans id={"Y5Q-jJ"} />}
                             </p>]}
                         </div>, <ul className={"relative z-10 flex flex-row items-center"}>
                           {xa.map(e => <li className={"-ms-2"} key={e.name}>
@@ -127,23 +136,23 @@ export function MarketingFooter({
                                 </a>, <span className={"sr-only"}>{e.name}</span>]}
                             </li>)}
                         </ul>, <ul className={"flex items-center gap-2"}>
-                          {ApplicationConstantsApi.I.map(e => <li className={"h-14 w-14 aspect-square"} key={e.name}>
-                              {<SiteLocaleHookSection1.f alt={e.name} src={e.link} className={"block h-14 w-14 aspect-square shrink-0"} />}
+                          {ApplicationConstants_I.map(e => <li className={"h-14 w-14 aspect-square"} key={e.name}>
+                              {<SiteLocaleHook_f2 alt={e.name} src={e.link} className={"block h-14 w-14 aspect-square shrink-0"} />}
                             </li>)}
                         </ul>, <ul className={"flex flex-col gap-4"}>
                           {[<li>
                               {<span className={"flex items-center justify-start text-yellow-400"}>
-                                  {[...[,,,,,].keys()].map(e => <ReactIconsLargeSolidPackApi.H className={"h-4 w-4 shrink-0"} key={e} />)}
+                                  {[...[,,,,,].keys()].map(e => <ReactIconsLargeSolidPack_H className={"h-4 w-4 shrink-0"} key={e} />)}
                                 </span>}
-                            </li>, ChatUtilitiesApi.LT.map(({
+                            </li>, ChatUtilities_LT.map(({
                 name,
                 stars,
                 smallLogo
               }) => <li className={"flex items-center gap-2 text-sm cursor-default"} key={name}>
                                 {[<span className={"block w-5 shrink-0"}>
-                                    {<SiteLocaleHookSection1.f src={smallLogo} className={"block w-full h-full"} />}
+                                    {<SiteLocaleHook_f2 src={smallLogo} className={"block w-full h-full"} />}
                                   </span>, <p>
-                                    {<Translation.O id={"uTy7Fp"} values={{
+                                    {<Trans id={"uTy7Fp"} values={{
                     stars,
                     name
                   }} />}
@@ -219,14 +228,14 @@ export function MarketingFooter({
                     </div>]}
                 </div>, <div className={"border-t border-gray-700 pt-8 gap-2 flex flex-col md:flex-row justify-between items-center"}>
                   {[<MarketingLanguageSwitcherView tone={"dark"} anchor={"top start"} />, <p className={"text-gray-300 text-sm"}>
-                      {<Translation.O id={"M3uJX7"} values={{
+                      {<Trans id={"M3uJX7"} values={{
               currentYear: xl
             }} />}
                     </p>, <a data-element-id={"page-footer-status-link"} target={"_blank"} href={"https://status.typingmind.ai/"} className={"flex items-center gap-2"}>
                       {[<span className={"relative flex h-2 w-2"}>
                           {[<span className={"animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"} />, <span className={"relative inline-flex rounded-full h-2 w-2 bg-green-500"} />]}
                         </span>, <span className={"text-gray-300 text-sm"}>
-                          {<Translation.O id={"UQbwrz"} />}
+                          {<Trans id={"UQbwrz"} />}
                         </span>]}
                     </a>]}
                 </div>]}

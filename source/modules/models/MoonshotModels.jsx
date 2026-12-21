@@ -348,8 +348,5 @@ t.exports = [{
   maxOutputTokens: 16384,
   externalImageURLSupported: false
 }];
-const MoonshotModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { MoonshotModelsApi };
+const MoonshotModels = t.exports;
+export { MoonshotModels as default };

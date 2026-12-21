@@ -26,7 +26,12 @@ import { BookIcon } from "../icons/BookIcon.jsx";
 import { SunIcon } from "../icons/SunIcon.jsx";
 import { SlidersIcon } from "../icons/SlidersIcon.jsx";
 import { ShuffleIcon } from "../icons/ShuffleIcon.jsx";
-import { FillSecondaryfillView, ChatStorageSection14, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, EditChatAndExternalLinkIconsSection1, ChatStorageSection10 } from "../ChatPage.jsx";
+import { FillSecondaryfillView } from "../ChatPage.jsx";
+import { ChatStorage_f7 } from "../ChatStorage.jsx";
+import { EditChatAndExternalLinkIcons_f2 } from "../icons/EditChatAndExternalLinkIcons.jsx";
+import { ClockSearchAndUtilityIcons_f7 } from "../icons/ClockSearchAndUtilityIcons.jsx";
+import { ClockSearchAndUtilityIcons_f5 } from "../icons/ClockSearchAndUtilityIcons.jsx";
+import { ChatStorage_f3 } from "../ChatStorage.jsx";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { CoinsIcon } from "./CoinsIcon.jsx";
 export function createPricingSections() {
@@ -368,7 +373,7 @@ export function createPricingSections() {
         id: "EoOcHi"
       }
     }, {
-      icon: ChatStorageSection14.f,
+      icon: ChatStorage_f3,
       label: {
         id: "xmOWeB"
       }
@@ -378,7 +383,7 @@ export function createPricingSections() {
         id: "qrGXFr"
       }
     }, {
-      icon: ClockSearchAndUtilityIconsSection3.f,
+      icon: ClockSearchAndUtilityIcons_f5,
       label: {
         id: "LrKaMn"
       }
@@ -417,7 +422,7 @@ export function createPricingSections() {
       id: "IGC4FI"
     },
     items: [{
-      icon: ClockSearchAndUtilityIconsSection1.f,
+      icon: ClockSearchAndUtilityIcons_f7,
       label: {
         id: "7Tn40S"
       }
@@ -432,7 +437,7 @@ export function createPricingSections() {
         id: "f0-Mj2"
       }
     }, {
-      icon: EditChatAndExternalLinkIconsSection1.f,
+      icon: EditChatAndExternalLinkIcons_f2,
       label: {
         id: "cD3VwM"
       }
@@ -463,7 +468,7 @@ export function createPricingSections() {
         id: "NpbAn7"
       }
     }, {
-      icon: ChatStorageSection10.f,
+      icon: ChatStorage_f7,
       label: {
         id: "cdWY-d"
       }

@@ -1,4 +1,6 @@
-import { JsCookie, ToolboxSection2 } from "../ChatUtilities.jsx";
+import "../ChatUtilities.jsx";
+import { handlePathInit2 } from "../Toolbox.jsx";
+import JsCookieJsCookie from "js-cookie";
 export async function uploadChatFile({
   file,
   onProgress = () => {},
@@ -15,7 +17,7 @@ export async function uploadChatFile({
     error: "empty_file",
     errorMessage: `File "${file.name}" is empty (zero bytes). Please select a valid file.`
   };
-  let u = JsCookie.f.get("typingmindcloud_token") || JsCookie.f.get("org_token");
+  let u = JsCookieJsCookie.get("typingmindcloud_token") || JsCookieJsCookie.get("org_token");
   if (!u) return {
     error: "not_authenticated",
     errorMessage: "Cloud Sync account not found. Please log in and try again."
@@ -40,7 +42,7 @@ export async function uploadChatFile({
       }),
       signal
     };
-    s = uploadEndpoint ? await fetch(uploadEndpoint, t) : await (0, ToolboxSection2.f)({
+    s = uploadEndpoint ? await fetch(uploadEndpoint, t) : await handlePathInit2({
       path: "/api/sync-v2/blobs",
       init: t
     });

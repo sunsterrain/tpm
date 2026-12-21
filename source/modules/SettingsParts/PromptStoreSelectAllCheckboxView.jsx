@@ -1,6 +1,12 @@
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { LinguiReact, H, InteractionHooksApi, BuiltInAgentRegistryApi, LinguiCore, ClockSearchAndUtilityIconsSection1, ChatStorageSection13 } from "../Settings.jsx";
+import { H } from "../Settings.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import { ClockSearchAndUtilityIcons_f7 } from "../icons/ClockSearchAndUtilityIcons.jsx";
+import { BuiltInAgentRegistry_D } from "../agents/BuiltInAgentRegistry.jsx";
+import { InteractionHooks_k } from "../ui/InteractionHooks.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { TagFilterMenuButtonView } from "./TagFilterMenuButtonView.jsx";
 export function PromptStoreSelectAllCheckboxView({
@@ -8,10 +14,10 @@ export function PromptStoreSelectAllCheckboxView({
 }) {
   let {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     s = React.useMemo(() => H(i18n.locale), [i18n.locale]),
     [n, r] = React.useState(""),
-    l = (0, InteractionHooksApi.k)(n, 300),
+    l = InteractionHooks_k(n, 300),
     [tagsForFilter, setTagsForFilter] = React.useState([]),
     p = React.useMemo(() => {
       let e = new Map();
@@ -24,7 +30,7 @@ export function PromptStoreSelectAllCheckboxView({
       }), Array.from(e.values()).sort((e, t) => e.name.localeCompare(t.name));
     }, [s]),
     h = React.useMemo(() => {
-      let e = (0, BuiltInAgentRegistryApi.D)(s, l);
+      let e = BuiltInAgentRegistry_D(s, l);
       return tagsForFilter.length > 0 && (e = e.filter(e => tagsForFilter.some(t => t.id === e.tag))), e;
     }, [l, s, tagsForFilter]),
     [m, g] = React.useState([]),
@@ -32,12 +38,12 @@ export function PromptStoreSelectAllCheckboxView({
   return <div className={"space-y-6 min-h-[450px]"}>
       {[f ? <div className={"flex items-center justify-between flex-wrap gap-4"}>
             {[<div className={"flex items-center justify-center gap-4 flex-shrink-0"}>
-                {[<LabeledCheckbox data-element-id={"prompt-store-select-all-checkbox"} checked={m?.length === h?.length} onChange={() => g(m?.length === h?.length ? [] : h.map(e => e.id))} label={LinguiCore.f._({
+                {[<LabeledCheckbox data-element-id={"prompt-store-select-all-checkbox"} checked={m?.length === h?.length} onChange={() => g(m?.length === h?.length ? [] : h.map(e => e.id))} label={CoreI18n._({
           id: "mCB6Je"
         })} />, m.length ? <button data-element-id={"prompt-store-clear-selection-button"} onClick={() => {
           g([]);
         }} className={"text-blue-600 dark:text-blue-500 font-semibold hover:underline"}>
-                      {<LinguiReact.O id={"UK3fsk"} values={{
+                      {<Trans id={"UK3fsk"} values={{
             0: m.length
           }} />}
                     </button> : null]}
@@ -46,27 +52,27 @@ export function PromptStoreSelectAllCheckboxView({
           onSelected(m), g([]), w(false);
         }} type={"button"} className={"inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"} disabled={0 === m.length}>
                     {["→", <span>
-                        {[<LinguiReact.O id={"UCDdDm"} />, " (", m.length, ")"]}
+                        {[<Trans id={"UCDdDm"} />, " (", m.length, ")"]}
                       </span>]}
                   </button>, <button data-element-id={"prompt-store-cancel-selection-button"} onClick={() => {
           g([]), w(false);
         }} type={"button"} className={"inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"}>
-                    {<span>{<LinguiReact.O id={"OfhWJH"} />}</span>}
+                    {<span>{<Trans id={"OfhWJH"} />}</span>}
                   </button>]}
               </div>]}
           </div> : <div className={"flex sm:items-center sm:justify-between gap-3 sm:gap-2 flex-col sm:flex-row"}>
             {[<button data-element-id={"prompt-store-select-multiple-button"} onClick={() => w(true)} className={"w-fit text-blue-600 dark:text-blue-500 font-semibold hover:underline flex items-center justify-center gap-2"}>
-                {[<ChecklistIcon className={"w-4 h-4"} />, <LinguiReact.O id={"MZXtNc"} />]}
+                {[<ChecklistIcon className={"w-4 h-4"} />, <Trans id={"MZXtNc"} />]}
               </button>, <div className={"w-full sm:w-fit flex items-center justify-center gap-2"}>
                 {[<div className={"w-full antialiased rounded-xl relative h-11 flex items-center"}>
-                    {[<input data-element-id={"prompt-store-search-input"} type={"search"} className={"bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"} placeholder={LinguiCore.f._({
+                    {[<input data-element-id={"prompt-store-search-input"} type={"search"} className={"bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"} placeholder={CoreI18n._({
             id: "z-mgCt"
-          })} value={n} onChange={e => r(e.target.value)} />, <ClockSearchAndUtilityIconsSection1.f className={"h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400"} />]}
+          })} value={n} onChange={e => r(e.target.value)} />, <ClockSearchAndUtilityIcons_f7 className={"h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400"} />]}
                   </div>, <TagFilterMenuButtonView allTags={p} tagsForFilter={tagsForFilter} setTagsForFilter={setTagsForFilter} panelClassName={"!w-64"} />]}
               </div>]}
           </div>, <div className={"overflow-auto my-2 @container"}>
           {[n && 0 === h.length ? <div className={"text-center text-slate-600 dark:text-slate-400 text-base"}>
-                {<LinguiReact.O id={"KaEIDi"} />}
+                {<Trans id={"KaEIDi"} />}
               </div> : null, <div className={"grid @[750px]:grid-cols-2 gap-4"}>
               {h.map(o => {
           let {
@@ -81,7 +87,7 @@ export function PromptStoreSelectAllCheckboxView({
               }} className={"line-clamp-1"}>
                             {o.prompt}
                           </p>, <div className={"flex flex-wrap items-center gap-1 text-slate-600 dark:text-slate-400 text-xs leading-5"}>
-                            {<LinguiReact.O id={"L6Cyx4"} values={{
+                            {<Trans id={"L6Cyx4"} values={{
                   promptTag: tag
                 }} />}
                           </div>]}
@@ -89,10 +95,10 @@ export function PromptStoreSelectAllCheckboxView({
               m.includes(o.id) ? g(e => e.filter(e => e !== o.id)) : g(e => [...e, o.id]);
             }} /> : <button data-element-id={"prompt-store-prompt-add-button"} data-element-key={o.id} onClick={() => {
               onSelected([o.id]), g([]);
-            }} data-tooltip-id={"global"} data-tooltip-content={LinguiCore.f._({
+            }} data-tooltip-id={"global"} data-tooltip-content={CoreI18n._({
               id: "m16xKo"
             })} className={"h-fit inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-600/80 active:bg-green-600/75 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 disabled:bg-gray-400 gap-2"}>
-                          {<ChatStorageSection13.f />}
+                          {<ChatStorage_f4 />}
                         </button>]}
                   </div>;
         })}

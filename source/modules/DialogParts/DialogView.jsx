@@ -1,6 +1,6 @@
-import { ReactIcons } from "../Dialog.jsx";
+import { GenIcon } from "react-icons";
 export function DialogView(t) {
-  return (0, ReactIcons.f)({
+  return GenIcon({
     tag: "svg",
     attr: {
       viewBox: "0 0 24 24"

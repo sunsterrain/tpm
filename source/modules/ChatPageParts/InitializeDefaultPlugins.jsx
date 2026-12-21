@@ -1,18 +1,22 @@
-import { useEnabledPluginsMap3, usePluginsFilled, InstalledPluginsHookApi, useUserPluginSettings2, ChatRuntimeContextApi, ChatUtilitiesApi, ToolboxSection6, BuiltInPluginCatalogApi } from "../ChatPage.jsx";
+import { useEnabledPluginsMap3, usePluginsFilled, useUserPluginSettings2, ToolboxSection6 } from "../ChatPage.jsx";
+import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
+import { getProviderTools } from "../ChatUtilities.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { InstalledPluginsHook_f } from "../plugins/InstalledPluginsHook.jsx";
 import * as React from "react";
 export function InitializeDefaultPlugins() {
   let [enabledPluginsMap3, setEnabledPluginsMap3] = useEnabledPluginsMap3({}),
     [pluginsFilled, setPluginsFilled] = usePluginsFilled(false),
-    [n, i, r] = (0, InstalledPluginsHookApi.f)(null),
+    [n, i, r] = InstalledPluginsHook_f(null),
     [userPluginSettings2, setUserPluginSettings2] = useUserPluginSettings2({}),
     {
       managed
-    } = (0, ChatRuntimeContextApi.s)().serverHostConfig;
+    } = ChatRuntimeContext_s().serverHostConfig;
   return React.useEffect(() => {
     if (!managed && r && null !== n) try {
       if (setEnabledPluginsMap3((e = {}) => {
         let t = {},
-          s = (0, ChatUtilitiesApi.getProviderTools)().find(e => "PROVIDER_WEB_SEARCH" === e.providerToolID);
+          s = getProviderTools().find(e => "PROVIDER_WEB_SEARCH" === e.providerToolID);
         return (s && void 0 === e[s.id] && (t[s.id] = {
           enabled: true
         }), ToolboxSection6.f.turnedOnByDefault && void 0 === e[ToolboxSection6.f.id] && (t[ToolboxSection6.f.id] = {
@@ -23,7 +27,7 @@ export function InitializeDefaultPlugins() {
         } : e;
       }), pluginsFilled) return;
       let e = Object.keys(userPluginSettings2 || {}),
-        n = BuiltInPluginCatalogApi.default.filter(t => t.preInstalled || e.includes(t.id));
+        n = BuiltInPluginCatalog.filter(t => t.preInstalled || e.includes(t.id));
       i(e => [...n, ...e].filter((e, t, s) => s.findIndex(t => t.uuid === e.uuid) === t)), setPluginsFilled(true);
     } catch (error) {
       console.error(error);

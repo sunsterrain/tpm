@@ -1,6 +1,12 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { LinguiReact, tE, e9, UuidUtilitiesApi, UsageLimitUtilitiesSection1, tT, PromptTagsInputApi, handleTagsOrgUserGroups, e8, ReactIconsLargeSolidPackApi, DialogApi } from "../Agents.jsx";
+import { tE, e9, tT, handleTagsOrgUserGroups, e8 } from "../Agents.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { ReactIconsLargeSolidPack_B } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { PromptTagsInput_f } from "../agents/PromptTagsInput.jsx";
+import { Q as UsageLimitUtilities_Q, UsageLimitUtilities_k2, UsageLimitUtilities_A } from "../providers/UsageLimitUtilities.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AdminLimitsRulesetFormView } from "./AdminLimitsRulesetFormView.jsx";
@@ -18,7 +24,7 @@ export function AdminLimitsAssignedLimitItemView({
   let {
       i18n,
       _: m
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [group, setGroup] = React.useState(false),
     [g, f] = React.useState([]),
     [b, v] = React.useState(false),
@@ -52,8 +58,8 @@ export function AdminLimitsAssignedLimitItemView({
     }, []),
     S = React.useCallback(e => {
       setLimits(t => [...t, {
-        id: (0, UuidUtilitiesApi.f)(),
-        limitGroupID: e || g.find(UsageLimitUtilitiesSection1.Q).id,
+        id: UuidUtilities_f2(),
+        limitGroupID: e || g.find(UsageLimitUtilities_Q).id,
         appliedRule: "all",
         userTags: []
       }]);
@@ -68,19 +74,19 @@ export function AdminLimitsAssignedLimitItemView({
                           {[<div>
                               {[<div className={"flex items-center justify-between gap-2 mb-2"}>
                                   {[<div className={"font-semibold mb-1"}>
-                                      {[<LinguiReact.O id={"8j0gVU"} values={{
+                                      {[<Trans id={"8j0gVU"} values={{
                     limitNumber: a + 1
                   }} />, ":"]}
                                     </div>, <ConfirmationButton data-element-id={"admin-limits-assigned-limit-delete-button"} disabled={b || disabled} onConfirmed={() => {
                   setLimits(t => t.filter(t => t.id !== e.id));
                 }} className={"text-red-500 font-semibold hover:underline"}>
-                                      {<LinguiReact.O id={"t_YqKh"} />}
+                                      {<Trans id={"t_YqKh"} />}
                                     </ConfirmationButton>]}
                                 </div>, <select data-element-id={"admin-limits-assigned-limit-ruleset-select"} disabled={b || disabled} className={"w-full border border-gray-300 rounded-md shadow-sm py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"} value={e.limitGroupID} onChange={s => {
                 let value = s.target.value;
                 if (value) {
                   if (value === tT) return void setGroup({
-                    name: (0, UsageLimitUtilitiesSection1.k)(g),
+                    name: UsageLimitUtilities_k2(g),
                     rules: [],
                     forLimitID: e.id
                   });
@@ -90,7 +96,7 @@ export function AdminLimitsAssignedLimitItemView({
                   }));
                 }
               }}>
-                                  {[(0, UsageLimitUtilitiesSection1.A)({
+                                  {[UsageLimitUtilities_A({
                   limitGroups: g,
                   limit: e,
                   i18n
@@ -103,7 +109,7 @@ export function AdminLimitsAssignedLimitItemView({
                                     </option>]}
                                 </select>]}
                             </div>, <div className={"font-semibold mb-1 mt-4"}>
-                              {<LinguiReact.O id={"LAoKgo"} />}
+                              {<Trans id={"LAoKgo"} />}
                             </div>, <select data-element-id={"admin-limits-assigned-limit-target-select"} disabled={b || disabled} className={"w-full border border-gray-300 rounded-md shadow-sm py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"} value={e.appliedRule} onChange={s => {
               let value = s.target.value;
               setLimits(t => t.map(t => t.id !== e.id ? t : {
@@ -127,9 +133,9 @@ export function AdminLimitsAssignedLimitItemView({
                                 </option>]}
                             </select>, "all" !== e.appliedRule && <ReactJsxRuntime.Fragment>
                                 {[<div className={"font-semibold mb-1 mt-4"}>
-                                    {<LinguiReact.O id={"or5TTa"} />}
+                                    {<Trans id={"or5TTa"} />}
                                   </div>, <div className={"relative z-10"}>
-                                    {<PromptTagsInputApi.f data-element-id={"admin-limits-assigned-limit-user-groups-input"} disabled={b || disabled} tags={handleTagsOrgUserGroups({
+                                    {<PromptTagsInput_f data-element-id={"admin-limits-assigned-limit-user-groups-input"} disabled={b || disabled} tags={handleTagsOrgUserGroups({
                   tags: e.userTags,
                   orgUserGroups
                 })} setTags={s => {
@@ -144,24 +150,24 @@ export function AdminLimitsAssignedLimitItemView({
                   id: "k8Mebo"
                 })} />}
                                   </div>, !orgUserGroups?.length && <p className={"text-red-500 text-sm mt-1"}>
-                                      {<LinguiReact.O id={"tn6Mst"} />}
+                                      {<Trans id={"tn6Mst"} />}
                                     </p>, e8(e) ? <p className={"text-sm text-red-600 dark:text-red-400 mt-1"}>
-                                      {<LinguiReact.O id={"qX6B6e"} />}
+                                      {<Trans id={"qX6B6e"} />}
                                     </p> : null]}
                               </ReactJsxRuntime.Fragment>]}
                         </div>)}
                     </div>, <div>
                     {<button data-element-id={"admin-limits-assigned-limit-add-button"} disabled={b || disabled} onClick={() => {
-            g.some(UsageLimitUtilitiesSection1.Q) ? S() : setGroup({
-              name: (0, UsageLimitUtilitiesSection1.k)(g),
+            g.some(UsageLimitUtilities_Q) ? S() : setGroup({
+              name: UsageLimitUtilities_k2(g),
               rules: []
             });
           }} className={"text-blue-500 font-semibold flex items-center justify-center gap-1 hover:underline"}>
-                        {[<ReactIconsLargeSolidPackApi.B className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"qtYf-J"} />}</span>]}
+                        {[<ReactIconsLargeSolidPack_B className={"w-4 h-4"} />, <span>{<Trans id={"qtYf-J"} />}</span>]}
                       </button>}
                   </div>]}
               </div>}
-          </div>, <DialogApi.f data-element-id={"admin-limits-assigned-limit-new-ruleset-dialog"} open={!!group} setOpen={() => {
+          </div>, <Dialog_f data-element-id={"admin-limits-assigned-limit-new-ruleset-dialog"} open={!!group} setOpen={() => {
       setGroup(null);
     }} max={true} showCloseButton={false}>
             {group && <AdminLimitsRulesetFormView group={group} onSaved={e => {
@@ -172,6 +178,6 @@ export function AdminLimitsAssignedLimitItemView({
       }} onCancel={() => {
         setGroup(null);
       }} className={"!border-none !shadow-none !p-0"} />}
-          </DialogApi.f>]}
+          </Dialog_f>]}
       </ReactJsxRuntime.Fragment>;
 }

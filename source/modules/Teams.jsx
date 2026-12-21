@@ -1,12 +1,10 @@
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import { TeamPromotionPanelApi as TeamPromotionPanelApiImport } from "./marketing/TeamPromotionPanel.jsx";
+import "react/jsx-runtime";
+import { TeamPromotionPanel_f } from "./marketing/TeamPromotionPanel.jsx";
 let TeamsApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport,
-  TeamPromotionPanelApi = TeamPromotionPanelApiImport;
+function Teams({}) {
+  return <div className={"h-screen overflow-y-auto"}>{<TeamPromotionPanel_f inApp={true} />}</div>;
+}
 TeamsApi = {
-  default: function ({}) {
-    return <div className={"h-screen overflow-y-auto"}>{<TeamPromotionPanelApi.f inApp={true} />}</div>;
-  }
+  default: Teams
 };
 export { TeamsApi };

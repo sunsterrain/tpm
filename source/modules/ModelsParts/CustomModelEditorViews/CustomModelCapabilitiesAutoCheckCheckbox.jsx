@@ -1,5 +1,8 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { E, LinguiReact, ChatUtilitiesApi, ReactIconsMediumPackApi } from "../../Models.jsx";
+import { E } from "../../Models.jsx";
+import { ReactIconsMediumPack_D } from "../../icons/ReactIconsMediumPack.jsx";
+import { providerToolDefinitions } from "../../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
 export function renderCustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,
@@ -39,7 +42,7 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
     })} />, <div className={"space-y-6"}>
                             {[<div>
                                 {[<h4 className={E}>
-                                    {<LinguiReact.O id={"PpZkda"} />}
+                                    {<Trans id={"PpZkda"} />}
                                   </h4>, <div className={"mt-3 space-y-3"}>
                                     {[tD({
             key: "systemMessageSupported",
@@ -134,12 +137,12 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
                               </div>, <div className={"pt-2"}>
                                 {[<div className={"flex items-center justify-between"}>
                                     {<h4 className={E}>
-                                        {<LinguiReact.O id={"auvYlS"} />}
+                                        {<Trans id={"auvYlS"} />}
                                       </h4>}
                                   </div>, <p className={"mt-1 text-xs text-gray-600 dark:text-gray-400"}>
-                                    {<LinguiReact.O id={"Gb8AS4"} />}
+                                    {<Trans id={"Gb8AS4"} />}
                                   </p>, <div className={"mt-3 space-y-3"}>
-                                    {ChatUtilitiesApi.LI.map(e => tD({
+                                    {providerToolDefinitions.map(e => tD({
             key: e.id,
             enabled: eJ.includes(e.id),
             setEnabled: () => {
@@ -153,7 +156,7 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
                               </div>, <div className={"pt-2"}>
                                 {[<div className={"flex items-center gap-2"}>
                                     {<h4 className={E}>
-                                        {<LinguiReact.O id={"sl-bjT"} />}
+                                        {<Trans id={"sl-bjT"} />}
                                       </h4>}
                                   </div>, <div className={"mt-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"}>
                                     {Q.filter(e => ti(eg).includes(e.id)).map(e => <div className={"flex items-center gap-1"} key={e.id}>
@@ -166,7 +169,7 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
               label: e.title,
               checkValue: tu.result?.supportedParameters?.[e.id]
             }), <span data-tooltip-id={"global"} data-tooltip-content={e.description} data-tooltip-place={"top"}>
-                                              {<ReactIconsMediumPackApi.D className={"text-gray-400"} />}
+                                              {<ReactIconsMediumPack_D className={"text-gray-400"} />}
                                             </span>]}
                                         </div>)}
                                   </div>]}

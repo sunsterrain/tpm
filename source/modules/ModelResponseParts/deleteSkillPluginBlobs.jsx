@@ -1,4 +1,5 @@
-import { undefinedBinding20, undefinedBinding18, undefinedBinding17 } from "../ModelResponse.jsx";
+import { undefinedBinding20, undefinedBinding18 } from "../ModelResponse.jsx";
+import { captureException } from "@sentry/browser";
 import { deleteSyncedBlobsViaCloudStorage } from "./deleteSyncedBlobsViaCloudStorage.jsx";
 export const deleteSkillPluginBlobs = async ({
   plugin
@@ -8,7 +9,7 @@ export const deleteSkillPluginBlobs = async ({
   if (s) try {
     await (0, undefinedBinding18.I)(s);
   } catch (error2) {
-    console.error("Failed to delete local skill blob", s, error2), undefinedBinding17.y(error2, {
+    console.error("Failed to delete local skill blob", s, error2), captureException(error2, {
       extra: {
         source: "delete-skill-local-blob",
         pluginUUID: plugin.uuid,

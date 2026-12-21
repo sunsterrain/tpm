@@ -1,4 +1,9 @@
-import { Base64DataUrlParserApi, AttachmentTextExtractionApi, N, ProviderToolConstantsApi, handleMessageCacheController, PresignedResourceFetchApi, U, M, AttachmentPromptFormatterApi } from "../ClaudeRequestAdapter.jsx";
+import { N, handleMessageCacheController, U, M } from "../ClaudeRequestAdapter.jsx";
+import { s as AttachmentPromptFormatter_s } from "../../attachments/AttachmentPromptFormatter.jsx";
+import { PresignedResourceFetch_D } from "../../attachments/PresignedResourceFetch.jsx";
+import { m as ProviderToolConstants_m, ProviderToolConstants_e, ProviderToolConstants_$ } from "../ProviderToolConstants.jsx";
+import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.jsx";
+import { Base64DataUrlParser_f } from "../../attachments/Base64DataUrlParser.jsx";
 export const handleMessagesCacheController = async ({
   messages,
   cacheController,
@@ -17,7 +22,7 @@ export const handleMessagesCacheController = async ({
           let {
             mimeType,
             data
-          } = (0, Base64DataUrlParserApi.f)(u.image_url.url);
+          } = Base64DataUrlParser_f(u.image_url.url);
           return {
             type: "inlineData",
             part: {
@@ -31,14 +36,14 @@ export const handleMessagesCacheController = async ({
         if (["tm_image_file"].includes(u.type)) {
           let {
               base64
-            } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(u, {
+            } = await parseAttachmentWithCache(u, {
               cacheController,
               blobStorageController
             }),
             {
               data,
               mimeType
-            } = (0, Base64DataUrlParserApi.f)(base64),
+            } = Base64DataUrlParser_f(base64),
             m = await N(u.metadata?.thoughtSignature, o.metaBlobs, {
               cacheController,
               blobStorageController
@@ -57,10 +62,10 @@ export const handleMessagesCacheController = async ({
             }
           };
         }
-        if (u.type === ProviderToolConstantsApi.m || u.type === ProviderToolConstantsApi.e) {
+        if (u.type === ProviderToolConstants_m || u.type === ProviderToolConstants_e) {
           let c = (({
             block
-          }) => block ? block.type === ProviderToolConstantsApi.m && block.name === ProviderToolConstantsApi.$.GEMINI_CODE_EXECUTION ? block.originalCall : block.type === ProviderToolConstantsApi.e && block.name === ProviderToolConstantsApi.$.GEMINI_CODE_EXECUTION ? block.originalResult : null : null)({
+          }) => block ? block.type === ProviderToolConstants_m && block.name === ProviderToolConstants_$.GEMINI_CODE_EXECUTION ? block.originalCall : block.type === ProviderToolConstants_e && block.name === ProviderToolConstants_$.GEMINI_CODE_EXECUTION ? block.originalResult : null : null)({
             block: u
           });
           if (!c) return null;
@@ -70,7 +75,7 @@ export const handleMessagesCacheController = async ({
           });
           return {
             id: u.id || u.callID,
-            type: u.type === ProviderToolConstantsApi.m ? "executableCode" : "codeExecutionResult",
+            type: u.type === ProviderToolConstants_m ? "executableCode" : "codeExecutionResult",
             part: {
               ...c,
               ...(d ? {
@@ -172,11 +177,11 @@ export const handleMessagesCacheController = async ({
   if (["user", "tool"].includes(o.role) && Array.isArray(o.content) && (p = (await Promise.all(o.content.map(async d => {
     if ("image_url" === d.type && d.image_url?.url) {
       let o = d.image_url.url;
-      o?.startsWith("data:image") || (o = await (0, PresignedResourceFetchApi.D)(d.image_url?.url));
+      o?.startsWith("data:image") || (o = await PresignedResourceFetch_D(d.image_url?.url));
       let {
         mimeType,
         data
-      } = (0, Base64DataUrlParserApi.f)(o);
+      } = Base64DataUrlParser_f(o);
       return {
         inlineData: {
           mimeType,
@@ -189,7 +194,7 @@ export const handleMessagesCacheController = async ({
         {
           text,
           base64
-        } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(d, {
+        } = await parseAttachmentWithCache(d, {
           rawPDF: p,
           cacheController,
           blobStorageController
@@ -206,14 +211,14 @@ export const handleMessagesCacheController = async ({
       let {
         data,
         mimeType
-      } = (0, Base64DataUrlParserApi.f)(base64);
+      } = Base64DataUrlParser_f(base64);
       return U.has(mimeType) || M.some(o => mimeType.startsWith(o)) ? {
         inlineData: {
           mimeType,
           data
         }
       } : {
-        text: (0, AttachmentPromptFormatterApi.s)(d)
+        text: AttachmentPromptFormatter_s(d)
       };
     }
     return {

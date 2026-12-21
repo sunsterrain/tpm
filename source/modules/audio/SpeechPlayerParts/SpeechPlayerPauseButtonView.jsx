@@ -1,5 +1,7 @@
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch, u, ReactIconsLargeSolidPackApi, LinguiReact } from "../SpeechPlayer.jsx";
+import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch, u } from "../SpeechPlayer.jsx";
+import { ReactIconsLargeSolidPack_J, ReactIconsLargeSolidPack_y, ReactIconsLargeSolidPack_T } from "../../icons/ReactIconsLargeSolidPack.jsx";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 export function SpeechPlayerPauseButtonView({
   content,
@@ -17,9 +19,9 @@ export function SpeechPlayerPauseButtonView({
     }),
     k = React.useRef(null),
     j = React.useRef(null);
-  (0, MountEffectHook)(() => {
+  MountEffectHook(() => {
     C();
-  }), (0, MountEffectHook)(() => (S(), k.current = setInterval(() => {
+  }), MountEffectHook(() => (S(), k.current = setInterval(() => {
     window.speechSynthesis.speaking || onStopped(), S();
   }, 500), () => {
     clearInterval(k.current), window.speechSynthesis.cancel();
@@ -52,15 +54,15 @@ export function SpeechPlayerPauseButtonView({
       {[b.speaking && !b.paused && <button data-element-id={"speech-player-pause-button"} onClick={() => {
       window.speechSynthesis.pause(), S();
     }} type={"submit"} className={"px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm font-semibold text-gray-500 flex items-center justify-center gap-2 hover:text-black hover:shadow-md transition-all dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white bg-white"}>
-            {[<ReactIconsLargeSolidPackApi.J className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"IgrLD_"} />}</span>]}
+            {[<ReactIconsLargeSolidPack_J className={"w-4 h-4"} />, <span>{<Trans id={"IgrLD_"} />}</span>]}
           </button>, b.paused && <button data-element-id={"speech-player-resume-button"} onClick={() => {
       window.speechSynthesis.resume(), S();
     }} type={"submit"} className={"px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm font-semibold text-gray-500 flex items-center justify-center gap-2 hover:text-black hover:shadow-md transition-all dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white bg-white"}>
-            {[<ReactIconsLargeSolidPackApi.y className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"v39wLo"} />}</span>]}
+            {[<ReactIconsLargeSolidPack_y className={"w-4 h-4"} />, <span>{<Trans id={"v39wLo"} />}</span>]}
           </button>, b.speaking && <button data-element-id={"speech-player-stop-button"} onClick={() => {
       window.speechSynthesis.cancel(), S();
     }} type={"submit"} className={"px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm font-semibold text-gray-500 flex items-center justify-center gap-2 hover:text-black hover:shadow-md transition-all dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white bg-white"}>
-            {[<ReactIconsLargeSolidPackApi.T className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"ygCKqB"} />}</span>]}
+            {[<ReactIconsLargeSolidPack_T className={"w-4 h-4"} />, <span>{<Trans id={"ygCKqB"} />}</span>]}
           </button>]}
     </div>;
 }

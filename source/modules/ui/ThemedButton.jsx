@@ -1,13 +1,6 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { JoinClassNamesApi as JoinClassNamesApiImport } from "./JoinClassNames.jsx";
-let ThemedButtonApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport,
-  React = ReactImport,
-  JoinClassNamesApi = JoinClassNamesApiImport;
+import "react/jsx-runtime";
+import * as React from "react";
 let l = React.forwardRef(function ({
   children,
   theme = "blue",
@@ -30,12 +23,8 @@ let l = React.forwardRef(function ({
       default: "h-10 px-4 rounded-xl text-sm sm:text-base leading-normal",
       compact: "h-9 px-3.5 rounded-lg text-sm"
     };
-  return <_Viewi ref={d} className={(0, JoinClassNames)(className, o[theme] ? o[theme] : o.blue, c[size] ? c[size] : c.default, "antialiased justify-center items-center gap-1.5 inline-flex text-center font-semibold disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors")} type={"button"} {...r}>
+  return <_Viewi ref={d} className={JoinClassNames(className, o[theme] ? o[theme] : o.blue, c[size] ? c[size] : c.default, "antialiased justify-center items-center gap-1.5 inline-flex text-center font-semibold disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors")} type={"button"} {...r}>
       {children}
     </_Viewi>;
 });
-ThemedButtonApi = {
-  f: l
-};
-export { ThemedButtonApi };
-export const ThemedButton = ThemedButtonApi.f;
+export const ThemedButton = l;

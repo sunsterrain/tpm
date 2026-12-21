@@ -1,22 +1,27 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { ServerHostConfigContextApi, HostedUserProviderApi, DialogApi, Translation, Locale } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
+import { ServerHostConfigContext_H } from "../state/ServerHostConfigContext.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 export function AdminSessionExpiredDialogView({
   open,
   setOpen,
   email
 }) {
-  let a = (0, ServerHostConfigContextApi.H)(),
+  let a = ServerHostConfigContext_H(),
     {
       logout
-    } = (0, HostedUserProviderApi.y)();
-  return <DialogApi.f data-element-id={"admin-session-expired-dialog"} open={open} setOpen={setOpen} showCloseButton={false} wide={true}>
+    } = HostedUserProvider_y();
+  return <Dialog_f data-element-id={"admin-session-expired-dialog"} open={open} setOpen={setOpen} showCloseButton={false} wide={true}>
       {[<h2 className={"text-center text-xl font-semibold mb-4"}>
-          {<Translation.O id={"pFx4po"} />}
+          {<Trans id={"pFx4po"} />}
         </h2>, <div className={"max-w-xl mx-auto text-center text-sm"}>
           {[<div className={"my-4 text-gray-500 space-y-2"}>
               {<div>
-                  {<Translation.O id={"7d8atd"} values={{
+                  {<Trans id={"7d8atd"} values={{
             email
           }} components={{
             0: <b />
@@ -25,12 +30,12 @@ export function AdminSessionExpiredDialogView({
             </div>, <OrganizationLogin defaultEmail={email} allowChangeEmail={!email} hostConfig={a} onLoggedIn={() => {
         window.location.reload();
       }} />, <ThemedButton data-element-id={"admin-session-expired-switch-account-button"} theme={"red"} onClick={e => {
-        window.confirm(Locale.f._({
+        window.confirm(i18n._({
           id: "Zm8yYe"
         })) && (e.target.setAttribute("disabled", "true"), logout());
       }}>
-              {<span>{<Translation.O id={"hOoqkh"} />}</span>}
+              {<span>{<Trans id={"hOoqkh"} />}</span>}
             </ThemedButton>]}
         </div>]}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

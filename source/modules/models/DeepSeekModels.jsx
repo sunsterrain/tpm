@@ -174,8 +174,5 @@ t.exports = [{
   knowledgeCutoffDate: "2025-09",
   maxOutputTokens: 384e3
 }];
-const DeepSeekModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { DeepSeekModelsApi };
+const DeepSeekModels = t.exports;
+export { DeepSeekModels as default };

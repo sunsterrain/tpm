@@ -1,18 +1,27 @@
 import * as React from "react";
-import { UserCharactersHookApi, InteractionHooksApi, ChatRuntimeContextApi, ChatUtilitiesApi, HeadlessuiReact2, Locale, ClockSearchAndUtilityIconsSection1, ResolvedImageAndCharacterAvatarApi, Translation } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { ResolvedImageAndCharacterAvatar_f } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { ClockSearchAndUtilityIcons_f7 } from "../icons/ClockSearchAndUtilityIcons.jsx";
+import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { InteractionHooks_k } from "../ui/InteractionHooks.jsx";
+import { UserCharactersHook_f } from "../agents/UserCharactersHook.jsx";
+import { Combobox, ComboboxInput, ComboboxOptions, ComboboxOption } from "@headlessui/react";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 export function AgentCombobox({
   onEscape,
   onSelected,
   systemCharacters
 }) {
   let [a, n] = React.useState(""),
-    [i, r] = (0, UserCharactersHookApi.f)(null),
+    [i, r] = UserCharactersHook_f(null),
     l = React.useRef(),
-    o = (0, InteractionHooksApi.k)(a, 10),
+    o = InteractionHooks_k(a, 10),
     {
       chatFeatures
-    } = (0, ChatRuntimeContextApi.s)().serverHostConfig,
-    c = React.useMemo(() => (0, ChatUtilitiesApi.isChatFeatureEnabled)("defaultCharacters", chatFeatures) ? i || [] : (i || []).filter(e => "system" !== e.type), [chatFeatures, i]),
+    } = ChatRuntimeContext_s().serverHostConfig,
+    c = React.useMemo(() => isChatFeatureEnabled("defaultCharacters", chatFeatures) ? i || [] : (i || []).filter(e => "system" !== e.type), [chatFeatures, i]),
     u = React.useMemo(() => [...c, ...(systemCharacters || []).map(e => ({
       ...e,
       isFromOrg: true
@@ -31,7 +40,7 @@ export function AgentCombobox({
   }
   return React.useEffect(() => {
     l.current?.focus();
-  }, []), <HeadlessuiReact2.x onChange={e => {
+  }, []), <Combobox onChange={e => {
     e && (p(), onSelected(e, a), setTimeout(() => {
       r(t => t.map(t => t.id !== e.id ? t : {
         ...t,
@@ -43,34 +52,34 @@ export function AgentCombobox({
       activeOption
     }) => <div className={"antialiased flex flex-col gap-2"}>
             {[<div className={"w-full inline-flex items-center relative h-[44px]"}>
-                {[<HeadlessuiReact2.c data-element-id={"agents-combobox-search-input"} className={"ps-9 border-none w-full h-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base font-normal leading-normal"} type={"search"} onChange={e => {
+                {[<ComboboxInput data-element-id={"agents-combobox-search-input"} className={"ps-9 border-none w-full h-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base font-normal leading-normal"} type={"search"} onChange={e => {
           n(e.target.value);
-        }} placeholder={Locale.f._({
+        }} placeholder={i18n._({
           id: "4IdIIf"
         })} onKeyDownCapture={e => {
           "Escape" === e.key && p(), "Backspace" === e.key && 0 === a.length && p({
             reset: true
           });
-        }} ref={l} />, <ClockSearchAndUtilityIconsSection1.f className={"dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"} aria-hidden={"true"} />]}
+        }} ref={l} />, <ClockSearchAndUtilityIcons_f7 className={"dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"} aria-hidden={"true"} />]}
               </div>, <div className={"custom-scrollbar h-48 overflow-auto"}>
-                {<HeadlessuiReact2.W data-element-id={"agents-combobox-list"} as={"div"} static={true} className={"w-full py-1 text-base focus:outline-none sm:text-sm"}>
+                {<ComboboxOptions data-element-id={"agents-combobox-list"} as={"div"} static={true} className={"w-full py-1 text-base focus:outline-none sm:text-sm"}>
                     {<div>
-                        {[x.characters.map(e => <HeadlessuiReact2.a data-element-id={"agents-combobox-item"} data-element-key={e.id} as={"div"} className={({
+                        {[x.characters.map(e => <ComboboxOption data-element-id={"agents-combobox-item"} data-element-key={e.id} as={"div"} className={({
               focus
             }) => function (...e) {
               return e.filter(Boolean).join(" ");
             }("p-2 cursor-default select-none rounded-xl", focus && "bg-slate-900/10 transition-colors dark:bg-white/20")} value={e} key={e.id}>
                               {<div className={"flex items-center justify-start text-start gap-2"}>
-                                  {[<ResolvedImageAndCharacterAvatarApi.f size={"rounded-small"} character={e} />, <div className={"text-slate-900 dark:text-white text-base font-normal leading-normal flex-shrink-0 truncate w-fit"}>
+                                  {[<ResolvedImageAndCharacterAvatar_f size={"rounded-small"} character={e} />, <div className={"text-slate-900 dark:text-white text-base font-normal leading-normal flex-shrink-0 truncate w-fit"}>
                                       {e.title}
                                     </div>, <div className={"text-xs text-slate-600 dark:text-slate-400 font-normal truncate w-full"}>
                                       {e.description}
                                     </div>]}
                                 </div>}
-                            </HeadlessuiReact2.a>), 0 === m.length ? <div className={"text-center text-slate-600 dark:text-slate-400"}>
-                              {<Translation.O id={"2Pl7Xj"} />}
+                            </ComboboxOption>), 0 === m.length ? <div className={"text-center text-slate-600 dark:text-slate-400"}>
+                              {<Trans id={"2Pl7Xj"} />}
                             </div> : null, x.hiddenCount > 0 ? <div className={"text-center text-slate-600 dark:text-slate-400"}>
-                              {Locale.f._({
+                              {i18n._({
                 id: "yN4Oln",
                 values: {
                   0: x.hiddenCount
@@ -78,8 +87,8 @@ export function AgentCombobox({
               })}
                             </div> : null]}
                       </div>}
-                  </HeadlessuiReact2.W>}
+                  </ComboboxOptions>}
               </div>]}
           </div>}
-      </HeadlessuiReact2.x>;
+      </Combobox>;
 }

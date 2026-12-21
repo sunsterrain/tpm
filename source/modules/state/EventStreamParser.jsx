@@ -1,6 +1,4 @@
-import { EventEmitterAdapterApi as EventEmitterAdapterApiImport } from "./EventEmitterAdapter.jsx";
-let EventStreamParserApi;
-var EventEmitterAdapterApi = EventEmitterAdapterApiImport;
+import { f as EventEmitterAdapter_f } from "./EventEmitterAdapter.jsx";
 let r = /(?:^|\n+)data: ([\s\S]*?)\n\n/,
   n = {
     "{": "}",
@@ -23,7 +21,7 @@ let r = /(?:^|\n+)data: ([\s\S]*?)\n\n/,
       return "";
     })(e) === t;
   };
-class o extends EventEmitterAdapterApi.f {
+class o extends EventEmitterAdapter_f {
   constructor({
     response,
     signal
@@ -88,7 +86,4 @@ class o extends EventEmitterAdapterApi.f {
     this.aborted || (this.aborted = true, this.emit("aborted"));
   }
 }
-EventStreamParserApi = {
-  f: o
-};
-export { EventStreamParserApi };
+export { o as f };

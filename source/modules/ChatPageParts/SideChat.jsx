@@ -1,5 +1,8 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { AttachmentAndImageViewerSection4, Locale, EmbeddedChatApi, FillSecondaryfillView4 } from "../ChatPage.jsx";
+import { FillSecondaryfillView4 } from "../ChatPage.jsx";
+import { EmbeddedChat_f } from "../chat/EmbeddedChat.jsx";
+import { B as AttachmentAndImageViewer_B } from "../chat/AttachmentAndImageViewer.jsx";
+import { i18n } from "@lingui/core";
 import * as React from "react";
 export function SideChat({
   question,
@@ -12,7 +15,7 @@ export function SideChat({
 }) {
   let {
       attachmentRegistry
-    } = (0, AttachmentAndImageViewerSection4.B)(),
+    } = AttachmentAndImageViewer_B(),
     [o, d] = React.useState(position),
     [c, u] = React.useState({
       width: 400,
@@ -85,13 +88,13 @@ export function SideChat({
               {[<div className={"w-1 h-1 rounded-full bg-gray-400"} />, <div className={"w-1 h-1 rounded-full bg-gray-400"} />, <div className={"w-1 h-1 rounded-full bg-gray-400"} />]}
             </div>, onClose && <button data-element-id={"side-chat-close-button"} onClick={e => {
         e.stopPropagation(), onClose();
-      }} className={"absolute end-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-200 rounded-full transition-colors cursor-pointer dark:hover:bg-gray-700"} aria-label={Locale.f._({
+      }} className={"absolute end-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-200 rounded-full transition-colors cursor-pointer dark:hover:bg-gray-700"} aria-label={i18n._({
         id: "yz7wBu"
       })}>
                 {<CloseIcon />}
               </button>]}
         </div>, <div className={"text-sm grow w-full"}>
-          {<EmbeddedChatApi.f maxHeight={`${c.height - 40}px`} defaultModel={modelID} showModelPicker={showModelPicker} onModelChange={onModelChange} withBorders={false} showRegenerate={false} emptyPlaceholder={Locale.f._({
+          {<EmbeddedChat_f maxHeight={`${c.height - 40}px`} defaultModel={modelID} showModelPicker={showModelPicker} onModelChange={onModelChange} withBorders={false} showRegenerate={false} emptyPlaceholder={i18n._({
         id: "D45kN9"
       })} defaultInputText={v} implicitHistoryMessages={historyMessages} initialAttachmentRegistry={attachmentRegistry} onEscapeWithoutContent={() => {
         onClose();

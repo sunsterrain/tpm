@@ -1,6 +1,9 @@
 import * as NextRouter from "next/router";
 import * as React from "react";
-import { xW, xH, xK, xG, Locale, DialogApi, Translation } from "../ChatPage.jsx";
+import { xW, xH, xK, xG } from "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function InitialContextErrorDialogView({
   findCharacterByID,
@@ -56,7 +59,7 @@ export function InitialContextErrorDialogView({
         clonedChat: {
           chatTitle,
           messages: [],
-          preview: Locale.f._({
+          preview: i18n._({
             id: "hIQkLb"
           }),
           createdAt: new Date(),
@@ -73,16 +76,16 @@ export function InitialContextErrorDialogView({
       shallow: true
     });
   }, [query, n, findCharacterByID, onInitialSystemMessageLoaded, userCharactersLoaded]), <ReactJsxRuntime.Fragment>
-        {<DialogApi.f data-element-id={"initial-context-error-dialog"} open={i} setOpen={r} showCloseButton={false} wide={true}>
+        {<Dialog_f data-element-id={"initial-context-error-dialog"} open={i} setOpen={r} showCloseButton={false} wide={true}>
             {[<h2 className={"text-center text-xl font-bold flex items-center justify-center space-x-2"}>
-                {<span>{<Translation.O id={"O7Pt9v"} />}</span>}
+                {<span>{<Trans id={"O7Pt9v"} />}</span>}
               </h2>, <div className={"my-2 text-center text-sm"}>
-                {<Translation.O id={"W4JNTJ"} />}
+                {<Trans id={"W4JNTJ"} />}
               </div>, <div className={"mt-6 text-center gap-2 flex items-center justify-center"}>
                 {<button data-element-id={"initial-context-error-close-button"} onClick={() => r(false)} className={"inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"}>
-                    {<span>{<Translation.O id={"76gPWk"} />}</span>}
+                    {<span>{<Trans id={"76gPWk"} />}</span>}
                   </button>}
               </div>]}
-          </DialogApi.f>}
+          </Dialog_f>}
       </ReactJsxRuntime.Fragment>;
 }

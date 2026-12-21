@@ -155,8 +155,5 @@ t.exports = [{
   welcomeMessage: "Hello, I'm a software developer. How can I assist you with your programming needs today?",
   categories: ["Tech"]
 }];
-const TechnologyAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { TechnologyAgentsApi };
+const TechnologyAgents = t.exports;
+export { TechnologyAgents as default };

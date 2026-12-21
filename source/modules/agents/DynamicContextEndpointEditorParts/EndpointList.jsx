@@ -12,7 +12,9 @@ import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 import { ThemedBadge } from "../../ui/ThemedBadge.jsx";
 import { JoinClassNames } from "../../ui/JoinClassNames.jsx";
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { LinguiReact, AccountFormStylesApi, g } from "../DynamicContextEndpointEditor.jsx";
+import { g } from "../DynamicContextEndpointEditor.jsx";
+import { AccountFormStyles_k, AccountFormStyles_g, AccountFormStyles_y, AccountFormStyles_T, AccountFormStyles_A, AccountFormStyles_P } from "../../ui/AccountFormStyles.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function EndpointList({
@@ -27,11 +29,11 @@ export function EndpointList({
 }) {
   let {
       _: T
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [S, E] = React.useState(false),
     [H, D] = React.useState(false),
     [R, L] = React.useState(null);
-  (0, MountEffectHook)(() => {
+  MountEffectHook(() => {
     endpoint.name || E(true);
   });
   let B = async () => {
@@ -57,10 +59,10 @@ export function EndpointList({
       }
       D(false);
     },
-    I = () => <div className={AccountFormStylesApi.k}>
-        {[<LinguiReact.O id={"TJCWpw"} />, ":", " ", ["lastUserMessage", "chatID", ...(hasCharacterIDVariable ? ["characterID"] : []), ...(hasUserIDVariable ? ["userID"] : []), ...(additionalVariables || [])].map(e => <code className={(0, JoinClassNames)(AccountFormStylesApi.g, "mx-0.5")} key={e}>{`{${e}}`}</code>)]}
+    I = () => <div className={AccountFormStyles_k}>
+        {[<Trans id={"TJCWpw"} />, ":", " ", ["lastUserMessage", "chatID", ...(hasCharacterIDVariable ? ["characterID"] : []), ...(hasUserIDVariable ? ["userID"] : []), ...(additionalVariables || [])].map(e => <code className={JoinClassNames(AccountFormStyles_g, "mx-0.5")} key={e}>{`{${e}}`}</code>)]}
       </div>;
-  return S ? <div data-element-id={"dynamic-context-endpoint-item"} data-element-key={endpoint.id} className={(0, JoinClassNames)(AccountFormStylesApi.y, "p-4 space-y-4")}>
+  return S ? <div data-element-id={"dynamic-context-endpoint-item"} data-element-key={endpoint.id} className={JoinClassNames(AccountFormStyles_y, "p-4 space-y-4")}>
       {[<div className={"flex flex-wrap items-center justify-between gap-3"}>
           {[<div className={"flex items-center gap-3 min-w-0"}>
               {[<ThemedBadge theme={"default-light"} className={"dark:bg-white/10 dark:text-white"}>
@@ -73,24 +75,24 @@ export function EndpointList({
             </div>, <div className={"flex flex-wrap items-center gap-2"}>
               {[<button data-element-id={"dynamic-context-endpoint-collapse-button"} type={"button"} onClick={() => {
           E(false);
-        }} className={AccountFormStylesApi.T}>
-                  {[<ChevronUpIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"H86f9p"} />}</span>]}
+        }} className={AccountFormStyles_T}>
+                  {[<ChevronUpIcon className={"w-4 h-4"} />, <span>{<Trans id={"H86f9p"} />}</span>]}
                 </button>, disabled ? null : <ConfirmationButton data-element-id={"dynamic-context-endpoint-delete-button"} onConfirmed={() => {
           onDelete();
-        }} className={AccountFormStylesApi.A} confirmText={() => <ReactJsxRuntime.Fragment>
-                        {[<TrashIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"Aqw8Kb"} />}</span>]}
+        }} className={AccountFormStyles_A} confirmText={() => <ReactJsxRuntime.Fragment>
+                        {[<TrashIcon className={"w-4 h-4"} />, <span>{<Trans id={"Aqw8Kb"} />}</span>]}
                       </ReactJsxRuntime.Fragment>}>
-                    {[<TrashIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"t_YqKh"} />}</span>]}
+                    {[<TrashIcon className={"w-4 h-4"} />, <span>{<Trans id={"t_YqKh"} />}</span>]}
                   </ConfirmationButton>]}
             </div>]}
         </div>, <div className={"space-y-2"}>
-          {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"tbb3wK"} />}</div>, <StyledTextInput data-element-id={"dynamic-context-endpoint-name-input"} placeholder={T({
+          {[<div className={AccountFormStyles_P}>{<Trans id={"tbb3wK"} />}</div>, <StyledTextInput data-element-id={"dynamic-context-endpoint-name-input"} placeholder={T({
         id: "L61QFT"
       })} value={endpoint.name} onChange={e => {
         onFieldChange("name", e.target.value);
       }} disabled={H || disabled} />]}
         </div>, <div className={"space-y-2"}>
-          {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"rLpb3A"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-source-select"} disabled={H || disabled} value={endpoint.source} onChange={e => {
+          {[<div className={AccountFormStyles_P}>{<Trans id={"rLpb3A"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-source-select"} disabled={H || disabled} value={endpoint.source} onChange={e => {
         onFieldChange("source", e.target.value);
       }} options={[{
         value: "http",
@@ -112,11 +114,11 @@ export function EndpointList({
           </div> : <div className={"space-y-4"}>
             {[<div className={"flex flex-col sm:flex-row items-stretch sm:items-end gap-3"}>
                 {[<div className={"shrink-0 w-full sm:w-40 space-y-2"}>
-                    {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"bHXYoC"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-method-select"} disabled={H || disabled} value={endpoint.method} onChange={e => {
+                    {[<div className={AccountFormStyles_P}>{<Trans id={"bHXYoC"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-method-select"} disabled={H || disabled} value={endpoint.method} onChange={e => {
             onFieldChange("method", e.target.value);
           }} options={g} />]}
                   </div>, <div className={"w-full min-w-0 space-y-2"}>
-                    {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"T3juzf"} />}</div>, <StyledTextInput data-element-id={"dynamic-context-endpoint-url-input"} placeholder={"https://yourapi.example.com/last-10-tweets.json"} value={endpoint.url} onChange={e => {
+                    {[<div className={AccountFormStyles_P}>{<Trans id={"T3juzf"} />}</div>, <StyledTextInput data-element-id={"dynamic-context-endpoint-url-input"} placeholder={"https://yourapi.example.com/last-10-tweets.json"} value={endpoint.url} onChange={e => {
             onFieldChange("url", e.target.value);
           }} disabled={H || disabled} />]}
                   </div>]}
@@ -124,19 +126,19 @@ export function EndpointList({
                 {[<div className={"flex flex-wrap items-center gap-x-6 gap-y-2"}>
                     {[<LabeledCheckbox data-element-id={"dynamic-context-endpoint-cache-checkbox"} checked={!!endpoint.enableCache} onChange={e => {
             onFieldChange("enableCache", e.target.checked);
-          }} disabled={H || disabled} labelClassName={"text-sm"} label={<LinguiReact.O id={"7PDSeD"} />} />, <LabeledCheckbox data-element-id={"dynamic-context-endpoint-headers-checkbox"} checked={!!endpoint.hasHeaders} onChange={e => {
+          }} disabled={H || disabled} labelClassName={"text-sm"} label={<Trans id={"7PDSeD"} />} />, <LabeledCheckbox data-element-id={"dynamic-context-endpoint-headers-checkbox"} checked={!!endpoint.hasHeaders} onChange={e => {
             onFieldChange("hasHeaders", e.target.checked);
-          }} disabled={H || disabled} labelClassName={"text-sm"} label={<LinguiReact.O id={"Ghn0ZA"} />} />, "POST" === endpoint.method ? <LabeledCheckbox data-element-id={"dynamic-context-endpoint-body-checkbox"} checked={!!endpoint.hasBody} onChange={e => {
+          }} disabled={H || disabled} labelClassName={"text-sm"} label={<Trans id={"Ghn0ZA"} />} />, "POST" === endpoint.method ? <LabeledCheckbox data-element-id={"dynamic-context-endpoint-body-checkbox"} checked={!!endpoint.hasBody} onChange={e => {
             onFieldChange("hasBody", e.target.checked);
-          }} disabled={H || disabled} labelClassName={"text-sm"} label={<LinguiReact.O id={"KVJGUP"} />} /> : null]}
+          }} disabled={H || disabled} labelClassName={"text-sm"} label={<Trans id={"KVJGUP"} />} /> : null]}
                   </div>, "POST" === endpoint.method && endpoint.hasBody ? <div className={"space-y-2"}>
-                      {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"yWOswz"} />}</div>, I(), <StyledTextarea data-element-id={"dynamic-context-endpoint-body-textarea"} placeholder={`{
+                      {[<div className={AccountFormStyles_P}>{<Trans id={"yWOswz"} />}</div>, I(), <StyledTextarea data-element-id={"dynamic-context-endpoint-body-textarea"} placeholder={`{
   "userID": "{userID}"
 }`} rows={3} value={endpoint.requestBody} onChange={e => {
             onFieldChange("requestBody", e.target.value);
           }} disabled={H || disabled} />]}
                     </div> : null, endpoint.hasHeaders ? <div className={"space-y-2"}>
-                      {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"ArNNAV"} />}</div>, I(), <StyledTextarea data-element-id={"dynamic-context-endpoint-headers-textarea"} placeholder={`{
+                      {[<div className={AccountFormStyles_P}>{<Trans id={"ArNNAV"} />}</div>, I(), <StyledTextarea data-element-id={"dynamic-context-endpoint-headers-textarea"} placeholder={`{
   "Content-Type": "application/json"
 }`} rows={3} value={endpoint.requestHeaders} onChange={e => {
             onFieldChange("requestHeaders", e.target.value);
@@ -144,7 +146,7 @@ export function EndpointList({
                     </div> : null]}
               </div>, endpoint.enableCache ? <div className={"flex flex-col sm:flex-row items-stretch sm:items-end gap-3"}>
                   {[<div className={"w-full min-w-0 space-y-2"}>
-                      {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"uL2j1y"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-cache-policy-select"} disabled={H || disabled} value={endpoint.cacheRefreshPolicy} onChange={e => {
+                      {[<div className={AccountFormStyles_P}>{<Trans id={"uL2j1y"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-cache-policy-select"} disabled={H || disabled} value={endpoint.cacheRefreshPolicy} onChange={e => {
             onFieldChange("cacheRefreshPolicy", e.target.value);
           }} options={[{
             value: "REFRESH_NEVER",
@@ -163,7 +165,7 @@ export function EndpointList({
             })
           }]} />]}
                     </div>, <div className={"shrink-0 w-full sm:w-40 space-y-2"}>
-                      {[<div className={AccountFormStylesApi.P}>{<LinguiReact.O id={"KiUAH8"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-cache-duration-select"} disabled={H || disabled} value={endpoint.cacheDurationHours} onChange={e => {
+                      {[<div className={AccountFormStyles_P}>{<Trans id={"KiUAH8"} />}</div>, <PrefixedSelect data-element-id={"dynamic-context-endpoint-cache-duration-select"} disabled={H || disabled} value={endpoint.cacheDurationHours} onChange={e => {
             onFieldChange("cacheDurationHours", Number(e.target.value));
           }} options={Array.from({
             length: 24
@@ -181,24 +183,24 @@ export function EndpointList({
                 {<ThemedButton data-element-id={"dynamic-context-endpoint-test-button"} onClick={() => {
           B();
         }} type={"submit"} className={"!text-sm"} disabled={H || disabled}>
-                    {[H ? <LoadingSpinner className={"w-4 h-4"} /> : <ArrowRightIcon className={"w-4 h-4"} />, <span>{<LinguiReact.O id={"NFYITQ"} />}</span>]}
+                    {[H ? <LoadingSpinner className={"w-4 h-4"} /> : <ArrowRightIcon className={"w-4 h-4"} />, <span>{<Trans id={"NFYITQ"} />}</span>]}
                   </ThemedButton>}
               </div>, R ? <div className={"space-y-2"}>
                   {[R.error ? <div className={"text-sm font-semibold text-red-600 dark:text-red-400"}>
-                        {<LinguiReact.O id={"sCG3Yu"} />}
+                        {<Trans id={"sCG3Yu"} />}
                       </div> : <ReactJsxRuntime.Fragment>
                         {[<div className={"text-sm font-semibold text-green-600 dark:text-green-400"}>
-                            {[<LinguiReact.O id={"Wagt7O"} />, " (", <LinguiReact.O id={"IPXOXm"} values={{
+                            {[<Trans id={"Wagt7O"} />, " (", <Trans id={"IPXOXm"} values={{
               0: R.text?.length || 0
             }} />, ")"]}
-                          </div>, <div className={AccountFormStylesApi.k}>{<LinguiReact.O id={"mIHRS_"} />}</div>]}
+                          </div>, <div className={AccountFormStyles_k}>{<Trans id={"mIHRS_"} />}</div>]}
                       </ReactJsxRuntime.Fragment>, R.error ? <StyledTextarea data-element-id={"dynamic-context-endpoint-test-error-textarea"} rows={3} value={R?.error} readOnly={true} /> : <StyledTextarea data-element-id={"dynamic-context-endpoint-test-result-textarea"} rows={3} value={R?.text} readOnly={true} />]}
                 </div> : null]}
           </div>]}
-    </div> : <button data-element-id={"dynamic-context-endpoint-edit-button"} data-element-key={endpoint.id} onClick={() => E(true)} className={(0, JoinClassNames)(AccountFormStylesApi.y, "w-full px-4 py-3 flex items-center gap-3 text-start hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors")}>
+    </div> : <button data-element-id={"dynamic-context-endpoint-edit-button"} data-element-key={endpoint.id} onClick={() => E(true)} className={JoinClassNames(AccountFormStyles_y, "w-full px-4 py-3 flex items-center gap-3 text-start hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors")}>
       {["static" === endpoint.source ? <ReactJsxRuntime.Fragment>
             {[<ThemedBadge theme={"default-light"} className={"shrink-0 dark:bg-white/10 dark:text-white"}>
-                {<LinguiReact.O id={"xeiujy"} />}
+                {<Trans id={"xeiujy"} />}
               </ThemedBadge>, <span className={"min-w-0 flex-1 flex flex-col"}>
                 {[<span className={"text-sm font-semibold text-slate-900 dark:text-white truncate"}>
                     {endpoint.name}

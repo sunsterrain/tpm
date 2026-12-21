@@ -1,11 +1,15 @@
-import { ChatUtilitiesApi, ReactTooltip, MathRendererApi, MessageRenderingApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { a as MessageRendering_a, u as MessageRendering_u, Z as MessageRendering_Z } from "../MessageRendering.jsx";
+import { MathRenderer_f } from "../MathRenderer.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 export function LoginPageBgView({
   hostConfig
 }) {
   let t = hostConfig?.metadata?.loginMessage,
     s = t?.trim()?.length > 0;
-  return <div data-element-id={"login-page-bg"} className={(0, ChatUtilitiesApi.joinClassNames)(s ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex", "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto")}>
+  return <div data-element-id={"login-page-bg"} className={joinClassNames(s ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex", "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto")}>
       {[<div data-element-id={"login-container"} className={"antialiased w-full max-w-md m-auto bg-white dark:bg-white/5 p-6 sm:p-8 rounded-2xl"}>
           {[<div className={"text-center mb-6"}>
               {[<div className={"mb-4 inline-flex items-center gap-x-2 rounded-lg"}>
@@ -16,7 +20,7 @@ export function LoginPageBgView({
             </div>, <OrganizationLogin hostConfig={hostConfig} onLoggedIn={() => {
         window.location.reload();
       }} />]}
-        </div>, <ReactTooltip.f id={"global"} style={{
+        </div>, <Tooltip id={"global"} style={{
       zIndex: 9999,
       maxWidth: 280
     }} />, s ? <div data-element-id={"login-message"} className={"grid place-items-center md:overflow-y-auto max-w-full px-2 md:px-10"} style={{
@@ -25,9 +29,9 @@ export function LoginPageBgView({
       WebkitOverflowScrolling: "touch"
     }}>
             {<div className={"prose prose-sm dark:prose-invert"}>
-                {<MathRendererApi.f remarkPlugins={MessageRenderingApi.a} rehypePlugins={MessageRenderingApi.u} components={MessageRenderingApi.Z}>
+                {<MathRenderer_f remarkPlugins={MessageRendering_a} rehypePlugins={MessageRendering_u} components={MessageRendering_Z}>
                     {t}
-                  </MathRendererApi.f>}
+                  </MathRenderer_f>}
               </div>}
           </div> : null]}
     </div>;

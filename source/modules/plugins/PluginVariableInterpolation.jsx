@@ -19,54 +19,57 @@ let t = /{(\w+)}/,
       return o?.urlEncoding ? encodeURIComponent(a) : a;
     });
   };
+function parseAndReplaceJSON(e, r) {
+  let o = RegExp(t, "g");
+  return JSON.parse(e.replace(o, (e, t) => {
+    let o = "string" == typeof r[t] ? r[t].replace(/[\\"\u0000-\u001F\u2028\u2029]/g, function (e) {
+      switch (e) {
+        case '"':
+          return '\\"';
+        case "\\":
+          return "\\\\";
+        case "\b":
+          return "\\b";
+        case "\f":
+          return "\\f";
+        case "\n":
+          return "\\n";
+        case "\r":
+          return "\\r";
+        case "	":
+          return "\\t";
+        case "\u2028":
+          return "\\u2028";
+        case "\u2029":
+          return "\\u2029";
+        default:
+          return "\\u" + ("0000" + e.charCodeAt(0).toString(16)).slice(-4);
+      }
+    }) : "object" == typeof r[t] || "array" == typeof r[t] ? JSON.stringify(r[t]) : r[t];
+    return void 0 !== o ? o : e;
+  }));
+}
+const parseURLAndReplaceVariables = ({
+  url,
+  variables
+}) => {
+  let {
+      domain,
+      path
+    } = r(url),
+    i = o(domain, variables, {
+      urlEncoding: false
+    }).trim();
+  return path && (i += o(path, variables, {
+    urlEncoding: true
+  }).trim()), i;
+};
 PluginVariableInterpolationApi = {
   PLUGIN_VARIABLES_REGEX: t,
-  parseAndReplaceJSON: function (e, r) {
-    let o = RegExp(t, "g");
-    return JSON.parse(e.replace(o, (e, t) => {
-      let o = "string" == typeof r[t] ? r[t].replace(/[\\"\u0000-\u001F\u2028\u2029]/g, function (e) {
-        switch (e) {
-          case '"':
-            return '\\"';
-          case "\\":
-            return "\\\\";
-          case "\b":
-            return "\\b";
-          case "\f":
-            return "\\f";
-          case "\n":
-            return "\\n";
-          case "\r":
-            return "\\r";
-          case "	":
-            return "\\t";
-          case "\u2028":
-            return "\\u2028";
-          case "\u2029":
-            return "\\u2029";
-          default:
-            return "\\u" + ("0000" + e.charCodeAt(0).toString(16)).slice(-4);
-        }
-      }) : "object" == typeof r[t] || "array" == typeof r[t] ? JSON.stringify(r[t]) : r[t];
-      return void 0 !== o ? o : e;
-    }));
-  },
-  parseURLAndReplaceVariables: ({
-    url,
-    variables
-  }) => {
-    let {
-        domain,
-        path
-      } = r(url),
-      i = o(domain, variables, {
-        urlEncoding: false
-      }).trim();
-    return path && (i += o(path, variables, {
-      urlEncoding: true
-    }).trim()), i;
-  },
+  parseAndReplaceJSON,
+  parseURLAndReplaceVariables,
   replaceWithVariables: o,
   splitBaseURLAndPath: r
 };
 export { PluginVariableInterpolationApi };
+export { o as replaceWithVariables, parseURLAndReplaceVariables, parseAndReplaceJSON };

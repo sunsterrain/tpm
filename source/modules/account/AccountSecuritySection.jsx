@@ -1,102 +1,60 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import { renderAccountSecuritySection } from "./AccountSecuritySectionViews/AccountSecuritySection.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import { AccountProfileSectionApi as AccountProfileSectionApiImport } from "./AccountProfileSection.jsx";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
-import { MfaProofFormApi as MfaProofFormApiImport } from "./MfaProofForm.jsx";
-import { MfaMethodChooserApi as MfaMethodChooserApiImport } from "./MfaMethodChooser.jsx";
-import { PasskeyManagementApi as PasskeyManagementApiImport } from "./PasskeyManagement.jsx";
-import { MfaProofFormSection1 as MfaProofFormSection1Import } from "./MfaProofForm.jsx";
-import { MfaProofFormSection2 as MfaProofFormSection2Import } from "./MfaProofForm.jsx";
-import { MfaRecoveryCodesPanelApi as MfaRecoveryCodesPanelApiImport } from "./MfaRecoveryCodesPanel.jsx";
-import { MfaRecoveryCodesPanelSection1 as MfaRecoveryCodesPanelSection1Import } from "./MfaRecoveryCodesPanel.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { DialogSectionHeadingApi as DialogSectionHeadingApiImport } from "../ui/DialogSectionHeading.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"]
-};
-import { ThemedButtonApi as ThemedButtonApiImport } from "../ui/ThemedButton.jsx";
-import { WarningTriangleIconApi as WarningTriangleIconApiImport } from "../icons/WarningTriangleIcon.jsx";
-import { AccountFormStylesApi as AccountFormStylesApiImport } from "../ui/AccountFormStyles.jsx";
-import { MountEffectHookApi as MountEffectHookApiImport } from "../ui/MountEffectHook.jsx";
-import { HostedUserProviderApi as HostedUserProviderApiImport } from "./HostedUserProvider.jsx";
-import { MfaVerificationFormSection1 as MfaVerificationFormSection1Import } from "./MfaVerificationForm.jsx";
-let AccountSecuritySectionSection1;
-let AccountSecuritySectionApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
-var AccountProfileSectionApi = AccountProfileSectionApiImport;
-var LinguiReact = LinguiReactImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var MfaProofFormApi = MfaProofFormApiImport;
-var MfaMethodChooserApi = MfaMethodChooserApiImport;
-var PasskeyManagementApi = PasskeyManagementApiImport;
-var MfaProofFormSection1 = MfaProofFormSection1Import;
-var MfaProofFormSection2 = MfaProofFormSection2Import;
-var MfaRecoveryCodesPanelApi = MfaRecoveryCodesPanelApiImport;
-var MfaRecoveryCodesPanelSection1 = MfaRecoveryCodesPanelSection1Import;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
+import "react/jsx-runtime";
+import { AccountProfileSection_f } from "./AccountProfileSection.jsx";
+import { Trans, useLingui } from "@lingui/react";
+import "../icons/LoadingSpinner.jsx";
+import "./MfaMethodChooser.jsx";
+import "./PasskeyManagement.jsx";
+import "./MfaProofForm.jsx";
+import "./MfaRecoveryCodesPanel.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import "../ui/DialogSectionHeading.jsx";
+import * as React from "react";
+import { toast } from "react-hot-toast";
+import "../ui/ThemedButton.jsx";
+import "../icons/WarningTriangleIcon.jsx";
+import "../ui/AccountFormStyles.jsx";
+import { HostedUserProvider_y } from "./HostedUserProvider.jsx";
+import { MfaVerificationForm_f, handlePathBody, MfaVerificationForm_b, MfaVerificationForm_I, MfaVerificationForm_G, MfaVerificationForm_h, MfaVerificationForm__, MfaVerificationForm_i, MfaVerificationForm_p } from "./MfaVerificationForm.jsx";
 let m = "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";
 function EnabledView({
   enabled
 }) {
-  return enabled ? <span className={(0, ChatUtilitiesApi.joinClassNames)(m, "bg-green-50 text-green-700 ring-green-200 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-400/30")}>
-      {[<span className={"w-1.5 h-1.5 rounded-full bg-green-600"} />, <LinguiReact.O id={"Z5HWHd"} />]}
-    </span> : <span className={(0, ChatUtilitiesApi.joinClassNames)(m, "bg-slate-900/5 text-slate-600 ring-slate-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10")}>
-      {[<span className={"w-1.5 h-1.5 rounded-full bg-slate-400"} />, <LinguiReact.O id={"az8lvo"} />]}
+  return enabled ? <span className={joinClassNames(m, "bg-green-50 text-green-700 ring-green-200 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-400/30")}>
+      {[<span className={"w-1.5 h-1.5 rounded-full bg-green-600"} />, <Trans id={"Z5HWHd"} />]}
+    </span> : <span className={joinClassNames(m, "bg-slate-900/5 text-slate-600 ring-slate-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10")}>
+      {[<span className={"w-1.5 h-1.5 rounded-full bg-slate-400"} />, <Trans id={"az8lvo"} />]}
     </span>;
 }
-var DialogSectionHeadingApi = DialogSectionHeadingApiImport;
-var React = ReactImport;
-var ReactHotToast = ReactHotToastImport;
-var ThemedButtonApi = ThemedButtonApiImport;
-var WarningTriangleIconApi = WarningTriangleIconApiImport;
-var AccountFormStylesApi = AccountFormStylesApiImport;
-var MountEffectHookApi = MountEffectHookApiImport;
-var HostedUserProviderApi = HostedUserProviderApiImport;
-var MfaVerificationFormSection1 = MfaVerificationFormSection1Import;
 let N = ["setup_required", "verify_required"];
 let C = ["met", "verify_required"];
-AccountSecuritySectionSection1 = {
-  o: C,
-  C: function ({
-    i18n,
-    requiredFrom
-  }) {
-    if (!requiredFrom) return null;
-    let date = new Date(requiredFrom);
-    if (!Number.isFinite(date.getTime())) return null;
-    let a = date.getFullYear() === new Date().getFullYear();
-    return i18n.date(date, {
-      month: "short",
-      day: "numeric",
-      ...(a ? {} : {
-        year: "numeric"
-      })
-    });
-  },
-  H: function ({
-    orgID,
-    userID,
-    requiredFrom
-  }) {
-    return `TM_ORG_MFA_BANNER_DISMISSED:${orgID || ""}:${userID || ""}:${requiredFrom || ""}`;
-  },
-  N: function (e) {
-    return N.includes(e?.state);
-  }
-};
+function AccountSecuritySection_C({
+  i18n,
+  requiredFrom
+}) {
+  if (!requiredFrom) return null;
+  let date = new Date(requiredFrom);
+  if (!Number.isFinite(date.getTime())) return null;
+  let a = date.getFullYear() === new Date().getFullYear();
+  return i18n.date(date, {
+    month: "short",
+    day: "numeric",
+    ...(a ? {} : {
+      year: "numeric"
+    })
+  });
+}
+function AccountSecuritySection_H({
+  orgID,
+  userID,
+  requiredFrom
+}) {
+  return `TM_ORG_MFA_BANNER_DISMISSED:${orgID || ""}:${userID || ""}:${requiredFrom || ""}`;
+}
+function AccountSecuritySection_N(e) {
+  return N.includes(e?.state);
+}
 let O = null;
 let S = e => O ? e && O.userID === e ? O : (e && (O = null), null) : null;
 let _ = new Set();
@@ -131,10 +89,10 @@ function AccountSecurity({
   let {
       i18n,
       _: I
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     {
       user
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     U = user?.id || null,
     [z, W] = React.useState(() => S(U) ? "codes" : "newCodes" === initialView ? "newCodes" : "overview"),
     [G] = React.useState(U),
@@ -196,7 +154,7 @@ function AccountSecurity({
     em = e => {
       ex.current = sectionRef.current?.getBoundingClientRect().top ?? null, W(e);
     },
-    [eh, ef] = React.useState(MfaVerificationFormSection1.f),
+    [eh, ef] = React.useState(MfaVerificationForm_f),
     [ep, eb] = React.useState(null),
     [eg, ej] = React.useState(false),
     [ev, ey] = React.useState(null),
@@ -208,18 +166,18 @@ function AccountSecurity({
       let {
         ok: e,
         json
-      } = await (0, MfaVerificationFormSection1.K)({
+      } = await handlePathBody({
         path: "",
         method: "GET"
       });
-      (ej(true), e) ? q.current && (ef(json), (0, MfaVerificationFormSection1.b)(json), window.dispatchEvent(new CustomEvent(MfaVerificationFormSection1.I, {
+      (ej(true), e) ? q.current && (ef(json), MfaVerificationForm_b(json), window.dispatchEvent(new CustomEvent(MfaVerificationForm_I, {
         detail: json
-      }))) : eb((0, MfaVerificationFormSection1.G)({
+      }))) : eb(MfaVerificationForm_G({
         json
       }));
     };
-  (0, MountEffectHook)(() => {
-    setCanUsePasskeysHere((0, MfaVerificationFormSection1.h)()), e_();
+  MountEffectHook(() => {
+    setCanUsePasskeysHere(MfaVerificationForm_h()), e_();
   });
   let eL = G === U,
     eA = "codes" === z && eL,
@@ -275,7 +233,7 @@ function AccountSecurity({
       let {
         ok: a,
         json
-      } = await (0, MfaVerificationFormSection1.K)({
+      } = await handlePathBody({
         path: "/recovery-codes",
         body: {
           ...t,
@@ -283,7 +241,7 @@ function AccountSecurity({
         }
       });
       if (R(G), setLoading(false), !a) {
-        setError((0, MfaVerificationFormSection1.G)({
+        setError(MfaVerificationForm_G({
           json,
           method: t.method
         })), t.method || (await e_());
@@ -300,13 +258,13 @@ function AccountSecurity({
       let {
         ok: t,
         json
-      } = await (0, MfaVerificationFormSection1.K)({
+      } = await handlePathBody({
         path: "/disable",
         body: e
       });
-      (setLoading(false), t) ? (ReactHotToast.U.success(I({
+      (setLoading(false), t) ? (toast.success(I({
         id: "2uXa5J"
-      })), await e_(), eT("overview")) : setError((0, MfaVerificationFormSection1.G)({
+      })), await e_(), eT("overview")) : setError(MfaVerificationForm_G({
         json,
         method: e.method
       }));
@@ -320,11 +278,11 @@ function AccountSecurity({
     eH = async ({
       message
     }) => {
-      ReactHotToast.U.success(message), setLoading(true), await e_(), setLoading(false), eT("overview"), ey(null);
+      toast.success(message), setLoading(true), await e_(), setLoading(false), eT("overview"), ey(null);
     },
     eM = async ({
       json
-    }) => json?.error === "passkey_not_found" && (ReactHotToast.U.error((0, MfaVerificationFormSection1.G)({
+    }) => json?.error === "passkey_not_found" && (toast.error(MfaVerificationForm_G({
       json
     })), setLoading(true), await e_(), setLoading(false), eT("overview"), ey(null), true),
     eD = async ({
@@ -334,7 +292,7 @@ function AccountSecurity({
       let {
         ok: t,
         json
-      } = await (0, MfaVerificationFormSection1.K)({
+      } = await handlePathBody({
         path: "/passkeys/rename",
         body: {
           passkeyID: ev.id,
@@ -345,7 +303,7 @@ function AccountSecurity({
         if (await eM({
           json
         })) return;
-        setError((0, MfaVerificationFormSection1.G)({
+        setError(MfaVerificationForm_G({
           json
         }));
         return;
@@ -361,7 +319,7 @@ function AccountSecurity({
       let {
         ok: t,
         json
-      } = await (0, MfaVerificationFormSection1.K)({
+      } = await handlePathBody({
         path: "/passkeys/remove",
         body: {
           passkeyID: ev.id,
@@ -374,7 +332,7 @@ function AccountSecurity({
         })
       }) : (await eM({
         json
-      })) || (json?.error === "code_required" ? eC(true) : setError((0, MfaVerificationFormSection1.G)({
+      })) || (json?.error === "code_required" ? eC(true) : setError(MfaVerificationForm_G({
         json,
         method: e?.method
       })));
@@ -384,7 +342,7 @@ function AccountSecurity({
       let {
         ok: t,
         json
-      } = await (0, MfaVerificationFormSection1.K)({
+      } = await handlePathBody({
         path: "/totp/remove",
         body: e || {}
       });
@@ -392,7 +350,7 @@ function AccountSecurity({
         message: I({
           id: "OBswWE"
         })
-      }) : json?.error === "code_required" ? eC(true) : setError((0, MfaVerificationFormSection1.G)({
+      }) : json?.error === "code_required" ? eC(true) : setError(MfaVerificationForm_G({
         json,
         method: e?.method
       }));
@@ -418,10 +376,10 @@ function AccountSecurity({
     eZ = eh?.passkeys?.items || [],
     eV = eZ.length > 0,
     eQ = eF && eV && !eK,
-    e$ = canUsePasskeysHere && (0, MfaVerificationFormSection1._)(eh).length > 0,
+    e$ = canUsePasskeysHere && MfaVerificationForm__(eh).length > 0,
     eJ = canUsePasskeysHere && !!eh?.passkeys?.canAddHere,
     eY = eh?.passkeys?.domainHere,
-    eX = (0, MfaVerificationFormSection1.i)(eh).join(I({
+    eX = MfaVerificationForm_i(eh).join(I({
       id: "qEue6Q"
     })),
     e0 = !eh?.recentlyVerified,
@@ -429,7 +387,7 @@ function AccountSecurity({
     e2 = eh?.recoveryCodes?.remaining ?? 0,
     e5 = eh?.recoveryCodes?.total ?? 10,
     e4 = !!eh?.recoveryCodes,
-    e3 = e2 > 0 && e2 <= MfaVerificationFormSection1.p,
+    e3 = e2 > 0 && e2 <= MfaVerificationForm_p,
     e6 = eh?.totp?.createdAt ? i18n.date(new Date(eh.totp.createdAt), {
       year: "numeric",
       month: "short",
@@ -440,16 +398,10 @@ function AccountSecurity({
     e8 = eA || e9 ? z : "overview";
   return (eh || eg) && (!eh || e7) || showLoadingPlaceholder || eA ? renderAccountSecuritySection({
     sectionRef,
-    ChatUtilitiesApi,
-    AccountFormStylesApi,
-    LinguiReact,
     divRef,
     e8,
     Z,
-    LoadingSpinnerApi,
     ep,
-    WarningTriangleIconApi,
-    ThemedButtonApi,
     e_,
     eh,
     e7,
@@ -463,7 +415,6 @@ function AccountSecurity({
     eC,
     e0,
     eT,
-    PasskeyManagementApi,
     eZ,
     canUsePasskeysHere,
     eB,
@@ -471,13 +422,10 @@ function AccountSecurity({
     e2,
     e3,
     e5,
-    MfaVerificationFormSection1,
     Q,
     eJ,
     e1,
-    MfaMethodChooserApi,
     eY,
-    MfaRecoveryCodesPanelSection1,
     e$,
     eG,
     eW,
@@ -485,24 +433,19 @@ function AccountSecurity({
     G,
     ea,
     eH,
-    MfaProofFormApi,
     ek,
     F,
     B,
     ev,
-    DialogSectionHeadingApi,
-    MfaProofFormSection1,
     loading,
     error,
     eD,
     eN,
-    MfaProofFormSection2,
     eU,
     ez,
     eA,
     codes,
     eL,
-    MfaRecoveryCodesPanelApi,
     entryName,
     finishing,
     eq,
@@ -513,33 +456,32 @@ function AccountSecurity({
     divRef2
   }) : null;
 }
-AccountSecuritySectionApi = {
-  f: function ({
-    showSecurity,
-    focusSection = "profile",
-    initialSecurityView = "overview",
-    onBusyChange
-  }) {
-    let divRef = React.useRef(null),
-      {
-        user
-      } = (0, HostedUserProviderApi.y)(),
-      d = user?.id || "unknown-member",
-      o = showSecurity && "security" === focusSection;
-    return React.useEffect(() => {
-      if (!o) return;
-      let e = setTimeout(() => {
-        let e = divRef.current?.querySelector('[data-element-id="account-security-section"]');
-        e?.scrollIntoView({
-          block: "start"
-        }), e?.querySelector("#account-security-title")?.focus({
-          preventScroll: true
-        });
-      }, 50);
-      return () => clearTimeout(e);
-    }, [o]), <div ref={divRef} data-element-id={"account-settings"} className={"flex flex-col gap-6"}>
-          {[<AccountProfileSectionApi.f key={`profile-${d}`} />, showSecurity ? <AccountSecurity initialView={initialSecurityView} showLoadingPlaceholder={o} onBusyChange={onBusyChange} key={`security-${d}`} /> : null]}
+function AccountSecuritySection_f({
+  showSecurity,
+  focusSection = "profile",
+  initialSecurityView = "overview",
+  onBusyChange
+}) {
+  let divRef = React.useRef(null),
+    {
+      user
+    } = HostedUserProvider_y(),
+    d = user?.id || "unknown-member",
+    o = showSecurity && "security" === focusSection;
+  return React.useEffect(() => {
+    if (!o) return;
+    let e = setTimeout(() => {
+      let e = divRef.current?.querySelector('[data-element-id="account-security-section"]');
+      e?.scrollIntoView({
+        block: "start"
+      }), e?.querySelector("#account-security-title")?.focus({
+        preventScroll: true
+      });
+    }, 50);
+    return () => clearTimeout(e);
+  }, [o]), <div ref={divRef} data-element-id={"account-settings"} className={"flex flex-col gap-6"}>
+          {[<AccountProfileSection_f key={`profile-${d}`} />, showSecurity ? <AccountSecurity initialView={initialSecurityView} showLoadingPlaceholder={o} onBusyChange={onBusyChange} key={`security-${d}`} /> : null]}
         </div>;
-  }
-};
-export { AccountSecuritySectionApi, AccountSecuritySectionSection1 };
+}
+export { AccountSecuritySection_N, AccountSecuritySection_H, AccountSecuritySection_C };
+export { AccountSecuritySection_f };

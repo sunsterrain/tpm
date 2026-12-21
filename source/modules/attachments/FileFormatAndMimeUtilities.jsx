@@ -1,4 +1,3 @@
-let FileFormatAndMimeUtilitiesApi;
 let e = {
     js: "javascript",
     mjs: "javascript",
@@ -154,41 +153,33 @@ let e = {
   x = new Set(["mp4", "m4v", "webm", "mov", "ogv"]),
   E = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif"]),
   A = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif"]);
-FileFormatAndMimeUtilitiesApi = {
-  k: c,
-  M: n,
-  q: t => r(l(t.metadata?.name)),
-  d: h,
-  o: t => {
-    let e = h(t),
-      {
-        type,
-        name
-      } = t.metadata || {},
-      a = {
-        extension: l(name),
-        mimeType: s(type)
-      };
-    return "tm_text_file" === t.type || e === n.TEXT ? (({
-      extension,
-      mimeType
-    }) => g.has(extension) || y.has(mimeType) ? c.SPREADSHEET : d.has(extension) || m.has(mimeType) ? c.MARKDOWN : w.has(extension) || b.has(mimeType) ? c.HTML : r(extension) ? c.CODE : c.TEXT)(a) : p[e] || (({
-      extension,
-      mimeType
-    }) => mimeType.startsWith("audio/") ? c.AUDIO : mimeType.startsWith("video/") ? c.VIDEO : mimeType && "application/octet-stream" !== mimeType ? null : v.has(extension) ? c.AUDIO : x.has(extension) ? c.VIDEO : null)(a) || null;
-  },
-  F: t => {
-    let e = h(t),
-      r = l(t.metadata?.name) || (e && "unknown" !== e ? e : null);
-    return r?.toUpperCase() || null;
-  },
-  D: l,
-  T: u,
-  S: f,
-  E: t => {
-    if ("tm_image_file" === t.type || "image_url" === t.type) return true;
-    let e = s(t.metadata?.type);
-    return !!A.has(e) || (!e || "application/octet-stream" === e) && E.has(l(t.metadata?.name));
-  }
+const FileFormatAndMimeUtilities_q = t => r(l(t.metadata?.name));
+const FileFormatAndMimeUtilities_o = t => {
+  let e = h(t),
+    {
+      type,
+      name
+    } = t.metadata || {},
+    a = {
+      extension: l(name),
+      mimeType: s(type)
+    };
+  return "tm_text_file" === t.type || e === n.TEXT ? (({
+    extension,
+    mimeType
+  }) => g.has(extension) || y.has(mimeType) ? c.SPREADSHEET : d.has(extension) || m.has(mimeType) ? c.MARKDOWN : w.has(extension) || b.has(mimeType) ? c.HTML : r(extension) ? c.CODE : c.TEXT)(a) : p[e] || (({
+    extension,
+    mimeType
+  }) => mimeType.startsWith("audio/") ? c.AUDIO : mimeType.startsWith("video/") ? c.VIDEO : mimeType && "application/octet-stream" !== mimeType ? null : v.has(extension) ? c.AUDIO : x.has(extension) ? c.VIDEO : null)(a) || null;
 };
-export { FileFormatAndMimeUtilitiesApi };
+const FileFormatAndMimeUtilities_F = t => {
+  let e = h(t),
+    r = l(t.metadata?.name) || (e && "unknown" !== e ? e : null);
+  return r?.toUpperCase() || null;
+};
+const FileFormatAndMimeUtilities_E = t => {
+  if ("tm_image_file" === t.type || "image_url" === t.type) return true;
+  let e = s(t.metadata?.type);
+  return !!A.has(e) || (!e || "application/octet-stream" === e) && E.has(l(t.metadata?.name));
+};
+export { n as M, f as S, c as k, FileFormatAndMimeUtilities_o, FileFormatAndMimeUtilities_E, FileFormatAndMimeUtilities_F, FileFormatAndMimeUtilities_q, h as d, u as T, l as D };

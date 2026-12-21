@@ -16,13 +16,14 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 |---|---|
 | Initial commit `a761f57` (rollback target) | `5071cf96fea71bbfeb68536e43d7415b0701ee0896fe14c68fd9099badff94c3` |
 | Candidate `c` (corrected generator, commit `dff6025`) | `c9cbd46875b4e63661e549df8378f4b16a49cb592bb76449272e294a3b417bd4` |
-| Candidate `e` (generic views named through `scripts/roles.json`, active) | `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c` |
+| Candidate `e` (generic views named through `scripts/roles.json`) | `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c` |
+| Regeneration `h` (adds unbag, native-imports and named-exports; **active**) | `c8a5c69ae57613358aab9df27ac97915ddb3b51bdaefa880155ba0f1c94203a1` |
 
 ## Matched
 
 - **Reproducibility.** Candidates `a`, `b`, `c` and `d2` came from the same generator and inputs. `d2` reproduced `c` byte for byte (same digest). The generator is deterministic on this machine.
 - **Naming-only change `c` to `e`.** After replacing the new names with a placeholder, the sorted lines of all 862 module files are identical between `c` and `e` (569,261 lines each). Only identifiers and file names changed. Pages, styles, public files and `next.config.mjs` are identical.
-- **Structure audit.** `npm run audit-source`: 862 files, 0 issues (unresolved imports, missing exports, default or namespace misuse, re-exports, dynamic imports, package imports, cycles). 445 import cycles exist and are inherited from the bundle; they work at runtime.
+- **Structure audit.** `npm run audit-source`: 862 files, 0 issues (unresolved imports, missing exports, default or namespace misuse, re-exports, dynamic imports, package imports, cycles). 436 import cycles exist and are inherited from the bundle; they work at runtime.
 - **Bundler residue.** No `__turbopack`, `webpackChunk`, `__webpack_require__` or `module.exports` in `source/modules` or `source/pages`.
 - **Tag inventory.** 9,471 intrinsic JSX tags match between the intermediate and restored trees (`check-tags`).
 - **Production build** of candidate `e` passed.
@@ -41,7 +42,7 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 
 ## Unverified
 
-- Package versions without banners: react-draggable (5.0.0 in bundle versus 4.4.6 installed), idb-keyval (6.3.0 versus 6.2.1). react-markdown 7.1.2 and katex 0.18.11 are consistent with the bundle but not byte-compared.
+- Package versions without banners: react-draggable and idb-keyval have no banners in the bundle; the manifest, lock and installed copies agree on 5.0.0 and 6.3.0 (re-measured 2026-12-21), but the original's exact versions are inferred from call shapes, not byte-compared. react-markdown 7.1.2 and katex 0.18.11 are consistent with the bundle but not byte-compared.
 - Behaviour with live services: sync, billing and licence flows, streaming replies, plugins, OAuth, and account-specific screens. Not tested; never use production credentials in test profiles.
 - Service worker offline behaviour. `sw.js` has an inherited `.pathname` oddity that was left as is.
 - `/config.json` returns 404 in the clean build. The original is assumed to behave the same; not confirmed against a live deployment.
@@ -65,3 +66,20 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 - `ChatUtilities` (2,255 lines) is made of storage helpers and migrations that already have their own parts.
 
 These are documented in HANDOFF section 9 for a follow-up that can inspect each piece by hand.
+
+## Addendum: native-code passes (regeneration `h`)
+
+**Matched.**
+- Regeneration `h` ran the full pipeline from `../src` and exited 0: `next build source`, parity (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft, reload restore, 390 x 844 dark viewport, 404 text), check-tree 862 module files with 0 issues, orphans clean. The live tree was then set equal to this output (same digest).
+- `node scripts/check-tree.mjs source` (modules plus pages): 866 files, 0 issues. Unit tests: 46 pass.
+- Named exports: 1,038 member reads were rewritten to direct named or default imports and 185 export tables removed.
+
+- A second full run (`i`) from the same input produced the identical digest `c8a5c69a…`, so the pipeline is repeatable on this machine (single machine, same Node version).
+
+**Not matched or changed on purpose.**
+- Compared with the previous live tree, 192 module files differ (import order and local names); 77 differ in more than line order (for example a Localization export table that is converted only in `h`). The cause was not analysed file by file. Behaviour was checked only through the build and the browser parity suite.
+- 52 table-member uses remain (tables passed whole, namespace-imported or computed). They are left alone on purpose.
+
+**Unverified.**
+- Only the landing page, trial screen, composer, reload, mobile viewport and 404 are compared against the original in a browser. Chat sending, storage migrations, settings panels, plugins and live services are not exercised, so the import rewrite is covered for those paths by static checks and the build only.
+- Side-effect import order in a few modules differs from the previous tree; no runtime difference was observed in the exercised paths.

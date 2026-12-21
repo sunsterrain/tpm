@@ -1,12 +1,4 @@
-import * as SentryBrowserPackage from "@sentry/browser";
-const SentryBrowserImport = {
-  y: SentryBrowserPackage["captureException"],
-  T: SentryBrowserPackage["captureMessage"],
-  N: SentryBrowserPackage["setUser"],
-  K: SentryBrowserPackage["flush"]
-};
-let StorageApi;
-var SentryBrowser = SentryBrowserImport;
+import { captureException } from "@sentry/browser";
 let r = null,
   n = (...t) => {},
   i = t => {
@@ -41,7 +33,7 @@ let r = null,
       try {
         r = await import("idb-keyval");
       } catch (error) {
-        return console.warn("Cannot import idb-keyval, falling back to localStorage", error), SentryBrowser.y(error, {
+        return console.warn("Cannot import idb-keyval, falling back to localStorage", error), captureException(error, {
           extra: {
             source: "indexdb-error"
           }
@@ -50,7 +42,7 @@ let r = null,
       try {
         await r.set("test", "test"), await r.del("test");
       } catch (error) {
-        if (SentryBrowser.y(error, {
+        if (captureException(error, {
           extra: {
             source: "indexdb-error"
           }
@@ -79,35 +71,31 @@ let r = null,
     keys
   }) => {
     let n = keys.join(",").slice(0, 200);
-    u.has(n) || (u.add(n), SentryBrowser.y(error, {
+    u.has(n) || (u.add(n), captureException(error, {
       tags: {
         storageKey: n
       }
     }));
   };
-StorageApi = {
-  y: f,
-  T: () => ({
-    set: (t, e) => (n("set", t, e), a().then(r => r.set(t, e))),
-    get: t => (n("get", t), l(() => a().then(e => e.get(t))).catch(e => {
-      throw handleErrorKeys({
-        error: e,
-        keys: [t]
-      }), e;
-    })),
-    del: t => (n("del", t), a().then(e => e.del(t))),
-    getMany: t => (n("getMany", t), l(() => a().then(e => e.getMany(t))).catch(e => {
-      throw handleErrorKeys({
-        error: e,
-        keys: t
-      }), e;
-    })),
-    setMany: t => (n("setMany", t), a().then(e => e.setMany(t))),
-    delMany: t => (n("delMany", t), a().then(e => e.delMany(t))),
-    entries: () => (n("entries"), console.warn("Usage of entries() is deprecated. Stop using this method."), l(() => a().then(t => t.entries()))),
-    keys: () => (n("keys"), l(() => a().then(t => t.keys())))
-  }),
-  o: () => window.localStorage,
-  a: s
-};
-export { StorageApi };
+const Storage_T = () => ({
+  set: (t, e) => (n("set", t, e), a().then(r => r.set(t, e))),
+  get: t => (n("get", t), l(() => a().then(e => e.get(t))).catch(e => {
+    throw handleErrorKeys({
+      error: e,
+      keys: [t]
+    }), e;
+  })),
+  del: t => (n("del", t), a().then(e => e.del(t))),
+  getMany: t => (n("getMany", t), l(() => a().then(e => e.getMany(t))).catch(e => {
+    throw handleErrorKeys({
+      error: e,
+      keys: t
+    }), e;
+  })),
+  setMany: t => (n("setMany", t), a().then(e => e.setMany(t))),
+  delMany: t => (n("delMany", t), a().then(e => e.delMany(t))),
+  entries: () => (n("entries"), console.warn("Usage of entries() is deprecated. Stop using this method."), l(() => a().then(t => t.entries()))),
+  keys: () => (n("keys"), l(() => a().then(t => t.keys())))
+});
+const Storage_o = () => window.localStorage;
+export { Storage_T, Storage_o, s as a, f as y };

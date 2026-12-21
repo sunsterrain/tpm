@@ -1,4 +1,5 @@
-import { l, u, p, c, UuidUtilitiesApi } from "../MemoryCommandRuntime.jsx";
+import { l, u, p, c } from "../MemoryCommandRuntime.jsx";
+import { UuidUtilities_f2 } from "../../state/UuidUtilities.jsx";
 export const handleStoreDetail = ({
   store,
   detail,
@@ -23,7 +24,7 @@ export const handleStoreDetail = ({
   };
   let h = new Date().toISOString(),
     g = {
-      id: `m-${(0, UuidUtilitiesApi.f)().slice(0, 8)}`,
+      id: `m-${UuidUtilities_f2().slice(0, 8)}`,
       detail,
       scope,
       entityID: m,

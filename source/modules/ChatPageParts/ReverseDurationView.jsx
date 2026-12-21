@@ -1,5 +1,6 @@
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { ChatUtilitiesApi } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
 import * as React from "react";
 export function ReverseDurationView({
   className,
@@ -16,7 +17,7 @@ export function ReverseDurationView({
   let c = duration / speed,
     u = `w-[${2 * radius}px]`;
   return <ReactJsxRuntime.Fragment>
-      {[<div className={(0, ChatUtilitiesApi.joinClassNames)(u, orbitClassName, "z-10 rounded-full border border-dashed absolute self-center mx-auto inset-x-0 aspect-square")} />, React.Children.map(children, (a, i) => {
+      {[<div className={joinClassNames(u, orbitClassName, "z-10 rounded-full border border-dashed absolute self-center mx-auto inset-x-0 aspect-square")} />, React.Children.map(children, (a, i) => {
       let l = 360 / React.Children.count(children) * i;
       return <div style={{
         "--duration": `${c}s`,
@@ -24,7 +25,7 @@ export function ReverseDurationView({
         "--angle": `${l}deg`,
         "--icon-size": `${iconSize}px`,
         animation: `orbit var(--duration) linear infinite ${reverse ? "reverse" : ""}`
-      }} className={(0, ChatUtilitiesApi.joinClassNames)("z-20 absolute flex items-center justify-center rounded-full", "w-[var(--icon-size)] h-[var(--icon-size)]", className)} {...d}>
+      }} className={joinClassNames("z-20 absolute flex items-center justify-center rounded-full", "w-[var(--icon-size)] h-[var(--icon-size)]", className)} {...d}>
               {a}
             </div>;
     })]}

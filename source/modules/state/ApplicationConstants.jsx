@@ -1,12 +1,8 @@
-import { FileFormatAndMimeUtilitiesApi as FileFormatAndMimeUtilitiesApiImport } from "../attachments/FileFormatAndMimeUtilities.jsx";
-import { RuntimeEnvironmentApi as RuntimeEnvironmentApiImport } from "./RuntimeEnvironment.jsx";
-import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./SharedEnvironment.jsx";
-let ApplicationConstantsApi;
-var FileFormatAndMimeUtilitiesApi = FileFormatAndMimeUtilitiesApiImport;
-var RuntimeEnvironmentApi = RuntimeEnvironmentApiImport;
-var SharedEnvironmentApi = SharedEnvironmentApiImport;
+import { M as FileFormatAndMimeUtilities_M } from "../attachments/FileFormatAndMimeUtilities.jsx";
+import { RuntimeEnvironment_f } from "./RuntimeEnvironment.jsx";
+import SharedEnvironment from "./SharedEnvironment.jsx";
 let a = [{
-  priceId: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_1GB_CLOUD_STORAGE_PRICE_ID,
+  priceId: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_1GB_CLOUD_STORAGE_PRICE_ID,
   label: "1 GB Monthly",
   storage: "1GB",
   storageGB: 1,
@@ -15,7 +11,7 @@ let a = [{
   allowQuantity: true,
   unitPrice: "$10"
 }, {
-  priceId: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_1GB_YEARLY_CLOUD_STORAGE_PRICE_ID,
+  priceId: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_1GB_YEARLY_CLOUD_STORAGE_PRICE_ID,
   label: "1 GB Yearly",
   storage: "1GB",
   storageGB: 1,
@@ -24,7 +20,7 @@ let a = [{
   allowQuantity: true,
   unitPrice: "$50"
 }, {
-  priceId: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_5GB_CLOUD_STORAGE_PRICE_ID,
+  priceId: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_5GB_CLOUD_STORAGE_PRICE_ID,
   label: "5 GB Monthly",
   storage: "5GB",
   storageGB: 5,
@@ -33,7 +29,7 @@ let a = [{
   allowQuantity: true,
   unitPrice: "$20"
 }, {
-  priceId: SharedEnvironmentApi.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_5GB_YEARLY_CLOUD_STORAGE_PRICE_ID,
+  priceId: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_ADD_5GB_YEARLY_CLOUD_STORAGE_PRICE_ID,
   label: "5 GB Yearly",
   storage: "5GB",
   storageGB: 5,
@@ -42,7 +38,7 @@ let a = [{
   allowQuantity: true,
   unitPrice: "$100"
 }];
-let n = ["https://api.openai.com/v1/chat/completions", (0, RuntimeEnvironmentApi.f)()];
+let n = ["https://api.openai.com/v1/chat/completions", RuntimeEnvironment_f()];
 let i = "read_knowledge_base_document";
 let p = "attachment_cmd";
 let s = {
@@ -71,7 +67,7 @@ let u = {
         command: {
           type: "string",
           enum: Object.values(s),
-          description: `read, read_lines and grep work on ${Object.values(FileFormatAndMimeUtilitiesApi.M).join("/")} files; read also works on images. Never call them on other files (e.g. zip archives, audio); to read those, use another available tool if there is one. get_url: download URL. read: preview or native media. Attachments are immutable: the same attachmentID always has the same content. Reuse an earlier read result for that attachmentID if it is still in context; only call read again if the earlier result is no longer available. read_lines: extracted text range. grep: literal text search. help: full usage of every command.`
+          description: `read, read_lines and grep work on ${Object.values(FileFormatAndMimeUtilities_M).join("/")} files; read also works on images. Never call them on other files (e.g. zip archives, audio); to read those, use another available tool if there is one. get_url: download URL. read: preview or native media. Attachments are immutable: the same attachmentID always has the same content. Reuse an earlier read result for that attachmentID if it is still in context; only call read again if the earlier result is no longer available. read_lines: extracted text range. grep: literal text search. help: full usage of every command.`
         },
         attachmentID: {
           type: "string",
@@ -195,153 +191,141 @@ If the conversation included multiple distinct topics or phases, organize the in
 
 Output the summary in markdown format with appropriate headings for each section, wrapped in <CONVERSATION_SUMMARY> tags.
 `;
-ApplicationConstantsApi = {
-  C: /@\[([^\n]+?)\]/g,
-  P: c,
-  k: s,
-  w: p,
-  H: u,
-  L: "#tm-attachment:",
-  p: l,
-  _: 4096,
-  e: 8192,
-  I: [{
-    name: "GDPR",
-    link: "/assets/landing-page/gdpr.webp"
-  }, {
-    name: "SOC 2",
-    link: "/assets/landing-page/soc2.webp"
-  }, {
-    name: "HIPAA",
-    link: "/assets/landing-page/hipaa.webp"
-  }],
-  J: g,
-  r: ["Tech", "Design", "Marketing", "Legal", "Sales", "Human Resources", "Customer Support", "Finance and Accounting", "Language Learning", "Entertainment"],
-  M: "hsl(221.21deg 83.19% 53.33%)",
-  b: 221,
-  j: 750,
-  h: "Consider all above responses and finalize into a final best response.",
-  x: "/favicon-192x192.png",
-  $: "follow-app-theme",
-  Q: 24576,
-  n: 1024,
-  E: 512,
-  y: n,
-  F: a,
-  m: "TM_PLUGIN_OUTPUT",
-  t: "PLUGIN_OUTPUT",
-  S: [{
-    id: "read_user_message",
-    label: "Read user message & attachments",
-    description: "Allow the plugin to read the user message and its attachments that was sent right before the plugin is used.",
-    variableName: "userMessage"
-  }, {
-    id: "read_chat_attachments",
-    label: "Access chat attachments",
-    description: 'Allow the plugin to read the chat attachments that the AI passes to it through parameters of type "typingmind-attachment".',
-    variableName: "attachments"
-  }],
-  D: "explanation",
-  A: /\n----\n/g,
-  K: {
-    uuid: "140d489b-c427-45f6-a98d-a7a7b8c01fc3",
-    id: i,
-    emoji: "📖",
-    iconURL: "/assets/kb-plugin-icon.png",
-    title: "Read KB Document",
-    userSettings: [],
-    openaiSpec: {
-      name: i,
-      parameters: {
-        type: "object",
-        required: ["documentID", "documentName", "chunkIndex"],
-        properties: {
-          documentID: {
-            type: "number",
-            description: "The ID of the knowledge base document."
-          },
-          documentName: {
-            type: "string",
-            description: "The name of the knowledge base document."
-          },
-          chunkIndex: {
-            type: "number",
-            description: "The chunk index inside the document (0-based)."
-          },
-          chunkCount: {
-            type: "number",
-            description: "Optional number of chunks to return starting from chunkIndex (default 1, max 3).",
-            min: 1,
-            max: 3
-          }
+const ApplicationConstants_C = /@\[([^\n]+?)\]/g;
+const ApplicationConstants_L = "#tm-attachment:";
+const ApplicationConstants__ = 4096;
+const ApplicationConstants_e = 8192;
+const ApplicationConstants_I = [{
+  name: "GDPR",
+  link: "/assets/landing-page/gdpr.webp"
+}, {
+  name: "SOC 2",
+  link: "/assets/landing-page/soc2.webp"
+}, {
+  name: "HIPAA",
+  link: "/assets/landing-page/hipaa.webp"
+}];
+const ApplicationConstants_r = ["Tech", "Design", "Marketing", "Legal", "Sales", "Human Resources", "Customer Support", "Finance and Accounting", "Language Learning", "Entertainment"];
+const ApplicationConstants_M = "hsl(221.21deg 83.19% 53.33%)";
+const ApplicationConstants_b = 221;
+const ApplicationConstants_j = 750;
+const ApplicationConstants_h = "Consider all above responses and finalize into a final best response.";
+const ApplicationConstants_x = "/favicon-192x192.png";
+const ApplicationConstants_$ = "follow-app-theme";
+const ApplicationConstants_Q = 24576;
+const ApplicationConstants_n = 1024;
+const ApplicationConstants_E = 512;
+const ApplicationConstants_m = "TM_PLUGIN_OUTPUT";
+const ApplicationConstants_t = "PLUGIN_OUTPUT";
+const ApplicationConstants_S = [{
+  id: "read_user_message",
+  label: "Read user message & attachments",
+  description: "Allow the plugin to read the user message and its attachments that was sent right before the plugin is used.",
+  variableName: "userMessage"
+}, {
+  id: "read_chat_attachments",
+  label: "Access chat attachments",
+  description: 'Allow the plugin to read the chat attachments that the AI passes to it through parameters of type "typingmind-attachment".',
+  variableName: "attachments"
+}];
+const ApplicationConstants_D = "explanation";
+const ApplicationConstants_A = /\n----\n/g;
+const ApplicationConstants_K = {
+  uuid: "140d489b-c427-45f6-a98d-a7a7b8c01fc3",
+  id: i,
+  emoji: "📖",
+  iconURL: "/assets/kb-plugin-icon.png",
+  title: "Read KB Document",
+  userSettings: [],
+  openaiSpec: {
+    name: i,
+    parameters: {
+      type: "object",
+      required: ["documentID", "documentName", "chunkIndex"],
+      properties: {
+        documentID: {
+          type: "number",
+          description: "The ID of the knowledge base document."
+        },
+        documentName: {
+          type: "string",
+          description: "The name of the knowledge base document."
+        },
+        chunkIndex: {
+          type: "number",
+          description: "The chunk index inside the document (0-based)."
+        },
+        chunkCount: {
+          type: "number",
+          description: "Optional number of chunks to return starting from chunkIndex (default 1, max 3).",
+          min: 1,
+          max: 3
         }
-      },
-      description: "Read exact text content from one or more consecutive knowledge base chunks by index for grounded answers and citations."
+      }
     },
-    implementationType: "tm_internal",
-    outputType: "respond_to_ai",
-    system: true,
-    internalPlugin: true
+    description: "Read exact text content from one or more consecutive knowledge base chunks by index for grounded answers and citations."
   },
-  f: 5e3,
-  U: "search_training_data",
-  d: i,
-  V: {
-    uuid: "b7092a68-6d4e-46ae-af34-f2c12a95a5ef",
-    id: "search_training_data",
-    emoji: "📖",
-    iconURL: "/assets/kb-plugin-icon.png",
-    title: "Search Knowledge Base",
-    userSettings: [],
-    openaiSpec: {
-      name: "search_training_data",
-      parameters: {
-        type: "object",
-        required: ["query"],
-        properties: {
-          query: {
-            type: "string",
-            description: "The keywords, phrases, or topics to search the knowledge base. Multiple keywords are accepted (separated with commas)."
-          }
-        }
-      },
-      description: "Search the internal knowledge base for relevant information. When the user ask you something you don't know, you can use this function to search for relevant information in the internal training data. Don't use questions as search query, use keywords and phrases instead. The search query should contains the keywords or topics related to the conversation."
-    },
-    implementationType: "tm_internal",
-    outputType: "respond_to_ai",
-    overviewMarkdown: "TypingMind built-in plugin to search knowledge base for relevant information. Manage your data in the Knowledge Base screen.\n\nLearn more about the [Knowledge Base](https://docs.typingmind.com/knowledge-base-(rag)).",
-    code: "",
-    githubURL: "",
-    system: true,
-    internalPlugin: true
-  },
-  s: ["prod_QtqbMXe5ZY7eUZ", "prod_QuK4Chon8GIQ1x"],
-  T: ["prod_QttihRpo3LbpVL", "prod_QuK5vISWyr5ruN"],
-  z: "x-sync-content-encoding",
-  R: "x-sync-fallback",
-  l: {
-    none: 0,
-    minimal: 0.15,
-    low: 0.25,
-    medium: 0.5,
-    high: 0.75,
-    xhigh: 0.95,
-    max: 0.95
-  },
-  q: d,
-  B: "typingmind-attachment",
-  N: "tm-attachment://",
-  o: "tm_skill_resource",
-  g: /{{[^}\n]+}}/g,
-  O: function (e) {
-    let t;
-    if (!e) return false;
-    try {
-      t = new URL(e).href;
-    } catch {
-      return false;
-    }
-    return m.some(e => t.startsWith(e));
-  }
+  implementationType: "tm_internal",
+  outputType: "respond_to_ai",
+  system: true,
+  internalPlugin: true
 };
-export { ApplicationConstantsApi };
+const ApplicationConstants_f = 5e3;
+const ApplicationConstants_U = "search_training_data";
+const ApplicationConstants_V = {
+  uuid: "b7092a68-6d4e-46ae-af34-f2c12a95a5ef",
+  id: "search_training_data",
+  emoji: "📖",
+  iconURL: "/assets/kb-plugin-icon.png",
+  title: "Search Knowledge Base",
+  userSettings: [],
+  openaiSpec: {
+    name: "search_training_data",
+    parameters: {
+      type: "object",
+      required: ["query"],
+      properties: {
+        query: {
+          type: "string",
+          description: "The keywords, phrases, or topics to search the knowledge base. Multiple keywords are accepted (separated with commas)."
+        }
+      }
+    },
+    description: "Search the internal knowledge base for relevant information. When the user ask you something you don't know, you can use this function to search for relevant information in the internal training data. Don't use questions as search query, use keywords and phrases instead. The search query should contains the keywords or topics related to the conversation."
+  },
+  implementationType: "tm_internal",
+  outputType: "respond_to_ai",
+  overviewMarkdown: "TypingMind built-in plugin to search knowledge base for relevant information. Manage your data in the Knowledge Base screen.\n\nLearn more about the [Knowledge Base](https://docs.typingmind.com/knowledge-base-(rag)).",
+  code: "",
+  githubURL: "",
+  system: true,
+  internalPlugin: true
+};
+const ApplicationConstants_s = ["prod_QtqbMXe5ZY7eUZ", "prod_QuK4Chon8GIQ1x"];
+const ApplicationConstants_T = ["prod_QttihRpo3LbpVL", "prod_QuK5vISWyr5ruN"];
+const ApplicationConstants_z = "x-sync-content-encoding";
+const ApplicationConstants_R = "x-sync-fallback";
+const ApplicationConstants_l = {
+  none: 0,
+  minimal: 0.15,
+  low: 0.25,
+  medium: 0.5,
+  high: 0.75,
+  xhigh: 0.95,
+  max: 0.95
+};
+const ApplicationConstants_B = "typingmind-attachment";
+const ApplicationConstants_N = "tm-attachment://";
+const ApplicationConstants_o = "tm_skill_resource";
+const ApplicationConstants_g = /{{[^}\n]+}}/g;
+function ApplicationConstants_O(e) {
+  let t;
+  if (!e) return false;
+  try {
+    t = new URL(e).href;
+  } catch {
+    return false;
+  }
+  return m.some(e => t.startsWith(e));
+}
+export { ApplicationConstants_s, ApplicationConstants_T, ApplicationConstants_h, ApplicationConstants_$, ApplicationConstants_b, ApplicationConstants_M, i as d, l as p, ApplicationConstants_U, ApplicationConstants_o, c as P, ApplicationConstants_S, ApplicationConstants_O, g as J, ApplicationConstants_j, ApplicationConstants_z, ApplicationConstants_B, ApplicationConstants_R, a as F, ApplicationConstants_r, ApplicationConstants_V, ApplicationConstants_K, u as H, ApplicationConstants_x, n as y, ApplicationConstants_D, ApplicationConstants_I, ApplicationConstants_m, ApplicationConstants_t, p as w, ApplicationConstants_L, ApplicationConstants_N, d as q, ApplicationConstants_g, ApplicationConstants_C, ApplicationConstants_A, s as k, ApplicationConstants_f, ApplicationConstants_l, ApplicationConstants_Q, ApplicationConstants_E, ApplicationConstants__, ApplicationConstants_e, ApplicationConstants_n };

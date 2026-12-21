@@ -7,7 +7,59 @@ import { renderConversationBody } from "./ChatComposerViews/ConversationBody.jsx
 import { renderComposerTextArea } from "./ChatComposerViews/ComposerTextArea.jsx";
 import { renderComposerActions } from "./ChatComposerViews/ComposerActions.jsx";
 import { renderSendControls } from "./ChatComposerViews/SendControls.jsx";
-import { ActivePromotionHookApi, useDraftContent, o8, ChatUtilitiesApi, useFolderList, useDefaultModel, useDefaultSystemMessage, useCustomModels2, useCharacterSettings2, InstalledModelsHookApi, ProviderSettingsHookApi, DefaultModelParametersHookApi, useStreaming, useModelsSettings2, useThinkingOptions, OpenAIChatCompletionsAdapterSection2, useUserProfiles, useEnterToSend, useSoundMode, useVoiceAutoSend, useAutomaticTitle, useContextSummarySettings, ApplicationConstantsApi, useEnhancedRendering, useFinalizeResponseSettings2, useSearchEngine, SessionApi, useKeyboardShortcuts6, useShowPlayButton, useAutoSpeech, useEnabledPluginsMap2, useActivatePlugins, useUserPluginSettings, ChatRuntimeContextApi, useFontSize2, AttachmentReferenceResolverApi, de, useOpenEditorClicked, useSyncSettingsEnabledMap, useShowEstimatedCost2, usePinArtifacts, iK, FileFormatAndMimeUtilitiesApi, PluginIdentityApi, ChatUploads, SkillArchiveUtilitiesApi, usePluginOAuthTokens, useTitleGenerationSettings, o$, useEnableBackgroundMode, useEnableKB, useMemorySettings, MemoryCommandRuntimeSection5, SessionSection1, useContentWidth3, useCustomNumberMessagesToLoad2, useQueueDelaySeconds, OAuthClientApi, useHiddenInputActions, aJ, useEnableFloatingToolbar2, dt, InteractionHooksApi, useDropzone, AttachmentContentBuildersApi, ChatStorageSection8, ReactHotToast, Locale, Translation, JsCookie, UsageLimitUtilitiesSection1, ProviderCatalogApi, lo, UuidUtilitiesApi, MemoryCommandRuntimeSection3, ModelResponseSection5, ClientCacheApi, ModelResponseSection2, ModelResponseSection3, SyncBlobPresigningApi, ModelResponseSection4, SentryBrowser, oy, ChatStorageSection7, AccountSection1, LocaleCookieApi, SupportedLocaleCatalogApi, ExampleChatDataApi, ToolboxSection6, ChatUtilitiesSection1, MemoryCommandRuntimeSection1, BuiltInPluginCatalogApi, ChatStorageSection1, handleMessagesMessageUUID, ow, DialogApi, MessageContentApi, ReactIconsMediumPackApi, ReactTooltip, AttachmentAndImageViewerApi, PresignedResourceFetchApi, ModelPicker, ConversationActions, WidthHeightView14, ds, LazyCanvas, LazyDocumentPreview, LazyArtifactsPanel, LazyChatFilesPanel, WebSearchSourcesDialogView, ModelAndProviderIconsApi, InputQueueView, AttachmentAndImageViewerSection2, AttachmentAndImageViewerSection4 } from "../ChatPage.jsx";
+import { useDraftContent, o8, useFolderList, useDefaultModel, useDefaultSystemMessage, useCustomModels2, useCharacterSettings2, useStreaming, useModelsSettings2, useThinkingOptions, useUserProfiles, useEnterToSend, useSoundMode, useVoiceAutoSend, useAutomaticTitle, useContextSummarySettings, useEnhancedRendering, useFinalizeResponseSettings2, useSearchEngine, useKeyboardShortcuts6, useShowPlayButton, useAutoSpeech, useEnabledPluginsMap2, useActivatePlugins, useUserPluginSettings, useFontSize2, de, useOpenEditorClicked, useSyncSettingsEnabledMap, useShowEstimatedCost2, usePinArtifacts, iK, ChatUploads, usePluginOAuthTokens, useTitleGenerationSettings, o$, useEnableBackgroundMode, useEnableKB, useMemorySettings, useContentWidth3, useCustomNumberMessagesToLoad2, useQueueDelaySeconds, useHiddenInputActions, aJ, useEnableFloatingToolbar2, dt, useDropzone, lo, oy, ToolboxSection6, handleMessagesMessageUUID, ow, ModelPicker, ConversationActions, WidthHeightView14, ds, LazyCanvas, LazyDocumentPreview, LazyArtifactsPanel, LazyChatFilesPanel, WebSearchSourcesDialogView, InputQueueView } from "../ChatPage.jsx";
+import { AttachmentAndImageViewer_U } from "../chat/AttachmentAndImageViewer.jsx";
+import { AttachmentAndImageViewer_U2 } from "../chat/AttachmentAndImageViewer.jsx";
+import { ModelAndProviderIcons_f } from "../providers/ModelAndProviderIcons.jsx";
+import { E as PresignedResourceFetch_E } from "../attachments/PresignedResourceFetch.jsx";
+import { AttachmentAndImageViewer_f } from "../chat/AttachmentAndImageViewer.jsx";
+import { ReactIconsMediumPack_i, ReactIconsMediumPack_c } from "../icons/ReactIconsMediumPack.jsx";
+import { ConversationMessages } from "../MessageContent.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { ChatStorage_f9 } from "../ChatStorage.jsx";
+import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
+import { N as MemoryCommandRuntime_N } from "../agents/MemoryCommandRuntime.jsx";
+import { ChatUtilities_d } from "../ChatUtilities.jsx";
+import ExampleChatData from "../data/ExampleChatData.jsx";
+import SupportedLocaleCatalog from "../data/SupportedLocaleCatalog.jsx";
+import { LocaleCookie_D } from "../LocaleCookie.jsx";
+import { f as Account_f } from "../Account.jsx";
+import { ChatStorage_K, z as ChatStorage_z } from "../ChatStorage.jsx";
+import { RemoteModelResponseGenerator } from "../ModelResponse.jsx";
+import { f as SyncBlobPresigning_f } from "../attachments/SyncBlobPresigning.jsx";
+import { runPlugin } from "../ModelResponse.jsx";
+import { loadSkillResourceFromLocalBlob } from "../ModelResponse.jsx";
+import { handleCacheKeyCacheGroup2 } from "../state/ClientCache.jsx";
+import { ModelResponseGenerator } from "../ModelResponse.jsx";
+import { $ as MemoryCommandRuntime_$ } from "../agents/MemoryCommandRuntime.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { ProviderCatalog_D } from "../ProviderCatalog.jsx";
+import { UsageLimitUtilities_p } from "../providers/UsageLimitUtilities.jsx";
+import { y as ChatStorage_y, v as ChatStorage_v } from "../ChatStorage.jsx";
+import { D as AttachmentContentBuilders_D, AttachmentContentBuilders_F } from "../attachments/AttachmentContentBuilders.jsx";
+import { InteractionHooks_m, InteractionHooks_l } from "../ui/InteractionHooks.jsx";
+import { OAuthClient_f } from "../plugins/OAuthClient.jsx";
+import { f as Session_f } from "../Session.jsx";
+import { MemoryCommandRuntime_l } from "../agents/MemoryCommandRuntime.jsx";
+import { SkillArchiveUtilities_f } from "../agents/SkillArchiveUtilities.jsx";
+import { PluginIdentity_f } from "../plugins/PluginIdentity.jsx";
+import { FileFormatAndMimeUtilities_E } from "../attachments/FileFormatAndMimeUtilities.jsx";
+import { handleContentAttachments, U as AttachmentReferenceResolver_U, AttachmentReferenceResolver_L } from "../chat/AttachmentReferenceResolver.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { Session_S } from "../Session.jsx";
+import { J as ApplicationConstants_J, ApplicationConstants_h, ApplicationConstants_j, ApplicationConstants_V, ApplicationConstants_K, H as ApplicationConstants_H } from "../state/ApplicationConstants.jsx";
+import { OpenAIChatCompletionsAdapter_f, W as OpenAIChatCompletionsAdapter_W } from "../providers/OpenAIChatCompletionsAdapter.jsx";
+import { DefaultModelParametersHook_f } from "../providers/DefaultModelParametersHook.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { getMessageText, isChatFeatureEnabled, defaultModelId, defaultSystemPrompt, q0 as ChatUtilities_q0, tc as ChatUtilities_tc, keyboardShortcuts, B5 as ChatUtilities_B5, chatTitlePrompt, VI as ChatUtilities_VI, FA as ChatUtilities_FA, hV as ChatUtilities_hV, isWideViewport, u7 as ChatUtilities_u7, h7 as ChatUtilities_h7, defaultExportSelections, Uj as ChatUtilities_Uj, _3 as ChatUtilities__3, resolveApiOrigin, defaultModelParameters as ChatUtilities_defaultModelParameters, RW as ChatUtilities_RW, handleHistoryMessagesResponseID, pC as ChatUtilities_pC, ON as ChatUtilities_ON } from "../ChatUtilities.jsx";
+import { ActivePromotionHook_f } from "../marketing/ActivePromotionHook.jsx";
+import { toast } from "react-hot-toast";
+import { i18n as CoreI18n } from "@lingui/core";
+import { useLingui, Trans } from "@lingui/react";
+import JsCookieJsCookie from "js-cookie";
+import { captureMessage, captureException } from "@sentry/browser";
+import { Tooltip } from "react-tooltip";
 import * as React from "react";
 import * as Lodash from "lodash";
 import * as NextRouter from "next/router";
@@ -114,7 +166,7 @@ export function ChatComposer({
     eC,
     e_,
     eO,
-    eS = (0, ActivePromotionHookApi.f)(),
+    eS = ActivePromotionHook_f(),
     {
       percentOff,
       endDateShort
@@ -140,17 +192,17 @@ export function ChatComposer({
       chatController.saveMessages(e);
     }, [chatController]),
     e3 = 0 === messages.length,
-    [content, setContent] = React.useState(o8(eG) || defaultEdittingIndex > -1 && (0, ChatUtilitiesApi.getMessageText)(messages[defaultEdittingIndex]?.content) || ""),
+    [content, setContent] = React.useState(o8(eG) || defaultEdittingIndex > -1 && getMessageText(messages[defaultEdittingIndex]?.content) || ""),
     [folderList] = useFolderList([]),
     e8 = preloadChatData && folderList.find(e => e.id === preloadChatData.folderID),
-    te = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures) ? e8?.settings?.model : null,
+    te = isChatFeatureEnabled("modelSettings", chatFeatures) ? e8?.settings?.model : null,
     tt = e3 && !te,
-    [defaultModel, setDefaultModel] = useDefaultModel(ChatUtilitiesApi.defaultModelId),
-    [defaultSystemMessage] = useDefaultSystemMessage(ChatUtilitiesApi.defaultSystemPrompt),
+    [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
+    [defaultSystemMessage] = useDefaultSystemMessage(defaultSystemPrompt),
     [customModels2] = useCustomModels2([]),
     [characterSettings2] = useCharacterSettings2({}),
     to = preloadUserData?.userCharacters,
-    td = 0 === React.useMemo(() => [...(to || []), ...(systemCharacters || [])].filter(Boolean).filter(e => (0, ChatUtilitiesApi.q0)({
+    td = 0 === React.useMemo(() => [...(to || []), ...(systemCharacters || [])].filter(Boolean).filter(e => ChatUtilities_q0({
       character: e,
       characterSettings: characterSettings2
     })), [to, systemCharacters, characterSettings2]).length ? "center" : "top",
@@ -160,12 +212,12 @@ export function ChatComposer({
       getAvailableDefaultModel,
       installedModels,
       setUserInstalledModelIDs
-    } = (0, InstalledModelsHookApi.f)(),
+    } = InstalledModelsHook_f(),
     {
       getProviderInfoByID,
       getProviderWithSettingsByID,
       checkProviderConfigured
-    } = (0, ProviderSettingsHookApi.f)(),
+    } = ProviderSettingsHook_f(),
     [fallbackCharacter, setFallbackCharacter] = React.useState(() => {
       if (preloadChatData) {
         let e = tc(preloadChatData.character?.id);
@@ -202,7 +254,7 @@ export function ChatComposer({
     {
       defaultModelParameters,
       setDefaultModelParameters
-    } = (0, DefaultModelParametersHookApi.f)(),
+    } = DefaultModelParametersHook_f(),
     [streaming] = useStreaming(true),
     [modelsSettings2] = useModelsSettings2({}),
     [thinkingOptions, setThinkingOptions] = useThinkingOptions(null),
@@ -234,7 +286,7 @@ export function ChatComposer({
       character: t
     }) => {
       let s = preloadChatData?.chatParams,
-        a = (0, OpenAIChatCompletionsAdapterSection2.f)(t),
+        a = OpenAIChatCompletionsAdapter_f(t),
         n = modelsSettings2[e]?.overrideGlobalParams ? modelsSettings2[e].modelParameters : null,
         i = tD(e);
       return {
@@ -267,25 +319,25 @@ export function ChatComposer({
     [outputLanguage, setOutputLanguage] = React.useState(preloadChatData?.chatParams?.outputLanguage || ""),
     [outputStyle, setOutputStyle] = React.useState(preloadChatData?.chatParams?.outputStyle || ""),
     [outputFormat, setOutputFormat] = React.useState(preloadChatData?.chatParams?.outputFormat || ""),
-    [outputCustomInstructions, setOutputCustomInstructions] = React.useState((0, ChatUtilitiesApi.tc)(preloadChatData?.chatParams)),
+    [outputCustomInstructions, setOutputCustomInstructions] = React.useState(ChatUtilities_tc(preloadChatData?.chatParams)),
     sC = !!(outputTone || outputLanguage || outputStyle || outputFormat || outputCustomInstructions),
     [voiceAutoSend] = useVoiceAutoSend(false),
     [sM, sI] = React.useState(false),
     [automaticTitle] = useAutomaticTitle(true),
     [contextSummarySettings] = useContextSummarySettings({
       enabled: true,
-      prompt: ApplicationConstantsApi.J
+      prompt: ApplicationConstants_J
     }),
     [enhancedRendering] = useEnhancedRendering(true),
     [finalizeResponseSettings2] = useFinalizeResponseSettings2({
-      prompt: ApplicationConstantsApi.h
+      prompt: ApplicationConstants_h
     }),
     [edittingIndex, setEdittingIndex] = React.useState(defaultEdittingIndex),
     [searchEngine] = useSearchEngine("google"),
     {
       syncStats
-    } = (0, SessionApi.S)(),
-    [keyboardShortcuts6] = useKeyboardShortcuts6(ChatUtilitiesApi.keyboardShortcuts),
+    } = Session_S(),
+    [keyboardShortcuts6] = useKeyboardShortcuts6(keyboardShortcuts),
     [skippedMessagesCount, setSkippedMessagesCount] = React.useState(0),
     [showPlayButton] = useShowPlayButton(false),
     [autoSpeech] = useAutoSpeech(false),
@@ -294,7 +346,7 @@ export function ChatComposer({
     [enabledPluginsMap2] = useEnabledPluginsMap2({}),
     [activatePlugins, setActivatePlugins] = useActivatePlugins(true),
     [userPluginSettings] = useUserPluginSettings({}),
-    s5 = (0, ChatRuntimeContextApi.s)(),
+    s5 = ChatRuntimeContext_s(),
     {
       firstAssistantMessage,
       assistantTitle,
@@ -310,7 +362,7 @@ export function ChatComposer({
     } = s5.serverHostConfig || {},
     ah = currentUser?.externalUserID === "anonymous",
     ax = metadata?.fileUploadMaxTokens,
-    ap = metadata?.finalizeResponsePrompt?.trim() || finalizeResponseSettings2?.prompt?.trim() || ApplicationConstantsApi.h,
+    ap = metadata?.finalizeResponsePrompt?.trim() || finalizeResponseSettings2?.prompt?.trim() || ApplicationConstants_h,
     [af, ag] = React.useState(false),
     [aj, av] = React.useState(false),
     [fontSize2] = useFontSize2("small"),
@@ -319,7 +371,7 @@ export function ChatComposer({
       open: false,
       sources: []
     }),
-    [a_, aO] = React.useState(defaultEdittingIndex > -1 && Array.isArray(messages[defaultEdittingIndex]?.content) && (0, AttachmentReferenceResolverApi.I)({
+    [a_, aO] = React.useState(defaultEdittingIndex > -1 && Array.isArray(messages[defaultEdittingIndex]?.content) && handleContentAttachments({
       content: messages[defaultEdittingIndex].content,
       attachments: attachmentRegistry
     }).filter(e => "text" !== e.type) || de(eG) || []),
@@ -355,7 +407,7 @@ export function ChatComposer({
     [a8, ne] = React.useState(false),
     [pinArtifacts, setPinArtifacts] = usePinArtifacts(true),
     [results, setResults] = React.useState([]),
-    ni = (0, ChatUtilitiesApi.isChatFeatureEnabled)("allowTemporaryChats", chatFeatures),
+    ni = isChatFeatureEnabled("allowTemporaryChats", chatFeatures),
     [isTemporaryChat, setIsTemporaryChat] = React.useState(() => ni && !preloadChatData && fallbackCharacter?.temporaryChatByDefault === true),
     {
       activePanel,
@@ -409,7 +461,7 @@ export function ChatComposer({
     nw = React.useCallback(({
       attachment
     }) => {
-      if ((0, FileFormatAndMimeUtilitiesApi.E)(attachment)) return void nj({
+      if (FileFormatAndMimeUtilities_E(attachment)) return void nj({
         attachment
       });
       let t = !!attachment.id && activePanel?.attachment?.id === attachment.id;
@@ -443,12 +495,12 @@ export function ChatComposer({
       onClose
     }) {
       let i = React.useRef(false),
-        r = React.useMemo(() => e.flatMap(e => "tm_multi_responses" === e.type ? e.responses.flatMap(e => e.messages) : e).filter(ChatUtilitiesApi.B5), [e]),
+        r = React.useMemo(() => e.flatMap(e => "tm_multi_responses" === e.type ? e.responses.flatMap(e => e.messages) : e).filter(ChatUtilities_B5), [e]),
         l = React.useMemo(() => {
           let e = new Map();
           for (let t = r.length - 1; t >= 0; t--) {
             let s = r[t],
-              a = (0, PluginIdentityApi.f)(s),
+              a = PluginIdentity_f(s),
               n = e.get(a);
             n ? n.unshift(s) : e.set(a, [s]);
           }
@@ -495,7 +547,7 @@ export function ChatComposer({
     })),
     {
       allPlugins
-    } = (0, SkillArchiveUtilitiesApi.f)({
+    } = SkillArchiveUtilities_f({
       preloadedInstalledPlugins: preloadUserData?.installedPlugins
     }),
     [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({}),
@@ -505,7 +557,7 @@ export function ChatComposer({
       return e && tc(e) || null;
     }),
     [titleGenerationSettings] = useTitleGenerationSettings({
-      prompt: ChatUtilitiesApi.chatTitlePrompt,
+      prompt: chatTitlePrompt,
       model: ""
     }),
     [nK, nJ] = o$({
@@ -514,32 +566,32 @@ export function ChatComposer({
     [nZ, nX] = React.useState(thinkingOptions2),
     [enableBackgroundMode, setEnableBackgroundMode] = useEnableBackgroundMode(false),
     [enableKB, setEnableKB] = useEnableKB(false),
-    [memorySettings] = useMemorySettings(MemoryCommandRuntimeSection5.l),
+    [memorySettings] = useMemorySettings(MemoryCommandRuntime_l),
     {
       getLatestUserMemories,
       getMemoriesByEntity
-    } = (0, SessionSection1.f)(),
-    [contentWidth3] = useContentWidth3(ApplicationConstantsApi.j),
-    [customNumberMessagesToLoad2] = useCustomNumberMessagesToLoad2(ChatUtilitiesApi.VI),
+    } = Session_f(),
+    [contentWidth3] = useContentWidth3(ApplicationConstants_j),
+    [customNumberMessagesToLoad2] = useCustomNumberMessagesToLoad2(ChatUtilities_VI),
     [ie, is] = React.useState(null),
     [response, setResponse] = React.useState(null),
     id = React.useRef(new Set()),
-    [queueDelaySeconds] = useQueueDelaySeconds(ChatUtilitiesApi.FA),
+    [queueDelaySeconds] = useQueueDelaySeconds(ChatUtilities_FA),
     [iu, im] = React.useState([]),
     {
       mcpConnections,
       getClientSideMCPClient
-    } = (0, OAuthClientApi.f)(),
-    [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(ChatUtilitiesApi.hV),
+    } = OAuthClient_f(),
+    [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(ChatUtilities_hV),
     [iw, iy] = React.useState(false),
     {
       renderShortcut
     } = aJ(),
     [selectMode, setSelectMode] = React.useState(false),
     [selectedMessageUUIDs, setSelectedMessageUUIDs] = React.useState(new Set()),
-    iM = React.useMemo(() => (0, ChatUtilitiesApi.isChatFeatureEnabled)("openInCodePen", chatFeatures), [chatFeatures]),
-    iI = (0, ChatUtilitiesApi.isChatFeatureEnabled)("showMultiResponseInfo", chatFeatures),
-    iA = chatFeatures?.actionButtons !== false && (0, ChatUtilitiesApi.isChatFeatureEnabled)("actionButtons.select-mode", chatFeatures),
+    iM = React.useMemo(() => isChatFeatureEnabled("openInCodePen", chatFeatures), [chatFeatures]),
+    iI = isChatFeatureEnabled("showMultiResponseInfo", chatFeatures),
+    iA = chatFeatures?.actionButtons !== false && isChatFeatureEnabled("actionButtons.select-mode", chatFeatures),
     iP = parseInt(customNumberMessagesToLoad2),
     [iE, iR] = React.useState(false),
     [iz, iB] = React.useState(null),
@@ -547,7 +599,7 @@ export function ChatComposer({
     [i0, i1] = React.useState(null),
     [i2, i5] = React.useState(false),
     [snapshotID, setSnapshotID] = React.useState(null),
-    i6 = (0, ChatUtilitiesApi.isChatFeatureEnabled)("useMemory", chatFeatures),
+    i6 = isChatFeatureEnabled("useMemory", chatFeatures),
     i7 = React.useMemo(() => i6 && fallbackCharacter ? getMemoriesByEntity({
       entity: "agent",
       entityID: fallbackCharacter.id
@@ -596,9 +648,9 @@ export function ChatComposer({
     divRef4 = React.useRef(),
     buttonRef = React.useRef(),
     buttonRef2 = React.useRef();
-  (0, InteractionHooksApi.m)(divRef, () => sJ(false)), (0, InteractionHooksApi.m)(divRef2, e => {
+  InteractionHooks_m(divRef, () => sJ(false)), InteractionHooks_m(divRef2, e => {
     buttonRef2.current?.contains(e.target) || sX(false);
-  }), (0, InteractionHooksApi.m)(divRef4, e => {
+  }), InteractionHooks_m(divRef4, e => {
     buttonRef.current?.contains(e.target) || av(false);
   });
   let rc = React.useCallback((e, t = true, s) => {
@@ -665,7 +717,7 @@ export function ChatComposer({
       });
     }, [fallbackCharacter, rx]),
     rg = {
-      ...ChatUtilitiesApi.keyboardShortcuts,
+      ...keyboardShortcuts,
       ...keyboardShortcuts6
     },
     {
@@ -674,13 +726,13 @@ export function ChatComposer({
     } = useDropzone({
       onDrop: React.useCallback(async e => {
         try {
-          let t = await (0, AttachmentContentBuildersApi.D)(e, {
-              saveBlob: ChatStorageSection8.y
+          let t = await AttachmentContentBuilders_D(e, {
+              saveBlob: ChatStorage_y
             }),
             s = t.filter(e => e instanceof Error).map(e => e.message);
           if (s.length) {
             let e = s.join(", ");
-            ReactHotToast.c.error(Locale.f._({
+            toast.error(CoreI18n._({
               id: "n8MJ9m",
               values: {
                 unsupportedFileNames: e
@@ -690,13 +742,13 @@ export function ChatComposer({
           let a = [...a_, ...t].filter(Boolean);
           if (ax) {
             let e = a.reduce((e, t) => e + t.metadata?.estimatedTokens || 0, 0);
-            if (a.length > 100) throw Error(Locale.f._({
+            if (a.length > 100) throw Error(CoreI18n._({
               id: "5u-jhV",
               values: {
                 fileUploadMaxTokens: ax
               }
             }));
-            if (e > ax) throw Error(Locale.f._({
+            if (e > ax) throw Error(CoreI18n._({
               id: "-mOvod",
               values: {
                 fileUploadMaxTokens: ax
@@ -707,7 +759,7 @@ export function ChatComposer({
         } catch (error) {
           console.error("error while parsing dropped files:", error);
           let message = error.message;
-          ReactHotToast.c.error(Locale.f._({
+          toast.error(CoreI18n._({
             id: "Uhcg5w",
             values: {
               errorMessage: message
@@ -717,21 +769,21 @@ export function ChatComposer({
       }, [a_, ax]),
       noClick: true,
       multiple: true,
-      disabled: inert || !(0, ChatUtilitiesApi.isChatFeatureEnabled)("uploadDocument", chatFeatures)
+      disabled: inert || !isChatFeatureEnabled("uploadDocument", chatFeatures)
     }),
     {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     rw = React.useRef(null),
     divRef5 = React.useRef(null),
     divRef6 = React.useRef(null),
-    rN = (0, InteractionHooksApi.l)(),
+    rN = InteractionHooks_l(),
     rC = React.useRef(false),
     r_ = (0, NextRouter.useRouter)(),
     query = r_.query,
-    rS = (0, ChatUtilitiesApi.isChatFeatureEnabled)("communityPrompts", chatFeatures),
+    rS = isChatFeatureEnabled("communityPrompts", chatFeatures),
     rL = React.useCallback(e => {
-      (e || (0, ChatUtilitiesApi.isWideViewport)()) && rw.current?.focus();
+      (e || isWideViewport()) && rw.current?.focus();
     }, []),
     rM = React.useCallback(() => {
       closePanel(), requestAnimationFrame(() => rL(true));
@@ -742,11 +794,11 @@ export function ChatComposer({
     rE = messages[messages.length - 1],
     rT = selectedMultimodelIDs.length > 1,
     rD = rT && rE && "tm_multi_responses" === rE.type && !rE.primaryResponseID && selectedMultimodelIDs.length === rE.responses.length && Lodash.default.isEmpty(Lodash.default.xor(selectedMultimodelIDs, rE.responses.map(e => e.model)));
-  (0, MountEffectHook)(() => {
+  MountEffectHook(() => {
     let {
       exec,
       returnValues
-    } = (0, ChatUtilitiesApi.u7)();
+    } = ChatUtilities_u7();
     return exec(() => void (defaultModel && orgModelSettings && !orgModelSettings[defaultModel] && !customModels2?.find(e => e.id === defaultModel) && setDefaultModel(orgDefaultModel))), exec(() => {
       let e;
       return (e = nT.current).onProgress(aT), e.onPendingAttachmentsChanged(e => {
@@ -771,7 +823,7 @@ export function ChatComposer({
           }
         } : a));
       }), e.onError((e, t) => {
-        t ? ReactHotToast.c.error(e) : ReactHotToast.c.error(Locale.f._({
+        t ? toast.error(e) : toast.error(CoreI18n._({
           id: "xC39vd",
           values: {
             errorMessage: e
@@ -853,7 +905,7 @@ export function ChatComposer({
     }), exec(() => void (content?.length && rw.current?.setSelectionRange(content.length, content.length, "forward"))), exec(() => void (preloadChatData && !dv() && ru(null, "preload_chat_data"))), exec(() => function () {
       let {
         messageId
-      } = (0, ChatUtilitiesApi.h7)(window.location.href);
+      } = ChatUtilities_h7(window.location.href);
       if (messageId) {
         let t = messages.findIndex(t => t.uuid === messageId),
           s = messages[t];
@@ -871,15 +923,15 @@ export function ChatComposer({
       shallow: true
     }));
   }, [chatID, query.message, r_, rt]);
-  let rU = t_?.thinkingSupported && (0, ChatUtilitiesApi.isChatFeatureEnabled)("showThinkingProcess", chatFeatures);
+  let rU = t_?.thinkingSupported && isChatFeatureEnabled("showThinkingProcess", chatFeatures);
   React.useEffect(() => {
     rU || nX(null);
   }, [rU, nX]), React.useEffect(() => {
     !modelParameters.reasoningEffort && nZ && nX(null);
   }, [modelParameters.reasoningEffort, nZ]);
-  let rR = syncSettingsEnabledMap.attachments ?? ChatUtilitiesApi.defaultExportSelections.attachments;
+  let rR = syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments;
   React.useEffect(() => {
-    (!isTemporaryChat || rI) && syncStats?.apis?.blobv2 && rR && JsCookie.f.get("typingmindcloud_token") && a_.filter(e => !e.sync && e.type !== AttachmentReferenceResolverApi.U && !attachmentRegistry[e.id] && !aA.has(e.id) && !aB.has(e.id)).forEach(e => {
+    (!isTemporaryChat || rI) && syncStats?.apis?.blobv2 && rR && JsCookieJsCookie.get("typingmindcloud_token") && a_.filter(e => !e.sync && e.type !== AttachmentReferenceResolver_U && !attachmentRegistry[e.id] && !aA.has(e.id) && !aB.has(e.id)).forEach(e => {
       nT.current.queueUpload(e, {
         temporary: true
       });
@@ -901,14 +953,14 @@ export function ChatComposer({
   }, [preloadChatData, rz, iP]);
   let rB = React.useMemo(() => fallbackCharacter?.avatarURL || t_.iconUrl || overrideBotAvatarURL || void 0, [fallbackCharacter?.avatarURL, t_.iconUrl, overrideBotAvatarURL]),
     rq = React.useMemo(() => {
-      let e = charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilitiesSection1.p.MODEL && e.entityID === t_.id).map(e => e.rule.quantity),
-        t = charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilitiesSection1.p.CHARACTER && e.entityID === fallbackCharacter?.id).map(e => e.rule.quantity),
-        s = charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilitiesSection1.p.USER).map(e => e.rule.quantity),
-        a = [...e, ...t, ...charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilitiesSection1.p.ORG).map(e => e.rule.quantity), ...s];
+      let e = charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilities_p.MODEL && e.entityID === t_.id).map(e => e.rule.quantity),
+        t = charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilities_p.CHARACTER && e.entityID === fallbackCharacter?.id).map(e => e.rule.quantity),
+        s = charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilities_p.USER).map(e => e.rule.quantity),
+        a = [...e, ...t, ...charactersByMessageLimits.filter(e => e.entity === UsageLimitUtilities_p.ORG).map(e => e.rule.quantity), ...s];
       return a.length ? Math.min(...a) : 0;
     }, [fallbackCharacter, charactersByMessageLimits, t_]),
     r1 = rq > 0,
-    r5 = r1 ? Math.max(rq - (0, ChatUtilitiesApi.Uj)({
+    r5 = r1 ? Math.max(rq - ChatUtilities_Uj({
       outputTone,
       outputLanguage,
       outputStyle,
@@ -918,11 +970,11 @@ export function ChatComposer({
     lh = React.useMemo(() => Object.keys(enabledPluginsMap2).filter(e => enabledPluginsMap2[e]?.enabled).filter(Boolean).map(e => allPlugins.find(t => t.id === e)).filter(Boolean), [enabledPluginsMap2, allPlugins]),
     lx = React.useMemo(() => {
       let e = getProviderInfoByID(t_?.providerID),
-        t = (0, ProviderCatalogApi.D)({
+        t = ProviderCatalog_D({
           providerInfo: e,
           apiType: t_?.apiType
         }),
-        s = (0, OpenAIChatCompletionsAdapterSection2.W)(t?.supportedParameters || [], t_?.supportedParameters || []).find(e => "reasoningEffort" === e.name);
+        s = OpenAIChatCompletionsAdapter_W(t?.supportedParameters || [], t_?.supportedParameters || []).find(e => "reasoningEffort" === e.name);
       return Array.isArray(s?.options) ? s.options : null;
     }, [getProviderInfoByID, t_]),
     lp = rU && (!lx || lx.some(e => "none" !== e)),
@@ -979,7 +1031,7 @@ export function ChatComposer({
     enableOnFormTags: true,
     preventDefault: true
   }), useKeyboardShortcut(`mod+alt+${rg.copyLastMessage}`, () => {
-    let e = (0, ChatUtilitiesApi.getMessageText)(rE?.content);
+    let e = getMessageText(rE?.content);
     e && navigator.clipboard.writeText(e);
   }, {
     enabled: !!rg.copyLastMessage,
@@ -992,7 +1044,7 @@ export function ChatComposer({
     enableOnFormTags: true,
     preventDefault: true
   }), React.useEffect(() => {
-    rN || !chatID || !persisted || isTemporaryChat || ((0, ChatUtilitiesApi._3)("saveChat"), chatController.saveChat(e => ({
+    rN || !chatID || !persisted || isTemporaryChat || (ChatUtilities__3("saveChat"), chatController.saveChat(e => ({
       createdAt: e.createdAt || new Date(),
       model: fallbackModel,
       modelInfo: Lodash.default.pick(t_, ["title", "id", "iconUrl"]),
@@ -1017,7 +1069,7 @@ export function ChatComposer({
     lC = e => !!e && !!installedModels.find(t => t.id === e.id) && (!orgModelSettings || !!orgModelSettings[e.id]),
     l_ = lC(ev = getModelInfo(t_.fastCheapFallback)) ? ev : t_,
     lO = (ew = getModelInfo(metadata?.chatTitleGenerationModel || titleGenerationSettings?.model), rI ? lC(ew) ? ew : l_ : ew || l_),
-    lL = (0, ChatUtilitiesApi.isChatFeatureEnabled)("showSideChatModel", chatFeatures) && (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures),
+    lL = isChatFeatureEnabled("showSideChatModel", chatFeatures) && isChatFeatureEnabled("modelSettings", chatFeatures),
     lM = (() => {
       if (!lL) return t_;
       let e = getModelInfo(nK?.model);
@@ -1056,7 +1108,7 @@ export function ChatComposer({
       type: "character-welcome-message",
       content: fallbackCharacter.welcomeMessage,
       model: fallbackModel,
-      uuid: (0, UuidUtilitiesApi.f)(),
+      uuid: UuidUtilities_f2(),
       createdAt: new Date()
     }] : []), ...(firstAssistantMessage ? [{
       role: "assistant",
@@ -1068,9 +1120,9 @@ export function ChatComposer({
     lE = async ({
       tags = []
     } = {}) => {
-      let t = JsCookie.f.get("typingmindcloud_token");
+      let t = JsCookieJsCookie.get("typingmindcloud_token");
       if (!t) return "Knowledge base is not enabled";
-      let s = (0, ChatUtilitiesApi.resolveApiOrigin)() || window.location.origin,
+      let s = resolveApiOrigin() || window.location.origin,
         a = await fetch(`${s}/api/cloud/knowledge/context?tags=${encodeURIComponent(tags)}`, {
           headers: {
             Authorization: `Bearer ${t}`
@@ -1082,9 +1134,9 @@ export function ChatComposer({
       query: e,
       tags = []
     } = {}) => {
-      let s = JsCookie.f.get("typingmindcloud_token");
+      let s = JsCookieJsCookie.get("typingmindcloud_token");
       if (!s) return "Error: Knowledge base is not enabled";
-      let a = (0, ChatUtilitiesApi.resolveApiOrigin)() || window.location.origin,
+      let a = resolveApiOrigin() || window.location.origin,
         n = await fetch(a + "/api/cloud/knowledge/query", {
           method: "POST",
           headers: {
@@ -1103,9 +1155,9 @@ export function ChatComposer({
       chunkIndex,
       chunkCount = 1
     } = {}) => {
-      let a = JsCookie.f.get("typingmindcloud_token");
+      let a = JsCookieJsCookie.get("typingmindcloud_token");
       if (!a) return "Error: Knowledge base is not enabled";
-      let n = (0, ChatUtilitiesApi.resolveApiOrigin)() || window.location.origin,
+      let n = resolveApiOrigin() || window.location.origin,
         i = await fetch(n + "/api/cloud/knowledge/read", {
           method: "POST",
           headers: {
@@ -1125,7 +1177,7 @@ export function ChatComposer({
       entityID
     }) => {
       let s = await getLatestUserMemories();
-      return (0, MemoryCommandRuntimeSection3.$)({
+      return MemoryCommandRuntime_$({
         store: s,
         scopes: [{
           scope: entity,
@@ -1141,7 +1193,7 @@ export function ChatComposer({
               base64,
               ...a
             } = e.metadata,
-            n = (0, AttachmentContentBuildersApi.F)(base64, a.name);
+            n = AttachmentContentBuilders_F(base64, a.name);
           return t.push({
             id: e.id,
             blob: n
@@ -1156,7 +1208,7 @@ export function ChatComposer({
         });
       await chatController.saveAttachments(s);
       try {
-        await Promise.all(t.map(e => (0, ChatStorageSection8.y)(e)));
+        await Promise.all(t.map(e => ChatStorage_y(e)));
       } catch (error) {
         for (let {
           id: e
@@ -1176,11 +1228,11 @@ export function ChatComposer({
       customSystemPrompt
     } = {}) => {
       let n,
-        i = generatorID || (0, UuidUtilitiesApi.f)(),
+        i = generatorID || UuidUtilities_f2(),
         {
           getAttachmentRegistry
         } = chatController;
-      return n = lF ? new ModelResponseSection5.f({
+      return n = lF ? new ModelResponseGenerator({
         id: i,
         metadata: s,
         getModelByID: e => {
@@ -1212,15 +1264,15 @@ export function ChatComposer({
         getMemoriesByEntity: lU,
         getContextSummarySettings: async () => ({
           enabled: contextSummarySettings?.enabled ?? true,
-          prompt: contextSummarySettings?.prompt || ApplicationConstantsApi.J
+          prompt: contextSummarySettings?.prompt || ApplicationConstants_J
         }),
-        cacheController: ClientCacheApi.U,
+        cacheController: handleCacheKeyCacheGroup2,
         blobStorageController: {
-          getBlobBase64: ChatStorageSection8.v
+          getBlobBase64: ChatStorage_v
         },
-        loadSkillResource: ModelResponseSection2.b,
+        loadSkillResource: loadSkillResourceFromLocalBlob,
         pluginRunner: {
-          runPlugin: ModelResponseSection3.f
+          runPlugin
         },
         pluginExecutionTimeout: 0x3b9ac9ff,
         saveChatAttachments: lR,
@@ -1235,9 +1287,9 @@ export function ChatComposer({
         },
         createPresignedBlobURLs: async ({
           syncedAttachments
-        }) => await (0, SyncBlobPresigningApi.f)(syncedAttachments.map(e => e.sync)),
+        }) => await SyncBlobPresigning_f(syncedAttachments.map(e => e.sync)),
         getChatAttachmentRegistry: getAttachmentRegistry
-      }) : new ModelResponseSection4.f({
+      }) : new RemoteModelResponseGenerator({
         id: i,
         metadata: s,
         getChatAttachmentRegistry: getAttachmentRegistry,
@@ -1255,12 +1307,12 @@ export function ChatComposer({
     lq = React.useCallback(({
       modelID
     }) => {
-      if ((0, OpenAIChatCompletionsAdapterSection2.f)(fallbackCharacter)) return ly;
+      if (OpenAIChatCompletionsAdapter_f(fallbackCharacter)) return ly;
       let t = modelsSettings2[modelID];
       if (t?.overrideGlobalParams) {
         let e = t.modelParameters || {};
         return {
-          ...ChatUtilitiesApi.defaultModelParameters,
+          ...ChatUtilities_defaultModelParameters,
           ...e,
           outputTone: ly.outputTone,
           outputLanguage: ly.outputLanguage,
@@ -1268,7 +1320,7 @@ export function ChatComposer({
           outputFormat: ly.outputFormat,
           outputCustomInstructions: ly.outputCustomInstructions,
           streaming: e.streaming ?? true,
-          systemMessage: e.systemMessage ?? ChatUtilitiesApi.defaultSystemPrompt
+          systemMessage: e.systemMessage ?? defaultSystemPrompt
         };
       }
       return ly;
@@ -1279,9 +1331,9 @@ export function ChatComposer({
         return e.slice(0, t + 1);
       });
     }, [e4]),
-    lH = React.useCallback(e => "model_not_found" === e.code ? rI ? Locale.f._({
+    lH = React.useCallback(e => "model_not_found" === e.code ? rI ? CoreI18n._({
       id: "U3Uwvd"
-    }) : Locale.f._({
+    }) : CoreI18n._({
       id: "wzJYHg"
     }) : e.message, [rI]),
     lG = React.useCallback(({
@@ -1347,7 +1399,7 @@ export function ChatComposer({
           playDing
         }) => playDing()), onNotification?.(true)), !r && autoSpeech && ot();
       }), o("messagesAdded", e => {
-        i += e.length, onMessagesCountChanged && onMessagesCountChanged(i), e.some(e => (0, ChatUtilitiesApi.B5)(e)) && showNextLatestArtifact();
+        i += e.length, onMessagesCountChanged && onMessagesCountChanged(i), e.some(e => ChatUtilities_B5(e)) && showNextLatestArtifact();
       }), o("playAudioRequested", () => {
         r = true, ot();
       }), o("pluginAuthRequired", e => {
@@ -1367,7 +1419,7 @@ export function ChatComposer({
           }
         }));
       }), o("streamTextChunk", e => {
-        (0, ChatUtilitiesApi.RW)() && !e ? setTimeout(() => {
+        ChatUtilities_RW() && !e ? setTimeout(() => {
           setDeltaMessage({});
         }, 100) : setDeltaMessage({
           ...e
@@ -1379,7 +1431,7 @@ export function ChatComposer({
       }), o("aborted", () => {
         lW();
       }), o("error", e => {
-        e.message?.match("type 'reasoning' was provided without its required following item") && SentryBrowser.T("OpenAI reasoning response error", {
+        e.message?.match("type 'reasoning' was provided without its required following item") && captureMessage("OpenAI reasoning response error", {
           extra: {
             message: e.message,
             chatID
@@ -1407,10 +1459,10 @@ export function ChatComposer({
       let s,
         a = e[e.length - 1];
       "tm_multi_responses" === a.type ? s = a : (s = {
-        uuid: (0, UuidUtilitiesApi.f)(),
+        uuid: UuidUtilities_f2(),
         type: "tm_multi_responses",
         responses: selectedMultimodelIDs.map(e => ({
-          id: (0, UuidUtilitiesApi.f)(),
+          id: UuidUtilities_f2(),
           model: e,
           messages: []
         })),
@@ -1421,7 +1473,7 @@ export function ChatComposer({
       for (let t of (setInputQueue([]), chatController.setLoading(true), s.responses)) n[t.id] || lG({
         response: t,
         messageUUID: s.uuid,
-        historyMessages: (0, ChatUtilitiesApi.$W)({
+        historyMessages: handleHistoryMessagesResponseID({
           historyMessages: e,
           responseID: t.id
         }),
@@ -1460,13 +1512,13 @@ export function ChatComposer({
           enableEnhancedRendering: enhancedRendering
         });
       } catch (error) {
-        "The user aborted a request." === error.message || (window.navigator.onLine ? (console.error(error), eE(i18n._(oy) + Locale.f._({
+        "The user aborted a request." === error.message || (window.navigator.onLine ? (console.error(error), eE(i18n._(oy) + CoreI18n._({
           id: "bTghXz"
-        }) + error.message), SentryBrowser.y(error, {
+        }) + error.message), captureException(error, {
           extra: {
             source: "model-response-generator-error"
           }
-        })) : eE(Locale.f._({
+        })) : eE(CoreI18n._({
           id: "-Obvhr"
         })), setTimeout(() => {
           rc(void 0, true, "last_message_failed");
@@ -1477,22 +1529,22 @@ export function ChatComposer({
     l1 = ({
       allowPendingAttachments = false
     } = {}) => {
-      if (!aA.size || allowPendingAttachments) return !authenticated && onUnauthorized ? void onUnauthorized() : !!l0 || void (!authenticated && onUnauthorized ? onUnauthorized() : (window.document.getElementById("enter-api-key-btn")?.click(), eE(Locale.f._({
+      if (!aA.size || allowPendingAttachments) return !authenticated && onUnauthorized ? void onUnauthorized() : !!l0 || void (!authenticated && onUnauthorized ? onUnauthorized() : (window.document.getElementById("enter-api-key-btn")?.click(), eE(CoreI18n._({
         id: "rvyFY9"
       })), rc(void 0, true, "after_enter_apikey")));
     },
     l2 = () => {
       eE(""), eU("");
     },
-    l5 = () => (l2(), aL(false), fallbackCharacter && fallbackCharacter.premium && !s5.userCanUse("premiumCharacters")) ? (eE(Locale.f._({
+    l5 = () => (l2(), aL(false), fallbackCharacter && fallbackCharacter.premium && !s5.userCanUse("premiumCharacters")) ? (eE(CoreI18n._({
       id: "QJz_m1"
     })), aL(true), setTimeout(() => {
       rc(void 0, true, "after_premium_character_error");
-    }, 300), false) : a_.some(e => "image_url" === e.type) && !s5.userCanUse("vision") ? (eE(Locale.f._({
+    }, 300), false) : a_.some(e => "image_url" === e.type) && !s5.userCanUse("vision") ? (eE(CoreI18n._({
       id: "tb6hYw"
     })), aL(true), setTimeout(() => {
       rc(void 0, true, "after_vision_error");
-    }, 300), false) : !(a_.length > 0) || !!s5.userCanUse("uploadDocuments") || (eE(Locale.f._({
+    }, 300), false) : !(a_.length > 0) || !!s5.userCanUse("uploadDocuments") || (eE(CoreI18n._({
       id: "k39Ghd"
     })), aL(true), setTimeout(() => {
       rc(void 0, true, "after_upload_documents_error");
@@ -1524,14 +1576,14 @@ export function ChatComposer({
         let e = [],
           a = attachmentFiles.map(t => {
             let s = r.content?.find?.(e => e === t || t.id && e.id === t.id);
-            if (s) return s.type === AttachmentReferenceResolverApi.U ? s : t;
-            let a = (0, ChatStorageSection7.K)({
+            if (s) return s.type === AttachmentReferenceResolver_U ? s : t;
+            let a = ChatStorage_K({
               block: t,
               source: {
-                kind: ChatStorageSection7.z.USER_UPLOAD
+                kind: ChatStorage_z.USER_UPLOAD
               }
             });
-            return e.push(a), (0, AttachmentReferenceResolverApi.L)(a);
+            return e.push(a), AttachmentReferenceResolver_L(a);
           });
         await chatController.saveAttachments(e), n = a.length ? [{
           type: "text",
@@ -1560,13 +1612,13 @@ export function ChatComposer({
       });
       let t = [],
         s = content,
-        a = a_.map(e => (0, ChatStorageSection7.K)({
+        a = a_.map(e => ChatStorage_K({
           block: e,
           source: {
-            kind: ChatStorageSection7.z.USER_UPLOAD
+            kind: ChatStorage_z.USER_UPLOAD
           }
         })),
-        n = a.map(AttachmentReferenceResolverApi.L),
+        n = a.map(AttachmentReferenceResolver_L),
         i = l4(content);
       a6 && i.queueItems.length ? (t = i.queueItems.map(e => ({
         content: [{
@@ -1595,7 +1647,7 @@ export function ChatComposer({
       }), l9(e, {
         queuedMessages: t,
         attachments: a
-      }), np && rM(), rt(""), aO([]), setShowFirstMsgTooltip?.(false), (0, AccountSection1.f)("send-message"), l && (0, AccountSection1.f)("inline-agent-message-sent"), enableBackgroundMode && (0, AccountSection1.f)("background_mode_message_sent");
+      }), np && rM(), rt(""), aO([]), setShowFirstMsgTooltip?.(false), Account_f("send-message"), l && Account_f("inline-agent-message-sent"), enableBackgroundMode && Account_f("background_mode_message_sent");
     },
     l7 = React.useEffectEvent(() => {
       az.current && !nT.current.pendingAttachmentSet.size && (aF(), l6());
@@ -1620,7 +1672,7 @@ export function ChatComposer({
         updatedAt: new Date(),
         syncedAt: null
       }))), await chatController.saveAttachments(attachments);
-      let l = (0, ChatUtilitiesApi.pC)(ly) || {},
+      let l = ChatUtilities_pC(ly) || {},
         o = e => ({
           ...e,
           outputSettings: l
@@ -1630,7 +1682,7 @@ export function ChatComposer({
             role: "user",
             content: e
           } : e),
-          uuid: (0, UuidUtilitiesApi.f)(),
+          uuid: UuidUtilities_f2(),
           createdAt: new Date()
         });
       queuedMessages = queuedMessages?.map(o);
@@ -1638,7 +1690,7 @@ export function ChatComposer({
       if (c) {
         c.canQueueDuringGeneration && ([d, ...(queuedMessages || [])].forEach(e => {
           c.addToQueue(e);
-        }), (0, AccountSection1.f)("queue-message"));
+        }), Account_f("queue-message"));
         return;
       }
       let u = [...(persisted ? [] : lA()), ...messages];
@@ -1654,7 +1706,7 @@ export function ChatComposer({
             }
             t.messages = [...(t.messages || []), {
               ...d,
-              uuid: (0, UuidUtilitiesApi.f)()
+              uuid: UuidUtilities_f2()
             }];
           }
         } else n = [...u, d];
@@ -1677,16 +1729,16 @@ export function ChatComposer({
       }
     },
     oe = React.useCallback(async e => {
-      let t = (0, LocaleCookieApi.D)() || "en",
-        s = SupportedLocaleCatalogApi.default.find(e => e.locale === t),
+      let t = LocaleCookie_D() || "en",
+        s = SupportedLocaleCatalog.find(e => e.locale === t),
         a = titleGenerationSettings?.prompt,
-        n = !!a && a !== ChatUtilitiesApi.chatTitlePrompt,
+        n = !!a && a !== chatTitlePrompt,
         i = metadata?.chatTitleGenerationPrompt || (n ? a : ""),
         r = i || !s ? "" : `Answer in ${s.name}`;
       return chatController.updateCreateGenerator(lB), await chatController.generateChatTitle({
         messages: e,
         modelID: lO.id,
-        prompt: [i || ChatUtilitiesApi.chatTitlePrompt, r].join("\n")
+        prompt: [i || chatTitlePrompt, r].join("\n")
       });
     }, [chatController, lO, metadata, titleGenerationSettings, lB]),
     ot = () => {
@@ -1790,7 +1842,7 @@ export function ChatComposer({
       index,
       updatedContent
     }) => {
-      if (loading) return void ReactHotToast.c.error(Locale.f._({
+      if (loading) return void toast.error(CoreI18n._({
         id: "wNB7kz"
       }));
       let s = messages.slice(0, index + 1),
@@ -1804,7 +1856,7 @@ export function ChatComposer({
         }
         break;
       }
-      if (0 === s.length) return void ReactHotToast.c.error(Locale.f._({
+      if (0 === s.length) return void toast.error(CoreI18n._({
         id: "b4ICwD"
       }));
       let r = s.length - 1,
@@ -1816,7 +1868,7 @@ export function ChatComposer({
         }
         break;
       }
-      if ("user" !== l.role && "tool" !== l.role && "tm_multi_responses" !== l.type) return void ReactHotToast.c.error(Locale.f._({
+      if ("user" !== l.role && "tool" !== l.role && "tm_multi_responses" !== l.type) return void toast.error(CoreI18n._({
         id: "pYWUg-"
       }));
       let o = messages.slice(r + 1),
@@ -1827,7 +1879,7 @@ export function ChatComposer({
             content: updatedContent
           } : {}),
           ...(updatedContent && "user" === l.role ? {
-            outputSettings: (0, ChatUtilitiesApi.pC)(ly) || {}
+            outputSettings: ChatUtilities_pC(ly) || {}
           } : {}),
           ...(o.length ? {
             createdAt: new Date(),
@@ -1890,7 +1942,7 @@ export function ChatComposer({
       az.current || e4(t => {
         let s = t[e];
         return s && setTimeout(() => {
-          az.current || (setEdittingIndex(e), aO([]), "system" === s.role && s.originalContent ? setContent(s.originalContent) : "string" == typeof s.content ? setContent(s.content) : (setContent(s.content?.find?.(e => "text" === e.type)?.text || ""), "assistant" !== s.role && aO((0, AttachmentReferenceResolverApi.I)({
+          az.current || (setEdittingIndex(e), aO([]), "system" === s.role && s.originalContent ? setContent(s.originalContent) : "string" == typeof s.content ? setContent(s.content) : (setContent(s.content?.find?.(e => "text" === e.type)?.text || ""), "assistant" !== s.role && aO(handleContentAttachments({
             content: s.content,
             attachments: attachmentRegistry
           })?.filter?.(e => "text" !== e.type) || [])), rL(true), rw.current?.setSelectionRange(rw.current?.value?.length || 0, rw.current?.value?.length || 0));
@@ -1971,13 +2023,13 @@ export function ChatComposer({
     dj = e => {
       aO([...a_, ...e]), rL();
     },
-    dv = () => (exampleChats?.length ? exampleChats : ExampleChatDataApi.default.chats).map(e => e.chatID).includes(chatID),
+    dv = () => (exampleChats?.length ? exampleChats : ExampleChatData.chats).map(e => e.chatID).includes(chatID),
     dw = React.useCallback(() => {
       setTimeout(() => {
         l2(), rL();
       }, 500);
     }, [rL]),
-    dy = React.useMemo(() => (0, ChatUtilitiesApi.isChatFeatureEnabled)("textToSpeech", chatFeatures) && fallbackCharacter?.speechSettings?.speechSource !== "disabled", [chatFeatures, fallbackCharacter]),
+    dy = React.useMemo(() => isChatFeatureEnabled("textToSpeech", chatFeatures) && fallbackCharacter?.speechSettings?.speechSource !== "disabled", [chatFeatures, fallbackCharacter]),
     dk = async (e, t) => {
       if (e?.type === "model") {
         rf(e.id), setSelectedMultimodelIDs([e.id]), setTimeout(() => {
@@ -2002,10 +2054,10 @@ export function ChatComposer({
       t && _ViewlSRef.current?.scrollToMessageUUID(t.uuid);
     }, [messages]),
     dC = deltaMessage?.content || deltaMessage?.reasoning_content || deltaMessage?.function_call || deltaMessage?.tool_calls,
-    d_ = (ey = rE?.role === "assistant" && "length" === rE.finish && !(0, ChatUtilitiesApi.ON)(rE)?.length, eN = (ek = rE?.usage?.total_tokens) > 0 && t_.contextLength > 0 && ek < t_.contextLength, !loading && !dC && ey && eN),
-    dO = React.useMemo(() => [...allPlugins, ApplicationConstantsApi.V, ApplicationConstantsApi.K, ApplicationConstantsApi.H, ToolboxSection6.f, ChatUtilitiesSection1.d, MemoryCommandRuntimeSection1.N, ...BuiltInPluginCatalogApi.default], [allPlugins]),
-    dS = React.useCallback(e => dO.find(t => Array.isArray(t.mcpDetails?.tools) ? t.mcpDetails.tools.some(t => t === e) : t.id === e || (0, ChatStorageSection1.f)(t).some(t => t.openaiSpec?.name === e)), [dO]),
-    dL = React.useCallback(e => e.pluginUUID ? dO.find(t => t.uuid === e.pluginUUID) : e.function ? dO.find(t => Array.isArray(t.mcpDetails?.tools) ? t.mcpDetails.tools.some(t => t === e.function.name) : !!(0, ChatStorageSection1.f)(t).some(t => t.openaiSpec?.name === e.function.name) || t.id === e.function.name) : void 0, [dO]),
+    d_ = (ey = rE?.role === "assistant" && "length" === rE.finish && !ChatUtilities_ON(rE)?.length, eN = (ek = rE?.usage?.total_tokens) > 0 && t_.contextLength > 0 && ek < t_.contextLength, !loading && !dC && ey && eN),
+    dO = React.useMemo(() => [...allPlugins, ApplicationConstants_V, ApplicationConstants_K, ApplicationConstants_H, ToolboxSection6.f, ChatUtilities_d, MemoryCommandRuntime_N, ...BuiltInPluginCatalog], [allPlugins]),
+    dS = React.useCallback(e => dO.find(t => Array.isArray(t.mcpDetails?.tools) ? t.mcpDetails.tools.some(t => t === e) : t.id === e || ChatStorage_f9(t).some(t => t.openaiSpec?.name === e)), [dO]),
+    dL = React.useCallback(e => e.pluginUUID ? dO.find(t => t.uuid === e.pluginUUID) : e.function ? dO.find(t => Array.isArray(t.mcpDetails?.tools) ? t.mcpDetails.tools.some(t => t === e.function.name) : !!ChatStorage_f9(t).some(t => t.openaiSpec?.name === e.function.name) || t.id === e.function.name) : void 0, [dO]),
     dM = React.useCallback(e => <MessageUserAvatarButtonView message={e} fallbackCharacter={fallbackCharacter} fallbackModel={fallbackModel} fallbackAvatarURL={rB} findCharacterByID={tc} getModelInfo={getModelInfo} userProfilePicURL={st?.picURL} lookupPluginByCallParam={dL} onUserProfileClick={onUserProfileClick} onCharacterAvatarClick={aQ} onBotAvatarClick={setModel} onPluginClick={di} />, [fallbackCharacter, fallbackModel, rB, tc, getModelInfo, st?.picURL, dL, onUserProfileClick, aQ, setModel, di]),
     dI = (e, t) => ({
       ...e,
@@ -2036,7 +2088,7 @@ export function ChatComposer({
     }) => {
       let n = finalizePrompt?.trim() || ap,
         i = {
-          id: (0, UuidUtilitiesApi.f)(),
+          id: UuidUtilities_f2(),
           model: modelID,
           messages: [],
           combined: true,
@@ -2089,7 +2141,7 @@ export function ChatComposer({
       modelID
     }) => {
       let a = {
-        id: (0, UuidUtilitiesApi.f)(),
+        id: UuidUtilities_f2(),
         model: modelID,
         messages: []
       };
@@ -2154,9 +2206,9 @@ export function ChatComposer({
           messages: [...(e.messages || []), {
             role: "user",
             content: n,
-            uuid: (0, UuidUtilitiesApi.f)(),
+            uuid: UuidUtilities_f2(),
             createdAt: new Date(),
-            outputSettings: (0, ChatUtilitiesApi.pC)(ly) || {}
+            outputSettings: ChatUtilities_pC(ly) || {}
           }]
         } : e)
       } : t);
@@ -2256,7 +2308,7 @@ export function ChatComposer({
       });
     }, [chatController]),
     dR = React.useCallback(e => chatController.getActiveGenerators().find(t => t.getMetadata()?.responseID === e), [chatController]),
-    dz = (0, ChatUtilitiesApi.isChatFeatureEnabled)("pickCharacters", chatFeatures) && !orgForcedCharacter,
+    dz = isChatFeatureEnabled("pickCharacters", chatFeatures) && !orgForcedCharacter,
     dF = !!(content.length || a_.length),
     dB = React.useMemo(() => {
       let e = (selectedMultimodelIDs || []).map(e => getModelInfo(e)).filter(Boolean);
@@ -2306,7 +2358,7 @@ export function ChatComposer({
       sI(true);
     }, []);
   function d0(e) {
-    JsCookie.f.get("typingmindcloud_token") ? setEnableKB(e) : enableKB ? setEnableKB(false) : setKBWelcomePopup(true);
+    JsCookieJsCookie.get("typingmindcloud_token") ? setEnableKB(e) : enableKB ? setEnableKB(false) : setKBWelcomePopup(true);
   }
   let d1 = React.useCallback(e => {
       let t = (Array.isArray(e) ? e : []).filter(e => getModelInfo(e));
@@ -2479,7 +2531,7 @@ export function ChatComposer({
           aM
         }), requireSelectCharacterBeforeChat && !fallbackCharacter && e3 ? <div className={ow("z-30 w-full transition-all duration-300")}>
                   {<div className={"p-4 text-center text-gray-500 bg-white dark:bg-gray-950"}>
-                      {<Translation.O id={"rSHV7E"} />}
+                      {<Trans id={"rSHV7E"} />}
                     </div>}
                 </div> : null, selectMode ? <BulkChatActions selectedCount={selectedMessageUUIDs.size} contentWidth={contentWidth3} onSelectAll={dh} onDeselectAll={dx} onInvertSelections={dp} onIncludeInContext={df} onExcludeFromContext={dg} onDelete={db} onExit={dm} /> : null, <div ref={divRef5} className={ow("z-30 transition-all duration-300 px-4", dv() || requireSelectCharacterBeforeChat && !fallbackCharacter && e3 ? "hidden" : "", selectMode || np ? "hidden" : "")}>
                 {<div className={ow("@container/chat-composer mx-auto w-full hide-when-print transition-all pt-2.5")} style={{
@@ -2487,7 +2539,7 @@ export function ChatComposer({
           }}>
                     {[e3 && fallbackCharacter && fallbackCharacter.conversationStarters?.length && !dF ? <div className={ow("grid grid-cols-1 sm:grid-cols-2 gap-2 mb-1", fallbackCharacter.conversationStarters.length > 4 || fallbackCharacter.conversationStarters.length > 2 && window.innerWidth < 768 ? "max-h-[148px] overflow-auto custom-scrollbar" : "")}>
                           {[<div className={"col-span-full text-xs font-medium text-slate-500 dark:text-slate-400"}>
-                              {<Translation.O id={"eP1iDc"} />}
+                              {<Trans id={"eP1iDc"} />}
                             </div>, fallbackCharacter.conversationStarters.map((e, t) => <DelayEnterView style={{
                 transitionDelay: `${t / 10}s`
               }} className={"flex"} enter={"ease-out duration-300"} enterFrom={"opacity-0 translate-y-4"} enterTo={"opacity-100 translate-y-0"} leave={"ease-in duration-200"} leaveFrom={"opacity-100 translate-y-0"} leaveTo={"opacity-0 translate-y-4 h-0"} key={e.id}>
@@ -2498,7 +2550,7 @@ export function ChatComposer({
                                         {<span className={"line-clamp-2"}>
                                             {e.text}
                                           </span>}
-                                      </div>, <button data-element-id={"chat-conversation-starter-edit-button"} aria-label={Locale.f._({
+                                      </div>, <button data-element-id={"chat-conversation-starter-edit-button"} aria-label={CoreI18n._({
                     id: "_t9Hiz"
                   })} onClick={t => {
                     t.stopPropagation(), t.preventDefault(), rt(e.text), rL(true);
@@ -2506,12 +2558,12 @@ export function ChatComposer({
                                         {<EditPencilIcon className={"w-4 h-4"} />}
                                       </button>]}
                                   </div>}
-                              </DelayEnterView>), <ReactTooltip.f id={"starter-tooltip"} place={"top"}>
-                              {<Translation.O id={"MMcsI2"} />}
-                            </ReactTooltip.f>]}
+                              </DelayEnterView>), <Tooltip id={"starter-tooltip"} place={"top"}>
+                              {<Trans id={"MMcsI2"} />}
+                            </Tooltip>]}
                         </div> : null, <div inert={inert} className={inert ? "opacity-50" : ""}>
                         {[a_.length ? <div data-element-id={"chat-input-attachment-list"} className={ow("flex items-center justify-start gap-2 flex-wrap mb-2")}>
-                              {a_.map((e, t) => <AttachmentAndImageViewerApi.f attachmentFile={e} allowPreview={false} loading={e.id && aA.has(e.id)} showError={aB.has(e.id)} uploadProgress={aE.get(e.id)?.progress} onRemove={() => {
+                              {a_.map((e, t) => <AttachmentAndImageViewer_f attachmentFile={e} allowPreview={false} loading={e.id && aA.has(e.id)} showError={aB.has(e.id)} uploadProgress={aE.get(e.id)?.progress} onRemove={() => {
                   nT.current.cancelUpload(e), aO(a_.filter((e, s) => s !== t));
                 }} onPasteAsText={async () => {
                   let s = e.text || "";
@@ -2519,9 +2571,9 @@ export function ChatComposer({
                     aP(t => {
                       let s = new Set(t);
                       return s.add(e.id), s;
-                    }), s = await (0, PresignedResourceFetchApi.E)(e.sync.url);
+                    }), s = await PresignedResourceFetch_E(e.sync.url);
                   } catch (error) {
-                    console.error("error fetching attachment", error), ReactHotToast.c.error(Locale.f._({
+                    console.error("error fetching attachment", error), toast.error(CoreI18n._({
                       id: "RR2vNF"
                     }));
                     return;
@@ -2550,23 +2602,23 @@ export function ChatComposer({
                       name: e
                     }
                   } : s));
-                } : void 0} model={fallbackModel} showEstimatedCost={(0, ChatUtilitiesApi.isChatFeatureEnabled)("showChatInfo", chatFeatures) && allowToShowCostEstimation && showEstimatedCost2} modelInfo={t_} key={e.id || e.metadata?.localBlobID || t} />)}
+                } : void 0} model={fallbackModel} showEstimatedCost={isChatFeatureEnabled("showChatInfo", chatFeatures) && allowToShowCostEstimation && showEstimatedCost2} modelInfo={t_} key={e.id || e.metadata?.localBlobID || t} />)}
                             </div> : null, a6 && (content || "").indexOf("\n----") > -1 ? <div className={"w-full antialiased dark:text-white text-slate-900 p-3 mb-2 bg-white dark:bg-[--main-dark-color] rounded-xl ring-inset ring-1 ring-slate-400 dark:ring-slate-600 justify-start inline-flex gap-2"}>
                               {[<InfoCircleIcon className={"w-5 h-5 flex-shrink-0"} />, <div className={"flex flex-col gap-1"}>
                                   {[<div className={"text-sm font-semibold leading-5"}>
-                                      {[<Translation.O id={"A8sVYP"} values={{
+                                      {[<Trans id={"A8sVYP"} values={{
                       0: l4(content).queueItems?.length + 1 || 0
                     }} />, " ", <button data-element-id={"chat-input-queue-disable-button"} onClick={() => a7(false)} className={"dark:text-red-500 text-red-600 font-semibold hover:underline"}>
-                                          {["(", <Translation.O id={"cO9-2L"} />, ")"]}
+                                          {["(", <Trans id={"cO9-2L"} />, ")"]}
                                         </button>]}
                                     </div>, <div className={"text-sm font-normal leading-5"}>
-                                      {<Translation.O id={"7fH3I5"} />}
+                                      {<Trans id={"7fH3I5"} />}
                                     </div>]}
                                 </div>]}
                             </div> : null]}
                       </div>, <div inert={inert} className={ow("pb-1 flex flex-wrap items-center gap-x-4 gap-y-1 justify-between", inert ? "opacity-50 grayscale" : "")}>
-                        {[(0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures) || (0, ChatUtilitiesApi.isChatFeatureEnabled)("usePlugins", chatFeatures) ? <div className={"flex items-center gap-1"}>
-                              {[(0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures) ? <ModelPicker onModelSettingsClick={dQ} onGlobalModelSettingsClick={onGlobalModelSettingsClick} fallbackModelIcon={t_?.iconUrl} allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel} isNewChat={e3} selectedMultimodelIDs={selectedMultimodelIDs} showMultiModelSelection={(0, ChatUtilitiesApi.isChatFeatureEnabled)("multiModels", chatFeatures)} disabled={loading} onModelsSelected={d1} /> : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("usePlugins", chatFeatures) ? <EnabledPlugins allowModifyPlugins={!fallbackCharacter?.isEnforceAssignedPlugins} onOpenPluginSettings={e => {
+                        {[isChatFeatureEnabled("modelSettings", chatFeatures) || isChatFeatureEnabled("usePlugins", chatFeatures) ? <div className={"flex items-center gap-1"}>
+                              {[isChatFeatureEnabled("modelSettings", chatFeatures) ? <ModelPicker onModelSettingsClick={dQ} onGlobalModelSettingsClick={onGlobalModelSettingsClick} fallbackModelIcon={t_?.iconUrl} allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel} isNewChat={e3} selectedMultimodelIDs={selectedMultimodelIDs} showMultiModelSelection={isChatFeatureEnabled("multiModels", chatFeatures)} disabled={loading} onModelsSelected={d1} /> : null, isChatFeatureEnabled("usePlugins", chatFeatures) ? <EnabledPlugins allowModifyPlugins={!fallbackCharacter?.isEnforceAssignedPlugins} onOpenPluginSettings={e => {
                   onOpenPluginsSetings(e);
                 }} hidePluginsOnMobile={showBuyButton} characterAssignedPlugins={fallbackCharacter?.assignedPlugins} availableProviderToolIDs={dB} selectedMultimodelIDs={selectedMultimodelIDs} getModelInfo={getModelInfo} inactive={selectedMultimodelIDs.length <= 1 && !t_.pluginSupported} /> : null]}
                             </div> : null, <div className={ow("transition-all ms-auto shrink-0", dF || loading || -1 !== edittingIndex ? "opacity-0 pointer-events-none" : "opacity-100", selectMode ? "hidden" : "")}>
@@ -2574,18 +2626,18 @@ export function ChatComposer({
                           </div>]}
                       </div>, <div data-element-id={"chat-space-end-part"} className={"pb-safe"}>
                         {[edittingIndex > -1 ? <div data-element-id={"edit-message-label"} className={"text-white text-xs font-normal px-3 py-1 bg-blue-600 rounded-ss-lg rounded-se-lg justify-center items-center gap-1 inline-flex leading-4 w-fit truncate"}>
-                              {[<span>{<Translation.O id={"QjH-ZX"} />}</span>, <WidthHeightView14 className={"w-3 h-3 shrink-0"} />]}
+                              {[<span>{<Trans id={"QjH-ZX"} />}</span>, <WidthHeightView14 className={"w-3 h-3 shrink-0"} />]}
                             </div> : null, <div {...getRootProps()} className={ow("transition-colors rounded-xl pt-0 mb-4", inert ? "bg-gray-200 dark:bg-neutral-900" : "bg-slate-100 dark:bg-slate-950", edittingIndex > -1 ? "border border-blue-600 rounded-ss-none" : "", showFirstMsgTooltip ? "outline-2 outline-blue-500 outline" : "")}>
                             {[isDragActive ? <div className={"border-dashed border-2 border-gray-500 rounded-lg p-4 text-center text-gray-500 font-medium flex items-center justify-center gap-2"}>
-                                  {[<ReactIconsMediumPackApi.i className={"w-6 h-6 animate-bounce"} />, <span>
-                                      {<Translation.O id={"jZbL7w"} />}
+                                  {[<ReactIconsMediumPack_i className={"w-6 h-6 animate-bounce"} />, <span>
+                                      {<Trans id={"jZbL7w"} />}
                                     </span>]}
                                 </div> : null, <div data-element-id={"message-input"} className={"w-full"}>
                                 {<div data-element-id={"input-row"} className={ow("relative w-full")}>
                                     {[showFirstMsgTooltip ? <div className={"up-down-animation absolute -top-14 start-1/3 z-[100]"}>
                                           {<div className={"relative rounded-xl bg-blue-600 px-5 py-3 text-white z-50"}>
                                               {[<p className={"text-sm font-medium"}>
-                                                  {<Translation.O id={"irQm94"} />}
+                                                  {<Trans id={"irQm94"} />}
                                                 </p>, <div className={"absolute -bottom-1 left-1/2 h-3 w-3 -translate-x-1/2 transform rotate-45 bg-blue-600"} />]}
                                             </div>}
                                         </div> : null, renderComposerTextArea({
@@ -2740,15 +2792,15 @@ export function ChatComposer({
                   let s = t.match(/{{(.*?)}}/g);
                   return !!s && !!(s.length > 1);
                 })(content) ? <div className={"text-xs p-2"}>
-                                  {["💡", " ", <Translation.O id={"PeRQRx"} />]}
+                                  {["💡", " ", <Trans id={"PeRQRx"} />]}
                                 </div> : null]}
-                          </div>, rq || footerMessage || (0, ChatUtilitiesApi.isChatFeatureEnabled)("showUsageLimitsMessage", chatFeatures) ? <div className={"flex items-center justify-center flex-wrap text-gray-500 gap-2 px-4 pb-2"}>
+                          </div>, rq || footerMessage || isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? <div className={"flex items-center justify-center flex-wrap text-gray-500 gap-2 px-4 pb-2"}>
                               {[dF && rq ? <div className={"text-xs text-center"}>
                                     {["(", content?.length || 0, "/", r5, ")"]}
                                   </div> : null, footerMessage ? <div className={"text-xs text-center"}>
                                     {footerMessage}
-                                  </div> : (0, ChatUtilitiesApi.isChatFeatureEnabled)("showUsageLimitsMessage", chatFeatures) && hasUsageLimits ? <span className={"text-xs text-center"}>
-                                    {<Translation.O id={"SaOL3y"} components={{
+                                  </div> : isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) && hasUsageLimits ? <span className={"text-xs text-center"}>
+                                    {<Trans id={"SaOL3y"} components={{
                     0: <button data-element-id={"chat-input-usage-limits-details-button"} onClick={() => {
                       ne(true);
                     }} className={"underline font-bold"} />
@@ -2762,13 +2814,13 @@ export function ChatComposer({
             {np ? <LazyCanvas value={content} maxLength={r5} onMessageContentUpdate={rt} onGetAIResponse={lI} onClose={rM} key={`draft-${chatID}-${edittingIndex}`} /> : activePanel?.type === "attachment" ? <LazyDocumentPreview attachment={activePanel.attachment} onClose={closePanel} key={activePanel.attachment.id} /> : selectedArtifact ? <LazyArtifactsPanel onClose={closePanel} toolInfoLookup={dS} selectedArtifact={selectedArtifact} artifactsGroupsMap={artifactsGroupsMap} selectArtifact={selectArtifact} onUnpinArtifacts={() => {
           setPinArtifacts(false), closePanel();
         }} onShareArtifact={ah ? void 0 : dJ} isExampleChat={dv()} /> : ny ? <LazyChatFilesPanel chatID={chatID} modelInfo={t_} messages={messages} estimatedCost={estimatedCost} promptCachingEnabled={modelParameters.promptCachingEnabled} chatTitle={chatTitle} attachmentRegistry={attachmentRegistry} onDeleteAttachment={chatController.deleteAttachment} selectedMultimodelIDs={selectedMultimodelIDs} isTemporaryChat={isTemporaryChat} onRegenerateTitleClicked={dV} currentFolder={e8} showCostEstimation={allowToShowCostEstimation} onMessageSelected={dG} onRequestCloudLogin={onRequestCloudLogin} onViewSnapshot={dX} onClose={closePanel} key={chatID} /> : null}
-          </ChatRightPanelView>, (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures) && <ModelSettingsDialog showSystemMessage={(0, ChatUtilitiesApi.isChatFeatureEnabled)("systemMessage", chatFeatures)} systemMessage={systemMessage2} setSystemMessage={setSystemMessage2} open={sM} setOpen={sI} modelInfo={t_} setModel={e => {
+          </ChatRightPanelView>, isChatFeatureEnabled("modelSettings", chatFeatures) && <ModelSettingsDialog showSystemMessage={isChatFeatureEnabled("systemMessage", chatFeatures)} systemMessage={systemMessage2} setSystemMessage={setSystemMessage2} open={sM} setOpen={sI} modelInfo={t_} setModel={e => {
         rf(e), setSelectedMultimodelIDs([e]), setTimeout(() => {
           rL();
         }, 400);
-      }} modelParameters={modelParameters} onUpdateModelParameters={setModelParameters} streaming={streaming3} setStreaming={setStreaming3} allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel} allowCustomModel={allowCustomModel} modelEnabledMap={orgModelSettings} systemModels={systemModels} isMultiModelMode={selectedMultimodelIDs.length > 1} />, <DialogApi.f data-element-id={"chat-pinned-messages-dialog"} open={ay} setOpen={ak} wide={true}>
+      }} modelParameters={modelParameters} onUpdateModelParameters={setModelParameters} streaming={streaming3} setStreaming={setStreaming3} allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel} allowCustomModel={allowCustomModel} modelEnabledMap={orgModelSettings} systemModels={systemModels} isMultiModelMode={selectedMultimodelIDs.length > 1} />, <Dialog_f data-element-id={"chat-pinned-messages-dialog"} open={ay} setOpen={ak} wide={true}>
             {[<h3 className={"text-lg font-semibold text-center"}>
-                {<Translation.O id={"AURbCJ"} />}
+                {<Trans id={"AURbCJ"} />}
               </h3>, <div className={"mt-6 mb-8 "}>
                 {messages.map((e, t) => ({
             ...e,
@@ -2776,22 +2828,22 @@ export function ChatComposer({
           })).filter(e => e.isPinned).map(e => <div data-element-id={"chat-pinned-message-item"} data-element-key={e.uuid} className={"my-4 relative hover:first:[&>div]:bg-[unset] bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer\n                    dark:bg-zinc-800 dark:hover:bg-zinc-600\n                  "} onClick={() => {
             ak(false), dN(e.index);
           }} key={e.index}>
-                      {[<MessageContentApi.f showActions={false} message={e} onWebSearchSourcesClick={dH} lookupPluginByCallParam={dL} functionInfo={e.function_call || "function" === e.role ? allPlugins.find(t => t.id === e.function_call?.name || t.id === e.name) : null} fontSize={fontSize2} showTimestamp={false} renderAvatar={dM} contentWidth={contentWidth3} showKnowledgeBaseResults={showKnowledgeBaseResults} showOpenInCodePen={iM} />, <ConfirmationButton data-element-id={"chat-pinned-message-unpin-button"} onConfirmed={() => du(e.index)} className={"absolute -top-2 -end-2 z-10"}>
-                          {<ReactIconsMediumPackApi.c className={"w-5 h-5 text-gray-400 hover:text-gray-600\n                      dark:text-zinc-100 dark:hover:text-zinc-400\n                    "} />}
+                      {[<ConversationMessages showActions={false} message={e} onWebSearchSourcesClick={dH} lookupPluginByCallParam={dL} functionInfo={e.function_call || "function" === e.role ? allPlugins.find(t => t.id === e.function_call?.name || t.id === e.name) : null} fontSize={fontSize2} showTimestamp={false} renderAvatar={dM} contentWidth={contentWidth3} showKnowledgeBaseResults={showKnowledgeBaseResults} showOpenInCodePen={iM} />, <ConfirmationButton data-element-id={"chat-pinned-message-unpin-button"} onConfirmed={() => du(e.index)} className={"absolute -top-2 -end-2 z-10"}>
+                          {<ReactIconsMediumPack_c className={"w-5 h-5 text-gray-400 hover:text-gray-600\n                      dark:text-zinc-100 dark:hover:text-zinc-400\n                    "} />}
                         </ConfirmationButton>]}
                     </div>)}
               </div>]}
-          </DialogApi.f>, <WebSearchSourcesDialogView open={aN.open} setOpen={e => aC(t => ({
+          </Dialog_f>, <WebSearchSourcesDialogView open={aN.open} setOpen={e => aC(t => ({
         ...t,
         open: e
-      }))} sources={aN.sources} />, <DialogApi.f data-element-id={"chat-agent-info-dialog"} open={!!aX} setOpen={aQ} wide={true}>
-            {aX ? (eC = tc(aX.id), e_ = eC?.isEnforceDefaultModel ? getModelInfo(eC?.defaultModel) : null, <CurrentCharacter character={eC} installedPlugins={allPlugins} responseModels={e_ ? [e_] : dq} allowChange={false} showDetails={true} modelTitle={e_?.title} showPlugins={(0, ChatUtilitiesApi.isChatFeatureEnabled)("usePlugins", chatFeatures)} memories={i9} canUseTemporaryChats={ni} />) : null}
-          </DialogApi.f>, <DialogApi.f data-element-id={"chat-model-info-dialog"} open={!!model} setOpen={setModel} wide={!!fallbackCharacter}>
-            {model ? (eO = getModelInfo(model), fallbackCharacter ? <CurrentCharacter character={fallbackCharacter} installedPlugins={allPlugins} responseModels={dq} allowChange={false} showDetails={true} modelTitle={getModelInfo(fallbackCharacter.defaultModel)?.title} showPlugins={(0, ChatUtilitiesApi.isChatFeatureEnabled)("usePlugins", chatFeatures)} memories={i7} canUseTemporaryChats={ni} /> : <div>
-                    {eO && (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", chatFeatures) ? <div>
+      }))} sources={aN.sources} />, <Dialog_f data-element-id={"chat-agent-info-dialog"} open={!!aX} setOpen={aQ} wide={true}>
+            {aX ? (eC = tc(aX.id), e_ = eC?.isEnforceDefaultModel ? getModelInfo(eC?.defaultModel) : null, <CurrentCharacter character={eC} installedPlugins={allPlugins} responseModels={e_ ? [e_] : dq} allowChange={false} showDetails={true} modelTitle={e_?.title} showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)} memories={i9} canUseTemporaryChats={ni} />) : null}
+          </Dialog_f>, <Dialog_f data-element-id={"chat-model-info-dialog"} open={!!model} setOpen={setModel} wide={!!fallbackCharacter}>
+            {model ? (eO = getModelInfo(model), fallbackCharacter ? <CurrentCharacter character={fallbackCharacter} installedPlugins={allPlugins} responseModels={dq} allowChange={false} showDetails={true} modelTitle={getModelInfo(fallbackCharacter.defaultModel)?.title} showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)} memories={i7} canUseTemporaryChats={ni} /> : <div>
+                    {eO && isChatFeatureEnabled("modelSettings", chatFeatures) ? <div>
                         {[<div className={"flex items-center justify-center gap-2"}>
                             {[<div>
-                                {<ModelAndProviderIconsApi.f size={"medium"} model={model} defaultURL={rB} />}
+                                {<ModelAndProviderIcons_f size={"medium"} model={model} defaultURL={rB} />}
                               </div>, <div>
                                 {[<div className={"text-base font-semibold"}>
                                     {eO.title}
@@ -2802,15 +2854,15 @@ export function ChatComposer({
                           </div>, <div className={"mt-4"}>{eO?.details}</div>]}
                       </div> : <div>
                         {customBrandSection ? customBrandSection() : <div className={"text-center"}>
-                            {<Translation.O id={"INI7x0"} />}
+                            {<Trans id={"INI7x0"} />}
                           </div>}
                       </div>}
                   </div>) : null}
-          </DialogApi.f>, (0, ChatUtilitiesApi.isChatFeatureEnabled)("showUsageLimitsMessage", chatFeatures) && <ChatLimitsDialog open={a8} setOpen={ne} modelID={fallbackModel} characterID={fallbackCharacter?.id} pluginUUIDs={lb?.map(e => e.uuid)} />, inputQueue?.length ? <div className={"fixed z-50 bottom-40 sm:end-20 max-w-full sm:max-w-[300px] px-10"}>
+          </Dialog_f>, isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) && <ChatLimitsDialog open={a8} setOpen={ne} modelID={fallbackModel} characterID={fallbackCharacter?.id} pluginUUIDs={lb?.map(e => e.uuid)} />, inputQueue?.length ? <div className={"fixed z-50 bottom-40 sm:end-20 max-w-full sm:max-w-[300px] px-10"}>
               {<InputQueueView inputQueue={inputQueue} />}
-            </div> : null, <OutputSettingsDialogView open={si} setOpen={sr} outputFormat={outputFormat} setOutputFormat={setOutputFormat} outputTone={outputTone} setOutputTone={setOutputTone} outputStyle={outputStyle} setOutputStyle={setOutputStyle} outputLanguage={outputLanguage} setOutputLanguage={setOutputLanguage} outputCustomInstructions={outputCustomInstructions} setOutputCustomInstructions={setOutputCustomInstructions} customInstructionsMaxLength={r1 ? rq : void 0} actionButtonClassNames={ds} />, <DialogApi.f data-element-id={"chat-tool-call-detail-dialog"} open={ie} setOpen={is} wide2={true} position={"top"}>
+            </div> : null, <OutputSettingsDialogView open={si} setOpen={sr} outputFormat={outputFormat} setOutputFormat={setOutputFormat} outputTone={outputTone} setOutputTone={setOutputTone} outputStyle={outputStyle} setOutputStyle={setOutputStyle} outputLanguage={outputLanguage} setOutputLanguage={setOutputLanguage} outputCustomInstructions={outputCustomInstructions} setOutputCustomInstructions={setOutputCustomInstructions} customInstructionsMaxLength={r1 ? rq : void 0} actionButtonClassNames={ds} />, <Dialog_f data-element-id={"chat-tool-call-detail-dialog"} open={ie} setOpen={is} wide2={true} position={"top"}>
             {ie ? <ToolCallDetails toolCall={ie?.toolCall} lookupPluginByCallParam={dL} getToolResultMessage={dc} /> : null}
-          </DialogApi.f>, enableFloatingToolbar2 ? <SelectionPanel cssSelector={'[data-element-id="response-block"]'} onQuote={e => {
+          </Dialog_f>, enableFloatingToolbar2 ? <SelectionPanel cssSelector={'[data-element-id="response-block"]'} onQuote={e => {
         rt(t => {
           let s = t ? t.trim() + "\n\n" : "";
           return `${s}> ${e.replace(/\n/g, "\n> ")}
@@ -2822,7 +2874,7 @@ export function ChatComposer({
         position
       }) => {
         im(s => [...s, {
-          id: (0, UuidUtilitiesApi.f)(),
+          id: UuidUtilities_f2(),
           question: selectedText,
           historyMessages: messages,
           modelID: lM?.id,
@@ -2834,7 +2886,7 @@ export function ChatComposer({
           model: e
         }));
         let t = getModelInfo(e)?.title || e;
-        ReactHotToast.c.success(Locale.f._({
+        toast.success(CoreI18n._({
           id: "v_N3fQ",
           values: {
             newModelTitle: t
@@ -2842,7 +2894,7 @@ export function ChatComposer({
         }));
       }} onClose={() => {
         im(t => t.filter(t => t.id !== e.id));
-      }} key={e.id} />), <DialogApi.f data-element-id={"chat-prompt-preview-dialog"} open={iE} setOpen={iR} title={iz?.title || Locale.f._({
+      }} key={e.id} />), <Dialog_f data-element-id={"chat-prompt-preview-dialog"} open={iE} setOpen={iR} title={iz?.title || CoreI18n._({
         id: "mryL0B"
       })} wide2={true} customZ={"z-[80]"} showCloseButton={false}>
             {<div className={"mt-4 space-y-4"}>
@@ -2852,27 +2904,27 @@ export function ChatComposer({
                     {[<button data-element-id={"chat-prompt-preview-use-button"} className={"text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 py-2.5 px-4 rounded-xl antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors"} onClick={() => {
               av(false), ol(iz), iR(false);
             }}>
-                        {<Translation.O id={"v5uSXR"} />}
+                        {<Trans id={"v5uSXR"} />}
                       </button>, <button data-element-id={"chat-prompt-preview-close-button"} onClick={() => {
               iR(false);
             }} className={"focus-visible:outline-white bg-white text-slate-800 hover:bg-slate-200 active:bg-slate-300 py-2.5 px-4 rounded-xl antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors"}>
-                        {<Translation.O id={"yz7wBu"} />}
+                        {<Trans id={"yz7wBu"} />}
                       </button>]}
                   </div>]}
               </div>}
-          </DialogApi.f>, <ChatSnapshotViewerDialogView open={i2} setOpen={i5} chatID={chatID} snapshotID={snapshotID} onRestore={e => {
+          </Dialog_f>, <ChatSnapshotViewerDialogView open={i2} setOpen={i5} chatID={chatID} snapshotID={snapshotID} onRestore={e => {
         onRestoreToNewChat(e);
-      }} />, <DialogApi.f data-element-id={"chat-share-artifact-dialog"} open={!!e0} setOpen={e => {
+      }} />, <Dialog_f data-element-id={"chat-share-artifact-dialog"} open={!!e0} setOpen={e => {
         e || e1(null);
       }} wide={true}>
             {e0 ? <ShareArtifact source={e0.source} inputParams={e0.inputParams} title={chatTitle} onOpenManageSharedLinks={onOpenManageSharedLinks ? e => {
           e1(null), onOpenManageSharedLinks(e);
         } : void 0} showManageSharedLinks={!!onOpenManageSharedLinks} /> : null}
-          </DialogApi.f>, <ResponseStatsDialog open={!!response} setOpen={e => {
+          </Dialog_f>, <ResponseStatsDialog open={!!response} setOpen={e => {
         e || setResponse(null);
-      }} response={response} modelInfo={response ? getModelInfo(response.model) : void 0} showCostEstimation={allowToShowCostEstimation} />, nb ? <AttachmentAndImageViewerSection2.U {...nb} onClose={() => nj(null)} /> : null]}
+      }} response={response} modelInfo={response ? getModelInfo(response.model) : void 0} showCostEstimation={allowToShowCostEstimation} />, nb ? <AttachmentAndImageViewer_U2 {...nb} onClose={() => nj(null)} /> : null]}
       </div>;
-  return <AttachmentAndImageViewerSection4.U attachmentRegistry={attachmentRegistry} onViewAttachment={nw} onViewImage={nv}>
+  return <AttachmentAndImageViewer_U attachmentRegistry={attachmentRegistry} onViewAttachment={nw} onViewImage={nv}>
       {d2}
-    </AttachmentAndImageViewerSection4.U>;
+    </AttachmentAndImageViewer_U>;
 }

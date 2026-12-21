@@ -2,32 +2,12 @@ import { TabBar } from "../ui/TabBar.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { FolderIcon } from "../icons/FolderIcon.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"]
-};
-import { PluginDetailsAndSettingsSection2 as PluginDetailsAndSettingsSection2Import } from "../plugins/PluginDetailsAndSettings.jsx";
-import { PluginDetailsAndSettingsSection1 as PluginDetailsAndSettingsSection1Import } from "../plugins/PluginDetailsAndSettings.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { ChevronRightIconApi as ChevronRightIconApiImport } from "../icons/ChevronRightIcon.jsx";
-import { FolderIconApi as FolderIconApiImport } from "../icons/FolderIcon.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { DocumentIconApi as DocumentIconApiImport } from "../icons/DocumentIcon.jsx";
-import { TabBarApi as TabBarApiImport } from "../ui/TabBar.jsx";
-let SkillResourcesTreeApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport,
-  LinguiReact = LinguiReactImport,
-  PluginDetailsAndSettingsSection2 = PluginDetailsAndSettingsSection2Import,
-  PluginDetailsAndSettingsSection1 = PluginDetailsAndSettingsSection1Import,
-  React = ReactImport,
-  ChevronRightIconApi = ChevronRightIconApiImport,
-  FolderIconApi = FolderIconApiImport,
-  ChatUtilitiesApi = ChatUtilitiesApiImport;
+import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Trans, useLingui } from "@lingui/react";
+import { PluginDetailsAndSettings_f2 } from "../plugins/PluginDetailsAndSettings.jsx";
+import { PluginDetailsAndSettings_f3 } from "../plugins/PluginDetailsAndSettings.jsx";
+import * as React from "react";
+import { joinClassNames, formatBytes } from "../ChatUtilities.jsx";
 let d = e => {
   let t = e.files.length;
   for (let s of e.dirs.values()) t += d(s);
@@ -45,13 +25,12 @@ function SkillResourcesDirItemView({
       {<button data-element-id={"skill-resources-dir-toggle-button"} type={"button"} onClick={onToggle} className={"w-full flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 py-1.5 px-1 hover:bg-slate-100 dark:hover:bg-white/5 rounded"} style={{
       paddingInlineStart: `${20 * depth + 4}px`
     }}>
-          {[<ChevronRightIcon className={(0, ChatUtilitiesApi.joinClassNames)("w-3.5 h-3.5 shrink-0 transition-transform", expanded ? "rotate-90 rtl:-rotate-90" : "")} />, <FolderIcon className={"w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400"} />, <span className={"truncate flex-1 text-start"}>{name}</span>, <span className={"shrink-0 text-xs text-slate-400 dark:text-slate-500 tabular-nums"}>
+          {[<ChevronRightIcon className={joinClassNames("w-3.5 h-3.5 shrink-0 transition-transform", expanded ? "rotate-90 rtl:-rotate-90" : "")} />, <FolderIcon className={"w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400"} />, <span className={"truncate flex-1 text-start"}>{name}</span>, <span className={"shrink-0 text-xs text-slate-400 dark:text-slate-500 tabular-nums"}>
               {u}
             </span>]}
         </button>}
     </li>;
 }
-var DocumentIconApi = DocumentIconApiImport;
 function FileDepthView({
   file,
   depth
@@ -63,7 +42,7 @@ function FileDepthView({
           {[<DocumentIcon className={"w-4 h-4 shrink-0 text-slate-400 dark:text-slate-500"} />, <span className={"truncate flex-1 text-start"} title={file.path}>
               {file.name}
             </span>, "number" == typeof file.size ? <span className={"shrink-0 text-xs text-slate-500 dark:text-slate-500 tabular-nums"}>
-                {(0, ChatUtilitiesApi.formatBytes)(file.size)}
+                {formatBytes(file.size)}
               </span> : null]}
         </div>}
     </li>;
@@ -123,49 +102,46 @@ function PluginView({
       });
     }} />}
     </ul> : <p className={"text-sm italic text-slate-500 dark:text-slate-400 p-4 text-center"}>
-      {<LinguiReact.O id={"bYVlQk"} />}
+      {<Trans id={"bYVlQk"} />}
     </p>;
 }
-var TabBarApi = TabBarApiImport;
-SkillResourcesTreeApi = {
-  f: function ({
-    plugin
-  }) {
-    let {
-        _: i
-      } = (0, LinguiReact.z)(),
-      l = plugin?.skill?.resourcesIndex?.length || 0,
-      o = React.useMemo(() => {
-        let e = [{
-          id: "Overview",
-          label: i({
-            id: "6_dCYd"
-          })
-        }, {
-          id: "Instructions",
-          label: i({
-            id: "NxHkkp"
-          })
-        }];
-        return l > 0 && e.push({
-          id: "Resources",
-          label: i({
-            id: "Jis3S5",
-            values: {
-              resourceCount: l
-            }
-          })
-        }), e;
-      }, [l, i]),
-      [d, c] = React.useState("Overview"),
-      u = o.find(e => e.id === d) || o[0];
-    return <div className={"flex flex-col h-full min-h-0"}>
+function SkillResourcesTree_f({
+  plugin
+}) {
+  let {
+      _: i
+    } = useLingui(),
+    l = plugin?.skill?.resourcesIndex?.length || 0,
+    o = React.useMemo(() => {
+      let e = [{
+        id: "Overview",
+        label: i({
+          id: "6_dCYd"
+        })
+      }, {
+        id: "Instructions",
+        label: i({
+          id: "NxHkkp"
+        })
+      }];
+      return l > 0 && e.push({
+        id: "Resources",
+        label: i({
+          id: "Jis3S5",
+          values: {
+            resourceCount: l
+          }
+        })
+      }), e;
+    }, [l, i]),
+    [d, c] = React.useState("Overview"),
+    u = o.find(e => e.id === d) || o[0];
+  return <div className={"flex flex-col h-full min-h-0"}>
         {[<div className={"shrink-0"}>
             {<TabBar data-element-id={"skills-detail-tab"} tabList={o} selectedTab={u} setSelectedTab={e => c(e.id)} />}
           </div>, <div className={"mt-4 flex-1 min-h-0 overflow-y-auto custom-scrollbar"}>
-            {["Overview" === u.id ? <PluginDetailsAndSettingsSection1.f plugin={plugin} /> : null, "Instructions" === u.id ? <PluginDetailsAndSettingsSection2.f plugin={plugin} /> : null, "Resources" === u.id ? <PluginView plugin={plugin} /> : null]}
+            {["Overview" === u.id ? <PluginDetailsAndSettings_f3 plugin={plugin} /> : null, "Instructions" === u.id ? <PluginDetailsAndSettings_f2 plugin={plugin} /> : null, "Resources" === u.id ? <PluginView plugin={plugin} /> : null]}
           </div>]}
       </div>;
-  }
-};
-export { SkillResourcesTreeApi };
+}
+export { SkillResourcesTree_f };

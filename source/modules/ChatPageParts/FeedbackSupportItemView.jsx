@@ -1,10 +1,11 @@
-import { Translation, dC } from "../ChatPage.jsx";
+import { dC } from "../ChatPage.jsx";
+import { useLingui } from "@lingui/react";
 export function FeedbackSupportItemView({
   showContact = !0
 }) {
   let {
     i18n
-  } = (0, Translation.z)();
+  } = useLingui();
   return <div>
       {<div className={"grid grid-cols-1 gap-4"}>
           {dC.map((s, a) => showContact || "Contact us" !== s.title ? <a data-element-id={"feedback-support-item"} data-element-key={s.link} href={s.link} className={"block p-4 bg-white dark:bg-gray-900 rounded-lg shadow-md hover:bg-gray-100 transition"} target={"_blank"} key={a}>

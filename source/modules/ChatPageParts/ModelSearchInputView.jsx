@@ -1,4 +1,7 @@
-import { Translation, ChatUtilitiesApi, sE, ModelAndProviderIconsApi } from "../ChatPage.jsx";
+import { sE } from "../ChatPage.jsx";
+import { ModelAndProviderIcons_f } from "../providers/ModelAndProviderIcons.jsx";
+import { Qg as ChatUtilities_Qg } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function ModelSearchInputView({
   onSelected,
@@ -8,9 +11,9 @@ export function ModelSearchInputView({
 }) {
   let {
       _: n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [i, r] = React.useState(""),
-    l = React.useMemo(() => (0, ChatUtilitiesApi.Qg)(allModels, i), [i, allModels]);
+    l = React.useMemo(() => ChatUtilities_Qg(allModels, i), [i, allModels]);
   return <div className={"space-y-2"}>
       {[<div className={"flex relative w-full"}>
           {<input data-element-id={"model-search-input"} disabled={disabled || 0 === allModels.length} onChange={e => r(e.target.value)} placeholder={n({
@@ -21,12 +24,12 @@ export function ModelSearchInputView({
         onSelected(t), r("");
       }} key={t.id}>
                 {[<span className={sE("group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2")} />, <span className={"flex items-center gap-2"}>
-                    {[<ModelAndProviderIconsApi.f model={t.id} defaultURL={t.iconUrl} size={"rounded-small"} />, <span className={sE("small" === size ? "text-base sm:text-sm" : "text-base", "block truncate antialiased text-slate-900 dark:text-white")}>
+                    {[<ModelAndProviderIcons_f model={t.id} defaultURL={t.iconUrl} size={"rounded-small"} />, <span className={sE("small" === size ? "text-base sm:text-sm" : "text-base", "block truncate antialiased text-slate-900 dark:text-white")}>
                         {t.title}
                       </span>]}
                   </span>]}
               </button>), 0 === l.length && "" !== i && <div className={"text-center antialiased cursor-default p-2 text-slate-600 dark:text-slate-400"}>
-                {[<Translation.O id={"ensdru"} />, ' "', i, '"']}
+                {[<Trans id={"ensdru"} />, ' "', i, '"']}
               </div>]}
         </div>]}
     </div>;

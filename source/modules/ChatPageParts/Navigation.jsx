@@ -1,5 +1,7 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { cN, useSavedSidebarWidth, useKeyboardShortcuts8, ChatUtilitiesApi, RightToLeftLayoutUtilitiesApi, c_ } from "../ChatPage.jsx";
+import { cN, useSavedSidebarWidth, useKeyboardShortcuts8, c_ } from "../ChatPage.jsx";
+import { RightToLeftLayoutUtilities_a, i as RightToLeftLayoutUtilities_i } from "../i18n/RightToLeftLayoutUtilities.jsx";
+import { keyboardShortcuts, isWideViewport } from "../ChatUtilities.jsx";
 import * as React from "react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 export function Navigation({
@@ -17,9 +19,9 @@ export function Navigation({
     [p, f] = React.useState(null),
     [g, b] = React.useState(false),
     j = React.useRef(384),
-    [keyboardShortcuts8] = useKeyboardShortcuts8(ChatUtilitiesApi.keyboardShortcuts);
+    [keyboardShortcuts8] = useKeyboardShortcuts8(keyboardShortcuts);
   (0, MountEffectHook)(() => {
-    (0, ChatUtilitiesApi.isWideViewport)() ? u(!!r) : u(false), j.current = "number" == typeof savedSidebarWidth && savedSidebarWidth > 0 ? savedSidebarWidth : 384, setTimeout(() => {
+    isWideViewport() ? u(!!r) : u(false), j.current = "number" == typeof savedSidebarWidth && savedSidebarWidth > 0 ? savedSidebarWidth : 384, setTimeout(() => {
       x(true);
     }, 500);
   }), React.useEffect(() => {
@@ -35,7 +37,7 @@ export function Navigation({
       e.preventDefault(), b(true);
       let t = document.getElementById("nav-handler"),
         s = e => {
-          let s = Math.min(700, Math.max(280, (0, RightToLeftLayoutUtilitiesApi.a)(e)));
+          let s = Math.min(700, Math.max(280, RightToLeftLayoutUtilities_a(e)));
           j.current = s, t && (t.style.setProperty("--sidebar-width", `${s}px`), t.style.setProperty("--current-sidebar-width", `${s}px`));
         },
         a = () => {
@@ -45,7 +47,7 @@ export function Navigation({
     }, [setSavedSidebarWidth]),
     y = React.useCallback(() => {}, []),
     k = React.useCallback(() => {
-      (0, ChatUtilitiesApi.isWideViewport)() && u(false);
+      isWideViewport() && u(false);
     }, [u]),
     N = c ? renderNav ? savedSidebarWidth : 70 : 50 * !!showWorkspaceBar;
   return showNav ? <div id={"nav-handler"} style={{
@@ -72,10 +74,10 @@ export function Navigation({
       }} /> : null]}
         </div>, <div data-element-id={"main-content-area"} className={c_("flex-1 flex-col md:pb-0", g ? "" : "transition-[padding] duration-300", "chat" === currentTab ? "" : " pb-[--workspace-height]", "ps-0 md:ps-[--current-sidebar-width]", c && "chat" === currentTab ? "hidden md:flex" : "flex")} onTouchMove={e => {
       if (!p) return;
-      let t = (0, RightToLeftLayoutUtilitiesApi.i)() ? p.clientX - e.touches[0].clientX : e.touches[0].clientX - p.clientX;
+      let t = RightToLeftLayoutUtilities_i() ? p.clientX - e.touches[0].clientX : e.touches[0].clientX - p.clientX;
       !(2 * Math.abs(e.touches[0].clientY - p.clientY) > Math.abs(t)) && t > 40 && (window.getSelection()?.toString?.() === "" && u(true), f(null));
     }} onTouchStart={e => {
-      (0, RightToLeftLayoutUtilitiesApi.a)(e.touches[0]) > 50 || f(e.touches[0]);
+      RightToLeftLayoutUtilities_a(e.touches[0]) > 50 || f(e.touches[0]);
     }} onTouchEnd={() => {
       f(null);
     }}>

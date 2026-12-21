@@ -10,7 +10,16 @@ import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
 import { renderModelApiOptions } from "./CustomModelEditorViews/ModelApiOptions.jsx";
 import { renderCustomModelCapabilitiesAutoCheckCheckbox } from "./CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx";
 import { renderModelHeaders } from "./CustomModelEditorViews/ModelHeaders.jsx";
-import { LinguiReact, UuidUtilitiesApi, ChatUtilitiesApi, O, GeminiRequestAdapterApi, I, OpenAIChatCompletionsAdapterSection1, EndpointReachabilityCheckApi, L, P, D, ChatStorageSection10, ImageUploaderApi, ReactIconsLargeSolidPackApi } from "../Models.jsx";
+import { O, I, L, P, D } from "../Models.jsx";
+import { ReactIconsLargeSolidPack_Z } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { ImageUploader_f } from "../attachments/ImageUploader.jsx";
+import { ChatStorage_f7 } from "../ChatStorage.jsx";
+import { f as EndpointReachabilityCheck_f } from "../providers/EndpointReachabilityCheck.jsx";
+import { OpenAIChatCompletionsAdapter_J } from "../providers/OpenAIChatCompletionsAdapter.jsx";
+import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "../providers/GeminiRequestAdapter.jsx";
+import { parameterGroups, providerToolDefinitions, joinClassNames } from "../ChatUtilities.jsx";
+import { UuidUtilities_f2 } from "../state/UuidUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { ModelsOpenrouterSearchInputView } from "./ModelsOpenrouterSearchInputView.jsx";
@@ -33,7 +42,7 @@ export function CustomModelEditor({
   let {
       i18n,
       _: Z
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     G = e => Z({
       id: "xTs9ek",
       values: {
@@ -131,7 +140,7 @@ export function CustomModelEditor({
     }],
     [locked, setLocked] = React.useState(false),
     [ee, et] = React.useState(false),
-    [es, ea] = React.useState(customModel?.id || (0, UuidUtilitiesApi.f)()),
+    [es, ea] = React.useState(customModel?.id || UuidUtilities_f2()),
     [el, ei] = React.useState(customModel?.title || ""),
     [ed, er] = React.useState(customModel?.description || ""),
     [en, eo] = React.useState(customModel?.iconUrl || ""),
@@ -146,7 +155,7 @@ export function CustomModelEditor({
     [eS, eA] = React.useState(customModel?.bodyRows || []),
     [eC, eM] = React.useState(0 === ew.length ? "no-auth" : ew.some(e => "awsAccessKey" === e.key || "awsSecretKey" === e.key || "awsRegion" === e.key) ? "aws-credentials" : "api-key-header"),
     [eO, eI] = React.useState(ew.length > 0 ? ew : [{
-      id: (0, UuidUtilitiesApi.f)(),
+      id: UuidUtilities_f2(),
       key: "Authorization",
       value: ""
     }]),
@@ -174,7 +183,7 @@ export function CustomModelEditor({
       cache_creation: customModel?.pricePerMillionTokens?.cache_creation?.toString() || "",
       cache_read: customModel?.pricePerMillionTokens?.cache_read?.toString() || ""
     }),
-    ti = e => ChatUtilitiesApi.parameterGroups[e] || ChatUtilitiesApi.parameterGroups.global,
+    ti = e => parameterGroups[e] || parameterGroups.global,
     td = !customModel || (customModel?.capabilitiesAutoCheck ?? false),
     [enabled2, setEnabled2] = React.useState(td),
     [to, tc] = React.useState(customModel?.supportedParameters || ti(eg) || []),
@@ -283,7 +292,7 @@ export function CustomModelEditor({
         }
         return await l.json();
       }
-      return await (0, GeminiRequestAdapterApi.f)({
+      return await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
         model: modelID,
         modelInfo,
         messages,
@@ -445,9 +454,9 @@ export function CustomModelEditor({
           }
         })], ["promptCachingSupported", a]],
         i = Object.fromEntries(await Promise.all(l.map(async ([e, t]) => [e, await t]))),
-        d = (0, OpenAIChatCompletionsAdapterSection1.J)(e.apiType),
-        r = Object.fromEntries(ChatUtilitiesApi.LI.map(e => [e.id, !!d && void 0 === i.pluginSupported && void 0]));
-      if (i.pluginSupported && d) for (let [s, a] of await Promise.all(ChatUtilitiesApi.LI.map(async s => [s.id, await t({
+        d = OpenAIChatCompletionsAdapter_J(e.apiType),
+        r = Object.fromEntries(providerToolDefinitions.map(e => [e.id, !!d && void 0 === i.pluginSupported && void 0]));
+      if (i.pluginSupported && d) for (let [s, a] of await Promise.all(providerToolDefinitions.map(async s => [s.id, await t({
         modelInfo: {
           ...e,
           pluginSupported: true
@@ -545,10 +554,10 @@ export function CustomModelEditor({
           id: "EsZXjW"
         }));
         return t;
-      })(e1)).id = (0, UuidUtilitiesApi.f)(), e.skipAPIKey = true, showPricingInput || delete e.pricePerMillionTokens, e?.headerRows && e.headerRows.forEach(e => {
-        e.id = (0, UuidUtilitiesApi.f)();
+      })(e1)).id = UuidUtilities_f2(), e.skipAPIKey = true, showPricingInput || delete e.pricePerMillionTokens, e?.headerRows && e.headerRows.forEach(e => {
+        e.id = UuidUtilities_f2();
       }), e?.bodyRows && e.bodyRows.forEach(e => {
-        e.id = (0, UuidUtilitiesApi.f)();
+        e.id = UuidUtilities_f2();
       })), "input-manually" === e$ && "bedrock-claude" === eg && !tv(tb)) throw Error(Z({
         id: "KtsNzw"
       }));
@@ -568,7 +577,7 @@ export function CustomModelEditor({
         }
       }));
       let a = !!(e.useTypingMindProxy && (null === e.expireTypingMindProxyAt || Date.now() < e.expireTypingMindProxyAt));
-      if (!runTestFromServer && !a && navigator.onLine && endpoint && (await (0, EndpointReachabilityCheckApi.f)(endpoint)).isCORSBlocked) throw tm("advanced"), Object.assign(Error(Z({
+      if (!runTestFromServer && !a && navigator.onLine && endpoint && (await EndpointReachabilityCheck_f(endpoint)).isCORSBlocked) throw tm("advanced"), Object.assign(Error(Z({
         id: "cefIJ3"
       })));
       throw Error(t?.error || Z({
@@ -581,7 +590,7 @@ export function CustomModelEditor({
         createdAt: new Date()
       }]), onClose?.()) : ("bedrock-claude" === t.apiType ? tv(t) : ec) && el && ex && eg ? (tg ? await onUpdate(t) : await onAdd([{
         ...t,
-        id: (0, UuidUtilitiesApi.f)(),
+        id: UuidUtilities_f2(),
         createdAt: new Date()
       }]), ea(""), ei(""), er(""), eo(""), ep(""), eh(""), ef("openai"), tc(ti("openai")), eu(128e3), eb(false), eN([]), eA([]), e_(true), tl({
         prompt: "",
@@ -671,22 +680,22 @@ export function CustomModelEditor({
       try {
         await onAdd(selectedOrModels.map(e => ({
           ...e,
-          id: (0, UuidUtilitiesApi.f)(),
+          id: UuidUtilities_f2(),
           bodyRows: e.bodyRows?.map(e => ({
             ...e,
-            id: (0, UuidUtilitiesApi.f)()
+            id: UuidUtilities_f2()
           })),
           headerRows: [{
-            id: (0, UuidUtilitiesApi.f)(),
+            id: UuidUtilities_f2(),
             key: "Authorization",
             value: `Bearer ${e5}`,
             isAuthHeader: true
           }, {
-            id: (0, UuidUtilitiesApi.f)(),
+            id: UuidUtilities_f2(),
             key: "X-Title",
             value: "TypingMind.com"
           }, {
-            id: (0, UuidUtilitiesApi.f)(),
+            id: UuidUtilities_f2(),
             key: "HTTP-Referer",
             value: "https://www.typingmind.com"
           }],
@@ -707,12 +716,12 @@ export function CustomModelEditor({
         {[<label className={P}>{label2}</label>, <div className={"relative"}>
             {[<div className={"pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3"}>
                 {<span className={"text-gray-500"}>{"$"}</span>}
-              </div>, <input data-element-id={"custom-model-pricing-input"} data-element-key={e} type={"text"} placeholder={"0.00"} className={(0, ChatUtilitiesApi.joinClassNames)(D, "!ps-7 !pe-[112px] min-w-[80px]")} autoComplete={"off"} value={ta[e]} onChange={t => tl(s => ({
+              </div>, <input data-element-id={"custom-model-pricing-input"} data-element-key={e} type={"text"} placeholder={"0.00"} className={joinClassNames(D, "!ps-7 !pe-[112px] min-w-[80px]")} autoComplete={"off"} value={ta[e]} onChange={t => tl(s => ({
           ...s,
           [e]: t.target.value
         }))} disabled={locked} />, <div className={"pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3"}>
                 {<span className={"text-gray-500 text-xs"}>
-                    {<LinguiReact.O id={"Ks7fJG"} />}
+                    {<Trans id={"Ks7fJG"} />}
                   </span>}
               </div>]}
           </div>]}
@@ -733,7 +742,7 @@ export function CustomModelEditor({
             tooltip: Z({
               id: "-1sr39"
             }),
-            icon: <ChatStorageSection10.f width={18} height={18} />
+            icon: <ChatStorage_f7 width={18} height={18} />
           },
           testing: {
             className: "text-blue-600 dark:text-blue-400",
@@ -766,7 +775,7 @@ export function CustomModelEditor({
         }[n];
       return <div className={"flex items-center justify-start"} key={key}>
           {<div className={"inline-flex items-center justify-start flex-shrink-0 w-full"}>
-              {[<span className={(0, ChatUtilitiesApi.joinClassNames)("inline-flex shrink-0 h-6 w-11 items-center justify-center", o.className)} data-tooltip-id={"global"} data-tooltip-content={o.tooltip} data-tooltip-place={"top"}>
+              {[<span className={joinClassNames("inline-flex shrink-0 h-6 w-11 items-center justify-center", o.className)} data-tooltip-id={"global"} data-tooltip-content={o.tooltip} data-tooltip-place={"top"}>
                   {o.icon}
                 </span>, <div className={"w-full"}>
                   {[<div className={"ms-2"}>{label2}</div>, description ? <div className={"ms-2 text-gray-500 text-xs w-full"}>
@@ -780,7 +789,7 @@ export function CustomModelEditor({
       {[<div className={"mb-3 pb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-slate-200 dark:border-white/20"}>
           {[<div className={"flex items-center gap-2"}>
               {[<h1 className={"text-xl font-bold tracking-tight"}>
-                  {tg ? <LinguiReact.O id={"9GiKKG"} /> : <LinguiReact.O id={"d2W4ef"} />}
+                  {tg ? <Trans id={"9GiKKG"} /> : <Trans id={"d2W4ef"} />}
                 </h1>, <a data-element-id={"custom-model-docs-link"} href={"https://docs.typingmind.com/manage-and-connect-ai-models#custom-models"} target={"_blank"} rel={"noopener"} className={"shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"} data-tooltip-id={"global"} data-tooltip-content={Z({
           id: "gxcccc"
         })} aria-label={Z({
@@ -797,14 +806,14 @@ export function CustomModelEditor({
               cache_creation: "",
               cache_read: ""
             }), setEnabled2(td), setEnabled(false), eX(null), eM("no-auth"), eI([{
-              id: (0, UuidUtilitiesApi.f)(),
+              id: UuidUtilities_f2(),
               key: "Authorization",
               value: ""
             }]), e4(""), setModels([]), setSelectedOrModels([]), tx({
               status: "idle",
               result: null
             });
-          }} disabled={locked || e8 || tt} className={(0, ChatUtilitiesApi.joinClassNames)("px-3 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap", e$ === e.id ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50")} key={e.id}>
+          }} disabled={locked || e8 || tt} className={joinClassNames("px-3 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap", e$ === e.id ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50")} key={e.id}>
                         {e.title}
                       </button>)}
                   </div>}
@@ -817,28 +826,28 @@ export function CustomModelEditor({
                     {[<div className={"grid grid-cols-[1fr_auto] gap-3 items-end"}>
                         {[<div>
                             {[<label className={P}>
-                                {[<LinguiReact.O id={"6YtxFj"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
+                                {[<Trans id={"6YtxFj"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
                               </label>, <input data-element-id={"custom-model-name-input"} type={"text"} placeholder={G("Kimi 2.5")} className={D} value={el} onChange={e => ei(e.target.value)} disabled={locked} required={true} />]}
                           </div>, showIconInput ? <div className={"flex items-center gap-2"}>
                               {[en ? <img src={en} alt={""} className={"w-11 h-11 rounded-xl object-cover border border-slate-900/20 dark:border-white/20"} /> : <div className={"w-11 h-11 flex items-center justify-center text-xs text-slate-600 dark:text-slate-400 border border-slate-900/20 dark:border-white/20 rounded-xl border-dashed"}>
-                                    {<LinguiReact.O id={"wwu18a"} />}
-                                  </div>, <ImageUploaderApi.f onLoadingStateChanged={et} onUploaded={e => eo(e)} disabled={locked} isPublic={uploadIconAsPublic} />, en ? <button data-element-id={"custom-model-icon-remove-button"} type={"button"} onClick={() => eo("")} className={"text-sm text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 focus:outline-none disabled:text-neutral-400 disabled:hover:bg-transparent dark:disabled:text-neutral-500"} disabled={locked || ee}>
-                                    {<LinguiReact.O id={"t_YqKh"} />}
+                                    {<Trans id={"wwu18a"} />}
+                                  </div>, <ImageUploader_f onLoadingStateChanged={et} onUploaded={e => eo(e)} disabled={locked} isPublic={uploadIconAsPublic} />, en ? <button data-element-id={"custom-model-icon-remove-button"} type={"button"} onClick={() => eo("")} className={"text-sm text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 focus:outline-none disabled:text-neutral-400 disabled:hover:bg-transparent dark:disabled:text-neutral-500"} disabled={locked || ee}>
+                                    {<Trans id={"t_YqKh"} />}
                                   </button> : null]}
                             </div> : null]}
                       </div>, <div className={"grid grid-cols-1 md:grid-cols-2 gap-3"}>
                         {[<div>
                             {[<label className={P}>
-                                {[<LinguiReact.O id={"IzB3v0"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
+                                {[<Trans id={"IzB3v0"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
                               </label>, <input data-element-id={"custom-model-id-input"} dir={"ltr"} type={"text"} placeholder={G("kimi-2.5")} className={D} autoComplete={"off"} value={ex} onChange={e => eh(e.target.value)} disabled={locked} required={true} />]}
                           </div>, <div>
                             {[<label className={P}>
-                                {[<LinguiReact.O id={"wmnTZp"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
+                                {[<Trans id={"wmnTZp"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
                               </label>, <input data-element-id={"custom-model-context-length-input"} type={"text"} placeholder={G("128000")} className={D} autoComplete={"off"} value={em} onChange={e => eu(Number(e.target.value) || 0)} disabled={locked} required={true} />]}
                           </div>]}
                       </div>, showDescriptionInput ? <div>
                           {[<label className={P}>
-                              {[<LinguiReact.O id={"Nu4oKW"} />, " "]}
+                              {[<Trans id={"Nu4oKW"} />, " "]}
                             </label>, <input data-element-id={"custom-model-description-input"} type={"text"} placeholder={Z({
               id: "H9-kKC"
             })} className={D} value={ed} onChange={e => er(e.target.value)} disabled={locked} />]}
@@ -938,35 +947,35 @@ export function CustomModelEditor({
               </form> : null, "import-openrouter" === e$ ? <div className={"space-y-5"}>
                 {[<div>
                     {[<label className={P}>
-                        {[<LinguiReact.O id={"gIGMO1"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
+                        {[<Trans id={"gIGMO1"} />, " ", <span className={"text-red-500"}>{"*"}</span>]}
                       </label>, <div className={"flex flex-col sm:flex-row gap-2"}>
                         {[<input dir={"ltr"} data-element-id={"custom-model-openrouter-api-key-input"} type={"password"} disabled={e8} value={e5} onChange={e => e4(e.target.value)} placeholder={Z({
               id: "hITuUq"
             })} className={D} onKeyDown={e => {
               "Enter" === e.key && e5 && (e.preventDefault(), tO());
             }} />, <ThemedButton data-element-id={"custom-model-openrouter-load-button"} onClick={tO} disabled={e8 || !e5} className={"!h-11 flex-shrink-0"}>
-                            {[e8 ? <LoadingSpinner /> : null, <span>{<LinguiReact.O id={"q9j23-"} />}</span>]}
+                            {[e8 ? <LoadingSpinner /> : null, <span>{<Trans id={"q9j23-"} />}</span>]}
                           </ThemedButton>]}
                       </div>, <div className={"mt-2 flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400"}>
-                        {[<ReactIconsLargeSolidPackApi.Z className={"h-3.5 w-3.5 mt-[1px] flex-shrink-0"} />, <p>{<LinguiReact.O id={"FfhpVw"} />}</p>]}
+                        {[<ReactIconsLargeSolidPack_Z className={"h-3.5 w-3.5 mt-[1px] flex-shrink-0"} />, <p>{<Trans id={"FfhpVw"} />}</p>]}
                       </div>]}
                   </div>, models.length ? <ModelsOpenrouterSearchInputView models={models} selectedOrModels={selectedOrModels} setSelectedOrModels={setSelectedOrModels} /> : null]}
               </div> : null]}
         </div>, showBrowserRequestMessage ? <p className={"mt-3 text-sm text-blue-700 dark:text-blue-300"}>
-            {<LinguiReact.O id={"lY4_S_"} />}
+            {<Trans id={"lY4_S_"} />}
           </p> : null, <div ref={divRef} className={"sticky bottom-0 z-10 flex flex-col gap-3 flex-wrap -mx-1 mt-4 px-1 pt-4 pb-1 border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-zinc-900"}>
           {[ev ? <p className={"text-sm text-red-600 dark:text-red-400"}>{ev}</p> : null, <div className={"flex items-center self-end gap-2"}>
               {[<ThemedButton data-element-id={"custom-model-cancel-button"} theme={"transparent"} onClick={onClose} disabled={locked || loading}>
-                  {<LinguiReact.O id={"dEgA5A"} />}
+                  {<Trans id={"dEgA5A"} />}
                 </ThemedButton>, "import-openrouter" === e$ ? <ThemedButton data-element-id={"custom-model-openrouter-import-button"} onClick={tI} disabled={tt || loading || 0 === selectedOrModels.length}>
                     {[tt || loading ? <LoadingSpinner /> : null, <span>
-                        {<LinguiReact.O id={"zB_DkZ"} values={{
+                        {<Trans id={"zB_DkZ"} values={{
               0: selectedOrModels.length
             }} />}
                       </span>]}
                   </ThemedButton> : <ThemedButton data-element-id={"custom-model-save-button"} type={"submit"} form={"manual-form"} disabled={locked || loading || ee}>
                     {[locked || loading || ee ? <LoadingSpinner /> : null, <span>
-                        {"input-manually" === e$ && enabled2 && "completed" === tu.status ? <LinguiReact.O id={"NH0rQn"} /> : <LinguiReact.O id={"S7g7Xb"} />}
+                        {"input-manually" === e$ && enabled2 && "completed" === tu.status ? <Trans id={"NH0rQn"} /> : <Trans id={"S7g7Xb"} />}
                       </span>]}
                   </ThemedButton>]}
             </div>]}

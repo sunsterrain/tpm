@@ -1,10 +1,12 @@
-import { Translation, mI, ChatUtilitiesApi, mM } from "../ChatPage.jsx";
+import { mI, mM } from "../ChatPage.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui } from "@lingui/react";
 export function WorkspaceChangelogUpdateLinkView({
   update
 }) {
   let {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [s] = update.tags,
     [a] = update.tagLabels,
     n = mI[s] ? i18n._(mI[s]) : a,
@@ -23,7 +25,7 @@ export function WorkspaceChangelogUpdateLinkView({
                 {l}
               </time> : null]}
         </div>, s || update.summary ? <p className={"mt-0.5 flex items-center gap-1.5 text-xs leading-[18px] text-slate-500 dark:text-slate-400"}>
-            {[s ? <span className={(0, ChatUtilitiesApi.joinClassNames)(mM[s] || "bg-slate-900/5 text-slate-600 dark:bg-white/10 dark:text-slate-300", "shrink-0 rounded-full px-1.5 text-[10px] font-medium leading-4")}>
+            {[s ? <span className={joinClassNames(mM[s] || "bg-slate-900/5 text-slate-600 dark:bg-white/10 dark:text-slate-300", "shrink-0 rounded-full px-1.5 text-[10px] font-medium leading-4")}>
                   {n}
                 </span> : null, <span className={"truncate"}>{update.summary}</span>]}
           </p> : null]}

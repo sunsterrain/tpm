@@ -1,16 +1,11 @@
-import { ServerHostConfigContextApi as ServerHostConfigContextApiImport } from "./ServerHostConfigContext.jsx";
-import { ApplicationConstantsApi as ApplicationConstantsApiImport } from "./ApplicationConstants.jsx";
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
-let SidebarThemeHookApi;
-var ServerHostConfigContextApi = ServerHostConfigContextApiImport,
-  ApplicationConstantsApi = ApplicationConstantsApiImport;
-let useSidebarTheme = (0, LocalStateApiImport.f)("useSidebarTheme");
-SidebarThemeHookApi = {
-  f: (e = ApplicationConstantsApi.$) => {
-    let l = (0, ServerHostConfigContextApi.H)(),
-      [sidebarTheme, setSidebarTheme] = useSidebarTheme(e),
-      s = l?.themeSettings?.selected;
-    return "green" === s || "purple" === s ? ["always-dark", setSidebarTheme] : [l?.metadata?.sidebarTheme || sidebarTheme, setSidebarTheme];
-  }
+import { ServerHostConfigContext_H } from "./ServerHostConfigContext.jsx";
+import { ApplicationConstants_$ } from "./ApplicationConstants.jsx";
+import { LocalState_f } from "../LocalState.jsx";
+let useSidebarTheme = LocalState_f("useSidebarTheme");
+const SidebarThemeHook_f = (e = ApplicationConstants_$) => {
+  let l = ServerHostConfigContext_H(),
+    [sidebarTheme, setSidebarTheme] = useSidebarTheme(e),
+    s = l?.themeSettings?.selected;
+  return "green" === s || "purple" === s ? ["always-dark", setSidebarTheme] : [l?.metadata?.sidebarTheme || sidebarTheme, setSidebarTheme];
 };
-export { SidebarThemeHookApi };
+export { SidebarThemeHook_f };

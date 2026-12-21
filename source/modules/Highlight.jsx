@@ -1,11 +1,11 @@
 import { PrismAsyncLight } from "react-syntax-highlighter";
 import { oneDark, oneLight } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { ThemeApi as appearance } from "./Theme";
+import { Theme_f } from "./Theme";
 export const languages = [...(PrismAsyncLight.supportedLanguages || []), "html", "js", "ts"];
 export function Highlight(props) {
   const {
     isDarkMode
-  } = appearance.f();
+  } = Theme_f();
   return <PrismAsyncLight dir="ltr" customStyle={{
     lineHeight: "1.25em",
     fontSize: "0.875em"

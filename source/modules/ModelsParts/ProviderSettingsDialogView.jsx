@@ -1,5 +1,11 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { LinguiReact, ProviderCatalogApi, ProviderSettingsSection3, ReactHotToast, DialogApi, ProviderSettingsSection2 } from "../Models.jsx";
+import "../Models.jsx";
+import { ProviderSettingsCardEditButtonView } from "../ProviderSettings.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { handleI18nText } from "../ProviderSettings.jsx";
+import { ProviderCatalog_Z, ProviderCatalog_y, b as ProviderCatalog_b } from "../ProviderCatalog.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import * as React from "react";
 export const ProviderSettingsDialogView = ({
   provider,
@@ -12,7 +18,7 @@ export const ProviderSettingsDialogView = ({
   let {
       i18n,
       _: c
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [loading, setLoading] = React.useState(false),
     [error, setError] = React.useState(""),
     [draftSettings, setDraftSettings] = React.useState({});
@@ -20,7 +26,7 @@ export const ProviderSettingsDialogView = ({
     open && (setDraftSettings({}), setError(""));
   }, [open]);
   let j = Object.keys(draftSettings).length > 0,
-    b = (0, ProviderCatalogApi.Z)({
+    b = ProviderCatalog_Z({
       provider,
       draftSettings
     }),
@@ -38,14 +44,14 @@ export const ProviderSettingsDialogView = ({
     }, []),
     w = async t => {
       t.preventDefault(), setError("");
-      let s = (0, ProviderCatalogApi.y)({
+      let s = ProviderCatalog_y({
         provider,
         draftSettings
       })[0];
       if (s) return void setError(c({
         id: "qz0KKG",
         values: {
-          0: (0, ProviderSettingsSection3.f)({
+          0: handleI18nText({
             i18n,
             text: s.label
           })
@@ -59,7 +65,7 @@ export const ProviderSettingsDialogView = ({
         await onPatchSettings({
           settings: b,
           shouldTest: v
-        }), setDraftSettings({}), ReactHotToast.U.success(c({
+        }), setDraftSettings({}), toast.success(c({
           id: "oqLZ23"
         })), onClose();
       } catch (e) {
@@ -77,7 +83,7 @@ export const ProviderSettingsDialogView = ({
         await onPatchSettings({
           settings: t,
           shouldTest: false
-        }), ReactHotToast.U.success(c({
+        }), toast.success(c({
           id: "KESN48"
         })), onClose();
       } catch (e) {
@@ -93,7 +99,7 @@ export const ProviderSettingsDialogView = ({
       try {
         await onTestSettings({
           settings: b
-        }), ReactHotToast.U.success(c({
+        }), toast.success(c({
           id: "7U78Tk"
         }));
       } catch (e) {
@@ -107,20 +113,20 @@ export const ProviderSettingsDialogView = ({
     {
       optionalSettings,
       requiredSettings
-    } = (0, ProviderCatalogApi.b)(provider);
-  return <DialogApi.f data-element-id={"provider-settings-dialog"} position={"top"} open={open} setOpen={onClose} wide2={true} showCloseButton={false}>
+    } = ProviderCatalog_b(provider);
+  return <Dialog_f data-element-id={"provider-settings-dialog"} position={"top"} open={open} setOpen={onClose} wide2={true} showCloseButton={false}>
         {<div className={"flex flex-col gap-4"}>
             {[<h2 className={"text-base text-center sm:text-xl font-semibold shrink-0"}>
                 {[provider?.title, " ", c({
           id: "ywFj2D"
         })]}
-              </h2>, provider ? <ProviderSettingsSection2.f provider={provider} settings={settings} draftSettings={draftSettings} requiredSettings={requiredSettings} optionalSettings={optionalSettings} editing={j} loading={loading} shouldTest={v} error={error} variant={"popup"} autoFocus={open} onSettingFieldChange={y} onSubmit={w} onCancel={() => {
+              </h2>, provider ? <ProviderSettingsCardEditButtonView provider={provider} settings={settings} draftSettings={draftSettings} requiredSettings={requiredSettings} optionalSettings={optionalSettings} editing={j} loading={loading} shouldTest={v} error={error} variant={"popup"} autoFocus={open} onSettingFieldChange={y} onSubmit={w} onCancel={() => {
         setDraftSettings({}), setError("");
       }} onClearSettings={k} onTestConnection={onTestSettings ? N : void 0} key={provider.id} /> : null, j ? null : <div className={"flex justify-end"}>
                   {<ThemedButton data-element-id={"provider-settings-close-button"} variant={"secondary"} onClick={onClose} disabled={loading} theme={"slate"} className={"flex-1 md:flex-none"}>
-                      {<LinguiReact.O id={"yz7wBu"} />}
+                      {<Trans id={"yz7wBu"} />}
                     </ThemedButton>}
                 </div>]}
           </div>}
-      </DialogApi.f>;
+      </Dialog_f>;
 };

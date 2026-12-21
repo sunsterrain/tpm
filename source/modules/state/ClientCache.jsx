@@ -1,21 +1,18 @@
-import { PendingCallDeduplicationApi as PendingCallDeduplicationApiImport } from "./PendingCallDeduplication.jsx";
-import { StorageApi as StorageApiImport } from "../Storage.jsx";
-let ClientCacheApi;
-var PendingCallDeduplicationApi = PendingCallDeduplicationApiImport,
-  StorageApi = StorageApiImport;
+import { PendingCallDeduplication_f } from "./PendingCallDeduplication.jsx";
+import { Storage_T } from "../Storage.jsx";
 let n = "CLIENT_CACHE_",
   i = new Map(),
   o = async t => {
-    let e = await (0, StorageApi.T)().get(n + t);
+    let e = await Storage_T().get(n + t);
     if (!e) return null;
     let {
       expireAt,
       value
     } = e;
-    return !expireAt || expireAt < Date.now() ? (await (0, StorageApi.T)().del(n + t), null) : e;
+    return !expireAt || expireAt < Date.now() ? (await Storage_T().del(n + t), null) : e;
   };
 async function a() {
-  let t = (0, StorageApi.T)(),
+  let t = Storage_T(),
     e = (await t.keys()).filter(t => t.startsWith(n));
   if (0 === e.length) return {
     deleted: 0,
@@ -40,7 +37,7 @@ let handleCacheKeyCacheGroup = async ({
   value
 }) => {
   let a = Date.now() + 1e3 * expireInSeconds;
-  await (0, StorageApi.T)().set(n + cacheKey, {
+  await Storage_T().set(n + cacheKey, {
     expireAt: a,
     value,
     cacheGroup
@@ -55,7 +52,7 @@ async function handleCacheKeyCacheGroup2({
   if (!cacheKey) throw Error("cacheKey is required");
   if (cacheKey.length > 1e3) throw Error("cacheKey cannot be longer than 1000 characters");
   let l = await o(cacheKey);
-  return l ? l.value : await (0, PendingCallDeduplicationApi.f)({
+  return l ? l.value : await PendingCallDeduplication_f({
     pendingCalls: i,
     key: cacheKey,
     fn: async () => {
@@ -69,9 +66,4 @@ async function handleCacheKeyCacheGroup2({
     }
   });
 }
-ClientCacheApi = {
-  K: a,
-  m: o,
-  U: handleCacheKeyCacheGroup2
-};
-export { ClientCacheApi };
+export { handleCacheKeyCacheGroup2, a as K, o as m };

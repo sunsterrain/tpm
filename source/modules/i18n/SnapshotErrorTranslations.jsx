@@ -1,4 +1,3 @@
-let SnapshotErrorTranslationsApi;
 let t = {
   "Snapshot not found": {
     id: "AFXviJ"
@@ -10,9 +9,7 @@ let t = {
     id: "4-sAss"
   }
 };
-SnapshotErrorTranslationsApi = {
-  f: function (e) {
-    return t[e] || null;
-  }
-};
-export { SnapshotErrorTranslationsApi };
+function SnapshotErrorTranslations_f(e) {
+  return t[e] || null;
+}
+export { SnapshotErrorTranslations_f };

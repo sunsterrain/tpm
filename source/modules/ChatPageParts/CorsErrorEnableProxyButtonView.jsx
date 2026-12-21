@@ -1,6 +1,11 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { Translation, useModelsSettings, ProviderSettingsHookApi, ProviderCatalogApi, EndpointReachabilityCheckApi, ProviderSettingsSection3 } from "../ChatPage.jsx";
+import { useModelsSettings } from "../ChatPage.jsx";
+import { handleI18nText } from "../ProviderSettings.jsx";
+import { f as EndpointReachabilityCheck_f } from "../providers/EndpointReachabilityCheck.jsx";
+import { ProviderCatalog_D } from "../ProviderCatalog.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function CorsErrorEnableProxyButtonView({
   modelID,
@@ -8,15 +13,15 @@ export function CorsErrorEnableProxyButtonView({
 }) {
   let {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [a, n] = React.useState(false),
     [i, r] = React.useState(false),
     [modelsSettings, setModelsSettings] = useModelsSettings({}),
     {
       getProviderWithSettingsByID,
       isProviderOverriddenByProfile
-    } = (0, ProviderSettingsHookApi.f)();
-  (0, MountEffectHook)(() => {
+    } = ProviderSettingsHook_f();
+  MountEffectHook(() => {
     u();
   });
   let u = async () => {
@@ -25,7 +30,7 @@ export function CorsErrorEnableProxyButtonView({
         if (modelInfo.endpoint) return modelInfo.endpoint;
         if (modelInfo.providerID) {
           let e = getProviderWithSettingsByID(modelInfo.providerID),
-            s = (0, ProviderCatalogApi.D)({
+            s = ProviderCatalog_D({
               providerInfo: e,
               apiType: modelInfo.apiType
             });
@@ -33,7 +38,7 @@ export function CorsErrorEnableProxyButtonView({
         }
         return null;
       })();
-      e ? r((await (0, EndpointReachabilityCheckApi.f)(e)).isCORSBlocked) : r(false);
+      e ? r((await EndpointReachabilityCheck_f(e)).isCORSBlocked) : r(false);
     },
     m = async t => {
       t.target.setAttribute("disabled", true);
@@ -53,25 +58,25 @@ export function CorsErrorEnableProxyButtonView({
     f = !!p && !x.useTypingMindProxy && !isProviderOverriddenByProfile(modelInfo.providerID),
     b = modelInfo.title || modelID,
     j = x?.title,
-    v = (0, ProviderSettingsSection3.f)({
+    v = handleI18nText({
       i18n,
       text: p?.label
     });
   return i ? a ? <div className={"my-4 font-semibold text-sm text-green-500"}>
-        {<Translation.O id={"ksODI8"} />}
+        {<Trans id={"ksODI8"} />}
       </div> : <div className={"my-4 text-red-500 font-medium text-sm bg-red-50 border-red-200 border p-4 rounded-xl text-start space-y-2 mx-4"}>
         {[<div className={"font-bold"}>
-            {<Translation.O id={"Adz6Uy"} values={{
+            {<Trans id={"Adz6Uy"} values={{
         modelName: b
       }} />}
           </div>, <div className={"font-normal"}>
-            {<Translation.O id={"fAzJWm"} />}
+            {<Trans id={"fAzJWm"} />}
           </div>, <ThemedButton data-element-id={"cors-error-enable-proxy-button"} onClick={m} size={"size10"}>
-            {<Translation.O id={"5EqvKl"} />}
+            {<Trans id={"5EqvKl"} />}
           </ThemedButton>, <div className={"font-normal"}>
-            {<Translation.O id={"eqr3af"} />}
+            {<Trans id={"eqr3af"} />}
           </div>, f ? <div className={"font-normal"}>
-              {<Translation.O id={"ISZEPH"} values={{
+              {<Trans id={"ISZEPH"} values={{
         providerTitle: j,
         routingSettingLabel: v
       }} />}

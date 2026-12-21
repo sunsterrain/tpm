@@ -2,7 +2,14 @@ import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { PinOutlineIcon } from "../../icons/PinOutlineIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
-import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, AgentsView3, LinguiReact, HeadlessuiReact, ReactIconsLargeSolidPackApi, HeadlessuiReact7, DateFns, ReactIconsFiveGlyphPackApi } from "../../Agents.jsx";
+import { AgentsView3 } from "../../Agents.jsx";
+import { ReactIconsFiveGlyphPack_t } from "../../icons/ReactIconsFiveGlyphPack.jsx";
+import { ReactIconsLargeSolidPack__ } from "../../icons/ReactIconsLargeSolidPack.jsx";
+import { ResolvedImageAndCharacterAvatar_f } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { joinClassNames } from "../../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
+import { Menu, MenuButton, MenuItems, MenuItem, Transition } from "@headlessui/react";
+import { formatDistanceToNow } from "date-fns";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 export function renderAgentHeader({
@@ -24,10 +31,10 @@ export function renderAgentHeader({
   tq,
   t2
 }) {
-  return <div data-element-id={"ai-agent-editor-header"} className={(0, ChatUtilitiesApi.joinClassNames)(editorHeaderClassName || "top-0", "bg-white dark:bg-black fixed sm:sticky z-10 flex w-full items-center justify-between gap-5 border-b dark:border-zinc-700 px-5 py-3")}>
+  return <div data-element-id={"ai-agent-editor-header"} className={joinClassNames(editorHeaderClassName || "top-0", "bg-white dark:bg-black fixed sm:sticky z-10 flex w-full items-center justify-between gap-5 border-b dark:border-zinc-700 px-5 py-3")}>
               {[<div className={"flex items-center gap-2"}>
-                  {[<div className={(0, ChatUtilitiesApi.joinClassNames)(H ? "border-gray-200 dark:border-zinc-700" : "border-dashed border-gray-400 dark:border-zinc-600", "w-10 h-10 border flex items-center justify-center rounded-md")}>
-                      {H ? <ResolvedImageAndCharacterAvatarApi.f character={{
+                  {[<div className={joinClassNames(H ? "border-gray-200 dark:border-zinc-700" : "border-dashed border-gray-400 dark:border-zinc-600", "w-10 h-10 border flex items-center justify-center rounded-md")}>
+                      {H ? <ResolvedImageAndCharacterAvatar_f character={{
           avatarURL: H
         }} size={"medium"} /> : <AgentsView3 />}
                     </div>, <div>
@@ -40,37 +47,37 @@ export function renderAgentHeader({
             id: "Vl0t8k"
           }) : D({
             id: "NGcwCb"
-          })} className={(0, ChatUtilitiesApi.joinClassNames)(tj ? "hover:bg-blue-50 dark:hover:bg-blue-700/40" : "hover:bg-gray-100 dark:hover:bg-gray-800/80", "p-1 rounded transition-all")}>
+          })} className={joinClassNames(tj ? "hover:bg-blue-50 dark:hover:bg-blue-700/40" : "hover:bg-gray-100 dark:hover:bg-gray-800/80", "p-1 rounded transition-all")}>
                               {tj ? <PinFilledIcon className={"text-blue-500 h-4 w-4"} /> : <PinOutlineIcon className={"text-gray-400 h-4 w-4"} />}
                             </button>]}
                         </div>, <span className={"flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400"}>
                           {B ? <ReactJsxRuntime.Fragment>
-                              {[<span className={"h-2 w-2 rounded-full bg-green-500"} />, <LinguiReact.O id={"Opr5hc"} />]}
+                              {[<span className={"h-2 w-2 rounded-full bg-green-500"} />, <Trans id={"Opr5hc"} />]}
                             </ReactJsxRuntime.Fragment> : <ReactJsxRuntime.Fragment>
-                              {[<span className={"h-2 w-2 rounded-full bg-gray-400"} />, <LinguiReact.O id={"eneWvv"} />]}
+                              {[<span className={"h-2 w-2 rounded-full bg-gray-400"} />, <Trans id={"eneWvv"} />]}
                             </ReactJsxRuntime.Fragment>}
                         </span>]}
                     </div>]}
                 </div>, <div>
                   {<div className={"flex gap-2"}>
-                      {[showUpdateHistory && historyVersions?.length > 0 ? <HeadlessuiReact.k as={React.Fragment}>
-                            {[<HeadlessuiReact.b data-element-id={"agents-editor-history-button"} className={"flex justify-center items-center rounded-md bg-white p-2.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10"}>
+                      {[showUpdateHistory && historyVersions?.length > 0 ? <Menu as={React.Fragment}>
+                            {[<MenuButton data-element-id={"agents-editor-history-button"} className={"flex justify-center items-center rounded-md bg-white p-2.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10"}>
                                 {[<span className={"sr-only"}>
-                                    {<LinguiReact.O id={"9isz8N"} />}
-                                  </span>, <ReactIconsLargeSolidPackApi._ className={"w-4 h-4 text-gray-400"} />]}
-                              </HeadlessuiReact.b>, <HeadlessuiReact7.I as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
-                                {<HeadlessuiReact.e data-element-id={"agents-editor-history-menu"} modal={false} anchor={{
+                                    {<Trans id={"9isz8N"} />}
+                                  </span>, <ReactIconsLargeSolidPack__ className={"w-4 h-4 text-gray-400"} />]}
+                              </MenuButton>, <Transition as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
+                                {<MenuItems data-element-id={"agents-editor-history-menu"} modal={false} anchor={{
               to: "bottom",
               gap: 8
             }} className={"absolute z-50 w-[500px] text-slate-900 dark:text-white p-2 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] focus:outline-none"}>
                                     {<div className={"py-1"}>
                                         {[<div className={"antialiased text-sm font-semibold p-2"}>
-                                            {<LinguiReact.O id={"x6LYhd"} />}
+                                            {<Trans id={"x6LYhd"} />}
                                           </div>, <div className={"max-h-[200px] overflow-y-auto"}>
                                             {historyVersions.map((e, t) => {
                     let s = historyVersions.length - t,
                       i = e.revertedFromID && historyVersions.find(t => t.id === e.revertedFromID) && historyVersions.length - historyVersions.findIndex(t => t.id === e.revertedFromID);
-                    return <HeadlessuiReact.d className={"border-b border-gray-200 dark:border-zinc-700 pb-2 last:border-b-0 data-[focus]:bg-gray-100 dark:data-[focus]:bg-zinc-800  transition-colors  cursor-pointer"} onClick={() => onSelectHistoryVersion(e)} disabled={!onSelectHistoryVersion || e.isDeleted} key={e.id}>
+                    return <MenuItem className={"border-b border-gray-200 dark:border-zinc-700 pb-2 last:border-b-0 data-[focus]:bg-gray-100 dark:data-[focus]:bg-zinc-800  transition-colors  cursor-pointer"} onClick={() => onSelectHistoryVersion(e)} disabled={!onSelectHistoryVersion || e.isDeleted} key={e.id}>
                                                   {<button data-element-id={"agents-editor-history-menu-item"} data-element-key={e.id} className={" text-sm flex items-baseline justify-between gap-x-2 gap-y-1 w-full text-start px-2 py-2"}>
                                                       {[<span className={"font-mono text-xs text-gray-400 dark:text-zinc-500 w-4 text-end"}>
                                                           {[s, "."]}
@@ -79,47 +86,47 @@ export function renderAgentHeader({
                                                                 {[<span className={"font-medium text-gray-800 dark:text-gray-200 break-words"}>
                                                                     {e.userName}
                                                                   </span>, " ", e.isDeleted ? <span className={"text-red-500"}>
-                                                                      {<LinguiReact.O id={"-CSItM"} />}
+                                                                      {<Trans id={"-CSItM"} />}
                                                                     </span> : i ? <ReactJsxRuntime.Fragment>
-                                                                      {[<LinguiReact.O id={"kpCbyf"} />, " ", <span className={"font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded"}>
+                                                                      {[<Trans id={"kpCbyf"} />, " ", <span className={"font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded"}>
                                                                           {["#", i]}
                                                                         </span>]}
-                                                                    </ReactJsxRuntime.Fragment> : <LinguiReact.O id={"KZgEjH"} />]}
+                                                                    </ReactJsxRuntime.Fragment> : <Trans id={"KZgEjH"} />]}
                                                               </ReactJsxRuntime.Fragment> : <ReactJsxRuntime.Fragment>
                                                                 {i ? <ReactJsxRuntime.Fragment>
-                                                                    {[<LinguiReact.O id={"hZN-ZZ"} />, " ", <span className={"font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded"}>
+                                                                    {[<Trans id={"hZN-ZZ"} />, " ", <span className={"font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded"}>
                                                                         {["#", i]}
                                                                       </span>]}
-                                                                  </ReactJsxRuntime.Fragment> : <LinguiReact.O id={"aHBN1H"} />}
+                                                                  </ReactJsxRuntime.Fragment> : <Trans id={"aHBN1H"} />}
                                                               </ReactJsxRuntime.Fragment>, 0 === t && <span className={"ms-2 inline-block text-xs text-green-500 font-medium"}>
-                                                                {<LinguiReact.O id={"6vpaH4"} />}
+                                                                {<Trans id={"6vpaH4"} />}
                                                               </span>]}
                                                         </p>, <div className={"flex items-center gap-2 ps-10 sm:ps-6 shrink-0"}>
                                                           {[<span className={"text-xs whitespace-nowrap"}>
-                                                              {(0, DateFns.f)(new Date(e.createdAt), {
+                                                              {formatDistanceToNow(new Date(e.createdAt), {
                               addSuffix: true
                             })}
-                                                            </span>, onSelectHistoryVersion && <ReactIconsLargeSolidPackApi._ className={"w-3 h-3 text-gray-400"} />]}
+                                                            </span>, onSelectHistoryVersion && <ReactIconsLargeSolidPack__ className={"w-3 h-3 text-gray-400"} />]}
                                                         </div>]}
                                                     </button>}
-                                                </HeadlessuiReact.d>;
+                                                </MenuItem>;
                   })}
                                           </div>]}
                                       </div>}
-                                  </HeadlessuiReact.e>}
-                              </HeadlessuiReact7.I>]}
-                          </HeadlessuiReact.k> : null, B ? <ThemedButton data-element-id={"save-ai-character-changes-button"} onClick={tJ} disabled={en || isUpdating || ec || tP}>
+                                  </MenuItems>}
+                              </Transition>]}
+                          </Menu> : null, B ? <ThemedButton data-element-id={"save-ai-character-changes-button"} onClick={tJ} disabled={en || isUpdating || ec || tP}>
                             {[en || isUpdating ? <LoadingSpinner /> : null, <span className={"sm:block hidden"}>
-                                {<LinguiReact.O id={"IUwGEM"} />}
+                                {<Trans id={"IUwGEM"} />}
                               </span>, <span className={"block sm:hidden"}>
-                                {<LinguiReact.O id={"tfDRzk"} />}
+                                {<Trans id={"tfDRzk"} />}
                               </span>]}
                           </ThemedButton> : <ThemedButton data-element-id={"save-ai-character-button"} onClick={tq} disabled={en || isUpdating || ec || tP}>
-                            {[en || isUpdating ? <LoadingSpinner /> : null, <span>{<LinguiReact.O id={"tfDRzk"} />}</span>]}
+                            {[en || isUpdating ? <LoadingSpinner /> : null, <span>{<Trans id={"tfDRzk"} />}</span>]}
                           </ThemedButton>, <ThemedButton data-element-id={"agents-editor-cancel-button"} theme={"transparent"} disabled={en || isUpdating || ec} onClick={t2}>
                           {[<span className={"sm:block hidden"}>
-                              {<LinguiReact.O id={"dEgA5A"} />}
-                            </span>, <ReactIconsFiveGlyphPackApi.t className={"block sm:hidden h-5 w-5 shrink-0"} />]}
+                              {<Trans id={"dEgA5A"} />}
+                            </span>, <ReactIconsFiveGlyphPack_t className={"block sm:hidden h-5 w-5 shrink-0"} />]}
                         </ThemedButton>]}
                     </div>}
                 </div>]}

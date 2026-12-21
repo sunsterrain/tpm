@@ -1,11 +1,13 @@
-import { ChatStorageSection17, tryParseJson, StorageApi } from "../ChatUtilities.jsx";
+import { tryParseJson } from "../ChatUtilities.jsx";
+import { Storage_o, Storage_T } from "../Storage.jsx";
+import { T as ChatStorage_T } from "../ChatStorage.jsx";
 export const collectMatchingResourceIds = async e => {
-  let t = await ChatStorageSection17.T.getAllChatIDs(),
-    r = tryParseJson((0, StorageApi.o)().getItem("TM_useFolderList")) || [],
-    o = (await (0, StorageApi.T)().get("TM_useUserPrompts")) || [],
-    a = (await (0, StorageApi.T)().get("TM_useUserCharacters")) || [],
-    n = (await (0, StorageApi.T)().get("TM_useInstalledPlugins")) || [],
-    i = (await (0, StorageApi.T)().get("TM_useUserMemories")) || [],
+  let t = await ChatStorage_T.getAllChatIDs(),
+    r = tryParseJson(Storage_o().getItem("TM_useFolderList")) || [],
+    o = (await Storage_T().get("TM_useUserPrompts")) || [],
+    a = (await Storage_T().get("TM_useUserCharacters")) || [],
+    n = (await Storage_T().get("TM_useInstalledPlugins")) || [],
+    i = (await Storage_T().get("TM_useUserMemories")) || [],
     p = [{
       type: "chat",
       ids: t

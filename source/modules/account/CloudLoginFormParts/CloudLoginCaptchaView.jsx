@@ -1,4 +1,6 @@
-import { LinguiReact, ChatUtilitiesApi } from "../CloudLoginForm.jsx";
+import "../CloudLoginForm.jsx";
+import { resolveApiOrigin } from "../../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactDom from "react-dom";
 export function CloudLoginCaptchaView({
@@ -9,14 +11,14 @@ export function CloudLoginCaptchaView({
 }) {
   let {
       _: a
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [d, o] = React.useState(null),
     iframeRef = React.useRef(null),
     m = React.useRef(null),
     [x, f] = React.useState("loading"),
     [h, p] = React.useState(0);
   if (React.useEffect(() => {
-    o(new URL(`${(0, ChatUtilitiesApi.resolveApiOrigin)()}/captcha-frame`, window.location.href));
+    o(new URL(`${resolveApiOrigin()}/captcha-frame`, window.location.href));
   }, []), d && ((0, ReactDom.preconnect)(d.origin), (0, ReactDom.preconnect)("https://challenges.cloudflare.com")), React.useEffect(() => {
     onVerify(""), p(0), f(e => "blocked" === e ? e : "loading");
     let t = setTimeout(() => {
@@ -43,7 +45,7 @@ export function CloudLoginCaptchaView({
   let j = h > 4 && "error" !== x;
   return <div className={"w-full min-w-0"} data-element-id={"cloud-login-captcha"}>
       {[j ? <p role={"status"} className={"mb-2 text-sm text-slate-600 dark:text-slate-400"}>
-            {<LinguiReact.O id={"-_yPwB"} />}
+            {<Trans id={"-_yPwB"} />}
           </p> : null, <iframe ref={iframeRef} src={d.href} title={a({
       id: "yHrk88"
     })} className={"block w-full border-0"} style={{
@@ -51,9 +53,9 @@ export function CloudLoginCaptchaView({
     }} key={refreshKey} />, "blocked" === x ? <button type={"button"} onClick={() => {
       m.current = window.open(d.href, "tm-cloud-login-captcha", "width=420,height=320");
     }} data-element-id={"cloud-login-captcha-popup-button"} className={"w-full text-center text-sm font-medium text-blue-500 hover:underline"}>
-            {<LinguiReact.O id={"sUiYaz"} />}
+            {<Trans id={"sUiYaz"} />}
           </button> : null, "error" === x ? <p role={"alert"} className={"mt-2 text-sm text-red-500"}>
-            {<LinguiReact.O id={"cPEOrV"} />}
+            {<Trans id={"cPEOrV"} />}
           </p> : null]}
     </div>;
 }

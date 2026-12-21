@@ -1,7 +1,11 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { LinguiReact, ChatRuntimeContextApi, PluginImportAndValidationApi, AccountFormStylesApi } from "../Plugins.jsx";
+import "../Plugins.jsx";
+import { AccountFormStyles_k, AccountFormStyles_Y } from "../ui/AccountFormStyles.jsx";
+import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { PluginsGithubImportFormView } from "./PluginsGithubImportFormView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
@@ -15,10 +19,10 @@ export function PluginsJsonDocsLinkView({
 }) {
   let {
       _: u
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     {
       serverHostConfig
-    } = (0, ChatRuntimeContextApi.s)() || {},
+    } = ChatRuntimeContext_s() || {},
     [p, g] = React.useState(false),
     [httpAction, setHttpAction] = React.useState(null),
     b = React.useMemo(() => /"implementationType":\s*"http"/g.test(value), [value]),
@@ -26,7 +30,7 @@ export function PluginsJsonDocsLinkView({
   React.useEffect(() => {
     if (b && p) try {
       let t = JSON.parse(value);
-      setError(""), setHttpAction(t.httpAction), setVariables([...(0, PluginImportAndValidationApi.parsedVariablesFromSpec)(t.openaiSpec, t.userSettings), ...extraHTTPActionVariables]);
+      setError(""), setHttpAction(t.httpAction), setVariables([...(0, PluginImportAndValidation.parsedVariablesFromSpec)(t.openaiSpec, t.userSettings), ...extraHTTPActionVariables]);
     } catch (e) {
       setError(u({
         id: "JGKNhD"
@@ -36,16 +40,16 @@ export function PluginsJsonDocsLinkView({
   let [C, S] = React.useState(false);
   return <div className={"w-full"}>
       {[<div>
-          {<div className={AccountFormStylesApi.k}>
-              {<LinguiReact.O id={"VYIIuD"} components={{
-          0: <a data-element-id={"plugins-json-docs-link"} target={"_blank"} rel={"noreferrer"} className={AccountFormStylesApi.Y} href={serverHostConfig?.links?.sharePluginsViaGithub || "/guides/share-plugins-via-github"} />
+          {<div className={AccountFormStyles_k}>
+              {<Trans id={"VYIIuD"} components={{
+          0: <a data-element-id={"plugins-json-docs-link"} target={"_blank"} rel={"noreferrer"} className={AccountFormStyles_Y} href={serverHostConfig?.links?.sharePluginsViaGithub || "/guides/share-plugins-via-github"} />
         }} />}
             </div>}
         </div>, <div className={"mt-4"}>
           {[<ThemedButton data-element-id={"plugins-json-github-import-button"} theme={"light-slate"} onClick={() => {
         S(e => !e);
       }}>
-              {<span>{<LinguiReact.O id={"dSVyu4"} />}</span>}
+              {<span>{<Trans id={"dSVyu4"} />}</span>}
             </ThemedButton>, C ? <PluginsGithubImportFormView onSuccess={e => {
         setValue(JSON.stringify(e, null, 4)), S(false);
       }} /> : null]}

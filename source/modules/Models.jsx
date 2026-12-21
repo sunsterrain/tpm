@@ -1,8 +1,7 @@
 import { SunIcon } from "./icons/SunIcon.jsx";
 import { SlidersIcon } from "./icons/SlidersIcon.jsx";
 import { renderModelsTabContent } from "./ModelsViews/ModelsTabContent.jsx";
-import * as ReactJsxRuntimePackage from "react/jsx-runtime";
-const ReactJsxRuntimeImport = ReactJsxRuntimePackage;
+import "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
   T: LinguiReactPackage["I18nProvider"],
@@ -13,38 +12,35 @@ import * as LinguiCorePackage from "@lingui/core";
 const LinguiCoreImport = {
   f: LinguiCorePackage["i18n"]
 };
-import { ProviderSettingsApi as ProviderSettingsApiImport } from "./ProviderSettings.jsx";
 import { LabeledToggleSwitchApi as LabeledToggleSwitchApiImport } from "./ui/LabeledToggleSwitch.jsx";
-import { ConfirmationButtonApi as ConfirmationButtonApiImport } from "./ui/ConfirmationButton.jsx";
-import { ImageUploaderApi as ImageUploaderApiImport } from "./attachments/ImageUploader.jsx";
+import "./ui/ConfirmationButton.jsx";
+import "./attachments/ImageUploader.jsx";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
-import * as ReactPackage from "react";
-const ReactImport = ReactPackage;
-import { LabeledCheckboxApi as LabeledCheckboxApiImport } from "./ui/LabeledCheckbox.jsx";
-import { SearchInputApi as SearchInputApiImport } from "./ui/SearchInput.jsx";
-import { SecretInputApi as SecretInputApiImport } from "./ui/SecretInput.jsx";
-import { ReactIconsMediumPackApi as ReactIconsMediumPackApiImport } from "./icons/ReactIconsMediumPack.jsx";
-import { ReactIconsLargeSolidPackApi as ReactIconsLargeSolidPackApiImport } from "./icons/ReactIconsLargeSolidPack.jsx";
-import { ThemedButtonApi as ThemedButtonApiImport } from "./ui/ThemedButton.jsx";
-import { ProhibitedAndGridIconsApi as ProhibitedAndGridIconsApiImport } from "./icons/ProhibitedAndGridIcons.jsx";
-import { SidebarIconButtonApi as SidebarIconButtonApiImport } from "./ui/SidebarIconButton.jsx";
-import { RadialSpinnerIconApi as RadialSpinnerIconApiImport } from "./icons/RadialSpinnerIcon.jsx";
-import { ExternalLinkIconApi as ExternalLinkIconApiImport } from "./icons/ExternalLinkIcon.jsx";
-import { WarningTriangleIconApi as WarningTriangleIconApiImport } from "./icons/WarningTriangleIcon.jsx";
-import { ChatStorageSection10 as ChatStorageSection10Import } from "./ChatStorage.jsx";
-import { TabBarApi as TabBarApiImport } from "./ui/TabBar.jsx";
-import { GeminiRequestAdapterApi as GeminiRequestAdapterApiImport } from "./providers/GeminiRequestAdapter.jsx";
-import { EndpointReachabilityCheckApi as EndpointReachabilityCheckApiImport } from "./providers/EndpointReachabilityCheck.jsx";
-import { OpenAIChatCompletionsAdapterSection1 as OpenAIChatCompletionsAdapterSection1Import } from "./providers/OpenAIChatCompletionsAdapter.jsx";
+import * as React from "react";
+import "./ui/LabeledCheckbox.jsx";
+import "./ui/SearchInput.jsx";
+import "./ui/SecretInput.jsx";
+import "./icons/ReactIconsMediumPack.jsx";
+import "./icons/ReactIconsLargeSolidPack.jsx";
+import "./ui/ThemedButton.jsx";
+import "./icons/RadialSpinnerIcon.jsx";
+import "./icons/ExternalLinkIcon.jsx";
+import "./icons/WarningTriangleIcon.jsx";
+import "./ui/TabBar.jsx";
+import "./providers/GeminiRequestAdapter.jsx";
+import "./providers/EndpointReachabilityCheck.jsx";
+import "./providers/OpenAIChatCompletionsAdapter.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
+import { joinClassNames, defaultModelId, isChatFeatureEnabled } from "./ChatUtilities.jsx";
 import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
-import { ModelParametersEditorApi as ModelParametersEditorApiImport } from "./providers/ModelParametersEditor.jsx";
-import { ModelSelectorApi as ModelSelectorApiImport } from "./providers/ModelSelector.jsx";
+import "./providers/ModelParametersEditor.jsx";
+import "./providers/ModelSelector.jsx";
 import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
-import { DefaultModelParametersHookApi as DefaultModelParametersHookApiImport } from "./providers/DefaultModelParametersHook.jsx";
-import { InstalledModelsHookApi as InstalledModelsHookApiImport } from "./providers/InstalledModelsHook.jsx";
-import { ConfigurableToggleSwitchApi as ConfigurableToggleSwitchApiImport } from "./ui/ConfigurableToggleSwitch.jsx";
-import { LocalStateApi as LocalStateApiImport } from "./LocalState.jsx";
+import { ChatRuntimeContext_s } from "./chat/ChatRuntimeContext.jsx";
+import "./providers/DefaultModelParametersHook.jsx";
+import { InstalledModelsHook_f } from "./providers/InstalledModelsHook.jsx";
+import "./ui/ConfigurableToggleSwitch.jsx";
+import { LocalState_f } from "./LocalState.jsx";
 import * as HeadlessuiReactPackage from "@headlessui/react";
 const HeadlessuiReactImport = {
   k: HeadlessuiReactPackage["Menu"],
@@ -52,26 +48,27 @@ const HeadlessuiReactImport = {
   d: HeadlessuiReactPackage["MenuItem"],
   e: HeadlessuiReactPackage["MenuItems"]
 };
-import { ModelAndProviderIconsApi as ModelAndProviderIconsApiImport } from "./providers/ModelAndProviderIcons.jsx";
-import { HistoryRefreshIconApi as HistoryRefreshIconApiImport } from "./icons/HistoryRefreshIcon.jsx";
-import { ArrowUpIconApi as ArrowUpIconApiImport } from "./icons/ArrowUpIcon.jsx";
-import { CheckIconApi as CheckIconApiImport } from "./icons/CheckIcon.jsx";
-import { ChevronDownIconApi as ChevronDownIconApiImport } from "./icons/ChevronDownIcon.jsx";
-import { ClipboardIconApi as ClipboardIconApiImport } from "./icons/ClipboardIcon.jsx";
-import { ClipboardCheckIconApi as ClipboardCheckIconApiImport } from "./icons/ClipboardCheckIcon.jsx";
-import { OverlappingSquaresIconApi as OverlappingSquaresIconApiImport } from "./icons/OverlappingSquaresIcon.jsx";
-import { EyeIconApi as EyeIconApiImport } from "./icons/EyeIcon.jsx";
-import { PlayIconApi as PlayIconApiImport } from "./icons/PlayIcon.jsx";
-import { EditPencilIconApi as EditPencilIconApiImport } from "./icons/EditPencilIcon.jsx";
-import { PuzzlePieceIconApi as PuzzlePieceIconApiImport } from "./icons/PuzzlePieceIcon.jsx";
-import { TrashIconApi as TrashIconApiImport } from "./icons/TrashIcon.jsx";
-import { UserOutlineIconApi as UserOutlineIconApiImport } from "./icons/UserOutlineIcon.jsx";
-import { CloseIconApi as CloseIconApiImport } from "./icons/CloseIcon.jsx";
-import { RadialIndicatorIconApi as RadialIndicatorIconApiImport } from "./icons/RadialIndicatorIcon.jsx";
-import { ClockHistoryIconApi as ClockHistoryIconApiImport } from "./icons/ClockHistoryIcon.jsx";
-import { ChatStorageSection13 as ChatStorageSection13Import } from "./ChatStorage.jsx";
-import { MinusIconApi as MinusIconApiImport } from "./icons/MinusIcon.jsx";
+import "./providers/ModelAndProviderIcons.jsx";
+import "./icons/HistoryRefreshIcon.jsx";
+import "./icons/ArrowUpIcon.jsx";
+import "./icons/CheckIcon.jsx";
+import "./icons/ChevronDownIcon.jsx";
+import "./icons/ClipboardIcon.jsx";
+import "./icons/ClipboardCheckIcon.jsx";
+import "./icons/OverlappingSquaresIcon.jsx";
+import "./icons/EyeIcon.jsx";
+import "./icons/PlayIcon.jsx";
+import "./icons/EditPencilIcon.jsx";
+import "./icons/PuzzlePieceIcon.jsx";
+import "./icons/TrashIcon.jsx";
+import "./icons/UserOutlineIcon.jsx";
+import "./icons/CloseIcon.jsx";
+import "./icons/RadialIndicatorIcon.jsx";
+import "./icons/ClockHistoryIcon.jsx";
+import "./ChatStorage.jsx";
+import "./icons/MinusIcon.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
+import { ProviderCatalog_T, ProviderCatalog_e, ProviderCatalog_N, handleProviderInfoWithSettingsTestModel } from "./ProviderCatalog.jsx";
 import * as DndKitSortablePackage from "@dnd-kit/sortable";
 const DndKitSortableImport = {
   V: DndKitSortablePackage["SortableContext"],
@@ -86,9 +83,9 @@ const ReactHotToastImport = {
   c: ReactHotToastPackage["toast"],
   U: ReactHotToastPackage["toast"]
 };
-import { SidebarIconButtonSection1 as SidebarIconButtonSection1Import } from "./ui/SidebarIconButton.jsx";
-import { ListLayoutIconApi as ListLayoutIconApiImport } from "./icons/ListLayoutIcon.jsx";
-import { MoreVerticalIconApi as MoreVerticalIconApiImport } from "./icons/MoreVerticalIcon.jsx";
+import "./ui/SidebarIconButton.jsx";
+import "./icons/ListLayoutIcon.jsx";
+import "./icons/MoreVerticalIcon.jsx";
 import * as DraggingPackage from "./Dragging.jsx";
 const DraggingImport = {
   f: DraggingPackage["Handle"]
@@ -97,46 +94,22 @@ import * as DraggingPackage2 from "./Dragging.jsx";
 const DraggingImport2 = {
   f: DraggingPackage2["Dragging"]
 };
-import { ModelCapabilityIndicatorsApi as ModelCapabilityIndicatorsApiImport } from "./providers/ModelCapabilityIndicators.jsx";
-import { SortableItemApi as SortableItemApiImport } from "./ui/SortableItem.jsx";
-import { SunIconApi as SunIconApiImport } from "./icons/SunIcon.jsx";
-import { SlidersIconApi as SlidersIconApiImport } from "./icons/SlidersIcon.jsx";
-import { LazyRenderContainerApi as LazyRenderContainerApiImport } from "./ui/LazyRenderContainer.jsx";
-import { DialogApi as DialogApiImport } from "./Dialog.jsx";
-import { InteractionHooksApi as InteractionHooksApiImport } from "./ui/InteractionHooks.jsx";
-import { ProviderSettingsHookApi as ProviderSettingsHookApiImport } from "./providers/ProviderSettingsHook.jsx";
-import { ModelResponseApi as ModelResponseApiImport } from "./ModelResponse.jsx";
-import { ProhibitedAndGridIconsSection1 as ProhibitedAndGridIconsSection1Import } from "./icons/ProhibitedAndGridIcons.jsx";
-import { SettingsGearIconApi as SettingsGearIconApiImport } from "./icons/SettingsGearIcon.jsx";
-import { ProviderSettingsSection2 as ProviderSettingsSection2Import } from "./ProviderSettings.jsx";
-import { ProviderSettingsSection3 as ProviderSettingsSection3Import } from "./ProviderSettings.jsx";
+import "./providers/ModelCapabilityIndicators.jsx";
+import "./ui/SortableItem.jsx";
+import "./ui/LazyRenderContainer.jsx";
+import "./Dialog.jsx";
+import "./ui/InteractionHooks.jsx";
+import { ProviderSettingsHook_f } from "./providers/ProviderSettingsHook.jsx";
+import { useGenerator } from "./ModelResponse.jsx";
+import "./icons/ProhibitedAndGridIcons.jsx";
+import "./icons/SettingsGearIcon.jsx";
+import "./ProviderSettings.jsx";
 let ModelsApi;
-var ReactJsxRuntime = ReactJsxRuntimeImport;
 var LinguiReact = LinguiReactImport;
 var LinguiCore = LinguiCoreImport;
-var ProviderSettingsApi = ProviderSettingsApiImport;
 var LabeledToggleSwitchApi = LabeledToggleSwitchApiImport;
-var ConfirmationButtonApi = ConfirmationButtonApiImport;
-var ImageUploaderApi = ImageUploaderApiImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var React = ReactImport;
-var LabeledCheckboxApi = LabeledCheckboxApiImport;
-var SearchInputApi = SearchInputApiImport;
 import "./ModelsParts/ModelsOpenrouterSearchInputView.jsx";
-var SecretInputApi = SecretInputApiImport;
-var ReactIconsMediumPackApi = ReactIconsMediumPackApiImport;
-var ReactIconsLargeSolidPackApi = ReactIconsLargeSolidPackApiImport;
-var ThemedButtonApi = ThemedButtonApiImport;
-var ProhibitedAndGridIconsApi = ProhibitedAndGridIconsApiImport;
-var SidebarIconButtonApi = SidebarIconButtonApiImport;
-var RadialSpinnerIconApi = RadialSpinnerIconApiImport;
-var ExternalLinkIconApi = ExternalLinkIconApiImport;
-var WarningTriangleIconApi = WarningTriangleIconApiImport;
-var ChatStorageSection10 = ChatStorageSection10Import;
-var TabBarApi = TabBarApiImport;
-var GeminiRequestAdapterApi = GeminiRequestAdapterApiImport;
-var EndpointReachabilityCheckApi = EndpointReachabilityCheckApiImport;
-var OpenAIChatCompletionsAdapterSection1 = OpenAIChatCompletionsAdapterSection1Import;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 let O = {
@@ -208,20 +181,12 @@ let L = e => {
 };
 let U = ["string", "number", "boolean", "object"];
 import "./ModelsParts/CustomModelEditor.jsx";
-var ModelParametersEditorApi = ModelParametersEditorApiImport;
-var ModelSelectorApi = ModelSelectorApiImport;
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-var DefaultModelParametersHookApi = DefaultModelParametersHookApiImport;
-var InstalledModelsHookApi = InstalledModelsHookApiImport;
-var ConfigurableToggleSwitchApi = ConfigurableToggleSwitchApiImport;
-var LocalStateApi = LocalStateApiImport;
-let useDefaultModel = (0, LocalStateApi.f)("useDefaultModel");
-let useDefaultSystemMessage = (0, LocalStateApi.f)("useDefaultSystemMessage");
-let useStreaming = (0, LocalStateApi.f)("useStreaming");
+let useDefaultModel = LocalState_f("useDefaultModel");
+let useDefaultSystemMessage = LocalState_f("useDefaultSystemMessage");
+let useStreaming = LocalState_f("useStreaming");
 import "./ModelsParts/NewSystemInstructionView.jsx";
 var HeadlessuiReact = HeadlessuiReactImport;
-var ModelAndProviderIconsApi = ModelAndProviderIconsApiImport;
-var HistoryRefreshIconApi = HistoryRefreshIconApiImport;
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -234,7 +199,6 @@ function WidthHeightView({
         </g>}
     </svg>;
 }
-var ArrowUpIconApi = ArrowUpIconApiImport;
 function WidthHeightView2({
   className = "",
   width = "18px",
@@ -247,29 +211,11 @@ function WidthHeightView2({
         </g>}
     </svg>;
 }
-var CheckIconApi = CheckIconApiImport;
-var ChevronDownIconApi = ChevronDownIconApiImport;
-var ClipboardIconApi = ClipboardIconApiImport;
-var ClipboardCheckIconApi = ClipboardCheckIconApiImport;
-var OverlappingSquaresIconApi = OverlappingSquaresIconApiImport;
-var EyeIconApi = EyeIconApiImport;
-var PlayIconApi = PlayIconApiImport;
-var EditPencilIconApi = EditPencilIconApiImport;
-var PuzzlePieceIconApi = PuzzlePieceIconApiImport;
-var TrashIconApi = TrashIconApiImport;
-var UserOutlineIconApi = UserOutlineIconApiImport;
-var CloseIconApi = CloseIconApiImport;
-var RadialIndicatorIconApi = RadialIndicatorIconApiImport;
-var ClockHistoryIconApi = ClockHistoryIconApiImport;
-var ChatStorageSection13 = ChatStorageSection13Import;
-var MinusIconApi = MinusIconApiImport;
 var ProviderCatalogApi = ProviderCatalogApiImport;
 let ej = "focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2";
 import "./ModelsParts/ModelDetails.jsx";
 var DndKitSortable = DndKitSortableImport;
 var ReactHotToast = ReactHotToastImport;
-var SidebarIconButtonSection1 = SidebarIconButtonSection1Import;
-var ListLayoutIconApi = ListLayoutIconApiImport;
 function WidthHeightView3({
   className = "",
   width = "18px",
@@ -282,13 +228,8 @@ function WidthHeightView3({
         </g>}
     </svg>;
 }
-var MoreVerticalIconApi = MoreVerticalIconApiImport;
 var Dragging = DraggingImport;
 var Dragging2 = DraggingImport2;
-var ModelCapabilityIndicatorsApi = ModelCapabilityIndicatorsApiImport;
-var SortableItemApi = SortableItemApiImport;
-var SunIconApi = SunIconApiImport;
-var SlidersIconApi = SlidersIconApiImport;
 function ShowCustomParamsIndicatorShowLimitsIndicatorView({
   showCustomParamsIndicator,
   showLimitsIndicator,
@@ -297,7 +238,7 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
   let {
     _: i
   } = (0, LinguiReact.z)();
-  return showCustomParamsIndicator || showLimitsIndicator ? <div className={(0, ChatUtilitiesApi.joinClassNames)("flex items-center gap-2", className)}>
+  return showCustomParamsIndicator || showLimitsIndicator ? <div className={joinClassNames("flex items-center gap-2", className)}>
       {[showCustomParamsIndicator ? <span className={"inline-flex shrink-0 text-orange-600"} data-tooltip-id={"global"} data-tooltip-content={i({
       id: "x8gUnR"
     })}>
@@ -309,15 +250,12 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
           </span> : null]}
     </div> : null;
 }
-var LazyRenderContainerApi = LazyRenderContainerApiImport;
 let eE = {
   id: "fWsBTs"
 };
 import "./ModelsParts/ModelList.jsx";
-var DialogApi = DialogApiImport;
-var InteractionHooksApi = InteractionHooksApiImport;
 import { ModelSettingsOverrideGlobalToggleView } from "./ModelsParts/ModelSettingsOverrideGlobalToggleView.jsx";
-let useModelsSettings = (0, LocalStateApi.f)("useModelsSettings");
+let useModelsSettings = LocalState_f("useModelsSettings");
 function ModelInfoView({
   modelInfo
 }) {
@@ -334,188 +272,175 @@ function ModelInfoView({
     }));
   }} key={s} />;
 }
-var ProviderSettingsHookApi = ProviderSettingsHookApiImport;
-var ModelResponseApi = ModelResponseApiImport;
-var ProhibitedAndGridIconsSection1 = ProhibitedAndGridIconsSection1Import;
-var SettingsGearIconApi = SettingsGearIconApiImport;
-var ProviderSettingsSection2 = ProviderSettingsSection2Import;
-var ProviderSettingsSection3 = ProviderSettingsSection3Import;
 import "./ModelsParts/ProviderSettingsDialogView.jsx";
 import "./ModelsParts/ProviderSettingsProviderListView.jsx";
-let useDefaultModel2 = (0, LocalStateApi.f)("useDefaultModel");
-let useCustomModels = (0, LocalStateApi.f)("useCustomModels");
-let useModelsSettings2 = (0, LocalStateApi.f)("useModelsSettings");
-let useProviderSettings = (0, LocalStateApi.f)("useProviderSettings");
-ModelsApi = {
-  default: function ({}) {
-    let serverHostConfig = (0, ChatRuntimeContextApi.s)().serverHostConfig,
-      i = serverHostConfig.managed && serverHostConfig.externalAuthConfig?.type !== "setapp",
-      {
-        allModels,
-        installedModels,
-        setUserInstalledModelIDs,
-        getAvailableDefaultModel,
-        getModelInfo
-      } = (0, InstalledModelsHookApi.f)(),
-      {
-        providers,
-        getProviderInfoByID,
-        checkProviderConfigured,
-        getProviderSettingsByID,
-        getProviderWithSettingsByID
-      } = (0, ProviderSettingsHookApi.f)(),
-      {
-        createGenerator
-      } = (0, ModelResponseApi.f)(),
-      b = React.useMemo(() => {
-        let e = [{
-          id: "model-list",
-          label: LinguiCore.f._({
-            id: "__nm2_"
-          })
-        }];
-        return i || e.push({
-          id: "api-keys",
-          label: LinguiCore.f._({
-            id: "5h8ooz"
-          })
-        }), e.push({
-          id: "global-settings",
-          label: LinguiCore.f._({
-            id: "qENI8q"
-          })
-        }), e;
-      }, [i]),
-      [providerSettings, setProviderSettings] = useProviderSettings({}),
-      [selectedProviderID, setSelectedProviderID] = React.useState("all"),
-      [defaultModel2, setDefaultModel2] = useDefaultModel2(ChatUtilitiesApi.defaultModelId),
-      [modelsSettings2, setModelsSettings2] = useModelsSettings2({}),
-      T = React.useMemo(() => getAvailableDefaultModel(), [getAvailableDefaultModel]),
-      [selectedModelID, setSelectedModelID] = React.useState(T),
-      [customModels, setCustomModels] = useCustomModels([]),
-      [U, _] = React.useState(false),
-      [customModel, setCustomModel] = React.useState(null),
-      [selectedTab, setSelectedTab] = React.useState(b[0]),
-      H = (0, ChatUtilitiesApi.isChatFeatureEnabled)("customModels", serverHostConfig.chatFeatures),
-      V = (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelParametersSettings", serverHostConfig.chatFeatures),
-      J = !!serverHostConfig?.useDefaultModelSettings,
-      G = Object.entries(modelsSettings2).filter(([e, t]) => t?.overrideGlobalParams).map(([e]) => e),
-      q = React.useMemo(() => {
-        let e = allModels.filter(e => !e.deprecated || e.installed),
-          t = e.reduce((e, t) => {
-            let s = t.providerID && getProviderInfoByID(t.providerID) ? t.providerID : ProviderCatalogApi.T.id;
-            return e[s] || (e[s] = []), e[s].push(t), e;
-          }, {});
-        return t.all = e, t;
-      }, [allModels, getProviderInfoByID]),
-      Q = React.useMemo(() => Object.fromEntries(Object.entries(q).map(([e, t]) => [e, t.length])), [q]),
-      X = React.useMemo(() => {
-        let e = installedModels.reduce((e, t) => {
-          let s = t.providerID && getProviderInfoByID(t.providerID) ? t.providerID : ProviderCatalogApi.T.id;
-          return e[s] = (e[s] || 0) + 1, e;
-        }, {});
-        return e.all = installedModels.length, e;
-      }, [installedModels, getProviderInfoByID]),
-      $ = React.useMemo(() => i ? providers.filter(e => q[e.id]?.length) : providers, [i, providers, q]),
-      ee = async ({
-        providerID,
-        settings = {}
-      }) => {
-        let s = getProviderInfoByID(providerID),
-          l = (0, ProviderCatalogApi.e)({
-            providerInfo: s,
-            settingValues: (0, ProviderCatalogApi.N)({
-              settingDefinitions: s.settingDefinitions,
-              settingsValues: {
-                ...(getProviderSettingsByID(providerID) || {}),
-                ...settings
-              }
-            })
-          }),
-          i = createGenerator({
-            getProviderWithSettingsByID: t => t === providerID ? l : getProviderWithSettingsByID(t)
-          });
-        try {
-          await (0, ProviderCatalogApi.h)({
-            providerInfoWithSettings: l,
-            testModel: ({
-              modelID
-            }) => i.getFirstResponseMessage({
-              model: modelID,
-              historyMessages: [{
-                role: "user",
-                content: "Hello"
-              }]
-            })
-          });
-        } catch (error) {
-          throw Error(error?.message || LinguiCore.f._({
-            id: "7zzUYe"
-          }));
-        }
-      },
-      et = async ({
-        providerID,
-        settings,
-        shouldTest
-      }) => {
-        shouldTest && (await ee({
-          providerID,
-          settings
-        })), setProviderSettings(s => ({
-          ...s,
-          [providerID]: {
-            ...s[providerID],
-            ...settings
-          }
-        }));
-      };
-    return renderModelsTabContent({
-      LinguiReact,
-      H,
-      ThemedButtonApi,
-      _,
-      TabBarApi,
-      b,
-      selectedTab,
-      setSelectedTab,
-      selectedModelID,
-      setSelectedModelID,
-      i,
-      ChatUtilitiesApi,
-      $,
-      selectedProviderID,
-      setSelectedProviderID,
-      Q,
-      X,
-      providerSettings,
-      checkProviderConfigured,
-      et,
-      ee,
-      defaultModel2,
-      q,
-      setUserInstalledModelIDs,
-      setCustomModels,
-      G,
-      setCustomModel,
-      customModels,
-      setDefaultModel2,
-      UuidUtilitiesApi,
-      modelsSettings2,
-      setModelsSettings2,
+let useDefaultModel2 = LocalState_f("useDefaultModel");
+let useCustomModels = LocalState_f("useCustomModels");
+let useModelsSettings2 = LocalState_f("useModelsSettings");
+let useProviderSettings = LocalState_f("useProviderSettings");
+function Models({}) {
+  let serverHostConfig = ChatRuntimeContext_s().serverHostConfig,
+    i = serverHostConfig.managed && serverHostConfig.externalAuthConfig?.type !== "setapp",
+    {
       allModels,
-      J,
-      V,
-      LinguiCore,
-      ModelInfoView,
-      getModelInfo,
-      ProviderSettingsApi,
-      serverHostConfig,
-      DialogApi,
-      U,
-      customModel
-    });
-  }
+      installedModels,
+      setUserInstalledModelIDs,
+      getAvailableDefaultModel,
+      getModelInfo
+    } = InstalledModelsHook_f(),
+    {
+      providers,
+      getProviderInfoByID,
+      checkProviderConfigured,
+      getProviderSettingsByID,
+      getProviderWithSettingsByID
+    } = ProviderSettingsHook_f(),
+    {
+      createGenerator
+    } = useGenerator(),
+    b = React.useMemo(() => {
+      let e = [{
+        id: "model-list",
+        label: LinguiCore.f._({
+          id: "__nm2_"
+        })
+      }];
+      return i || e.push({
+        id: "api-keys",
+        label: LinguiCore.f._({
+          id: "5h8ooz"
+        })
+      }), e.push({
+        id: "global-settings",
+        label: LinguiCore.f._({
+          id: "qENI8q"
+        })
+      }), e;
+    }, [i]),
+    [providerSettings, setProviderSettings] = useProviderSettings({}),
+    [selectedProviderID, setSelectedProviderID] = React.useState("all"),
+    [defaultModel2, setDefaultModel2] = useDefaultModel2(defaultModelId),
+    [modelsSettings2, setModelsSettings2] = useModelsSettings2({}),
+    T = React.useMemo(() => getAvailableDefaultModel(), [getAvailableDefaultModel]),
+    [selectedModelID, setSelectedModelID] = React.useState(T),
+    [customModels, setCustomModels] = useCustomModels([]),
+    [U, _] = React.useState(false),
+    [customModel, setCustomModel] = React.useState(null),
+    [selectedTab, setSelectedTab] = React.useState(b[0]),
+    H = isChatFeatureEnabled("customModels", serverHostConfig.chatFeatures),
+    V = isChatFeatureEnabled("modelParametersSettings", serverHostConfig.chatFeatures),
+    J = !!serverHostConfig?.useDefaultModelSettings,
+    G = Object.entries(modelsSettings2).filter(([e, t]) => t?.overrideGlobalParams).map(([e]) => e),
+    q = React.useMemo(() => {
+      let e = allModels.filter(e => !e.deprecated || e.installed),
+        t = e.reduce((e, t) => {
+          let s = t.providerID && getProviderInfoByID(t.providerID) ? t.providerID : ProviderCatalog_T.id;
+          return e[s] || (e[s] = []), e[s].push(t), e;
+        }, {});
+      return t.all = e, t;
+    }, [allModels, getProviderInfoByID]),
+    Q = React.useMemo(() => Object.fromEntries(Object.entries(q).map(([e, t]) => [e, t.length])), [q]),
+    X = React.useMemo(() => {
+      let e = installedModels.reduce((e, t) => {
+        let s = t.providerID && getProviderInfoByID(t.providerID) ? t.providerID : ProviderCatalog_T.id;
+        return e[s] = (e[s] || 0) + 1, e;
+      }, {});
+      return e.all = installedModels.length, e;
+    }, [installedModels, getProviderInfoByID]),
+    $ = React.useMemo(() => i ? providers.filter(e => q[e.id]?.length) : providers, [i, providers, q]),
+    ee = async ({
+      providerID,
+      settings = {}
+    }) => {
+      let s = getProviderInfoByID(providerID),
+        l = ProviderCatalog_e({
+          providerInfo: s,
+          settingValues: ProviderCatalog_N({
+            settingDefinitions: s.settingDefinitions,
+            settingsValues: {
+              ...(getProviderSettingsByID(providerID) || {}),
+              ...settings
+            }
+          })
+        }),
+        i = createGenerator({
+          getProviderWithSettingsByID: t => t === providerID ? l : getProviderWithSettingsByID(t)
+        });
+      try {
+        await handleProviderInfoWithSettingsTestModel({
+          providerInfoWithSettings: l,
+          testModel: ({
+            modelID
+          }) => i.getFirstResponseMessage({
+            model: modelID,
+            historyMessages: [{
+              role: "user",
+              content: "Hello"
+            }]
+          })
+        });
+      } catch (error) {
+        throw Error(error?.message || LinguiCore.f._({
+          id: "7zzUYe"
+        }));
+      }
+    },
+    et = async ({
+      providerID,
+      settings,
+      shouldTest
+    }) => {
+      shouldTest && (await ee({
+        providerID,
+        settings
+      })), setProviderSettings(s => ({
+        ...s,
+        [providerID]: {
+          ...s[providerID],
+          ...settings
+        }
+      }));
+    };
+  return renderModelsTabContent({
+    H,
+    _,
+    b,
+    selectedTab,
+    setSelectedTab,
+    selectedModelID,
+    setSelectedModelID,
+    i,
+    $,
+    selectedProviderID,
+    setSelectedProviderID,
+    Q,
+    X,
+    providerSettings,
+    checkProviderConfigured,
+    et,
+    ee,
+    defaultModel2,
+    q,
+    setUserInstalledModelIDs,
+    setCustomModels,
+    G,
+    setCustomModel,
+    customModels,
+    setDefaultModel2,
+    modelsSettings2,
+    setModelsSettings2,
+    allModels,
+    J,
+    V,
+    ModelInfoView,
+    getModelInfo,
+    serverHostConfig,
+    U,
+    customModel
+  });
+}
+ModelsApi = {
+  default: Models
 };
 export { ModelsApi };
-export { LinguiReact, SearchInputApi, LabeledCheckboxApi, UuidUtilitiesApi, ChatUtilitiesApi, O, GeminiRequestAdapterApi, I, OpenAIChatCompletionsAdapterSection1, EndpointReachabilityCheckApi, L, P, D, LabeledToggleSwitchApi, ChatStorageSection10, RadialSpinnerIconApi, SidebarIconButtonApi, ProhibitedAndGridIconsApi, WarningTriangleIconApi, ExternalLinkIconApi, ImageUploaderApi, TabBarApi, T, ReactIconsLargeSolidPackApi, SecretInputApi, E, ReactIconsMediumPackApi, ConfirmationButtonApi, U, ThemedButtonApi, LoadingSpinnerApi, useDefaultModel, useDefaultSystemMessage, useStreaming, DefaultModelParametersHookApi, ChatRuntimeContextApi, InstalledModelsHookApi, ModelSelectorApi, LinguiCore, ConfigurableToggleSwitchApi, ModelParametersEditorApi, ProviderCatalogApi, WidthHeightView2, ArrowUpIconApi, HistoryRefreshIconApi, WidthHeightView, PuzzlePieceIconApi, EyeIconApi, UserOutlineIconApi, PlayIconApi, RadialIndicatorIconApi, ClockHistoryIconApi, ModelAndProviderIconsApi, CheckIconApi, ej, EditPencilIconApi, OverlappingSquaresIconApi, TrashIconApi, HeadlessuiReact, ChevronDownIconApi, MinusIconApi, ChatStorageSection13, CloseIconApi, ClipboardCheckIconApi, ClipboardIconApi, ReactHotToast, eE, WidthHeightView3, MoreVerticalIconApi, ListLayoutIconApi, SidebarIconButtonSection1, Dragging2, DndKitSortable, SortableItemApi, LazyRenderContainerApi, ModelCapabilityIndicatorsApi, ShowCustomParamsIndicatorShowLimitsIndicatorView, Dragging, InteractionHooksApi, ProviderSettingsSection3, DialogApi, ProviderSettingsSection2, ProhibitedAndGridIconsSection1, SettingsGearIconApi };
+export { LinguiReact, UuidUtilitiesApi, ChatUtilitiesApi, O, I, L, P, D, LabeledToggleSwitchApi, T, E, U, LoadingSpinnerApi, useDefaultModel, useDefaultSystemMessage, useStreaming, ChatRuntimeContextApi, LinguiCore, ProviderCatalogApi, WidthHeightView2, WidthHeightView, ej, HeadlessuiReact, ReactHotToast, eE, WidthHeightView3, Dragging2, DndKitSortable, ShowCustomParamsIndicatorShowLimitsIndicatorView, Dragging };

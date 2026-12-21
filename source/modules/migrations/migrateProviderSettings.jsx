@@ -1,13 +1,14 @@
-import { tryParseJson, StorageApi } from "../ChatUtilities.jsx";
+import { tryParseJson } from "../ChatUtilities.jsx";
+import { Storage_o } from "../Storage.jsx";
 export const migrateProviderSettings = async () => {
-  if (tryParseJson((0, StorageApi.o)().getItem("TM_useProviderSettings"))) return;
-  let e = tryParseJson((0, StorageApi.o)().getItem("TM_useAPIKey")),
-    t = tryParseJson((0, StorageApi.o)().getItem("TM_useCurrentCompletionEndpoint")),
-    r = tryParseJson((0, StorageApi.o)().getItem("TM_useCurrentWhisperEndpoint")),
-    o = tryParseJson((0, StorageApi.o)().getItem("TM_useOpenAIOrgID")),
-    a = tryParseJson((0, StorageApi.o)().getItem("TM_useAnthropicAPIKey")),
-    n = tryParseJson((0, StorageApi.o)().getItem("TM_useCurrentAnthropicEndpoint")),
-    i = tryParseJson((0, StorageApi.o)().getItem("TM_useGeminiAPIKey"));
+  if (tryParseJson(Storage_o().getItem("TM_useProviderSettings"))) return;
+  let e = tryParseJson(Storage_o().getItem("TM_useAPIKey")),
+    t = tryParseJson(Storage_o().getItem("TM_useCurrentCompletionEndpoint")),
+    r = tryParseJson(Storage_o().getItem("TM_useCurrentWhisperEndpoint")),
+    o = tryParseJson(Storage_o().getItem("TM_useOpenAIOrgID")),
+    a = tryParseJson(Storage_o().getItem("TM_useAnthropicAPIKey")),
+    n = tryParseJson(Storage_o().getItem("TM_useCurrentAnthropicEndpoint")),
+    i = tryParseJson(Storage_o().getItem("TM_useGeminiAPIKey"));
   if (!e && !a && !i) return;
   let p = {
     ...(e ? {
@@ -30,5 +31,5 @@ export const migrateProviderSettings = async () => {
       }
     } : {})
   };
-  (0, StorageApi.o)().setItem("TM_useProviderSettings", JSON.stringify(p));
+  Storage_o().setItem("TM_useProviderSettings", JSON.stringify(p));
 };

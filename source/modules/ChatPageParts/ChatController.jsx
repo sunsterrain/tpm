@@ -1,6 +1,13 @@
-import { EventEmitterAdapterApi, hH, ProviderCatalogApi, AccountSection1, ChatUtilitiesApi, ChatStorageSection6, ChatStorageSection8, ChatGenerationEventsApi } from "../ChatPage.jsx";
+import { hH } from "../ChatPage.jsx";
+import { ChatGenerationEvents_V } from "../chat/ChatGenerationEvents.jsx";
+import { I as ChatStorage_I } from "../ChatStorage.jsx";
+import { q as ChatStorage_q, O as ChatStorage_O, ChatStorage_U } from "../ChatStorage.jsx";
+import { TP as ChatUtilities_TP, jH as ChatUtilities_jH, getMessageText } from "../ChatUtilities.jsx";
+import { f as Account_f } from "../Account.jsx";
+import { builtInModels, ProviderCatalog_T } from "../ProviderCatalog.jsx";
+import { f as EventEmitterAdapter_f } from "../state/EventEmitterAdapter.jsx";
 export function createChatController() {
-  return class ChatController extends EventEmitterAdapterApi.f {
+  return class ChatController extends EventEmitterAdapter_f {
     constructor({
       chatID,
       saveChatData,
@@ -33,10 +40,10 @@ export function createChatController() {
             r = hH(usage.cache_creation_input_tokens) + hH(usage.extended_cache_creation_input_tokens),
             l = a + n + i + r;
           if (!l) return null;
-          let o = ProviderCatalogApi.x[model]?.providerID;
+          let o = builtInModels[model]?.providerID;
           return {
             type,
-            provider: o || ProviderCatalogApi.T.id,
+            provider: o || ProviderCatalog_T.id,
             ...(o ? {
               model
             } : {}),
@@ -46,7 +53,7 @@ export function createChatController() {
             cache_read: i,
             cache_write: r
           };
-        })(e)) && (0, AccountSection1.f)("token-usage", t), this.recordChatTokenUsage(e);
+        })(e)) && Account_f("token-usage", t), this.recordChatTokenUsage(e);
       }), e.on("backgroundModeStateChanged", () => {
         this.saveChat(e => ({
           ...e,
@@ -112,7 +119,7 @@ export function createChatController() {
         let s = this._getModelInfo(e.model);
         s && !s.system && i(responseID, t => ({
           ...t,
-          tokenUsage: (0, ChatUtilitiesApi.TP)(t.tokenUsage, {
+          tokenUsage: ChatUtilities_TP(t.tokenUsage, {
             ...e,
             chatID: this._chatID,
             modelInfo: s
@@ -168,7 +175,7 @@ export function createChatController() {
         r = new Set([blobID, n?.sync?.blobID].filter(Boolean)),
         l = e => e?.metadata?.localBlobID && i.has(e.metadata.localBlobID) || e?.sync?.blobID && r.has(e.sync.blobID),
         o = structuredClone(a.messages || []);
-      (0, ChatStorageSection6.q)({
+      ChatStorage_q({
         messages: o
       }).forEach(({
         message
@@ -176,7 +183,7 @@ export function createChatController() {
         Array.isArray(message.content) && (message.content = message.content.filter(e => !l(e))), Array.isArray(message.pluginResponse?.data?.cards) && (message.pluginResponse.data.cards = message.pluginResponse.data.cards.filter(e => !l(e))), message.threads?.forEach(e => {
           Array.isArray(e.userMessageContent) && (e.userMessageContent = e.userMessageContent.filter(e => !l(e)));
         });
-      }), i.forEach(e => (0, ChatStorageSection8.I)(e));
+      }), i.forEach(e => ChatStorage_I(e));
       let d = {
         ...(a.attachmentRegistry || {})
       };
@@ -207,7 +214,7 @@ export function createChatController() {
     }) => {
       if (Array.isArray(messageUUIDs) && 0 !== messageUUIDs.length) return await this.saveMessages(s => {
         let a = structuredClone(s),
-          n = (0, ChatStorageSection6.q)({
+          n = ChatStorage_q({
             messages: a
           }),
           i = new Set(messageUUIDs);
@@ -232,7 +239,7 @@ export function createChatController() {
     deleteMessageByUUID = async e => e ? await this.deleteMessagesByUUIDs([e]) : void console.error("deleteMessageByUUID: messageUUID is required");
     deleteMessagesByUUIDs = async e => e && Array.isArray(e) && 0 !== e.length ? await this._saveChatData(this._chatID, t => {
       let s = structuredClone(t),
-        a = (0, ChatStorageSection6.q)(s),
+        a = ChatStorage_q(s),
         n = new Set(e),
         i = a.filter(e => e.message.uuid && n.has(e.message.uuid));
       if (0 === i.length) return t;
@@ -267,10 +274,10 @@ export function createChatController() {
         }
       });
       let c = [...(t.syncMetadata?.deletedMessageUUIDs || []), ...Array.from(r)].filter((e, t, s) => s.indexOf(e) === t);
-      (0, ChatStorageSection6.O)({
+      ChatStorage_O({
         messages: o
-      }).forEach(e => (0, ChatStorageSection8.I)(e.localBlobID));
-      let u = (0, ChatStorageSection6.U)({
+      }).forEach(e => ChatStorage_I(e.localBlobID));
+      let u = ChatStorage_U({
         messages: o
       });
       return this._sendEvent("messagesUpdated", s.messages), {
@@ -290,7 +297,7 @@ export function createChatController() {
       responseID
     }) => messageUUID && responseID ? await this._saveChatData(this._chatID, s => {
       let a = structuredClone(s),
-        n = (0, ChatStorageSection6.q)(a).find(t => t.message.uuid === messageUUID);
+        n = ChatStorage_q(a).find(t => t.message.uuid === messageUUID);
       if (!n) return s;
       let message = n.message;
       if ("tm_multi_responses" !== message.type) return console.error(`deleteResponseItem: message ${messageUUID} is not a multi-response message`), s;
@@ -298,10 +305,10 @@ export function createChatController() {
       if (!r) return console.error(`deleteResponseItem: response ${responseID} not found in message ${messageUUID}`), s;
       message.responses = message.responses.filter(e => e.id !== responseID), message.primaryResponseID = responseID === message.primaryResponseID ? null : message.primaryResponseID;
       let l = 0 === message.responses.length;
-      l && n.parentArray.splice(n.parentArray.findIndex(t => t.uuid === messageUUID), 1), (0, ChatStorageSection6.O)({
+      l && n.parentArray.splice(n.parentArray.findIndex(t => t.uuid === messageUUID), 1), ChatStorage_O({
         messages: r.messages
-      }).forEach(e => (0, ChatStorageSection8.I)(e.localBlobID));
-      let o = (0, ChatStorageSection6.U)({
+      }).forEach(e => ChatStorage_I(e.localBlobID));
+      let o = ChatStorage_U({
         messages: r.messages
       });
       return this._sendEvent("messagesUpdated", a.messages), {
@@ -324,7 +331,7 @@ export function createChatController() {
       e && (this._attachmentRegistry = e.attachmentRegistry || {}, this._sendEvent("attachmentRegistryUpdated", this._attachmentRegistry));
     });
     setLoading = e => {
-      this._isLoading = e, (0, ChatGenerationEventsApi.V)({
+      this._isLoading = e, ChatGenerationEvents_V({
         chatID: this._chatID,
         isGenerating: e
       }), this._sendEvent("loadingStateUpdated", e);
@@ -346,11 +353,11 @@ export function createChatController() {
           model: modelID,
           historyMessages: [{
             role: "user",
-            content: ["<CHAT_HISTORY>", (0, ChatUtilitiesApi.jH)(messages).map(e => ["user" === e.role ? "User: " : "Assistant: ", (0, ChatUtilitiesApi.getMessageText)(e.content).trim()].join("")).join("\n\n"), "</CHAT_HISTORY>\n", prompt].join("\n")
+            content: ["<CHAT_HISTORY>", ChatUtilities_jH(messages).map(e => ["user" === e.role ? "User: " : "Assistant: ", getMessageText(e.content).trim()].join("")).join("\n\n"), "</CHAT_HISTORY>\n", prompt].join("\n")
           }]
         });
         if (!a) return null;
-        let n = (0, ChatUtilitiesApi.getMessageText)(a.content).trim().replace(/^Title: /, "").replace(/^"(.*)"$/, "$1").replace(/[,.;:!?]$/, "").replace(/<think>[\s\S]*?<\/think>/g, "").split(/\s+/).slice(0, 15).join(" ");
+        let n = getMessageText(a.content).trim().replace(/^Title: /, "").replace(/^"(.*)"$/, "$1").replace(/[,.;:!?]$/, "").replace(/<think>[\s\S]*?<\/think>/g, "").split(/\s+/).slice(0, 15).join(" ");
         return n && (await this.updateChatTitle(n)), n;
       } catch (error) {
         return error?.code || console.error("Error generating chat title:", error), null;
@@ -366,7 +373,7 @@ export function createChatController() {
     recordChatTokenUsage = e => {
       let t = this._getModelInfo(e.model);
       t && !t.system && this.saveChat(s => {
-        let a = (0, ChatUtilitiesApi.TP)(s.tokenUsage, {
+        let a = ChatUtilities_TP(s.tokenUsage, {
           ...e,
           chatID: this._chatID,
           modelInfo: t
@@ -391,7 +398,7 @@ export function createChatController() {
       });
     };
     destroy = () => {
-      (0, ChatGenerationEventsApi.V)({
+      ChatGenerationEvents_V({
         chatID: this._chatID,
         isGenerating: false
       }), this._sendEvent("destroyed");

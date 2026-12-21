@@ -1,4 +1,6 @@
-import { pl, MessageContentSection1, ProviderToolConstantsApi } from "../ChatPage.jsx";
+import { pl } from "../ChatPage.jsx";
+import { ProviderToolConstants_o } from "../providers/ProviderToolConstants.jsx";
+import { I as MessageContent_I, j as MessageContent_j, K as MessageContent_K } from "../MessageContent.jsx";
 import * as LodashOmit from "lodash/omit";
 export const handleMessagesIsHiddenToolCall = ({
   messages,
@@ -25,7 +27,7 @@ export const handleMessagesIsHiddenToolCall = ({
         if (a = n.length ? {
           ...e,
           tool_calls: n
-        } : (0, LodashOmit.default)(e, "tool_calls"), !n.length && (t = a, !((0, MessageContentSection1.I)(t) || (0, MessageContentSection1.j)(t) || (0, ProviderToolConstantsApi.o)(t) || (0, MessageContentSection1.K)(t)))) return [];
+        } : (0, LodashOmit.default)(e, "tool_calls"), !n.length && (t = a, !(MessageContent_I(t) || MessageContent_j(t) || ProviderToolConstants_o(t) || MessageContent_K(t)))) return [];
       }
     }
     return Array.isArray(a.threads) && (a = {

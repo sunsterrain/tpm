@@ -1,6 +1,7 @@
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { Translation, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, ChatPageView3, ChatPageView2, ChatPageView } from "../../ChatPage.jsx";
+import { FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, ChatPageView3, ChatPageView2, ChatPageView } from "../../ChatPage.jsx";
+import { Trans } from "@lingui/react";
 import { ModelComparisonDemo } from "../ModelComparisonDemo.jsx";
 import { ConnectorSetupDemo } from "../ConnectorSetupDemo.jsx";
 import { AlternatingArrows } from "../AlternatingArrows.jsx";
@@ -17,7 +18,7 @@ export function renderLandingTrustpilotReviewLink({
               {[<div className={"grid grid-cols-1 @[700px]:grid-cols-2 justify-between gap-10 max-w-6xl mx-auto"}>
                   {[<div className={"flex flex-col gap-4"}>
                       {<h2 className={"text-start text-5xl sm:text-6xl font-semibold"}>
-                          {<Translation.O id={"4IY4DM"} components={{
+                          {<Trans id={"4IY4DM"} components={{
               0: <span style={{
                 color: "#3b82f6",
                 backgroundImage: "linear-gradient(-45deg, #3b82f6 33%, #2563eb 39%, #1d4ed8 10%, #1d4ed8 45%)",

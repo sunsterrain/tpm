@@ -4,8 +4,5 @@ const t = {
 };
 const exports = t.exports;
 t.exports = catalogData;
-const NovitaModelsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { NovitaModelsApi };
+const NovitaModels = t.exports;
+export { NovitaModels as default };

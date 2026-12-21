@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { LinguiReact } from "../ProviderSettings.jsx";
+import { useLingui } from "@lingui/react";
 import { handleI18nText } from "./handleI18nText.jsx";
 import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEditButtonView.jsx";
 export function ProviderSettingsFieldToggleView({
@@ -12,7 +12,7 @@ export function ProviderSettingsFieldToggleView({
 }) {
   let {
       i18n
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     d = provider.id + setting.name,
     u = void 0 !== draftValue,
     c = <label htmlFor={d} className={"antialiased text-sm font-semibold leading-5 text-slate-900 dark:text-white"}>

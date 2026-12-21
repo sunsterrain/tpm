@@ -68,8 +68,10 @@ t.exports = [{
   name: "Japanese",
   nativeName: "日本語"
 }];
+const SupportedLocaleCatalog = t.exports;
 const SupportedLocaleCatalogApi = {
   ...t.exports,
-  default: t.exports
+  default: SupportedLocaleCatalog
 };
 export { SupportedLocaleCatalogApi };
+export { SupportedLocaleCatalog as default };

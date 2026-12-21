@@ -2,7 +2,11 @@ import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { Translation, ChatUtilitiesApi, nu, Locale, DialogApi, ResultView } from "../ChatPage.jsx";
+import { nu, ResultView } from "../ChatPage.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function DynamicContextResultsExpandButtonView({
@@ -10,25 +14,25 @@ export function DynamicContextResultsExpandButtonView({
 }) {
   let {
       i18n
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [s, a] = React.useState(false),
     [result, setResult] = React.useState(null),
     r = results.some(e => "pending" === e.status),
     l = results.some(e => "error" === e.status);
   return <div>
       {[<div className={"@[750px]:px-2"}>
-          {[<button data-element-id={"dynamic-context-results-expand-button"} onClick={() => a(e => !e)} className={(0, ChatUtilitiesApi.joinClassNames)(s ? "flex w-full" : "inline-flex", "text-gray-500 flex items-center justify-start gap-2 text-sm hover:underline")}>
+          {[<button data-element-id={"dynamic-context-results-expand-button"} onClick={() => a(e => !e)} className={joinClassNames(s ? "flex w-full" : "inline-flex", "text-gray-500 flex items-center justify-start gap-2 text-sm hover:underline")}>
               {l ? <ReactJsxRuntime.Fragment>
-                  {[<CloseIcon className={"text-red-600 dark:text-red-500 h-5 w-5 shrink-0"} />, <span>{<Translation.O id={"aUncCu"} />}</span>]}
+                  {[<CloseIcon className={"text-red-600 dark:text-red-500 h-5 w-5 shrink-0"} />, <span>{<Trans id={"aUncCu"} />}</span>]}
                 </ReactJsxRuntime.Fragment> : r ? <ReactJsxRuntime.Fragment>
                   {[<LoadingSpinner />, <span>
-                      {<Translation.O id={"KK6EVF"} values={{
+                      {<Trans id={"KK6EVF"} values={{
               0: results.length
             }} />}
                     </span>]}
                 </ReactJsxRuntime.Fragment> : <ReactJsxRuntime.Fragment>
                   {[<DocumentIcon className={"h-5 w-5 shrink-0"} />, <span>
-                      {<Translation.O id={"pEwOrQ"} values={{
+                      {<Trans id={"pEwOrQ"} values={{
               0: results.length
             }} />}
                     </span>]}
@@ -41,11 +45,11 @@ export function DynamicContextResultsExpandButtonView({
                           {nu[e.source.type] ? i18n._(nu[e.source.type]) : e.source.type}
                         </span>, <button data-element-id={"dynamic-context-result-details-button"} data-element-key={e.source.id} onClick={() => setResult(e)} className={"focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 rounded-lg -ms-1 p-1 hover:underline flex items-center justify-center gap-2"}>
                           {[<span className={"font-medium"}>
-                              {e.source.name || Locale.f._({
+                              {e.source.name || CoreI18n._({
                   id: "pBfwxq"
                 })}
                             </span>, e.details?.result?.length ? <span className={"text-slate-500 dark:text-white/70 text-xs"}>
-                                {<Translation.O id={"8P3dUL"} values={{
+                                {<Trans id={"8P3dUL"} values={{
                   charCount: s
                 }} />}
                               </span> : null]}
@@ -53,8 +57,8 @@ export function DynamicContextResultsExpandButtonView({
                     </div>;
         })}
               </div> : null]}
-        </div>, <DialogApi.f data-element-id={"dynamic-context-result-dialog"} open={!!result} setOpen={() => setResult(null)} wide2={true}>
+        </div>, <Dialog_f data-element-id={"dynamic-context-result-dialog"} open={!!result} setOpen={() => setResult(null)} wide2={true}>
           {result ? <ResultView result={result} /> : null}
-        </DialogApi.f>]}
+        </Dialog_f>]}
     </div>;
 }

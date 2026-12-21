@@ -1,21 +1,28 @@
-import { ServerHostConfigContextApiBinding, ChatRuntimeContextApiBinding, InstalledModelsHookApiBinding, ProviderSettingsHookApiBinding, InstalledPluginsHookApiBinding, undefinedBinding14, RemoteModelResponseGenerator, ChatStorageSection8Binding, ModelResponseGenerator, undefinedBinding15, loadSkillResourceFromLocalBlob, ClientCacheApiBinding, undefinedBinding24 } from "../ModelResponse.jsx";
+import { undefinedBinding14, RemoteModelResponseGenerator, ModelResponseGenerator, undefinedBinding15, loadSkillResourceFromLocalBlob, undefinedBinding24 } from "../ModelResponse.jsx";
+import { handleCacheKeyCacheGroup2 } from "../state/ClientCache.jsx";
+import { A as ChatStorage_A, v as ChatStorage_v } from "../ChatStorage.jsx";
+import { InstalledPluginsHook_f } from "../plugins/InstalledPluginsHook.jsx";
+import { ProviderSettingsHook_f } from "../providers/ProviderSettingsHook.jsx";
+import { InstalledModelsHook_f } from "../providers/InstalledModelsHook.jsx";
+import { ChatRuntimeContext_s } from "../chat/ChatRuntimeContext.jsx";
+import { ServerHostConfigContext_H } from "../state/ServerHostConfigContext.jsx";
 import { useFileUploader } from "./useFileUploader.jsx";
 import * as ReactBinding from "react";
 import { runPlugin } from "./runPlugin.jsx";
 export const useGenerator = () => {
-  let o = (0, ServerHostConfigContextApiBinding.H)(),
-    s = (0, ChatRuntimeContextApiBinding.s)(),
+  let o = ServerHostConfigContext_H(),
+    s = ChatRuntimeContext_s(),
     {
       getModelInfo,
       allModels
-    } = (0, InstalledModelsHookApiBinding.f)(),
+    } = InstalledModelsHook_f(),
     {
       uploadFileToCurrentUserStorage
     } = useFileUploader(),
     {
       getProviderWithSettingsByID
-    } = (0, ProviderSettingsHookApiBinding.f)(),
-    [p] = (0, InstalledPluginsHookApiBinding.f)(),
+    } = ProviderSettingsHook_f(),
+    [p] = InstalledPluginsHook_f(),
     m = (0, ReactBinding.useMemo)(() => o.managed && !o.allowUserAPIKey, [o]),
     h = (0, ReactBinding.useCallback)(({
       chatID,
@@ -38,7 +45,7 @@ export const useGenerator = () => {
           uploadFileToCurrentUserStorage
         },
         blobStorageController: {
-          getBlobAsFile: ChatStorageSection8Binding.A
+          getBlobAsFile: ChatStorage_A
         }
       }) : new ModelResponseGenerator({
         id: y,
@@ -61,9 +68,9 @@ export const useGenerator = () => {
             runPlugin
           }
         } : {}),
-        cacheController: ClientCacheApiBinding.U,
+        cacheController: handleCacheKeyCacheGroup2,
         blobStorageController: {
-          getBlobBase64: ChatStorageSection8Binding.v
+          getBlobBase64: ChatStorage_v
         }
       });
     }, [getModelInfo, p, m, uploadFileToCurrentUserStorage, getProviderWithSettingsByID]),

@@ -1,4 +1,8 @@
-import { LinguiReact, ReactHotToast, ApiErrorTranslationsApi, U, ProviderCatalogApi } from "../ProviderSettings.jsx";
+import { U } from "../ProviderSettings.jsx";
+import { ProviderCatalog_y, ProviderCatalog_Z, b as ProviderCatalog_b } from "../ProviderCatalog.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { useLingui } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import * as React from "react";
 import { handleI18nText } from "./handleI18nText.jsx";
 import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsCardEditButtonView.jsx";
@@ -13,7 +17,7 @@ export function ProvidersProviderSettingsView({
   let {
       i18n,
       _: u
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [c, h] = React.useState({}),
     [f, p] = React.useState({}),
     [g, m] = React.useState({}),
@@ -67,11 +71,11 @@ export function ProvidersProviderSettingsView({
           providerID: provider.id,
           settings,
           shouldTest
-        }), ReactHotToast.c.success(successMessage), k(provider.id), true;
+        }), toast.success(successMessage), k(provider.id), true;
       } catch (error) {
         return w({
           providerID: provider.id,
-          error: (0, ApiErrorTranslationsApi.f)({
+          error: handleI18nMessage({
             i18n,
             message: error?.message
           }) || i18n._(U)
@@ -89,7 +93,7 @@ export function ProvidersProviderSettingsView({
     }) => {
       event.preventDefault();
       let n = g[provider.id] || {},
-        r = (0, ProviderCatalogApi.y)({
+        r = ProviderCatalog_y({
           provider,
           draftSettings: n
         })[0];
@@ -105,7 +109,7 @@ export function ProvidersProviderSettingsView({
           }
         })
       });
-      let i = (0, ProviderCatalogApi.Z)({
+      let i = ProviderCatalog_Z({
         provider,
         draftSettings: n
       });
@@ -138,17 +142,17 @@ export function ProvidersProviderSettingsView({
             loading: true
           }), await onTestSettings({
             providerID: e.id,
-            settings: (0, ProviderCatalogApi.Z)({
+            settings: ProviderCatalog_Z({
               provider: e,
               draftSettings: g[e.id] || {}
             })
-          }), ReactHotToast.c.success(u({
+          }), toast.success(u({
             id: "7U78Tk"
           }));
         } catch (error) {
           w({
             providerID: e.id,
-            error: (0, ApiErrorTranslationsApi.f)({
+            error: handleI18nMessage({
               i18n,
               message: error?.message
             }) || i18n._(U)
@@ -164,14 +168,14 @@ export function ProvidersProviderSettingsView({
   return <div className={"mt-6 space-y-3"}>
       {y.map(e => {
       let n = g[e.id] || {},
-        i = (0, ProviderCatalogApi.Z)({
+        i = ProviderCatalog_Z({
           provider: e,
           draftSettings: n
         }),
         {
           optionalSettings,
           requiredSettings
-        } = (0, ProviderCatalogApi.b)(e);
+        } = ProviderCatalog_b(e);
       return <ProviderSettingsCardEditButtonView provider={e} settings={providerSettings?.[e.id]} draftSettings={n} requiredSettings={requiredSettings} optionalSettings={optionalSettings} editing={Object.keys(n).length > 0} loading={!!c[e.id]} shouldTest={j({
         provider: e,
         settings: i

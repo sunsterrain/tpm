@@ -1,4 +1,4 @@
-import { DndKitCore } from "../ChatPage.jsx";
+import { useDraggable } from "@dnd-kit/core";
 import * as React from "react";
 export function DataCustomHandlePositionView({
   id: e,
@@ -11,7 +11,7 @@ export function DataCustomHandlePositionView({
       listeners,
       setNodeRef,
       isDragging
-    } = (0, DndKitCore.f)({
+    } = useDraggable({
       id: e,
       data
     }),

@@ -137,8 +137,5 @@ t.exports = [{
   trainingExamples: [],
   categories: ["Entertainment"]
 }];
-const CelebrityAgentsApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { CelebrityAgentsApi };
+const CelebrityAgents = t.exports;
+export { CelebrityAgents as default };

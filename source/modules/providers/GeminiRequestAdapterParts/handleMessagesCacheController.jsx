@@ -1,4 +1,12 @@
-import { ChatUtilitiesApi, M, U, B, OpenAIChatCompletionsAdapterSection3, AttachmentTextExtractionApi, AttachmentPromptFormatterApi, ContextWindowTruncationSection1, ApplicationConstantsApi, ProviderToolConstantsApi, N, L, SentryBrowser2 } from "../GeminiRequestAdapter.jsx";
+import { M, U, B, N, L } from "../GeminiRequestAdapter.jsx";
+import { m as ProviderToolConstants_m, ProviderToolConstants_$, ProviderToolConstants_e } from "../ProviderToolConstants.jsx";
+import { p as ApplicationConstants_p } from "../../state/ApplicationConstants.jsx";
+import { ContextWindowTruncation_e } from "../../chat/ContextWindowTruncation.jsx";
+import { s as AttachmentPromptFormatter_s } from "../../attachments/AttachmentPromptFormatter.jsx";
+import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.jsx";
+import { f as OpenAIChatCompletionsAdapter_f } from "../OpenAIChatCompletionsAdapter.jsx";
+import { XP as ChatUtilities_XP } from "../../ChatUtilities.jsx";
+import { metrics } from "@sentry/browser";
 import * as Lodash from "lodash";
 export const handleMessagesCacheController = async ({
   messages,
@@ -11,7 +19,7 @@ export const handleMessagesCacheController = async ({
 }) => {
   let {
       totalSizeInMB
-    } = (0, ChatUtilitiesApi.XP)(messages),
+    } = ChatUtilities_XP(messages),
     f = pdfSupported && totalSizeInMB <= 50;
   return ((o = []) => o.map(o => {
     let s = M[o.type] || (o.role && (!o.type || "message" === o.type) ? U : []),
@@ -23,7 +31,7 @@ export const handleMessagesCacheController = async ({
   }).filter(o => Object.keys(o).length > 0))((await Promise.all(messages.map(async o => {
     if (["user", "tool"].includes(o.role) && Array.isArray(o.content)) {
       let u = (await Promise.all(o.content.map(async o => {
-        let u = (0, OpenAIChatCompletionsAdapterSection3.f)(o);
+        let u = OpenAIChatCompletionsAdapter_f(o);
         if (u) return u;
         if ("tm_image_file" === o.type) {
           let u;
@@ -35,7 +43,7 @@ export const handleMessagesCacheController = async ({
           } else if (!externalImageURLSupported && o.sync?.url) {
             let {
               base64
-            } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(o, {
+            } = await parseAttachmentWithCache(o, {
               cacheController,
               blobStorageController
             });
@@ -61,7 +69,7 @@ export const handleMessagesCacheController = async ({
           let {
             text,
             base64
-          } = await (0, AttachmentTextExtractionApi.parseAttachmentWithCache)(o, {
+          } = await parseAttachmentWithCache(o, {
             rawPDF: u,
             cacheController,
             blobStorageController
@@ -78,14 +86,14 @@ export const handleMessagesCacheController = async ({
             text
           } : {
             type: "text",
-            text: (0, AttachmentPromptFormatterApi.s)(o)
+            text: AttachmentPromptFormatter_s(o)
           };
         }
         return o;
       }))).filter(Boolean).filter(o => "string" != typeof o.text || "" !== o.text.trim());
       return {
         ...o,
-        content: (0, ContextWindowTruncationSection1.e)(u)
+        content: ContextWindowTruncation_e(u)
       };
     }
     return o;
@@ -124,7 +132,7 @@ export const handleMessagesCacheController = async ({
     })
   } : o).map(o => Array.isArray(o.content) && "assistant" === o.role ? {
     ...o,
-    content: o.content.filter(o => !ApplicationConstantsApi.p.includes(o.type) || o.type === ProviderToolConstantsApi.m)
+    content: o.content.filter(o => !ApplicationConstants_p.includes(o.type) || o.type === ProviderToolConstants_m)
   } : o).flatMap(o => (({
     message,
     reasoningSupported: s
@@ -160,16 +168,16 @@ export const handleMessagesCacheController = async ({
         type: "function_call"
       })) : [],
       f = m.content && (!Array.isArray(m.content) || m.content.length > 0) ? (o => {
-        if (!Array.isArray(o.content) || !o.content.some(o => o.type === ProviderToolConstantsApi.m)) return [o];
+        if (!Array.isArray(o.content) || !o.content.some(o => o.type === ProviderToolConstants_m)) return [o];
         let s = [],
           l = [];
-        for (let u of o.content) if (u.type === ProviderToolConstantsApi.m) {
-          if (u.name !== ProviderToolConstantsApi.$.OPENAI_CODE_EXECUTION) continue;
+        for (let u of o.content) if (u.type === ProviderToolConstants_m) {
+          if (u.name !== ProviderToolConstants_$.OPENAI_CODE_EXECUTION) continue;
           l.length > 0 && (s.push({
             ...o,
             content: l
           }), l = []), s.push(u.originalCall);
-        } else u.type !== ProviderToolConstantsApi.e && l.push(u);
+        } else u.type !== ProviderToolConstants_e && l.push(u);
         return l.length > 0 && s.push({
           ...o,
           content: l
@@ -195,5 +203,5 @@ export const handleMessagesCacheController = async ({
   })({
     message: o,
     reasoningSupported
-  })).map((o, s, l) => "code_interpreter_call" === o.type || "reasoning" === o.type && l[s + 1]?.type === "code_interpreter_call" ? o : Lodash.default.omit(o, "id")).filter((o, s, l) => "reasoning" !== o.type || l[s + 1]?.role !== "user" || (SentryBrowser2.f.count("invalid_reasoning_message", 1), false)));
+  })).map((o, s, l) => "code_interpreter_call" === o.type || "reasoning" === o.type && l[s + 1]?.type === "code_interpreter_call" ? o : Lodash.default.omit(o, "id")).filter((o, s, l) => "reasoning" !== o.type || l[s + 1]?.role !== "user" || (metrics.count("invalid_reasoning_message", 1), false)));
 };

@@ -1,11 +1,12 @@
 import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "../state/SharedEnvironment.jsx";
+import SharedEnvironment from "../state/SharedEnvironment.jsx";
 const t = {
     exports: {}
   },
   exports = t.exports;
 let {
     sharedEnv
-  } = SharedEnvironmentApiImport.default ?? SharedEnvironmentApiImport,
+  } = SharedEnvironment ?? SharedEnvironmentApiImport,
   s = (...e) => String(e.find(Boolean) || "").replace(/\/+$/, ""),
   i = s(sharedEnv.INDIVIDUAL_APP_URL, sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL),
   n = i || "https://www.typingmind.com",
@@ -63,8 +64,5 @@ t.exports = {
   LICENSE_MANAGER_LEGACY_PAGES: m,
   licenseManagerLegacyPageRedirects: f
 };
-const PublicSiteRoutingApi = {
-  ...t.exports,
-  default: t.exports
-};
-export { PublicSiteRoutingApi };
+const PublicSiteRouting = t.exports;
+export { PublicSiteRouting as default };

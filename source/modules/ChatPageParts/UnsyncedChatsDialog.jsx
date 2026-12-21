@@ -1,7 +1,13 @@
 import { ArrowUpIcon } from "../icons/ArrowUpIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { SessionApi, useLastRemindedUnsyncedChats2, ChatStorageSection17, Locale, DialogApi, Translation, ModelAndProviderIconsApi } from "../ChatPage.jsx";
+import { useLastRemindedUnsyncedChats2 } from "../ChatPage.jsx";
+import { ModelAndProviderIcons_f } from "../providers/ModelAndProviderIcons.jsx";
+import { Dialog_f } from "../Dialog.jsx";
+import { T as ChatStorage_T } from "../ChatStorage.jsx";
+import { Session_S } from "../Session.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import * as React from "react";
 export function UnsyncedChatsDialog({
   open,
@@ -11,7 +17,7 @@ export function UnsyncedChatsDialog({
 }) {
   let {
       syncDetails
-    } = (0, SessionApi.S)(),
+    } = Session_S(),
     [, i] = useLastRemindedUnsyncedChats2(0),
     [r, l] = React.useState([]),
     [o, d] = React.useState(false),
@@ -31,10 +37,10 @@ export function UnsyncedChatsDialog({
     let t = false;
     return d(true), u(""), l([]), (async () => {
       try {
-        let e = await ChatStorageSection17.T.getChatsByIDs(b || []);
+        let e = await ChatStorage_T.getChatsByIDs(b || []);
         t || l(e);
       } catch (error) {
-        console.error("Unable to load unsynced chats", error), t || u(Locale.f._({
+        console.error("Unable to load unsynced chats", error), t || u(i18n._({
           id: "r0lCQR"
         }));
       } finally {
@@ -49,7 +55,7 @@ export function UnsyncedChatsDialog({
       try {
         await onExportChats(b), i(Date.now());
       } catch (error) {
-        console.error("Unable to export unsynced chats", error), u(Locale.f._({
+        console.error("Unable to export unsynced chats", error), u(i18n._({
           id: "KJ-FME"
         }));
       } finally {
@@ -57,11 +63,11 @@ export function UnsyncedChatsDialog({
       }
     },
     w = r.length > 0;
-  return <DialogApi.f data-element-id={"unsynced-chats-dialog"} open={open} setOpen={setOpen} showCloseButton={false}>
+  return <Dialog_f data-element-id={"unsynced-chats-dialog"} open={open} setOpen={setOpen} showCloseButton={false}>
       {[<h2 className={"text-center text-xl font-semibold"}>
-          {<Translation.O id={"VhCKOJ"} />}
+          {<Trans id={"VhCKOJ"} />}
         </h2>, <div className={"mt-4"}>
-          {<Translation.O id={"vu7M43"} values={{
+          {<Trans id={"vu7M43"} values={{
         0: b?.length || 0
       }} />}
         </div>, c ? <p className={"mt-2 text-red-500"}>{c}</p> : null, b?.length ? <div className={"mt-2"}>
@@ -71,23 +77,23 @@ export function UnsyncedChatsDialog({
         }} key={e.chatID || e.id}>
                     {[<span>
                         {<div className={"text-gray-300 h-9 w-9 flex-shrink-0"}>
-                            {<ModelAndProviderIconsApi.f size={"medium"} model={e.model} defaultURL={e.modelInfo?.iconUrl} />}
+                            {<ModelAndProviderIcons_f size={"medium"} model={e.model} defaultURL={e.modelInfo?.iconUrl} />}
                           </div>}
                       </span>, <span className={"flex flex-col w-full min-w-0"}>
                         {[<span className={"font-semibold truncate max-w-full"}>
-                            {e.chatTitle || <i>{<Translation.O id={"q2-WzE"} />}</i>}
+                            {e.chatTitle || <i>{<Trans id={"q2-WzE"} />}</i>}
                           </span>, <span className={"text-gray-500 break-words max-w-full"}>
-                            {j.has(e.chatID || e.id) ? <Translation.O id={"Rn8CeS"} /> : <Translation.O id={"sS9ydK"} />}
+                            {j.has(e.chatID || e.id) ? <Trans id={"Rn8CeS"} /> : <Trans id={"sS9ydK"} />}
                           </span>]}
                       </span>]}
                   </button>)}
               </div>}
           </div> : null, <div className={"mt-5 sm:mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2"}>
           {[<ThemedButton data-element-id={"close-modal-button"} theme={"light-slate"} onClick={() => setOpen(false)}>
-              {<Translation.O id={"yz7wBu"} />}
+              {<Trans id={"yz7wBu"} />}
             </ThemedButton>, w ? <ThemedButton data-element-id={"unsynced-chats-export-button"} onClick={v} disabled={m || o}>
-                {[m ? <LoadingSpinner /> : <ArrowUpIcon className={"w-4 h-4"} />, <span>{<Translation.O id={"_j9Vjn"} />}</span>]}
+                {[m ? <LoadingSpinner /> : <ArrowUpIcon className={"w-4 h-4"} />, <span>{<Trans id={"_j9Vjn"} />}</span>]}
               </ThemedButton> : null]}
         </div>]}
-    </DialogApi.f>;
+    </Dialog_f>;
 }

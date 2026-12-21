@@ -1,13 +1,16 @@
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Translation, ak, ay, ChatUtilitiesApi, AccountFormStylesApi } from "../ChatPage.jsx";
+import { ak, ay } from "../ChatPage.jsx";
+import { AccountFormStyles_w } from "../ui/AccountFormStyles.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function OrgLoginGoogleButtonView() {
   let {
       i18n,
       _: t
-    } = (0, Translation.z)(),
+    } = useLingui(),
     [s, a] = React.useState(false),
     [n, i] = React.useState("");
   React.useEffect(() => {
@@ -64,8 +67,8 @@ export function OrgLoginGoogleButtonView() {
   };
   return <div>
       {[<ThemedButton data-element-id={"org-login-google-button"} className={"!h-11 w-full !text-sm"} theme={"outline"} onClick={r} disabled={s}>
-          {[s ? <LoadingSpinner /> : <img className={"h-5 w-5"} src={"/assets/oauth-logos/google.svg"} alt={""} />, <span>{<Translation.O id={"oZyG4C"} />}</span>]}
-        </ThemedButton>, n ? <div role={"alert"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.w, "mt-3 flex items-center gap-2")}>
+          {[s ? <LoadingSpinner /> : <img className={"h-5 w-5"} src={"/assets/oauth-logos/google.svg"} alt={""} />, <span>{<Trans id={"oZyG4C"} />}</span>]}
+        </ThemedButton>, n ? <div role={"alert"} className={joinClassNames(AccountFormStyles_w, "mt-3 flex items-center gap-2")}>
             {[<WarningTriangleIcon className={"h-4 w-4 shrink-0"} />, n]}
           </div> : null]}
     </div>;

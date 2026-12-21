@@ -2,7 +2,8 @@ const t = {
     exports: {}
   },
   exports = t.exports;
-exports.__esModule = true, exports.default = function (e, t) {
+exports.__esModule = true;
+exports.default = function (e, t) {
   if (e && t) {
     var s = Array.isArray(t) ? t : t.split(","),
       a = e.name || "",
@@ -15,8 +16,9 @@ exports.__esModule = true, exports.default = function (e, t) {
   }
   return true;
 };
+const FileAcceptMatcher = t.exports;
 const FileAcceptMatcherApi = {
   ...t.exports,
-  default: t.exports
+  default: FileAcceptMatcher
 };
 export { FileAcceptMatcherApi };

@@ -3,7 +3,11 @@ import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { renderMcpsStoreDetailBreadcrumbButton } from "./McpStoreViews/McpsStoreDetailBreadcrumbButton.jsx";
-import { LinguiReact, McpIntegrationCatalogApi, eP, ReactHotToast, ChatStorageSection13, LeadingHiddenView, SearchExpandButtonView, PluginsView } from "../Plugins.jsx";
+import { eP, LeadingHiddenView, SearchExpandButtonView, PluginsView } from "../Plugins.jsx";
+import { ChatStorage_f4 } from "../ChatStorage.jsx";
+import McpIntegrationCatalog from "../data/McpIntegrationCatalog.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
 import * as React from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
 import "react/jsx-runtime";
@@ -21,7 +25,7 @@ export function McpStore({
 }) {
   let {
       _: f
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     [j, b] = React.useState(""),
     v = searchQuery ?? j,
     [w, k] = React.useState(null),
@@ -31,7 +35,7 @@ export function McpStore({
     [P, T] = React.useState(false),
     [A, E] = React.useState([]),
     [U, D] = React.useState(false),
-    M = React.useMemo(() => McpIntegrationCatalogApi.default.filter(e => {
+    M = React.useMemo(() => McpIntegrationCatalog.filter(e => {
       if ("" === v) return true;
       let t = v.toLowerCase();
       return (e.name || "").toLowerCase().includes(t) || (e.oneLiner || "").toLowerCase().includes(t) || (e.description || "").toLowerCase().includes(t);
@@ -50,7 +54,7 @@ export function McpStore({
           createdAt: new Date()
         })), s);
       } catch (error) {
-        console.error("Error creating MCP connection:", error), ReactHotToast.c.error(error.message || f({
+        console.error("Error creating MCP connection:", error), toast.error(error.message || f({
           id: "G1kxnu"
         }));
       }
@@ -69,18 +73,18 @@ export function McpStore({
         {<ChecklistIcon className={"w-5 h-5"} />}
       </button>,
     K = hideAddButton ? null : <ThemedButton data-element-id={"mcps-store-add-button"} onClick={() => D(true)} className={"sm:w-fit w-full max-w-sm whitespace-nowrap"}>
-        {[<ChatStorageSection13.f className={"w-4 h-4 shrink-0"} />, <span>{<LinguiReact.O id={"wIoM8K"} />}</span>]}
+        {[<ChatStorage_f4 className={"w-4 h-4 shrink-0"} />, <span>{<Trans id={"wIoM8K"} />}</span>]}
       </ThemedButton>;
   if (U) return <div className={"flex flex-col h-full min-h-0"}>
         {[<LeadingHiddenView leading={headerLeading} />, <div className={"flex items-center gap-2 text-base shrink-0 pb-4"}>
             {[<button data-element-id={"mcps-store-new-breadcrumb-button"} onClick={() => {
         D(false);
       }} className={"text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline"}>
-                {<LinguiReact.O id={"-45XiS"} />}
+                {<Trans id={"-45XiS"} />}
               </button>, <span className={"text-slate-600 dark:text-slate-400"}>
                 {"/"}
               </span>, <p className={"text-slate-900 font-semibold dark:text-white"}>
-                {<LinguiReact.O id={"dn-x7E"} />}
+                {<Trans id={"dn-x7E"} />}
               </p>]}
           </div>, <div className={"flex-1 overflow-y-auto overflow-x-hidden min-h-0 custom-scrollbar"}>
             {<McpConnectionForm callbackURL={oauthCallbackURL} onClose={() => D(false)} onSubmit={async t => {
@@ -113,11 +117,11 @@ export function McpStore({
     });
   }
   let J = A.length;
-  return <div className={(0, JoinClassNames)("flex flex-col", embedded ? "" : "h-full min-h-0")}>
-      {[<LeadingHiddenView hidden={embedded} title={hideTitle ? null : <LinguiReact.O id={"-45XiS"} />} leading={headerLeading}>
+  return <div className={JoinClassNames("flex flex-col", embedded ? "" : "h-full min-h-0")}>
+      {[<LeadingHiddenView hidden={embedded} title={hideTitle ? null : <Trans id={"-45XiS"} />} leading={headerLeading}>
           {[<SearchExpandButtonView data-element-id={"mcps-store-search-input"} type={"search"} placeholder={f({
         id: "A1taO8"
-      })} value={v} onChange={e => b(e.target.value)} containerClassName={(0, JoinClassNames)("flex-1 min-w-0 md:flex-initial", hideTitle ? "md:w-1/2" : "md:w-full")} />, H, K]}
+      })} value={v} onChange={e => b(e.target.value)} containerClassName={JoinClassNames("flex-1 min-w-0 md:flex-initial", hideTitle ? "md:w-1/2" : "md:w-full")} />, H, K]}
         </LeadingHiddenView>, <div className={"flex-1 overflow-y-auto min-h-0 custom-scrollbar flex flex-col gap-4"}>
           {[P ? <div className={"flex items-center gap-8"}>
                 {[<LabeledCheckbox data-element-id={"mcps-store-select-all-checkbox"} checked={Y} onChange={() => {
@@ -129,22 +133,22 @@ export function McpStore({
           id: "wgNoIs"
         })} />, <div className={"flex items-center justify-center gap-2 whitespace-nowrap"}>
                     {[<ThemedButton data-element-id={"mcps-store-install-selected-button"} onClick={() => {
-            R(McpIntegrationCatalogApi.default.filter(e => A.includes(e.url))), E([]), T(false);
+            R(McpIntegrationCatalog.filter(e => A.includes(e.url))), E([]), T(false);
           }} disabled={0 === A.length} theme={"green"}>
                         {<span>
-                            {<LinguiReact.O id={"KRpGbc"} values={{
+                            {<Trans id={"KRpGbc"} values={{
                 selectedCount: J
               }} />}
                           </span>}
                       </ThemedButton>, <ThemedButton data-element-id={"mcps-store-cancel-select-button"} onClick={() => {
             E([]), T(false);
           }} theme={"white"}>
-                        {<span>{<LinguiReact.O id={"dEgA5A"} />}</span>}
+                        {<span>{<Trans id={"dEgA5A"} />}</span>}
                       </ThemedButton>]}
                   </div>]}
               </div> : null, <div className={"overflow-auto @container"}>
               {[v && 0 === M.length ? <div className={"text-center text-slate-500 dark:text-slate-400 py-10"}>
-                    {<LinguiReact.O id={"RPBPwu"} values={{
+                    {<Trans id={"RPBPwu"} values={{
             searchKeyword: v
           }} />}
                   </div> : null, <div className={"grid grid-cols-1 gap-4 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4"}>
@@ -174,11 +178,11 @@ export function McpStore({
                               {<button data-element-id={"mcps-store-item-install-button"} onClick={t => {
                 t.stopPropagation(), F(e);
               }} disabled={y} className={"hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 border-slate-400 dark:border-slate-600 px-3 h-9 text-sm font-semibold flex items-center justify-center gap-2 border rounded-lg whitespace-nowrap"}>
-                                  {<LinguiReact.O id={"TKQ7K-"} />}
+                                  {<Trans id={"TKQ7K-"} />}
                                 </button>}
                             </div>]}
                       </div>), onAddNew && !P ? <PluginsView data-element-id={"mcps-store-add-card-button"} onClick={onAddNew} disabled={locked || y}>
-                        {<LinguiReact.O id={"Flpsgt"} />}
+                        {<Trans id={"Flpsgt"} />}
                       </PluginsView> : null]}
                 </div>]}
             </div>]}

@@ -1,17 +1,20 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { HeadlessuiReact, LinguiCore, ChatUtilitiesApi } from "../Canvas.jsx";
+import "../Canvas.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { i18n } from "@lingui/core";
 export function MarkdownEditor$({
   disabled,
   symbol,
   sections
 }) {
-  return <HeadlessuiReact.k as={"div"} className={"relative shrink-0 @[50rem]/editor-toolbar:hidden"}>
-      {[<HeadlessuiReact.b disabled={disabled} aria-label={LinguiCore.f._({
+  return <Menu as={"div"} className={"relative shrink-0 @[50rem]/editor-toolbar:hidden"}>
+      {[<MenuButton disabled={disabled} aria-label={i18n._({
       id: "maNyuq"
     })} className={"flex h-9 items-center gap-1 rounded-md px-1.5 text-sm font-medium enabled:hover:bg-gray-200 dark:enabled:hover:bg-zinc-700 data-[open]:bg-gray-200 dark:data-[open]:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50"}>
           {[<span className={"w-5 text-center"}>{symbol}</span>, <ChevronDownIcon className={"h-3 w-3 text-gray-500"} />]}
-        </HeadlessuiReact.b>, <HeadlessuiReact.e modal={false} portal={true} anchor={"bottom start"} className={"z-[80] mt-1 w-60 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-md bg-white p-1 shadow-lg ring-1 ring-black ring-opacity-5 [--anchor-max-height:60dvh] focus:outline-none dark:bg-zinc-900"}>
+        </MenuButton>, <MenuItems modal={false} portal={true} anchor={"bottom start"} className={"z-[80] mt-1 w-60 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-md bg-white p-1 shadow-lg ring-1 ring-black ring-opacity-5 [--anchor-max-height:60dvh] focus:outline-none dark:bg-zinc-900"}>
           {sections.filter(e => e.actions.length).map((e, r) => <div className={r ? "mt-1 border-t border-gray-200 pt-1 dark:border-gray-700" : ""} key={e.label}>
                 {[<div className={"px-2 py-1.5 text-xs font-medium text-gray-500 dark:text-gray-400"}>
                     {e.label}
@@ -25,13 +28,13 @@ export function MarkdownEditor$({
           let s = null;
           return _Viewr ? s = <_Viewr className={"h-4 w-4 shrink-0"} /> : i && (s = <span className={"w-4 shrink-0 text-xs font-medium"}>
                                 {i}
-                              </span>), <HeadlessuiReact.d key={label}>
-                            {<button type={"button"} onClick={onClick} className={(0, ChatUtilitiesApi.joinClassNames)("flex min-h-10 w-full items-center gap-2 rounded px-2 py-2 text-start text-sm text-gray-900 data-[focus]:bg-gray-100 dark:text-gray-100 dark:data-[focus]:bg-zinc-700", active ? "bg-gray-100 dark:bg-zinc-700" : "")}>
+                              </span>), <MenuItem key={label}>
+                            {<button type={"button"} onClick={onClick} className={joinClassNames("flex min-h-10 w-full items-center gap-2 rounded px-2 py-2 text-start text-sm text-gray-900 data-[focus]:bg-gray-100 dark:text-gray-100 dark:data-[focus]:bg-zinc-700", active ? "bg-gray-100 dark:bg-zinc-700" : "")}>
                                 {[s, <span className={"flex-1"}>{label}</span>, active ? <CheckIcon className={"h-4 w-4 shrink-0"} /> : null]}
                               </button>}
-                          </HeadlessuiReact.d>;
+                          </MenuItem>;
         })]}
               </div>)}
-        </HeadlessuiReact.e>]}
-    </HeadlessuiReact.k>;
+        </MenuItems>]}
+    </Menu>;
 }

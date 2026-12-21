@@ -1,4 +1,3 @@
-let PluginSettingTranslationsApi;
 import { createPluginLabels } from "./PluginSettingTranslationsParts/pluginLabels.jsx";
 let pluginLabels = createPluginLabels();
 let s = {
@@ -26,23 +25,21 @@ let s = {
   }
 };
 let a = ["label", "description", "placeholder"];
-PluginSettingTranslationsApi = {
-  f: function ({
-    i18n,
-    pluginID,
-    setting
-  }) {
-    let i = `${pluginID}/${setting?.name}`,
-      l = pluginLabels[i] || s[i];
-    if (!l) return setting;
-    let o = {
-      ...setting
-    };
-    for (let t of a) {
-      let s = l[t];
-      s && setting[t] === s.source && (o[t] = i18n._(s.message));
-    }
-    return l.valueLabels && (o.valueLabels = Object.fromEntries(Object.entries(l.valueLabels).map(([t, s]) => [t, i18n._(s)]))), o;
+function PluginSettingTranslations_f({
+  i18n,
+  pluginID,
+  setting
+}) {
+  let i = `${pluginID}/${setting?.name}`,
+    l = pluginLabels[i] || s[i];
+  if (!l) return setting;
+  let o = {
+    ...setting
+  };
+  for (let t of a) {
+    let s = l[t];
+    s && setting[t] === s.source && (o[t] = i18n._(s.message));
   }
-};
-export { PluginSettingTranslationsApi };
+  return l.valueLabels && (o.valueLabels = Object.fromEntries(Object.entries(l.valueLabels).map(([t, s]) => [t, i18n._(s)]))), o;
+}
+export { PluginSettingTranslations_f };

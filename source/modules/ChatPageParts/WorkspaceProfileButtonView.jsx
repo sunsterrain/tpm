@@ -1,4 +1,13 @@
-import { SessionApi, HostedUserProviderApi, SidebarThemeHookApi, ApplicationConstantsApi, HeadlessuiReact4, Locale, ChatUtilitiesApi, AccountSection8, Translation, SyncStatusIndicator } from "../ChatPage.jsx";
+import { SyncStatusIndicator } from "../ChatPage.jsx";
+import { WidthHeightView5 } from "../Account.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import { ApplicationConstants_$ } from "../state/ApplicationConstants.jsx";
+import { SidebarThemeHook_f } from "../state/SidebarThemeHook.jsx";
+import { HostedUserProvider_y } from "../account/HostedUserProvider.jsx";
+import { Session_S } from "../Session.jsx";
+import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { UserPanel } from "./UserPanel.jsx";
@@ -18,35 +27,35 @@ export function WorkspaceProfileButtonView({
       syncError,
       syncLoading,
       syncStats
-    } = (0, SessionApi.S)(),
+    } = Session_S(),
     {
       cloudTokenPayload
-    } = (0, HostedUserProviderApi.y)(),
+    } = HostedUserProvider_y(),
     p = hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp",
     b = syncStats?.lastSyncAt ? (Date.now() - new Date(syncStats.lastSyncAt).getTime()) / 6e4 : null,
     j = p && (!cloudTokenPayload?.user || !syncLoading && syncError && b > 5),
-    [v] = (0, SidebarThemeHookApi.f)(ApplicationConstantsApi.$);
-  return <HeadlessuiReact4.V className={"relative flex items-center justify-center"}>
+    [v] = SidebarThemeHook_f(ApplicationConstants_$);
+  return <Popover className={"relative flex items-center justify-center"}>
       {({
       open
     }) => <ReactJsxRuntime.Fragment>
-          {[<HeadlessuiReact4.J aria-label={Locale.f._({
+          {[<PopoverButton aria-label={i18n._({
         id: "d8AZPW"
-      })} data-element-id={"workspace-profile-button"} className={(0, ChatUtilitiesApi.joinClassNames)(open ? "bg-white/10" : "", "always-dark" === v ? "hover:bg-white/20 focus:bg-white/20" : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20", "shrink-0 p-1 cursor-default aspect-square rounded-xl flex-col justify-center items-center gap-1.5 inline-flex focus:ring-0 focus:outline-0 transition-colors")}>
+      })} data-element-id={"workspace-profile-button"} className={joinClassNames(open ? "bg-white/10" : "", "always-dark" === v ? "hover:bg-white/20 focus:bg-white/20" : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20", "shrink-0 p-1 cursor-default aspect-square rounded-xl flex-col justify-center items-center gap-1.5 inline-flex focus:ring-0 focus:outline-0 transition-colors")}>
               {[j ? <div className={"text-white text-xs font-semibold bg-red-700 rounded-sm px-0.5 py-0.5 cursor-default hover:bg-red-600 transition-colors flex items-center justify-center gap-1 truncate absolute top-1 md:top-0 end-0"}>
-                    {<AccountSection8.f className={"w-3 h-3 inline"} />}
+                    {<WidthHeightView5 className={"w-3 h-3 inline"} />}
                   </div> : null, <UserProfileImageView className={small ? "h-9 w-9 shrink-0" : ""} />, <span className={"sr-only"}>
-                  {<Translation.O id={"WzMCru"} />}
-                </span>, <div className={(0, ChatUtilitiesApi.joinClassNames)("absolute bottom-1", small ? "end-0" : "end-1")}>
+                  {<Trans id={"WzMCru"} />}
+                </span>, <div className={joinClassNames("absolute bottom-1", small ? "end-0" : "end-1")}>
                   {<SyncStatusIndicator />}
                 </div>]}
-            </HeadlessuiReact4.J>, <HeadlessuiReact4.P data-element-id={"workspace-user-panel"} transition={true} anchor={"top end"} className={"[--anchor-gap:24px] md:[--anchor-gap:10px] absolute z-[70] flex px-2 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"}>
+            </PopoverButton>, <PopoverPanel data-element-id={"workspace-user-panel"} transition={true} anchor={"top end"} className={"[--anchor-gap:24px] md:[--anchor-gap:10px] absolute z-[70] flex px-2 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"}>
               {<div style={{
           background: "url(/assets/corner-decor.png) -1px -1px / 100% no-repeat, var(--workspace-color)"
         }} className={"w-screen border-white/20 border md:w-[360px] shrink rounded-xl text-sm font-semibold leading-6 text-gray-900 shadow-lg ring-1 ring-gray-900/5"}>
                   {<UserPanel hostConfig={hostConfig} setOpenBackupSync={setOpenBackupSync} setOpenCloudLoginPopup={setOpenCloudLoginPopup} setOpenAccountPopup={setOpenAccountPopup} setOpenBuy={setOpenBuy} licensePayload={licensePayload} setOpenSupportPopup={setOpenSupportPopup} setOpenAPIKeysPopup={setOpenAPIKeysPopup} />}
                 </div>}
-            </HeadlessuiReact4.P>]}
+            </PopoverPanel>]}
         </ReactJsxRuntime.Fragment>}
-    </HeadlessuiReact4.V>;
+    </Popover>;
 }

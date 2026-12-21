@@ -1,5 +1,15 @@
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { LinguiReact, ApplicationConstantsApi, AttachmentAndImageViewerSection4, ChatStorageSection1, AttachmentCommandRuntimeApi, ChatUtilitiesApi, AttachmentParameterUtilitiesApi, MemoryCommandRuntimeSection5, MemoryCommandRuntimeSection4, PluginIconApi } from "../MessageContent.jsx";
+import { MemoryCommandRuntimeSection5 } from "../MessageContent.jsx";
+import { PluginIcon_f } from "../plugins/PluginIcon.jsx";
+import { i as MemoryCommandRuntime_i } from "../agents/MemoryCommandRuntime.jsx";
+import { h as MemoryCommandRuntime_h } from "../agents/MemoryCommandRuntime.jsx";
+import { AttachmentParameterUtilities_Z } from "../plugins/AttachmentParameterUtilities.jsx";
+import { tryParseJson, handleArgsToolInfo } from "../ChatUtilities.jsx";
+import { AttachmentCommandRuntime_g } from "../attachments/AttachmentCommandRuntime.jsx";
+import { ChatStorage_f9 } from "../ChatStorage.jsx";
+import { B as AttachmentAndImageViewer_B } from "../chat/AttachmentAndImageViewer.jsx";
+import { w as ApplicationConstants_w, ApplicationConstants_D } from "../state/ApplicationConstants.jsx";
+import { useLingui } from "@lingui/react";
 export function ToolUseDetailsButtonView({
   toolCall,
   onToolCallClick,
@@ -8,36 +18,36 @@ export function ToolUseDetailsButtonView({
 }) {
   let {
       _: l
-    } = (0, LinguiReact.z)(),
+    } = useLingui(),
     r = lookupPluginByCallParam?.(toolCall),
-    o = r?.id === ApplicationConstantsApi.w,
+    o = r?.id === ApplicationConstants_w,
     {
       attachmentRegistry
-    } = (0, AttachmentAndImageViewerSection4.B)(),
-    c = r ? (0, ChatStorageSection1.f)(r) : [],
+    } = AttachmentAndImageViewer_B(),
+    c = r ? ChatStorage_f9(r) : [],
     u = c.find(t => t.id === toolCall.pluginFunctionID),
     x = (() => {
       let t = toolCall.function.arguments;
-      if (o) return (0, AttachmentCommandRuntimeApi.g)({
+      if (o) return AttachmentCommandRuntime_g({
         args: t,
         attachmentRegistry
       });
       let n = (u || c[0])?.openaiSpec?.parameters,
-        s = (0, ChatUtilitiesApi.tryParseJson)(t),
-        a = (0, AttachmentParameterUtilitiesApi.Z)({
+        s = tryParseJson(t),
+        a = AttachmentParameterUtilities_Z({
           parameters: n,
           params: s,
           attachmentRegistry
         });
-      return (0, ChatUtilitiesApi.PY)({
+      return handleArgsToolInfo({
         args: a === s ? t : JSON.stringify(a),
         toolInfo: r
       });
     })(),
     p = c?.find(e => "mcp" === e.implementationType || "mcp_http" === e.implementationType),
     h = (() => {
-      let t = (0, ChatUtilitiesApi.tryParseJson)(toolCall?.function?.arguments) || {};
-      switch (toolCall?.function?.name === MemoryCommandRuntimeSection5.h ? t.command : null) {
+      let t = tryParseJson(toolCall?.function?.arguments) || {};
+      switch (toolCall?.function?.name === MemoryCommandRuntime_h ? t.command : null) {
         case MemoryCommandRuntimeSection5.c.HELP:
           return {
             label: l({
@@ -82,7 +92,7 @@ export function ToolUseDetailsButtonView({
               })
             };
             try {
-              e.detail = (0, MemoryCommandRuntimeSection4.i)(t).title;
+              e.detail = MemoryCommandRuntime_i(t).title;
             } catch {}
             return e;
           }
@@ -96,12 +106,12 @@ export function ToolUseDetailsButtonView({
           return null;
       }
     })(),
-    f = (0, ChatUtilitiesApi.tryParseJson)(toolCall.function.arguments),
+    f = tryParseJson(toolCall.function.arguments),
     g = f?.task_description,
-    y = h ? h.detail : f?.[ApplicationConstantsApi.D] || x;
+    y = h ? h.detail : f?.[ApplicationConstants_D] || x;
   return !h && "string" == typeof g && g.trim() && (y = g.trim()), <div className={"flex items-center justify-start gap-2 w-full"} key={toolCall.id}>
         {[<div className={"w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden"}>
-            {<PluginIconApi.f size={"extra-small"} plugin={r} />}
+            {<PluginIcon_f size={"extra-small"} plugin={r} />}
           </div>, <div className={"text-xs text-slate-600 dark:text-slate-400 truncate w-full flex items-center justify-start gap-2"}>
             {[h ? <span className={"font-semibold flex-none"}>{h.label}</span> : o ? <span className={"font-semibold"}>{r.title}</span> : <button data-element-id={"tool-use-details-button"} onClick={onToolCallClick} className={"hover:underline cursor-pointer"}>
                   {[<span className={"font-semibold"}>
