@@ -6,59 +6,59 @@ export function WebSearchSourcesListView({
   compact = false,
   emptyState = null,
 }) {
-  let a = (function (e) {
-    let t = Array.isArray(e) ? e.filter(Boolean) : [],
-      n = {};
-    for (let e of t) {
-      let t = e?.url || "";
-      if (t) {
-        n[t] ||
-          (n[t] = {
-            url: t,
-            title: e?.title,
-            faviconDomain: e?.faviconDomain,
+  let items = (function (value) {
+    let items2 = Array.isArray(value) ? value.filter(Boolean) : [],
+      record = {};
+    for (let item of items2) {
+      let url = item?.url || "";
+      if (url) {
+        record[url] ||
+          (record[url] = {
+            url: url,
+            title: item?.title,
+            faviconDomain: item?.faviconDomain,
             snippets: [],
           });
-        e?.snippet &&
-          !n[t].snippets.includes(e.snippet) &&
-          n[t].snippets.push(e.snippet);
-        !n[t].title && e?.title && (n[t].title = e.title);
-        !n[t].faviconDomain &&
-          e?.faviconDomain &&
-          (n[t].faviconDomain = e.faviconDomain);
+        item?.snippet &&
+          !record[url].snippets.includes(item.snippet) &&
+          record[url].snippets.push(item.snippet);
+        !record[url].title && item?.title && (record[url].title = item.title);
+        !record[url].faviconDomain &&
+          item?.faviconDomain &&
+          (record[url].faviconDomain = item.faviconDomain);
       }
     }
-    return Object.values(n);
+    return Object.values(record);
   })(sources);
-  return a.length ? (
+  return items.length ? (
     <div
       data-element-id="web-search-sources-list"
       className={u("space-y-2", compact ? "" : "max-h-[60vh] overflow-auto")}
     >
-      {a.map((e, s) => {
-        let a,
-          i = e.url,
-          l = e.title || getHostname(i) || i,
-          r = (a = e.faviconDomain || getHostname(i))
-            ? `https://www.google.com/s2/favicons?domain=${a}&sz=64`
+      {items.map((item, index) => {
+        let faviconDomain,
+          url = item.url,
+          title = item.title || getHostname(url) || url,
+          src = (faviconDomain = item.faviconDomain || getHostname(url))
+            ? `https://www.google.com/s2/favicons?domain=${faviconDomain}&sz=64`
             : "",
-          o = getHostname(i),
-          snippets = e.snippets;
+          hostname = getHostname(url),
+          snippets = item.snippets;
         return (
           <div
             data-element-id="web-search-sources-item"
-            data-element-key={i}
+            data-element-key={url}
             className={u(
               "w-full rounded-xl",
               compact
                 ? "p-2 hover:bg-gray-100 dark:hover:bg-zinc-700"
                 : "p-3 border border-gray-200 dark:border-zinc-800",
             )}
-            key={i || s}
+            key={url || index}
           >
             <a
               data-element-id="web-search-sources-item-link"
-              href={IsHttpUrl(i) ? i : void 0}
+              href={IsHttpUrl(url) ? url : void 0}
               target="_blank"
               rel="noreferrer"
               className={u(
@@ -74,9 +74,9 @@ export function WebSearchSourcesListView({
                     : "w-9 h-9 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800",
                 )}
               >
-                {r ? (
+                {src ? (
                   <img
-                    src={r}
+                    src={src}
                     alt={""}
                     className={compact ? "w-4 h-4" : "w-5 h-5"}
                     loading="lazy"
@@ -92,10 +92,10 @@ export function WebSearchSourcesListView({
                     compact ? "text-sm" : "text-sm font-semibold",
                   )}
                 >
-                  {l}
+                  {title}
                 </div>
                 <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                  {o || i}
+                  {hostname || url}
                 </div>
               </div>
               {compact ? null : (
@@ -111,7 +111,7 @@ export function WebSearchSourcesListView({
                   compact ? "ps-7" : "ps-12 space-y-2",
                 )}
               >
-                {snippets.map((e, s) => (
+                {snippets.map((snippet, index2) => (
                   <div
                     className={u(
                       "text-xs text-gray-600 dark:text-gray-300 rounded-lg",
@@ -119,9 +119,9 @@ export function WebSearchSourcesListView({
                         ? "line-clamp-2"
                         : "p-2 bg-gray-50 dark:bg-zinc-900/50",
                     )}
-                    key={s}
+                    key={index2}
                   >
-                    {e}
+                    {snippet}
                   </div>
                 ))}
               </div>

@@ -9,7 +9,7 @@ import {
 } from "./FileFormatAndMimeUtilities.jsx";
 let AttachmentContentBuildersApi;
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-let a = {
+let record = {
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   csv: "text/csv",
   txt: "text/plain",
@@ -30,116 +30,116 @@ let a = {
 };
 import { handleNameType } from "./AttachmentContentBuildersParts/handleNameType.jsx";
 import { handleNameType2 } from "./AttachmentContentBuildersParts/handleNameType2.jsx";
-let fileToAttachment = async (a, { saveBlob }) => {
+let fileToAttachment = async (blob, { saveBlob }) => {
   try {
-    let h,
-      p,
-      g = uuidv4();
+    let value2,
+      value3,
+      uuidv4Result = uuidv4();
     if (saveBlob) {
-      let t = new Blob([a], {
-        type: a.type,
+      let blob2 = new Blob([blob], {
+        type: blob.type,
       });
       await saveBlob({
-        id: g,
-        blob: t,
+        id: uuidv4Result,
+        blob: blob2,
       });
-      h = g;
+      value2 = uuidv4Result;
     } else {
       console.warn(
         "DEPRECATED: Base64 conversion is deprecated, please use saveBlob instead.",
       );
-      p = await readFileAsDataURL(a);
+      value3 = await readFileAsDataURL(blob);
     }
-    let y = {
-      id: g,
+    let options = {
+      id: uuidv4Result,
       includeFullText: true,
-      name: a.name,
-      type: a.type,
-      size: a.size,
-      base64: p,
-      localBlobID: h,
+      name: blob.name,
+      type: blob.type,
+      size: blob.size,
+      base64: value3,
+      localBlobID: value2,
     };
     if (
-      ["image/jpeg", "image/png", "image/gif", "image/webp"].includes(a.type)
+      ["image/jpeg", "image/png", "image/gif", "image/webp"].includes(blob.type)
     ) {
-      let t;
+      let value;
       try {
-        t = await new Promise((t) => {
-          let e = new Image(),
-            r = URL.createObjectURL(a);
-          e.onload = () => {
-            URL.revokeObjectURL(r);
-            t({
-              width: e.naturalWidth,
-              height: e.naturalHeight,
+        value = await new Promise((resolve) => {
+          let image = new Image(),
+            objectUrl = URL.createObjectURL(blob);
+          image.onload = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve({
+              width: image.naturalWidth,
+              height: image.naturalHeight,
             });
           };
-          e.onerror = () => {
-            URL.revokeObjectURL(r);
-            t({
+          image.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve({
               width: null,
               height: null,
             });
           };
-          e.src = r;
+          image.src = objectUrl;
         });
       } catch (error) {
         console.error("Error getting image dimensions", error);
       }
       return handleNameType2({
-        ...y,
+        ...options,
         id: uuidv4(),
-        width: t?.width,
-        height: t?.height,
+        width: value?.width,
+        height: value?.height,
       });
     }
-    let d = detectFileFormat({
-      mimeType: a.type,
-      name: a.name,
+    let detectFileFormatResult = detectFileFormat({
+      mimeType: blob.type,
+      name: blob.name,
     });
-    if (d === DOCUMENT_FILE_FORMAT.PDF) {
-      let t = await extractPdfText(a);
-      if ("success" === t.state) {
-        let content = t.content;
+    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.PDF) {
+      let pdfText = await extractPdfText(blob);
+      if ("success" === pdfText.state) {
+        let content = pdfText.content;
         return handleNameType({
-          ...y,
+          ...options,
           fileFormat: DOCUMENT_FILE_FORMAT.PDF,
           characters: content?.length,
           totalLines: splitLines(content).length,
           estimatedTokens: estimateTokenCountMemoized(content),
-          thumbnailBase64: t.thumbnailBase64,
-          numPages: t.numPages,
+          thumbnailBase64: pdfText.thumbnailBase64,
+          numPages: pdfText.numPages,
         });
       }
       return handleNameType({
-        ...y,
+        ...options,
         fileFormat: DOCUMENT_FILE_FORMAT.PDF,
-        thumbnailBase64: t.thumbnailBase64,
-        numPages: t.numPages,
+        thumbnailBase64: pdfText.thumbnailBase64,
+        numPages: pdfText.numPages,
       });
     }
-    if (d === DOCUMENT_FILE_FORMAT.PPTX) {
+    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.PPTX) {
       let { pptxToText } = await import("../PowerPoint.js"),
-        i = await pptxToText(await a.arrayBuffer());
+        list = await pptxToText(await blob.arrayBuffer());
       return handleNameType({
-        ...y,
-        fileFormat: d,
-        characters: i.length,
-        totalLines: splitLines(i).length,
-        estimatedTokens: estimateTokenCountMemoized(i),
+        ...options,
+        fileFormat: detectFileFormatResult,
+        characters: list.length,
+        totalLines: splitLines(list).length,
+        estimatedTokens: estimateTokenCountMemoized(list),
       });
     }
-    if (d === DOCUMENT_FILE_FORMAT.DOCX)
+    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.DOCX)
       try {
         let { extractRawText } = await import("mammoth/mammoth.browser"),
-          i = await a.arrayBuffer(),
-          f = await extractRawText({
-            arrayBuffer: i,
+          buffer = await blob.arrayBuffer(),
+          rawText = await extractRawText({
+            arrayBuffer: buffer,
           });
-        if (f?.value) {
-          let value = f.value;
+        if (rawText?.value) {
+          let value = rawText.value;
           return handleNameType({
-            ...y,
+            ...options,
             fileFormat: DOCUMENT_FILE_FORMAT.DOCX,
             characters: value.length,
             totalLines: splitLines(value).length,
@@ -151,39 +151,39 @@ let fileToAttachment = async (a, { saveBlob }) => {
         console.error("Error on parsing .docx file", error);
         throw Error("Could not read the file.");
       }
-    if (d === DOCUMENT_FILE_FORMAT.XLSX)
+    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.XLSX)
       try {
         let { read, utils } = await import("xlsx"),
-          f = await a.arrayBuffer(),
-          l = read(f),
-          u = "";
-        l.SheetNames.forEach((t) => {
-          let e = l.Sheets[t],
-            r = utils.sheet_to_txt(e);
-          u += r;
+          buffer = await blob.arrayBuffer(),
+          readResult = read(buffer),
+          list = "";
+        readResult.SheetNames.forEach((SheetName) => {
+          let value = readResult.Sheets[SheetName],
+            value4 = utils.sheet_to_txt(value);
+          list += value4;
         });
         return handleNameType({
-          ...y,
+          ...options,
           fileFormat: DOCUMENT_FILE_FORMAT.XLSX,
-          characters: u.length,
-          totalLines: splitLines(u).length,
-          estimatedTokens: estimateTokenCountMemoized(u),
+          characters: list.length,
+          totalLines: splitLines(list).length,
+          estimatedTokens: estimateTokenCountMemoized(list),
         });
       } catch (error) {
         console.error("Error on parsing .xlsx file", error);
         throw Error("Could not read the file.");
       }
-    let m = await readFileContent(a);
-    if ("string" == typeof m)
+    let fileContent = await readFileContent(blob);
+    if ("string" == typeof fileContent)
       return handleNameType({
-        ...y,
+        ...options,
         fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
-        characters: m?.length,
-        totalLines: splitLines(m).length,
-        estimatedTokens: estimateTokenCountMemoized(m),
+        characters: fileContent?.length,
+        totalLines: splitLines(fileContent).length,
+        estimatedTokens: estimateTokenCountMemoized(fileContent),
       });
     return handleNameType({
-      ...y,
+      ...options,
       fileFormat: "unknown",
     });
   } catch (error) {
@@ -193,63 +193,63 @@ let fileToAttachment = async (a, { saveBlob }) => {
     throw error;
   }
 };
-async function readFileContent(t) {
+async function readFileContent(value) {
   return new Promise(
-    t.type?.startsWith("text/") ||
-    p.includes(t.name.slice(t.name.lastIndexOf(".")))
-      ? (e) => {
+    value.type?.startsWith("text/") ||
+    items.includes(value.name.slice(value.name.lastIndexOf(".")))
+      ? (callback) => {
           let fileReader = new FileReader();
-          fileReader.onload = function (t) {
-            e(t.target.result);
+          fileReader.onload = function (event) {
+            callback(event.target.result);
           };
           fileReader.onerror = function () {
-            e(null);
+            callback(null);
           };
-          fileReader.readAsText(t);
+          fileReader.readAsText(value);
         }
-      : (e) => {
+      : (callback) => {
           let fileReader = new FileReader();
-          fileReader.onload = function (t) {
-            let result = t.target.result;
+          fileReader.onload = function (event) {
+            let result = event.target.result;
             try {
-              let t = new TextDecoder("utf-8", {
+              let decoded = new TextDecoder("utf-8", {
                 fatal: true,
               }).decode(result);
-              e(t);
+              callback(decoded);
             } catch (error) {
               console.error(error);
-              e(null);
+              callback(null);
             }
           };
           fileReader.onerror = function () {
-            e(null);
+            callback(null);
           };
-          fileReader.readAsArrayBuffer(t);
+          fileReader.readAsArrayBuffer(value);
         },
   );
 }
-let filesToAttachments = async (t, { saveBlob }) =>
+let filesToAttachments = async (source, { saveBlob }) =>
   await Promise.all(
-    Array.from(t).map(
-      async (t) =>
-        await fileToAttachment(t, {
+    Array.from(source).map(
+      async (item) =>
+        await fileToAttachment(item, {
           saveBlob,
         }),
     ),
   );
-function readFileAsDataURL(t) {
-  return new Promise((e, r) => {
+function readFileAsDataURL(value) {
+  return new Promise((resolve, reject) => {
     var fileReader = new FileReader();
-    fileReader.onload = function (t) {
-      e(t.target.result);
+    fileReader.onload = function (event) {
+      resolve(event.target.result);
     };
-    fileReader.onerror = function (t) {
-      r(t);
+    fileReader.onerror = function (value2) {
+      reject(value2);
     };
-    fileReader.readAsDataURL(t);
+    fileReader.readAsDataURL(value);
   });
 }
-let p = [
+let items = [
   ".docx",
   ".csv",
   ".md",
@@ -267,42 +267,46 @@ let p = [
   ".cls",
   ".frm",
 ];
-let getExtensionFromMimeType = (t) => {
-  let e = Object.entries(a).find(([, e]) => e === t);
-  return e?.[0];
+let getExtensionFromMimeType = (value) => {
+  let found = Object.entries(record).find(([, value2]) => value2 === value);
+  return found?.[0];
 };
-const arrayBufferToBase64 = (t) => {
-  let e = new Uint8Array(t),
-    r = "";
-  for (let t = 0; t < e.byteLength; t++) r += String.fromCharCode(e[t]);
-  return btoa(r);
+const arrayBufferToBase64 = (value) => {
+  let uint8Array = new Uint8Array(value),
+    text = "";
+  for (let index = 0; index < uint8Array.byteLength; index++)
+    text += String.fromCharCode(uint8Array[index]);
+  return btoa(text);
 };
-function dataUrlToFile(t, e = "") {
-  let n = t.split(";base64,"),
-    i = n[0].split(":")[1],
-    o = atob(n[1]),
-    a = o.length,
-    s = i.split(";")[0].trim().toLowerCase(),
-    f = getExtensionFromMimeType(s) || s.split("/")[1],
-    l = `${e || uuidv4()}.${f}`,
-    u = new Uint8Array(a);
-  for (let t = 0; t < a; ++t) u[t] = o.charCodeAt(t);
-  return new File([u], l, {
-    type: i,
+function dataUrlToFile(text, value = "") {
+  let parts = text.split(";base64,"),
+    text2 = parts[0].split(":")[1],
+    text3 = atob(parts[1]),
+    length = text3.length,
+    lowerCased = text2.split(";")[0].trim().toLowerCase(),
+    extensionFromMimeType =
+      getExtensionFromMimeType(lowerCased) || lowerCased.split("/")[1],
+    text4 = `${value || uuidv4()}.${extensionFromMimeType}`,
+    uint8Array = new Uint8Array(length);
+  for (let index = 0; index < length; ++index)
+    uint8Array[index] = text3.charCodeAt(index);
+  return new File([uint8Array], text4, {
+    type: text2,
   });
 }
-const textToBase64 = (t, e = "text/plain") => {
-  if (!t) throw Error("No text provided for base64 conversion");
-  let r = (function (t) {
-    let e = new TextEncoder().encode(t),
-      r = "";
-    for (let t of e) r += String.fromCharCode(t);
-    return btoa(r);
-  })(t);
-  return `data:${e};base64,${r}`;
+const textToBase64 = (value, value2 = "text/plain") => {
+  if (!value) throw Error("No text provided for base64 conversion");
+  let value3 = (function (value4) {
+    let encoded = new TextEncoder().encode(value4),
+      text = "";
+    for (let item of encoded) text += String.fromCharCode(item);
+    return btoa(text);
+  })(value);
+  return `data:${value2};base64,${value3}`;
 };
-const getMimeTypeFromExtension = (t) =>
-  a[(t || "").split(".").pop()?.toLowerCase()] || "application/octet-stream";
+const getMimeTypeFromExtension = (value) =>
+  record[(value || "").split(".").pop()?.toLowerCase()] ||
+  "application/octet-stream";
 AttachmentContentBuildersApi = {
   l: arrayBufferToBase64,
   F: dataUrlToFile,

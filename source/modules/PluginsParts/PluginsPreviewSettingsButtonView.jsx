@@ -10,32 +10,34 @@ import { resolveVariableDefaults } from "../Toolbox.jsx";
 import { hasRequiredPluginSettings } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { RowBetween2 } from "../components/layout/Row.jsx";
+import { PluginsPreviewSettingsButton } from "../components/buttons/PluginsPreviewSettingsButton.jsx";
+import { PluginsPreviewDebugButton } from "../components/buttons/PluginsPreviewDebugButton.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
 export function PluginsPreviewSettingsButtonView({ plugin }) {
-  let { i18n, _: l } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     [cachedPluginPreviewSettings, setCachedPluginPreviewSettings] =
       useCachedPluginPreviewSettings({}),
-    [d, o] = React.useState(null),
-    c = hasRequiredPluginSettings(plugin, {
+    [state, setState] = React.useState(null),
+    hasRequiredPluginSettingsResult = hasRequiredPluginSettings(plugin, {
       userPluginSettings: cachedPluginPreviewSettings,
       idField: "uuid",
     }),
-    [u, m] = React.useState(!c),
-    [x, p] = React.useState(false),
-    h = resolveVariableDefaults(
+    [state2, setState2] = React.useState(!hasRequiredPluginSettingsResult),
+    [flag, setFlag] = React.useState(false),
+    variableDefaults = resolveVariableDefaults(
       cachedPluginPreviewSettings[plugin.uuid] || {},
       plugin.userSettings || [],
     ),
-    g = (plugin.userSettings || []).length;
+    length = (plugin.userSettings || []).length;
   return (
     <div className="h-full flex flex-col gap-4">
       <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2">
-        <div className="flex items-center justify-between gap-2">
-          <button
-            data-element-id="plugins-preview-settings-button"
-            onClick={() => m((e) => !e)}
-            className="flex min-w-0 items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
+        <RowBetween2>
+          <PluginsPreviewSettingsButton
+            onClick={() => setState2((previousState2) => !previousState2)}
           >
-            {u ? (
+            {state2 ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
             ) : (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
@@ -47,76 +49,86 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
               theme="default-light"
               className="ms-1 dark:bg-white/10 dark:text-white"
             >
-              {g ? (
+              {length ? (
                 <Trans
                   id="490KMR"
                   values={{
-                    settingValueCount: g,
+                    settingValueCount: length,
                   }}
                 />
               ) : (
-                l({
+                _({
                   id: "EdQY6l",
                 })
               )}
             </ThemedBadge>
-            {c ? null : <div className="bg-red-500 w-2 h-2 rounded-full" />}
-          </button>
-          {c ? null : (
+            {hasRequiredPluginSettingsResult ? null : (
+              <div className="bg-red-500 w-2 h-2 rounded-full" />
+            )}
+          </PluginsPreviewSettingsButton>
+          {hasRequiredPluginSettingsResult ? null : (
             <span className="shrink-0 pe-2 text-sm font-semibold text-red-600 dark:text-red-400">
               <Trans id="lbiCCY" />
             </span>
           )}
-        </div>
-        {u ? (
+        </RowBetween2>
+        {state2 ? (
           <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
             <PluginUserSettingsForm
-              userSettings={(plugin.userSettings || []).map((t) =>
+              userSettings={(plugin.userSettings || []).map((item) =>
                 PluginSettingTranslations({
                   i18n,
                   pluginID: plugin.id,
-                  setting: t,
+                  setting: item,
                 }),
               )}
-              entries={h}
-              onSave={(t) => {
-                let s = {
-                  ...h,
-                  ...t,
+              entries={variableDefaults}
+              onSave={(event) => {
+                let options = {
+                  ...variableDefaults,
+                  ...event,
                 };
-                setCachedPluginPreviewSettings((t) => ({
-                  ...t,
-                  [plugin.uuid]: {
-                    ...(t[plugin.uuid] || {}),
-                    ...s,
-                  },
-                }));
+                setCachedPluginPreviewSettings(
+                  (previousCachedPluginPreviewSettings) => ({
+                    ...previousCachedPluginPreviewSettings,
+                    [plugin.uuid]: {
+                      ...(previousCachedPluginPreviewSettings[plugin.uuid] ||
+                        {}),
+                      ...options,
+                    },
+                  }),
+                );
                 hasRequiredPluginSettings(plugin, {
                   userPluginSettings: {
-                    [plugin.uuid]: s,
+                    [plugin.uuid]: options,
                   },
                   idField: "uuid",
-                }) && m(false);
+                }) && setState2(false);
               }}
             />
             {getPluginFunctions(plugin).find(
-              (e) => "mcp" === e.implementationType,
+              (item) => "mcp" === item.implementationType,
             ) ? (
               <div>
                 <McpConnectorCredentialsForm
                   credentials={{
-                    connectorURL: h?.MCP_CONNECTOR_URL || "",
-                    connectorAuthToken: h?.MCP_CONNECTOR_AUTH_TOKEN || "",
+                    connectorURL: variableDefaults?.MCP_CONNECTOR_URL || "",
+                    connectorAuthToken:
+                      variableDefaults?.MCP_CONNECTOR_AUTH_TOKEN || "",
                   }}
-                  setCredentials={(t) => {
-                    setCachedPluginPreviewSettings((s) => ({
-                      ...s,
-                      [plugin.uuid]: {
-                        ...(s[plugin.uuid] || {}),
-                        MCP_CONNECTOR_URL: t.connectorURL,
-                        MCP_CONNECTOR_AUTH_TOKEN: t.connectorAuthToken,
-                      },
-                    }));
+                  setCredentials={(value) => {
+                    setCachedPluginPreviewSettings(
+                      (previousCachedPluginPreviewSettings) => ({
+                        ...previousCachedPluginPreviewSettings,
+                        [plugin.uuid]: {
+                          ...(previousCachedPluginPreviewSettings[
+                            plugin.uuid
+                          ] || {}),
+                          MCP_CONNECTOR_URL: value.connectorURL,
+                          MCP_CONNECTOR_AUTH_TOKEN: value.connectorAuthToken,
+                        },
+                      }),
+                    );
                   }}
                 />
               </div>
@@ -124,14 +136,12 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
           </div>
         ) : null}
       </div>
-      {c ? (
+      {hasRequiredPluginSettingsResult ? (
         <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2">
-          <button
-            data-element-id="plugins-preview-debug-button"
-            onClick={() => p((e) => !e)}
-            className="flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
+          <PluginsPreviewDebugButton
+            onClick={() => setFlag((previousFlag) => !previousFlag)}
           >
-            {x ? (
+            {flag ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
             ) : (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
@@ -139,49 +149,49 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
             <span>
               <Trans id="a5Zg1q" />
             </span>
-          </button>
-          {x ? (
-            d ? (
+          </PluginsPreviewDebugButton>
+          {flag ? (
+            state ? (
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
-                {d.functionArguments ? (
-                  <div className="space-y-2">
+                {state.functionArguments ? (
+                  <Stack2>
                     <div className="text-sm font-semibold text-slate-900 dark:text-white">
                       <Trans id="lw9tGO" />
                     </div>
                     <pre className="text-xs whitespace-pre-wrap bg-slate-100 dark:bg-white/10 p-3 rounded-xl overflow-auto max-h-[400px]">
                       <code>
-                        {JSON.stringify(d.functionArguments, null, 2)}
+                        {JSON.stringify(state.functionArguments, null, 2)}
                       </code>
                     </pre>
-                  </div>
+                  </Stack2>
                 ) : null}
-                {d.error ? (
-                  <div className="space-y-2">
+                {state.error ? (
+                  <Stack2>
                     <div className="text-sm font-semibold text-red-600 dark:text-red-400">
                       <Trans id="4BITzH" />
                     </div>
                     <pre className="text-xs whitespace-pre-wrap break-words bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400 p-3 rounded-xl overflow-auto max-h-[400px]">
                       <code>
-                        {"string" == typeof d.error
-                          ? d.error
-                          : JSON.stringify(d.error, null, 2)}
+                        {"string" == typeof state.error
+                          ? state.error
+                          : JSON.stringify(state.error, null, 2)}
                       </code>
                     </pre>
-                  </div>
+                  </Stack2>
                 ) : null}
-                {d.toolResponse ? (
-                  <div className="space-y-2">
+                {state.toolResponse ? (
+                  <Stack2>
                     <div className="text-sm font-semibold text-slate-900 dark:text-white">
                       <Trans id="xmmt-l" />
                     </div>
                     <pre className="text-xs whitespace-pre-wrap bg-slate-100 dark:bg-white/10 p-3 rounded-xl overflow-auto max-h-[400px]">
                       <code>
-                        {"string" == typeof d.toolResponse
-                          ? d.toolResponse
-                          : JSON.stringify(d.toolResponse, null, 2)}
+                        {"string" == typeof state.toolResponse
+                          ? state.toolResponse
+                          : JSON.stringify(state.toolResponse, null, 2)}
                       </code>
                     </pre>
-                  </div>
+                  </Stack2>
                 ) : null}
               </div>
             ) : (
@@ -193,7 +203,7 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
         </div>
       ) : null}
       <div className="grow relative">
-        {c ? null : (
+        {hasRequiredPluginSettingsResult ? null : (
           <div className="absolute inset-0 bg-white/90 dark:bg-black/90 rounded-lg shadow-sm overflow-hidden z-10 flex items-center justify-center">
             <div className="text-gray-500 font-semibold">
               <Trans id="Nyr9NK" />
@@ -203,11 +213,11 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
         <EmbeddedChat
           plugins={[plugin]}
           pluginsUserSettings={{
-            [plugin.uuid]: h,
+            [plugin.uuid]: variableDefaults,
           }}
-          onToolCallDetailsClick={(e) => {
-            o(e);
-            p(true);
+          onToolCallDetailsClick={(event) => {
+            setState(event);
+            setFlag(true);
           }}
         />
       </div>

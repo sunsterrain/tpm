@@ -19,6 +19,12 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { SplitButtonMenuButtonView } from "./SplitButtonMenuButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { PluginsStoreSelectMultipleButton } from "../components/buttons/PluginsStoreSelectMultipleButton.jsx";
+import { SubtleTextButton } from "../components/buttons/TextButtons.jsx";
+import { RowStart2 } from "../components/layout/Row.jsx";
+import { ResponsiveCardGrid } from "../components/layout/Grid.jsx";
+import { PluginsStoreItem } from "../components/layout/PluginsStoreItem.jsx";
+import { PluginsStoreItemInstallButton } from "../components/buttons/PluginsStoreItemInstallButton.jsx";
 export function PluginsStoreSelectMultipleButtonView({
   onSelected,
   installedUUIDs,
@@ -36,30 +42,34 @@ export function PluginsStoreSelectMultipleButtonView({
   onAddNew,
   locked = false,
 }) {
-  let { i18n, _: k } = useLingui(),
+  let { i18n, _: _10 } = useLingui(),
     [plugin, setPlugin] = React.useState(null),
-    [_, O] = React.useState([]),
-    [C, P] = React.useState(""),
-    T = searchQuery ?? C,
-    [A, E] = React.useState(false),
-    L = (e) => {
-      setPlugin(e);
-      onDetailChange?.(!!e);
+    [_, callback] = React.useState([]),
+    [text, setText] = React.useState(""),
+    value = searchQuery ?? text,
+    [flag, setFlag] = React.useState(false),
+    callback2 = (plugin2) => {
+      setPlugin(plugin2);
+      onDetailChange?.(!!plugin2);
     },
-    I = pluginCatalog.filter((e) => !installedUUIDs.includes(e.uuid)),
-    U = React.useMemo(
-      () =>
-        (A ? I : pluginCatalog)
-          .filter((e) => !!showInternalPlugins || !e.internalPlugin)
-          .filter(
-            (e) =>
-              "" === T ||
-              (e.title || "").toLowerCase().includes(T.toLowerCase()) ||
-              (e.description || "").toLowerCase().includes(T.toLowerCase()),
-          ),
-      [T, A, I, showInternalPlugins],
+    filtered = pluginCatalog.filter(
+      (item) => !installedUUIDs.includes(item.uuid),
     ),
-    D = onImportPlugin
+    items = React.useMemo(
+      () =>
+        (flag ? filtered : pluginCatalog)
+          .filter((item) => !!showInternalPlugins || !item.internalPlugin)
+          .filter(
+            (item) =>
+              "" === value ||
+              (item.title || "").toLowerCase().includes(value.toLowerCase()) ||
+              (item.description || "")
+                .toLowerCase()
+                .includes(value.toLowerCase()),
+          ),
+      [value, flag, filtered, showInternalPlugins],
+    ),
+    items2 = onImportPlugin
       ? [
           {
             id: "import",
@@ -69,28 +79,26 @@ export function PluginsStoreSelectMultipleButtonView({
           },
         ]
       : [],
-    M = (
-      <button
-        data-element-id="plugins-store-select-multiple-button"
+    value2 = (
+      <PluginsStoreSelectMultipleButton
         type="button"
-        onClick={() => E(true)}
-        className="h-10 aspect-square shrink-0 flex items-center justify-center rounded-xl text-slate-900 dark:text-white transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+        onClick={() => setFlag(true)}
         data-tooltip-id="global"
-        data-tooltip-content={k({
+        data-tooltip-content={_10({
           id: "xwI_lX",
         })}
-        aria-label={k({
+        aria-label={_10({
           id: "xwI_lX",
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </button>
+      </PluginsStoreSelectMultipleButton>
     ),
-    R = onCreatePlugin ? (
+    value3 = onCreatePlugin ? (
       <SplitButtonMenuButtonView
         data-element-id="plugins-store-create-plugin-button"
         onClick={() => onCreatePlugin()}
-        items={D}
+        items={items2}
         className="sm:w-fit w-full max-w-sm whitespace-nowrap"
       >
         <PlusIcon className="w-4 h-4 shrink-0" />
@@ -116,18 +124,18 @@ export function PluginsStoreSelectMultipleButtonView({
             <SearchExpandButtonView
               data-element-id="plugins-store-search-input"
               type="search"
-              placeholder={k({
+              placeholder={_10({
                 id: "A1taO8",
               })}
-              value={T}
-              onChange={(e) => P(e.target.value)}
+              value={value}
+              onChange={(event) => setText(event.target.value)}
               containerClassName={JoinClassNames(
                 "flex-1 min-w-0 md:flex-initial",
                 hideTitle ? "md:w-1/2" : "md:w-full",
               )}
             />
-            {M}
-            {R}
+            {value2}
+            {value3}
           </ReactJsxRuntime.Fragment>
         )}
       </LeadingHiddenView>
@@ -140,20 +148,19 @@ export function PluginsStoreSelectMultipleButtonView({
             )}
           >
             <div className="flex items-center gap-2 text-base">
-              <button
+              <SubtleTextButton
                 data-element-id="plugins-store-back-button"
-                onClick={() => L(null)}
-                className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline"
+                onClick={() => callback2(null)}
               >
                 <Trans id="ohUJJM" />
-              </button>
+              </SubtleTextButton>
               <span className="text-slate-600 dark:text-slate-400">/</span>
-              <div className="flex items-center justify-start gap-2">
+              <RowStart2>
                 <PluginIcon plugin={plugin} size="small" />
                 <p className="text-slate-900 font-semibold dark:text-white">
                   {plugin.title}
                 </p>
-              </div>
+              </RowStart2>
             </div>
             <ThemedButton
               data-element-id="plugins-store-detail-install-button"
@@ -161,8 +168,8 @@ export function PluginsStoreSelectMultipleButtonView({
                 onSelected([plugin.uuid], {
                   openSettings: true,
                 });
-                O([]);
-                L(null);
+                callback([]);
+                callback2(null);
               }}
               type="submit"
               theme="slate"
@@ -180,11 +187,11 @@ export function PluginsStoreSelectMultipleButtonView({
               <PluginUserSettingsForm
                 entries={{}}
                 onSave={() => {}}
-                userSettings={plugin.userSettings?.map((e) =>
+                userSettings={plugin.userSettings?.map((value4) =>
                   PluginSettingTranslations({
                     i18n,
                     pluginID: plugin.id,
-                    setting: e,
+                    setting: value4,
                   }),
                 )}
                 readOnly={true}
@@ -195,15 +202,17 @@ export function PluginsStoreSelectMultipleButtonView({
         </div>
       ) : (
         <div className="flex-1 overflow-y-auto min-h-0 custom-scrollbar flex flex-col gap-4">
-          {A ? (
+          {flag ? (
             <div className="flex items-center gap-8">
               <LabeledCheckbox
                 data-element-id="plugins-store-select-all-checkbox"
-                checked={_?.length === U.length}
+                checked={_?.length === items.length}
                 onChange={() => {
-                  _?.length === U.length ? O([]) : O(U.map((e) => e.uuid));
+                  _?.length === items.length
+                    ? callback([])
+                    : callback(items.map((item) => item.uuid));
                 }}
-                label={k({
+                label={_10({
                   id: "wgNoIs",
                 })}
               />
@@ -212,8 +221,8 @@ export function PluginsStoreSelectMultipleButtonView({
                   data-element-id="plugins-store-install-selected-button"
                   onClick={() => {
                     onSelected(_);
-                    O([]);
-                    E(false);
+                    callback([]);
+                    setFlag(false);
                   }}
                   type="submit"
                   disabled={0 === _.length}
@@ -228,8 +237,8 @@ export function PluginsStoreSelectMultipleButtonView({
                 <ThemedButton
                   data-element-id="plugins-store-cancel-selection-button"
                   onClick={() => {
-                    O([]);
-                    E(false);
+                    callback([]);
+                    setFlag(false);
                   }}
                   type="submit"
                   theme="white"
@@ -242,44 +251,41 @@ export function PluginsStoreSelectMultipleButtonView({
             </div>
           ) : null}
           <div className="overflow-auto @container">
-            {T && 0 === U.length ? (
+            {value && 0 === items.length ? (
               <div className="text-center text-slate-500 dark:text-slate-400 py-10">
-                <Trans id="DRof3a" />"{T}"
+                <Trans id="DRof3a" />"{value}"
               </div>
             ) : null}
-            <div
-              data-element-id="plugins-store-list"
-              className="grid grid-cols-1 gap-4 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4"
-            >
-              {U.map((l) => (
-                <div
-                  data-element-id="plugins-store-item"
-                  data-element-key={l.uuid}
-                  className="p-4 gap-2 flex items-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"
+            <ResponsiveCardGrid data-element-id="plugins-store-list">
+              {items.map((item) => (
+                <PluginsStoreItem
+                  data-element-key={item.uuid}
                   onClick={() => {
-                    if (allPlugins && installedUUIDs.includes(l.uuid)) {
-                      let e = allPlugins.find(
-                        (e) => e.sourceUUID === l.uuid || e.uuid === l.uuid,
+                    if (allPlugins && installedUUIDs.includes(item.uuid)) {
+                      let found = allPlugins.find(
+                        (allPlugin) =>
+                          allPlugin.sourceUUID === item.uuid ||
+                          allPlugin.uuid === item.uuid,
                       );
-                      e?.isOrgPlugin
-                        ? onSelectSingleUUID(l.uuid)
-                        : onSelectSingleUUID(e.uuid);
-                    } else L(l);
+                      found?.isOrgPlugin
+                        ? onSelectSingleUUID(item.uuid)
+                        : onSelectSingleUUID(found.uuid);
+                    } else callback2(item);
                   }}
-                  key={l.uuid}
+                  key={item.uuid}
                 >
                   <div className="flex items-center justify-between overflow-hidden gap-4">
                     <div className="flex items-center justify-start gap-4 w-full">
                       <div className="flex-shrink-0">
-                        <PluginIcon plugin={l} size="medium" />
+                        <PluginIcon plugin={item} size="medium" />
                       </div>
                       <div className="w-full space-y-1">
                         <div className="flex items-center justify-start gap-1 flex-wrap">
                           <p className="text-sm font-semibold line-clamp-2">
-                            {l.title}
+                            {item.title}
                           </p>
                           <p className="flex items-center justify-start gap-1">
-                            {"AUTH_TYPE_OAUTH" === l.authenticationType ? (
+                            {"AUTH_TYPE_OAUTH" === item.authenticationType ? (
                               <span
                                 data-tooltip-id="client-plugin-tooltip"
                                 className="text-xs px-1.5 py-0.5 bg-slate-900/20 rounded-md text-slate-900 dark:text-white dark:bg-white/20"
@@ -290,56 +296,56 @@ export function PluginsStoreSelectMultipleButtonView({
                           </p>
                         </div>
                         <div className="font-normal text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
-                          {(l.overviewMarkdown || "")
+                          {(item.overviewMarkdown || "")
                             .replace(/^#(#?) .*\n/, "")
                             .substring(0, 100)}
                         </div>
                       </div>
                     </div>
-                    {A ? (
+                    {flag ? (
                       <div
                         data-element-id="plugins-store-item-select-panel"
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(event) => event.stopPropagation()}
                       >
                         <LabeledCheckbox
                           data-element-id="plugins-store-item-checkbox"
-                          checked={_.includes(l.uuid)}
+                          checked={_.includes(item.uuid)}
                           onChange={() => {
-                            _.includes(l.uuid)
-                              ? O((e) => e.filter((e) => e !== l.uuid))
-                              : O((e) => [...e, l.uuid]);
+                            _.includes(item.uuid)
+                              ? callback((items3) =>
+                                  items3.filter((item2) => item2 !== item.uuid),
+                                )
+                              : callback((items3) => [...items3, item.uuid]);
                           }}
                         />
                       </div>
                     ) : null}
                   </div>
-                  {A ? null : (
+                  {flag ? null : (
                     <div>
-                      {installedUUIDs.includes(l.uuid) ? (
+                      {installedUUIDs.includes(item.uuid) ? (
                         <p className="text-green-600 dark:text-green-400 flex items-center justify-center gap-2">
                           <CheckIcon className="w-4 h-4" />
                         </p>
                       ) : (
-                        <button
-                          data-element-id="plugins-store-item-install-button"
-                          onClick={(t) => {
-                            t.stopPropagation();
-                            onSelected([l.uuid], {
+                        <PluginsStoreItemInstallButton
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onSelected([item.uuid], {
                               openSettings: true,
                             });
-                            O([]);
-                            L(null);
+                            callback([]);
+                            callback2(null);
                           }}
-                          className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 border-slate-400 dark:border-slate-600 px-3 h-9 text-sm font-semibold flex items-center justify-center gap-2 border rounded-lg"
                         >
                           <Trans id="TKQ7K-" />
-                        </button>
+                        </PluginsStoreItemInstallButton>
                       )}
                     </div>
                   )}
-                </div>
+                </PluginsStoreItem>
               ))}
-              {onAddNew && !A ? (
+              {onAddNew && !flag ? (
                 <PluginsView
                   data-element-id="plugins-store-add-card-button"
                   onClick={onAddNew}
@@ -348,7 +354,7 @@ export function PluginsStoreSelectMultipleButtonView({
                   <Trans id="ajKGnB" />
                 </PluginsView>
               ) : null}
-            </div>
+            </ResponsiveCardGrid>
           </div>
         </div>
       )}

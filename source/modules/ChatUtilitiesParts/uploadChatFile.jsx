@@ -11,30 +11,30 @@ export async function uploadChatFile({
   isPublic = !1,
   signal,
 }) {
-  let s;
+  let fetchResult;
   if (!file) throw Error("File is required");
   if (!file.size)
     return {
       error: "empty_file",
       errorMessage: `File "${file.name}" is empty (zero bytes). Please select a valid file.`,
     };
-  let u =
+  let value =
     JsCookieJsCookie.get("typingmindcloud_token") ||
     JsCookieJsCookie.get("org_token");
-  if (!u)
+  if (!value)
     return {
       error: "not_authenticated",
       errorMessage:
         "Cloud Sync account not found. Please log in and try again.",
     };
   try {
-    let t = {
+    let options = {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(u
+        ...(value
           ? {
-              Authorization: `Bearer ${u}`,
+              Authorization: `Bearer ${value}`,
             }
           : {}),
       },
@@ -49,11 +49,11 @@ export async function uploadChatFile({
       }),
       signal,
     };
-    s = uploadEndpoint
-      ? await fetch(uploadEndpoint, t)
+    fetchResult = uploadEndpoint
+      ? await fetch(uploadEndpoint, options)
       : await handlePathInit2({
           path: "/api/sync-v2/blobs",
-          init: t,
+          init: options,
         });
   } catch (error) {
     if (error instanceof TypeError)
@@ -64,94 +64,100 @@ export async function uploadChatFile({
       };
     throw error;
   }
-  if (!s.ok) {
-    let e;
+  if (!fetchResult.ok) {
+    let value2;
     try {
-      e = await s.clone().json();
+      value2 = await fetchResult.clone().json();
     } catch (error) {
       console.error("Failed to check error msg:", error);
     }
-    if (e?.userMessage)
+    if (value2?.userMessage)
       return {
-        error: e?.error,
-        errorMessage: e?.userMessage,
+        error: value2?.error,
+        errorMessage: value2?.userMessage,
       };
     try {
-      let e = await s.clone().text();
-      console.error("Failed to get pre-signed URL. Response text: ", e);
+      let text = await fetchResult.clone().text();
+      console.error("Failed to get pre-signed URL. Response text: ", text);
     } catch (error) {
       console.error("Could not get error text", error);
     }
-    throw Error(`Failed to get pre-signed URL (Status: ${s.status})`);
+    throw Error(`Failed to get pre-signed URL (Status: ${fetchResult.status})`);
   }
-  let { putUrl, url, fields, blobURL, blobID, blobKey } = await s.json();
-  return await new Promise((r, o) => {
-    let a = new XMLHttpRequest();
-    a.upload.addEventListener("progress", (e) => {
-      e.lengthComputable && onProgress && onProgress(e.loaded / e.total);
+  let { putUrl, url, fields, blobURL, blobID, blobKey } =
+    await fetchResult.json();
+  return await new Promise((resolve, reject) => {
+    let xMLHttpRequest = new XMLHttpRequest();
+    xMLHttpRequest.upload.addEventListener("progress", (event) => {
+      event.lengthComputable &&
+        onProgress &&
+        onProgress(event.loaded / event.total);
     });
-    a.addEventListener("load", async () => {
-      if (a.status >= 200 && a.status < 300)
-        r({
+    xMLHttpRequest.addEventListener("load", async () => {
+      if (xMLHttpRequest.status >= 200 && xMLHttpRequest.status < 300)
+        resolve({
           blobURL,
           blobID,
           blobKey,
         });
       else {
-        let responseText = a.responseText,
-          t = "Upload failed";
+        let responseText = xMLHttpRequest.responseText,
+          text = "Upload failed";
         try {
-          let r = new DOMParser().parseFromString(responseText, "text/xml"),
-            o = r.querySelector("Code")?.textContent,
-            a = r.querySelector("Message")?.textContent;
-          if (o && a)
-            switch (o) {
+          let element = new DOMParser().parseFromString(
+              responseText,
+              "text/xml",
+            ),
+            textContent = element.querySelector("Code")?.textContent,
+            textContent2 = element.querySelector("Message")?.textContent;
+          if (textContent && textContent2)
+            switch (textContent) {
               case "EntityTooLarge":
-                t = "File size exceeds the maximum limit";
+                text = "File size exceeds the maximum limit";
                 break;
               case "InvalidAccessKeyId":
-                t = "Server configuration error: Invalid AWS credentials";
+                text = "Server configuration error: Invalid AWS credentials";
                 break;
               case "SignatureDoesNotMatch":
-                t = "Server configuration error: Invalid AWS signature";
+                text = "Server configuration error: Invalid AWS signature";
                 break;
               case "AccessDenied":
-                t = "Access denied to upload location";
+                text = "Access denied to upload location";
                 break;
               case "InvalidArgument":
-                t = "Invalid file or upload parameters";
+                text = "Invalid file or upload parameters";
                 break;
               case "NoSuchBucket":
-                t = "Server configuration error: S3 bucket not found";
+                text = "Server configuration error: S3 bucket not found";
                 break;
               default:
-                t = `Upload failed: ${o} - ${a}`;
+                text = `Upload failed: ${textContent} - ${textContent2}`;
             }
         } catch (error) {
-          t = `Upload failed (${a.status}): ${responseText.substring(0, 200)}`;
+          text = `Upload failed (${xMLHttpRequest.status}): ${responseText.substring(0, 200)}`;
         }
-        o(Error(t));
+        reject(Error(text));
       }
     });
-    a.addEventListener("error", () => {
-      o(Error("Network error during upload"));
+    xMLHttpRequest.addEventListener("error", () => {
+      reject(Error("Network error during upload"));
     });
-    a.addEventListener("abort", () => {
-      o(Error("Upload aborted"));
+    xMLHttpRequest.addEventListener("abort", () => {
+      reject(Error("Upload aborted"));
     });
-    signal?.addEventListener("abort", () => a.abort());
+    signal?.addEventListener("abort", () => xMLHttpRequest.abort());
     if (putUrl) {
-      a.open("PUT", putUrl);
-      a.setRequestHeader("Content-Type", file.type);
-      a.send(file);
+      xMLHttpRequest.open("PUT", putUrl);
+      xMLHttpRequest.setRequestHeader("Content-Type", file.type);
+      xMLHttpRequest.send(file);
     } else {
       let formData = new FormData();
-      Object.entries(fields).forEach(([e, r]) => {
-        formData.append(e, r);
+      Object.entries(fields).forEach(([value2, value3]) => {
+        formData.append(value2, value3);
       });
       formData.append("file", file);
-      a.open("POST", url);
-      a.send(formData);
+      xMLHttpRequest.open("POST", url);
+      xMLHttpRequest.send(formData);
     }
   });
 }

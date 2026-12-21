@@ -36,6 +36,7 @@ import "./PluginsStoreSelectMultipleButtonView.jsx";
 import "./SkillsStoreSelectMultipleButtonView.jsx";
 import "./McpStore.jsx";
 import "./PluginEditor.jsx";
+import { PluginsManagerSkillSignInButton } from "../components/buttons/PluginsManagerSkillSignInButton.jsx";
 export function PluginManager({
   onShare,
   preSelectedPlugin,
@@ -44,65 +45,75 @@ export function PluginManager({
   onImportPlugin,
   onLoginCloudSync,
 }) {
-  let [p, h] = UserMcpConnectionsHook(),
-    [g, f] = InstalledPluginsHook(null),
+  let [items, callback] = UserMcpConnectionsHook(),
+    [value, callback2] = InstalledPluginsHook(null),
     [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({}),
     [selectedUUID, setSelectedUUID] = React.useState(null),
     [isEditMode, setIsEditMode] = React.useState(false),
     [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
-    E = useChatRuntimeContext(),
-    { chatFeatures } = E.serverHostConfig || {},
+    chatRuntimeContext = useChatRuntimeContext(),
+    { chatFeatures } = chatRuntimeContext.serverHostConfig || {},
     { scheduleSync } = useSession(),
     { allPlugins, installBuiltInPlugins } = SkillArchiveUtilities(),
-    z = E?.serverHostConfig?.managed && !E?.serverHostConfig?.allowUserAPIKey,
-    [Y, H] = React.useState(""),
+    managed =
+      chatRuntimeContext?.serverHostConfig?.managed &&
+      !chatRuntimeContext?.serverHostConfig?.allowUserAPIKey,
+    [text, setText] = React.useState(""),
     [isBulkActionMode, setIsBulkActionMode] = React.useState(false),
-    [G, B] = React.useState(new Set()),
-    [q, V] = React.useState(false),
-    [Q, X] = React.useState(false),
-    [W, $] = React.useState(false),
-    ee = React.useMemo(
+    [state, setState] = React.useState(new Set()),
+    [flag, setFlag] = React.useState(false),
+    [isOpen, setIsOpen] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    items2 = React.useMemo(
       () =>
-        filterByTitleOrDescription(allPlugins, Y).sort((e, t) => {
-          let s = Number(!!t.internalPlugin) - Number(!!e.internalPlugin);
-          if (s) return s;
-          let a = e.createdAt ? new Date(e.createdAt).getTime() : 0;
-          return (t.createdAt ? new Date(t.createdAt).getTime() : 0) - a;
+        filterByTitleOrDescription(allPlugins, text).sort((left, right) => {
+          let amount =
+            Number(!!right.internalPlugin) - Number(!!left.internalPlugin);
+          if (amount) return amount;
+          let number = left.createdAt ? new Date(left.createdAt).getTime() : 0;
+          return (
+            (right.createdAt ? new Date(right.createdAt).getTime() : 0) - number
+          );
         }),
-      [allPlugins, Y],
+      [allPlugins, text],
     ),
-    et = React.useMemo(
-      () => ee.filter((e) => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType),
-      [ee],
-    ),
-    es = React.useMemo(
+    value2 = React.useMemo(
       () =>
-        ee.filter(
-          (e) =>
-            "PLUGIN_TYPE_MCP" === e.pluginType ||
-            "PLUGIN_TYPE_MCP_HTTP" === e.pluginType,
+        items2.filter(
+          (item) => "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType,
         ),
-      [ee],
+      [items2],
     ),
-    ea = React.useMemo(
-      () => ee.filter((e) => e.pluginType === PLUGIN_TYPE_SKILL),
-      [ee],
+    value3 = React.useMemo(
+      () =>
+        items2.filter(
+          (item) =>
+            "PLUGIN_TYPE_MCP" === item.pluginType ||
+            "PLUGIN_TYPE_MCP_HTTP" === item.pluginType,
+        ),
+      [items2],
+    ),
+    value4 = React.useMemo(
+      () => items2.filter((item) => item.pluginType === PLUGIN_TYPE_SKILL),
+      [items2],
     ),
     el = React.useMemo(
       () =>
-        ee.filter(
-          (e) =>
-            "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType &&
-            "PLUGIN_TYPE_MCP" !== e.pluginType &&
-            "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType &&
-            e.pluginType !== PLUGIN_TYPE_SKILL,
+        items2.filter(
+          (item) =>
+            "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType &&
+            "PLUGIN_TYPE_MCP" !== item.pluginType &&
+            "PLUGIN_TYPE_MCP_HTTP" !== item.pluginType &&
+            item.pluginType !== PLUGIN_TYPE_SKILL,
         ),
-      [ee],
+      [items2],
     );
   React.useEffect(() => {
     preSelectedPlugin &&
-      allPlugins.find((e) => e.uuid === preSelectedPlugin.uuid) &&
+      allPlugins.find(
+        (allPlugin) => allPlugin.uuid === preSelectedPlugin.uuid,
+      ) &&
       setSelectedUUID(preSelectedPlugin.uuid);
   }, [preSelectedPlugin, allPlugins]);
   React.useEffect(() => {
@@ -114,57 +125,67 @@ export function PluginManager({
   MountEffectHook(() => {
     isWideViewport() && showPluginsStore && setSelectedUUID("STORE");
   });
-  let ei = async () => {
-      $(true);
+  let helper = async () => {
+      setFlag2(true);
       try {
-        en &&
+        found &&
           (await deleteSkillPluginBlobs({
-            plugin: en,
+            plugin: found,
           }));
-        h((e) => e.filter((e) => e.id !== selectedUUID));
-        f((e) => e.filter((e) => e.uuid !== selectedUUID));
-        if (en?.id || en?.uuid) {
-          setUserPluginSettings((e = {}) => {
-            let t = {
-              ...e,
+        callback((items3) => items3.filter((item) => item.id !== selectedUUID));
+        callback2((items3) =>
+          items3.filter((item) => item.uuid !== selectedUUID),
+        );
+        if (found?.id || found?.uuid) {
+          setUserPluginSettings((previousUserPluginSettings = {}) => {
+            let result = {
+              ...previousUserPluginSettings,
             };
-            [en.id, en.uuid].filter(Boolean).forEach((e) => {
-              delete t[e];
+            [found.id, found.uuid].filter(Boolean).forEach((item) => {
+              delete result[item];
             });
-            return t;
+            return result;
           });
-          setEnabledPluginsMap((e = {}) => {
-            let t = {
-              ...e,
+          setEnabledPluginsMap((previousEnabledPluginsMap = {}) => {
+            let result = {
+              ...previousEnabledPluginsMap,
             };
-            [en.id, en.uuid].filter(Boolean).forEach((e) => {
-              delete t[e];
+            [found.id, found.uuid].filter(Boolean).forEach((item) => {
+              delete result[item];
             });
-            return t;
+            return result;
           });
         }
-        setDeletedPluginIDs((e = []) => [...e, selectedUUID]);
-        ed();
+        setDeletedPluginIDs((previousDeletedPluginIDs = []) => [
+          ...previousDeletedPluginIDs,
+          selectedUUID,
+        ]);
+        callback3();
         setIsEditMode(false);
         scheduleSync();
       } finally {
-        $(false);
+        setFlag2(false);
       }
     },
-    en = allPlugins.find((e) => e.uuid === selectedUUID),
-    er = async (e, l = {}) => {
-      let { openSettings = false, onSignInRequired, throwOnError = false } = l,
-        d = BuiltInPluginCatalog.filter(
-          (t) => e.includes(t.uuid) && t.pluginType === PLUGIN_TYPE_SKILL,
+    found = allPlugins.find((allPlugin) => allPlugin.uuid === selectedUUID),
+    Component = async (props, value5 = {}) => {
+      let {
+          openSettings = false,
+          onSignInRequired,
+          throwOnError = false,
+        } = value5,
+        length = BuiltInPluginCatalog.filter(
+          (item) =>
+            props.includes(item.uuid) && item.pluginType === PLUGIN_TYPE_SKILL,
         ).length,
-        o =
-          d > 0
+        value6 =
+          length > 0
             ? toast.loading(
-                d > 1
+                length > 1
                   ? i18n._({
                       id: "_Lm3RO",
                       values: {
-                        skillCount: d,
+                        skillCount: length,
                       },
                     })
                   : i18n._({
@@ -172,134 +193,148 @@ export function PluginManager({
                     }),
               )
             : null,
-        c = [];
+        items3 = [];
       try {
-        c = await installBuiltInPlugins(e);
+        items3 = await installBuiltInPlugins(props);
       } catch (error) {
         console.error("Failed to install plugin", error);
-        (({ error: e, loadingToastID, onSignInRequired: i }) => {
-          let n =
-            e?.userMessage ||
-            e?.message ||
+        (({
+          error: error2,
+          loadingToastID,
+          onSignInRequired: onSignInRequired2,
+        }) => {
+          let userMessage =
+            error2?.userMessage ||
+            error2?.message ||
             i18n._({
               id: "ruPS0I",
             });
-          if (e?.code !== SIGN_IN_REQUIRED_CODE || "function" != typeof i)
+          if (
+            error2?.code !== SIGN_IN_REQUIRED_CODE ||
+            "function" != typeof onSignInRequired2
+          )
             return loadingToastID
-              ? toast.error(n, {
+              ? toast.error(userMessage, {
                   id: loadingToastID,
                 })
-              : toast.error(n);
-          let r = loadingToastID || "skill-install-sign-in-required";
+              : toast.error(userMessage);
+          let value7 = loadingToastID || "skill-install-sign-in-required";
           toast.error(
             <div className="flex flex-col items-start gap-3">
-              <div>{n}</div>
-              <button
-                data-element-id="plugins-manager-skill-sign-in-button"
+              <div>{userMessage}</div>
+              <PluginsManagerSkillSignInButton
                 type="button"
                 onClick={() => {
-                  toast.dismiss(r);
-                  i();
+                  toast.dismiss(value7);
+                  onSignInRequired2();
                 }}
-                className="rounded-lg bg-white/95 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-white"
               >
                 <Trans id="ODLze2" />
-              </button>
+              </PluginsManagerSkillSignInButton>
             </div>,
             {
-              id: r,
+              id: value7,
               duration: 1e4,
             },
           );
         })({
           error,
-          loadingToastID: o,
+          loadingToastID: value6,
           onSignInRequired,
         });
         if (throwOnError) throw error;
         return;
       }
-      o &&
+      value6 &&
         toast.success(
-          d > 1
+          length > 1
             ? i18n._({
                 id: "kTdqlS",
                 values: {
-                  skillCount: d,
+                  skillCount: length,
                 },
               })
             : i18n._({
                 id: "eoMfA7",
               }),
           {
-            id: o,
+            id: value6,
           },
         );
-      openSettings && 1 === c.length && setSelectedUUID(c[0].uuid);
+      openSettings && 1 === items3.length && setSelectedUUID(items3[0].uuid);
       scheduleSync();
     },
-    ed = () => {
+    callback3 = () => {
       isWideViewport() ? setSelectedUUID("STORE") : setSelectedUUID(null);
     },
-    ec = (e) => p.find((t) => t.id === e),
-    eu = (e) => {
-      B((t) => {
-        let s = new Set(t);
-        s.has(e) ? s.delete(e) : s.add(e);
-        return s;
+    helper2 = (value5) => items.find((item) => item.id === value5),
+    helper3 = (value5) => {
+      setState((previousState) => {
+        let set = new Set(previousState);
+        set.has(value5) ? set.delete(value5) : set.add(value5);
+        return set;
       });
     },
-    ef = ee.filter((e) => "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType),
-    ej = async () => {
-      $(true);
+    filtered = items2.filter(
+      (item) => "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType,
+    ),
+    helper4 = async () => {
+      setFlag2(true);
       try {
-        let e = Array.from(G),
-          t = allPlugins.filter(
-            (t) =>
-              e.includes(t.uuid) &&
-              !t.internalPlugin &&
-              "PLUGIN_TYPE_PROVIDER_TOOL" !== t.pluginType,
+        let array = Array.from(state),
+          filtered2 = allPlugins.filter(
+            (allPlugin) =>
+              array.includes(allPlugin.uuid) &&
+              !allPlugin.internalPlugin &&
+              "PLUGIN_TYPE_PROVIDER_TOOL" !== allPlugin.pluginType,
           ),
-          s = t.map((e) => e.uuid);
+          mapped = filtered2.map((item) => item.uuid);
         await deleteSkillPluginBlobsForPlugins({
-          plugins: t,
+          plugins: filtered2,
         });
-        h((e) => e.filter((e) => !s.includes(e.id)));
-        f((e) => e.filter((e) => !s.includes(e.uuid)));
-        setUserPluginSettings((e = {}) => {
-          let s = {
-            ...e,
+        callback((items3) =>
+          items3.filter((item) => !mapped.includes(item.id)),
+        );
+        callback2((items3) =>
+          items3.filter((item) => !mapped.includes(item.uuid)),
+        );
+        setUserPluginSettings((previousUserPluginSettings = {}) => {
+          let result = {
+            ...previousUserPluginSettings,
           };
-          t.forEach((e) => {
-            [e.id, e.uuid].filter(Boolean).forEach((e) => {
-              delete s[e];
+          filtered2.forEach((item) => {
+            [item.id, item.uuid].filter(Boolean).forEach((item2) => {
+              delete result[item2];
             });
           });
-          return s;
+          return result;
         });
-        setEnabledPluginsMap((e = {}) => {
-          let s = {
-            ...e,
+        setEnabledPluginsMap((previousEnabledPluginsMap = {}) => {
+          let result = {
+            ...previousEnabledPluginsMap,
           };
-          t.forEach((e) => {
-            [e.id, e.uuid].filter(Boolean).forEach((e) => {
-              delete s[e];
+          filtered2.forEach((item) => {
+            [item.id, item.uuid].filter(Boolean).forEach((item2) => {
+              delete result[item2];
             });
           });
-          return s;
+          return result;
         });
-        setDeletedPluginIDs((e = []) => [...e, ...s]);
-        ew();
+        setDeletedPluginIDs((previousDeletedPluginIDs = []) => [
+          ...previousDeletedPluginIDs,
+          ...mapped,
+        ]);
+        callback4();
         scheduleSync();
       } finally {
-        $(false);
+        setFlag2(false);
       }
     },
-    ew = () => {
+    callback4 = () => {
       setIsBulkActionMode(false);
-      B(new Set());
+      setState(new Set());
     },
-    ek = [
+    items4 = [
       {
         id: "STORE",
         title: i18n._({
@@ -329,64 +364,64 @@ export function PluginManager({
         preSelectedPlugin,
         isEditMode,
         showPluginsStore,
-        ek,
+        ek: items4,
         setSelectedUUID,
-        Y,
-        H,
+        Y: text,
+        H: setText,
         setIsBulkActionMode,
         isBulkActionMode,
-        ef,
-        G,
-        B,
+        ef: filtered,
+        G: state,
+        B: setState,
         allPlugins,
         setEnabledPluginsMap,
-        ew,
+        ew: callback4,
         scheduleSync,
-        z,
-        W,
-        ej,
-        ee,
+        z: managed,
+        W: flag2,
+        ej: helper4,
+        ee: items2,
         el,
         enabledPluginsMap,
-        ec,
+        ec: helper2,
         userPluginSettings,
-        eu,
-        es,
-        ea,
-        et,
+        eu: helper3,
+        es: value3,
+        ea: value4,
+        et: value2,
       })}
       {renderPluginsManagerBackButton({
         selectedUUID,
         isEditMode,
         preSelectedPlugin,
-        ed,
+        ed: callback3,
         showPluginsStore,
-        er,
+        er: Component,
         allPlugins,
         setSelectedUUID,
         onCreatePlugin,
         onImportPlugin,
-        X,
+        X: setIsOpen,
         onLoginCloudSync,
-        h,
-        en,
-        f,
+        h: callback,
+        en: found,
+        f: callback2,
         setIsEditMode,
         scheduleSync,
         enabledPluginsMap,
-        E,
-        V,
+        E: chatRuntimeContext,
+        V: setFlag,
         setEnabledPluginsMap,
         chatFeatures,
         onShare,
-        W,
-        ei,
-        q,
+        W: flag2,
+        ei: helper,
+        q: flag,
       })}
       <SkillArchiveUploader
-        open={Q}
-        setOpen={X}
-        onInstalled={(e) => setSelectedUUID(e.uuid)}
+        open={isOpen}
+        setOpen={setIsOpen}
+        onInstalled={(event) => setSelectedUUID(event.uuid)}
       />
     </div>
   );

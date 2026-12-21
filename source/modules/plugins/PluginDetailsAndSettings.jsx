@@ -22,10 +22,12 @@ import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { SkillsSourceLinkView } from "../agents/SkillInstallationDialog.jsx";
+import { Column4 } from "../components/layout/Column.jsx";
+import { MutedCaptionParagraph } from "../components/text/Muted.jsx";
 var ToolboxSection6 = ToolboxSection6Import;
 let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
 let useUserPluginSettings = LocalState("useUserPluginSettings");
-let k = {
+let options = {
   toolbox_run_js: "JavaScript",
   toolbox_run_python: "Python",
 };
@@ -51,25 +53,29 @@ let _ = {
 };
 function PluginDetailsAndSettings({ plugin }) {
   let { i18n } = useLingui(),
-    [N, S] = UserMcpConnectionsHook(),
+    [items, callback] = UserMcpConnectionsHook(),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
     [enabledPluginsMap] = useEnabledPluginsMap({}),
-    [P, T] = React.useState("Overview"),
-    E = React.useMemo(
+    [text, setText] = React.useState("Overview"),
+    entries = React.useMemo(
       () => userPluginSettings?.[plugin.id] || {},
       [userPluginSettings, plugin.id],
     ),
-    A = async ({ url, authToken }) => {
-      await new Promise((e) => setTimeout(e, 1e3 * Math.random() + 1e3));
-      let s = new McpConnectorClient({
+    connectionTestFunction = async ({ url, authToken }) => {
+      await new Promise((resolve) =>
+        setTimeout(resolve, 1e3 * Math.random() + 1e3),
+      );
+      let mcpConnectorClient = new McpConnectorClient({
         url,
         authToken,
       });
-      await s.ping();
+      await mcpConnectorClient.ping();
     },
-    L = React.useMemo(() => getPluginFunctions(plugin), [plugin]),
-    D = plugin.mcpHttpPlugin ? N.find((t) => t.id === plugin.id) : null,
-    R = React.useMemo(
+    items2 = React.useMemo(() => getPluginFunctions(plugin), [plugin]),
+    value = plugin.mcpHttpPlugin
+      ? items.find((item) => item.id === plugin.id)
+      : null,
+    tabList = React.useMemo(
       () =>
         [
           "Overview",
@@ -90,35 +96,37 @@ function PluginDetailsAndSettings({ plugin }) {
                 plugin.userSettings ? "Settings" : null,
                 "AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null,
                 getPluginFunctions(plugin).find(
-                  (e) =>
-                    "mcp" === e.implementationType && !e.mcpDetails?.generated,
+                  (item) =>
+                    "mcp" === item.implementationType &&
+                    !item.mcpDetails?.generated,
                 )
                   ? "MCP Connector"
                   : null,
-                plugin.mcpHttpPlugin && D?.tools?.length ? "Tools" : null,
+                plugin.mcpHttpPlugin && value?.tools?.length ? "Tools" : null,
                 !plugin.mcpHttpPlugin ? "Functions" : null,
               ]),
         ]
           .filter(Boolean)
-          .map((t) => {
-            var s, a;
+          .map((item) => {
+            var items3, userPluginSetting;
             return {
-              id: t,
-              label: i18n._(_[t]),
+              id: item,
+              label: i18n._(_[item]),
               hasIndicator:
-                "Settings" === t &&
+                "Settings" === item &&
                 enabledPluginsMap[plugin.id]?.enabled &&
-                ((s = plugin.userSettings),
-                (a = userPluginSettings?.[plugin.id]),
-                !!s &&
-                  s.some((e) => {
-                    if (e.required && !a?.[e.name]) return true;
+                ((items3 = plugin.userSettings),
+                (userPluginSetting = userPluginSettings?.[plugin.id]),
+                !!items3 &&
+                  items3.some((item2) => {
+                    if (item2.required && !userPluginSetting?.[item2.name])
+                      return true;
                   })),
             };
           }),
-      [plugin, D, enabledPluginsMap, userPluginSettings, i18n],
+      [plugin, value, enabledPluginsMap, userPluginSettings, i18n],
     ),
-    M = R.find((e) => e.id === P) || R[0];
+    found = tabList.find((item) => item.id === text) || tabList[0];
   return (
     <div className="flex flex-col h-full min-h-0">
       <div className="shrink-0">
@@ -127,14 +135,14 @@ function PluginDetailsAndSettings({ plugin }) {
         ) : null}
         <TabBar
           data-element-id="plugins-settings-tab"
-          tabList={R}
-          selectedTab={M}
-          setSelectedTab={(e) => T(e.id)}
+          tabList={tabList}
+          selectedTab={found}
+          setSelectedTab={(value2) => setText(value2.id)}
           indicatorClassname="absolute top-[20px] end-0.5 bg-red-600 dark:bg-red-400 w-2 h-2 rounded-full"
         />
       </div>
       <div className="mt-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
-        {"Overview" === P ? (
+        {"Overview" === text ? (
           <div>
             {plugin.overviewMarkdown ? (
               <PluginOverview plugin={plugin} />
@@ -149,39 +157,39 @@ function PluginDetailsAndSettings({ plugin }) {
             )}
           </div>
         ) : null}
-        {"Settings" === P ? (
+        {"Settings" === text ? (
           <PluginUserSettingsForm
-            entries={E}
-            onSave={(t) => {
-              setUserPluginSettings((s) => ({
-                ...s,
-                [plugin.id]: t,
+            entries={entries}
+            onSave={(event) => {
+              setUserPluginSettings((previousUserPluginSettings) => ({
+                ...previousUserPluginSettings,
+                [plugin.id]: event,
               }));
             }}
-            userSettings={plugin.userSettings?.map((t) =>
+            userSettings={plugin.userSettings?.map((value2) =>
               PluginSettingTranslations({
                 i18n,
                 pluginID: plugin.id,
-                setting: t,
+                setting: value2,
               }),
             )}
           />
         ) : null}
-        {"Tools" === P && D ? (
+        {"Tools" === text && value ? (
           <ReactJsxRuntime.Fragment>
-            {D.tools?.length ? (
+            {value.tools?.length ? (
               <McpToolsList
-                tools={D.tools || []}
-                disabledToolNames={D.disabledToolNames || []}
-                onChange={(e) => {
-                  S((t) =>
-                    t.map((t) =>
-                      t.id === D.id
+                tools={value.tools || []}
+                disabledToolNames={value.disabledToolNames || []}
+                onChange={(event) => {
+                  callback((items3) =>
+                    items3.map((item) =>
+                      item.id === value.id
                         ? {
-                            ...t,
-                            disabledToolNames: e,
+                            ...item,
+                            disabledToolNames: event,
                           }
-                        : t,
+                        : item,
                     ),
                   );
                 }}
@@ -189,80 +197,80 @@ function PluginDetailsAndSettings({ plugin }) {
             ) : null}
           </ReactJsxRuntime.Fragment>
         ) : null}
-        {"Functions" === P ? (
+        {"Functions" === text ? (
           <div className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl mt-2">
             <div className="mb-4 text-sm">
               <Trans
                 id="8fB6mm"
                 values={{
-                  0: L.length,
+                  0: items2.length,
                 }}
               />
             </div>
-            {L.map((s) => (
+            {items2.map((item) => (
               <div
                 className="mt-2 flex items-center justify-start gap-2"
-                key={s.id}
+                key={item.id}
               >
-                {plugin.uuid === ToolboxSection6.f.uuid && k[s.id] ? (
+                {plugin.uuid === ToolboxSection6.f.uuid && options[item.id] ? (
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center">
-                    <NameView name={k[s.id]} />
+                    <NameView name={options[item.id]} />
                   </div>
                 ) : (
-                  <McpConnectorSettings type={s.implementationType} />
+                  <McpConnectorSettings type={item.implementationType} />
                 )}
-                <div className="font-medium text-sm">{s.name}</div>
+                <div className="font-medium text-sm">{item.name}</div>
               </div>
             ))}
           </div>
         ) : null}
-        {"MCP Connector" === P ? (
+        {"MCP Connector" === text ? (
           <div>
             <McpConnectorCredentialsForm
               credentials={{
-                connectorURL: E.MCP_CONNECTOR_URL,
-                connectorAuthToken: E.MCP_CONNECTOR_AUTH_TOKEN,
+                connectorURL: entries.MCP_CONNECTOR_URL,
+                connectorAuthToken: entries.MCP_CONNECTOR_AUTH_TOKEN,
               }}
-              setCredentials={(t) => {
-                setUserPluginSettings((s) => ({
-                  ...s,
+              setCredentials={(value2) => {
+                setUserPluginSettings((previousUserPluginSettings) => ({
+                  ...previousUserPluginSettings,
                   [plugin.id]: {
-                    ...(s[plugin.id] || {}),
-                    MCP_CONNECTOR_URL: t.connectorURL,
-                    MCP_CONNECTOR_AUTH_TOKEN: t.connectorAuthToken,
+                    ...(previousUserPluginSettings[plugin.id] || {}),
+                    MCP_CONNECTOR_URL: value2.connectorURL,
+                    MCP_CONNECTOR_AUTH_TOKEN: value2.connectorAuthToken,
                   },
                 }));
               }}
-              connectionTestFunction={A}
+              connectionTestFunction={connectionTestFunction}
             />
           </div>
         ) : null}
-        {"Auth" === P ? (
-          <div className="flex flex-col gap-4">
+        {"Auth" === text ? (
+          <Column4>
             {"AUTH_TYPE_OAUTH" !== plugin.authenticationType ||
             plugin.isServerPlugin ? null : (
               <ReactJsxRuntime.Fragment>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <MutedCaptionParagraph>
                   <Trans
                     id="18Bc3l"
                     components={{
                       0: <b />,
                     }}
                   />
-                </p>
+                </MutedCaptionParagraph>
                 <PluginOAuthCredentialsForm
                   getCallbackURL={getOAuthCallbackURL}
                   oauthCredentials={{
-                    clientID: E.PLUGIN_OAUTH_CLIENT_ID,
-                    clientSecret: E.PLUGIN_OAUTH_CLIENT_SECRET,
+                    clientID: entries.PLUGIN_OAUTH_CLIENT_ID,
+                    clientSecret: entries.PLUGIN_OAUTH_CLIENT_SECRET,
                   }}
-                  onUpdated={(t) => {
-                    setUserPluginSettings((s) => ({
-                      ...s,
+                  onUpdated={(event) => {
+                    setUserPluginSettings((previousUserPluginSettings) => ({
+                      ...previousUserPluginSettings,
                       [plugin.id]: {
-                        ...(s[plugin.id] || {}),
-                        PLUGIN_OAUTH_CLIENT_ID: t.clientID,
-                        PLUGIN_OAUTH_CLIENT_SECRET: t.clientSecret,
+                        ...(previousUserPluginSettings[plugin.id] || {}),
+                        PLUGIN_OAUTH_CLIENT_ID: event.clientID,
+                        PLUGIN_OAUTH_CLIENT_SECRET: event.clientSecret,
                       },
                     }));
                   }}
@@ -270,26 +278,31 @@ function PluginDetailsAndSettings({ plugin }) {
               </ReactJsxRuntime.Fragment>
             )}
             <PluginOAuthAuthentication plugin={plugin} />
-          </div>
+          </Column4>
         ) : null}
       </div>
     </div>
   );
 }
-let O = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks];
-let I = {
-  a: ({ node, inline, className, children, ...n }) => (
-    <a className={className} {...n} target="_blank" rel="noopener noreferrer">
+let remarkPlugins = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks];
+let components = {
+  a: ({ node, inline, className, children, ...rest }) => (
+    <a
+      className={className}
+      {...rest}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {children}
     </a>
   ),
 };
 function PluginSkillInstructions({ plugin }) {
-  let a = plugin?.skill?.body;
-  return a ? (
+  let body = plugin?.skill?.body;
+  return body ? (
     <div className="prose prose-sm dark:prose-invert max-w-full bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
-      <MathRenderer remarkPlugins={O} components={I}>
-        {a}
+      <MathRenderer remarkPlugins={remarkPlugins} components={components}>
+        {body}
       </MathRenderer>
     </div>
   ) : (
@@ -299,35 +312,35 @@ function PluginSkillInstructions({ plugin }) {
   );
 }
 function PluginSkillOverview({ plugin }) {
-  let a = plugin?.skill || {};
+  let skill = plugin?.skill || {};
   return (
     <section className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
       <div className="text-sm prose prose-sm dark:prose-invert max-w-full">
-        {a.description ? (
-          <p className="whitespace-pre-wrap">{a.description}</p>
+        {skill.description ? (
+          <p className="whitespace-pre-wrap">{skill.description}</p>
         ) : (
           <p className="italic text-slate-500 dark:text-slate-400">
             <Trans id="nsi5FV" />
           </p>
         )}
       </div>
-      {a.compatibility || a.sourceURL ? (
+      {skill.compatibility || skill.sourceURL ? (
         <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
-          {a.compatibility ? (
+          {skill.compatibility ? (
             <div className="flex gap-2 sm:col-span-2">
               <dt className="font-semibold">
                 <Trans id="Na6zmY" />
               </dt>
-              <dd>{a.compatibility}</dd>
+              <dd>{skill.compatibility}</dd>
             </div>
           ) : null}
-          {a.sourceURL ? (
+          {skill.sourceURL ? (
             <div className="flex gap-2 sm:col-span-2 min-w-0">
               <dt className="font-semibold shrink-0">
                 <Trans id="wdxz7K" />
               </dt>
               <dd className="min-w-0 flex-1">
-                <SkillsSourceLinkView sourceURL={a.sourceURL} />
+                <SkillsSourceLinkView sourceURL={skill.sourceURL} />
               </dd>
             </div>
           ) : null}

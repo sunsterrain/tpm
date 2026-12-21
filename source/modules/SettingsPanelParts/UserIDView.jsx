@@ -1,71 +1,73 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { InlineErrorMessage } from "../ui/InlineErrorMessage.jsx";
 import * as React from "react";
-import { tS } from "../SettingsPanel.jsx";
+import { messageFWsBTs } from "../SettingsPanel.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AdminLimitsProgressListView } from "./AdminLimitsProgressListView.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
 export function UserIDView({ userID }) {
-  let { data, loading, error, refresh } = (({ userID: e } = {}) => {
-      let t = e
-          ? `/api/hosted/usage-limit-progress?userID=${encodeURIComponent(e)}`
+  let { data, loading, error, refresh } = (({ userID: userID2 } = {}) => {
+      let url = userID2
+          ? `/api/hosted/usage-limit-progress?userID=${encodeURIComponent(userID2)}`
           : "/api/hosted-users/usage-limit-progress",
-        [s, l] = React.useState(null),
-        [i, n] = React.useState(true),
-        [r, d] = React.useState(""),
-        o = React.useCallback(async () => {
-          n(true);
-          d("");
+        [state, setState] = React.useState(null),
+        [flag, setFlag] = React.useState(true),
+        [text, setText] = React.useState(""),
+        callback = React.useCallback(async () => {
+          setFlag(true);
+          setText("");
           try {
-            let e = await fetch(t);
-            if (!e.ok) {
-              let t = await e.json().catch(() => ({}));
-              d(t.userMessage || i18n._(tS));
+            let response = await fetch(url);
+            if (!response.ok) {
+              let value = await response.json().catch(() => ({}));
+              setText(value.userMessage || i18n._(messageFWsBTs));
               return;
             }
-            let s = await e.json();
-            if (!Array.isArray(s?.entities)) throw Error(i18n._(tS));
-            l(s);
-          } catch (e) {
-            d(i18n._(tS));
-            console.error(e);
+            let data2 = await response.json();
+            if (!Array.isArray(data2?.entities))
+              throw Error(i18n._(messageFWsBTs));
+            setState(data2);
+          } catch (error2) {
+            setText(i18n._(messageFWsBTs));
+            console.error(error2);
           } finally {
-            n(false);
+            setFlag(false);
           }
-        }, [t]);
+        }, [url]);
       React.useEffect(() => {
-        o();
-      }, [o]);
+        callback();
+      }, [callback]);
       return {
-        data: s,
-        loading: i,
-        error: r,
-        refresh: o,
+        data: state,
+        loading: flag,
+        error: text,
+        refresh: callback,
       };
     })({
       userID,
     }),
-    d = data?.entities.length > 0;
+    matches = data?.entities.length > 0;
   return (
-    <div className="space-y-2">
+    <Stack2>
       {error ? <InlineErrorMessage message={error} /> : null}
       {loading && !data ? (
         <div className="my-10 flex items-center justify-center">
           <LoadingSpinner />
         </div>
       ) : null}
-      {data && d ? (
+      {data && matches ? (
         <AdminLimitsProgressListView
           entities={data.entities}
           loading={loading}
           onRefresh={refresh}
         />
       ) : null}
-      {data && !d ? (
+      {data && !matches ? (
         <div className="py-8 text-center text-sm text-slate-600 dark:text-slate-300">
           {userID ? <Trans id="2DlS4f" /> : <Trans id="4ciclj" />}
         </div>
       ) : null}
-    </div>
+    </Stack2>
   );
 }

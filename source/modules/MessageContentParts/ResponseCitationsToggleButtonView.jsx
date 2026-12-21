@@ -2,47 +2,46 @@ import * as React from "react";
 import "../MessageContent.jsx";
 import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Trans } from "@lingui/react";
+import { ResponseCitationsToggleButton } from "../components/layout/ResponseCitationsToggleButton.jsx";
+import { ResponseCitationsList } from "../components/layout/ResponseCitationsList.jsx";
+import { ResponseCitationsLink } from "../components/links/ResponseCitationsLink.jsx";
 export function ResponseCitationsToggleButtonView({ citations }) {
-  let [s, a] = React.useState(false);
+  let [isOpen, setIsOpen] = React.useState(false);
   return (
-    <details open={s} className="text-slate-900 dark:text-white mb-1 text-sm">
-      <summary
-        data-element-id="response-citations-toggle-button"
-        onClick={(e) => {
-          e.preventDefault();
-          a((e) => !e);
+    <details
+      open={isOpen}
+      className="text-slate-900 dark:text-white mb-1 text-sm"
+    >
+      <ResponseCitationsToggleButton
+        onClick={(event) => {
+          event.preventDefault();
+          setIsOpen((previousIsOpen) => !previousIsOpen);
         }}
-        className="dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 cursor-pointer inline-flex px-2 py-1 rounded-md border border-slate-400 dark:border-slate-600 transition-colors gap-2 items-center justify-center"
       >
         <span>
           <Trans id="u7yVRn" />
         </span>
         <span
-          className={`transition-transform transform ${s ? "rotate-0" : "-rotate-90"}`}
+          className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}
         >
           ▼
         </span>
-      </summary>
-      <div
-        data-element-id="response-citations-list"
-        className="mt-1 border-s-2 ps-4 pt-2 space-y-1"
-      >
-        {citations.map((e, n) => (
-          <div className="flex items-center space-x-2" key={n}>
-            <div className="text-gray-700 dark:text-gray-300">{n + 1}:</div>
-            <a
-              data-element-id="response-citations-link"
-              data-element-key={e.url}
-              href={IsHttpUrl(e.url) ? e.url : void 0}
+      </ResponseCitationsToggleButton>
+      <ResponseCitationsList>
+        {citations.map((citation, index) => (
+          <div className="flex items-center space-x-2" key={index}>
+            <div className="text-gray-700 dark:text-gray-300">{index + 1}:</div>
+            <ResponseCitationsLink
+              data-element-key={citation.url}
+              href={IsHttpUrl(citation.url) ? citation.url : void 0}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-600 dark:text-slate-400 text-sm hover:underline hover:!text-blue-500"
             >
-              {e.title}
-            </a>
+              {citation.title}
+            </ResponseCitationsLink>
           </div>
         ))}
-      </div>
+      </ResponseCitationsList>
     </details>
   );
 }

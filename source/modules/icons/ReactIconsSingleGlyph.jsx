@@ -1,6 +1,6 @@
 import { GenIcon } from "react-icons";
 import "react/jsx-runtime";
-export function ReactIconsSingleGlyph(e) {
+export function ReactIconsSingleGlyph(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -23,7 +23,7 @@ export function ReactIconsSingleGlyph(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 function RawContentPreview({ rawContent, style }) {
   return (

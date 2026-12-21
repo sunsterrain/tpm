@@ -18,50 +18,50 @@ export function OpenAISpeechPlayer({
   speechSettings,
   useOrgEndpoint,
 }) {
-  let { _: s } = useLingui(),
+  let { _: _ } = useLingui(),
     [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(
       OPENAI_SPEECH_VOICES[0],
     ),
     [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel("tts-1"),
     [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1),
-    h = useChatRuntimeContext(),
-    { chatFeatures } = h.serverHostConfig,
+    chatRuntimeContext = useChatRuntimeContext(),
+    { chatFeatures } = chatRuntimeContext.serverHostConfig,
     { getProviderSettingsByID } = ProviderSettingsHook(),
-    b = getProviderSettingsByID("openai")?.apiKey;
+    apiKey = getProviderSettingsByID("openai")?.apiKey;
   return (
     <FetchedAudioPlayer
       onCancelled={onCancelled}
       onRefused={onRefused}
       fetchAudio={() => {
-        let t = {
+        let value = {
           model: speechSettings?.openAISpeechModel ?? openAISpeechModel,
           input: content,
           voice: speechSettings?.openAISpeechVoice ?? openAISpeechVoice,
           speed: Number(speechSettings?.openAISpeechSpeed ?? openAISpeechSpeed),
         };
         return useOrgEndpoint ||
-          (h.serverHostConfig?.managed &&
-            h.serverHostConfig?.hasOpenAIAPIKey &&
+          (chatRuntimeContext.serverHostConfig?.managed &&
+            chatRuntimeContext.serverHostConfig?.hasOpenAIAPIKey &&
             isChatFeatureEnabled(
               "useOpenAITextToSpeech",
-              h.serverHostConfig?.chatFeatures,
+              chatRuntimeContext.serverHostConfig?.chatFeatures,
             ) &&
-            !h.serverHostConfig?.requireLicenseKey)
+            !chatRuntimeContext.serverHostConfig?.requireLicenseKey)
           ? fetch("/api/hosted/voice/openai", {
               method: "POST",
-              body: JSON.stringify(t),
+              body: JSON.stringify(value),
             })
-          : b
+          : apiKey
             ? fetch("https://api.openai.com/v1/audio/speech", {
                 method: "POST",
                 headers: {
-                  Authorization: `Bearer ${b}`,
+                  Authorization: `Bearer ${apiKey}`,
                   "Content-Type": "application/json",
                 },
-                body: JSON.stringify(t),
+                body: JSON.stringify(value),
               })
             : {
-                errorMessage: s({
+                errorMessage: _({
                   id: "BLqwK7",
                 }),
               };

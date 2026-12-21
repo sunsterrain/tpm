@@ -5,14 +5,12 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { EntityView } from "./EntityView.jsx";
 import { EntityRuleView } from "./EntityRuleView.jsx";
+import { AdminLimitsProgressList } from "../components/tables/AdminLimitsProgressList.jsx";
 export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
-  let { _: i } = useLingui();
+  let { _: _ } = useLingui();
   return (
     <div className="overflow-x-auto">
-      <table
-        data-element-id="admin-limits-progress-list"
-        className="w-full min-w-[540px] divide-y divide-slate-900/10 dark:divide-white/10"
-      >
+      <AdminLimitsProgressList>
         <thead>
           <tr>
             <th
@@ -37,10 +35,10 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
                   disabled={loading}
                   icon={RefreshIcon}
                   iconClassName={loading ? "animate-spin" : ""}
-                  tooltipContent={i({
+                  tooltipContent={_({
                     id: "_zZIA3",
                   })}
-                  aria-label={i({
+                  aria-label={_({
                     id: "_zZIA3",
                   })}
                   size="small"
@@ -59,29 +57,29 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
             </th>
           </tr>
         </thead>
-        {entities.map((e) => {
-          let rules = e.rules;
+        {entities.map((entity) => {
+          let rules = entity.rules;
           return (
             <tbody
               data-element-id="admin-limits-progress-item"
-              data-element-key={e.id}
-              key={e.id}
+              data-element-key={entity.id}
+              key={entity.id}
             >
-              <EntityView entity={e} />
-              {rules.map((a, l) => (
+              <EntityView entity={entity} />
+              {rules.map((rule, index) => (
                 <EntityRuleView
-                  entity={e}
-                  rule={a}
+                  entity={entity}
+                  rule={rule}
                   isFirstOfMetric={
-                    0 === l || rules[l - 1].limitBy !== a.limitBy
+                    0 === index || rules[index - 1].limitBy !== rule.limitBy
                   }
-                  key={a.id}
+                  key={rule.id}
                 />
               ))}
             </tbody>
           );
         })}
-      </table>
+      </AdminLimitsProgressList>
     </div>
   );
 }

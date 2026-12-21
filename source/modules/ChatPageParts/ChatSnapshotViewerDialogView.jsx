@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
-import { ar } from "../ChatPage.jsx";
+import { messageFWsBTs2 } from "../ChatPage.jsx";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { SnapshotErrorTranslations } from "../i18n/SnapshotErrorTranslations.jsx";
@@ -12,6 +12,8 @@ import JsCookieJsCookie from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { CharacterSummary } from "./CharacterSummary.jsx";
+import { MutedSmallParagraph } from "../components/text/Muted.jsx";
+import { DesktopOnlyText, MobileOnlyText } from "../components/text/Text.jsx";
 export function ChatSnapshotViewerDialogView({
   open,
   setOpen,
@@ -19,49 +21,54 @@ export function ChatSnapshotViewerDialogView({
   snapshotID,
   onRestore,
 }) {
-  let [i, r] = React.useState(false),
-    [l, o] = React.useState(null),
-    [d, c] = React.useState(null);
+  let [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [state2, setState2] = React.useState(null);
   React.useEffect(() => {
     open &&
       chatID &&
       snapshotID &&
       (async () => {
         try {
-          r(true);
-          o("");
-          c(null);
-          let e = JsCookieJsCookie.get("typingmindcloud_token"),
-            t = isAnonymousCloudUser() ? "" : resolveApiOrigin(),
-            n = await fetch(
-              t + `/api/sync-v2/chats/${chatID}/snapshots/${snapshotID}`,
+          setFlag(true);
+          setState("");
+          setState2(null);
+          let value = JsCookieJsCookie.get("typingmindcloud_token"),
+            text = isAnonymousCloudUser() ? "" : resolveApiOrigin(),
+            response = await fetch(
+              text + `/api/sync-v2/chats/${chatID}/snapshots/${snapshotID}`,
               {
                 headers: {
                   "Content-Type": "application/json",
-                  Authorization: "Bearer " + e,
+                  Authorization: "Bearer " + value,
                 },
               },
             );
-          if (n.status >= 400) {
-            let e = await n.json(),
-              t = SnapshotErrorTranslations(e.error);
-            if (t) return void o(i18n._(t));
-            o(e.userMessage || i18n._(ar));
+          if (response.status >= 400) {
+            let data = await response.json(),
+              SnapshotErrorTranslationsResult = SnapshotErrorTranslations(
+                data.error,
+              );
+            if (SnapshotErrorTranslationsResult)
+              return void setState(i18n._(SnapshotErrorTranslationsResult));
+            setState(data.userMessage || i18n._(messageFWsBTs2));
             return;
           }
-          if (!n.ok) return void o(i18n._(ar));
-          let i = await n.json();
-          c(i.snapshot);
+          if (!response.ok) return void setState(i18n._(messageFWsBTs2));
+          let data2 = await response.json();
+          setState2(data2.snapshot);
         } catch (error) {
-          o(i18n._(ar));
+          setState(i18n._(messageFWsBTs2));
           console.error(error);
         } finally {
-          r(false);
+          setFlag(false);
         }
       })();
   }, [open, chatID, snapshotID]);
-  let u = d?.data,
-    m = d?.createdAt ? new Date(d.createdAt).toLocaleString() : "";
+  let data3 = state2?.data,
+    text2 = state2?.createdAt
+      ? new Date(state2.createdAt).toLocaleString()
+      : "";
   return (
     <AppDialog
       data-element-id="chat-snapshot-viewer-dialog"
@@ -77,9 +84,7 @@ export function ChatSnapshotViewerDialogView({
             <h2 className="text-lg font-semibold">
               <Trans id="VQlqd2" />
             </h2>
-            {m ? (
-              <p className="text-sm text-slate-500 dark:text-slate-400">{m}</p>
-            ) : null}
+            {text2 ? <MutedSmallParagraph>{text2}</MutedSmallParagraph> : null}
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <ThemedButton
@@ -88,18 +93,18 @@ export function ChatSnapshotViewerDialogView({
               onClick={() => {
                 setOpen(false);
                 setTimeout(() => {
-                  onRestore(u);
+                  onRestore(data3);
                 }, 300);
               }}
-              disabled={!u}
+              disabled={!data3}
             >
               <RefreshIcon className="w-4 h-4" />
-              <span className="hidden sm:inline">
+              <DesktopOnlyText>
                 <Trans id="EHhaDa" />
-              </span>
-              <span className="sm:hidden">
+              </DesktopOnlyText>
+              <MobileOnlyText>
                 <Trans id="9UQ730" />
-              </span>
+              </MobileOnlyText>
             </ThemedButton>
             <ThemedButton
               data-element-id="chat-snapshot-viewer-close-button"
@@ -112,16 +117,16 @@ export function ChatSnapshotViewerDialogView({
           </div>
         </div>
         <div className="flex-1 overflow-y-auto mt-4">
-          {i ? (
+          {flag ? (
             <div className="flex items-center justify-center py-16">
               <LoadingSpinner className="w-6 h-6 text-slate-500" />
             </div>
-          ) : l ? (
+          ) : state ? (
             <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
-              <p className="text-sm text-red-500">{l}</p>
+              <p className="text-sm text-red-500">{state}</p>
             </div>
-          ) : u ? (
-            <CharacterSummary chat={u} showThinkingBlock={true} />
+          ) : data3 ? (
+            <CharacterSummary chat={data3} showThinkingBlock={true} />
           ) : null}
         </div>
       </div>

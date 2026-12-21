@@ -25,79 +25,86 @@ export function createConversationActions() {
       { i18n } = useLingui(),
       { chatFeatures } = useChatRuntimeContext().serverHostConfig,
       { renderShortcut } = useShortcutRenderer(),
-      o = {
+      options = {
         ...keyboardShortcuts,
         ...keyboardShortcuts4,
       },
-      d = {
+      options2 = {
         "new-chat": "newChat",
         regenerate: "regenerate",
       };
     useKeyboardShortcut(
-      `mod+alt+${o.newChat}`,
-      (e) => {
-        e.preventDefault();
-        m("new-chat");
+      `mod+alt+${options.newChat}`,
+      (event) => {
+        event.preventDefault();
+        callback("new-chat");
       },
       {
-        enabled: !!o.newChat,
+        enabled: !!options.newChat,
         enableOnFormTags: true,
         preventDefault: true,
       },
     );
     useKeyboardShortcut(
-      `mod+alt+${o.regenerate}`,
+      `mod+alt+${options.regenerate}`,
       () => {
-        m("regenerate");
+        callback("regenerate");
       },
       {
-        enabled: !!o.regenerate,
+        enabled: !!options.regenerate,
         enableOnFormTags: true,
         preventDefault: true,
       },
     );
     useKeyboardShortcut(
-      `mod+alt+${o.search}`,
+      `mod+alt+${options.search}`,
       () => {
-        m("prompts");
+        callback("prompts");
       },
       {
-        enabled: !!o.search,
+        enabled: !!options.search,
         enableOnFormTags: true,
         preventDefault: true,
       },
     );
-    let c = messages[messages.length - 1]?.content,
-      u = ((e) => {
-        if (!e) return false;
-        let t = /^((\d+\. )|([\*-] )).+/gm;
-        return e.split("\n").filter((e) => t.test(e)).length >= 3;
-      })(Array.isArray(c) ? c.find((e) => "text" === e.type)?.text : c),
-      m = (e) =>
-        "regenerate" === e
+    let content = messages[messages.length - 1]?.content,
+      value = ((text) => {
+        if (!text) return false;
+        let value2 = /^((\d+\. )|([\*-] )).+/gm;
+        return text.split("\n").filter((item) => value2.test(item)).length >= 3;
+      })(
+        Array.isArray(content)
+          ? content.find((item) => "text" === item.type)?.text
+          : content,
+      ),
+      callback = (value2) =>
+        "regenerate" === value2
           ? (trackVercelEvent("action-buttons", {
               type: "regenerate",
             }),
             onRegenerate())
-          : "new-chat" === e
+          : "new-chat" === value2
             ? (trackVercelEvent("action-buttons", {
                 type: "new-chat",
               }),
               onNewChatRequested())
-            : "list-more" === e && u
+            : "list-more" === value2 && value
               ? (trackVercelEvent("action-buttons", {
                   type: "list-more",
                 }),
                 appendReplyAndSubmit("List some more"))
               : void 0,
-      x = compactMessageActions
+      sorted = compactMessageActions
         .filter(
-          (e) =>
-            !!isChatFeatureEnabled(`actionButtons.${e.id}`, chatFeatures) &&
-            ("list-more" !== e.id || !!u),
+          (compactMessageAction) =>
+            !!isChatFeatureEnabled(
+              `actionButtons.${compactMessageAction.id}`,
+              chatFeatures,
+            ) &&
+            ("list-more" !== compactMessageAction.id || !!value),
         )
-        .sort((e, t) =>
-          "regenerate" === e.id ? 1 : "regenerate" === t.id ? -1 : 0,
+        .sort((left, right) =>
+          "regenerate" === left.id ? 1 : "regenerate" === right.id ? -1 : 0,
         );
     return !isChatFeatureEnabled("actionButtons", chatFeatures) ||
       messages.length <= 1 ? null : (
@@ -105,33 +112,35 @@ export function createConversationActions() {
         id="elements-in-action-buttons"
         className="text-center w-full flex items-center justify-end gap-1"
       >
-        {x.map((e) => (
+        {sorted.map((item) => (
           <button
-            aria-label={i18n._(messageActionLabels[e.label])}
-            onClick={() => m(e.id)}
-            data-element-id={e.dataElementID || e.id}
-            data-element-key={e.id}
+            aria-label={i18n._(messageActionLabels[item.label])}
+            onClick={() => callback(item.id)}
+            data-element-id={item.dataElementID || item.id}
+            data-element-key={item.id}
             className={joinClassNames(
-              e.buttonStyle ||
+              item.buttonStyle ||
                 "dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
               "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg h-9 transition-all group font-semibold text-xs",
             )}
-            key={e.id}
+            key={item.id}
           >
             <span
               data-tooltip-id="global"
               data-tooltip-content={
-                i18n._(messageActionLabels[e.label]) +
-                (o[d[e.id]] ? ` (${renderShortcut(d[e.id])})` : "")
+                i18n._(messageActionLabels[item.label]) +
+                (options[options2[item.id]]
+                  ? ` (${renderShortcut(options2[item.id])})`
+                  : "")
               }
               className="w-9 aspect-square @[640px]/chat-composer:hidden flex items-center justify-center"
             >
-              <e.icon className="w-[18px] h-[18px] transition-all" />
+              <item.icon className="w-[18px] h-[18px] transition-all" />
             </span>
             <span className="ps-2.5 pe-3.5 w-auto aspect-auto hidden @[640px]/chat-composer:flex items-center justify-center">
-              <e.icon className="w-[18px] h-[18px] transition-all" />
+              <item.icon className="w-[18px] h-[18px] transition-all" />
               <span className="inline-block antialiased ms-1.5 text-center text-sm font-semibold leading-5">
-                {i18n._(messageActionLabels[e.label])}
+                {i18n._(messageActionLabels[item.label])}
               </span>
             </span>
           </button>

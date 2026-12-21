@@ -31,30 +31,34 @@ import {
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { ChatItemSelectPanel } from "../../components/layout/ChatItemSelectPanel.jsx";
+import { ChatItemSelectCheckbox } from "../../components/forms/ChatItemSelectCheckbox.jsx";
+import { ChatItemTagsList } from "../../components/layout/ChatItemTagsList.jsx";
+import { ChatItemTagButton } from "../../components/buttons/ChatItemTagButton.jsx";
 export function renderChatItemSelectPanel({
   selected,
   chat,
-  S,
+  S: S10,
   onSelect,
-  z,
+  z: value,
   thin,
   loading,
   onCheck,
   checked,
   overrideBotAvatarURL,
   fallbackAvatarURL,
-  A,
-  M,
-  R,
-  U,
-  I,
+  A: A10,
+  M: M10,
+  R: R10,
+  U: U10,
+  I: I10,
   highlightedTitle,
   syncFailureReason,
-  F,
+  F: F10,
   onDelete,
-  P,
+  P: P10,
   onUnarchive,
-  D,
+  D: D10,
   onOpenTagsPopup,
   onMoveToFolder,
   onDuplicate,
@@ -70,15 +74,15 @@ export function renderChatItemSelectPanel({
       data-element-id={`${selected ? "selected" : "custom"}-chat-item`}
       data-element-key={chat.id}
       onClick={() => {
-        S || onSelect?.(chat);
+        S10 || onSelect?.(chat);
       }}
       className={joinClassNames(
-        (({ selected: e }) =>
-          "always-dark" === z
-            ? e
+        (({ selected: selected2 }) =>
+          "always-dark" === value
+            ? selected2
               ? "bg-white/20 text-white"
               : "text-white pointer-fine:hover:bg-white/10 sm:active:bg-white/20"
-            : e
+            : selected2
               ? "bg-slate-900/15 text-slate-900 dark:bg-white/20 dark:text-white"
               : "pointer-fine:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:text-white pointer-fine:dark:hover:bg-white/10 sm:dark:active:bg-white/20")(
           {
@@ -90,10 +94,10 @@ export function renderChatItemSelectPanel({
       )}
       role="button"
       tabIndex="0"
-      onKeyDown={(e) => {
-        if ("Enter" === e.key || " " === e.key) {
-          e.preventDefault();
-          e.currentTarget?.click();
+      onKeyDown={(event) => {
+        if ("Enter" === event.key || " " === event.key) {
+          event.preventDefault();
+          event.currentTarget?.click();
         }
       }}
     >
@@ -107,26 +111,20 @@ export function renderChatItemSelectPanel({
           <LoadingSpinner />
         </div>
       ) : onCheck ? (
-        <div
-          data-element-id="chat-item-select-panel"
-          className={""}
-          onClick={(e) => e.stopPropagation()}
-        >
+        <ChatItemSelectPanel onClick={(event) => event.stopPropagation()}>
           <div
             data-element-id="chat-item-select-button"
-            onClick={(t) => onCheck(chat, t)}
+            onClick={(event) => onCheck(chat, event)}
           >
             <div className="pointer-events-none">
-              <input
-                data-element-id="chat-item-select-checkbox"
+              <ChatItemSelectCheckbox
                 type="checkbox"
                 checked={checked}
                 onChange={() => {}}
-                className="w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
               />
             </div>
           </div>
-        </div>
+        </ChatItemSelectPanel>
       ) : thin ? null : (
         <div className="text-gray-300 flex-shrink-0">
           {chat.character?.avatarURL ? (
@@ -150,33 +148,33 @@ export function renderChatItemSelectPanel({
       )}
       <div className="flex flex-col gap-y-1 text-start w-full min-w-0">
         <div className="justify-center items-center gap-2.5 flex">
-          {S ? (
+          {S10 ? (
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="chat-item-title-textarea"
               dir="auto"
               type="text"
-              ref={A}
-              value={M}
-              onMouseDown={(e) => {
-                e.stopPropagation();
+              ref={A10}
+              value={M10}
+              onMouseDown={(event) => {
+                event.stopPropagation();
               }}
-              onTouchStart={(e) => {
-                e.stopPropagation();
+              onTouchStart={(event) => {
+                event.stopPropagation();
               }}
-              onKeyDown={(e) => {
-                e.stopPropagation();
-                if ("Enter" === e.key) {
-                  e.preventDefault();
-                  R();
+              onKeyDown={(event) => {
+                event.stopPropagation();
+                if ("Enter" === event.key) {
+                  event.preventDefault();
+                  R10();
                 }
-                if ("Escape" === e.key) {
-                  e.preventDefault();
-                  U();
+                if ("Escape" === event.key) {
+                  event.preventDefault();
+                  U10();
                 }
               }}
-              onChange={(e) => I(e.target.value)}
+              onChange={(event) => I10(event.target.value)}
               className={joinClassNames(
-                "always-dark" === z
+                "always-dark" === value
                   ? "text-white bg-gray-900"
                   : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
                 "text-base sm:text-sm font-medium rounded px-0.5 py-px border-0 ring-2 ring-blue-600 focus:ring-2 w-full",
@@ -191,7 +189,7 @@ export function renderChatItemSelectPanel({
               )}
             >
               {highlightedTitle ||
-                M ||
+                M10 ||
                 i18n._({
                   id: "q2-WzE",
                 })}
@@ -201,20 +199,20 @@ export function renderChatItemSelectPanel({
             <span
               className="flex-shrink-0 text-red-500"
               role="img"
-              aria-label={F()}
+              aria-label={F10()}
               data-tooltip-id="global"
-              data-tooltip-content={F()}
+              data-tooltip-content={F10()}
             >
               <WarningTriangleIcon className="w-4 h-4" />
             </span>
           ) : null}
           <div className="justify-start items-center gap-1.5 flex">
-            {S ? (
+            {S10 ? (
               <div className="flex items-center justify-center gap-x-0.5">
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-confirm-button"
                   icon={CheckIcon}
-                  onClick={R}
+                  onClick={R10}
                   size="small"
                   aria-label={i18n._({
                     id: "WADQsp",
@@ -223,7 +221,7 @@ export function renderChatItemSelectPanel({
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-cancel-button"
                   icon={CloseIcon}
-                  onClick={U}
+                  onClick={U10}
                   size="small"
                   aria-label={i18n._({
                     id: "ifkrYE",
@@ -233,7 +231,7 @@ export function renderChatItemSelectPanel({
             ) : (
               <div
                 data-element-id="chat-item-actions-panel"
-                onClick={(e) => e.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
               >
                 <Menu as={React.Fragment}>
                   {({ open }) => (
@@ -245,7 +243,7 @@ export function renderChatItemSelectPanel({
                         data-element-id="chat-item-delete-button"
                         onConfirmed={() => onDelete(chat.id)}
                         className={joinClassNames(
-                          "always-dark" === z
+                          "always-dark" === value
                             ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                             : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                           "pointer-fine:opacity-0 pointer-fine:w-0 flex items-center justify-center p-1 rounded-md text-sm leading-none cursor-default transition-all pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
@@ -282,9 +280,9 @@ export function renderChatItemSelectPanel({
                                   id: "Uh3UT-",
                                 })
                           }
-                          onClick={P}
+                          onClick={P10}
                           className={joinClassNames(
-                            "always-dark" === z
+                            "always-dark" === value
                               ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                               : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                             "flex items-center justify-center aspect-square p-1 hover:bg-white/20 rounded-md cursor-default flex-shrink-0",
@@ -306,7 +304,7 @@ export function renderChatItemSelectPanel({
                           id: "t-yDOf",
                         })}
                         className={joinClassNames(
-                          "always-dark" === z
+                          "always-dark" === value
                             ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                             : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                           "pointer-fine:opacity-0 pointer-fine:w-0 flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
@@ -353,7 +351,7 @@ export function renderChatItemSelectPanel({
                               <MenuItem>
                                 <button
                                   data-element-id="edit-title-button"
-                                  onClick={D}
+                                  onClick={D10}
                                   className={joinClassNames(
                                     "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
                                     "cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md px-2 py-2 text-sm",
@@ -478,38 +476,34 @@ export function renderChatItemSelectPanel({
           <div className="flex items-center justify-between gap-x-1.5">
             {chat.tags?.length ? (
               <div className="flex-1 w-full min-w-0 h-5">
-                <div
-                  data-element-id="chat-item-tags-list"
+                <ChatItemTagsList
                   style={{
                     scrollbarWidth: "none",
                     msOverflowStyle: "none",
                   }}
-                  className="flex items-center text-xs text-gray-400 font-normal space-x-1 overflow-x-auto"
                 >
-                  {chat.tags.map((e, t) => (
-                    <React.Fragment key={e.id}>
-                      <button
-                        data-element-id="chat-item-tag-button"
-                        data-element-key={e.id}
-                        onClick={(t) => {
-                          t.stopPropagation();
-                          onSelectTag(e);
+                  {chat.tags.map((tag, index) => (
+                    <React.Fragment key={tag.id}>
+                      <ChatItemTagButton
+                        data-element-key={tag.id}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onSelectTag(tag);
                         }}
                         style={{
-                          backgroundColor: nameToHexColor(e.name),
+                          backgroundColor: nameToHexColor(tag.name),
                         }}
-                        className="cursor-default text-white text-xs px-1 py-[2px] rounded whitespace-nowrap hover:opacity-70"
                       >
-                        {e.name}
-                      </button>
+                        {tag.name}
+                      </ChatItemTagButton>
                     </React.Fragment>
                   ))}
-                </div>
+                </ChatItemTagsList>
               </div>
             ) : null}
             <div
               className={joinClassNames(
-                "always-dark" === z
+                "always-dark" === value
                   ? "text-white/70"
                   : "text-slate-900/70 dark:text-white/70",
                 "min-w-0 flex gap-x-0.5 items-center justify-between text-xs font-normal",

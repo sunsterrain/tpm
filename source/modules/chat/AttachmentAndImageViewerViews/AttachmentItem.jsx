@@ -8,67 +8,72 @@ import { joinClassNames, formatBytes } from "../../ChatUtilities.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { AttachmentViewButton } from "../../components/buttons/AttachmentViewButton.jsx";
+import { AttachmentNameInput } from "../../components/forms/AttachmentNameInput.jsx";
+import { AttachmentRenameButton } from "../../components/buttons/AttachmentRenameButton.jsx";
+import { AttachmentDownloadButton } from "../../components/buttons/AttachmentDownloadButton.jsx";
+import { AttachmentPasteAsTextButton } from "../../components/buttons/AttachmentPasteAsTextButton.jsx";
+import { AttachmentRemoveButton } from "../../components/buttons/AttachmentRemoveButton.jsx";
 export function renderAttachmentItem({
   attachmentFile,
-  $,
+  $: $10,
   fullWidth,
-  C,
+  C: C10,
   loading,
-  F,
+  F: F10,
   ProgressNameView,
   uploadProgress,
-  V,
-  R,
+  V: V10,
+  R: R10,
   onViewAttachment,
   error,
-  j,
-  P,
-  D,
+  j: value,
+  P: P10,
+  D: D10,
   inputRef,
-  T,
-  O,
-  G,
-  Z,
+  T: T10,
+  O: O10,
+  G: G10,
+  Z: Z10,
   onRename,
-  K,
+  K: K10,
   showDownload,
-  X,
+  X: X10,
   blobURL,
   showPasteAsText,
   onPasteAsText,
-  z,
-  H,
+  z: value2,
+  H: H10,
   showEstimatedCost,
-  Y,
+  Y: Y10,
   showError,
   onRemove,
 }) {
   return (
     <div
       data-element-id="attachment-item"
-      data-element-key={attachmentFile.id || $.localBlobID}
+      data-element-key={attachmentFile.id || $10.localBlobID}
       className={joinClassNames(
         "group/attachment relative isolate flex max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 text-slate-900 transition-colors dark:border-white/15 dark:bg-white/5 dark:text-white",
         fullWidth ? "w-full" : "w-72",
-        C &&
+        C10 &&
           "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
       )}
     >
-      {loading && F ? (
+      {loading && F10 ? (
         <ProgressNameView
           progress={uploadProgress}
-          name={V}
+          name={V10}
           borderRadius={12}
         />
       ) : null}
-      {C ? (
-        <button
-          data-element-id="attachment-view-button"
+      {C10 ? (
+        <AttachmentViewButton
           type="button"
-          aria-label={R({
+          aria-label={R10({
             id: "9_euHO",
             values: {
-              name: V,
+              name: V10,
             },
           })}
           onClick={() =>
@@ -76,7 +81,6 @@ export function renderAttachmentItem({
               attachment: attachmentFile,
             })
           }
-          className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
         />
       ) : null}
       <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
@@ -84,13 +88,13 @@ export function renderAttachmentItem({
           <LoadingSpinner className="h-5 w-5" />
         ) : error ? (
           <WarningTriangleIcon className="h-5 w-5 text-amber-500" />
-        ) : j ? (
+        ) : value ? (
           <img
-            src={j}
+            src={value}
             alt={""}
             className={joinClassNames(
               "h-full w-full",
-              P ? "object-cover" : "object-contain p-1",
+              P10 ? "object-cover" : "object-contain p-1",
             )}
           />
         ) : (
@@ -99,137 +103,129 @@ export function renderAttachmentItem({
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-1">
-          {D ? (
-            <input
-              data-element-id="attachment-name-input"
+          {D10 ? (
+            <AttachmentNameInput
               ref={inputRef}
-              value={T}
+              value={T10}
               type="text"
-              aria-label={R({
+              aria-label={R10({
                 id: "wjocwa",
               })}
-              onChange={(e) => O(e.target.value)}
-              onBlur={G}
-              onKeyDown={Z}
-              className="min-w-0 w-full rounded border border-slate-300 bg-transparent px-1 py-0.5 text-sm outline-none focus:border-blue-500 dark:border-slate-600"
+              onChange={(event) => O10(event.target.value)}
+              onBlur={G10}
+              onKeyDown={Z10}
             />
           ) : (
-            <span className="truncate text-sm font-medium leading-5" title={V}>
-              {V}
+            <span
+              className="truncate text-sm font-medium leading-5"
+              title={V10}
+            >
+              {V10}
             </span>
           )}
-          {"clipboard" === $.source && onRename && !D ? (
-            <button
-              data-element-id="attachment-rename-button"
+          {"clipboard" === $10.source && onRename && !D10 ? (
+            <AttachmentRenameButton
               type="button"
-              onClick={K}
-              aria-label={R({
+              onClick={K10}
+              aria-label={R10({
                 id: "GHIVqM",
               })}
               data-tooltip-id="global"
-              data-tooltip-content={R({
+              data-tooltip-content={R10({
                 id: "2wxgft",
               })}
-              className="relative z-20 shrink-0 rounded p-1 text-slate-400 hover:bg-slate-900/10 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
             >
               <EditPencilIcon className="h-3.5 w-3.5" />
-            </button>
+            </AttachmentRenameButton>
           ) : null}
           {showDownload ? (
-            <button
-              data-element-id="attachment-download-button"
+            <AttachmentDownloadButton
               type="button"
               onClick={() =>
-                X({
+                X10({
                   blobURL,
                 })
               }
-              aria-label={R({
+              aria-label={R10({
                 id: "ueLv9s",
               })}
               data-tooltip-id="global"
-              data-tooltip-content={R({
+              data-tooltip-content={R10({
                 id: "mzI_c-",
               })}
-              className="ms-1 shrink-0 text-slate-500 transition-colors hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
             >
               <DownloadIcon className="h-4 w-4" />
-            </button>
+            </AttachmentDownloadButton>
           ) : null}
           {showPasteAsText &&
           onPasteAsText &&
-          "clipboard" === $.source &&
-          !D ? (
-            <button
-              data-element-id="attachment-paste-as-text-button"
-              type="button"
-              onClick={onPasteAsText}
-              className="relative z-20 shrink-0 whitespace-nowrap text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
-            >
+          "clipboard" === $10.source &&
+          !D10 ? (
+            <AttachmentPasteAsTextButton type="button" onClick={onPasteAsText}>
               <Trans id="U42vrt" />
-            </button>
+            </AttachmentPasteAsTextButton>
           ) : null}
         </div>
         <div className="mt-0.5 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
           {error ? (
-            z
+            value2
           ) : (
             <ReactJsxRuntime.Fragment>
               <span>
-                {H ||
-                  (P
-                    ? R({
+                {H10 ||
+                  (P10
+                    ? R10({
                         id: "hG89Ed",
                       })
-                    : R({
+                    : R10({
                         id: "J2eKUI",
                       }))}
               </span>
-              {null != $.size ? (
+              {null != $10.size ? (
                 <ReactJsxRuntime.Fragment>
                   {" · "}
-                  {formatBytes($.size)}
+                  {formatBytes($10.size)}
                 </ReactJsxRuntime.Fragment>
-              ) : null != $.characters ? (
+              ) : null != $10.characters ? (
                 <ReactJsxRuntime.Fragment>
                   {" "}
                   {"·"}{" "}
                   <Trans
                     id="IPXOXm"
                     values={{
-                      0: $.characters,
+                      0: $10.characters,
                     }}
                   />
                 </ReactJsxRuntime.Fragment>
               ) : null}
-              {$.numPages ? (
+              {$10.numPages ? (
                 <ReactJsxRuntime.Fragment>
                   {" "}
                   {"·"}{" "}
                   <Trans
                     id="_9PDMB"
                     values={{
-                      0: $.numPages,
+                      0: $10.numPages,
                     }}
                   />
                 </ReactJsxRuntime.Fragment>
               ) : null}
             </ReactJsxRuntime.Fragment>
           )}
-          {showEstimatedCost && $.estimatedTokens ? (
+          {showEstimatedCost && $10.estimatedTokens ? (
             <ReactJsxRuntime.Fragment>
               {" "}
               {"·"}{" "}
               <Trans
                 id="G1lxoh"
                 values={{
-                  0: $.estimatedTokens,
+                  0: $10.estimatedTokens,
                 }}
               />
-              {Y ? (
+              {Y10 ? (
                 <span>
                   {" ($"}
-                  {Y})
+                  {Y10})
                 </span>
               ) : null}
             </ReactJsxRuntime.Fragment>
@@ -240,30 +236,28 @@ export function renderAttachmentItem({
         <span
           className="relative z-20 shrink-0 text-amber-500"
           data-tooltip-id="global"
-          data-tooltip-content={R({
+          data-tooltip-content={R10({
             id: "YAbrGo",
           })}
         >
           <WarningTriangleIcon className="h-4 w-4" />
         </span>
-      ) : C ? (
+      ) : C10 ? (
         <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
       ) : null}
       {onRemove ? (
-        <button
-          data-element-id="attachment-remove-button"
+        <AttachmentRemoveButton
           type="button"
           onClick={onRemove}
-          aria-label={R({
+          aria-label={R10({
             id: "HLazKQ",
             values: {
-              name: V,
+              name: V10,
             },
           })}
-          className="absolute -end-2 -top-2 z-20 rounded-full border border-slate-200 bg-white p-1 text-slate-500 shadow-sm transition-opacity hover:bg-slate-100 focus-visible:opacity-100 md:opacity-0 md:group-hover/attachment:opacity-100 md:group-focus-within/attachment:opacity-100 dark:border-slate-700 dark:bg-zinc-900 dark:text-slate-400 dark:hover:bg-zinc-800"
         >
           <CloseIcon className="h-3.5 w-3.5" />
-        </button>
+        </AttachmentRemoveButton>
       ) : null}
     </div>
   );

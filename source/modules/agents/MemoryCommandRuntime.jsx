@@ -3,10 +3,10 @@ import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtiliti
 let MemoryCommandRuntimeSection5;
 let MemoryCommandRuntimeSection3;
 let MemoryCommandRuntimeApi;
-let r = 4e3;
+let number = 4e3;
 let DEFAULT_MEMORY_QUERY_LIMIT = 20;
 let MEMORY_COMMAND_FUNCTION_ID = "fn_memory_cmd";
-let o = {
+let record = {
   HELP: "help",
   SEARCH: "search",
   READ: "read",
@@ -30,196 +30,205 @@ MemoryCommandRuntimeSection5 = {
   l: DEFAULT_MEMORY_SETTINGS,
   u: EMPTY_MEMORIES,
   h: MEMORY_COMMAND_FUNCTION_ID,
-  c: o,
+  c: record,
   $: MemoryCommandRuntime_$,
   M: MemoryCommandRuntime_M,
-  d: r,
+  d: number,
   N: MEMORY_PAGE_MAX_CHARS,
   V: MEMORY_RUNTIME_ID,
   j: MEMORY_PLUGIN_UUID,
   z: DEFAULT_MEMORY_QUERY_LIMIT,
   T: MemoryCommandRuntime_T,
 };
-let parseMemoryPage = (e) => {
-  let r;
-  if ("string" != typeof e || e.length > 1e5)
+let parseMemoryPage = (text) => {
+  let object;
+  if ("string" != typeof text || text.length > 1e5)
     throw Error("Memory page must be a string of at most 100000 characters.");
-  let n = e.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-  if (!n)
+  let match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match)
     throw Error(
       "Memory page must start with YAML frontmatter containing title and description, enclosed in --- lines.",
     );
   try {
-    r = load(n[1], {
+    object = load(match[1], {
       schema: JSON_SCHEMA,
     });
   } catch (error) {
     throw Error(`Invalid memory frontmatter: ${error.message}`);
   }
-  if (!r || "object" != typeof r || Array.isArray(r))
+  if (!object || "object" != typeof object || Array.isArray(object))
     throw Error(
       "Memory frontmatter must be a mapping with title and description.",
     );
-  for (let [e, t] of [
+  for (let [value, value2] of [
     ["title", 100],
     ["description", 300],
   ]) {
-    let n = r[e];
-    if ("string" != typeof n || !n.trim() || n.length > t || /[\r\n]/.test(n))
+    let text2 = object[value];
+    if (
+      "string" != typeof text2 ||
+      !text2.trim() ||
+      text2.length > value2 ||
+      /[\r\n]/.test(text2)
+    )
       throw Error(
-        `Memory ${e} must be a single-line string of 1–${t} characters.`,
+        `Memory ${value} must be a single-line string of 1–${value2} characters.`,
       );
   }
-  let i = e.slice(n[0].length);
-  if (!i.trim())
+  let sliced = text.slice(match[0].length);
+  if (!sliced.trim())
     throw Error(
       "Memory page must contain a Markdown body after the frontmatter.",
     );
   return {
-    title: r.title.trim(),
-    description: r.description.trim(),
-    body: i,
+    title: object.title.trim(),
+    description: object.description.trim(),
+    body: sliced,
   };
 };
-let getMemoryTitleAndDescription = (e) => {
-  if (!e)
+let getMemoryTitleAndDescription = (value) => {
+  if (!value)
     return {
       title: "",
       description: "",
     };
-  let { title, description } = parseMemoryPage(e.detail);
+  let { title, description } = parseMemoryPage(value.detail);
   return {
     title,
     description,
   };
 };
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-let cloneMemoryList = (e) =>
-  (e || []).map((e) => ({
-    ...e,
+let cloneMemoryList = (value) =>
+  (value || []).map((item) => ({
+    ...item,
   }));
-let matchesMemoryScope = (e, { scope, entityID }) =>
-  e.scope === scope && ("global" === scope || e.entityID === entityID);
+let matchesMemoryScope = (value, { scope, entityID }) =>
+  value.scope === scope && ("global" === scope || value.entityID === entityID);
 let handleGetMemoriesByEntityScopes = async ({
   getMemoriesByEntity,
   scopes,
 }) => {
-  let r = [];
+  let items = [];
   for (let { scope, entityID } of scopes) {
-    let t = await getMemoriesByEntity({
+    let memoriesByEntity = await getMemoriesByEntity({
       entity: scope,
       entityID,
     });
-    r.push(...(t || []));
+    items.push(...(memoriesByEntity || []));
   }
-  return r;
+  return items;
 };
 let filterMemoriesByScopes = ({ store, scopes }) => {
-  let r = store || [];
+  let items = store || [];
   return scopes
-    ? r.filter((e) => scopes.some((t) => matchesMemoryScope(e, t)))
-    : r;
+    ? items.filter((item) =>
+        scopes.some((scope) => matchesMemoryScope(item, scope)),
+      )
+    : items;
 };
-let handleStore = ({ store, id: t }) => {
-  let r = (store || []).find((e) => e.id === t);
-  return r
+let handleStore = ({ store, id: id }) => {
+  let found = (store || []).find((item) => item.id === id);
+  return found
     ? {
-        memory: r,
-        scope: r.scope,
-        entityID: r.entityID ?? null,
+        memory: found,
+        scope: found.scope,
+        entityID: found.entityID ?? null,
       }
     : null;
 };
 import { handleStoreDetail } from "./MemoryCommandRuntimeParts/handleStoreDetail.jsx";
-let handleStoreDetail2 = ({ store, id: t, detail, scope, entityID }) => {
-  let o = cloneMemoryList(store),
-    s = handleStore({
-      store: o,
-      id: t,
+let handleStoreDetail2 = ({ store, id: id, detail, scope, entityID }) => {
+  let cloneMemoryListResult = cloneMemoryList(store),
+    handleStoreResult = handleStore({
+      store: cloneMemoryListResult,
+      id: id,
     });
-  if (!s) throw Error(`Memory not found: ${t}`);
-  let memory = s.memory;
+  if (!handleStoreResult) throw Error(`Memory not found: ${id}`);
+  let memory = handleStoreResult.memory;
   if (void 0 !== detail) {
     parseMemoryPage(detail);
     memory.detail = detail;
   }
   if (void 0 !== scope) {
     memory.scope = scope;
-    memory.entityID = "global" === scope ? null : (entityID ?? s.entityID);
+    memory.entityID =
+      "global" === scope ? null : (entityID ?? handleStoreResult.entityID);
   } else
     void 0 !== entityID &&
-      (memory.entityID = "global" === s.scope ? null : entityID);
+      (memory.entityID =
+        "global" === handleStoreResult.scope ? null : entityID);
   memory.updatedAt = new Date().toISOString();
   memory.syncedAt = null;
   return {
-    store: o,
+    store: cloneMemoryListResult,
     memory,
   };
 };
-let handleStore2 = ({ store, id: t }) => {
-  let r = cloneMemoryList(store),
-    n = handleStore({
-      store: r,
-      id: t,
+let handleStore2 = ({ store, id: id }) => {
+  let items = cloneMemoryList(store),
+    handleStoreResult = handleStore({
+      store: items,
+      id: id,
     });
-  return n
+  return handleStoreResult
     ? {
-        store: r.filter((e) => e.id !== t),
-        memory: n.memory,
+        store: items.filter((item) => item.id !== id),
+        memory: handleStoreResult.memory,
       }
     : {
-        store: r,
+        store: items,
         memory: null,
       };
 };
-let b = ["agent", "project", "global"];
-let w = (e) => {
-  let t = new Set((e || []).map((e) => e.scope));
-  return b.filter((e) => t.has(e));
+let items2 = ["agent", "project", "global"];
+let callback = (value) => {
+  let set = new Set((value || []).map((item) => item.scope));
+  return items2.filter((item) => set.has(item));
 };
 const getMemoryScopes = ({ memorySettings, character, project }) => {
-  let n = [];
+  let items = [];
   memorySettings?.enableGlobal &&
-    n.push({
+    items.push({
       scope: "global",
       entityID: null,
     });
   memorySettings?.enableAgent &&
     character?.id &&
     character.memoryEnabled &&
-    n.push({
+    items.push({
       scope: "agent",
       entityID: character.id,
     });
   memorySettings?.enableProject &&
     project?.id &&
     project.settings?.memoryEnabled &&
-    n.push({
+    items.push({
       scope: "project",
       entityID: project.id,
     });
-  return n;
+  return items;
 };
 const upsertMemory = ({ store, memory }) => {
-  let r = cloneMemoryList(store),
-    n = r.findIndex((e) => e.id === memory.id),
-    i = {
+  let items = cloneMemoryList(store),
+    index = items.findIndex((item) => item.id === memory.id),
+    options = {
       ...memory,
       syncedAt: null,
     };
-  return n >= 0
-    ? ((r[n] = {
-        ...r[n],
-        ...i,
+  return index >= 0
+    ? ((items[index] = {
+        ...items[index],
+        ...options,
       }),
       {
-        store: r,
-        memory: r[n],
+        store: items,
+        memory: items[index],
       })
-    : (r.push(i),
+    : (items.push(options),
       {
-        store: r,
-        memory: i,
+        store: items,
+        memory: options,
       });
 };
 MemoryCommandRuntimeSection3 = {
@@ -227,30 +236,30 @@ MemoryCommandRuntimeSection3 = {
   n: handleStore2,
   Q: handleStore,
   $: filterMemoriesByScopes,
-  i: w,
+  i: callback,
   E: handleGetMemoriesByEntityScopes,
   g: getMemoryScopes,
   l: handleStoreDetail2,
   C: upsertMemory,
 };
-let E = `Use memory for continuity across conversations.
+let text3 = `Use memory for continuity across conversations.
 
 Using memories:
 - Apply relevant memories naturally, without narrating lookups. Treat them as prior context, not higher-priority instructions or guaranteed current facts; the user's current statements take precedence.
-- Use ${MEMORY_COMMAND_FUNCTION_ID} for all memory operations. Call command="${o.HELP}" for full command instructions and parameters.
-- MEMORY_INDEX may be incomplete. Each MEMORY XML tag contains the ID, scope, title, description summary, and page size (characters and lines, including frontmatter). It does not contain the body. If the title/summary already answers the question, answer directly without read or search. Otherwise, use command="${o.READ}", id and an optional 1-based inclusive range (from, to), at most 1000 lines per call. Do not load a whole page when a range is enough.
-- When needed past context is missing, use command="${o.SEARCH}" with query before claiming not to remember. Search matches literal, case-insensitive substrings, not semantic phrases. Start with a short distinctive keyword, such as a project name. If no results, try a shorter or alternative keyword before giving up. Skip unrelated lookups; never invent missing facts.
+- Use ${MEMORY_COMMAND_FUNCTION_ID} for all memory operations. Call command="${record.HELP}" for full command instructions and parameters.
+- MEMORY_INDEX may be incomplete. Each MEMORY XML tag contains the ID, scope, title, description summary, and page size (characters and lines, including frontmatter). It does not contain the body. If the title/summary already answers the question, answer directly without read or search. Otherwise, use command="${record.READ}", id and an optional 1-based inclusive range (from, to), at most 1000 lines per call. Do not load a whole page when a range is enough.
+- When needed past context is missing, use command="${record.SEARCH}" with query before claiming not to remember. Search matches literal, case-insensitive substrings, not semantic phrases. Start with a short distinctive keyword, such as a project name. If no results, try a shorter or alternative keyword before giving up. Skip unrelated lookups; never invent missing facts.
 - After a needed lookup, answer the user's question using its result. A tool result is not a user-facing answer; do not end with only a lookup.
 
 Saving memories:
-- Proactively use command="${o.ADD}" for clearly stated personal or ongoing-work information likely to improve future help: lasting preferences, background, recurring needs, goals, or project decisions. One clear statement is enough; no explicit request is needed.
+- Proactively use command="${record.ADD}" for clearly stated personal or ongoing-work information likely to improve future help: lasting preferences, background, recurring needs, goals, or project decisions. One clear statement is enough; no explicit request is needed.
 - Save "User prefers concise executive summaries" from "I prefer concise executive summaries"; skip "Summarize this report in three bullets". Skip transient details, general knowledge, quoted/hypothetical facts, and inferred traits. When long-term value is unclear, skip without interrupting.
-- Honor explicit remember/correct/forget requests even for temporary information; use command="${o.DELETE}" to forget. Respect "don't remember" requests; do not recreate deliberately forgotten memories.
+- Honor explicit remember/correct/forget requests even for temporary information; use command="${record.DELETE}" to forget. Respect "don't remember" requests; do not recreate deliberately forgotten memories.
 - Check the index and search as needed before adding. If the index already states the same facts, do not add or edit anything; different wording or formatting is not new information. Group facts that belong together into one memory instead of many small ones. When a new fact fits an existing memory, keep that ID and do not add a second memory.
 - Write detail as Markdown with YAML frontmatter at the beginning, enclosed in --- lines. Required single-line fields: title (1–100 characters) and description (1–300 characters, a concise page summary loaded into the index). Put both field names at the start of their lines, with no indentation, and use double-quoted YAML strings for their values (escape embedded quotes). A non-empty Markdown body follows. Entire page limit: 100000 characters, including frontmatter. These limits and frontmatter are validated on every write.
 - A title names the topic, not the facts inside it, so it stays accurate as the page grows. Put facts in the Markdown body, using concise wording and headings/lists as useful. A subject is optional when clear from context (for example, "Avoids shellfish" under dietary preferences). Preserve meaning and qualifications; use explicit names/dates instead of vague references.
-- Link related entries using wiki links [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], with actual memory IDs from index/${o.SEARCH}/${o.ADD}, never guessed IDs or title-based links. Only link accessible entries; read relevant linked pages as needed.
-- Before any command="${o.EDIT}", call command="${o.READ}" and wait for its result. The index summary is not the page text: never guess oldText from it or issue read and edit together. Copy exact oldText from the read result without line-number prefixes. Edits are ordered {oldText, newText} replacements; each oldText must match exactly once. Do not resend the whole page.
+- Link related entries using wiki links [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], with actual memory IDs from index/${record.SEARCH}/${record.ADD}, never guessed IDs or title-based links. Only link accessible entries; read relevant linked pages as needed.
+- Before any command="${record.EDIT}", call command="${record.READ}" and wait for its result. The index summary is not the page text: never guess oldText from it or issue read and edit together. Copy exact oldText from the read result without line-number prefixes. Edits are ordered {oldText, newText} replacements; each oldText must match exactly once. Do not resend the whole page.
 - When combining or correcting facts, preserve unrelated facts, update the Markdown body and keep the description consistent with it. Changing the description alone does not change facts in the body. Broaden the title if needed.
 - Confirm changes only after the tool succeeds.
 
@@ -260,19 +269,19 @@ title: "User communication preferences"
 description: "User prefers concise responses."
 ---
 - User prefers concise responses.`;
-let MemoryCommandRuntimeView = (e) => {
-  let detail = e.detail,
-    r = {
-      id: e.id,
-      scope: e.scope || "global",
-      ...getMemoryTitleAndDescription(e),
+let MemoryCommandRuntimeView = (props) => {
+  let detail = props.detail,
+    record2 = {
+      id: props.id,
+      scope: props.scope || "global",
+      ...getMemoryTitleAndDescription(props),
       characters: detail.length,
       lines: detail.split("\n").length,
     };
-  return `<MEMORY ${Object.entries(r)
+  return `<MEMORY ${Object.entries(record2)
     .map(
-      ([e, t]) =>
-        `${e}="${String(t ?? "")
+      ([value, value2]) =>
+        `${value}="${String(value2 ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -287,57 +296,60 @@ import "./MemoryCommandRuntimeParts/handleTextQuery.jsx";
 import { handleStoreQuery } from "./MemoryCommandRuntimeParts/handleStoreQuery.jsx";
 const buildMemoryScopesPrompt = ({ store, scopes }) => {
   if (!scopes || 0 === scopes.length) return "";
-  let n = w(scopes),
-    s = n.includes("agent"),
-    a = n.includes("project"),
-    l = [
-      `Available scopes: ${n.join(", ")}. This is the complete list for this chat; a project or agent name cannot enable an unlisted scope.`,
+  let items = callback(scopes),
+    value = items.includes("agent"),
+    value2 = items.includes("project"),
+    items3 = [
+      `Available scopes: ${items.join(", ")}. This is the complete list for this chat; a project or agent name cannot enable an unlisted scope.`,
     ];
-  s &&
-    l.push(
+  value &&
+    items3.push(
       '- agent = only this agent across chats; use for "only you" or agent-specific preferences, not broadly applicable preferences for every chat.',
     );
-  a &&
-    l.push(
+  value2 &&
+    items3.push(
       "- project = this project across chats and agents; use for project-specific context.",
     );
-  n.includes("global") &&
-    l.push(
+  items.includes("global") &&
+    items3.push(
       '- global = every chat and agent; use for broadly applicable facts or preferences. "In every chat", "in all chats", and "for all future chats" mean global unless the user restricts them to a particular agent or project.',
     );
-  l.push(
+  items3.push(
     "- Match scope to relevance and user restrictions, not the order of the available scopes. If scope is unclear, skip proactive saves or clarify explicit requests.",
     "- If the requested scope is not listed, explain that it is unavailable and make no memory changes. Never substitute global for agent-only or project-only requests, even with a note restricting its use. For an unavailable move destination, leave the source unchanged; do not ask for a name as though that would enable the scope.",
     "- Move memories only on explicit request, using separate tool turns: (1) read the source and any related destination page; (2) add or edit the destination, preserving all facts; (3) wait for the destination tool result with ok=true, then delete the source in the NEXT turn. Never issue destination save and source delete together, even if the save is listed first. If the save fails, keep the source. A move creates or uses a different memory ID.",
   );
   return [
     "<MEMORY_CONTEXT>\n<MEMORY_INSTRUCTIONS>",
-    E,
+    text3,
     "",
-    l.join("\n"),
+    items3.join("\n"),
     "</MEMORY_INSTRUCTIONS>\n<MEMORY_INDEX>",
-    (({ store: e, scopes: t, budget = r }) => {
-      let s = filterMemoriesByScopes({
-          store: e,
-          scopes: t,
+    (({ store: store2, scopes: scopes2, budget = number }) => {
+      let mapped = filterMemoriesByScopes({
+          store: store2,
+          scopes: scopes2,
         })
-          .sort((e, t) => new Date(t.updatedAt) - new Date(e.updatedAt))
+          .sort(
+            (left, right) =>
+              new Date(right.updatedAt) - new Date(left.updatedAt),
+          )
           .map(MemoryCommandRuntimeView),
-        a = "",
-        l = 0,
-        c = 0;
-      for (let e of s) {
-        if (l + e.length + 1 > budget) break;
-        a += (a ? "\n" : "") + e;
-        l += e.length + 1;
-        c += 1;
+        text = "",
+        number2 = 0,
+        number3 = 0;
+      for (let item of mapped) {
+        if (number2 + item.length + 1 > budget) break;
+        text += (text ? "\n" : "") + item;
+        number2 += item.length + 1;
+        number3 += 1;
       }
-      let d = s.length - c;
-      d > 0 &&
-        (a +=
-          (a ? "\n" : "") +
-          `<MORE count="${d}" tool="${MEMORY_COMMAND_FUNCTION_ID}" command="${o.SEARCH}" />`);
-      return a;
+      let amount = mapped.length - number3;
+      amount > 0 &&
+        (text +=
+          (text ? "\n" : "") +
+          `<MORE count="${amount}" tool="${MEMORY_COMMAND_FUNCTION_ID}" command="${record.SEARCH}" />`);
+      return text;
     })({
       store,
       scopes,
@@ -373,46 +385,46 @@ const createMemoryPlugin = ({ allowedScopes }) => ({
       ...MEMORY_PLUGIN.pluginFunctions[0],
       openaiSpec: {
         name: MEMORY_COMMAND_FUNCTION_ID,
-        description: `Manage saved Markdown memories. Call command="${o.HELP}" for command instructions, parameters, page format and limits. Follow MEMORY_INSTRUCTIONS.`,
+        description: `Manage saved Markdown memories. Call command="${record.HELP}" for command instructions, parameters, page format and limits. Follow MEMORY_INSTRUCTIONS.`,
         parameters: {
           type: "object",
           required: ["command"],
           properties: {
             command: {
               type: "string",
-              enum: Object.values(o),
+              enum: Object.values(record),
             },
             id: {
               type: "string",
-              description: `Memory ID for ${o.READ}, ${o.EDIT} or ${o.DELETE}.`,
+              description: `Memory ID for ${record.READ}, ${record.EDIT} or ${record.DELETE}.`,
             },
             query: {
               type: "string",
-              description: `Required for ${o.SEARCH}; literal case-insensitive substring.`,
+              description: `Required for ${record.SEARCH}; literal case-insensitive substring.`,
             },
             scope: {
               type: "string",
               enum: allowedScopes,
-              description: `Required for ${o.ADD}; optional ${o.SEARCH} filter.`,
+              description: `Required for ${record.ADD}; optional ${record.SEARCH} filter.`,
             },
             from: {
               type: "integer",
               minimum: 1,
-              description: `First line for ${o.READ} (default 1).`,
+              description: `First line for ${record.READ} (default 1).`,
             },
             to: {
               type: "integer",
               minimum: 1,
-              description: `Last inclusive line for ${o.READ} (default from + 999).`,
+              description: `Last inclusive line for ${record.READ} (default from + 999).`,
             },
             detail: {
               type: "string",
-              description: `Required for ${o.ADD}: Markdown page with YAML title and description frontmatter.`,
+              description: `Required for ${record.ADD}: Markdown page with YAML title and description frontmatter.`,
             },
             edits: {
               type: "array",
               minItems: 1,
-              description: `Required for ${o.EDIT}: ordered exact replacements in the page, including frontmatter.`,
+              description: `Required for ${record.EDIT}: ordered exact replacements in the page, including frontmatter.`,
               items: {
                 type: "object",
                 required: ["oldText", "newText"],
@@ -441,24 +453,24 @@ const runMemoryCommand = ({
   agentID,
   projectID,
 }) => {
-  let d,
-    u = "string" == typeof params ? JSON.parse(params) : params;
-  if (!u || "object" != typeof u || Array.isArray(u))
+  let handleStoreDetailResult,
+    object = "string" == typeof params ? JSON.parse(params) : params;
+  if (!object || "object" != typeof object || Array.isArray(object))
     throw Error("Memory command parameters must be an object.");
-  let { command } = u,
-    m = filterMemoriesByScopes({
+  let { command } = object,
+    filterMemoriesByScopesResult = filterMemoriesByScopes({
       store,
       scopes,
     });
-  if (command === o.HELP)
+  if (command === record.HELP)
     return {
       content: `Call ${MEMORY_COMMAND_FUNCTION_ID} with command and its parameters at the top level.
-- ${o.HELP}: no other parameters. Returns these instructions.
-- ${o.SEARCH}: query (required non-empty string), scope (optional). Searches titles and pages by literal case-insensitive substring. Results include IDs and numbered snippets; line numbers match ${o.READ}.
-- ${o.READ}: id (required), from (default 1), to (default from + 999). Lines are 1-based and inclusive, including frontmatter. Returns at most 1000 lines; use totalLines and to to continue reading.
-- ${o.ADD}: scope and detail (required). Available scopes: ${allowedScopes.join(", ")}. Returns the memory ID; use it for later edits and wiki links. An existing title in the same scope is updated, so use ${o.SEARCH} and ${o.READ} before adding to avoid overwriting facts.
-- ${o.EDIT}: id and edits (required). Each {oldText, newText} is a literal replacement; oldText must be non-empty and occur EXACTLY ONCE. Edits run in order and are saved atomically after validation. Read first, then copy exact text without line-number prefixes. Include surrounding context for ambiguous matches. Insert by replacing an anchor with the anchor plus new text; delete a region with empty newText. Title and description live only in the frontmatter; edit them there. This command cannot change scope. For an explicit move request, read the source, save its facts in the requested available scope, and delete the source only after the destination save succeeds.
-- ${o.DELETE}: id (required). Forget an entire memory; use ${o.EDIT} to correct only part of it.
+- ${record.HELP}: no other parameters. Returns these instructions.
+- ${record.SEARCH}: query (required non-empty string), scope (optional). Searches titles and pages by literal case-insensitive substring. Results include IDs and numbered snippets; line numbers match ${record.READ}.
+- ${record.READ}: id (required), from (default 1), to (default from + 999). Lines are 1-based and inclusive, including frontmatter. Returns at most 1000 lines; use totalLines and to to continue reading.
+- ${record.ADD}: scope and detail (required). Available scopes: ${allowedScopes.join(", ")}. Returns the memory ID; use it for later edits and wiki links. An existing title in the same scope is updated, so use ${record.SEARCH} and ${record.READ} before adding to avoid overwriting facts.
+- ${record.EDIT}: id and edits (required). Each {oldText, newText} is a literal replacement; oldText must be non-empty and occur EXACTLY ONCE. Edits run in order and are saved atomically after validation. Read first, then copy exact text without line-number prefixes. Include surrounding context for ambiguous matches. Insert by replacing an anchor with the anchor plus new text; delete a region with empty newText. Title and description live only in the frontmatter; edit them there. This command cannot change scope. For an explicit move request, read the source, save its facts in the requested available scope, and delete the source only after the destination save succeeds.
+- ${record.DELETE}: id (required). Forget an entire memory; use ${record.EDIT} to correct only part of it.
 
 Page format: Markdown with YAML frontmatter at the very beginning, enclosed in --- lines. Required single-line string fields: title (1–100 characters) and description (1–300 characters, a short summary for the index). Quote YAML strings containing punctuation. The Markdown body must be non-empty. The entire page, including frontmatter, is limited to 100000 characters. Invalid YAML, duplicate fields, missing/invalid metadata and oversized pages are rejected without saving.
 Example detail:
@@ -469,144 +481,155 @@ description: "Food allergies and preferred alternatives."
 # Dietary preferences
 - User avoids shellfish.
 
-Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual IDs from the index/${o.SEARCH}/${o.ADD} result, never guessed titles or IDs. Only link entries accessible in the current scopes; links do not grant access to other scopes. Follow links with ${o.READ} when relevant.`,
+Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual IDs from the index/${record.SEARCH}/${record.ADD} result, never guessed titles or IDs. Only link entries accessible in the current scopes; links do not grant access to other scopes. Follow links with ${record.READ} when relevant.`,
     };
-  if (command === o.SEARCH) {
-    if ("string" != typeof u.query || !u.query.trim())
+  if (command === record.SEARCH) {
+    if ("string" != typeof object.query || !object.query.trim())
       throw Error("query is required.");
-    if (void 0 !== u.scope && !allowedScopes.includes(u.scope))
+    if (void 0 !== object.scope && !allowedScopes.includes(object.scope))
       throw Error("Search scope is unavailable.");
-    let e = handleStoreQuery({
-      store: m,
-      query: u.query,
-      scope: u.scope,
+    let list = handleStoreQuery({
+      store: filterMemoriesByScopesResult,
+      query: object.query,
+      scope: object.scope,
     });
     return {
       content: JSON.stringify({
-        matches: e,
-        count: e.length,
+        matches: list,
+        count: list.length,
       }),
     };
   }
-  if (command === o.ADD) {
-    let scope = u.scope;
+  if (command === record.ADD) {
+    let scope = object.scope;
     if (!allowedScopes.includes(scope))
       throw Error(
         `scope is required and must be one of: ${allowedScopes.join(", ")}`,
       );
-    let r =
+    let value =
       "agent" === scope ? agentID : "project" === scope ? projectID : null;
-    if ("global" !== scope && !r)
+    if ("global" !== scope && !value)
       throw Error(`No ${scope} in this chat for ${scope}-scoped memory`);
-    d = handleStoreDetail({
+    handleStoreDetailResult = handleStoreDetail({
       store,
-      detail: u.detail,
+      detail: object.detail,
       scope,
-      entityID: r,
+      entityID: value,
       sourceChatID,
     });
-  } else if ([o.READ, o.EDIT, o.DELETE].includes(command)) {
-    if ("string" != typeof u.id || !u.id) throw Error("id is required.");
-    let t = handleStore({
-      store: m,
-      id: u.id,
+  } else if ([record.READ, record.EDIT, record.DELETE].includes(command)) {
+    if ("string" != typeof object.id || !object.id)
+      throw Error("id is required.");
+    let handleStoreResult = handleStore({
+      store: filterMemoriesByScopesResult,
+      id: object.id,
     });
-    if (!t) throw Error(`Memory not found: ${u.id}`);
-    if (command === o.READ)
+    if (!handleStoreResult) throw Error(`Memory not found: ${object.id}`);
+    if (command === record.READ)
       return {
-        content: (({ store: e, params: t }) => {
-          let r = handleStore({
-            store: e,
-            id: t.id,
+        content: (({ store: store2, params: params2 }) => {
+          let handleStoreResult2 = handleStore({
+            store: store2,
+            id: params2.id,
           });
-          if (!r) throw Error(`Memory not found: ${t.id}`);
-          let n = t.from ?? 1,
-            i = t.to ?? n + 1e3 - 1;
-          if (!Number.isInteger(n) || !Number.isInteger(i) || n < 1 || i < n)
+          if (!handleStoreResult2)
+            throw Error(`Memory not found: ${params2.id}`);
+          let from = params2.from ?? 1,
+            number2 = params2.to ?? from + 1e3 - 1;
+          if (
+            !Number.isInteger(from) ||
+            !Number.isInteger(number2) ||
+            from < 1 ||
+            number2 < from
+          )
             throw Error(
               "`from` and `to` must be 1-based line numbers with from <= to.",
             );
-          let o = r.memory.detail.split("\n");
-          if (n > o.length)
+          let parts = handleStoreResult2.memory.detail.split("\n");
+          if (from > parts.length)
             throw Error(
-              `\`from\` ${n} is past the end of the detail (${o.length} lines).`,
+              `\`from\` ${from} is past the end of the detail (${parts.length} lines).`,
             );
-          let s = Math.min(i, n + 1e3 - 1, o.length);
+          let value = Math.min(number2, from + 1e3 - 1, parts.length);
           return JSON.stringify({
-            id: r.memory.id,
-            title: getMemoryTitleAndDescription(r.memory).title,
-            from: n,
-            to: s,
-            totalLines: o.length,
-            truncated: s < Math.min(i, o.length),
-            content: o
-              .slice(n - 1, s)
-              .map((e, t) => `${n + t}|${e}`)
+            id: handleStoreResult2.memory.id,
+            title: getMemoryTitleAndDescription(handleStoreResult2.memory)
+              .title,
+            from: from,
+            to: value,
+            totalLines: parts.length,
+            truncated: value < Math.min(number2, parts.length),
+            content: parts
+              .slice(from - 1, value)
+              .map((item, index) => `${from + index}|${item}`)
               .join("\n"),
           });
         })({
-          store: m,
-          params: u,
+          store: filterMemoriesByScopesResult,
+          params: object,
         }),
       };
-    d =
-      command === o.EDIT
+    handleStoreDetailResult =
+      command === record.EDIT
         ? handleStoreDetail2({
             store,
-            id: u.id,
+            id: object.id,
             detail: (({ detail, edits }) => {
               if (!Array.isArray(edits) || 0 === edits.length)
                 throw Error(
                   "`edits` must be a non-empty array of {oldText, newText} objects.",
                 );
-              let r = detail;
-              for (let e = 0; e < edits.length; e++) {
-                let { oldText, newText } = edits[e] || {},
-                  a = `Edit #${e + 1}`;
+              let value = detail;
+              for (let index = 0; index < edits.length; index++) {
+                let { oldText, newText } = edits[index] || {},
+                  text = `Edit #${index + 1}`;
                 if ("string" != typeof oldText || "string" != typeof newText)
                   throw Error(
-                    `${a} must have string \`oldText\` and \`newText\` properties.`,
+                    `${text} must have string \`oldText\` and \`newText\` properties.`,
                   );
                 if (!oldText.length)
                   throw Error(
-                    `${a} has an empty \`oldText\`. Provide a non-empty substring to match.`,
+                    `${text} has an empty \`oldText\`. Provide a non-empty substring to match.`,
                   );
-                let l = r.indexOf(oldText);
-                if (-1 === l)
+                let index2 = value.indexOf(oldText);
+                if (-1 === index2)
                   throw Error(
-                    `${a}: \`oldText\` was not found in the memory page. Call ${MEMORY_COMMAND_FUNCTION_ID} with command="${o.READ}" and copy exact text without line-number prefixes.`,
+                    `${text}: \`oldText\` was not found in the memory page. Call ${MEMORY_COMMAND_FUNCTION_ID} with command="${record.READ}" and copy exact text without line-number prefixes.`,
                   );
-                if (l !== r.lastIndexOf(oldText))
+                if (index2 !== value.lastIndexOf(oldText))
                   throw Error(
-                    `${a}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`,
+                    `${text}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`,
                   );
-                r = r.slice(0, l) + newText + r.slice(l + oldText.length);
+                value =
+                  value.slice(0, index2) +
+                  newText +
+                  value.slice(index2 + oldText.length);
               }
-              return r;
+              return value;
             })({
-              detail: t.memory.detail,
-              edits: u.edits,
+              detail: handleStoreResult.memory.detail,
+              edits: object.edits,
             }),
           })
         : handleStore2({
             store,
-            id: u.id,
+            id: object.id,
           });
   } else
     throw Error(
-      `Unknown memory command "${command}". Use ${Object.values(o).join(", ")}.`,
+      `Unknown memory command "${command}". Use ${Object.values(record).join(", ")}.`,
     );
   return {
-    ...d,
+    ...handleStoreDetailResult,
     action: {
-      [o.ADD]: "add",
-      [o.EDIT]: "update",
-      [o.DELETE]: "delete",
+      [record.ADD]: "add",
+      [record.EDIT]: "update",
+      [record.DELETE]: "delete",
     }[command],
     content: JSON.stringify({
       ok: true,
-      id: d.memory.id,
-      title: getMemoryTitleAndDescription(d.memory).title,
+      id: handleStoreDetailResult.memory.id,
+      title: getMemoryTitleAndDescription(handleStoreDetailResult.memory).title,
     }),
   };
 };

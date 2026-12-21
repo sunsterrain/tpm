@@ -2,21 +2,21 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateFolderChatIds = async () => {
-  let e = tryParseJson(getLocalStorage().getItem("TM_useChatsInFolder"));
-  if (e && "object" == typeof e)
+  let object = tryParseJson(getLocalStorage().getItem("TM_useChatsInFolder"));
+  if (object && "object" == typeof object)
     try {
       await Promise.all(
-        Object.keys(e).map(async (t) => {
-          Array.isArray(e[t]) &&
+        Object.keys(object).map(async (item) => {
+          Array.isArray(object[item]) &&
             (await chatStorage.bulkUpdateChatFields(
               Object.fromEntries(
-                e[t].map((e) => [
-                  e,
-                  (e) =>
-                    e?.folderID
+                object[item].map((item2) => [
+                  item2,
+                  (value) =>
+                    value?.folderID
                       ? {}
                       : {
-                          folderID: t,
+                          folderID: item,
                         },
                 ]),
               ),

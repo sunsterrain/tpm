@@ -9,36 +9,41 @@ export const buildSkillResourceContent = ({
   resourcePath,
   extracted,
 }) => {
-  let c = extracted?.mimeType || "application/octet-stream",
-    d = getAttachmentFormatFromMime(c),
-    p = resourcePath.split("/").pop() || resourcePath;
-  if (d === ATTACHMENT_FORMAT.TEXT)
+  let mimeType = extracted?.mimeType || "application/octet-stream",
+    attachmentFormatFromMime = getAttachmentFormatFromMime(mimeType),
+    last = resourcePath.split("/").pop() || resourcePath;
+  if (attachmentFormatFromMime === ATTACHMENT_FORMAT.TEXT)
     return [
       `<skill_resource skill="${skillName}" path="${resourcePath}">`,
       extracted?.textContent ?? "",
       "</skill_resource>",
     ].join("\n");
-  let m = extracted?.base64Content ?? "",
-    h = `data:${c};base64,${m}`,
-    g = Math.floor((3 * m.length) / 4),
-    f = (0, undefinedBinding7.W)([resourcePath, c, m].join("\n")),
-    y = {
-      id: `skill-${skillUUID}-${f}`,
-      name: p,
-      type: c,
-      size: g,
-      base64: h,
+  let base64Content = extracted?.base64Content ?? "",
+    text = `data:${mimeType};base64,${base64Content}`,
+    value = Math.floor((3 * base64Content.length) / 4),
+    value2 = (0, undefinedBinding7.W)(
+      [resourcePath, mimeType, base64Content].join("\n"),
+    ),
+    options = {
+      id: `skill-${skillUUID}-${value2}`,
+      name: last,
+      type: mimeType,
+      size: value,
+      base64: text,
     };
   return [
     {
       type: "text",
-      text: `<skill_resource skill="${skillName}" path="${resourcePath}" mime="${c}" size="${g}">`,
+      text: `<skill_resource skill="${skillName}" path="${resourcePath}" mime="${mimeType}" size="${value}">`,
     },
-    d === ATTACHMENT_FORMAT.IMAGE
-      ? (0, undefinedBinding6.r)(y)
+    attachmentFormatFromMime === ATTACHMENT_FORMAT.IMAGE
+      ? (0, undefinedBinding6.r)(options)
       : (0, undefinedBinding6.o)({
-          ...y,
-          fileFormat: d === ATTACHMENT_FORMAT.BINARY ? "unknown" : d,
+          ...options,
+          fileFormat:
+            attachmentFormatFromMime === ATTACHMENT_FORMAT.BINARY
+              ? "unknown"
+              : attachmentFormatFromMime,
         }),
     {
       type: "text",

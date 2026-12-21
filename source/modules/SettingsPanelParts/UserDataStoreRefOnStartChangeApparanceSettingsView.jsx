@@ -10,7 +10,7 @@ import { SunIcon } from "../icons/SunIcon.jsx";
 import { CloudOutlineIcon } from "../icons/CloudOutlineIcon.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { DatabaseIcon } from "../icons/DatabaseIcon.jsx";
-import { DocumentSpeakerIcon, eO } from "../SettingsPanel.jsx";
+import { DocumentSpeakerIcon, SettingsPanelIcon } from "../SettingsPanel.jsx";
 import { Recording } from "../Recording.jsx";
 import { SpeechVolumeSettings } from "../audio/SpeechVolumeSettings.jsx";
 import { ChatSparkleIcon } from "../icons/QuotationAndChatIcons.jsx";
@@ -37,6 +37,8 @@ import { SettingsShortcutsKeySelectView } from "./SettingsShortcutsKeySelectView
 import { SettingsMcpSetupButtonView } from "./SettingsMcpSetupButtonView.jsx";
 import { SettingsPanelView } from "./SettingsPanelView.jsx";
 import { SettingsExtensionsLearnMoreLinkView } from "./SettingsExtensionsLearnMoreLinkView.jsx";
+import { SectionHeading } from "../components/text/Headings.jsx";
+import { SettingsDataManageSharedLinksButton } from "../components/buttons/SettingsDataManageSharedLinksButton.jsx";
 export function UserDataStoreRefOnStartChangeApparanceSettingsView({
   userDataStoreRef,
   onStartChangeApparanceSettings,
@@ -56,12 +58,12 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
 }) {
   let { showLicenseKeyButton } = getApiKeyButtonVisibility(hostConfig),
     { user } = useHostedUser(),
-    N = user || hostConfig.currentUser,
-    k =
+    value = user || hostConfig.currentUser,
+    isMissing =
       !!hostConfig.managed &&
       !hostConfig.allowGuests &&
-      !!N &&
-      "anonymous" !== N.externalUserID;
+      !!value &&
+      "anonymous" !== value.externalUserID;
   return (
     <div className="text-sm max-w-4xl">
       <SettingsNavigation
@@ -92,13 +94,11 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                 />
                 {showManageSharedLinks ? (
                   <div className="my-4">
-                    <h3 className="text-xl font-bold">
+                    <SectionHeading>
                       <Trans id="xMp08Q" />
-                    </h3>
-                    <button
-                      data-element-id="settings-data-manage-shared-links-button"
+                    </SectionHeading>
+                    <SettingsDataManageSharedLinksButton
                       type="button"
-                      className="mt-2 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
                       onClick={onOpenManageSharedLinks}
                     >
                       <ShareOutlineIcon
@@ -108,14 +108,14 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                       <span>
                         <Trans id="2Q43sq" />
                       </span>
-                    </button>
+                    </SettingsDataManageSharedLinksButton>
                   </div>
                 ) : null}
                 <StorageStatsReportToggleButtonView />
               </div>
             ),
           },
-          ...(k
+          ...(isMissing
             ? [
                 {
                   id: "account",
@@ -317,7 +317,7 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                     label: i18n._({
                       id: "COlIpI",
                     }),
-                    icon: eO,
+                    icon: SettingsPanelIcon,
                     renderSection: () => (
                       <SettingsExtensionsLearnMoreLinkView />
                     ),

@@ -23,8 +23,8 @@ function SkillInstallationDialog({
   onInstall,
   onSignIn,
 }) {
-  let f = totalCount > 1,
-    h = Math.min((completedCount || 0) + 1, installCount);
+  let matches = totalCount > 1,
+    value = Math.min((completedCount || 0) + 1, installCount);
   return (
     <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-4 border-t border-slate-200 dark:border-white/10">
       <ThemedButton
@@ -62,18 +62,18 @@ function SkillInstallationDialog({
           )}
           <span className="whitespace-nowrap">
             {installing ? (
-              f ? (
+              matches ? (
                 <Trans
                   id="3yMqUG"
                   values={{
-                    installCurrent: h,
+                    installCurrent: value,
                     installCount,
                   }}
                 />
               ) : (
                 <Trans id="ETSnTt" />
               )
-            ) : f ? (
+            ) : matches ? (
               <Trans
                 id="nGrYXR"
                 values={{
@@ -109,7 +109,7 @@ function SkillInstallationDialogView({ children }) {
   );
 }
 function SkillUrlInput({ url, setUrl, disabled }) {
-  let { _: n } = useLingui();
+  let { _: _ } = useLingui();
   return (
     <div className="flex flex-col gap-1.5">
       <label
@@ -124,15 +124,15 @@ function SkillUrlInput({ url, setUrl, disabled }) {
         type="text"
         required={true}
         value={url}
-        onChange={(e) => setUrl(e.target.value)}
+        onChange={(event) => setUrl(event.target.value)}
         disabled={disabled}
-        placeholder={n({
+        placeholder={_({
           id: "AN14Dp",
         })}
         autoComplete="off"
         autoFocus={true}
       />
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <MutedCaptionParagraph>
         <Trans
           id="6KNVO8"
           components={{
@@ -140,15 +140,18 @@ function SkillUrlInput({ url, setUrl, disabled }) {
             1: <code />,
           }}
         />
-      </p>
+      </MutedCaptionParagraph>
     </div>
   );
 }
 import { SkillsSourceLinkView } from "./SkillInstallationDialogParts/SkillsSourceLinkView.jsx";
+import { MutedCaptionParagraph } from "../components/text/Muted.jsx";
+import { SkillsSelectionToggleAllButton } from "../components/buttons/SkillsSelectionToggleAllButton.jsx";
+import { SkillsSelectionItem } from "../components/layout/SkillsSelectionItem.jsx";
 function SkillPreview({ preview }) {
   let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
-    i = catalogueEntry?.skill || {},
-    o = Number.isFinite(resourceZipSize)
+    skill = catalogueEntry?.skill || {},
+    size = Number.isFinite(resourceZipSize)
       ? resourceZipSize
       : repackagedBlob?.size;
   return (
@@ -164,27 +167,27 @@ function SkillPreview({ preview }) {
             <span className="font-semibold text-slate-900 dark:text-white truncate">
               {catalogueEntry.title}
             </span>
-            {i.name ? (
+            {skill.name ? (
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                {i.name}
+                {skill.name}
               </span>
             ) : null}
           </div>
-          {i.description ? (
+          {skill.description ? (
             <p className="text-sm text-slate-700 dark:text-slate-300 break-words">
-              {i.description}
+              {skill.description}
             </p>
           ) : null}
-          {o ? (
+          {size ? (
             <div className="flex flex-wrap gap-1.5 pt-1">
               <SkillInstallationDialogView>
-                <Trans id="7zcrGU" /> {formatBytes(o)}
+                <Trans id="7zcrGU" /> {formatBytes(size)}
               </SkillInstallationDialogView>
             </div>
           ) : null}
-          {i.sourceURL ? (
+          {skill.sourceURL ? (
             <div className="pt-0.5 text-xs">
-              <SkillsSourceLinkView sourceURL={i.sourceURL} />
+              <SkillsSourceLinkView sourceURL={skill.sourceURL} />
             </div>
           ) : null}
         </div>
@@ -201,11 +204,14 @@ function SkillPreviewList({
   completedNames,
   failedName,
 }) {
-  let { _: h } = useLingui(),
-    g = completedNames || new Set(),
-    b = previews.map((e) => e.catalogueEntry?.skill?.name).filter(Boolean),
-    j = b.length > 0 && b.every((e) => selectedNames.has(e)),
-    v = b.every((e) => !selectedNames.has(e));
+  let { _: _10 } = useLingui(),
+    value = completedNames || new Set(),
+    filtered = previews
+      .map((preview) => preview.catalogueEntry?.skill?.name)
+      .filter(Boolean),
+    matches =
+      filtered.length > 0 && filtered.every((item) => selectedNames.has(item)),
+    value2 = filtered.every((item) => !selectedNames.has(item));
   return (
     <div className="rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4">
       <div className="flex items-center justify-between gap-3 mb-3">
@@ -218,66 +224,64 @@ function SkillPreviewList({
             }}
           />
         </div>
-        <button
-          data-element-id="skills-selection-toggle-all-button"
+        <SkillsSelectionToggleAllButton
           type="button"
           onClick={() => {
-            j ? setSelectedNames(new Set()) : setSelectedNames(new Set(b));
+            matches
+              ? setSelectedNames(new Set())
+              : setSelectedNames(new Set(filtered));
           }}
           disabled={disabled}
-          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50 shrink-0"
         >
-          {j ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
-        </button>
+          {matches ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
+        </SkillsSelectionToggleAllButton>
       </div>
       <ul className="flex flex-col gap-2">
-        {previews.map((e) => {
-          let { catalogueEntry, repackagedBlob, resourceZipSize } = e,
-            v = catalogueEntry?.skill || {},
-            y = Number.isFinite(resourceZipSize)
+        {previews.map((preview) => {
+          let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
+            skill = catalogueEntry?.skill || {},
+            size = Number.isFinite(resourceZipSize)
               ? resourceZipSize
               : repackagedBlob?.size,
-            w = selectedNames.has(v.name),
-            k = v.name && installingName === v.name,
-            _ = v.name && g.has(v.name),
-            N = v.name && failedName === v.name;
+            isChecked = selectedNames.has(skill.name),
+            name = skill.name && installingName === skill.name,
+            _ = skill.name && value.has(skill.name),
+            name2 = skill.name && failedName === skill.name;
           return (
-            <li
-              data-element-id="skills-selection-item"
-              data-element-key={v.name}
-              className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] p-3 flex items-start gap-3"
-              key={v.name || catalogueEntry.id}
+            <SkillsSelectionItem
+              data-element-key={skill.name}
+              key={skill.name || catalogueEntry.id}
             >
               <div className="pt-0.5 w-6 h-6 flex items-center justify-center shrink-0">
                 {_ ? (
                   <SidebarIconButton
                     className="w-5 h-5 text-green-600 dark:text-green-400"
                     data-tooltip-id="global"
-                    data-tooltip-content={h({
+                    data-tooltip-content={_10({
                       id: "eQkgKV",
                     })}
                   />
-                ) : k ? (
+                ) : name ? (
                   <LoadingSpinner className="text-blue-600 dark:text-blue-400" />
-                ) : N ? (
+                ) : name2 ? (
                   <AlertCircleIcon
                     className="w-5 h-5 text-red-600 dark:text-red-400"
                     data-tooltip-id="global"
-                    data-tooltip-content={h({
+                    data-tooltip-content={_10({
                       id: "Eje-qh",
                     })}
                   />
                 ) : (
                   <LabeledCheckbox
                     data-element-id="skills-selection-item-checkbox"
-                    checked={w}
+                    checked={isChecked}
                     onChange={() => {
-                      var e;
-                      e = v.name;
-                      return void setSelectedNames((t) => {
-                        let s = new Set(t);
-                        s.has(e) ? s.delete(e) : s.add(e);
-                        return s;
+                      var name3;
+                      name3 = skill.name;
+                      return void setSelectedNames((previousSelectedNames) => {
+                        let set = new Set(previousSelectedNames);
+                        set.has(name3) ? set.delete(name3) : set.add(name3);
+                        return set;
                       });
                     }}
                     disabled={disabled}
@@ -290,30 +294,30 @@ function SkillPreviewList({
                   <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                     {catalogueEntry.title}
                   </span>
-                  {v.name ? (
+                  {skill.name ? (
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                      {v.name}
+                      {skill.name}
                     </span>
                   ) : null}
                 </div>
-                {v.description ? (
+                {skill.description ? (
                   <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words">
-                    {v.description}
+                    {skill.description}
                   </p>
                 ) : null}
-                {y ? (
+                {size ? (
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
                     <SkillInstallationDialogView>
-                      <Trans id="7zcrGU" /> {formatBytes(y)}
+                      <Trans id="7zcrGU" /> {formatBytes(size)}
                     </SkillInstallationDialogView>
                   </div>
                 ) : null}
               </div>
-            </li>
+            </SkillsSelectionItem>
           );
         })}
       </ul>
-      {v ? (
+      {value2 ? (
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 italic">
           <Trans id="Ff_C9G" />
         </p>
@@ -325,7 +329,7 @@ function ArchiveDownloadIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...r
+  ...rest
 }) {
   return (
     <svg
@@ -334,7 +338,7 @@ function ArchiveDownloadIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...r}
+      {...rest}
     >
       <g fill="currentColor">
         <path

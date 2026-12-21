@@ -16,7 +16,17 @@
   "eA": "getSubscriptionItemCurrency",
   "eO": "formatStripeAmount",
   "eM": "syncOptionSections",
-  "ta": "referralBonusHardCapGB"
+  "ta": "referralBonusHardCapGB",
+  "es": "messageFWsBTs",
+  "eh": "messageFWsBTs2",
+  "ef": "messageWR9573",
+  "ep": "messageB5sUkO",
+  "ew": "messageFWsBTs3",
+  "eC": "messageFWsBTs4",
+  "e_": "getSubscriptionItemProduct",
+  "eT": "messageFWsBTs5",
+  "tn": "messageFWsBTs6",
+  "to": "messageFWsBTs7"
  },
  "ChatStorage.jsx": {
   "A": "getBlobAsFile",
@@ -145,7 +155,9 @@
   "eZ": "getLastMessageDate",
   "eY": "latestDate",
   "tC": "getDeviceInstanceName",
-  "eA": "jose"
+  "eA": "jose",
+  "rr": "getPluginResponseData",
+  "rC": "assertNoInfiniteLoop"
  },
  "Dialog.jsx": {
   "Dialog_f": "AppDialog",
@@ -185,7 +197,8 @@
   "em": "createPrefixedUrlKey",
   "eH": "wrapJsonInCodeFence",
   "eF": "joinClassNames2",
-  "U": "MessageItem"
+  "U": "MessageItem",
+  "ez": "messageLkE00_"
  },
  "MessageRendering.jsx": {
   "a": "REMARK_PLUGINS",
@@ -387,7 +400,8 @@
   "f": "SpeechPlayer",
   "SpeechPlayer_Z": "DEFAULT_SPEECH_VOLUME",
   "U": "useClampedSpeechVolume",
-  "i": "speechRequestQueue"
+  "i": "speechRequestQueue",
+  "x": "messageFWsBTs"
  },
  "chat/ArtifactCardsAndSearchSources.jsx": {
   "ArtifactCardsAndSearchSources_f2": "ResponseTruncatedNotice",
@@ -395,7 +409,8 @@
   "ArtifactCardsAndSearchSources_f4": "ArtifactCards",
   "ArtifactCardsAndSearchSources_f5": "ToolCodeBlock",
   "f": "ArtifactErrorBoundary",
-  "m": "getHostname"
+  "m": "getHostname",
+  "u": "joinClassNames"
  },
  "chat/AttachmentAndImageViewer.jsx": {
   "AttachmentAndImageViewer_U": "AttachmentViewerProvider",
@@ -453,7 +468,8 @@
  },
  "i18n/AccountLocaleAndAuthIcons.jsx": {
   "e": "setLocaleCookie",
-  "n": "changeLocale"
+  "n": "changeLocale",
+  "d": "saveAccountLocale"
  },
  "i18n/MarketingRouteCatalog.jsx": {
   "MarketingRouteCatalog_A": "getSaleBannerDismissedKey",
@@ -615,7 +631,9 @@
   "N": "resolveMetaBlobText",
   "U": "documentMimeTypes",
   "M": "mediaMimePrefixes",
-  "H": "normalizeToolParametersSchema"
+  "H": "normalizeToolParametersSchema",
+  "v": "buildAnthropicWebSearchCalls",
+  "A": "mergeTextContentsWithCitations"
  },
  "providers/EndpointReachabilityCheck.jsx": {
   "f": "checkEndpointReachability"
@@ -825,7 +843,13 @@
   "tR": "emptyAgentDefaults",
   "tM": "pickRandomAvatarUrl",
   "t3": "emptyCreateButtonOptions",
-  "tT": "ADD_NEW_LIMIT_GROUP_OPTION"
+  "tT": "ADD_NEW_LIMIT_GROUP_OPTION",
+  "tO": "UsageLimitUtilitiesSectionAlias",
+  "tS": "messageFWsBTs",
+  "tE": "messageFWsBTs2",
+  "tL": "messageX2knav",
+  "sx": "joinClassNames",
+  "sh": "messageFWsBTs3"
  },
  "AppProviders.jsx": {
   "q": "registerLocaleMessages",
@@ -839,7 +863,9 @@
   "uG": "$createCustomBlockNode",
   "uV": "emptyCustomBlockData",
   "uZ": "editorTheme",
-  "u0": "logEditorError"
+  "u0": "logEditorError",
+  "uc": "createImageNode",
+  "u_": "externalMarkdownValue"
  },
  "ChatPage.jsx": {
   "er": "reviewRatings",
@@ -954,7 +980,29 @@
   "cj": "parseGithubSkillUrl",
   "cv": "PENDING_INSTALL_SKILL_URL_KEY",
   "cw": "setPendingInstallSkillUrl",
-  "U": "TipSlot"
+  "U": "TipSlot",
+  "eO": "messageFWsBTs",
+  "tA": "messageAskSmK",
+  "tW": "joinClassNames",
+  "ar": "messageFWsBTs2",
+  "a_": "genericErrorMessage",
+  "im": "messageFWsBTs3",
+  "oy": "messageX2knav",
+  "o$": "useSideChatSettings",
+  "o8": "getTextOrContent",
+  "dG": "messageM9_tAq",
+  "dQ": "messageFWsBTs4",
+  "c_": "joinClassNamesAlias",
+  "c$": "useChatUniqeTags",
+  "mn": "messageFWsBTs5",
+  "mO": "messageMLMCnb",
+  "h_": "jsCookie",
+  "hq": "spreadValues",
+  "h3": "iconEntries",
+  "xY": "messageFWsBTs6",
+  "pd": "messageFWsBTs7",
+  "pw": "messageUuSE9q",
+  "p$": "useSidebarColorHue"
  },
  "DocumentPreview.jsx": {
   "h": "postMessageToIframe",
@@ -981,7 +1029,9 @@
   "T": "defaultApiEndpoints",
   "E": "modelSectionHeadingClasses",
   "U": "customParamTypeOptions",
-  "ej": "detailEditButtonClasses"
+  "ej": "detailEditButtonClasses",
+  "O": "messageFWsBTs",
+  "eE": "messageFWsBTs2"
  },
  "Plugins.jsx": {
   "f": "httpMethodOptions",
@@ -994,14 +1044,16 @@
   "eP": "getPluginIconUrl",
   "eD": "skillCatalog",
   "eH": "pluginCatalog",
-  "eu": "PluginValidationError"
+  "eu": "PluginValidationError",
+  "td": "messageFWsBTs"
  },
  "ProviderSettings.jsx": {
   "M": "secretEditButtonClasses",
   "P": "apiSettingTextMessages",
   "R": "API_KEY_USED_FOR_PATTERN",
   "T": "API_ENDPOINT_USED_FOR_PATTERN",
-  "I": "ROUTE_THROUGH_TYPINGMIND_PATTERN"
+  "I": "ROUTE_THROUGH_TYPINGMIND_PATTERN",
+  "U": "messageM_zVUp"
  },
  "Settings.jsx": {
   "v": "EMPTY_TAGS",
@@ -1018,7 +1070,11 @@
   "ty": "collectBlobEntries",
   "e3": "DELETE_ALL_CONFIRM_TEXT",
   "tk": "KEYBOARD_SHORTCUT_LETTERS",
-  "tE": "adminTableHeaderClasses"
+  "tE": "adminTableHeaderClasses",
+  "eO": "SettingsPanelIcon",
+  "eR": "LinguiCoreAlias",
+  "e7": "message_nDSZq",
+  "tS": "messageFWsBTs"
  },
  "providers/GeminiRequestAdapter.jsx": {
   "M": "responsesItemAllowedFields",
@@ -1048,7 +1104,8 @@
   "C": "VIEW_LIST",
   "I": "isMediaMimeType",
   "S": "toTimestamp",
-  "L": "VIEW_GRID"
+  "L": "VIEW_GRID",
+  "U": "messageFWsBTs"
  },
  "chat/TableViewerDialog.jsx": {
   "d": "useCopyTable"
@@ -1056,5 +1113,22 @@
  "account/CloudLoginForm.jsx": {
   "y": "LOGIN_EVENT_REQUEST",
   "v": "LOGIN_EVENT_TOKEN_CHANGED"
+ },
+ "Recording.jsx": {
+  "j": "messageFWsBTs",
+  "A": "messageFWsBTs2",
+  "P": "messageFWsBTs3"
+ },
+ "account/LinkedDeviceManagement.jsx": {
+  "u": "messageFWsBTs"
+ },
+ "attachments/AttachmentTextExtraction.jsx": {
+  "x": "parseAttachmentWithCache"
+ },
+ "plugins/PluginOAuthAuthentication.jsx": {
+  "j": "messageLkE00_"
+ },
+ "plugins/PluginVariableInterpolation.jsx": {
+  "o": "interpolatePluginVariables"
  }
 }

@@ -7,22 +7,22 @@ import {
 } from "../providers/UsageLimitUtilities.jsx";
 import { useLingui } from "@lingui/react";
 export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
-  let { i18n, _: n } = useLingui(),
-    d = (({ rule: e, entity: t, i18n: s }) =>
-      e.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME
-        ? t === LIMIT_BY.PLUGIN
-          ? s._({
+  let { i18n, _: _ } = useLingui(),
+    value = (({ rule: rule2, entity: entity2, i18n: i18n2 }) =>
+      rule2.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME
+        ? entity2 === LIMIT_BY.PLUGIN
+          ? i18n2._({
               id: "9rnFEa",
             })
-          : s._({
+          : i18n2._({
               id: "PWfg7v",
             })
-        : e.limitBy === LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME
-          ? s._({
+        : rule2.limitBy === LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME
+          ? i18n2._({
               id: "wQoVcC",
             })
-          : e.limitBy === LIMIT_RULE_TYPE.TOKENS_BY_TIME
-            ? s._({
+          : rule2.limitBy === LIMIT_RULE_TYPE.TOKENS_BY_TIME
+            ? i18n2._({
                 id: "6RDwJM",
               })
             : void 0)({
@@ -30,7 +30,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
       entity: entity.entity,
       i18n,
     }),
-    o = Math.min(Math.max(rule.percentage, 0), 100);
+    number = Math.min(Math.max(rule.percentage, 0), 100);
   return (
     <tr
       className={
@@ -38,7 +38,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
       }
     >
       <td className="p-3 text-sm font-medium text-slate-900 dark:text-white">
-        {isFirstOfMetric ? d : null}
+        {isFirstOfMetric ? value : null}
       </td>
       <td className="p-3 text-sm text-slate-600 dark:text-slate-300">
         <div className="mx-auto w-full max-w-2xl">
@@ -52,26 +52,26 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
                 {rule.quantity.toLocaleString()}
               </span>
               <span className="shrink-0 whitespace-nowrap text-slate-500 dark:text-slate-400">
-                {(({ rule: e, i18n: t }) => {
-                  let s = Number(e.timeValue);
-                  return e.timeUnit === LIMIT_TIME_UNIT.HOUR
-                    ? t._({
+                {(({ rule: rule2, i18n: i18n2 }) => {
+                  let NumberResult = Number(rule2.timeValue);
+                  return rule2.timeUnit === LIMIT_TIME_UNIT.HOUR
+                    ? i18n2._({
                         id: "I2Ti3-",
                         values: {
-                          timeValue: s,
+                          timeValue: NumberResult,
                         },
                       })
-                    : e.timeUnit === LIMIT_TIME_UNIT.DAY
-                      ? t._({
+                    : rule2.timeUnit === LIMIT_TIME_UNIT.DAY
+                      ? i18n2._({
                           id: "yV35ro",
                           values: {
-                            timeValue: s,
+                            timeValue: NumberResult,
                           },
                         })
-                      : t._({
+                      : i18n2._({
                           id: "Mj0b8S",
                           values: {
-                            timeValue: s,
+                            timeValue: NumberResult,
                           },
                         });
                 })({
@@ -83,10 +83,12 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
             <span
               className={joinClassNames(
                 "shrink-0 font-medium",
-                o >= 100 ? "text-red-600" : "text-slate-900 dark:text-white",
+                number >= 100
+                  ? "text-red-600"
+                  : "text-slate-900 dark:text-white",
               )}
             >
-              {o > 0 ? `${Math.max(1, Math.floor(o))}%` : "0%"}
+              {number > 0 ? `${Math.max(1, Math.floor(number))}%` : "0%"}
             </span>
           </div>
           <div
@@ -94,25 +96,25 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={o}
-            aria-label={n({
+            aria-valuenow={number}
+            aria-label={_({
               id: "jjWoCL",
               values: {
-                metricLabel: d,
+                metricLabel: value,
               },
             })}
           >
             <div
               className={joinClassNames(
                 "h-full rounded-full transition-all",
-                o >= 100
+                number >= 100
                   ? "bg-red-500"
-                  : o >= 80
+                  : number >= 80
                     ? "bg-yellow-500"
                     : "bg-green-500",
               )}
               style={{
-                width: `${o}%`,
+                width: `${number}%`,
               }}
             />
           </div>

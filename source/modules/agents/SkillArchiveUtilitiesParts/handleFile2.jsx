@@ -6,65 +6,74 @@ import {
 import { handleInputZipAllPaths } from "./handleInputZipAllPaths.jsx";
 export const handleFile2 = async ({ file }) => {
   let { inputZip, allPaths } = await readSkillZip(file),
-    n = ((e) => {
-      if (0 === e.length) return "";
-      let t = e[0].split("/");
-      if (t.length < 2) return "";
-      let r = t[0];
-      return e.every((e) => e === r || e.startsWith(r + "/")) ? r + "/" : "";
+    text = ((items) => {
+      if (0 === items.length) return "";
+      let parts = items[0].split("/");
+      if (parts.length < 2) return "";
+      let part = parts[0];
+      return items.every((item) => item === part || item.startsWith(part + "/"))
+        ? part + "/"
+        : "";
     })(allPaths),
-    l = await readSkillManifest(inputZip);
-  if (allPaths.includes(`${n}SKILL.md`)) {
-    let o = n ? n.replace(/\/$/, "") : (file.name || "").replace(/\.zip$/i, "");
+    skillManifest = await readSkillManifest(inputZip);
+  if (allPaths.includes(`${text}SKILL.md`)) {
+    let value = text
+      ? text.replace(/\/$/, "")
+      : (file.name || "").replace(/\.zip$/i, "");
     return [
       applyManifestOverrides(
         await handleInputZipAllPaths({
           inputZip,
           allPaths,
-          skillPrefix: n,
-          folderName: o,
+          skillPrefix: text,
+          folderName: value,
         }),
-        l,
+        skillManifest,
       ),
     ];
   }
-  let o = [
+  let items2 = [
       ...new Set(
         allPaths
-          .map((e) => e.slice(n.length))
-          .filter((e) => e.endsWith("/SKILL.md"))
-          .map((e) => e.slice(0, -9)),
+          .map((allPath) => allPath.slice(text.length))
+          .filter((item) => item.endsWith("/SKILL.md"))
+          .map((item) => item.slice(0, -9)),
       ),
     ],
-    i = "skills/",
-    s = allPaths.some((e) => e.slice(n.length).startsWith(i))
-      ? o.filter((e) => {
-          if (!e.startsWith(i)) return !1;
-          let t = e.slice(i.length);
-          return t.length > 0 && !t.includes("/");
+    list = "skills/",
+    items3 = allPaths.some((allPath) =>
+      allPath.slice(text.length).startsWith(list),
+    )
+      ? items2.filter((item) => {
+          if (!item.startsWith(list)) return !1;
+          let sliced = item.slice(list.length);
+          return sliced.length > 0 && !sliced.includes("/");
         })
-      : o.filter((e) => e.length > 0 && !e.includes("/"));
-  if (0 === s.length)
+      : items2.filter((item) => item.length > 0 && !item.includes("/"));
+  if (0 === items3.length)
     throw Error(
       'No SKILL.md found in the zip. Expected a SKILL.md at the root, inside subfolders under a "skills/" folder, or directly in top-level subfolders.',
     );
-  let a = [];
-  for (let e of s)
+  let items4 = [];
+  for (let item of items3)
     try {
-      a.push(
+      items4.push(
         applyManifestOverrides(
           await handleInputZipAllPaths({
             inputZip,
             allPaths,
-            skillPrefix: `${n}${e}/`,
-            folderName: e.split("/").pop(),
+            skillPrefix: `${text}${item}/`,
+            folderName: item.split("/").pop(),
           }),
-          l,
+          skillManifest,
         ),
       );
     } catch (error) {
-      console.warn(`Skipping skill folder "${e}": ${error?.message || error}`);
+      console.warn(
+        `Skipping skill folder "${item}": ${error?.message || error}`,
+      );
     }
-  if (0 === a.length) throw Error("No valid skills found in the zip file.");
-  return a;
+  if (0 === items4.length)
+    throw Error("No valid skills found in the zip file.");
+  return items4;
 };

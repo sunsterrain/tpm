@@ -6,7 +6,14 @@ import * as React from "react";
 import { toast } from "react-hot-toast";
 import { createImageThumbnail } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-function UploadIcon({ className = "", width = "18px", height = "18px", ...l }) {
+import { ImageUploadButton } from "../components/buttons/ImageUploadButton.jsx";
+import { HiddenInput } from "../components/forms/Inputs.jsx";
+function UploadIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -14,7 +21,7 @@ function UploadIcon({ className = "", width = "18px", height = "18px", ...l }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -55,18 +62,18 @@ function ImageUploader({
   isPublic = false,
   resizeBeforeUpload = true,
 }) {
-  let { i18n, _: b } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     { uploadFileToCurrentUserStorage } = useFileUploader(),
     inputRef = React.useRef(null),
-    [f, j] = React.useState(false),
-    v = (e) => {
-      j(e);
-      onLoadingStateChanged?.(e);
+    [isDisabled, setIsDisabled] = React.useState(false),
+    callback = (isDisabled2) => {
+      setIsDisabled(isDisabled2);
+      onLoadingStateChanged?.(isDisabled2);
     },
-    k = async (t) => {
-      let a = Array.from(t.target.files);
-      if (0 === a.length) return;
-      let s = a[0];
+    handleChange = async (event) => {
+      let array = Array.from(event.target.files);
+      if (0 === array.length) return;
+      let arrayEntry = array[0];
       if (
         ![
           "image/jpeg",
@@ -74,87 +81,85 @@ function ImageUploader({
           "image/png",
           "image/gif",
           "image/webp",
-        ].includes(s.type)
+        ].includes(arrayEntry.type)
       )
         return void toast.error(
-          b({
+          _({
             id: "n2wQ_P",
           }),
         );
-      v(true);
+      callback(true);
       try {
-        let t = s;
+        let value = arrayEntry;
         if (resizeBeforeUpload)
           try {
-            t = await createImageThumbnail(s);
+            value = await createImageThumbnail(arrayEntry);
           } catch (error) {
             console.error(
               "Image resizing failed, using original image:",
               error,
             );
           }
-        if (t.size > 5242880) {
+        if (value.size > 5242880) {
           toast.error(
-            b({
+            _({
               id: "Akhk1e",
             }),
           );
-          v(false);
+          callback(false);
           return;
         }
         let { blobURL, errorMessage } = await uploadFileToCurrentUserStorage({
-          file: t,
+          file: value,
           isPublic,
         });
         if (errorMessage) {
-          let e = handleI18nMessage({
+          let handleI18nMessageResult = handleI18nMessage({
             i18n,
             message: errorMessage,
           });
           toast.error(
-            b({
+            _({
               id: "6lj3lA",
               values: {
-                reason: e,
+                reason: handleI18nMessageResult,
               },
             }),
           );
-          v(false);
+          callback(false);
           return;
         }
         onUploaded(blobURL);
-        v(false);
+        callback(false);
       } catch (error) {
         console.error("Error preparing image upload:", error);
-        let e = handleI18nMessage({
+        let handleI18nMessageResult = handleI18nMessage({
           i18n,
           message: error.message,
         });
         toast.error(
-          b({
+          _({
             id: "qLf5LN",
             values: {
-              reason: e,
+              reason: handleI18nMessageResult,
             },
           }),
         );
-        v(false);
+        callback(false);
       } finally {
-        t.target.value = "";
+        event.target.value = "";
       }
     };
   return (
     <ReactJsxRuntime.Fragment>
-      <button
-        data-element-id="image-upload-button"
+      <ImageUploadButton
         type="button"
-        className="disabled:text-neutral-400 disabled:hover:bg-transparent dark:disabled:text-neutral-500 data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-fit rounded-[10px] flex items-center gap-2 px-2 py-2.5 sm:text-sm font-normal text-base active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors shrink-0 disabled:events-none"
         onClick={() => {
           inputRef.current?.click();
         }}
-        disabled={f || disabled}
+        disabled={isDisabled || disabled}
       >
-        {f ? (
+        {isDisabled ? (
           <ReactJsxRuntime.Fragment>
             <LoadingSpinner />
             <span>
@@ -169,14 +174,13 @@ function ImageUploader({
             </span>
           </ReactJsxRuntime.Fragment>
         )}
-      </button>
-      <input
+      </ImageUploadButton>
+      <HiddenInput
         data-element-id="image-upload-file-input"
         ref={inputRef}
         type="file"
-        className="hidden"
-        disabled={f}
-        onChange={k}
+        disabled={isDisabled}
+        onChange={handleChange}
         accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
         multiple={false}
       />

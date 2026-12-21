@@ -42,8 +42,8 @@ var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import { ConnectorDialog } from "./McpConnectorDialogParts/ConnectorDialog.jsx";
 function McpConnectorDialog({ connectionID }) {
   let [authURL, setAuthURL] = React.useState(null),
-    [c, p] = React.useState(false),
-    [x, f] = React.useState(false),
+    [isOpen, setIsOpen] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
     {
       mcpConnections,
       setMCPConnections,
@@ -53,65 +53,72 @@ function McpConnectorDialog({ connectionID }) {
       getConnectorByID,
       setUserPreferredConnectorID,
     } = OAuthClient(),
-    [I, P] = React.useState(false),
-    T = mcpConnections.find((t) => t.id === connectionID),
-    E = getOAuthClientMetadata(),
-    A = T?.connectorID ? getConnectorByID(T.connectorID)?.name : null,
-    L = React.useCallback(
-      async (e) => {
-        if (!e.connectorID && !userPreferredConnector) return void p(true);
+    [flag2, setFlag2] = React.useState(false),
+    found = mcpConnections.find(
+      (mcpConnection) => mcpConnection.id === connectionID,
+    ),
+    oAuthClientMetadata = getOAuthClientMetadata(),
+    via = found?.connectorID ? getConnectorByID(found.connectorID)?.name : null,
+    callback = React.useCallback(
+      async (value) => {
+        if (!value.connectorID && !userPreferredConnector)
+          return void setIsOpen(true);
         try {
-          P(true);
+          setFlag2(true);
           try {
-            let t = await getClientSideMCPClient({
-              mcpConnection: e,
+            let clientSideMCPClient = await getClientSideMCPClient({
+              mcpConnection: value,
               key: "test-connection",
-              fn: async (e) => await e.getTools(),
+              fn: async (value2) => await value2.getTools(),
             });
-            if (needsOAuthAuthorization(e))
+            if (needsOAuthAuthorization(value))
               throw new AuthenticationRequiredError("OAuth sign-in required", {
                 responseHeaders: {},
               });
-            setMCPConnections((s) =>
-              s.map((s) =>
-                s.id === e.id
+            setMCPConnections((previousMCPConnections) =>
+              previousMCPConnections.map((previousMCPConnection) =>
+                previousMCPConnection.id === value.id
                   ? {
-                      ...s,
-                      tools: t,
-                      connectorID: s.connectorID || userPreferredConnector?.id,
+                      ...previousMCPConnection,
+                      tools: clientSideMCPClient,
+                      connectorID:
+                        previousMCPConnection.connectorID ||
+                        userPreferredConnector?.id,
                       connectedAccountName:
-                        s.tokenData?.access_token?.slice(-4),
+                        previousMCPConnection.tokenData?.access_token?.slice(
+                          -4,
+                        ),
                       status: "MCP_CONNECTED",
                       enabled: true,
                     }
-                  : s,
+                  : previousMCPConnection,
               ),
             );
           } catch (error) {
             if (error instanceof AuthenticationRequiredError) {
               let {
-                authURL: s,
+                authURL: authURL2,
                 oauthConfig,
                 oauthClient,
-              } = await getMCPOAuthUtils(e).getAuthURL({
+              } = await getMCPOAuthUtils(value).getAuthURL({
                 responseHeaders: error.responseHeaders,
                 responseBodyText: error.responseBodyText,
-                mcpURL: e.url,
-                userOauthClient: e.userOauthClient,
-                clientInfo: E,
+                mcpURL: value.url,
+                userOauthClient: value.userOauthClient,
+                clientInfo: oAuthClientMetadata,
               });
-              setMCPConnections((t) =>
-                t.map((t) =>
-                  t.id === e.id
+              setMCPConnections((previousMCPConnections) =>
+                previousMCPConnections.map((previousMCPConnection) =>
+                  previousMCPConnection.id === value.id
                     ? {
-                        ...t,
+                        ...previousMCPConnection,
                         lastUsedOauthConfig: oauthConfig,
                         oauthClient,
                       }
-                    : t,
+                    : previousMCPConnection,
                 ),
               );
-              setAuthURL(s);
+              setAuthURL(authURL2);
               return;
             }
             throw error;
@@ -130,7 +137,7 @@ function McpConnectorDialog({ connectionID }) {
               }),
             );
           if (error instanceof OAuthClientRegistrationError) {
-            let { url } = e,
+            let { url } = value,
               { message } = error;
             toast.error(
               i18n._({
@@ -165,108 +172,115 @@ function McpConnectorDialog({ connectionID }) {
             }),
           );
         } finally {
-          P(false);
+          setFlag2(false);
         }
       },
       [
-        E,
+        oAuthClientMetadata,
         setMCPConnections,
         getClientSideMCPClient,
         userPreferredConnector,
-        p,
+        setIsOpen,
         getMCPOAuthUtils,
       ],
     ),
-    D = React.useCallback(
+    handleSelect = React.useCallback(
       async ({ connectorID, rememberChoice }) => {
-        T?.status === "MCP_CONNECTED" &&
-          setMCPConnections((t) =>
-            t.map((t) =>
-              t.id === connectionID
+        found?.status === "MCP_CONNECTED" &&
+          setMCPConnections((previousMCPConnections) =>
+            previousMCPConnections.map((previousMCPConnection) =>
+              previousMCPConnection.id === connectionID
                 ? {
-                    ...t,
+                    ...previousMCPConnection,
                     status: "MCP_NOT_CONNECTED",
                     tools: null,
                     enabled: false,
                   }
-                : t,
+                : previousMCPConnection,
             ),
           );
-        setMCPConnections((s) =>
-          s.map((s) =>
-            s.id === connectionID
+        setMCPConnections((previousMCPConnections) =>
+          previousMCPConnections.map((previousMCPConnection) =>
+            previousMCPConnection.id === connectionID
               ? {
-                  ...s,
+                  ...previousMCPConnection,
                   connectorID,
                 }
-              : s,
+              : previousMCPConnection,
           ),
         );
         rememberChoice
           ? setUserPreferredConnectorID(connectorID)
           : setUserPreferredConnectorID("");
-        await L({
-          ...T,
+        await callback({
+          ...found,
           connectorID,
         });
       },
-      [connectionID, T, setMCPConnections, setUserPreferredConnectorID, L],
+      [
+        connectionID,
+        found,
+        setMCPConnections,
+        setUserPreferredConnectorID,
+        callback,
+      ],
     ),
-    R = async (e) => {
+    handleAuthenticated = async (value) => {
       try {
-        f(true);
-        let t = getMCPOAuthUtils(T),
-          { openID, tokenData } = await t.handleOauthCallback({
-            oauthConfig: T.lastUsedOauthConfig,
-            params: e,
+        setFlag(true);
+        let mCPOAuthUtils = getMCPOAuthUtils(found),
+          { openID, tokenData } = await mCPOAuthUtils.handleOauthCallback({
+            oauthConfig: found.lastUsedOauthConfig,
+            params: value,
           }),
-          r = new Date().toISOString(),
-          n = {
+          value2 = new Date().toISOString(),
+          options = {
             openID,
             tokenData,
-            tokenCreatedAt: r,
+            tokenCreatedAt: value2,
             status: "MCP_AUTHENTICATED",
           },
-          i = true;
-        if (tokenData.refresh_token && T.lastUsedOauthConfig)
+          flag3 = true;
+        if (tokenData.refresh_token && found.lastUsedOauthConfig)
           try {
-            n.tokenData = await t.getRefreshToken({
+            options.tokenData = await mCPOAuthUtils.getRefreshToken({
               refreshToken: tokenData.refresh_token,
-              oauthConfig: T.lastUsedOauthConfig,
+              oauthConfig: found.lastUsedOauthConfig,
             });
-            i = false;
+            flag3 = false;
           } catch (error) {
             console.error("Refresh token test failed:", error);
           }
-        i && (n.accessExpiredAt = computeTokenExpiryDate(r, tokenData));
-        await setMCPConnections((e) =>
-          e.map((e) =>
-            e.id === T.id
+        flag3 &&
+          (options.accessExpiredAt = computeTokenExpiryDate(value2, tokenData));
+        await setMCPConnections((previousMCPConnections) =>
+          previousMCPConnections.map((previousMCPConnection) =>
+            previousMCPConnection.id === found.id
               ? {
-                  ...e,
-                  ...n,
+                  ...previousMCPConnection,
+                  ...options,
                 }
-              : e,
+              : previousMCPConnection,
           ),
         );
-        await L({
-          ...T,
-          tokenData: n.tokenData,
-          tokenCreatedAt: r,
-          accessExpiredAt: n.accessExpiredAt,
+        await callback({
+          ...found,
+          tokenData: options.tokenData,
+          tokenCreatedAt: value2,
+          accessExpiredAt: options.accessExpiredAt,
         });
       } catch (error) {
         console.error("Error exchanging token:", error);
         throw error;
       } finally {
-        f(false);
+        setFlag(false);
       }
     };
   return (
     <ReactJsxRuntime.Fragment>
-      {T ? (
+      {found ? (
         <div className="mt-4">
-          {x ? (
+          {flag ? (
             <div className="flex items-center justify-end gap-2 text-sm text-slate-500 dark:text-slate-400 mb-2">
               <LoadingSpinner />
               <span>
@@ -275,25 +289,25 @@ function McpConnectorDialog({ connectionID }) {
             </div>
           ) : null}
           <McpConnectionAuthentication
-            connection={T}
-            isConnected={"MCP_CONNECTED" === T.status}
+            connection={found}
+            isConnected={"MCP_CONNECTED" === found.status}
             authURL={authURL}
             onAuthURLUsed={() => setAuthURL(null)}
-            onAuthenticated={R}
+            onAuthenticated={handleAuthenticated}
             onConnect={async () => {
-              await L(T);
+              await callback(found);
             }}
-            disabled={I || x}
-            via={A}
+            disabled={flag2 || flag}
+            via={via}
             onViaTextClicked={() => {
-              p(true);
+              setIsOpen(true);
             }}
             onDisconnect={async () => {
-              setMCPConnections((e) =>
-                e.map((e) =>
-                  e.id === T.id
+              setMCPConnections((previousMCPConnections) =>
+                previousMCPConnections.map((previousMCPConnection) =>
+                  previousMCPConnection.id === found.id
                     ? {
-                        ...e,
+                        ...previousMCPConnection,
                         status: "MCP_NOT_CONNECTED",
                         tools: null,
                         enabled: false,
@@ -303,7 +317,7 @@ function McpConnectorDialog({ connectionID }) {
                         lastUsedOauthConfig: null,
                         oauthClient: null,
                       }
-                    : e,
+                    : previousMCPConnection,
                 ),
               );
             }}
@@ -311,10 +325,10 @@ function McpConnectorDialog({ connectionID }) {
         </div>
       ) : null}
       <ConnectorDialog
-        open={c}
-        setOpen={p}
-        onSelect={D}
-        currentConnectorID={T?.connectorID}
+        open={isOpen}
+        setOpen={setIsOpen}
+        onSelect={handleSelect}
+        currentConnectorID={found?.connectorID}
       />
     </ReactJsxRuntime.Fragment>
   );

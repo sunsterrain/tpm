@@ -6,24 +6,25 @@ export const handleBodyModelParameters = ({
   parameterDefinitions,
   parameterTransformers,
 }) => {
-  let d = C(parameterDefinitions);
-  Object.entries(modelParameters).forEach(([l, u]) => {
-    let p = d.find((o) => o.name === l);
-    if (!p) return;
-    let m = (
-      parameterTransformers?.[p.transformer] ||
+  let items = C(parameterDefinitions);
+  Object.entries(modelParameters).forEach(([value2, value3]) => {
+    let found = items.find((item) => item.name === value2);
+    if (!found) return;
+    let value4 = (
+      parameterTransformers?.[found.transformer] ||
       (({ value, parameterDefinition }) => {
         if (!parameterDefinition) return null;
         let { keyName, type } = parameterDefinition;
         if ("number" === type) {
-          let u = parseFloat(value);
-          if (!Number.isFinite(u)) return null;
+          let float = parseFloat(value);
+          if (!Number.isFinite(float)) return null;
           let { min, max } = parameterDefinition;
-          return (void 0 !== min && u < min) || (void 0 !== max && u > max)
+          return (void 0 !== min && float < min) ||
+            (void 0 !== max && float > max)
             ? null
             : {
                 keyName,
-                value: u,
+                value: float,
               };
         }
         if ("enum" === type) {
@@ -36,14 +37,14 @@ export const handleBodyModelParameters = ({
         };
       })
     )({
-      value: u,
-      parameterDefinition: p,
+      value: value3,
+      parameterDefinition: found,
     });
-    m &&
-      (Array.isArray(m)
-        ? m.forEach((l) => {
-            Lodash.default.set(body, l.keyName, l.value);
+    value4 &&
+      (Array.isArray(value4)
+        ? value4.forEach((item) => {
+            Lodash.default.set(body, item.keyName, item.value);
           })
-        : Lodash.default.set(body, m.keyName, m.value));
+        : Lodash.default.set(body, value4.keyName, value4.value));
   });
 };

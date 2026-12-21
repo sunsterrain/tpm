@@ -12,38 +12,43 @@ export const handleChatUploadsAckedChatIDs = async ({
       droppedPatchedChatIDs: [],
       droppedBasesDeleted: !0,
     };
-  let a = getUnackedPatchChatIds({
+  let unackedPatchChatIds = getUnackedPatchChatIds({
       chatUploads,
       ackedChatIDs,
       retryChatIDs,
     }),
-    o = chatUploads.uploads.filter((e) => ackedChatIDs.has(e.chatID)),
-    l = !resync && o.length > 0 && o.length <= MAX_CHATS_PER_DELTA_UPLOAD,
-    i = {},
-    d = l ? [] : o.map((e) => e.chatID);
-  if (l)
-    for (let e of o)
-      Array.isArray(e.chat.messages) &&
-        (i[e.chatID] = {
-          revision: e.revision,
-          messageHashes: e.messageHashes || hashMessages(e.chat.messages),
-          uploadsSinceFull: e.patch ? e.baseUploadsSinceFull + 1 : 0,
+    filtered = chatUploads.uploads.filter((upload) =>
+      ackedChatIDs.has(upload.chatID),
+    ),
+    isMissing =
+      !resync &&
+      filtered.length > 0 &&
+      filtered.length <= MAX_CHATS_PER_DELTA_UPLOAD,
+    options = {},
+    items = isMissing ? [] : filtered.map((item) => item.chatID);
+  if (isMissing)
+    for (let item of filtered)
+      Array.isArray(item.chat.messages) &&
+        (options[item.chatID] = {
+          revision: item.revision,
+          messageHashes: item.messageHashes || hashMessages(item.chat.messages),
+          uploadsSinceFull: item.patch ? item.baseUploadsSinceFull + 1 : 0,
         });
-  let u = !0;
+  let isMissing2 = !0;
   try {
-    await chatStorage.deleteSyncBases(a);
+    await chatStorage.deleteSyncBases(unackedPatchChatIds);
   } catch (error) {
-    u = !1;
+    isMissing2 = !1;
     console.error("Failed to drop the sync bases of patched chats", error);
   }
   try {
-    await chatStorage.deleteSyncBases(d);
-    await chatStorage.setSyncBases(i);
+    await chatStorage.deleteSyncBases(items);
+    await chatStorage.setSyncBases(options);
   } catch (error) {
     console.error("Failed to update the chats sync bases", error);
   }
   return {
-    droppedPatchedChatIDs: a,
-    droppedBasesDeleted: u,
+    droppedPatchedChatIDs: unackedPatchChatIds,
+    droppedBasesDeleted: isMissing2,
   };
 };

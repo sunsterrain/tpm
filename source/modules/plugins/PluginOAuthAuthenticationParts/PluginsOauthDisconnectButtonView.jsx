@@ -4,6 +4,7 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { SidebarIconButton } from "../../ui/SidebarIconButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { Trans } from "@lingui/react";
+import { Column2 } from "../../components/layout/Column.jsx";
 export function PluginsOauthDisconnectButtonView({
   loading,
   authenticated,
@@ -14,7 +15,7 @@ export function PluginsOauthDisconnectButtonView({
   return loading ? (
     <LoadingSpinner />
   ) : (
-    <div className="flex flex-col gap-2">
+    <Column2>
       {authenticated ? (
         <div className="flex items-center justify-between gap-4 bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
           <p className="flex-1 flex items-center gap-1 text-sm text-slate-700 dark:text-slate-200">
@@ -48,6 +49,6 @@ export function PluginsOauthDisconnectButtonView({
       {error ? (
         <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
       ) : null}
-    </div>
+    </Column2>
   );
 }

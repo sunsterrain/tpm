@@ -6,6 +6,7 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { MUTED_TEXT_CLASS } from "../ui/AccountFormStyles.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { PlainColumn } from "../components/layout/Column.jsx";
 function MfaMethodChooser({
   passkeyDomain,
   onChoose,
@@ -13,8 +14,8 @@ function MfaMethodChooser({
   cancelLabel,
   inDialog = false,
 }) {
-  let [f, p] = React.useState("passkey"),
-    b = [
+  let [value, setValue] = React.useState("passkey"),
+    items = [
       {
         id: "passkey",
         title: <Trans id="FGSN4s" />,
@@ -34,7 +35,7 @@ function MfaMethodChooser({
       },
     ];
   return (
-    <div data-element-id="mfa-method-chooser" className="flex flex-col">
+    <PlainColumn data-element-id="mfa-method-chooser">
       <div className="space-y-0.5 mb-4">
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="T65b7l" />
@@ -45,15 +46,15 @@ function MfaMethodChooser({
       </div>
       <RadioGroup
         data-element-id="mfa-method-options"
-        value={f}
-        onChange={p}
+        value={value}
+        onChange={setValue}
         className="flex flex-col gap-2"
       >
-        {b.map((e) => (
+        {items.map((item) => (
           <Radio
-            value={e.id}
+            value={item.id}
             data-element-id="mfa-method-option"
-            data-element-key={e.id}
+            data-element-key={item.id}
             className={({ checked, focus }) =>
               joinClassNames(
                 "flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm outline-none",
@@ -65,7 +66,7 @@ function MfaMethodChooser({
                   : "",
               )
             }
-            key={e.id}
+            key={item.id}
           >
             {({ checked }) => (
               <ReactJsxRuntime.Fragment>
@@ -87,13 +88,13 @@ function MfaMethodChooser({
                     as="span"
                     className="block cursor-pointer font-medium text-slate-900 dark:text-white"
                   >
-                    {e.title}
+                    {item.title}
                   </Label>
                   <Description
                     as="span"
                     className="block break-words text-slate-600 dark:text-slate-400"
                   >
-                    {e.description}
+                    {item.description}
                   </Description>
                 </span>
               </ReactJsxRuntime.Fragment>
@@ -111,12 +112,12 @@ function MfaMethodChooser({
         </ThemedButton>
         <ThemedButton
           data-element-id="mfa-method-continue-button"
-          onClick={() => onChoose(f)}
+          onClick={() => onChoose(value)}
         >
           <Trans id="xGVfLh" />
         </ThemedButton>
       </div>
-    </div>
+    </PlainColumn>
   );
 }
 export { MfaMethodChooser };

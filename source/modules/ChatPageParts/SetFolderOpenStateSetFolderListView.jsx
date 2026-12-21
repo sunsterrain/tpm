@@ -15,85 +15,87 @@ export const SetFolderOpenStateSetFolderListView = ({
   setFolderList,
   moveChatsToFolder,
 }) => {
-  let [n, i] = React.useState(null),
-    r = React.useCallback(
+  let [state, setState] = React.useState(null),
+    handleDragEnd = React.useCallback(
       async ({ active, over }) => {
-        i(null);
-        let r = over?.data.current;
-        if (!r?.folderID) return;
+        setState(null);
+        let current = over?.data.current;
+        if (!current?.folderID) return;
         if (active.data.current?.type === "FOLDER") {
-          setFolderList((t) =>
-            ((e, { fromID, toID, position }) => {
-              let n = e.find((e) => e.id === fromID),
-                i = e.find((e) => e.id === toID);
+          setFolderList((previousFolderList) =>
+            ((items, { fromID, toID, position }) => {
+              let found = items.find((item) => item.id === fromID),
+                found2 = items.find((item) => item.id === toID);
               if (
-                !n ||
-                (!i && "ROOT" !== toID) ||
+                !found ||
+                (!found2 && "ROOT" !== toID) ||
                 !["before", "after", "inside"].includes(position) ||
                 ("ROOT" === toID && "inside" !== position)
               )
-                return e;
-              let r = new Set([fromID]),
-                l = i;
-              for (; l; ) {
-                if (r.has(l.id)) return e;
-                r.add(l.id);
-                l = e.find((e) => e.id === l.parentID);
+                return items;
+              let set = new Set([fromID]),
+                value = found2;
+              for (; value; ) {
+                if (set.has(value.id)) return items;
+                set.add(value.id);
+                value = items.find((item) => item.id === value.parentID);
               }
-              let o = normalizeFolderOrder(e).filter((e) => e.id !== fromID),
-                d = o.findIndex((e) => e.id === toID),
-                c =
+              let filtered = normalizeFolderOrder(items).filter(
+                  (item) => item.id !== fromID,
+                ),
+                index = filtered.findIndex((item) => item.id === toID),
+                length =
                   "ROOT" === toID
-                    ? o.length
-                    : d + Number("before" !== position);
-              o.splice(c, 0, {
-                ...n,
+                    ? filtered.length
+                    : index + Number("before" !== position);
+              filtered.splice(length, 0, {
+                ...found,
                 parentID:
                   "ROOT" === toID
                     ? null
                     : "inside" === position
                       ? toID
-                      : i.parentID,
+                      : found2.parentID,
               });
-              let u = normalizeFolderOrder(
-                  o.map((e, t) => ({
-                    ...e,
-                    order: t,
+              let folderOrder = normalizeFolderOrder(
+                  filtered.map((item, index2) => ({
+                    ...item,
+                    order: index2,
                   })),
                 ),
-                m = new Map(e.map((e) => [e.id, e])),
+                map = new Map(items.map((item) => [item.id, item])),
                 date = new Date();
-              return u.map((e) => {
-                let t = m.get(e.id);
-                return e.order === t.order &&
-                  (e.parentID || null) === (t.parentID || null)
-                  ? t
+              return folderOrder.map((item) => {
+                let value2 = map.get(item.id);
+                return item.order === value2.order &&
+                  (item.parentID || null) === (value2.parentID || null)
+                  ? value2
                   : {
-                      ...e,
+                      ...item,
                       updatedAt: date,
                       syncedAt: null,
                     };
               });
-            })(t, {
+            })(previousFolderList, {
               fromID: active.id,
-              toID: r.folderID,
-              position: r.position,
+              toID: current.folderID,
+              position: current.position,
             }),
           );
-          "inside" === r.position &&
-            "ROOT" !== r.folderID &&
-            setFolderOpenState((e) => ({
-              ...e,
-              [r.folderID]: !0,
+          "inside" === current.position &&
+            "ROOT" !== current.folderID &&
+            setFolderOpenState((previousFolderOpenState) => ({
+              ...previousFolderOpenState,
+              [current.folderID]: !0,
             }));
           return;
         }
-        let l = active.data.current?.container;
-        if (l && l !== r.folderID)
+        let container = active.data.current?.container;
+        if (container && container !== current.folderID)
           try {
             await moveChatsToFolder(
               [active.id],
-              "ROOT" === r.folderID ? null : r.folderID,
+              "ROOT" === current.folderID ? null : current.folderID,
             );
           } catch (error) {
             console.error(error);
@@ -106,37 +108,37 @@ export const SetFolderOpenStateSetFolderListView = ({
       },
       [moveChatsToFolder, setFolderList, setFolderOpenState],
     ),
-    l = React.useCallback(() => {
-      i(null);
+    handleDragCancel = React.useCallback(() => {
+      setState(null);
     }, []),
-    o = React.useMemo(() => {
-      if (!n) return null;
-      if (n.data?.current?.type === "FOLDER") {
-        let e = n.data?.current?.folder;
-        return e ? (
+    value3 = React.useMemo(() => {
+      if (!state) return null;
+      if (state.data?.current?.type === "FOLDER") {
+        let folder = state.data?.current?.folder;
+        return folder ? (
           <ChatFolder
-            folder={e}
+            folder={folder}
             onEdit={() => {}}
             onDelete={() => {}}
             getAgentByID={() => {}}
           />
         ) : null;
       }
-      let e = n.data?.current?.chat;
-      return e ? (
+      let chat = state.data?.current?.chat;
+      return chat ? (
         <div className="select-none opacity-50">
-          <SidebarChatItem chat={e} />
+          <SidebarChatItem chat={chat} />
         </div>
       ) : null;
-    }, [n]);
+    }, [state]);
   return (
     <Dragging2.f
-      onDragStart={({ active }) => i(active)}
-      onDragEnd={r}
-      onDragCancel={l}
+      onDragStart={({ active }) => setState(active)}
+      onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
       collisionDetection={folderCollisionDetection}
     >
-      <div className={n ? "pointer-events-none" : void 0}>{children}</div>
+      <div className={state ? "pointer-events-none" : void 0}>{children}</div>
       <DragOverlay
         dropAnimation={null}
         style={{
@@ -146,11 +148,12 @@ export const SetFolderOpenStateSetFolderListView = ({
         <div
           style={{
             paddingLeft:
-              (n?.data.current?.folder?.depth ?? n?.data.current?.depth ?? 0) *
-              16,
+              (state?.data.current?.folder?.depth ??
+                state?.data.current?.depth ??
+                0) * 16,
           }}
         >
-          {o}
+          {value3}
         </div>
       </DragOverlay>
     </Dragging2.f>

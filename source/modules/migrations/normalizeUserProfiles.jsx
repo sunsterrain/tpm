@@ -2,18 +2,22 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const normalizeUserProfiles = async () => {
-  let e = tryParseJson(getLocalStorage().getItem("TM_useUserProfiles"));
-  if (e && Array.isArray(e)) return;
-  let t = tryParseJson(getLocalStorage().getItem("TM_useUserProfilePicURL")),
-    r = tryParseJson(getLocalStorage().getItem("TM_useUserInformation"));
-  t || r
+  let value = tryParseJson(getLocalStorage().getItem("TM_useUserProfiles"));
+  if (value && Array.isArray(value)) return;
+  let tryParseJsonResult = tryParseJson(
+      getLocalStorage().getItem("TM_useUserProfilePicURL"),
+    ),
+    tryParseJsonResult2 = tryParseJson(
+      getLocalStorage().getItem("TM_useUserInformation"),
+    );
+  tryParseJsonResult || tryParseJsonResult2
     ? getLocalStorage().setItem(
         "TM_useUserProfiles",
         JSON.stringify([
           {
             id: uuidv4(),
-            picURL: t,
-            information: r,
+            picURL: tryParseJsonResult,
+            information: tryParseJsonResult2,
             isCurrent: true,
           },
         ]),

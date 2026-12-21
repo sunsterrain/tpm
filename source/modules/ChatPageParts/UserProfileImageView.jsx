@@ -7,52 +7,55 @@ import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 export function UserProfileImageView({ className }) {
-  let [t, s] = React.useState(false),
+  let [flag, setFlag] = React.useState(false),
     [userProfiles4] = useUserProfiles4([]),
-    n = userProfiles4?.find?.((e) => e.isCurrent),
-    [i] = SidebarThemeHook(FOLLOW_APP_THEME),
+    found = userProfiles4?.find?.((value) => value.isCurrent),
+    [value2] = SidebarThemeHook(FOLLOW_APP_THEME),
     { cloudTokenPayload } = useHostedUser(),
-    l = useChatRuntimeContext(),
-    o = l?.serverHostConfig?.currentUser;
+    chatRuntimeContext = useChatRuntimeContext(),
+    currentUser = chatRuntimeContext?.serverHostConfig?.currentUser;
   React.useEffect(() => {
-    s(true);
+    setFlag(true);
   }, []);
-  if (!t) return null;
-  let d = (n?.name ||
-      o?.profile?.firstName ||
-      o?.email ||
+  if (!flag) return null;
+  let text = (found?.name ||
+      currentUser?.profile?.firstName ||
+      currentUser?.email ||
       cloudTokenPayload?.user?.email ||
-      o?.externalUserID ||
+      currentUser?.externalUserID ||
       "")[0],
-    c = nameToHexColor(
-      o?.email || o?.externalUserID || cloudTokenPayload?.user?.email || "",
+    nameToHexColorResult = nameToHexColor(
+      currentUser?.email ||
+        currentUser?.externalUserID ||
+        cloudTokenPayload?.user?.email ||
+        "",
     ),
-    u = n?.picURL || o?.profile?.profilePictureURL;
-  return u ? (
+    picURL = found?.picURL || currentUser?.profile?.profilePictureURL;
+  return picURL ? (
     <img
-      src={u}
+      src={picURL}
       data-element-id="user-profile-image"
       className={joinClassNames(
         className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
         "object-cover rounded-lg transition-all error-fallback-gray overflow-hidden",
       )}
     />
-  ) : d ? (
+  ) : text ? (
     <div
       style={{
-        backgroundColor: c,
+        backgroundColor: nameToHexColorResult,
       }}
       className={joinClassNames(
         className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
         "rounded-lg flex items-center justify-center text-white",
       )}
     >
-      <div className="text-xl font-extrabold">{d.toUpperCase()}</div>
+      <div className="text-xl font-extrabold">{text.toUpperCase()}</div>
     </div>
   ) : (
     <div
       className={joinClassNames(
-        "always-dark" === i
+        "always-dark" === value2
           ? "bg-[#e5e7eb] text-[#9ca3af]"
           : "bg-gray-300 text-slate-900 dark:bg-[#e5e7eb] dark:text-[#9ca3af]",
         className || "shrink-0 h-9 w-9 md:w-10 md:h-10",

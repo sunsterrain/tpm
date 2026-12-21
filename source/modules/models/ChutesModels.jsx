@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/ChutesModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const ChutesModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const ChutesModels = options.exports;
 export { ChutesModels as default };

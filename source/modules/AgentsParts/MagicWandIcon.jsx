@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-export function MagicWandIcon(e) {
+export function MagicWandIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -23,5 +23,5 @@ export function MagicWandIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }

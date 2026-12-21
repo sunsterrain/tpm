@@ -16,6 +16,11 @@ import { toast } from "react-hot-toast";
 import * as React from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
 import "react/jsx-runtime";
+import { McpsStoreSelectMultipleButton } from "../components/buttons/McpsStoreSelectMultipleButton.jsx";
+import { SubtleTextButton } from "../components/buttons/TextButtons.jsx";
+import { ResponsiveCardGrid } from "../components/layout/Grid.jsx";
+import { McpsStoreItem } from "../components/layout/McpsStoreItem.jsx";
+import { McpsStoreItemInstallButton } from "../components/buttons/McpsStoreItemInstallButton.jsx";
 export function McpStore({
   onAddConnections,
   oauthCallbackURL,
@@ -28,84 +33,83 @@ export function McpStore({
   onAddNew,
   locked = false,
 }) {
-  let { _: f } = useLingui(),
-    [j, b] = React.useState(""),
-    v = searchQuery ?? j,
-    [w, k] = React.useState(null),
-    [y, N] = React.useState(false),
-    [_, O] = React.useState(false),
-    [C, S] = React.useState(false),
-    [P, T] = React.useState(false),
-    [A, E] = React.useState([]),
-    [U, D] = React.useState(false),
-    M = React.useMemo(
+  let { _: _10 } = useLingui(),
+    [text, setText] = React.useState(""),
+    value = searchQuery ?? text,
+    [state, setState] = React.useState(null),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [_, callback] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [items, setItems] = React.useState([]),
+    [flag3, setFlag3] = React.useState(false),
+    items2 = React.useMemo(
       () =>
-        McpIntegrationCatalog.filter((e) => {
-          if ("" === v) return true;
-          let t = v.toLowerCase();
+        McpIntegrationCatalog.filter((item) => {
+          if ("" === value) return true;
+          let lowerCased = value.toLowerCase();
           return (
-            (e.name || "").toLowerCase().includes(t) ||
-            (e.oneLiner || "").toLowerCase().includes(t) ||
-            (e.description || "").toLowerCase().includes(t)
+            (item.name || "").toLowerCase().includes(lowerCased) ||
+            (item.oneLiner || "").toLowerCase().includes(lowerCased) ||
+            (item.description || "").toLowerCase().includes(lowerCased)
           );
         }),
-      [v],
+      [value],
     );
   React.useEffect(() => {
-    O(false);
-    S(false);
-  }, [w]);
-  let R = async (t, s) => {
-      N(true);
+    callback(false);
+    setFlag(false);
+  }, [state]);
+  let callback2 = async (items3, value2) => {
+      setIsDisabled(true);
       try {
         await onAddConnections(
-          t.map((e) => ({
-            url: e.url,
-            name: e.name,
-            description: e.description || void 0,
-            iconURL: getPluginIconUrl(e) || void 0,
+          items3.map((item) => ({
+            url: item.url,
+            name: item.name,
+            description: item.description || void 0,
+            iconURL: getPluginIconUrl(item) || void 0,
             createdAt: new Date(),
           })),
-          s,
+          value2,
         );
       } catch (error) {
         console.error("Error creating MCP connection:", error);
         toast.error(
           error.message ||
-            f({
+            _10({
               id: "G1kxnu",
             }),
         );
       }
-      N(false);
+      setIsDisabled(false);
     },
-    F = (e) =>
-      R([e], {
+    callback3 = (value2) =>
+      callback2([value2], {
         openSettings: true,
       }),
-    z = M.map((e) => e.url),
-    Y = z.length > 0 && z.every((e) => A.includes(e)),
-    H = (
-      <button
-        data-element-id="mcps-store-select-multiple-button"
+    mapped = items2.map((item) => item.url),
+    isChecked =
+      mapped.length > 0 && mapped.every((item) => items.includes(item)),
+    value3 = (
+      <McpsStoreSelectMultipleButton
         type="button"
-        onClick={() => T(true)}
-        className="h-10 aspect-square shrink-0 flex items-center justify-center rounded-xl text-slate-900 dark:text-white transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+        onClick={() => setFlag2(true)}
         data-tooltip-id="global"
-        data-tooltip-content={f({
+        data-tooltip-content={_10({
           id: "xwI_lX",
         })}
-        aria-label={f({
+        aria-label={_10({
           id: "xwI_lX",
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </button>
+      </McpsStoreSelectMultipleButton>
     ),
-    K = hideAddButton ? null : (
+    value4 = hideAddButton ? null : (
       <ThemedButton
         data-element-id="mcps-store-add-button"
-        onClick={() => D(true)}
+        onClick={() => setFlag3(true)}
         className="sm:w-fit w-full max-w-sm whitespace-nowrap"
       >
         <PlusIcon className="w-4 h-4 shrink-0" />
@@ -114,20 +118,19 @@ export function McpStore({
         </span>
       </ThemedButton>
     );
-  if (U)
+  if (flag3)
     return (
       <div className="flex flex-col h-full min-h-0">
         <LeadingHiddenView leading={headerLeading} />
         <div className="flex items-center gap-2 text-base shrink-0 pb-4">
-          <button
+          <SubtleTextButton
             data-element-id="mcps-store-new-breadcrumb-button"
             onClick={() => {
-              D(false);
+              setFlag3(false);
             }}
-            className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline"
           >
             <Trans id="-45XiS" />
-          </button>
+          </SubtleTextButton>
           <span className="text-slate-600 dark:text-slate-400">/</span>
           <p className="text-slate-900 font-semibold dark:text-white">
             <Trans id="dn-x7E" />
@@ -136,38 +139,38 @@ export function McpStore({
         <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0 custom-scrollbar">
           <McpConnectionForm
             callbackURL={oauthCallbackURL}
-            onClose={() => D(false)}
-            onSubmit={async (t) => {
-              await onAddConnections([t], {
+            onClose={() => setFlag3(false)}
+            onSubmit={async (event) => {
+              await onAddConnections([event], {
                 openSettings: true,
               });
-              D(false);
+              setFlag3(false);
             }}
           />
         </div>
       </div>
     );
-  if (w) {
-    let { name } = w,
-      l = w.toolNames?.length || 0;
+  if (state) {
+    let { name } = state,
+      length = state.toolNames?.length || 0;
     return renderMcpsStoreDetailBreadcrumbButton({
       headerLeading,
-      k,
+      k: setState,
       onDetailChange,
-      O,
-      w,
-      F,
-      y,
-      S,
-      C,
+      O: callback,
+      w: state,
+      F: callback3,
+      y: isDisabled,
+      S: setFlag,
+      C: flag,
       name,
       oauthCallbackURL,
-      f,
-      l,
+      f: _10,
+      l: length,
       _,
     });
   }
-  let J = A.length;
+  let length2 = items.length;
   return (
     <div
       className={JoinClassNames(
@@ -183,32 +186,34 @@ export function McpStore({
         <SearchExpandButtonView
           data-element-id="mcps-store-search-input"
           type="search"
-          placeholder={f({
+          placeholder={_10({
             id: "A1taO8",
           })}
-          value={v}
-          onChange={(e) => b(e.target.value)}
+          value={value}
+          onChange={(event) => setText(event.target.value)}
           containerClassName={JoinClassNames(
             "flex-1 min-w-0 md:flex-initial",
             hideTitle ? "md:w-1/2" : "md:w-full",
           )}
         />
-        {H}
-        {K}
+        {value3}
+        {value4}
       </LeadingHiddenView>
       <div className="flex-1 overflow-y-auto min-h-0 custom-scrollbar flex flex-col gap-4">
-        {P ? (
+        {flag2 ? (
           <div className="flex items-center gap-8">
             <LabeledCheckbox
               data-element-id="mcps-store-select-all-checkbox"
-              checked={Y}
+              checked={isChecked}
               onChange={() => {
-                E((e) => {
-                  let t = e.filter((e) => !z.includes(e));
-                  return Y ? t : [...t, ...z];
+                setItems((previousItems) => {
+                  let filtered = previousItems.filter(
+                    (previousItem) => !mapped.includes(previousItem),
+                  );
+                  return isChecked ? filtered : [...filtered, ...mapped];
                 });
               }}
-              label={f({
+              label={_10({
                 id: "wgNoIs",
               })}
             />
@@ -216,18 +221,22 @@ export function McpStore({
               <ThemedButton
                 data-element-id="mcps-store-install-selected-button"
                 onClick={() => {
-                  R(McpIntegrationCatalog.filter((e) => A.includes(e.url)));
-                  E([]);
-                  T(false);
+                  callback2(
+                    McpIntegrationCatalog.filter((item) =>
+                      items.includes(item.url),
+                    ),
+                  );
+                  setItems([]);
+                  setFlag2(false);
                 }}
-                disabled={0 === A.length}
+                disabled={0 === items.length}
                 theme="green"
               >
                 <span>
                   <Trans
                     id="KRpGbc"
                     values={{
-                      selectedCount: J,
+                      selectedCount: length2,
                     }}
                   />
                 </span>
@@ -235,8 +244,8 @@ export function McpStore({
               <ThemedButton
                 data-element-id="mcps-store-cancel-select-button"
                 onClick={() => {
-                  E([]);
-                  T(false);
+                  setItems([]);
+                  setFlag2(false);
                 }}
                 theme="white"
               >
@@ -248,96 +257,96 @@ export function McpStore({
           </div>
         ) : null}
         <div className="overflow-auto @container">
-          {v && 0 === M.length ? (
+          {value && 0 === items2.length ? (
             <div className="text-center text-slate-500 dark:text-slate-400 py-10">
               <Trans
                 id="RPBPwu"
                 values={{
-                  searchKeyword: v,
+                  searchKeyword: value,
                 }}
               />
             </div>
           ) : null}
-          <div className="grid grid-cols-1 gap-4 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4">
-            {M.map((e) => (
-              <div
-                data-element-id="mcps-store-item"
-                data-element-key={e.url}
-                className="w-full justify-between p-4 gap-2 flex items-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"
+          <ResponsiveCardGrid>
+            {items2.map((item) => (
+              <McpsStoreItem
+                data-element-key={item.url}
                 onClick={() => {
-                  k(e);
+                  setState(item);
                   onDetailChange?.(true);
                 }}
-                key={e.url}
+                key={item.url}
               >
                 <div className="flex items-center justify-between overflow-hidden gap-4">
                   <div className="flex items-center justify-start gap-4 w-full">
                     <div className="flex-shrink-0">
-                      {getPluginIconUrl(e) ? (
+                      {getPluginIconUrl(item) ? (
                         <img
-                          src={getPluginIconUrl(e)}
-                          alt={e.name}
+                          src={getPluginIconUrl(item)}
+                          alt={item.name}
                           className="w-10 h-10 rounded-lg object-contain"
-                          onError={(e) => {
-                            e.target.style.display = "none";
+                          onError={(event) => {
+                            event.target.style.display = "none";
                           }}
                         />
                       ) : null}
                     </div>
                     <div className="w-full space-y-1">
                       <h3 className="font-semibold text-sm line-clamp-2">
-                        {e.name}
+                        {item.name}
                       </h3>
                       <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
-                        {e.oneLiner}
+                        {item.oneLiner}
                       </p>
                     </div>
                   </div>
                 </div>
-                {P ? (
+                {flag2 ? (
                   <div
                     data-element-id="mcps-store-item-select-panel"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(event) => event.stopPropagation()}
                   >
                     <LabeledCheckbox
                       data-element-id="mcps-store-item-checkbox"
-                      checked={A.includes(e.url)}
+                      checked={items.includes(item.url)}
                       onChange={() => {
-                        var t;
-                        t = e.url;
-                        return void E((e) =>
-                          e.includes(t) ? e.filter((e) => e !== t) : [...e, t],
+                        var url;
+                        url = item.url;
+                        return void setItems((previousItems) =>
+                          previousItems.includes(url)
+                            ? previousItems.filter(
+                                (previousItem) => previousItem !== url,
+                              )
+                            : [...previousItems, url],
                         );
                       }}
                     />
                   </div>
                 ) : (
                   <div>
-                    <button
-                      data-element-id="mcps-store-item-install-button"
-                      onClick={(t) => {
-                        t.stopPropagation();
-                        F(e);
+                    <McpsStoreItemInstallButton
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        callback3(item);
                       }}
-                      disabled={y}
-                      className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 border-slate-400 dark:border-slate-600 px-3 h-9 text-sm font-semibold flex items-center justify-center gap-2 border rounded-lg whitespace-nowrap"
+                      disabled={isDisabled}
                     >
                       <Trans id="TKQ7K-" />
-                    </button>
+                    </McpsStoreItemInstallButton>
                   </div>
                 )}
-              </div>
+              </McpsStoreItem>
             ))}
-            {onAddNew && !P ? (
+            {onAddNew && !flag2 ? (
               <PluginsView
                 data-element-id="mcps-store-add-card-button"
                 onClick={onAddNew}
-                disabled={locked || y}
+                disabled={locked || isDisabled}
               >
                 <Trans id="Flpsgt" />
               </PluginsView>
             ) : null}
-          </div>
+          </ResponsiveCardGrid>
         </div>
       </div>
     </div>

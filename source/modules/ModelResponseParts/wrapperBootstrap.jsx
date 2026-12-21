@@ -1,83 +1,89 @@
 export function wrapperBootstrap() {
-  let o = new Map();
-  window.addEventListener("message", (s) => {
-    let l;
-    if (s.source === window.parent) {
-      if (s.data?.type !== "typingmind-plugin-create" || 1 !== s.ports.length)
+  let map = new Map();
+  window.addEventListener("message", (event) => {
+    let value;
+    if (event.source === window.parent) {
+      if (
+        event.data?.type !== "typingmind-plugin-create" ||
+        1 !== event.ports.length
+      )
         return;
-      let l = s.ports[0],
-        u = document.createElement("iframe");
-      u.name = s.data.name;
-      u.title = s.data.name;
-      u.sandbox = "allow-scripts allow-modals";
-      s.data.networkAccess || u.setAttribute("connectionallowlist", "()");
-      u.style.display = "none";
-      let c = {
-          iframe: u,
-          port: l,
+      let value2 = event.ports[0],
+        element = document.createElement("iframe");
+      element.name = event.data.name;
+      element.title = event.data.name;
+      element.sandbox = "allow-scripts allow-modals";
+      event.data.networkAccess ||
+        element.setAttribute("connectionallowlist", "()");
+      element.style.display = "none";
+      let options = {
+          iframe: element,
+          port: value2,
           loaded: !1,
           activeID: null,
         },
-        d = (s) => {
-          o.delete(u.contentWindow);
-          u.onload = null;
-          u.onerror = null;
-          s &&
-            l.postMessage({
+        callback = (value3) => {
+          map.delete(element.contentWindow);
+          element.onload = null;
+          element.onerror = null;
+          value3 &&
+            value2.postMessage({
               type: "closed",
-              message: s,
+              message: value3,
             });
-          l.close();
-          u.remove();
+          value2.close();
+          element.remove();
         };
-      l.onmessage = ({ data }) => {
-        if (data?.type === "destroy") d();
+      value2.onmessage = ({ data }) => {
+        if (data?.type === "destroy") callback();
         else if (
           data?.type === "execute" &&
-          c.loaded &&
-          null === c.activeID &&
+          options.loaded &&
+          null === options.activeID &&
           "string" == typeof data.id &&
           "string" == typeof data.code
         ) {
-          c.activeID = data.id;
-          u.contentWindow.postMessage(
+          options.activeID = data.id;
+          element.contentWindow.postMessage(
             {
               type: "typingmind-plugin-execute",
               id: data.id,
               code: data.code,
-              parentOrigin: s.origin,
+              parentOrigin: event.origin,
             },
             "*",
           );
         }
       };
-      u.onload = () => {
-        if (c.loaded) d("Plugin execution frame navigated and was terminated.");
+      element.onload = () => {
+        if (options.loaded)
+          callback("Plugin execution frame navigated and was terminated.");
         else {
-          c.loaded = !0;
-          l.postMessage({
+          options.loaded = !0;
+          value2.postMessage({
             type: "ready",
           });
         }
       };
-      u.onerror = () => d("Failed to load plugin execution frame.");
-      u.srcdoc = s.data.html;
-      document.body.appendChild(u);
-      o.set(u.contentWindow, c);
+      element.onerror = () =>
+        callback("Failed to load plugin execution frame.");
+      element.srcdoc = event.data.html;
+      document.body.appendChild(element);
+      map.set(element.contentWindow, options);
       return;
     }
-    let u = o.get(s.source);
-    if (u && null !== u.activeID) {
+    let value4 = map.get(event.source);
+    if (value4 && null !== value4.activeID) {
       try {
-        l = JSON.parse(s.data);
+        value = JSON.parse(event.data);
       } catch {
         return;
       }
-      if (l && l.id === u.activeID) {
-        u.activeID = null;
-        u.port.postMessage({
+      if (value && value.id === value4.activeID) {
+        value4.activeID = null;
+        value4.port.postMessage({
           type: "result",
-          result: l,
+          result: value,
         });
       }
     }

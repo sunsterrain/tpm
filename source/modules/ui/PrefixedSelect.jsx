@@ -2,7 +2,7 @@ import "react/jsx-runtime";
 import { joinClassNames } from "../ChatUtilities.jsx";
 let PrefixedSelectApi;
 export function PrefixedSelect({
-  id: e,
+  id: id,
   value,
   onChange,
   disabled,
@@ -10,10 +10,10 @@ export function PrefixedSelect({
   options = [],
   className = "",
   containerClassName = "",
-  ...d
+  ...rest
 }) {
-  let c = prefix ? `${prefix}: ` : "";
-  return c ? (
+  let text = prefix ? `${prefix}: ` : "";
+  return text ? (
     <label
       className={joinClassNames(
         "relative inline-flex w-full min-w-0 grow items-center overflow-hidden bg-slate-100 dark:bg-white/10 rounded-xl h-11 focus-within:ring-2 focus-within:ring-blue-600",
@@ -21,22 +21,22 @@ export function PrefixedSelect({
       )}
     >
       <span className="shrink-0 ps-4 text-base text-slate-500 dark:text-slate-400 whitespace-nowrap pointer-events-none">
-        {c}
+        {text}
       </span>
       <select
         className={joinClassNames(
           "bg-transparent text-slate-900 dark:text-white text-base border-none rounded-xl h-full w-0 min-w-0 flex-1 truncate appearance-none ps-1 pe-8 focus:outline-none focus:ring-0",
           className,
         )}
-        id={e}
+        id={id}
         value={value}
         onChange={onChange}
         disabled={disabled}
-        {...d}
+        {...rest}
       >
-        {options.map((e, r) => (
-          <option value={e.value} key={e.value + "-" + r}>
-            {e.label}
+        {options.map((option2, index) => (
+          <option value={option2.value} key={option2.value + "-" + index}>
+            {option2.label}
           </option>
         ))}
       </select>
@@ -53,15 +53,15 @@ export function PrefixedSelect({
           "bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 focus:ring-blue-600 focus:ring-2 border-none rounded-xl h-11 w-full min-w-0 truncate appearance-none px-4 pe-8",
           className,
         )}
-        id={e}
+        id={id}
         value={value}
         onChange={onChange}
         disabled={disabled}
-        {...d}
+        {...rest}
       >
-        {options.map((e, r) => (
-          <option value={e.value} key={e.value + "-" + r}>
-            {e.label}
+        {options.map((option2, index) => (
+          <option value={option2.value} key={option2.value + "-" + index}>
+            {option2.label}
           </option>
         ))}
       </select>

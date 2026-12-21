@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-function DoubleChevronDownIcon(e) {
+function DoubleChevronDownIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -18,9 +18,9 @@ function DoubleChevronDownIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function DoubleChevronUpIcon(e) {
+function DoubleChevronUpIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -39,9 +39,9 @@ function DoubleChevronUpIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function ChevronRightIcon(e) {
+function ChevronRightIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -60,9 +60,9 @@ function ChevronRightIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function MoonIcon(e) {
+function MoonIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -79,9 +79,9 @@ function MoonIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function ExternalLinkIcon(e) {
+function ExternalLinkIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -102,9 +102,9 @@ function ExternalLinkIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function RefreshIcon(e) {
+function RefreshIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -123,9 +123,9 @@ function RefreshIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function SunIcon(e) {
+function SunIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -144,7 +144,7 @@ function SunIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 export {
   MoonIcon,

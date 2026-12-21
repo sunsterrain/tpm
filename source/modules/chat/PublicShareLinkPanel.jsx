@@ -1,15 +1,18 @@
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { ShareLinkManageSharedLinksButton } from "../components/buttons/ShareLinkManageSharedLinksButton.jsx";
+import { RowBetween } from "../components/layout/Row.jsx";
+import { TextInput } from "../components/forms/Inputs.jsx";
 function PublicShareLinkPanel({
   link,
   deleteLink,
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  let { _: l } = useLingui(),
-    [o, d] = React.useState(false),
-    [c, u] = React.useState(false);
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false);
   return (
     <div>
       <div className={""}>
@@ -22,10 +25,8 @@ function PublicShareLinkPanel({
               id="V5qHtW"
               components={{
                 0: (
-                  <button
-                    data-element-id="share-link-manage-shared-links-button"
+                  <ShareLinkManageSharedLinksButton
                     onClick={onOpenManageSharedLinks}
-                    className="font-semibold text-blue-500 hover:underline inline-flex items-center justify-center gap-1"
                   />
                 ),
               }}
@@ -37,49 +38,47 @@ function PublicShareLinkPanel({
           </div>
         )}
         <div className="my-4">
-          <div className="flex items-center justify-between">
+          <RowBetween>
             <div className="text-sm font-semibold my-2">
               <Trans id="uYL3GC" />
             </div>
             <div>
-              {o
-                ? l({
+              {flag
+                ? _({
                     id: "PiH3UR",
                   })
                 : ""}
             </div>
-          </div>
-          <input
+          </RowBetween>
+          <TextInput
             data-element-id="share-link-public-link-input"
             onClick={() => {
-              d(true);
+              setFlag(true);
               navigator.clipboard?.writeText(link);
             }}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"
             value={link}
             readOnly={true}
           />
         </div>
         <div className="my-4">
-          <div className="flex items-center justify-between">
+          <RowBetween>
             <div className="text-sm font-semibold my-2 text-red-500">
               <Trans id="J5C0cq" />
             </div>
             <div>
-              {c
-                ? l({
+              {flag2
+                ? _({
                     id: "PiH3UR",
                   })
                 : ""}
             </div>
-          </div>
-          <input
+          </RowBetween>
+          <TextInput
             data-element-id="share-link-delete-link-input"
             onClick={() => {
-              u(true);
+              setFlag2(true);
               navigator.clipboard?.writeText(deleteLink);
             }}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"
             value={deleteLink}
             readOnly={true}
           />

@@ -63,24 +63,26 @@ let memoryScopeStyles = {
       "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
   },
 };
-let getMemoryScopeLabel = (e) =>
-  "global" === e
+let getMemoryScopeLabel = (value) =>
+  "global" === value
     ? LinguiCore.f._({
         id: "2GT3Hf",
       })
-    : "agent" === e
+    : "agent" === value
       ? LinguiCore.f._({
           id: "iEQQyu",
         })
-      : "project" === e
+      : "project" === value
         ? LinguiCore.f._({
             id: "e0NrBM",
           })
-        : e;
+        : value;
 import { MemorySearchInputView } from "./MemoriesParts/MemorySearchInputView.jsx";
+import { LargeHeading } from "./components/text/Headings.jsx";
+import { RowTop3 } from "./components/layout/Row.jsx";
 let useMemorySettings2 = LocalState("useMemorySettings");
 function Memories() {
-  let e = React.useMemo(
+  let tabList = React.useMemo(
       () => [
         {
           id: "saved",
@@ -97,44 +99,45 @@ function Memories() {
       ],
       [],
     ),
-    [selectedTab, setSelectedTab] = React.useState(e[0]),
-    [r, d] = React.useState(false),
+    [selectedTab, setSelectedTab] = React.useState(tabList[0]),
+    [isOpen, setIsOpen] = React.useState(false),
     [memorySettings2, setMemorySettings2] = useMemorySettings2({
       ...DEFAULT_MEMORY_SETTINGS,
     }),
     { userMemories } = useUserMemories(),
-    f = {
+    options = {
       ...DEFAULT_MEMORY_SETTINGS,
       ...(memorySettings2 || {}),
     },
-    u = f.enableGlobal || f.enableAgent || f.enableProject,
-    b = !u && !userMemories?.length,
-    j = b && "saved" === selectedTab.id,
-    g = () => {
-      setMemorySettings2((e) => ({
+    enableGlobal =
+      options.enableGlobal || options.enableAgent || options.enableProject,
+    isMissing = !enableGlobal && !userMemories?.length,
+    matches = isMissing && "saved" === selectedTab.id,
+    handleClick = () => {
+      setMemorySettings2((previousMemorySettings2) => ({
         ...DEFAULT_MEMORY_SETTINGS,
-        ...(e || {}),
+        ...(previousMemorySettings2 || {}),
         enableGlobal: true,
         enableAgent: true,
         enableProject: true,
       }));
-      setSelectedTab(e.find((e) => "settings" === e.id));
+      setSelectedTab(tabList.find((item) => "settings" === item.id));
     };
   return (
     <div className="h-screen overflow-y-auto">
       <div className="w-full min-h-full flex flex-col px-6 pt-6 pb-6">
         <div className="flex sm:flex-row flex-col items-start justify-between gap-2 w-full">
           <div>
-            <h2 className="text-3xl font-bold">
+            <LargeHeading>
               <LinguiReact.O id="v8o-Rn" />
-            </h2>
+            </LargeHeading>
             <div className="text-gray-500 text-sm mt-2 max-w-2xl">
               <LinguiReact.O id="0x5sXY" />
             </div>
           </div>
           <ThemedButton
             data-element-id="memory-guide-button"
-            onClick={() => d(true)}
+            onClick={() => setIsOpen(true)}
             theme="blue"
             className="whitespace-nowrap"
           >
@@ -143,25 +146,25 @@ function Memories() {
             </span>
           </ThemedButton>
         </div>
-        {j ? null : (
+        {matches ? null : (
           <TabBar
             data-element-id="memory-tab"
             className="mt-4"
-            tabList={e}
+            tabList={tabList}
             selectedTab={selectedTab}
             setSelectedTab={setSelectedTab}
           />
         )}
         <div
           className={
-            j
+            matches
               ? "w-full mt-6 flex-grow flex"
               : "w-full max-w-[800px] mt-6 flex-grow"
           }
         >
           {"settings" === selectedTab.id ? (
             <SettingsMemoryGlobalToggleView />
-          ) : b ? (
+          ) : isMissing ? (
             <div className="w-full flex-grow flex flex-col items-center justify-center text-center px-4 py-10">
               <div className="w-20 h-20 rounded-3xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                 <BookmarkRibbonIcon className="w-10 h-10" />
@@ -175,7 +178,7 @@ function Memories() {
               <ThemedButton
                 data-element-id="memory-enable-button"
                 className="mt-5"
-                onClick={g}
+                onClick={handleClick}
               >
                 <LinguiReact.O id="Vhf_iw" />
               </ThemedButton>
@@ -187,8 +190,8 @@ function Memories() {
       </div>
       <AppDialog
         data-element-id="memory-guide-dialog"
-        open={r}
-        setOpen={d}
+        open={isOpen}
+        setOpen={setIsOpen}
         showCloseButton={false}
         max2={true}
       >
@@ -197,7 +200,7 @@ function Memories() {
             <LinguiReact.O id="WB5-dc" />
           </div>
           <div className="rounded-2xl bg-slate-50 p-4 text-base dark:bg-white/5 @[600px]:p-5">
-            <div className="flex items-start gap-3">
+            <RowTop3>
               <div className="mt-0.5 shrink-0 rounded-full bg-blue-600 p-1.5 text-white">
                 <BookmarkRibbonIcon className="w-4 h-4" />
               </div>
@@ -209,7 +212,7 @@ function Memories() {
                   <LinguiReact.O id="bBae9-" />
                 </p>
               </div>
-            </div>
+            </RowTop3>
           </div>
           <div className="space-y-3 text-base @[600px]:space-y-4">
             <p className="text-lg font-semibold">
@@ -267,7 +270,7 @@ function Memories() {
             </div>
           </div>
           <div className="rounded-2xl bg-slate-50 p-4 text-base dark:bg-white/5 @[600px]:p-5">
-            <div className="flex items-start gap-3">
+            <RowTop3>
               <div className="mt-0.5 shrink-0 rounded-full bg-emerald-600 p-1.5 text-white">
                 <UserFilledIcon className="h-4 w-4" aria-hidden="true" />
               </div>
@@ -279,15 +282,15 @@ function Memories() {
                   <LinguiReact.O id="vn-1xP" />
                 </p>
               </div>
-            </div>
+            </RowTop3>
           </div>
-          {u ? null : (
+          {enableGlobal ? null : (
             <div className="border-t border-slate-200 pt-5 text-center dark:border-slate-700 @[600px]:pt-6">
               <ThemedButton
                 data-element-id="memory-guide-enable-button"
                 onClick={() => {
-                  g();
-                  d(false);
+                  handleClick();
+                  setIsOpen(false);
                 }}
               >
                 <LinguiReact.O id="Vhf_iw" />

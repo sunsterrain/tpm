@@ -4,7 +4,7 @@ import {
   canvasMarkdownTransformers,
   $convertFromMarkdownString,
   $setSelection,
-  u_,
+  externalMarkdownValue,
   $restoreEditorState,
 } from "../Canvas.jsx";
 import * as React from "react";
@@ -16,10 +16,10 @@ export function DraftSync({
   onNormalizationWarning,
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
-    o = React.useRef(value);
+    ref = React.useRef(value);
   React.useEffect(() => {
-    if (enabled && o.current !== value) {
-      o.current = value;
+    if (enabled && ref.current !== value) {
+      ref.current = value;
       lexicalComposerContext
         .getEditorState()
         .read(() => $convertToMarkdownString(canvasMarkdownTransformers)) !==
@@ -30,7 +30,7 @@ export function DraftSync({
             $setSelection(null);
           },
           {
-            tag: u_,
+            tag: externalMarkdownValue,
           },
         );
     }
@@ -47,22 +47,22 @@ export function DraftSync({
               tags,
             }) => {
               if (
-                tags.has(u_) ||
+                tags.has(externalMarkdownValue) ||
                 prevEditorState.isEmpty() ||
                 (!dirtyElements.size && !dirtyLeaves.size)
               )
                 return;
-              let d = editorState.read(() =>
+              let list = editorState.read(() =>
                   $convertToMarkdownString(canvasMarkdownTransformers),
                 ),
-                c = prevEditorState.read(() =>
+                list2 = prevEditorState.read(() =>
                   $convertToMarkdownString(canvasMarkdownTransformers),
                 );
-              if (d === c) return;
+              if (list === list2) return;
               if (
                 "number" == typeof maxLength &&
-                d.length > maxLength &&
-                d.length > c.length
+                list.length > maxLength &&
+                list.length > list2.length
               )
                 return void lexicalComposerContext.update(
                   () =>
@@ -71,12 +71,12 @@ export function DraftSync({
                       prevEditorState,
                     ),
                   {
-                    tag: u_,
+                    tag: externalMarkdownValue,
                     discrete: !0,
                   },
                 );
-              let g = o.current;
-              if (onNormalizationWarning && c !== g) {
+              let current = ref.current;
+              if (onNormalizationWarning && list2 !== current) {
                 lexicalComposerContext.update(
                   () =>
                     $restoreEditorState(
@@ -84,12 +84,12 @@ export function DraftSync({
                       prevEditorState,
                     ),
                   {
-                    tag: u_,
+                    tag: externalMarkdownValue,
                     discrete: !0,
                   },
                 );
                 onNormalizationWarning(() => {
-                  if (o.current === g) {
+                  if (ref.current === current) {
                     lexicalComposerContext.update(
                       () =>
                         $restoreEditorState(
@@ -97,18 +97,18 @@ export function DraftSync({
                           editorState,
                         ),
                       {
-                        tag: u_,
+                        tag: externalMarkdownValue,
                         discrete: !0,
                       },
                     );
-                    o.current = d;
-                    onChange(d);
+                    ref.current = list;
+                    onChange(list);
                   }
                 });
                 return;
               }
-              o.current = d;
-              onChange(d);
+              ref.current = list;
+              onChange(list);
             },
           )
         : void 0,

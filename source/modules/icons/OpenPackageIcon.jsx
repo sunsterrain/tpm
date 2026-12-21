@@ -1,5 +1,5 @@
 import "react/jsx-runtime";
-export function OpenPackageIcon(e) {
+export function OpenPackageIcon(props) {
   return (
     <svg
       width="20"
@@ -11,7 +11,7 @@ export function OpenPackageIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="m4 7.5 8-3.5 8 3.5-8 3.5Z" />
       <path d="m4 7.5-2.5 3.5 8 3.5L12 11l2.5 3.5 8-3.5L20 7.5" />

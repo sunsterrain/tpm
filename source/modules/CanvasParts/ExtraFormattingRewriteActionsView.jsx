@@ -46,92 +46,108 @@ export function ExtraFormattingRewriteActionsView({
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
     divRef = React.useRef(null),
-    [s, a] = React.useState([]);
+    [items, setItems] = React.useState([]);
   React.useEffect(() => {
-    let e = divRef.current,
-      t = () => {
-        let t = Array.from(e.querySelectorAll("[data-formatting-group]"))
-          .filter((e) => "none" !== getComputedStyle(e).display)
-          .map((e) => e.dataset.formattingGroup);
-        a((e) => (e.join(",") === t.join(",") ? e : t));
+    let current = divRef.current,
+      callback = () => {
+        let mapped = Array.from(
+          current.querySelectorAll("[data-formatting-group]"),
+        )
+          .filter((item) => "none" !== getComputedStyle(item).display)
+          .map((item) => item.dataset.formattingGroup);
+        setItems((previousItems) =>
+          previousItems.join(",") === mapped.join(",") ? previousItems : mapped,
+        );
       };
-    t();
-    let n = new ResizeObserver(t);
-    n.observe(e);
-    return () => n.disconnect();
+    callback();
+    let resizeObserver = new ResizeObserver(callback);
+    resizeObserver.observe(current);
+    return () => resizeObserver.disconnect();
   }, []);
   let [blockType, setBlockType] = React.useState("paragraph"),
-    [c, g] = React.useState({}),
-    [f, h] = React.useState(""),
-    [p, m] = React.useState(false),
-    [_, y] = React.useState(""),
-    b = React.useRef(null);
+    [record, setRecord] = React.useState({}),
+    [value, setValue] = React.useState(""),
+    [flag, setFlag] = React.useState(false),
+    [_, callback2] = React.useState(""),
+    ref = React.useRef(null);
   React.useEffect(() => {
-    disabled && m(false);
+    disabled && setFlag(false);
   }, [disabled]);
-  let x = React.useCallback(() => {
-    let e = $getSelection();
-    if (!$isRangeSelection(e)) return;
-    let t = e.anchor.getNode(),
-      n =
-        $findMatchingParent(t, (e) => $isListNode(e)) || t.getTopLevelElement();
-    if (n) {
-      let e = n.getType();
-      $isListNode(n)
-        ? (e = n.getListType())
-        : $isHeadingNode(n) && (e = n.getTag());
-      setBlockType(e);
+  let callback3 = React.useCallback(() => {
+    let $getSelectionResult = $getSelection();
+    if (!$isRangeSelection($getSelectionResult)) return;
+    let value2 = $getSelectionResult.anchor.getNode(),
+      node =
+        $findMatchingParent(value2, (value3) => $isListNode(value3)) ||
+        value2.getTopLevelElement();
+    if (node) {
+      let blockType2 = node.getType();
+      $isListNode(node)
+        ? (blockType2 = node.getListType())
+        : $isHeadingNode(node) && (blockType2 = node.getTag());
+      setBlockType(blockType2);
     }
-    let r = $findMatchingParent(t, $isLinkNode);
-    g({
-      bold: e.hasFormat("bold"),
-      italic: e.hasFormat("italic"),
-      underline: e.hasFormat("underline"),
-      strikethrough: e.hasFormat("strikethrough"),
-      code: e.hasFormat("code"),
-      link: !!r,
+    let $findMatchingParentResult = $findMatchingParent(value2, $isLinkNode);
+    setRecord({
+      bold: $getSelectionResult.hasFormat("bold"),
+      italic: $getSelectionResult.hasFormat("italic"),
+      underline: $getSelectionResult.hasFormat("underline"),
+      strikethrough: $getSelectionResult.hasFormat("strikethrough"),
+      code: $getSelectionResult.hasFormat("code"),
+      link: !!$findMatchingParentResult,
     });
   }, []);
   React.useEffect(() => {
-    lexicalComposerContext.getEditorState().read(x);
+    lexicalComposerContext.getEditorState().read(callback3);
     return mergeRegister(
       lexicalComposerContext.registerUpdateListener(({ editorState }) =>
-        editorState.read(x),
+        editorState.read(callback3),
       ),
       lexicalComposerContext.registerCommand(
         SELECTION_CHANGE_COMMAND,
         () => {
-          x();
+          callback3();
           return false;
         },
         1,
       ),
     );
-  }, [lexicalComposerContext, x]);
-  let v = (e) => {
+  }, [lexicalComposerContext, callback3]);
+  let handleSelect = (blockType2) => {
       lexicalComposerContext.update(() => {
-        let t = $getSelection();
-        $isRangeSelection(t) &&
-          $setBlocksType(t, () =>
-            "paragraph" === e ? $createParagraphNode() : $createHeadingNode(e),
+        let $getSelectionResult = $getSelection();
+        $isRangeSelection($getSelectionResult) &&
+          $setBlocksType($getSelectionResult, () =>
+            "paragraph" === blockType2
+              ? $createParagraphNode()
+              : $createHeadingNode(blockType2),
           );
       });
-      setBlockType(e);
+      setBlockType(blockType2);
     },
-    S = (e) => {
+    callback4 = (list) => {
       lexicalComposerContext.update(() => {
-        $setSelection(b.current);
-        let t = $getSelection();
-        if (e && $isRangeSelection(t) && t.isCollapsed() && !c.link) {
-          t.insertText(e);
-          t.anchor.set(t.anchor.key, t.anchor.offset - e.length, t.anchor.type);
+        $setSelection(ref.current);
+        let $getSelectionResult = $getSelection();
+        if (
+          list &&
+          $isRangeSelection($getSelectionResult) &&
+          $getSelectionResult.isCollapsed() &&
+          !record.link
+        ) {
+          $getSelectionResult.insertText(list);
+          $getSelectionResult.anchor.set(
+            $getSelectionResult.anchor.key,
+            $getSelectionResult.anchor.offset - list.length,
+            $getSelectionResult.anchor.type,
+          );
         }
-        lexicalComposerContext.dispatchCommand(TOGGLE_LINK_COMMAND, e);
+        lexicalComposerContext.dispatchCommand(TOGGLE_LINK_COMMAND, list);
       });
-      m(false);
+      setFlag(false);
       lexicalComposerContext.focus();
     },
-    C = [
+    mapped2 = [
       [
         {
           label: i18n._({
@@ -167,16 +183,19 @@ export function ExtraFormattingRewriteActionsView({
           label: i18n._({
             id: "p0Iq25",
           }),
-          active: c.link,
+          active: record.link,
           onClick: () => {
             lexicalComposerContext.getEditorState().read(() => {
-              let e = $getSelection();
-              if (!$isRangeSelection(e)) return;
-              b.current = e.clone();
-              let t = $findMatchingParent(e.anchor.getNode(), $isLinkNode);
-              h(t?.getURL() || "");
-              y("");
-              m(true);
+              let $getSelectionResult = $getSelection();
+              if (!$isRangeSelection($getSelectionResult)) return;
+              ref.current = $getSelectionResult.clone();
+              let $findMatchingParentResult = $findMatchingParent(
+                $getSelectionResult.anchor.getNode(),
+                $isLinkNode,
+              );
+              setValue($findMatchingParentResult?.getURL() || "");
+              callback2("");
+              setFlag(true);
             });
           },
           icon: LinkIcon,
@@ -221,55 +240,55 @@ export function ExtraFormattingRewriteActionsView({
           icon: CodeBlockIcon,
         },
       ],
-    ].map((e) =>
-      e.map((e) => {
-        let active = e.active;
-        e.format
-          ? (active = !!c[e.format])
-          : e.block && (active = blockType === e.block);
+    ].map((item) =>
+      item.map((item2) => {
+        let active = item2.active;
+        item2.format
+          ? (active = !!record[item2.format])
+          : item2.block && (active = blockType === item2.block);
         return {
-          ...e,
+          ...item2,
           active,
           onClick:
-            e.onClick ||
+            item2.onClick ||
             (() =>
-              e.format
+              item2.format
                 ? lexicalComposerContext.dispatchCommand(
                     FORMAT_TEXT_COMMAND,
-                    e.format,
+                    item2.format,
                   )
-                : ((e) => {
-                    if ("bullet" === e || "number" === e) {
-                      let t = REMOVE_LIST_COMMAND;
-                      blockType !== e &&
-                        (t =
-                          "bullet" === e
+                : ((value2) => {
+                    if ("bullet" === value2 || "number" === value2) {
+                      let value3 = REMOVE_LIST_COMMAND;
+                      blockType !== value2 &&
+                        (value3 =
+                          "bullet" === value2
                             ? INSERT_UNORDERED_LIST_COMMAND
                             : INSERT_ORDERED_LIST_COMMAND);
-                      lexicalComposerContext.dispatchCommand(t, void 0);
+                      lexicalComposerContext.dispatchCommand(value3, void 0);
                       return;
                     }
                     lexicalComposerContext.update(() => {
-                      let t = $getSelection();
-                      if ($isRangeSelection(t))
-                        if (blockType === e)
-                          $setBlocksType(t, $createParagraphNode);
-                        else if ("quote" === e)
-                          $setBlocksType(t, $createQuoteNode);
-                        else if (t.isCollapsed())
-                          $setBlocksType(t, () => $createCodeNode());
+                      let node = $getSelection();
+                      if ($isRangeSelection(node))
+                        if (blockType === value2)
+                          $setBlocksType(node, $createParagraphNode);
+                        else if ("quote" === value2)
+                          $setBlocksType(node, $createQuoteNode);
+                        else if (node.isCollapsed())
+                          $setBlocksType(node, () => $createCodeNode());
                         else {
-                          let e = t.getTextContent(),
-                            n = $createCodeNode();
-                          t.insertNodes([n]);
-                          n.select().insertRawText(e);
+                          let value3 = node.getTextContent(),
+                            $createCodeNodeResult = $createCodeNode();
+                          node.insertNodes([$createCodeNodeResult]);
+                          $createCodeNodeResult.select().insertRawText(value3);
                         }
                     });
-                  })(e.block)),
+                  })(item2.block)),
         };
       }),
     ),
-    w = getBlockTypeOptions();
+    blockTypeOptions = getBlockTypeOptions();
   return (
     <div
       ref={divRef}
@@ -279,37 +298,43 @@ export function ExtraFormattingRewriteActionsView({
         <div className="flex min-w-0 flex-1 items-center gap-1 @[50rem]/editor-toolbar:gap-2">
           <MarkdownEditor$
             disabled={disabled}
-            symbol={w.find((e) => e.type === blockType)?.symbol || "Aa"}
+            symbol={
+              blockTypeOptions.find(
+                (blockTypeOption) => blockTypeOption.type === blockType,
+              )?.symbol || "Aa"
+            }
             sections={[
               {
                 label: i18n._({
                   id: "_fn1Fe",
                 }),
-                actions: w.map((e) => ({
-                  label: e.label,
-                  symbol: e.symbol,
-                  active: e.type === blockType,
-                  onClick: () => v(e.type),
+                actions: blockTypeOptions.map((blockTypeOption) => ({
+                  label: blockTypeOption.label,
+                  symbol: blockTypeOption.symbol,
+                  active: blockTypeOption.type === blockType,
+                  onClick: () => handleSelect(blockTypeOption.type),
                 })),
               },
               {
                 label: i18n._({
                   id: "maNyuq",
                 }),
-                actions: C.flatMap((e, t) => (s.includes(String(t)) ? [] : e)),
+                actions: mapped2.flatMap((item, index) =>
+                  items.includes(String(index)) ? [] : item,
+                ),
               },
               {
                 label: i18n._({
                   id: "HLaotW",
                 }),
-                actions: s.includes("rewrite") ? [] : rewriteActions,
+                actions: items.includes("rewrite") ? [] : rewriteActions,
               },
             ]}
           />
           <div className="hidden shrink-0 @[50rem]/editor-toolbar:block">
             <BlockTypeOnSelectView
               blockType={blockType}
-              onSelect={v}
+              onSelect={handleSelect}
               disabled={disabled}
             />
           </div>
@@ -320,19 +345,19 @@ export function ExtraFormattingRewriteActionsView({
             })}
             className="flex shrink-0 items-center"
           >
-            {C.map((n, r) => (
+            {mapped2.map((item, index) => (
               <div
-                data-formatting-group={r}
+                data-formatting-group={index}
                 className={[
                   "hidden items-center",
-                  toolbarCollapseClasses[r],
-                  r
+                  toolbarCollapseClasses[index],
+                  index
                     ? "border-s border-gray-200 ps-1 ms-1 dark:border-gray-500"
                     : "",
                 ].join(" ")}
-                key={r}
+                key={index}
               >
-                {n.map(({ label, icon: _Viewr2, active, onClick }) => (
+                {item.map(({ label, icon: _Viewr2, active, onClick }) => (
                   <LabelActiveView
                     label={label}
                     disabled={disabled}
@@ -357,18 +382,22 @@ export function ExtraFormattingRewriteActionsView({
           {children}
         </div>
       </div>
-      {p && !disabled ? (
+      {flag && !disabled ? (
         <form
           className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-200 p-2 dark:border-zinc-700"
-          onSubmit={(e) => {
-            e.preventDefault();
-            let t = f.trim();
+          onSubmit={(event) => {
+            event.preventDefault();
+            let trimmed = value.trim();
             try {
-              if (!["https:", "http:", "mailto:"].includes(new URL(t).protocol))
+              if (
+                !["https:", "http:", "mailto:"].includes(
+                  new URL(trimmed).protocol,
+                )
+              )
                 throw Error();
-              S(t);
+              callback4(trimmed);
             } catch {
-              y(
+              callback2(
                 i18n._({
                   id: "LDjBhz",
                 }),
@@ -381,8 +410,8 @@ export function ExtraFormattingRewriteActionsView({
               id: "roAe2K",
             })}
             autoFocus={true}
-            value={f}
-            onChange={(e) => h(e.target.value)}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
             placeholder="https://"
             className="min-w-0 flex-1 rounded-md border-gray-300 bg-transparent text-sm dark:border-zinc-600"
           />
@@ -392,10 +421,10 @@ export function ExtraFormattingRewriteActionsView({
           >
             <Trans id="DB8zMK" />
           </button>
-          {c.link ? (
+          {record.link ? (
             <button
               type="button"
-              onClick={() => S(null)}
+              onClick={() => callback4(null)}
               className="px-2 text-xs text-red-600 dark:text-red-400"
             >
               <Trans id="484LKL" />
@@ -404,7 +433,7 @@ export function ExtraFormattingRewriteActionsView({
           <button
             type="button"
             onClick={() => {
-              m(false);
+              setFlag(false);
               lexicalComposerContext.focus();
             }}
             className="px-2 text-xs"

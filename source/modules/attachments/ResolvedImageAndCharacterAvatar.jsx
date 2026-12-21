@@ -5,14 +5,14 @@ import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
-function SrcView({ src, className, ...a }) {
-  let [s, c] = React.useState(src);
+function SrcView({ src, className, ...rest }) {
+  let [src2, setSrc2] = React.useState(src);
   React.useEffect(() => {
-    let t = false;
-    return ((e) => {
-      if (!e) return false;
+    let flag = false;
+    return ((url) => {
+      if (!url) return false;
       try {
-        let uRL = new URL(e);
+        let uRL = new URL(url);
         if (uRL.origin === window.location.origin) return false;
         return uRL.pathname.startsWith("/api/sync-v2/blobs/");
       } catch (error) {
@@ -21,27 +21,27 @@ function SrcView({ src, className, ...a }) {
     })(src)
       ? ((async () => {
           try {
-            let r = await getBlobPresignTokens([
+            let blobPresignTokens = await getBlobPresignTokens([
               {
                 url: src,
               },
             ]);
-            if (t) return;
-            c(r?.[0]?.url || src);
+            if (flag) return;
+            setSrc2(blobPresignTokens?.[0]?.url || src);
           } catch (error) {
             console.error("Failed to resolve image URL", error);
-            t || c(src);
+            flag || setSrc2(src);
           }
         })(),
         () => {
-          t = true;
+          flag = true;
         })
-      : void c(
-          ((e) => {
-            if (!e) return e;
+      : void setSrc2(
+          ((url) => {
+            if (!url) return url;
             try {
-              let uRL = new URL(e);
-              if (uRL.origin === window.location.origin) return e;
+              let uRL = new URL(url);
+              if (uRL.origin === window.location.origin) return url;
               if (
                 uRL.pathname.startsWith("/api/hosted/blobs/") ||
                 uRL.pathname.startsWith("/api/hosted-users/blobs/")
@@ -50,25 +50,25 @@ function SrcView({ src, className, ...a }) {
                 uRL.host = window.location.host;
                 return uRL.href;
               }
-              return e;
+              return url;
             } catch (error) {
-              return e;
+              return url;
             }
           })(src),
         );
   }, [src]);
   return (
     <img
-      {...a}
-      src={s}
+      {...rest}
+      src={src2}
       className={joinClassNames("error-fallback-gray", className)}
     />
   );
 }
 function ResolvedImageAndCharacterAvatar({ character, size }) {
-  let o = character?.avatarURL,
-    [c] = SidebarThemeHook(FOLLOW_APP_THEME),
-    d = {
+  let avatarURL = character?.avatarURL,
+    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    value2 = {
       small: "w-5 h-5 rounded-sm",
       "rounded-small": "w-5 h-5 rounded-full",
       "rounded-medium": "w-8 h-8 rounded-full",
@@ -82,24 +82,24 @@ function ResolvedImageAndCharacterAvatar({ character, size }) {
       size7: "w-7 h-7 rounded-full",
       size4: "w-4 h-4 rounded-full",
     }[size || "default"];
-  return o ? (
+  return avatarURL ? (
     <SrcView
       data-element-id="current-character-avatar"
-      src={o}
+      src={avatarURL}
       className={joinClassNames(
         "error-fallback-gray flex-shrink-0 object-cover",
-        d,
+        value2,
       )}
     />
   ) : (
     <div
       data-element-id="current-character-avatar"
       className={joinClassNames(
-        "always-dark" === c
+        "always-dark" === value
           ? "text-slate-500 bg-slate-200"
           : "text-slate-700 bg-slate-300 dark:text-slate-500 dark:bg-slate-200",
         "flex-shrink-0 flex items-center justify-center",
-        d,
+        value2,
       )}
     >
       <UserFilledIcon

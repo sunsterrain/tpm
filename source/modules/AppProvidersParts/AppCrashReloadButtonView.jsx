@@ -2,120 +2,115 @@ import * as React from "react";
 import "../AppProviders.jsx";
 import { getAppStorage } from "../Storage.jsx";
 import { i18n } from "@lingui/core";
+import {
+  DangerButtonLarge,
+  PrimaryButtonLarge,
+} from "../components/buttons/PrimaryButtons.jsx";
+import { AppCrashRecoveryOptionsPanel } from "../components/layout/AppCrashRecoveryOptionsPanel.jsx";
+import { AppCrashRecoveryOptionsToggleButton } from "../components/layout/AppCrashRecoveryOptionsToggleButton.jsx";
+import { SemiboldText } from "../components/text/Text.jsx";
+import { AppCrashDataDumpTextarea } from "../components/forms/AppCrashDataDumpTextarea.jsx";
 export function AppCrashReloadButtonView() {
-  let [e, r] = React.useState(false),
-    [a, s] = React.useState(""),
-    i = async () => {
-      let e = await getAppStorage().entries();
-      s(
+  let [flag, setFlag] = React.useState(false),
+    [value, setValue] = React.useState(""),
+    handleClick = async () => {
+      let entries = await getAppStorage().entries();
+      setValue(
         JSON.stringify({
           localStorage: window.localStorage,
-          indexedDbData: e,
+          indexedDbData: entries,
         }),
       );
     },
-    n = a.length.toLocaleString(i18n.locale);
+    value2 = value.length.toLocaleString(i18n.locale);
   return (
     <div className="my-4 max-w-xl mx-auto">
       <div className="text-center">
-        <button
+        <PrimaryButtonLarge
           data-element-id="app-crash-reload-button"
           onClick={() => {
             window.location.reload();
           }}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
         >
           <span>
             {i18n._({
               id: "smuQPD",
             })}
           </span>
-        </button>
+        </PrimaryButtonLarge>
         <div className="text-sm my-2">
           {i18n._({
             id: "EsvvK6",
           })}
         </div>
       </div>
-      <details
-        data-element-id="app-crash-recovery-options-panel"
-        className="space-y-8 text-center p-4 rounded-md border border-gray-200 my-4"
-      >
-        <summary
-          data-element-id="app-crash-recovery-options-toggle-button"
-          className="my-4 text-lg font-semibold cursor-pointer hover:underline"
-        >
+      <AppCrashRecoveryOptionsPanel>
+        <AppCrashRecoveryOptionsToggleButton>
           {i18n._({
             id: "fkybqT",
           })}
-        </summary>
+        </AppCrashRecoveryOptionsToggleButton>
         <div>
-          <button
+          <PrimaryButtonLarge
             data-element-id="app-crash-dump-data-button"
-            onClick={i}
-            className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+            onClick={handleClick}
           >
             <span>
               {i18n._({
                 id: "hrHC9M",
               })}
             </span>
-          </button>
+          </PrimaryButtonLarge>
           <div className="text-sm my-2">
             {i18n._({
               id: "Yy58V6",
             })}
           </div>
         </div>
-        {a ? (
+        {value ? (
           <div className="text-start">
             <div className="text-sm my-2">
-              <span className="font-semibold">
+              <SemiboldText>
                 {i18n._({
                   id: "YGNHT8",
                   values: {
-                    dataSize: n,
+                    dataSize: value2,
                   },
                 })}
                 <br />
                 {i18n._({
                   id: "wqGaSi",
                 })}
-              </span>
+              </SemiboldText>
             </div>
-            <textarea
-              data-element-id="app-crash-data-dump-textarea"
-              className="w-full h-64 p-2 border border-gray-200 rounded-md"
-              value={a}
-            />
+            <AppCrashDataDumpTextarea value={value} />
           </div>
         ) : null}
         <div>
-          <button
+          <DangerButtonLarge
             data-element-id="app-crash-clear-data-button"
             onClick={() => {
-              r(true);
+              setFlag(true);
             }}
-            className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
           >
             <span>
               {i18n._({
                 id: "IMaYoT",
               })}
             </span>
-          </button>
+          </DangerButtonLarge>
           <div className="text-sm my-2 text-red-500">
             {i18n._({
               id: "UNK4YR",
             })}
           </div>
-          {e ? (
+          {flag ? (
             <div className="text-sm my-2 text-red-500">
               {i18n._({
                 id: "hDPtsF",
               })}
               <div className="my-2">
-                <button
+                <DangerButtonLarge
                   data-element-id="app-crash-confirm-clear-data-button"
                   onClick={() => {
                     window.localStorage.clear();
@@ -124,19 +119,18 @@ export function AppCrashReloadButtonView() {
                     );
                     window.location.reload();
                   }}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
                 >
                   <span>
                     {i18n._({
                       id: "_InApI",
                     })}
                   </span>
-                </button>
+                </DangerButtonLarge>
               </div>
             </div>
           ) : null}
         </div>
-      </details>
+      </AppCrashRecoveryOptionsPanel>
     </div>
   );
 }

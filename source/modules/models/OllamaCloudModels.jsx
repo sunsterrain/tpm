@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/OllamaCloudModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const OllamaCloudModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const OllamaCloudModels = options.exports;
 export { OllamaCloudModels as default };

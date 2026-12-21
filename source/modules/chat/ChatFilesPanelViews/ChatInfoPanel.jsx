@@ -13,6 +13,16 @@ import { Trans } from "@lingui/react";
 import { localizeExamplesFolderTitle } from "../ExamplesFolderLocalization.jsx";
 import { formatBytes } from "../../ChatUtilities.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
+import { ChatInfoPanel } from "../../components/layout/ChatInfoPanel.jsx";
+import { ChatInfoCloseButton } from "../../components/buttons/ChatInfoCloseButton.jsx";
+import { InfoCard } from "../../components/surfaces/Cards.jsx";
+import {
+  MutedInlineParagraph,
+  MutedSmallParagraph,
+} from "../../components/text/Muted.jsx";
+import { StrongParagraph } from "../../components/text/Headings.jsx";
+import { DividedColumn } from "../../components/surfaces/Divider.jsx";
+import { Column1, Column2 } from "../../components/layout/Column.jsx";
 export function renderChatInfoPanel({
   el,
   selectedTab,
@@ -24,7 +34,7 @@ export function renderChatInfoPanel({
   attachments,
   internalDataSize,
   downloading,
-  eu,
+  eu: eu2,
   onDeleteAttachment,
   messages,
   onMessageSelected,
@@ -32,23 +42,23 @@ export function renderChatInfoPanel({
   chatTitle,
   onRegenerateTitleClicked,
   currentFolder,
-  U,
+  U: U10,
   lastAssistantMessage,
   selectedMultimodelIDs,
   showContextLengthIndicator,
   contextLengthImage,
   currentContextLength,
   currentContextLengthPercent,
-  ex,
-  es,
-  B,
+  ex: ex2,
+  es: es2,
+  B: B10,
   estimatedCost,
   modelInfo,
   promptCachingEnabled,
   isTemporaryChat,
-  ec,
+  ec: ec2,
   showCostEstimation,
-  em,
+  em: em2,
   setShowContextLengthIndicator,
   showNextMessageContentTokens,
   setShowNextMessageContentTokens,
@@ -56,12 +66,10 @@ export function renderChatInfoPanel({
   setEnabled,
 }) {
   return (
-    <section
-      data-element-id="chat-info-panel"
+    <ChatInfoPanel
       aria-label={CoreI18n._({
         id: "B8fJxx",
       })}
-      className="flex h-full min-h-0 flex-col text-slate-900 dark:text-white"
     >
       <div className="shrink-0 flex items-center gap-2 px-4 pt-2">
         <TabBar
@@ -71,17 +79,15 @@ export function renderChatInfoPanel({
           setSelectedTab={setSelectedTab}
           className="min-w-0 flex-1"
         />
-        <button
-          data-element-id="chat-info-close-button"
+        <ChatInfoCloseButton
           type="button"
           onClick={onClose}
           aria-label={CoreI18n._({
             id: "mO95sp",
           })}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10"
         >
           <CloseIcon className="h-5 w-5" />
-        </button>
+        </ChatInfoCloseButton>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar p-4">
         {"history" === selectedTab.id ? (
@@ -104,13 +110,13 @@ export function renderChatInfoPanel({
             attachments={attachments}
             internalDataSize={internalDataSize}
             downloading={downloading}
-            onDownload={eu}
+            onDownload={eu2}
             onDelete={onDeleteAttachment}
-            onOpenMessage={(e) => {
-              let t,
-                a =
-                  e.messageUUID ||
-                  ((t = e.attachmentID),
+            onOpenMessage={(event) => {
+              let attachmentID,
+                messageUUID =
+                  event.messageUUID ||
+                  ((attachmentID = event.attachmentID),
                   listMessageEntries({
                     messages,
                   }).find(({ message }) =>
@@ -119,19 +125,21 @@ export function renderChatInfoPanel({
                       message.pluginResponse?.data?.cards,
                       message.pluginResponse?.files,
                       ...(message.threads || []).map(
-                        (e) => e.userMessageContent,
+                        (item) => item.userMessageContent,
                       ),
                     ].some(
-                      (e) =>
-                        Array.isArray(e) &&
-                        e.some(
-                          (e) => e?.type === ATTACHMENT_REF_TYPE && e.id === t,
+                      (item) =>
+                        Array.isArray(item) &&
+                        item.some(
+                          (item2) =>
+                            item2?.type === ATTACHMENT_REF_TYPE &&
+                            item2.id === attachmentID,
                         ),
                     ),
                   )?.message.uuid);
-              if (a) {
+              if (messageUUID) {
                 if (onMessageSelected) {
-                  onMessageSelected(a);
+                  onMessageSelected(messageUUID);
                   onClose();
                 }
               } else
@@ -162,13 +170,13 @@ export function renderChatInfoPanel({
                   </p>
                 </div>
               ) : null}
-              {U ? (
+              {U10 ? (
                 <div className="text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
                   <span>
                     <Trans id="YeUQpx" />:
                   </span>
                   <span className="font-medium text-slate-900 dark:text-white">
-                    {new Date(U).toLocaleString()}
+                    {new Date(U10).toLocaleString()}
                   </span>
                 </div>
               ) : null}
@@ -216,33 +224,36 @@ export function renderChatInfoPanel({
                 <Trans id="2NbyY_" />
               </h2>
               <div className="grid grid-cols-2 gap-2">
-                <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
-                  <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                <InfoCard>
+                  <MutedInlineParagraph>
                     <Trans id="X4STYl" />
-                  </p>
-                  <p className="text-slate-900 dark:text-white font-semibold text-base">
-                    {(ex || []).filter((e) => "system" !== e.role).length}
-                  </p>
-                </div>
-                <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
-                  <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  </MutedInlineParagraph>
+                  <StrongParagraph>
+                    {
+                      (ex2 || []).filter((item) => "system" !== item.role)
+                        .length
+                    }
+                  </StrongParagraph>
+                </InfoCard>
+                <InfoCard>
+                  <MutedInlineParagraph>
                     <Trans id="vXYLWC" />
-                  </p>
-                  <p className="text-slate-900 dark:text-white font-semibold text-base">
-                    {es(B)}{" "}
+                  </MutedInlineParagraph>
+                  <StrongParagraph>
+                    {es2(B10)}{" "}
                     <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                       <Trans id="RMz1kh" />
                     </span>
-                  </p>
-                </div>
-                <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
-                  <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  </StrongParagraph>
+                </InfoCard>
+                <InfoCard>
+                  <MutedInlineParagraph>
                     <Trans id="22YcmH" />
-                  </p>
+                  </MutedInlineParagraph>
                   {estimatedCost?.totalCachedTokens ? (
-                    <p className="text-slate-900 dark:text-white font-semibold text-base">
-                      {es(estimatedCost?.totalCachedTokens)}
-                    </p>
+                    <StrongParagraph>
+                      {es2(estimatedCost?.totalCachedTokens)}
+                    </StrongParagraph>
                   ) : modelInfo.promptCachingSupported ? (
                     promptCachingEnabled ? (
                       <div
@@ -279,32 +290,32 @@ export function renderChatInfoPanel({
                       <AlertCircleIcon className="sm:inline-block hidden w-3.5 h-3.5 shrink-0" />
                     </div>
                   )}
-                </div>
+                </InfoCard>
                 {estimatedCost?.totalReasoningTokens ? (
-                  <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
-                    <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  <InfoCard>
+                    <MutedInlineParagraph>
                       <Trans id="uv692r" />
-                    </p>
-                    <p className="text-slate-900 dark:text-white font-semibold text-base">
-                      {es(estimatedCost?.totalReasoningTokens)}
-                    </p>
-                  </div>
+                    </MutedInlineParagraph>
+                    <StrongParagraph>
+                      {es2(estimatedCost?.totalReasoningTokens)}
+                    </StrongParagraph>
+                  </InfoCard>
                 ) : null}
                 {isTemporaryChat ? null : (
-                  <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
-                    <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  <InfoCard>
+                    <MutedInlineParagraph>
                       <Trans id="ytTeWV" />
-                    </p>
+                    </MutedInlineParagraph>
                     <div className="font-semibold text-base text-slate-900 dark:text-white">
-                      {ec ? formatBytes(ec) : 0}
+                      {ec2 ? formatBytes(ec2) : 0}
                     </div>
-                  </div>
+                  </InfoCard>
                 )}
                 {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
-                  <div className="gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl">
-                    <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                  <InfoCard>
+                    <MutedInlineParagraph>
                       <Trans id="OPndva" />
-                    </p>
+                    </MutedInlineParagraph>
                     <div
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
@@ -315,49 +326,51 @@ export function renderChatInfoPanel({
                       <span className="text-slate-900 dark:text-white">{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span>
                       <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
                     </div>
-                  </div>
+                  </InfoCard>
                 ) : null}
               </div>
             </div>
-            {U ? (
+            {U10 ? (
               <div className="w-full space-y-2">
                 <h2 className="tracking-tight font-medium">
                   <Trans id="__nm2_" />
                   <span className="ms-1 text-sm text-slate-500 dark:text-slate-400">
-                    ({em?.length})
+                    ({em2?.length})
                   </span>
                 </h2>
-                <div className="flex flex-col divide-y divide-slate-900/5 dark:divide-white/5">
-                  {em.map((e) => (
-                    <div className="p-2 gap-2 flex items-center" key={e.id}>
+                <DividedColumn>
+                  {em2.map((item) => (
+                    <div className="p-2 gap-2 flex items-center" key={item.id}>
                       <ModelAndProviderIcons
-                        model={e.id}
+                        model={item.id}
                         size="size6"
-                        defaultURL={e.iconUrl}
+                        defaultURL={item.iconUrl}
                       />
                       <span className="flex-1 min-w-0 flex flex-wrap items-baseline gap-1">
-                        <span className="break-words min-w-0">{e?.title}</span>
+                        <span className="break-words min-w-0">
+                          {item?.title}
+                        </span>
                         <span className="text-sm text-slate-500 dark:text-slate-400 truncate">
-                          ({e?.modelID || e?.id})
+                          ({item?.modelID || item?.id})
                         </span>
                       </span>
                     </div>
                   ))}
-                </div>
+                </DividedColumn>
               </div>
             ) : null}
           </div>
         ) : (
           <div className="flex gap-6 flex-col">
-            <div className="flex flex-col gap-1">
+            <Column1>
               <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
                 <Trans id="lLeEP7" />
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <MutedSmallParagraph>
                 <Trans id="nPWFGn" />
-              </p>
-            </div>
-            <div className="flex flex-col gap-2">
+              </MutedSmallParagraph>
+            </Column1>
+            <Column2>
               <ConfigurableToggleSwitch
                 data-element-id="chat-info-context-indicator-toggle"
                 label={CoreI18n._({
@@ -387,10 +400,10 @@ export function renderChatInfoPanel({
                   setEnabled={setEnabled}
                 />
               ) : null}
-            </div>
+            </Column2>
           </div>
         )}
       </div>
-    </section>
+    </ChatInfoPanel>
   );
 }

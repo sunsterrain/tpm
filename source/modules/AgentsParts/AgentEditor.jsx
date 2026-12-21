@@ -11,7 +11,7 @@ import {
   ChatUtilitiesApi,
   useModelToAutoFillCharacter,
   isRuleMissingUserTags,
-  tL,
+  messageX2knav,
   AgentsView,
   AgentsView2,
   handleTagsOrgUserGroups,
@@ -48,6 +48,22 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import "./SettingsCharacterSpeechSourceSelectView.jsx";
 import { AdminLimitsAssignedLimitItemView } from "./AdminLimitsAssignedLimitItemView.jsx";
 import { AgentsWidgetDirectUrlLinkView } from "./AgentsWidgetDirectUrlLinkView.jsx";
+import { AgentsEditorAutoFillPanel } from "../components/forms/AgentsEditorAutoFillPanel.jsx";
+import { Stack2, Stack3, Stack4 } from "../components/layout/Stack.jsx";
+import { AgentsEditorSectionItem } from "../components/layout/AgentsEditorSectionItem.jsx";
+import { AgentsEditorSectionButton } from "../components/layout/AgentsEditorSectionButton.jsx";
+import {
+  Column1,
+  Column2,
+  PaddedColumn5,
+} from "../components/layout/Column.jsx";
+import { AgentsEditorPreviewButton } from "../components/buttons/AgentsEditorPreviewButton.jsx";
+import { GrayCaptionBlock } from "../components/text/Muted.jsx";
+import { AgentsEditorModelSelect } from "../components/forms/AgentsEditorModelSelect.jsx";
+import { RowBetween2 } from "../components/layout/Row.jsx";
+import { AgentsEditorConversationStarterInput } from "../components/forms/AgentsEditorConversationStarterInput.jsx";
+import { AgentsEditorConversationStarterAddButton } from "../components/buttons/AgentsEditorConversationStarterAddButton.jsx";
+import { AgentsEditorVisibilitySelect } from "../components/forms/AgentsEditorVisibilitySelect.jsx";
 export function AgentEditor({
   editorClassName = "",
   editorHeaderClassName = "",
@@ -81,25 +97,29 @@ export function AgentEditor({
   allowSelectModelAutoFill = true,
   showMemoryDisabledWarning,
 }) {
-  let { i18n, _: D } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     { getSimpleCompletion } = useGenerator(),
-    B = !!character,
-    [F, U] = React.useState(character?.title || emptyAgentDefaults.title),
-    [H, V] = React.useState(character?.avatarURL || pickRandomAvatarUrl()),
-    [Q, W] = React.useState(
+    isMissing = !!character,
+    [state, setState] = React.useState(
+      character?.title || emptyAgentDefaults.title,
+    ),
+    [state2, setState2] = React.useState(
+      character?.avatarURL || pickRandomAvatarUrl(),
+    ),
+    [state3, setState3] = React.useState(
       character?.description || emptyAgentDefaults.description,
     ),
-    [Y, K] = React.useState(
+    [state4, setState4] = React.useState(
       character?.instruction || emptyAgentDefaults.instruction,
     ),
     [enabled, setEnabled] = React.useState(
       character?.overrideSystemInstruction ||
         emptyAgentDefaults.overrideSystemInstruction,
     ),
-    [J, Z] = React.useState(
+    [state5, setState5] = React.useState(
       character?.trainingExamples || emptyAgentDefaults.trainingExamples,
     ),
-    [$, X] = React.useState(
+    [state6, setState6] = React.useState(
       character?.conversationStarters ||
         emptyAgentDefaults.conversationStarters,
     ),
@@ -107,71 +127,79 @@ export function AgentEditor({
       character?.dynamicContextEndpoints ||
         emptyAgentDefaults.dynamicContextEndpoints,
     ),
-    [es, ei] = React.useState(
+    [state7, setState7] = React.useState(
       character?.trainingFiles || emptyAgentDefaults.trainingFiles,
     ),
-    [ea, el] = React.useState(
+    [value2, setValue2] = React.useState(
       character?.welcomeMessage || emptyAgentDefaults.welcomeMessage,
     ),
-    [en, er] = React.useState(false),
-    [ed, eo] = React.useState(showUserTags && !!character?.userTags?.length),
-    [ec, eu] = React.useState(false),
-    [em, ex] = React.useState(
-      character?.userTags?.map((e) => ({
-        id: e,
+    [flag, setFlag] = React.useState(false),
+    [state8, setState8] = React.useState(
+      showUserTags && !!character?.userTags?.length,
+    ),
+    [flag2, setFlag2] = React.useState(false),
+    [state9, setState9] = React.useState(
+      character?.userTags?.map((value) => ({
+        id: value,
       })) || emptyAgentDefaults.userTags,
     ),
     [tags, setTags] = React.useState(
-      character?.categories?.map?.((e) => ({
-        id: e,
-        name: e,
+      character?.categories?.map?.((value) => ({
+        id: value,
+        name: value,
       })) || emptyAgentDefaults.categories,
     ),
-    [eg, ef] = React.useState(
+    [state10, setState10] = React.useState(
       character?.isExcludedForUserTags ||
         emptyAgentDefaults.isExcludedForUserTags,
     ),
-    [eb, ev] = React.useState(character?.defaultModel || null),
+    [state11, setState11] = React.useState(character?.defaultModel || null),
     [enabled2, setEnabled2] = React.useState(
       character?.isEnforceDefaultModel ||
         emptyAgentDefaults.isEnforceDefaultModel,
     ),
-    [eN, ew] = React.useState(
+    [state12, setState12] = React.useState(
       character?.assignedPlugins || emptyAgentDefaults.assignedPlugins,
     ),
     [enabled3, setEnabled3] = React.useState(
       character?.isEnforceAssignedPlugins ||
         emptyAgentDefaults.isEnforceAssignedPlugins,
     ),
-    eC = React.useMemo(() => {
-      let e = new Set((allPlugins || []).map((e) => e.uuid).filter(Boolean)),
-        t = new Set((allPlugins || []).map((e) => e.id).filter(Boolean));
-      return Object.values(eN || {}).filter(
-        (s) => !!s && (s.uuid ? !e.has(s.uuid) : !t.has(s.id)),
+    value3 = React.useMemo(() => {
+      let set = new Set(
+          (allPlugins || []).map((item) => item.uuid).filter(Boolean),
+        ),
+        set2 = new Set(
+          (allPlugins || []).map((item) => item.id).filter(Boolean),
+        );
+      return Object.values(state12 || {}).filter(
+        (item) =>
+          !!item && (item.uuid ? !set.has(item.uuid) : !set2.has(item.id)),
       );
-    }, [eN, allPlugins]),
-    eQ = React.useMemo(() => {
-      let e = allPlugins || [];
+    }, [state12, allPlugins]),
+    value4 = React.useMemo(() => {
+      let items = allPlugins || [];
       return {
-        modelTools: e.filter(
-          (e) => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType,
+        modelTools: items.filter(
+          (item) => "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType,
         ),
-        mcp: e.filter(
-          (e) =>
-            "PLUGIN_TYPE_MCP" === e.pluginType ||
-            "PLUGIN_TYPE_MCP_HTTP" === e.pluginType,
+        mcp: items.filter(
+          (item) =>
+            "PLUGIN_TYPE_MCP" === item.pluginType ||
+            "PLUGIN_TYPE_MCP_HTTP" === item.pluginType,
         ),
-        skills: e.filter((e) => isSkillPlugin(e)),
-        plugins: e
+        skills: items.filter((item) => isSkillPlugin(item)),
+        plugins: items
           .filter(
-            (e) =>
-              "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType &&
-              "PLUGIN_TYPE_MCP" !== e.pluginType &&
-              "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType &&
-              !isSkillPlugin(e),
+            (item) =>
+              "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType &&
+              "PLUGIN_TYPE_MCP" !== item.pluginType &&
+              "PLUGIN_TYPE_MCP_HTTP" !== item.pluginType &&
+              !isSkillPlugin(item),
           )
           .sort(
-            (e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin),
+            (left, right) =>
+              Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
           ),
       };
     }, [allPlugins]),
@@ -190,237 +218,246 @@ export function AgentEditor({
         emptyAgentDefaults.isEnforceModelParameters,
     ),
     [modelParameters, setModelParameters] = React.useReducer(
-      (e, t) => ({
-        ...e,
-        ...t,
+      (value, value5) => ({
+        ...value,
+        ...value5,
       }),
       {
         ...defaultModelParameters,
         ...character?.modelParameters,
       },
     ),
-    [tg, tf] = React.useState(
+    [state13, setState13] = React.useState(
       character
         ? character.trainingDataAcessibility
         : emptyAgentDefaults.trainingDataAcessibility,
     ),
     [tags2, setTags2] = React.useState(
-      character?.trainingDataTags?.map((e) => ({
-        id: e,
-        name: e,
+      character?.trainingDataTags?.map((value) => ({
+        id: value,
+        name: value,
       })) || emptyAgentDefaults.trainingDataTags,
     ),
-    [tj, ty] = React.useState(character?.pinned ?? emptyAgentDefaults.pinned),
+    [state14, setState14] = React.useState(
+      character?.pinned ?? emptyAgentDefaults.pinned,
+    ),
     [enabled6, setEnabled6] = React.useState(!!character?.memoryEnabled),
     [enabled7, setEnabled7] = React.useState(
       character?.temporaryChatByDefault ??
         emptyAgentDefaults.temporaryChatByDefault,
     ),
-    [tS, tC] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false),
     [limits, setLimits] = React.useState(
       character?.appliedLimits || emptyAgentDefaults.appliedLimits,
     ),
-    [tP, tD] = React.useState(false),
+    [flag4, setFlag4] = React.useState(false),
     [modelToAutoFillCharacter, setModelToAutoFillCharacter] =
       useModelToAutoFillCharacter("gpt-5-mini"),
-    tF = React.useMemo(
+    value6 = React.useMemo(
       () =>
-        availableModels.find((e) => e.id === modelToAutoFillCharacter)
+        availableModels.find(
+          (availableModel) => availableModel.id === modelToAutoFillCharacter,
+        )
           ? modelToAutoFillCharacter
           : availableModels[0]?.id,
       [availableModels, modelToAutoFillCharacter],
     ),
     inputRef = React.useRef(null),
     textareaRef = React.useRef(null),
-    tV = React.useRef(null),
-    tQ = useChatRuntimeContext().userCanUse("fillContentWithAI"),
-    tW = showModelSection || character?.trainingFiles?.length > 0;
+    ref = React.useRef(null),
+    value7 = useChatRuntimeContext().userCanUse("fillContentWithAI"),
+    value8 = showModelSection || character?.trainingFiles?.length > 0;
   React.useEffect(() => {
     inputRef.current?.focus();
   }, []);
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  let tY = () => ({
-      title: F,
-      pinned: tj,
+  let callback = () => ({
+      title: state,
+      pinned: state14,
       temporaryChatByDefault: enabled7,
-      avatarURL: H,
-      description: Q,
-      instruction: Y,
+      avatarURL: state2,
+      description: state3,
+      instruction: state4,
       overrideSystemInstruction: enabled,
-      trainingExamples: J.filter(
-        (e) => !!(e.assistantText?.trim() && e.userText?.trim()),
+      trainingExamples: state5.filter(
+        (item) => !!(item.assistantText?.trim() && item.userText?.trim()),
       ),
-      conversationStarters: $.filter((e) => e.text),
-      welcomeMessage: ea,
-      userTags: em.map((e) => e.id),
-      categories: tags.map((e) => e.name),
-      isExcludedForUserTags: eg,
-      defaultModel: eb,
+      conversationStarters: state6.filter((item) => item.text),
+      welcomeMessage: value2,
+      userTags: state9.map((item) => item.id),
+      categories: tags.map((tag) => tag.name),
+      isExcludedForUserTags: state10,
+      defaultModel: state11,
       isEnforceDefaultModel: enabled2,
-      trainingDataAcessibility: tg,
-      trainingDataTags: tags2.map((e) => e.name),
+      trainingDataAcessibility: state13,
+      trainingDataTags: tags2.map((item) => item.name),
       isEnforceAssignedPlugins: enabled3,
-      assignedPlugins: eN,
+      assignedPlugins: state12,
       isEnforceSpeechSettings: enabled4,
       speechSettings: enabled4 ? speechSettings : void 0,
       isEnforceModelParameters: enabled5,
       modelParameters: enabled5 ? modelParameters : void 0,
       dynamicContextEndpoints,
-      trainingFiles: es,
+      trainingFiles: state7,
       appliedLimits: limits,
       memoryEnabled: enabled6,
     }),
-    tK = async () => {
-      let e = tY(),
-        t = [];
-      e.trainingFiles = await Promise.all(
-        (e.trainingFiles || []).map(async (e) => {
-          let s,
-            i = e.metadata?.memoryBlobURL;
-          if (!i) return e;
-          let a = e.metadata?.localBlobID || e.id || uuidv4(),
-            l =
-              e.metadata?.name ||
-              D({
+    callback2 = async () => {
+      let callbackResult = callback(),
+        items = [];
+      callbackResult.trainingFiles = await Promise.all(
+        (callbackResult.trainingFiles || []).map(async (item) => {
+          let value,
+            memoryBlobURL = item.metadata?.memoryBlobURL;
+          if (!memoryBlobURL) return item;
+          let localBlobID = item.metadata?.localBlobID || item.id || uuidv4(),
+            name =
+              item.metadata?.name ||
+              _({
                 id: "-K1Lj4",
               });
-          if (!i.startsWith("blob:"))
+          if (!memoryBlobURL.startsWith("blob:"))
             throw {
-              userMessage: D({
+              userMessage: _({
                 id: "Tibn1I",
                 values: {
-                  fileName: l,
+                  fileName: name,
                 },
               }),
             };
           try {
-            let e = await fetch(i);
-            s = await e.blob();
+            let response = await fetch(memoryBlobURL);
+            value = await response.blob();
           } catch (error) {
             console.error("Failed to load memory blob:", error);
           }
-          if (!s || (e.metadata?.size > 0 && 0 === s.size))
+          if (!value || (item.metadata?.size > 0 && 0 === value.size))
             throw {
-              userMessage: D({
+              userMessage: _({
                 id: "Tibn1I",
                 values: {
-                  fileName: l,
+                  fileName: name,
                 },
               }),
             };
           await saveBlob({
-            id: a,
-            blob: s,
+            id: localBlobID,
+            blob: value,
           });
-          t.push(i);
+          items.push(memoryBlobURL);
           return {
-            ...e,
+            ...item,
             metadata: {
-              ...e.metadata,
-              localBlobID: a,
+              ...item.metadata,
+              localBlobID: localBlobID,
               memoryBlobURL: void 0,
             },
           };
         }),
       );
       return {
-        payload: e,
-        memoryBlobURLs: t,
+        payload: callbackResult,
+        memoryBlobURLs: items,
       };
     },
-    tG = (e) => {
-      e.forEach((e) => {
-        let t = "string" == typeof e ? e : e.metadata?.memoryBlobURL;
-        t?.startsWith("blob:") && URL.revokeObjectURL(t);
+    callback3 = (items) => {
+      items.forEach((item) => {
+        let text =
+          "string" == typeof item ? item : item.metadata?.memoryBlobURL;
+        text?.startsWith("blob:") && URL.revokeObjectURL(text);
       });
     },
-    tq = async () => {
-      if (!F || !Y)
+    callback4 = async () => {
+      if (!state || !state4)
         return void toast.error(
-          D({
+          _({
             id: "Q9vh8b",
           }),
         );
       if (limits.some(isRuleMissingUserTags))
         return void toast.error(
-          D({
+          _({
             id: "nNcJGb",
           }),
         );
-      if (H && !H.startsWith("http://") && !H.startsWith("https://"))
+      if (
+        state2 &&
+        !state2.startsWith("http://") &&
+        !state2.startsWith("https://")
+      )
         return void toast.error(
-          D({
+          _({
             id: "NI0r0N",
           }),
         );
       if (
         (dynamicContextEndpoints || []).some(
-          (e) => !e.name || (e?.source !== "static" && !e.url),
+          (item) => !item.name || (item?.source !== "static" && !item.url),
         )
       )
         return void toast.error(
-          D({
+          _({
             id: "NdMF3Q",
           }),
         );
       try {
-        let { payload, memoryBlobURLs } = await tK();
+        let { payload, memoryBlobURLs } = await callback2();
         await onAdd(payload, {
           throwOnError: true,
         });
-        tG(memoryBlobURLs);
-        U("");
-        V("");
-        W("");
-        K("");
-        Z([]);
-        el("");
-        ef(false);
+        callback3(memoryBlobURLs);
+        setState("");
+        setState2("");
+        setState3("");
+        setState4("");
+        setState5([]);
+        setValue2("");
+        setState10(false);
         onCancel();
       } catch (error) {
         console.error("Error adding character:", error);
-        let e = error.userMessage || i18n._(tL);
-        toast.error(e);
+        let userMessage = error.userMessage || i18n._(messageX2knav);
+        toast.error(userMessage);
       }
     },
-    tJ = async () => {
-      if (!F || !Y)
+    callback5 = async () => {
+      if (!state || !state4)
         return void toast.error(
-          D({
+          _({
             id: "Q9vh8b",
           }),
         );
       if (limits.some(isRuleMissingUserTags))
         return void toast.error(
-          D({
+          _({
             id: "nNcJGb",
           }),
         );
       if (
-        H &&
-        !H.startsWith("http://") &&
-        !H.startsWith("https://") &&
-        !H.startsWith("/assets/ai-characters")
+        state2 &&
+        !state2.startsWith("http://") &&
+        !state2.startsWith("https://") &&
+        !state2.startsWith("/assets/ai-characters")
       )
         return void toast.error(
-          D({
+          _({
             id: "NI0r0N",
           }),
         );
       if (
         (dynamicContextEndpoints || []).some(
-          (e) => !e.name || (e?.source !== "static" && !e.url),
+          (item) => !item.name || (item?.source !== "static" && !item.url),
         )
       )
         return void toast.error(
-          D({
+          _({
             id: "NdMF3Q",
           }),
         );
       try {
-        let { payload, memoryBlobURLs } = await tK();
+        let { payload, memoryBlobURLs } = await callback2();
         await onUpdate(
           {
             ...character,
@@ -430,41 +467,48 @@ export function AgentEditor({
             throwOnError: true,
           },
         );
-        tG(memoryBlobURLs);
+        callback3(memoryBlobURLs);
         onCancel();
       } catch (error) {
         console.error("Error updating character:", error);
-        let e = error.userMessage || i18n._(tL);
-        toast.error(e);
+        let userMessage = error.userMessage || i18n._(messageX2knav);
+        toast.error(userMessage);
       }
     },
-    tZ = (e) => {
-      if ("Escape" === e.key) {
-        e.preventDefault();
-        t2();
+    handleKeyDown = (event) => {
+      if ("Escape" === event.key) {
+        event.preventDefault();
+        callback8();
         return;
       }
-      if (!en && !isUpdating && !ec && !tP && "Enter" === e.key && e.metaKey) {
-        e.preventDefault();
-        B ? tJ() : tq();
+      if (
+        !flag &&
+        !isUpdating &&
+        !flag2 &&
+        !flag4 &&
+        "Enter" === event.key &&
+        event.metaKey
+      ) {
+        event.preventDefault();
+        isMissing ? callback5() : callback4();
         return;
       }
     },
-    t$ = async (e) => {
-      if (!tQ)
+    callback6 = async (value) => {
+      if (!value7)
         return void toast.error(
-          D({
+          _({
             id: "GhBsU-",
           }),
         );
-      er(true);
+      setFlag(true);
       try {
-        let t = tF || tX[0]?.id,
-          s = [
+        let value5 = value6 || items2[0]?.id,
+          items = [
             {
               role: "user",
-              content: `Only respond in JSON object as plain text without code block syntax around it. Please provide a JSON object for the character "${F}".
-${Q ? `Here is the description about that character: "${Q}"` : ""}
+              content: `Only respond in JSON object as plain text without code block syntax around it. Please provide a JSON object for the character "${state}".
+${state3 ? `Here is the description about that character: "${state3}"` : ""}
 
 The JSON object contains these fields:
   - id: identifier for the character.
@@ -495,104 +539,115 @@ Here is a JSON object example for the character "Nutritionist":
 Only output the JSON object for the new character. Your answer must be a strictly valid JSON string, skip prose and text.`,
             },
           ],
-          i = await getSimpleCompletion({
-            modelID: t,
-            messages: s,
+          simpleCompletion = await getSimpleCompletion({
+            modelID: value5,
+            messages: items,
           }),
-          a = tryParseJson(getMessageText(i.content));
-        if (!a) {
-          console.error("Error on auto-filling content", i.content);
+          tryParseJsonResult = tryParseJson(
+            getMessageText(simpleCompletion.content),
+          );
+        if (!tryParseJsonResult) {
+          console.error(
+            "Error on auto-filling content",
+            simpleCompletion.content,
+          );
           throw Error("Error on auto-filling content");
         }
-        "description" === e && W(Q || a.description || "");
-        "system-instruction" === e && K(Y || a.instruction || "");
-        "welcome-message" === e && el(ea || a.welcomeMessage || "");
+        "description" === value &&
+          setState3(state3 || tryParseJsonResult.description || "");
+        "system-instruction" === value &&
+          setState4(state4 || tryParseJsonResult.instruction || "");
+        "welcome-message" === value &&
+          setValue2(value2 || tryParseJsonResult.welcomeMessage || "");
       } catch (error) {
         console.error(error);
-        toast.error(i18n._(tL));
+        toast.error(i18n._(messageX2knav));
       } finally {
-        er(false);
+        setFlag(false);
       }
     },
-    tX = availableModels,
-    t0 = enabled2 ? tX.find((e) => e.id === eb) : null,
-    t1 = (t0?.contextLength || 0) / 2,
-    t5 = () => {
-      let e = tY(),
-        t = character || emptyAgentDefaults;
-      return Object.keys(e).some(
-        (s) =>
-          JSON.stringify(e[s]) !== JSON.stringify(t[s]) &&
+    items2 = availableModels,
+    value9 = enabled2 ? items2.find((item) => item.id === state11) : null,
+    amount = (value9?.contextLength || 0) / 2,
+    callback7 = () => {
+      let record = callback(),
+        value = character || emptyAgentDefaults;
+      return Object.keys(record).some(
+        (item) =>
+          JSON.stringify(record[item]) !== JSON.stringify(value[item]) &&
           !(
-            !t[s] &&
+            !value[item] &&
             [false, "", [], {}].some(
-              (t) => JSON.stringify(t) === JSON.stringify(e[s]),
+              (item2) => JSON.stringify(item2) === JSON.stringify(record[item]),
             )
           ) &&
-          ("object" != typeof t[s] ||
-            "object" != typeof e[s] ||
-            !(0, ChatUtilitiesApi.aj)(t[s], e[s])),
+          ("object" != typeof value[item] ||
+            "object" != typeof record[item] ||
+            !(0, ChatUtilitiesApi.aj)(value[item], record[item])),
       );
     },
-    t2 = () => {
+    callback8 = () => {
       if (
-        !t5() ||
+        !callback7() ||
         confirm(
-          D({
+          _({
             id: "yxWgYu",
           }),
         )
       ) {
-        tG(es);
+        callback3(state7);
         onCancel();
       }
     };
   React.useEffect(() => {
-    let e = (e) => {
-      if (t5()) {
-        e.preventDefault();
-        e.returnValue = true;
+    let handleBeforeunload = (event) => {
+      if (callback7()) {
+        event.preventDefault();
+        event.returnValue = true;
       }
     };
-    window.addEventListener("beforeunload", e);
+    window.addEventListener("beforeunload", handleBeforeunload);
     return () => {
-      window.removeEventListener("beforeunload", e);
+      window.removeEventListener("beforeunload", handleBeforeunload);
     };
-  }, [t5]);
-  let t4 = [
-      ...userCategories.filter((e) => !DEFAULT_PROMPT_CATEGORIES.includes(e)),
+  }, [callback7]);
+  let mapped = [
+      ...userCategories.filter(
+        (userCategory) => !DEFAULT_PROMPT_CATEGORIES.includes(userCategory),
+      ),
       ...DEFAULT_PROMPT_CATEGORIES,
-    ].map((e) => ({
-      id: e,
-      name: e,
+    ].map((item) => ({
+      id: item,
+      name: item,
     })),
-    t6 = (e) => (
-      <fieldset
-        data-element-id="agents-editor-auto-fill-panel"
-        data-element-key={e}
-        className="inline-flex items-center rounded-lg disabled:opacity-50"
-        disabled={!F.trim() || en}
+    callback9 = (value) => (
+      <AgentsEditorAutoFillPanel
+        data-element-key={value}
+        disabled={!state.trim() || flag}
       >
         <button
           data-element-id="agents-editor-auto-fill-button"
-          onClick={() => t$(e)}
+          onClick={() => callback6(value)}
           className={joinClassNames(
             "whitespace-nowrap h-fit relative flex gap-1 items-center rounded-s-md bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900",
             allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md",
           )}
         >
-          {en ? (
+          {flag ? (
             <SpinnerIcon className="h-4 w-4 animate-spin" />
           ) : (
             <MagicWandIcon className="h-4 w-4" />
           )}
           <span>
             <Trans id="xBo-m8" />
-            {tQ ? null : <span className="ms-1">🔒</span>}
+            {value7 ? null : <span className="ms-1">🔒</span>}
           </span>
         </button>
         {allowSelectModelAutoFill ? (
-          <HeadlessuiReact2 value={tF} onChange={setModelToAutoFillCharacter}>
+          <HeadlessuiReact2
+            value={value6}
+            onChange={setModelToAutoFillCharacter}
+          >
             <div className="relative h-fit">
               <HeadlessuiReact3
                 data-element-id="agents-editor-auto-fill-model-button"
@@ -605,18 +660,18 @@ Only output the JSON object for the new character. Your answer must be a strictl
                 transition={true}
                 className="absolute z-10 end-0 mt-2 h-52 w-64 overflow-auto rounded-md bg-white dark:bg-gray-800 dark:border-zinc-700 p-1 text-base shadow-lg border focus:outline-none data-[closed]:data-[leave]:opacity-0 data-[leave]:transition data-[leave]:duration-100 data-[leave]:ease-in sm:text-sm"
               >
-                {tX.map((e) => (
+                {items2.map((item) => (
                   <HeadlessuiReact5
                     data-element-id="agents-editor-auto-fill-model-item"
-                    data-element-key={e.id}
-                    value={e.id}
+                    data-element-key={item.id}
+                    value={item.id}
                     className="text-sm group relative cursor-default select-none py-1.5 ps-6 pe-4 text-gray-900 dark:text-white dark:data-[focus]:bg-gray-700 data-[focus]:bg-gray-100 rounded-md transition-all"
-                    key={e.id}
+                    key={item.id}
                   >
                     <span className="block truncate font-normal group-data-[selected]:font-semibold">
-                      {e.title}
+                      {item.title}
                     </span>
-                    {e.id === tF ? (
+                    {item.id === value6 ? (
                       <span className="absolute inset-y-0 start-0 flex items-center ps-1.5 text-blue-500">
                         <AgentsView aria-hidden="true" className="h-4 w-4" />
                       </span>
@@ -627,68 +682,70 @@ Only output the JSON object for the new character. Your answer must be a strictl
             </div>
           </HeadlessuiReact2>
         ) : null}
-      </fieldset>
+      </AgentsEditorAutoFillPanel>
     ),
-    t7 = () => (
+    callback10 = () => (
       <span className="bg-gray-100 dark:bg-zinc-700 w-full h-px mb-2.5" />
     ),
-    t3 = (e) => (
+    callback11 = (value) => (
       <span className="ms-1 sm:ms-2 inline-flex items-center rounded-md bg-gray-500/10 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
-        {e}
+        {value}
       </span>
     ),
-    t8 = (e) => {
-      let t = eN[e.id],
-        s = !!t && (!t.uuid || t.uuid === e.uuid);
+    Component = (props) => {
+      let state12Entry = state12[props.id],
+        enabled8 =
+          !!state12Entry &&
+          (!state12Entry.uuid || state12Entry.uuid === props.uuid);
       return (
         <LabeledToggleSwitch
           data-element-id="agents-editor-plugin-checkbox"
-          data-element-key={e.uuid || e.id}
+          data-element-key={props.uuid || props.id}
           label={
             <span>
-              <PluginIcon plugin={e} /> {e.title}
+              <PluginIcon plugin={props} /> {props.title}
             </span>
           }
-          enabled={s}
-          setEnabled={(t) => {
-            ew((s) => {
-              if (!t) {
-                let t = {
-                  ...s,
+          enabled={enabled8}
+          setEnabled={(value) => {
+            setState12((previousState12) => {
+              if (!value) {
+                let result = {
+                  ...previousState12,
                 };
-                delete t[e.id];
-                return t;
+                delete result[props.id];
+                return result;
               }
               return {
-                ...s,
-                [e.id]: {
-                  uuid: e.uuid,
-                  id: e.id,
-                  title: e.title,
-                  emoji: e.emoji,
-                  iconURL: e.iconURL,
+                ...previousState12,
+                [props.id]: {
+                  uuid: props.uuid,
+                  id: props.id,
+                  title: props.title,
+                  emoji: props.emoji,
+                  iconURL: props.iconURL,
                 },
               };
             });
           }}
-          locked={true === e.disabled}
-          key={e.uuid || e.id}
+          locked={true === props.disabled}
+          key={props.uuid || props.id}
         />
       );
     },
-    t9 = ({ title, plugins }) =>
+    Component2 = ({ title, plugins }) =>
       plugins?.length ? (
-        <div className="space-y-2">
+        <Stack2>
           <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
             {title}
             <span className="ms-1 font-medium normal-case tracking-normal text-gray-400 dark:text-gray-500">
               ({plugins.length})
             </span>
           </div>
-          <div className="space-y-2">{plugins.map(t8)}</div>
-        </div>
+          <Stack2>{plugins.map(Component)}</Stack2>
+        </Stack2>
       ) : null,
-    se = ({
+    callback12 = ({
       sectionCode,
       autoFocusedRef,
       title,
@@ -697,18 +754,12 @@ Only output the JSON object for the new character. Your answer must be a strictl
       isOpenByDefault = false,
       indicator = () => null,
     }) => (
-      <details
-        data-element-id="agents-editor-section-item"
+      <AgentsEditorSectionItem
         data-element-key={sectionCode}
         open={isOpenByDefault}
-        className="group no-marker space-y-2"
       >
-        <summary
-          data-element-id="agents-editor-section-button"
+        <AgentsEditorSectionButton
           onClick={() => setTimeout(() => autoFocusedRef?.current?.focus(), 10)}
-          className={
-            "cursor-default w-full hover:bg-gray-200 dark:hover:bg-gray-800 rounded-md px-2 py-2 flex items-center gap-1 text-base font-bold [&[data-state=open]>svg]:rotate-90 transition-all"
-          }
         >
           <AgentsView2 className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
           {title}
@@ -716,36 +767,33 @@ Only output the JSON object for the new character. Your answer must be a strictl
             <span className="text-red-500 text-sm">*</span>
           ) : null}
           {indicator ? indicator() : null}
-        </summary>
+        </AgentsEditorSectionButton>
         <div className="ps-7 pe-2">
-          <div className="pb-5 flex flex-col gap-5">{children}</div>
+          <PaddedColumn5>{children}</PaddedColumn5>
         </div>
-      </details>
+      </AgentsEditorSectionItem>
     );
   return (
     <div className="h-full">
       {showPreview ? (
         <div className="flex justify-center mb-4">
-          <button
-            data-element-id="agents-editor-preview-button"
-            className="w-full border border-gray-200 rounded-xl overflow-hidden shadow-sm p-4 text-start flex items-start justify-start flex-col dark:border-gray-600"
-          >
+          <AgentsEditorPreviewButton>
             <div className="text-lg font-semibold mb-2 flex items-center justify-center space-x-2 leading-6">
               <UserIcon className="w-4 h-4" />
               <span>
-                {F ||
-                  D({
+                {state ||
+                  _({
                     id: "abiI8L",
                   })}
               </span>
             </div>
-            <div className="text-xs text-gray-500">
-              {Q ||
-                D({
+            <GrayCaptionBlock>
+              {state3 ||
+                _({
                   id: "BS31Ou",
                 })}
-            </div>
-          </button>
+            </GrayCaptionBlock>
+          </AgentsEditorPreviewButton>
         </div>
       ) : null}
       <div
@@ -756,52 +804,52 @@ Only output the JSON object for the new character. Your answer must be a strictl
       >
         {renderAgentHeader({
           editorHeaderClassName,
-          H,
-          F,
-          D,
-          ty,
-          tj,
-          B,
+          H: state2,
+          F: state,
+          D: _,
+          ty: setState14,
+          tj: state14,
+          B: isMissing,
           showUpdateHistory,
           historyVersions,
           onSelectHistoryVersion,
-          tJ,
-          en,
+          tJ: callback5,
+          en: flag,
           isUpdating,
-          ec,
-          tP,
-          tq,
-          t2,
+          ec: flag2,
+          tP: flag4,
+          tq: callback4,
+          t2: callback8,
         })}
         <div className="@container">
           <div className="grid @[700px]:grid-cols-2 @[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0">
             {renderAgentIdentity({
-              se,
+              se: callback12,
               inputRef,
-              D,
-              tZ,
-              F,
-              U,
-              en,
+              D: _,
+              tZ: handleKeyDown,
+              F: state,
+              U: setState,
+              en: flag,
               isUpdating,
-              t6,
-              Q,
-              W,
+              t6: callback9,
+              Q: state3,
+              W: setState3,
               tags,
               setTags,
-              t4,
-              H,
-              ec,
-              tS,
-              tC,
-              V,
-              eu,
+              t4: mapped,
+              H: state2,
+              ec: flag2,
+              tS: flag3,
+              tC: setFlag3,
+              V: setState2,
+              eu: setFlag2,
               uploadAvatarAsPublic,
               textareaRef,
-              Y,
-              t3,
+              Y: state4,
+              t3: callback11,
               showOrgUserVisibilityLabel,
-              K,
+              K: setState4,
               isOrgAdmin,
               enabled,
               setEnabled,
@@ -810,67 +858,70 @@ Only output the JSON object for the new character. Your answer must be a strictl
               <div className="m-3 flex flex-col gap-3">
                 {showModelSection ? (
                   <ReactJsxRuntime.Fragment>
-                    <div className="flex flex-col gap-1">
+                    <Column1>
                       <p className="px-2 text-sm cursor-default text-gray-500 font-semibold">
                         <Trans id="MjtRXA" />
                       </p>
-                      {se({
+                      {callback12({
                         sectionCode: "model-parameters",
                         title: allowSettingModelParameters
-                          ? D({
+                          ? _({
                               id: "2_J7Pw",
                             })
-                          : D({
+                          : _({
                               id: "scu3wk",
                             }),
                         indicator: () => {
                           if (enabled2)
-                            return t3(tX?.find((e) => e?.id === eb)?.title);
+                            return callback11(
+                              items2?.find((value) => value?.id === state11)
+                                ?.title,
+                            );
                         },
                         children: (
                           <ReactJsxRuntime.Fragment>
-                            <div className="flex flex-col gap-2">
+                            <Column2>
                               <div>
                                 <LabeledToggleSwitch
                                   data-element-id="agents-editor-assign-model-checkbox"
                                   className="text-gray-200"
-                                  label={D({
+                                  label={_({
                                     id: "0CRwo2",
                                   })}
-                                  description={D({
+                                  description={_({
                                     id: "4aBfTf",
                                   })}
                                   enabled={enabled2}
-                                  setEnabled={(e) => {
-                                    setEnabled2(e);
-                                    if (e) ev(tX[0].id);
+                                  setEnabled={(enabled22) => {
+                                    setEnabled2(enabled22);
+                                    if (enabled22) setState11(items2[0].id);
                                     else {
-                                      ev(null);
+                                      setState11(null);
                                       setEnabled5(false);
                                     }
                                   }}
                                 />
                               </div>
                               {enabled2 ? (
-                                <select
-                                  data-element-id="agents-editor-model-select"
-                                  className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
-                                  value={eb || ""}
-                                  onChange={(e) => {
-                                    let t = e.target.value || null;
-                                    ev(t);
-                                    t || setEnabled2(false);
+                                <AgentsEditorModelSelect
+                                  value={state11 || ""}
+                                  onChange={(event) => {
+                                    let value = event.target.value || null;
+                                    setState11(value);
+                                    value || setEnabled2(false);
                                   }}
                                 >
                                   {[
-                                    ...(null !== eb &&
-                                    !tX.map((e) => e.id).includes(eb)
+                                    ...(null !== state11 &&
+                                    !items2
+                                      .map((item) => item.id)
+                                      .includes(state11)
                                       ? [
                                           {
-                                            id: eb,
+                                            id: state11,
                                             title:
                                               "⚠️ " +
-                                              D({
+                                              _({
                                                 id: "UUd8gD",
                                               }),
                                           },
@@ -878,26 +929,26 @@ Only output the JSON object for the new character. Your answer must be a strictl
                                       : []),
                                     {
                                       id: "",
-                                      title: D({
+                                      title: _({
                                         id: "EdQY6l",
                                       }),
                                     },
-                                    ...tX,
-                                  ].map((e) => (
-                                    <option value={e.id} key={e.id}>
-                                      {e.title}
+                                    ...items2,
+                                  ].map((item) => (
+                                    <option value={item.id} key={item.id}>
+                                      {item.title}
                                     </option>
                                   ))}
-                                </select>
+                                </AgentsEditorModelSelect>
                               ) : null}
-                            </div>
+                            </Column2>
                             {enabled2 && allowSettingModelParameters ? (
-                              <div className="flex flex-col gap-2">
+                              <Column2>
                                 <div>
                                   <LabeledToggleSwitch
                                     data-element-id="agents-editor-assign-model-params-checkbox"
                                     className="text-gray-200"
-                                    label={D({
+                                    label={_({
                                       id: "Yokrq5",
                                     })}
                                     enabled={enabled5}
@@ -918,55 +969,55 @@ Only output the JSON object for the new character. Your answer must be a strictl
                                     />
                                   </div>
                                 ) : null}
-                              </div>
+                              </Column2>
                             ) : null}
                           </ReactJsxRuntime.Fragment>
                         ),
                       })}
-                    </div>
-                    {t7()}
+                    </Column1>
+                    {callback10()}
                   </ReactJsxRuntime.Fragment>
                 ) : null}
                 {renderAgentsEditorAssignPluginsCheckbox({
-                  se,
-                  D,
+                  se: callback12,
+                  D: _,
                   enabled3,
-                  t3,
-                  eN,
+                  t3: callback11,
+                  eN: state12,
                   setEnabled3,
-                  ew,
-                  eC,
+                  ew: setState12,
+                  eC: value3,
                   allPlugins,
-                  t9,
-                  eQ,
+                  t9: Component2,
+                  eQ: value4,
                   enabled4,
                   speechSettings,
                   setEnabled4,
                   isOrgAdmin,
                   setSpeechSettings,
                 })}
-                {t7()}
+                {callback10()}
                 {renderAgentMemory({
                   showMemorySection,
-                  se,
-                  D,
+                  se: callback12,
+                  D: _,
                   enabled6,
-                  t3,
+                  t3: callback11,
                   setEnabled6,
                   showMemoryDisabledWarning,
-                  tW,
-                  es,
+                  tW: value8,
+                  es: state7,
                   showOrgUserVisibilityLabel,
-                  eb,
+                  eb: state11,
                   enabled2,
                   shouldSyncTrainingFiles,
-                  t1,
-                  ei,
-                  tG,
+                  t1: amount,
+                  ei: setState7,
+                  tG: callback3,
                   knowledgeBaseTags,
                   showKnowledgeBaseSection,
-                  tg,
-                  tf,
+                  tg: state13,
+                  tf: setState13,
                   setTags2,
                   tags2,
                   showDynamicContextSection,
@@ -974,26 +1025,26 @@ Only output the JSON object for the new character. Your answer must be a strictl
                   setDynamicContextEndpoints,
                   isUpdating,
                   isOrgAdmin,
-                  J,
-                  Z,
-                  en,
-                  tZ,
+                  J: state5,
+                  Z: setState5,
+                  en: flag,
+                  tZ: handleKeyDown,
                 })}
-                {t7()}
-                <div className="flex flex-col gap-1">
+                {callback10()}
+                <Column1>
                   <p className="px-2 text-sm cursor-default text-gray-500 font-semibold">
                     <Trans id="TFf1iY" />
                   </p>
                   {showTemporaryChatSection
-                    ? se({
+                    ? callback12({
                         sectionCode: "temporary-chat",
-                        title: D({
+                        title: _({
                           id: "Sng7u2",
                         }),
                         indicator: () => {
                           if (enabled7)
-                            return t3(
-                              D({
+                            return callback11(
+                              _({
                                 id: "RxzN1M",
                               }),
                             );
@@ -1002,10 +1053,10 @@ Only output the JSON object for the new character. Your answer must be a strictl
                           <LabeledToggleSwitch
                             data-element-id="agents-editor-temporary-chat-checkbox"
                             className="text-gray-200"
-                            label={D({
+                            label={_({
                               id: "nvFwrl",
                             })}
-                            description={D({
+                            description={_({
                               id: "7BpEuY",
                             })}
                             enabled={enabled7}
@@ -1014,176 +1065,167 @@ Only output the JSON object for the new character. Your answer must be a strictl
                         ),
                       })
                     : null}
-                  {se({
+                  {callback12({
                     sectionCode: "welcome-message",
-                    title: D({
+                    title: _({
                       id: "_IAPcI",
                     }),
-                    autoFocusedRef: tV,
+                    autoFocusedRef: ref,
                     indicator: () => {
-                      if (ea?.length > 0)
-                        return t3(
-                          D({
+                      if (value2?.length > 0)
+                        return callback11(
+                          _({
                             id: "0s2GxV",
                             values: {
-                              welcomeMessageLength: ea.length,
+                              welcomeMessageLength: value2.length,
                             },
                           }),
                         );
                     },
                     children: (
-                      <div className="space-y-2">
+                      <Stack2>
                         <div className="flex items-center justify-between gap-3">
-                          <div className="text-xs text-gray-500">
+                          <GrayCaptionBlock>
                             <Trans id="jherDw" />
-                          </div>
-                          {t6("welcome-message")}
+                          </GrayCaptionBlock>
+                          {callback9("welcome-message")}
                         </div>
                         <ReactTextareaAutosizeReactTextareaAutosize
-                          ref={tV}
+                          ref={ref}
                           data-element-id="ai-characters-welcome-message-input"
-                          disabled={en || isUpdating}
+                          disabled={flag || isUpdating}
                           className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                           rows={3}
-                          placeholder={D({
+                          placeholder={_({
                             id: "C9r-t2",
                           })}
-                          value={ea}
-                          onChange={(e) => el(e.target.value)}
-                          onKeyDown={tZ}
+                          value={value2}
+                          onChange={(event) => setValue2(event.target.value)}
+                          onKeyDown={handleKeyDown}
                         />
-                      </div>
+                      </Stack2>
                     ),
                   })}
-                  {se({
+                  {callback12({
                     sectionCode: "conversation-starters",
-                    title: D({
+                    title: _({
                       id: "sogJwa",
                     }),
                     indicator: () => {
-                      if ($?.length > 0) return t3($.length);
+                      if (state6?.length > 0) return callback11(state6.length);
                     },
                     dataElementId: "ai-characters-conversation-starters",
                     children: (
                       <ReactJsxRuntime.Fragment>
-                        <div className="text-xs text-gray-500">
+                        <GrayCaptionBlock>
                           <Trans id="yAyOUJ" />
-                        </div>
-                        <div className="space-y-4">
-                          {$.map((e, t) => (
-                            <div
-                              className="flex items-center justify-between gap-2"
-                              key={e.id}
-                            >
-                              <input
-                                data-element-id="agents-editor-conversation-starter-input"
-                                data-element-key={e.id}
+                        </GrayCaptionBlock>
+                        <Stack4>
+                          {state6.map((item, index) => (
+                            <RowBetween2 key={item.id}>
+                              <AgentsEditorConversationStarterInput
+                                data-element-key={item.id}
                                 type="text"
-                                placeholder={D({
+                                placeholder={_({
                                   id: "Xuxz6A",
                                 })}
-                                className="w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
-                                value={e.text}
-                                onChange={(e) => {
-                                  X((s) => {
-                                    let i = [...s];
-                                    i[t].text = e.target.value;
-                                    return i;
+                                value={item.text}
+                                onChange={(event) => {
+                                  setState6((previousState6) => {
+                                    let items = [...previousState6];
+                                    items[index].text = event.target.value;
+                                    return items;
                                   });
                                 }}
-                                disabled={en || isUpdating}
+                                disabled={flag || isUpdating}
                               />
                               <ConfirmationButton
                                 data-element-id="agents-editor-conversation-starter-delete-button"
-                                data-element-key={e.id}
+                                data-element-key={item.id}
                                 onConfirmed={() => {
-                                  X((e) => {
-                                    let s = [...e];
-                                    s.splice(t, 1);
-                                    return s;
+                                  setState6((previousState6) => {
+                                    let items = [...previousState6];
+                                    items.splice(index, 1);
+                                    return items;
                                   });
                                 }}
                                 className="text-red-500 font-semibold hover:underline"
                               >
                                 <Trans id="t_YqKh" />
                               </ConfirmationButton>
-                            </div>
+                            </RowBetween2>
                           ))}
-                          <button
-                            data-element-id="agents-editor-conversation-starter-add-button"
+                          <AgentsEditorConversationStarterAddButton
                             onClick={() => {
-                              X((e) => [
-                                ...e,
+                              setState6((previousState6) => [
+                                ...previousState6,
                                 {
                                   id: uuidv4(),
                                   text: "",
                                 },
                               ]);
                             }}
-                            className="text-blue-500 font-semibold flex items-center justify-center gap-1 hover:underline"
                           >
                             <PlusIcon className="w-4 h-4" />
                             <span>
                               <Trans id="-7MTQz" />
                             </span>
-                          </button>
-                        </div>
+                          </AgentsEditorConversationStarterAddButton>
+                        </Stack4>
                       </ReactJsxRuntime.Fragment>
                     ),
                   })}
-                </div>
+                </Column1>
                 {showUserTags ||
                 showUsageLimits ||
                 (character?.id && instanceBaseURL) ||
                 historyVersions?.length > 0 ? (
                   <ReactJsxRuntime.Fragment>
-                    {t7()}
-                    <div className="flex flex-col gap-1">
+                    {callback10()}
+                    <Column1>
                       <p className="px-2 text-sm cursor-default text-gray-500 font-semibold">
                         <Trans id="7FaY4u" />
                       </p>
                       {showUserTags
-                        ? se({
+                        ? callback12({
                             sectionCode: "visibility",
-                            title: D({
+                            title: _({
                               id: "2q_Q7x",
                             }),
                             dataElementId: "ai-characters-visibility",
                             indicator: () =>
-                              t3(
-                                ed
-                                  ? eg
-                                    ? D({
+                              callback11(
+                                state8
+                                  ? state10
+                                    ? _({
                                         id: "6q8gY6",
                                       })
-                                    : D({
+                                    : _({
                                         id: "ci8hdq",
                                       })
-                                  : D({
+                                  : _({
                                       id: "UBpkWM",
                                     }),
                               ),
                             children: (
                               <ReactJsxRuntime.Fragment>
-                                <select
-                                  data-element-id="agents-editor-visibility-select"
-                                  className="w-full border border-gray-300 rounded-md shadow-sm py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                                <AgentsEditorVisibilitySelect
                                   value={
-                                    ed
-                                      ? eg
+                                    state8
+                                      ? state10
                                         ? "exceptTags"
                                         : "onlyTags"
                                       : "all"
                                   }
-                                  onChange={(e) => {
-                                    let value = e.target.value;
+                                  onChange={(event) => {
+                                    let value = event.target.value;
                                     "exceptTags" === value
-                                      ? ef(true)
-                                      : ef(false);
+                                      ? setState10(true)
+                                      : setState10(false);
                                     if ("all" == value) {
-                                      eo(false);
-                                      ex([]);
-                                    } else eo(true);
+                                      setState8(false);
+                                      setState9([]);
+                                    } else setState8(true);
                                   }}
                                 >
                                   <option value="all">
@@ -1195,9 +1237,9 @@ Only output the JSON object for the new character. Your answer must be a strictl
                                   <option value="exceptTags">
                                     <Trans id="wZORIX" />
                                   </option>
-                                </select>
-                                {ed ? (
-                                  <div className="space-y-3">
+                                </AgentsEditorVisibilitySelect>
+                                {state8 ? (
+                                  <Stack3>
                                     <div className="font-semibold">
                                       <Trans id="FLoqsu" />
                                     </div>
@@ -1205,18 +1247,18 @@ Only output the JSON object for the new character. Your answer must be a strictl
                                       <PromptTagsInput
                                         data-element-id="agents-editor-user-groups-input"
                                         tags={handleTagsOrgUserGroups({
-                                          tags: em,
+                                          tags: state9,
                                           orgUserGroups,
                                         })}
-                                        setTags={ex}
+                                        setTags={setState9}
                                         allowNew={false}
                                         suggestions={orgUserGroups?.map(
-                                          (e) => ({
-                                            id: e.id,
-                                            name: e.title,
+                                          (value) => ({
+                                            id: value.id,
+                                            name: value.title,
                                           }),
                                         )}
-                                        placeholder={D({
+                                        placeholder={_({
                                           id: "H7uKqh",
                                         })}
                                       />
@@ -1226,27 +1268,29 @@ Only output the JSON object for the new character. Your answer must be a strictl
                                         <Trans id="lhVh7O" />
                                       </p>
                                     )}
-                                  </div>
+                                  </Stack3>
                                 ) : null}
                               </ReactJsxRuntime.Fragment>
                             ),
                           })
                         : null}
                       {showUsageLimits
-                        ? se({
+                        ? callback12({
                             sectionCode: "usage-limits",
-                            title: D({
+                            title: _({
                               id: "uFPO5Q",
                             }),
                             dataElementId: "ai-characters-usage-limits",
                             indicator: () => (
                               <ReactJsxRuntime.Fragment>
-                                {tP ? (
+                                {flag4 ? (
                                   <span className="group-open:hidden ms-1 sm:ms-2 inline-flex items-center text-gray-500 dark:text-gray-400">
                                     <LoadingSpinner className="h-4 w-4" />
                                   </span>
                                 ) : null}
-                                {limits?.length > 0 ? t3(limits.length) : null}
+                                {limits?.length > 0
+                                  ? callback11(limits.length)
+                                  : null}
                               </ReactJsxRuntime.Fragment>
                             ),
                             children: (
@@ -1257,24 +1301,24 @@ Only output the JSON object for the new character. Your answer must be a strictl
                                 entity={LIMIT_BY.CHARACTER}
                                 entityID={character?.id}
                                 isNewEntity={!character}
-                                disabled={en || isUpdating}
+                                disabled={flag || isUpdating}
                                 onLimitsFetching={() => {
-                                  tD(true);
+                                  setFlag4(true);
                                 }}
-                                onLimitsFetched={(e) => {
-                                  tD(false);
-                                  e &&
+                                onLimitsFetched={(event) => {
+                                  setFlag4(false);
+                                  event &&
                                     character &&
-                                    (character.appliedLimits = e);
+                                    (character.appliedLimits = event);
                                 }}
                               />
                             ),
                           })
                         : null}
                       {character?.id && instanceBaseURL
-                        ? se({
+                        ? callback12({
                             sectionCode: "chat-with-agent",
-                            title: D({
+                            title: _({
                               id: "c4de2N",
                             }),
                             dataElementId:
@@ -1288,7 +1332,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
                             ),
                           })
                         : null}
-                    </div>
+                    </Column1>
                   </ReactJsxRuntime.Fragment>
                 ) : null}
               </div>

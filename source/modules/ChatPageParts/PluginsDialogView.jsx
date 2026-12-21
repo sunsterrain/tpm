@@ -13,10 +13,13 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import * as React from "react";
 export function PluginsDialogView({ open, setOpen, plugin }) {
   let [enabledPluginsMap4, setEnabledPluginsMap4] = useEnabledPluginsMap4({}),
-    [i, r] = React.useState(false),
-    l = useChatRuntimeContext(),
-    o = plugin?.internalPlugin && !plugin.userSettings?.length,
-    d = isPluginAllowed(plugin, l.userCanUse("unlimitedPlugins"));
+    [flag, setFlag] = React.useState(false),
+    chatRuntimeContext = useChatRuntimeContext(),
+    internalPlugin = plugin?.internalPlugin && !plugin.userSettings?.length,
+    isPluginAllowedResult = isPluginAllowed(
+      plugin,
+      chatRuntimeContext.userCanUse("unlimitedPlugins"),
+    );
   return (
     <AppDialog
       data-element-id="plugins-dialog"
@@ -30,17 +33,17 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
         <div>
           <ConfigurableToggleSwitch
             data-element-id="plugins-dialog-enable-toggle"
-            className={o ? "mb-4" : void 0}
+            className={internalPlugin ? "mb-4" : void 0}
             allowShrink={true}
             enabled={!!enabledPluginsMap4[plugin.id]?.enabled}
-            setEnabled={(e) => {
-              if (!d && e) r(true);
+            setEnabled={(value) => {
+              if (!isPluginAllowedResult && value) setFlag(true);
               else {
-                r(false);
-                setEnabledPluginsMap4((t) => ({
-                  ...t,
+                setFlag(false);
+                setEnabledPluginsMap4((previousEnabledPluginsMap4) => ({
+                  ...previousEnabledPluginsMap4,
                   [plugin.id]: {
-                    enabled: e,
+                    enabled: value,
                   },
                 }));
               }
@@ -52,7 +55,7 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
                 </span>
                 <span className="min-w-0 break-words">{plugin?.title}</span>
                 {getPluginFunctions(plugin).find(
-                  (e) => "mcp" === e.implementationType,
+                  (item) => "mcp" === item.implementationType,
                 ) ? (
                   <span className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full">
                     MCP
@@ -62,12 +65,12 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
             }
             labelOrder="last"
           />
-          {!d && i ? (
+          {!isPluginAllowedResult && flag ? (
             <div className="my-4">
               <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
             </div>
           ) : null}
-          {o ? (
+          {internalPlugin ? (
             <PluginOverview plugin={plugin} />
           ) : isSkillPlugin(plugin) ? (
             <SkillResourcesTree plugin={plugin} key={plugin?.uuid} />

@@ -3,23 +3,28 @@ import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { ModelPickerModelItem } from "../components/buttons/ModelPickerModelItem.jsx";
 export function ModelSearchInputView({
   onSelected,
   allModels,
   disabled,
   size = "medium",
 }) {
-  let { _: n } = useLingui(),
-    [i, r] = React.useState(""),
-    l = React.useMemo(() => filterByTitleSearch(allModels, i), [i, allModels]);
+  let { _: _ } = useLingui(),
+    [text, setText] = React.useState(""),
+    items = React.useMemo(
+      () => filterByTitleSearch(allModels, text),
+      [text, allModels],
+    );
   return (
-    <div className="space-y-2">
+    <Stack2>
       <div className="flex relative w-full">
         <input
           data-element-id="model-search-input"
           disabled={disabled || 0 === allModels.length}
-          onChange={(e) => r(e.target.value)}
-          placeholder={n({
+          onChange={(event) => setText(event.target.value)}
+          placeholder={_({
             id: "cxgWdM",
           })}
           className={joinClassNames2(
@@ -29,16 +34,14 @@ export function ModelSearchInputView({
         />
       </div>
       <div className="overflow-auto custom-scrollbar max-h-[300px]">
-        {l.map((t) => (
-          <button
-            data-element-id="model-picker-model-item"
-            data-element-key={t.id}
-            className="text-slate-900 dark:text-white relative select-none p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-600 block w-full cursor-pointer"
+        {items.map((item) => (
+          <ModelPickerModelItem
+            data-element-key={item.id}
             onClick={() => {
-              onSelected(t);
-              r("");
+              onSelected(item);
+              setText("");
             }}
-            key={t.id}
+            key={item.id}
           >
             <span
               className={joinClassNames2(
@@ -47,8 +50,8 @@ export function ModelSearchInputView({
             />
             <span className="flex items-center gap-2">
               <ModelAndProviderIcons
-                model={t.id}
-                defaultURL={t.iconUrl}
+                model={item.id}
+                defaultURL={item.iconUrl}
                 size="rounded-small"
               />
               <span
@@ -57,19 +60,19 @@ export function ModelSearchInputView({
                   "block truncate antialiased text-slate-900 dark:text-white",
                 )}
               >
-                {t.title}
+                {item.title}
               </span>
             </span>
-          </button>
+          </ModelPickerModelItem>
         ))}
-        {0 === l.length && "" !== i && (
+        {0 === items.length && "" !== text && (
           <div className="text-center antialiased cursor-default p-2 text-slate-600 dark:text-slate-400">
             <Trans id="ensdru" />
             {' "'}
-            {i}"
+            {text}"
           </div>
         )}
       </div>
-    </div>
+    </Stack2>
   );
 }

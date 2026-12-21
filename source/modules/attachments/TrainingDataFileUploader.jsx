@@ -10,77 +10,80 @@ import { filesToAttachments } from "./AttachmentContentBuilders.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useFileUploader } from "../ModelResponse.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { HiddenInput } from "../components/forms/Inputs.jsx";
 let TrainingDataFileUploader = React.memo(function ({
   onAttachmentsParsed,
   disabled,
   forceUploadFile,
   storeAsMemoryBlob,
 }) {
-  let { i18n, _: w } = useLingui(),
-    [g, b] = React.useState(false),
+  let { i18n, _: _ } = useLingui(),
+    [isDisabled, setIsDisabled] = React.useState(false),
     { uploadFileToCurrentUserStorage } = useFileUploader(),
     inputRef = React.useRef(null),
-    S = async (t) => {
-      b(true);
+    handleChange = async (event) => {
+      setIsDisabled(true);
       try {
-        let r = new Map(),
-          l = storeAsMemoryBlob && !forceUploadFile,
-          i = await filesToAttachments(t.target.files, {
-            saveBlob: l
-              ? async ({ id: e, blob }) => {
-                  r.set(e, URL.createObjectURL(blob));
+        let map = new Map(),
+          isMissing = storeAsMemoryBlob && !forceUploadFile,
+          items = await filesToAttachments(event.target.files, {
+            saveBlob: isMissing
+              ? async ({ id: id, blob }) => {
+                  map.set(id, URL.createObjectURL(blob));
                 }
               : ChatStorage_y,
           }),
-          s = i.filter((e) => e instanceof Error).map((e) => e.message);
-        if (s.length) {
-          let e = s
-            .map((e) =>
+          mapped = items
+            .filter((item) => item instanceof Error)
+            .map((item) => item.message);
+        if (mapped.length) {
+          let joined = mapped
+            .map((item) =>
               handleI18nMessage({
                 i18n,
-                message: e,
+                message: item,
               }),
             )
             .join(", ");
           toast.error(
-            w({
+            _({
               id: "XqGZLt",
               values: {
-                unsupportedFileList: e,
+                unsupportedFileList: joined,
               },
             }),
           );
         }
-        let d = i;
-        l &&
-          (d = i.map((e) => {
-            if (e instanceof Error) return e;
-            let t = r.get(e.metadata?.localBlobID);
-            return t
+        let items2 = items;
+        isMissing &&
+          (items2 = items.map((item) => {
+            if (item instanceof Error) return item;
+            let value = map.get(item.metadata?.localBlobID);
+            return value
               ? {
-                  ...e,
+                  ...item,
                   metadata: {
-                    ...e.metadata,
+                    ...item.metadata,
                     localBlobID: void 0,
-                    memoryBlobURL: t,
+                    memoryBlobURL: value,
                   },
                 }
-              : e;
+              : item;
           }));
         forceUploadFile &&
-          (d = await Promise.all(
-            i.map(async (e, r) => {
-              if (e instanceof Error) return e;
-              let n = t.target.files[r],
+          (items2 = await Promise.all(
+            items.map(async (item, index) => {
+              if (item instanceof Error) return item;
+              let value = event.target.files[index],
                 { blobURL, errorMessage, blobID } =
                   await uploadFileToCurrentUserStorage({
-                    file: n,
+                    file: value,
                   });
               if (errorMessage) throw Error(errorMessage);
               return {
-                ...e,
+                ...item,
                 metadata: {
-                  ...e.metadata,
+                  ...item.metadata,
                   localBlobID: void 0,
                 },
                 blobID,
@@ -92,62 +95,70 @@ let TrainingDataFileUploader = React.memo(function ({
               };
             }),
           ));
-        let u = d
-          .filter((e) => !!e && !(e instanceof Error))
-          .map((e) => ({
-            ...e,
+        let mapped2 = items2
+          .filter((item) => !!item && !(item instanceof Error))
+          .map((item) => ({
+            ...item,
             id: uuidv4(),
           }));
-        onAttachmentsParsed(u);
+        onAttachmentsParsed(mapped2);
       } catch (error) {
         console.error("Error while reading file: ", error);
-        let e = handleI18nMessage({
+        let handleI18nMessageResult = handleI18nMessage({
           i18n,
           message: error.message,
         });
         toast.error(
-          w({
+          _({
             id: "Uhcg5w",
             values: {
-              errorMessage: e,
+              errorMessage: handleI18nMessageResult,
             },
           }),
         );
       }
-      b(false);
-      t.target.value = "";
+      setIsDisabled(false);
+      event.target.value = "";
     };
   return (
     <ReactJsxRuntime.Fragment>
       <button
         data-element-id="admin-training-data-add-files-button"
-        disabled={disabled || g}
+        disabled={disabled || isDisabled}
         className={joinClassNames(
           "rounded-md py-1 px-1 inline-flex items-center justify-center transition-all gap-1 shrink-0 text-blue-500 hover:text-blue-600 font-semibold disabled:text-gray-500 disabled:cursor-default",
-          g ? "cursor-default" : "cursor-pointer",
+          isDisabled ? "cursor-default" : "cursor-pointer",
         )}
         onClick={() => inputRef.current?.click()}
       >
-        {g ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
+        {isDisabled ? (
+          <LoadingSpinner />
+        ) : (
+          <PaperclipIcon className="w-5 h-5" />
+        )}
         <span>
           <Trans id="Vhdpu5" />
         </span>
       </button>
-      <input
+      <HiddenInput
         data-element-id="admin-training-data-file-input"
         ref={inputRef}
         id="file-upload"
         name="file-upload"
         type="file"
-        className="hidden"
-        disabled={g}
-        onChange={S}
+        disabled={isDisabled}
+        onChange={handleChange}
         multiple={true}
       />
     </ReactJsxRuntime.Fragment>
   );
 });
-function GearIcon({ className = "", width = "18px", height = "18px", ...o }) {
+function GearIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -155,7 +166,7 @@ function GearIcon({ className = "", width = "18px", height = "18px", ...o }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <path

@@ -2,16 +2,24 @@ import "../SettingsPanel.jsx";
 import { chatTitlePrompt } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { SettingsTitleGenerationModelSelect } from "../components/forms/SettingsTitleGenerationModelSelect.jsx";
+import { UnderlineButtonXs } from "../components/buttons/TextButtons.jsx";
+import { SettingsTitleGenerationPromptTextarea } from "../components/forms/SettingsTitleGenerationPromptTextarea.jsx";
 export function SettingsTitleGenerationModelSelectView({
   modelOptions,
   initialValues,
   onUpdate,
 }) {
-  let { _: i } = useLingui(),
-    [n, d] = React.useState(initialValues?.model || ""),
-    [o, c] = React.useState(initialValues?.prompt || chatTitlePrompt),
-    u = React.useMemo(
-      () => Object.fromEntries(modelOptions.map((e) => [e.id, e])),
+  let { _: _ } = useLingui(),
+    [state, setState] = React.useState(initialValues?.model || ""),
+    [value, setValue] = React.useState(
+      initialValues?.prompt || chatTitlePrompt,
+    ),
+    value2 = React.useMemo(
+      () =>
+        Object.fromEntries(
+          modelOptions.map((modelOption) => [modelOption.id, modelOption]),
+        ),
       [modelOptions],
     );
   return (
@@ -27,53 +35,48 @@ export function SettingsTitleGenerationModelSelectView({
           <div className="mt-1 text-slate-500 dark:text-slate-400 text-xs w-full">
             <Trans id="_WLkpC" />
           </div>
-          <select
-            data-element-id="settings-title-generation-model-select"
-            className="mt-1 h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
-            value={u[n] ? n : ""}
-            onChange={(e) => {
-              d(e.target.value);
-              onUpdate("model", e.target.value);
+          <SettingsTitleGenerationModelSelect
+            value={value2[state] ? state : ""}
+            onChange={(event) => {
+              setState(event.target.value);
+              onUpdate("model", event.target.value);
             }}
           >
             <option value={""}>
               <Trans id="R9Khdg" />
             </option>
-            {modelOptions.map((e) => (
-              <option value={e.id} key={e.id}>
-                {e.title}
+            {modelOptions.map((modelOption) => (
+              <option value={modelOption.id} key={modelOption.id}>
+                {modelOption.title}
               </option>
             ))}
-          </select>
+          </SettingsTitleGenerationModelSelect>
         </div>
         <div className="mt-4 w-full space-y-1">
           <div className="text-sm space-x-1">
             <span>
               <Trans id="p7xApR" />
             </span>
-            {o !== chatTitlePrompt ? (
-              <button
+            {value !== chatTitlePrompt ? (
+              <UnderlineButtonXs
                 data-element-id="settings-title-generation-reset-button"
                 onClick={() => {
-                  c(chatTitlePrompt);
+                  setValue(chatTitlePrompt);
                   onUpdate("prompt", chatTitlePrompt);
                 }}
-                className="text-blue-500 hover:underline text-xs"
               >
                 (<Trans id="L-rMC9" />)
-              </button>
+              </UnderlineButtonXs>
             ) : null}
           </div>
-          <textarea
-            data-element-id="settings-title-generation-prompt-textarea"
+          <SettingsTitleGenerationPromptTextarea
             type="text"
-            className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 p-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
-            value={o}
-            onChange={(e) => {
-              c(e.target.value);
-              onUpdate("prompt", e.target.value);
+            value={value}
+            onChange={(event) => {
+              setValue(event.target.value);
+              onUpdate("prompt", event.target.value);
             }}
-            placeholder={i({
+            placeholder={_({
               id: "RZceWA",
             })}
           />

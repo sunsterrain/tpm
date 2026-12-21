@@ -8,61 +8,61 @@ export function TextColorsView({
   },
   className = "",
   sparklesCount = 10,
-  ...n
+  ...rest
 }) {
-  let [i, r] = React.useState([]);
+  let [items, setItems] = React.useState([]);
   React.useEffect(() => {
-    let e = () => {
-      let e = `${100 * Math.random()}%`,
-        s = `${100 * Math.random()}%`,
-        a = Math.random() > 0.5 ? colors.first : colors.second,
-        n = 2 * Math.random(),
-        i = +Math.random() + 0.3,
-        r = 10 * Math.random() + 5;
+    let callback = () => {
+      let text2 = `${100 * Math.random()}%`,
+        text3 = `${100 * Math.random()}%`,
+        first = Math.random() > 0.5 ? colors.first : colors.second,
+        amount = 2 * Math.random(),
+        amount2 = +Math.random() + 0.3,
+        amount3 = 10 * Math.random() + 5;
       return {
-        id: `${e}-${s}-${Date.now()}`,
-        x: e,
-        y: s,
-        color: a,
-        delay: n,
-        scale: i,
-        lifespan: r,
+        id: `${text2}-${text3}-${Date.now()}`,
+        x: text2,
+        y: text3,
+        color: first,
+        delay: amount,
+        scale: amount2,
+        lifespan: amount3,
       };
     };
-    r(
+    setItems(
       Array.from(
         {
           length: sparklesCount,
         },
-        e,
+        callback,
       ),
     );
-    let s = setInterval(() => {
-      r((t) =>
-        t.map((t) =>
-          t.lifespan <= 0
-            ? e()
+    let setIntervalResult = setInterval(() => {
+      setItems((previousItems) =>
+        previousItems.map((previousItem) =>
+          previousItem.lifespan <= 0
+            ? callback()
             : {
-                ...t,
-                lifespan: t.lifespan - 0.1,
+                ...previousItem,
+                lifespan: previousItem.lifespan - 0.1,
               },
         ),
       );
     }, 100);
-    return () => clearInterval(s);
+    return () => clearInterval(setIntervalResult);
   }, [colors.first, colors.second, sparklesCount]);
   return (
     <div
       className={`text-6xl font-bold ${className}`}
-      {...n}
+      {...rest}
       style={{
         "--sparkles-first-color": `${colors.first}`,
         "--sparkles-second-color": `${colors.second}`,
       }}
     >
       <span className="relative inline-block">
-        {i.map((e) => (
-          <XYView {...e} key={e.id} />
+        {items.map((item) => (
+          <XYView {...item} key={item.id} />
         ))}
         <strong>{text}</strong>
       </span>

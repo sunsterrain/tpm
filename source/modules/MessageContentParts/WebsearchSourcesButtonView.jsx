@@ -1,10 +1,10 @@
 import { joinClassNames } from "../MessageContent.jsx";
 import { Trans } from "@lingui/react";
 export function WebsearchSourcesButtonView({ sources, onClick }) {
-  let a = Array.isArray(sources) ? sources.filter(Boolean) : [],
-    i = a.length,
-    l = a.slice(0, 3);
-  return i ? (
+  let items = Array.isArray(sources) ? sources.filter(Boolean) : [],
+    length = items.length,
+    sliced = items.slice(0, 3);
+  return length ? (
     <button
       type="button"
       data-element-id="websearch-sources-button"
@@ -13,40 +13,40 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
         "hover:bg-gray-100 dark:hover:bg-zinc-900/70 active:bg-gray-200 dark:active:bg-zinc-900",
         "max-w-full",
       )}
-      onClick={(e) => {
-        e.stopPropagation();
-        onClick?.(e);
+      onClick={(event) => {
+        event.stopPropagation();
+        onClick?.(event);
       }}
     >
       <span className="flex items-center">
-        {l.map((e, n) => {
-          var s;
-          let a,
-            i =
-              ((s = e.url),
-              (a =
-                e.faviconDomain ||
-                (function (e) {
-                  if ("string" != typeof e || !e.trim()) return "";
+        {sliced.map((item, index) => {
+          var url;
+          let faviconDomain,
+            src =
+              ((url = item.url),
+              (faviconDomain =
+                item.faviconDomain ||
+                (function (text) {
+                  if ("string" != typeof text || !text.trim()) return "";
                   try {
-                    return new URL(e).hostname || "";
+                    return new URL(text).hostname || "";
                   } catch (error) {
-                    let t = e.trim().match(/^https?:\/\/([^/]+)/i);
-                    return t?.[1] || "";
+                    let match = text.trim().match(/^https?:\/\/([^/]+)/i);
+                    return match?.[1] || "";
                   }
-                })(s))
-                ? `https://www.google.com/s2/favicons?domain=${a}&sz=64`
+                })(url))
+                ? `https://www.google.com/s2/favicons?domain=${faviconDomain}&sz=64`
                 : "");
           return (
             <span
               className={joinClassNames(
                 "w-6 h-6 rounded-full bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 overflow-hidden flex items-center justify-center",
-                0 === n ? "" : "-ms-2",
+                0 === index ? "" : "-ms-2",
               )}
-              key={e.id || e.url || n}
+              key={item.id || item.url || index}
             >
-              {i ? (
-                <img src={i} alt={""} className="w-4 h-4" loading="lazy" />
+              {src ? (
+                <img src={src} alt={""} className="w-4 h-4" loading="lazy" />
               ) : (
                 <span className="w-4 h-4" />
               )}
@@ -57,9 +57,9 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
       <span className="truncate">
         <Trans id="sBJ5MF" />
       </span>
-      {i > l.length ? (
+      {length > sliced.length ? (
         <span className="text-xs font-bold text-gray-500 dark:text-gray-400">
-          +{i - l.length}
+          +{length - sliced.length}
         </span>
       ) : null}
     </button>

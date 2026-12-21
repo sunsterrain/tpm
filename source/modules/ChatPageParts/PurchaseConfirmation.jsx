@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import {
   sleep,
-  pw,
+  messageUuSE9q,
   AB_LANDING_CTA_KEY,
   readStoredAbVariant,
   AB_PRICING_TIERS_KEY,
@@ -16,108 +16,111 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
+import { PaddleThankYouCopyLicenseKeyButton } from "../components/layout/PaddleThankYouCopyLicenseKeyButton.jsx";
+import { UnderlineButton } from "../components/buttons/TextButtons.jsx";
+import { PaddleThankYouContinueButton } from "../components/buttons/PaddleThankYouContinueButton.jsx";
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   let { i18n } = useLingui(),
-    [a, n] = React.useState(false),
-    [i, r] = React.useState(false),
-    [l, o] = React.useState(""),
-    [d, c] = React.useState(false),
-    [u, m] = React.useState(null),
-    [x, p] = React.useState(false),
-    [b, j] = React.useState(false),
-    [v, w] = React.useState(false),
-    y = React.useRef(false);
+    [isOpen, setIsOpen] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [flag3, setFlag3] = React.useState(false),
+    [flag4, setFlag4] = React.useState(false),
+    [flag5, setFlag5] = React.useState(false),
+    ref = React.useRef(false);
   React.useEffect(() => {
-    y.current = false;
+    ref.current = false;
     return () => {
-      y.current = true;
+      ref.current = true;
     };
   }, []);
   MountEffectHook(() => {
-    let e = new URLSearchParams(window.location.search).get(
+    let value = new URLSearchParams(window.location.search).get(
       "paddle_transaction_id",
     );
-    if (e) {
-      k(e);
-      n(true);
+    if (value) {
+      callback(value);
+      setIsOpen(true);
     }
   }, []);
-  let k = async (e) => {
-      p(true);
-      o("");
-      c(false);
+  let callback = async (value) => {
+      setFlag3(true);
+      setText("");
+      setFlag2(false);
       try {
-        let t = null;
-        for (let s = 1; s <= 20; s++) {
-          t = await fetch("/api/paddle-order-info", {
+        let value2 = null;
+        for (let index = 1; index <= 20; index++) {
+          value2 = await fetch("/api/paddle-order-info", {
             body: JSON.stringify({
-              paddleTransactionID: e,
+              paddleTransactionID: value,
             }),
             headers: {
               "Content-Type": "application/json",
             },
             method: "POST",
           });
-          if (y.current) return;
-          let a = 404 === t.status,
-            n = 20 === s;
-          if (!a || n) break;
+          if (ref.current) return;
+          let matches = 404 === value2.status,
+            matches2 = 20 === index;
+          if (!matches || matches2) break;
           await sleep(3e3);
-          if (y.current) return;
+          if (ref.current) return;
         }
-        if (404 === t.status) {
-          c(true);
-          p(false);
+        if (404 === value2.status) {
+          setFlag2(true);
+          setFlag3(false);
           return;
         }
-        if (t.status >= 400) {
-          let e = await t.json();
-          o(
+        if (value2.status >= 400) {
+          let data = await value2.json();
+          setText(
             handleI18nMessage({
               i18n,
-              message: e.userMessage,
-            }) || i18n._(pw),
+              message: data.userMessage,
+            }) || i18n._(messageUuSE9q),
           );
-          p(false);
+          setFlag3(false);
           return;
         }
-        if (!t.ok) {
-          o(i18n._(pw));
-          p(false);
+        if (!value2.ok) {
+          setText(i18n._(messageUuSE9q));
+          setFlag3(false);
           return;
         }
-        let a = await t.json();
-        a.licenseKey && (await N(a.licenseKey));
-        m(a);
+        let data2 = await value2.json();
+        data2.licenseKey && (await callback2(data2.licenseKey));
+        setState(data2);
       } catch (error) {
-        o(i18n._(pw));
+        setText(i18n._(messageUuSE9q));
         console.error(error);
       }
-      p(false);
+      setFlag3(false);
     },
-    N = async (t) => {
-      if (await verifyLicenseKey(t)) {
-        j(true);
-        r(true);
+    callback2 = async (value) => {
+      if (await verifyLicenseKey(value)) {
+        setFlag4(true);
+        setFlag(true);
       } else
-        o(
+        setText(
           CoreI18n._({
             id: "lYgpBY",
           }),
         );
     };
   React.useEffect(() => {
-    u &&
+    state &&
       trackVercelEvent("license-purchased", {
         [AB_LANDING_CTA_KEY]: readStoredAbVariant(AB_LANDING_CTA_KEY),
         [AB_PRICING_TIERS_KEY]: readStoredAbVariant(AB_PRICING_TIERS_KEY),
       });
-  }, [u]);
+  }, [state]);
   return (
     <AppDialog
       data-element-id="paddle-thank-you-dialog"
       wide={true}
-      open={a}
+      open={isOpen}
       setOpen={() => {}}
       showCloseButton={false}
     >
@@ -125,7 +128,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
         <Trans id="V5NyVB" />
       </h2>
       <div className="my-2">
-        {d ? null : (
+        {flag2 ? null : (
           <div className="my-2 text-center">
             <Trans
               id="-PVlCU"
@@ -137,7 +140,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
           </div>
         )}
         <div className="text-center flex items-center justify-center gap-2">
-          {x ? (
+          {flag3 ? (
             <div
               role="status"
               aria-label={CoreI18n._({
@@ -147,16 +150,16 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             >
               <LoadingSpinner />
             </div>
-          ) : u?.email ? (
+          ) : state?.email ? (
             <div className="p-2 flex items-center justify-center flex-col gap-2 bg-gray-200 w-full rounded-md dark:bg-gray-700">
-              <div className="font-medium text-lg">{u?.email}</div>
+              <div className="font-medium text-lg">{state?.email}</div>
             </div>
           ) : null}
         </div>
       </div>
-      {b ? (
+      {flag4 ? (
         <div>
-          {a && i && (
+          {isOpen && flag && (
             <div className="flex items-center justify-center z-[9999] relative">
               <ConfettiExplosion zIndex={9999} />
             </div>
@@ -167,7 +170,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               <Trans id="PnL_Iu" />
             </div>
           </div>
-          {v && u?.licenseKey ? (
+          {flag5 && state?.licenseKey ? (
             <div className="my-4">
               <div className="my-2">
                 <Trans
@@ -177,49 +180,44 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
                   }}
                 />
               </div>
-              <div
-                data-element-id="paddle-thank-you-copy-license-key-button"
-                className="text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"
-                onClick={() => navigator.clipboard.writeText(u?.licenseKey)}
+              <PaddleThankYouCopyLicenseKeyButton
+                onClick={() => navigator.clipboard.writeText(state?.licenseKey)}
               >
-                {u?.licenseKey}
-              </div>
+                {state?.licenseKey}
+              </PaddleThankYouCopyLicenseKeyButton>
             </div>
           ) : (
             <div className="text-center">
-              <button
+              <UnderlineButton
                 data-element-id="paddle-thank-you-view-license-key-button"
-                onClick={() => w(true)}
-                className="text-blue-500 hover:underline"
+                onClick={() => setFlag5(true)}
               >
                 <Trans id="P9hq9D" />
-              </button>
+              </UnderlineButton>
             </div>
           )}
           <div className="mt-4 text-center">
-            <button
-              data-element-id="paddle-thank-you-continue-button"
+            <PaddleThankYouContinueButton
               onClick={() => {
-                n(false);
+                setIsOpen(false);
                 onActivated();
               }}
               type="submit"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
             >
               <span>→</span>
               <span>
                 <Trans id="c3b0B0" />
               </span>
-            </button>
+            </PaddleThankYouContinueButton>
           </div>
         </div>
-      ) : d ? (
-        <ThankYouLicenseLinkNotFoundView onClose={() => n(false)} />
-      ) : l ? (
+      ) : flag2 ? (
+        <ThankYouLicenseLinkNotFoundView onClose={() => setIsOpen(false)} />
+      ) : text ? (
         <div role="alert" className="text-center text-red-500">
-          {l}
+          {text}
         </div>
-      ) : x || !u ? null : (
+      ) : flag3 || !state ? null : (
         <div>
           <div className="my-4">
             <div className="my-2">
@@ -230,29 +228,25 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
                 }}
               />
             </div>
-            <div
-              data-element-id="paddle-thank-you-copy-license-key-button"
-              className="text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"
-              onClick={() => navigator.clipboard.writeText(u?.licenseKey)}
+            <PaddleThankYouCopyLicenseKeyButton
+              onClick={() => navigator.clipboard.writeText(state?.licenseKey)}
             >
-              {u?.licenseKey}
-            </div>
+              {state?.licenseKey}
+            </PaddleThankYouCopyLicenseKeyButton>
           </div>
           <div className="mt-4 text-center">
-            <button
-              data-element-id="paddle-thank-you-continue-button"
+            <PaddleThankYouContinueButton
               onClick={() => {
-                n(false);
+                setIsOpen(false);
                 onActivated();
               }}
               type="submit"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
             >
               <span>→</span>
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </button>
+            </PaddleThankYouContinueButton>
           </div>
         </div>
       )}

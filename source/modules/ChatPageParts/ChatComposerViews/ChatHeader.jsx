@@ -15,59 +15,63 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProjectInfo } from "../ProjectInfo.jsx";
 import { ChatTitleMenuContainerView } from "../ChatTitleMenuContainerView.jsx";
+import { ChatEditTitleForm } from "../../components/forms/ChatEditTitleForm.jsx";
+import { Row2 } from "../../components/layout/Row.jsx";
+import { ChatEditTitleInput } from "../../components/forms/ChatEditTitleInput.jsx";
+import { ChatEditTitleRegenerateButton } from "../../components/buttons/ChatEditTitleRegenerateButton.jsx";
 export function renderChatHeader({
   chatFeatures,
   onSidebarMenuClick,
   sidebarOpen,
-  e8,
-  i6,
-  tc,
+  e8: value,
+  i6: value2,
+  tc: tc2,
   onOpenProjectSettings,
   onCreateNewChatInFolder,
-  e3,
+  e3: value3,
   persisted,
   chatTitle,
-  eQ,
+  eQ: eQ2,
   onDeleteChat,
   chatID,
   onOpenShareChatPopup,
   onExportChat,
-  eX,
+  eX: eX2,
   setChatTitle,
   preloadChatData,
   onEditChatTitle,
-  e2,
-  e5,
-  oe,
+  e2: value4,
+  e5: callback,
+  oe: oe2,
   messages,
   showBuyButton,
-  eS,
+  eS: eS2,
   setOpenBuy,
-  ag,
-  af,
+  ag: ag2,
+  af: af2,
   percentOff,
   endDateShort,
   showNavBar,
-  ny,
-  nk,
-  dV,
-  t_,
+  ny: ny2,
+  nk: nk2,
+  dV: dV2,
+  t_: t_2,
   allowToShowCostEstimation,
-  dK,
-  d$,
+  dK: dK2,
+  d$: d$2,
   estimatedCost,
-  dG,
-  st,
+  dG: dG2,
+  st: st2,
   selectedMultimodelIDs,
-  dY,
-  dn,
-  or,
+  dY: dY2,
+  dn: dn2,
+  or: or2,
   isTemporaryChat,
-  dZ,
-  ni,
+  dZ: dZ2,
+  ni: ni2,
   selectMode,
-  iA,
-  dm,
+  iA: iA2,
+  dm: dm2,
 }) {
   return (
     <div className="hide-when-print z-50 bg-white/30 dark:bg-[--main-dark-color] relative">
@@ -95,21 +99,21 @@ export function renderChatHeader({
             />
           </button>
         ) : null}
-        {e8 && isWideViewport() ? (
+        {value && isWideViewport() ? (
           <ReactJsxRuntime.Fragment>
             <ProjectInfo
-              folder={e8}
-              showMemories={i6}
+              folder={value}
+              showMemories={value2}
               showSettingsAndDetails={isChatFeatureEnabled(
                 "useProjectSettings",
                 chatFeatures,
               )}
-              findCharacterByID={tc}
+              findCharacterByID={tc2}
               onEditFolderName={() => {
-                onOpenProjectSettings && onOpenProjectSettings(e8.id);
+                onOpenProjectSettings && onOpenProjectSettings(value.id);
               }}
               onNewChatInFolder={() => {
-                onCreateNewChatInFolder(e8);
+                onCreateNewChatInFolder(value);
               }}
             />
             <span className="px-1 text-base text-slate-400 dark:text-slate-600">
@@ -117,12 +121,12 @@ export function renderChatHeader({
             </span>
           </ReactJsxRuntime.Fragment>
         ) : null}
-        {isWideViewport() && (!e3 || persisted) ? (
+        {isWideViewport() && (!value3 || persisted) ? (
           <ReactJsxRuntime.Fragment>
             <ChatTitleMenuContainerView
               chatTitle={chatTitle}
               onEditChatTitle={() => {
-                eQ(true);
+                eQ2(true);
               }}
               onDeleteChat={() => {
                 onDeleteChat?.([chatID]);
@@ -137,48 +141,47 @@ export function renderChatHeader({
             <AppDialog
               data-element-id="chat-edit-title-dialog"
               wide={true}
-              open={eX}
-              setOpen={(e) => {
-                eQ(e);
-                e || setChatTitle((e) => preloadChatData?.chatTitle || e);
+              open={eX2}
+              setOpen={(value5) => {
+                eQ2(value5);
+                value5 ||
+                  setChatTitle(
+                    (previousChatTitle) =>
+                      preloadChatData?.chatTitle || previousChatTitle,
+                  );
               }}
               title={i18n._({
                 id: "7ttSAw",
               })}
               showCloseButton={false}
             >
-              <form
-                data-element-id="chat-edit-title-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  eQ(false);
+              <ChatEditTitleForm
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  eQ2(false);
                   onEditChatTitle?.(chatID, chatTitle);
                 }}
-                className="mt-4 flex flex-col gap-4"
               >
-                <div className="flex items-center gap-2">
-                  <input
-                    data-element-id="chat-edit-title-input"
+                <Row2>
+                  <ChatEditTitleInput
                     dir="auto"
                     autoFocus={true}
                     type="text"
                     value={chatTitle}
-                    onChange={(e) => setChatTitle(e.target.value)}
-                    disabled={e2}
-                    className="disabled:cursor-default disabled:bg-gray-200 dark:disabled:bg-white/5 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl py-3"
+                    onChange={(event) => setChatTitle(event.target.value)}
+                    disabled={value4}
                   />
-                  <button
-                    data-element-id="chat-edit-title-regenerate-button"
+                  <ChatEditTitleRegenerateButton
                     type="button"
                     aria-label={i18n._({
                       id: "X6WaFo",
                     })}
-                    onClick={async (e) => {
-                      e.preventDefault();
-                      e5(true);
+                    onClick={async (event) => {
+                      event.preventDefault();
+                      callback(true);
                       try {
-                        let e = await oe(messages);
-                        e && setChatTitle(e);
+                        let chatTitle2 = await oe2(messages);
+                        chatTitle2 && setChatTitle(chatTitle2);
                       } catch (error) {
                         console.error("Error regenerating title:", error);
                         toast.error(
@@ -187,24 +190,23 @@ export function renderChatHeader({
                           }),
                         );
                       } finally {
-                        e5(false);
+                        callback(false);
                       }
                     }}
-                    disabled={e2}
+                    disabled={value4}
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "X6WaFo",
                     })}
-                    className="disabled:bg-transparent disabled:animate-spin disabled:opacity-50 disabled:cursor-not-allowed p-2 aspect-square rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15 transition-colors flex items-center justify-center gap-1.5"
                   >
                     <RefreshIcon className="w-5 h-5" />
-                  </button>
-                </div>
+                  </ChatEditTitleRegenerateButton>
+                </Row2>
                 <div className="gap-2 flex items-center justify-center">
                   <ThemedButton
                     data-element-id="chat-edit-title-save-button"
                     type="submit"
-                    disabled={e2}
+                    disabled={value4}
                   >
                     <Trans id="tfDRzk" />
                   </ThemedButton>
@@ -212,15 +214,18 @@ export function renderChatHeader({
                     data-element-id="chat-edit-title-cancel-button"
                     theme="white"
                     onClick={() => {
-                      eQ(false);
-                      setChatTitle((e) => preloadChatData?.chatTitle || e);
+                      eQ2(false);
+                      setChatTitle(
+                        (previousChatTitle) =>
+                          preloadChatData?.chatTitle || previousChatTitle,
+                      );
                     }}
-                    disabled={e2}
+                    disabled={value4}
                   >
                     <Trans id="dEgA5A" />
                   </ThemedButton>
                 </div>
-              </form>
+              </ChatEditTitleForm>
             </AppDialog>
           </ReactJsxRuntime.Fragment>
         ) : null}
@@ -232,14 +237,14 @@ export function renderChatHeader({
             type="button"
             id="nav-buy-button"
             className={joinClassNames4(
-              eS
+              eS2
                 ? "border border-pink-300/70 bg-gradient-to-r from-pink-500 to-red-600"
                 : "border border-red-300/70 bg-gradient-to-r from-red-600 via-rose-600 to-orange-500",
               "group relative isolate h-11 sm:h-12 overflow-hidden rounded-2xl ps-1.5 pe-2.5 sm:ps-2 sm:pe-3 text-white shadow-lg shadow-red-500/25 transition-all hover:-translate-y-0.5 hover:shadow-red-500/35 active:translate-y-0 active:shadow-red-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 inline-flex items-center justify-center gap-1.5",
             )}
             onClick={() => {
               setOpenBuy(true);
-              ag(true);
+              ag2(true);
             }}
           >
             <span
@@ -248,17 +253,17 @@ export function renderChatHeader({
             />
             <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
               <GiftIcon className="h-5 w-5" aria-hidden="true" />
-              {af ? null : (
+              {af2 ? null : (
                 <span
                   className="absolute inset-0 animate-ping rounded-xl bg-white/35"
                   aria-hidden="true"
                 />
               )}
             </span>
-            {eS ? (
+            {eS2 ? (
               <span className="relative flex flex-col items-start justify-center text-start leading-none">
                 <span className="whitespace-nowrap text-xs sm:text-sm font-bold leading-3 sm:leading-4">
-                  <SaleCouponButton campaign={eS} />
+                  <SaleCouponButton campaign={eS2} />
                 </span>
                 <span className="mt-0.5 hidden whitespace-nowrap text-[11px] font-semibold uppercase text-white/85 sm:block">
                   <Trans
@@ -299,31 +304,31 @@ export function renderChatHeader({
       ) : null}
       {showNavBar ? (
         <ConversationStart
-          isChatInfoOpen={ny}
-          onToggleChatInfo={nk}
-          onRegenerateTitleClicked={dV}
-          modelInfo={t_}
+          isChatInfoOpen={ny2}
+          onToggleChatInfo={nk2}
+          onRegenerateTitleClicked={dV2}
+          modelInfo={t_2}
           showCostEstimation={allowToShowCostEstimation}
           messages={messages}
-          pinnedMessages={dK}
-          onOpenPinnedMessages={d$}
+          pinnedMessages={dK2}
+          onOpenPinnedMessages={d$2}
           showBuyButton={showBuyButton}
-          hasSaleBuyButton={!!eS}
+          hasSaleBuyButton={!!eS2}
           estimatedCost={estimatedCost}
-          onMessageSelected={dG}
+          onMessageSelected={dG2}
           chatTitle={chatTitle}
-          userProfilePicURL={st?.picURL}
+          userProfilePicURL={st2?.picURL}
           selectedMultimodelIDs={selectedMultimodelIDs}
-          onShareChat={dY}
-          onResetChat={dn}
-          onClearContext={or}
+          onShareChat={dY2}
+          onResetChat={dn2}
+          onClearContext={or2}
           isTemporaryChat={isTemporaryChat}
-          setIsTemporaryChat={dZ}
-          showTemporaryChatToggle={ni}
+          setIsTemporaryChat={dZ2}
+          showTemporaryChatToggle={ni2}
           persisted={persisted}
-          currentFolder={e8}
+          currentFolder={value}
           selectMode={selectMode}
-          onToggleSelectMode={iA ? dm : void 0}
+          onToggleSelectMode={iA2 ? dm2 : void 0}
         />
       ) : null}
     </div>

@@ -4,26 +4,26 @@ import { captureException } from "@sentry/browser";
 let useThemeMode = LocalState("useThemeMode");
 const Theme = () => {
   let [themeMode, setThemeMode] = useThemeMode("system"),
-    [o, i] = React.useState(
+    [state, setState] = React.useState(
       typeof window !== "undefined" &&
         window.matchMedia("(prefers-color-scheme: dark)").matches,
     );
   React.useEffect(() => {
     if ("system" === themeMode)
       try {
-        let e = (e) => {
-            i(e.matches);
+        let handleChange = (value) => {
+            setState(value.matches);
           },
-          t = window.matchMedia("(prefers-color-scheme: dark)");
-        if (t?.addEventListener) {
-          t.addEventListener("change", e);
+          mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        if (mediaQuery?.addEventListener) {
+          mediaQuery.addEventListener("change", handleChange);
           return () => {
-            t.removeEventListener("change", e);
+            mediaQuery.removeEventListener("change", handleChange);
           };
         }
-        t.addListener(e);
+        mediaQuery.addListener(handleChange);
         return () => {
-          t.removeListener(e);
+          mediaQuery.removeListener(handleChange);
         };
       } catch (error) {
         console.error("Error on listening dark mode change event", error);
@@ -31,7 +31,7 @@ const Theme = () => {
       }
   }, [themeMode]);
   return {
-    isDarkMode: "system" === themeMode ? o : "dark" === themeMode,
+    isDarkMode: "system" === themeMode ? state : "dark" === themeMode,
     setThemeMode,
     themeMode,
   };

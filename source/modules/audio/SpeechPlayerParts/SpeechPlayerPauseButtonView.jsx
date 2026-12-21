@@ -12,6 +12,9 @@ import {
 } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { SpeechPlayerPauseButton } from "../../components/buttons/SpeechPlayerPauseButton.jsx";
+import { SpeechPlayerResumeButton } from "../../components/buttons/SpeechPlayerResumeButton.jsx";
+import { SpeechPlayerStopButton } from "../../components/buttons/SpeechPlayerStopButton.jsx";
 export function SpeechPlayerPauseButtonView({
   content,
   onStopped,
@@ -20,58 +23,61 @@ export function SpeechPlayerPauseButtonView({
   let [browserVoice, setBrowserVoice] = useBrowserVoice(),
     [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1),
     [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1),
-    [v] = u(),
-    [b, y] = React.useState({
+    [value] = u(),
+    [record, setRecord] = React.useState({
       paused: false,
       pending: false,
       speaking: false,
     }),
-    k = React.useRef(null),
-    j = React.useRef(null);
+    ref = React.useRef(null),
+    ref2 = React.useRef(null);
   MountEffectHook(() => {
-    C();
+    callback();
   });
   MountEffectHook(() => {
-    S();
-    k.current = setInterval(() => {
+    callback2();
+    ref.current = setInterval(() => {
       window.speechSynthesis.speaking || onStopped();
-      S();
+      callback2();
     }, 500);
     return () => {
-      clearInterval(k.current);
+      clearInterval(ref.current);
       window.speechSynthesis.cancel();
     };
   });
-  let C = async () => {
+  let callback = async () => {
       try {
-        return new Promise((t, r) => {
-          j.current = new window.SpeechSynthesisUtterance();
-          j.current.text = content;
-          let n = speechSettings?.browserVoiceRate ?? browserVoiceRate,
-            l = speechSettings?.browserVoicePitch ?? browserVoicePitch;
-          j.current.volume = v;
-          j.current.rate = n < 0.1 ? 0.1 : n;
-          j.current.pitch = l < 0.1 ? 0.1 : l;
-          j.current.voice = window.speechSynthesis
+        return new Promise((resolve, reject) => {
+          ref2.current = new window.SpeechSynthesisUtterance();
+          ref2.current.text = content;
+          let browserVoiceRate2 =
+              speechSettings?.browserVoiceRate ?? browserVoiceRate,
+            browserVoicePitch2 =
+              speechSettings?.browserVoicePitch ?? browserVoicePitch;
+          ref2.current.volume = value;
+          ref2.current.rate = browserVoiceRate2 < 0.1 ? 0.1 : browserVoiceRate2;
+          ref2.current.pitch =
+            browserVoicePitch2 < 0.1 ? 0.1 : browserVoicePitch2;
+          ref2.current.voice = window.speechSynthesis
             .getVoices()
-            .filter(function (e) {
+            .filter(function (item) {
               return (
-                e.voiceURI === (speechSettings?.browserVoice ?? browserVoice)
+                item.voiceURI === (speechSettings?.browserVoice ?? browserVoice)
               );
             })[0];
-          j.current.addEventListener("end", (e) => {
-            t();
+          ref2.current.addEventListener("end", (event) => {
+            resolve();
           });
           window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(j.current);
+          window.speechSynthesis.speak(ref2.current);
         });
       } catch (error) {
         console.error(error);
       }
     },
-    S = () => {
+    callback2 = () => {
       let paused = window.speechSynthesis.paused;
-      y({
+      setRecord({
         paused,
         pending: window.speechSynthesis.pending,
         speaking: window.speechSynthesis.speaking,
@@ -79,53 +85,47 @@ export function SpeechPlayerPauseButtonView({
     };
   return (
     <div className="flex items-center justify-center gap-2 flex-wrap">
-      {b.speaking && !b.paused && (
-        <button
-          data-element-id="speech-player-pause-button"
+      {record.speaking && !record.paused && (
+        <SpeechPlayerPauseButton
           onClick={() => {
             window.speechSynthesis.pause();
-            S();
+            callback2();
           }}
           type="submit"
-          className="px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm font-semibold text-gray-500 flex items-center justify-center gap-2 hover:text-black hover:shadow-md transition-all dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white bg-white"
         >
           <PauseIcon className="w-4 h-4" />
           <span>
             <Trans id="IgrLD_" />
           </span>
-        </button>
+        </SpeechPlayerPauseButton>
       )}
-      {b.paused && (
-        <button
-          data-element-id="speech-player-resume-button"
+      {record.paused && (
+        <SpeechPlayerResumeButton
           onClick={() => {
             window.speechSynthesis.resume();
-            S();
+            callback2();
           }}
           type="submit"
-          className="px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm font-semibold text-gray-500 flex items-center justify-center gap-2 hover:text-black hover:shadow-md transition-all dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white bg-white"
         >
           <PlayIcon className="w-4 h-4" />
           <span>
             <Trans id="v39wLo" />
           </span>
-        </button>
+        </SpeechPlayerResumeButton>
       )}
-      {b.speaking && (
-        <button
-          data-element-id="speech-player-stop-button"
+      {record.speaking && (
+        <SpeechPlayerStopButton
           onClick={() => {
             window.speechSynthesis.cancel();
-            S();
+            callback2();
           }}
           type="submit"
-          className="px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm font-semibold text-gray-500 flex items-center justify-center gap-2 hover:text-black hover:shadow-md transition-all dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white bg-white"
         >
           <SquareSolidIcon className="w-4 h-4" />
           <span>
             <Trans id="ygCKqB" />
           </span>
-        </button>
+        </SpeechPlayerStopButton>
       )}
     </div>
   );

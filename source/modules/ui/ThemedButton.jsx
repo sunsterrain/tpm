@@ -1,18 +1,18 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
 import * as React from "react";
-let l = React.forwardRef(function (
+let value = React.forwardRef(function (
   {
     children,
     theme = "blue",
     size = "default",
     className,
     as: _Viewi = "button",
-    ...r
+    ...rest
   },
-  d,
+  ref,
 ) {
-  let o = {
+  let options = {
       transparent:
         "text-black/80 hover:text-black hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-slate-900 dark:focus-visible:outline-white dark:text-white/80 dark:hover:text-white disabled:bg-transparent dark:disabled:bg-transparent",
       blue: "text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 focus-visible:outline-blue-600 dark:disabled:bg-neutral-700",
@@ -28,24 +28,24 @@ let l = React.forwardRef(function (
       outline:
         "border dark:border-white/25 hover:bg-slate-900/5 active:bg-slate-900/10 dark:hover:bg-white/5 dark:active:bg-white/10 focus-visible:outline-slate-900 dark:focus-visible:outline-white dark:disabled:bg-neutral-700",
     },
-    c = {
+    options2 = {
       default: "h-10 px-4 rounded-xl text-sm sm:text-base leading-normal",
       compact: "h-9 px-3.5 rounded-lg text-sm",
     };
   return (
     <_Viewi
-      ref={d}
+      ref={ref}
       className={JoinClassNames(
         className,
-        o[theme] ? o[theme] : o.blue,
-        c[size] ? c[size] : c.default,
+        options[theme] ? options[theme] : options.blue,
+        options2[size] ? options2[size] : options2.default,
         "antialiased justify-center items-center gap-1.5 inline-flex text-center font-semibold disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors",
       )}
       type="button"
-      {...r}
+      {...rest}
     >
       {children}
     </_Viewi>
   );
 });
-export const ThemedButton = l;
+export const ThemedButton = value;

@@ -4,20 +4,20 @@ import PublicSiteRouting from "../i18n/PublicSiteRouting.jsx";
 import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLocalizedPath } from "../state/SiteLocationContext.jsx";
 export function createLocalizedLink() {
-  return React.forwardRef(function ({ href, onClick, children, ...a }, n) {
-    let i = useLocalizedPath(),
+  return React.forwardRef(function ({ href, onClick, children, ...rest }, ref) {
+    let localizedPath = useLocalizedPath(),
       { localizeHref, rememberPageLocale } = SiteLocaleHook(),
-      o =
+      matches =
         "string" == typeof href &&
         href.startsWith("/") &&
         !href.startsWith("//"),
-      d =
+      matches2 =
         "string" == typeof href &&
-        ((e) => {
-          if (!(e.startsWith("/") || /^https?:\/\//.test(e))) return false;
+        ((url) => {
+          if (!(url.startsWith("/") || /^https?:\/\//.test(url))) return false;
           try {
             let { protocol, hostname, pathname } = new URL(
-                e,
+                url,
                 PublicSiteRouting.FIRST_PARTY_URL,
               ),
               uRL = new URL(PublicSiteRouting.FIRST_PARTY_URL);
@@ -33,13 +33,13 @@ export function createLocalizedLink() {
         })(href);
     return (
       <a
-        ref={n}
-        href={o ? i(href) : localizeHref(href)}
-        onClick={(e) => {
-          d && rememberPageLocale();
-          onClick?.(e);
+        ref={ref}
+        href={matches ? localizedPath(href) : localizeHref(href)}
+        onClick={(event) => {
+          matches2 && rememberPageLocale();
+          onClick?.(event);
         }}
-        {...a}
+        {...rest}
       >
         {children}
       </a>

@@ -17,6 +17,9 @@ import { MessageUserAvatarButtonView } from "./MessageUserAvatarButtonView.jsx";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { ToolCallDetails } from "./ToolCallDetails.jsx";
+import { CurrentCharacter3 } from "../components/layout/CurrentCharacter3.jsx";
+import { CurrentCharacterDescription3 } from "../components/layout/CurrentCharacterDescription3.jsx";
+import { SimpleChatShowTrainingMessagesButton } from "../components/buttons/SimpleChatShowTrainingMessagesButton.jsx";
 export function CharacterSummary({
   chat,
   overrideUserAvatar,
@@ -29,184 +32,200 @@ export function CharacterSummary({
 }) {
   let [hideTrainingMessages, setHideTrainingMessages] = React.useState(true),
     [toolCall, setToolCall] = React.useState(null),
-    [m, x] = React.useState(() => new Set()),
-    p = chat?.character,
+    [state, setState] = React.useState(() => new Set()),
+    character = chat?.character,
     { getModelInfo } = InstalledModelsHook(),
-    b = (chat?.messages || []).find((e) => "system" === e.role),
-    j = React.useMemo(() => chat?.linkedPlugins || b?.plugins || [], [chat, b]),
-    v = chat.userProfilePicURL || b?.userProfilePicURL || overrideUserAvatar,
-    w = React.useMemo(
+    found = (chat?.messages || []).find((item) => "system" === item.role),
+    items = React.useMemo(
+      () => chat?.linkedPlugins || found?.plugins || [],
+      [chat, found],
+    ),
+    userProfilePicURL =
+      chat.userProfilePicURL || found?.userProfilePicURL || overrideUserAvatar,
+    value = React.useMemo(
       () =>
-        (chat?.messages || []).filter((e) => "training-message" === e.type)
-          .length,
+        (chat?.messages || []).filter(
+          (item) => "training-message" === item.type,
+        ).length,
       [chat],
     ),
-    y = React.useMemo(
+    value2 = React.useMemo(
       () =>
         new Map(
           (chat.messages || [])
-            .flatMap((e) =>
-              "tm_multi_responses" === e.type
-                ? (e.responses || []).flatMap((e) => e?.messages || [])
-                : e,
+            .flatMap((item) =>
+              "tm_multi_responses" === item.type
+                ? (item.responses || []).flatMap(
+                    (item2) => item2?.messages || [],
+                  )
+                : item,
             )
-            .filter((e) => e?.role === "tool" && e.tool_call_id)
-            .map((e) => [e.tool_call_id, e]),
+            .filter((item) => item?.role === "tool" && item.tool_call_id)
+            .map((item) => [item.tool_call_id, item]),
         ),
       [chat.messages],
     ),
-    k = React.useCallback((e) => y.get(e?.id), [y]),
-    N = React.useCallback(({ toolCall: e }) => {
-      setToolCall(e);
+    getToolResultMessage = React.useCallback(
+      (value3) => value2.get(value3?.id),
+      [value2],
+    ),
+    handleToolCallClick = React.useCallback(({ toolCall: toolCall2 }) => {
+      setToolCall(toolCall2);
     }, []),
-    C = React.useCallback((e) => {
-      x((t) => new Set(t).add(e));
+    handleArtifactSelect = React.useCallback((value3) => {
+      setState((previousState) => new Set(previousState).add(value3));
     }, []),
     _ = React.useCallback(
-      (e) => {
-        let t = [
+      (value3) => {
+        let items2 = [
           ...BuiltInPluginCatalog,
-          ...j,
+          ...items,
           SEARCH_KB_PLUGIN,
           READ_KB_DOCUMENT_PLUGIN,
           ATTACHMENTS_PLUGIN,
           ToolboxSection6.f,
         ];
-        if (e.pluginUUID) {
-          let s = t.find((t) => t.uuid === e.pluginUUID);
-          if (s) return s;
+        if (value3.pluginUUID) {
+          let found2 = items2.find((item) => item.uuid === value3.pluginUUID);
+          if (found2) return found2;
         }
-        if (e.function)
-          return t.find((t) =>
-            Array.isArray(t.mcpDetails?.tools)
-              ? t.mcpDetails.tools.some((t) => t === e.function.name)
-              : t.id === e.function.name ||
-                getPluginFunctions(t).some(
-                  (t) => t.openaiSpec?.name === e.function.name,
+        if (value3.function)
+          return items2.find((item) =>
+            Array.isArray(item.mcpDetails?.tools)
+              ? item.mcpDetails.tools.some(
+                  (tool) => tool === value3.function.name,
+                )
+              : item.id === value3.function.name ||
+                getPluginFunctions(item).some(
+                  (item2) => item2.openaiSpec?.name === value3.function.name,
                 ),
           );
       },
-      [j],
+      [items],
     ),
-    O = React.useCallback(
-      (e) => ({
-        id: e,
+    findCharacterByID = React.useCallback(
+      (value3) => ({
+        id: value3,
       }),
       [],
     ),
-    S = React.useCallback(
-      (t, a) => (
+    renderAvatar = React.useCallback(
+      (value3, value4) => (
         <MessageUserAvatarButtonView
-          message={t}
-          fallbackCharacter={p}
+          message={value3}
+          fallbackCharacter={character}
           fallbackModel={chat.model}
-          fallbackAvatarURL={a || botAvatar}
-          findCharacterByID={O}
-          userProfilePicURL={v}
+          fallbackAvatarURL={value4 || botAvatar}
+          findCharacterByID={findCharacterByID}
+          userProfilePicURL={userProfilePicURL}
           lookupPluginByCallParam={_}
         />
       ),
-      [p, chat.model, botAvatar, O, v, _],
+      [
+        character,
+        chat.model,
+        botAvatar,
+        findCharacterByID,
+        userProfilePicURL,
+        _,
+      ],
     );
   return (
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
       <div>
-        {p ? (
-          <div
-            data-element-id="current-character"
-            className="px-4 flex items-center justify-center mb-8 max-w-md mx-auto"
-          >
+        {character ? (
+          <CurrentCharacter3>
             <div className="flex items-center justify-center gap-4 flex-col">
-              <ResolvedImageAndCharacterAvatar character={p} size="default" />
+              <ResolvedImageAndCharacterAvatar
+                character={character}
+                size="default"
+              />
               <div className="text-center">
                 <div className="text-lg font-semibold text-balance">
-                  {p.title}
+                  {character.title}
                 </div>{" "}
-                {p.description ? (
-                  <div
-                    data-element-id="current-character-description"
-                    className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line"
-                  >
-                    {p.description}
-                  </div>
+                {character.description ? (
+                  <CurrentCharacterDescription3>
+                    {character.description}
+                  </CurrentCharacterDescription3>
                 ) : null}
               </div>
             </div>
-          </div>
+          </CurrentCharacter3>
         ) : null}
-        {w > 0 && hideTrainingMessages ? (
+        {value > 0 && hideTrainingMessages ? (
           <div className="px-2 flex items-center justify-center mt-8 mb-2 text-gray-500 font-semibold text-sm gap-2">
             <Trans
               id="fmLRjM"
               values={{
-                trainingMessagesCount: w,
+                trainingMessagesCount: value,
               }}
             />
-            <button
-              data-element-id="simple-chat-show-training-messages-button"
-              className="text-blue-500 hover:underline font-semibold"
+            <SimpleChatShowTrainingMessagesButton
               onClick={() => setHideTrainingMessages(false)}
             >
               <Trans id="fNqU0V" />
-            </button>
+            </SimpleChatShowTrainingMessagesButton>
           </div>
         ) : null}
         <div className="chat-messages-container mx-auto w-full pb-10">
           <ChatAvatarContainerView
             messages={chat.messages}
             showThinkingBlock={showThinkingBlock}
-            renderAvatar={S}
+            renderAvatar={renderAvatar}
             activityGroupClassName="px-4 max-w-2xl mx-auto"
             lookupPluginByCallParam={_}
             renderMessage={({ message, index, renderOnly, suppressAvatar }) => {
-              let u = ({
-                message: s,
+              let renderMessage = ({
+                message: message2,
                 responseID,
-                renderOnly: c,
-                suppressAvatar: u,
+                renderOnly: renderOnly2,
+                suppressAvatar: suppressAvatar2,
                 showAvatar = true,
               }) => {
-                let g = message.responses?.find((e) => e?.id === responseID),
-                  b = s.model || g?.model || chat.model,
-                  v = g?.modelInfo || getModelInfo(b),
-                  w = collapseArtifacts && !m.has(s.uuid);
+                let found2 = message.responses?.find(
+                    (value3) => value3?.id === responseID,
+                  ),
+                  model = message2.model || found2?.model || chat.model,
+                  modelInfo = found2?.modelInfo || getModelInfo(model),
+                  isMissing = collapseArtifacts && !state.has(message2.uuid);
                 return (
                   <div className="mb-2">
                     <ConversationMessages
                       fontSize="small"
-                      showSystemMessage={!p}
+                      showSystemMessage={!character}
                       hideTrainingMessages={hideTrainingMessages}
-                      modelLabel={v?.title || b}
-                      message={s}
-                      renderOnlyPart={c}
+                      modelLabel={modelInfo?.title || model}
+                      message={message2}
+                      renderOnlyPart={renderOnly2}
                       showAvatar={showAvatar}
-                      invisibleAvatar={u}
+                      invisibleAvatar={suppressAvatar2}
                       showActions={false}
-                      renderAvatar={(e) =>
-                        S(
+                      renderAvatar={(value3) =>
+                        renderAvatar(
                           {
-                            ...e,
-                            model: e.model || b,
+                            ...value3,
+                            model: value3.model || model,
                           },
-                          v?.iconUrl,
+                          modelInfo?.iconUrl,
                         )
                       }
                       functionInfo={
-                        s.function_call || "function" === s.role
-                          ? j.find(
-                              (e) =>
-                                e.id === s.function_call?.name ||
-                                e.id === s.name,
+                        message2.function_call || "function" === message2.role
+                          ? items.find(
+                              (item) =>
+                                item.id === message2.function_call?.name ||
+                                item.id === message2.name,
                             )
                           : null
                       }
                       lookupPluginByCallParam={_}
-                      getToolResultMessage={k}
-                      onToolCallClick={N}
+                      getToolResultMessage={getToolResultMessage}
+                      onToolCallClick={handleToolCallClick}
                       shouldShowInteractiveHTML={shouldShowInteractiveHTML}
-                      artifactsPinned={w}
-                      showPinArtifact={w}
-                      onArtifactSelect={C}
+                      artifactsPinned={isMissing}
+                      showPinArtifact={isMissing}
+                      onArtifactSelect={handleArtifactSelect}
                       showKnowledgeBaseResults={showKnowledgeBaseResults}
                       showOpenInCodePen={showOpenInCodePen}
                       showThinkingBlock={showThinkingBlock}
@@ -220,8 +239,8 @@ export function CharacterSummary({
                   showThinkingBlock={showThinkingBlock}
                   message={message}
                   getModelInfo={getModelInfo}
-                  renderMessage={u}
-                  renderAvatar={S}
+                  renderMessage={renderMessage}
+                  renderAvatar={renderAvatar}
                   lookupPluginByCallParam={_}
                   key={message.uuid || index}
                 />
@@ -230,7 +249,7 @@ export function CharacterSummary({
                   className="px-4 rounded-lg max-w-2xl mx-auto"
                   key={message.uuid || index}
                 >
-                  {u({
+                  {renderMessage({
                     message,
                     renderOnly,
                     suppressAvatar,
@@ -254,7 +273,7 @@ export function CharacterSummary({
             <ToolCallDetails
               toolCall={toolCall}
               lookupPluginByCallParam={_}
-              getToolResultMessage={k}
+              getToolResultMessage={getToolResultMessage}
             />
           ) : null}
         </AppDialog>

@@ -4,11 +4,11 @@ export function RadialSpinnerIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...i
+  ...rest
 }) {
   return (
     <svg
-      {...i}
+      {...rest}
       className={JoinClassNames("loader-spin", className)}
       width={width}
       height={height}

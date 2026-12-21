@@ -21,15 +21,18 @@ import { handleKeyAsNewDevice, capitalize } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 let useLicenseKey = LocalState("useLicenseKey");
-let u = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 import { UnlinkDeviceButtonView } from "./LinkedDeviceManagementParts/UnlinkDeviceButtonView.jsx";
+import { SettingsLicenseUnlinkDevicesLink } from "../components/links/SettingsLicenseUnlinkDevicesLink.jsx";
+import { SettingsLicenseFaqLink } from "../components/links/SettingsLicenseFaqLink.jsx";
+import { SettingsLicenseLimitManagerLink } from "../components/links/SettingsLicenseLimitManagerLink.jsx";
 let useLicenseKey2 = LocalState("useLicenseKey");
-let y = {
+let messageFWsBTs2 = {
   id: "fWsBTs",
 };
-let w = ["standard", "extended"];
+let items = ["standard", "extended"];
 function LinkedDeviceManagement({
   licenseError,
   verifyLicenseKey,
@@ -39,86 +42,87 @@ function LinkedDeviceManagement({
   onBuyOrUpgrade,
 }) {
   let [licenseKey2, setLicenseKey2] = useLicenseKey2(""),
-    [S, _] = React.useState(""),
-    [L, A] = React.useState(false),
-    [E, R] = React.useState(""),
-    [T, I] = React.useState(true),
+    [value, setValue] = React.useState(""),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [flag, setFlag] = React.useState(true),
     { i18n } = useLingui(),
-    B = useChatRuntimeContext(),
-    H =
-      !B.serverHostConfig?.requireLicenseKey &&
-      w.includes(licensePayload?.payload?.plan),
-    M = B.serverHostConfig?.licenseServerConfig?.manageLink,
-    D = M || `${getIndividualAppUrl()}/license-manager`,
-    U =
-      B.serverHostConfig?.licenseServerConfig?.recoverLink ||
+    chatRuntimeContext = useChatRuntimeContext(),
+    isMissing =
+      !chatRuntimeContext.serverHostConfig?.requireLicenseKey &&
+      items.includes(licensePayload?.payload?.plan),
+    manageLink =
+      chatRuntimeContext.serverHostConfig?.licenseServerConfig?.manageLink,
+    href = manageLink || `${getIndividualAppUrl()}/license-manager`,
+    recoverLink =
+      chatRuntimeContext.serverHostConfig?.licenseServerConfig?.recoverLink ||
       `${getIndividualAppUrl()}/license-manager`,
-    z = !!B.serverHostConfig?.licenseServerConfig,
-    W = !!M && D !== U,
-    G = React.useRef();
+    isMissing2 = !!chatRuntimeContext.serverHostConfig?.licenseServerConfig,
+    isMissing3 = !!manageLink && href !== recoverLink,
+    ref = React.useRef();
   MountEffectHook(() => {
     licenseKey2 || getAppStorage().del("INSTANCE_ID");
   });
   MountEffectHook(() => {
-    licenseKey2 ? I(true) : I(false);
+    licenseKey2 ? setFlag(true) : setFlag(false);
   });
   MountEffectHook(() => {
-    R("");
-    licenseKey2 ? I(true) : I(false);
-    _("");
+    setText("");
+    licenseKey2 ? setFlag(true) : setFlag(false);
+    setValue("");
     setTimeout(() => {
-      G.current?.focus();
+      ref.current?.focus();
     }, 700);
   });
   React.useEffect(() => {
-    _(licenseKey2);
+    setValue(licenseKey2);
   }, [licenseKey2]);
-  let q = async () => {
-    if ("" === S) {
+  let handleClick = async () => {
+    if ("" === value) {
       setLicenseKey2("");
       onActivated?.();
       return;
     }
     try {
-      A(true);
-      R("");
-      let e = (e) => (e || "").trim().toUpperCase(),
-        l = e(S) !== e(licenseKey2),
-        i = await handleKeyAsNewDevice({
-          key: S,
-          asNewDevice: l,
+      setIsDisabled(true);
+      setText("");
+      let callback = (value2) => (value2 || "").trim().toUpperCase(),
+        matches = callback(value) !== callback(licenseKey2),
+        handleKeyAsNewDeviceResult = await handleKeyAsNewDevice({
+          key: value,
+          asNewDevice: matches,
         });
-      if (i.status >= 500) {
-        await i.text();
-        R(
+      if (handleKeyAsNewDeviceResult.status >= 500) {
+        await handleKeyAsNewDeviceResult.text();
+        setText(
           CoreI18n._({
             id: "0O2epA",
           }),
         );
-        A(false);
+        setIsDisabled(false);
         return;
       }
-      if (i.status >= 400) {
-        let e = await i.json();
-        if (e.deviceUnlinked) {
-          e.userMessage
-            ? R(
+      if (handleKeyAsNewDeviceResult.status >= 400) {
+        let data = await handleKeyAsNewDeviceResult.json();
+        if (data.deviceUnlinked) {
+          data.userMessage
+            ? setText(
                 handleI18nMessage({
                   i18n,
-                  message: e.userMessage,
+                  message: data.userMessage,
                 }),
               )
-            : R(
+            : setText(
                 CoreI18n._({
                   id: "XvQUAU",
                 }),
               );
-          l || (await verifyLicenseKey(licenseKey2));
-          A(false);
+          matches || (await verifyLicenseKey(licenseKey2));
+          setIsDisabled(false);
           return;
         }
-        if (e.limitReached) {
-          R(
+        if (data.limitReached) {
+          setText(
             <div className="text-start flex flex-col gap-2">
               <div>
                 <Trans id="cTdBYz" />
@@ -128,7 +132,7 @@ function LinkedDeviceManagement({
                   <Trans
                     id="XNLbke"
                     values={{
-                      0: e.activationLimit,
+                      0: data.activationLimit,
                     }}
                   />
                 </div>
@@ -136,68 +140,63 @@ function LinkedDeviceManagement({
                   <Trans
                     id="gj6qzs"
                     values={{
-                      0: e.activationUsage,
+                      0: data.activationUsage,
                     }}
                   />
                 </div>
               </div>
               <div>
-                <a
-                  data-element-id="settings-license-unlink-devices-link"
+                <SettingsLicenseUnlinkDevicesLink
                   href={`${getIndividualAppUrl()}/license-manager`}
                   target="_blank"
-                  className="font-semibold underline"
                 >
                   <Trans id="r0TY50" />
-                </a>
+                </SettingsLicenseUnlinkDevicesLink>
               </div>
               <div>
                 <Trans id="yrJwaG" />{" "}
               </div>
               <div>
-                <a
-                  data-element-id="settings-license-faq-link"
-                  className="underline"
-                  href="https://www.typingmind.com/faqs"
-                >
+                <SettingsLicenseFaqLink href="https://www.typingmind.com/faqs">
                   <Trans id="vXqHoZ" />
-                </a>
+                </SettingsLicenseFaqLink>
               </div>
             </div>,
           );
-          A(false);
+          setIsDisabled(false);
           return;
         }
-        R(
+        setText(
           handleI18nMessage({
             i18n,
-            message: e.userMessage,
-          }) || i18n._(y),
+            message: data.userMessage,
+          }) || i18n._(messageFWsBTs2),
         );
-        A(false);
+        setIsDisabled(false);
         return;
       }
-      if (!i.ok) {
-        R(i18n._(y));
-        A(false);
+      if (!handleKeyAsNewDeviceResult.ok) {
+        setText(i18n._(messageFWsBTs2));
+        setIsDisabled(false);
         return;
       }
-      let r = await i.json();
-      r.instanceID && (await getAppStorage().set("INSTANCE_ID", r.instanceID));
-      await verifyLicenseKey(S);
-      setLicenseKey2(S);
-      I(true);
+      let data2 = await handleKeyAsNewDeviceResult.json();
+      data2.instanceID &&
+        (await getAppStorage().set("INSTANCE_ID", data2.instanceID));
+      await verifyLicenseKey(value);
+      setLicenseKey2(value);
+      setFlag(true);
       onActivated?.();
       onLicenseKeyActivated?.();
     } catch (error) {
       console.error(error);
-      R(i18n._(y));
+      setText(i18n._(messageFWsBTs2));
     }
-    A(false);
+    setIsDisabled(false);
   };
   return (
     <div className="max-w-lg">
-      {T ? null : (
+      {flag ? null : (
         <p className={`mt-0.5 ${MUTED_TEXT_CLASS}`}>
           <Trans id="sevoZH" />
         </p>
@@ -214,12 +213,10 @@ function LinkedDeviceManagement({
                 components={{
                   0: <br />,
                   1: (
-                    <a
-                      data-element-id="settings-license-limit-manager-link"
-                      href={D}
+                    <SettingsLicenseLimitManagerLink
+                      href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold underline"
                     />
                   ),
                 }}
@@ -247,7 +244,7 @@ function LinkedDeviceManagement({
         </div>
       ) : null}
       <div className={`mt-4 ${DISABLED_FIELDS_CLASS}`}>
-        {T ? (
+        {flag ? (
           <div className="flex items-center gap-3 h-11 px-4 rounded-xl bg-slate-100 dark:bg-white/10 text-base text-slate-900 dark:text-white">
             <span className="grow truncate">
               ••••••••••••{licenseKey2.slice(-4)}
@@ -255,10 +252,10 @@ function LinkedDeviceManagement({
             <button
               data-element-id="settings-license-change-key-button"
               onClick={() => {
-                I(false);
-                _("");
+                setFlag(false);
+                setValue("");
                 setTimeout(() => {
-                  G.current?.focus();
+                  ref.current?.focus();
                 }, 100);
               }}
               className={LINK_BUTTON_CLASS}
@@ -269,28 +266,28 @@ function LinkedDeviceManagement({
         ) : (
           <StyledTextInput
             data-element-id="settings-license-key-input"
-            ref={G}
-            disabled={L}
+            ref={ref}
+            disabled={isDisabled}
             aria-label={CoreI18n._({
               id: "x2eJEV",
             })}
             placeholder={CoreI18n._({
               id: "j_jUA8",
             })}
-            value={S}
-            onChange={(e) => _(e.target.value)}
-            onKeyDown={(e) => {
-              if ("Enter" === e.key) {
-                if (!(S && S.startsWith("sk-"))) {
-                  e.preventDefault();
-                  q();
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            onKeyDown={(event) => {
+              if ("Enter" === event.key) {
+                if (!(value && value.startsWith("sk-"))) {
+                  event.preventDefault();
+                  handleClick();
                 }
               }
             }}
           />
         )}
       </div>
-      {T && licenseKey2 && !z ? (
+      {flag && licenseKey2 && !isMissing2 ? (
         <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
           <a
             data-element-id="settings-license-replace-key-link"
@@ -303,15 +300,15 @@ function LinkedDeviceManagement({
           </a>
         </p>
       ) : null}
-      {E ? (
+      {text ? (
         <div
           className="mt-1.5 text-sm text-red-600 dark:text-red-400"
           role="alert"
         >
-          {E}
+          {text}
         </div>
       ) : null}
-      {S && S.startsWith("sk-") ? (
+      {value && value.startsWith("sk-") ? (
         <p
           className="mt-1.5 text-sm text-red-600 dark:text-red-400"
           role="alert"
@@ -319,7 +316,7 @@ function LinkedDeviceManagement({
           <Trans id="vVD6Dy" />
         </p>
       ) : null}
-      {T ? null : (
+      {flag ? null : (
         <ReactJsxRuntime.Fragment>
           <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
             <Trans
@@ -342,7 +339,7 @@ function LinkedDeviceManagement({
             <a
               data-element-id="settings-license-recover-link"
               className={LINK_BUTTON_CLASS}
-              href={U}
+              href={recoverLink}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -353,10 +350,12 @@ function LinkedDeviceManagement({
             <ThemedButton
               data-element-id="settings-license-activate-button"
               size="compact"
-              disabled={L || !S || (S && S.startsWith("sk-"))}
-              onClick={q}
+              disabled={
+                isDisabled || !value || (value && value.startsWith("sk-"))
+              }
+              onClick={handleClick}
             >
-              {L ? (
+              {isDisabled ? (
                 <LoadingSpinner className="w-4 h-4" />
               ) : (
                 <CheckIcon className="w-4 h-4" />
@@ -382,9 +381,9 @@ function LinkedDeviceManagement({
         </div>
       ) : null}
       <div>
-        {T || W ? (
+        {flag || isMissing3 ? (
           <div className="mt-4 flex flex-wrap gap-2">
-            {T ? (
+            {flag ? (
               <ThemedButton
                 data-element-id="settings-license-buy-button"
                 theme="slate"
@@ -394,7 +393,9 @@ function LinkedDeviceManagement({
                   onBuyOrUpgrade?.();
                 }}
               >
-                <span>{H ? <Trans id="BPeRNf" /> : <Trans id="FfwaxB" />}</span>
+                <span>
+                  {isMissing ? <Trans id="BPeRNf" /> : <Trans id="FfwaxB" />}
+                </span>
               </ThemedButton>
             ) : null}
             <ThemedButton
@@ -405,7 +406,7 @@ function LinkedDeviceManagement({
               className="flex-1 whitespace-nowrap"
               target="_blank"
               rel="noopener noreferrer"
-              href={D}
+              href={href}
             >
               <span>
                 <Trans id="Lmb4Pc" />
@@ -420,5 +421,5 @@ function LinkedDeviceManagement({
     </div>
   );
 }
-export { useLicenseKey, u, LoadingSpinnerApi };
+export { useLicenseKey, messageFWsBTs, LoadingSpinnerApi };
 export { LinkedDeviceManagement };

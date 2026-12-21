@@ -6,9 +6,9 @@ Progress log for the hand naming of generated export names (`Module_X` style).
 
 | Item | Count |
 |---|---|
-| Exports hand-named from definitions and call sites (`scripts/export-names.json`) | 828 in 115 files |
+| Exports hand-named from definitions and call sites (`scripts/export-names.json`) | 892 in 120 files |
 | Icon components named by looking at the drawn shape (`scripts/icon-names.json`) | 84 in 27 files |
-| Generated-looking bindings and export keys left in the tree (uncertain, internal constants, importer aliases) | 81 |
+| Generated-looking bindings and export keys left in the tree (uncertain, internal constants, importer aliases) | 32 |
 
 Translation ids (`<Trans id="Ank_43" />`) look like generated names but are catalogue keys. They are never renamed. The numbers above are counted from the tree by `scripts/export-names-doc.mjs`.
 
@@ -35,27 +35,12 @@ Translation ids (`<Trans id="Ank_43" />`) look like generated names but are cata
 - Minified single-letter locals inside functions, member uses of `Api`/`SectionN` objects, and `(0, obj.fn)()` indirect callees were not renamed.
 - Generic numbered `...View<N>` exports: a recount found 0 matching exports in the trial tree, so there was nothing to do in that pass.
 
-## Not named (81)
+## Not named (32)
 
 | File | Binding | Uses |
 |---|---|---|
 | Account.jsx | `export key ts (local trackVercelEvent)` | 0 |
-| Account.jsx | `short export eC` | 0 |
-| Account.jsx | `short export ef` | 0 |
-| Account.jsx | `short export eh` | 0 |
-| Account.jsx | `short export ep` | 0 |
-| Account.jsx | `short export es` | 0 |
-| Account.jsx | `short export eT` | 0 |
-| Account.jsx | `short export ew` | 0 |
-| Account.jsx | `short export tn` | 0 |
-| Account.jsx | `short export to` | 0 |
-| account/LinkedDeviceManagement.jsx | `short export u` | 0 |
-| Agents.jsx | `short export sh` | 0 |
 | Agents.jsx | `short export sx` | 0 |
-| Agents.jsx | `short export tE` | 0 |
-| Agents.jsx | `short export tL` | 0 |
-| Agents.jsx | `short export tO` | 0 |
-| Agents.jsx | `short export tS` | 0 |
 | agents/MemoryCommandRuntime.jsx | `export key c (local getMemoryTitleAndDescription)` | 0 |
 | agents/MemoryCommandRuntime.jsx | `export key f (local filterMemoriesByScopes)` | 0 |
 | agents/MemoryCommandRuntime.jsx | `MemoryCommandRuntime_$` | 1 |
@@ -63,61 +48,27 @@ Translation ids (`<Trans id="Ank_43" />`) look like generated names but are cata
 | agents/MemoryCommandRuntime.jsx | `MemoryCommandRuntime_T` | 1 |
 | agents/SkillArchiveUtilities.jsx | `export key k (local SIGN_IN_REQUIRED_CODE)` | 0 |
 | audio/SpeechPlayer.jsx | `export key u (local useClampedSpeechVolume)` | 0 |
-| audio/SpeechPlayer.jsx | `short export x` | 1 |
 | Canvas.jsx | `short export uc` | 0 |
 | chat/ArtifactCardsAndSearchSources.jsx | `short export u` | 0 |
-| chat/ChatFilesPanel.jsx | `short export U` | 0 |
 | chat/ContextWindowTruncation.jsx | `short export _` | 1 |
-| ChatPage.jsx | `short export ar` | 0 |
 | ChatPage.jsx | `short export c$` | 0 |
-| ChatPage.jsx | `short export dG` | 0 |
-| ChatPage.jsx | `short export dQ` | 0 |
-| ChatPage.jsx | `short export eO` | 0 |
-| ChatPage.jsx | `short export h3` | 0 |
-| ChatPage.jsx | `short export hq` | 0 |
-| ChatPage.jsx | `short export im` | 0 |
-| ChatPage.jsx | `short export mn` | 0 |
-| ChatPage.jsx | `short export mO` | 0 |
-| ChatPage.jsx | `short export o$` | 0 |
-| ChatPage.jsx | `short export o8` | 0 |
-| ChatPage.jsx | `short export oy` | 0 |
 | ChatPage.jsx | `short export p$` | 0 |
-| ChatPage.jsx | `short export pd` | 0 |
-| ChatPage.jsx | `short export pw` | 0 |
-| ChatPage.jsx | `short export tA` | 0 |
 | ChatPage.jsx | `short export tW` | 0 |
-| ChatPage.jsx | `short export xY` | 0 |
-| ChatUtilities.jsx | `ChatUtilities_E` | 1 |
-| ChatUtilities.jsx | `export key _3 (local rC)` | 1 |
+| ChatUtilities.jsx | `export key _3 (local assertNoInfiniteLoop)` | 1 |
 | ChatUtilities.jsx | `export key e3 (local SYNC_SECTIONS)` | 0 |
 | ChatUtilities.jsx | `export key e7 (local roundTokenUsage)` | 0 |
 | ChatUtilities.jsx | `export key rY (local countUserChats)` | 0 |
 | ChatUtilities.jsx | `export key tk (local migrateUserProfileAPIKeys)` | 0 |
-| i18n/AccountLocaleAndAuthIcons.jsx | `export key _ (local d)` | 1 |
+| i18n/AccountLocaleAndAuthIcons.jsx | `export key _ (local saveAccountLocale)` | 1 |
 | icons/ReactIconsStrokePack.jsx | `ReactIconsStrokePack_O` | 3 |
 | MessageContent.jsx | `export key eb (local isMessageIncomplete)` | 0 |
-| MessageContent.jsx | `short export ez` | 0 |
-| Models.jsx | `short export eE` | 0 |
-| Models.jsx | `short export O` | 0 |
-| Plugins.jsx | `short export td` | 0 |
 | plugins/OAuthClient.jsx | `export key f (local OAuthRefreshTokenError)` | 0 |
-| plugins/PluginOAuthAuthentication.jsx | `short export j` | 0 |
 | ProviderCatalog.jsx | `export key R (local MODEL_CATALOG)` | 0 |
-| providers/ClaudeRequestAdapter.jsx | `short export A` | 0 |
-| providers/ClaudeRequestAdapter.jsx | `short export v` | 0 |
 | providers/OpenAIChatCompletionsAdapter.jsx | `export key C (local mergeByName)` | 0 |
 | providers/OpenAIChatCompletionsAdapter.jsx | `export key D (local resolveProviderTools)` | 0 |
 | providers/OpenAIChatCompletionsAdapter.jsx | `export key g (local omitAnimatedGifImage)` | 0 |
 | providers/OpenAIChatCompletionsAdapter.jsx | `short export _` | 1 |
 | providers/UsageLimitUtilities.jsx | `UsageLimitUtilities_w` | 3 |
-| ProviderSettings.jsx | `short export U` | 0 |
-| Recording.jsx | `short export A` | 0 |
-| Recording.jsx | `short export j` | 0 |
-| Recording.jsx | `short export P` | 0 |
-| SettingsPanel.jsx | `short export e7` | 0 |
-| SettingsPanel.jsx | `short export eO` | 0 |
-| SettingsPanel.jsx | `short export eR` | 0 |
-| SettingsPanel.jsx | `short export tS` | 0 |
 | Toolbox.jsx | `export key A (local isAnonymousCloudUser)` | 0 |
 | Toolbox.jsx | `Toolbox_W` | 3 |
 
@@ -131,28 +82,44 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `Account_$` to `XSocialIcon`
 - `Account_e` to `CheckCircleIcon`
 - `Account_i` to `KeyIcon`
+- `e_` to `getSubscriptionItemProduct`
 - `ea` to `defaultCloudFilesSection`
 - `eA` to `getSubscriptionItemCurrency`
+- `eC` to `messageFWsBTs4`
+- `ef` to `messageWR9573`
+- `eh` to `messageFWsBTs2`
 - `ek` to `formatPaddleAmount`
 - `eL` to `getSubscriptionItemAmount`
 - `eM` to `syncOptionSections`
 - `eO` to `formatStripeAmount`
+- `ep` to `messageB5sUkO`
+- `es` to `messageFWsBTs`
 - `eS` to `getCloudStoragePlanName`
+- `eT` to `messageFWsBTs5`
+- `ew` to `messageFWsBTs3`
 - `f` to `trackVercelEvent`
 - `L` to `planIntervalLabels`
 - `R` to `translateSubscriptionStatus`
 - `S` to `billingIntervalLabels`
 - `T` to `resolveI18nLocale`
 - `ta` to `referralBonusHardCapGB`
+- `tn` to `messageFWsBTs6`
+- `to` to `messageFWsBTs7`
 
 ### Agents.jsx
 
 - `e8` to `isRuleMissingUserTags`
 - `e9` to `resetEmptyExcludeRule`
+- `sh` to `messageFWsBTs3`
+- `sx` to `joinClassNames`
 - `t3` to `emptyCreateButtonOptions`
+- `tE` to `messageFWsBTs2`
+- `tL` to `messageX2knav`
 - `tM` to `pickRandomAvatarUrl`
 - `tN` to `limitTimeUnits`
+- `tO` to `UsageLimitUtilitiesSectionAlias`
 - `tR` to `emptyAgentDefaults`
+- `tS` to `messageFWsBTs`
 - `tT` to `ADD_NEW_LIMIT_GROUP_OPTION`
 - `tw` to `limitRuleTypeOptions`
 
@@ -163,7 +130,9 @@ Key is the generated name or export key before naming. Names are behavioural gue
 
 ### Canvas.jsx
 
+- `u_` to `externalMarkdownValue`
 - `u0` to `logEditorError`
+- `uc` to `createImageNode`
 - `uG` to `$createCustomBlockNode`
 - `uK` to `toolbarCollapseClasses`
 - `um` to `canvasMarkdownTransformers`
@@ -174,6 +143,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 
 ### ChatPage.jsx
 
+- `a_` to `genericErrorMessage`
 - `a2` to `messageActionLabels`
 - `aE` to `getLoginErrorMessage`
 - `aF` to `CONNECTION_TRUST_DESTINATION_KEY`
@@ -181,11 +151,14 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `aJ` to `useShortcutRenderer`
 - `ak` to `GOOGLE_LOGIN_ERROR_PARAM`
 - `aP` to `requestLoginOptions`
+- `ar` to `messageFWsBTs2`
 - `aT` to `isUserCancelledError`
 - `av` to `MFA_EXPIRED_ERRORS`
 - `aV` to `keyCodeToKey`
 - `ay` to `loginFailedMessage`
 - `az` to `organizationLoginFailedMessage`
+- `c_` to `joinClassNamesAlias`
+- `c$` to `useChatUniqeTags`
 - `c9` to `joinClassNames5`
 - `cA` to `folderCollisionDetection`
 - `cc` to `IMPORT_STEP_PREPARING`
@@ -202,18 +175,23 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `dC` to `feedbackSupportItems`
 - `dD` to `initialSyncProgress`
 - `de` to `getAttachmentFiles`
+- `dG` to `messageM9_tAq`
 - `dj` to `skeletonBlockClasses`
+- `dQ` to `messageFWsBTs4`
 - `dR` to `visibleSyncPhases`
 - `ds` to `composerActionButtonClasses`
 - `dt` to `mergeIntoMessageField`
 - `dU` to `syncPhaseOrder`
 - `eA` to `testimonialBadgeSources`
 - `eI` to `testimonialSourceLogos`
+- `eO` to `messageFWsBTs`
 - `eP` to `testimonialSourceColorClasses`
 - `er` to `reviewRatings`
 - `es` to `pricingLocaleMap`
+- `h_` to `jsCookie`
 - `h1` to `languageSwitcherToneClasses`
 - `h2` to `dropdownAnchorClasses`
+- `h3` to `iconEntries`
 - `h8` to `footerToolLinks`
 - `h9` to `footerBlogLinks`
 - `hA` to `removeActivityListeners`
@@ -225,10 +203,12 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `hM` to `runContextualHandler`
 - `hn` to `localeNativeNames`
 - `hP` to `createDebouncedTrigger`
+- `hq` to `spreadValues`
 - `hS` to `isMobileDevice`
 - `hw` to `workspaceTabTextOverrides`
 - `iA` to `thinkingEffortOptions`
 - `iK` to `hasRoomForSidePanel`
+- `im` to `messageFWsBTs3`
 - `iy` to `closestKatexElement`
 - `l9` to `EMPTY_MODEL_IDS`
 - `lJ` to `compactMessageActions`
@@ -238,7 +218,9 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `mI` to `changelogLabelMessages`
 - `ml` to `guidePagePatterns`
 - `mM` to `changelogLabelClasses`
+- `mn` to `messageFWsBTs5`
 - `mo` to `DYNAMIC_ROUTE_SEGMENT_PATTERN`
+- `mO` to `messageMLMCnb`
 - `mP` to `changelogSkeletonRows`
 - `mY` to `fetchChangelogFeed`
 - `mz` to `CHANGELOG_URL`
@@ -249,17 +231,24 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `nR` to `formatTokenCount`
 - `nt` to `emptyEstimatedCost`
 - `nu` to `dynamicContextSourceLabels`
+- `o$` to `useSideChatSettings`
+- `o8` to `getTextOrContent`
 - `ol` to `getEnabledPlugins`
 - `or` to `getPresetPlugins`
 - `ow` to `joinClassNames4`
+- `oy` to `messageX2knav`
+- `p$` to `useSidebarColorHue`
+- `pd` to `messageFWsBTs7`
 - `pf` to `landingBenefitMessages`
 - `pl` to `hiddenToolCallStates`
 - `pp` to `landingHeroGradient`
+- `pw` to `messageUuSE9q`
 - `py` to `sleep`
 - `r5` to `ChatUploadError`
 - `sE` to `joinClassNames2`
 - `si` to `smallLabelClasses`
 - `sr` to `iconButtonClasses`
+- `tA` to `messageAskSmK`
 - `tb` to `readStoredAbVariant`
 - `tf` to `AB_LANDING_CTA_KEY`
 - `tg` to `AB_PRICING_TIERS_KEY`
@@ -267,6 +256,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `tM` to `paidLicensePlans`
 - `tN` to `PRICING_TOOLTIP_ID`
 - `tS` to `licenseComparisonRows`
+- `tW` to `joinClassNames`
 - `U` to `TipSlot`
 - `uc` to `SORT_RECENT_FIRST`
 - `uE` to `sortChatsBySelectedOption`
@@ -287,6 +277,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `xP` to `landingCustomerLogos`
 - `xs` to `footerCaseStudyLinks`
 - `xW` to `DATA_URL_PATTERN`
+- `xY` to `messageFWsBTs6`
 
 ### ChatStorage.jsx
 
@@ -384,7 +375,9 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `QS` to `formatTokenCount`
 - `r` to `PLUGIN_TYPE_SKILL`
 - `r1` to `appendTextToMessage`
+- `rC` to `assertNoInfiniteLoop`
 - `rg` to `DEFAULT_SPEECH_SETTINGS`
+- `rr` to `getPluginResponseData`
 - `RW` to `isSafariBrowser`
 - `rZ` to `DATA_TYPE_LABEL_MESSAGES`
 - `s` to `SKILL_RUNTIME_ID`
@@ -476,6 +469,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `em` to `createPrefixedUrlKey`
 - `es` to `joinClassNames`
 - `ey` to `getTruncationReason`
+- `ez` to `messageLkE00_`
 - `F` to `hasTextContent`
 - `I` to `hasVisibleContent`
 - `j` to `hasReasoningContent`
@@ -494,9 +488,11 @@ Key is the generated name or export key before naming. Names are behavioural gue
 
 - `D` to `modelInputClasses`
 - `E` to `modelSectionHeadingClasses`
+- `eE` to `messageFWsBTs2`
 - `ej` to `detailEditButtonClasses`
 - `I` to `SAMPLE_PDF_DATA_URL`
 - `L` to `mapOpenRouterModel`
+- `O` to `messageFWsBTs`
 - `P` to `formLabelClasses`
 - `T` to `defaultApiEndpoints`
 - `U` to `customParamTypeOptions`
@@ -513,6 +509,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `f` to `httpMethodOptions`
 - `H` to `oauthBodyFormatOptions`
 - `j` to `requestBodyFormatOptions`
+- `td` to `messageFWsBTs`
 - `z` to `pluginFunctionTypeOptions`
 
 ### ProviderCatalog.jsx
@@ -537,6 +534,13 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `P` to `apiSettingTextMessages`
 - `R` to `API_KEY_USED_FOR_PATTERN`
 - `T` to `API_ENDPOINT_USED_FOR_PATTERN`
+- `U` to `messageM_zVUp`
+
+### Recording.jsx
+
+- `A` to `messageFWsBTs2`
+- `j` to `messageFWsBTs`
+- `P` to `messageFWsBTs3`
 
 ### Session.jsx
 
@@ -557,11 +561,15 @@ Key is the generated name or export key before naming. Names are behavioural gue
 ### SettingsPanel.jsx
 
 - `e3` to `DELETE_ALL_CONFIRM_TEXT`
+- `e7` to `message_nDSZq`
+- `eO` to `SettingsPanelIcon`
 - `eQ` to `ZipBatchWriter`
+- `eR` to `LinguiCoreAlias`
 - `et` to `mcpServersConfigExample`
 - `tE` to `adminTableHeaderClasses`
 - `tj` to `exportSectionOptions`
 - `tk` to `KEYBOARD_SHORTCUT_LETTERS`
+- `tS` to `messageFWsBTs`
 - `tv` to `exportSectionDataGroups`
 - `ty` to `collectBlobEntries`
 
@@ -610,6 +618,10 @@ Key is the generated name or export key before naming. Names are behavioural gue
 
 - `HostedUserProvider_U` to `HostedUserProvider`
 - `HostedUserProvider_y` to `useHostedUser`
+
+### account/LinkedDeviceManagement.jsx
+
+- `u` to `messageFWsBTs`
 
 ### account/MfaRecoveryCodesPanel.jsx
 
@@ -723,6 +735,10 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `AttachmentPromptFormatter_Y` to `buildAttachmentsPrompt`
 - `s` to `formatAttachmentDescription`
 
+### attachments/AttachmentTextExtraction.jsx
+
+- `x` to `parseAttachmentWithCache`
+
 ### attachments/DocumentUploadAndTextInput.jsx
 
 - `f` to `DocumentUploadAndTextInput`
@@ -774,6 +790,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `i` to `speechRequestQueue`
 - `SpeechPlayer_Z` to `DEFAULT_SPEECH_VOLUME`
 - `U` to `useClampedSpeechVolume`
+- `x` to `messageFWsBTs`
 
 ### chat/ArtifactCardsAndSearchSources.jsx
 
@@ -783,6 +800,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `ArtifactCardsAndSearchSources_f5` to `ToolCodeBlock`
 - `f` to `ArtifactErrorBoundary`
 - `m` to `getHostname`
+- `u` to `joinClassNames`
 
 ### chat/AttachmentAndImageViewer.jsx
 
@@ -808,6 +826,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `I` to `isMediaMimeType`
 - `L` to `VIEW_GRID`
 - `S` to `toTimestamp`
+- `U` to `messageFWsBTs`
 
 ### chat/ChatGenerationEvents.jsx
 
@@ -859,6 +878,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 
 ### i18n/AccountLocaleAndAuthIcons.jsx
 
+- `d` to `saveAccountLocale`
 - `e` to `setLocaleCookie`
 - `n` to `changeLocale`
 
@@ -1045,13 +1065,22 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `PluginDetailsAndSettings_f2` to `PluginSkillInstructions`
 - `PluginDetailsAndSettings_f3` to `PluginSkillOverview`
 
+### plugins/PluginOAuthAuthentication.jsx
+
+- `j` to `messageLkE00_`
+
 ### plugins/PluginOAuthCredentialsForm.jsx
 
 - `b` to `documentFormatFeatures`
 - `PluginOAuthCredentialsForm_f2` to `PluginOverview`
 
+### plugins/PluginVariableInterpolation.jsx
+
+- `o` to `interpolatePluginVariables`
+
 ### providers/ClaudeRequestAdapter.jsx
 
+- `A` to `mergeTextContentsWithCitations`
 - `ClaudeRequestAdapter_G` to `sortToolDefinitions`
 - `ClaudeRequestAdapter_Y` to `parseGeminiCandidates`
 - `E` to `transformAnthropicCodeExecution`
@@ -1060,6 +1089,7 @@ Key is the generated name or export key before naming. Names are behavioural gue
 - `N` to `resolveMetaBlobText`
 - `S` to `claudeNetworkErrorMessage`
 - `U` to `documentMimeTypes`
+- `v` to `buildAnthropicWebSearchCalls`
 - `x` to `claudeParameterDefinitions`
 
 ### providers/EndpointReachabilityCheck.jsx

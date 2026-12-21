@@ -30,15 +30,17 @@ import { joinClassNames, isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { ArtifactsPanelViewInChatButton } from "../components/buttons/ArtifactsPanelViewInChatButton.jsx";
 let ArtifactsPanelApi;
-let w = ["image_generation_via_dalle_3"];
-let j = joinClassNames(
+let items = ["image_generation_via_dalle_3"];
+let joinClassNamesResult = joinClassNames(
   BUTTON_BASE_CLASS,
   "w-9 text-slate-900 dark:text-white aria-disabled:opacity-30 aria-disabled:cursor-default aria-disabled:hover:bg-transparent",
 );
-let k = (e, a) =>
-  e?.title ||
-  a.name ||
+let callback = (value, value2) =>
+  value?.title ||
+  value2.name ||
   i18n._({
     id: "xdkqLV",
   });
@@ -52,54 +54,54 @@ function ArtifactsPanel({
   onShareArtifact,
   isExampleChat = false,
 }) {
-  let P = useChatRuntimeContext(),
-    T = !isExampleChat && !P.userCanUse("artifacts"),
-    I = React.useMemo(
+  let chatRuntimeContext = useChatRuntimeContext(),
+    isMissing = !isExampleChat && !chatRuntimeContext.userCanUse("artifacts"),
+    components = React.useMemo(
       () =>
         MessageRenderingView({
           showOpenInCodePen: isChatFeatureEnabled(
             "openInCodePen",
-            P.serverHostConfig?.chatFeatures,
+            chatRuntimeContext.serverHostConfig?.chatFeatures,
           ),
         }),
-      [P],
+      [chatRuntimeContext],
     ),
-    O = PluginIdentity(selectedArtifact),
-    M = React.useMemo(
-      () => artifactsGroupsMap.get(O) || [],
-      [artifactsGroupsMap, O],
+    PluginIdentityResult = PluginIdentity(selectedArtifact),
+    items2 = React.useMemo(
+      () => artifactsGroupsMap.get(PluginIdentityResult) || [],
+      [artifactsGroupsMap, PluginIdentityResult],
     ),
-    F = M.findIndex((e) => e.uuid === selectedArtifact.uuid),
-    K = React.useCallback(
-      (a) => {
-        for (let t of a) {
-          let a = toolInfoLookup(t?.name);
-          if (a) return a;
+    index = items2.findIndex((item) => item.uuid === selectedArtifact.uuid),
+    callback2 = React.useCallback(
+      (items3) => {
+        for (let item of items3) {
+          let toolInfoLookupResult = toolInfoLookup(item?.name);
+          if (toolInfoLookupResult) return toolInfoLookupResult;
         }
       },
       [toolInfoLookup],
     ),
-    z = React.useMemo(
+    items4 = React.useMemo(
       () =>
-        Array.from(artifactsGroupsMap.entries()).flatMap(([e, a]) => {
-          let t = K(a);
-          if (t?.hideUsageInUserConversation) return [];
-          let n = a[a.length - 1];
+        Array.from(artifactsGroupsMap.entries()).flatMap(([value, list]) => {
+          let value2 = callback2(list);
+          if (value2?.hideUsageInUserConversation) return [];
+          let listEntry = list[list.length - 1];
           return [
             {
-              groupKey: e,
-              latestArtifactUUID: n.uuid,
-              label: k(t, n),
+              groupKey: value,
+              latestArtifactUUID: listEntry.uuid,
+              label: callback(value2, listEntry),
             },
           ];
         }),
-      [artifactsGroupsMap, K],
+      [artifactsGroupsMap, callback2],
     ),
-    L = React.useMemo(() => K(M), [M, K]),
-    H = React.useMemo(
+    value3 = React.useMemo(() => callback2(items2), [items2, callback2]),
+    value4 = React.useMemo(
       () =>
         (({ message, title } = {}) => {
-          var t;
+          var object;
           if (
             !(
               "object" == typeof message &&
@@ -111,31 +113,35 @@ function ArtifactsPanel({
             )
           )
             return null;
-          let n = message.pluginResponse || {},
-            s =
-              "string" == typeof (t = n.data) && t
-                ? t
-                : t && "object" == typeof t && "string" == typeof t.source
-                  ? t.source
+          let pluginResponse = message.pluginResponse || {},
+            source =
+              "string" == typeof (object = pluginResponse.data) && object
+                ? object
+                : object &&
+                    "object" == typeof object &&
+                    "string" == typeof object.source
+                  ? object.source
                   : null;
-          return s
+          return source
             ? {
-                source: s,
+                source: source,
                 inputParams:
-                  n.inputParams ||
-                  ("object" == typeof n.data ? n.data?.inputParams : null) ||
+                  pluginResponse.inputParams ||
+                  ("object" == typeof pluginResponse.data
+                    ? pluginResponse.data?.inputParams
+                    : null) ||
                   null,
                 title: title || "Artifact",
               }
             : null;
         })({
           message: selectedArtifact,
-          title: L?.title,
+          title: value3?.title,
         }),
-      [selectedArtifact, L],
+      [selectedArtifact, value3],
     );
-  if (-1 === F) return null;
-  let S = L?.hideUsageInUserConversation ? null : (
+  if (-1 === index) return null;
+  let value5 = value3?.hideUsageInUserConversation ? null : (
       <Menu as="div" className="antialiased sm:relative z-30 min-w-0">
         <MenuButton
           data-element-id="artifacts-panel-group-menu-button"
@@ -146,7 +152,7 @@ function ArtifactsPanel({
           )}
         >
           <span className="block font-semibold text-sm truncate min-w-0">
-            {k(L, selectedArtifact)}
+            {callback(value3, selectedArtifact)}
           </span>
           <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
         </MenuButton>
@@ -164,27 +170,29 @@ function ArtifactsPanel({
             modal={false}
             className="absolute max-h-[calc(100svh-100px)] overflow-auto start-4 end-4 sm:end-auto sm:start-0 z-10 mt-2 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
           >
-            {z.map((e) => {
-              let n = e.groupKey === O;
+            {items4.map((item) => {
+              let matches = item.groupKey === PluginIdentityResult;
               return (
-                <MenuItem key={e.groupKey}>
+                <MenuItem key={item.groupKey}>
                   <button
                     data-element-id="artifacts-panel-group-menu-item"
-                    data-element-key={e.groupKey}
+                    data-element-key={item.groupKey}
                     type="button"
-                    aria-current={n ? "true" : void 0}
+                    aria-current={matches ? "true" : void 0}
                     className={joinClassNames(
                       MENU_ITEM_CLASS,
-                      n ? "font-medium" : "",
+                      matches ? "font-medium" : "",
                     )}
                     onClick={() => {
-                      n || selectArtifact(e.latestArtifactUUID);
+                      matches || selectArtifact(item.latestArtifactUUID);
                     }}
                   >
                     <span className="block flex-1 whitespace-nowrap text-start">
-                      {e.label}
+                      {item.label}
                     </span>
-                    {n ? <CheckIcon className="w-4 h-4 shrink-0" /> : null}
+                    {matches ? (
+                      <CheckIcon className="w-4 h-4 shrink-0" />
+                    ) : null}
                   </button>
                 </MenuItem>
               );
@@ -193,12 +201,12 @@ function ArtifactsPanel({
         </Transition>
       </Menu>
     ),
-    E = F + 1,
-    Y = M.length,
-    Z = 1 === E,
-    B = E === Y,
-    D =
-      Y > 1 ? (
+    amount = index + 1,
+    length = items2.length,
+    matches2 = 1 === amount,
+    matches3 = amount === length,
+    value6 =
+      length > 1 ? (
         <div
           role="group"
           aria-label={i18n._({
@@ -212,10 +220,10 @@ function ArtifactsPanel({
             aria-label={i18n._({
               id: "N-Y6v8",
             })}
-            aria-disabled={Z}
-            className={j}
+            aria-disabled={matches2}
+            className={joinClassNamesResult}
             onClick={() => {
-              Z || selectArtifact(M[F - 1].uuid);
+              matches2 || selectArtifact(items2[index - 1].uuid);
             }}
           >
             <ChevronLeftIcon className="w-4 h-4 shrink-0" />
@@ -224,44 +232,44 @@ function ArtifactsPanel({
             aria-hidden="true"
             className="whitespace-nowrap text-sm tabular-nums text-slate-500 dark:text-slate-400"
           >
-            {E}
+            {amount}
             {" / "}
-            {Y}
+            {length}
           </span>
-          <span className="sr-only" aria-live="polite">
+          <ScreenReaderOnly aria-live="polite">
             {i18n._({
               id: "CnkKw1",
               values: {
-                versionNumber: E,
-                versionCount: Y,
+                versionNumber: amount,
+                versionCount: length,
               },
             })}
-          </span>
+          </ScreenReaderOnly>
           <button
             data-element-id="artifacts-panel-next-version-button"
             type="button"
             aria-label={i18n._({
               id: "YZ_zO_",
             })}
-            aria-disabled={B}
-            className={j}
+            aria-disabled={matches3}
+            className={joinClassNamesResult}
             onClick={() => {
-              B || selectArtifact(M[F + 1].uuid);
+              matches3 || selectArtifact(items2[index + 1].uuid);
             }}
           >
             <ChevronRightIcon className="w-4 h-4 shrink-0" />
           </button>
         </div>
       ) : null,
-    q =
-      S || D ? (
+    navbarItem =
+      value5 || value6 ? (
         <div className="flex min-w-0 items-center gap-1">
-          {S}
-          {D}
+          {value5}
+          {value6}
         </div>
       ) : null,
-    V = T && !w.includes(selectedArtifact.name),
-    $ = (
+    isMissing2 = isMissing && !items.includes(selectedArtifact.name),
+    navbarTrailingActions = (
       <button
         data-element-id="artifacts-panel-close-button"
         type="button"
@@ -287,14 +295,15 @@ function ArtifactsPanel({
           <ArtifactPreviewAndToolbar
             pluginName={selectedArtifact.name}
             data={{
-              source: H?.source || selectedArtifact.pluginResponse?.data,
+              source: value4?.source || selectedArtifact.pluginResponse?.data,
               options: selectedArtifact.pluginResponse?.options,
               inputParams:
-                H?.inputParams || selectedArtifact.pluginResponse?.inputParams,
+                value4?.inputParams ||
+                selectedArtifact.pluginResponse?.inputParams,
             }}
             contentHeight="max(400px, calc(100svh - 80px - var(--artifact-panel-top-padding, 0px)))"
-            navbarItem={q}
-            navbarTrailingActions={$}
+            navbarItem={navbarItem}
+            navbarTrailingActions={navbarTrailingActions}
             onUnpinArtifacts={onUnpinArtifacts}
             onShareArtifact={onShareArtifact}
           />
@@ -304,11 +313,11 @@ function ArtifactsPanel({
           <MathRenderer
             remarkPlugins={REMARK_PLUGINS}
             rehypePlugins={REHYPE_PLUGINS}
-            components={I}
+            components={components}
             contentHeight="max(400px, calc(100svh - 92px - var(--artifact-panel-top-padding, 0px)))"
             showNavbar={true}
-            navbarItem={q}
-            navbarTrailingActions={$}
+            navbarItem={navbarItem}
+            navbarTrailingActions={navbarTrailingActions}
             onUnpinArtifacts={onUnpinArtifacts}
           >
             {(
@@ -319,18 +328,14 @@ function ArtifactsPanel({
           </MathRenderer>
         ) : null}
       </div>
-      {V ? (
+      {isMissing2 ? (
         <div className="bg-white/20 dark:bg-black/20 backdrop-blur-sm absolute top-0 start-0 z-10 w-full h-full flex p-4 flex-col items-center justify-center gap-2 text-center">
           <div className="max-w-lg">
             <FeatureUpgradeNotice />
           </div>
-          <button
-            data-element-id="artifacts-panel-view-in-chat-button"
-            className="inline-flex justify-center rounded-md border border-transparent shadow-sm px-2 py-1 bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:text-sm"
-            onClick={onUnpinArtifacts}
-          >
+          <ArtifactsPanelViewInChatButton onClick={onUnpinArtifacts}>
             <Trans id="xZykeZ" />
-          </button>
+          </ArtifactsPanelViewInChatButton>
         </div>
       ) : null}
     </div>

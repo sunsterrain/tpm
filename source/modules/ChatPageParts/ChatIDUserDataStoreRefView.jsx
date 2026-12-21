@@ -10,47 +10,47 @@ export function ChatIDUserDataStoreRefView({
   systemCharacters,
   shouldScrollToMessage,
 }) {
-  let [i, r] = React.useState(void 0),
-    [l, o] = React.useState(void 0),
-    [d] = UserCharactersHook(null),
-    [c] = InstalledPluginsHook(null);
+  let [state, setState] = React.useState(void 0),
+    [state2, setState2] = React.useState(void 0),
+    [value] = UserCharactersHook(null),
+    [value2] = InstalledPluginsHook(null);
   React.useEffect(() => {
     (async () => {
       try {
-        let t = await userDataStoreRef.current.getChatData(chatID);
-        if (!t) return void r(null);
-        if (t.character) {
-          let e = [...(systemCharacters || []), ...(d || [])].find(
-            (e) => e.id === t.character.id,
+        let state3 = await userDataStoreRef.current.getChatData(chatID);
+        if (!state3) return void setState(null);
+        if (state3.character) {
+          let found = [...(systemCharacters || []), ...(value || [])].find(
+            (item) => item.id === state3.character.id,
           );
-          e && (t.character = e);
+          found && (state3.character = found);
         }
-        r(t);
+        setState(state3);
       } catch (error) {
-        r(null);
+        setState(null);
         console.error(error);
       }
     })();
-  }, [chatID, d]);
+  }, [chatID, value]);
   React.useEffect(() => {
-    null === d ||
-      (null !== c &&
-        o({
-          userCharacters: d,
-          installedPlugins: c,
+    null === value ||
+      (null !== value2 &&
+        setState2({
+          userCharacters: value,
+          installedPlugins: value2,
         }));
-  }, [d, c]);
-  let u = React.useMemo(() => {
-    let e = history.state?.search?.trim();
-    return i && e && shouldScrollToMessage
-      ? findSearchMatchInChat(i, createSearchRegex(e))
+  }, [value, value2]);
+  let value3 = React.useMemo(() => {
+    let trimmed = history.state?.search?.trim();
+    return state && trimmed && shouldScrollToMessage
+      ? findSearchMatchInChat(state, createSearchRegex(trimmed))
       : null;
-  }, [i, shouldScrollToMessage]);
-  return void 0 === i || void 0 === l
+  }, [state, shouldScrollToMessage]);
+  return void 0 === state || void 0 === state2
     ? null
     : children({
-        preloadChatData: i,
-        preloadUserData: l,
-        searchTarget: u,
+        preloadChatData: state,
+        preloadUserData: state2,
+        searchTarget: value3,
       });
 }

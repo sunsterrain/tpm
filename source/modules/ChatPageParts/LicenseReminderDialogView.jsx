@@ -4,30 +4,32 @@ import { AppDialog } from "../Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { LicensePricing } from "./LicensePricing.jsx";
+import { RedText } from "../components/text/Text.jsx";
+import { LicenseReminderLaterButton } from "../components/buttons/LicenseReminderLaterButton.jsx";
 export function LicenseReminderDialogView({
   open,
   setOpen,
   setOpenLicenseKey,
   setOpenBuy,
 }) {
-  let [n, i] = React.useState(5),
-    r = useChatRuntimeContext();
+  let [count, setCount] = React.useState(5),
+    chatRuntimeContext = useChatRuntimeContext();
   React.useEffect(() => {
-    open && l();
+    open && callback();
   }, [open]);
-  let l = async () => {
-    for (let e = 10; e >= 0; e--) {
-      i(e);
-      await new Promise((e) => setTimeout(e, 1e3));
+  let callback = async () => {
+    for (let index = 10; index >= 0; index--) {
+      setCount(index);
+      await new Promise((resolve) => setTimeout(resolve, 1e3));
     }
   };
-  return r?.serverHostConfig?.managed ? null : (
+  return chatRuntimeContext?.serverHostConfig?.managed ? null : (
     <AppDialog
       data-element-id="license-reminder-dialog"
       max={true}
       open={open}
-      setOpen={(e) => {
-        0 === n && setOpen(e);
+      setOpen={(open2) => {
+        0 === count && setOpen(open2);
       }}
       showCloseButton={false}
     >
@@ -39,7 +41,7 @@ export function LicenseReminderDialogView({
           <Trans
             id="Ny0rdk"
             components={{
-              0: <span className="text-red-500" />,
+              0: <RedText />,
               1: <b />,
             }}
           />
@@ -49,29 +51,27 @@ export function LicenseReminderDialogView({
             <Trans
               id="iUALO0"
               components={{
-                0: <span className="text-red-500" />,
+                0: <RedText />,
               }}
             />
           </b>
         </p>
         <div className="mt-4  flex items-center justify-center space-x-2">
-          <button
-            data-element-id="license-reminder-later-button"
+          <LicenseReminderLaterButton
             onClick={() => {
               setOpen(false);
             }}
-            disabled={n > 0}
-            className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-800 dark:text-zinc-100 dark:disabled:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:text-gray-400 border shadow border-gray-200 dark:border-gray-700"
+            disabled={count > 0}
           >
             <span>
               <Trans
                 id="aMPH6M"
                 values={{
-                  0: n > 0 ? ` (${n})` : "",
+                  0: count > 0 ? ` (${count})` : "",
                 }}
               />
             </span>
-          </button>
+          </LicenseReminderLaterButton>
         </div>
       </div>
       <LicensePricing

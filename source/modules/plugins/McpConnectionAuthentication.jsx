@@ -15,6 +15,10 @@ import "../icons/WarningTriangleIcon.jsx";
 import { initiateOAuthAndWaitForCallback } from "../ModelResponse.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { ExpirationInfoView } from "./McpConnectionAuthenticationParts/ExpirationInfoView.jsx";
+import { McpConnectionConnectorButton2 } from "../components/buttons/McpConnectionConnectorButton2.jsx";
+import { McpConnectionConnectorButton } from "../components/buttons/McpConnectionConnectorButton.jsx";
+import { MediumText } from "../components/text/Text.jsx";
+import { Row2 } from "../components/layout/Row.jsx";
 function McpConnectionAuthentication({
   connection,
   isConnected,
@@ -27,124 +31,130 @@ function McpConnectionAuthentication({
   via,
   onViaTextClicked,
 }) {
-  let { _: S } = useLingui(),
-    [C, O] = React.useState(false),
-    [I, P] = React.useState(false),
-    [T, E] = React.useState(false),
-    [A, L] = React.useState(new Date());
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false),
+    [state, setState] = React.useState(new Date());
   React.useEffect(() => {
     if (!connection.accessExpiredAt) return;
-    let t = setInterval(() => {
-      L(new Date());
+    let setIntervalResult = setInterval(() => {
+      setState(new Date());
     }, 3e4);
-    return () => clearInterval(t);
+    return () => clearInterval(setIntervalResult);
   }, [connection.accessExpiredAt]);
-  let D = React.useMemo(() => {
+  let expirationInfo = React.useMemo(() => {
       if (!connection.accessExpiredAt) return null;
-      let t = new Date(connection.accessExpiredAt).getTime() - A.getTime(),
-        s = t <= 0,
-        a = S({
+      let amount =
+          new Date(connection.accessExpiredAt).getTime() - state.getTime(),
+        matches = amount <= 0,
+        value = _({
           id: "M1RnFv",
         });
-      if (!s) {
-        let e = Math.floor(t / 1e3),
-          s = Math.floor(e / 60),
-          r = Math.floor(s / 60),
-          n = Math.floor(r / 24);
-        a =
-          n > 0
-            ? S({
+      if (!matches) {
+        let value2 = Math.floor(amount / 1e3),
+          value3 = Math.floor(value2 / 60),
+          value4 = Math.floor(value3 / 60),
+          value5 = Math.floor(value4 / 24);
+        value =
+          value5 > 0
+            ? _({
                 id: "-wcF9q",
                 values: {
-                  diffDays: n,
+                  diffDays: value5,
                 },
               })
-            : r > 0
-              ? S({
+            : value4 > 0
+              ? _({
                   id: "JWtoDd",
                   values: {
-                    diffHours: r,
+                    diffHours: value4,
                   },
                 })
-              : s > 0
-                ? S({
+              : value3 > 0
+                ? _({
                     id: "OVa5p3",
                     values: {
-                      diffMinutes: s,
+                      diffMinutes: value3,
                     },
                   })
-                : S({
+                : _({
                     id: "YwrWkS",
                     values: {
-                      diffSeconds: e,
+                      diffSeconds: value2,
                     },
                   });
       }
       return {
-        isExpired: s,
-        remainingTime: a,
+        isExpired: matches,
+        remainingTime: value,
       };
-    }, [connection.accessExpiredAt, A, S]),
-    R =
+    }, [connection.accessExpiredAt, state, _]),
+    value6 =
       via ||
-      S({
+      _({
         id: "ojBKr2",
       }),
     { connectedAccountName } = connection,
     { name, email, preferred_username, sub } = connection.openID || {},
-    B = async () => {
-      if (authURL && !C) {
-        O(true);
+    handleClick = async () => {
+      if (authURL && !flag) {
+        setFlag(true);
         try {
-          let e = await initiateOAuthAndWaitForCallback(authURL);
-          if (e.error) {
-            let t =
-              e.error_description ||
-              e.error ||
-              S({
+          let initiateOAuthAndWaitForCallbackResult =
+            await initiateOAuthAndWaitForCallback(authURL);
+          if (initiateOAuthAndWaitForCallbackResult.error) {
+            let error_description =
+              initiateOAuthAndWaitForCallbackResult.error_description ||
+              initiateOAuthAndWaitForCallbackResult.error ||
+              _({
                 id: "8rlI7E",
               });
-            console.error("MCP OAuth Error:", t);
-            toast.error(t);
+            console.error("MCP OAuth Error:", error_description);
+            toast.error(error_description);
             return;
           }
-          if (e.code && e.state) onAuthenticated(e);
+          if (
+            initiateOAuthAndWaitForCallbackResult.code &&
+            initiateOAuthAndWaitForCallbackResult.state
+          )
+            onAuthenticated(initiateOAuthAndWaitForCallbackResult);
           else {
-            let e = S({
+            let value = _({
               id: "xpeG98",
             });
-            console.error("MCP OAuth Error:", e);
-            toast.error(e);
+            console.error("MCP OAuth Error:", value);
+            toast.error(value);
           }
         } catch (error) {
           toast.error(error.message);
         } finally {
           onAuthURLUsed?.();
-          O(false);
+          setFlag(false);
         }
       }
     },
-    K = async (e) => {
-      e.stopPropagation();
-      if (onConnect && !I && !disabled)
+    handleClick2 = async (event) => {
+      event.stopPropagation();
+      if (onConnect && !flag2 && !disabled)
         try {
-          P(true);
+          setFlag2(true);
           await onConnect();
         } catch (error) {
           console.error("Refresh error:", error);
         } finally {
-          P(false);
+          setFlag2(false);
         }
     },
-    V = async () => {
-      if (onDisconnect && !T && !disabled)
+    callback = async () => {
+      if (onDisconnect && !flag3 && !disabled)
         try {
-          E(true);
+          setFlag3(true);
           await onDisconnect();
         } catch (error) {
           console.error("Disconnect error:", error);
         } finally {
-          E(false);
+          setFlag3(false);
         }
     };
   return (
@@ -175,14 +185,12 @@ function McpConnectionAuthentication({
                     <Trans
                       id="3Q-hC7"
                       values={{
-                        viaLabel: R,
+                        viaLabel: value6,
                       }}
                       components={{
                         0: (
-                          <button
-                            data-element-id="mcp-connection-connector-button"
+                          <McpConnectionConnectorButton2
                             onClick={onViaTextClicked}
-                            className="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-200 font-medium cursor-pointer"
                           />
                         ),
                       }}
@@ -212,12 +220,12 @@ function McpConnectionAuthentication({
           {authURL ? (
             <ThemedButton
               data-element-id="mcp-connection-authenticate-button"
-              onClick={B}
-              disabled={C || disabled}
+              onClick={handleClick}
+              disabled={flag || disabled}
               theme="slate"
               className="whitespace-nowrap"
             >
-              {C ? (
+              {flag ? (
                 <ReactJsxRuntime.Fragment>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
                   <Trans id="2FwEm8" />
@@ -232,12 +240,12 @@ function McpConnectionAuthentication({
           ) : isConnected ? null : (
             <ThemedButton
               data-element-id="mcp-connection-refresh-button"
-              onClick={K}
-              disabled={I || disabled}
+              onClick={handleClick2}
+              disabled={flag2 || disabled}
               theme="slate"
               className="whitespace-nowrap"
             >
-              {I ? (
+              {flag2 ? (
                 <ReactJsxRuntime.Fragment>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
                   <Trans id="J28zul" />
@@ -260,13 +268,13 @@ function McpConnectionAuthentication({
                 src={connection.openID.picture}
                 alt={
                   connection.openID.name ||
-                  S({
+                  _({
                     id: "vERlcd",
                   })
                 }
                 className="w-12 h-12 rounded-full object-cover border-2 border-green-200 dark:border-green-800"
-                onError={(e) => {
-                  e.target.style.display = "none";
+                onError={(event) => {
+                  event.target.style.display = "none";
                 }}
               />
             ) : null}
@@ -282,10 +290,8 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <button
-                            data-element-id="mcp-connection-connector-button"
+                          <McpConnectionConnectorButton
                             onClick={onViaTextClicked}
-                            className="text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer"
                           />
                         ),
                       }}
@@ -318,7 +324,7 @@ function McpConnectionAuthentication({
                             openIDName: name,
                           }}
                           components={{
-                            0: <span className="font-medium" />,
+                            0: <MediumText />,
                           }}
                         />
                       </span>
@@ -341,7 +347,7 @@ function McpConnectionAuthentication({
                             openIDUsername: preferred_username,
                           }}
                           components={{
-                            0: <span className="font-medium" />,
+                            0: <MediumText />,
                           }}
                         />
                       </span>
@@ -354,20 +360,20 @@ function McpConnectionAuthentication({
                             openIDSub: sub,
                           }}
                           components={{
-                            0: <span className="font-medium" />,
+                            0: <MediumText />,
                           }}
                         />
                       </span>
                     ),
                   ]
                     .filter(Boolean)
-                    .map((e, s, a) => (
-                      <span key={e.key || s}>
-                        {e}
-                        {s < a.length - 1 ? " • " : null}
+                    .map((item, index, list) => (
+                      <span key={item.key || index}>
+                        {item}
+                        {index < list.length - 1 ? " • " : null}
                       </span>
                     ))}
-                  <ExpirationInfoView expirationInfo={D} />
+                  <ExpirationInfoView expirationInfo={expirationInfo} />
                 </p>
               ) : connection.connectedAccountName ? (
                 <p className="text-xs mt-1">
@@ -377,22 +383,22 @@ function McpConnectionAuthentication({
                       connectedAccountName,
                     }}
                   />
-                  <ExpirationInfoView expirationInfo={D} />
+                  <ExpirationInfoView expirationInfo={expirationInfo} />
                 </p>
               ) : null}
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <Row2>
             <SidebarThemedIconButton
               data-element-id="mcp-connection-refresh-button"
-              onClick={K}
-              disabled={I || disabled}
+              onClick={handleClick2}
+              disabled={flag2 || disabled}
               icon={RefreshIcon}
-              tooltipContent={S({
+              tooltipContent={_({
                 id: "sEw0Tv",
               })}
               size="medium"
-              iconClassName={I && "animate-spin"}
+              iconClassName={flag2 && "animate-spin"}
               followSidebarTheme={false}
             />
             <Popover className="relative">
@@ -402,7 +408,7 @@ function McpConnectionAuthentication({
                     data-element-id="mcp-connection-more-button"
                     className="dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500 p-2 rounded-lg cursor-default justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors"
                     disabled={disabled}
-                    aria-label={S({
+                    aria-label={_({
                       id: "JcD7qf",
                     })}
                   >
@@ -417,16 +423,17 @@ function McpConnectionAuthentication({
                       <ConfirmationButton
                         data-element-id="mcp-connection-disconnect-button"
                         onConfirmed={() => {
-                          V();
+                          callback();
                           close();
                         }}
-                        disabled={T || disabled}
+                        disabled={flag3 || disabled}
                         className={joinClassNames(
                           "w-full text-start px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2 rounded-md",
-                          (T || disabled) && "opacity-50 cursor-not-allowed",
+                          (flag3 || disabled) &&
+                            "opacity-50 cursor-not-allowed",
                         )}
                       >
-                        {T ? (
+                        {flag3 ? (
                           <ReactJsxRuntime.Fragment>
                             <RefreshIcon className="w-4 h-4 animate-spin" />
                             <span>
@@ -444,7 +451,7 @@ function McpConnectionAuthentication({
                 </ReactJsxRuntime.Fragment>
               )}
             </Popover>
-          </div>
+          </Row2>
         </div>
       ) : null}
     </ReactJsxRuntime.Fragment>

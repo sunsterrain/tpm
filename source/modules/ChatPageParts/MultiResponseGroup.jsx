@@ -19,6 +19,9 @@ import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
 import { FinalizeResponseResetPromptButtonView } from "./FinalizeResponseResetPromptButtonView.jsx";
 import { ResponseItem } from "./ResponseItem.jsx";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
+import { MultiResponseSelectModeButton } from "../components/buttons/MultiResponseSelectModeButton.jsx";
+import { MultiResponsePreviousButton } from "../components/buttons/MultiResponsePreviousButton.jsx";
+import { MultiResponseNextButton } from "../components/buttons/MultiResponseNextButton.jsx";
 export function MultiResponseGroup({
   getModelInfo,
   lookupPluginByCallParam,
@@ -40,221 +43,240 @@ export function MultiResponseGroup({
   searchMatchedResponseID,
   readOnly = false,
 }) {
-  let { _: w } = useLingui(),
+  let { _: _10 } = useLingui(),
     [widenMultiResponse, setWidenMultiResponse] = useWidenMultiResponse(false),
     [contentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH),
-    C = React.useMemo(
+    items = React.useMemo(
       () => (message.responses || []).filter(Boolean),
       [message.responses],
     ),
-    [_, O] = React.useState(
-      searchMatchedResponseID || message.primaryResponseID || C[0]?.id,
+    [_, callback] = React.useState(
+      searchMatchedResponseID || message.primaryResponseID || items[0]?.id,
     ),
-    [S, L] = React.useState(
+    [S, callback2] = React.useState(
       !!searchMatchedResponseID || !message.primaryResponseID,
     ),
-    [M, I] = React.useState(null),
-    [A, P] = React.useState({}),
-    T = React.useMemo(() => C.findIndex((e) => e.id === _), [C, _]),
-    D = T > 0,
-    U = T < C.length - 1,
+    [state, setState] = React.useState(null),
+    [record, setRecord] = React.useState({}),
+    value = React.useMemo(
+      () => items.findIndex((item) => item.id === _),
+      [items, _],
+    ),
+    matches = value > 0,
+    matches2 = value < items.length - 1,
     divRef = React.useRef(null),
-    z = React.useRef(null),
-    F = React.useRef(false),
-    B = C.find((e) => e.id === message.primaryResponseID),
-    q = React.useMemo(
-      () => (!readOnly && B ? getGenerator(B.id) : null),
-      [B, getGenerator, readOnly],
+    ref = React.useRef(null),
+    ref2 = React.useRef(false),
+    found = items.find((item) => item.id === message.primaryResponseID),
+    value2 = React.useMemo(
+      () => (!readOnly && found ? getGenerator(found.id) : null),
+      [found, getGenerator, readOnly],
     ),
     [deltaMessage, setDeltaMessage] = React.useState(null),
-    [loading, setLoading] = React.useState(!!q && !q.isClosed()),
-    Y = React.useMemo(() => C.some((e) => e.combined), [C]),
-    J = React.useRef(message.primaryResponseID);
+    [loading, setLoading] = React.useState(!!value2 && !value2.isClosed()),
+    finalized = React.useMemo(
+      () => items.some((item) => item.combined),
+      [items],
+    ),
+    ref3 = React.useRef(message.primaryResponseID);
   React.useEffect(() => {
     if (readOnly) return;
-    let e = [];
-    for (let t of C) {
-      let s = getGenerator(t.id);
-      if (!s || s.isClosed()) continue;
-      P((e) => ({
-        ...e,
-        [t.id]: true,
+    let items2 = [];
+    for (let item of items) {
+      let generator = getGenerator(item.id);
+      if (!generator || generator.isClosed()) continue;
+      setRecord((previousRecord) => ({
+        ...previousRecord,
+        [item.id]: true,
       }));
-      let a = () => {
-        P((e) => ({
-          ...e,
-          [t.id]: false,
+      let helper = () => {
+        setRecord((previousRecord) => ({
+          ...previousRecord,
+          [item.id]: false,
         }));
       };
-      s.on("closed", a);
-      e.push(() => {
-        s.off("closed", a);
+      generator.on("closed", helper);
+      items2.push(() => {
+        generator.off("closed", helper);
       });
     }
     return () => {
-      for (let t of e) t();
+      for (let item of items2) item();
     };
-  }, [C, getGenerator, readOnly]);
+  }, [items, getGenerator, readOnly]);
   React.useEffect(() => {
-    if (!q || q.isClosed()) {
+    if (!value2 || value2.isClosed()) {
       setLoading(false);
       setDeltaMessage(null);
       return;
     }
     setLoading(true);
-    let e = (e) => {
-        setDeltaMessage(e);
+    let helper = (deltaMessage2) => {
+        setDeltaMessage(deltaMessage2);
         setLoading(true);
       },
-      t = () => {
+      helper2 = () => {
         setLoading(false);
         setDeltaMessage(null);
       };
-    q.on("streamTextChunk", e);
-    q.on("closed", t);
+    value2.on("streamTextChunk", helper);
+    value2.on("closed", helper2);
     return () => {
-      q.off("streamTextChunk", e);
-      q.off("closed", t);
+      value2.off("streamTextChunk", helper);
+      value2.off("closed", helper2);
     };
-  }, [q]);
+  }, [value2]);
   React.useEffect(() => {
-    !readOnly && S && message.primaryResponseID && !J.current && L(false);
+    !readOnly &&
+      S &&
+      message.primaryResponseID &&
+      !ref3.current &&
+      callback2(false);
   }, [message.primaryResponseID, readOnly]);
-  let Z = React.useRef(!!searchMatchedResponseID);
+  let ref4 = React.useRef(!!searchMatchedResponseID);
   React.useEffect(() => {
-    if (Z.current) {
-      Z.current = false;
+    if (ref4.current) {
+      ref4.current = false;
       return;
     }
     if (S && message.primaryResponseID) {
-      I(message.primaryResponseID);
-      O(message.primaryResponseID);
-      Q(message.primaryResponseID);
+      setState(message.primaryResponseID);
+      callback(message.primaryResponseID);
+      callback3(message.primaryResponseID);
     }
   }, [S, message.primaryResponseID]);
   React.useEffect(() => {
     if (searchMatchedResponseID) {
       if (!S) {
-        Z.current = true;
-        L(true);
+        ref4.current = true;
+        callback2(true);
       }
-      O(searchMatchedResponseID);
-      Q(searchMatchedResponseID, {
+      callback(searchMatchedResponseID);
+      callback3(searchMatchedResponseID, {
         horizontalOnly: true,
         behavior: "auto",
       });
     }
   }, [searchMatchedResponseID]);
-  let X = Object.fromEntries(
-      C.map((t) => [
-        t.id,
-        t.modelInfo ||
-          getModelInfo(t.model) || {
-            title: t.model,
+  let value3 = Object.fromEntries(
+      items.map((item) => [
+        item.id,
+        item.modelInfo ||
+          getModelInfo(item.model) || {
+            title: item.model,
           },
       ]),
     ),
-    Q = (e, { horizontalOnly = false, behavior = "smooth" } = {}) => {
-      if (!e) return;
-      let a = (n) => {
-        let i = document.getElementById("response-" + e);
-        if (!(i && i.getClientRects().length > 0)) {
-          n > 0 && requestAnimationFrame(() => a(n - 1));
+    callback3 = (
+      value4,
+      { horizontalOnly = false, behavior = "smooth" } = {},
+    ) => {
+      if (!value4) return;
+      let callback4 = (value5) => {
+        let element = document.getElementById("response-" + value4);
+        if (!(element && element.getClientRects().length > 0)) {
+          value5 > 0 && requestAnimationFrame(() => callback4(value5 - 1));
           return;
         }
         if (divRef.current) {
-          F.current = true;
-          let e = i.offsetLeft - divRef.current.offsetLeft,
-            t = Number(
+          ref2.current = true;
+          let amount = element.offsetLeft - divRef.current.offsetLeft,
+            NumberResult = Number(
               window
                 .getComputedStyle(divRef.current, null)
                 ?.getPropertyValue("padding-left")
                 ?.replace("px", ""),
             );
           divRef.current.scrollTo({
-            left: e - t - 10,
+            left: amount - NumberResult - 10,
             behavior,
           });
-          clearTimeout(z.current);
-          z.current = setTimeout(() => {
-            F.current = false;
+          clearTimeout(ref.current);
+          ref.current = setTimeout(() => {
+            ref2.current = false;
           }, 2e3);
         }
         if (horizontalOnly) return;
-        let r = document.querySelector(
+        let element2 = document.querySelector(
           '[data-element-id="chat-space-middle-part"]',
         );
-        if (r) {
-          let e = i.querySelectorAll(
+        if (element2) {
+          let elements = element.querySelectorAll(
               '[data-element-id="response-block"][data-message-role="user"]',
             ),
-            t = e[e.length - 1],
-            s =
-              i.querySelector('[data-element-id="multi-response-content"]') ||
-              i,
-            scrollTop = r.scrollTop,
-            n = r.getBoundingClientRect(),
-            l =
-              scrollTop + ((t || s).getBoundingClientRect().top - n.top) - 128,
-            o = 5 > Math.abs(scrollTop - l);
+            element3 = elements[elements.length - 1],
+            element4 =
+              element.querySelector(
+                '[data-element-id="multi-response-content"]',
+              ) || element,
+            scrollTop = element2.scrollTop,
+            rect = element2.getBoundingClientRect(),
+            amount =
+              scrollTop +
+              ((element3 || element4).getBoundingClientRect().top - rect.top) -
+              128,
+            matches3 = 5 > Math.abs(scrollTop - amount);
           requestAnimationFrame(() => {
-            r.scrollTo({
-              top: l,
-              behavior: o ? "auto" : "smooth",
+            element2.scrollTo({
+              top: amount,
+              behavior: matches3 ? "auto" : "smooth",
             });
           });
         }
       };
-      a(5);
+      callback4(5);
     };
   React.useEffect(() => {
-    let e = divRef.current;
-    if (!e) return;
-    let t = () => {
-      if (F.current) return;
-      let t = e.getBoundingClientRect(),
-        s = t.left + t.width / 2,
-        a = null,
-        n = 1 / 0;
-      C.forEach((e) => {
-        let t = document.getElementById("response-" + e.id);
-        if (t) {
-          let i = t.getBoundingClientRect(),
-            r = Math.abs(i.left + i.width / 2 - s);
-          if (r < n) {
-            n = r;
-            a = e.id;
+    let current = divRef.current;
+    if (!current) return;
+    let handleScroll = () => {
+      if (ref2.current) return;
+      let rect = current.getBoundingClientRect(),
+        amount = rect.left + rect.width / 2,
+        value4 = null,
+        amount2 = 1 / 0;
+      items.forEach((item) => {
+        let element = document.getElementById("response-" + item.id);
+        if (element) {
+          let rect2 = element.getBoundingClientRect(),
+            value5 = Math.abs(rect2.left + rect2.width / 2 - amount);
+          if (value5 < amount2) {
+            amount2 = value5;
+            value4 = item.id;
           }
         }
       });
-      if (a && a !== _) {
-        O(a);
-        I(null);
+      if (value4 && value4 !== _) {
+        callback(value4);
+        setState(null);
       }
     };
-    e.addEventListener("scroll", t);
+    current.addEventListener("scroll", handleScroll);
     return () => {
-      e.removeEventListener("scroll", t);
+      current.removeEventListener("scroll", handleScroll);
     };
-  }, [C, _]);
+  }, [items, _]);
   React.useEffect(() => {
     if (readOnly) return;
-    let e = divRef.current;
-    if (!e || searchMatchedResponseID) return;
-    let t = Number(
+    let current = divRef.current;
+    if (!current || searchMatchedResponseID) return;
+    let NumberResult = Number(
         window
-          .getComputedStyle(e, null)
+          .getComputedStyle(current, null)
           ?.getPropertyValue("padding-left")
           ?.replace("px", ""),
       ),
-      s = Math.min((e.scrollWidth - e.clientWidth) / 2, t);
-    e.scrollTo({
-      left: s,
+      value4 = Math.min(
+        (current.scrollWidth - current.clientWidth) / 2,
+        NumberResult,
+      );
+    current.scrollTo({
+      left: value4,
       behavior: "auto",
     });
   }, [readOnly]);
-  if (!C.length) return null;
-  let ee = B || C.find((e) => e.id === _) || C[0];
+  if (!items.length) return null;
+  let response = found || items.find((item) => item.id === _) || items[0];
   return (
     <div
       data-element-id="multi-response-group"
@@ -269,16 +291,15 @@ export function MultiResponseGroup({
           maxWidth: contentWidth,
         }}
       >
-        <button
-          data-element-id="multi-response-select-mode-button"
+        <MultiResponseSelectModeButton
           type="button"
           aria-expanded={S}
           onClick={() => {
-            let e = !S;
-            L(e);
+            let isMissing = !S;
+            callback2(isMissing);
             !readOnly &&
-              (e || B
-                ? e &&
+              (isMissing || found
+                ? isMissing &&
                   message.primaryResponseID &&
                   isLastMessageInThread &&
                   onSetPrimaryResponse({
@@ -287,10 +308,9 @@ export function MultiResponseGroup({
                   })
                 : onSetPrimaryResponse({
                     messageUUID: message.uuid,
-                    responseID: C[0].id,
+                    responseID: items[0].id,
                   }));
           }}
-          className="inline-flex items-center justify-center gap-2 text-sm text-gray-500 font-medium hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"
         >
           {S ? (
             <span>
@@ -298,25 +318,25 @@ export function MultiResponseGroup({
             </span>
           ) : (
             <span className="flex items-center justify-start ms-2">
-              {C.map((e) => (
+              {items.map((item) => (
                 <span
                   className={joinClassNames(
                     "relative -ms-2",
-                    e.id === message.primaryResponseID
+                    item.id === message.primaryResponseID
                       ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600"
                       : "",
                   )}
-                  key={e.id}
+                  key={item.id}
                 >
-                  {e.combined ? (
+                  {item.combined ? (
                     <span className="w-4 h-4 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
                       <FillSecondaryfillView3 className="w-3 h-3" />
                     </span>
                   ) : (
                     <ModelAndProviderIcons
-                      model={e.model}
+                      model={item.model}
                       size="extra-small"
-                      defaultURL={X[e.id]?.iconUrl}
+                      defaultURL={value3[item.id]?.iconUrl}
                     />
                   )}
                 </span>
@@ -328,7 +348,7 @@ export function MultiResponseGroup({
           ) : (
             <ChevronRightIcon className="w-4 h-4" />
           )}
-        </button>
+        </MultiResponseSelectModeButton>
       </div>
       {S ? (
         <ReactJsxRuntime.Fragment>
@@ -339,61 +359,61 @@ export function MultiResponseGroup({
             }}
           >
             <div className="px-2 -ms-2 sm:rounded-b-xl bg-white dark:bg-[--main-dark-color] flex items-center justify-start gap-1 sm:gap-2 sm:flex-wrap w-fit max-w-full flex-wrap">
-              {C.map((e) => (
+              {items.map((item) => (
                 <button
                   data-element-id="multi-response-tab"
-                  data-element-key={e.id}
+                  data-element-key={item.id}
                   data-tooltip-id="global"
                   data-tooltip-content={
-                    (e.combined
-                      ? w({
+                    (item.combined
+                      ? _10({
                           id: "ahsC2t",
                         })
-                      : "") + X[e.id]?.title || e.model
+                      : "") + value3[item.id]?.title || item.model
                   }
                   onClick={() => {
-                    O(e.id);
-                    I(e.id);
-                    Q(e.id);
+                    callback(item.id);
+                    setState(item.id);
+                    callback3(item.id);
                   }}
                   className={joinClassNames(
                     "flex items-center justify-start gap-2 p-1 sm:p-2 border-b-2 transition-colors whitespace-nowrap",
-                    e.id === _
+                    item.id === _
                       ? "border-blue-500"
                       : "border-transparent hover:border-blue-300",
                   )}
-                  key={e.id}
+                  key={item.id}
                 >
                   <span
                     className={joinClassNames(
                       "relative",
-                      e.id === message.primaryResponseID
+                      item.id === message.primaryResponseID
                         ? "outline outline-2 outline-green-500 rounded-full outline-offset-2"
                         : "",
                     )}
                   >
-                    {e.combined ? (
+                    {item.combined ? (
                       <span className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
                         <FillSecondaryfillView3 />
                         <span className="absolute -bottom-2 -end-2">
                           <ModelAndProviderIcons
-                            model={e.model}
+                            model={item.model}
                             size="extra-small"
-                            defaultURL={X[e.id]?.iconUrl}
+                            defaultURL={value3[item.id]?.iconUrl}
                           />
                         </span>
                       </span>
                     ) : (
                       <ModelAndProviderIcons
-                        model={e.model}
+                        model={item.model}
                         size="rounded-small"
-                        defaultURL={X[e.id]?.iconUrl}
+                        defaultURL={value3[item.id]?.iconUrl}
                       />
                     )}
-                    {e.error ? (
+                    {item.error ? (
                       <span className="w-2 h-2 rounded-full absolute bg-red-500 bottom-0 end-0" />
                     ) : null}
-                    {A[e.id] ? (
+                    {record[item.id] ? (
                       <span className="w-2 h-2 rounded-full absolute bg-green-500 bottom-0 end-0 animate-pulse" />
                     ) : null}
                   </span>
@@ -408,7 +428,7 @@ export function MultiResponseGroup({
                           <PopoverButton
                             data-element-id="multi-response-add-model-button"
                             data-tooltip-id="global"
-                            data-tooltip-content={w({
+                            data-tooltip-content={_10({
                               id: "0eL7n8",
                             })}
                             className={joinClassNames(
@@ -426,17 +446,18 @@ export function MultiResponseGroup({
                             className="z-[100] mt-3 w-[300px] text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-lg p-2"
                           >
                             <ModelSearchInputView
-                              onSelected={(e) => {
-                                let s = onAddNewResponseClicked({
-                                  messageUUID: message.uuid,
-                                  modelID: e.id,
-                                });
+                              onSelected={(event) => {
+                                let onAddNewResponseClickedResult =
+                                  onAddNewResponseClicked({
+                                    messageUUID: message.uuid,
+                                    modelID: event.id,
+                                  });
                                 close();
                                 setTimeout(() => {
-                                  O(s.id);
+                                  callback(onAddNewResponseClickedResult.id);
                                   setLoading(true);
-                                  Q(s.id);
-                                  I(s.id);
+                                  callback3(onAddNewResponseClickedResult.id);
+                                  setState(onAddNewResponseClickedResult.id);
                                 }, 100);
                               }}
                               size="rounded-small"
@@ -448,14 +469,14 @@ export function MultiResponseGroup({
                       )}
                     </Popover>
                   ) : null}
-                  {Y ? null : (
+                  {finalized ? null : (
                     <Popover className="relative">
                       {({ close, open }) => (
                         <ReactJsxRuntime.Fragment>
                           <PopoverButton
                             data-element-id="multi-response-add-finalize-button"
                             data-tooltip-id="global"
-                            data-tooltip-content={w({
+                            data-tooltip-content={_10({
                               id: "sXf8fi",
                             })}
                             className={joinClassNames(
@@ -475,14 +496,15 @@ export function MultiResponseGroup({
                             <FinalizeResponseResetPromptButtonView
                               availableModels={availableModels}
                               onSelected={({ model, finalizePrompt }) => {
-                                let a = onAddFinalizeResponseClicked({
-                                  messageUUID: message.uuid,
-                                  modelID: model.id,
-                                  finalizePrompt,
-                                });
+                                let onAddFinalizeResponseClickedResult =
+                                  onAddFinalizeResponseClicked({
+                                    messageUUID: message.uuid,
+                                    modelID: model.id,
+                                    finalizePrompt,
+                                  });
                                 close();
-                                O(a.id);
-                                L(false);
+                                callback(onAddFinalizeResponseClickedResult.id);
+                                callback2(false);
                                 setLoading(true);
                               }}
                             />
@@ -507,55 +529,51 @@ export function MultiResponseGroup({
                 <Trans
                   id="HHtxz6"
                   values={{
-                    0: C.length,
+                    0: items.length,
                   }}
                 />
               </div>
             </div>
           )}
-          {C.length > 1 ? (
+          {items.length > 1 ? (
             <div className="hidden sm:flex items-center justify-between -mt-6 mx-auto max-w-full sticky top-1/2 z-[5] pointer-events-none">
-              {D ? (
-                <button
-                  data-element-id="multi-response-previous-button"
+              {matches ? (
+                <MultiResponsePreviousButton
                   onClick={() => {
-                    if (D) {
-                      let e = C[T - 1];
-                      O(e.id);
-                      I(e.id);
-                      Q(e.id);
+                    if (matches) {
+                      let item = items[value - 1];
+                      callback(item.id);
+                      setState(item.id);
+                      callback3(item.id);
                     }
                   }}
-                  className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
                   data-tooltip-id="global"
-                  data-tooltip-content={w({
+                  data-tooltip-content={_10({
                     id: "mll8XW",
                   })}
                 >
                   <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </button>
+                </MultiResponsePreviousButton>
               ) : (
                 <div />
               )}
-              {U ? (
-                <button
-                  data-element-id="multi-response-next-button"
+              {matches2 ? (
+                <MultiResponseNextButton
                   onClick={() => {
-                    if (U) {
-                      let e = C[T + 1];
-                      O(e.id);
-                      I(e.id);
-                      Q(e.id);
+                    if (matches2) {
+                      let item = items[value + 1];
+                      callback(item.id);
+                      setState(item.id);
+                      callback3(item.id);
                     }
                   }}
-                  className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
                   data-tooltip-id="global"
-                  data-tooltip-content={w({
+                  data-tooltip-content={_10({
                     id: "13MqoW",
                   })}
                 >
                   <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </button>
+                </MultiResponseNextButton>
               ) : (
                 <div />
               )}
@@ -569,70 +587,72 @@ export function MultiResponseGroup({
               paddingRight: `max(calc((100% - ${contentWidth}px)/2), 5px)`,
             }}
           >
-            {C.map((e) => (
+            {items.map((item) => (
               <ResponseItem
-                className={e.id === _ ? "" : "hidden sm:block"}
-                response={e}
+                className={item.id === _ ? "" : "hidden sm:block"}
+                response={item}
                 showThinkingBlock={showThinkingBlock}
                 readOnly={readOnly}
                 muted={
                   !readOnly &&
                   message.primaryResponseID &&
-                  message.primaryResponseID !== e.id
+                  message.primaryResponseID !== item.id
                 }
-                modelInfo={X[e.id]}
-                generator={readOnly ? null : getGenerator(e.id)}
-                isPrimary={e.id === B?.id}
-                isHighlighted={M === e.id}
+                modelInfo={value3[item.id]}
+                generator={readOnly ? null : getGenerator(item.id)}
+                isPrimary={item.id === found?.id}
+                isHighlighted={state === item.id}
                 onTitleClick={() => {
-                  O(e.id);
-                  I(null);
-                  Q(e.id);
+                  callback(item.id);
+                  setState(null);
+                  callback3(item.id);
                 }}
                 onDelete={() => {
                   onDeleteResponseItem({
                     messageUUID: message.uuid,
-                    responseID: e.id,
+                    responseID: item.id,
                   });
-                  if (e.id === _) {
-                    let t = C.findLastIndex((t) => t.id !== e.id);
-                    if (t >= 0) {
-                      let e = C[t];
-                      O(e.id);
-                      I(e.id);
-                      Q(e.id);
+                  if (item.id === _) {
+                    let value4 = items.findLastIndex(
+                      (item2) => item2.id !== item.id,
+                    );
+                    if (value4 >= 0) {
+                      let item2 = items[value4];
+                      callback(item2.id);
+                      setState(item2.id);
+                      callback3(item2.id);
                     } else {
-                      O(null);
-                      I(null);
+                      callback(null);
+                      setState(null);
                     }
                   }
                 }}
                 onClickSetPrimary={() => {
                   onSetPrimaryResponse({
                     messageUUID: message.uuid,
-                    responseID: e.id,
+                    responseID: item.id,
                   });
-                  L(false);
-                  I(null);
+                  callback2(false);
+                  setState(null);
                 }}
                 renderMessage={renderMessage}
                 renderAvatar={renderAvatar}
                 lookupPluginByCallParam={lookupPluginByCallParam}
                 widenResponse={widenMultiResponse}
                 setWidenResponse={setWidenMultiResponse}
-                finalized={Y}
-                onReply={(t) => {
+                finalized={finalized}
+                onReply={(event) => {
                   onResponseReplied({
-                    responseID: e.id,
+                    responseID: item.id,
                     messageUUID: message.uuid,
-                    replyContent: t,
+                    replyContent: event,
                   });
                 }}
                 onShowResponseInfo={() => {
-                  onShowResponseInfo(e);
+                  onShowResponseInfo(item);
                 }}
                 showMultiResponseInfo={showMultiResponseInfo}
-                key={e.id}
+                key={item.id}
               />
             ))}
           </div>
@@ -641,7 +661,7 @@ export function MultiResponseGroup({
         <div>
           <ResponseDeltaMessageView
             contentWidth={contentWidth}
-            response={ee}
+            response={response}
             deltaMessage={deltaMessage}
             loading={loading}
             renderMessage={renderMessage}
@@ -649,16 +669,16 @@ export function MultiResponseGroup({
             showThinkingBlock={showThinkingBlock}
             lookupPluginByCallParam={lookupPluginByCallParam}
             showAvatar={true}
-            key={ee.id}
+            key={response.id}
           />
-          {ee.error ? (
+          {response.error ? (
             <div
               style={{
                 maxWidth: contentWidth,
               }}
               className="text-red-500 text-sm font-medium mt-4 mx-auto"
             >
-              {ee.error}
+              {response.error}
             </div>
           ) : null}
         </div>

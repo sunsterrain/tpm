@@ -4,25 +4,26 @@ import { AppDialog } from "../Dialog.jsx";
 import { isIndexedDbAvailable } from "../Storage.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Trans } from "@lingui/react";
+import { UnsupportedBrowserSupportEmailLink } from "../components/links/UnsupportedBrowserSupportEmailLink.jsx";
 export function UnsupportedBrowserDialogView() {
-  let [e, t] = React.useState(false),
-    s = useServerHostConfig(),
-    a = s?.managed;
+  let [isOpen, setIsOpen] = React.useState(false),
+    serverHostConfig = useServerHostConfig(),
+    managed = serverHostConfig?.managed;
   React.useEffect(() => {
-    let e = true;
+    let flag = true;
     (async () => {
-      let s = await isIndexedDbAvailable();
-      e && !s && t(true);
+      let isIndexedDbAvailableResult = await isIndexedDbAvailable();
+      flag && !isIndexedDbAvailableResult && setIsOpen(true);
     })();
     return () => {
-      e = false;
+      flag = false;
     };
   }, []);
   return (
     <AppDialog
       data-element-id="unsupported-browser-dialog"
-      open={e}
-      setOpen={t}
+      open={isOpen}
+      setOpen={setIsOpen}
       wide={true}
       showCloseButton={true}
     >
@@ -46,20 +47,16 @@ export function UnsupportedBrowserDialogView() {
         <li>
           <Trans id="ru9KKl" />
         </li>
-        <li>{a ? <Trans id="TXFHfk" /> : <Trans id="b2RF6I" />}</li>
+        <li>{managed ? <Trans id="TXFHfk" /> : <Trans id="b2RF6I" />}</li>
         <li>
-          {a ? (
+          {managed ? (
             <Trans id="HcUUHG" />
           ) : (
             <Trans
               id="jEEvA9"
               components={{
                 0: (
-                  <a
-                    data-element-id="unsupported-browser-support-email-link"
-                    href="mailto:support@typingmind.com"
-                    className="text-blue-600 hover:underline"
-                  />
+                  <UnsupportedBrowserSupportEmailLink href="mailto:support@typingmind.com" />
                 ),
               }}
             />

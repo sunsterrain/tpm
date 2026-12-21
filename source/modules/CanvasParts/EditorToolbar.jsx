@@ -45,31 +45,34 @@ export function EditorToolbar({
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
     [loading, setLoading] = React.useState(false),
-    f = ({ prompt, fullyRewrite = true } = {}) => {
+    callback = ({ prompt, fullyRewrite = true } = {}) => {
       lexicalComposerContext.update(async () => {
-        let n = $getSelection();
-        if ($isRangeSelection(n)) {
-          let i = n.getTextContent();
+        let node = $getSelection();
+        if ($isRangeSelection(node)) {
+          let value = node.getTextContent();
           try {
-            let anchor = n.anchor,
-              focus = n.focus;
+            let anchor = node.anchor,
+              focus = node.focus;
             setLoading(true);
             lexicalComposerContext.setEditable(false);
-            let s = await onRewrite({
+            let onRewriteResult = await onRewrite({
               prompt,
-              selectedText: fullyRewrite ? void 0 : i,
+              selectedText: fullyRewrite ? void 0 : value,
               content: $convertToMarkdownString(canvasMarkdownTransformers),
             });
             fullyRewrite
               ? lexicalComposerContext.update(() => {
-                  $convertFromMarkdownString(s, canvasMarkdownTransformers);
+                  $convertFromMarkdownString(
+                    onRewriteResult,
+                    canvasMarkdownTransformers,
+                  );
                 })
               : lexicalComposerContext.update(() => {
-                  let e = $createRangeSelection();
-                  e.anchor.set(anchor.key, anchor.offset, anchor.type);
-                  e.focus.set(focus.key, focus.offset, focus.type);
-                  $setSelection(e);
-                  $getSelection().insertText(s);
+                  let element = $createRangeSelection();
+                  element.anchor.set(anchor.key, anchor.offset, anchor.type);
+                  element.focus.set(focus.key, focus.offset, focus.type);
+                  $setSelection(element);
+                  $getSelection().insertText(onRewriteResult);
                 });
           } catch (error) {
             toast.error(
@@ -85,13 +88,13 @@ export function EditorToolbar({
         }
       });
     },
-    h = () =>
+    callback2 = () =>
       isRaw
         ? rawContent
         : lexicalComposerContext
             .getEditorState()
             .read(() => $convertToMarkdownString(canvasMarkdownTransformers)),
-    [p, m] = React.useState(null),
+    [state, setState] = React.useState(null),
     _ = [
       {
         label: i18n._({
@@ -120,20 +123,20 @@ export function EditorToolbar({
     ];
   return (
     <fieldset disabled={loading} className="sticky top-0 start-0 z-20 min-w-0">
-      {!onRewrite || isRaw || p ? null : (
+      {!onRewrite || isRaw || state ? null : (
         <EditorRefView editorRef={editorRef}>
           {loading ? null : (
             <LoadingOnRewriteView
               variant="black"
               loading={loading}
-              onRewrite={(e) =>
-                f({
-                  prompt: e,
+              onRewrite={(event) =>
+                callback({
+                  prompt: event,
                   fullyRewrite: false,
                 })
               }
               onEnterCustomPrompt={() =>
-                m({
+                setState({
                   fullyRewrite: false,
                 })
               }
@@ -168,7 +171,7 @@ export function EditorToolbar({
         </EditorRefView>
       )}
       <div className="relative min-h-[44px] flex flex-col justify-center bg-white dark:bg-zinc-900 border-b border-gray-200">
-        <div className={p ? "invisible" : void 0}>
+        <div className={state ? "invisible" : void 0}>
           <ExtraFormattingRewriteActionsView
             disabled={loading || isRaw}
             rewriteActions={
@@ -178,13 +181,13 @@ export function EditorToolbar({
                       label: i18n._({
                         id: "HLaotW",
                       }),
-                      onClick: () => f(),
+                      onClick: () => callback(),
                     },
-                    ..._.map((e) => ({
-                      label: e.label,
+                    ..._.map((item) => ({
+                      label: item.label,
                       onClick: () =>
-                        f({
-                          prompt: e.prompt,
+                        callback({
+                          prompt: item.prompt,
                         }),
                     })),
                     {
@@ -192,7 +195,7 @@ export function EditorToolbar({
                         id: "9oAIYm",
                       }),
                       onClick: () =>
-                        m({
+                        setState({
                           fullyRewrite: true,
                         }),
                     },
@@ -204,13 +207,13 @@ export function EditorToolbar({
                 <ReactJsxRuntime.Fragment>
                   <LoadingOnRewriteView
                     loading={loading || isRaw}
-                    onRewrite={(e) =>
-                      f({
-                        prompt: e,
+                    onRewrite={(event) =>
+                      callback({
+                        prompt: event,
                       })
                     }
                     onEnterCustomPrompt={() =>
-                      m({
+                      setState({
                         fullyRewrite: true,
                       })
                     }
@@ -290,9 +293,9 @@ export function EditorToolbar({
                             id: "p3ndmE",
                           }),
                           onClick: () => {
-                            let e = h();
+                            let callback2Result = callback2();
                             navigator.clipboard
-                              .writeText(e)
+                              .writeText(callback2Result)
                               .then(() => {
                                 toast.success(
                                   i18n._({
@@ -300,8 +303,8 @@ export function EditorToolbar({
                                   }),
                                 );
                               })
-                              .catch((e) => {
-                                console.error(e);
+                              .catch((error) => {
+                                console.error(error);
                                 toast.error(
                                   i18n._({
                                     id: "Lgnubj",
@@ -316,21 +319,25 @@ export function EditorToolbar({
                           }),
                           onClick: () => {
                             lexicalComposerContext.read(() => {
-                              let e = $getRoot(),
-                                t = $generateHtmlFromNodes(
-                                  lexicalComposerContext,
-                                ),
-                                n = e.getTextContent(),
-                                r = new ClipboardItem({
-                                  "text/html": new Blob([t], {
-                                    type: "text/html",
-                                  }),
-                                  "text/plain": new Blob([n], {
+                              let node = $getRoot(),
+                                $generateHtmlFromNodesResult =
+                                  $generateHtmlFromNodes(
+                                    lexicalComposerContext,
+                                  ),
+                                value = node.getTextContent(),
+                                clipboardItem = new ClipboardItem({
+                                  "text/html": new Blob(
+                                    [$generateHtmlFromNodesResult],
+                                    {
+                                      type: "text/html",
+                                    },
+                                  ),
+                                  "text/plain": new Blob([value], {
                                     type: "text/plain",
                                   }),
                                 });
                               navigator.clipboard
-                                .write([r])
+                                .write([clipboardItem])
                                 .then(() => {
                                   toast.success(
                                     i18n._({
@@ -338,8 +345,8 @@ export function EditorToolbar({
                                     }),
                                   );
                                 })
-                                .catch((e) => {
-                                  console.error(e);
+                                .catch((error) => {
+                                  console.error(error);
                                   toast.error(
                                     i18n._({
                                       id: "bUwdFY",
@@ -355,31 +362,31 @@ export function EditorToolbar({
                             id: "Lp1xU1",
                           }),
                           onClick: () => {
-                            let e = new Blob([h()], {
+                            let blob = new Blob([callback2()], {
                                 type: "text/markdown",
                               }),
-                              t = URL.createObjectURL(e),
-                              n = document.createElement("a");
-                            n.href = t;
-                            n.download = `message-${Date.now()}.md`;
-                            n.click();
-                            URL.revokeObjectURL(t);
+                              objectUrl = URL.createObjectURL(blob),
+                              element = document.createElement("a");
+                            element.href = objectUrl;
+                            element.download = `message-${Date.now()}.md`;
+                            element.click();
+                            URL.revokeObjectURL(objectUrl);
                           },
                         },
-                      ].map((e) => (
-                        <MenuItem disabled={e.disabled} key={e.label}>
+                      ].map((item) => (
+                        <MenuItem disabled={item.disabled} key={item.label}>
                           <button
-                            onClick={e.onClick}
-                            disabled={e.disabled}
+                            onClick={item.onClick}
+                            disabled={item.disabled}
                             className={joinClassNames(
                               "w-full px-3 py-2 text-sm font-normal cursor-pointer gap-2",
                               "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
                               "whitespace-nowrap text-start disabled:opacity-50 disabled:cursor-default",
-                              e.className,
+                              item.className,
                             )}
-                            key={e.label}
+                            key={item.label}
                           >
-                            {e.label}
+                            {item.label}
                           </button>
                         </MenuItem>
                       ))}
@@ -404,17 +411,17 @@ export function EditorToolbar({
             </div>
           </ExtraFormattingRewriteActionsView>
         </div>
-        {p ? (
+        {state ? (
           <div className="absolute inset-0 flex items-center py-2">
             <OnSubmitOnCancelView
-              onSubmit={(e) => {
-                f({
-                  prompt: e,
-                  fullyRewrite: p.fullyRewrite,
+              onSubmit={(event) => {
+                callback({
+                  prompt: event,
+                  fullyRewrite: state.fullyRewrite,
                 });
-                m(null);
+                setState(null);
               }}
-              onCancel={() => m(null)}
+              onCancel={() => setState(null)}
             />
           </div>
         ) : null}

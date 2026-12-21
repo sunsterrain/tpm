@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-function SpinnerIcon(e) {
+function SpinnerIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -19,9 +19,9 @@ function SpinnerIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function SignInIcon(e) {
+function SignInIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -55,9 +55,9 @@ function SignInIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function MessageCheckIcon(e) {
+function MessageCheckIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -98,9 +98,9 @@ function MessageCheckIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function MessagePauseIcon(e) {
+function MessagePauseIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -148,9 +148,9 @@ function MessagePauseIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function ReactIconsStrokePack_O(e) {
+function ReactIconsStrokePack_O(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -205,7 +205,7 @@ function ReactIconsStrokePack_O(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 export {
   ReactIconsStrokePack_O,

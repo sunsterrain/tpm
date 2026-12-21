@@ -19,6 +19,15 @@ import { toast } from "react-hot-toast";
 import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { PromptLibraryFormFavoriteButton } from "../components/buttons/PromptLibraryFormFavoriteButton.jsx";
+import { Column4, Column4Y } from "../components/layout/Column.jsx";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { AddNewPromptTitle } from "../components/layout/AddNewPromptTitle.jsx";
+import { AddNewPromptTitleInput } from "../components/forms/AddNewPromptTitleInput.jsx";
+import { AddNewPromptDescription } from "../components/layout/AddNewPromptDescription.jsx";
+import { GrayCaptionBlock } from "../components/text/Muted.jsx";
+import { AddNewPromptTags } from "../components/layout/AddNewPromptTags.jsx";
+import { PromptLibraryFormVisibilitySelect } from "../components/forms/PromptLibraryFormVisibilitySelect.jsx";
 export function PromptEditor({
   promptItem,
   onAdd,
@@ -33,80 +42,85 @@ export function PromptEditor({
   editorHeaderClassName,
   showFavoriteAction = true,
 }) {
-  let { i18n, _: Y } = useLingui(),
-    P = React.useMemo(
-      () => Object.fromEntries(orgUserGroups.map((e) => [e.id, e])),
+  let { i18n, _: _10 } = useLingui(),
+    value2 = React.useMemo(
+      () =>
+        Object.fromEntries(
+          orgUserGroups.map((orgUserGroup) => [orgUserGroup.id, orgUserGroup]),
+        ),
       [orgUserGroups],
     ),
-    E = !!promptItem,
-    [O, L] = React.useState(promptItem?.title || ""),
-    [z, W] = React.useState(promptItem?.description || ""),
-    [F, B] = React.useState(promptItem?.prompt || ""),
-    [G, H] = React.useState(error),
+    isMissing = !!promptItem,
+    [value3, setValue3] = React.useState(promptItem?.title || ""),
+    [value4, setValue4] = React.useState(promptItem?.description || ""),
+    [value5, setValue5] = React.useState(promptItem?.prompt || ""),
+    [state, setState] = React.useState(error),
     [tags, setTags] = React.useState(promptItem?.tags || EMPTY_TAGS),
-    [_, K] = React.useState(
+    [_, callback] = React.useState(
       showUserGroups && !!(promptItem?.userTags?.length || EMPTY_USER_TAGS),
     ),
-    [V, J] = React.useState(promptItem?.isExcludedForUserTags || false),
+    [state2, setState2] = React.useState(
+      promptItem?.isExcludedForUserTags || false,
+    ),
     [tags2, setTags2] = React.useState(
-      promptItem?.userTags?.map((e) => ({
-        id: e,
+      promptItem?.userTags?.map((value) => ({
+        id: value,
         name:
-          P[e]?.title ||
-          Y({
+          value2[value]?.title ||
+          _10({
             id: "cMI3m3",
           }),
       })) || EMPTY_USER_TAGS,
     ),
-    [Z, $] = React.useState(promptItem?.favoritedAt || ""),
+    [state3, setState3] = React.useState(promptItem?.favoritedAt || ""),
     inputRef = React.useRef(null);
   React.useEffect(() => {
     setTimeout(() => {
       inputRef.current?.focus();
     }, 100);
   }, []);
-  let et = async () => {
-      if (!O || !F) {
-        H(
-          Y({
+  let handleClick = async () => {
+      if (!value3 || !value5) {
+        setState(
+          _10({
             id: "oE9Wxh",
           }),
         );
         toast.error(
-          Y({
+          _10({
             id: "oE9Wxh",
           }),
         );
         return;
       }
       await onAdd({
-        title: O,
-        description: z,
-        prompt: F,
+        title: value3,
+        description: value4,
+        prompt: value5,
         tags,
-        isExcludedForUserTags: V,
-        favoritedAt: Z,
+        isExcludedForUserTags: state2,
+        favoritedAt: state3,
         ...(showUserGroups
           ? {
-              userTags: tags2.map((e) => e.id),
+              userTags: tags2.map((item) => item.id),
             }
           : {}),
       });
-      L("");
-      W("");
-      B("");
+      setValue3("");
+      setValue4("");
+      setValue5("");
       setTags2([]);
-      J(false);
+      setState2(false);
     },
-    ea = async () => {
-      if (!O || !F) {
-        H(
-          Y({
+    handleClick2 = async () => {
+      if (!value3 || !value5) {
+        setState(
+          _10({
             id: "oE9Wxh",
           }),
         );
         toast.error(
-          Y({
+          _10({
             id: "oE9Wxh",
           }),
         );
@@ -114,39 +128,39 @@ export function PromptEditor({
       }
       onUpdate({
         ...promptItem,
-        title: O,
-        description: z,
-        prompt: F,
+        title: value3,
+        description: value4,
+        prompt: value5,
         tags,
         syncedAt: null,
-        isExcludedForUserTags: V,
-        favoritedAt: Z,
+        isExcludedForUserTags: state2,
+        favoritedAt: state3,
         ...(showUserGroups
           ? {
-              userTags: tags2.map((e) => e.id),
+              userTags: tags2.map((item) => item.id),
             }
           : {}),
       });
     },
-    ei = (e) => {
-      if ("Escape" === e.key) {
-        e.preventDefault();
+    handleKeyDown = (event) => {
+      if ("Escape" === event.key) {
+        event.preventDefault();
         onCancel?.();
         return;
       }
-      if ("Enter" === e.key && e.metaKey) {
-        e.preventDefault();
-        ea();
+      if ("Enter" === event.key && event.metaKey) {
+        event.preventDefault();
+        handleClick2();
         return;
       }
     },
-    eo = `{{${Y({
+    text = `{{${_10({
       id: "099VRC",
     })}}}`,
-    es = `{{${Y({
+    text2 = `{{${_10({
       id: "wWlkWH",
     })}}}`,
-    en = `{{${Y({
+    text3 = `{{${_10({
       id: "I8e-C7",
     })}}}`;
   return (
@@ -161,30 +175,28 @@ export function PromptEditor({
         <div className="flex flex-col min-w-0 truncate">
           <div className="truncate min-w-0 w-full flex items-center gap-1 font-medium dark:text-white">
             <div className="truncate">
-              {O ||
-                Y({
+              {value3 ||
+                _10({
                   id: "_bH4kC",
                 })}
             </div>
             {showFavoriteAction ? (
-              <button
-                data-element-id="prompt-library-form-favorite-button"
-                onClick={() => $(!Z)}
-                className="p-2 md:p-1 rounded-lg md:rounded-md dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25"
-                aria-label={Y({
+              <PromptLibraryFormFavoriteButton
+                onClick={() => setState3(!state3)}
+                aria-label={_10({
                   id: "6Ki4Pv",
                 })}
               >
-                {Z ? (
+                {state3 ? (
                   <StarFilledIcon className="w-5 h-5 md:w-4 md:h-4 text-yellow-500 shrink-0" />
                 ) : (
                   <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
                 )}
-              </button>
+              </PromptLibraryFormFavoriteButton>
             ) : null}
           </div>
           <span className="sm:mt-0 -mt-1 flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
-            {E ? (
+            {isMissing ? (
               <ReactJsxRuntime.Fragment>
                 <span className="h-2 w-2 rounded-full bg-green-500" />
                 <Trans id="Opr5hc" />
@@ -198,10 +210,10 @@ export function PromptEditor({
           </span>
         </div>
         <div className="flex items-center gap-x-2 justify-end text-center">
-          {E ? (
+          {isMissing ? (
             <ThemedButton
               data-element-id="update-prompt-button"
-              onClick={ea}
+              onClick={handleClick2}
               disabled={loading}
             >
               {loading && <LoadingSpinner />}
@@ -216,7 +228,7 @@ export function PromptEditor({
             <ThemedButton
               data-element-id="add-new-prompt-button"
               disabled={loading}
-              onClick={et}
+              onClick={handleClick}
             >
               {loading ? <LoadingSpinner /> : <PlusIcon className="w-4 h-4" />}
               <span>
@@ -240,71 +252,63 @@ export function PromptEditor({
           "px-4 sm:px-6 @[640px]:pt-4 pt-24 grid @[640px]:grid-cols-2 gap-8 pb-10",
         )}
       >
-        <div className="flex flex-col gap-4">
+        <Column4>
           <p className="flex items-center gap-2 text-sm cursor-default text-gray-500 font-semibold">
             <PencilSparkleIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
             <Trans id="YChMiU" />
           </p>
-          <div className="space-y-2">
-            <div data-element-id="add-new-prompt-title" className="font-medium">
+          <Stack2>
+            <AddNewPromptTitle>
               <Trans id="MHrjPM" />
               <span className="text-red-500 text-sm">*</span>
-            </div>
-            <input
-              data-element-id="add-new-prompt-title-input"
+            </AddNewPromptTitle>
+            <AddNewPromptTitleInput
               ref={inputRef}
               type="text"
-              placeholder={Y({
+              placeholder={_10({
                 id: "3jrgtI",
               })}
-              value={O}
-              onChange={(e) => L(e.target.value)}
-              onKeyDown={ei}
+              value={value3}
+              onChange={(event) => setValue3(event.target.value)}
+              onKeyDown={handleKeyDown}
               disabled={loading}
-              className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
             />
-          </div>
-          <div className="space-y-2">
+          </Stack2>
+          <Stack2>
             <div>
-              <div
-                data-element-id="add-new-prompt-description"
-                className="font-medium"
-              >
+              <AddNewPromptDescription>
                 <Trans id="Nu4oKW" />
-              </div>
-              <div className="text-xs text-gray-500">
+              </AddNewPromptDescription>
+              <GrayCaptionBlock>
                 <Trans id="CfuxA4" />
-              </div>
+              </GrayCaptionBlock>
             </div>
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="add-new-prompt-description-input"
               type="text"
-              placeholder={Y({
+              placeholder={_10({
                 id: "xVkdoR",
               })}
-              value={z}
-              onChange={(e) => W(e.target.value)}
-              onKeyDown={ei}
+              value={value4}
+              onChange={(event) => setValue4(event.target.value)}
+              onKeyDown={handleKeyDown}
               disabled={loading}
               className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
             />
-          </div>
-          <div className="space-y-2">
+          </Stack2>
+          <Stack2>
             <div>
-              <div
-                data-element-id="add-new-prompt-description"
-                className="font-medium"
-              >
+              <AddNewPromptDescription>
                 <Trans id="W9uQXX" />
                 <span className="text-red-500 text-sm">*</span>
-              </div>
-              <div className="text-xs text-gray-500">
+              </AddNewPromptDescription>
+              <GrayCaptionBlock>
                 <Trans
                   id="nskWen"
                   values={{
-                    field1Variable: eo,
-                    field2Variable: es,
-                    otherVariable: en,
+                    field1Variable: text,
+                    field2Variable: text2,
+                    otherVariable: text3,
                   }}
                   components={{
                     0: (
@@ -318,35 +322,32 @@ export function PromptEditor({
                     ),
                   }}
                 />
-              </div>
+              </GrayCaptionBlock>
             </div>
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="add-new-prompt-input"
               className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
               minRows={14}
-              value={F}
-              onChange={(e) => B(e.target.value)}
-              onKeyDown={ei}
+              value={value5}
+              onChange={(event) => setValue5(event.target.value)}
+              onKeyDown={handleKeyDown}
               disabled={loading}
-              placeholder={Y({
+              placeholder={_10({
                 id: "ZMHXQC",
               })}
             />
-          </div>
-        </div>
-        <div className="flex flex-col gap-y-4">
+          </Stack2>
+        </Column4>
+        <Column4Y>
           <p className="flex items-center gap-2 text-sm cursor-default text-gray-500 font-semibold">
             <SettingsGearIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
             <Trans id="Ykx85n" />
           </p>
-          <div className="flex flex-col gap-4">
-            <div className="space-y-2">
-              <div
-                data-element-id="add-new-prompt-tags"
-                className="font-medium"
-              >
+          <Column4>
+            <Stack2>
+              <AddNewPromptTags>
                 <Trans id="OYHzN1" />
-              </div>
+              </AddNewPromptTags>
               <PromptTagsInput
                 data-element-id="prompt-library-form-tags-input"
                 tags={tags}
@@ -354,45 +355,43 @@ export function PromptEditor({
                 allowNew={true}
                 suggestions={tagSuggestions}
               />
-            </div>
+            </Stack2>
             {showUserGroups && (
-              <div className="space-y-2">
+              <Stack2>
                 <div className="font-medium">
                   <Trans id="2q_Q7x" />
                 </div>
-                <select
-                  data-element-id="prompt-library-form-visibility-select"
-                  className="w-full border border-gray-300 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700"
-                  value={_ ? (V ? "exceptTags" : "onlyTags") : "all"}
-                  onChange={(e) => {
-                    let value = e.target.value;
-                    "exceptTags" === value ? J(true) : J(false);
+                <PromptLibraryFormVisibilitySelect
+                  value={_ ? (state2 ? "exceptTags" : "onlyTags") : "all"}
+                  onChange={(event) => {
+                    let value = event.target.value;
+                    "exceptTags" === value ? setState2(true) : setState2(false);
                     if ("all" == value) {
-                      K(false);
+                      callback(false);
                       setTags2([]);
-                    } else K(true);
+                    } else callback(true);
                   }}
                 >
                   <option value="all">
-                    {Y({
+                    {_10({
                       id: "tIbOVw",
                     })}
                   </option>
                   <option value="onlyTags">
-                    {Y({
+                    {_10({
                       id: "29GlL_",
                     })}
                   </option>
                   <option value="exceptTags">
-                    {Y({
+                    {_10({
                       id: "wZORIX",
                     })}
                   </option>
-                </select>
-              </div>
+                </PromptLibraryFormVisibilitySelect>
+              </Stack2>
             )}
             {_ && (
-              <div className="space-y-2">
+              <Stack2>
                 <div className="font-medium">
                   <Trans id="FLoqsu" />
                 </div>
@@ -402,18 +401,18 @@ export function PromptEditor({
                     tags={tags2}
                     setTags={setTags2}
                     allowNew={false}
-                    suggestions={orgUserGroups?.map((e) => ({
-                      id: e.id,
-                      name: e.title,
+                    suggestions={orgUserGroups?.map((value) => ({
+                      id: value.id,
+                      name: value.title,
                     }))}
-                    placeholder={Y({
+                    placeholder={_10({
                       id: "H7uKqh",
                     })}
                   />
                 </div>
-              </div>
+              </Stack2>
             )}
-          </div>
+          </Column4>
           <details open={true} className="group no-marker space-y-2">
             <summary
               className={
@@ -425,34 +424,34 @@ export function PromptEditor({
             </summary>
             <div className="ps-5 pe-2">
               <div className="flex flex-col gap-5">
-                <div className="space-y-4">
-                  {promptEditorExamples.map((e) => (
+                <Stack4>
+                  {promptEditorExamples.map((promptEditorExample) => (
                     <details
                       className="group/details no-marker overflow-hidden"
-                      key={e.id}
+                      key={promptEditorExample.id}
                     >
                       <summary className="rounded-lg transition-colors flex w-full items-center justify-between dark:bg-zinc-700 bg-gray-100 p-3 text-sm font-medium hover:bg-gray-200 cursor-default">
-                        {i18n._(e.title)}
+                        {i18n._(promptEditorExample.title)}
                         <PlusIcon className="w-5 h-5 md:w-4 md:h-4 group-open/details:hidden block transition-all" />
                         <MinusIcon className="w-5 h-5 md:w-4 md:h-4 group-open/details:block hidden transition-all" />
                       </summary>
                       <ul className="ps-7 pe-3 py-2 list-disc flex flex-col gap-y-2">
-                        {e.content.map((e, a) => (
+                        {promptEditorExample.content.map((item, index) => (
                           <li
                             className="text-sm dark:text-gray-200 text-gray-700 space-y-1.5"
-                            key={a}
+                            key={index}
                           >
-                            {e}
+                            {item}
                           </li>
                         ))}
                       </ul>
                     </details>
                   ))}
-                </div>
+                </Stack4>
               </div>
             </div>
           </details>
-        </div>
+        </Column4Y>
       </div>
     </div>
   );

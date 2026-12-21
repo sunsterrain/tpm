@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = [
+  exports = options.exports;
+options.exports = [
   {
     id: "amazon-bedrock/global.amazon.ergo-1.0",
     providerID: "amazon-bedrock",
@@ -80,5 +80,5 @@ t.exports = [
     maxOutputTokens: 131072,
   },
 ];
-const AmazonBedrockModels = t.exports;
+const AmazonBedrockModels = options.exports;
 export { AmazonBedrockModels as default };

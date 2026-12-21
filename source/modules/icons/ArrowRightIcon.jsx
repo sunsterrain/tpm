@@ -4,7 +4,7 @@ export function ArrowRightIcon({
   mirrorInRtl = true,
   width = "18px",
   height = "18px",
-  ...r
+  ...rest
 }) {
   return (
     <svg
@@ -13,7 +13,7 @@ export function ArrowRightIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...r}
+      {...rest}
     >
       <g
         fill="none"

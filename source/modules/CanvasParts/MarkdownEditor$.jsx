@@ -24,28 +24,28 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
         className="z-[80] mt-1 w-60 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-md bg-white p-1 shadow-lg ring-1 ring-black ring-opacity-5 [--anchor-max-height:60dvh] focus:outline-none dark:bg-zinc-900"
       >
         {sections
-          .filter((e) => e.actions.length)
-          .map((e, r) => (
+          .filter((section) => section.actions.length)
+          .map((item, index) => (
             <div
               className={
-                r
+                index
                   ? "mt-1 border-t border-gray-200 pt-1 dark:border-gray-700"
                   : ""
               }
-              key={e.label}
+              key={item.label}
             >
               <div className="px-2 py-1.5 text-xs font-medium text-gray-500 dark:text-gray-400">
-                {e.label}
+                {item.label}
               </div>
-              {e.actions.map(
-                ({ label, icon: _Viewr, symbol: i, active, onClick }) => {
-                  let s = null;
+              {item.actions.map(
+                ({ label, icon: _Viewr, symbol: symbol2, active, onClick }) => {
+                  let value = null;
                   _Viewr
-                    ? (s = <_Viewr className="h-4 w-4 shrink-0" />)
-                    : i &&
-                      (s = (
+                    ? (value = <_Viewr className="h-4 w-4 shrink-0" />)
+                    : symbol2 &&
+                      (value = (
                         <span className="w-4 shrink-0 text-xs font-medium">
-                          {i}
+                          {symbol2}
                         </span>
                       ));
                   return (
@@ -58,7 +58,7 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
                           active ? "bg-gray-100 dark:bg-zinc-700" : "",
                         )}
                       >
-                        {s}
+                        {value}
                         <span className="flex-1">{label}</span>
                         {active ? (
                           <CheckIcon className="h-4 w-4 shrink-0" />

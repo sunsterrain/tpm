@@ -26,33 +26,35 @@ import { SkillsStoreSelectMultipleButtonView } from "../SkillsStoreSelectMultipl
 import { McpStore } from "../McpStore.jsx";
 import { PluginEditor } from "../PluginEditor.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { PluginsManagerShareButton } from "../../components/buttons/PluginsManagerShareButton.jsx";
+import { PluginsManagerEditButton } from "../../components/buttons/PluginsManagerEditButton.jsx";
 export function renderPluginsManagerBackButton({
   selectedUUID,
   isEditMode,
   preSelectedPlugin,
-  ed,
+  ed: ed2,
   showPluginsStore,
-  er,
+  er: er2,
   allPlugins,
   setSelectedUUID,
   onCreatePlugin,
   onImportPlugin,
-  X,
+  X: X10,
   onLoginCloudSync,
-  h,
-  en,
-  f,
+  h: callback,
+  en: en2,
+  f: callback2,
   setIsEditMode,
   scheduleSync,
   enabledPluginsMap,
-  E,
-  V,
+  E: E10,
+  V: V10,
   setEnabledPluginsMap,
   chatFeatures,
   onShare,
-  W,
-  ei,
-  q,
+  W: W10,
+  ei: ei2,
+  q: value,
 }) {
   return (
     <div className="w-full sm:h-full sm:flex sm:flex-col sm:min-h-0">
@@ -60,7 +62,7 @@ export function renderPluginsManagerBackButton({
         <div className="sm:hidden mb-2">
           <ThemedButton
             data-element-id="plugins-manager-back-button"
-            onClick={ed}
+            onClick={ed2}
             theme="transparent"
           >
             <ArrowRightIcon className="w-4 h-4 rotate-180" />
@@ -82,9 +84,9 @@ export function renderPluginsManagerBackButton({
       )}
       {"STORE" === selectedUUID && showPluginsStore ? (
         <PluginsStoreSelectMultipleButtonView
-          onSelected={er}
-          installedUUIDs={allPlugins.flatMap((e) =>
-            [e.uuid, e.sourceUUID].filter(Boolean),
+          onSelected={er2}
+          installedUUIDs={allPlugins.flatMap((allPlugin) =>
+            [allPlugin.uuid, allPlugin.sourceUUID].filter(Boolean),
           )}
           onSelectSingleUUID={setSelectedUUID}
           allPlugins={allPlugins}
@@ -94,67 +96,69 @@ export function renderPluginsManagerBackButton({
       ) : null}
       {"SKILL_STORE" === selectedUUID && showPluginsStore ? (
         <SkillsStoreSelectMultipleButtonView
-          onSelected={er}
-          installedUUIDs={allPlugins.flatMap((e) =>
-            [e.uuid, e.sourceUUID].filter(Boolean),
+          onSelected={er2}
+          installedUUIDs={allPlugins.flatMap((allPlugin) =>
+            [allPlugin.uuid, allPlugin.sourceUUID].filter(Boolean),
           )}
           onSelectSingleUUID={setSelectedUUID}
           allPlugins={allPlugins}
-          onAddSkill={() => X(true)}
+          onAddSkill={() => X10(true)}
           onLoginCloudSync={onLoginCloudSync}
         />
       ) : null}
       {"MCP_STORE" === selectedUUID && showPluginsStore ? (
         <McpStore
           oauthCallbackURL={getOAuthClientMetadata().redirectURI}
-          onAddConnections={(e, { openSettings } = {}) => {
-            let s = e.map((e) => ({
+          onAddConnections={(event, { openSettings } = {}) => {
+            let mapped = event.map((item) => ({
               id: uuidv4(),
               createdAt: new Date(),
-              ...e,
+              ...item,
             }));
-            h((e) => [...s, ...e]);
-            openSettings && 1 === s.length && setSelectedUUID(s[0].id);
+            callback((items) => [...mapped, ...items]);
+            openSettings &&
+              1 === mapped.length &&
+              setSelectedUUID(mapped[0].id);
           }}
         />
       ) : null}
-      {en ? (
+      {en2 ? (
         <div className="flex flex-col h-full min-h-0">
           {isEditMode ? (
             <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
               <PluginEditor
-                plugin={en}
-                readOnly={en.system}
-                isSystemPlugin={en.system}
+                plugin={en2}
+                readOnly={en2.system}
+                isSystemPlugin={en2.system}
                 onDuplicated={() => {
-                  let e = uuidv4();
-                  f((t) => [
-                    ...t,
+                  let selectedUUID2 = uuidv4();
+                  callback2((items) => [
+                    ...items,
                     {
-                      ...cloneValue(en),
+                      ...cloneValue(en2),
                       system: false,
-                      title: `${en.title} (Copy)`,
+                      title: `${en2.title} (Copy)`,
                       sourceUUID: null,
-                      uuid: e,
+                      uuid: selectedUUID2,
                       syncedAt: null,
                       createdAt: new Date(),
-                      id: e,
+                      id: selectedUUID2,
                     },
                   ]);
-                  setSelectedUUID(e);
+                  setSelectedUUID(selectedUUID2);
                   setIsEditMode(false);
                   scheduleSync();
                 }}
                 onCanceled={() => setIsEditMode(false)}
-                onSaved={(e) => {
-                  f((t) =>
-                    t.map((t) =>
-                      t.uuid === e.uuid
+                onSaved={(event) => {
+                  callback2((items) =>
+                    items.map((item) =>
+                      item.uuid === event.uuid
                         ? {
-                            ...t,
-                            ...e,
+                            ...item,
+                            ...event,
                           }
-                        : t,
+                        : item,
                     ),
                   );
                   setIsEditMode(false);
@@ -170,19 +174,22 @@ export function renderPluginsManagerBackButton({
                 <ConfigurableToggleSwitch
                   data-element-id="plugins-manager-enable-toggle"
                   allowShrink={true}
-                  enabled={!!enabledPluginsMap[en.id]?.enabled}
-                  setEnabled={(e) => {
+                  enabled={!!enabledPluginsMap[en2.id]?.enabled}
+                  setEnabled={(value2) => {
                     if (
-                      !isPluginAllowed(en, E.userCanUse("unlimitedPlugins")) &&
-                      e
+                      !isPluginAllowed(
+                        en2,
+                        E10.userCanUse("unlimitedPlugins"),
+                      ) &&
+                      value2
                     )
-                      V(true);
+                      V10(true);
                     else {
-                      V(false);
-                      setEnabledPluginsMap((t) => ({
-                        ...t,
-                        [en.id]: {
-                          enabled: e,
+                      V10(false);
+                      setEnabledPluginsMap((previousEnabledPluginsMap) => ({
+                        ...previousEnabledPluginsMap,
+                        [en2.id]: {
+                          enabled: value2,
                         },
                       }));
                     }
@@ -190,11 +197,11 @@ export function renderPluginsManagerBackButton({
                   label={
                     <h2 className="text-2xl font-semibold flex items-center justify-start gap-2 min-w-0">
                       <span className="w-8 h-8 flex items-center justify-center shrink-0">
-                        <PluginIcon size="medium" plugin={en} />
+                        <PluginIcon size="medium" plugin={en2} />
                       </span>
-                      <span className="truncate">{en.title}</span>
-                      {getPluginFunctions(en).find(
-                        (e) => "mcp" === e.implementationType,
+                      <span className="truncate">{en2.title}</span>
+                      {getPluginFunctions(en2).find(
+                        (item) => "mcp" === item.implementationType,
                       ) ? (
                         <span className="shrink-0 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full">
                           MCP
@@ -203,55 +210,51 @@ export function renderPluginsManagerBackButton({
                     </h2>
                   }
                   labelOrder="last"
-                  key={en.id}
+                  key={en2.id}
                 />
-                {en.mcpDetails?.generated ||
-                en.internalPlugin ||
-                en.isOrgPlugin ||
+                {en2.mcpDetails?.generated ||
+                en2.internalPlugin ||
+                en2.isOrgPlugin ||
                 !isChatFeatureEnabled("addNewPlugins", chatFeatures) ? null : (
                   <div className="ms-auto flex items-center justify-end gap-2">
-                    {en.system ||
-                    en.mcpHttpPlugin ||
-                    isSkillPlugin(en) ? null : (
-                      <button
-                        data-element-id="plugins-manager-share-button"
+                    {en2.system ||
+                    en2.mcpHttpPlugin ||
+                    isSkillPlugin(en2) ? null : (
+                      <PluginsManagerShareButton
                         aria-label={i18n._({
                           id: "xy569a",
                           values: {
-                            0: en.title,
+                            0: en2.title,
                           },
                         })}
                         onClick={() => {
-                          onShare(en);
+                          onShare(en2);
                         }}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
                           id: "CB-kHM",
                         })}
-                        className="aspect-square focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2"
                       >
                         <ShareIcon className="w-5 h-5" />
-                      </button>
+                      </PluginsManagerShareButton>
                     )}
-                    {en.mcpHttpPlugin || isSkillPlugin(en) ? null : (
-                      <button
-                        data-element-id="plugins-manager-edit-button"
+                    {en2.mcpHttpPlugin || isSkillPlugin(en2) ? null : (
+                      <PluginsManagerEditButton
                         onClick={() => setIsEditMode(true)}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
                           id: "CL5Gfb",
                         })}
-                        className="aspect-square focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2"
                       >
                         <EditPencilIcon className="w-5 h-5" />
-                      </button>
+                      </PluginsManagerEditButton>
                     )}
-                    {"PLUGIN_TYPE_PROVIDER_TOOL" === en.pluginType ||
-                    W ? null : (
+                    {"PLUGIN_TYPE_PROVIDER_TOOL" === en2.pluginType ||
+                    W10 ? null : (
                       <ConfirmationButton
                         data-element-id="plugins-manager-uninstall-button"
                         as="div"
-                        onConfirmed={ei}
+                        onConfirmed={ei2}
                         confirmText={() => (
                           <ThemedButton
                             data-element-id="plugins-manager-uninstall-confirm-button"
@@ -282,16 +285,16 @@ export function renderPluginsManagerBackButton({
                   </div>
                 )}
               </div>
-              {q ? (
+              {value ? (
                 <div className="my-4 shrink-0">
-                  <FeatureUpgradeNotice name={`"${en.title}" plugin`} />
+                  <FeatureUpgradeNotice name={`"${en2.title}" plugin`} />
                 </div>
               ) : null}
               <div className="flex-1 min-h-0">
-                {isSkillPlugin(en) ? (
-                  <SkillResourcesTree plugin={en} key={selectedUUID} />
+                {isSkillPlugin(en2) ? (
+                  <SkillResourcesTree plugin={en2} key={selectedUUID} />
                 ) : (
-                  <PluginDetailsAndSettings plugin={en} key={selectedUUID} />
+                  <PluginDetailsAndSettings plugin={en2} key={selectedUUID} />
                 )}
               </div>
             </ReactJsxRuntime.Fragment>

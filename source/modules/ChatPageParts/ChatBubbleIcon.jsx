@@ -2,14 +2,14 @@ export function ChatBubbleIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...a
+  ...rest
 }) {
   return (
     <svg
       className={className}
       width={width}
       height={height}
-      {...a}
+      {...rest}
       viewBox="0 0 18 18"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

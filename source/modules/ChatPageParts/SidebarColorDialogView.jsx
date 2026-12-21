@@ -3,6 +3,7 @@ import { AppDialog } from "../Dialog.jsx";
 import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { HuePicker } from "react-color";
+import { SidebarColorResetButton } from "../components/buttons/SidebarColorResetButton.jsx";
 export function SidebarColorDialogView({ open, setOpen }) {
   let [sidebarColorHue2, setSidebarColorHue2] = useSidebarColorHue2(
     DEFAULT_SIDEBAR_COLOR_HUE,
@@ -27,21 +28,19 @@ export function SidebarColorDialogView({ open, setOpen }) {
             level: 20,
             format: "object",
           })}
-          onChange={(e) => {
-            setSidebarColorHue2(e.hsl.h);
+          onChange={(event) => {
+            setSidebarColorHue2(event.hsl.h);
           }}
         />
       </div>
       <div className="font-semibold  text-center">
-        <button
-          data-element-id="sidebar-color-reset-button"
+        <SidebarColorResetButton
           onClick={() => {
             setSidebarColorHue2(DEFAULT_SIDEBAR_COLOR_HUE);
           }}
-          className="font-semibold text-blue-500 hover:underline"
         >
           <Trans id="L-rMC9" />
-        </button>
+        </SidebarColorResetButton>
       </div>
     </AppDialog>
   );

@@ -18,6 +18,8 @@ import {
 } from "../ui/AccountFormStyles.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { LoginConnectionTrustPanel } from "../components/layout/LoginConnectionTrustPanel.jsx";
+import { LoginConnectionTrustForm } from "../components/forms/LoginConnectionTrustForm.jsx";
 export function TrustConnection({
   maskedEmail,
   connectionType,
@@ -25,92 +27,93 @@ export function TrustConnection({
   onVerified,
   onStartOver,
 }) {
-  let { _: i } = useLingui(),
-    [r, l] = React.useState(""),
+  let { _: _10 } = useLingui(),
+    [value, setValue] = React.useState(""),
     [readOnly, setReadOnly] = React.useState(false),
-    [c, u] = React.useState(false),
-    [m, x] = React.useState(""),
-    [p, f] = React.useState(""),
-    [b, j] = React.useState(false),
-    v = React.useRef(null),
-    w = React.useId(),
-    y = React.useId(),
-    k = React.useId(),
-    N = i({
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [text2, setText2] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    ref = React.useRef(null),
+    value2 = React.useId(),
+    value3 = React.useId(),
+    value4 = React.useId(),
+    text3 = _10({
       id: "fWsBTs",
     }),
-    C =
+    _10Result =
       "sso" === connectionType
-        ? i({
+        ? _10({
             id: "YEOVrT",
           })
-        : i({
+        : _10({
             id: "b_j06W",
           }),
-    _ = 8 === r.length && !readOnly && !c;
+    _ = 8 === value.length && !readOnly && !flag;
   React.useEffect(() => {
-    v.current?.focus();
+    ref.current?.focus();
   }, []);
-  let O = ({ json }) => {
-      TRUST_CONNECTION_EXPIRED_ERRORS.includes(json?.error) && j(true);
-      x(json?.userMessage || N);
+  let callback = ({ json }) => {
+      TRUST_CONNECTION_EXPIRED_ERRORS.includes(json?.error) && setFlag2(true);
+      setText(json?.userMessage || text3);
     },
-    S = async (e) => {
-      e.preventDefault();
+    handleSubmit = async (event) => {
+      event.preventDefault();
       if (_) {
         setReadOnly(true);
-        x("");
-        f("");
+        setText("");
+        setText2("");
         try {
-          let e = await handlePathBody({
+          let handlePathBodyResult = await handlePathBody({
             path: "/verify",
             body: {
-              code: r,
+              code: value,
             },
           });
-          if (!e.ok) {
-            O(e);
-            v.current?.select();
+          if (!handlePathBodyResult.ok) {
+            callback(handlePathBodyResult);
+            ref.current?.select();
             setReadOnly(false);
             return;
           }
           onVerified({
-            redirectPath: e.json.redirectPath || null,
-            mfaRequired: !!e.json.mfaRequired,
+            redirectPath: handlePathBodyResult.json.redirectPath || null,
+            mfaRequired: !!handlePathBodyResult.json.mfaRequired,
           });
         } catch (error) {
           console.error(error);
-          x(N);
+          setText(text3);
           setReadOnly(false);
         }
       }
     },
-    L = async () => {
-      u(true);
-      x("");
-      f("");
+    handleClick = async () => {
+      setFlag(true);
+      setText("");
+      setText2("");
       try {
-        let e = await handlePathBody({
+        let handlePathBodyResult = await handlePathBody({
           path: "/send",
           body: {},
         });
-        if (!e.ok) return void O(e);
-        l("");
-        f(
-          i({
+        if (!handlePathBodyResult.ok)
+          return void callback(handlePathBodyResult);
+        setValue("");
+        setText2(
+          _10({
             id: "ATIgpm",
           }),
         );
-        v.current?.focus();
+        ref.current?.focus();
       } catch (error) {
         console.error(error);
-        x(N);
+        setText(text3);
       } finally {
-        u(false);
+        setFlag(false);
       }
     };
   return (
-    <div data-element-id="login-connection-trust-panel" className="my-4">
+    <LoginConnectionTrustPanel>
       <div className="mb-4 flex items-start gap-3">
         <ShieldIcon
           className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
@@ -120,7 +123,7 @@ export function TrustConnection({
           <Trans id="6uNoaV" />
         </h3>
       </div>
-      {b ? (
+      {flag2 ? (
         <div>
           <div
             role="alert"
@@ -130,7 +133,7 @@ export function TrustConnection({
             )}
           >
             <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{m}</span>
+            <span>{text}</span>
           </div>
           <ThemedButton
             data-element-id="login-connection-trust-start-over-button"
@@ -142,18 +145,13 @@ export function TrustConnection({
           </ThemedButton>
         </div>
       ) : (
-        <form
-          data-element-id="login-connection-trust-form"
-          onSubmit={S}
-          noValidate={true}
-          className="flex flex-col gap-2"
-        >
-          <p id={y} className={joinClassNames(MUTED_TEXT_CLASS, "mb-2")}>
+        <LoginConnectionTrustForm onSubmit={handleSubmit} noValidate={true}>
+          <p id={value3} className={joinClassNames(MUTED_TEXT_CLASS, "mb-2")}>
             <Trans
               id="Q_P2Af"
               values={{
                 connectionName,
-                connectionKind: C,
+                connectionKind: _10Result,
                 maskedEmail,
               }}
               components={{
@@ -166,41 +164,43 @@ export function TrustConnection({
               }}
             />
           </p>
-          <label htmlFor={w} className={FIELD_LABEL_CLASS}>
+          <label htmlFor={value2} className={FIELD_LABEL_CLASS}>
             <Trans id="4rEOLU" />
           </label>
           <StyledTextInput
             data-element-id="login-connection-trust-code-input"
-            ref={v}
-            id={w}
+            ref={ref}
+            id={value2}
             name="one-time-code"
             inputMode="numeric"
             autoComplete="one-time-code"
             autoCapitalize="off"
             spellCheck={false}
             placeholder="12345678"
-            aria-describedby={m ? `${y} ${k}` : y}
-            aria-invalid={!!m || void 0}
+            aria-describedby={text ? `${value3} ${value4}` : value3}
+            aria-invalid={!!text || void 0}
             className="font-mono tracking-widest"
-            value={r}
+            value={value}
             readOnly={readOnly}
-            onChange={(e) => l(e.target.value.replace(/\D/g, "").slice(0, 8))}
+            onChange={(event) =>
+              setValue(event.target.value.replace(/\D/g, "").slice(0, 8))
+            }
           />
           <div className="flex flex-col items-start">
             <button
               type="button"
               data-element-id="login-connection-trust-resend-button"
               className={joinClassNames(LINK_BUTTON_CLASS, "-my-2.5 py-2.5")}
-              onClick={L}
-              disabled={c || readOnly}
+              onClick={handleClick}
+              disabled={flag || readOnly}
             >
               <Trans id="YQG-gM" />
             </button>
           </div>
           <div aria-live="polite">
-            {m ? (
+            {text ? (
               <div
-                id={k}
+                id={value4}
                 role="alert"
                 className={joinClassNames(
                   ERROR_NOTICE_CLASS,
@@ -208,12 +208,12 @@ export function TrustConnection({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <div className="min-w-0 flex-1">{m}</div>
+                <div className="min-w-0 flex-1">{text}</div>
               </div>
             ) : null}
-            {p && !m ? (
+            {text2 && !text ? (
               <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-2")}>
-                {p}
+                {text2}
               </div>
             ) : null}
           </div>
@@ -238,8 +238,8 @@ export function TrustConnection({
               <Trans id="dEgA5A" />
             </ThemedButton>
           </div>
-        </form>
+        </LoginConnectionTrustForm>
       )}
-    </div>
+    </LoginConnectionTrustPanel>
   );
 }

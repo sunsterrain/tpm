@@ -37,6 +37,11 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsMcpConfigExampleButtonView } from "./PluginsMcpConfigExampleButtonView.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
+import { PluginsFunctionExpandButton } from "../components/buttons/PluginsFunctionExpandButton.jsx";
+import { MutedCaptionText } from "../components/text/Muted.jsx";
+import { PluginsFunctionItem } from "../components/layout/PluginsFunctionItem.jsx";
+import { WrappingRow2 } from "../components/layout/Row.jsx";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
 export function PluginFunctions({
   pluginFunction,
   onChange,
@@ -48,56 +53,68 @@ export function PluginFunctions({
   showDeleteButton,
   defaultExpanded = false,
 }) {
-  let { i18n, _: y } = useLingui(),
-    N = pluginFunctionTypeOptions.map(({ labelMsg, ...t }) => ({
-      ...t,
-      label: labelMsg ? i18n._(labelMsg) : t.label,
+  let { i18n, _: _10 } = useLingui(),
+    mapped = pluginFunctionTypeOptions.map(({ labelMsg, ...rest }) => ({
+      ...rest,
+      label: labelMsg ? i18n._(labelMsg) : rest.label,
     })),
-    [_, A] = React.useState(!defaultExpanded),
-    [H, K] = React.useState(pluginFunction.name || ""),
+    [_, callback] = React.useState(!defaultExpanded),
+    [value, setValue] = React.useState(pluginFunction.name || ""),
     [type, setType] = React.useState(
       pluginFunction.implementationType || "javascript",
     ),
-    [B, q] = React.useState(
+    [value2, setValue2] = React.useState(
       pluginFunction.openaiSpec
         ? JSON.stringify(pluginFunction.openaiSpec, null, 2)
         : "",
     ),
-    [V, Q] = React.useState(pluginFunction.code || ""),
-    [X, W] = React.useState(pluginFunction.networkAccess),
+    [value3, setValue3] = React.useState(pluginFunction.code || ""),
+    [state, setState] = React.useState(pluginFunction.networkAccess),
     [httpAction, setHttpAction] = React.useState(pluginFunction.httpAction),
     [details2, setDetails2] = React.useState(pluginFunction.mcpDetails),
-    [es, ea] = React.useState(pluginFunction.outputType || "respond_to_ai"),
-    [el, ei] = React.useState({
+    [value4, setValue4] = React.useState(
+      pluginFunction.outputType || "respond_to_ai",
+    ),
+    [el, callback2] = React.useState({
       ...pluginFunction,
     }),
-    en = React.useMemo(
+    value5 = React.useMemo(
       () => ({
         id: pluginFunction.id,
-        name: H,
+        name: value,
         implementationType: type,
-        openaiSpec: tryParseJson(B) || "",
-        code: V,
-        ...(void 0 === X
+        openaiSpec: tryParseJson(value2) || "",
+        code: value3,
+        ...(void 0 === state
           ? {}
           : {
-              networkAccess: X,
+              networkAccess: state,
             }),
         httpAction,
         mcpDetails: details2,
-        outputType: es,
+        outputType: value4,
       }),
-      [pluginFunction.id, H, type, B, V, X, httpAction, details2, es],
+      [
+        pluginFunction.id,
+        value,
+        type,
+        value2,
+        value3,
+        state,
+        httpAction,
+        details2,
+        value4,
+      ],
     ),
-    er = useDebouncedValue(en, 300);
+    debouncedValue = useDebouncedValue(value5, 300);
   React.useEffect(() => {
     if (
-      (0, FastJsonStableStringify.default)(er) !==
+      (0, FastJsonStableStringify.default)(debouncedValue) !==
       (0, FastJsonStableStringify.default)(pluginFunction)
     )
       try {
-        (0, PluginImportAndValidation.validatePluginFunction)(er);
-        onChange(er);
+        (0, PluginImportAndValidation.validatePluginFunction)(debouncedValue);
+        onChange(debouncedValue);
       } catch (error) {
         if (
           !(
@@ -107,95 +124,93 @@ export function PluginFunctions({
         )
           throw error;
       }
-  }, [er]);
-  let ed = [
+  }, [debouncedValue]);
+  let variables = [
       ...availableVariables,
-      ...(0, PluginImportAndValidation.parsedVariablesFromSpec)(B),
+      ...(0, PluginImportAndValidation.parsedVariablesFromSpec)(value2),
     ],
-    eo = [
+    options = [
       {
         value: "respond_to_ai",
-        label: y({
+        label: _10({
           id: "as3prL",
         }),
       },
       {
         value: "content_blocks",
-        label: y({
+        label: _10({
           id: "DK3lOI",
         }),
       },
       {
         value: "render_markdown",
-        label: y({
+        label: _10({
           id: "1WgNFX",
         }),
       },
       {
         value: "render_html",
-        label: y({
+        label: _10({
           id: "lt7xdv",
         }),
       },
       {
         value: "cards",
-        label: y({
+        label: _10({
           id: "FLPgqR",
         }),
       },
     ],
-    ec =
-      (0, FastJsonStableStringify.default)(en) !==
+    matches =
+      (0, FastJsonStableStringify.default)(value5) !==
       (0, FastJsonStableStringify.default)(el);
   return _ ? (
-    <button
-      data-element-id="plugins-function-expand-button"
+    <PluginsFunctionExpandButton
       data-element-key={pluginFunction.id}
       type="button"
-      onClick={() => A(false)}
-      className="w-full rounded-xl border border-slate-200 dark:border-white/10 px-4 py-3 flex items-center gap-3 text-start hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
+      onClick={() => callback(false)}
     >
       <McpConnectorSettings type={pluginFunction.implementationType} />
       <span className="min-w-0 flex-1 flex flex-col">
         <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
           {pluginFunction.name}
         </span>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          {N.find((t) => t.value === pluginFunction.implementationType)?.label}
-        </span>
+        <MutedCaptionText>
+          {
+            mapped.find(
+              (item) => item.value === pluginFunction.implementationType,
+            )?.label
+          }
+        </MutedCaptionText>
       </span>
       <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-    </button>
+    </PluginsFunctionExpandButton>
   ) : (
-    <div
-      data-element-id="plugins-function-item"
-      data-element-key={pluginFunction.id}
-      className="rounded-xl border border-slate-200 dark:border-white/10 p-4 space-y-4"
-    >
+    <PluginsFunctionItem data-element-key={pluginFunction.id}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <McpConnectorSettings type={type} />
           <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-            {H || pluginFunction.name}
+            {value || pluginFunction.name}
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {ec ? (
+        <WrappingRow2>
+          {matches ? (
             <ReactJsxRuntime.Fragment>
               <ConfirmationButton
                 data-element-id="plugins-function-discard-button"
                 onConfirmed={() => {
                   onChange(el);
-                  K(el.name || "");
+                  setValue(el.name || "");
                   setType(el.implementationType || "javascript");
-                  q(
+                  setValue2(
                     el.openaiSpec ? JSON.stringify(el.openaiSpec, null, 2) : "",
                   );
-                  Q(el.code || "");
-                  W(el.networkAccess);
+                  setValue3(el.code || "");
+                  setState(el.networkAccess);
                   setHttpAction(el.httpAction);
                   setDetails2(el.mcpDetails);
-                  ea(el.outputType || "respond_to_ai");
+                  setValue4(el.outputType || "respond_to_ai");
                 }}
                 confirmText={() => (
                   <ThemedButton
@@ -229,7 +244,9 @@ export function PluginFunctions({
                 onClick={() => {
                   (() => {
                     try {
-                      (0, PluginImportAndValidation.validatePluginFunction)(en);
+                      (0, PluginImportAndValidation.validatePluginFunction)(
+                        value5,
+                      );
                     } catch (error) {
                       if (
                         error instanceof
@@ -243,10 +260,10 @@ export function PluginFunctions({
                         );
                       throw error;
                     }
-                    ei({
-                      ...en,
+                    callback2({
+                      ...value5,
                     });
-                    A(true);
+                    callback(true);
                   })();
                 }}
               >
@@ -262,7 +279,7 @@ export function PluginFunctions({
                 data-element-id="plugins-function-collapse-button"
                 type="button"
                 onClick={() => {
-                  A(true);
+                  callback(true);
                 }}
                 className={NEUTRAL_BUTTON_CLASS}
               >
@@ -295,10 +312,10 @@ export function PluginFunctions({
               )}
             </ReactJsxRuntime.Fragment>
           )}
-        </div>
+        </WrappingRow2>
       </div>
-      <div className="space-y-4">
-        <div className="space-y-2">
+      <Stack4>
+        <Stack2>
           <div>
             <label className={FIELD_LABEL_CLASS}>
               <Trans id="AHOl4W" />
@@ -312,14 +329,14 @@ export function PluginFunctions({
             dir="ltr"
             data-element-id="plugins-function-name-input"
             disabled={disabled}
-            placeholder={y({
+            placeholder={_10({
               id: "YoxD8i",
             })}
-            value={H}
-            onChange={(e) => K(e.target.value)}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
           />
-        </div>
-        <div className="space-y-2">
+        </Stack2>
+        <Stack2>
           <div>
             <label className={FIELD_LABEL_CLASS}>
               <Trans id="N4OVNn" />
@@ -332,8 +349,8 @@ export function PluginFunctions({
           <PrefixedSelect
             data-element-id="plugins-function-implementation-select"
             value={type}
-            onChange={(e) => {
-              setType(e.target.value);
+            onChange={(event) => {
+              setType(event.target.value);
               httpAction ||
                 setHttpAction({
                   id: uuidv4(),
@@ -343,16 +360,16 @@ export function PluginFunctions({
                 });
             }}
             disabled={disabled}
-            options={N}
+            options={mapped}
           />
-        </div>
+        </Stack2>
         {"mcp" === type ? (
           <div>
             <PluginsMcpConfigExampleButtonView
               variables={availableVariables.filter(
-                (e) =>
-                  "OAUTH_USER_ID_TOKEN" !== e &&
-                  "OAUTH_USER_ACCESS_TOKEN" !== e,
+                (availableVariable) =>
+                  "OAUTH_USER_ID_TOKEN" !== availableVariable &&
+                  "OAUTH_USER_ACCESS_TOKEN" !== availableVariable,
               )}
               details={details2}
               setDetails={setDetails2}
@@ -361,7 +378,7 @@ export function PluginFunctions({
           </div>
         ) : null}
         {"javascript" === type || "http" === type ? (
-          <div className="space-y-2">
+          <Stack2>
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="7HIUd6" />
@@ -388,14 +405,15 @@ export function PluginFunctions({
               data-element-id="plugins-function-fill-example-spec-button"
               type="button"
               onClick={() => {
-                B.trim() === JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) ||
-                  ((!B.trim() ||
+                value2.trim() ===
+                  JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) ||
+                  ((!value2.trim() ||
                     window.confirm(
-                      y({
+                      _10({
                         id: "cKyvOf",
                       }),
                     )) &&
-                    q(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2)));
+                    setValue2(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2)));
               }}
               className={joinClassNames(
                 LINK_BUTTON_CLASS,
@@ -410,26 +428,26 @@ export function PluginFunctions({
                 dir="ltr"
                 data-element-id="plugins-function-spec-textarea"
                 disabled={disabled}
-                placeholder={y({
+                placeholder={_10({
                   id: "T3l2_7",
                 })}
                 autoComplete="off"
-                value={B}
-                onChange={(e) => q(e.target.value)}
+                value={value2}
+                onChange={(event) => setValue2(event.target.value)}
                 rows={5}
               />
               <ParserOverridingErrorMessageView
-                value={B}
+                value={value2}
                 parser={JSON.parse}
-                overridingErrorMessage={y({
+                overridingErrorMessage={_10({
                   id: "svQd1q",
                 })}
               />
             </div>
-          </div>
+          </Stack2>
         ) : null}
         {"javascript" === type ? (
-          <div className="space-y-2">
+          <Stack2>
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="uIjGvG" />
@@ -456,44 +474,44 @@ export function PluginFunctions({
               dir="ltr"
               data-element-id="plugins-function-code-textarea"
               disabled={disabled}
-              placeholder={y({
+              placeholder={_10({
                 id: "YoxD8i",
               })}
               autoComplete="off"
               rows={5}
-              value={V}
-              onChange={(e) => Q(e.target.value)}
+              value={value3}
+              onChange={(event) => setValue3(event.target.value)}
             />
             <LabeledCheckbox
               data-element-id="plugins-function-network-access-checkbox"
-              checked={false !== X}
-              onChange={(e) => W(e.target.checked)}
+              checked={false !== state}
+              onChange={(event) => setState(event.target.checked)}
               disabled={disabled}
               labelClassName="text-sm"
               label={<Trans id="F-nyPd" />}
               description={<Trans id="_2Dnct" />}
             />
-          </div>
+          </Stack2>
         ) : "http" === type ? (
           <div>
             {httpAction ? (
               <PluginsActionVariablesDocsLinkView
                 readOnly={disabled}
                 httpAction={httpAction}
-                onFieldChange={(e, t) => {
-                  setHttpAction((s) => ({
-                    ...s,
-                    [e]: t,
+                onFieldChange={(event, value6) => {
+                  setHttpAction((previousHttpAction) => ({
+                    ...previousHttpAction,
+                    [event]: value6,
                   }));
                 }}
                 testFunction={runTestHttpAction}
-                variables={ed}
+                variables={variables}
               />
             ) : null}
           </div>
         ) : null}
         {"mcp" === type ? null : (
-          <div className="space-y-2">
+          <Stack2>
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="2o7xcf" />
@@ -504,14 +522,14 @@ export function PluginFunctions({
             </div>
             <PrefixedSelect
               data-element-id="plugins-function-output-type-select"
-              value={es}
-              onChange={(e) => {
-                ea(e.target.value);
+              value={value4}
+              onChange={(event) => {
+                setValue4(event.target.value);
               }}
               disabled={disabled}
-              options={eo}
+              options={options}
             />
-            {"content_blocks" === es ? (
+            {"content_blocks" === value4 ? (
               <div className={joinClassNames(MUTED_TEXT_CLASS, "space-y-2")}>
                 <p>
                   <Trans id="LXUKVZ" />
@@ -543,14 +561,14 @@ export function PluginFunctions({
                 </p>
               </div>
             ) : null}
-          </div>
+          </Stack2>
         )}
-      </div>
-      {ec ? (
+      </Stack4>
+      {matches ? (
         <div className={WARNING_NOTICE_CLASS}>
           <Trans id="L6Mhe6" />
         </div>
       ) : null}
-    </div>
+    </PluginsFunctionItem>
   );
 }

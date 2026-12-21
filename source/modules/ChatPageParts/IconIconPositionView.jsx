@@ -13,11 +13,11 @@ export function IconIconPositionView({
   textClassName,
   children,
   text,
-  ...u
+  ...rest
 }) {
-  let m = isDisabled || loading,
-    x = "small" === size ? "w-4 h-4" : "medium" === size ? "w-5 h-5" : "",
-    p =
+  let isDisabled2 = isDisabled || loading,
+    text2 = "small" === size ? "w-4 h-4" : "medium" === size ? "w-5 h-5" : "",
+    text3 =
       _Viewe5 && text && "medium" === size
         ? "first" === iconPosition
           ? "ps-3 pe-4"
@@ -25,7 +25,7 @@ export function IconIconPositionView({
         : "";
   return (
     <button
-      disabled={m}
+      disabled={isDisabled2}
       className={(0, JoinClassNames)(
         "justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors overflow-hidden relative px-2",
         className,
@@ -34,17 +34,17 @@ export function IconIconPositionView({
           : "medium" === size
             ? "h-11 rounded-xl"
             : "",
-        p,
+        text3,
         isActive
           ? "bg-blue-700 text-white"
           : loading
             ? "bg-blue-600 text-white"
-            : m
+            : isDisabled2
               ? "text-neutral-400 bg-gray-200"
               : "bg-blue-600 text-white",
       )}
       onClick={onClick}
-      {...u}
+      {...rest}
     >
       <span
         className={(0, JoinClassNames)(
@@ -58,11 +58,11 @@ export function IconIconPositionView({
         "first" === iconPosition &&
         (loading ? (
           <RadialSpinnerIcon
-            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+            className={(0, JoinClassNames)(text2, "flex-shrink-0")}
           />
         ) : (
           <_Viewe5
-            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+            className={(0, JoinClassNames)(text2, "flex-shrink-0")}
             aria-hidden="true"
           />
         ))}
@@ -84,11 +84,11 @@ export function IconIconPositionView({
         "last" === iconPosition &&
         (loading ? (
           <RadialSpinnerIcon
-            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+            className={(0, JoinClassNames)(text2, "flex-shrink-0")}
           />
         ) : (
           <_Viewe5
-            className={(0, JoinClassNames)(x, "flex-shrink-0")}
+            className={(0, JoinClassNames)(text2, "flex-shrink-0")}
             aria-hidden="true"
           />
         ))}

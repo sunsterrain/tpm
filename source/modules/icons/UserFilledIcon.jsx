@@ -3,7 +3,7 @@ export function UserFilledIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...r
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ export function UserFilledIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...r}
+      {...rest}
     >
       <g fill="currentColor">
         <circle cx="9" cy="4.5" fill="currentColor" r="3.5" />

@@ -5,13 +5,15 @@ import { AppDialog } from "../Dialog.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import * as React from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
+import { CenteredHeading } from "../components/text/Headings.jsx";
+import { AdminUnauthCloseButton } from "../components/buttons/AdminUnauthCloseButton.jsx";
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   let { user } = useHostedUser(),
-    i = !!hostConfig.orgHadTrial;
+    isMissing = !!hostConfig.orgHadTrial;
   React.useEffect(() => {
-    open && r();
+    open && callback();
   }, [open]);
-  let r = async () => {
+  let callback = async () => {
     try {
       await fetch("/api/hosted-users/org-activate-prompted", {
         headers: {
@@ -34,9 +36,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
       {orgActive ? (
         user ? (
           <div>
-            <h2 className="text-center text-xl font-bold">
-              ⛔ Server License Expired
-            </h2>
+            <CenteredHeading>⛔ Server License Expired</CenteredHeading>
             <p className="my-4 text-sm text-center">
               {"Action Required: "}
               <b>{hostConfig.name}</b>
@@ -45,20 +45,14 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               }
             </p>
             <div className="mt-4 text-center flex items-center justify-center space-x-2">
-              <button
-                data-element-id="admin-unauth-close-button"
-                onClick={() => setOpen(false)}
-                className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-800 dark:text-zinc-100 dark:disabled:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:text-gray-400"
-              >
+              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
                 <span>Close</span>
-              </button>
+              </AdminUnauthCloseButton>
             </div>
           </div>
         ) : (
           <div>
-            <h2 className="text-center text-xl font-bold">
-              Please login first
-            </h2>
+            <CenteredHeading>Please login first</CenteredHeading>
             <p className="my-4 text-sm text-center">
               <b>{hostConfig.name}</b>
               {" requires an account. Please login to continue."}
@@ -70,13 +64,9 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               }}
             />
             <div className="mt-4 text-center flex items-center justify-center space-x-2">
-              <button
-                data-element-id="admin-unauth-close-button"
-                onClick={() => setOpen(false)}
-                className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-800 dark:text-zinc-100 dark:disabled:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:text-gray-400"
-              >
+              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
                 <span>I'll login later</span>
-              </button>
+              </AdminUnauthCloseButton>
             </div>
           </div>
         )
@@ -90,17 +80,17 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
             />
           </div>
           <h2 className="mt-6 text-xl font-semibold text-slate-900">
-            {i
+            {isMissing
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
           </h2>
-          {i && hostConfig.currentUserCanStartTrial ? (
+          {isMissing && hostConfig.currentUserCanStartTrial ? (
             <p className="mt-2 text-sm text-slate-600">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Choose a plan to continue using your AI
               workspace.
             </p>
-          ) : i ? (
+          ) : isMissing ? (
             <p className="mt-2 text-sm text-slate-600">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan
@@ -127,7 +117,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               href="/admin/billing/subscribe"
               className="mt-6 w-full"
             >
-              {i ? "Choose a plan" : "Start 14-day free trial"}
+              {isMissing ? "Choose a plan" : "Start 14-day free trial"}
               <ArrowRightIcon className="h-4 w-4 shrink-0" />
             </ThemedButton>
           ) : (

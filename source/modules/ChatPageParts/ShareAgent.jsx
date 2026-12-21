@@ -1,5 +1,5 @@
 import * as React from "react";
-import { mn } from "../ChatPage.jsx";
+import { messageFWsBTs5 } from "../ChatPage.jsx";
 import { JsonFileIcon } from "../agents/DynamicContextEndpointEditor.jsx";
 import { CloudIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { PublicShareLinkPanel } from "../chat/PublicShareLinkPanel.jsx";
@@ -11,85 +11,96 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import * as LodashSnakeCase from "lodash/snakeCase";
+import { CenteredSubheading } from "../components/text/Headings.jsx";
+import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
 export function ShareAgent({
   character,
   onOpenManageSharedLinks,
   showManageSharedLinks,
   isOrgAdmin,
 }) {
-  let [n, i] = React.useState(false),
-    [r, l] = React.useState(""),
+  let [isDisabled, setIsDisabled] = React.useState(false),
+    [text, setText] = React.useState(""),
     { i18n } = useLingui(),
-    d = useChatRuntimeContext(),
+    chatRuntimeContext = useChatRuntimeContext(),
     [link2, setLink2] = React.useState(""),
     [deleteLink, setDeleteLink] = React.useState(""),
     { allPlugins } = SkillArchiveUtilities(),
-    f = !d.userCanUse("share"),
-    b = () => {
-      let t = Object.values(character.assignedPlugins || {})
-          .filter((e) => !BuiltInPluginCatalog.find((t) => t.id === e.id))
-          .map((e) => allPlugins.find((t) => t.id === e.id))
+    isMissing = !chatRuntimeContext.userCanUse("share"),
+    callback = () => {
+      let filtered = Object.values(character.assignedPlugins || {})
+          .filter(
+            (item) =>
+              !BuiltInPluginCatalog.find((item2) => item2.id === item.id),
+          )
+          .map((item) =>
+            allPlugins.find((allPlugin) => allPlugin.id === item.id),
+          )
           .filter(Boolean),
-        s = {
+        result = {
           ...character,
-          attachedPlugins: t,
+          attachedPlugins: filtered,
         };
-      delete s.avatarURL;
-      delete s.trainingFiles;
-      return s;
+      delete result.avatarURL;
+      delete result.trainingFiles;
+      return result;
     },
-    j = async () => {
-      i(true);
-      l("");
+    handleClick = async () => {
+      setIsDisabled(true);
+      setText("");
       try {
-        let e = await fetch(
-          getApiOrigin(d.serverHostConfig?.orgURL) + "/api/shared_characters",
+        let response = await fetch(
+          getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+            "/api/shared_characters",
           {
             body: JSON.stringify({
-              character: b(),
+              character: callback(),
               isOrgAdmin,
             }),
             headers: {
               "Content-Type": "application/json",
-              "x-license-token": d.lastVerifiedToken || "",
+              "x-license-token": chatRuntimeContext.lastVerifiedToken || "",
               Authorization:
                 "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
             },
             method: "POST",
           },
         );
-        if (e.status >= 400) {
-          let t = await e.json();
-          l(t.userMessage || i18n._(mn));
-          i(false);
+        if (response.status >= 400) {
+          let data = await response.json();
+          setText(data.userMessage || i18n._(messageFWsBTs5));
+          setIsDisabled(false);
           return;
         }
-        if (!e.ok) {
-          l(i18n._(mn));
-          i(false);
+        if (!response.ok) {
+          setText(i18n._(messageFWsBTs5));
+          setIsDisabled(false);
           return;
         }
-        let t = await e.json(),
-          s = getApiOrigin(d.serverHostConfig?.orgURL) + "/characters/" + t.id;
-        setLink2(s);
-        setDeleteLink(`${s}?delete=${t.deleteToken}`);
+        let data2 = await response.json(),
+          link22 =
+            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+            "/characters/" +
+            data2.id;
+        setLink2(link22);
+        setDeleteLink(`${link22}?delete=${data2.deleteToken}`);
       } catch (error) {
-        l(i18n._(mn));
+        setText(i18n._(messageFWsBTs5));
         console.error(error);
       }
-      i(false);
+      setIsDisabled(false);
     };
   return (
     <div>
-      <h2 className="text-xl font-semibold text-center">
+      <CenteredSubheading>
         <Trans
           id="h-U8sH"
           values={{
             0: character?.title,
           }}
         />
-      </h2>
-      {f ? (
+      </CenteredSubheading>
+      {isMissing ? (
         <div className="mt-2">
           <FeatureUpgradeNotice />
         </div>
@@ -106,28 +117,27 @@ export function ShareAgent({
           <div className="my-4">
             <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[auto,1fr]">
               <div className="flex items-center justify-start sm:justify-end">
-                <button
+                <PrimaryButton
                   data-element-id="agents-share-cloud-button"
-                  disabled={n || f}
-                  onClick={j}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+                  disabled={isDisabled || isMissing}
+                  onClick={handleClick}
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </button>
+                </PrimaryButton>
               </div>
               <div>
                 <Trans id="HlMu3W" />
               </div>
               <div className="flex items-center justify-start sm:justify-end">
-                <button
+                <PrimaryButton
                   data-element-id="agents-share-download-json-button"
-                  disabled={n}
+                  disabled={isDisabled}
                   onClick={() =>
                     (() => {
-                      let t = window.document.createElement("a"),
+                      let element = window.document.createElement("a"),
                         {
                           deletedAt,
                           syncedAt,
@@ -135,34 +145,33 @@ export function ShareAgent({
                           pinned,
                           type,
                           userTags,
-                          ...o
-                        } = b(),
-                        d = JSON.stringify(o),
-                        c = md5Hash(d);
-                      t.setAttribute(
+                          ...value
+                        } = callback(),
+                        json = JSON.stringify(value),
+                        md5HashResult = md5Hash(json);
+                      element.setAttribute(
                         "href",
                         "data:application/json;charset=utf-8," +
                           encodeURIComponent(
                             JSON.stringify({
-                              checksum: c,
-                              data: o,
+                              checksum: md5HashResult,
+                              data: value,
                             }),
                           ),
                       );
-                      t.setAttribute(
+                      element.setAttribute(
                         "download",
                         `${(0, LodashSnakeCase.default)(character.title)}.json`,
                       );
-                      t.click();
+                      element.click();
                     })()
                   }
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </button>
+                </PrimaryButton>
               </div>
               <div>
                 <Trans id="A-GBJc" />
@@ -171,9 +180,9 @@ export function ShareAgent({
           </div>
         </div>
       )}
-      {r ? (
+      {text ? (
         <div className="text-sm font-semibold text-red-500 text-center">
-          {r}
+          {text}
         </div>
       ) : null}
     </div>

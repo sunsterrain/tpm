@@ -3,64 +3,70 @@ import {
   latestDate,
   getMessageText,
 } from "../ChatUtilities.jsx";
-export const normalizeChats = (e) =>
-  e
-    .map((e) => {
-      if (!e) return null;
+export const normalizeChats = (items) =>
+  items
+    .map((item) => {
+      if (!item) return null;
       try {
-        let t = (e.messages || []).filter(
-            (e) => "user" === e.role || "assistant" === e.role,
+        let filtered = (item.messages || []).filter(
+            (item2) => "user" === item2.role || "assistant" === item2.role,
           ),
-          r = (e?.messages ?? []).length
-            ? getLastMessageDate(e.messages[e.messages.length - 1])
+          value = (item?.messages ?? []).length
+            ? getLastMessageDate(item.messages[item.messages.length - 1])
             : null;
-        r ||
-          (r = e.lastMessageCreatedAt ?? e.updatedAt ?? new Date("2024-05-01"));
-        let o = (e?.messages ?? [])
-          .filter((e) => e?.type === "tm_multi_responses")
-          .map((e) => getLastMessageDate(e));
-        r = latestDate([r, ...o]);
+        value ||
+          (value =
+            item.lastMessageCreatedAt ??
+            item.updatedAt ??
+            new Date("2024-05-01"));
+        let mapped = (item?.messages ?? [])
+          .filter((item2) => item2?.type === "tm_multi_responses")
+          .map((item2) => getLastMessageDate(item2));
+        value = latestDate([value, ...mapped]);
         return {
-          id: e.id || e.chatID,
-          chatID: e.id || e.chatID,
-          folderID: e.folderID,
-          model: e.model,
-          modelInfo: e.modelInfo,
-          selectedMultimodelIDs: e.selectedMultimodelIDs,
-          createdAt: e.createdAt,
-          updatedAt: e.updatedAt,
-          deletedAt: e.deletedAt,
-          lastMessageCreatedAt: r,
-          syncedAt: e.syncedAt,
-          favoritedAt: e.favoritedAt,
-          archivedAt: e.archivedAt,
+          id: item.id || item.chatID,
+          chatID: item.id || item.chatID,
+          folderID: item.folderID,
+          model: item.model,
+          modelInfo: item.modelInfo,
+          selectedMultimodelIDs: item.selectedMultimodelIDs,
+          createdAt: item.createdAt,
+          updatedAt: item.updatedAt,
+          deletedAt: item.deletedAt,
+          lastMessageCreatedAt: value,
+          syncedAt: item.syncedAt,
+          favoritedAt: item.favoritedAt,
+          archivedAt: item.archivedAt,
           preview: (() => {
             try {
-              let e = t
-                .filter((e) => "assistant" === e.role || "user" === e.role)
+              let value2 = filtered
+                .filter(
+                  (item2) =>
+                    "assistant" === item2.role || "user" === item2.role,
+                )
                 .slice(-1)[0];
-              if (!e) return "";
-              let r = getMessageText(e.content);
-              if (r) return r.substring(0, 100);
-              if (e.tool_calls?.length > 0) {
-                let t = e.tool_calls[0].function?.name;
-                return t ? `Using ${t || "tool"}...` : "";
+              if (!value2) return "";
+              let messageText = getMessageText(value2.content);
+              if (messageText) return messageText.substring(0, 100);
+              if (value2.tool_calls?.length > 0) {
+                let name = value2.tool_calls[0].function?.name;
+                return name ? `Using ${name || "tool"}...` : "";
               }
               return "";
             } catch (error) {
               return "";
             }
           })(),
-          title: e.chatTitle,
-          chatTitle: e.chatTitle,
-          character: e.character
+          title: item.chatTitle,
+          chatTitle: item.chatTitle,
+          character: item.character
             ? {
-                id: e.character.id,
-                avatarURL: e.character.avatarURL,
-                title: e.character.title,
+                id: item.character.id,
+                avatarURL: item.character.avatarURL,
+                title: item.character.title,
               }
             : void 0,
-          tags: e.tags,
+          tags: item.tags,
         };
       } catch (error) {
         console.error(error);

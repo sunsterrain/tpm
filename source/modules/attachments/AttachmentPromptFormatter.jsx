@@ -4,22 +4,25 @@ import {
   TM_ATTACHMENT_HASH_PREFIX,
 } from "../state/ApplicationConstants.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
-let formatAttachmentDescription = (o) => {
-  let { id: s, metadata = {} } = o,
-    c = Object.entries({
-      id: s,
+let formatAttachmentDescription = (value) => {
+  let { id: id, metadata = {} } = value,
+    joined = Object.entries({
+      id: id,
       name: metadata.name,
       type: metadata.type,
-      source: o.source?.kind,
+      source: value.source?.kind,
       size: metadata.size ? formatBytes(metadata.size) : void 0,
       totalLines: metadata.totalLines,
       width: metadata.width,
       height: metadata.height,
     })
-      .filter(([, o]) => null != o)
-      .map(([o, s]) => `${o}="${String(s).replace(/"/g, "&quot;")}"`)
+      .filter(([, value2]) => null != value2)
+      .map(
+        ([value2, value3]) =>
+          `${value2}="${String(value3).replace(/"/g, "&quot;")}"`,
+      )
       .join(" ");
-  return `<FILE ${c} />`;
+  return `<FILE ${joined} />`;
 };
 const buildAttachmentsPrompt = ({ attachments, isAttachmentCmdAvailable }) =>
   attachments?.length

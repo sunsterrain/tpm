@@ -11,8 +11,24 @@ import { resolveElevenModelID } from "../ChatStorage.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
 import { LocalState } from "../LocalState.jsx";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { Stack1, Stack4 } from "../components/layout/Stack.jsx";
+import { FieldLabel } from "../components/forms/Labels.jsx";
+import { BlueLink } from "../components/links/Links.jsx";
+import { RowBetween, RowCentered2 } from "../components/layout/Row.jsx";
+import {
+  DarkTextInput,
+  RangeInput,
+  TextInput,
+} from "../components/forms/Inputs.jsx";
+import { SettingsElevenlabsCheckKeyButton } from "../components/buttons/SettingsElevenlabsCheckKeyButton.jsx";
+import { SettingsElevenlabsVoiceSelect } from "../components/forms/SettingsElevenlabsVoiceSelect.jsx";
+import { LinkIconButton } from "../components/buttons/TextButtons.jsx";
+import { SettingsElevenlabsCustomVoiceNameInput } from "../components/forms/SettingsElevenlabsCustomVoiceNameInput.jsx";
+import { SettingsElevenlabsAddCustomVoiceButton } from "../components/buttons/SettingsElevenlabsAddCustomVoiceButton.jsx";
+import { SettingsElevenlabsModelSelect } from "../components/forms/SettingsElevenlabsModelSelect.jsx";
+import { GrayCaption } from "../components/text/Muted.jsx";
 var ChatStorageSection4 = ChatStorageSection4Import;
-let v = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 let useElevenStability = LocalState("useElevenStability");
@@ -28,30 +44,33 @@ function ElevenLabsSpeechSettings({
   handleChangeSpeechSetting,
   useOrgEndpoint,
 }) {
-  let { i18n, _: k } = useLingui(),
-    [N, O] = React.useState(false),
-    [C, S] = React.useState(null),
-    [A, E] = React.useState(null),
+  let { i18n, _: _ } = useLingui(),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [state2, setState2] = React.useState(null),
     [elevenStability, setElevenStability] = useElevenStability(0.75),
     [elevenClarity, setElevenClarity] = useElevenClarity(0.75),
     [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL"),
     [elevenModelID, setElevenModelID] = useElevenModelID(ChatStorageSection4.z),
-    B = resolveElevenModelID(speechSettings?.elevenModelID ?? elevenModelID),
+    elevenModelID2 = resolveElevenModelID(
+      speechSettings?.elevenModelID ?? elevenModelID,
+    ),
     [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey(""),
     [elevenCustomVoices, setElevenCustomVoices] = useElevenCustomVoices([]),
-    [G, X] = React.useState(ElevenLabsVoiceCatalog.voices),
-    F = useDebouncedValue(elevenAPIKey, 1e3),
-    K = useChatRuntimeContext(),
-    J = async () => {
+    [state3, setState3] = React.useState(ElevenLabsVoiceCatalog.voices),
+    debouncedValue = useDebouncedValue(elevenAPIKey, 1e3),
+    chatRuntimeContext = useChatRuntimeContext(),
+    callback = async () => {
       try {
         if (
           !elevenAPIKey &&
-          !K.serverHostConfig?.hasElevenLabsAPIKey &&
+          !chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey &&
           !useOrgEndpoint
         )
-          return void X(ElevenLabsVoiceCatalog.voices);
-        let t = await fetch(
-            K.serverHostConfig?.hasElevenLabsAPIKey || useOrgEndpoint
+          return void setState3(ElevenLabsVoiceCatalog.voices);
+        let response = await fetch(
+            chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
+              useOrgEndpoint
               ? "/api/hosted-users/voice/voices"
               : "https://api.elevenlabs.io/v1/voices",
             {
@@ -62,155 +81,150 @@ function ElevenLabsSpeechSettings({
               method: "GET",
             },
           ),
-          r = await t.json();
-        if (r?.voices) {
-          var e;
-          X(r.voices);
-          e = r.voices;
+          data = await response.json();
+        if (data?.voices) {
+          var items;
+          setState3(data.voices);
+          items = data.voices;
           !speechSettings &&
-            ([...e, ...elevenCustomVoices]
-              .map((e) => e.voice_id)
+            ([...items, ...elevenCustomVoices]
+              .map((item) => item.voice_id)
               .includes(elevenVoice) ||
-              setElevenCustomVoices((e) => [
-                ...e,
+              setElevenCustomVoices((previousElevenCustomVoices) => [
+                ...previousElevenCustomVoices,
                 {
                   id: uuidv4(),
                   name: "",
                   voice_id: elevenVoice,
                 },
               ]));
-        } else X(ElevenLabsVoiceCatalog.voices);
+        } else setState3(ElevenLabsVoiceCatalog.voices);
       } catch (error) {
-        X(ElevenLabsVoiceCatalog.voices);
+        setState3(ElevenLabsVoiceCatalog.voices);
         console.error(error);
       }
     };
   React.useEffect(() => {
-    J();
-  }, [F]);
-  let U = async () => {
-    O(true);
-    E(false);
-    S("");
+    callback();
+  }, [debouncedValue]);
+  let callback2 = async () => {
+    setIsDisabled(true);
+    setState2(false);
+    setState("");
     try {
-      let e = await fetch("https://api.elevenlabs.io/v1/voices", {
+      let response = await fetch("https://api.elevenlabs.io/v1/voices", {
         headers: {
           "Content-Type": "application/json",
           "xi-api-key": elevenAPIKey,
         },
         method: "GET",
       });
-      if (e.status >= 400) {
-        let t = await e.json();
-        S((t.detail && t.detail.message) || i18n._(v));
-        O(false);
+      if (response.status >= 400) {
+        let data = await response.json();
+        setState((data.detail && data.detail.message) || i18n._(messageFWsBTs));
+        setIsDisabled(false);
         return;
       }
-      if (!e.ok) {
-        S(i18n._(v));
-        O(false);
+      if (!response.ok) {
+        setState(i18n._(messageFWsBTs));
+        setIsDisabled(false);
         return;
       }
-      E(true);
+      setState2(true);
     } catch (error) {
-      S(i18n._(v));
+      setState(i18n._(messageFWsBTs));
       console.error(error);
     }
-    O(false);
+    setIsDisabled(false);
   };
   return (
-    <div className="space-y-4">
+    <Stack4>
       {elevenAPIKey ||
-      K.serverHostConfig?.hasElevenLabsAPIKey ||
+      chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
       speechSettings ? null : (
         <div className="text-xs text-red-500">
           <Trans id="jF__iB" />
         </div>
       )}
-      {!K.serverHostConfig?.hasElevenLabsAPIKey && !speechSettings && (
-        <div className="space-y-1">
-          <label className="font-semibold shrink-0">
-            <span className={elevenAPIKey ? "" : "text-red-500"}>
-              <Trans id="gJaAE1" />
-            </span>
-            : (
-            <a
-              data-element-id="settings-elevenlabs-register-link"
-              href="https://beta.elevenlabs.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              <Trans id="JhXfkQ" />
-            </a>
-            )
-          </label>
-          <div className="flex items-center justify-center gap-2">
-            <input
-              data-element-id="settings-elevenlabs-api-key-input"
-              type="password"
-              disabled={N}
-              placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 dark:border-gray-500 dark:focus:border-blue-600"
-              autoComplete="off"
-              value={elevenAPIKey}
-              onChange={(e) => setElevenAPIKey(e.target.value)}
-            />
-            <button
-              data-element-id="settings-elevenlabs-check-key-button"
-              onClick={() => U()}
-              type="submit"
-              disabled={N}
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2 flex-shrink-0"
-            >
-              <span>
-                <Trans id="hlKjs_" />
+      {!chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey &&
+        !speechSettings && (
+          <Stack1>
+            <FieldLabel>
+              <span className={elevenAPIKey ? "" : "text-red-500"}>
+                <Trans id="gJaAE1" />
               </span>
-            </button>
-          </div>
-          {C ? <div className="text-red-500 text-sm">{C}</div> : null}
-          {A ? (
-            <div className="text-green-500 text-sm">
-              <Trans id="eDPfNj" />
+              : (
+              <BlueLink
+                data-element-id="settings-elevenlabs-register-link"
+                href="https://beta.elevenlabs.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Trans id="JhXfkQ" />
+              </BlueLink>
+              )
+            </FieldLabel>
+            <RowCentered2>
+              <DarkTextInput
+                data-element-id="settings-elevenlabs-api-key-input"
+                type="password"
+                disabled={isDisabled}
+                placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                autoComplete="off"
+                value={elevenAPIKey}
+                onChange={(event) => setElevenAPIKey(event.target.value)}
+              />
+              <SettingsElevenlabsCheckKeyButton
+                onClick={() => callback2()}
+                type="submit"
+                disabled={isDisabled}
+              >
+                <span>
+                  <Trans id="hlKjs_" />
+                </span>
+              </SettingsElevenlabsCheckKeyButton>
+            </RowCentered2>
+            {state ? <div className="text-red-500 text-sm">{state}</div> : null}
+            {state2 ? (
+              <div className="text-green-500 text-sm">
+                <Trans id="eDPfNj" />
+              </div>
+            ) : null}
+            <div className="text-xs text-gray-500 my-4">
+              <Trans id="UIpYys" />
             </div>
-          ) : null}
-          <div className="text-xs text-gray-500 my-4">
-            <Trans id="UIpYys" />
-          </div>
-        </div>
-      )}
+          </Stack1>
+        )}
       <div className=" flex items-center justify-center gap-2">
-        <label className="font-semibold shrink-0">
+        <FieldLabel>
           <Trans id="cKuv8v" />
-        </label>
-        <select
-          data-element-id="settings-elevenlabs-voice-select"
+        </FieldLabel>
+        <SettingsElevenlabsVoiceSelect
           id="model"
-          className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
           value={speechSettings?.elevenVoice ?? elevenVoice}
-          onChange={(e) =>
+          onChange={(event) =>
             handleChangeSpeechSetting
               ? handleChangeSpeechSetting({
-                  elevenVoice: e.target.value,
+                  elevenVoice: event.target.value,
                 })
-              : setElevenVoice(e.target.value)
+              : setElevenVoice(event.target.value)
           }
         >
           {(0, LodashUniqBy.default)(
             [
               ...elevenCustomVoices,
-              ...G,
+              ...state3,
               {
                 voice_id: elevenVoice,
               },
             ],
             "voice_id",
           )
-            .filter((e) => e.voice_id)
+            .filter((item) => item.voice_id)
             .map(({ voice_id, name }) => (
               <option value={voice_id} key={voice_id}>
                 {name ||
-                  k({
+                  _({
                     id: "e6ecnA",
                     values: {
                       voiceID: voice_id,
@@ -218,95 +232,88 @@ function ElevenLabsSpeechSettings({
                   })}
               </option>
             ))}
-        </select>
+        </SettingsElevenlabsVoiceSelect>
         {showAdvanced ? (
-          <button
+          <LinkIconButton
             data-element-id="settings-elevenlabs-hide-advanced-button"
-            className="text-blue-500 flex-shrink-0"
             onClick={() => setShowAdvanced(false)}
           >
             <Trans id="A-GCyx" />
-          </button>
+          </LinkIconButton>
         ) : (
-          <button
+          <LinkIconButton
             data-element-id="settings-elevenlabs-show-advanced-button"
-            className="text-blue-500 flex-shrink-0"
             onClick={() => setShowAdvanced(true)}
           >
             <Trans id="NFIOKv" />
-          </button>
+          </LinkIconButton>
         )}
       </div>
       {showAdvanced ? (
         <ReactJsxRuntime.Fragment>
           {!speechSettings && (
-            <div className="space-y-1">
-              <label className="font-semibold shrink-0">
+            <Stack1>
+              <FieldLabel>
                 <Trans id="_xJLUo" />
-              </label>
-              {elevenCustomVoices.map((e, n) => (
-                <div
+              </FieldLabel>
+              {elevenCustomVoices.map((elevenCustomVoice, index) => (
+                <RowCentered2
                   data-element-id="settings-elevenlabs-custom-voice-item"
-                  data-element-key={e.id}
-                  className="flex items-center justify-center gap-2"
-                  key={e.id}
+                  data-element-key={elevenCustomVoice.id}
+                  key={elevenCustomVoice.id}
                 >
-                  <input
-                    data-element-id="settings-elevenlabs-custom-voice-name-input"
-                    data-element-key={e.id}
+                  <SettingsElevenlabsCustomVoiceNameInput
+                    data-element-key={elevenCustomVoice.id}
                     type="text"
-                    placeholder={k({
+                    placeholder={_({
                       id: "6YtxFj",
                     })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 dark:border-gray-500"
                     autoComplete="off"
-                    disabled={N}
-                    value={e.name}
-                    onChange={(e) => {
-                      let t = [...elevenCustomVoices];
-                      t[n].name = e.target.value;
-                      setElevenCustomVoices(t);
+                    disabled={isDisabled}
+                    value={elevenCustomVoice.name}
+                    onChange={(event) => {
+                      let elevenCustomVoices2 = [...elevenCustomVoices];
+                      elevenCustomVoices2[index].name = event.target.value;
+                      setElevenCustomVoices(elevenCustomVoices2);
                     }}
                   />
-                  <input
+                  <TextInput
                     dir="ltr"
                     data-element-id="settings-elevenlabs-custom-voice-id-input"
-                    data-element-key={e.id}
+                    data-element-key={elevenCustomVoice.id}
                     type="text"
-                    placeholder={k({
+                    placeholder={_({
                       id: "3BQnyB",
                     })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"
                     autoComplete="off"
-                    disabled={N}
-                    value={e.voice_id}
-                    onChange={(e) => {
-                      let t = [...elevenCustomVoices];
-                      t[n].voice_id = e.target.value;
-                      setElevenCustomVoices(t);
+                    disabled={isDisabled}
+                    value={elevenCustomVoice.voice_id}
+                    onChange={(event) => {
+                      let elevenCustomVoices2 = [...elevenCustomVoices];
+                      elevenCustomVoices2[index].voice_id = event.target.value;
+                      setElevenCustomVoices(elevenCustomVoices2);
                     }}
                   />
                   <ConfirmationButton
                     data-element-id="settings-elevenlabs-custom-voice-remove-button"
                     className="text-red-500 font-semibold min-w-[55px]"
                     onConfirmed={() => {
-                      let e = [...elevenCustomVoices];
-                      e.splice(n, 1);
-                      setElevenCustomVoices(e);
-                      elevenVoice === elevenCustomVoices[n].voice_id &&
-                        setElevenVoice(G[0]?.voice_id);
+                      let elevenCustomVoices2 = [...elevenCustomVoices];
+                      elevenCustomVoices2.splice(index, 1);
+                      setElevenCustomVoices(elevenCustomVoices2);
+                      elevenVoice === elevenCustomVoices[index].voice_id &&
+                        setElevenVoice(state3[0]?.voice_id);
                     }}
                   >
                     <Trans id="t_YqKh" />
                   </ConfirmationButton>
-                </div>
+                </RowCentered2>
               ))}
               <div className="flex items-center justify-start gap-2 mt-2">
-                <button
-                  data-element-id="settings-elevenlabs-add-custom-voice-button"
+                <SettingsElevenlabsAddCustomVoiceButton
                   onClick={() => {
-                    setElevenCustomVoices((e) => [
-                      ...e,
+                    setElevenCustomVoices((previousElevenCustomVoices) => [
+                      ...previousElevenCustomVoices,
                       {
                         id: uuidv4(),
                         name: "",
@@ -314,31 +321,28 @@ function ElevenLabsSpeechSettings({
                       },
                     ]);
                   }}
-                  className="flex items-center justify-start gap-2 text-blue-500 font-semibold hover:underline"
                 >
                   <PlusIcon className="w-4 h-4" />{" "}
                   <span>
                     <Trans id="JRnw1i" />
                   </span>
-                </button>
+                </SettingsElevenlabsAddCustomVoiceButton>
               </div>
-            </div>
+            </Stack1>
           )}
-          <div className="space-y-1">
-            <label className="font-semibold shrink-0">
+          <Stack1>
+            <FieldLabel>
               <Trans id="hDkkvu" />
-            </label>
-            <select
-              data-element-id="settings-elevenlabs-model-select"
+            </FieldLabel>
+            <SettingsElevenlabsModelSelect
               id="model"
-              className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-600 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
-              value={B}
-              onChange={(e) =>
+              value={elevenModelID2}
+              onChange={(event) =>
                 handleChangeSpeechSetting
                   ? handleChangeSpeechSetting({
-                      elevenModelID: e.target.value,
+                      elevenModelID: event.target.value,
                     })
-                  : setElevenModelID(e.target.value)
+                  : setElevenModelID(event.target.value)
               }
             >
               <option value="eleven_multilingual_v2">
@@ -350,32 +354,31 @@ function ElevenLabsSpeechSettings({
               <option value="eleven_flash_v2_5">Eleven Flash v2.5</option>
               <option value="eleven_v3">Eleven v3</option>
               <option value="eleven_v4">Eleven v4</option>
-            </select>
-          </div>
-          <div className="space-y-1">
-            <div className="flex items-center justify-between">
-              <label className="font-semibold shrink-0">
+            </SettingsElevenlabsModelSelect>
+          </Stack1>
+          <Stack1>
+            <RowBetween>
+              <FieldLabel>
                 <Trans id="_sL-_p" />
-              </label>
+              </FieldLabel>
               <span className="text-xs text-slate-600 dark:text-slate-400">
                 {speechSettings?.elevenStability ?? elevenStability}
               </span>
-            </div>
+            </RowBetween>
             <div className="w-full">
-              <input
+              <RangeInput
                 data-element-id="settings-elevenlabs-stability-input"
                 type="range"
-                className="transparent h-1.5 w-full cursor-pointer appearance-none rounded-lg border-transparent bg-neutral-200"
                 min={0}
                 max={1}
                 step={0.05}
                 value={speechSettings?.elevenStability ?? elevenStability}
-                onChange={(e) =>
+                onChange={(event) =>
                   handleChangeSpeechSetting
                     ? handleChangeSpeechSetting({
-                        elevenStability: e.target.value,
+                        elevenStability: event.target.value,
                       })
-                    : setElevenStability(e.target.value)
+                    : setElevenStability(event.target.value)
                 }
               />
               <div className="text-gray-500 text-xs flex items-center justify-between">
@@ -387,10 +390,10 @@ function ElevenLabsSpeechSettings({
                 </div>
               </div>
             </div>
-            <div className="text-gray-500 text-xs">
+            <GrayCaption>
               <Trans id="6sxUIo" />
-            </div>
-            {"eleven_v3" === B &&
+            </GrayCaption>
+            {"eleven_v3" === elevenModelID2 &&
               ![0, 0.5, 1].includes(
                 parseFloat(speechSettings?.elevenStability ?? elevenStability),
               ) && (
@@ -398,31 +401,30 @@ function ElevenLabsSpeechSettings({
                   <Trans id="dgxHR7" />
                 </div>
               )}
-          </div>
-          <div className="space-y-1">
-            <div className="flex items-center justify-between">
-              <label className="font-semibold shrink-0">
+          </Stack1>
+          <Stack1>
+            <RowBetween>
+              <FieldLabel>
                 <Trans id="Og2jRc" />
-              </label>
+              </FieldLabel>
               <span className="text-xs text-slate-600 dark:text-slate-400">
                 {speechSettings?.elevenClarity ?? elevenClarity}
               </span>
-            </div>
+            </RowBetween>
             <div className="w-full">
-              <input
+              <RangeInput
                 data-element-id="settings-elevenlabs-clarity-input"
                 type="range"
-                className="transparent h-1.5 w-full cursor-pointer appearance-none rounded-lg border-transparent bg-neutral-200"
                 min={0}
                 max={1}
                 step={0.05}
                 value={speechSettings?.elevenClarity ?? elevenClarity}
-                onChange={(e) =>
+                onChange={(event) =>
                   handleChangeSpeechSetting
                     ? handleChangeSpeechSetting({
-                        elevenClarity: e.target.value,
+                        elevenClarity: event.target.value,
                       })
-                    : setElevenClarity(e.target.value)
+                    : setElevenClarity(event.target.value)
                 }
               />
               <div className="text-gray-500 text-xs flex items-center justify-between">
@@ -434,13 +436,13 @@ function ElevenLabsSpeechSettings({
                 </div>
               </div>
             </div>
-            <div className="text-gray-500 text-xs">
+            <GrayCaption>
               <Trans id="1RkbIp" />
-            </div>
-          </div>
+            </GrayCaption>
+          </Stack1>
         </ReactJsxRuntime.Fragment>
       ) : null}
-    </div>
+    </Stack4>
   );
 }
 export { ElevenLabsSpeechSettings };

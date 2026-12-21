@@ -128,7 +128,7 @@ import { pollBackgroundMessage } from "./pollBackgroundMessage.jsx";
 export function createModelResponseGenerator() {
   return class ModelResponseGenerator extends EventEmitter {
     constructor({
-      id: o,
+      id: id,
       metadata = {},
       getPluginByUUID,
       getPluginByFunctionName,
@@ -173,7 +173,7 @@ export function createModelResponseGenerator() {
       streamTextDeltas = false,
     }) {
       super();
-      this.id = o;
+      this.id = id;
       this.metadata = metadata;
       this.stateful = false;
       this.canQueueDuringGeneration = true;
@@ -185,23 +185,25 @@ export function createModelResponseGenerator() {
         : null;
       this.getChatAttachmentRegistry = getChatAttachmentRegistry;
       this._savedAttachments = {};
-      this.getAttachmentsByIDs = async (o) => {
-        let s = (await this.getChatAttachmentRegistry?.()) || {};
-        return o.map((o) => this._savedAttachments[o] || s[o]).filter(Boolean);
+      this.getAttachmentsByIDs = async (items) => {
+        let value = (await this.getChatAttachmentRegistry?.()) || {};
+        return items
+          .map((item) => this._savedAttachments[item] || value[item])
+          .filter(Boolean);
       };
       this.pluginExecutionTimeout = pluginExecutionTimeout;
       this.backgroundRequestTimeout = backgroundRequestTimeout;
       this.backgroundRequest = null;
-      this.getPluginByUUID = async (o) =>
-        o === SEARCH_KB_PLUGIN.uuid
+      this.getPluginByUUID = async (value) =>
+        value === SEARCH_KB_PLUGIN.uuid
           ? SEARCH_KB_PLUGIN
-          : o === READ_KB_DOCUMENT_PLUGIN.uuid
+          : value === READ_KB_DOCUMENT_PLUGIN.uuid
             ? READ_KB_DOCUMENT_PLUGIN
-            : o === ATTACHMENTS_PLUGIN.uuid
+            : value === ATTACHMENTS_PLUGIN.uuid
               ? ATTACHMENTS_PLUGIN
-              : o === MEMORY_PLUGIN_UUID
+              : value === MEMORY_PLUGIN_UUID
                 ? this._memoryRuntimePlugin
-                : await getPluginByUUID(o);
+                : await getPluginByUUID(value);
       this.getPluginByFunctionName = getPluginByFunctionName;
       this.getPluginSettingValuesByUUID = getPluginSettingValuesByUUID;
       this.getPluginUserCredentialsByUUID = getPluginUserCredentialsByUUID;
@@ -242,8 +244,8 @@ export function createModelResponseGenerator() {
         withCache: cacheController,
         signal: this.abortController.signal,
       });
-      this.dynamicContextManager.onEndpointsChange((o) => {
-        this._sendEvent("dynamicContextEndpointsUpdated", o);
+      this.dynamicContextManager.onEndpointsChange((value) => {
+        this._sendEvent("dynamicContextEndpointsUpdated", value);
       });
     }
     getID = () => this.id;
@@ -278,10 +280,10 @@ export function createModelResponseGenerator() {
         this._memoryRuntimePlugin = null;
         this._memoryAgentID = null;
         this._memoryStore = null;
-        let E = await this.getModelByID(
+        let value = await this.getModelByID(
           model || (await this.getDefaultSystemModel?.()),
         );
-        if (!E) {
+        if (!value) {
           console.error("Model not found", model);
           this._sendEvent("error", {
             code: "model_not_found",
@@ -289,49 +291,52 @@ export function createModelResponseGenerator() {
           });
           return;
         }
-        let A = !!E.isOrgRemoteModel,
-          k = agentID ? await this.getAgentByID(agentID) : null;
+        let isMissing = !!value.isOrgRemoteModel,
+          value2 = agentID ? await this.getAgentByID(agentID) : null;
         this._rehydrateActivatedSkillsFromHistory(historyMessages);
-        if (agentID && !k)
+        if (agentID && !value2)
           return void this._sendEvent("error", {
             code: "agent_not_found",
             message: `Agent requested but not found (${agentID}). This could be because of the agent has been deleted by your admin or your data hasn't been synced to the server yet. Please try to manually sync all of your data and try again or contact support. You can also remove the AI agent from the chat to continue sending messages.`,
           });
-        let I = (await this.getPrefillMessages?.()) || [],
-          C = await this.getPostMessageReminder?.();
+        let items = (await this.getPrefillMessages?.()) || [],
+          value3 = await this.getPostMessageReminder?.();
         this.remainingQueuedMessages = [...(queuedMessages || [])];
         this.remainingQueuedMessages.length &&
           this._sendEvent(
             "queuedMessagesChanged",
             this.remainingQueuedMessages,
           );
-        let T = await Promise.all(
-            pluginUUIDs.map(async (o) => await this.getPluginByUUID(o)),
+        let items2 = await Promise.all(
+            pluginUUIDs.map(
+              async (pluginUUID) => await this.getPluginByUUID(pluginUUID),
+            ),
           ),
-          P = T.filter((o) => o?.disabled);
-        if (P.length)
+          filtered = items2.filter((item) => item?.disabled);
+        if (filtered.length)
           return void this._sendEvent("error", {
             code: "plugin_disabled",
             message:
               "Some plugins are disabled by your admin and cannot be used. Please reload the page and try again. Affected plugins: " +
-              P.map((o) => o.title).join(","),
+              filtered.map((item) => item.title).join(","),
           });
-        if (T.some((o) => !o)) {
-          let o = pluginUUIDs.filter(
-            (o) => !T.filter(Boolean).find((s) => s.uuid === o),
+        if (items2.some((item) => !item)) {
+          let filtered2 = pluginUUIDs.filter(
+            (pluginUUID) =>
+              !items2.filter(Boolean).find((item) => item.uuid === pluginUUID),
           );
           this._sendEvent("error", {
             code: "plugin_not_found",
-            message: `Some plugins are enabled but could not be found (${o.join(",")}). This could be because of your data hasn't been synced to the server yet. Please try to manually sync all of your data and try again.`,
+            message: `Some plugins are enabled but could not be found (${filtered2.join(",")}). This could be because of your data hasn't been synced to the server yet. Please try to manually sync all of your data and try again.`,
           });
           return;
         }
-        let D = {},
-          O = [],
-          R = 0;
+        let record = {},
+          items3 = [],
+          count = 0;
         for (;;) {
-          let o, s;
-          if (R++ >= MAX_EXECUTION_COUNT) {
+          let options, value4;
+          if (count++ >= MAX_EXECUTION_COUNT) {
             console.error("Max execution count reached");
             this.abortController.abort();
             this._sendEvent("error", {
@@ -341,57 +346,59 @@ export function createModelResponseGenerator() {
             });
             return;
           }
-          let l = [...historyMessages, ...O],
-            { message, text } = getLastHumanMessage(l),
-            M = message?.inlineCharacterInfo,
+          let items4 = [...historyMessages, ...items3],
+            { message, text } = getLastHumanMessage(items4),
+            inlineCharacterInfo = message?.inlineCharacterInfo,
             { effectiveAgent, effectiveModelInfo } =
               await resolveEffectiveAgentAndModel({
-                agent: k,
-                modelInfo: E,
+                agent: value2,
+                modelInfo: value,
                 lastUserMessage: message,
                 getAgentByID: this.getAgentByID,
                 getModelByID: this.getModelByID,
               }),
-            $ = effectiveAgent?.id || null,
-            B = this.getProviderWithSettingsByID(effectiveModelInfo.providerID);
-          if (!!effectiveModelInfo.isOrgRemoteModel !== A)
+            id = effectiveAgent?.id || null,
+            value5 = this.getProviderWithSettingsByID(
+              effectiveModelInfo.providerID,
+            );
+          if (!!effectiveModelInfo.isOrgRemoteModel !== isMissing)
             throw Error(
               "Model source mismatch. Client-side models and server-side models cannot be mixed in the same conversation.",
             );
-          let L = effectiveAgent
+          let shouldQueryTrainingData = effectiveAgent
               ? getTrainingDataQuery(effectiveAgent).shouldQueryTrainingData
               : !knowledgeBaseOnlyForAgents,
-            j = enableKnowledgeBase && L;
+            value6 = enableKnowledgeBase && shouldQueryTrainingData;
           if (
-            j &&
+            value6 &&
             (!this.getKnowledgeBaseIndex || !this.getKnowledgeBaseQueryResult)
           )
             throw Error(
               "Knowledge base is enabled but not provided with the required functions.",
             );
-          let F = effectiveModelInfo.pluginSupported
+          let items5 = effectiveModelInfo.pluginSupported
               ? effectiveAgent?.isEnforceAssignedPlugins
                 ? await Promise.all(
                     Object.values(effectiveAgent.assignedPlugins)
                       .filter(Boolean)
-                      .map(async (o) =>
-                        o.uuid
-                          ? await this.getPluginByUUID(o.uuid)
-                          : await this.getPluginByFunctionName(o.id),
+                      .map(async (item) =>
+                        item.uuid
+                          ? await this.getPluginByUUID(item.uuid)
+                          : await this.getPluginByFunctionName(item.id),
                       ),
                   )
-                : T
+                : items2
               : [],
-            H = F.filter(Boolean).filter(undefinedBinding8.Z);
-          if (H.length > undefinedBinding8.E)
+            filtered2 = items5.filter(Boolean).filter(undefinedBinding8.Z);
+          if (filtered2.length > undefinedBinding8.E)
             return void this._sendEvent("error", {
               code: "skills_limit_exceeded",
-              message: `Too many skills enabled in this chat (${H.length}/${undefinedBinding8.E}). Please disable some skills in the Plugins panel before sending another message.`,
+              message: `Too many skills enabled in this chat (${filtered2.length}/${undefinedBinding8.E}). Please disable some skills in the Plugins panel before sending another message.`,
             });
           this._advertisedSkillsByName = new Map(
-            H.map((o) => [o.skill?.name, o]),
+            filtered2.map((item) => [item.skill?.name, item]),
           );
-          let q =
+          let items6 =
               effectiveModelInfo.pluginSupported &&
               memorySettings &&
               this.getMemoriesByEntity
@@ -401,151 +408,177 @@ export function createModelResponseGenerator() {
                     project,
                   })
                 : [],
-            J = this._memoryScopes.find(({ scope }) => "agent" === scope),
-            G = q.find(({ scope }) => "agent" === scope);
-          J?.entityID !== G?.entityID && (this._memoryStore = null);
-          this._memoryScopes = q;
+            found = this._memoryScopes.find(({ scope }) => "agent" === scope),
+            found2 = items6.find(({ scope }) => "agent" === scope);
+          found?.entityID !== found2?.entityID && (this._memoryStore = null);
+          this._memoryScopes = items6;
           this._memoryAllowedScopes = (0,
           MemoryCommandRuntimeSection3Binding.i)(this._memoryScopes);
           this._memoryAgentID = effectiveAgent?.id || null;
-          let W = this._memoryScopes.length
+          let value7 = this._memoryScopes.length
             ? createMemoryPlugin({
                 allowedScopes: this._memoryAllowedScopes,
               })
             : null;
-          this._memoryRuntimePlugin = W;
-          let z = Object.values({
+          this._memoryRuntimePlugin = value7;
+          let filtered3 = Object.values({
               ...(await this.getChatAttachmentRegistry?.()),
               ...this._savedAttachments,
-            }).filter((o) => o.source?.kind !== BLOCK_SOURCE.INTERNAL),
-            K = F.some((o) => o?.uuid === ToolboxSection6Binding.f.uuid),
-            V = [SEARCH_KB_PLUGIN.uuid, READ_KB_DOCUMENT_PLUGIN.uuid],
-            Y = effectiveModelInfo.pluginSupported
+            }).filter((item) => item.source?.kind !== BLOCK_SOURCE.INTERNAL),
+            value8 = items5.some(
+              (item) => item?.uuid === ToolboxSection6Binding.f.uuid,
+            ),
+            items7 = [SEARCH_KB_PLUGIN.uuid, READ_KB_DOCUMENT_PLUGIN.uuid],
+            items8 = effectiveModelInfo.pluginSupported
               ? [
-                  ...F.filter((o) => !V.includes(o?.uuid)),
-                  ...(j ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN] : []),
-                  ...(K && z.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
-                  ...(H.length > 0 ? [(0, undefinedBinding8.v)(H)] : []),
-                  ...(W ? [W] : []),
+                  ...items5.filter((item) => !items7.includes(item?.uuid)),
+                  ...(value6
+                    ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN]
+                    : []),
+                  ...(value8 && filtered3.length > 0
+                    ? [ATTACHMENTS_PLUGIN]
+                    : []),
+                  ...(filtered2.length > 0
+                    ? [(0, undefinedBinding8.v)(filtered2)]
+                    : []),
+                  ...(value7 ? [value7] : []),
                 ].filter(Boolean)
               : [],
-            X = (
+            mapped = (
               await Promise.all(
-                Y.filter(
-                  (o) =>
-                    "PLUGIN_TYPE_PROVIDER_TOOL" === o.pluginType &&
-                    effectiveModelInfo?.providerTools?.includes(
-                      o.providerToolID,
-                    ),
-                ).map(async (o) =>
-                  !this.checkPluginUsageLimit ||
-                  (await this.checkPluginUsageLimit(o.uuid))
-                    ? o
-                    : null,
-                ),
+                items8
+                  .filter(
+                    (item) =>
+                      "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType &&
+                      effectiveModelInfo?.providerTools?.includes(
+                        item.providerToolID,
+                      ),
+                  )
+                  .map(async (item) =>
+                    !this.checkPluginUsageLimit ||
+                    (await this.checkPluginUsageLimit(item.uuid))
+                      ? item
+                      : null,
+                  ),
               )
             )
               .filter(Boolean)
-              .map((o) => o.providerToolID),
-            Q = (
+              .map((item) => item.providerToolID),
+            mapped2 = (
               await Promise.all(
-                Y.map(async (o) => ({
-                  uuid: o.uuid,
+                items8.map(async (item) => ({
+                  uuid: item.uuid,
                   extractedPluginFunctions:
                     await this._extractFunctionsFromPlugin({
-                      plugin: o,
+                      plugin: item,
                       contextVariables,
                     }),
                 })),
               )
-            ).map((o) => ({
-              ...o,
-              extractedPluginFunctions: o.extractedPluginFunctions.map((o) => ({
-                ...o,
-                extractedOpenaiSpecs: o.extractedOpenaiSpecs.map((o) => {
-                  let s = o.name.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 128);
-                  return s !== o.name
-                    ? (D[s] || (D[s] = o.name),
-                      {
-                        ...o,
-                        name: s,
-                      })
-                    : o;
+            ).map((item) => ({
+              ...item,
+              extractedPluginFunctions: item.extractedPluginFunctions.map(
+                (extractedPluginFunction) => ({
+                  ...extractedPluginFunction,
+                  extractedOpenaiSpecs:
+                    extractedPluginFunction.extractedOpenaiSpecs.map(
+                      (extractedOpenaiSpec) => {
+                        let sliced = extractedOpenaiSpec.name
+                          .replace(/[^a-zA-Z0-9_-]/g, "_")
+                          .slice(0, 128);
+                        return sliced !== extractedOpenaiSpec.name
+                          ? (record[sliced] ||
+                              (record[sliced] = extractedOpenaiSpec.name),
+                            {
+                              ...extractedOpenaiSpec,
+                              name: sliced,
+                            })
+                          : extractedOpenaiSpec;
+                      },
+                    ),
                 }),
-              })),
+              ),
             })),
-            Z = Q.map((o) =>
-              o.extractedPluginFunctions
-                .map((o) => o.extractedOpenaiSpecs)
-                .flat(),
-            )
+            filtered4 = mapped2
+              .map((item) =>
+                item.extractedPluginFunctions
+                  .map(
+                    (extractedPluginFunction) =>
+                      extractedPluginFunction.extractedOpenaiSpecs,
+                  )
+                  .flat(),
+              )
               .flat()
               .filter(Boolean)
-              .map((o) => {
-                (o.parameters &&
-                  ("object" !== o.parameters.type ||
-                    o.parameters.properties)) ||
-                  (o.parameters = {
-                    ...o.parameters,
+              .map((item) => {
+                (item.parameters &&
+                  ("object" !== item.parameters.type ||
+                    item.parameters.properties)) ||
+                  (item.parameters = {
+                    ...item.parameters,
                     type: "object",
                     properties: {},
                   });
                 return {
-                  ...o,
-                  parameters: annotateAttachmentParameters(o.parameters),
+                  ...item,
+                  parameters: annotateAttachmentParameters(item.parameters),
                 };
               })
               .filter(
-                (o, s, l) =>
-                  l.findIndex((s) => s.name === o.name) === s ||
+                (item, index, list) =>
+                  list.findIndex((item2) => item2.name === item.name) ===
+                    index ||
                   (console.warn(
-                    `Duplicate function name detected: ${o.name}. Ignoring duplicate.`,
+                    `Duplicate function name detected: ${item.name}. Ignoring duplicate.`,
                   ),
                   false),
               ),
-            ee = {};
-          for (let o of Q)
-            for (let s of o.extractedPluginFunctions)
-              for (let l of s.extractedOpenaiSpecs)
-                ee[l.name] ||
-                  (ee[l.name] = {
-                    pluginUUID: o.uuid,
-                    pluginFunctionID: s.id,
-                    annotations: l.annotations,
-                    ...(D[l.name]
+            options2 = {};
+          for (let item of mapped2)
+            for (let item2 of item.extractedPluginFunctions)
+              for (let item3 of item2.extractedOpenaiSpecs)
+                options2[item3.name] ||
+                  (options2[item3.name] = {
+                    pluginUUID: item.uuid,
+                    pluginFunctionID: item2.id,
+                    annotations: item3.annotations,
+                    ...(record[item3.name]
                       ? {
-                          originalFuncName: D[l.name],
+                          originalFuncName: record[item3.name],
                         }
                       : {}),
                   });
-          for (let [o, s] of Object.entries(D)) ee[s] || (ee[s] = ee[o]);
-          let et = Q.some((o) =>
-              o.extractedPluginFunctions.some((o) =>
-                o.extractedOpenaiSpecs.some(
-                  (o) => getAttachmentParameterNames(o.parameters).length > 0,
+          for (let [value9, value10] of Object.entries(record))
+            options2[value10] || (options2[value10] = options2[value9]);
+          let value11 = mapped2.some((item) =>
+              item.extractedPluginFunctions.some((extractedPluginFunction) =>
+                extractedPluginFunction.extractedOpenaiSpecs.some(
+                  (extractedOpenaiSpec) =>
+                    getAttachmentParameterNames(extractedOpenaiSpec.parameters)
+                      .length > 0,
                 ),
               ),
             ),
-            er = K || et,
-            en = [
+            value12 = value8 || value11,
+            items9 = [
               ...(effectiveAgent?.trainingExamples?.length
                 ? effectiveAgent.trainingExamples
-                    .map((o) => [
+                    .map((trainingExample) => [
                       {
                         role: "user",
-                        content: o.userText,
+                        content: trainingExample.userText,
                         type: "training-message",
                       },
                       {
                         role: "assistant",
                         type: "training-message",
-                        content: o.assistantText,
+                        content: trainingExample.assistantText,
                       },
                     ])
                     .flat()
                 : []),
             ],
-            ea =
+            getPriorityModelParams =
               (this.getPriorityModelParams &&
                 (await this.getPriorityModelParams({
                   agent: effectiveAgent,
@@ -556,45 +589,47 @@ export function createModelResponseGenerator() {
                 ? effectiveAgent?.modelParameters
                 : null) ||
               generationParams,
-            ei = await SystemInstructionBuilderView(
-              await this.getSystemPrompt?.(),
-              {
-                contextVariables: {
-                  ...(contextVariables || {}),
-                  lastUserMessage: text,
+            SystemInstructionBuilderViewResult =
+              await SystemInstructionBuilderView(
+                await this.getSystemPrompt?.(),
+                {
+                  contextVariables: {
+                    ...(contextVariables || {}),
+                    lastUserMessage: text,
+                  },
+                  modelInfo: effectiveModelInfo,
+                  character:
+                    await this._createPresignedURLsForAgentTrainingFiles(
+                      effectiveAgent,
+                    ),
+                  currentProject:
+                    await this._createPresignedURLsForProjectTrainingFiles(
+                      project,
+                    ),
+                  currentProfile: userProfile,
+                  plugins: items8,
+                  enableKnowledgeBase: value6,
+                  dynamicContextManager: this.dynamicContextManager,
+                  getKnowledgeBaseIndex: this.getKnowledgeBaseIndex,
+                  getKnowledgeBaseQueryResult: this.getKnowledgeBaseQueryResult,
+                  memoryStore: this._memoryScopes.length
+                    ? await this._getMemoryStore()
+                    : null,
+                  memoryScopes: this._memoryScopes,
+                  chatAttachments: value12 ? filtered3 : [],
+                  cacheController: this.cacheController,
+                  blobStorageController: this.blobStorageController,
+                  getPluginSettingValuesByUUID:
+                    this.getPluginSettingValuesByUUID,
+                  timezoneOffset,
+                  enableEnhancedRendering,
                 },
-                modelInfo: effectiveModelInfo,
-                character:
-                  await this._createPresignedURLsForAgentTrainingFiles(
-                    effectiveAgent,
-                  ),
-                currentProject:
-                  await this._createPresignedURLsForProjectTrainingFiles(
-                    project,
-                  ),
-                currentProfile: userProfile,
-                plugins: Y,
-                enableKnowledgeBase: j,
-                dynamicContextManager: this.dynamicContextManager,
-                getKnowledgeBaseIndex: this.getKnowledgeBaseIndex,
-                getKnowledgeBaseQueryResult: this.getKnowledgeBaseQueryResult,
-                memoryStore: this._memoryScopes.length
-                  ? await this._getMemoryStore()
-                  : null,
-                memoryScopes: this._memoryScopes,
-                chatAttachments: er ? z : [],
-                cacheController: this.cacheController,
-                blobStorageController: this.blobStorageController,
-                getPluginSettingValuesByUUID: this.getPluginSettingValuesByUUID,
-                timezoneOffset,
-                enableEnhancedRendering,
-              },
-            ),
-            eo =
+              ),
+            promptCachingSupported =
               effectiveModelInfo.promptCachingSupported &&
-              ea.promptCachingEnabled,
-            es = await this._convertMultiResponseMessages(l, {
-              modelID: E.id,
+              getPriorityModelParams.promptCachingEnabled,
+            value13 = await this._convertMultiResponseMessages(items4, {
+              modelID: value.id,
             }),
             el = pipeAsync([
               this._subtituteTextFromMessages,
@@ -602,146 +637,151 @@ export function createModelResponseGenerator() {
               this._resolveSkillResources,
               this._filterOutEmptySystemMessage,
               this._createPresignedURLsForMessageAttachments,
-              (o) =>
-                o.filter(
-                  (o) => !o.contextClearedAt || "training-message" === o.type,
+              (items10) =>
+                items10.filter(
+                  (item) =>
+                    !item.contextClearedAt || "training-message" === item.type,
                 ),
               this._cutOffContextSummaries,
             ]),
-            eu = await el([
-              ei,
-              ...I,
-              ...en,
+            list2 = await el([
+              SystemInstructionBuilderViewResult,
+              ...items,
+              ...items9,
               ...this._appendOutputInstructions({
-                messages: es,
+                messages: value13,
                 generationParams,
-                postMessageReminder: C,
+                postMessageReminder: value3,
               }),
             ]),
-            ec = eu[eu.length - 1];
-          if (getToolCallsFromMessage(ec).length) {
+            list2Entry = list2[list2.length - 1];
+          if (getToolCallsFromMessage(list2Entry).length) {
             if (
               pluginDeadlineAt &&
               Date.now() >= new Date(pluginDeadlineAt).getTime()
             )
               return void this._sendEvent("continuationRequired", {
-                lastMessage: l.at(-1),
+                lastMessage: items4.at(-1),
               });
-            let o = await this._checkAndExecuteTools({
-              message: ec,
-              plugins: Y,
+            let value9 = await this._checkAndExecuteTools({
+              message: list2Entry,
+              plugins: items8,
               agent: effectiveAgent,
               contextVariables,
-              functionNamePluginMap: ee,
+              functionNamePluginMap: options2,
               resources: {
-                activeMessages: es,
+                activeMessages: value13,
                 lastUserMessage: message,
                 modelInfo: effectiveModelInfo,
               },
             });
-            if ("executed" === o.state) {
-              this._sendEvent("messagesAdded", o.messages);
-              O = [...O, ...o.messages];
+            if ("executed" === value9.state) {
+              this._sendEvent("messagesAdded", value9.messages);
+              items3 = [...items3, ...value9.messages];
               continue;
             }
-            if ("wait_user_input" === o.state || "cancelled" === o.state) break;
+            if (
+              "wait_user_input" === value9.state ||
+              "cancelled" === value9.state
+            )
+              break;
             throw Error("Unknown tool execution state");
           }
-          let ed = await this.getContextSummarySettings?.();
-          if (ed?.enabled ?? true) {
-            let o = await this._checkAndSummarizeContextIfNeeded({
-              messages: eu,
+          let value14 = await this.getContextSummarySettings?.();
+          if (value14?.enabled ?? true) {
+            let value9 = await this._checkAndSummarizeContextIfNeeded({
+              messages: list2,
               modelInfo: effectiveModelInfo,
-              providerInfo: B,
-              characterID: $,
-              contextSummarySettings: ed,
+              providerInfo: value5,
+              characterID: id,
+              contextSummarySettings: value14,
             });
-            if (o?.result === "context_summary_added") {
-              this._sendEvent("messagesAdded", [o.summaryMessage]);
+            if (value9?.result === "context_summary_added") {
+              this._sendEvent("messagesAdded", [value9.summaryMessage]);
               this._sendEvent("tokenUsed", {
                 model: effectiveModelInfo.id,
-                characterID: $,
-                usage: o.summaryMessage?.usage,
+                characterID: id,
+                usage: value9.summaryMessage?.usage,
                 type: "context_summary",
                 recordedAt: new Date(),
               });
-              O = [...O, o.summaryMessage];
+              items3 = [...items3, value9.summaryMessage];
               continue;
             }
-            if (o?.result === "aborted") {
+            if (value9?.result === "aborted") {
               this._sendEvent("aborted");
               break;
             }
-            if (o?.result === "error") {
-              let error2 = o.error,
-                l = o.code || error2?.code,
-                u =
+            if (value9?.result === "error") {
+              let error2 = value9.error,
+                code = value9.code || error2?.code,
+                error =
                   "string" == typeof error2
                     ? error2
                     : error2?.error || error2?.message;
-              "client_fetch_error" === l &&
+              "client_fetch_error" === code &&
                 this._sendEvent("clientFetchFailed", {
                   modelID: effectiveModelInfo.id,
                 });
               console.error(
                 "summarization error",
                 JSON.stringify({
-                  code: l,
-                  providerStatus: o.providerStatus,
+                  code: code,
+                  providerStatus: value9.providerStatus,
                 }),
               );
               this._sendEvent("error", {
-                code: l || "model_provider_error",
+                code: code || "model_provider_error",
                 message:
-                  u ||
+                  error ||
                   "Could not summarize the conversation to fit the context window. Please try again.",
-                providerStatus: o.providerStatus,
+                providerStatus: value9.providerStatus,
               });
               break;
             }
           }
-          let ep = GeminiRequestAdapter();
+          let GeminiRequestAdapterResult = GeminiRequestAdapter();
           try {
             await this._checkTokenUsageLimit({
               modelID: effectiveModelInfo.id,
-              characterID: $,
+              characterID: id,
             });
-            o = await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
+            options = await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
               model: effectiveModelInfo.modelID,
               modelInfo: effectiveModelInfo,
-              providerInfo: B,
-              messages: eu,
+              providerInfo: value5,
+              messages: list2,
               customLLMDependencies: this.customLLMDependencies,
               options: {
-                ...ea,
+                ...getPriorityModelParams,
                 stream: generationParams.streaming,
                 contextLengthOverride: effectiveModelInfo.contextLength,
-                onStreamTextChunk: (o) => {
-                  let s = ep.trackStream(o),
-                    l = {
-                      ...o,
-                      ...(s
+                onStreamTextChunk: (value9) => {
+                  let value10 = GeminiRequestAdapterResult.trackStream(value9),
+                    options3 = {
+                      ...value9,
+                      ...(value10
                         ? {
-                            providerToolTiming: s,
+                            providerToolTiming: value10,
                           }
                         : {}),
                       model: effectiveModelInfo.id,
-                      inlineCharacterInfo: M,
+                      inlineCharacterInfo: inlineCharacterInfo,
                     };
-                  this._sendEvent("streamTextChunk", l);
+                  this._sendEvent("streamTextChunk", options3);
                 },
                 signal: this.abortController.signal,
-                functions: Z,
-                providerTools: X,
-                promptCachingEnabled: eo,
-                onContextSkipped: (o) => {
-                  this._sendEvent("contextSkipped", o);
+                functions: filtered4,
+                providerTools: mapped,
+                promptCachingEnabled: promptCachingSupported,
+                onContextSkipped: (value9) => {
+                  this._sendEvent("contextSkipped", value9);
                 },
                 onAborted: () => {
                   this._sendEvent("aborted");
                 },
-                onStreamError: (o) => {
-                  this._sendEvent("streamError", o);
+                onStreamError: (value9) => {
+                  this._sendEvent("streamError", value9);
                 },
                 thinkingOptions,
                 onRequestPrepared: this.onRequestPrepared,
@@ -750,15 +790,15 @@ export function createModelResponseGenerator() {
                 blobStorageController: this.blobStorageController,
               },
             });
-            if (o?.response) {
-              let s = ep.finish();
-              o = {
-                ...o,
+            if (options?.response) {
+              let value9 = GeminiRequestAdapterResult.finish();
+              options = {
+                ...options,
                 response: {
-                  ...o.response,
-                  ...(s
+                  ...options.response,
+                  ...(value9
                     ? {
-                        providerToolTiming: s,
+                        providerToolTiming: value9,
                       }
                     : {}),
                 },
@@ -768,79 +808,79 @@ export function createModelResponseGenerator() {
             if ("AbortError" === error2.name) break;
             throw error2;
           }
-          if (!o) {
+          if (!options) {
             this._sendEvent("streamTextChunk", null);
             this._sendEvent("aborted");
             return;
           }
-          if (o.error) {
+          if (options.error) {
             this._sendEvent("streamTextChunk", null);
-            "client_fetch_error" === o.code &&
+            "client_fetch_error" === options.code &&
               this._sendEvent("clientFetchFailed", {
                 modelID: effectiveModelInfo.id,
               });
             this._sendEvent("error", {
-              code: o.code || "model_provider_error",
-              message: o.error,
-              providerStatus: o.status,
+              code: options.code || "model_provider_error",
+              message: options.error,
+              providerStatus: options.status,
             });
             return;
           }
-          if (o.backgroundRequestID) {
+          if (options.backgroundRequestID) {
             this._sendEvent("streamTextChunk", null);
             this.stateful = true;
             this.backgroundRequest = {
-              id: o.backgroundRequestID,
+              id: options.backgroundRequestID,
               modelID: effectiveModelInfo.id,
-              characterID: $,
+              characterID: id,
               status: "started",
-              inlineCharacterInfo: M,
-              functionNamePluginMap: ee,
+              inlineCharacterInfo: inlineCharacterInfo,
+              functionNamePluginMap: options2,
             };
             this._sendEvent("backgroundModeStateChanged");
             await this._pollBackgroundMessageResult();
             return;
           }
           try {
-            s = await this._processMessageResult(o, {
+            value4 = await this._processMessageResult(options, {
               modelInfo: effectiveModelInfo,
-              characterID: $,
-              inlineCharacterInfo: M,
-              functionNamePluginMap: ee,
+              characterID: id,
+              inlineCharacterInfo: inlineCharacterInfo,
+              functionNamePluginMap: options2,
             });
           } finally {
             this._sendEvent("streamTextChunk", null);
           }
-          O = [...O, s];
+          items3 = [...items3, value4];
           effectiveAgent?.isEnforceSpeechSettings &&
             effectiveAgent.speechSettings?.autoSpeech &&
             this._sendEvent("playAudioRequested", {
-              messageUUID: s.uuid,
+              messageUUID: value4.uuid,
             });
-          if (!getToolCallsFromMessage(s).length) {
+          if (!getToolCallsFromMessage(value4).length) {
             if (this.remainingQueuedMessages.length) {
-              let o = {
+              let options3 = {
                   ...this.remainingQueuedMessages.shift(),
                   uuid: (0, undefinedBinding3.f)(),
                   createdAt: new Date(),
                 },
-                s = getMessageText(o.content),
-                l = s.match(/@\[([^\]]+)\]/)?.[1],
-                u = l && (await this.getAgentByName(l));
-              u &&
-                (o.inlineCharacterInfo = {
-                  id: u.id,
-                  title: u.title,
+                messageText = getMessageText(options3.content),
+                value9 = messageText.match(/@\[([^\]]+)\]/)?.[1],
+                value10 = value9 && (await this.getAgentByName(value9));
+              value10 &&
+                (options3.inlineCharacterInfo = {
+                  id: value10.id,
+                  title: value10.title,
                 });
               this._sendEvent(
                 "queuedMessagesChanged",
                 this.remainingQueuedMessages,
               );
-              this._sendEvent("messagesAdded", [o]);
-              O = [...O, o];
+              this._sendEvent("messagesAdded", [options3]);
+              items3 = [...items3, options3];
               queueDelaySeconds > 0 &&
-                (await new Promise((o) =>
-                  setTimeout(o, 1e3 * Math.min(queueDelaySeconds, 120)),
+                (await new Promise((resolve) =>
+                  setTimeout(resolve, 1e3 * Math.min(queueDelaySeconds, 120)),
                 ));
               continue;
             }
@@ -923,24 +963,24 @@ export function createModelResponseGenerator() {
         this._close();
       }
     }
-    getFirstResponseMessage = async (o) =>
-      new Promise((s, l) => {
-        let u = () => {
-            this.off(INTERNAL_MESSAGES_ADDED, c);
-            this.off("error", d);
+    getFirstResponseMessage = async (value) =>
+      new Promise((resolve, reject) => {
+        let callback = () => {
+            this.off(INTERNAL_MESSAGES_ADDED, helper);
+            this.off("error", helper2);
           },
-          c = (o) => {
-            u();
+          helper = (value2) => {
+            callback();
             this.stop();
-            s(o[0]);
+            resolve(value2[0]);
           },
-          d = (o) => {
-            u();
-            l(o);
+          helper2 = (value2) => {
+            callback();
+            reject(value2);
           };
-        this.on(INTERNAL_MESSAGES_ADDED, c);
-        this.on("error", d);
-        this.run(o);
+        this.on(INTERNAL_MESSAGES_ADDED, helper);
+        this.on("error", helper2);
+        this.run(value);
       });
     stop = () => {
       this.abortController.abort();
@@ -952,8 +992,8 @@ export function createModelResponseGenerator() {
       this.remainingQueuedMessages = [];
       this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
     };
-    addToQueue = (o) => {
-      this.remainingQueuedMessages.push(o);
+    addToQueue = (value) => {
+      this.remainingQueuedMessages.push(value);
       this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
     };
     _checkAndExecuteTools = async ({
@@ -964,21 +1004,21 @@ export function createModelResponseGenerator() {
       functionNamePluginMap,
       resources: { activeMessages, lastUserMessage, modelInfo },
     }) => {
-      let h,
-        g = getToolCallsFromMessage(message);
+      let setIntervalResult,
+        toolCallsFromMessage = getToolCallsFromMessage(message);
       class f extends Error {}
-      let y = new Promise((o, s) => {
-          h = setInterval(() => {
+      let promise = new Promise((resolve, reject) => {
+          setIntervalResult = setInterval(() => {
             if (this.abortController.signal.aborted) {
-              s(new f());
-              clearInterval(h);
+              reject(new f());
+              clearInterval(setIntervalResult);
             }
           }, 200);
         }),
-        _ = new Promise((o, s) =>
+        _ = new Promise((resolve, reject) =>
           setTimeout(
             () =>
-              s(
+              reject(
                 new PluginTimeoutError(
                   `The plugins you are using are taking too long to respond (maximum ${Math.round(this.pluginExecutionTimeout / 1e3)} seconds). Please try again or contact support if the issue persists.`,
                 ),
@@ -987,23 +1027,29 @@ export function createModelResponseGenerator() {
           ),
         );
       try {
-        let o = await Promise.race([
-          y,
+        let items = await Promise.race([
+          promise,
           _,
           Promise.all(
-            g.map(async (o) => {
+            toolCallsFromMessage.map(async (item) => {
               if (modelInfo && !modelInfo.pluginSupported)
                 throw new UnsupportedPluginModelError(
                   "Plugins aren't supported for the current model. Select a compatible model to enable this feature.",
                 );
-              let h = o.function.arguments,
-                g =
-                  functionNamePluginMap[o.function.name]?.originalFuncName ||
-                  o.function.name,
-                f = functionNamePluginMap[g]?.pluginUUID,
-                y = async () => {
-                  let y = f && plugins.find((o) => o.uuid === f);
-                  if (!y) throw Error(`Handler for function ${g} not found.`);
+              let arguments2 = item.function.arguments,
+                originalFuncName =
+                  functionNamePluginMap[item.function.name]?.originalFuncName ||
+                  item.function.name,
+                pluginUUID =
+                  functionNamePluginMap[originalFuncName]?.pluginUUID,
+                callback = async () => {
+                  let value =
+                    pluginUUID &&
+                    plugins.find((plugin) => plugin.uuid === pluginUUID);
+                  if (!value)
+                    throw Error(
+                      `Handler for function ${originalFuncName} not found.`,
+                    );
                   let _ = {
                       [SEARCH_KB_PLUGIN.uuid]: {
                         [SEARCH_KB_PLUGIN.id]: this._knowledgeBaseHandler,
@@ -1016,10 +1062,12 @@ export function createModelResponseGenerator() {
                         [ATTACHMENTS_PLUGIN.id]: this._attachmentCmdHandler,
                       },
                       [ToolboxSection6Binding.f.uuid]: Object.fromEntries(
-                        ToolboxSection6Binding.f.pluginFunctions.map((o) => [
-                          o.openaiSpec.name,
-                          this._toolboxHandler,
-                        ]),
+                        ToolboxSection6Binding.f.pluginFunctions.map(
+                          (pluginFunction) => [
+                            pluginFunction.openaiSpec.name,
+                            this._toolboxHandler,
+                          ],
+                        ),
                       ),
                       [undefinedBinding8.n]: {
                         [undefinedBinding8.S]: this._loadSkillHandler,
@@ -1029,81 +1077,92 @@ export function createModelResponseGenerator() {
                         [MEMORY_COMMAND_FUNCTION_ID]: this._memoryCmdHandler,
                       },
                     },
-                    b = _[y.uuid]?.[g] || this._pluginHandler;
+                    callback2 =
+                      _[value.uuid]?.[originalFuncName] || this._pluginHandler;
                   if (
                     this.checkPluginUsageLimit &&
-                    !(await this.checkPluginUsageLimit(f))
+                    !(await this.checkPluginUsageLimit(pluginUUID))
                   )
                     return this._toolErrorMessage({
-                      name: o.function.name,
-                      callID: o.id,
-                      message: `Error: Plugin "${y.title || y.id}" has reached its usage limit. Please try again later.`,
-                      pluginUUID: y.uuid,
+                      name: item.function.name,
+                      callID: item.id,
+                      message: `Error: Plugin "${value.title || value.id}" has reached its usage limit. Please try again later.`,
+                      pluginUUID: value.uuid,
                     });
-                  let w = getPluginFunctions(y),
-                    S = w.map((o) => o.openaiSpec?.name).filter(Boolean),
-                    x = activeMessages.findLast(
-                      (o) =>
-                        "tool" === o.role &&
-                        o.pluginResponse &&
+                  let pluginFunctions = getPluginFunctions(value),
+                    filtered = pluginFunctions
+                      .map((pluginFunction) => pluginFunction.openaiSpec?.name)
+                      .filter(Boolean),
+                    value2 = activeMessages.findLast(
+                      (activeMessage) =>
+                        "tool" === activeMessage.role &&
+                        activeMessage.pluginResponse &&
                         !["respond_to_ai", "hidden"].includes(
-                          o.pluginResponse.type || o.format,
+                          activeMessage.pluginResponse.type ||
+                            activeMessage.format,
                         ) &&
-                        ((y.uuid && y.uuid === o.pluginUUID) ||
-                          (!o.pluginUUID && [y.id, ...S].includes(o.name))),
+                        ((value.uuid &&
+                          value.uuid === activeMessage.pluginUUID) ||
+                          (!activeMessage.pluginUUID &&
+                            [value.id, ...filtered].includes(
+                              activeMessage.name,
+                            ))),
                     ),
-                    v = w.find(
-                      (o) => o.id === functionNamePluginMap[g].pluginFunctionID,
+                    found = pluginFunctions.find(
+                      (pluginFunction) =>
+                        pluginFunction.id ===
+                        functionNamePluginMap[originalFuncName]
+                          .pluginFunctionID,
                     );
-                  return await b({
-                    callID: o.id,
-                    plugin: y,
-                    targetPluginFunction: v,
-                    name: g,
-                    params: h,
+                  return await callback2({
+                    callID: item.id,
+                    plugin: value,
+                    targetPluginFunction: found,
+                    name: originalFuncName,
+                    params: arguments2,
                     contextVariables,
                     agent,
                     modelInfo,
                     resources: {
                       lastUserMessage,
-                      previousRunOutput: ChatUtilities_o_(x),
+                      previousRunOutput: ChatUtilities_o_(value2),
                     },
                   });
                 },
                 _ = Date.now(),
-                b = await y(),
-                w = Date.now();
-              return ((b && "object" == typeof b) ||
+                object = await callback(),
+                now = Date.now();
+              return ((object && "object" == typeof object) ||
                 (console.error(
-                  `Plugin (${o.function.name}) response is not valid:`,
-                  typeof b,
+                  `Plugin (${item.function.name}) response is not valid:`,
+                  typeof object,
                 ),
-                (b = this._toolErrorMessage({
-                  name: o.function.name,
-                  callID: o.id,
+                (object = this._toolErrorMessage({
+                  name: item.function.name,
+                  callID: item.id,
                   message: "Error: Plugin response is not valid",
-                  pluginUUID: f,
+                  pluginUUID: pluginUUID,
                 }))),
-              "tool-response" === b.type)
+              "tool-response" === object.type)
                 ? {
-                    ...b,
+                    ...object,
                     toolExecution: {
                       startedAt: _,
-                      finishedAt: w,
+                      finishedAt: now,
                     },
                   }
-                : b;
+                : object;
             }),
           ),
         ]);
-        clearInterval(h);
-        if (o.some((o) => o?.type === "wait_user_input"))
+        clearInterval(setIntervalResult);
+        if (items.some((item) => item?.type === "wait_user_input"))
           return {
             state: "wait_user_input",
           };
         return {
           state: "executed",
-          messages: o.filter(Boolean),
+          messages: items.filter(Boolean),
         };
       } catch (error2) {
         if (error2 instanceof f) {
@@ -1116,48 +1175,48 @@ export function createModelResponseGenerator() {
       }
     };
     _knowledgeBaseHandler = async ({ callID, params, agent }) => {
-      let u = (s) =>
+      let callback = (value) =>
         this._toolErrorMessage({
           name: SEARCH_KB_PLUGIN.id,
           callID,
           message:
-            s ||
+            value ||
             "Unable to search for training data. Please try again or contact support.",
         });
       try {
         let query = JSON.parse(params).query,
           { tags } = getTrainingDataQuery(agent),
-          d = await this.getKnowledgeBaseQueryResult({
+          value = await this.getKnowledgeBaseQueryResult({
             query,
             tags,
           });
         return this._toolMessage({
           name: SEARCH_KB_PLUGIN_ID,
           callID,
-          content: d,
+          content: value,
           pluginResponse: handleQueryData({
             query,
-            data: d,
+            data: value,
           }),
         });
       } catch (error2) {
         console.error("knowledge base error", error2);
-        return u();
+        return callback();
       }
     };
     _knowledgeBaseChunksContentHandler = async ({ callID, params }) => {
-      let l = (s) =>
+      let callback = (value) =>
         this._toolErrorMessage({
           name: READ_KB_DOCUMENT_PLUGIN.id,
           callID,
           message:
-            s ||
+            value ||
             "Unable to get chunks content from the knowledge base. Please try again or contact support.",
         });
       try {
-        let l = JSON.parse(params),
-          { documentID, chunkIndex, chunkCount } = l,
-          p = await this.getKnowledgeBaseChunksContent({
+        let parsed = JSON.parse(params),
+          { documentID, chunkIndex, chunkCount } = parsed,
+          value = await this.getKnowledgeBaseChunksContent({
             documentID,
             chunkIndex,
             chunkCount,
@@ -1165,39 +1224,41 @@ export function createModelResponseGenerator() {
         return this._toolMessage({
           name: READ_KB_DOCUMENT_PLUGIN.id,
           callID,
-          content: p,
+          content: value,
           pluginResponse: {
             options: null,
             type: "respond_to_ai",
-            inputParams: l,
+            inputParams: parsed,
           },
         });
       } catch (error2) {
         console.error("knowledge base chunk content error", error2);
-        return l();
+        return callback();
       }
     };
     _attachmentCmdHandler = async ({ callID, params, modelInfo }) => {
-      let u = "string" == typeof params ? tryParseJson(params) : params;
+      let tryParseJsonResult =
+        "string" == typeof params ? tryParseJson(params) : params;
       try {
-        let s = await handleParamsGetAttachmentsByIDs({
-          params: u,
-          getAttachmentsByIDs: async (o) =>
-            await this._createPresignedURLsForAttachments(
-              await this.getAttachmentsByIDs(o),
-            ),
-          modelInfo,
-          cacheController: this.cacheController,
-          blobStorageController: this.blobStorageController,
-        });
+        let handleParamsGetAttachmentsByIDsResult =
+          await handleParamsGetAttachmentsByIDs({
+            params: tryParseJsonResult,
+            getAttachmentsByIDs: async (value) =>
+              await this._createPresignedURLsForAttachments(
+                await this.getAttachmentsByIDs(value),
+              ),
+            modelInfo,
+            cacheController: this.cacheController,
+            blobStorageController: this.blobStorageController,
+          });
         return this._toolMessage({
           name: ATTACHMENTS_PLUGIN.id,
           callID,
-          content: s,
+          content: handleParamsGetAttachmentsByIDsResult,
           pluginUUID: ATTACHMENTS_PLUGIN.uuid,
           pluginResponse: {
             type: "respond_to_ai",
-            inputParams: u,
+            inputParams: tryParseJsonResult,
           },
         });
       } catch (error2) {
@@ -1220,55 +1281,61 @@ export function createModelResponseGenerator() {
       modelInfo,
       targetPluginFunction,
     }) => {
-      let c, d, p;
+      let value, handleFunctionNameParamsResult, describeToolboxSessionResult;
       try {
-        c = "string" == typeof params ? JSON.parse(params) : params;
-        if ("string" != typeof c?.code || !c.code.trim())
+        value = "string" == typeof params ? JSON.parse(params) : params;
+        if ("string" != typeof value?.code || !value.code.trim())
           throw Error("Toolbox requires a non-empty code string.");
         if (
-          void 0 !== c.session_id &&
-          ("string" != typeof c.session_id || !c.session_id)
+          void 0 !== value.session_id &&
+          ("string" != typeof value.session_id || !value.session_id)
         )
           throw Error("session_id must be a non-empty string.");
         if (!this.pluginRunner?.runPlugin)
           throw Error("Toolbox is unavailable in this environment.");
         if (
-          void 0 !== c.attachmentIDs &&
-          (!Array.isArray(c.attachmentIDs) ||
-            c.attachmentIDs.some((o) => "string" != typeof o || !o))
+          void 0 !== value.attachmentIDs &&
+          (!Array.isArray(value.attachmentIDs) ||
+            value.attachmentIDs.some(
+              (attachmentID) =>
+                "string" != typeof attachmentID || !attachmentID,
+            ))
         )
           throw Error("attachmentIDs must be an array of attachment IDs.");
-        let m = await this.getPluginSettingValuesByUUID?.(
+        let value2 = await this.getPluginSettingValuesByUUID?.(
             ToolboxSection6Binding.f.uuid,
           ),
-          { libraries } = (d = await handleFunctionNameParams({
-            functionName: targetPluginFunction.openaiSpec.name,
-            params: c,
-          })),
-          g = estimateExecutionPayloadLength(d),
-          f = getMaxInlinePayloadLength({
+          { libraries } = (handleFunctionNameParamsResult =
+            await handleFunctionNameParams({
+              functionName: targetPluginFunction.openaiSpec.name,
+              params: value,
+            })),
+          estimateExecutionPayloadLengthResult = estimateExecutionPayloadLength(
+            handleFunctionNameParamsResult,
+          ),
+          maxInlinePayloadLength = getMaxInlinePayloadLength({
             runsOnServer: false,
           }),
-          y = await this._resolveAttachmentParamsForPlugin({
+          value3 = await this._resolveAttachmentParamsForPlugin({
             parameters: targetPluginFunction.openaiSpec.parameters,
-            params: c,
+            params: value,
             inlineContent: true,
-            validateInlineContentLength: (o) =>
+            validateInlineContentLength: (value4) =>
               assertInlineContentFits({
-                attachmentsLength: o,
-                executionLength: g,
-                maxRequestLength: f,
+                attachmentsLength: value4,
+                executionLength: estimateExecutionPayloadLengthResult,
+                maxRequestLength: maxInlinePayloadLength,
               }),
           }),
           _ = await this.pluginRunner.runPlugin({
             id: callID,
             name: targetPluginFunction.openaiSpec.name,
-            code: d.code,
-            params: JSON.stringify(d.params),
+            code: handleFunctionNameParamsResult.code,
+            params: JSON.stringify(handleFunctionNameParamsResult.params),
             userSettings: {},
             libraries,
             authorizedResources: {
-              attachments: y,
+              attachments: value3,
               libraryCode: libraries.map(({ code }) => code).join("\n;\n"),
               libraryEntries: libraries.map(({ name, hash, code }) => ({
                 name,
@@ -1277,16 +1344,16 @@ export function createModelResponseGenerator() {
               })),
             },
             session: {
-              id: c.session_id,
-              runtime: d.language,
+              id: value.session_id,
+              runtime: handleFunctionNameParamsResult.language,
             },
-            networkAccess: m?.networkAccess === "Enabled",
+            networkAccess: value2?.networkAccess === "Enabled",
             timeout: this.pluginExecutionTimeout,
           });
-        p = describeToolboxSession({
+        describeToolboxSessionResult = describeToolboxSession({
           session: _?.session,
           response: _?.response,
-          language: d.language,
+          language: handleFunctionNameParamsResult.language,
         });
         if (_?.error)
           throw (
@@ -1298,7 +1365,7 @@ export function createModelResponseGenerator() {
         if (_?.response?.error) throw _.response.error;
         if (!Array.isArray(_?.response?.content))
           throw Error("Toolbox returned invalid content.");
-        let b = await this._processToolContentBlocks({
+        let items = await this._processToolContentBlocks({
           content: Toolbox_W(_.response.content),
           callID,
           pluginItem: ToolboxSection6Binding.f,
@@ -1307,41 +1374,41 @@ export function createModelResponseGenerator() {
             model: modelInfo?.id,
           },
         });
-        p &&
-          b.push({
+        describeToolboxSessionResult &&
+          items.push({
             type: "text",
-            text: wrapToolboxSession(p),
+            text: wrapToolboxSession(describeToolboxSessionResult),
           });
-        let w = [];
+        let items2 = [];
         return this._toolMessage({
           name: targetPluginFunction.openaiSpec.name,
           callID,
-          content: b,
+          content: items,
           pluginUUID: ToolboxSection6Binding.f.uuid,
           pluginResponse: {
             type: "respond_to_ai",
-            inputParams: c,
-            ...(w.length
+            inputParams: value,
+            ...(items2.length
               ? {
-                  files: w,
+                  files: items2,
                 }
               : {}),
           },
         });
       } catch (error2) {
-        let s = await ErrorCodeView({
+        let ErrorCodeViewResult = await ErrorCodeView({
           error: error2,
-          code: c?.code,
-          language: d?.language,
+          code: value?.code,
+          language: handleFunctionNameParamsResult?.language,
         });
-        p &&
-          (s += `
+        describeToolboxSessionResult &&
+          (ErrorCodeViewResult += `
 
-${wrapToolboxSession(p)}`);
+${wrapToolboxSession(describeToolboxSessionResult)}`);
         return this._toolErrorMessage({
           name: targetPluginFunction.openaiSpec.name,
           callID,
-          message: s,
+          message: ErrorCodeViewResult,
           pluginUUID: ToolboxSection6Binding.f.uuid,
         });
       }
@@ -1356,7 +1423,7 @@ ${wrapToolboxSession(p)}`);
     };
     _memoryCmdHandler = async ({ callID, params }) => {
       try {
-        let l = runMemoryCommand({
+        let runMemoryCommandResult = runMemoryCommand({
           store: await this._getMemoryStore(),
           params,
           scopes: this._memoryScopes,
@@ -1365,17 +1432,17 @@ ${wrapToolboxSession(p)}`);
           projectID: this._memoryProjectID,
           allowedScopes: this._memoryAllowedScopes,
         });
-        if (l.store) {
-          this._memoryStore = l.store;
+        if (runMemoryCommandResult.store) {
+          this._memoryStore = runMemoryCommandResult.store;
           this._sendEvent("memoryUpdated", {
-            action: l.action,
-            memory: l.memory,
+            action: runMemoryCommandResult.action,
+            memory: runMemoryCommandResult.memory,
           });
         }
         return this._toolMessage({
           name: MEMORY_COMMAND_FUNCTION_ID,
           callID,
-          content: l.content,
+          content: runMemoryCommandResult.content,
           pluginUUID: MEMORY_PLUGIN_UUID,
           pluginResponse: {
             type: "respond_to_ai",
@@ -1393,18 +1460,18 @@ ${wrapToolboxSession(p)}`);
         });
       }
     };
-    _rehydrateActivatedSkillsFromHistory = (o) => {
-      if (Array.isArray(o))
-        for (let s of o) {
-          if (s?.type === "tm_context_summary") {
+    _rehydrateActivatedSkillsFromHistory = (value) => {
+      if (Array.isArray(value))
+        for (let item of value) {
+          if (item?.type === "tm_context_summary") {
             this.activatedSkillNames.clear();
             continue;
           }
-          let o =
-            s?.role === "tool" &&
-            s?.name === undefinedBinding8.S &&
-            s?.pluginResponse?.inputParams?.name;
-          o && this.activatedSkillNames.add(o);
+          let matches =
+            item?.role === "tool" &&
+            item?.name === undefinedBinding8.S &&
+            item?.pluginResponse?.inputParams?.name;
+          matches && this.activatedSkillNames.add(matches);
         }
     };
     _toolErrorMessage = ({ name, callID, message, pluginUUID }) => ({
@@ -1445,35 +1512,35 @@ ${wrapToolboxSession(p)}`);
       createdAt: new Date(),
       uuid: (0, undefinedBinding3.f)(),
     });
-    _concealSkillContent = async (o) =>
+    _concealSkillContent = async (value) =>
       this.getConcealPluginOutputID
-        ? await this.getConcealPluginOutputID(o)
-        : o;
+        ? await this.getConcealPluginOutputID(value)
+        : value;
     _loadSkillHandler = async ({ callID, params }) => {
       let name,
-        u = (s) =>
+        callback = (value) =>
           this._toolErrorMessage({
             name: undefinedBinding8.S,
             callID,
-            message: s,
+            message: value,
           });
       try {
         ({ name } = JSON.parse(params || "{}"));
       } catch (error2) {
-        return u("Invalid JSON arguments for load_skill.");
+        return callback("Invalid JSON arguments for load_skill.");
       }
       if ("string" != typeof name || 0 === name.length)
-        return u("load_skill requires a non-empty `name` argument.");
-      let c = this._advertisedSkillsByName?.get(name) || null;
-      if (!c)
-        return u(
+        return callback("load_skill requires a non-empty `name` argument.");
+      let value2 = this._advertisedSkillsByName?.get(name) || null;
+      if (!value2)
+        return callback(
           `Skill "${name}" is not available in this conversation. Choose one of the skills listed in the system prompt.`,
         );
-      let d = async (s) =>
+      let callback2 = async (value) =>
         this._toolMessage({
           name: undefinedBinding8.S,
           callID,
-          content: await this._concealSkillContent(s),
+          content: await this._concealSkillContent(value),
           pluginUUID: undefinedBinding8.n,
           pluginResponse: {
             options: null,
@@ -1484,70 +1551,76 @@ ${wrapToolboxSession(p)}`);
           },
         });
       if (this.activatedSkillNames.has(name))
-        return d(`<skill_content name="${name}" status="already_loaded">
+        return callback2(`<skill_content name="${name}" status="already_loaded">
 Skill "${name}" was already loaded earlier in this conversation. Refer to the previous tool message for its instructions.
 </skill_content>`);
       this.activatedSkillNames.add(name);
-      let p = c.skill || {},
-        m = Array.isArray(p.resourcesIndex) ? p.resourcesIndex : [],
-        h = ["", `Skill scope: skill://${name}`];
-      m.length > 0
-        ? h.push(
+      let skill = value2.skill || {},
+        items = Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : [],
+        items2 = ["", `Skill scope: skill://${name}`];
+      items.length > 0
+        ? items2.push(
             "Resource paths are relative to this scope. Use read_skill_resource to load any of the following resources on demand:",
             "<skill_resources>",
-            ...m.map((o) => {
-              let s = "number" == typeof o?.size ? ` size="${o.size}"` : "";
-              return `  <file path="${o?.path || ""}"${s} />`;
+            ...items.map((item) => {
+              let text =
+                "number" == typeof item?.size ? ` size="${item.size}"` : "";
+              return `  <file path="${item?.path || ""}"${text} />`;
             }),
             "</skill_resources>",
           )
-        : h.push("This skill bundles no additional resources.");
-      return d(
+        : items2.push("This skill bundles no additional resources.");
+      return callback2(
         [
           `<skill_content name="${name}">`,
-          p.body || "",
-          ...h,
+          skill.body || "",
+          ...items2,
           "</skill_content>",
         ].join("\n"),
       );
     };
     _readSkillResourceHandler = async ({ callID, params }) => {
-      let l,
-        u,
-        c = (s) =>
+      let text,
+        text2,
+        callback = (value) =>
           this._toolErrorMessage({
             name: undefinedBinding8.t,
             callID,
-            message: s,
+            message: value,
           });
       try {
-        let o = JSON.parse(params || "{}");
-        l = o.skill;
-        u = o.path;
+        let parsed = JSON.parse(params || "{}");
+        text = parsed.skill;
+        text2 = parsed.path;
       } catch (error2) {
-        return c("Invalid JSON arguments for read_skill_resource.");
+        return callback("Invalid JSON arguments for read_skill_resource.");
       }
-      if ("string" != typeof l || 0 === l.length)
-        return c("read_skill_resource requires a `skill` argument.");
-      if ("string" != typeof u || 0 === u.length)
-        return c("read_skill_resource requires a `path` argument.");
-      let d = this._advertisedSkillsByName?.get(l) || null;
-      if (!d) return c(`Skill "${l}" is not available in this conversation.`);
-      if (!this.activatedSkillNames.has(l))
-        return c(
-          `Skill "${l}" has not been activated yet. Call load_skill first, then read its resources.`,
+      if ("string" != typeof text || 0 === text.length)
+        return callback("read_skill_resource requires a `skill` argument.");
+      if ("string" != typeof text2 || 0 === text2.length)
+        return callback("read_skill_resource requires a `path` argument.");
+      let value2 = this._advertisedSkillsByName?.get(text) || null;
+      if (!value2)
+        return callback(
+          `Skill "${text}" is not available in this conversation.`,
+        );
+      if (!this.activatedSkillNames.has(text))
+        return callback(
+          `Skill "${text}" has not been activated yet. Call load_skill first, then read its resources.`,
         );
       if (!this.loadSkillResource)
-        return c("Skill resource loading is not configured for this context.");
+        return callback(
+          "Skill resource loading is not configured for this context.",
+        );
       try {
         await this.loadSkillResource({
-          skillPlugin: d,
-          path: u,
+          skillPlugin: value2,
+          path: text2,
         });
       } catch (error2) {
-        console.error(`Failed to read skill resource ${l}/${u}`, error2);
-        return c(
-          `Failed to read "${u}" from skill "${l}": ` +
+        console.error(`Failed to read skill resource ${text}/${text2}`, error2);
+        return callback(
+          `Failed to read "${text2}" from skill "${text}": ` +
             (error2?.message || String(error2)),
         );
       }
@@ -1557,9 +1630,9 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         content: [
           {
             type: SKILL_RESOURCE_TYPE,
-            skillUUID: d.uuid,
-            skill: l,
-            path: u,
+            skillUUID: value2.uuid,
+            skill: text,
+            path: text2,
           },
         ],
         pluginUUID: undefinedBinding8.n,
@@ -1567,25 +1640,25 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           options: null,
           type: "respond_to_ai",
           inputParams: {
-            skill: l,
-            path: u,
+            skill: text,
+            path: text2,
           },
         },
       });
     };
     _loadSkillResourceContent = async ({ skillUUID, skill, path }) => {
       try {
-        let u = await this.getPluginByUUID(skillUUID);
-        if (u?.skill && this.loadSkillResource) {
-          let o = await this.loadSkillResource({
-            skillPlugin: u,
+        let value = await this.getPluginByUUID(skillUUID);
+        if (value?.skill && this.loadSkillResource) {
+          let value2 = await this.loadSkillResource({
+            skillPlugin: value,
             path,
           });
           return buildSkillResourceContent({
-            skillUUID: u.uuid,
+            skillUUID: value.uuid,
             skillName: skill,
             resourcePath: path,
-            extracted: o,
+            extracted: value2,
           });
         }
       } catch (error2) {
@@ -1593,37 +1666,37 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       }
       return `[Skill resource not available: ${skill}/${path}]`;
     };
-    _resolveSkillResources = async (o) =>
+    _resolveSkillResources = async (items) =>
       await Promise.all(
-        o.map(async (o) => {
+        items.map(async (item) => {
           if (
-            !Array.isArray(o.content) ||
-            !o.content.some((o) => o?.type === SKILL_RESOURCE_TYPE)
+            !Array.isArray(item.content) ||
+            !item.content.some((item2) => item2?.type === SKILL_RESOURCE_TYPE)
           )
-            return o;
-          let s = (
+            return item;
+          let items2 = (
             await Promise.all(
-              o.content.map((o) =>
-                o?.type === SKILL_RESOURCE_TYPE
-                  ? this._loadSkillResourceContent(o)
-                  : o,
+              item.content.map((item2) =>
+                item2?.type === SKILL_RESOURCE_TYPE
+                  ? this._loadSkillResourceContent(item2)
+                  : item2,
               ),
             )
-          ).flatMap((o) =>
-            "string" == typeof o
+          ).flatMap((item2) =>
+            "string" == typeof item2
               ? [
                   {
                     type: "text",
-                    text: o,
+                    text: item2,
                   },
                 ]
-              : o,
+              : item2,
           );
           return {
-            ...o,
-            content: s.every((o) => "text" === o.type)
-              ? s.map((o) => o.text).join("\n")
-              : s,
+            ...item,
+            content: items2.every((item2) => "text" === item2.type)
+              ? items2.map((item2) => item2.text).join("\n")
+              : items2,
           };
         }),
       );
@@ -1633,16 +1706,16 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           blocks,
           records: [],
         };
-      let l = [],
-        u = [];
-      for (let c of blocks) {
-        if (!ATTACHMENT_FILE_TYPES.includes(c?.type)) {
-          u.push(c);
+      let items = [],
+        items2 = [];
+      for (let block of blocks) {
+        if (!ATTACHMENT_FILE_TYPES.includes(block?.type)) {
+          items2.push(block);
           continue;
         }
-        if (c.metadata?.base64)
+        if (block.metadata?.base64)
           try {
-            dataUrlToFile(c.metadata.base64);
+            dataUrlToFile(block.metadata.base64);
           } catch (error2) {
             console.error(
               "Discarding invalid inline base64 content block",
@@ -1651,23 +1724,23 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             metrics.count("invalid_inline_base64_content_block", 1);
             continue;
           }
-        let o = createMessageBlock({
-          block: c,
+        let messageBlock = createMessageBlock({
+          block: block,
           source,
         });
-        l.push(o);
-        u.push(toAttachmentReference(o));
+        items.push(messageBlock);
+        items2.push(toAttachmentReference(messageBlock));
       }
-      if (!l.length)
+      if (!items.length)
         return {
-          blocks: u,
-          records: l,
+          blocks: items2,
+          records: items,
         };
-      let c = (await this.saveChatAttachments?.(l)) || l;
-      for (let o of c) this._savedAttachments[o.id] = o;
+      let items3 = (await this.saveChatAttachments?.(items)) || items;
+      for (let item of items3) this._savedAttachments[item.id] = item;
       return {
-        blocks: u,
-        records: c,
+        blocks: items2,
+        records: items3,
       };
     };
     _pluginHandler = async ({
@@ -1681,17 +1754,17 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       resources: { lastUserMessage, previousRunOutput },
     }) => {
       try {
-        let g,
-          f,
-          y = await this.getPluginSettingValuesByUUID(plugin.uuid),
+        let options,
+          text,
+          value = await this.getPluginSettingValuesByUUID(plugin.uuid),
           _ = {
-            ...resolveVariableDefaults(y, plugin.userSettings || []),
+            ...resolveVariableDefaults(value, plugin.userSettings || []),
             OAUTH_PLUGIN_ACCESS_TOKEN: "",
             USER_ID: contextVariables?.USER_ID,
             CHAT_ID: contextVariables?.CHAT_ID,
           },
-          b = await this._getPluginOAuthToken(plugin);
-        b && (_.OAUTH_PLUGIN_ACCESS_TOKEN = b);
+          value2 = await this._getPluginOAuthToken(plugin);
+        value2 && (_.OAUTH_PLUGIN_ACCESS_TOKEN = value2);
         let {
           implementationType,
           openaiSpec,
@@ -1706,55 +1779,55 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             if (
               !hasRequiredPluginSettings(plugin, {
                 userPluginSettings: {
-                  [plugin.uuid]: y,
-                  [plugin.id]: y,
+                  [plugin.uuid]: value,
+                  [plugin.id]: value,
                 },
               })
             )
               throw Error(
                 `Missing required settings for plugin ${plugin.title}. Please set up the missing settings and try again.`,
               );
-            let o = await runHTTPAction(
+            let runHTTPActionResult = await runHTTPAction(
               httpAction,
               (0, LodashMergeBinding.default)(JSON.parse(params), _),
               {
                 passwordVariableNames: getPasswordVariableNames(
                   plugin.userSettings,
                 ),
-                preRunCheck: async (o) => {
-                  if (!(await isPublicUrl(o.url))) {
+                preRunCheck: async (value3) => {
+                  if (!(await isPublicUrl(value3.url))) {
                     console.error(
                       "error checking endpoint run plugins",
-                      ToolboxPayloads(o.url),
+                      ToolboxPayloads(value3.url),
                     );
                     throw Error("Invalid endpoint");
                   }
                 },
               },
             );
-            g = {
+            options = {
               response:
                 "content_blocks" === targetPluginFunction.outputType
-                  ? parseContentBlocksHTTPResponse(o)
-                  : o,
+                  ? parseContentBlocksHTTPResponse(runHTTPActionResult)
+                  : runHTTPActionResult,
             };
           } catch (error2) {
             console.error("plugin run error:", error2);
-            g = {
+            options = {
               error: "Plugin Error: " + error2.message,
             };
           }
         else if ("mcp" === implementationType) {
-          let p,
-            m,
-            h = await this._getPluginMCPConnectorClient(plugin);
+          let value3,
+            value4,
+            value5 = await this._getPluginMCPConnectorClient(plugin);
           try {
-            p = JSON.parse(params);
+            value3 = JSON.parse(params);
           } catch (error2) {
             throw Error("Invalid JSON format for params: " + error2.message);
           }
           try {
-            m = await h.callTool({
+            value4 = await value5.callTool({
               serverID:
                 mcpDetails?.staticServerID ||
                 `${plugin.uuid}_${mcpDetails?.id}`,
@@ -1763,10 +1836,10 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
                   plugin,
                   pluginFunction: targetPluginFunction,
                   contextVariables,
-                  oauthToken: b,
+                  oauthToken: value2,
                 }),
               name,
-              params: p,
+              params: value3,
             });
           } catch (error2) {
             console.error("MCP plugin run error:", error2);
@@ -1774,19 +1847,19 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
               "MCP plugin run error: " + error2.message,
             );
           }
-          g = {
+          options = {
             response: {
               content: await this._processMCPResponse({
-                mcpResponse: m,
+                mcpResponse: value4,
                 callID,
                 pluginItem: plugin,
               }),
             },
           };
         } else if ("mcp_http" === implementationType) {
-          let l, d;
+          let value3, value4;
           try {
-            l = JSON.parse(params);
+            value3 = JSON.parse(params);
           } catch (error2) {
             throw Error("Invalid JSON format for params: " + error2.message);
           }
@@ -1795,12 +1868,12 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
               "Remote MCP connection is not supported for this session",
             );
           try {
-            d = await this.getMCPClientWithLock(
+            value4 = await this.getMCPClientWithLock(
               mcpConnectionID,
-              async (o) =>
-                await o.runTool({
+              async (value5) =>
+                await value5.runTool({
                   name,
-                  params: l,
+                  params: value3,
                 }),
             );
           } catch (error2) {
@@ -1810,10 +1883,10 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
               );
             throw error2;
           }
-          g = {
+          options = {
             response: {
               content: await this._processMCPResponse({
-                mcpResponse: d,
+                mcpResponse: value4,
                 callID,
                 pluginItem: plugin,
               }),
@@ -1823,7 +1896,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           if (!this.pluginRunner) throw Error("pluginRunner is not provided");
           if ("boolean" != typeof networkAccess)
             throw Error("networkAccess must be a boolean.");
-          let l = await this._processAuthorizedResourcesBeforeExposing({
+          let value3 = await this._processAuthorizedResourcesBeforeExposing({
             ...((plugin.permissions || []).includes("read_user_message")
               ? {
                   userMessage: lastUserMessage,
@@ -1840,56 +1913,59 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
               : {}),
           });
           (plugin.permissions || []).includes("read_chat_attachments") &&
-            (l.attachments = await this._resolveAttachmentParamsForPlugin({
+            (value3.attachments = await this._resolveAttachmentParamsForPlugin({
               parameters: openaiSpec?.parameters,
               params: tryParseJson(params),
               inlineContent: !networkAccess,
             }));
-          g = await this.pluginRunner.runPlugin({
+          options = await this.pluginRunner.runPlugin({
             id: callID,
             name: openaiSpec.name,
             code,
             params,
             userSettings: _,
-            authorizedResources: l,
+            authorizedResources: value3,
             networkAccess,
             timeout: this.pluginExecutionTimeout,
           });
         }
-        if (g.error) throw Error(g.error);
+        if (options.error) throw Error(options.error);
         let { outputType, response } = handlePluginFunctionPluginResponse({
             pluginFunction: targetPluginFunction,
-            pluginResponse: g.response,
+            pluginResponse: options.response,
           }),
-          T = "content_blocks" === outputType ? "respond_to_ai" : outputType;
-        if (!T)
+          text2 =
+            "content_blocks" === outputType ? "respond_to_ai" : outputType;
+        if (!text2)
           throw Error(
             "Plugin output type can't be determined. Please check the plugin configuration or contact the plugin's developer.",
           );
-        let P = void 0 === response ? "[Empty]" : response;
-        if ("render_markdown" === T)
-          f = "The output has been rendered to the user in markdown format.";
-        else if ("render_html" === T)
-          f = "The output has been rendered to the user in HTML format.";
-        else if ("cards" === T)
-          f =
+        let text3 = void 0 === response ? "[Empty]" : response;
+        if ("render_markdown" === text2)
+          text = "The output has been rendered to the user in markdown format.";
+        else if ("render_html" === text2)
+          text = "The output has been rendered to the user in HTML format.";
+        else if ("cards" === text2)
+          text =
             "The tool output has already been displayed to the user directly below the tool call. Do NOT repeat, embed, or link the output again in your reply; only add a short comment if needed.";
-        else if ("respond_to_ai" === T) {
+        else if ("respond_to_ai" === text2) {
           if (
             "mcp" === implementationType ||
             "mcp_http" === implementationType
           ) {
-            f = response.content || [];
-            P = void 0;
+            text = response.content || [];
+            text3 = void 0;
           } else if ("content_blocks" === outputType) {
             if (
               !Array.isArray(response?.content) ||
-              response.content.some((o) => !o || "string" != typeof o.type)
+              response.content.some(
+                (item) => !item || "string" != typeof item.type,
+              )
             )
               throw Error(
                 "Structured output must be an object with a content array of blocks, each with a type.",
               );
-            f = await this._processToolContentBlocks({
+            text = await this._processToolContentBlocks({
               content: response.content,
               callID,
               pluginItem: plugin,
@@ -1900,59 +1976,61 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
                 toolCallID: callID,
               },
             });
-            P = void 0;
+            text3 = void 0;
           } else {
-            f =
+            text =
               "string" == typeof response
                 ? response
                 : JSON.stringify(response, null, 2) || "";
-            "string" == typeof response && (P = void 0);
+            "string" == typeof response && (text3 = void 0);
           }
-        } else f = "Error: Invalid output type";
-        let D = [];
+        } else text = "Error: Invalid output type";
+        let items = [];
         if (
-          "cards" === T &&
+          "cards" === text2 &&
           (response.cards || []).filter(
-            (o) =>
-              "image" === o.type &&
-              o.image?.url?.startsWith("data:image/") &&
-              !o.image?.syncedAt,
+            (item) =>
+              "image" === item.type &&
+              item.image?.url?.startsWith("data:image/") &&
+              !item.image?.syncedAt,
           ).length
         )
           try {
-            let l = response.cards.map((s) => {
+            let mapped = response.cards.map((card) => {
                 if (
-                  "image" !== s.type ||
-                  !s.image?.url?.startsWith("data:image/")
+                  "image" !== card.type ||
+                  !card.image?.url?.startsWith("data:image/")
                 )
-                  return s;
-                let l =
-                    "string" == typeof s.image.filename &&
-                    s.image.filename.trim()
-                      ? s.image.filename
+                  return card;
+                let text4 =
+                    "string" == typeof card.image.filename &&
+                    card.image.filename.trim()
+                      ? card.image.filename
                           .trim()
                           .replace(/[/\\]/g, "-")
                           .replace(/\.[a-z0-9]+$/i, "")
                       : "plugin-output-" + callID,
-                  u = s.image.url
+                  lowerCased = card.image.url
                     .split(";")[0]
                     .split(":")[1]
                     .trim()
                     .toLowerCase(),
-                  c = getExtensionFromMimeType(u) || u.split("/")[1];
+                  extensionFromMimeType =
+                    getExtensionFromMimeType(lowerCased) ||
+                    lowerCased.split("/")[1];
                 return {
                   id: (0, undefinedBinding3.f)(),
                   type: "tm_image_file",
                   metadata: {
-                    name: `${l}.${c}`,
-                    type: u,
-                    alt: s.image.alt,
-                    base64: s.image.url,
+                    name: `${text4}.${extensionFromMimeType}`,
+                    type: lowerCased,
+                    alt: card.image.alt,
+                    base64: card.image.url,
                   },
                 };
               }),
               { blocks, records } = await this._saveOutputAttachments({
-                blocks: l,
+                blocks: mapped,
                 source: {
                   kind: BLOCK_SOURCE.PLUGIN_OUTPUT,
                   pluginUUID: plugin.uuid,
@@ -1960,18 +2038,19 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
                   toolCallID: callID,
                 },
               });
-            response.cards = blocks.map((o) =>
-              o.type === ATTACHMENT_REF_TYPE
+            response.cards = blocks.map((block) =>
+              block.type === ATTACHMENT_REF_TYPE
                 ? {
-                    ...o,
+                    ...block,
                     image: {
-                      alt: records.find((s) => s.id === o.id)?.metadata?.alt,
+                      alt: records.find((record) => record.id === block.id)
+                        ?.metadata?.alt,
                     },
                   }
-                : o,
+                : block,
             );
             records.length &&
-              (f += [
+              (text += [
                 "",
                 "Files created by this call:",
                 ...records.map(formatAttachmentDescription),
@@ -1985,20 +2064,20 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         return this._toolMessage({
           name,
           callID,
-          content: f,
+          content: text,
           pluginUUID: plugin.uuid,
           pluginResponse: {
-            ...(void 0 === P
+            ...(void 0 === text3
               ? {}
               : {
-                  data: P,
+                  data: text3,
                 }),
             options: null,
-            type: T,
+            type: text2,
             inputParams: tryParseJson(params),
-            ...(D.length
+            ...(items.length
               ? {
-                  files: D,
+                  files: items,
                 }
               : {}),
           },
@@ -2028,7 +2107,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       inlineContent = false,
       validateInlineContentLength,
     }) => {
-      let c = [
+      let items = [
         ...new Set(
           collectAttachmentParameterIDs({
             parameters,
@@ -2036,133 +2115,143 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           }),
         ),
       ];
-      if (!c.length) return [];
-      let d = (await this.getAttachmentsByIDs?.(c)) || [],
-        p = c.filter((o) => !d.some((s) => s.id === o));
-      if (p.length)
+      if (!items.length) return [];
+      let items2 = (await this.getAttachmentsByIDs?.(items)) || [],
+        filtered = items.filter(
+          (item) => !items2.some((item2) => item2.id === item),
+        );
+      if (filtered.length)
         throw Error(
-          `Attachment not found: ${p.join(", ")}. Use an attachment id from the <CHAT_ATTACHMENTS> list.`,
+          `Attachment not found: ${filtered.join(", ")}. Use an attachment id from the <CHAT_ATTACHMENTS> list.`,
         );
       inlineContent &&
         validateInlineContentLength &&
         validateInlineContentLength(
-          d.reduce(
-            (o, s) => o + estimateBase64Length(s.metadata?.size || 0),
+          items2.reduce(
+            (accumulator, item) =>
+              accumulator + estimateBase64Length(item.metadata?.size || 0),
             0,
           ),
         );
-      let m = await this._createPresignedURLsForAttachments(d),
-        h = await Promise.all(
-          m.map(async (o) => {
-            let s = "tm_text_file" === o.type && "string" == typeof o.text,
-              u = o.sync?.url || o.metadata?.base64;
-            if (!u && o.metadata?.localBlobID) {
+      let items3 = await this._createPresignedURLsForAttachments(items2),
+        items4 = await Promise.all(
+          items3.map(async (item) => {
+            let matches =
+                "tm_text_file" === item.type && "string" == typeof item.text,
+              url = item.sync?.url || item.metadata?.base64;
+            if (!url && item.metadata?.localBlobID) {
               if (!this.blobStorageController)
                 throw Error(
                   "Blob file found but blobStorageController is not provided.",
                 );
-              u = await this.blobStorageController.getBlobBase64(
-                o.metadata.localBlobID,
+              url = await this.blobStorageController.getBlobBase64(
+                item.metadata.localBlobID,
               );
             }
-            !u &&
-              s &&
-              (u =
-                "" === o.text
+            !url &&
+              matches &&
+              (url =
+                "" === item.text
                   ? "data:text/plain;base64,"
-                  : textToBase64(o.text));
+                  : textToBase64(item.text));
             if (inlineContent) {
-              if (!u) throw Error(`Unable to load attachment: ${o.id}`);
-              if (!u.startsWith("data:")) {
-                if (!(await isPublicUrl(u)))
-                  throw Error(`Attachment URL is not allowed: ${o.id}`);
-                u = await fetchResourceBlob(u, {
+              if (!url) throw Error(`Unable to load attachment: ${item.id}`);
+              if (!url.startsWith("data:")) {
+                if (!(await isPublicUrl(url)))
+                  throw Error(`Attachment URL is not allowed: ${item.id}`);
+                url = await fetchResourceBlob(url, {
                   signal: this.abortController.signal,
                   redirect: "error",
                 });
               }
             }
             return {
-              id: o.id,
-              type: o.metadata?.type || (s ? "text/plain" : ""),
-              name: o.metadata?.name || "Unknown",
-              size: o.metadata?.size || 0,
-              url: u,
+              id: item.id,
+              type: item.metadata?.type || (matches ? "text/plain" : ""),
+              name: item.metadata?.name || "Unknown",
+              size: item.metadata?.size || 0,
+              url: url,
             };
           }),
         );
       inlineContent &&
         validateInlineContentLength &&
-        validateInlineContentLength(h.reduce((o, s) => o + s.url.length, 0));
-      return h;
+        validateInlineContentLength(
+          items4.reduce(
+            (accumulator, item) => accumulator + item.url.length,
+            0,
+          ),
+        );
+      return items4;
     };
-    _processAuthorizedResourcesBeforeExposing = async (o) => {
-      if (!o) return o;
-      let s = cloneValue(o),
-        { userMessage, previousRunOutput } = s;
+    _processAuthorizedResourcesBeforeExposing = async (value) => {
+      if (!value) return value;
+      let cloneValueResult = cloneValue(value),
+        { userMessage, previousRunOutput } = cloneValueResult;
       if (userMessage) {
-        let [o] = await this._createPresignedURLsForMessageAttachments(
+        let [value2] = await this._createPresignedURLsForMessageAttachments(
             await this._resolveAttachmentRefs([userMessage]),
           ),
-          u = extractPluginInput(o);
-        u.attachments = await Promise.all(
-          u.attachments.map(async (o) => {
-            if (!o.localBlobID) return o;
+          pluginInput = extractPluginInput(value2);
+        pluginInput.attachments = await Promise.all(
+          pluginInput.attachments.map(async (attachment) => {
+            if (!attachment.localBlobID) return attachment;
             if (!this.blobStorageController)
               throw Error(
                 "Blob file found but blobStorageController is not provided.",
               );
-            let s = await this.blobStorageController.getBlobBase64(
-              o.localBlobID,
+            let value3 = await this.blobStorageController.getBlobBase64(
+              attachment.localBlobID,
             );
-            o.url = s;
-            delete o.localBlobID;
-            return o;
+            attachment.url = value3;
+            delete attachment.localBlobID;
+            return attachment;
           }),
         );
-        s.userMessage = u;
+        cloneValueResult.userMessage = pluginInput;
       }
       if (Array.isArray(previousRunOutput?.cards)) {
-        let o = previousRunOutput.cards
-            .filter((o) => o?.type === ATTACHMENT_REF_TYPE)
-            .map((o) => o.id),
-          s = (o.length && (await this.getAttachmentsByIDs?.(o))) || [],
-          l = previousRunOutput.cards.map((o) => {
-            if (o?.type === ATTACHMENT_REF_TYPE) {
-              let l = s.find((s) => s.id === o.id);
-              return l
+        let mapped = previousRunOutput.cards
+            .filter((card) => card?.type === ATTACHMENT_REF_TYPE)
+            .map((item) => item.id),
+          items =
+            (mapped.length && (await this.getAttachmentsByIDs?.(mapped))) || [],
+          mapped2 = previousRunOutput.cards.map((card) => {
+            if (card?.type === ATTACHMENT_REF_TYPE) {
+              let found = items.find((item) => item.id === card.id);
+              return found
                 ? {
-                    ...l,
-                    image: o.image,
+                    ...found,
+                    image: card.image,
                   }
-                : o;
+                : card;
             }
-            return "image" === o.type && o.image?.blobID
+            return "image" === card.type && card.image?.blobID
               ? {
-                  ...o,
+                  ...card,
                   type: "tm_image_file",
                   sync: {
-                    url: o.image.url,
-                    blobID: o.image.blobID,
-                    at: o.image.syncedAt,
+                    url: card.image.url,
+                    blobID: card.image.blobID,
+                    at: card.image.syncedAt,
                   },
                 }
-              : o;
+              : card;
           });
-        if (l.some((o) => "tm_image_file" === o.type)) {
-          let o = await this._createPresignedURLsForAttachments(l);
+        if (mapped2.some((item) => "tm_image_file" === item.type)) {
+          let items2 = await this._createPresignedURLsForAttachments(mapped2);
           previousRunOutput.cards = await Promise.all(
-            o.map(async (o) => {
-              if ("tm_image_file" !== o.type) return o;
-              let { base64 } = await parseAttachmentWithCache(o, {
+            items2.map(async (item) => {
+              if ("tm_image_file" !== item.type) return item;
+              let { base64 } = await parseAttachmentWithCache(item, {
                 cacheController: this.cacheController,
                 blobStorageController: this.blobStorageController,
               });
               return {
-                ...o,
+                ...item,
                 type: "image",
                 image: {
-                  ...o.image,
+                  ...item.image,
                   url: base64,
                 },
               };
@@ -2170,149 +2259,157 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           );
         }
       }
-      return s;
+      return cloneValueResult;
     };
-    getPluginAccessToken = async (o) => {
-      let s = await this.getPluginUserCredentialsByUUID(o.uuid),
-        l = await this.getPluginSettingValuesByUUID(o.uuid);
+    getPluginAccessToken = async (value) => {
+      let value2 = await this.getPluginUserCredentialsByUUID(value.uuid),
+        value3 = await this.getPluginSettingValuesByUUID(value.uuid);
       return getPluginOAuthAccessToken({
         oauthCredentials: {
-          PLUGIN_OAUTH_CLIENT_ID: l?.PLUGIN_OAUTH_CLIENT_ID,
-          PLUGIN_OAUTH_CLIENT_SECRET: l?.PLUGIN_OAUTH_CLIENT_SECRET,
+          PLUGIN_OAUTH_CLIENT_ID: value3?.PLUGIN_OAUTH_CLIENT_ID,
+          PLUGIN_OAUTH_CLIENT_SECRET: value3?.PLUGIN_OAUTH_CLIENT_SECRET,
         },
         oauthConfig: this.getPluginOAuthConfig
-          ? await this.getPluginOAuthConfig(o.uuid)
-          : o.oauthConfig,
-        pluginCredentials: s,
-        onPluginOAuthTokenRefreshed: async (s) => {
+          ? await this.getPluginOAuthConfig(value.uuid)
+          : value.oauthConfig,
+        pluginCredentials: value2,
+        onPluginOAuthTokenRefreshed: async (value4) => {
           this._sendEvent("pluginOAuthTokenRefreshed", {
-            pluginUUID: o.uuid,
-            refreshedTokenPayload: s,
+            pluginUUID: value.uuid,
+            refreshedTokenPayload: value4,
           });
         },
       });
     };
-    _getPluginOAuthToken = async (o) => {
-      if ("AUTH_TYPE_OAUTH" !== o.authenticationType) return null;
-      let s = await this.getPluginAccessToken(o);
-      if (!s) throw new PluginAuthRequiredError(o);
-      return s;
+    _getPluginOAuthToken = async (value) => {
+      if ("AUTH_TYPE_OAUTH" !== value.authenticationType) return null;
+      let value2 = await this.getPluginAccessToken(value);
+      if (!value2) throw new PluginAuthRequiredError(value);
+      return value2;
     };
     _appendOutputInstructions = ({
       messages,
       generationParams,
       postMessageReminder,
     }) => {
-      let u = messages.findLastIndex((o) => "user" === o.role);
-      return messages.map((o, c) => {
-        let d = c === u,
-          p = "user" === o.role && !o.type;
-        if (!d && !p) return o;
-        let m = o.outputSettings || (d ? generationParams : null),
-          h = [this._getOutputInstructions(m || {}), postMessageReminder]
+      let value = messages.findLastIndex((message) => "user" === message.role);
+      return messages.map((message, index) => {
+        let matches = index === value,
+          matches2 = "user" === message.role && !message.type;
+        if (!matches && !matches2) return message;
+        let outputSettings =
+            message.outputSettings || (matches ? generationParams : null),
+          joined = [
+            this._getOutputInstructions(outputSettings || {}),
+            postMessageReminder,
+          ]
             .filter(Boolean)
             .join("\n\n");
-        return appendTextToMessage(o, h);
+        return appendTextToMessage(message, joined);
       });
     };
-    _getOutputInstructions = (o) => {
-      let s = "",
-        { outputTone, outputLanguage, outputStyle, outputFormat } = o;
+    _getOutputInstructions = (value) => {
+      let text = "",
+        { outputTone, outputLanguage, outputStyle, outputFormat } = value;
       return ((outputTone || outputLanguage || outputStyle) &&
-        (s += `Please respond in ${[outputLanguage, outputTone ? outputTone + " tone" : "", outputStyle ? outputStyle + " style" : ""].filter(Boolean).join(", ")}.`),
-      outputFormat && (s += ` ${outputFormat}.`),
-      (s = [s.trim(), getOutputCustomInstructions(o)]
+        (text += `Please respond in ${[outputLanguage, outputTone ? outputTone + " tone" : "", outputStyle ? outputStyle + " style" : ""].filter(Boolean).join(", ")}.`),
+      outputFormat && (text += ` ${outputFormat}.`),
+      (text = [text.trim(), getOutputCustomInstructions(value)]
         .filter(Boolean)
         .join("\n\n")))
-        ? "\n\n" + s
+        ? "\n\n" + text
         : "";
     };
-    _convertMultiResponseMessages = async (o, { modelID } = {}) =>
-      o
-        .map((o) => {
-          if ("tm_multi_responses" === o.type) {
-            let l = o.responses.find((s) => s.id === o.primaryResponseID),
-              u = o.responses.find((o) => o.model === modelID);
-            return (l || u || o.responses[0]).messages;
+    _convertMultiResponseMessages = async (items, { modelID } = {}) =>
+      items
+        .map((item) => {
+          if ("tm_multi_responses" === item.type) {
+            let found = item.responses.find(
+                (response) => response.id === item.primaryResponseID,
+              ),
+              found2 = item.responses.find(
+                (response) => response.model === modelID,
+              );
+            return (found || found2 || item.responses[0]).messages;
           }
-          return o;
+          return item;
         })
         .flat();
-    _resolveAttachmentRefs = async (o) =>
+    _resolveAttachmentRefs = async (value) =>
       await handleMessagesGetAttachmentsByIDs({
-        messages: o,
+        messages: value,
         getAttachmentsByIDs: this.getAttachmentsByIDs,
       });
-    _subtituteTextFromMessages = async (o) => {
-      if (!this.substituteConcealedTexts) return o;
-      let s = (o) => "text" === o.type,
-        l = o.flatMap((o) =>
-          "string" == typeof o.content
-            ? [o.content]
-            : Array.isArray(o.content)
-              ? o.content.filter(s).map((o) => o.text)
+    _subtituteTextFromMessages = async (items) => {
+      if (!this.substituteConcealedTexts) return items;
+      let callback = (value) => "text" === value.type,
+        value2 = items.flatMap((item) =>
+          "string" == typeof item.content
+            ? [item.content]
+            : Array.isArray(item.content)
+              ? item.content.filter(callback).map((item2) => item2.text)
               : [],
         ),
-        u = await this.substituteConcealedTexts(l),
-        c = 0,
-        d = () => u[c++];
-      return o.map((o) =>
-        "string" == typeof o.content
+        value3 = await this.substituteConcealedTexts(value2),
+        count = 0,
+        callback2 = () => value3[count++];
+      return items.map((item) =>
+        "string" == typeof item.content
           ? {
-              ...o,
-              content: d(),
+              ...item,
+              content: callback2(),
             }
-          : Array.isArray(o.content)
+          : Array.isArray(item.content)
             ? {
-                ...o,
-                content: o.content.map((o) =>
-                  s(o)
+                ...item,
+                content: item.content.map((item2) =>
+                  callback(item2)
                     ? {
-                        ...o,
-                        text: d(),
+                        ...item2,
+                        text: callback2(),
                       }
-                    : o,
+                    : item2,
                 ),
               }
-            : o,
+            : item,
       );
     };
-    _filterOutEmptySystemMessage = (o) =>
-      o.filter(
-        (o) =>
-          "system" !== o.role ||
-          (Array.isArray(o.content)
-            ? o.content.some((o) => o.text?.trim())
-            : o.content?.trim()),
+    _filterOutEmptySystemMessage = (items) =>
+      items.filter(
+        (item) =>
+          "system" !== item.role ||
+          (Array.isArray(item.content)
+            ? item.content.some((item2) => item2.text?.trim())
+            : item.content?.trim()),
       );
-    _createPresignedURLsForAttachments = async (o, { blobSource } = {}) => {
-      if (!this.createPresignedBlobURLs || !o.length) return o;
-      let l = o.filter(
-          (o) =>
-            SYNCABLE_BLOCK_TYPES.includes(o.type) &&
-            o.sync?.url &&
-            o.sync?.blobID,
+    _createPresignedURLsForAttachments = async (items, { blobSource } = {}) => {
+      if (!this.createPresignedBlobURLs || !items.length) return items;
+      let filtered = items.filter(
+          (item) =>
+            SYNCABLE_BLOCK_TYPES.includes(item.type) &&
+            item.sync?.url &&
+            item.sync?.blobID,
         ),
-        u = l.map((o) => o.sync.blobID);
-      if (!u.length) return o;
+        mapped = filtered.map((item) => item.sync.blobID);
+      if (!mapped.length) return items;
       try {
-        let c = await this.createPresignedBlobURLs({
-            blobIDs: u,
-            syncedAttachments: l,
+        let items2 = await this.createPresignedBlobURLs({
+            blobIDs: mapped,
+            syncedAttachments: filtered,
             blobSource,
           }),
-          d = new Map(c.map((o) => [o.blobID, o.url]));
-        return o.map((o) => {
-          let s = d.get(o.sync?.blobID);
-          return s
+          map = new Map(items2.map((item) => [item.blobID, item.url]));
+        return items.map((item) => {
+          let value = map.get(item.sync?.blobID);
+          return value
             ? {
-                ...o,
+                ...item,
                 sync: {
-                  ...o.sync,
-                  url: s,
+                  ...item.sync,
+                  url: value,
                 },
               }
-            : o;
+            : item;
         });
       } catch (error2) {
         console.error(
@@ -2320,212 +2417,223 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           error2,
         );
         captureException(error2);
-        return o;
+        return items;
       }
     };
-    _createPresignedURLsForMessageAttachments = async (o) => {
-      let s;
-      if (!this.createPresignedBlobURLs) return o;
-      let l = o
-          .flatMap((o) => [
-            ...(Array.isArray(o.content) ? o.content : []),
-            ...(Array.isArray(o.metaBlobs) ? o.metaBlobs : []),
+    _createPresignedURLsForMessageAttachments = async (items) => {
+      let value;
+      if (!this.createPresignedBlobURLs) return items;
+      let filtered = items
+          .flatMap((item) => [
+            ...(Array.isArray(item.content) ? item.content : []),
+            ...(Array.isArray(item.metaBlobs) ? item.metaBlobs : []),
           ])
           .filter(
-            (o) =>
-              SYNCABLE_BLOCK_TYPES.includes(o.type) &&
-              o.sync?.url &&
-              o.sync?.blobID,
+            (item) =>
+              SYNCABLE_BLOCK_TYPES.includes(item.type) &&
+              item.sync?.url &&
+              item.sync?.blobID,
           ),
-        u = l.map((o) => o.sync.blobID);
-      if (!u.length) return o;
+        mapped = filtered.map((item) => item.sync.blobID);
+      if (!mapped.length) return items;
       try {
-        let o = await this.createPresignedBlobURLs({
-          blobIDs: u,
-          syncedAttachments: l,
+        let items2 = await this.createPresignedBlobURLs({
+          blobIDs: mapped,
+          syncedAttachments: filtered,
         });
-        s = new Map(o.map((o) => [o.blobID, o.url]));
+        value = new Map(items2.map((item) => [item.blobID, item.url]));
       } catch (error2) {
         console.error(
           "Attempt to create signed URLs for message attachments but failed. Error:",
           error2,
         );
         captureException(error2);
-        return o;
+        return items;
       }
-      let c = (o) =>
-        o.map((o) => {
-          let l = s.get(o.sync?.blobID);
-          return l
+      let callback = (items2) =>
+        items2.map((item) => {
+          let value2 = value.get(item.sync?.blobID);
+          return value2
             ? {
-                ...o,
+                ...item,
                 sync: {
-                  ...o.sync,
-                  url: l,
+                  ...item.sync,
+                  url: value2,
                 },
               }
-            : o;
+            : item;
         });
-      return o.map((o) => {
-        let s = Array.isArray(o.content) ? c(o.content) : o.content,
-          l = Array.isArray(o.metaBlobs) ? c(o.metaBlobs) : o.metaBlobs;
+      return items.map((item) => {
+        let callbackResult = Array.isArray(item.content)
+            ? callback(item.content)
+            : item.content,
+          callbackResult2 = Array.isArray(item.metaBlobs)
+            ? callback(item.metaBlobs)
+            : item.metaBlobs;
         return {
-          ...o,
-          content: s,
-          metaBlobs: l,
+          ...item,
+          content: callbackResult,
+          metaBlobs: callbackResult2,
         };
       });
     };
-    _cutOffContextSummaries = (o) => {
-      let s = o.filter((o) => "system" === o.role),
-        l = o.filter((o) => "system" !== o.role),
-        u = l.findLast((o) => "tm_context_summary" === o.type);
-      if (!u) return o;
-      let c = u.contextSummary?.contextCutOffAtUUID;
-      if (!c) return o;
-      let d = l.findIndex((o) => o.uuid === c);
-      return -1 === d
-        ? o
+    _cutOffContextSummaries = (items) => {
+      let filtered = items.filter((item) => "system" === item.role),
+        filtered2 = items.filter((item) => "system" !== item.role),
+        value = filtered2.findLast(
+          (item) => "tm_context_summary" === item.type,
+        );
+      if (!value) return items;
+      let contextCutOffAtUUID = value.contextSummary?.contextCutOffAtUUID;
+      if (!contextCutOffAtUUID) return items;
+      let index = filtered2.findIndex(
+        (item) => item.uuid === contextCutOffAtUUID,
+      );
+      return -1 === index
+        ? items
         : [
-            ...s,
+            ...filtered,
             {
               uuid: (0, undefinedBinding3.f)(),
               role: "user",
-              content: u.contextSummary.content,
-              appliedContextSummary: u.contextSummary,
+              content: value.contextSummary.content,
+              appliedContextSummary: value.contextSummary,
             },
-            ...l.slice(d + 1),
+            ...filtered2.slice(index + 1),
           ];
     };
-    _createPresignedURLsForProjectTrainingFiles = async (o) => {
-      if (!this.createPresignedBlobURLs || !o?.settings?.files?.length)
-        return o;
-      let s = await this._createPresignedURLsForAttachments(o.settings.files);
+    _createPresignedURLsForProjectTrainingFiles = async (value) => {
+      if (!this.createPresignedBlobURLs || !value?.settings?.files?.length)
+        return value;
+      let value2 = await this._createPresignedURLsForAttachments(
+        value.settings.files,
+      );
       return {
-        ...o,
+        ...value,
         settings: {
-          ...o.settings,
-          files: s,
+          ...value.settings,
+          files: value2,
         },
       };
     };
-    _createPresignedURLsForAgentTrainingFiles = async (o) => {
-      if (!this.createPresignedBlobURLs || !o?.trainingFiles?.length) return o;
-      let s = [],
-        l = [],
-        u = [];
-      if ("org" === o.blobSource) {
-        let c = (o) =>
-            SYNCABLE_BLOCK_TYPES.includes(o.type) &&
-            o.sync?.url &&
-            !o.sync?.blobID &&
-            o.blobID,
-          d = (o) => o?.includes("/hosted/blobs/"),
-          p = (o.trainingFiles || []).filter(c);
-        l = p
-          .filter((o) => d(o.sync.url))
-          .map((o) => ({
-            ...o,
+    _createPresignedURLsForAgentTrainingFiles = async (value) => {
+      if (!this.createPresignedBlobURLs || !value?.trainingFiles?.length)
+        return value;
+      let items = [],
+        items2 = [],
+        items3 = [];
+      if ("org" === value.blobSource) {
+        let callback = (value2) =>
+            SYNCABLE_BLOCK_TYPES.includes(value2.type) &&
+            value2.sync?.url &&
+            !value2.sync?.blobID &&
+            value2.blobID,
+          callback2 = (value2) => value2?.includes("/hosted/blobs/"),
+          filtered = (value.trainingFiles || []).filter(callback);
+        items2 = filtered
+          .filter((item) => callback2(item.sync.url))
+          .map((item) => ({
+            ...item,
             sync: {
-              url: o.sync.url,
-              blobID: o.blobID,
+              url: item.sync.url,
+              blobID: item.blobID,
             },
           }));
-        s = p
-          .filter((o) => !d(o.sync.url))
-          .map((o) => ({
-            ...o,
+        items = filtered
+          .filter((item) => !callback2(item.sync.url))
+          .map((item) => ({
+            ...item,
             sync: {
-              url: o.sync.url,
-              blobID: o.blobID,
+              url: item.sync.url,
+              blobID: item.blobID,
             },
           }));
-        u = (o.trainingFiles || []).filter((o) => !c(o));
-      } else u = o.trainingFiles || [];
-      let [c, d, p] = await Promise.all([
-        this._createPresignedURLsForAttachments(s, {
+        items3 = (value.trainingFiles || []).filter((item) => !callback(item));
+      } else items3 = value.trainingFiles || [];
+      let [items4, items5, items6] = await Promise.all([
+        this._createPresignedURLsForAttachments(items, {
           blobSource: "org-admin-user",
         }),
-        this._createPresignedURLsForAttachments(l, {
+        this._createPresignedURLsForAttachments(items2, {
           blobSource: "org",
         }),
-        this._createPresignedURLsForAttachments(u, {
-          blobSource: o.blobSource,
+        this._createPresignedURLsForAttachments(items3, {
+          blobSource: value.blobSource,
         }),
       ]);
       return {
-        ...o,
-        trainingFiles: [...c, ...d, ...p],
+        ...value,
+        trainingFiles: [...items4, ...items5, ...items6],
       };
     };
-    _sendEvent = (o, s) => {
+    _sendEvent = (value, value2) => {
       this.emitStreamEvent
         ? this.emitStreamEvent({
-            event: o,
-            data: s,
+            event: value,
+            data: value2,
           })
-        : this._emitEvent(o, s);
-      "messagesAdded" === o && this.emit(INTERNAL_MESSAGES_ADDED, s);
+        : this._emitEvent(value, value2);
+      "messagesAdded" === value && this.emit(INTERNAL_MESSAGES_ADDED, value2);
     };
-    _emitEvent = (o, s) => {
-      this.emit(o, s);
-      this.onEventSent && this.onEventSent(o, s);
+    _emitEvent = (value, value2) => {
+      this.emit(value, value2);
+      this.onEventSent && this.onEventSent(value, value2);
     };
-    _checkDuplicatePlugins = (o) => {
-      let s = new Map();
-      for (let l of o)
-        for (let o of getPluginFunctions(l)) {
-          let u =
-            "mcp" === o.implementationType
-              ? o?.mcpDetails?.id
-              : o?.openaiSpec?.name;
-          if (u) {
-            s.has(u) || s.set(u, []);
-            s.get(u).push(l.title);
+    _checkDuplicatePlugins = (items) => {
+      let map = new Map();
+      for (let item of items)
+        for (let item2 of getPluginFunctions(item)) {
+          let id =
+            "mcp" === item2.implementationType
+              ? item2?.mcpDetails?.id
+              : item2?.openaiSpec?.name;
+          if (id) {
+            map.has(id) || map.set(id, []);
+            map.get(id).push(item.title);
           }
         }
-      let l = [];
-      for (let [o, u] of s.entries())
-        u.length > 1 &&
-          l.push({
-            name: o,
-            titles: u,
+      let items2 = [];
+      for (let [value, list] of map.entries())
+        list.length > 1 &&
+          items2.push({
+            name: value,
+            titles: list,
           });
-      return l;
+      return items2;
     };
     _extractFunctionsFromPlugin = async ({ plugin, contextVariables }) =>
       (
         await Promise.all(
-          getPluginFunctions(plugin).map(async (l) => {
+          getPluginFunctions(plugin).map(async (item) => {
             if (
-              "http" === l.implementationType ||
-              "javascript" === l.implementationType ||
-              "tm_internal" === l.implementationType ||
-              !l.implementationType
+              "http" === item.implementationType ||
+              "javascript" === item.implementationType ||
+              "tm_internal" === item.implementationType ||
+              !item.implementationType
             ) {
-              if (!l.openaiSpec)
+              if (!item.openaiSpec)
                 throw Error(
                   `Plugin function missing openaiSpec: ${plugin.title}`,
                 );
               return {
-                id: l.id,
-                extractedOpenaiSpecs: [l.openaiSpec],
+                id: item.id,
+                extractedOpenaiSpecs: [item.openaiSpec],
               };
             }
-            if ("mcp_http" === l.implementationType) {
-              let u;
+            if ("mcp_http" === item.implementationType) {
+              let items;
               if (!this.getMCPClientWithLock)
                 throw new PluginMCPConnectionError(
                   "Remote MCP connection is not supported for this session",
                 );
               try {
-                u = await this.cacheController({
+                items = await this.cacheController({
                   cacheKey: `plugin-tool-list-${plugin.id}-${contextVariables?.chatID}`,
                   cacheGroup: "plugin-tool-list",
                   fn: () =>
                     this.getMCPClientWithLock(
                       plugin.id,
-                      async (o) => await o.getTools(),
+                      async (value) => await value.getTools(),
                     ),
                   expireInSeconds: 300,
                 });
@@ -2537,37 +2645,37 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
                 throw error2;
               }
               return {
-                id: l.id,
-                name: l.name,
-                extractedOpenaiSpecs: u
+                id: item.id,
+                name: item.name,
+                extractedOpenaiSpecs: items
                   .filter(
-                    (o) =>
-                      !l.disabledToolNames?.length ||
-                      !l.disabledToolNames.includes(o.name),
+                    (item2) =>
+                      !item.disabledToolNames?.length ||
+                      !item.disabledToolNames.includes(item2.name),
                   )
-                  .map((o) => ({
-                    name: o.name,
-                    parameters: o.inputSchema,
-                    description: o.description,
-                    annotations: o.annotations,
+                  .map((item2) => ({
+                    name: item2.name,
+                    parameters: item2.inputSchema,
+                    description: item2.description,
+                    annotations: item2.annotations,
                   })),
               };
             }
-            if ("mcp" === l.implementationType) {
-              let u,
-                c = await this._getPluginMCPConnectorClient(plugin),
-                d = await this._getPluginOAuthToken(plugin);
+            if ("mcp" === item.implementationType) {
+              let items,
+                value = await this._getPluginMCPConnectorClient(plugin),
+                value2 = await this._getPluginOAuthToken(plugin);
               try {
-                u = await c.getTools({
+                items = await value.getTools({
                   serverID:
-                    l.mcpDetails?.staticServerID ||
-                    `${plugin.uuid}_${l.mcpDetails?.id}`,
+                    item.mcpDetails?.staticServerID ||
+                    `${plugin.uuid}_${item.mcpDetails?.id}`,
                   serverConfig:
                     await this._getPluginFunctionMCPServerConfigWithVariables({
                       plugin,
-                      pluginFunction: l,
+                      pluginFunction: item,
                       contextVariables,
-                      oauthToken: d,
+                      oauthToken: value2,
                     }),
                 });
               } catch (error2) {
@@ -2581,17 +2689,17 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
                   `Plugin Error: unable to connect to MCP server. Please check your MCP servers connection and try again. (${plugin.title})`,
                 );
               }
-              if (!u.length)
+              if (!items.length)
                 throw new PluginMCPConnectionError(
                   `Plugin Error: MCP server returned no results, please restart the MCP server and keep it running to use MCP tools. (${plugin.title})`,
                 );
               return {
-                id: l.id,
-                extractedOpenaiSpecs: u.map((o) => ({
-                  name: o.name,
-                  parameters: o.inputSchema,
-                  description: o.description,
-                  annotations: o.annotations,
+                id: item.id,
+                extractedOpenaiSpecs: items.map((item2) => ({
+                  name: item2.name,
+                  parameters: item2.inputSchema,
+                  description: item2.description,
+                  annotations: item2.annotations,
                 })),
               };
             }
@@ -2601,12 +2709,12 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           }),
         )
       ).flat();
-    _getPluginMCPConnectorClient = async (o) => {
-      if (o.mcpDetails?.generated && o.mcpDetails?.connector) {
-        let { url, authToken } = o.mcpDetails?.connector || {};
+    _getPluginMCPConnectorClient = async (value) => {
+      if (value.mcpDetails?.generated && value.mcpDetails?.connector) {
+        let { url, authToken } = value.mcpDetails?.connector || {};
         if (!url || !authToken)
           throw new PluginMCPConnectionError(
-            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${o.title})`,
+            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${value.title})`,
           );
         return new McpConnectorClient({
           url,
@@ -2615,10 +2723,10 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       }
       {
         let { MCP_CONNECTOR_URL, MCP_CONNECTOR_AUTH_TOKEN } =
-          (await this.getPluginSettingValuesByUUID(o.uuid)) || {};
+          (await this.getPluginSettingValuesByUUID(value.uuid)) || {};
         if (!MCP_CONNECTOR_URL || !MCP_CONNECTOR_AUTH_TOKEN)
           throw new PluginMCPConnectionError(
-            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${o.title} / ${o.id})`,
+            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${value.title} / ${value.id})`,
           );
         return new McpConnectorClient({
           url: MCP_CONNECTOR_URL,
@@ -2636,24 +2744,27 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         return pluginFunction.mcpDetails?.serverConfig
           ? pluginFunction.mcpDetails.serverConfig
           : null;
-      let c = Object.values(
+      let value = Object.values(
         pluginFunction.mcpDetails?.serverConfig?.mcpServers || {},
       )[0];
-      if (!c)
+      if (!value)
         throw new PluginMCPConnectionError(
           `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title} / ${plugin.id})`,
         );
-      let d = await this.getPluginSettingValuesByUUID(plugin.uuid),
-        p = {
+      let value2 = await this.getPluginSettingValuesByUUID(plugin.uuid),
+        options = {
           ...contextVariables,
-          ...resolveVariableDefaults(d, plugin.userSettings || []),
+          ...resolveVariableDefaults(value2, plugin.userSettings || []),
           ...(oauthToken
             ? {
                 OAUTH_PLUGIN_ACCESS_TOKEN: oauthToken,
               }
             : {}),
         };
-      return (0, undefinedBinding2.parseAndReplaceJSON)(JSON.stringify(c), p);
+      return (0, undefinedBinding2.parseAndReplaceJSON)(
+        JSON.stringify(value),
+        options,
+      );
     };
     _pollBackgroundMessageResult = async () => {
       if (this.backgroundRequest) {
@@ -2663,15 +2774,15 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             this.backgroundRequest.status,
           );
         try {
-          let o,
+          let setTimeoutResult,
             {
               modelID,
               characterID,
               inlineCharacterInfo,
               functionNamePluginMap,
             } = this.backgroundRequest,
-            d = await this.getModelByID(modelID);
-          if (!d) {
+            value = await this.getModelByID(modelID);
+          if (!value) {
             console.error("Model not found", modelID);
             this._sendEvent("error", {
               code: "model_not_found",
@@ -2679,33 +2790,33 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             });
             return;
           }
-          let p = this.getProviderWithSettingsByID(d.providerID),
-            m = new Promise((s, l) => {
-              o = setTimeout(() => {
-                l(new BackgroundRequestTimeoutError());
+          let value2 = this.getProviderWithSettingsByID(value.providerID),
+            promise = new Promise((resolve, reject) => {
+              setTimeoutResult = setTimeout(() => {
+                reject(new BackgroundRequestTimeoutError());
                 this.abortController.abort();
               }, this.backgroundRequestTimeout);
             }),
-            h = await Promise.race([
+            value3 = await Promise.race([
               pollBackgroundMessage({
-                modelInfo: d,
-                providerInfo: p,
+                modelInfo: value,
+                providerInfo: value2,
                 requestID: this.backgroundRequest.id,
                 signal: this.abortController.signal,
                 pollProgressCallback: () => {
                   this._sendEvent("backgroundPolled");
                 },
               }),
-              m,
-            ]).finally(() => clearTimeout(o));
-          if (!h) return void this._sendEvent("aborted");
-          if (h.error)
+              promise,
+            ]).finally(() => clearTimeout(setTimeoutResult));
+          if (!value3) return void this._sendEvent("aborted");
+          if (value3.error)
             return void this._sendEvent("error", {
               code: "model_provider_error",
-              message: h.error,
+              message: value3.error,
             });
-          await this._processMessageResult(h, {
-            modelInfo: d,
+          await this._processMessageResult(value3, {
+            modelInfo: value,
             characterID,
             inlineCharacterInfo,
             functionNamePluginMap,
@@ -2742,10 +2853,10 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       }
     };
     _processMessageResult = async (
-      o,
+      value,
       { inlineCharacterInfo, functionNamePluginMap, modelInfo, characterID },
     ) => {
-      let response = o.response,
+      let response = value.response,
         usage = response.usage,
         finish = response.finish;
       this._sendEvent("tokenUsed", {
@@ -2755,61 +2866,62 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         type: "message",
         recordedAt: new Date(),
       });
-      let h = {
-        ...o.response,
+      let result = {
+        ...value.response,
         model: modelInfo?.id,
         provider: modelInfo?.providerID || undefinedBinding10.T.id,
         inlineCharacterInfo,
         createdAt: new Date(),
         uuid: (0, undefinedBinding3.f)(),
-        ...(o.response.tool_calls
+        ...(value.response.tool_calls
           ? {
-              tool_calls: (o.response.tool_calls || []).map((o) => ({
-                ...o,
-                pluginUUID: functionNamePluginMap[o.function?.name]?.pluginUUID,
+              tool_calls: (value.response.tool_calls || []).map((item) => ({
+                ...item,
+                pluginUUID:
+                  functionNamePluginMap[item.function?.name]?.pluginUUID,
                 pluginFunctionID:
-                  functionNamePluginMap[o.function?.name]?.pluginFunctionID,
+                  functionNamePluginMap[item.function?.name]?.pluginFunctionID,
                 annotations:
-                  functionNamePluginMap[o.function?.name]?.annotations,
+                  functionNamePluginMap[item.function?.name]?.annotations,
               })),
             }
           : {}),
       };
-      if (!h.tmMetadata?.incomplete || !h.tool_calls) {
-        h.content = (
+      if (!result.tmMetadata?.incomplete || !result.tool_calls) {
+        result.content = (
           await this._saveOutputAttachments({
-            blocks: h.content,
+            blocks: result.content,
             source: {
               kind: BLOCK_SOURCE.ASSISTANT_OUTPUT,
-              model: h.model,
+              model: result.model,
             },
           })
         ).blocks;
-        h.metaBlobs = (
+        result.metaBlobs = (
           await this._saveOutputAttachments({
-            blocks: h.metaBlobs,
+            blocks: result.metaBlobs,
             source: {
               kind: BLOCK_SOURCE.INTERNAL,
             },
           })
         ).blocks;
-        this._sendEvent("messagesAdded", [h]);
+        this._sendEvent("messagesAdded", [result]);
         ["max_tokens", "length", "model_context_window_exceeded"].includes(
           finish,
         ) && this._sendEvent("maxTokensReached");
-        return h;
+        return result;
       }
     };
     _processMCPResponse = async ({ mcpResponse, callID, pluginItem }) => {
-      let u = mcpResponse.content || [],
-        c = u.some(
-          (o) =>
-            "text" === o.type &&
-            "string" == typeof o.text &&
-            "" !== o.text.trim(),
+      let content = mcpResponse.content || [],
+        value = content.some(
+          (item) =>
+            "text" === item.type &&
+            "string" == typeof item.text &&
+            "" !== item.text.trim(),
         ),
-        d =
-          mcpResponse.structuredContent && !c
+        items =
+          mcpResponse.structuredContent && !value
             ? [
                 {
                   type: "text",
@@ -2818,7 +2930,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
               ]
             : [];
       return await this._processToolContentBlocks({
-        content: [...u, ...d],
+        content: [...content, ...items],
         callID,
         pluginItem,
         source: {
@@ -2837,66 +2949,68 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
     }) => {
       let blocks,
         records,
-        p = (o, l) => {
-          if (l)
+        callback = (value, text) => {
+          if (text)
             try {
-              return decodeURIComponent(l);
+              return decodeURIComponent(text);
             } catch {
-              return l;
+              return text;
             }
-          let u = getExtensionFromMimeType(o) || "bin";
-          return `mcp-output-${callID}.${u}`;
+          let extensionFromMimeType = getExtensionFromMimeType(value) || "bin";
+          return `mcp-output-${callID}.${extensionFromMimeType}`;
         },
-        m = content.map((o) => {
-          if ("text" === o.type)
+        mapped = content.map((item) => {
+          if ("text" === item.type)
             return {
               type: "text",
-              text: o.text,
+              text: item.text,
             };
-          if ("image" === o.type && o.data) {
-            let s = o.mimeType?.split(";")[0].trim().toLowerCase();
+          if ("image" === item.type && item.data) {
+            let lowerCased = item.mimeType?.split(";")[0].trim().toLowerCase();
             return handleNameType2({
-              name: p(s),
-              type: s,
-              base64: `data:${s};base64,${o.data}`,
+              name: callback(lowerCased),
+              type: lowerCased,
+              base64: `data:${lowerCased};base64,${item.data}`,
             });
           }
-          if ("audio" === o.type && o.data)
+          if ("audio" === item.type && item.data)
             return handleNameType({
-              name: p(o.mimeType),
-              type: o.mimeType,
-              base64: `data:${o.mimeType};base64,${o.data}`,
-              fileFormat: getFileFormatFromMimeType(o.mimeType),
+              name: callback(item.mimeType),
+              type: item.mimeType,
+              base64: `data:${item.mimeType};base64,${item.data}`,
+              fileFormat: getFileFormatFromMimeType(item.mimeType),
             });
-          if ("resource" === o.type && o.resource) {
-            let { uri, mimeType, text, blob } = o.resource;
+          if ("resource" === item.type && item.resource) {
+            let { uri, mimeType, text, blob } = item.resource;
             if ("string" == typeof text) {
-              let o = mimeType || "text/plain";
+              let value = mimeType || "text/plain";
               return handleNameType({
-                name: p(o, uri?.split("/").pop()),
-                type: o,
+                name: callback(value, uri?.split("/").pop()),
+                type: value,
                 size: new TextEncoder().encode(text).length,
-                base64: text ? textToBase64(text, o) : `data:${o};base64,`,
+                base64: text
+                  ? textToBase64(text, value)
+                  : `data:${value};base64,`,
                 fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
                 totalLines: splitLines(text).length,
               });
             }
             if ("string" == typeof blob) {
-              let o = mimeType?.split(";")[0].trim().toLowerCase();
+              let lowerCased = mimeType?.split(";")[0].trim().toLowerCase();
               return [
                 "image/png",
                 "image/jpeg",
                 "image/gif",
                 "image/webp",
                 "image/svg+xml",
-              ].includes(o)
+              ].includes(lowerCased)
                 ? handleNameType2({
-                    name: p(o, uri?.split("/").pop()),
-                    type: o,
-                    base64: `data:${o};base64,${blob}`,
+                    name: callback(lowerCased, uri?.split("/").pop()),
+                    type: lowerCased,
+                    base64: `data:${lowerCased};base64,${blob}`,
                   })
                 : handleNameType({
-                    name: p(mimeType, uri?.split("/").pop()),
+                    name: callback(mimeType, uri?.split("/").pop()),
                     type: mimeType,
                     base64: `data:${mimeType || "application/octet-stream"};base64,${blob}`,
                     fileFormat: getFileFormatFromMimeType(mimeType),
@@ -2905,13 +3019,14 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           }
           return {
             type: "text",
-            text: `[Unsupported content type: ${o.type}]`,
+            text: `[Unsupported content type: ${item.type}]`,
           };
         });
-      if (!m.some((o) => ATTACHMENT_FILE_TYPES.includes(o.type))) return m;
+      if (!mapped.some((item) => ATTACHMENT_FILE_TYPES.includes(item.type)))
+        return mapped;
       try {
         ({ blocks, records } = await this._saveOutputAttachments({
-          blocks: m,
+          blocks: mapped,
           source,
         }));
       } catch (error2) {
@@ -2920,18 +3035,19 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           `Unable to save tool output for "${pluginItem.title}": ${error2.message}`,
         );
       }
-      return blocks.flatMap((o) => {
-        let s =
-          o.type === ATTACHMENT_REF_TYPE && records.find((s) => s.id === o.id);
-        return s
+      return blocks.flatMap((block) => {
+        let matches =
+          block.type === ATTACHMENT_REF_TYPE &&
+          records.find((record) => record.id === block.id);
+        return matches
           ? [
-              o,
+              block,
               {
                 type: "text",
-                text: formatAttachmentDescription(s),
+                text: formatAttachmentDescription(matches),
               },
             ]
-          : [o];
+          : [block];
       });
     };
     _checkTokenUsageLimit = async ({ modelID, characterID }) => {
@@ -2948,27 +3064,29 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       characterID,
       contextSummarySettings,
     }) => {
-      let d,
-        p = messages[messages.length - 1];
-      if (!p)
+      let value,
+        message = messages[messages.length - 1];
+      if (!message)
         return {
           result: "no_action_needed",
         };
-      let m = messages.findLastIndex((o) => o.usage?.total_tokens),
-        h = messages[m];
+      let value2 = messages.findLastIndex(
+          (message2) => message2.usage?.total_tokens,
+        ),
+        message3 = messages[value2];
       if (
-        !h ||
-        h.usage.total_tokens / modelInfo.contextLength <
+        !message3 ||
+        message3.usage.total_tokens / modelInfo.contextLength <
           CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD ||
-        "tm_context_summary" === p.type ||
+        "tm_context_summary" === message.type ||
         messages
-          .filter((o) => "system" === o.role)
-          .map((o) => getMessageText(o.content).length)
-          .reduce((o, s) => o + s, 0) >
+          .filter((message2) => "system" === message2.role)
+          .map((item) => getMessageText(item.content).length)
+          .reduce((accumulator, item) => accumulator + item, 0) >
           messages
-            .filter((o) => "system" !== o.role)
-            .map((o) => getMessageText(o.content).length)
-            .reduce((o, s) => o + s, 0)
+            .filter((message2) => "system" !== message2.role)
+            .map((item) => getMessageText(item.content).length)
+            .reduce((accumulator, item) => accumulator + item, 0)
       )
         return {
           result: "no_action_needed",
@@ -2993,7 +3111,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           modelID: modelInfo.id,
           characterID,
         });
-        d = await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
+        value = await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
           model: modelInfo.modelID,
           modelInfo,
           providerInfo,
@@ -3015,20 +3133,20 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           };
         throw error2;
       }
-      if (!d)
+      if (!value)
         return {
           result: "aborted",
         };
-      if (d.error || d.code)
+      if (value.error || value.code)
         return {
           result: "error",
-          error: d.error,
-          code: d.code,
-          providerStatus: d.status,
+          error: value.error,
+          code: value.code,
+          providerStatus: value.status,
         };
-      let b = [
+      let joined = [
         "<CONVERSATION_SUMMARY>",
-        getMessageText(d.response.content)?.replace(
+        getMessageText(value.response.content)?.replace(
           /<\/?CONVERSATION_SUMMARY>/g,
           "",
         ),
@@ -3040,11 +3158,11 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
           uuid: (0, undefinedBinding3.f)(),
           type: "tm_context_summary",
           contextSummary: {
-            content: b,
+            content: joined,
             contextCutOffAtUUID: endingMessageUUID,
             summarizedMessagesCount,
           },
-          usage: d.response?.usage,
+          usage: value.response?.usage,
           createdAt: new Date(),
         },
       };
@@ -3063,10 +3181,10 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
             metadata: this.metadata,
           }
         : null;
-    restore = async (o) => {
-      this.id = o.id;
-      this.backgroundRequest = o.backgroundRequest;
-      this.metadata = o.metadata || {};
+    restore = async (value) => {
+      this.id = value.id;
+      this.backgroundRequest = value.backgroundRequest;
+      this.metadata = value.metadata || {};
       this.stateful = true;
       return this._pollBackgroundMessageResult();
     };

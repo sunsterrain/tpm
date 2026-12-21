@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-export function SystemThemeIcon(e) {
+export function SystemThemeIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -26,5 +26,5 @@ export function SystemThemeIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }

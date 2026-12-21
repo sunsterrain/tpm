@@ -2,37 +2,37 @@ import { createPluginSandbox } from "./createPluginSandbox.jsx";
 import "../ModelResponse.jsx";
 import { handleCodeFunctionBody } from "../Toolbox.jsx";
 export async function runUntrustedCode({
-  id: o,
+  id: id,
   name,
   untrustedCode,
   networkAccess,
   timeout,
 }) {
-  let d = createPluginSandbox({
-    name: `${name} — call ${String(o).slice(0, 8)}`,
+  let pluginSandbox = createPluginSandbox({
+    name: `${name} — call ${String(id).slice(0, 8)}`,
     networkAccess,
   });
   try {
-    let s = await d.execute({
-      id: o,
+    let value = await pluginSandbox.execute({
+      id: id,
       untrustedCode,
       timeout,
     });
-    if (s.errorDetails?.name === "SyntaxError")
+    if (value.errorDetails?.name === "SyntaxError")
       try {
-        let o = await handleCodeFunctionBody({
+        let handleCodeFunctionBodyResult = await handleCodeFunctionBody({
           code: untrustedCode,
         });
-        o &&
-          (s.errorDetails = {
-            ...o,
+        handleCodeFunctionBodyResult &&
+          (value.errorDetails = {
+            ...handleCodeFunctionBodyResult,
             source: "plugin wrapper",
           });
       } catch (error2) {
         console.error("Unable to locate plugin syntax error:", error2);
       }
-    return s;
+    return value;
   } finally {
-    d.destroy();
+    pluginSandbox.destroy();
   }
 }

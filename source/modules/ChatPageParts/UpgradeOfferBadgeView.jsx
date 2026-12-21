@@ -13,40 +13,39 @@ import { isOwnAppUrl } from "../state/RuntimeEnvironment.jsx";
 import { ActivePromotionHook } from "../marketing/ActivePromotionHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { UpgradeOfferBadge } from "../components/layout/UpgradeOfferBadge.jsx";
+import { UpgradeOfferBadgeOpen } from "../components/buttons/UpgradeOfferBadgeOpen.jsx";
+import { UpgradeOfferBadgeClose } from "../components/buttons/UpgradeOfferBadgeClose.jsx";
 export function UpgradeOfferBadgeView({
   hostConfig,
   licenseVerified,
   licensePlan,
   setOpenBuy,
 }) {
-  let { _: n } = useLingui(),
-    i = ActivePromotionHook(),
-    [r, l] = React.useState(false),
+  let { _: _ } = useLingui(),
+    ActivePromotionHookResult = ActivePromotionHook(),
+    [flag, setFlag] = React.useState(false),
     [dismissedUpgradeOfferPromotionIDs, setDismissedUpgradeOfferPromotionIDs] =
       useDismissedUpgradeOfferPromotionIDs({});
   React.useEffect(() => {
-    l(isOwnAppUrl(window.location.origin));
+    setFlag(isOwnAppUrl(window.location.origin));
   }, []);
-  let c = i?.promotionId || null,
-    u =
-      c && licensePlan
+  let promotionId = ActivePromotionHookResult?.promotionId || null,
+    value =
+      promotionId && licensePlan
         ? getPromotionUpgradePrice({
             promotion: getActivePromotion(),
             plan: licensePlan,
           })
         : null,
-    m = ChatStorageSection2.f || hostConfig.hosted || hostConfig.managed,
-    x = !!dismissedUpgradeOfferPromotionIDs?.[c];
-  if (!(u && true === licenseVerified && r && !m && !x)) return null;
-  let p = `$${formatPrice(u.price)}`;
+    value2 = ChatStorageSection2.f || hostConfig.hosted || hostConfig.managed,
+    isMissing = !!dismissedUpgradeOfferPromotionIDs?.[promotionId];
+  if (!(value && true === licenseVerified && flag && !value2 && !isMissing))
+    return null;
+  let text = `$${formatPrice(value.price)}`;
   return (
-    <div className="relative p-2" data-element-id="upgrade-offer-badge">
-      <button
-        type="button"
-        data-element-id="upgrade-offer-badge-open"
-        onClick={() => setOpenBuy(true)}
-        className="flex w-full items-center gap-2 rounded-lg border border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 py-2 ps-2 pe-9 text-start text-sm text-white shadow-lg shadow-red-500/25 transition-colors hover:from-pink-800 hover:to-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
+    <UpgradeOfferBadge>
+      <UpgradeOfferBadgeOpen type="button" onClick={() => setOpenBuy(true)}>
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
           <GemIcon className="h-5 w-5" aria-hidden="true" />
         </span>
@@ -55,44 +54,44 @@ export function UpgradeOfferBadgeView({
             <Trans id="XZFk-E" />
           </span>
           <span className="block text-xs text-white">
-            {i.isCyberMonday ? (
+            {ActivePromotionHookResult.isCyberMonday ? (
               <Trans
                 id="i0NUMm"
                 values={{
-                  price: p,
+                  price: text,
                 }}
               />
             ) : (
               <Trans
                 id="qjnPvt"
                 values={{
-                  price: p,
+                  price: text,
                 }}
               />
             )}
           </span>
         </span>
-      </button>
-      <button
+      </UpgradeOfferBadgeOpen>
+      <UpgradeOfferBadgeClose
         type="button"
-        data-element-id="upgrade-offer-badge-close"
-        aria-label={n({
+        aria-label={_({
           id: "yz7wBu",
         })}
         data-tooltip-id="global"
-        data-tooltip-content={n({
+        data-tooltip-content={_({
           id: "yz7wBu",
         })}
         onClick={() =>
-          setDismissedUpgradeOfferPromotionIDs((e) => ({
-            ...(e || {}),
-            [c]: true,
-          }))
+          setDismissedUpgradeOfferPromotionIDs(
+            (previousDismissedUpgradeOfferPromotionIDs) => ({
+              ...(previousDismissedUpgradeOfferPromotionIDs || {}),
+              [promotionId]: true,
+            }),
+          )
         }
-        className="absolute end-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
       >
         <CloseIcon className="h-4 w-4" aria-hidden="true" />
-      </button>
-    </div>
+      </UpgradeOfferBadgeClose>
+    </UpgradeOfferBadge>
   );
 }

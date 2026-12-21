@@ -1,6 +1,6 @@
 export async function handlePathBody2({ path: path2, body }) {
   try {
-    let s = await fetch(`/api/hosted-users/passkey-login${path2}`, {
+    let response = await fetch(`/api/hosted-users/passkey-login${path2}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -8,10 +8,10 @@ export async function handlePathBody2({ path: path2, body }) {
         body: JSON.stringify(body),
         credentials: "include",
       }),
-      a = await s.json().catch(() => ({}));
+      value = await response.json().catch(() => ({}));
     return {
-      ok: s.ok,
-      json: a,
+      ok: response.ok,
+      json: value,
     };
   } catch (error) {
     console.error(error);

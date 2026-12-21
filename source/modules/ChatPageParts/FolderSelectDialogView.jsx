@@ -3,6 +3,9 @@ import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
+import { FolderSelectList } from "../components/layout/FolderSelectList.jsx";
+import { FolderSelectRootButton } from "../components/buttons/FolderSelectRootButton.jsx";
+import { FolderSelectItem } from "../components/layout/FolderSelectItem.jsx";
 export function FolderSelectDialogView({
   open,
   setOpen,
@@ -10,8 +13,8 @@ export function FolderSelectDialogView({
   onFolderSelected,
   excludedFolderIDs = [],
 }) {
-  let i = async (e) => {
-    onFolderSelected && (await onFolderSelected(e));
+  let callback = async (value) => {
+    onFolderSelected && (await onFolderSelected(value));
     setOpen(false);
   };
   return (
@@ -21,67 +24,58 @@ export function FolderSelectDialogView({
       setOpen={setOpen}
       title={<Trans id="JCPOml" />}
     >
-      <div
-        data-element-id="folder-select-list"
-        className="mt-4 flex flex-col max-h-[calc(100vh-400px)] overflow-y-auto"
-      >
-        <button
-          data-element-id="folder-select-root-button"
-          className="hover:bg-gray-300 hover:dark:bg-gray-700 duration-300 p-2 rounded-md text-start"
-          onClick={() => i("ROOT")}
-        >
+      <FolderSelectList>
+        <FolderSelectRootButton onClick={() => callback("ROOT")}>
           <span className="w-full flex items-center space-x-2">
             <FolderOptionIcon className="w-6 h-6 shrink-0" />
             <span className="truncate min-w-0">
               <Trans id="8uJpao" />
             </span>
           </span>
-        </button>
-        {folders.map((e) => {
-          let t = excludedFolderIDs.includes(e.id);
+        </FolderSelectRootButton>
+        {folders.map((folder) => {
+          let isDisabled = excludedFolderIDs.includes(folder.id);
           return (
-            <div
-              data-element-id="folder-select-item"
-              data-element-key={e.id}
-              className="relative sticky bg-white dark:bg-zinc-950"
+            <FolderSelectItem
+              data-element-key={folder.id}
               style={{
-                top: `${40 * e.depth}px`,
+                top: `${40 * folder.depth}px`,
               }}
-              key={e.id}
+              key={folder.id}
             >
-              <DepthView depth={e.depth} />
+              <DepthView depth={folder.depth} />
               <button
                 data-element-id="folder-select-folder-button"
-                disabled={t}
-                className={(function (...e) {
-                  return e.filter(Boolean).join(" ");
+                disabled={isDisabled}
+                className={(function (...args) {
+                  return args.filter(Boolean).join(" ");
                 })(
                   "duration-300 py-2 pe-2 rounded-md text-start relative w-full",
-                  t
+                  isDisabled
                     ? "opacity-50 cursor-not-allowed"
                     : "hover:bg-black/10 dark:hover:bg-white/20 cursor-default",
                 )}
                 onClick={() => {
-                  t || i(e.id);
+                  isDisabled || callback(folder.id);
                 }}
                 style={{
-                  paddingInlineStart: `calc(0.5rem + ${16 * e.depth}px)`,
+                  paddingInlineStart: `calc(0.5rem + ${16 * folder.depth}px)`,
                 }}
               >
                 <span className="w-full flex items-center space-x-2">
                   <FolderOptionIcon className="w-6 h-6 shrink-0" />
                   <span className="truncate min-w-0">
-                    {localizeExamplesFolderTitle(e) ||
+                    {localizeExamplesFolderTitle(folder) ||
                       i18n._({
                         id: "e43Ana",
                       })}
                   </span>
                 </span>
               </button>
-            </div>
+            </FolderSelectItem>
           );
         })}
-      </div>
+      </FolderSelectList>
     </AppDialog>
   );
 }

@@ -13,86 +13,87 @@ import { useLingui } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LanguageOptionView } from "./LanguageOptionView.jsx";
+import { LanguageButton } from "../components/buttons/LanguageButton.jsx";
 export function LanguageButtonView({ languages, renderTrigger }) {
-  let { _: s } = useLingui(),
-    [a, n] = React.useState(false),
-    [i, r] = React.useState(null),
+  let { _: _ } = useLingui(),
+    [isOpen, setIsOpen] = React.useState(false),
+    [state, setState] = React.useState(null),
     { enabledLanguages } = useChatRuntimeContext().serverHostConfig || {},
-    o = resolveStoredLocale() || "en",
-    d = (languages || enabledLanguages || SupportedLocaleCatalog).map((e) => ({
-      nativeName: localeNativeNames[e.locale],
-      ...e,
-    })),
-    c = d.filter((e) => !e.hidden),
-    u = d.find((e) => e.locale === o),
-    m = (e) => {
-      n(e);
-      e || r(null);
+    storedLocale = resolveStoredLocale() || "en",
+    mapped = (languages || enabledLanguages || SupportedLocaleCatalog).map(
+      (item) => ({
+        nativeName: localeNativeNames[item.locale],
+        ...item,
+      }),
+    ),
+    filtered = mapped.filter((item) => !item.hidden),
+    found = mapped.find((item) => item.locale === storedLocale),
+    setOpen = (isOpen2) => {
+      setIsOpen(isOpen2);
+      isOpen2 || setState(null);
     },
-    p = async (e) => {
-      setLocaleCookie(e);
-      await AccountLocaleAndAuthIcons__(e);
+    callback = async (localeCookie) => {
+      setLocaleCookie(localeCookie);
+      await AccountLocaleAndAuthIcons__(localeCookie);
     },
-    f = async (e) => {
-      if (e === o) {
-        m(false);
-        isOwnAppUrl(window.location.origin) && setLocaleCookie(e);
-        await AccountLocaleAndAuthIcons__(e);
+    handleSelect = async (localeCookie) => {
+      if (localeCookie === storedLocale) {
+        setOpen(false);
+        isOwnAppUrl(window.location.origin) && setLocaleCookie(localeCookie);
+        await AccountLocaleAndAuthIcons__(localeCookie);
         return;
       }
-      r(e);
-      await p(e);
+      setState(localeCookie);
+      await callback(localeCookie);
       window.location.reload();
     };
   return (
     <ReactJsxRuntime.Fragment>
       {renderTrigger ? (
         renderTrigger({
-          currentLanguage: u,
-          openPopup: () => n(true),
+          currentLanguage: found,
+          openPopup: () => setIsOpen(true),
         })
       ) : (
-        <button
+        <LanguageButton
           onClick={() => {
-            n(true);
+            setIsOpen(true);
           }}
           type="button"
-          data-element-id="language-button"
           aria-haspopup="dialog"
-          className="cursor-default bg-white/20 text-white group flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium hover:bg-white/40 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          {getLocaleFlag(u?.locale) ? (
-            <LocaleView locale={u.locale} size="small" />
+          {getLocaleFlag(found?.locale) ? (
+            <LocaleView locale={found.locale} size="small" />
           ) : (
             <GlobeIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
           )}
-          <span lang={u?.locale} className="truncate">
-            {u?.nativeName ||
-              u?.name ||
-              s({
+          <span lang={found?.locale} className="truncate">
+            {found?.nativeName ||
+              found?.name ||
+              _({
                 id: "vXIe7J",
               })}
           </span>
-        </button>
+        </LanguageButton>
       )}
       <AppDialog
         data-element-id="language-dialog"
-        open={a}
-        setOpen={m}
-        title={s({
+        open={isOpen}
+        setOpen={setOpen}
+        title={_({
           id: "MHm_fc",
         })}
         wide2={true}
       >
         <div className="@container mt-5">
           <div className="grid grid-cols-1 gap-2 @[288px]:grid-cols-2 @[512px]:grid-cols-3">
-            {c.map((e) => (
+            {filtered.map((item) => (
               <LanguageOptionView
-                language={e}
-                selected={e.locale === o}
-                switching={e.locale === i}
-                onSelect={f}
-                key={e.locale}
+                language={item}
+                selected={item.locale === storedLocale}
+                switching={item.locale === state}
+                onSelect={handleSelect}
+                key={item.locale}
               />
             ))}
           </div>

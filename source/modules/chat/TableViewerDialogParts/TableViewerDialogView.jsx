@@ -14,16 +14,17 @@ import {
   DialogTitle,
 } from "@headlessui/react";
 import * as React from "react";
+import { TableViewerBackdropPanel } from "../../components/layout/TableViewerBackdropPanel.jsx";
 export function TableViewerDialogView({ children, onClose }) {
-  let { _: l } = useLingui(),
+  let { _: _ } = useLingui(),
     tableRef = React.useRef(null),
-    u = React.useRef(false),
+    ref = React.useRef(false),
     { copied, copyTable } = useCopyTable(),
     [show, setShow] = React.useState(true),
-    S = React.useCallback(() => setShow(false), []);
+    callback = React.useCallback(() => setShow(false), []);
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
-      <Dialog onClose={S} className="relative z-[90]">
+      <Dialog onClose={callback} className="relative z-[90]">
         <DialogPanel
           data-element-id="table-viewer-dialog"
           transition={true}
@@ -38,7 +39,7 @@ export function TableViewerDialogView({ children, onClose }) {
                 data-element-id="table-viewer-copy-button"
                 type="button"
                 onClick={() => copyTable(tableRef.current)}
-                aria-label={l(
+                aria-label={_(
                   copied
                     ? {
                         id: "PiH3UR",
@@ -58,8 +59,8 @@ export function TableViewerDialogView({ children, onClose }) {
               <button
                 data-element-id="table-viewer-close-button"
                 type="button"
-                onClick={S}
-                aria-label={l({
+                onClick={callback}
+                aria-label={_({
                   id: "f3PdaA",
                 })}
                 data-autofocus={true}
@@ -69,15 +70,13 @@ export function TableViewerDialogView({ children, onClose }) {
               </button>
             </div>
           </div>
-          <div
-            data-element-id="table-viewer-backdrop-panel"
-            onPointerDown={(e) => {
-              u.current = e.target === e.currentTarget;
+          <TableViewerBackdropPanel
+            onPointerDown={(event) => {
+              ref.current = event.target === event.currentTarget;
             }}
-            onClick={(e) => {
-              e.target === e.currentTarget && u.current && S();
+            onClick={(event) => {
+              event.target === event.currentTarget && ref.current && callback();
             }}
-            className="flex min-h-0 flex-1 p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
           >
             <div
               dir="auto"
@@ -87,7 +86,7 @@ export function TableViewerDialogView({ children, onClose }) {
                 {children}
               </table>
             </div>
-          </div>
+          </TableViewerBackdropPanel>
         </DialogPanel>
       </Dialog>
     </Transition>

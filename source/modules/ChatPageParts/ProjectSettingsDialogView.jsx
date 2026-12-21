@@ -8,9 +8,9 @@ export function ProjectSettingsDialogView({
   setCurrentOpenProjectSettingsPopup,
 }) {
   let [folderList5, setFolderList5] = useFolderList5([]),
-    n =
+    folder =
       currentOpenProjectSettingsPopup &&
-      folderList5.find((t) => t.id === currentOpenProjectSettingsPopup),
+      folderList5.find((item) => item.id === currentOpenProjectSettingsPopup),
     { chatFeatures } = useChatRuntimeContext().serverHostConfig;
   return (
     <AppDialog
@@ -22,19 +22,19 @@ export function ProjectSettingsDialogView({
     >
       {currentOpenProjectSettingsPopup ? (
         <ProjectSettings
-          folder={n}
+          folder={folder}
           onSaved={({ title: title2, settings }) => {
-            setFolderList5((t) =>
-              t.map((t) =>
-                t.id === n.id
+            setFolderList5((previousFolderList5) =>
+              previousFolderList5.map((item) =>
+                item.id === folder.id
                   ? {
-                      ...t,
+                      ...item,
                       title: title2,
                       settings,
                       updatedAt: new Date(),
                       syncedAt: null,
                     }
-                  : t,
+                  : item,
               ),
             );
             setCurrentOpenProjectSettingsPopup(null);

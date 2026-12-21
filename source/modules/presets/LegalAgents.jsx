@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/LegalAgents.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const LegalAgents = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const LegalAgents = options.exports;
 export { LegalAgents as default };

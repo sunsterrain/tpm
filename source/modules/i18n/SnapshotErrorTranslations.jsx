@@ -1,4 +1,4 @@
-let t = {
+let options = {
   "Snapshot not found": {
     id: "AFXviJ",
   },
@@ -9,7 +9,7 @@ let t = {
     id: "4-sAss",
   },
 };
-function SnapshotErrorTranslations(e) {
-  return t[e] || null;
+function SnapshotErrorTranslations(props) {
+  return options[props] || null;
 }
 export { SnapshotErrorTranslations };

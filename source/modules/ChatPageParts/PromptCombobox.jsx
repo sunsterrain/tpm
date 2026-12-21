@@ -17,52 +17,57 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { PromptLibraryComboboxPreviewButton } from "../components/buttons/PromptLibraryComboboxPreviewButton.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
-  let n = OrganizationUsageMetricsHook(),
-    [i, r] = SyncResponseParser(null),
+  let callback = OrganizationUsageMetricsHook(),
+    [items, callback2] = SyncResponseParser(null),
     { user, loading } = useHostedUser(),
     { chatFeatures } = useChatRuntimeContext().serverHostConfig,
     [promptSettings, setPromptSettings] = usePromptSettings({}),
-    [m, x] = React.useState(""),
-    p = useDebouncedValue(m, 10),
-    b = React.useRef(null),
-    j = React.useMemo(
+    [text, setText] = React.useState(""),
+    debouncedValue = useDebouncedValue(text, 10),
+    ref = React.useRef(null),
+    items2 = React.useMemo(
       () =>
-        i
+        items
           ? [
-              ...(orgPrompts || []).map((e) => ({
-                ...e,
+              ...(orgPrompts || []).map((item) => ({
+                ...item,
                 isOrgPrompt: true,
-                favoritedAt: promptSettings[e.id]?.favoritedAt,
-                lastUsedAt: promptSettings[e.id]?.lastUsedAt,
+                favoritedAt: promptSettings[item.id]?.favoritedAt,
+                lastUsedAt: promptSettings[item.id]?.lastUsedAt,
               })),
-              ...i,
-            ].sort((e, t) => {
-              let s = e.lastUsedAt || e.createdAt || 0;
-              return (t.lastUsedAt || t.createdAt || 0) - s;
+              ...items,
+            ].sort((left, right) => {
+              let lastUsedAt = left.lastUsedAt || left.createdAt || 0;
+              return (right.lastUsedAt || right.createdAt || 0) - lastUsedAt;
             })
           : [],
-      [i, orgPrompts, promptSettings],
+      [items, orgPrompts, promptSettings],
     ),
-    v = React.useMemo(
+    items3 = React.useMemo(
       () =>
-        p
-          ? j.filter(
-              (e) =>
-                e.title.toLowerCase().includes(p.toLowerCase()) ||
-                (e.description || "").toLowerCase().includes(p.toLowerCase()),
+        debouncedValue
+          ? items2.filter(
+              (item) =>
+                item.title
+                  .toLowerCase()
+                  .includes(debouncedValue.toLowerCase()) ||
+                (item.description || "")
+                  .toLowerCase()
+                  .includes(debouncedValue.toLowerCase()),
             )
-          : j,
-      [p, j],
+          : items2,
+      [debouncedValue, items2],
     ),
-    w =
+    matches =
       React.useMemo(
         () => !!chatFeatures?.systemPromptsForOnlyMembers,
         [chatFeatures?.systemPromptsForOnlyMembers],
       ) &&
       ((user && user?.externalUserID === "anonymous") || !user);
-  function y({ reset } = {}) {
-    x("");
+  function callback3({ reset } = {}) {
+    setText("");
     onEscape &&
       onEscape({
         reset,
@@ -70,38 +75,38 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
   }
   return (
     <Combobox
-      onChange={(t) => {
-        if (t) {
-          t?.isOrgPrompt
+      onChange={(event) => {
+        if (event) {
+          event?.isOrgPrompt
             ? setPromptSettings({
                 ...promptSettings,
-                [t.id]: {
-                  ...(promptSettings[t.id] || {}),
+                [event.id]: {
+                  ...(promptSettings[event.id] || {}),
                   lastUsedAt: Date.now(),
                 },
               })
-            : r(
-                i.map((e) => {
-                  e.id === t.id && (e.lastUsedAt = Date.now());
-                  return e;
+            : callback2(
+                items.map((item) => {
+                  item.id === event.id && (item.lastUsedAt = Date.now());
+                  return item;
                 }),
               );
-          onApply(t);
-          t.isOrgPrompt &&
-            n({
-              promptID: t.id,
+          onApply(event);
+          event.isOrgPrompt &&
+            callback({
+              promptID: event.id,
             });
-          y();
-          x("");
+          callback3();
+          setText("");
         }
       }}
     >
       <div className="antialiased flex flex-col gap-2">
-        {w ? (
+        {matches ? (
           <p className="text-center text-red-600 dark:text-red-500 py-4">
             <Trans id="m1DS6L" />
           </p>
-        ) : j?.length < 1 ? (
+        ) : items2?.length < 1 ? (
           <p className="text-sm text-center text-slate-600 dark:text-slate-400 p-4">
             <Trans id="10ZdnN" />
           </p>
@@ -113,21 +118,21 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                 className="ps-9 border-none w-full h-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base font-normal leading-normal"
                 type="search"
                 autoFocus={true}
-                onChange={(e) => {
-                  x(e.target.value);
+                onChange={(event) => {
+                  setText(event.target.value);
                 }}
                 placeholder={i18n._({
                   id: "z-mgCt",
                 })}
-                onKeyDownCapture={(e) => {
-                  "Escape" === e.key && y();
-                  "Backspace" === e.key &&
-                    0 === m.length &&
-                    y({
+                onKeyDownCapture={(event) => {
+                  "Escape" === event.key && callback3();
+                  "Backspace" === event.key &&
+                    0 === text.length &&
+                    callback3({
                       reset: true,
                     });
                 }}
-                ref={b}
+                ref={ref}
               />
               <SearchIcon
                 className="dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"
@@ -141,21 +146,21 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                 static={true}
                 className="w-full py-1 text-base focus:outline-none sm:text-sm"
               >
-                {w ? (
+                {matches ? (
                   <p className="text-center text-red-600 dark:text-red-500">
                     <Trans id="m1DS6L" />
                   </p>
                 ) : null}
-                {w ? null : m.length > 0 && 0 === v.length ? (
+                {matches ? null : text.length > 0 && 0 === items3.length ? (
                   <div className="text-center text-slate-600 dark:text-slate-400 p-4">
                     <Trans id="KaEIDi" />
                   </div>
                 ) : (
                   <div>
-                    {v.map((e) => (
+                    {items3.map((item) => (
                       <ComboboxOption
                         data-element-id="prompt-library-combobox-item"
-                        data-element-key={e.id}
+                        data-element-key={item.id}
                         as="div"
                         className={({ focus }) =>
                           joinClassNames(
@@ -164,34 +169,32 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               "bg-slate-900/10 transition-colors dark:bg-white/20",
                           )
                         }
-                        value={e}
-                        key={e.id}
+                        value={item}
+                        key={item.id}
                       >
                         <div className="group flex items-center justify-between gap-2">
                           <div className="p-2 truncate flex items-center justify-start text-start gap-2">
                             <div className="text-slate-900 dark:text-white text-base font-normal leading-normal flex-shrink-0 truncate w-fit">
-                              {e.title}
+                              {item.title}
                             </div>
                             <div className="text-xs text-slate-600 dark:text-slate-400 font-normal truncate w-full">
-                              {e.description}
+                              {item.description}
                             </div>
                           </div>
                           <div className="group-hover:opacity-100 opacity-100 sm:opacity-0 p-1">
-                            <button
-                              data-element-id="prompt-library-combobox-preview-button"
-                              data-element-key={e.id}
-                              onClick={(t) => {
-                                t.stopPropagation();
-                                onPreview(e);
+                            <PromptLibraryComboboxPreviewButton
+                              data-element-key={item.id}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                onPreview(item);
                               }}
-                              onPointerDown={(e) => {
-                                e.preventDefault();
+                              onPointerDown={(event) => {
+                                event.preventDefault();
                               }}
-                              className="text-xs antialiased p-2 gap-1.5 text-center transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white rounded-lg inline-flex justify-center items-center"
                             >
                               <EyeIcon className="w-4 h-4 shrink-0" />
                               <Trans id="rdUucN" />
-                            </button>
+                            </PromptLibraryComboboxPreviewButton>
                           </div>
                         </div>
                       </ComboboxOption>

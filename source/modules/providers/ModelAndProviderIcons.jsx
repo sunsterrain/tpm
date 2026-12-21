@@ -26,8 +26,8 @@ function ModelAndProviderIconsView2({ size }) {
   return (
     <img
       src="/assets/setapp-144x144.png"
-      className={(function (...e) {
-        return e.filter(Boolean).join(" ");
+      className={(function (...args) {
+        return args.filter(Boolean).join(" ");
       })(
         "rounded-medium" === size
           ? "w-8 h-8 rounded-full"
@@ -46,13 +46,13 @@ function ModelAndProviderIconsView2({ size }) {
     />
   );
 }
-function i(...e) {
-  return e.filter(Boolean).join(" ");
+function callback(...args) {
+  return args.filter(Boolean).join(" ");
 }
 function ModelAndProviderIcons({ model, size, defaultURL }) {
   return model?.startsWith("claude") ? (
     <ModelAndProviderIconsView
-      className={i(
+      className={callback(
         "bg-[#c49d7f] flex items-center justify-center p-0.5 flex-shrink-0",
         "rounded-medium" === size
           ? "w-8 h-8 rounded-full p-[6px]"
@@ -75,7 +75,7 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
     <ModelAndProviderIconsView2 size={size} />
   ) : model?.startsWith("gemini") || model?.startsWith("gemma-") ? (
     <div
-      className={i(
+      className={callback(
         "overflow-hidden flex items-center justify-center shrink-0 bg-white dark:bg-zinc-600",
         "rounded-medium" === size
           ? "w-8 h-8 rounded-full"
@@ -141,7 +141,7 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
   ) : defaultURL ? (
     <img
       src={defaultURL}
-      className={i(
+      className={callback(
         "flex-none flex-shrink-0 bg-white",
         "rounded-medium" === size
           ? "w-8 h-8 rounded-full"
@@ -162,7 +162,7 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
     />
   ) : (
     <ChipIcon
-      className={i(
+      className={callback(
         "text-slate-500 bg-slate-200 flex-shrink-0",
         "medium" === size
           ? "w-9 h-9 rounded-md p-1"

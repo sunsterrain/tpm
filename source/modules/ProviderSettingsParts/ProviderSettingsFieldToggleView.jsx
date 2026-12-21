@@ -2,6 +2,9 @@ import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { useLingui } from "@lingui/react";
 import { handleI18nText } from "./handleI18nText.jsx";
 import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEditButtonView.jsx";
+import { Row3 } from "../components/layout/Row.jsx";
+import { Column2, PlainColumn } from "../components/layout/Column.jsx";
+import { ProviderSettingsFieldInput } from "../components/forms/ProviderSettingsFieldInput.jsx";
 export function ProviderSettingsFieldToggleView({
   provider,
   setting,
@@ -11,11 +14,11 @@ export function ProviderSettingsFieldToggleView({
   disabled = false,
 }) {
   let { i18n } = useLingui(),
-    d = provider.id + setting.name,
-    u = void 0 !== draftValue,
-    c = (
+    amount = provider.id + setting.name,
+    matches = void 0 !== draftValue,
+    value = (
       <label
-        htmlFor={d}
+        htmlFor={amount}
         className="antialiased text-sm font-semibold leading-5 text-slate-900 dark:text-white"
       >
         {handleI18nText({
@@ -24,7 +27,7 @@ export function ProviderSettingsFieldToggleView({
         })}
       </label>
     ),
-    h = setting.description ? (
+    value2 = setting.description ? (
       <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">
         {handleI18nText({
           i18n,
@@ -33,31 +36,31 @@ export function ProviderSettingsFieldToggleView({
       </p>
     ) : null;
   if ("boolean" === setting.type) {
-    let e =
+    let isMissing =
       "boolean" == typeof savedValue ? savedValue : !!setting.defaultValue;
     return (
-      <div className="flex items-center gap-3">
+      <Row3>
         <div className="flex flex-1 flex-col">
-          {c}
-          {h}
+          {value}
+          {value2}
         </div>
         <ConfigurableToggleSwitch
           data-element-id="provider-settings-field-toggle"
           data-element-key={setting.name}
           ariaLabel={setting.label}
           locked={disabled}
-          enabled={u ? !!draftValue : e}
-          setEnabled={(e) => onChange(e)}
+          enabled={matches ? !!draftValue : isMissing}
+          setEnabled={(value3) => onChange(value3)}
         />
-      </div>
+      </Row3>
     );
   }
   return "password" === setting.type ? (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-col">
-        {c}
-        {h}
-      </div>
+    <Column2>
+      <PlainColumn>
+        {value}
+        {value2}
+      </PlainColumn>
       <ProviderSettingsSecretEditButtonView
         provider={provider}
         setting={setting}
@@ -66,24 +69,22 @@ export function ProviderSettingsFieldToggleView({
         disabled={disabled}
         onChange={onChange}
       />
-    </div>
+    </Column2>
   ) : (
-    <div className="flex flex-col">
-      {c}
-      {h}
-      <input
+    <PlainColumn>
+      {value}
+      {value2}
+      <ProviderSettingsFieldInput
         dir="ltr"
-        data-element-id="provider-settings-field-input"
         data-element-key={setting.name}
-        id={d}
-        className="mt-2 h-11 w-full rounded-xl border-none bg-slate-100 px-3 text-sm text-slate-900 placeholder:text-slate-400 placeholder:opacity-70 focus:ring-0 disabled:cursor-default disabled:text-neutral-400 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500"
-        value={u ? draftValue : savedValue || ""}
-        onChange={(e) => onChange(e.target.value)}
+        id={amount}
+        value={matches ? draftValue : savedValue || ""}
+        onChange={(event) => onChange(event.target.value)}
         type="text"
         autoComplete="off"
         placeholder={setting.placeholder || ""}
         disabled={disabled}
       />
-    </div>
+    </PlainColumn>
   );
 }

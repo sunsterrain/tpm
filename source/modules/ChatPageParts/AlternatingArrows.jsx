@@ -4,19 +4,19 @@ import * as React from "react";
 import "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 export const AlternatingArrows = () => {
-  let [e, t] = React.useState("left");
+  let [text, setText] = React.useState("left");
   React.useEffect(() => {
-    let e = setInterval(() => {
-      t((e) => ("left" === e ? "right" : "left"));
+    let setIntervalResult = setInterval(() => {
+      setText((previousText) => ("left" === previousText ? "right" : "left"));
     }, 1500);
-    return () => clearInterval(e);
+    return () => clearInterval(setIntervalResult);
   }, []);
   return (
     <div className="w-full h-full p-6 flex items-center justify-center">
       <span className="flex flex-col gap-2 w-full">
         <span
           className={joinClassNames(
-            "left" === e ? "w-2/3" : "w-1/2",
+            "left" === text ? "w-2/3" : "w-1/2",
             "p-3 flex items-center gap-2 bg-blue-600 h-fit rounded-2xl transition-all",
           )}
         >
@@ -30,13 +30,13 @@ export const AlternatingArrows = () => {
           <span className="flex flex-col gap-1 w-full">
             <span
               className={joinClassNames(
-                "left" === e ? "w-2/3" : "w-full",
+                "left" === text ? "w-2/3" : "w-full",
                 "animate-pulse h-2 bg-white/80 rounded-xl transition-all",
               )}
             />
             <span
               className={joinClassNames(
-                "left" === e ? "w-full" : "w-1/2",
+                "left" === text ? "w-full" : "w-1/2",
                 "animate-pulse h-2 bg-white/90 rounded-xl transition-all",
               )}
             />
@@ -45,19 +45,19 @@ export const AlternatingArrows = () => {
         <span className="flex items-center gap-1 text-slate-900 text-start text-sm font-semibold">
           <span
             className={joinClassNames(
-              "left" === e ? "bg-slate-900/20 animate-pulse" : "bg-white",
+              "left" === text ? "bg-slate-900/20 animate-pulse" : "bg-white",
               "p-1 transition-all rounded-full",
             )}
           >
             <ChevronLeftIcon className="w-4 h-4" />
           </span>
           <span>
-            {"left" === e ? 1 : 2}
+            {"left" === text ? 1 : 2}
             {" / 2"}
           </span>
           <span
             className={joinClassNames(
-              "right" === e ? "bg-slate-900/20 animate-pulse" : "bg-white",
+              "right" === text ? "bg-slate-900/20 animate-pulse" : "bg-white",
               "p-1 transition-all rounded-full",
             )}
           >
@@ -76,19 +76,19 @@ export const AlternatingArrows = () => {
           <span className="w-full text-start flex gap-2 flex-col">
             <span
               className={joinClassNames(
-                "left" === e ? "w-2/3" : "w-full",
+                "left" === text ? "w-2/3" : "w-full",
                 "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
               )}
             />
             <span
               className={joinClassNames(
-                "left" === e ? "w-full" : "w-1/2",
+                "left" === text ? "w-full" : "w-1/2",
                 "h-2 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500",
               )}
             />
             <span
               className={joinClassNames(
-                "left" === e ? "w-3/4" : "w-full",
+                "left" === text ? "w-3/4" : "w-full",
                 "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
               )}
             />{" "}

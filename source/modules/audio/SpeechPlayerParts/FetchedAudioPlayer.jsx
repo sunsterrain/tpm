@@ -1,178 +1,175 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { u, speechRequestQueue, x } from "../SpeechPlayer.jsx";
+import { u, speechRequestQueue, messageFWsBTs } from "../SpeechPlayer.jsx";
 import { DownloadTrayIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { AudioPlayerCancelButton } from "../../components/buttons/AudioPlayerCancelButton.jsx";
 export function FetchedAudioPlayer({
   onCancelled,
   onRefused,
   fetchAudio,
   allowDownload = true,
 }) {
-  let { i18n, _: f } = useLingui(),
-    [p, m] = React.useState(false),
-    [g, v] = React.useState(null),
-    [b, y] = React.useState(false),
-    [k] = u(),
+  let { i18n, _: _10 } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [flag2, setFlag2] = React.useState(false),
+    [value2] = u(),
     audioRef = React.useRef(null),
-    C = React.useRef(null),
-    S = React.useRef(k);
+    ref = React.useRef(null),
+    ref2 = React.useRef(value2);
   MountEffectHook(() => {
-    L();
+    callback();
   });
   React.useEffect(
     () => () => {
-      C.current = true;
+      ref.current = true;
     },
     [],
   );
   React.useEffect(() => {
-    S.current = k;
-    audioRef.current && (audioRef.current.volume = k);
-  }, [k, p]);
-  let L = async () => {
-      m(true);
-      C.current = false;
+    ref2.current = value2;
+    audioRef.current && (audioRef.current.volume = value2);
+  }, [value2, flag]);
+  let callback = async () => {
+      setFlag(true);
+      ref.current = false;
       speechRequestQueue.add(
         () => {
-          if (!C.current) {
-            m(false);
-            return A();
+          if (!ref.current) {
+            setFlag(false);
+            return callback3();
           }
         },
         void 0,
       );
     },
-    E = async (e) => {
-      if (e.errorMessage) return e.errorMessage;
+    callback2 = async (value) => {
+      if (value.errorMessage) return value.errorMessage;
       try {
-        let t = await e.json();
+        let data = await value.json();
         return (
-          f({
+          _10({
             id: "9OIlwU",
           }) +
           " " +
-          (t?.userMessage || t?.detail?.message || JSON.stringify(t))
+          (data?.userMessage || data?.detail?.message || JSON.stringify(data))
         );
       } catch (error) {
-        return i18n._(x);
+        return i18n._(messageFWsBTs);
       }
     },
-    _ = async (e) => {
-      let t = await E(e);
-      C.current || (onRefused ? onRefused(t) : v(t));
+    _ = async (value) => {
+      let state2 = await callback2(value);
+      ref.current || (onRefused ? onRefused(state2) : setState(state2));
     },
-    N = async () => {
+    handleClick = async () => {
       if (allowDownload) {
         try {
-          y(true);
-          let t = await fetchAudio();
-          if (!t.ok) {
-            v(await E(t));
-            y(false);
+          setFlag2(true);
+          let audio = await fetchAudio();
+          if (!audio.ok) {
+            setState(await callback2(audio));
+            setFlag2(false);
             return;
           }
-          let r = await t.blob();
-          var e = window.URL.createObjectURL(r);
-          let n = document.createElement("a");
-          n.setAttribute("href", e);
-          n.setAttribute("download", `audio-${Date.now()}.mp3`);
-          document.body.appendChild(n);
-          n.click();
-          n.remove();
+          let blob = await audio.blob();
+          var objectUrl = window.URL.createObjectURL(blob);
+          let element = document.createElement("a");
+          element.setAttribute("href", objectUrl);
+          element.setAttribute("download", `audio-${Date.now()}.mp3`);
+          document.body.appendChild(element);
+          element.click();
+          element.remove();
         } catch (error) {
           console.error(error);
         }
-        y(false);
+        setFlag2(false);
       }
     },
-    A = () =>
-      new Promise(async (e, t) => {
+    callback3 = () =>
+      new Promise(async (resolve, reject) => {
         try {
-          let t = await fetchAudio();
-          if (!t.ok) {
-            await _(t);
-            e();
+          let audio = await fetchAudio();
+          if (!audio.ok) {
+            await _(audio);
+            resolve();
             return;
           }
-          let r = "audio/mpeg";
-          if (window.MediaSource && MediaSource.isTypeSupported(r)) {
-            let n = t.body.getReader(),
-              l = new MediaSource();
-            audioRef.current.src = URL.createObjectURL(l);
+          let text = "audio/mpeg";
+          if (window.MediaSource && MediaSource.isTypeSupported(text)) {
+            let reader = audio.body.getReader(),
+              mediaSource = new MediaSource();
+            audioRef.current.src = URL.createObjectURL(mediaSource);
             audioRef.current.addEventListener("ended", () => {
-              e();
+              resolve();
             });
             audioRef.current.addEventListener("pause", () => {
-              e();
+              resolve();
             });
-            l.addEventListener("sourceopen", () => {
-              let e = l.addSourceBuffer(r);
+            mediaSource.addEventListener("sourceopen", () => {
+              let element = mediaSource.addSourceBuffer(text);
               !(async function t() {
                 try {
-                  let { done, value } = await n.read();
-                  if (done) return void l.endOfStream();
-                  e.appendBuffer(value);
-                  e.addEventListener("updateend", t, {
+                  let { done, value } = await reader.read();
+                  if (done) return void mediaSource.endOfStream();
+                  element.appendBuffer(value);
+                  element.addEventListener("updateend", t, {
                     once: true,
                   });
                 } catch (error) {
-                  v(i18n._(x) + " " + error.message);
+                  setState(i18n._(messageFWsBTs) + " " + error.message);
                   console.error("Error reading from stream:", error);
                 }
               })();
             });
-            audioRef.current.volume = S.current;
+            audioRef.current.volume = ref2.current;
             await audioRef.current.play();
           } else
             try {
-              let r = await t.blob(),
-                n = URL.createObjectURL(r);
+              let blob = await audio.blob(),
+                objectUrl = URL.createObjectURL(blob);
               audioRef.current.addEventListener("ended", () => {
-                e();
+                resolve();
               });
               audioRef.current.addEventListener("pause", () => {
-                e();
+                resolve();
               });
-              audioRef.current.src = n;
-              audioRef.current.volume = S.current;
+              audioRef.current.src = objectUrl;
+              audioRef.current.volume = ref2.current;
               await audioRef.current.play();
             } catch (error) {
               if (
                 error instanceof DOMException &&
                 "NotAllowedError" === error.name
               ) {
-                v(
-                  f({
+                setState(
+                  _10({
                     id: "UrPLkb",
                   }),
                 );
-                e();
+                resolve();
                 return;
               }
-              v(i18n._(x) + " " + error.message);
-              e();
+              setState(i18n._(messageFWsBTs) + " " + error.message);
+              resolve();
             }
         } catch (error) {
           console.error(error);
-          e();
+          resolve();
         }
       });
-  return p ? (
+  return flag ? (
     <div className="text-xs font-semibold text-gray-500 flex items-center justify-center gap-2 p-2">
       <LoadingSpinner />
       <div>
         <Trans id="kWu0yk" />
       </div>
-      <button
-        data-element-id="audio-player-cancel-button"
-        onClick={onCancelled}
-        className="text-red-500 hover:underline"
-      >
+      <AudioPlayerCancelButton onClick={onCancelled}>
         <Trans id="dEgA5A" />
-      </button>
+      </AudioPlayerCancelButton>
     </div>
   ) : (
     <ReactJsxRuntime.Fragment>
@@ -183,15 +180,20 @@ export function FetchedAudioPlayer({
         controls={true}
       />
       {allowDownload ? (
-        b ? (
+        flag2 ? (
           <LoadingSpinner />
         ) : (
-          <button data-element-id="audio-player-download-button" onClick={N}>
+          <button
+            data-element-id="audio-player-download-button"
+            onClick={handleClick}
+          >
             <DownloadTrayIcon className="w-4 h-4" />
           </button>
         )
       ) : null}
-      {g ? <div className="text-xs font-semibold text-red-500">{g}</div> : null}
+      {state ? (
+        <div className="text-xs font-semibold text-red-500">{state}</div>
+      ) : null}
     </ReactJsxRuntime.Fragment>
   );
 }

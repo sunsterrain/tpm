@@ -1,5 +1,5 @@
 import * as React from "react";
-import { td } from "../Plugins.jsx";
+import { messageFWsBTs } from "../Plugins.jsx";
 import { JsonFileIcon } from "../agents/DynamicContextEndpointEditor.jsx";
 import { CloudIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
@@ -9,26 +9,30 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { PluginsShareJsonCopyButtonView } from "./PluginsShareJsonCopyButtonView.jsx";
+import { CenteredSubheading } from "../components/text/Headings.jsx";
+import { RowEnd } from "../components/layout/Row.jsx";
+import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
 export function PluginsShareLinkButtonView({
   plugin,
   onOpenManageSharedLinks,
   showManageSharedLinks,
   isOrgAdmin,
 }) {
-  let [r, d] = React.useState(false),
-    [o, c] = React.useState(""),
+  let [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
     { i18n } = useLingui(),
-    m = useChatRuntimeContext(),
+    chatRuntimeContext = useChatRuntimeContext(),
     [link, setLink] = React.useState(""),
     [deleteLink, setDeleteLink] = React.useState(""),
-    [f, j] = React.useState(false),
-    b = !m.userCanUse("share"),
-    v = async () => {
-      d(true);
-      c("");
+    [flag2, setFlag2] = React.useState(false),
+    isMissing = !chatRuntimeContext.userCanUse("share"),
+    handleClick = async () => {
+      setFlag(true);
+      setText("");
       try {
-        let t = await fetch(
-          getApiOrigin(m.serverHostConfig?.orgURL) + "/api/shared_plugins",
+        let response = await fetch(
+          getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+            "/api/shared_plugins",
           {
             body: JSON.stringify({
               plugin,
@@ -36,44 +40,47 @@ export function PluginsShareLinkButtonView({
             }),
             headers: {
               "Content-Type": "application/json",
-              "x-license-token": m.lastVerifiedToken || "",
+              "x-license-token": chatRuntimeContext.lastVerifiedToken || "",
               Authorization:
                 "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
             },
             method: "POST",
           },
         );
-        if (t.status >= 400) {
-          let e = await t.json();
-          c(e.userMessage || i18n._(td));
-          d(false);
+        if (response.status >= 400) {
+          let data = await response.json();
+          setText(data.userMessage || i18n._(messageFWsBTs));
+          setFlag(false);
           return;
         }
-        if (!t.ok) {
-          c(i18n._(td));
-          d(false);
+        if (!response.ok) {
+          setText(i18n._(messageFWsBTs));
+          setFlag(false);
           return;
         }
-        let s = await t.json(),
-          a = getApiOrigin(m.serverHostConfig?.orgURL) + "/plugins/" + s.id;
-        setLink(a);
-        setDeleteLink(`${a}?delete=${s.deleteToken}`);
+        let data2 = await response.json(),
+          link2 =
+            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+            "/plugins/" +
+            data2.id;
+        setLink(link2);
+        setDeleteLink(`${link2}?delete=${data2.deleteToken}`);
       } catch (error) {
-        c(i18n._(td));
+        setText(i18n._(messageFWsBTs));
         console.error(error);
       }
-      d(false);
+      setFlag(false);
     };
   return (
     <div>
-      <h2 className="text-xl font-semibold text-center">
+      <CenteredSubheading>
         <Trans
           id="_9EVpH"
           values={{
             0: plugin?.title,
           }}
         />
-      </h2>
+      </CenteredSubheading>
       {link ? (
         <PublicShareLinkPanel
           onOpenManageSharedLinks={onOpenManageSharedLinks}
@@ -81,11 +88,11 @@ export function PluginsShareLinkButtonView({
           link={link}
           deleteLink={deleteLink}
         />
-      ) : f ? (
+      ) : flag2 ? (
         <PluginsShareJsonCopyButtonView plugin={plugin} />
       ) : (
         <div>
-          {b ? (
+          {isMissing ? (
             <div className="mt-2">
               <FeatureUpgradeNotice />
             </div>
@@ -96,35 +103,33 @@ export function PluginsShareLinkButtonView({
           )}
           <div className="my-4">
             <div className="grid grid-cols-2 items-center gap-4">
-              <div className="flex items-center justify-end">
-                <button
+              <RowEnd>
+                <PrimaryButton
                   data-element-id="plugins-share-link-button"
-                  disabled={r || b}
-                  onClick={v}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+                  disabled={flag || isMissing}
+                  onClick={handleClick}
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </button>
-              </div>
+                </PrimaryButton>
+              </RowEnd>
               <div>
                 <Trans id="xGQeda" />
               </div>
-              <div className="flex items-center justify-end">
-                <button
+              <RowEnd>
+                <PrimaryButton
                   data-element-id="plugins-share-json-button"
-                  disabled={r || b}
-                  onClick={() => j(true)}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+                  disabled={flag || isMissing}
+                  onClick={() => setFlag2(true)}
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </button>
-              </div>
+                </PrimaryButton>
+              </RowEnd>
               <div>
                 <Trans id="nntTLt" />
               </div>
@@ -132,9 +137,9 @@ export function PluginsShareLinkButtonView({
           </div>
         </div>
       )}
-      {o ? (
+      {text ? (
         <div className="text-sm font-semibold text-red-500 text-center">
-          {o}
+          {text}
         </div>
       ) : null}
     </div>

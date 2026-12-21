@@ -10,118 +10,123 @@ import {
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { VoiceRecordingIconIndicator } from "../components/layout/VoiceRecordingIconIndicator.jsx";
+import { VoiceRecordingTextIndicator } from "../components/layout/VoiceRecordingTextIndicator.jsx";
+import { RowCentered2 } from "../components/layout/Row.jsx";
+import {
+  DangerButtonLarge,
+  PrimaryButtonLarge,
+} from "../components/buttons/PrimaryButtons.jsx";
+import { CancelVoiceRecordButton } from "../components/buttons/CancelVoiceRecordButton.jsx";
 export function VoiceRecordingIconIndicatorView({
   startRecordOnMount,
   onCancel,
   onTextAvailable,
 }) {
-  let [d, m] = React.useState(false),
-    [h, f] = React.useState(""),
-    [p, b] = React.useState(""),
-    [g, j] = React.useState(false),
+  let [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [text2, setText2] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
     [voiceLanguage2] = useVoiceLanguage2("en-US"),
-    y = React.useRef(null),
-    w = React.useRef(false),
-    k = React.useRef("");
+    ref = React.useRef(null),
+    ref2 = React.useRef(false),
+    ref3 = React.useRef("");
   React.useEffect(() => {
-    if (y.current) {
-      y.current.abort();
-      y.current = null;
+    if (ref.current) {
+      ref.current.abort();
+      ref.current = null;
     }
     if ("webkitSpeechRecognition" in window) {
-      y.current = new window.webkitSpeechRecognition();
-      y.current.lang = voiceLanguage2;
-      y.current.continuous = false;
-      y.current.interimResults = true;
-      y.current.onstart = function () {};
-      y.current.onresult = function (e) {
+      ref.current = new window.webkitSpeechRecognition();
+      ref.current.lang = voiceLanguage2;
+      ref.current.continuous = false;
+      ref.current.interimResults = true;
+      ref.current.onstart = function () {};
+      ref.current.onresult = function (value) {
         for (
-          var t = k.current + (k.current ? "\n" : ""),
-            s = k.current + (k.current ? "\n" : ""),
-            resultIndex = e.resultIndex;
-          resultIndex < e.results.length;
+          var index = ref3.current + (ref3.current ? "\n" : ""),
+            index2 = ref3.current + (ref3.current ? "\n" : ""),
+            resultIndex = value.resultIndex;
+          resultIndex < value.results.length;
           ++resultIndex
         )
-          e.results[resultIndex].isFinal
-            ? (t += e.results[resultIndex][0].transcript)
-            : (s += e.results[resultIndex][0].transcript);
-        f(s);
-        b(t);
+          value.results[resultIndex].isFinal
+            ? (index += value.results[resultIndex][0].transcript)
+            : (index2 += value.results[resultIndex][0].transcript);
+        setText(index2);
+        setText2(index);
       };
-      y.current.onerror = function (e) {
-        if ("no-speech" !== e.error) {
-          m(false);
-          w.current = false;
+      ref.current.onerror = function (value) {
+        if ("no-speech" !== value.error) {
+          setFlag(false);
+          ref2.current = false;
           if (
-            "not-allowed" === e.error ||
-            "service-not-allowed" === e.error ||
-            "language-not-supported" === e.error
+            "not-allowed" === value.error ||
+            "service-not-allowed" === value.error ||
+            "language-not-supported" === value.error
           ) {
-            j(true);
+            setFlag2(true);
             window.alert(
               i18n._({
                 id: "ZqFmVi",
               }),
             );
           }
-          console.error("failed", e);
+          console.error("failed", value);
         }
       };
-      y.current.onend = function () {
-        if (w.current) {
-          b((e) => {
-            k.current = e;
-            return e;
+      ref.current.onend = function () {
+        if (ref2.current) {
+          setText2((previousText2) => {
+            ref3.current = previousText2;
+            return previousText2;
           });
-          f("");
-          y.current?.start();
+          setText("");
+          ref.current?.start();
         }
       };
-    } else j(true);
+    } else setFlag2(true);
   }, [voiceLanguage2]);
   MountEffectHook(() => {
-    startRecordOnMount && N();
+    startRecordOnMount && handleClick();
     return () => {
-      C(true);
+      callback(true);
     };
   });
-  let N = async () => {
-      k.current = "";
-      f("");
-      b("");
-      m(true);
-      w.current = true;
-      w.current && y.current?.stop();
-      y.current?.start();
+  let handleClick = async () => {
+      ref3.current = "";
+      setText("");
+      setText2("");
+      setFlag(true);
+      ref2.current = true;
+      ref2.current && ref.current?.stop();
+      ref.current?.start();
     },
-    C = (e) => {
-      w.current = false;
-      let t = h && !p.includes(h.trim()) ? p + " " + h.trim() : p;
-      m(false);
-      y.current?.stop();
-      e || onTextAvailable(t);
+    callback = (value) => {
+      ref2.current = false;
+      let amount =
+        text && !text2.includes(text.trim())
+          ? text2 + " " + text.trim()
+          : text2;
+      setFlag(false);
+      ref.current?.stop();
+      value || onTextAvailable(amount);
     };
   return (
     <div>
       <div className="text-center my-2">
-        <div
-          data-element-id="voice-recording-icon-indicator"
-          className="rounded-full bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 p-6 inline-flex items-center justify-center transition-all hover:bg-gray-200 space-x-2"
-        >
+        <VoiceRecordingIconIndicator>
           <MicrophoneIcon
-            className={"w-8 h-8 " + (d ? "animate-listening" : "")}
+            className={"w-8 h-8 " + (flag ? "animate-listening" : "")}
           />
-        </div>
-        {d ? (
-          <div
-            data-element-id="voice-recording-text-indicator"
-            className="animate-listening whitespace-nowrap text-base my-2"
-          >
+        </VoiceRecordingIconIndicator>
+        {flag ? (
+          <VoiceRecordingTextIndicator>
             <Trans id="95r17U" />
-          </div>
+          </VoiceRecordingTextIndicator>
         ) : null}
       </div>
-      {g ? (
+      {flag2 ? (
         <div className="my-2 text-red-500 font-semibold text-center">
           <Trans id="04ofk2" />
         </div>
@@ -130,10 +135,10 @@ export function VoiceRecordingIconIndicatorView({
           <div className="my-4 px-2 max-w-[250px] mx-auto">
             <VoiceLanguageSelectView />
           </div>
-          {d ? (
+          {flag ? (
             <div className="p-2 rounded-md border border-gray-200 dark:border-gray-700 dark:bg-gray-800 bg-gray-100 text-sm my-4 whitespace-pre-line">
-              {h || p ? (
-                <div>{h || p}</div>
+              {text || text2 ? (
+                <div>{text || text2}</div>
               ) : (
                 <div className="italic text-gray-500">
                   <Trans id="hYlkID" />
@@ -141,14 +146,13 @@ export function VoiceRecordingIconIndicatorView({
               )}
             </div>
           ) : null}
-          <div className="flex items-center justify-center gap-2">
-            {d ? (
+          <RowCentered2>
+            {flag ? (
               <ReactJsxRuntime.Fragment>
-                <button
+                <DangerButtonLarge
                   data-element-id="finish-voice-record-button"
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
                   onClick={() => {
-                    C(false);
+                    callback(false);
                   }}
                   autoFocus={true}
                   data-autofocus={true}
@@ -157,24 +161,19 @@ export function VoiceRecordingIconIndicatorView({
                   <span>
                     <Trans id="JmZ_-d" />
                   </span>
-                </button>
-                <button
-                  data-element-id="cancel-voice-record-button"
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:bg-gray-400 gap-2"
-                  onClick={() => C(true)}
-                >
+                </DangerButtonLarge>
+                <CancelVoiceRecordButton onClick={() => callback(true)}>
                   <TrashIcon className="w-4 h-4" />
                   <span>
                     <Trans id="dEgA5A" />
                   </span>
-                </button>
+                </CancelVoiceRecordButton>
               </ReactJsxRuntime.Fragment>
             ) : (
               <div className="text-center my-2">
-                <button
+                <PrimaryButtonLarge
                   data-element-id="voice-recorder-start-button"
-                  onClick={N}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+                  onClick={handleClick}
                   autoFocus={true}
                   data-autofocus={true}
                 >
@@ -182,10 +181,10 @@ export function VoiceRecordingIconIndicatorView({
                   <span>
                     <Trans id="w80YWM" />
                   </span>
-                </button>
+                </PrimaryButtonLarge>
               </div>
             )}
-          </div>
+          </RowCentered2>
         </div>
       )}
     </div>

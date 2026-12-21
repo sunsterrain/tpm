@@ -17,6 +17,10 @@ import { CloudShare } from "./CloudShare.jsx";
 import { TextShareCopyButtonView } from "./TextShareCopyButtonView.jsx";
 import { ShareFineTuneCopyButtonView } from "./ShareFineTuneCopyButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { CenteredSubheading } from "../components/text/Headings.jsx";
+import { RowEnd } from "../components/layout/Row.jsx";
+import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
+import { ShareChatFineTuningDocsLink } from "../components/links/ShareChatFineTuningDocsLink.jsx";
 export function ShareChatLink({
   chatID,
   onPrint,
@@ -24,118 +28,132 @@ export function ShareChatLink({
   showManageSharedLinks,
 }) {
   let [userProfiles6] = useUserProfiles6([]),
-    i = (userProfiles6 || []).find((e) => e.isCurrent),
-    [r, l] = React.useState(""),
+    found = (userProfiles6 || []).find((item) => item.isCurrent),
+    [text, setText] = React.useState(""),
     [chatData, setChatData] = React.useState(null),
     { getModelInfo } = InstalledModelsHook(),
-    u = useChatRuntimeContext(),
-    { chatFeatures } = u.serverHostConfig;
+    chatRuntimeContext = useChatRuntimeContext(),
+    { chatFeatures } = chatRuntimeContext.serverHostConfig;
   MountEffectHook(() => {
     (async () => {
-      let t = await getAppStorage().get("CHAT_" + chatID);
-      if (t) {
-        let e = (e) => e && !e.source && !e.system,
-          s = getModelInfo(t.model);
+      let value = await getAppStorage().get("CHAT_" + chatID);
+      if (value) {
+        let callback = (value2) => value2 && !value2.source && !value2.system,
+          modelInfo = getModelInfo(value.model);
         setChatData({
-          ...t,
-          modelInfo: e(s)
+          ...value,
+          modelInfo: callback(modelInfo)
             ? {
-                title: s.title,
-                iconUrl: s.iconUrl,
+                title: modelInfo.title,
+                iconUrl: modelInfo.iconUrl,
               }
             : void 0,
-          character: t.character
+          character: value.character
             ? {
-                id: t.character.id,
-                title: t.character.title,
-                description: t.character.description,
-                avatarURL: t.character.avatarURL,
+                id: value.character.id,
+                title: value.character.title,
+                description: value.character.description,
+                avatarURL: value.character.avatarURL,
               }
             : void 0,
-          messages: t.messages.map((t) => {
-            if ("system" === t.role) {
-              let { isPinned: e, threads: s, ...a } = t;
+          messages: value.messages.map((message) => {
+            if ("system" === message.role) {
+              let {
+                isPinned: isPinned2,
+                threads: threads2,
+                ...value2
+              } = message;
               return {
-                ...a,
-                content: t.originalContent,
+                ...value2,
+                content: message.originalContent,
               };
             }
-            if ("tm_multi_responses" === t.type)
+            if ("tm_multi_responses" === message.type)
               return {
-                uuid: t.uuid,
-                type: t.type,
-                primaryResponseID: t.primaryResponseID || null,
-                responses: (t.responses || []).filter(Boolean).map((t) => {
-                  let s = getModelInfo(t.model);
-                  return {
-                    id: t.id,
-                    model: t.model,
-                    ...(e(s)
-                      ? {
-                          modelInfo: {
-                            title: s.title,
-                            iconUrl: s.iconUrl,
-                          },
-                        }
-                      : {}),
-                    combined: t.combined,
-                    finalizePrompt: t.finalizePrompt,
-                    error: t.error,
-                    messages: (t.messages || []).filter(Boolean).map((e) => {
-                      let { isPinned: t, threads: s, ...a } = e;
-                      return a;
-                    }),
-                  };
-                }),
+                uuid: message.uuid,
+                type: message.type,
+                primaryResponseID: message.primaryResponseID || null,
+                responses: (message.responses || [])
+                  .filter(Boolean)
+                  .map((item) => {
+                    let modelInfo2 = getModelInfo(item.model);
+                    return {
+                      id: item.id,
+                      model: item.model,
+                      ...(callback(modelInfo2)
+                        ? {
+                            modelInfo: {
+                              title: modelInfo2.title,
+                              iconUrl: modelInfo2.iconUrl,
+                            },
+                          }
+                        : {}),
+                      combined: item.combined,
+                      finalizePrompt: item.finalizePrompt,
+                      error: item.error,
+                      messages: (item.messages || [])
+                        .filter(Boolean)
+                        .map((item2) => {
+                          let {
+                            isPinned: isPinned2,
+                            threads: threads2,
+                            ...value2
+                          } = item2;
+                          return value2;
+                        }),
+                    };
+                  }),
               };
-            let { isPinned, threads, ...n } = t;
-            return n;
+            let { isPinned, threads, ...value3 } = message;
+            return value3;
           }),
-          ...(i?.picURL
+          ...(found?.picURL
             ? {
-                userProfilePicURL: i.picURL,
+                userProfilePicURL: found.picURL,
               }
             : {}),
         });
       }
     })();
   });
-  let x = !u.userCanUse("share"),
-    p = chatData
+  let isDisabled = !chatRuntimeContext.userCanUse("share"),
+    chatData2 = chatData
       ? {
           ...chatData,
-          messages: chatData.messages.flatMap((e) => {
-            if ("tm_multi_responses" === e.type) {
-              let t =
-                e.responses?.find(
-                  (t) => t.id === (e.primaryResponseID || e.responses[0]?.id),
-                ) || e.responses?.[0];
-              return (t?.messages || []).filter(Boolean);
+          messages: chatData.messages.flatMap((message) => {
+            if ("tm_multi_responses" === message.type) {
+              let found2 =
+                message.responses?.find(
+                  (value) =>
+                    value.id ===
+                    (message.primaryResponseID || message.responses[0]?.id),
+                ) || message.responses?.[0];
+              return (found2?.messages || []).filter(Boolean);
             }
-            return e;
+            return message;
           }),
         }
       : null;
   return (
     <div>
-      <h2 className="text-xl font-semibold text-center">
+      <CenteredSubheading>
         <Trans id="uD5_Z-" />
-      </h2>
-      {"typingmind" === r ? (
+      </CenteredSubheading>
+      {"typingmind" === text ? (
         <CloudShare
           chatData={chatData}
           showManageSharedLinks={showManageSharedLinks}
           onOpenManageSharedLinks={onOpenManageSharedLinks}
         />
-      ) : "text" === r ? (
-        <TextShareCopyButtonView chatData={p} />
-      ) : "html" === r ? (
-        <LazyShareChatHtml chatData={p} />
-      ) : "json-fine-tune" === r ? (
-        <ShareFineTuneCopyButtonView chatData={p} />
+      ) : "text" === text ? (
+        <TextShareCopyButtonView chatData={chatData2} />
+      ) : "html" === text ? (
+        <LazyShareChatHtml chatData={chatData2} />
+      ) : "json-fine-tune" === text ? (
+        <ShareFineTuneCopyButtonView chatData={chatData2} />
       ) : (
         <div>
-          {x ? (
+          {isDisabled ? (
             <div className="mt-2">
               <FeatureUpgradeNotice />
             </div>
@@ -146,98 +164,91 @@ export function ShareChatLink({
           )}
           <div className="my-4">
             <div className="grid grid-cols-2 gap-4 items-center">
-              <div className="flex items-center justify-end">
-                <button
+              <RowEnd>
+                <PrimaryButton
                   data-element-id="share-chat-secret-link-button"
-                  disabled={x}
-                  onClick={() => l("typingmind")}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+                  disabled={isDisabled}
+                  onClick={() => setText("typingmind")}
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </button>
-              </div>
+                </PrimaryButton>
+              </RowEnd>
               <div>
                 <Trans id="qedMtm" />
               </div>
-              <div className="flex items-center justify-end">
-                <button
+              <RowEnd>
+                <PrimaryButton
                   data-element-id="share-chat-markdown-button"
-                  disabled={x}
-                  onClick={() => l("text")}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+                  disabled={isDisabled}
+                  onClick={() => setText("text")}
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="yJvxHg" />
                   </span>
-                </button>
-              </div>
+                </PrimaryButton>
+              </RowEnd>
               <div>
                 <Trans id="TwWdwu" />
               </div>
-              <div className="flex items-center justify-end">
-                <button
+              <RowEnd>
+                <PrimaryButton
                   data-element-id="share-chat-json-button"
-                  disabled={x}
-                  onClick={() => l("json-fine-tune")}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+                  disabled={isDisabled}
+                  onClick={() => setText("json-fine-tune")}
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </button>
-              </div>
+                </PrimaryButton>
+              </RowEnd>
               <div>
                 <Trans
                   id="XJyskP"
                   components={{
                     0: (
-                      <a
-                        data-element-id="share-chat-fine-tuning-docs-link"
+                      <ShareChatFineTuningDocsLink
                         href="https://platform.openai.com/docs/guides/fine-tuning/fine-tuning-examples"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-blue-500 hover:underline"
                       />
                     ),
                   }}
                 />
               </div>
-              <div className="flex items-center justify-end">
-                <button
+              <RowEnd>
+                <PrimaryButton
                   data-element-id="share-chat-html-button"
-                  disabled={x}
-                  onClick={() => l("html")}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+                  disabled={isDisabled}
+                  onClick={() => setText("html")}
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="94nlq2" />
                   </span>
-                </button>
-              </div>
+                </PrimaryButton>
+              </RowEnd>
               <div>
                 <Trans id="5zYChD" />
               </div>
               {!IS_TYPINGMIND_MAC_APP && (
                 <ReactJsxRuntime.Fragment>
-                  <div className="flex items-center justify-end">
-                    <button
+                  <RowEnd>
+                    <PrimaryButton
                       data-element-id="share-chat-print-button"
-                      disabled={x}
+                      disabled={isDisabled}
                       onClick={onPrint}
-                      className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
                     >
                       <PdfFileIcon className="h-5 w-5" />
                       <span>
                         <Trans id="R3vQ4L" />
                       </span>
-                    </button>
-                  </div>
+                    </PrimaryButton>
+                  </RowEnd>
                   <div>
                     <Trans id="8AUk5H" />
                   </div>

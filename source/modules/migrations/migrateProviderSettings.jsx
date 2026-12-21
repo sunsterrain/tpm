@@ -2,45 +2,60 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateProviderSettings = async () => {
   if (tryParseJson(getLocalStorage().getItem("TM_useProviderSettings"))) return;
-  let e = tryParseJson(getLocalStorage().getItem("TM_useAPIKey")),
-    t = tryParseJson(
+  let tryParseJsonResult = tryParseJson(
+      getLocalStorage().getItem("TM_useAPIKey"),
+    ),
+    tryParseJsonResult2 = tryParseJson(
       getLocalStorage().getItem("TM_useCurrentCompletionEndpoint"),
     ),
-    r = tryParseJson(getLocalStorage().getItem("TM_useCurrentWhisperEndpoint")),
-    o = tryParseJson(getLocalStorage().getItem("TM_useOpenAIOrgID")),
-    a = tryParseJson(getLocalStorage().getItem("TM_useAnthropicAPIKey")),
-    n = tryParseJson(
+    tryParseJsonResult3 = tryParseJson(
+      getLocalStorage().getItem("TM_useCurrentWhisperEndpoint"),
+    ),
+    tryParseJsonResult4 = tryParseJson(
+      getLocalStorage().getItem("TM_useOpenAIOrgID"),
+    ),
+    tryParseJsonResult5 = tryParseJson(
+      getLocalStorage().getItem("TM_useAnthropicAPIKey"),
+    ),
+    tryParseJsonResult6 = tryParseJson(
       getLocalStorage().getItem("TM_useCurrentAnthropicEndpoint"),
     ),
-    i = tryParseJson(getLocalStorage().getItem("TM_useGeminiAPIKey"));
-  if (!e && !a && !i) return;
-  let p = {
-    ...(e
+    tryParseJsonResult7 = tryParseJson(
+      getLocalStorage().getItem("TM_useGeminiAPIKey"),
+    );
+  if (!tryParseJsonResult && !tryParseJsonResult5 && !tryParseJsonResult7)
+    return;
+  let value = {
+    ...(tryParseJsonResult
       ? {
           openai: {
-            apiKey: e,
-            endpoint: t || "https://api.openai.com/v1/chat/completions",
-            openAIOrgID: o,
+            apiKey: tryParseJsonResult,
+            endpoint:
+              tryParseJsonResult2 ||
+              "https://api.openai.com/v1/chat/completions",
+            openAIOrgID: tryParseJsonResult4,
             whisperEndpoint:
-              r || "https://api.openai.com/v1/audio/transcriptions",
+              tryParseJsonResult3 ||
+              "https://api.openai.com/v1/audio/transcriptions",
           },
         }
       : {}),
-    ...(a
+    ...(tryParseJsonResult5
       ? {
           anthropic: {
-            apiKey: a,
-            endpoint: n || "https://api.anthropic.com/v1/messages",
+            apiKey: tryParseJsonResult5,
+            endpoint:
+              tryParseJsonResult6 || "https://api.anthropic.com/v1/messages",
           },
         }
       : {}),
-    ...(i
+    ...(tryParseJsonResult7
       ? {
           google: {
-            apiKey: i,
+            apiKey: tryParseJsonResult7,
           },
         }
       : {}),
   };
-  getLocalStorage().setItem("TM_useProviderSettings", JSON.stringify(p));
+  getLocalStorage().setItem("TM_useProviderSettings", JSON.stringify(value));
 };

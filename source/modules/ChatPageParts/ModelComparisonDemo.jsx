@@ -5,7 +5,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 export function ModelComparisonDemo() {
-  let e = [
+  let items = [
       {
         model: "GPT 5",
         logo: "https://custom.typingmind.com/assets/models/gpt-4.webp",
@@ -27,18 +27,18 @@ export function ModelComparisonDemo() {
         bars: ["w-3/4", "w-full", "w-1/3"],
       },
     ],
-    [t, s] = React.useState(0),
-    [a, n] = React.useState(true);
+    [count, setCount] = React.useState(0),
+    [flag, setFlag] = React.useState(true);
   React.useEffect(() => {
-    let t = setInterval(() => {
-      n(false);
+    let setIntervalResult = setInterval(() => {
+      setFlag(false);
       setTimeout(() => {
-        s((t) => (t + 1) % e.length);
-        n(true);
+        setCount((previousCount) => (previousCount + 1) % items.length);
+        setFlag(true);
       }, 150);
     }, 1e3);
-    return () => clearInterval(t);
-  }, [e.length]);
+    return () => clearInterval(setIntervalResult);
+  }, [items.length]);
   return (
     <div className="cursor-default p-6 text-sm flex flex-col gap-4 h-full">
       <span className="flex items-center gap-2 text-sm text-slate-600">
@@ -56,13 +56,13 @@ export function ModelComparisonDemo() {
         <Trans id="4naYOx" /> <ChevronDownIcon className="w-3 h-3" />
       </span>
       <span className="flex items-center gap-3">
-        {e.map((e, s) => (
-          <span className="flex flex-col gap-2 relative" key={s}>
+        {items.map((item, index) => (
+          <span className="flex flex-col gap-2 relative" key={index}>
             <span className="relative">
               <span
                 className={joinClassNames(
                   "relative z-10 w-8 h-8 rounded-full overflow-hidden shrink-0 block transition-transform duration-300",
-                  t === s
+                  count === index
                     ? "ring-1 ring-green-500 ring-offset-2 scale-125"
                     : "scale-100",
                 )}
@@ -70,12 +70,12 @@ export function ModelComparisonDemo() {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={e.logo}
-                  alt={e.model}
+                  src={item.logo}
+                  alt={item.model}
                   className="w-full h-full object-cover"
                 />
               </span>
-              {t === s ? (
+              {count === index ? (
                 <span className="animate-ping absolute inset-0 inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               ) : null}
             </span>
@@ -91,36 +91,36 @@ export function ModelComparisonDemo() {
           <img
             loading="lazy"
             decoding="async"
-            src={e[t].logo}
-            alt={e[t].model}
-            className={`transition-opacity duration-300 ${a ? "opacity-100" : "opacity-0"}`}
+            src={items[count].logo}
+            alt={items[count].model}
+            className={`transition-opacity duration-300 ${flag ? "opacity-100" : "opacity-0"}`}
           />
         </span>
         <span className="w-full text-start flex gap-2 flex-col">
           <span
-            className={`text-xs text-slate-600 font-medium tracking-tight transition-opacity duration-300 ${a ? "opacity-100" : "opacity-0"}`}
+            className={`text-xs text-slate-600 font-medium tracking-tight transition-opacity duration-300 ${flag ? "opacity-100" : "opacity-0"}`}
           >
-            {e[t].model}
+            {items[count].model}
           </span>
           <span
             className={joinClassNames(
-              e[t].bars[0],
+              items[count].bars[0],
               "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
-              a ? "opacity-100" : "opacity-0",
+              flag ? "opacity-100" : "opacity-0",
             )}
           />
           <span
             className={joinClassNames(
-              e[t].bars[1],
+              items[count].bars[1],
               "h-2 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500",
-              a ? "opacity-100" : "opacity-0",
+              flag ? "opacity-100" : "opacity-0",
             )}
           />
           <span
             className={joinClassNames(
-              e[t].bars[2],
+              items[count].bars[2],
               "h-2 bg-slate-900/15 rounded-full animate-pulse transition-all duration-500",
-              a ? "opacity-100" : "opacity-0",
+              flag ? "opacity-100" : "opacity-0",
             )}
           />
         </span>

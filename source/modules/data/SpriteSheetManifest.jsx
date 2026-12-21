@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = {
+  exports = options.exports;
+options.exports = {
   sheets: {
     "landing-brands": {
       url: "/assets/sprites/landing-brands.webp",
@@ -228,5 +228,5 @@ t.exports = {
     "/assets/landing-page/hipaa.webp": ["compliance-badges", 346, 2],
   },
 };
-const SpriteSheetManifest = t.exports;
+const SpriteSheetManifest = options.exports;
 export { SpriteSheetManifest as default };

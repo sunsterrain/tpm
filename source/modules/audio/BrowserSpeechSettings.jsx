@@ -2,72 +2,81 @@ import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { LocalState } from "../LocalState.jsx";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { FieldLabel } from "../components/forms/Labels.jsx";
+import { SettingsBrowserSpeechVoiceSelect } from "../components/forms/SettingsBrowserSpeechVoiceSelect.jsx";
+import { UnderlineButton } from "../components/buttons/TextButtons.jsx";
+import { RangeInput } from "../components/forms/Inputs.jsx";
 let useBrowserVoice = LocalState("useBrowserVoice"),
   useBrowserVoiceRate = LocalState("useBrowserVoiceRate"),
   useBrowserVoicePitch = LocalState("useBrowserVoicePitch");
 function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
-  let [o, c] = React.useState(false),
-    [u, d] = React.useState([]),
+  let [flag, setFlag] = React.useState(false),
+    [items, setItems] = React.useState([]),
     [browserVoice, setBrowserVoice] = useBrowserVoice(),
     [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1),
     [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
   React.useEffect(() => {
     if ("speechSynthesis" in window) {
-      c(true);
-      g();
+      setFlag(true);
+      handleVoiceschanged();
       window.speechSynthesis &&
         window.speechSynthesis.addEventListener &&
-        window.speechSynthesis.addEventListener("voiceschanged", g);
+        window.speechSynthesis.addEventListener(
+          "voiceschanged",
+          handleVoiceschanged,
+        );
       return () => {
         window.speechSynthesis &&
           window.speechSynthesis.removeEventListener &&
-          window.speechSynthesis.removeEventListener("voiceschanged", g);
+          window.speechSynthesis.removeEventListener(
+            "voiceschanged",
+            handleVoiceschanged,
+          );
       };
     }
   }, []);
-  let g = () => {
-    d(
-      speechSynthesis.getVoices().map((e) => ({
-        voiceURI: e.voiceURI,
-        name: e.name,
-        lang: e.lang,
+  let handleVoiceschanged = () => {
+    setItems(
+      speechSynthesis.getVoices().map((item) => ({
+        voiceURI: item.voiceURI,
+        name: item.name,
+        lang: item.lang,
       })),
     );
   };
-  return o ? (
-    <div className="space-y-4">
-      <div className="space-y-2">
+  return flag ? (
+    <Stack4>
+      <Stack2>
         <div className=" flex items-center justify-center gap-2">
-          <label className="font-semibold shrink-0">
+          <FieldLabel>
             <Trans id="cKuv8v" />
-          </label>
-          <select
-            data-element-id="settings-browser-speech-voice-select"
+          </FieldLabel>
+          <SettingsBrowserSpeechVoiceSelect
             id="model"
-            className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-600 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
             value={speechSettings?.browserVoice ?? browserVoice}
-            onChange={(e) =>
+            onChange={(event) =>
               handleChangeSpeechSetting
                 ? handleChangeSpeechSetting({
-                    browserVoice: e.target.value,
+                    browserVoice: event.target.value,
                   })
-                : setBrowserVoice(e.target.value)
+                : setBrowserVoice(event.target.value)
             }
           >
-            {u.map((e) => (
-              <option value={e.voiceURI} key={e.voiceURI}>
-                {e.name}
+            {items.map((item) => (
+              <option value={item.voiceURI} key={item.voiceURI}>
+                {item.name}
                 {" ("}
-                {e.lang})
+                {item.lang})
               </option>
             ))}
-          </select>
+          </SettingsBrowserSpeechVoiceSelect>
         </div>
         <div className="text-xs">
           <Trans id="CvvaRA" />
         </div>
-      </div>
-      <div className="space-y-2">
+      </Stack2>
+      <Stack2>
         <label className="font-semibold shrink-0 flex items-center justify-between gap-2">
           <div>
             <Trans
@@ -77,7 +86,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
               }}
             />
           </div>
-          <button
+          <UnderlineButton
             data-element-id="settings-browser-speech-rate-reset-button"
             onClick={() =>
               handleChangeSpeechSetting
@@ -86,26 +95,24 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                   })
                 : setBrowserVoiceRate(1)
             }
-            className="text-blue-500 hover:underline"
           >
             <Trans id="qRsPIT" />
-          </button>
+          </UnderlineButton>
         </label>
         <div className="w-full">
-          <input
+          <RangeInput
             data-element-id="settings-browser-speech-rate-input"
             type="range"
-            className="transparent h-1.5 w-full cursor-pointer appearance-none rounded-lg border-transparent bg-neutral-200"
             min={0}
             max={2}
             step={0.1}
             value={speechSettings?.browserVoiceRate ?? browserVoiceRate}
-            onChange={(e) =>
+            onChange={(event) =>
               handleChangeSpeechSetting
                 ? handleChangeSpeechSetting({
-                    browserVoiceRate: e.target.value,
+                    browserVoiceRate: event.target.value,
                   })
-                : setBrowserVoiceRate(e.target.value)
+                : setBrowserVoiceRate(event.target.value)
             }
           />
           <div className="text-gray-500 text-xs flex items-center justify-between">
@@ -117,8 +124,8 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
             </div>
           </div>
         </div>
-      </div>
-      <div className="space-y-2">
+      </Stack2>
+      <Stack2>
         <label className="font-semibold shrink-0 flex items-center justify-between gap-2">
           <Trans
             id="PBh8Vb"
@@ -126,7 +133,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
               0: speechSettings?.browserVoicePitch ?? browserVoicePitch,
             }}
           />
-          <button
+          <UnderlineButton
             data-element-id="settings-browser-speech-pitch-reset-button"
             onClick={() =>
               handleChangeSpeechSetting
@@ -135,26 +142,24 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                   })
                 : setBrowserVoicePitch(1)
             }
-            className="text-blue-500 hover:underline"
           >
             <Trans id="qRsPIT" />
-          </button>
+          </UnderlineButton>
         </label>
         <div className="w-full">
-          <input
+          <RangeInput
             data-element-id="settings-browser-speech-pitch-input"
             type="range"
-            className="transparent h-1.5 w-full cursor-pointer appearance-none rounded-lg border-transparent bg-neutral-200"
             min={0}
             max={2}
             step={0.1}
             value={speechSettings?.browserVoicePitch ?? browserVoicePitch}
-            onChange={(e) =>
+            onChange={(event) =>
               handleChangeSpeechSetting
                 ? handleChangeSpeechSetting({
-                    browserVoicePitch: e.target.value,
+                    browserVoicePitch: event.target.value,
                   })
-                : setBrowserVoicePitch(e.target.value)
+                : setBrowserVoicePitch(event.target.value)
             }
           />
           <div className="text-gray-500 text-xs flex items-center justify-between">
@@ -166,8 +171,8 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </Stack2>
+    </Stack4>
   ) : (
     <div className="text-gray-500 p-4 text-center text-red-500">
       <Trans id="Wzyks2" />

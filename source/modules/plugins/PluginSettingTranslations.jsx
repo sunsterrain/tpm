@@ -1,6 +1,6 @@
 import { createPluginLabels } from "./PluginSettingTranslationsParts/pluginLabels.jsx";
 let pluginLabels = createPluginLabels();
-let s = {
+let options = {
   "toolbox_run_js/networkAccess": {
     label: {
       source: "Network access",
@@ -24,22 +24,27 @@ let s = {
     },
   },
 };
-let a = ["label", "description", "placeholder"];
+let items = ["label", "description", "placeholder"];
 function PluginSettingTranslations({ i18n, pluginID, setting }) {
-  let i = `${pluginID}/${setting?.name}`,
-    l = pluginLabels[i] || s[i];
-  if (!l) return setting;
-  let o = {
+  let text = `${pluginID}/${setting?.name}`,
+    pluginLabel = pluginLabels[text] || options[text];
+  if (!pluginLabel) return setting;
+  let result = {
     ...setting,
   };
-  for (let t of a) {
-    let s = l[t];
-    s && setting[t] === s.source && (o[t] = i18n._(s.message));
+  for (let item of items) {
+    let pluginLabelEntry = pluginLabel[item];
+    pluginLabelEntry &&
+      setting[item] === pluginLabelEntry.source &&
+      (result[item] = i18n._(pluginLabelEntry.message));
   }
-  l.valueLabels &&
-    (o.valueLabels = Object.fromEntries(
-      Object.entries(l.valueLabels).map(([t, s]) => [t, i18n._(s)]),
+  pluginLabel.valueLabels &&
+    (result.valueLabels = Object.fromEntries(
+      Object.entries(pluginLabel.valueLabels).map(([value, value2]) => [
+        value,
+        i18n._(value2),
+      ]),
     ));
-  return o;
+  return result;
 }
 export { PluginSettingTranslations };

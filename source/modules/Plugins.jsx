@@ -119,10 +119,12 @@ var LinguiReact = LinguiReactImport;
 var LinguiCore = LinguiCoreImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var PrefixedSelectApi = PrefixedSelectApiImport;
-let httpMethodOptions = ["GET", "POST", "PUT", "DELETE", "PATCH"].map((e) => ({
-  value: e,
-  label: e,
-}));
+let httpMethodOptions = ["GET", "POST", "PUT", "DELETE", "PATCH"].map(
+  (item) => ({
+    value: item,
+    label: item,
+  }),
+);
 let requestBodyFormatOptions = [
   {
     value: "json",
@@ -204,38 +206,40 @@ function PluginsPermissionCheckboxView({
   disabled,
 }) {
   return 0 === PLUGIN_PERMISSION_OPTIONS.length ? null : (
-    <div className="space-y-4">
-      {PLUGIN_PERMISSION_OPTIONS.map((l) => (
+    <Stack4>
+      {PLUGIN_PERMISSION_OPTIONS.map((item) => (
         <LabeledCheckbox
           data-element-id="plugins-permission-checkbox"
-          data-element-key={l.id}
-          checked={(permissions || []).includes(l.id)}
+          data-element-key={item.id}
+          checked={(permissions || []).includes(item.id)}
           onChange={() => {
-            var t;
-            t = l.id;
-            return void ((permissions || []).includes(t)
-              ? setPermissions((permissions || []).filter((e) => e !== t))
-              : setPermissions([...(permissions || []), t]));
+            var id;
+            id = item.id;
+            return void ((permissions || []).includes(id)
+              ? setPermissions(
+                  (permissions || []).filter((item2) => item2 !== id),
+                )
+              : setPermissions([...(permissions || []), id]));
           }}
           disabled={disabled}
           containerClassName="items-start"
           labelClassName="text-sm"
           label={
             <span className="flex flex-wrap items-center gap-2">
-              <span>{l.label}</span>
+              <span>{item.label}</span>
               <ThemedBadge
                 theme="default-light"
                 className="font-mono dark:bg-white/10 dark:text-white"
               >
-                {l.id}
+                {item.id}
               </ThemedBadge>
             </span>
           }
-          description={l.description}
-          key={l.id}
+          description={item.description}
+          key={item.id}
         />
       ))}
-    </div>
+    </Stack4>
   );
 }
 let useCachedPluginPreviewSettings = LocalState(
@@ -263,8 +267,8 @@ let authTypeOptions = [
   },
 ];
 class PluginValidationError extends Error {
-  constructor(e) {
-    super(e);
+  constructor(value) {
+    super(value);
     this.name = "PluginValidationError";
   }
 }
@@ -276,11 +280,11 @@ function PluginsView({
   children,
   onClick,
   disabled = false,
-  "data-element-id": l = "store-add-card-button",
+  "data-element-id": value = "store-add-card-button",
 }) {
   return (
     <button
-      data-element-id={l}
+      data-element-id={value}
       type="button"
       onClick={onClick}
       disabled={disabled}
@@ -320,46 +324,44 @@ function LeadingHiddenView({ title, leading, children, hidden = false }) {
     </div>
   ) : null;
 }
-function SearchExpandButtonView({ value, placeholder, onBlur, ...i }) {
-  let { _: r } = (0, LinguiReact.z)(),
-    [d, o] = React.useState(false),
-    c =
-      i["aria-label"] ||
+function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
+  let { _: _ } = (0, LinguiReact.z)(),
+    [flag, setFlag] = React.useState(false),
+    restEntry =
+      rest["aria-label"] ||
       placeholder ||
-      r({
+      _({
         id: "A1taO8",
       });
-  return d || value ? (
+  return flag || value ? (
     <SearchInput
-      {...i}
+      {...rest}
       value={value}
       placeholder={placeholder}
       autoFocus={true}
-      onBlur={(e) => {
-        onBlur?.(e);
-        e.currentTarget.value || o(false);
+      onBlur={(event) => {
+        onBlur?.(event);
+        event.currentTarget.value || setFlag(false);
       }}
     />
   ) : (
-    <button
+    <SearchExpandButton
       type="button"
-      data-element-id="search-expand-button"
-      onClick={() => o(true)}
-      aria-label={c}
+      onClick={() => setFlag(true)}
+      aria-label={restEntry}
       aria-expanded={false}
       data-tooltip-id="global"
-      data-tooltip-content={c}
-      className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-900/10 dark:hover:bg-white/10 focus-visible:outline-blue-600 transition-colors"
+      data-tooltip-content={restEntry}
     >
       <SearchIcon className="h-5 w-5" aria-hidden="true" />
-    </button>
+    </SearchExpandButton>
   );
 }
-let getPluginIconUrl = (e) => {
-  if (e.iconUrl) return e.iconUrl;
-  if (e.author?.url)
+let getPluginIconUrl = (value) => {
+  if (value.iconUrl) return value.iconUrl;
+  if (value.author?.url)
     try {
-      let uRL = new URL(e.author.url);
+      let uRL = new URL(value.author.url);
       return `https://www.google.com/s2/favicons?domain=${uRL.hostname}&sz=64`;
     } catch (error) {}
   return null;
@@ -369,13 +371,13 @@ import "./PluginsParts/SkillsStoreItemView.jsx";
 var BuiltInPluginCatalogApi = BuiltInPluginCatalogApiImport;
 var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
 let skillCatalog = BuiltInPluginCatalog.filter(
-  (e) => !e.deprecated && isSkillPlugin(e),
+  (item) => !item.deprecated && isSkillPlugin(item),
 );
 import "./PluginsParts/SkillsStoreSelectMultipleButtonView.jsx";
 import "./PluginsParts/PluginsListItemView.jsx";
 import "./PluginsParts/SplitButtonMenuButtonView.jsx";
 let pluginCatalog = BuiltInPluginCatalog.filter(
-  (e) => !e.deprecated && !isSkillPlugin(e),
+  (item) => !item.deprecated && !isSkillPlugin(item),
 );
 import "./PluginsParts/PluginsStoreSelectMultipleButtonView.jsx";
 let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
@@ -386,43 +388,50 @@ LodashImport;
 var Highlight = HighlightImport;
 import "./PluginsParts/PluginsShareJsonCopyButtonView.jsx";
 var JsCookie = JsCookieImport;
-let td = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 import { PluginsShareLinkButtonView } from "./PluginsParts/PluginsShareLinkButtonView.jsx";
+import { Stack4 } from "./components/layout/Stack.jsx";
+import { SearchExpandButton } from "./components/buttons/SearchExpandButton.jsx";
+import { PluginsImportUrlForm } from "./components/forms/PluginsImportUrlForm.jsx";
+import { PluginUrlInput } from "./components/forms/PluginUrlInput.jsx";
+import { ContinueImportPluginButton } from "./components/buttons/ContinueImportPluginButton.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
-  let [i, r] = React.useState(""),
+  let [text, setText] = React.useState(""),
     [plugin, setPlugin] = React.useState(null),
-    [c, u] = React.useState(false),
+    [isOpen, setIsOpen] = React.useState(false),
     [plugin2, setPlugin2] = React.useState(null),
-    [p, h] = InstalledPluginsHook(null),
+    [value2, callback] = InstalledPluginsHook(null),
     { allPlugins, chatPlugins } = SkillArchiveUtilities(),
-    [j, b] = React.useState(false),
-    v = useChatRuntimeContext(),
-    { chatFeatures } = v.serverHostConfig || {},
-    N = !v?.serverHostConfig.managed || v?.serverHostConfig.allowUserAPIKey;
+    [isOpen2, setIsOpen2] = React.useState(false),
+    chatRuntimeContext = useChatRuntimeContext(),
+    { chatFeatures } = chatRuntimeContext.serverHostConfig || {},
+    showPluginsStore =
+      !chatRuntimeContext?.serverHostConfig.managed ||
+      chatRuntimeContext?.serverHostConfig.allowUserAPIKey;
   return (
     <div className="px-6 py-6 h-screen overflow-y-auto sm:overflow-hidden sm:flex sm:flex-col">
       <PluginImportDialog
-        open={!!i}
+        open={!!text}
         setOpen={() => {
-          r("");
+          setText("");
         }}
-        id={i}
+        id={text}
         chatPlugins={chatPlugins}
       />
       <PluginManager
-        showPluginsStore={N}
-        onShare={(e) => {
-          setPlugin(e);
+        showPluginsStore={showPluginsStore}
+        onShare={(event) => {
+          setPlugin(event);
         }}
         chatPlugins={chatPlugins}
         onCreatePlugin={() => {
-          u(true);
+          setIsOpen(true);
           setPlugin2(createNewPlugin());
         }}
         onImportPlugin={() => {
-          b(true);
+          setIsOpen2(true);
         }}
         onLoginCloudSync={onLoginCloudSync}
       />
@@ -444,7 +453,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
       <AppDialog
         data-element-id="plugins-create-dialog"
         max3={true}
-        open={c}
+        open={isOpen}
         setOpen={() => {}}
         showCloseButton={false}
       >
@@ -452,16 +461,18 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
           <PluginEditor
             plugin={plugin2}
             onCanceled={() => {
-              u(false);
+              setIsOpen(false);
               setPlugin2(null);
             }}
-            onSaved={(e) => {
-              h((t) =>
-                [...t, e].filter(
-                  (e, t, s) => t === s.findIndex((t) => t.uuid === e.uuid),
+            onSaved={(event) => {
+              callback((items) =>
+                [...items, event].filter(
+                  (item, index, list) =>
+                    index ===
+                    list.findIndex((item2) => item2.uuid === item.uuid),
                 ),
               );
-              u(false);
+              setIsOpen(false);
               setPlugin2(null);
             }}
             showTypingMindCustomAds={true}
@@ -471,30 +482,27 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
       </AppDialog>
       <AppDialog
         data-element-id="plugins-import-url-dialog"
-        open={j}
-        setOpen={() => b(false)}
+        open={isOpen2}
+        setOpen={() => setIsOpen2(false)}
         showCloseButton={false}
       >
         <div>
           <div className="my-4 text-center text-gray-500 hidden sm:block">
             <LinguiReact.O id="m5Z2VD" />
           </div>
-          <form
-            data-element-id="plugins-import-url-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              let value = e.target.url.value,
-                [s, a, l] =
+          <PluginsImportUrlForm
+            onSubmit={(event) => {
+              event.preventDefault();
+              let value = event.target.url.value,
+                [value3, value4, value5] =
                   PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.exec(
                     value,
                   );
-              r(a || l);
-              b(false);
+              setText(value4 || value5);
+              setIsOpen2(false);
             }}
-            className="my-4 flex flex-col items-center justify-center gap-2"
           >
-            <input
-              data-element-id="plugin-url-input"
+            <PluginUrlInput
               type="text"
               name="url"
               required={true}
@@ -504,17 +512,13 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               placeholder={LinguiCore.f._({
                 id: "16o4lC",
               })}
-              className="w-full text-sm border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 dark:bg-zinc-800"
             />
             <div className="text-center">
-              <button
-                data-element-id="continue-import-plugin-button"
-                className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2 whitespace-nowrap"
-              >
+              <ContinueImportPluginButton>
                 <LinguiReact.O id="xGVfLh" />
-              </button>
+              </ContinueImportPluginButton>
             </div>
-          </form>
+          </PluginsImportUrlForm>
         </div>
       </AppDialog>
     </div>
@@ -558,5 +562,5 @@ export {
   HeadlessuiReact,
   Highlight,
   JsCookie,
-  td,
+  messageFWsBTs,
 };

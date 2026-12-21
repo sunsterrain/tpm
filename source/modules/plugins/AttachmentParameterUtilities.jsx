@@ -1,17 +1,18 @@
 import { TYPINGMIND_ATTACHMENT_TYPE } from "../state/ApplicationConstants.jsx";
-let getAttachmentParameterNames = (o) =>
-  Object.entries(o?.properties || {})
+let getAttachmentParameterNames = (value) =>
+  Object.entries(value?.properties || {})
     .filter(
-      ([, o]) =>
-        o?.type === TYPINGMIND_ATTACHMENT_TYPE ||
-        (o?.type === "array" && o.items?.type === TYPINGMIND_ATTACHMENT_TYPE),
+      ([, value2]) =>
+        value2?.type === TYPINGMIND_ATTACHMENT_TYPE ||
+        (value2?.type === "array" &&
+          value2.items?.type === TYPINGMIND_ATTACHMENT_TYPE),
     )
-    .map(([o]) => o);
+    .map(([value2]) => value2);
 const collectAttachmentParameterIDs = ({ parameters, params }) =>
-  getAttachmentParameterNames(parameters).flatMap((o) => {
-    let l = params?.[o];
-    return (Array.isArray(l) ? l : [l]).filter(
-      (o) => "string" == typeof o && o,
+  getAttachmentParameterNames(parameters).flatMap((item) => {
+    let value = params?.[item];
+    return (Array.isArray(value) ? value : [value]).filter(
+      (item2) => "string" == typeof item2 && item2,
     );
   });
 const resolveAttachmentParameters = ({
@@ -19,51 +20,54 @@ const resolveAttachmentParameters = ({
   params,
   attachmentRegistry,
 }) => {
-  let c = getAttachmentParameterNames(parameters);
-  if (!c.length || !params) return params;
-  let d = (o) => attachmentRegistry?.[o]?.metadata?.name || o,
-    p = {
+  let attachmentParameterNames = getAttachmentParameterNames(parameters);
+  if (!attachmentParameterNames.length || !params) return params;
+  let callback = (value) =>
+      attachmentRegistry?.[value]?.metadata?.name || value,
+    result = {
       ...params,
     };
-  for (let o of c) {
-    let s = p[o];
-    p[o] = Array.isArray(s) ? s.map(d) : d(s);
+  for (let attachmentParameterName of attachmentParameterNames) {
+    let value = result[attachmentParameterName];
+    result[attachmentParameterName] = Array.isArray(value)
+      ? value.map(callback)
+      : callback(value);
   }
-  return p;
+  return result;
 };
-const annotateAttachmentParameters = (o) => {
-  let s = getAttachmentParameterNames(o);
-  if (!s.length) return o;
-  let u = {
-    ...o.properties,
+const annotateAttachmentParameters = (value) => {
+  let attachmentParameterNames = getAttachmentParameterNames(value);
+  if (!attachmentParameterNames.length) return value;
+  let options = {
+    ...value.properties,
   };
-  for (let o of s) {
-    let s = u[o],
-      l = [
-        s.description,
+  for (let attachmentParameterName of attachmentParameterNames) {
+    let option = options[attachmentParameterName],
+      joined = [
+        option.description,
         "Pass an attachment id from the <CHAT_ATTACHMENTS> list.",
       ]
         .filter(Boolean)
         .join(" ");
-    u[o] =
-      "array" === s.type
+    options[attachmentParameterName] =
+      "array" === option.type
         ? {
-            ...s,
-            description: l,
+            ...option,
+            description: joined,
             items: {
-              ...s.items,
+              ...option.items,
               type: "string",
             },
           }
         : {
-            ...s,
-            description: l,
+            ...option,
+            description: joined,
             type: "string",
           };
   }
   return {
-    ...o,
-    properties: u,
+    ...value,
+    properties: options,
   };
 };
 export {

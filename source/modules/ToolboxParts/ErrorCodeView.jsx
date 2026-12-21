@@ -1,29 +1,29 @@
 import { handleCodeLine, truncateTextsToBudget } from "../Toolbox.jsx";
 import { handleCodeFunctionBody } from "./handleCodeFunctionBody.jsx";
 export async function ErrorCodeView({ error, code, language = "javascript" }) {
-  let o = error?.error || error,
+  let error2 = error?.error || error,
     { name, message, stage, source, line, column } = {
-      name: o?.name || "Error",
-      message: o?.message || String(o),
-      stage: o?.stage,
-      source: o?.source,
-      line: o?.line,
-      column: o?.column,
+      name: error2?.name || "Error",
+      message: error2?.message || String(error2),
+      stage: error2?.stage,
+      source: error2?.source,
+      line: error2?.line,
+      column: error2?.column,
     },
-    d =
+    matches =
       "submitted code" === source &&
       Number.isInteger(line) &&
       line > 0 &&
       Number.isInteger(column) &&
       column > 0,
-    l = ["Error" === name ? message : `${name}: ${message}`];
-  o?.code && l.unshift(`Code: ${o.code}`);
-  stage && l.push(`Stage: ${stage}`);
+    items = ["Error" === name ? message : `${name}: ${message}`];
+  error2?.code && items.unshift(`Code: ${error2.code}`);
+  stage && items.push(`Stage: ${stage}`);
   if (source && line && column) {
-    l.push(`Source: ${source}, line ${line}, column ${column}`);
-    d &&
+    items.push(`Source: ${source}, line ${line}, column ${column}`);
+    matches &&
       "string" == typeof code &&
-      l.push(
+      items.push(
         handleCodeLine({
           code,
           line,
@@ -35,37 +35,37 @@ export async function ErrorCodeView({ error, code, language = "javascript" }) {
     "javascript" === language &&
     "SyntaxError" === name &&
     "code compilation" === stage &&
-    !d &&
+    !matches &&
     "string" == typeof code
   )
     try {
-      let e = await handleCodeFunctionBody({
+      let handleCodeFunctionBodyResult = await handleCodeFunctionBody({
         code,
         functionBody: !0,
       });
-      e &&
-        l.push(
-          `Additional parser diagnostic: ${e.message}`,
-          `Submitted code, line ${e.line}, column ${e.column}`,
+      handleCodeFunctionBodyResult &&
+        items.push(
+          `Additional parser diagnostic: ${handleCodeFunctionBodyResult.message}`,
+          `Submitted code, line ${handleCodeFunctionBodyResult.line}, column ${handleCodeFunctionBodyResult.column}`,
           handleCodeLine({
             code,
-            ...e,
+            ...handleCodeFunctionBodyResult,
           }),
         );
-    } catch (e) {
-      console.error("Unable to locate Toolbox syntax error:", e);
+    } catch (error3) {
+      console.error("Unable to locate Toolbox syntax error:", error3);
     }
-  let [m, g] = truncateTextsToBudget([
-      o?.output ? String(o.output) : "",
-      l.join("\n"),
+  let [value, value2] = truncateTextsToBudget([
+      error2?.output ? String(error2.output) : "",
+      items.join("\n"),
     ]),
-    h = [];
-  m &&
-    h.push(`<TOOLBOX_OUTPUT>
-${m}
+    items2 = [];
+  value &&
+    items2.push(`<TOOLBOX_OUTPUT>
+${value}
 </TOOLBOX_OUTPUT>`);
-  h.push(`<TOOLBOX_ERROR>
-${g}
+  items2.push(`<TOOLBOX_ERROR>
+${value2}
 </TOOLBOX_ERROR>`);
-  return h.join("\n\n");
+  return items2.join("\n\n");
 }

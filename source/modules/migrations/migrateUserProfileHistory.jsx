@@ -1,8 +1,8 @@
 import { tk, tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateUserProfileHistory = async () => {
-  let e = "TM_MIGRATE_USER_PROFILE_PROVIDER_SETTINGS";
-  if ("done" === getLocalStorage().getItem(e)) return;
+  let text = "TM_MIGRATE_USER_PROFILE_PROVIDER_SETTINGS";
+  if ("done" === getLocalStorage().getItem(text)) return;
   let { userProfiles, changed } = tk(
     tryParseJson(getLocalStorage().getItem("TM_useUserProfiles")),
   );
@@ -11,15 +11,15 @@ export const migrateUserProfileHistory = async () => {
       "TM_useUserProfiles",
       JSON.stringify(userProfiles),
     );
-    let e =
+    let tryParseJsonResult =
       tryParseJson(getLocalStorage().getItem("TM_useStateUpdateHistory")) || {};
     getLocalStorage().setItem(
       "TM_useStateUpdateHistory",
       JSON.stringify({
-        ...e,
+        ...tryParseJsonResult,
         userProfiles: new Date().toISOString(),
       }),
     );
   }
-  getLocalStorage().setItem(e, "done");
+  getLocalStorage().setItem(text, "done");
 };

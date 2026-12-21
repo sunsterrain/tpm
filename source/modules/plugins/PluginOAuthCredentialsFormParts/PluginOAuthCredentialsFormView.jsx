@@ -6,12 +6,13 @@ import {
 } from "../PluginOAuthCredentialsForm.jsx";
 import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
+import { Stack5 } from "../../components/layout/Stack.jsx";
 export function PluginOAuthCredentialsFormView() {
-  let { i18n, _: a } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     { serverHostConfig } = useChatRuntimeContext(),
-    n = serverHostConfig?.managed;
+    managed = serverHostConfig?.managed;
   return (
-    <div className="space-y-5">
+    <Stack5>
       <div className="flex items-center gap-4 rounded-xl bg-gradient-to-br from-blue-50 to-white p-4 dark:from-blue-500/10 dark:to-white/[0.02]">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm ring-1 ring-blue-100 dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/20">
           <OpenPackageIcon className="h-7 w-7" />
@@ -27,7 +28,7 @@ export function PluginOAuthCredentialsFormView() {
       </div>
       <p className="m-0 text-sm leading-6 text-slate-600 dark:text-slate-400">
         <Trans id="XUSmtV" />{" "}
-        {n ? <Trans id="Srp5ck" /> : <Trans id="-p1zA3" />}
+        {managed ? <Trans id="Srp5ck" /> : <Trans id="-p1zA3" />}
       </p>
       <ul className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2">
         {documentFormatFeatures.map(({ title, icon: _Viewa, badges }) => (
@@ -44,8 +45,8 @@ export function PluginOAuthCredentialsFormView() {
             <div className="min-w-0">
               <span>{i18n._(title)}</span>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {badges.map((e) => (
-                  <NameView name={e} key={e} />
+                {badges.map((badge) => (
+                  <NameView name={badge} key={badge} />
                 ))}
               </div>
             </div>
@@ -61,6 +62,6 @@ export function PluginOAuthCredentialsFormView() {
           <Trans id="2t4RT4" />
         </p>
       </div>
-    </div>
+    </Stack5>
   );
 }

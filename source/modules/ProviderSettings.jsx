@@ -29,7 +29,12 @@ import "./icons/MoreVerticalIcon.jsx";
 import "./icons/TrashIcon.jsx";
 import "./ui/ConfigurableToggleSwitch.jsx";
 import { handleI18nMessage } from "./i18n/ApiErrorTranslations.jsx";
-function LockIcon({ className = "", width = "18px", height = "18px", ...i }) {
+function LockIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -37,7 +42,7 @@ function LockIcon({ className = "", width = "18px", height = "18px", ...i }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -87,7 +92,7 @@ let FillSecondaryfillView = function ({
   secondaryfill,
   width = "1em",
   height = "1em",
-  ...l
+  ...rest
 }) {
   secondaryfill = secondaryfill || fill;
   return (
@@ -96,7 +101,7 @@ let FillSecondaryfillView = function ({
       width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill={fill}>
         <path
@@ -196,12 +201,14 @@ import { handleI18nText } from "./ProviderSettingsParts/handleI18nText.jsx";
 import "./ProviderSettingsParts/ProviderSettingsSecretEditButtonView.jsx";
 import "./ProviderSettingsParts/ProviderSettingsFieldToggleView.jsx";
 import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsParts/ProviderSettingsCardEditButtonView.jsx";
-let U = {
+let messageM_zVUp = {
   id: "m-zVUp",
 };
 import { ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProvidersProviderSettingsView.jsx";
+import { BlueLink } from "./components/links/Links.jsx";
+import { ApiKeysOpenrouterGuideLink } from "./components/links/ApiKeysOpenrouterGuideLink.jsx";
 let useProviderSettings2 = LocalState("useProviderSettings");
-let Y = {
+let messageMLMCnb = {
   id: "MLMCnb",
 };
 function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
@@ -214,45 +221,50 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
       getProviderWithSettingsByID,
     } = ProviderSettingsHook(),
     { createGenerator } = useGenerator(),
-    p = React.useMemo(
+    providers2 = React.useMemo(
       () =>
-        providers.filter((e) => e.settingDefinitions?.some((e) => e.required)),
+        providers.filter((provider) =>
+          provider.settingDefinitions?.some((value) => value.required),
+        ),
       [providers],
     ),
-    v = React.useMemo(
+    value2 = React.useMemo(
       () =>
-        p.some((e) => {
-          let t = getProviderSettingsByID(e.id);
+        providers2.some((item) => {
+          let providerSettingsByID = getProviderSettingsByID(item.id);
           return (
-            !!t &&
-            e.settingDefinitions?.some?.(
-              (e) => "apiKey" === e.name && !!t?.[e.name],
+            !!providerSettingsByID &&
+            item.settingDefinitions?.some?.(
+              (value) =>
+                "apiKey" === value.name && !!providerSettingsByID?.[value.name],
             )
           );
         }),
-      [p, getProviderSettingsByID],
+      [providers2, getProviderSettingsByID],
     ),
-    y = async ({ providerID, settings = {} }) => {
+    handleTestSettings = async ({ providerID, settings = {} }) => {
       try {
-        let n = getProviderInfoByID(providerID),
-          r = resolveProviderEndpoints({
-            providerInfo: n,
+        let providerInfoByID = getProviderInfoByID(providerID),
+          providerEndpoints = resolveProviderEndpoints({
+            providerInfo: providerInfoByID,
             settingValues: getDefaultProviderSettings({
-              settingDefinitions: n.settingDefinitions,
+              settingDefinitions: providerInfoByID.settingDefinitions,
               settingsValues: {
                 ...(getProviderSettingsByID(providerID) || {}),
                 ...settings,
               },
             }),
           }),
-          i = createGenerator({
-            getProviderWithSettingsByID: (t) =>
-              t === providerID ? r : getProviderWithSettingsByID(t),
+          generator = createGenerator({
+            getProviderWithSettingsByID: (value) =>
+              value === providerID
+                ? providerEndpoints
+                : getProviderWithSettingsByID(value),
           });
         await handleProviderInfoWithSettingsTestModel({
-          providerInfoWithSettings: r,
+          providerInfoWithSettings: providerEndpoints,
           testModel: ({ modelID }) =>
-            i.getFirstResponseMessage({
+            generator.getFirstResponseMessage({
               model: modelID,
               historyMessages: [
                 {
@@ -267,20 +279,20 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
           handleI18nMessage({
             i18n,
             message: error?.message,
-          }) || i18n._(Y),
+          }) || i18n._(messageMLMCnb),
         );
       }
     },
-    b = async ({ providerID, settings, shouldTest }) => {
+    handlePatchSettings = async ({ providerID, settings, shouldTest }) => {
       shouldTest &&
-        (await y({
+        (await handleTestSettings({
           providerID,
           settings,
         }));
-      setProviderSettings2((n) => ({
-        ...n,
+      setProviderSettings2((previousProviderSettings2) => ({
+        ...previousProviderSettings2,
         [providerID]: {
-          ...n[providerID],
+          ...previousProviderSettings2[providerID],
           ...settings,
         },
       }));
@@ -303,16 +315,16 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
         </div>
       </div>
       <ProvidersProviderSettingsView
-        providers={p}
+        providers={providers2}
         providerSettings={providerSettings2}
-        onPatchSettings={b}
-        onTestSettings={y}
+        onPatchSettings={handlePatchSettings}
+        onTestSettings={handleTestSettings}
         onCompleted={onCompleted}
       />
       <div className="my-4">
         <ApiKeysEncryptCheckboxView />
       </div>
-      {v ? null : (
+      {value2 ? null : (
         <ReactJsxRuntime.Fragment>
           <div className="my-2 text-center space-x-2 flex items-center justify-center" />
           <div className="my-4 text-center font-semibold">
@@ -326,9 +338,8 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                     id="OpIDIK"
                     components={{
                       0: (
-                        <a
+                        <BlueLink
                           data-element-id="api-keys-openai-billing-link"
-                          className="text-blue-500 hover:underline"
                           target="_blank"
                           rel="noopener noreferrer"
                           href="https://platform.openai.com/account/billing/overview"
@@ -344,16 +355,14 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
             </details>
           </div>
           <div className=" text-center">
-            <a
-              data-element-id="api-keys-openrouter-guide-link"
-              className="text-blue-500 hover:underline font-semibold"
+            <ApiKeysOpenrouterGuideLink
               target="_blank"
               rel="noreferrer"
               href="https://docs.typingmind.com/other-resources/how-tos/how-to-use-open-router-models-on-typing-mind"
             >
               {"→ "}
               <Trans id="OoaSi5" />
-            </a>
+            </ApiKeysOpenrouterGuideLink>
           </div>
         </ReactJsxRuntime.Fragment>
       )}
@@ -373,7 +382,7 @@ export {
   ROUTE_THROUGH_TYPINGMIND_PATTERN,
   ProviderCatalogApi,
   LoadingSpinnerApi,
-  U,
+  messageM_zVUp,
 };
 export { ApiKeysEncryptCheckboxView };
 export { handleI18nText };

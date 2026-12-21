@@ -3,72 +3,86 @@ import { resolveApiOrigin } from "../../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactDom from "react-dom";
+import { CloudLoginCaptcha } from "../../components/layout/CloudLoginCaptcha.jsx";
+import { CloudLoginCaptchaPopupButton } from "../../components/buttons/CloudLoginCaptchaPopupButton.jsx";
 export function CloudLoginCaptchaView({
   onVerify,
   onOff,
   onError,
   refreshKey = 0,
 }) {
-  let { _: a } = useLingui(),
-    [d, o] = React.useState(null),
+  let { _: _ } = useLingui(),
+    [state, setState] = React.useState(null),
     iframeRef = React.useRef(null),
-    m = React.useRef(null),
-    [x, f] = React.useState("loading"),
-    [h, p] = React.useState(0);
+    ref = React.useRef(null),
+    [text, setText] = React.useState("loading"),
+    [count, setCount] = React.useState(0);
   React.useEffect(() => {
-    o(new URL(`${resolveApiOrigin()}/captcha-frame`, window.location.href));
+    setState(
+      new URL(`${resolveApiOrigin()}/captcha-frame`, window.location.href),
+    );
   }, []);
-  if (d) {
-    (0, ReactDom.preconnect)(d.origin);
+  if (state) {
+    (0, ReactDom.preconnect)(state.origin);
     (0, ReactDom.preconnect)("https://challenges.cloudflare.com");
   }
   React.useEffect(() => {
     onVerify("");
-    p(0);
-    f((e) => ("blocked" === e ? e : "loading"));
-    let t = setTimeout(() => {
-      f((e) => ("loading" === e ? "blocked" : e));
+    setCount(0);
+    setText((previousText) =>
+      "blocked" === previousText ? previousText : "loading",
+    );
+    let setTimeoutResult = setTimeout(() => {
+      setText((previousText) =>
+        "loading" === previousText ? "blocked" : previousText,
+      );
     }, 8e3);
-    return () => clearTimeout(t);
+    return () => clearTimeout(setTimeoutResult);
   }, [onVerify, refreshKey]);
   React.useEffect(() => {
-    if (!d) return;
-    let t = (t) => {
+    if (!state) return;
+    let handleMessage = (value) => {
       if (
-        t.origin !== d.origin ||
-        t.data?.type !== "tm-cloud-login-captcha" ||
-        (t.source !== iframeRef.current?.contentWindow &&
-          t.source !== m.current)
+        value.origin !== state.origin ||
+        value.data?.type !== "tm-cloud-login-captcha" ||
+        (value.source !== iframeRef.current?.contentWindow &&
+          value.source !== ref.current)
       )
         return;
-      let { status, token, height } = t.data;
+      let { status, token, height } = value.data;
       if ("off" === status) {
-        f("off");
+        setText("off");
         onOff();
         return;
       }
-      "ready" === status && f((e) => ("blocked" === e ? e : "ready"));
+      "ready" === status &&
+        setText((previousText) =>
+          "blocked" === previousText ? previousText : "ready",
+        );
       if ("error" === status) {
-        f("error");
+        setText("error");
         onVerify("");
         onError?.();
       }
       "number" == typeof height &&
-        t.source === iframeRef.current?.contentWindow &&
-        p(height);
+        value.source === iframeRef.current?.contentWindow &&
+        setCount(height);
       if ("string" == typeof token) {
-        token && f((e) => ("error" === e ? "ready" : e));
+        token &&
+          setText((previousText) =>
+            "error" === previousText ? "ready" : previousText,
+          );
         onVerify(token);
       }
     };
-    window.addEventListener("message", t);
-    return () => window.removeEventListener("message", t);
-  }, [d, onError, onOff, onVerify]);
-  if (!d || "off" === x) return null;
-  let j = h > 4 && "error" !== x;
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [state, onError, onOff, onVerify]);
+  if (!state || "off" === text) return null;
+  let matches = count > 4 && "error" !== text;
   return (
-    <div className="w-full min-w-0" data-element-id="cloud-login-captcha">
-      {j ? (
+    <CloudLoginCaptcha>
+      {matches ? (
         <p
           role="status"
           className="mb-2 text-sm text-slate-600 dark:text-slate-400"
@@ -78,37 +92,35 @@ export function CloudLoginCaptchaView({
       ) : null}
       <iframe
         ref={iframeRef}
-        src={d.href}
-        title={a({
+        src={state.href}
+        title={_({
           id: "yHrk88",
         })}
         className="block w-full border-0"
         style={{
-          height: h,
+          height: count,
         }}
         key={refreshKey}
       />
-      {"blocked" === x ? (
-        <button
+      {"blocked" === text ? (
+        <CloudLoginCaptchaPopupButton
           type="button"
           onClick={() => {
-            m.current = window.open(
-              d.href,
+            ref.current = window.open(
+              state.href,
               "tm-cloud-login-captcha",
               "width=420,height=320",
             );
           }}
-          data-element-id="cloud-login-captcha-popup-button"
-          className="w-full text-center text-sm font-medium text-blue-500 hover:underline"
         >
           <Trans id="sUiYaz" />
-        </button>
+        </CloudLoginCaptchaPopupButton>
       ) : null}
-      {"error" === x ? (
+      {"error" === text ? (
         <p role="alert" className="mt-2 text-sm text-red-500">
           <Trans id="cPEOrV" />
         </p>
       ) : null}
-    </div>
+    </CloudLoginCaptcha>
   );
 }

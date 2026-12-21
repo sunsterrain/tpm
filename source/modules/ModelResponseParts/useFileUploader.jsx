@@ -1,14 +1,14 @@
 import { undefinedBinding23, undefinedBinding22 } from "../ModelResponse.jsx";
 export const useFileUploader = () => {
-  let o = (0, undefinedBinding23.s)();
+  let value = (0, undefinedBinding23.s)();
   return {
     uploadFileToCurrentUserStorage: async ({
       file,
       temporary = !1,
       isPublic = !1,
     }) => {
-      let c;
-      o.isAdminPanel && !temporary && (c = "/api/hosted/blobs");
+      let text;
+      value.isAdminPanel && !temporary && (text = "/api/hosted/blobs");
       let {
         blobURL,
         errorMessage,
@@ -16,7 +16,7 @@ export const useFileUploader = () => {
         blobID,
       } = await (0, undefinedBinding22.mC)({
         file,
-        uploadEndpoint: c,
+        uploadEndpoint: text,
         temporary,
         isPublic,
       });

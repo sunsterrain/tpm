@@ -19,19 +19,19 @@ import {
 } from "@simplewebauthn/browser";
 import { isInIframe, joinClassNames } from "../ChatUtilities.jsx";
 SimplewebauthnBrowserImport;
-let m = null;
+let value = null;
 import { handlePathBody } from "./MfaVerificationFormParts/handlePathBody.jsx";
-function f(e) {
-  return e.replace(/\D/g, "").slice(0, 6);
+function callback(text) {
+  return text.replace(/\D/g, "").slice(0, 6);
 }
-let p = /TypingMind|Electron/i;
-let b = /; wv\)|FBAN|FBAV|Instagram|Line\//i;
-function getPasskeyErrorCode(e) {
-  return e?.name === "NotAllowedError" || e?.name === "AbortError"
+let value2 = /TypingMind|Electron/i;
+let value3 = /; wv\)|FBAN|FBAV|Instagram|Line\//i;
+function getPasskeyErrorCode(value4) {
+  return value4?.name === "NotAllowedError" || value4?.name === "AbortError"
     ? {
         error: "passkey_cancelled",
       }
-    : e?.name === "InvalidStateError"
+    : value4?.name === "InvalidStateError"
       ? {
           error: "passkey_already_registered",
         }
@@ -40,21 +40,21 @@ function getPasskeyErrorCode(e) {
         };
 }
 async function authenticateWithPasskey() {
-  let e = await handlePathBody({
+  let handlePathBodyResult = await handlePathBody({
     path: "/passkey-options",
   });
-  if (!e.ok)
+  if (!handlePathBodyResult.ok)
     return {
-      error: e.json,
+      error: handlePathBodyResult.json,
     };
   try {
-    let t = await startAuthentication({
-      optionsJSON: e.json.options,
+    let startAuthenticationResult = await startAuthentication({
+      optionsJSON: handlePathBodyResult.json.options,
     });
     return {
       proof: {
         method: "passkey",
-        credential: t,
+        credential: startAuthenticationResult,
       },
     };
   } catch (error) {
@@ -70,19 +70,19 @@ const PASSKEY_NAME_MAX_LENGTH = 64;
 const LOW_RECOVERY_CODES_THRESHOLD = 2;
 function isPasskeySupported() {
   if (!browserSupportsWebAuthn()) return false;
-  let e = window.navigator.userAgent || "";
-  return !(isInIframe() || p.test(e) || b.test(e));
+  let userAgent = window.navigator.userAgent || "";
+  return !(isInIframe() || value2.test(userAgent) || value3.test(userAgent));
 }
 function detectBrowserName() {
-  let e = window.navigator.userAgent || "",
-    t = [
+  let userAgent = window.navigator.userAgent || "",
+    value4 = [
       ["Edge", /Edg\/|EdgiOS\//],
       ["Opera", /OPR\//],
       ["Firefox", /Firefox\/|FxiOS\//],
       ["Chrome", /Chrome\/|CriOS\//],
       ["Safari", /Safari\//],
-    ].find(([, t]) => t.test(e))?.[0],
-    s = [
+    ].find(([, value5]) => value5.test(userAgent))?.[0],
+    value6 = [
       ["iPhone", /iPhone/],
       ["iPad", /iPad/],
       ["Android", /Android/],
@@ -90,22 +90,22 @@ function detectBrowserName() {
       ["Windows", /Windows/],
       ["ChromeOS", /CrOS/],
       ["Linux", /Linux/],
-    ].find(([, t]) => t.test(e))?.[0];
-  return t && s
+    ].find(([, value5]) => value5.test(userAgent))?.[0];
+  return value4 && value6
     ? i18n._({
         id: "TvSdiT",
         values: {
-          browser: t,
-          system: s,
+          browser: value4,
+          system: value6,
         },
       })
-    : t ||
-        s ||
+    : value4 ||
+        value6 ||
         i18n._({
           id: "FGSN4s",
         });
 }
-const MfaVerificationForm = () => m;
+const MfaVerificationForm = () => value;
 function getMfaErrorMessage({ json, method }) {
   switch (json?.error) {
     case "invalid_code":
@@ -125,15 +125,15 @@ function getMfaErrorMessage({ json, method }) {
         id: "eAAYfy",
       });
     case "rate_limited": {
-      let t = Math.max(1, Math.ceil((json.retryAfterSeconds || 900) / 60));
-      return 1 === t
+      let value4 = Math.max(1, Math.ceil((json.retryAfterSeconds || 900) / 60));
+      return 1 === value4
         ? i18n._({
             id: "_k24Ze",
           })
         : i18n._({
             id: "j28dae",
             values: {
-              minutes: t,
+              minutes: value4,
             },
           });
     }
@@ -202,11 +202,13 @@ function getMfaErrorMessage({ json, method }) {
       );
   }
 }
-function getPasskeyDomains(e) {
-  return [...new Set((e?.passkeys?.items || []).map((e) => e.domain))];
+function getPasskeyDomains(value4) {
+  return [
+    ...new Set((value4?.passkeys?.items || []).map((item) => item.domain)),
+  ];
 }
-function MfaVerificationForm__(e) {
-  return (e?.passkeys?.items || []).filter((e) => e.usableHere);
+function MfaVerificationForm__(props) {
+  return (props?.passkeys?.items || []).filter((item) => item.usableHere);
 }
 function formatRecoveryCodesText({ entryName, codes }) {
   return [
@@ -224,8 +226,8 @@ function formatRecoveryCodesText({ entryName, codes }) {
     "",
   ].join("\n");
 }
-const setMfaVerificationState = (e) => {
-  m = e;
+const setMfaVerificationState = (value4) => {
+  value = value4;
 };
 function MfaCodeForm({
   submitLabel,
@@ -243,76 +245,81 @@ function MfaCodeForm({
   onMethodChange,
   extraMethodAction,
   disabled = false,
-  "data-element-id": C,
+  "data-element-id": value4,
 }) {
-  let { _: O } = useLingui(),
-    [S, _] = React.useState(allowAuthenticator ? "totp" : "recovery_code"),
-    L = allowRecoveryCode && allowAuthenticator,
-    [A, E] = React.useState(""),
-    R = React.useRef(null),
-    T = React.useId(),
-    I = React.useId(),
-    P = React.useId(),
-    B = "recovery_code" === S,
-    H = B ? A.trim().length > 0 : 6 === A.length;
+  let { _: _10 } = useLingui(),
+    [state, setState] = React.useState(
+      allowAuthenticator ? "totp" : "recovery_code",
+    ),
+    value5 = allowRecoveryCode && allowAuthenticator,
+    [value6, setValue6] = React.useState(""),
+    ref = React.useRef(null),
+    value7 = React.useId(),
+    value8 = React.useId(),
+    value9 = React.useId(),
+    matches = "recovery_code" === state,
+    matches2 = matches ? value6.trim().length > 0 : 6 === value6.length;
   React.useEffect(() => {
-    R.current?.focus();
-  }, [S]);
+    ref.current?.focus();
+  }, [state]);
   React.useEffect(() => {
     if (error) {
-      R.current?.focus();
-      R.current?.select();
+      ref.current?.focus();
+      ref.current?.select();
     }
   }, [error]);
   return (
     <form
-      data-element-id={C}
-      onSubmit={(e) => {
-        e.preventDefault();
-        !H ||
+      data-element-id={value4}
+      onSubmit={(event) => {
+        event.preventDefault();
+        !matches2 ||
           loading ||
           disabled ||
           onSubmit({
-            method: S,
-            code: A.trim(),
+            method: state,
+            code: value6.trim(),
           });
       }}
       noValidate={true}
       className="flex flex-col gap-2"
     >
-      <label htmlFor={T} className={FIELD_LABEL_CLASS}>
-        {B ? <Trans id="K-6_le" /> : <Trans id="6fd56r" />}
+      <label htmlFor={value7} className={FIELD_LABEL_CLASS}>
+        {matches ? <Trans id="K-6_le" /> : <Trans id="6fd56r" />}
       </label>
       {showHelp ? (
-        <div id={I} className={MUTED_TEXT_CLASS}>
-          {B ? <Trans id="qMF0D3" /> : <Trans id="EoU6br" />}
+        <div id={value8} className={MUTED_TEXT_CLASS}>
+          {matches ? <Trans id="qMF0D3" /> : <Trans id="EoU6br" />}
         </div>
       ) : null}
       <StyledTextInput
         data-element-id="mfa-code-input"
-        ref={R}
-        id={T}
-        name={B ? "recovery-code" : "one-time-code"}
-        inputMode={B ? "text" : "numeric"}
-        autoComplete={B ? "off" : "one-time-code"}
+        ref={ref}
+        id={value7}
+        name={matches ? "recovery-code" : "one-time-code"}
+        inputMode={matches ? "text" : "numeric"}
+        autoComplete={matches ? "off" : "one-time-code"}
         autoCapitalize="off"
         spellCheck={false}
-        maxLength={B ? 40 : 6}
-        placeholder={B ? "xxxx-xxxx-xxxx-xxxx" : "123456"}
+        maxLength={matches ? 40 : 6}
+        placeholder={matches ? "xxxx-xxxx-xxxx-xxxx" : "123456"}
         aria-describedby={
-          [showHelp ? I : null, error ? P : null].filter(Boolean).join(" ") ||
-          void 0
+          [showHelp ? value8 : null, error ? value9 : null]
+            .filter(Boolean)
+            .join(" ") || void 0
         }
         aria-invalid={!!error || void 0}
         className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full font-mono text-base tracking-widest"
-        value={A}
+        value={value6}
         readOnly={loading || disabled}
-        onChange={(e) => E(B ? e.target.value : f(e.target.value))}
+        onChange={(event) =>
+          setValue6(matches ? event.target.value : callback(event.target.value))
+        }
       />
-      {L || extraMethodAction ? (
+      {value5 || extraMethodAction ? (
         <div className="flex flex-col items-start">
           {extraMethodAction}
-          {L ? (
+          {value5 ? (
             <button
               type="button"
               data-element-id="mfa-switch-method-button"
@@ -321,14 +328,14 @@ function MfaCodeForm({
                 extraMethodAction ? "py-1" : "-my-2.5 py-2.5",
               )}
               onClick={() => {
-                let e = B ? "totp" : "recovery_code";
-                _(e);
-                E("");
-                onMethodChange?.(e);
+                let state2 = matches ? "totp" : "recovery_code";
+                setState(state2);
+                setValue6("");
+                onMethodChange?.(state2);
               }}
               disabled={loading || disabled}
             >
-              {B ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
+              {matches ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
             </button>
           ) : null}
         </div>
@@ -336,7 +343,7 @@ function MfaCodeForm({
       <div>
         {error ? (
           <div
-            id={P}
+            id={value9}
             role="alert"
             className={joinClassNames(
               ERROR_NOTICE_CLASS,
@@ -367,7 +374,7 @@ function MfaCodeForm({
             disabled={loading}
           >
             {cancelLabel ||
-              O({
+              _10({
                 id: "dEgA5A",
               })}
           </ThemedButton>
@@ -376,7 +383,7 @@ function MfaCodeForm({
           data-element-id="mfa-submit-button"
           type="submit"
           theme={submitTheme}
-          disabled={loading || disabled || !H}
+          disabled={loading || disabled || !matches2}
           className={fullWidthSubmit ? "w-full !h-11" : ""}
         >
           {loading ? <LoadingSpinner /> : null}
@@ -391,7 +398,7 @@ function MfaCodeForm({
             disabled={loading}
           >
             {cancelLabel ||
-              O({
+              _10({
                 id: "dEgA5A",
               })}
           </ThemedButton>

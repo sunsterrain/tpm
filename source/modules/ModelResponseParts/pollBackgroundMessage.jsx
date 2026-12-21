@@ -8,38 +8,42 @@ export const pollBackgroundMessage = async ({
   signal,
   pollProgressCallback,
 }) => {
-  let d = getProviderApiType({
+  let providerApiType = getProviderApiType({
       providerInfo,
       apiType: modelInfo.apiType,
     }),
-    p = modelInfo.apiType || d?.type,
-    m = Object.fromEntries(
+    apiType = modelInfo.apiType || providerApiType?.type,
+    value = Object.fromEntries(
       [
         ...(providerInfo?.headerRows || []),
         ...(modelInfo?.headerRows || []),
-      ].map((o) => [o.key, o.value]),
+      ].map((item) => [item.key, item.value]),
     ),
-    h = "openai-response-api" === p ? handleEndpointRequestID : null;
-  if (!h) throw Error(`Unsupported API type: ${p}`);
-  let g = 1e3;
+    callback =
+      "openai-response-api" === apiType ? handleEndpointRequestID : null;
+  if (!callback) throw Error(`Unsupported API type: ${apiType}`);
+  let number = 1e3;
   for (;;)
     try {
       if (signal?.aborted) throw new PollAbortedError("Poll aborted");
-      await wait(g, signal);
-      let s = await h({
-        endpoint: modelInfo.endpoint || d?.endpoint,
-        headers: m,
+      await wait(number, signal);
+      let callbackResult = await callback({
+        endpoint: modelInfo.endpoint || providerApiType?.endpoint,
+        headers: value,
         requestID,
         signal,
       });
-      if ("pending" === s.status) {
-        g = Math.min(2 * g, 15e3);
+      if ("pending" === callbackResult.status) {
+        number = Math.min(2 * number, 15e3);
         pollProgressCallback?.();
         continue;
       }
-      if ("failed" === s.status && "aborted" === s.error)
+      if (
+        "failed" === callbackResult.status &&
+        "aborted" === callbackResult.error
+      )
         throw new PollAbortedError("Poll aborted due to cancellation request");
-      return s;
+      return callbackResult;
     } catch (error2) {
       console.error("Error polling background message:", error2);
       throw error2;

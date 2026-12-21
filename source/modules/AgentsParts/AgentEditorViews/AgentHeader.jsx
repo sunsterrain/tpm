@@ -18,24 +18,27 @@ import {
 import { formatDistanceToNow } from "date-fns";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
+import { Row2 } from "../../components/layout/Row.jsx";
+import { RedText, ScreenReaderOnly } from "../../components/text/Text.jsx";
+import { AgentsEditorHistoryMenuItem } from "../../components/buttons/AgentsEditorHistoryMenuItem.jsx";
 export function renderAgentHeader({
   editorHeaderClassName,
-  H,
-  F,
-  D,
-  ty,
-  tj,
-  B,
+  H: H10,
+  F: F10,
+  D: D10,
+  ty: ty2,
+  tj: tj2,
+  B: B10,
   showUpdateHistory,
   historyVersions,
   onSelectHistoryVersion,
-  tJ,
-  en,
+  tJ: tJ2,
+  en: en2,
   isUpdating,
-  ec,
-  tP,
-  tq,
-  t2,
+  ec: ec2,
+  tP: tP2,
+  tq: tq2,
+  t2: value,
 }) {
   return (
     <div
@@ -45,19 +48,19 @@ export function renderAgentHeader({
         "bg-white dark:bg-black fixed sm:sticky z-10 flex w-full items-center justify-between gap-5 border-b dark:border-zinc-700 px-5 py-3",
       )}
     >
-      <div className="flex items-center gap-2">
+      <Row2>
         <div
           className={joinClassNames(
-            H
+            H10
               ? "border-gray-200 dark:border-zinc-700"
               : "border-dashed border-gray-400 dark:border-zinc-600",
             "w-10 h-10 border flex items-center justify-center rounded-md",
           )}
         >
-          {H ? (
+          {H10 ? (
             <ResolvedImageAndCharacterAvatar
               character={{
-                avatarURL: H,
+                avatarURL: H10,
               }}
               size="medium"
             />
@@ -68,32 +71,32 @@ export function renderAgentHeader({
         <div>
           <div className="truncate max-w-[130px] sm:max-w-sm lg:max-w-md w-full flex items-center gap-1 font-medium dark:text-white cursor-default">
             <span className="truncate">
-              {F ||
-                D({
+              {F10 ||
+                D10({
                   id: "ObO4w4",
                 })}
             </span>
             <button
               data-element-id="agents-editor-pin-button"
-              onClick={() => ty(!tj)}
+              onClick={() => ty2(!tj2)}
               data-tooltip-id="global"
               data-tooltip-content={
-                tj
-                  ? D({
+                tj2
+                  ? D10({
                       id: "Vl0t8k",
                     })
-                  : D({
+                  : D10({
                       id: "NGcwCb",
                     })
               }
               className={joinClassNames(
-                tj
+                tj2
                   ? "hover:bg-blue-50 dark:hover:bg-blue-700/40"
                   : "hover:bg-gray-100 dark:hover:bg-gray-800/80",
                 "p-1 rounded transition-all",
               )}
             >
-              {tj ? (
+              {tj2 ? (
                 <PinFilledIcon className="text-blue-500 h-4 w-4" />
               ) : (
                 <PinOutlineIcon className="text-gray-400 h-4 w-4" />
@@ -101,7 +104,7 @@ export function renderAgentHeader({
             </button>
           </div>
           <span className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
-            {B ? (
+            {B10 ? (
               <ReactJsxRuntime.Fragment>
                 <span className="h-2 w-2 rounded-full bg-green-500" />
                 <Trans id="Opr5hc" />
@@ -114,7 +117,7 @@ export function renderAgentHeader({
             )}
           </span>
         </div>
-      </div>
+      </Row2>
       <div>
         <div className="flex gap-2">
           {showUpdateHistory && historyVersions?.length > 0 ? (
@@ -123,9 +126,9 @@ export function renderAgentHeader({
                 data-element-id="agents-editor-history-button"
                 className="flex justify-center items-center rounded-md bg-white p-2.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10"
               >
-                <span className="sr-only">
+                <ScreenReaderOnly>
                   <Trans id="9isz8N" />
-                </span>
+                </ScreenReaderOnly>
                 <ReactIconsLargeSolidPack__ className="w-4 h-4 text-gray-400" />
               </MenuButton>
               <Transition
@@ -151,47 +154,54 @@ export function renderAgentHeader({
                       <Trans id="x6LYhd" />
                     </div>
                     <div className="max-h-[200px] overflow-y-auto">
-                      {historyVersions.map((e, t) => {
-                        let s = historyVersions.length - t,
-                          i =
-                            e.revertedFromID &&
+                      {historyVersions.map((historyVersion, index) => {
+                        let amount = historyVersions.length - index,
+                          revertedFromID =
+                            historyVersion.revertedFromID &&
                             historyVersions.find(
-                              (t) => t.id === e.revertedFromID,
+                              (historyVersion2) =>
+                                historyVersion2.id ===
+                                historyVersion.revertedFromID,
                             ) &&
                             historyVersions.length -
                               historyVersions.findIndex(
-                                (t) => t.id === e.revertedFromID,
+                                (historyVersion2) =>
+                                  historyVersion2.id ===
+                                  historyVersion.revertedFromID,
                               );
                         return (
                           <MenuItem
                             className="border-b border-gray-200 dark:border-zinc-700 pb-2 last:border-b-0 data-[focus]:bg-gray-100 dark:data-[focus]:bg-zinc-800  transition-colors  cursor-pointer"
-                            onClick={() => onSelectHistoryVersion(e)}
-                            disabled={!onSelectHistoryVersion || e.isDeleted}
-                            key={e.id}
+                            onClick={() =>
+                              onSelectHistoryVersion(historyVersion)
+                            }
+                            disabled={
+                              !onSelectHistoryVersion ||
+                              historyVersion.isDeleted
+                            }
+                            key={historyVersion.id}
                           >
-                            <button
-                              data-element-id="agents-editor-history-menu-item"
-                              data-element-key={e.id}
-                              className=" text-sm flex items-baseline justify-between gap-x-2 gap-y-1 w-full text-start px-2 py-2"
+                            <AgentsEditorHistoryMenuItem
+                              data-element-key={historyVersion.id}
                             >
                               <span className="font-mono text-xs text-gray-400 dark:text-zinc-500 w-4 text-end">
-                                {s}.
+                                {amount}.
                               </span>
                               <p className="grow min-w-0">
-                                {e.userName ? (
+                                {historyVersion.userName ? (
                                   <ReactJsxRuntime.Fragment>
                                     <span className="font-medium text-gray-800 dark:text-gray-200 break-words">
-                                      {e.userName}
+                                      {historyVersion.userName}
                                     </span>{" "}
-                                    {e.isDeleted ? (
-                                      <span className="text-red-500">
+                                    {historyVersion.isDeleted ? (
+                                      <RedText>
                                         <Trans id="-CSItM" />
-                                      </span>
-                                    ) : i ? (
+                                      </RedText>
+                                    ) : revertedFromID ? (
                                       <ReactJsxRuntime.Fragment>
                                         <Trans id="kpCbyf" />{" "}
                                         <span className="font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded">
-                                          #{i}
+                                          #{revertedFromID}
                                         </span>
                                       </ReactJsxRuntime.Fragment>
                                     ) : (
@@ -200,11 +210,11 @@ export function renderAgentHeader({
                                   </ReactJsxRuntime.Fragment>
                                 ) : (
                                   <ReactJsxRuntime.Fragment>
-                                    {i ? (
+                                    {revertedFromID ? (
                                       <ReactJsxRuntime.Fragment>
                                         <Trans id="hZN-ZZ" />{" "}
                                         <span className="font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded">
-                                          #{i}
+                                          #{revertedFromID}
                                         </span>
                                       </ReactJsxRuntime.Fragment>
                                     ) : (
@@ -212,7 +222,7 @@ export function renderAgentHeader({
                                     )}
                                   </ReactJsxRuntime.Fragment>
                                 )}
-                                {0 === t && (
+                                {0 === index && (
                                   <span className="ms-2 inline-block text-xs text-green-500 font-medium">
                                     <Trans id="6vpaH4" />
                                   </span>
@@ -220,15 +230,18 @@ export function renderAgentHeader({
                               </p>
                               <div className="flex items-center gap-2 ps-10 sm:ps-6 shrink-0">
                                 <span className="text-xs whitespace-nowrap">
-                                  {formatDistanceToNow(new Date(e.createdAt), {
-                                    addSuffix: true,
-                                  })}
+                                  {formatDistanceToNow(
+                                    new Date(historyVersion.createdAt),
+                                    {
+                                      addSuffix: true,
+                                    },
+                                  )}
                                 </span>
                                 {onSelectHistoryVersion && (
                                   <ReactIconsLargeSolidPack__ className="w-3 h-3 text-gray-400" />
                                 )}
                               </div>
-                            </button>
+                            </AgentsEditorHistoryMenuItem>
                           </MenuItem>
                         );
                       })}
@@ -238,13 +251,13 @@ export function renderAgentHeader({
               </Transition>
             </Menu>
           ) : null}
-          {B ? (
+          {B10 ? (
             <ThemedButton
               data-element-id="save-ai-character-changes-button"
-              onClick={tJ}
-              disabled={en || isUpdating || ec || tP}
+              onClick={tJ2}
+              disabled={en2 || isUpdating || ec2 || tP2}
             >
-              {en || isUpdating ? <LoadingSpinner /> : null}
+              {en2 || isUpdating ? <LoadingSpinner /> : null}
               <span className="sm:block hidden">
                 <Trans id="IUwGEM" />
               </span>
@@ -255,10 +268,10 @@ export function renderAgentHeader({
           ) : (
             <ThemedButton
               data-element-id="save-ai-character-button"
-              onClick={tq}
-              disabled={en || isUpdating || ec || tP}
+              onClick={tq2}
+              disabled={en2 || isUpdating || ec2 || tP2}
             >
-              {en || isUpdating ? <LoadingSpinner /> : null}
+              {en2 || isUpdating ? <LoadingSpinner /> : null}
               <span>
                 <Trans id="tfDRzk" />
               </span>
@@ -267,8 +280,8 @@ export function renderAgentHeader({
           <ThemedButton
             data-element-id="agents-editor-cancel-button"
             theme="transparent"
-            disabled={en || isUpdating || ec}
-            onClick={t2}
+            disabled={en2 || isUpdating || ec2}
+            onClick={value}
           >
             <span className="sm:block hidden">
               <Trans id="dEgA5A" />

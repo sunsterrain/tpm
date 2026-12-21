@@ -1,13 +1,13 @@
 import "react/jsx-runtime";
 import "react";
-export function StackedDocumentsIcon(e) {
+export function StackedDocumentsIcon(props) {
   return (
     <svg
       height="24"
       width="24"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
-      className={e.className}
+      className={props.className}
     >
       <g fill="currentColor">
         <path

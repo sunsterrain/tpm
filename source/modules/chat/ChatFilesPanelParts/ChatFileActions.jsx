@@ -33,6 +33,10 @@ import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Column4 } from "../../components/layout/Column.jsx";
+import { Row2 } from "../../components/layout/Row.jsx";
+import { DividedColumn } from "../../components/surfaces/Divider.jsx";
+import { ChatFilesItem } from "../../components/layout/ChatFilesItem.jsx";
 export function ChatFileActions({
   attachments,
   internalDataSize,
@@ -41,7 +45,7 @@ export function ChatFileActions({
   onDelete,
   downloading,
 }) {
-  let B = [
+  let items = [
       {
         label: i18n._({
           id: "N40H-G",
@@ -61,21 +65,24 @@ export function ChatFileActions({
         id: FILE_FILTER.DOCUMENTS,
       },
     ],
-    U = useSession()?.syncStatus,
+    syncStatus = useSession()?.syncStatus,
     [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
-    z =
-      ["scheduled", "started"].includes(U) &&
+    attachments2 =
+      ["scheduled", "started"].includes(syncStatus) &&
       (syncSettingsEnabledMap.attachments ??
         defaultExportSelections.attachments),
-    [W, q] = React.useState(FILE_FILTER.ALL),
-    [P, F] = React.useState(VIEW_LIST),
-    [X, J] = React.useState(false),
-    [K, V] = React.useState(""),
-    Y = React.useMemo(
+    [state, setState] = React.useState(FILE_FILTER.ALL),
+    [state2, setState2] = React.useState(VIEW_LIST),
+    [flag, setFlag] = React.useState(false),
+    [value, setValue] = React.useState(""),
+    items2 = React.useMemo(
       () => [
-        ...attachments.map((e) => ({
-          ...e,
-          key: e.attachmentID || e.blobID || e.localBlobID,
+        ...attachments.map((attachment) => ({
+          ...attachment,
+          key:
+            attachment.attachmentID ||
+            attachment.blobID ||
+            attachment.localBlobID,
         })),
         ...(null == internalDataSize
           ? []
@@ -94,45 +101,53 @@ export function ChatFileActions({
       ],
       [attachments, internalDataSize],
     ),
-    G = i18n._({
+    value2 = i18n._({
       id: "xNzQOd",
     }),
-    H = (e) => {
-      e.internal || onOpenMessage(e);
+    callback = (value3) => {
+      value3.internal || onOpenMessage(value3);
     },
-    Q = (e, t) =>
-      t === FILE_FILTER.ALL ||
-      (!e.internal &&
-        (t === FILE_FILTER.MEDIA) === isMediaMimeType(e.metadata?.type)),
-    Z = React.useMemo(() => {
-      let e = K.trim().toLowerCase();
-      return Y.filter(
-        (t) =>
-          Q(t, W) && (!e || (t.metadata?.name || "").toLowerCase().includes(e)),
-      ).sort((e, t) => toTimestamp(t.createdAt) - toTimestamp(e.createdAt));
-    }, [Y, W, K]),
-    $ = React.useMemo(
+    callback2 = (value3, value4) =>
+      value4 === FILE_FILTER.ALL ||
+      (!value3.internal &&
+        (value4 === FILE_FILTER.MEDIA) ===
+          isMediaMimeType(value3.metadata?.type)),
+    items3 = React.useMemo(() => {
+      let lowerCased = value.trim().toLowerCase();
+      return items2
+        .filter(
+          (item) =>
+            callback2(item, state) &&
+            (!lowerCased ||
+              (item.metadata?.name || "").toLowerCase().includes(lowerCased)),
+        )
+        .sort(
+          (left, right) =>
+            toTimestamp(right.createdAt) - toTimestamp(left.createdAt),
+        );
+    }, [items2, state, value]),
+    value5 = React.useMemo(
       () =>
         Object.fromEntries(
-          Object.values(FILE_FILTER).map((e) => [
-            e,
-            Y.filter((t) => Q(t, e)).length,
+          Object.values(FILE_FILTER).map((item) => [
+            item,
+            items2.filter((item2) => callback2(item2, item)).length,
           ]),
         ),
-      [Y],
+      [items2],
     ),
-    ee = (e, a) => {
-      let l = !!e.blobID,
-        i = !l && z;
+    callback3 = (value3, value4) => {
+      let isMissing = !!value3.blobID,
+        isMissing2 = !isMissing && attachments2;
       return (
         <span
           data-tooltip-id="global"
           data-tooltip-content={
-            l
+            isMissing
               ? i18n._({
                   id: "_6R8Wm",
                 })
-              : i
+              : isMissing2
                 ? i18n._({
                     id: "GX2EO3",
                   })
@@ -140,11 +155,11 @@ export function ChatFileActions({
                     id: "mMm4ha",
                   })
           }
-          className={joinClassNames("inline-flex shrink-0", a)}
+          className={joinClassNames("inline-flex shrink-0", value4)}
         >
-          {l ? (
+          {isMissing ? (
             <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
-          ) : i ? (
+          ) : isMissing2 ? (
             <LoadingSpinner className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           ) : (
             <CloudOffIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
@@ -152,14 +167,14 @@ export function ChatFileActions({
         </span>
       );
     },
-    et =
+    text =
       "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-sm flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 disabled:opacity-50 disabled:cursor-not-allowed",
-    ea = (e, l) => (
+    callback4 = (value3, value4) => (
       <Menu
         as="div"
         className="relative"
-        onClick={(e) => e.stopPropagation()}
-        onKeyDown={(e) => e.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => event.stopPropagation()}
       >
         {({ close }) => (
           <ReactJsxRuntime.Fragment>
@@ -174,7 +189,7 @@ export function ChatFileActions({
               })}
               className={joinClassNames(
                 "p-2 aspect-square rounded-lg transition-colors flex items-center justify-center data-[open]:bg-slate-900/15 dark:data-[open]:bg-white/15",
-                l,
+                value4,
               )}
             >
               <MoreVerticalIcon className="w-4 h-4" />
@@ -188,8 +203,8 @@ export function ChatFileActions({
                 <button
                   data-element-id="chat-files-find-in-chat-menu-item"
                   type="button"
-                  className={et}
-                  onClick={() => onOpenMessage(e)}
+                  className={text}
+                  onClick={() => onOpenMessage(value3)}
                 >
                   <ChatBubbleIcon aria-hidden="true" className="w-4 h-4" />
                   <Trans id="pF1b7U" />
@@ -199,9 +214,9 @@ export function ChatFileActions({
                 <button
                   data-element-id="chat-files-download-menu-item"
                   type="button"
-                  className={et}
+                  className={text}
                   disabled={downloading}
-                  onClick={() => onDownload(e)}
+                  onClick={() => onDownload(value3)}
                 >
                   <DownloadIcon aria-hidden="true" className="w-4 h-4" />
                   <Trans id="mzI_c-" />
@@ -211,12 +226,12 @@ export function ChatFileActions({
                 <ConfirmationButton
                   data-element-id="chat-files-delete-menu-item"
                   className={joinClassNames(
-                    et,
+                    text,
                     "text-red-600 dark:text-red-400",
                   )}
                   onConfirmed={() => {
                     close();
-                    onDelete(e);
+                    onDelete(value3);
                   }}
                 >
                   <TrashIcon aria-hidden="true" className="w-4 h-4" />
@@ -228,28 +243,28 @@ export function ChatFileActions({
         )}
       </Menu>
     ),
-    es = (e, { iconClassName }) =>
-      e.internal ? (
+    callback5 = (value3, { iconClassName }) =>
+      value3.internal ? (
         <div className="w-full h-full flex items-center justify-center">
           <DatabaseIcon className={iconClassName} />
         </div>
-      ) : isImageAttachment(e) ? (
+      ) : isImageAttachment(value3) ? (
         <AttachmentBlobUrlHook
           attachment={{
-            type: isImageAttachment(e) ? "tm_image_file" : "tm_blob_file",
+            type: isImageAttachment(value3) ? "tm_image_file" : "tm_blob_file",
             metadata: {
-              ...e.metadata,
-              ...(e.localBlobID
+              ...value3.metadata,
+              ...(value3.localBlobID
                 ? {
-                    localBlobID: e.localBlobID,
+                    localBlobID: value3.localBlobID,
                   }
                 : {}),
             },
-            ...(e.syncURL
+            ...(value3.syncURL
               ? {
                   sync: {
-                    url: e.syncURL,
-                    blobID: e.blobID,
+                    url: value3.syncURL,
+                    blobID: value3.blobID,
                   },
                 }
               : {}),
@@ -260,59 +275,59 @@ export function ChatFileActions({
             blobURL && !error ? (
               <img
                 src={blobURL}
-                alt={e.metadata?.name || ""}
+                alt={value3.metadata?.name || ""}
                 className="w-full h-full object-cover"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <AttachmentTypeIcon attachment={e} className={iconClassName} />
+                <AttachmentTypeIcon
+                  attachment={value3}
+                  className={iconClassName}
+                />
               </div>
             )
           }
         </AttachmentBlobUrlHook>
       ) : (
         <div className="w-full h-full flex items-center justify-center">
-          <AttachmentTypeIcon attachment={e} className={iconClassName} />
+          <AttachmentTypeIcon attachment={value3} className={iconClassName} />
         </div>
       ),
-    el = (e) =>
+    el = (value3) =>
       joinClassNames(
         "p-2 rounded-lg transition-colors flex items-center justify-center focus-visible:outline-blue-500 focus-visible:outline-offset-2",
-        e
+        value3
           ? "bg-slate-900/10 text-slate-900 dark:bg-white/20 dark:text-white"
           : "text-slate-500 hover:bg-slate-900/10 dark:text-slate-400 dark:hover:bg-white/10",
       ),
-    ei = () => {
-      J(false);
-      V("");
+    callback6 = () => {
+      setFlag(false);
+      setValue("");
     };
   return (
-    <div
-      data-element-id="chat-files-filter-list"
-      className="flex flex-col gap-4"
-    >
-      <div className="flex items-center gap-2">
+    <Column4 data-element-id="chat-files-filter-list">
+      <Row2>
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar grow">
-          {B.map((e) => {
-            let a = W === e.id;
+          {items.map((item) => {
+            let matches = state === item.id;
             return (
               <button
                 data-element-id="chat-files-filter-button"
-                data-element-key={e.id}
+                data-element-key={item.id}
                 type="button"
-                aria-pressed={a}
-                onClick={() => q(e.id)}
+                aria-pressed={matches}
+                onClick={() => setState(item.id)}
                 className={joinClassNames(
                   "whitespace-nowrap text-sm font-medium px-3 py-1.5 rounded-full transition-all focus-visible:outline-blue-500 focus-visible:outline-offset-2",
-                  a
+                  matches
                     ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
                     : "text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:hover:text-white dark:bg-gray-700 dark:hover:bg-gray-600",
                 )}
-                key={e.id}
+                key={item.id}
               >
-                {e.label}
+                {item.label}
                 {" ("}
-                {$[e.id]})
+                {value5[item.id]})
               </button>
             );
           })}
@@ -328,8 +343,8 @@ export function ChatFileActions({
             data-tooltip-content={i18n._({
               id: "A1taO8",
             })}
-            onClick={() => (X ? ei() : J(true))}
-            className={el(X)}
+            onClick={() => (flag ? callback6() : setFlag(true))}
+            className={el(flag)}
           >
             <SearchIcon className="w-4 h-4" />
           </button>
@@ -339,13 +354,13 @@ export function ChatFileActions({
             aria-label={i18n._({
               id: "5gqNQl",
             })}
-            aria-pressed={P === VIEW_GRID}
+            aria-pressed={state2 === VIEW_GRID}
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
               id: "5gqNQl",
             })}
-            onClick={() => F(VIEW_GRID)}
-            className={el(P === VIEW_GRID)}
+            onClick={() => setState2(VIEW_GRID)}
+            className={el(state2 === VIEW_GRID)}
           >
             <WidgetsIcon className="w-4 h-4" />
           </button>
@@ -355,85 +370,87 @@ export function ChatFileActions({
             aria-label={i18n._({
               id: "5NZpX8",
             })}
-            aria-pressed={P === VIEW_LIST}
+            aria-pressed={state2 === VIEW_LIST}
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
               id: "5NZpX8",
             })}
-            onClick={() => F(VIEW_LIST)}
-            className={el(P === VIEW_LIST)}
+            onClick={() => setState2(VIEW_LIST)}
+            className={el(state2 === VIEW_LIST)}
           >
             <EqualsIcon className="w-4 h-4" />
           </button>
         </div>
-      </div>
-      {X ? (
+      </Row2>
+      {flag ? (
         <SearchInput
           data-element-id="chat-files-search-input"
           autoFocus={true}
           placeholder={i18n._({
             id: "tKpj8Q",
           })}
-          value={K}
-          onChange={(e) => V(e.target.value)}
-          onKeyDown={(e) => {
-            "Escape" === e.key && ei();
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onKeyDown={(event) => {
+            "Escape" === event.key && callback6();
           }}
         />
       ) : null}
-      {0 === Z.length ? (
+      {0 === items3.length ? (
         <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-          {0 === Y.length ? <Trans id="hxASOt" /> : <Trans id="sVa9ZP" />}
+          {0 === items2.length ? <Trans id="hxASOt" /> : <Trans id="sVa9ZP" />}
         </div>
-      ) : P === VIEW_GRID ? (
+      ) : state2 === VIEW_GRID ? (
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
-          {Z.map((e) => (
+          {items3.map((item) => (
             <div
               data-element-id="chat-files-item"
-              data-element-key={e.key}
+              data-element-key={item.key}
               className={joinClassNames(
                 "group relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15",
-                e.internal ? "cursor-default" : "cursor-pointer",
+                item.internal ? "cursor-default" : "cursor-pointer",
               )}
-              role={e.internal ? void 0 : "button"}
-              tabIndex={e.internal ? void 0 : 0}
-              onClick={() => H(e)}
-              onKeyDown={(t) => {
-                ("Enter" === t.key || " " === t.key) && H(e);
+              role={item.internal ? void 0 : "button"}
+              tabIndex={item.internal ? void 0 : 0}
+              onClick={() => callback(item)}
+              onKeyDown={(event) => {
+                ("Enter" === event.key || " " === event.key) && callback(item);
               }}
               data-tooltip-id="global"
-              data-tooltip-content={e.internal ? G : e.metadata?.name || ""}
-              key={e.key}
+              data-tooltip-content={
+                item.internal ? value2 : item.metadata?.name || ""
+              }
+              key={item.key}
             >
-              {es(e, {
+              {callback5(item, {
                 iconClassName: "w-8 h-8 text-slate-400 dark:text-slate-500",
               })}
-              {isMediaMimeType(e.metadata?.type) ? null : (
+              {isMediaMimeType(item.metadata?.type) ? null : (
                 <div className="absolute inset-x-0 bottom-0 px-2 pb-2 text-center">
                   <span className="block text-xs font-medium text-slate-700 dark:text-slate-200 truncate">
-                    {e.metadata?.name ||
+                    {item.metadata?.name ||
                       i18n._({
                         id: "MZLSHw",
                       })}
                   </span>
-                  {e.internal ? (
+                  {item.internal ? (
                     <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">
-                      {formatBytes(e.metadata.size)}
+                      {formatBytes(item.metadata.size)}
                     </span>
                   ) : null}
                 </div>
               )}
-              {e.internal ? null : (
+              {item.internal ? null : (
                 <ReactJsxRuntime.Fragment>
                   <div className="absolute top-1.5 end-1.5 w-6 h-6 rounded-md bg-white/90 dark:bg-black/60 flex items-center justify-center">
-                    {ee(e)}
+                    {callback3(item)}
                   </div>
                   <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between gap-1">
                     <span className="text-white text-xs truncate">
-                      {e.metadata?.name || ""}
+                      {item.metadata?.name || ""}
                     </span>
-                    {ea(
-                      e,
+                    {callback4(
+                      item,
                       "text-white hover:bg-white/20 active:bg-white/30 shrink-0",
                     )}
                   </div>
@@ -443,58 +460,53 @@ export function ChatFileActions({
           ))}
         </div>
       ) : (
-        <div className="flex flex-col divide-y divide-slate-900/5 dark:divide-white/5">
-          {Z.map((e) => (
-            <div
-              data-element-id="chat-files-item"
-              data-element-key={e.key}
-              className="hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/15 dark:active:bg-white/20 flex items-center justify-between sm:gap-2 hover:rounded-xl transition-all"
-              key={e.key}
-            >
+        <DividedColumn>
+          {items3.map((item) => (
+            <ChatFilesItem data-element-key={item.key} key={item.key}>
               <button
                 type="button"
                 className={joinClassNames(
                   "py-2 px-2 flex items-center gap-3 flex-1 min-w-0",
-                  e.internal ? "cursor-default" : "",
+                  item.internal ? "cursor-default" : "",
                 )}
-                onClick={() => H(e)}
-                {...(e.internal
+                onClick={() => callback(item)}
+                {...(item.internal
                   ? {
                       "data-tooltip-id": "global",
-                      "data-tooltip-content": G,
+                      "data-tooltip-content": value2,
                     }
                   : {})}
               >
                 <span className="w-9 h-9 shrink-0 rounded-lg overflow-hidden bg-slate-900/5 dark:bg-white/10 flex items-center justify-center">
-                  {es(e, {
+                  {callback5(item, {
                     iconClassName: "w-4 h-4 text-slate-500 dark:text-slate-400",
                   })}
                 </span>
                 <span className="text-start flex-1 min-w-0 flex flex-col gap-0.5">
                   <span className="font-medium text-sm truncate">
-                    {e.metadata?.name ||
+                    {item.metadata?.name ||
                       i18n._({
                         id: "MZLSHw",
                       })}
                   </span>
                   <span className="text-sm text-slate-500 dark:text-slate-400 truncate whitespace-nowrap">
-                    {formatBytes(e.metadata?.size || 0)}
+                    {formatBytes(item.metadata?.size || 0)}
                   </span>
                 </span>
               </button>
-              {e.internal ? null : (
+              {item.internal ? null : (
                 <div className="flex items-center gap-1 px-2">
-                  {ee(e, "p-2")}
-                  {ea(
-                    e,
+                  {callback3(item, "p-2")}
+                  {callback4(
+                    item,
                     "hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15",
                   )}
                 </div>
               )}
-            </div>
+            </ChatFilesItem>
           ))}
-        </div>
+        </DividedColumn>
       )}
-    </div>
+    </Column4>
   );
 }

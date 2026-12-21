@@ -1,23 +1,29 @@
 import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "../state/SharedEnvironment.jsx";
 import SharedEnvironment from "../state/SharedEnvironment.jsx";
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
+  exports = options.exports;
 let { sharedEnv } = SharedEnvironment ?? SharedEnvironmentApiImport,
-  s = (...e) => String(e.find(Boolean) || "").replace(/\/+$/, ""),
-  i = s(sharedEnv.INDIVIDUAL_APP_URL, sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL),
-  n = i || "https://www.typingmind.com",
-  o = (e) => {
+  callback = (...args) => String(args.find(Boolean) || "").replace(/\/+$/, ""),
+  callbackResult = callback(
+    sharedEnv.INDIVIDUAL_APP_URL,
+    sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
+  ),
+  value = callbackResult || "https://www.typingmind.com",
+  callback2 = (url) => {
     try {
-      return new URL(e).hostname.toLowerCase();
+      return new URL(url).hostname.toLowerCase();
     } catch {
       return "";
     }
   },
-  l = [o(i), o(s(sharedEnv.CHECKOUT_URL))].filter(Boolean),
-  d = `(?:${[...l.map((e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "(?:[a-z0-9-]+\\.)*typingmind\\.com", "(?:[a-z0-9-]+\\.)+vercel\\.app", "localhost", "\\d{1,3}(?:\\.\\d{1,3}){3}"].join("|")})`,
-  c = [
+  filtered = [
+    callback2(callbackResult),
+    callback2(callback(sharedEnv.CHECKOUT_URL)),
+  ].filter(Boolean),
+  text = `(?:${[...filtered.map((item) => item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "(?:[a-z0-9-]+\\.)*typingmind\\.com", "(?:[a-z0-9-]+\\.)+vercel\\.app", "localhost", "\\d{1,3}(?:\\.\\d{1,3}){3}"].join("|")})`,
+  items = [
     "/apikey",
     "/apps",
     "/blog/:path*",
@@ -47,51 +53,51 @@ let { sharedEnv } = SharedEnvironment ?? SharedEnvironmentApiImport,
     "/thankyou",
     "/tools/:path*",
   ],
-  u = c.map((e) => ({
-    source: e,
+  mapped = items.map((item) => ({
+    source: item,
     missing: [
       {
         type: "host",
-        value: d,
+        value: text,
       },
     ],
-    destination: n + e,
+    destination: value + item,
     permanent: false,
   })),
-  m = [
+  items2 = [
     "/change-license-email",
     "/claim-referral-bonus",
     "/invoice",
     "/license",
   ],
-  f = m.flatMap((e) => [
+  value2 = items2.flatMap((item) => [
     {
-      source: e,
+      source: item,
       has: [
         {
           type: "host",
-          value: d,
+          value: text,
         },
       ],
       destination: "/license-manager",
       permanent: false,
     },
     {
-      source: e,
+      source: item,
       missing: [
         {
           type: "host",
-          value: d,
+          value: text,
         },
       ],
-      destination: n + "/license-manager",
+      destination: value + "/license-manager",
       permanent: false,
     },
   ]);
-t.exports = {
-  FIRST_PARTY_HOSTNAME_PATTERN: d,
-  FIRST_PARTY_URL: n,
-  FIRST_PARTY_ONLY_PAGES: c,
+options.exports = {
+  FIRST_PARTY_HOSTNAME_PATTERN: text,
+  FIRST_PARTY_URL: value,
+  FIRST_PARTY_ONLY_PAGES: items,
   artifactSandboxDomainRedirects: [
     {
       source: "/:path((?!sandbox$).*)",
@@ -101,13 +107,13 @@ t.exports = {
           value: "(?:[a-z0-9-]+\\.)*typing\\.link",
         },
       ],
-      destination: n + "/:path",
+      destination: value + "/:path",
       permanent: false,
     },
   ],
-  firstPartyOnlyPageRedirects: u,
-  LICENSE_MANAGER_LEGACY_PAGES: m,
-  licenseManagerLegacyPageRedirects: f,
+  firstPartyOnlyPageRedirects: mapped,
+  LICENSE_MANAGER_LEGACY_PAGES: items2,
+  licenseManagerLegacyPageRedirects: value2,
 };
-const PublicSiteRouting = t.exports;
+const PublicSiteRouting = options.exports;
 export { PublicSiteRouting as default };

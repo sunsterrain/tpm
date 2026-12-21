@@ -1,24 +1,25 @@
 export const handleTextQuery = ({ text, query, radius = 60 }) => {
-  let n = text.toLowerCase(),
-    i = query.toLowerCase(),
-    o = n.indexOf(i);
-  if (o < 0)
+  let lowerCased = text.toLowerCase(),
+    lowerCased2 = query.toLowerCase(),
+    index = lowerCased.indexOf(lowerCased2);
+  if (index < 0)
     return {
       line: null,
       snippet: text.slice(0, 2 * radius),
     };
-  let s = text.slice(0, o).split("\n").length,
-    a = Math.max(0, o - radius),
-    l = Math.min(text.length, o + i.length + radius),
-    c = text.slice(0, a).split("\n").length,
-    d = text.slice(a, l).split("\n");
+  let length = text.slice(0, index).split("\n").length,
+    value = Math.max(0, index - radius),
+    value2 = Math.min(text.length, index + lowerCased2.length + radius),
+    length2 = text.slice(0, value).split("\n").length,
+    parts = text.slice(value, value2).split("\n");
   return {
-    line: s,
-    snippet: d
-      .map((t, r) => {
-        let n = 0 === r && a > 0 ? "…" : "",
-          i = r === d.length - 1 && l < text.length ? "…" : "";
-        return `${c + r}|${n}${t}${i}`;
+    line: length,
+    snippet: parts
+      .map((part, index2) => {
+        let text2 = 0 === index2 && value > 0 ? "…" : "",
+          text3 =
+            index2 === parts.length - 1 && value2 < text.length ? "…" : "";
+        return `${length2 + index2}|${text2}${part}${text3}`;
       })
       .join("\n"),
   };

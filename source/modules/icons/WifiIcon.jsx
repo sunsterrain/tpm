@@ -4,7 +4,7 @@ export function WifiIcon({
   secondaryfill,
   width = "1em",
   height = "1em",
-  ...i
+  ...rest
 }) {
   secondaryfill = secondaryfill || fill;
   return (
@@ -13,7 +13,7 @@ export function WifiIcon({
       width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill={fill}>
         <circle

@@ -1,7 +1,7 @@
 import { ObjectPathPatcher } from "../../ui/ObjectPathPatcher.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import {
-  e7,
+  message_nDSZq,
   exportSectionOptions,
   exportSectionDataGroups,
   ZipBatchWriter,
@@ -24,47 +24,59 @@ import { Trans } from "@lingui/react";
 import { format } from "date-fns";
 import * as ObjectSizeof from "object-sizeof";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import { SettingsDataCalculateButton } from "../../components/buttons/SettingsDataCalculateButton.jsx";
+import { SettingsDataExportButton } from "../../components/buttons/SettingsDataExportButton.jsx";
+import { SettingsDataImportButton } from "../../components/buttons/SettingsDataImportButton.jsx";
+import { SettingsDataDeleteAllButton } from "../../components/buttons/SettingsDataDeleteAllButton.jsx";
+import { SettingsDataImportOpenaiButton } from "../../components/buttons/SettingsDataImportOpenaiButton.jsx";
+import { SettingsDataOpenaiGuideButton } from "../../components/buttons/SettingsDataOpenaiGuideButton.jsx";
+import { SettingsDataExportOptionCheckbox } from "../../components/forms/SettingsDataExportOptionCheckbox.jsx";
+import { SettingsDataDownloadButton } from "../../components/buttons/SettingsDataDownloadButton.jsx";
+import { SettingsDataCopyButton } from "../../components/buttons/SettingsDataCopyButton.jsx";
+import { SettingsDataExportPartLink } from "../../components/links/SettingsDataExportPartLink.jsx";
+import { TextInput } from "../../components/forms/Inputs.jsx";
+import { SettingsDataDeleteConfirmButton } from "../../components/buttons/SettingsDataDeleteConfirmButton.jsx";
 export function renderSettingsDataCalculateButton({
   title,
-  x,
-  eP,
-  g,
-  eD,
-  p,
-  eg,
-  eC,
-  eS,
-  eM,
+  x: value,
+  eP: eP2,
+  g: callback,
+  eD: eD2,
+  p: value2,
+  eg: eg2,
+  eC: eC2,
+  eS: eS2,
+  eM: eM2,
   onImportData,
   i18n,
-  eu,
+  eu: eu2,
   allowImportFromOpenAI,
-  ej,
-  eb,
-  eL,
-  ef,
+  ej: ej2,
+  eb: eb2,
+  eL: eL2,
+  ef: ef2,
   exportSelections,
   setExportSelections,
-  eA,
-  eI,
-  eT,
-  ew,
-  d,
-  ev,
-  eO,
-  ek,
-  e_,
-  ec,
-  ex,
-  em,
+  eA: eA2,
+  eI: eI2,
+  eT: eT2,
+  ew: ew2,
+  d: value3,
+  ev: ev2,
+  eO: eO2,
+  ek: ek2,
+  e_: e_2,
+  ec: ec2,
+  ex: ex2,
+  em: em2,
   clearAllLocalData,
-  eE,
+  eE: eE2,
   onViewArchivedChats,
 }) {
   return (
     <div>
       {title ? <h3 className="text-xl font-bold mb-4">{title}</h3> : null}
-      {x ? (
+      {value ? (
         <div
           className="mb-4"
           dangerouslySetInnerHTML={{
@@ -73,212 +85,218 @@ export function renderSettingsDataCalculateButton({
                 id: "tdX-tp",
               }) +
               " " +
-              eP.join(", "),
+              eP2.join(", "),
           }}
         />
       ) : (
-        <button
-          data-element-id="settings-data-calculate-button"
+        <SettingsDataCalculateButton
           onClick={() => {
-            g(true);
+            callback(true);
             setTimeout(() => {
-              eD();
+              eD2();
             }, 500);
           }}
-          className="text-blue-500 font-semibold hover:underline inline-flex items-center justify-start gap-2 disabled:text-gray-500 disabled:hover:no-underline"
-          disabled={p}
+          disabled={value2}
         >
-          {p ? <LoadingSpinner /> : <span>→</span>}
+          {value2 ? <LoadingSpinner /> : <span>→</span>}
           <span>
             <Trans id="k4hw1m" />
           </span>
-        </button>
+        </SettingsDataCalculateButton>
       )}
       <div className="my-4 flex items-center flex-wrap gap-2">
-        <button
-          data-element-id="settings-data-export-button"
-          onClick={() => eg((e) => !e)}
+        <SettingsDataExportButton
+          onClick={() => eg2((value4) => !value4)}
           type="button"
-          className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
-          disabled={eC}
+          disabled={eC2}
         >
           <OpenInNewIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="GS-Mus" />
           </span>
-        </button>
-        <button
-          data-element-id="settings-data-import-button"
+        </SettingsDataExportButton>
+        <SettingsDataImportButton
           type="button"
           onClick={() => {
-            let e = document.createElement("input");
-            e.type = "file";
-            e.accept = ["application/json", "application/zip"];
-            e.onchange = async (e) => {
-              let t = e.target.files[0];
-              if (t) {
-                eS(true);
-                eM("");
+            let element = document.createElement("input");
+            element.type = "file";
+            element.accept = ["application/json", "application/zip"];
+            element.onchange = async (event) => {
+              let value4 = event.target.files[0];
+              if (value4) {
+                eS2(true);
+                eM2("");
                 try {
-                  if (t.name.endsWith(".zip") || "application/zip" === t.type) {
-                    let e = await readZipEntryAsString(t, "data.json");
+                  if (
+                    value4.name.endsWith(".zip") ||
+                    "application/zip" === value4.type
+                  ) {
+                    let zipEntryAsString = await readZipEntryAsString(
+                      value4,
+                      "data.json",
+                    );
                     try {
-                      let s = JSON.parse(e);
-                      if (s.data?.chats?.chunks) {
-                        let e = [];
-                        for (let a of s.data.chats.chunks) {
-                          let s = await readZipEntryAsString(t, a);
+                      let parsed = JSON.parse(zipEntryAsString);
+                      if (parsed.data?.chats?.chunks) {
+                        let items = [];
+                        for (let item of parsed.data.chats.chunks) {
+                          let zipEntryAsString2 = await readZipEntryAsString(
+                            value4,
+                            item,
+                          );
                           try {
-                            let t = JSON.parse(s);
-                            Array.isArray(t)
-                              ? e.push(...t)
+                            let parsed2 = JSON.parse(zipEntryAsString2);
+                            Array.isArray(parsed2)
+                              ? items.push(...parsed2)
                               : console.warn(
                                   "Invalid chunk data, expected array:",
-                                  t,
+                                  parsed2,
                                 );
                           } catch (error) {
                             console.error(
                               "Failed to parse chunk JSON:",
                               error,
-                              a,
+                              item,
                             );
                           }
                         }
-                        s.data.chats = e;
+                        parsed.data.chats = items;
                       }
                       onImportData({
-                        success: s,
-                        attachmentsFile: t,
+                        success: parsed,
+                        attachmentsFile: value4,
                       });
                     } catch (error) {
                       console.error("import error", error);
-                      eM(i18n._(e7));
+                      eM2(i18n._(message_nDSZq));
                     }
                   } else {
                     let fileReader = new FileReader();
-                    fileReader.onload = (e) => {
-                      let result = e.target.result;
+                    fileReader.onload = (event2) => {
+                      let result = event2.target.result;
                       try {
-                        let e = JSON.parse(result);
+                        let parsed = JSON.parse(result);
                         onImportData({
-                          success: e,
+                          success: parsed,
                         });
                       } catch (error) {
                         console.error(error);
-                        eM(i18n._(e7));
+                        eM2(i18n._(message_nDSZq));
                       } finally {
-                        eS(false);
+                        eS2(false);
                       }
                     };
-                    fileReader.readAsText(t);
+                    fileReader.readAsText(value4);
                     return;
                   }
                 } catch (error) {
                   console.error(error);
-                  eM(i18n._(e7));
+                  eM2(i18n._(message_nDSZq));
                 } finally {
-                  eS(false);
+                  eS2(false);
                 }
               }
             };
-            e.click();
+            element.click();
           }}
-          className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
-          disabled={eC}
+          disabled={eC2}
         >
           <ImportIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="l3s5ri" />
           </span>
-        </button>
-        <button
-          data-element-id="settings-data-delete-all-button"
+        </SettingsDataImportButton>
+        <SettingsDataDeleteAllButton
           type="button"
-          onClick={() => eu(true)}
-          className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
-          disabled={eC}
+          onClick={() => eu2(true)}
+          disabled={eC2}
         >
           <ServerIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="mP_ptm" />
           </span>
-        </button>
+        </SettingsDataDeleteAllButton>
         {allowImportFromOpenAI ? (
           <div className="w-full flex items-center gap-2 flex-wrap">
-            <button
-              data-element-id="settings-data-import-openai-button"
+            <SettingsDataImportOpenaiButton
               type="button"
               onClick={() => {
-                let e = document.createElement("input");
-                e.type = "file";
-                e.accept = "application/json";
-                e.onchange = (e) => {
-                  let t = e.target.files[0];
-                  if (!t) return;
-                  eS(true);
-                  eM("");
+                let element = document.createElement("input");
+                element.type = "file";
+                element.accept = "application/json";
+                element.onchange = (event) => {
+                  let value4 = event.target.files[0];
+                  if (!value4) return;
+                  eS2(true);
+                  eM2("");
                   let fileReader = new FileReader();
-                  fileReader.onload = (e) => {
-                    let result = e.target.result;
+                  fileReader.onload = (event2) => {
+                    let result = event2.target.result;
                     try {
-                      let e = JSON.parse(result),
-                        { failedChats, validChats } = ((e) => {
-                          if (!e?.length) throw Error("Invalid or empty data");
-                          let t = e.map((e) => {
+                      let parsed = JSON.parse(result),
+                        { failedChats, validChats } = ((items) => {
+                          if (!items?.length)
+                            throw Error("Invalid or empty data");
+                          let mapped = items.map((item) => {
                             try {
-                              let t = [],
-                                s = e.mapping[e.current_node];
+                              let items2 = [],
+                                value5 = item.mapping[item.current_node];
                               do {
-                                let role = s.message.author.role,
-                                  content = s.message.content,
-                                  i = content?.parts
+                                let role = value5.message.author.role,
+                                  content = value5.message.content,
+                                  joined = content?.parts
                                     ?.filter(Boolean)
                                     .join("\n");
-                                if (["user", "assistant"].includes(role) && i) {
-                                  let e = s.message.create_time
-                                      ? new Date(1e3 * s.message.create_time)
+                                if (
+                                  ["user", "assistant"].includes(role) &&
+                                  joined
+                                ) {
+                                  let value6 = value5.message.create_time
+                                      ? new Date(
+                                          1e3 * value5.message.create_time,
+                                        )
                                       : new Date(),
-                                    l = s.update_time
-                                      ? new Date(1e3 * s.update_time)
-                                      : e;
-                                  t.unshift({
-                                    id: s.id,
+                                    value7 = value5.update_time
+                                      ? new Date(1e3 * value5.update_time)
+                                      : value6;
+                                  items2.unshift({
+                                    id: value5.id,
                                     role,
-                                    content: i,
-                                    createdAt: e,
-                                    updatedAt: l,
+                                    content: joined,
+                                    createdAt: value6,
+                                    updatedAt: value7,
                                   });
                                 }
-                                s = e.mapping[s.parent];
-                              } while (s.parent);
+                                value5 = item.mapping[value5.parent];
+                              } while (value5.parent);
                               return {
-                                chatID: e.id,
-                                chatTitle: e.title,
-                                createdAt: new Date(1e3 * e.create_time),
+                                chatID: item.id,
+                                chatTitle: item.title,
+                                createdAt: new Date(1e3 * item.create_time),
                                 updatedAt: new Date(
-                                  1e3 * (e.update_time || e.create_time),
+                                  1e3 * (item.update_time || item.create_time),
                                 ),
-                                messages: t,
+                                messages: items2,
                               };
                             } catch (error) {
                               console.error(
                                 "import from openai failed:",
                                 error,
-                                e,
+                                item,
                               );
                               return {
                                 failed: true,
-                                item: e,
+                                item: item,
                               };
                             }
                           });
                           return {
-                            failedChats: t
-                              .filter((e) => e.failed)
-                              .map((e) => e.item),
-                            validChats: t.filter((e) => !e.failed),
+                            failedChats: mapped
+                              .filter((item) => item.failed)
+                              .map((item) => item.item),
+                            validChats: mapped.filter((item) => !item.failed),
                           };
-                        })(e);
+                        })(parsed);
                       onImportData({
                         success: {
                           data: {
@@ -289,34 +307,31 @@ export function renderSettingsDataCalculateButton({
                       });
                     } catch (error) {
                       console.error(error);
-                      eM(i18n._(e7));
+                      eM2(i18n._(message_nDSZq));
                     } finally {
-                      eS(false);
+                      eS2(false);
                     }
                   };
-                  fileReader.readAsText(t);
+                  fileReader.readAsText(value4);
                 };
-                e.click();
+                element.click();
               }}
-              className="inline-flex whitespace-nowrap items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
-              disabled={eC}
+              disabled={eC2}
             >
               <ImportIcon className="w-4 h-4 me-2" />
               <span>
                 <Trans id="-wwQdk" />
               </span>
-            </button>
-            <button
-              data-element-id="settings-data-openai-guide-button"
-              onClick={() => ej((e) => !e)}
-              className="text-blue-500 hover:text-blue-700 text-center"
+            </SettingsDataImportOpenaiButton>
+            <SettingsDataOpenaiGuideButton
+              onClick={() => ej2((value4) => !value4)}
             >
               <Trans id="IHD_ra" />
-            </button>
+            </SettingsDataOpenaiGuideButton>
           </div>
         ) : null}
       </div>
-      {eb && (
+      {eb2 && (
         <div className="my-4">
           <h3 className="font-bold">
             <Trans id="7ONgDR" />
@@ -328,119 +343,130 @@ export function renderSettingsDataCalculateButton({
           </div>
         </div>
       )}
-      {eC && eL ? <div className="my-2 text-sm text-blue-500">{eL}</div> : null}
-      {ef && (
+      {eC2 && eL2 ? (
+        <div className="my-2 text-sm text-blue-500">{eL2}</div>
+      ) : null}
+      {ef2 && (
         <div className="my-4">
           <h3 className="font-bold">
             <Trans id="iTDzyV" />
           </h3>
           <div className="mt-2 w-full grid grid-cols-1 xs:grid-cols-2 gap-x-6 gap-y-2">
-            {exportSectionOptions.map((e) => (
-              <label className="flex items-center space-x-2" key={e.id}>
-                <input
-                  data-element-id="settings-data-export-option-checkbox"
-                  data-element-key={e.id}
+            {exportSectionOptions.map((exportSectionOption) => (
+              <label
+                className="flex items-center space-x-2"
+                key={exportSectionOption.id}
+              >
+                <SettingsDataExportOptionCheckbox
+                  data-element-key={exportSectionOption.id}
                   type="checkbox"
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 disabled:bg-gray-400 disabled:cursor-default disabled:hover:bg-gray-400"
-                  checked={exportSelections[e.id] ?? false}
+                  checked={exportSelections[exportSectionOption.id] ?? false}
                   onChange={() => {
-                    var t;
-                    t = e.id;
+                    var id;
+                    id = exportSectionOption.id;
                     return void setExportSelections({
                       ...exportSelections,
-                      [t]: !(exportSelections[t] ?? true),
+                      [id]: !(exportSelections[id] ?? true),
                     });
                   }}
-                  disabled={eC}
+                  disabled={eC2}
                 />
-                <span>{e.label}</span>
+                <span>{exportSectionOption.label}</span>
               </label>
             ))}
           </div>
-          <button
-            data-element-id="settings-data-download-button"
+          <SettingsDataDownloadButton
             onClick={() => {
-              eS(true);
-              eA([]);
-              eM("");
-              eI(
+              eS2(true);
+              eA2([]);
+              eM2("");
+              eI2(
                 CoreI18n._({
                   id: "lWjDDe",
                 }),
               );
               setTimeout(async () => {
                 try {
-                  let e = await eT(),
-                    t = {};
-                  exportSectionDataGroups.forEach((s) => {
-                    exportSelections[s.section] &&
-                      s.data.forEach((s) => {
-                        t[s] = e[s];
+                  let eT2Result = await eT2(),
+                    record = {};
+                  exportSectionDataGroups.forEach((exportSectionDataGroup) => {
+                    exportSelections[exportSectionDataGroup.section] &&
+                      exportSectionDataGroup.data.forEach((item) => {
+                        record[item] = eT2Result[item];
                       });
                   });
                   if (
-                    !Object.keys(t).some((e) =>
-                      Array.isArray(t[e]) ? t[e].length > 0 : !!t[e],
+                    !Object.keys(record).some((item) =>
+                      Array.isArray(record[item])
+                        ? record[item].length > 0
+                        : !!record[item],
                     )
                   )
-                    return void eM(
+                    return void eM2(
                       CoreI18n._({
                         id: "Amd0C9",
                       }),
                     );
-                  let s = {
-                    data: t,
+                  let value4 = {
+                    data: record,
                   };
-                  if (IS_TYPINGMIND_MAC_APP) ew(s);
+                  if (IS_TYPINGMIND_MAC_APP) ew2(value4);
                   else {
                     let date = new Date(),
-                      t =
-                        d.serverHostConfig?.displayBrand === "TypingMind" ||
-                        d.serverHostConfig?.displayBrand === "Typing Mind"
+                      text =
+                        value3.serverHostConfig?.displayBrand ===
+                          "TypingMind" ||
+                        value3.serverHostConfig?.displayBrand === "Typing Mind"
                           ? "_typingmind"
-                          : d.serverHostConfig?.subdomain
-                            ? "_" + d.serverHostConfig?.subdomain
+                          : value3.serverHostConfig?.subdomain
+                            ? "_" + value3.serverHostConfig?.subdomain
                             : "",
-                      a = `${format(date, "yyyyMMdd_HHmmss")}${t}_export.zip`,
-                      l = new ZipBatchWriter();
+                      text2 = `${format(date, "yyyyMMdd_HHmmss")}${text}_export.zip`,
+                      zipBatchWriter = new ZipBatchWriter();
                     if (exportSelections.attachments) {
-                      for (let e of (eI(
+                      for (let item of (eI2(
                         CoreI18n._({
                           id: "HSySZo",
                         }),
                       ),
                       await getAllBlobIDs()))
-                        l.queueFile(
-                          `attachments/${e}.blob`,
-                          async () => await getBlob(e),
+                        zipBatchWriter.queueFile(
+                          `attachments/${item}.blob`,
+                          async () => await getBlob(item),
                         );
-                      let e = await collectBlobEntries(s.data);
-                      for (let t = 0; t < e.length; t += 10) {
-                        let a = e.length;
-                        eI(
+                      let blobEntries = await collectBlobEntries(value4.data);
+                      for (
+                        let index = 0;
+                        index < blobEntries.length;
+                        index += 10
+                      ) {
+                        let length = blobEntries.length;
+                        eI2(
                           CoreI18n._({
                             id: "EZadyq",
                             values: {
-                              batchStart: t,
-                              syncedAttachmentCount: a,
+                              batchStart: index,
+                              syncedAttachmentCount: length,
                             },
                           }),
                         );
-                        let i = e.slice(t, t + 10);
+                        let sliced = blobEntries.slice(index, index + 10);
                         await Promise.all(
-                          i.map(async (e) => {
-                            if (!e.sync?.url)
+                          sliced.map(async (item) => {
+                            if (!item.sync?.url)
                               return void console.warn(
                                 "Skipping synced attachment export because access URL is missing:",
-                                e,
+                                item,
                               );
                             try {
-                              let t = await fetchPresignedBlob(e.sync.url),
-                                { localBlobID, metadata, blobPaths } = e;
-                              for (let e of blobPaths)
+                              let presignedBlob = await fetchPresignedBlob(
+                                  item.sync.url,
+                                ),
+                                { localBlobID, metadata, blobPaths } = item;
+                              for (let blobPath of blobPaths)
                                 ObjectPathPatcher({
-                                  object: s.data,
-                                  path: e,
+                                  object: value4.data,
+                                  path: blobPath,
                                   patch: () => ({
                                     metadata: {
                                       ...(metadata || {}),
@@ -449,19 +475,19 @@ export function renderSettingsDataCalculateButton({
                                     sync: null,
                                   }),
                                 });
-                              l.queueFile(
-                                `attachments/${e.localBlobID}.blob`,
-                                async () => t,
+                              zipBatchWriter.queueFile(
+                                `attachments/${item.localBlobID}.blob`,
+                                async () => presignedBlob,
                                 {
                                   mimeType:
-                                    e.metadata?.type ||
+                                    item.metadata?.type ||
                                     "application/octet-stream",
                                 },
                               );
                             } catch (error) {
                               console.warn(
                                 "Skipping synced attachment export because download failed:",
-                                e,
+                                item,
                                 error,
                               );
                             }
@@ -469,55 +495,59 @@ export function renderSettingsDataCalculateButton({
                         );
                       }
                     }
-                    if (Array.isArray(s.data.chats)) {
-                      let e = ((
-                        e,
+                    if (Array.isArray(value4.data.chats)) {
+                      let items = ((
+                        value5,
                         { chunkSize = 500, maxJSONSize = 0x6400000 } = {},
                       ) => {
-                        if (!Array.isArray(e) || 0 === e.length) return e;
-                        let a = [],
-                          l = 0;
-                        for (; l < e.length; ) {
-                          let i = Math.min(l + chunkSize, e.length),
-                            n = e.slice(l, i),
-                            r = (0, ObjectSizeof.default)(n);
-                          for (; r > maxJSONSize && n.length > 1; ) {
-                            i = l + Math.floor(n.length / 2);
-                            n = e.slice(l, i);
-                            r = (0, ObjectSizeof.default)(n);
+                        if (!Array.isArray(value5) || 0 === value5.length)
+                          return value5;
+                        let items2 = [],
+                          number = 0;
+                        for (; number < value5.length; ) {
+                          let value6 = Math.min(
+                              number + chunkSize,
+                              value5.length,
+                            ),
+                            sliced = value5.slice(number, value6),
+                            value7 = (0, ObjectSizeof.default)(sliced);
+                          for (; value7 > maxJSONSize && sliced.length > 1; ) {
+                            value6 = number + Math.floor(sliced.length / 2);
+                            sliced = value5.slice(number, value6);
+                            value7 = (0, ObjectSizeof.default)(sliced);
                           }
-                          r > maxJSONSize &&
-                            1 === n.length &&
+                          value7 > maxJSONSize &&
+                            1 === sliced.length &&
                             console.warn(
-                              `Single item at index ${l} exceeds size limit (${r} bytes)`,
+                              `Single item at index ${number} exceeds size limit (${value7} bytes)`,
                             );
-                          a.push(n);
-                          l = i;
+                          items2.push(sliced);
+                          number = value6;
                         }
-                        return a;
-                      })(s.data.chats);
-                      if (e.length > 1) {
-                        s.data.chats = {
+                        return items2;
+                      })(value4.data.chats);
+                      if (items.length > 1) {
+                        value4.data.chats = {
                           chunks: [],
                         };
-                        e.forEach((e, t) => {
-                          let a = `chunks/chats_part_${t + 1}.json`;
-                          l.queueFile(a, async () =>
-                            JSON.stringify(e, null, 2),
+                        items.forEach((item, index) => {
+                          let text3 = `chunks/chats_part_${index + 1}.json`;
+                          zipBatchWriter.queueFile(text3, async () =>
+                            JSON.stringify(item, null, 2),
                           );
-                          s.data.chats.chunks.push(a);
+                          value4.data.chats.chunks.push(text3);
                         });
                       }
                     }
-                    l.queueFile("data.json", async () =>
-                      JSON.stringify(s, null, 2),
+                    zipBatchWriter.queueFile("data.json", async () =>
+                      JSON.stringify(value4, null, 2),
                     );
-                    await l.download({
-                      filename: a,
-                      onProgress: (e) => {
-                        let { processed, total, percentage } = e;
-                        "processing" === e.phase
-                          ? eI(
+                    await zipBatchWriter.download({
+                      filename: text2,
+                      onProgress: (value5) => {
+                        let { processed, total, percentage } = value5;
+                        "processing" === value5.phase
+                          ? eI2(
                               CoreI18n._({
                                 id: "C8nTYz",
                                 values: {
@@ -526,7 +556,7 @@ export function renderSettingsDataCalculateButton({
                                 },
                               }),
                             )
-                          : eI(
+                          : eI2(
                               CoreI18n._({
                                 id: "9SHEAF",
                                 values: {
@@ -539,41 +569,38 @@ export function renderSettingsDataCalculateButton({
                   }
                 } catch (error) {
                   console.error(error);
-                  eM(i18n._(e7));
+                  eM2(i18n._(message_nDSZq));
                 } finally {
-                  eI("");
-                  eS(false);
+                  eI2("");
+                  eS2(false);
                 }
               }, 100);
             }}
             type="button"
-            className="mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
-            disabled={eC}
+            disabled={eC2}
           >
             <SaveDownloadIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="IFNYKF" />
             </span>
-          </button>
-          {ev ? (
+          </SettingsDataDownloadButton>
+          {ev2 ? (
             <div className="mt-4">
               <div className="text-red-500">
                 <Trans id="oyye2v" />
               </div>
               <div className="mt-1">
-                <button
-                  data-element-id="settings-data-copy-button"
-                  className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
+                <SettingsDataCopyButton
                   onClick={() => {
                     navigator.clipboard.writeText(
-                      (0, FastJsonStableStringify.default)(ev, {
+                      (0, FastJsonStableStringify.default)(ev2, {
                         space: 2,
                       }),
                     );
-                    eO(true);
+                    eO2(true);
                   }}
                 >
-                  {ek ? (
+                  {ek2 ? (
                     <span>
                       <Trans id="PiH3UR" />
                     </span>
@@ -582,40 +609,38 @@ export function renderSettingsDataCalculateButton({
                       <Trans id="CI0KMI" />
                     </span>
                   )}
-                </button>
+                </SettingsDataCopyButton>
               </div>
             </div>
           ) : null}
         </div>
       )}
-      {e_.length ? (
+      {e_2.length ? (
         <div>
           <h3 className="font-bold text-orange-500">
             <Trans id="MggrI5" />
           </h3>
           <ul className="mt-2 space-y-2">
-            {e_.map(({ url, fileName }, l) => (
+            {e_2.map(({ url, fileName }, index) => (
               <li key={url}>
-                <a
-                  data-element-id="settings-data-export-part-link"
+                <SettingsDataExportPartLink
                   data-element-key={fileName}
                   href={url}
                   download={fileName}
-                  className="text-blue-500 hover:text-blue-700 hover:underline"
                 >
                   <Trans
                     id="Dr0LZI"
                     values={{
-                      0: l + 1,
+                      0: index + 1,
                     }}
                   />
-                </a>
+                </SettingsDataExportPartLink>
               </li>
             ))}
           </ul>
         </div>
       ) : null}
-      {ec ? (
+      {ec2 ? (
         <div className="my-4">
           <div className="text-sm text-red-500 my-4">
             <Trans
@@ -626,38 +651,35 @@ export function renderSettingsDataCalculateButton({
             />
           </div>
           <div className="my-2">
-            <input
+            <TextInput
               data-element-id="settings-data-delete-confirm-input"
               type="text"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"
               placeholder={CoreI18n._({
                 id: "lK8-TC",
                 values: {
                   DELETE_ALL_CONFIRM_TEXT: e3,
                 },
               })}
-              value={ex}
-              onChange={(e) => em(e.target.value)}
+              value={ex2}
+              onChange={(event) => em2(event.target.value)}
             />
           </div>
-          <button
-            data-element-id="settings-data-delete-confirm-button"
+          <SettingsDataDeleteConfirmButton
             type="button"
             onClick={async () => {
               await clearAllLocalData();
               window.location.reload();
             }}
-            className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
-            disabled={ex !== e3}
+            disabled={ex2 !== e3}
           >
             <ServerIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="lcqFCW" />
             </span>
-          </button>
+          </SettingsDataDeleteConfirmButton>
         </div>
       ) : null}
-      {eE && <div className="text-red-500 my-4">{eE}</div>}
+      {eE2 && <div className="text-red-500 my-4">{eE2}</div>}
       {onViewArchivedChats ? (
         <SettingsArchivedChatsViewButtonView
           onViewArchivedChats={onViewArchivedChats}

@@ -65,18 +65,25 @@ function StorageBreakdownLimitUsageBytesView({
   limitUsageBytes,
   syncLoading,
 }) {
-  let l = Object.values(storageBreakdown).reduce((e, t) => e + t, 0),
-    n = limitUsageBytes > 0 ? (l / limitUsageBytes) * 100 : 0;
+  let total = Object.values(storageBreakdown).reduce(
+      (accumulator, item) => accumulator + item,
+      0,
+    ),
+    number = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
   return (
     <div className={JoinClassNames(syncLoading ? "opacity-50" : "", "w-full")}>
       <div className="w-full h-2.5 bg-white ring-1 ring-inset ring-slate-200 dark:ring-white/10 dark:bg-white/20 rounded-lg overflow-hidden">
         <div
           className={JoinClassNames(
-            n > 90 ? "bg-red-500" : n > 60 ? "bg-yellow-500" : "bg-green-500",
+            number > 90
+              ? "bg-red-500"
+              : number > 60
+                ? "bg-yellow-500"
+                : "bg-green-500",
             "h-full rounded-lg",
           )}
           style={{
-            width: `${Math.min(n, 100)}%`,
+            width: `${Math.min(number, 100)}%`,
           }}
         />
       </div>
@@ -87,7 +94,7 @@ function RobotChatIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -96,7 +103,7 @@ function RobotChatIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -121,7 +128,7 @@ function StackedDocumentsIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -130,7 +137,7 @@ function StackedDocumentsIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -149,14 +156,14 @@ function ChatBubbleDotsIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
       className={className}
       width={width}
       height={height}
-      {...l}
+      {...rest}
       viewBox="0 0 18 18"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -172,7 +179,7 @@ function BookmarkBookIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -181,7 +188,7 @@ function BookmarkBookIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <path
         d="M12.75 1H5.25C3.733 1 2.5 2.233 2.5 3.75V14.25C2.5 15.767 3.733 17 5.25 17H12.75C14.267 17 15.5 15.767 15.5 14.25V3.75C15.5 2.233 14.267 1 12.75 1ZM6 15.5H5.25C4.561 15.5 4 14.939 4 14.25V3.75C4 3.061 4.561 2.5 5.25 2.5H6V15.5ZM13 6.5C13 6.702 12.878 6.885 12.691 6.962C12.629 6.988 12.564 7 12.5 7C12.37 7 12.242 6.949 12.146 6.854L11 5.708L9.854 6.854C9.71 6.997 9.496 7.041 9.309 6.962C9.122 6.885 9 6.702 9 6.5V2.5H13V6.5Z"
@@ -194,7 +201,7 @@ function WarningTriangleIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -203,7 +210,7 @@ function WarningTriangleIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -215,7 +222,7 @@ function WarningTriangleIcon({
   );
 }
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let O = {
+let options = {
   day: {
     id: "jhzPKy",
   },
@@ -290,9 +297,9 @@ let planIntervalPerLabels = {
 };
 function handleI18nInterval({ i18n, interval, count = 1 }) {
   if (!interval) return "";
-  let a = O[interval];
-  return a
-    ? ` ${i18n._(a, {
+  let option = options[interval];
+  return option
+    ? ` ${i18n._(option, {
         count,
       })}`
     : 1 === count
@@ -300,11 +307,11 @@ function handleI18nInterval({ i18n, interval, count = 1 }) {
       : ` / ${count} ${interval}s`;
 }
 function translateSubscriptionStatus({ i18n, status }) {
-  let s = _[status];
-  return s ? i18n._(s) : status;
+  let value = _[status];
+  return value ? i18n._(value) : status;
 }
-function resolveI18nLocale(e) {
-  return resolveLocaleAlias(e.locale);
+function resolveI18nLocale(value) {
+  return resolveLocaleAlias(value.locale);
 }
 import "./AccountParts/CloudSyncSettings.jsx";
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
@@ -313,7 +320,7 @@ function DoubleChevronLeftIcon({
   mirrorInRtl = true,
   width = "18px",
   height = "18px",
-  ...i
+  ...rest
 }) {
   return (
     <svg
@@ -322,7 +329,7 @@ function DoubleChevronLeftIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -350,7 +357,7 @@ function DoubleChevronRightIcon({
   mirrorInRtl = true,
   width = "18px",
   height = "18px",
-  ...i
+  ...rest
 }) {
   return (
     <svg
@@ -359,7 +366,7 @@ function DoubleChevronRightIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -379,7 +386,7 @@ let FillSecondaryfillView = function ({
   secondaryfill,
   width = "1em",
   height = "1em",
-  ...i
+  ...rest
 }) {
   secondaryfill = secondaryfill || fill;
   return (
@@ -388,7 +395,7 @@ let FillSecondaryfillView = function ({
       width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill={fill}>
         <path
@@ -412,7 +419,7 @@ let FillSecondaryfillView = function ({
   );
 };
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
-let es = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 let defaultCloudFilesSection = "chat";
@@ -421,7 +428,7 @@ function SignOutIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -430,7 +437,7 @@ function SignOutIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -464,7 +471,12 @@ function SignOutIcon({
     </svg>
   );
 }
-function RocketIcon({ className = "", width = "18px", height = "18px", ...l }) {
+function RocketIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -472,7 +484,7 @@ function RocketIcon({ className = "", width = "18px", height = "18px", ...l }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -519,37 +531,37 @@ function RocketIcon({ className = "", width = "18px", height = "18px", ...l }) {
     </svg>
   );
 }
-let eh = {
+let messageFWsBTs2 = {
   id: "fWsBTs",
 };
-let ef = {
+let messageWR9573 = {
   id: "WR9573",
 };
-let ep = {
+let messageB5sUkO = {
   id: "b5sUkO",
 };
 import { CloudStorageTitleButtonView } from "./AccountParts/CloudStorageTitleButtonView.jsx";
-let ew = {
+let messageFWsBTs3 = {
   id: "fWsBTs",
 };
-function formatPaddleAmount(e, t) {
-  let s = (Number(e) / 100).toFixed(2);
-  return `${t || "USD"} ${s}`;
+function formatPaddleAmount(value, value2) {
+  let fixed = (Number(value) / 100).toFixed(2);
+  return `${value2 || "USD"} ${fixed}`;
 }
 import "./AccountParts/CloudSubscription.jsx";
-let eC = {
+let messageFWsBTs4 = {
   id: "fWsBTs",
 };
-function formatStripeAmount(e, t) {
-  let s = (Number(e) / 100).toFixed(2);
-  return `${(t || "USD").toUpperCase()} ${s}`;
+function formatStripeAmount(value, value2) {
+  let fixed = (Number(value) / 100).toFixed(2);
+  return `${(value2 || "USD").toUpperCase()} ${fixed}`;
 }
-function getCloudStoragePlanName(e) {
-  return CLOUD_STORAGE_1GB_PRODUCT_IDS.includes(e)
+function getCloudStoragePlanName(value) {
+  return CLOUD_STORAGE_1GB_PRODUCT_IDS.includes(value)
     ? CoreI18n._({
         id: "8Y3p3U",
       })
-    : CLOUD_STORAGE_5GB_PRODUCT_IDS.includes(e)
+    : CLOUD_STORAGE_5GB_PRODUCT_IDS.includes(value)
       ? CoreI18n._({
           id: "cZ63sX",
         })
@@ -557,19 +569,19 @@ function getCloudStoragePlanName(e) {
           id: "Ef7StM",
         });
 }
-function e_(e) {
-  return e?.price?.product || e?.plan?.product || null;
+function getSubscriptionItemProduct(value) {
+  return value?.price?.product || value?.plan?.product || null;
 }
-function getSubscriptionItemAmount(e) {
-  return Number(e?.price?.unit_amount ?? e?.plan?.amount ?? 0);
+function getSubscriptionItemAmount(value) {
+  return Number(value?.price?.unit_amount ?? value?.plan?.amount ?? 0);
 }
-function getSubscriptionItemCurrency(e) {
-  return e?.price?.currency || e?.plan?.currency || null;
+function getSubscriptionItemCurrency(value) {
+  return value?.price?.currency || value?.plan?.currency || null;
 }
 import "./AccountParts/CloudSyncStripeSubscriptionItemView.jsx";
 import { createAccountView } from "./AccountParts/AccountView.jsx";
 let AccountView = createAccountView();
-let eT = {
+let messageFWsBTs5 = {
   id: "fWsBTs",
 };
 import "./AccountParts/DeleteCloudSyncAccountDialogView.jsx";
@@ -652,7 +664,7 @@ let syncOptionSections = [
 ];
 import "./AccountParts/SettingsSyncOptionCheckboxView.jsx";
 import "./AccountParts/SettingsCloudAccountSyncButtonView.jsx";
-function AccountView2(e) {
+function AccountView2(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -667,9 +679,9 @@ function AccountView2(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function AccountView3(e) {
+function AccountView3(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -684,9 +696,9 @@ function AccountView3(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function KeyIcon(e) {
+function KeyIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -701,9 +713,9 @@ function KeyIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function CheckCircleIcon(e) {
+function CheckCircleIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -718,9 +730,9 @@ function CheckCircleIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function XSocialIcon(e) {
+function XSocialIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -735,10 +747,15 @@ function XSocialIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 import "./AccountParts/TextIsDisabledView.jsx";
-function MailIcon({ className = "", width = "18px", height = "18px", ...l }) {
+function MailIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -746,7 +763,7 @@ function MailIcon({ className = "", width = "18px", height = "18px", ...l }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -775,7 +792,12 @@ function MailIcon({ className = "", width = "18px", height = "18px", ...l }) {
     </svg>
   );
 }
-function GiftIcon({ className = "", width = "18px", height = "18px", ...l }) {
+function GiftIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -783,7 +805,7 @@ function GiftIcon({ className = "", width = "18px", height = "18px", ...l }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <path
         fillRule="evenodd"
@@ -802,17 +824,17 @@ function GiftIcon({ className = "", width = "18px", height = "18px", ...l }) {
     </svg>
   );
 }
-function eJ() {
+function callback() {
   return "u" > typeof window;
 }
-function eY() {
-  return (eJ() ? window.vam : "production") || "production";
+function callback2() {
+  return (callback() ? window.vam : "production") || "production";
 }
-function eX() {
-  return "production" === eY();
+function callback3() {
+  return "production" === callback2();
 }
 var ChatStorageSection2 = ChatStorageSection2Import;
-let e2 = {
+let record = {
   "show-landing-page": "a0",
   "show-pricing-page": "a1",
   "license-purchased": "a2",
@@ -845,145 +867,154 @@ let e2 = {
   "sidebar-buttons": "c9",
   "marketing-arrival": "d0",
 };
-let e5 = {
+let record2 = {
   data: "d",
   client: "t",
   origin: "o",
   path: "h",
   referrer: "f",
 };
-Object.fromEntries(Object.entries(e2).map(([e, t]) => [t, e]));
-Object.fromEntries(Object.entries(e5).map(([e, t]) => [t, e]));
-let e4 = (e, t) => {
-  if (null == e || "object" != typeof e) return e;
-  if (Array.isArray(e)) return e.map((e) => e4(e, t));
-  let s = {};
-  for (let [a, l] of Object.entries(e)) s[t[a] || a] = e4(l, t);
-  return s;
+Object.fromEntries(
+  Object.entries(record).map(([value, value2]) => [value2, value]),
+);
+Object.fromEntries(
+  Object.entries(record2).map(([value, value2]) => [value2, value]),
+);
+let callback4 = (object, value) => {
+  if (null == object || "object" != typeof object) return object;
+  if (Array.isArray(object))
+    return object.map((item) => callback4(item, value));
+  let result = {};
+  for (let [value2, object2] of Object.entries(object))
+    result[value[value2] || value2] = callback4(object2, value);
+  return result;
 };
-let e3 = (e) => {
-  if (!e || "object" != typeof e) return null;
-  let t = e2[e.eventName];
-  if (!t) {
-    e.eventName;
+let helper = (object) => {
+  if (!object || "object" != typeof object) return null;
+  let recordEntry = record[object.eventName];
+  if (!recordEntry) {
+    object.eventName;
     return null;
   }
   return {
-    n: t,
-    p: e4(e.props, e5),
+    n: recordEntry,
+    p: callback4(object.props, record2),
   };
 };
-let e7 = "tm_tracking_client_id";
-let e9 = () => `${getTrackingApiOrigin()}/api/track/event`;
-let e8 = [];
-let te = null;
-let tt = () => {
-  if (te) {
-    clearTimeout(te);
-    te = null;
+let text = "tm_tracking_client_id";
+let callback5 = () => `${getTrackingApiOrigin()}/api/track/event`;
+let items = [];
+let value3 = null;
+let handlePagehide = () => {
+  if (value3) {
+    clearTimeout(value3);
+    value3 = null;
   }
-  if (0 === e8.length) return;
-  let e = e8;
-  e8 = [];
-  let t = (() => {
+  if (0 === items.length) return;
+  let value = items;
+  items = [];
+  let value2 = (() => {
     try {
-      let e = window.localStorage.getItem(e7);
+      let storedValue = window.localStorage.getItem(text);
       if (
-        e &&
+        storedValue &&
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          e,
+          storedValue,
         )
       )
-        return e;
-      let t = uuidv4();
-      window.localStorage.setItem(e7, t);
-      return t;
+        return storedValue;
+      let uuidv4Result = uuidv4();
+      window.localStorage.setItem(text, uuidv4Result);
+      return uuidv4Result;
     } catch {
       return null;
     }
   })();
-  if (!t) return;
-  let s = (({ clientID, events }) => ({
+  if (!value2) return;
+  let value4 = (({ clientID, events }) => ({
     c: clientID,
-    e: (events || []).map(e3).filter(Boolean),
+    e: (events || []).map(helper).filter(Boolean),
   }))({
-    clientID: t,
-    events: e,
+    clientID: value2,
+    events: value,
   });
-  0 !== s.e.length &&
-    ((e) => {
+  0 !== value4.e.length &&
+    ((value5) => {
       try {
-        if (navigator.sendBeacon(e9(), e)) return;
+        if (navigator.sendBeacon(callback5(), value5)) return;
       } catch {}
-      fetch(e9(), {
+      fetch(callback5(), {
         method: "POST",
-        body: e,
+        body: value5,
         keepalive: true,
       }).catch(() => {});
-    })(JSON.stringify(s));
+    })(JSON.stringify(value4));
 };
 if (typeof window !== "undefined") {
-  window.addEventListener("pagehide", tt);
+  window.addEventListener("pagehide", handlePagehide);
   document.addEventListener("visibilitychange", () => {
-    "hidden" === document.visibilityState && tt();
+    "hidden" === document.visibilityState && handlePagehide();
   });
 }
-let trackVercelEvent = (e, t) => {
+let trackVercelEvent = (value, value2) => {
   if (!ChatStorageSection2.f) {
-    !(function (e, t) {
-      var s, a;
-      if (!eJ()) {
-        let e =
+    !(function (value4, value5) {
+      var va2, va3;
+      if (!callback()) {
+        let text2 =
           "[Vercel Web Analytics] Please import `track` from `@vercel/analytics/server` when using this function in a server environment";
-        if (eX()) console.warn(e);
-        else throw Error(e);
+        if (callback3()) console.warn(text2);
+        else throw Error(text2);
         return;
       }
-      if (!t) {
-        null == (s = window.va) ||
-          s.call(window, "event", {
-            name: e,
+      if (!value5) {
+        null == (va2 = window.va) ||
+          va2.call(window, "event", {
+            name: value4,
             options: void 0,
           });
         return;
       }
       try {
-        let s = (function (e, t) {
-          if (!e) return;
-          let s = e,
-            a = [];
-          for (let [l, i] of Object.entries(e))
-            "object" == typeof i &&
-              null !== i &&
-              (t.strip
-                ? (s = (function (e, { [e]: t, ...s }) {
-                    return s;
-                  })(l, s))
-                : a.push(l));
-          if (a.length > 0 && !t.strip)
+        let value6 = (function (record3, value7) {
+          if (!record3) return;
+          let value8 = record3,
+            items2 = [];
+          for (let [value9, object] of Object.entries(record3))
+            "object" == typeof object &&
+              null !== object &&
+              (value7.strip
+                ? (value8 = (function (
+                    value10,
+                    { [value10]: value11, ...rest },
+                  ) {
+                    return rest;
+                  })(value9, value8))
+                : items2.push(value9));
+          if (items2.length > 0 && !value7.strip)
             throw Error(
-              `The following properties are not valid: ${a.join(", ")}. Only strings, numbers, booleans, and null are allowed.`,
+              `The following properties are not valid: ${items2.join(", ")}. Only strings, numbers, booleans, and null are allowed.`,
             );
-          return s;
-        })(t, {
-          strip: eX(),
+          return value8;
+        })(value5, {
+          strip: callback3(),
         });
-        null == (a = window.va) ||
-          a.call(window, "event", {
-            name: e,
-            data: s,
+        null == (va3 = window.va) ||
+          va3.call(window, "event", {
+            name: value4,
+            data: value6,
             options: void 0,
           });
       } catch (error) {
         error instanceof Error &&
-          "development" === eY() &&
+          "development" === callback2() &&
           console.error(error);
       }
-    })(e, t);
-    (e8.push({
-      eventName: e,
+    })(value, value2);
+    (items.push({
+      eventName: value,
       props: {
-        data: t || {},
+        data: value2 || {},
         client: {
           origin: window.location.hostname,
           path: window.location.pathname,
@@ -991,9 +1022,9 @@ let trackVercelEvent = (e, t) => {
         },
       },
     }),
-    e8.length >= 20)
-      ? tt()
-      : te || (te = setTimeout(tt, 500));
+    items.length >= 20)
+      ? handlePagehide()
+      : value3 || (value3 = setTimeout(handlePagehide, 500));
   }
 };
 let referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
@@ -1034,11 +1065,11 @@ function LabelView({ label: label2, value }) {
   );
 }
 import "./AccountParts/SettingsReferralLinkInputView.jsx";
-let tn = {
+let messageFWsBTs6 = {
   id: "fWsBTs",
 };
 import "./AccountParts/SharedLinks.jsx";
-let to = {
+let messageFWsBTs7 = {
   id: "fWsBTs",
 };
 import { CloudSyncTabListView } from "./AccountParts/CloudSyncTabListView.jsx";
@@ -1061,29 +1092,29 @@ export {
   BookmarkBookIcon,
   RobotChatIcon,
   defaultCloudFilesSection,
-  es,
+  messageFWsBTs,
   LoadingSpinnerApi,
   FillSecondaryfillView,
   DoubleChevronLeftIcon,
   DoubleChevronRightIcon,
-  ef,
-  ep,
-  eh,
+  messageWR9573,
+  messageB5sUkO,
+  messageFWsBTs2,
   RocketIcon,
   handleI18nInterval,
-  ew,
+  messageFWsBTs3,
   formatPaddleAmount,
   billingIntervalLabels,
   translateSubscriptionStatus,
   planIntervalLabels,
   planIntervalPerLabels,
   getCloudStoragePlanName,
-  e_,
+  getSubscriptionItemProduct,
   getSubscriptionItemAmount,
   getSubscriptionItemCurrency,
-  eC,
+  messageFWsBTs4,
   formatStripeAmount,
-  eT,
+  messageFWsBTs5,
   AccountView,
   useSyncSettingsEnabledMap,
   useSyncSettingsEnabledMapOpen,
@@ -1098,8 +1129,8 @@ export {
   GiftIcon,
   referralBonusHardCapGB,
   ChatRuntimeContextApi,
-  tn,
-  to,
+  messageFWsBTs6,
+  messageFWsBTs7,
 };
 export { CloudStorageTitleButtonView };
 export { XSocialIcon, CheckCircleIcon, KeyIcon };

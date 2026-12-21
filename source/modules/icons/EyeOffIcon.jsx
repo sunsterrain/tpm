@@ -5,7 +5,7 @@ export function EyeOffIcon({
   secondaryfill,
   width = "1em",
   height = "1em",
-  ...s
+  ...rest
 }) {
   secondaryfill = secondaryfill || fill;
   return (
@@ -14,7 +14,7 @@ export function EyeOffIcon({
       width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...s}
+      {...rest}
     >
       <g fill={fill}>
         <path

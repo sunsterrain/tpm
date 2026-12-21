@@ -3,7 +3,7 @@ export function ChevronDownIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...o
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ export function ChevronDownIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <path

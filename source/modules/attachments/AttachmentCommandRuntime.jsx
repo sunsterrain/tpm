@@ -12,23 +12,23 @@ import { ATTACHMENT_COMMANDS } from "../state/ApplicationConstants.jsx";
 import { toAttachmentReference } from "../chat/AttachmentReferenceResolver.jsx";
 import { isImageMimeTypeSupported } from "../providers/ModelImageMimeSupport.jsx";
 class AttachmentCommandError extends Error {}
-let g = ({ value, allowed, name }) => {
+let callback = ({ value, allowed, name }) => {
     if (!value || "object" != typeof value || Array.isArray(value))
       throw new AttachmentCommandError(`${name} must be an object.`);
-    let u = Object.keys(value).filter((o) => !allowed.includes(o));
-    if (u.length)
+    let filtered = Object.keys(value).filter((item) => !allowed.includes(item));
+    if (filtered.length)
       throw new AttachmentCommandError(
-        `Unexpected ${name}: ${u.join(", ")}. Allowed: ${allowed.join(", ")}.`,
+        `Unexpected ${name}: ${filtered.join(", ")}. Allowed: ${allowed.join(", ")}.`,
       );
   },
-  f = {
+  options = {
     [ATTACHMENT_COMMANDS.GET_URL]: "Get download link",
     [ATTACHMENT_COMMANDS.READ]: "Read file",
     [ATTACHMENT_COMMANDS.READ_LINES]: "Read file lines",
     [ATTACHMENT_COMMANDS.GREP]: "Search file",
     [ATTACHMENT_COMMANDS.HELP]: "Help",
   },
-  y = `Pass the file's id from <CHAT_ATTACHMENTS> as attachmentID (not needed for help).
+  text = `Pass the file's id from <CHAT_ATTACHMENTS> as attachmentID (not needed for help).
 - read: preview of the file. Text previews contain up to ${MAX_TEXT_RANGE_LINES} lines; images and PDFs may come as native media. Attachments are immutable: the same attachmentID always has the same content. Reuse an earlier read result for that attachmentID if it is still in context; only call read again if the earlier result is no longer available.
 - read_lines: readLinesParams.startLine and endLine (1-based, inclusive) select any range of the extracted text. Optional startColumn (1-based UTF-16 offset within startLine) continues a long line.
 - grep: grepParams.pattern is a case-sensitive literal string, not a regular expression (one line, up to 1,000 characters). Optional startLine and endLine limit the search. Returns up to 50 excerpts containing matches.
@@ -51,25 +51,25 @@ Search with grep first, then read relevant ranges with read_lines.`,
     });
   },
   handleAttachmentModelInfo = async ({ attachment, modelInfo }) => {
-    let l = (({ attachment: o, modelInfo: s }) => {
-      let l = o.metadata?.name || o.id;
-      return "tm_text_file" === o.type ||
-        Object.values(DOCUMENT_FILE_FORMAT).includes(getFileFormat(o))
+    let value = (({ attachment: attachment2, modelInfo: modelInfo2 }) => {
+      let name = attachment2.metadata?.name || attachment2.id;
+      return "tm_text_file" === attachment2.type ||
+        Object.values(DOCUMENT_FILE_FORMAT).includes(getFileFormat(attachment2))
         ? null
-        : "tm_image_file" === o.type
-          ? s?.visionSupported &&
+        : "tm_image_file" === attachment2.type
+          ? modelInfo2?.visionSupported &&
             isImageMimeTypeSupported({
-              modelInfo: s,
-              mimeType: o.metadata?.type,
+              modelInfo: modelInfo2,
+              mimeType: attachment2.metadata?.type,
             })
             ? null
-            : `The current model cannot read the image "${l}" through a tool. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`
-          : `The file "${l}" (${o.metadata?.type || "unknown type"}) cannot be read by the current model. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`;
+            : `The current model cannot read the image "${name}" through a tool. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`
+          : `The file "${name}" (${attachment2.metadata?.type || "unknown type"}) cannot be read by the current model. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`;
     })({
       attachment,
       modelInfo,
     });
-    if (l) throw new AttachmentCommandError(l);
+    if (value) throw new AttachmentCommandError(value);
     return [
       {
         type: "text",
@@ -87,14 +87,14 @@ Search with grep first, then read relevant ranges with read_lines.`,
     cacheController,
     blobStorageController,
   }) => {
-    let m = params.command === ATTACHMENT_COMMANDS.GREP,
+    let matches = params.command === ATTACHMENT_COMMANDS.GREP,
       {
-        startLine = m ? 1 : void 0,
+        startLine = matches ? 1 : void 0,
         endLine,
         startColumn = 1,
         pattern,
         includeLineNumbers = false,
-      } = (m ? params.grepParams : params.readLinesParams) || {};
+      } = (matches ? params.grepParams : params.readLinesParams) || {};
     if (
       !Number.isSafeInteger(startLine) ||
       startLine < 1 ||
@@ -105,14 +105,14 @@ Search with grep first, then read relevant ranges with read_lines.`,
         "startLine and startColumn must be positive integers.",
       );
     if (
-      (!m || void 0 !== endLine) &&
+      (!matches || void 0 !== endLine) &&
       (!Number.isSafeInteger(endLine) || endLine < startLine)
     )
       throw new AttachmentCommandError(
         "endLine must be an integer greater than or equal to startLine.",
       );
     if (
-      m &&
+      matches &&
       ("string" != typeof pattern ||
         !pattern.length ||
         pattern.length > 1e3 ||
@@ -125,7 +125,7 @@ Search with grep first, then read relevant ranges with read_lines.`,
       throw new AttachmentCommandError("includeLineNumbers must be a boolean.");
     let { parseAttachmentTextWithCache } = await import(
       "./AttachmentTextExtraction.jsx"
-    ).then((m) => m.AttachmentTextExtractionApi);
+    ).then((result) => result.AttachmentTextExtractionApi);
     try {
       let { rawText } = await parseAttachmentTextWithCache(attachment, {
         cacheController,
@@ -142,8 +142,8 @@ Search with grep first, then read relevant ranges with read_lines.`,
           startLine,
           endLine,
           startColumn,
-          maxLines: m ? 50 : 1 / 0,
-          ...(m
+          maxLines: matches ? 50 : 1 / 0,
+          ...(matches
             ? {
                 pattern,
               }
@@ -154,7 +154,7 @@ Search with grep first, then read relevant ranges with read_lines.`,
       throw new AttachmentCommandError(error.message);
     }
   },
-  S = {
+  options2 = {
     [ATTACHMENT_COMMANDS.GET_URL]: handleAttachment,
     [ATTACHMENT_COMMANDS.READ]: handleAttachmentModelInfo,
     [ATTACHMENT_COMMANDS.READ_LINES]: handleAttachmentParams,
@@ -167,79 +167,79 @@ Search with grep first, then read relevant ranges with read_lines.`,
     cacheController,
     blobStorageController,
   }) => {
-    let p;
+    let object;
     try {
-      p = "string" == typeof params ? JSON.parse(params) : params;
+      object = "string" == typeof params ? JSON.parse(params) : params;
     } catch (error) {
       throw new AttachmentCommandError("Invalid attachment command JSON.");
     }
-    if (!p || "object" != typeof p || Array.isArray(p))
+    if (!object || "object" != typeof object || Array.isArray(object))
       throw new AttachmentCommandError(
         "Attachment command parameters must be an object.",
       );
-    let { command, attachmentID } = p;
+    let { command, attachmentID } = object;
     if ("string" != typeof command)
       throw new AttachmentCommandError("command must be a string.");
-    if (command === ATTACHMENT_COMMANDS.HELP) return y;
-    let _ = Object.hasOwn(S, command) && S[command];
+    if (command === ATTACHMENT_COMMANDS.HELP) return text;
+    let _ = Object.hasOwn(options2, command) && options2[command];
     if (!_)
       throw new AttachmentCommandError(
         `Unknown command "${command}". Supported commands: ${Object.values(ATTACHMENT_COMMANDS).join(", ")}.`,
       );
-    let b =
+    let text2 =
       command === ATTACHMENT_COMMANDS.READ_LINES
         ? "readLinesParams"
         : command === ATTACHMENT_COMMANDS.GREP
           ? "grepParams"
           : null;
-    g({
-      value: p,
+    callback({
+      value: object,
       allowed: [
         "task_description",
         "command",
         "attachmentID",
-        ...(b ? [b] : []),
+        ...(text2 ? [text2] : []),
       ],
       name: `parameters for ${command}`,
     });
-    b &&
-      g({
-        value: p[b],
+    text2 &&
+      callback({
+        value: object[text2],
         allowed:
-          "readLinesParams" === b
+          "readLinesParams" === text2
             ? ["startLine", "endLine", "startColumn", "includeLineNumbers"]
             : ["pattern", "startLine", "endLine", "includeLineNumbers"],
-        name: b,
+        name: text2,
       });
     if ("string" != typeof attachmentID || !attachmentID.trim())
       throw new AttachmentCommandError(
         "attachmentID must be a non-empty string.",
       );
-    let [w] = (await getAttachmentsByIDs?.([attachmentID])) || [];
-    if (!w)
+    let [value] = (await getAttachmentsByIDs?.([attachmentID])) || [];
+    if (!value)
       throw new AttachmentCommandError(
         `Attachment not found: ${attachmentID}. Use an id from the <CHAT_ATTACHMENTS> list.`,
       );
     return await _({
-      attachment: w,
-      params: p,
+      attachment: value,
+      params: object,
       modelInfo,
       cacheController,
       blobStorageController,
     });
   };
 const describeAttachmentCommand = ({ args, attachmentRegistry }) => {
-  let l;
+  let value;
   try {
-    l = "string" == typeof args ? JSON.parse(args) : args;
+    value = "string" == typeof args ? JSON.parse(args) : args;
   } catch (error) {
     return "";
   }
-  return l
+  return value
     ? [
-        f[l.command] || l.command || "",
-        attachmentRegistry?.[l.attachmentID]?.metadata?.name ||
-          l.attachmentID ||
+        options[value.command] || value.command || "",
+        attachmentRegistry?.[value.attachmentID]?.metadata?.name ||
+          value.attachmentID ||
           "",
       ]
         .filter(Boolean)

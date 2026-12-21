@@ -11,9 +11,9 @@ export function TextIsDisabledView({
   className,
   mode = "dark",
   children,
-  ...u
+  ...rest
 }) {
-  let x =
+  let options =
     "dark" === mode
       ? {
           default:
@@ -53,15 +53,15 @@ export function TextIsDisabledView({
             ? "text-center text-slate-900 text-base font-semibold rounded-xl"
             : "",
         isActive
-          ? x.active
+          ? options.active
           : loading
-            ? x.loading
+            ? options.loading
             : isDisabled
-              ? x.isDisabled
-              : x.default,
+              ? options.isDisabled
+              : options.default,
       )}
       onClick={onClick}
-      {...u}
+      {...rest}
     >
       {loading ? (
         <RadialSpinnerIcon

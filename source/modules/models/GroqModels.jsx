@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/GroqModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const GroqModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const GroqModels = options.exports;
 export { GroqModels as default };

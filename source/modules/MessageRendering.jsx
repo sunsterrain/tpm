@@ -30,48 +30,48 @@ let REMARK_PLUGINS = [
     },
   ],
   function () {
-    return (e) => {
-      e.children = e.children.map((e) =>
-        "definition" === e.type
+    return (value) => {
+      value.children = value.children.map((item) =>
+        "definition" === item.type
           ? {
               type: "paragraph",
               children: [
                 {
                   type: "text",
-                  value: `[${e.label}]: ${e.url}${e.title ? ` "${e.title}"` : ""}`,
+                  value: `[${item.label}]: ${item.url}${item.title ? ` "${item.title}"` : ""}`,
                 },
               ],
             }
-          : e,
+          : item,
       );
     };
   },
   function () {
-    return (e) => {
-      let t = (e) => {
-        if ("tableCell" === e.type && e.children)
-          for (let t = e.children.length - 1; t >= 0; t--) {
-            let n = e.children[t];
-            if ("html" === n.type) {
-              let r = n.value.split(/(<br\s*\/?>)/gi);
-              if (r.length > 1) {
-                let n = r.filter(Boolean).map((e) =>
-                  /<br\s*\/?>/i.test(e)
+    return (value) => {
+      let callback = (value2) => {
+        if ("tableCell" === value2.type && value2.children)
+          for (let index = value2.children.length - 1; index >= 0; index--) {
+            let value3 = value2.children[index];
+            if ("html" === value3.type) {
+              let parts = value3.value.split(/(<br\s*\/?>)/gi);
+              if (parts.length > 1) {
+                let mapped = parts.filter(Boolean).map((item) =>
+                  /<br\s*\/?>/i.test(item)
                     ? {
                         type: "break",
                       }
                     : {
                         type: "html",
-                        value: e,
+                        value: item,
                       },
                 );
-                e.children.splice(t, 1, ...n);
+                value2.children.splice(index, 1, ...mapped);
               }
             }
           }
-        e.children && e.children.forEach(t);
+        value2.children && value2.children.forEach(callback);
       };
-      t(e);
+      callback(value);
     };
   },
 ];

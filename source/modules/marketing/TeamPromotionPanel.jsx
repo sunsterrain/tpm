@@ -84,7 +84,9 @@ let trustedBrandLogos = [
   },
 ];
 import { TeamPromotionPanelView } from "./TeamPromotionPanelParts/TeamPromotionPanelView.jsx";
-let b = [
+import { TeamAdTabList } from "../components/layout/TeamAdTabList.jsx";
+import { TeamAdTab } from "../components/layout/TeamAdTab.jsx";
+let items = [
   {
     icon: UserGroupIcon,
     name: "Admin panel",
@@ -151,8 +153,8 @@ let b = [
   },
 ];
 function TeamPromotionPanel({ inApp = false }) {
-  let [a, l] = React.useState(b[0]),
-    { i18n, _: d } = useLingui(),
+  let [state, setState] = React.useState(items[0]),
+    { i18n, _: _ } = useLingui(),
     { localizeHref } = SiteLocaleHook();
   return (
     <section
@@ -203,36 +205,32 @@ function TeamPromotionPanel({ inApp = false }) {
         </ThemedButton>
       </div>
       <div className="w-full overflow-hidden">
-        <ul
-          data-element-id="team-ad-tab-list"
+        <TeamAdTabList
           style={{
             msOverflowStyle: "none",
             scrollbarWidth: "none",
             WebkitOverflowScrolling: "touch",
           }}
           role="tablist"
-          className="mb-8 sm:mb-12 flex overflow-x-auto gap-2 sm:gap-4 lg:gap-6 px-4 w-full max-w-full xl:justify-center"
         >
-          {b.map((s) => {
-            let n = a.name === s.name;
+          {items.map((item) => {
+            let matches = state.name === item.name;
             return (
-              <li
-                data-element-id="team-ad-tab"
-                data-element-key={s.image}
-                className="relative flex flex-col items-center px-2 py-3 gap-[1.125rem] transition cursor-pointer min-w-[6rem] shrink-0"
-                onClick={() => l(s)}
-                key={s.name}
+              <TeamAdTab
+                data-element-key={item.image}
+                onClick={() => setState(item)}
+                key={item.name}
               >
                 <div
                   className={joinClassNames(
-                    n ? "opacity-0" : "opacity-100",
+                    matches ? "opacity-0" : "opacity-100",
                     "flex items-center justify-center border border-white bg-white/40 w-12 h-12 rounded-[14px] backdrop-blur-xl transition-opacity",
                   )}
                   style={{
                     boxShadow: "rgba(2, 2, 16, 0.06) 0px 3px 4px 0px",
                   }}
                 >
-                  <s.icon
+                  <item.icon
                     className={joinClassNames(
                       inApp ? "dark:text-slate-100" : "",
                       "h-6 w-6 shrink-0 text-slate-600",
@@ -242,23 +240,23 @@ function TeamPromotionPanel({ inApp = false }) {
                 <span
                   className={joinClassNames(
                     inApp ? "dark:text-slate-100" : "",
-                    n ? "text-black" : "text-slate-500",
+                    matches ? "text-black" : "text-slate-500",
                     "whitespace-nowrap text-xs font-semibold transition-colors",
                   )}
                 >
-                  {i18n._(s.label)}
+                  {i18n._(item.label)}
                 </span>
-                {n ? (
+                {matches ? (
                   <div className="absolute top-[0.4rem] overflow-hidden flex justify-center items-center w-[3.5rem] h-[3.5rem] rounded-[18px] p-[1px] bg-gradient-to-b from-white to-blue-600 shadow-sm z-10">
                     <div className="bg-blue-600 w-full h-full rounded-[18px] flex items-center justify-center">
-                      <s.icon className="h-[1.6rem] w-[1.6rem] shrink-0 text-white" />
+                      <item.icon className="h-[1.6rem] w-[1.6rem] shrink-0 text-white" />
                     </div>
                   </div>
                 ) : null}
-              </li>
+              </TeamAdTab>
             );
           })}
-        </ul>
+        </TeamAdTabList>
         <div className="w-full px-4 sm:px-6 relative">
           <div
             className={joinClassNames(
@@ -350,21 +348,21 @@ function TeamPromotionPanel({ inApp = false }) {
                   aspectRatio: "3160 / 1496",
                 }}
               >
-                {b.map((e) => (
+                {items.map((item) => (
                   <img
                     loading="lazy"
                     decoding="async"
                     width="3160"
                     height="1496"
-                    alt={d({
+                    alt={_({
                       id: "DKZO1B",
                     })}
-                    src={`/assets/landing-page/${e.image}`}
+                    src={`/assets/landing-page/${item.image}`}
                     className={joinClassNames(
-                      e.name === a.name ? "opacity-100" : "opacity-0",
+                      item.name === state.name ? "opacity-100" : "opacity-0",
                       "transition-opacity duration-300 absolute inset-0 w-full h-full object-cover",
                     )}
-                    key={e.name}
+                    key={item.name}
                   />
                 ))}
               </div>

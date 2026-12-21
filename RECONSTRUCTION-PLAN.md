@@ -176,3 +176,42 @@ Keep styles and pages as explicit inputs to regeneration. Add types or explanato
 ## 8. Status note, 2026-12-21 (late)
 
 Section 6 progress: 828 generated and short-key export names and 84 icon names were hand-reversed from definitions and call sites (`docs/EXPORT-NAMES.md`), and the `statements` and `jsx-natural` passes make the generated code read as ordinary JavaScript. Still open under section 6: ownership splits of the large files, the 81 exported or module-level generated names that were too uncertain to name or must not be renamed, minified function locals and the 187-file import cycle. Sections 4, 5 and 7 are unchanged by this work.
+
+## 9. Next phase (owner request, not started)
+
+The owner asked for three things, in this order of risk. Counts are from `source/modules` at digest `dddc5b91…c9d41` (857 JSX files, about 180,000 lines).
+
+1. **Reusable components.** Inline markup repeats across files: 636 `<button`, 3697 `<div`, 116 `<input`, 266 `<svg` (inline icon SVGs are mostly already named icons). Target: a `components/` folder with categories (for example `components/buttons`, `components/dialogs`, `components/forms`, `components/chat`) holding components with named props, such as an `IconButton` for the "regenerate title" button (`data-element-id`, `aria-label`, `onClick`, `disabled`, tooltip props). Method: detect repeated element shapes by AST structure, extract only where the prop set and hook usage are identical, keep `data-element-id`, class strings and translation ids exactly as they are, and verify with check-tree, build and parity after each category. Render order and hook order must not change.
+2. **Minified locals.** About 3900 one or two character declarations remain inside functions (`e`, `t`, `r`, `e5`, `oe`, `e2`). Names must come from usage evidence (state setter next to its state, handler parameter `event`, array callback parameters), so this is hand or evidence-driven work, not one blanket rename. Each file needs scope-aware renames with collision checks.
+3. **Splitting large files.** `ChatPage.jsx` has 6570 lines and `ChatUtilities.jsx` 2966. Splitting must keep hook order, live bindings and the 187-file import cycle intact, so it goes by ownership, one extraction per regeneration check.
+
+Not claimed: none of these three is done. Until they are, the tree is readable in structure and names for exports, but function internals still contain minified names.
+
+## 10. Remaining work, measured (superseded by section 11; this table describes tree `s`)
+
+Measured on the promoted tree (regeneration `s`, 862 files, commit 94bfa70 base):
+
+| Item | Measured now | Done |
+| --- | --- | --- |
+| Reusable components folder (`components/` with categories) | does not exist; 636 `<button` tags, 1915 distinct `data-element-id` values in 2011 uses | no |
+| Repeated element shapes worth extracting | 40 className strings used 5+ times (304 uses); 20x `text-xs text-slate-500 dark:text-slate-400`, 16x blue link text, 12x info card, 11x range input, 11x primary button | no |
+| One or two letter declarations inside functions | about 3789 `const/let/var`, plus about 4428 short arrow-function parameter lists | no |
+| Worst files for short names | ChatComposer (148), ModelResponseGenerator (124), ChatUtilities (116), ChatPage (110), ChatStorage (91), ChatWorkspace (77), Session (75) | no |
+| Files over 1500 lines | ChatPage 6570, ChatComposer 4854, builtInModels 4288 (data), ModelResponseGenerator 3074, ChatUtilities 2966, ChatWorkspace 2563, Session 2062, PageMetadata 1824, CustomModelEditor 1635, pricingSections 1488 (data) | no |
+| Unnamed exports | 81, deliberate (see docs/EXPORT-NAMES.md) | n/a |
+
+Order of work, one regeneration check per step: (1) shared className constants and small leaf components (Text, Link, InfoCard, RangeInput, PrimaryButton, IconButton) in `components/<category>/`, same props and same class strings; (2) short locals renamed per file, worst files first, scope-aware; (3) split ChatPage, ChatComposer, ModelResponseGenerator, ChatUtilities by ownership. Each step is accepted only after check-tree, orphans strict, unit tests, build and parity.
+
+## 11. Status after sections 9 and 10 work (2026-12-21, night)
+
+Measured on the promoted tree (regeneration `v`, digest `7676f954e8572c0fa85baa2e631e59d6d215157f709c75234fb0fcbca3340f6f`, 1881 module files):
+
+| Item | Now | State |
+| --- | --- | --- |
+| `components/` folder with categories | 682 files in 8 categories (buttons, forms, layout, links, media, surfaces, tables, text); 1646 elements use them | done for literal-`className` elements; elements with computed class strings stay inline |
+| One or two letter local names | 37 declarations left, all `_` or `id` (legitimate); 0 short arrow or function parameters found by pattern | done, with alpha-check proof that only names changed |
+| Placeholder names | about 13,600 uses of `value`, `helper`, `Component` | open: no evidence for a better name |
+| Large files | `ChatPage` 1971 lines (3907 before the split pass); 404 declarations moved to 337 files | partly done |
+| Files over 1500 lines | 8 (see HANDOFF section 14) | open: need JSX or logic extraction |
+
+Order of the remaining work: (1) extract the view sections of `ChatComposer`, `ModelResponseGenerator`, `ChatWorkspace` into components with explicit props, one extraction per regeneration check; (2) replace placeholder names file by file where a reading of the code gives evidence; (3) shrink the 191-file import cycle. Each step is accepted only after check-tree, orphans strict, unit tests, build, parity and a repeat run with the same digest.

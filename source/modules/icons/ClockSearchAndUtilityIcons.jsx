@@ -5,7 +5,7 @@ export function ClockSearchAndUtilityIcons({
   secondaryfill,
   width = "1em",
   height = "1em",
-  ...n
+  ...rest
 }) {
   secondaryfill = secondaryfill || fill;
   return (
@@ -14,7 +14,7 @@ export function ClockSearchAndUtilityIcons({
       width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...n}
+      {...rest}
     >
       <g fill={fill}>
         <polyline
@@ -44,7 +44,12 @@ export function ClockSearchAndUtilityIcons({
     </svg>
   );
 }
-function ShareIcon({ className = "", width = "18px", height = "18px", ...a }) {
+function ShareIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -52,7 +57,7 @@ function ShareIcon({ className = "", width = "18px", height = "18px", ...a }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g fill="currentColor">
         <line
@@ -111,7 +116,12 @@ function ShareIcon({ className = "", width = "18px", height = "18px", ...a }) {
     </svg>
   );
 }
-function EraserIcon({ className = "", width = "18px", height = "18px", ...a }) {
+function EraserIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -119,7 +129,7 @@ function EraserIcon({ className = "", width = "18px", height = "18px", ...a }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g
         fill="none"
@@ -135,14 +145,14 @@ function EraserIcon({ className = "", width = "18px", height = "18px", ...a }) {
     </svg>
   );
 }
-function StackedCopyIcon(e) {
+function StackedCopyIcon(props) {
   return (
     <svg
       height="24"
       width="24"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
-      className={e.className}
+      className={props.className}
     >
       <g fill="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <path
@@ -167,23 +177,23 @@ function StackedCopyIcon(e) {
     </svg>
   );
 }
-function LightbulbIcon(e) {
-  let r = e.fill || "currentColor",
-    o = e.secondaryfill || r,
-    a = e.width || "1em",
-    n = e.height || "1em";
+function LightbulbIcon(props) {
+  let fill = props.fill || "currentColor",
+    secondaryfill = props.secondaryfill || fill,
+    width = props.width || "1em",
+    height = props.height || "1em";
   return (
     <svg
-      className={e.className}
-      height={n}
-      width={a}
+      className={props.className}
+      height={height}
+      width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <g fill={r}>
+      <g fill={fill}>
         <line
           fill="none"
-          stroke={o}
+          stroke={secondaryfill}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -195,7 +205,7 @@ function LightbulbIcon(e) {
         <path
           d="M14,6.75c0-3.113-2.846-5.562-6.078-4.887-1.932,.403-3.475,1.993-3.834,3.933-.434,2.344,.771,4.459,2.662,5.415v3.039c0,1.105,.895,2,2,2h.5c1.105,0,2-.895,2-2v-3.039c1.63-.824,2.75-2.51,2.75-4.461Z"
           fill="none"
-          stroke={r}
+          stroke={fill}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -208,7 +218,7 @@ function ChecklistIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...a
+  ...rest
 }) {
   return (
     <svg
@@ -217,7 +227,7 @@ function ChecklistIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g fill="currentColor">
         <path d="M16.25,4.5h-6c-.414,0-.75,.336-.75,.75s.336,.75,.75,.75h6c.414,0,.75-.336,.75-.75s-.336-.75-.75-.75Z" />
@@ -228,7 +238,12 @@ function ChecklistIcon({
     </svg>
   );
 }
-function SearchIcon({ className = "", width = "18px", height = "18px", ...a }) {
+function SearchIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -236,7 +251,7 @@ function SearchIcon({ className = "", width = "18px", height = "18px", ...a }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g fill="currentColor">
         <line

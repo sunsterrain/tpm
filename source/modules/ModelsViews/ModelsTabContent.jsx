@@ -15,59 +15,59 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { ProviderSettings } from "../ProviderSettings.jsx";
 import { AppDialog } from "../Dialog.jsx";
+import { ModelsTabContent } from "../components/layout/ModelsTabContent.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { LargeHeading } from "../components/text/Headings.jsx";
 export function renderModelsTabContent({
-  H,
+  H: H10,
   _,
-  b,
+  b: value,
   selectedTab,
   setSelectedTab,
   selectedModelID,
   setSelectedModelID,
-  i,
-  $,
+  i: value2,
+  $: $10,
   selectedProviderID,
   setSelectedProviderID,
-  Q,
-  X,
+  Q: Q10,
+  X: X10,
   providerSettings,
   checkProviderConfigured,
-  et,
-  ee,
+  et: et2,
+  ee: ee2,
   defaultModel2,
-  q,
+  q: value3,
   setUserInstalledModelIDs,
   setCustomModels,
-  G,
+  G: G10,
   setCustomModel,
   customModels,
   setDefaultModel2,
   modelsSettings2,
   setModelsSettings2,
   allModels,
-  J,
-  V,
+  J: J10,
+  V: V10,
   ModelInfoView,
   getModelInfo,
   serverHostConfig,
-  U,
+  U: U10,
   customModel,
 }) {
   return (
-    <div
-      data-element-id="models-tab-content"
-      className="@container pt-6 pb-4 px-4 h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"
-    >
+    <ModelsTabContent>
       <div className="gap-4 flex flex-col sm:h-full">
-        <div className="space-y-2">
+        <Stack2>
           <div>
             <div className="flex items-start justify-between gap-2 ps-2">
               <div>
-                <h2 className="text-3xl font-bold">
+                <LargeHeading>
                   <Trans id="__nm2_" />
-                </h2>
+                </LargeHeading>
               </div>
               <div>
-                {H ? (
+                {H10 ? (
                   <ThemedButton
                     onClick={() => _(true)}
                     data-element-id="add-custom-model-button"
@@ -86,11 +86,11 @@ export function renderModelsTabContent({
           </div>
           <TabBar
             data-element-id="models-tab-list"
-            tabList={b}
+            tabList={value}
             selectedTab={selectedTab}
             setSelectedTab={setSelectedTab}
           />
-        </div>
+        </Stack2>
         {selectedTab?.id === "model-list" ? (
           <div className="flex flex-col lg:flex-row flex-grow gap-6 min-h-0 w-full">
             {selectedModelID ? (
@@ -109,7 +109,7 @@ export function renderModelsTabContent({
                 </span>
               </ThemedButton>
             ) : null}
-            {i ? null : (
+            {value2 ? null : (
               <aside
                 className={joinClassNames(
                   "w-full lg:w-[290px] -mt-2 pt-2 flex-shrink-0 sticky -top-6 z-20 bg-white dark:bg-[--main-dark-color] lg:static lg:z-auto lg:bg-transparent dark:lg:bg-transparent",
@@ -117,16 +117,16 @@ export function renderModelsTabContent({
                 )}
               >
                 <ProviderSettingsProviderListView
-                  providers={$}
+                  providers={$10}
                   selectedProviderID={selectedProviderID}
                   onSelectProvider={setSelectedProviderID}
-                  modelsCountByProviderID={Q}
-                  installedModelsCountByProviderID={X}
+                  modelsCountByProviderID={Q10}
+                  installedModelsCountByProviderID={X10}
                   settingsByProviderID={providerSettings}
                   checkProviderConfigured={checkProviderConfigured}
                   showConfig={true}
-                  onPatchSettings={et}
-                  onTestSettings={ee}
+                  onPatchSettings={et2}
+                  onTestSettings={ee2}
                 />
               </aside>
             )}
@@ -139,27 +139,39 @@ export function renderModelsTabContent({
               >
                 <ModelList
                   selectedModelID={selectedModelID}
-                  onModelSelected={(e) => setSelectedModelID(e.id)}
+                  onModelSelected={(event) => setSelectedModelID(event.id)}
                   defaultModel={defaultModel2}
-                  allModels={q[selectedProviderID] || []}
-                  onUpdateInstalledModelsOrder={(e) => {
-                    setUserInstalledModelIDs(e);
+                  allModels={value3[selectedProviderID] || []}
+                  onUpdateInstalledModelsOrder={(event) => {
+                    setUserInstalledModelIDs(event);
                   }}
                   onToggleModelInstalled={({ modelID, enabled }) => {
-                    setUserInstalledModelIDs((s) => {
-                      let a = s.filter((t) => t !== modelID);
-                      return enabled ? [modelID, ...a] : a;
-                    });
+                    setUserInstalledModelIDs(
+                      (previousUserInstalledModelIDs) => {
+                        let filtered = previousUserInstalledModelIDs.filter(
+                          (previousUserInstalledModelID) =>
+                            previousUserInstalledModelID !== modelID,
+                        );
+                        return enabled ? [modelID, ...filtered] : filtered;
+                      },
+                    );
                   }}
-                  onDeleteModels={(e) => {
-                    let t = new Set(e);
-                    setCustomModels((e) => e.filter((e) => !t.has(e.id)));
-                    t.has(selectedModelID) && setSelectedModelID(null);
+                  onDeleteModels={(event) => {
+                    let set = new Set(event);
+                    setCustomModels((previousCustomModels) =>
+                      previousCustomModels.filter(
+                        (previousCustomModel) =>
+                          !set.has(previousCustomModel.id),
+                      ),
+                    );
+                    set.has(selectedModelID) && setSelectedModelID(null);
                   }}
-                  showMoreActionButtons={!i && "all" === selectedProviderID}
-                  showToggleInstalled={!i}
+                  showMoreActionButtons={
+                    !value2 && "all" === selectedProviderID
+                  }
+                  showToggleInstalled={!value2}
                   showModelSettingIndicators={true}
-                  modelsWithCustomParams={G}
+                  modelsWithCustomParams={G10}
                   key={selectedProviderID}
                 />
               </div>
@@ -168,22 +180,33 @@ export function renderModelsTabContent({
                   modelID={selectedModelID}
                   onEdit={() => {
                     setCustomModel(
-                      customModels.find((e) => e.id === selectedModelID),
+                      customModels.find(
+                        (customModel2) => customModel2.id === selectedModelID,
+                      ),
                     );
                   }}
                   onDelete={() => {
-                    setCustomModels((e) =>
-                      e.filter((e) => e.id !== selectedModelID),
+                    setCustomModels((previousCustomModels) =>
+                      previousCustomModels.filter(
+                        (previousCustomModel) =>
+                          previousCustomModel.id !== selectedModelID,
+                      ),
                     );
                     setSelectedModelID(null);
                   }}
                   onSetDefault={() => {
                     if (selectedModelID) {
                       setDefaultModel2(selectedModelID);
-                      setUserInstalledModelIDs((e) =>
-                        e.includes(selectedModelID)
-                          ? e
-                          : [...e, selectedModelID],
+                      setUserInstalledModelIDs(
+                        (previousUserInstalledModelIDs) =>
+                          previousUserInstalledModelIDs.includes(
+                            selectedModelID,
+                          )
+                            ? previousUserInstalledModelIDs
+                            : [
+                                ...previousUserInstalledModelIDs,
+                                selectedModelID,
+                              ],
                       );
                     }
                   }}
@@ -192,23 +215,33 @@ export function renderModelsTabContent({
                       Array.isArray(defaultModel2) &&
                       defaultModel2.includes(selectedModelID)
                     )
-                      setDefaultModel2((e) => {
-                        if (Array.isArray(e)) {
-                          let t = e.filter((e) => e !== selectedModelID);
-                          return 0 === t.length ? [defaultModelId] : t;
+                      setDefaultModel2((previousDefaultModel2) => {
+                        if (Array.isArray(previousDefaultModel2)) {
+                          let filtered = previousDefaultModel2.filter(
+                            (item) => item !== selectedModelID,
+                          );
+                          return 0 === filtered.length
+                            ? [defaultModelId]
+                            : filtered;
                         }
                         return defaultModelId;
                       });
                     else {
-                      setDefaultModel2((e) =>
-                        Array.isArray(e)
-                          ? [...e, selectedModelID]
-                          : [e, selectedModelID],
+                      setDefaultModel2((previousDefaultModel2) =>
+                        Array.isArray(previousDefaultModel2)
+                          ? [...previousDefaultModel2, selectedModelID]
+                          : [previousDefaultModel2, selectedModelID],
                       );
-                      setUserInstalledModelIDs((e) =>
-                        e.includes(selectedModelID)
-                          ? e
-                          : [...e, selectedModelID],
+                      setUserInstalledModelIDs(
+                        (previousUserInstalledModelIDs) =>
+                          previousUserInstalledModelIDs.includes(
+                            selectedModelID,
+                          )
+                            ? previousUserInstalledModelIDs
+                            : [
+                                ...previousUserInstalledModelIDs,
+                                selectedModelID,
+                              ],
                       );
                     }
                   }}
@@ -221,50 +254,57 @@ export function renderModelsTabContent({
                     Array.isArray(defaultModel2) && defaultModel2.length > 1
                   }
                   onDuplicate={() => {
-                    let e,
-                      t,
-                      s = customModels.find((e) => e.id === selectedModelID),
-                      a = s.title.replace(/ copy( \(\d+\))?$/, ""),
-                      l =
-                        ((t = 0),
-                        customModels.forEach((e) => {
-                          let s = e.title.match(
-                            RegExp(`^${a} copy(?: \\((\\d+)\\))?$`),
+                    let text,
+                      number,
+                      found = customModels.find(
+                        (customModel2) => customModel2.id === selectedModelID,
+                      ),
+                      replaced = found.title.replace(/ copy( \(\d+\))?$/, ""),
+                      value4 =
+                        ((number = 0),
+                        customModels.forEach((customModel2) => {
+                          let match = customModel2.title.match(
+                            RegExp(`^${replaced} copy(?: \\((\\d+)\\))?$`),
                           );
-                          if (s) {
-                            let e = s[1] ? parseInt(s[1], 10) : 1;
-                            t = Math.max(t, e);
+                          if (match) {
+                            let number2 = match[1] ? parseInt(match[1], 10) : 1;
+                            number = Math.max(number, number2);
                           }
                         }),
-                        t);
-                    e = 0 === l ? `${a} copy` : `${a} copy (${l + 1})`;
-                    let i = {
-                      ...cloneValue(s),
-                      title: e,
+                        number);
+                    text =
+                      0 === value4
+                        ? `${replaced} copy`
+                        : `${replaced} copy (${value4 + 1})`;
+                    let options = {
+                      ...cloneValue(found),
+                      title: text,
                       id: uuidv4(),
                     };
-                    setCustomModels([...customModels, i]);
-                    setSelectedModelID(i.id);
-                    modelsSettings2[s.id] &&
-                      setModelsSettings2((e) => ({
-                        ...e,
-                        [i.id]: {
-                          ...e?.[s.id],
+                    setCustomModels([...customModels, options]);
+                    setSelectedModelID(options.id);
+                    modelsSettings2[found.id] &&
+                      setModelsSettings2((previousModelsSettings2) => ({
+                        ...previousModelsSettings2,
+                        [options.id]: {
+                          ...previousModelsSettings2?.[found.id],
                         },
                       }));
                   }}
-                  modelInfo={allModels.find((e) => e.id === selectedModelID)}
-                  showModelPricing={!i}
-                  enforceDefaultModel={J}
+                  modelInfo={allModels.find(
+                    (allModel) => allModel.id === selectedModelID,
+                  )}
+                  showModelPricing={!value2}
+                  enforceDefaultModel={J10}
                   extraTabs={
-                    V
+                    V10
                       ? [
                           {
                             id: "parameters",
                             label: i18n._({
                               id: "F18WP3",
                             }),
-                            hasIndicator: G.includes(selectedModelID),
+                            hasIndicator: G10.includes(selectedModelID),
                             content: (
                               <ModelInfoView
                                 modelInfo={getModelInfo(selectedModelID)}
@@ -289,7 +329,7 @@ export function renderModelsTabContent({
             </div>
           </div>
         ) : null}
-        {selectedTab?.id !== "api-keys" || i ? null : (
+        {selectedTab?.id !== "api-keys" || value2 ? null : (
           <div className="max-w-3xl">
             <ProviderSettings
               isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional}
@@ -305,15 +345,18 @@ export function renderModelsTabContent({
       <AppDialog
         data-element-id="models-add-custom-model-dialog"
         position="top"
-        open={U}
+        open={U10}
         setOpen={_}
         showCloseButton={false}
         max2={true}
       >
         <CustomModelEditor
-          onAdd={(e) => {
-            setCustomModels([...customModels, ...e]);
-            setUserInstalledModelIDs((t) => [...e.map((e) => e.id), ...t]);
+          onAdd={(event) => {
+            setCustomModels([...customModels, ...event]);
+            setUserInstalledModelIDs((previousUserInstalledModelIDs) => [
+              ...event.map((item) => item.id),
+              ...previousUserInstalledModelIDs,
+            ]);
           }}
           links={serverHostConfig?.links}
           onClose={() => _(false)}
@@ -334,9 +377,11 @@ export function renderModelsTabContent({
           <div>
             <CustomModelEditor
               customModel={customModel}
-              onUpdate={(e) => {
-                setCustomModels((t) =>
-                  [...t].map((t) => (t.id === e.id ? e : t)),
+              onUpdate={(event) => {
+                setCustomModels((previousCustomModels) =>
+                  [...previousCustomModels].map((item) =>
+                    item.id === event.id ? event : item,
+                  ),
                 );
               }}
               links={serverHostConfig?.links}
@@ -348,6 +393,6 @@ export function renderModelsTabContent({
           </div>
         ) : null}
       </AppDialog>
-    </div>
+    </ModelsTabContent>
   );
 }

@@ -34,22 +34,22 @@ import { ServerHostConfigProvider } from "./state/ServerHostConfigContext.jsx";
 import { SiteLocationProvider } from "./state/SiteLocationContext.jsx";
 let AppProvidersApi;
 JsCookieImport;
-const R = SuperjsonImport.default;
+const default2 = SuperjsonImport.default;
 var LocalizationApi = LocalizationApiImport;
-let G = new Map([["en", English.messages]]);
-let V = () => null;
-let registerLocaleMessages = (e) => (t) => {
+let map = new Map([["en", English.messages]]);
+let helper = () => null;
+let registerLocaleMessages = (value) => (value2) => {
   (({ locale, messages }) => {
-    G.set(locale, messages);
+    map.set(locale, messages);
   })({
-    locale: e,
-    messages: t.messages,
+    locale: value,
+    messages: value2.messages,
   });
-  return V;
+  return helper;
 };
 import { createLocaleLoaders } from "./AppProvidersParts/localeLoaders.jsx";
 let localeLoaders = createLocaleLoaders();
-function H({ locale }) {
+function Component({ locale }) {
   let _Viewr = Object.hasOwn(localeLoaders, locale)
     ? localeLoaders[locale]
     : null;
@@ -66,33 +66,33 @@ function AppProvidersView({ children }) {
   );
 }
 import "./AppProvidersParts/AppCrashReloadButtonView.jsx";
-let isStorageQuotaError = (e) => {
-  if (!e) return false;
-  let t = e.message || "";
+let isStorageQuotaError = (value) => {
+  if (!value) return false;
+  let message = value.message || "";
   return (
-    "QuotaExceededError" === e.name ||
-    "NS_ERROR_DOM_QUOTA_REACHED" === e.name ||
-    22 === e.code ||
-    1014 === e.code ||
-    /quota|exceeded the quota|exceed(ed)?.*storage/i.test(t)
+    "QuotaExceededError" === value.name ||
+    "NS_ERROR_DOM_QUOTA_REACHED" === value.name ||
+    22 === value.code ||
+    1014 === value.code ||
+    /quota|exceeded the quota|exceed(ed)?.*storage/i.test(message)
   );
 };
 import { createStorageErrorNotice } from "./AppProvidersParts/StorageErrorNotice.jsx";
 const StorageErrorNotice = createStorageErrorNotice();
-let ex = {
+let element = {
   className: Font.default.className,
   style: {
     fontFamily: "'Inter', 'Inter Fallback'",
     fontStyle: "normal",
   },
 };
-null != Font.default.variable && (ex.variable = Font.default.variable);
+null != Font.default.variable && (element.variable = Font.default.variable);
 var ChatStorageSection2 = ChatStorageSection2Import;
 polyfillFindLastIndex();
 let LazyStaleVersionReloadDialog = (0, NextDynamic.default)(
   () =>
     import("./state/StaleVersionReloadDialog.jsx").then(
-      (m) => m.StaleVersionReloadDialogApi,
+      (result) => result.StaleVersionReloadDialogApi,
     ),
   {
     loadableGenerated: {
@@ -102,7 +102,8 @@ let LazyStaleVersionReloadDialog = (0, NextDynamic.default)(
   },
 );
 let LazySaleBanner = (0, NextDynamic.default)(
-  () => import("./marketing/SaleBanner.jsx").then((m) => m.SaleBannerApi),
+  () =>
+    import("./marketing/SaleBanner.jsx").then((result) => result.SaleBannerApi),
   {
     loadableGenerated: {
       modules: [653488],
@@ -110,76 +111,83 @@ let LazySaleBanner = (0, NextDynamic.default)(
     ssr: false,
   },
 );
-let eE = false;
-let eA = new Set();
-let eS = new Set();
+let flag = false;
+let set = new Set();
+let set2 = new Set();
 function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
-  let s = pageProps._superjson ? R.deserialize(pageProps) : pageProps,
+  let value = pageProps._superjson
+      ? default2.deserialize(pageProps)
+      : pageProps,
     { siteLocale, siteMessages, appLocale } = pageProps,
-    l = !!siteLocale,
-    d = !l && !!appLocale,
-    c = !l && !d;
+    isMissing = !!siteLocale,
+    isMissing2 = !isMissing && !!appLocale,
+    isMissing3 = !isMissing && !isMissing2;
   ea.useEffect(() => {
     captureAttributionFromUrl();
   }, []);
   ea.useEffect(() => {
     applyLocaleToDocument(i18n.locale);
-    let e = i18n.on("change", () => {
+    let value2 = i18n.on("change", () => {
       applyLocaleToDocument(i18n.locale);
     });
-    c && f();
-    return e;
-  }, [c]);
-  if (!l) {
-    if (!eE) {
-      eE = true;
+    isMissing3 && callback();
+    return value2;
+  }, [isMissing3]);
+  if (!isMissing) {
+    if (!flag) {
+      flag = true;
       i18n.load("en", English.messages);
       i18n.locale || i18n.activate("en");
     }
   }
-  l &&
-    (({ siteLocale: e, siteMessages: t }) => {
-      if (!(i18n.locale === e && eA.has(e))) {
-        eA.add(e);
-        i18n.load(e, t);
-        i18n.activate(e, resolveLocaleAlias(e));
+  isMissing &&
+    (({ siteLocale: siteLocale2, siteMessages: siteMessages2 }) => {
+      if (!(i18n.locale === siteLocale2 && set.has(siteLocale2))) {
+        set.add(siteLocale2);
+        i18n.load(siteLocale2, siteMessages2);
+        i18n.activate(siteLocale2, resolveLocaleAlias(siteLocale2));
       }
     })({
       siteLocale,
       siteMessages,
     });
-  d &&
-    ((e) => {
-      if (i18n.locale === e) return;
-      let t = G.get(e) || null;
-      if (!t) {
-        if (!eS.has(e)) {
-          eS.add(e);
-          (0, LocalizationApi.f)(e).finally(() => eS.delete(e));
+  isMissing2 &&
+    ((value2) => {
+      if (i18n.locale === value2) return;
+      let value3 = map.get(value2) || null;
+      if (!value3) {
+        if (!set2.has(value2)) {
+          set2.add(value2);
+          (0, LocalizationApi.f)(value2).finally(() => set2.delete(value2));
         }
         return;
       }
-      i18n.load(e, t);
-      i18n.activate(e, resolveLocaleAlias(e));
+      i18n.load(value2, value3);
+      i18n.activate(value2, resolveLocaleAlias(value2));
     })(appLocale);
-  let u = ea.useMemo(() => null, [l, siteLocale, siteMessages]),
-    m = ea.useMemo(() => null, [d, appLocale]),
-    f = async () => {
-      let e = resolveStoredLocale();
-      e && "en" !== e && (await (0, LocalizationApi.f)(e));
+  let value4 = ea.useMemo(() => null, [isMissing, siteLocale, siteMessages]),
+    value5 = ea.useMemo(() => null, [isMissing2, appLocale]),
+    callback = async () => {
+      let storedLocale = resolveStoredLocale();
+      storedLocale &&
+        "en" !== storedLocale &&
+        (await (0, LocalizationApi.f)(storedLocale));
     },
-    p = (0, NextRouter.useRouter)();
-  if (p.query?.debugMode === "storage") return <StorageDebug />;
-  let h = !!s?.org,
-    g = !ChatStorageSection2.f && !h && isMarketingRoute(p.pathname);
-  return "/sandbox" === p.pathname ? (
-    <_Viewe {...s} />
+    value6 = (0, NextRouter.useRouter)();
+  if (value6.query?.debugMode === "storage") return <StorageDebug />;
+  let isMissing4 = !!value?.org,
+    isMissing5 =
+      !ChatStorageSection2.f &&
+      !isMissing4 &&
+      isMarketingRoute(value6.pathname);
+  return "/sandbox" === value6.pathname ? (
+    <_Viewe {...value} />
   ) : (
     <StorageErrorNotice>
-      <ServerHostConfigProvider value={s.serverHostConfig}>
+      <ServerHostConfigProvider value={value.serverHostConfig}>
         <SiteLocationProvider value={siteLocale}>
-          <I18nProvider i18n={u || m || i18n}>
-            {d ? <H locale={appLocale} /> : null}
+          <I18nProvider i18n={value4 || value5 || i18n}>
+            {isMissing2 ? <Component locale={appLocale} /> : null}
             <AppProvidersView>
               <SessionProvider>
                 <McpConnectorProvider>
@@ -187,26 +195,34 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                     <PopupStackProvider>
                       <StyledJsxStyle.default
                         id="76792b7607d818f0"
-                        dynamic={[ex.style.fontFamily]}
-                      >{`body{--font-inter:${ex.style.fontFamily}}`}</StyledJsxStyle.default>
-                      {g ? (
+                        dynamic={[element.style.fontFamily]}
+                      >{`body{--font-inter:${element.style.fontFamily}}`}</StyledJsxStyle.default>
+                      {isMissing5 ? (
                         <ReactJsxRuntime.Fragment>
                           <LazySaleBanner />
                           <div
                             className={
                               StyledJsxStyle.default.dynamic([
-                                ["76792b7607d818f0", [ex.style.fontFamily]],
+                                [
+                                  "76792b7607d818f0",
+                                  [element.style.fontFamily],
+                                ],
                               ]) + " relative flow-root"
                             }
                           >
                             <_Viewe
-                              {...s}
+                              {...value}
                               className={
                                 StyledJsxStyle.default.dynamic([
-                                  ["76792b7607d818f0", [ex.style.fontFamily]],
+                                  [
+                                    "76792b7607d818f0",
+                                    [element.style.fontFamily],
+                                  ],
                                 ]) +
                                 " " +
-                                ((s && null != s.className && s.className) ||
+                                ((value &&
+                                  null != value.className &&
+                                  value.className) ||
                                   "")
                               }
                             />
@@ -214,17 +230,20 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                         </ReactJsxRuntime.Fragment>
                       ) : (
                         <_Viewe
-                          {...s}
+                          {...value}
                           className={
                             StyledJsxStyle.default.dynamic([
-                              ["76792b7607d818f0", [ex.style.fontFamily]],
+                              ["76792b7607d818f0", [element.style.fontFamily]],
                             ]) +
                             " " +
-                            ((s && null != s.className && s.className) || "")
+                            ((value &&
+                              null != value.className &&
+                              value.className) ||
+                              "")
                           }
                         />
                       )}
-                      {s.serverHostConfig?.firstParty ? (
+                      {value.serverHostConfig?.firstParty ? (
                         <LazyStaleVersionReloadDialog />
                       ) : null}
                     </PopupStackProvider>

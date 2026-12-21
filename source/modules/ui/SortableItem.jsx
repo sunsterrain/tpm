@@ -4,7 +4,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 ReactImport;
 export function SortableItem({
-  id: e,
+  id: id,
   data,
   customHandlePosition,
   children,
@@ -12,26 +12,26 @@ export function SortableItem({
 }) {
   let { attributes, listeners, setNodeRef, transform, transition, isDragging } =
       useSortable({
-        id: e,
+        id: id,
         data,
       }),
-    p = {
+    options = {
       transform: CSS.Translate.toString(transform),
       transition,
       zIndex: isDragging ? 10 : void 0,
       position: isDragging ? "relative" : void 0,
       opacity: isDragging ? 0.3 : void 0,
     },
-    g = "function" == typeof children;
+    matches = "function" == typeof children;
   return (
     <div
       className={className}
       ref={setNodeRef}
-      style={p}
+      style={options}
       {...(customHandlePosition ? void 0 : listeners)}
       {...(customHandlePosition ? void 0 : attributes)}
     >
-      {g && customHandlePosition
+      {matches && customHandlePosition
         ? children({
             listeners,
             isDragging,

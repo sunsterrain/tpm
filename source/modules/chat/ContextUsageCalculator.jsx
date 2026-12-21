@@ -3,18 +3,18 @@ function ContextUsageCalculator({
   modelInfo,
   selectedMultimodelIDs,
 }) {
-  let n = messages.findLast((e) => "assistant" === e.role),
-    r = n?.usage?.total_tokens || 0,
-    i =
+  let value = messages.findLast((message) => "assistant" === message.role),
+    total_tokens = value?.usage?.total_tokens || 0,
+    number =
       selectedMultimodelIDs.length > 1
         ? 0
-        : Math.round((1e4 * r) / modelInfo?.contextLength) / 100,
-    a = `conic-gradient(${i <= 60 ? "rgb(34 197 94)" : i <= 80 ? "rgb(255 193 7)" : "rgb(255 139 139)"} 0deg ${(i / 100) * 360}deg, transparent ${(i / 100) * 360}deg)`;
+        : Math.round((1e4 * total_tokens) / modelInfo?.contextLength) / 100,
+    text = `conic-gradient(${number <= 60 ? "rgb(34 197 94)" : number <= 80 ? "rgb(255 193 7)" : "rgb(255 139 139)"} 0deg ${(number / 100) * 360}deg, transparent ${(number / 100) * 360}deg)`;
   return {
-    lastAssistantMessage: n,
-    currentContextLength: r,
-    currentContextLengthPercent: i,
-    contextLengthImage: a,
+    lastAssistantMessage: value,
+    currentContextLength: total_tokens,
+    currentContextLengthPercent: number,
+    contextLengthImage: text,
   };
 }
 export { ContextUsageCalculator };

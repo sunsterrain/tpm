@@ -1,11 +1,12 @@
 import { i18n } from "@lingui/core";
 import { examplesFolderId } from "../ChatUtilities.jsx";
 let EXAMPLES_FOLDER_TITLE = "Examples";
-function localizeExamplesFolderTitle(e) {
-  return e?.id === examplesFolderId && e?.title === EXAMPLES_FOLDER_TITLE
+function localizeExamplesFolderTitle(value) {
+  return value?.id === examplesFolderId &&
+    value?.title === EXAMPLES_FOLDER_TITLE
     ? i18n._({
         id: "hFthoo",
       })
-    : e?.title;
+    : value?.title;
 }
 export { localizeExamplesFolderTitle, EXAMPLES_FOLDER_TITLE };

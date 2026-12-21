@@ -1,0 +1,56 @@
+import { joinClassNames } from "../../ChatUtilities.jsx";
+import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
+import { Trans } from "@lingui/react";
+export function ExclamationIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
+  return (
+    <svg
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      xmlns="http://www.w3.org/2000/svg"
+      {...rest}
+    >
+      <g
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        stroke="currentColor"
+      >
+        <line x1={9} y1="2.75" x2={9} y2="10.75" />
+        <path
+          d="M9,16c.551,0,1-.449,1-1s-.449-1-1-1-1,.449-1,1,.449,1,1,1Z"
+          fill="currentColor"
+          data-stroke="none"
+          stroke="none"
+        />
+      </g>
+    </svg>
+  );
+}
+function ForAdminView({ forAdmin = false }) {
+  return (
+    <div
+      role="alert"
+      className={joinClassNames(ERROR_NOTICE_CLASS, "flex items-start gap-2")}
+    >
+      <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
+      <span>{forAdmin ? <Trans id="5v-u56" /> : <Trans id="1KZwxJ" />}</span>
+    </div>
+  );
+}
+export function SuspendedOrganization() {
+  return (
+    <div className="flex items-center justify-center p-4 min-h-screen">
+      <div className="w-full max-w-md">
+        <ForAdminView />
+      </div>
+    </div>
+  );
+}

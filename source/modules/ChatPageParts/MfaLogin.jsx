@@ -25,6 +25,12 @@ import { useLingui, Trans } from "@lingui/react";
 import { startAuthentication } from "@simplewebauthn/browser";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { LoginMfaLowCodesPanel } from "../components/layout/LoginMfaLowCodesPanel.jsx";
+import { LoginMfaPanel } from "../components/layout/LoginMfaPanel.jsx";
+import { Column2 } from "../components/layout/Column.jsx";
+import { LoginMfaCheckingMethods } from "../components/layout/LoginMfaCheckingMethods.jsx";
+import { LoginMfaSupportEmailLink } from "../components/links/LoginMfaSupportEmailLink.jsx";
+import { LoginMfaAdminEmailLink } from "../components/links/LoginMfaAdminEmailLink.jsx";
 export function MfaLogin({
   workspaceName,
   adminContactEmail,
@@ -34,92 +40,94 @@ export function MfaLogin({
   onVerified,
   onStartOver,
 }) {
-  let { _: l } = useLingui(),
+  let { _: _10 } = useLingui(),
     [loading, setLoading] = React.useState(false),
-    [c, u] = React.useState(null),
-    [m, x] = React.useState(false),
-    [p, f] = React.useState(null),
-    [b, j] = React.useState(false),
-    v = !methods || methods.includes("totp"),
-    [w, y] = React.useState(v ? "totp" : "recovery_code"),
-    k = !methods || methods.includes("recovery_code"),
-    [N, C] = React.useState(v),
-    [_, O] = React.useState(false),
-    [S, L] = React.useState(false),
-    [M, I] = React.useState(false),
-    [A, P] = React.useState(null);
+    [state, setState] = React.useState(null),
+    [flag, setFlag] = React.useState(false),
+    [state2, setState2] = React.useState(null),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    allowAuthenticator = !methods || methods.includes("totp"),
+    [state3, setState3] = React.useState(
+      allowAuthenticator ? "totp" : "recovery_code",
+    ),
+    allowRecoveryCode = !methods || methods.includes("recovery_code"),
+    [state4, setState4] = React.useState(allowAuthenticator),
+    [_, callback] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [isDisabled2, setIsDisabled2] = React.useState(false),
+    [state5, setState5] = React.useState(null);
   MountEffectHook(() => {
-    let e = isPasskeySupported();
-    O(e);
-    L(true);
-    e &&
-      !v &&
+    let isPasskeySupportedResult = isPasskeySupported();
+    callback(isPasskeySupportedResult);
+    setFlag2(true);
+    isPasskeySupportedResult &&
+      !allowAuthenticator &&
       methods?.includes("passkey") &&
-      B({
+      callback3({
         isAutomatic: true,
       });
   });
-  let D = _ && !!methods?.includes("passkey"),
-    U = D && !v,
-    R = U && !N,
-    z = S && !v && !D,
-    F = ({ json }) => {
-      x(MFA_EXPIRED_ERRORS.includes(json?.error));
+  let isMissing = _ && !!methods?.includes("passkey"),
+    isMissing2 = isMissing && !allowAuthenticator,
+    isMissing3 = isMissing2 && !state4,
+    isMissing4 = flag2 && !allowAuthenticator && !isMissing,
+    callback2 = ({ json }) => {
+      setFlag(MFA_EXPIRED_ERRORS.includes(json?.error));
     },
-    B = async ({ isAutomatic = false } = {}) => {
-      let t;
-      I(true);
-      P(null);
-      u(null);
-      let s = await handlePathBody({
+    callback3 = async ({ isAutomatic = false } = {}) => {
+      let startAuthenticationResult;
+      setIsDisabled2(true);
+      setState5(null);
+      setState(null);
+      let handlePathBodyResult = await handlePathBody({
         path: "/login/passkey-options",
         body: {},
       });
-      if (!s.ok) {
-        I(false);
-        P(
+      if (!handlePathBodyResult.ok) {
+        setIsDisabled2(false);
+        setState5(
           getMfaErrorMessage({
-            json: s.json,
+            json: handlePathBodyResult.json,
           }),
         );
-        F({
-          json: s.json,
+        callback2({
+          json: handlePathBodyResult.json,
         });
-        s.json?.error === "passkey_unavailable_here" &&
+        handlePathBodyResult.json?.error === "passkey_unavailable_here" &&
           (await onRefreshMethods?.());
         return;
       }
       try {
-        t = await startAuthentication({
-          optionsJSON: s.json.options,
+        startAuthenticationResult = await startAuthentication({
+          optionsJSON: handlePathBodyResult.json.options,
         });
       } catch (error) {
         console.error(error);
-        I(false);
-        let t = getPasskeyErrorCode(error);
-        (isAutomatic && "passkey_cancelled" === t.error) ||
-          P(
+        setIsDisabled2(false);
+        let passkeyErrorCode = getPasskeyErrorCode(error);
+        (isAutomatic && "passkey_cancelled" === passkeyErrorCode.error) ||
+          setState5(
             getMfaErrorMessage({
-              json: t,
+              json: passkeyErrorCode,
             }),
           );
         return;
       }
-      let { ok: n, json } = await handlePathBody({
+      let { ok: ok, json } = await handlePathBody({
         path: "/login/verify",
         body: {
           method: "passkey",
-          credential: t,
+          credential: startAuthenticationResult,
         },
       });
-      if (!n) {
-        I(false);
-        P(
+      if (!ok) {
+        setIsDisabled2(false);
+        setState5(
           getMfaErrorMessage({
             json,
           }),
         );
-        F({
+        callback2({
           json,
         });
         json?.error === "passkey_not_verified" && (await onRefreshMethods?.());
@@ -127,34 +135,34 @@ export function MfaLogin({
       }
       onVerified(json);
     },
-    q = "recovery_code" === w && !R,
-    W = !!lostAccessHelp,
-    G = async ({ method, code: code2 }) => {
+    matches = "recovery_code" === state3 && !isMissing3,
+    isMissing5 = !!lostAccessHelp,
+    handleSubmit = async ({ method, code: code2 }) => {
       setLoading(true);
-      u(null);
-      P(null);
-      let { ok: s, json } = await handlePathBody({
+      setState(null);
+      setState5(null);
+      let { ok: ok, json } = await handlePathBody({
         path: "/login/verify",
         body: {
           method,
           code: code2,
         },
       });
-      if (!s) {
-        u(
+      if (!ok) {
+        setState(
           getMfaErrorMessage({
             json,
             method,
           }),
         );
-        x(MFA_EXPIRED_ERRORS.includes(json?.error));
+        setFlag(MFA_EXPIRED_ERRORS.includes(json?.error));
         setLoading(false);
         return;
       }
       let recoveryCodesRemaining = json.recoveryCodesRemaining;
       if ("number" == typeof recoveryCodesRemaining) {
         setLoading(false);
-        f({
+        setState2({
           ...json,
           recoveryCodesRemaining,
         });
@@ -162,8 +170,8 @@ export function MfaLogin({
       }
       onVerified(json);
     },
-    K = ({ getNewCodes }) => {
-      (j(true),
+    callback4 = ({ getNewCodes }) => {
+      (setIsDisabled(true),
       getNewCodes &&
         (window.sessionStorage.setItem(
           MFA_OPEN_SECURITY_SESSION_KEY,
@@ -171,13 +179,13 @@ export function MfaLogin({
         ),
         window.location.pathname.startsWith("/admin")))
         ? window.location.assign("/")
-        : onVerified(p);
+        : onVerified(state2);
     };
-  if (p) {
-    let recoveryCodesRemaining = p.recoveryCodesRemaining,
-      t = recoveryCodesRemaining <= LOW_RECOVERY_CODES_THRESHOLD;
+  if (state2) {
+    let recoveryCodesRemaining = state2.recoveryCodesRemaining,
+      matches2 = recoveryCodesRemaining <= LOW_RECOVERY_CODES_THRESHOLD;
     return (
-      <div data-element-id="login-mfa-low-codes-panel" className="my-4">
+      <LoginMfaLowCodesPanel>
         <h3 className={FIELD_TITLE_CLASS}>
           {0 === recoveryCodesRemaining ? (
             <Trans id="DKqNKj" />
@@ -192,34 +200,34 @@ export function MfaLogin({
             />
           )}
         </h3>
-        {t ? (
+        {matches2 ? (
           <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
             <Trans id="oV0MEr" />
           </p>
         ) : null}
-        {t ? (
+        {matches2 ? (
           <div className="mt-4 flex flex-col gap-2">
             <ThemedButton
               data-element-id="login-mfa-get-new-codes-button"
               className="!h-11 w-full !text-sm"
               theme="slate"
-              disabled={b}
+              disabled={isDisabled}
               onClick={() =>
-                K({
+                callback4({
                   getNewCodes: true,
                 })
               }
             >
-              {b ? <LoadingSpinner /> : null}
+              {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="xMp41t" />
             </ThemedButton>
             <ThemedButton
               data-element-id="login-mfa-skip-new-codes-button"
               className="!h-11 w-full !text-sm"
               theme="transparent"
-              disabled={b}
+              disabled={isDisabled}
               onClick={() =>
-                K({
+                callback4({
                   getNewCodes: false,
                 })
               }
@@ -232,22 +240,22 @@ export function MfaLogin({
             data-element-id="login-mfa-continue-button"
             className="mt-4 !h-11 w-full !text-sm"
             theme="slate"
-            disabled={b}
+            disabled={isDisabled}
             onClick={() =>
-              K({
+              callback4({
                 getNewCodes: false,
               })
             }
           >
-            {b ? <LoadingSpinner /> : null}
+            {isDisabled ? <LoadingSpinner /> : null}
             <Trans id="xGVfLh" />
           </ThemedButton>
         )}
-      </div>
+      </LoginMfaLowCodesPanel>
     );
   }
   return (
-    <div data-element-id="login-mfa-panel" className="my-4">
+    <LoginMfaPanel>
       <div className="mb-4 flex items-start gap-3">
         <ShieldIcon
           className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
@@ -257,7 +265,7 @@ export function MfaLogin({
           <Trans id="EIU345" />
         </h3>
       </div>
-      {m ? (
+      {flag ? (
         <div>
           <div
             role="alert"
@@ -267,7 +275,7 @@ export function MfaLogin({
             )}
           >
             <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{c || A}</span>
+            <span>{state || state5}</span>
           </div>
           <ThemedButton
             data-element-id="login-mfa-start-over-button"
@@ -278,16 +286,13 @@ export function MfaLogin({
             <Trans id="i88wdJ" />
           </ThemedButton>
         </div>
-      ) : v || S ? (
-        R ? (
-          <div
-            data-element-id="login-mfa-passkey-panel"
-            className="flex flex-col gap-2"
-          >
+      ) : allowAuthenticator || flag2 ? (
+        isMissing3 ? (
+          <Column2 data-element-id="login-mfa-passkey-panel">
             <p className={MUTED_TEXT_CLASS}>
               <Trans id="5yiTFj" />
             </p>
-            {k ? (
+            {allowRecoveryCode ? (
               <div className="flex flex-col items-start">
                 <button
                   type="button"
@@ -296,17 +301,17 @@ export function MfaLogin({
                     LINK_BUTTON_CLASS,
                     "-my-2.5 py-2.5",
                   )}
-                  disabled={M}
+                  disabled={isDisabled2}
                   onClick={() => {
-                    P(null);
-                    C(true);
+                    setState5(null);
+                    setState4(true);
                   }}
                 >
                   <Trans id="8wYUzl" />
                 </button>
               </div>
             ) : null}
-            {A ? (
+            {state5 ? (
               <div
                 role="alert"
                 className={joinClassNames(
@@ -315,7 +320,7 @@ export function MfaLogin({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <div className="min-w-0 flex-1">{A}</div>
+                <div className="min-w-0 flex-1">{state5}</div>
               </div>
             ) : null}
             <div className="mt-2 flex flex-col gap-2">
@@ -323,26 +328,26 @@ export function MfaLogin({
                 data-element-id="login-mfa-passkey-button"
                 theme="slate"
                 className="w-full !h-11"
-                disabled={M}
-                onClick={() => B()}
+                disabled={isDisabled2}
+                onClick={() => callback3()}
               >
-                {M ? <LoadingSpinner /> : null}
-                {A ? <Trans id="KDw4GX" /> : <Trans id="Zdaw40" />}
+                {isDisabled2 ? <LoadingSpinner /> : null}
+                {state5 ? <Trans id="KDw4GX" /> : <Trans id="Zdaw40" />}
               </ThemedButton>
               <ThemedButton
                 data-element-id="login-mfa-passkey-cancel-button"
                 theme="transparent"
                 className="w-full !h-11"
-                disabled={M}
+                disabled={isDisabled2}
                 onClick={onStartOver}
               >
                 <Trans id="dEgA5A" />
               </ThemedButton>
             </div>
-          </div>
+          </Column2>
         ) : (
           <ReactJsxRuntime.Fragment>
-            {z ? (
+            {isMissing4 ? (
               <p
                 data-element-id="login-mfa-passkey-unavailable-note"
                 className={joinClassNames(MUTED_TEXT_CLASS, "mb-3")}
@@ -352,22 +357,22 @@ export function MfaLogin({
             ) : null}
             <MfaCodeForm
               data-element-id="login-mfa-form"
-              submitLabel={l({
+              submitLabel={_10({
                 id: "sQia9P",
               })}
               showHelp={false}
-              allowRecoveryCode={k}
-              allowAuthenticator={v}
-              onMethodChange={(e) => {
-                y(e);
-                P(null);
+              allowRecoveryCode={allowRecoveryCode}
+              allowAuthenticator={allowAuthenticator}
+              onMethodChange={(event) => {
+                setState3(event);
+                setState5(null);
               }}
               submitTheme="slate"
               fullWidthSubmit={true}
-              onSubmit={G}
+              onSubmit={handleSubmit}
               onCancel={onStartOver}
               extraMethodAction={
-                D && ("totp" === w || !v) ? (
+                isMissing && ("totp" === state3 || !allowAuthenticator) ? (
                   <button
                     type="button"
                     data-element-id="login-mfa-use-passkey-button"
@@ -375,35 +380,32 @@ export function MfaLogin({
                       LINK_BUTTON_CLASS,
                       "inline-flex items-center gap-2 py-1",
                     )}
-                    disabled={loading || M}
+                    disabled={loading || isDisabled2}
                     onClick={() => {
-                      if (U) {
-                        u(null);
-                        C(false);
+                      if (isMissing2) {
+                        setState(null);
+                        setState4(false);
                         return;
                       }
-                      B();
+                      callback3();
                     }}
                   >
-                    {M ? <LoadingSpinner /> : null}
+                    {isDisabled2 ? <LoadingSpinner /> : null}
                     <Trans id="IPYRha" />
                   </button>
                 ) : null
               }
               loading={loading}
-              disabled={M}
-              error={c || A}
-              key={N ? "code" : "initial"}
+              disabled={isDisabled2}
+              error={state || state5}
+              key={state4 ? "code" : "initial"}
             />
           </ReactJsxRuntime.Fragment>
         )
       ) : (
-        <div
-          data-element-id="login-mfa-checking-methods"
-          className="min-h-[9rem]"
-        />
+        <LoginMfaCheckingMethods />
       )}
-      {!m && (W || q) ? (
+      {!flag && (isMissing5 || matches) ? (
         <p
           data-element-id="login-mfa-lost-access-help"
           className={joinClassNames(
@@ -413,16 +415,12 @@ export function MfaLogin({
         >
           {(() => {
             if ("support" === lostAccessHelp)
-              return q ? (
+              return matches ? (
                 <Trans
                   id="m5F5Wx"
                   components={{
                     0: (
-                      <a
-                        data-element-id="login-mfa-support-email-link"
-                        className="break-words font-medium text-blue-600 hover:underline dark:text-blue-400"
-                        href="mailto:support@typingmind.com"
-                      />
+                      <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />
                     ),
                   }}
                 />
@@ -431,35 +429,27 @@ export function MfaLogin({
                   id="kKArvs"
                   components={{
                     0: (
-                      <a
-                        data-element-id="login-mfa-support-email-link"
-                        className="break-words font-medium text-blue-600 hover:underline dark:text-blue-400"
-                        href="mailto:support@typingmind.com"
-                      />
+                      <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />
                     ),
                   }}
                 />
               );
-            let s = adminContactEmail ? (
-              W ? (
-                <a
-                  data-element-id="login-mfa-admin-email-link"
-                  className="break-words font-medium text-blue-600 hover:underline dark:text-blue-400"
-                  href={`mailto:${adminContactEmail}`}
-                >
+            let value = adminContactEmail ? (
+              isMissing5 ? (
+                <LoginMfaAdminEmailLink href={`mailto:${adminContactEmail}`}>
                   {adminContactEmail}
-                </a>
+                </LoginMfaAdminEmailLink>
               ) : (
                 <span className="break-words">{adminContactEmail}</span>
               )
             ) : null;
-            return q ? (
-              s && workspaceName ? (
+            return matches ? (
+              value && workspaceName ? (
                 <Trans
                   id="VcZHlU"
                   values={{
                     workspaceName,
-                    adminContact: s,
+                    adminContact: value,
                   }}
                 />
               ) : workspaceName ? (
@@ -472,12 +462,12 @@ export function MfaLogin({
               ) : (
                 <Trans id="yiBZ1l" />
               )
-            ) : s && workspaceName ? (
+            ) : value && workspaceName ? (
               <Trans
                 id="Uee1f0"
                 values={{
                   workspaceName,
-                  adminContact: s,
+                  adminContact: value,
                 }}
               />
             ) : workspaceName ? (
@@ -493,6 +483,6 @@ export function MfaLogin({
           })()}
         </p>
       ) : null}
-    </div>
+    </LoginMfaPanel>
   );
 }

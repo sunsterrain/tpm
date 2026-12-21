@@ -1,7 +1,13 @@
 import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { formatTokenCount } from "../ChatUtilities.jsx";
-function EyeOffIcon({ className = "", width = "18px", height = "18px", ...l }) {
+import { RowStart2 } from "../components/layout/Row.jsx";
+function EyeOffIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -9,7 +15,7 @@ function EyeOffIcon({ className = "", width = "18px", height = "18px", ...l }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -32,7 +38,7 @@ function PuzzleOffIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -41,7 +47,7 @@ function PuzzleOffIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <defs>
         <path
@@ -82,13 +88,13 @@ function PuzzleOffIcon({
   );
 }
 function ModelCapabilityIndicators({ modelInfo }) {
-  let { _: s } = useLingui();
+  let { _: _ } = useLingui();
   return (
-    <div className="flex items-center justify-start gap-2">
+    <RowStart2>
       {modelInfo.pluginSupported ? null : (
         <PuzzleOffIcon
           data-tooltip-id="global"
-          data-tooltip-content={s({
+          data-tooltip-content={_({
             id: "gfxEEw",
           })}
           className="text-slate-400 w-[15px] h-[15px]"
@@ -97,7 +103,7 @@ function ModelCapabilityIndicators({ modelInfo }) {
       {modelInfo.visionSupported ? null : (
         <EyeOffIcon
           data-tooltip-id="global"
-          data-tooltip-content={s({
+          data-tooltip-content={_({
             id: "AUmn7e",
           })}
           className="text-slate-400 w-4 h-4"
@@ -105,7 +111,7 @@ function ModelCapabilityIndicators({ modelInfo }) {
       )}
       <div
         data-tooltip-id="global"
-        data-tooltip-content={s({
+        data-tooltip-content={_({
           id: "DsE_2T",
           values: {
             0: formatTokenCount(modelInfo.contextLength),
@@ -117,7 +123,7 @@ function ModelCapabilityIndicators({ modelInfo }) {
           {formatTokenCount(modelInfo.contextLength)}
         </span>
       </div>
-    </div>
+    </RowStart2>
   );
 }
 export { ModelCapabilityIndicators };

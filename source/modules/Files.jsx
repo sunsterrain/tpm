@@ -12,45 +12,51 @@ import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import { SEARCH_KB_PLUGIN_ID } from "./state/ApplicationConstants.jsx";
 import { resolveApiOrigin } from "./ChatUtilities.jsx";
+import { KbFilesDocsLink } from "./components/links/KbFilesDocsLink.jsx";
+import { Row2 } from "./components/layout/Row.jsx";
+import { KbFilesGuideDocsLink } from "./components/links/KbFilesGuideDocsLink.jsx";
 let FilesApi;
-let j = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 function Files({ goToAgentPage, onLoginCloudSync }) {
-  let [p, b] = React.useState(true),
-    [g, N] = React.useState(null),
-    [v, w] = React.useState(null),
+  let [flag, setFlag] = React.useState(true),
+    [state, setState] = React.useState(null),
+    [src, setSrc] = React.useState(null),
     { cloudTokenPayload } = useHostedUser(),
-    [k, O] = React.useState(false),
+    [isOpen, setIsOpen] = React.useState(false),
     { allPlugins, installBuiltInPlugins } = SkillArchiveUtilities();
-  allPlugins.find((e) => e.id === SEARCH_KB_PLUGIN_ID);
+  allPlugins.find((allPlugin) => allPlugin.id === SEARCH_KB_PLUGIN_ID);
   React.useEffect(() => {
-    cloudTokenPayload && C();
+    cloudTokenPayload && callback();
   }, [cloudTokenPayload]);
-  let C = async () => {
+  let callback = async () => {
     try {
-      b(true);
-      N("");
-      let e = await fetch(resolveApiOrigin() + "/api/cloud/knowledge/portal", {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization:
-            "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
+      setFlag(true);
+      setState("");
+      let response = await fetch(
+        resolveApiOrigin() + "/api/cloud/knowledge/portal",
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization:
+              "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
+          },
         },
-      });
-      if (e.status >= 400) {
-        let s = await e.json();
-        N(s.userMessage || i18n._(j));
+      );
+      if (response.status >= 400) {
+        let data = await response.json();
+        setState(data.userMessage || i18n._(messageFWsBTs));
         return;
       }
-      if (!e.ok) return void N(i18n._(j));
-      let s = await e.json();
-      w(s.url);
+      if (!response.ok) return void setState(i18n._(messageFWsBTs));
+      let data2 = await response.json();
+      setSrc(data2.url);
     } catch (error) {
-      N(i18n._(j));
+      setState(i18n._(messageFWsBTs));
       console.error(error);
     } finally {
-      b(false);
+      setFlag(false);
     }
   };
   return (
@@ -69,7 +75,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
           </div>
           <ThemedButton
             data-element-id="kb-files-guide-button"
-            onClick={() => O(true)}
+            onClick={() => setIsOpen(true)}
             theme="blue"
             className="whitespace-nowrap"
           >
@@ -80,12 +86,15 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
         </div>
         {cloudTokenPayload ? (
           <ReactJsxRuntime.Fragment>
-            {v ? (
-              <iframe className="flex-grow border-t border-gray-200" src={v} />
+            {src ? (
+              <iframe
+                className="flex-grow border-t border-gray-200"
+                src={src}
+              />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                {p ? <LoadingSpinner /> : null}
-                {g ? <div className="text-red-500">{g}</div> : null}
+                {flag ? <LoadingSpinner /> : null}
+                {state ? <div className="text-red-500">{state}</div> : null}
               </div>
             )}
           </ReactJsxRuntime.Fragment>
@@ -114,16 +123,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 </span>
               </ThemedButton>
               <div className="text-sm text-gray-500 my-4">
-                <a
-                  data-element-id="kb-files-docs-link"
+                <KbFilesDocsLink
                   href="https://docs.typingmind.com/knowledge-base-(rag)"
-                  className="text-blue-500 hover:underline font-semibold"
                   target="_blank"
                 >
                   {" "}
                   {"→ "}
                   <Trans id="BpKSYw" />
-                </a>
+                </KbFilesDocsLink>
               </div>
             </div>
           </div>
@@ -131,8 +138,8 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
       </div>
       <AppDialog
         data-element-id="kb-files-guide-dialog"
-        open={k}
-        setOpen={O}
+        open={isOpen}
+        setOpen={setIsOpen}
         showCloseButton={false}
         wide={true}
       >
@@ -141,14 +148,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             <Trans id="8AULTO" />
           </div>
           <div className="text-base space-y-2">
-            <div className="flex items-center gap-2">
+            <Row2>
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <OpenBookIcon className="w-4 h-4" />
               </div>
               <p className="text-lg font-semibold">
                 <Trans id="QTYFtz" />
               </p>
-            </div>
+            </Row2>
             <div className="ms-9 space-y-2">
               <p>
                 <Trans id="FPqUH0" />
@@ -165,14 +172,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             </div>
           </div>
           <div className="text-base space-y-2">
-            <div className="flex items-center gap-2">
+            <Row2>
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <ChatbotIcon className="w-4 h-4" />
               </div>
               <p className="text-lg font-semibold">
                 <Trans id="QP1jA8" />
               </p>
-            </div>
+            </Row2>
             <div className="ms-9 space-y-2">
               <ul className="list-disc space-y-2 ms-4">
                 {[
@@ -185,8 +192,8 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   i18n._({
                     id: "S3fff1",
                   }),
-                ].map((e) => (
-                  <li key={e}>{e}</li>
+                ].map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
@@ -200,15 +207,13 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="ItbKtc" />
               </span>
             </ThemedButton>
-            <a
-              data-element-id="kb-files-guide-docs-link"
+            <KbFilesGuideDocsLink
               href="https://docs.typingmind.com/knowledge-base-(rag)"
-              className="text-blue-600 hover:underline dark:text-blue-500"
               target="_blank"
             >
               <Trans id="BpKSYw" />
               {" →"}
-            </a>
+            </KbFilesGuideDocsLink>
           </div>
         </div>
       </AppDialog>

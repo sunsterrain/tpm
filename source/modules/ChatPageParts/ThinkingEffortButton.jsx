@@ -13,21 +13,22 @@ import {
 } from "@headlessui/react";
 import { EffortView } from "./EffortView.jsx";
 import * as React from "react";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
 export function ThinkingEffortButton({
   thinkingOptions,
   supportedReasoningEfforts,
   onUpdateThinkingOptions,
   onTrack,
 }) {
-  let n = thinkingOptions?.enabled,
-    i = thinkingOptions?.reasoningEffort,
-    r = Array.isArray(supportedReasoningEfforts)
-      ? thinkingEffortOptions.filter((e) =>
-          supportedReasoningEfforts.includes(e.value),
+  let enabled = thinkingOptions?.enabled,
+    reasoningEffort = thinkingOptions?.reasoningEffort,
+    items = Array.isArray(supportedReasoningEfforts)
+      ? thinkingEffortOptions.filter((thinkingEffortOption) =>
+          supportedReasoningEfforts.includes(thinkingEffortOption.value),
         )
       : thinkingEffortOptions,
-    l = r.some((e) => e.value === i);
-  return n ? (
+    value = items.some((item) => item.value === reasoningEffort);
+  return enabled ? (
     <button
       onClick={() => {
         onUpdateThinkingOptions(null);
@@ -47,11 +48,11 @@ export function ThinkingEffortButton({
         id: "aXYSXE",
       })}
     >
-      <span className="sr-only">
+      <ScreenReaderOnly>
         <Trans id="mQepIa" />
-      </span>
+      </ScreenReaderOnly>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
-      <EffortView effort={l ? i : null} />
+      <EffortView effort={value ? reasoningEffort : null} />
     </button>
   ) : (
     <Menu as={React.Fragment}>
@@ -70,9 +71,9 @@ export function ThinkingEffortButton({
           id: "aXYSXE",
         })}
       >
-        <span className="sr-only">
+        <ScreenReaderOnly>
           <Trans id="9B5tBr" />
-        </span>
+        </ScreenReaderOnly>
         <LightbulbIcon className="w-5 h-5 flex-shrink-0" />
       </MenuButton>
       <Transition
@@ -94,15 +95,15 @@ export function ThinkingEffortButton({
               <Trans id="UTt_Ta" />
             </span>
           </div>
-          {r.map((e) => (
-            <MenuItem key={e.value}>
+          {items.map((item) => (
+            <MenuItem key={item.value}>
               <button
                 data-element-id="model-settings-thinking-effort-menu-item"
-                data-element-key={e.value}
+                data-element-key={item.value}
                 onClick={() => {
                   onUpdateThinkingOptions({
                     enabled: true,
-                    reasoningEffort: e.value,
+                    reasoningEffort: item.value,
                   });
                   onTrack?.();
                 }}
@@ -111,8 +112,8 @@ export function ThinkingEffortButton({
                   "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
                 )}
               >
-                <CountIconView count={e.arrowCount} icon={e.icon} />
-                <span>{e.label()}</span>
+                <CountIconView count={item.arrowCount} icon={item.icon} />
+                <span>{item.label()}</span>
               </button>
             </MenuItem>
           ))}

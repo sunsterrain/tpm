@@ -1,11 +1,11 @@
 import * as React from "react";
-export function DebouncedValueHook(e, s, a) {
-  let [r, n] = React.useState(a);
+export function DebouncedValueHook(props, value, value2) {
+  let [state, setState] = React.useState(value2);
   React.useEffect(() => {
-    let t = setTimeout(() => {
-      n(e);
-    }, s);
-    return () => clearTimeout(t);
-  }, [e, s]);
-  return r;
+    let setTimeoutResult = setTimeout(() => {
+      setState(props);
+    }, value);
+    return () => clearTimeout(setTimeoutResult);
+  }, [props, value]);
+  return state;
 }

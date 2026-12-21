@@ -1,8 +1,8 @@
 import {
   claudeParameterDefinitions,
   claudeNetworkErrorMessage,
-  v,
-  A,
+  buildAnthropicWebSearchCalls,
+  mergeTextContentsWithCitations,
   transformAnthropicCodeExecution,
 } from "../ClaudeRequestAdapter.jsx";
 import { handleContentEndpoint } from "../ProviderToolMessageConversion.jsx";
@@ -59,7 +59,7 @@ export async function requestClaudeCompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (o) => {},
+  onStreamTextChunk = (value) => {},
   onStreamFinished = () => {},
   onAPIStatusChanged = () => {},
   onModelUnavailable = () => {},
@@ -74,13 +74,13 @@ export async function requestClaudeCompletion({
   blobStorageController,
   customLLMDependencies = {},
 } = {}) {
-  var es;
+  var stop_reason;
   let el,
-    eu,
-    ec,
-    ed = ["system", "user", "assistant", "function", "tool"],
+    items,
+    value2,
+    items2 = ["system", "user", "assistant", "function", "tool"],
     { contextMessages, skipped } = truncateMessagesToContext({
-      messages: messages.filter((o) => ed.includes(o.role)),
+      messages: messages.filter((message) => items2.includes(message.role)),
       contextLimit,
       allowedContextLength: reserveContextHeadroom(
         contextLengthOverride || modelInfo?.contextLength,
@@ -92,21 +92,21 @@ export async function requestClaudeCompletion({
       },
     });
   onContextSkipped?.(skipped);
-  let eh =
+  let thinkingSupported =
       modelInfo.thinkingSupported &&
       reasoningEffort &&
       "none" !== reasoningEffort,
-    eg = contextMessages
-      .map((o) => {
-        if ("tool" === o.role)
+    filtered = contextMessages
+      .map((contextMessage) => {
+        if ("tool" === contextMessage.role)
           return {
             role: "user",
             content: [
               {
                 type: "tool_result",
-                tool_use_id: o.tool_call_id,
-                content: o.content,
-                ...("error" === o.format
+                tool_use_id: contextMessage.tool_call_id,
+                content: contextMessage.content,
+                ...("error" === contextMessage.format
                   ? {
                       is_error: true,
                     }
@@ -114,80 +114,85 @@ export async function requestClaudeCompletion({
               },
             ],
           };
-        if (o.tool_calls?.length) {
-          let s = o.tool_calls.map((o) => ({
+        if (contextMessage.tool_calls?.length) {
+          let mapped = contextMessage.tool_calls.map((tool_call) => ({
             type: "tool_use",
-            id: o.id,
-            name: o.function.name,
-            input: tryParseJson(o.function.arguments),
+            id: tool_call.id,
+            name: tool_call.function.name,
+            input: tryParseJson(tool_call.function.arguments),
           }));
           return {
-            role: o.role,
+            role: contextMessage.role,
             content: [
-              ...(Array.isArray(o.content)
-                ? o.content
+              ...(Array.isArray(contextMessage.content)
+                ? contextMessage.content
                 : [
                     {
                       type: "text",
-                      text: o.content,
+                      text: contextMessage.content,
                     },
                   ]),
-              ...s,
-            ].filter((o) => "text" !== o.type || (o.text || "").trim()),
+              ...mapped,
+            ].filter(
+              (item) => "text" !== item.type || (item.text || "").trim(),
+            ),
           };
         }
-        return o;
+        return contextMessage;
       })
-      .map((o) =>
-        Array.isArray(o.content)
+      .map((item) =>
+        Array.isArray(item.content)
           ? {
-              ...o,
-              content: o.content
-                .map((o) =>
-                  "thinking" === o.type
-                    ? eh && o.signature?.trim()
-                      ? Lodash.default.pick(o, [
+              ...item,
+              content: item.content
+                .map((item2) =>
+                  "thinking" === item2.type
+                    ? thinkingSupported && item2.signature?.trim()
+                      ? Lodash.default.pick(item2, [
                           "type",
                           "signature",
                           "thinking",
                         ])
                       : null
-                    : o,
+                    : item2,
                 )
                 .filter(Boolean),
             }
-          : o,
+          : item,
       )
-      .filter((o) => !Array.isArray(o.content) || 0 !== o.content.length),
-    ef = (eg || []).find((o) => "system" === o.role) || {
+      .filter(
+        (item) => !Array.isArray(item.content) || 0 !== item.content.length,
+      ),
+    found = (filtered || []).find((item) => "system" === item.role) || {
       role: "system",
       content: "",
     };
   try {
-    eu = await handleMessagesCacheController({
-      messages: ((o) => {
-        let s = o.find((o) => "system" !== o.role);
-        if (!s) return o;
-        let l = o.filter((o) => "system" === o.role);
-        return "assistant" === s.role
+    items = await handleMessagesCacheController({
+      messages: ((items3) => {
+        let found2 = items3.find((item) => "system" !== item.role);
+        if (!found2) return items3;
+        let filtered2 = items3.filter((item) => "system" === item.role);
+        return "assistant" === found2.role
           ? [
-              ...l,
+              ...filtered2,
               {
                 role: "user",
                 content: "Hello",
               },
-              ...o.filter((o) => "system" !== o.role),
+              ...items3.filter((item) => "system" !== item.role),
             ]
-          : o;
-      })((eg || []).filter((o) => "system" !== o.role)).map((o) =>
-        Lodash.default.pick(o, [
-          "role",
-          "content",
-          "function_call",
-          "tool_calls",
-          "tool_call_id",
-          "name",
-        ]),
+          : items3;
+      })((filtered || []).filter((item) => "system" !== item.role)).map(
+        (item) =>
+          Lodash.default.pick(item, [
+            "role",
+            "content",
+            "function_call",
+            "tool_calls",
+            "tool_call_id",
+            "name",
+          ]),
       ),
       cacheController,
       blobStorageController,
@@ -202,50 +207,55 @@ export async function requestClaudeCompletion({
       error: error.message,
     };
   }
-  let ey = functions?.length || providerTools?.length,
-    e_ = (({ messages: o, providerTools: s }) => {
-      if (!s?.includes("PROVIDER_CODE_EXECUTION") || !Array.isArray(o))
+  let length = functions?.length || providerTools?.length,
+    value3 = (({ messages: messages2, providerTools: providerTools2 }) => {
+      if (
+        !providerTools2?.includes("PROVIDER_CODE_EXECUTION") ||
+        !Array.isArray(messages2)
+      )
         return null;
-      for (let s of [...o].reverse()) {
-        if (s?.role !== "assistant") continue;
-        let o = s?.container?.id,
-          l = s?.container?.expires_at;
-        if (!o || !l) continue;
-        let u = Date.parse(l);
-        if (Number.isNaN(u) || u <= Date.now()) break;
-        return o;
+      for (let item of [...messages2].reverse()) {
+        if (item?.role !== "assistant") continue;
+        let id = item?.container?.id,
+          expires_at = item?.container?.expires_at;
+        if (!id || !expires_at) continue;
+        let parsed = Date.parse(expires_at);
+        if (Number.isNaN(parsed) || parsed <= Date.now()) break;
+        return id;
       }
       return null;
     })({
       messages,
       providerTools,
     });
-  ey ||
-    (eu = eu
-      .map((o) => {
+  length ||
+    (items = items
+      .map((item) => {
         if (
-          Array.isArray(o.content) &&
-          o.content.some(
-            (o) => "tool_use" === o.type || "tool_result" === o.type,
+          Array.isArray(item.content) &&
+          item.content.some(
+            (item2) =>
+              "tool_use" === item2.type || "tool_result" === item2.type,
           )
         ) {
-          let s = o.content.filter(
-            (o) => "tool_use" !== o.type && "tool_result" !== o.type,
+          let filtered2 = item.content.filter(
+            (item2) =>
+              "tool_use" !== item2.type && "tool_result" !== item2.type,
           );
-          return s.length
+          return filtered2.length
             ? {
-                ...o,
-                content: s,
+                ...item,
+                content: filtered2,
               }
             : null;
         }
-        return o;
+        return item;
       })
       .filter(Boolean));
-  let eb =
+  let tryParseJsonResult =
     (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   try {
-    let s = (modelInfo.anthropicBetaHeaders || [])
+    let joined = (modelInfo.anthropicBetaHeaders || [])
         .concat(
           modelInfo.thinkingBindingControls
             ? ["thinking-binding-controls-2026-08-01"]
@@ -253,42 +263,45 @@ export async function requestClaudeCompletion({
         )
         .filter(Boolean)
         .join(","),
-      u =
+      int =
         parseInt(maxTokens) ||
-        (({ model: o, modelInfo: s }) =>
-          s?.maxOutputTokens || findProviderInfo(o) || ApplicationConstants__)({
+        (({ model: model2, modelInfo: modelInfo2 }) =>
+          modelInfo2?.maxOutputTokens ||
+          findProviderInfo(model2) ||
+          ApplicationConstants__)({
           model,
           modelInfo,
         }),
-      d =
+      matches =
         modelInfo?.streamOutputSupported !== false &&
         "u" > typeof TextDecoderStream,
-      p = !stream && d && u > CLAUDE_STREAMING_REQUIRED_MAX_TOKENS;
-    ec = stream || p;
-    let g = {
+      isMissing =
+        !stream && matches && int > CLAUDE_STREAMING_REQUIRED_MAX_TOKENS;
+    value2 = stream || isMissing;
+    let options = {
         "Content-Type": "application/json",
-        ...(s
+        ...(joined
           ? {
-              "anthropic-beta": s,
+              "anthropic-beta": joined,
             }
           : {}),
         ...headers,
       },
-      f = {
+      value = {
         model,
-        ...(e_
+        ...(value3
           ? {
-              container: e_,
+              container: value3,
             }
           : {}),
-        ...(ef?.content
+        ...(found?.content
           ? {
-              system: ef.content,
+              system: found.content,
             }
           : {}),
-        stream: ec,
-        messages: eu,
-        ...(ey
+        stream: value2,
+        messages: items,
+        ...(length
           ? {
               tools: [
                 ...resolveProviderTools({
@@ -296,10 +309,10 @@ export async function requestClaudeCompletion({
                   providerToolDefinitions,
                   apiType: "claude",
                 }),
-                ...(functions || []).map((o) => ({
-                  name: o.name,
-                  description: o.description,
-                  input_schema: o.parameters,
+                ...(functions || []).map((item) => ({
+                  name: item.name,
+                  description: item.description,
+                  input_schema: item.parameters,
                 })),
               ],
             }
@@ -307,12 +320,12 @@ export async function requestClaudeCompletion({
       };
     try {
       handleBodyModelParameters({
-        body: f,
+        body: value,
         modelParameters: {
           temperature,
           topP,
           topK: parseInt(topK),
-          maxTokens: u,
+          maxTokens: int,
           reasoningEffort,
         },
         parameterDefinitions: mergeByName(
@@ -321,22 +334,22 @@ export async function requestClaudeCompletion({
         ),
         parameterTransformers: {
           claudeThinkingBudget: () => {
-            if (!eh) return null;
-            let o = eh
+            if (!thinkingSupported) return null;
+            let number = thinkingSupported
               ? Math.max(
                   parseInt(
-                    (REASONING_EFFORT_RATIOS[reasoningEffort] ?? 0.5) * u,
+                    (REASONING_EFFORT_RATIOS[reasoningEffort] ?? 0.5) * int,
                   ),
                   CLAUDE_MIN_THINKING_BUDGET,
                 )
               : 0;
-            if (o >= u) {
-              let s = Error(
+            if (number >= int) {
+              let ErrorResult = Error(
                 "Enabling thinking requires increasing max tokens to at least " +
-                  (o + 1e3),
+                  (number + 1e3),
               );
-              s.code = "invalid_parameter";
-              throw s;
+              ErrorResult.code = "invalid_parameter";
+              throw ErrorResult;
             }
             return [
               {
@@ -349,16 +362,18 @@ export async function requestClaudeCompletion({
               },
               {
                 keyName: "thinking.budget_tokens",
-                value: o,
+                value: number,
               },
             ];
           },
           claudeThinkingAdaptive: ({ parameterDefinition }) => {
-            if (!eh) return null;
-            let s = parameterDefinition?.options,
-              l = reasoningEffort;
-            Array.isArray(s) && !s.includes(reasoningEffort) && (l = null);
-            let u = [
+            if (!thinkingSupported) return null;
+            let options2 = parameterDefinition?.options,
+              value4 = reasoningEffort;
+            Array.isArray(options2) &&
+              !options2.includes(reasoningEffort) &&
+              (value4 = null);
+            let items3 = [
               {
                 keyName: "thinking.type",
                 value: "adaptive",
@@ -368,12 +383,12 @@ export async function requestClaudeCompletion({
                 value: thinkingOptions ? "summarized" : "omitted",
               },
             ];
-            l &&
-              u.push({
+            value4 &&
+              items3.push({
                 keyName: "output_config.effort",
-                value: l,
+                value: value4,
               });
-            return u;
+            return items3;
           },
         },
       });
@@ -384,59 +399,60 @@ export async function requestClaudeCompletion({
         };
       throw error;
     }
-    f = {
-      ...f,
-      ...eb,
+    value = {
+      ...value,
+      ...tryParseJsonResult,
       ...extras,
     };
     if (promptCachingEnabled && modelInfo.promptCachingSupported) {
-      let s = "extended" === promptCachingEnabled ? "1h" : "5m";
-      [ef] = processMessages({
-        messages: [ef],
-        mode: s,
+      let text = "extended" === promptCachingEnabled ? "1h" : "5m";
+      [found] = processMessages({
+        messages: [found],
+        mode: text,
       });
-      (({ endpoint: o, headers: s }) => {
-        let l,
-          u = s?.["x-target-endpoint"] || o;
-        if (!u) return false;
+      (({ endpoint: endpoint2, headers: headers2 }) => {
+        let value4,
+          url = headers2?.["x-target-endpoint"] || endpoint2;
+        if (!url) return false;
         try {
-          l = new URL(u);
+          value4 = new URL(url);
         } catch (error) {
           return false;
         }
-        return "api.anthropic.com" === l.hostname;
+        return "api.anthropic.com" === value4.hostname;
       })({
         endpoint,
-        headers: g,
+        headers: options,
       })
-        ? (f.cache_control = {
+        ? (value.cache_control = {
             type: "ephemeral",
-            ttl: s,
+            ttl: text,
           })
-        : (eu = processMessages({
-            messages: eu,
-            mode: s,
+        : (items = processMessages({
+            messages: items,
+            mode: text,
           }));
-      f = {
-        ...f,
-        ...(ef?.content
+      value = {
+        ...value,
+        ...(found?.content
           ? {
-              system: ef.content,
+              system: found.content,
             }
           : {}),
-        messages: eu,
+        messages: items,
       };
     }
     modelInfo.thinkingBindingControls &&
-      (f.thinking?.type === "enabled" || f.thinking?.type === "adaptive") &&
-      (f.thinking.block_binding = {
+      (value.thinking?.type === "enabled" ||
+        value.thinking?.type === "adaptive") &&
+      (value.thinking.block_binding = {
         prefix_mismatch_behavior: "drop_block",
       });
     onRequestPrepared &&
       onRequestPrepared({
         endpoint,
-        headers: g,
-        body: f,
+        headers: options,
+        body: value,
       });
     if ("tm_internal_bedrock_sdk://" === endpoint) {
       let { getBedrockClaudeResponse } =
@@ -447,7 +463,7 @@ export async function requestClaudeCompletion({
         delete headers.awsSecretKey;
         delete headers.awsRegion;
         el = await getBedrockClaudeResponse({
-          body: f,
+          body: value,
           headers: {
             "Content-Type": "application/json",
             "anthropic-version": "2023-06-01",
@@ -468,8 +484,8 @@ export async function requestClaudeCompletion({
         el = await fetchUrl(endpoint, {
           method: "POST",
           signal,
-          headers: g,
-          body: JSON.stringify(f),
+          headers: options,
+          body: JSON.stringify(value),
         });
       } catch (error) {
         if (error instanceof TypeError)
@@ -485,21 +501,21 @@ export async function requestClaudeCompletion({
     throw error;
   }
   if (500 === el.status) {
-    let o = await el
+    let value = await el
       .clone()
       .json()
       .catch(() => null);
     return {
       status: el.status,
       error:
-        o?.userMessage ||
+        value?.userMessage ||
         "Could not connect to Claude API. Please try again later. This could be because Claude's server is experiencing high demand and rejected your request.",
     };
   }
   if (el.status >= 400) {
-    let o;
+    let value;
     try {
-      o = await el.clone().json();
+      value = await el.clone().json();
     } catch (error) {
       console.error("Could not parse JSON response from Claude API", error);
       console.error("Original error message:", await el.clone().text());
@@ -509,23 +525,23 @@ export async function requestClaudeCompletion({
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
-    if (o.userMessage)
+    if (value.userMessage)
       return {
         status: el.status,
-        error: o.userMessage,
+        error: value.userMessage,
       };
-    if ("tm_not_authorized" === o.code)
+    if ("tm_not_authorized" === value.code)
       return {
         status: el.status,
         error: "Your session has expired. Please reload the app and try again.",
       };
-    if ("access_denied" === o.error)
+    if ("access_denied" === value.error)
       return {
         status: el.status,
         error:
           "Access denied. Please try to reopen the app. If the issue persists, please contact support.",
       };
-    if (o.error?.code === "setapp_refresh_token_failed") {
+    if (value.error?.code === "setapp_refresh_token_failed") {
       window.webkit?.messageHandlers?.TypingMindMacApp?.postMessage(
         "SETAPP_REFRESH_TOKEN_FAILED",
       );
@@ -536,20 +552,20 @@ export async function requestClaudeCompletion({
       };
     }
     if (429 === el.status)
-      return o.userMessage
+      return value.userMessage
         ? {
             status: el.status,
-            error: o.userMessage,
+            error: value.userMessage,
           }
         : {
             status: el.status,
             error:
               "Claude has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from Claude: " +
-              (o.error?.message || ""),
+              (value.error?.message || ""),
           };
-    if (o.error && "authentication_error" === o.error.type) {
-      let o = headers?.["x-api-key"];
-      return "string" == typeof o && o.startsWith("encrypted-")
+    if (value.error && "authentication_error" === value.error.type) {
+      let text = headers?.["x-api-key"];
+      return "string" == typeof text && text.startsWith("encrypted-")
         ? {
             status: el.status,
             error: "API Key is locked, please unlock it first.",
@@ -559,29 +575,31 @@ export async function requestClaudeCompletion({
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    return o.error && "context_length_exceeded" === o.error.code
+    return value.error && "context_length_exceeded" === value.error.code
       ? {
           status: el.status,
           code: "context_length_exceeded",
-          error: o.error?.message,
+          error: value.error?.message,
         }
-      : o.error && "invalid_request_error" === o.error.type && o.error.message
+      : value.error &&
+          "invalid_request_error" === value.error.type &&
+          value.error.message
         ? {
             status: el.status,
-            error: "Request failed. Error details: " + o.error.message,
+            error: "Request failed. Error details: " + value.error.message,
           }
-        : o.error && o.userMessage
+        : value.error && value.userMessage
           ? {
               status: el.status,
-              error: o.userMessage,
+              error: value.userMessage,
             }
           : {
               status: el.status,
               error:
                 claudeNetworkErrorMessage +
                 " Technical details: " +
-                JSON.stringify(o),
-              serverError: o,
+                JSON.stringify(value),
+              serverError: value,
             };
   }
   if (!el.ok)
@@ -589,65 +607,71 @@ export async function requestClaudeCompletion({
       status: el.status,
       error: claudeNetworkErrorMessage + " Technical details: Not OK.",
     };
-  let ew = el.headers.get("x-remaining-free-messages");
-  ew && onFreeMessagesCountChanged(Number(ew));
-  let eS = null,
-    ex = null,
-    ev = false,
-    eE = ec && !stream,
-    eA = (el.headers.get("content-type") || "").includes("application/json");
-  if (ec && !(eE && eA)) {
+  let value5 = el.headers.get("x-remaining-free-messages");
+  value5 && onFreeMessagesCountChanged(Number(value5));
+  let value6 = null,
+    value7 = null,
+    flag = false,
+    isMissing2 = value2 && !stream,
+    value8 = (el.headers.get("content-type") || "").includes(
+      "application/json",
+    );
+  if (value2 && !(isMissing2 && value8)) {
     if ("u" < typeof TextDecoderStream)
       return {
         error:
           "Your browser doesn't support streaming response. Please upgrade your browser to the latest version or turn off streaming.",
       };
-    let o = el.body.pipeThrough(new TextDecoderStream()).getReader(),
-      s = {
+    let reader = el.body.pipeThrough(new TextDecoderStream()).getReader(),
+      options = {
         content: "",
       };
-    eE || onStreamStarted();
-    let c = null,
-      d = (o) => {
-        if (eE) {
-          c ||= o;
+    isMissing2 || onStreamStarted();
+    let value4 = null,
+      callback = (value) => {
+        if (isMissing2) {
+          value4 ||= value;
           return;
         }
-        onStreamError(o);
+        onStreamError(value);
       },
-      m = (o) => {
-        if (eE) return;
-        let s = v(o?.content),
-          l = A(transformAnthropicCodeExecution(o?.content)),
-          u = Array.isArray(o?.content)
-            ? o.content.filter((o) => "tool_use" === o.type)
+      helper = (value) => {
+        if (isMissing2) return;
+        let anthropicWebSearchCalls = buildAnthropicWebSearchCalls(
+            value?.content,
+          ),
+          mergeTextContentsWithCitationsResult = mergeTextContentsWithCitations(
+            transformAnthropicCodeExecution(value?.content),
+          ),
+          items3 = Array.isArray(value?.content)
+            ? value.content.filter((item) => "tool_use" === item.type)
             : [];
         onStreamTextChunk({
-          ...o,
-          ...(l
+          ...value,
+          ...(mergeTextContentsWithCitationsResult
             ? {
-                content: l,
+                content: mergeTextContentsWithCitationsResult,
               }
             : {}),
-          ...(s
+          ...(anthropicWebSearchCalls
             ? {
-                webSearch: s,
+                webSearch: anthropicWebSearchCalls,
               }
             : {}),
-          ...(u.length
+          ...(items3.length
             ? {
-                tool_calls: u.map((o, s) => ({
-                  index: s,
-                  id: o.id,
+                tool_calls: items3.map((item, index) => ({
+                  index: index,
+                  id: item.id,
                   type: "function",
                   function: {
-                    name: o.name,
+                    name: item.name,
                     arguments:
-                      "string" == typeof o.input_json_string
-                        ? o.input_json_string
-                        : JSON.stringify(o.input ?? {}),
+                      "string" == typeof item.input_json_string
+                        ? item.input_json_string
+                        : JSON.stringify(item.input ?? {}),
                   },
-                  ...("string" == typeof o.input_json_string
+                  ...("string" == typeof item.input_json_string
                     ? {
                         incomplete: true,
                       }
@@ -658,59 +682,70 @@ export async function requestClaudeCompletion({
         });
       };
     try {
-      let l = "",
-        u = "",
-        c = false;
+      let text = "",
+        text2 = "",
+        flag2 = false;
       for (;;) {
-        let { value, done } = await o.read();
-        if (done || c) break;
-        for (let o of value) {
-          u += o;
-          ":" === o && "data:" === u && (u = "");
-          if ("\n" === o && u) {
-            if ("[DONE]" === u.trim()) {
-              c = true;
+        let { value, done } = await reader.read();
+        if (done || flag2) break;
+        for (let item of value) {
+          text2 += item;
+          ":" === item && "data:" === text2 && (text2 = "");
+          if ("\n" === item && text2) {
+            if ("[DONE]" === text2.trim()) {
+              flag2 = true;
               break;
             }
-            if (u.startsWith("event:")) {
-              l = u.replace("event:", "").trim();
-              u = "";
+            if (text2.startsWith("event:")) {
+              text = text2.replace("event:", "").trim();
+              text2 = "";
               continue;
             }
-            ProviderToolMessageConversion(l, s, u, m, d);
-            l = "";
-            u = "";
+            ProviderToolMessageConversion(
+              text,
+              options,
+              text2,
+              helper,
+              callback,
+            );
+            text = "";
+            text2 = "";
           }
         }
       }
     } catch (error) {
       if ("AbortError" === error.name) {
-        o.releaseLock();
-        ev = true;
-      } else d(error);
+        reader.releaseLock();
+        flag = true;
+      } else callback(error);
     }
-    if (eE && ev) return void onAborted();
-    if (c)
+    if (isMissing2 && flag) return void onAborted();
+    if (value4)
       return {
-        error: c.message,
+        error: value4.message,
       };
-    if (eE && !s.stop_reason)
+    if (isMissing2 && !options.stop_reason)
       return {
         error:
           "The response from Claude ended before it was complete. Please try again.",
       };
-    let h = s.usage?.output_tokens || estimateTokenCountMemoized(s.content),
-      g =
-        s.usage?.input_tokens ||
+    let output_tokens =
+        options.usage?.output_tokens ||
+        estimateTokenCountMemoized(options.content),
+      input_tokens =
+        options.usage?.input_tokens ||
         estimateTokenCountMemoized(
-          eg.map((o) => getMessageText(o.content)).join("\n"),
+          filtered.map((item) => getMessageText(item.content)).join("\n"),
         ),
-      f = s.usage?.cache_creation?.ephemeral_1h_input_tokens || 0,
-      y = (s.usage?.cache_creation_input_tokens || 0) - f,
-      _ = s.usage?.cache_read_input_tokens || 0;
-    eS = {
-      ...s,
-      ...(ev
+      ephemeral_1h_input_tokens =
+        options.usage?.cache_creation?.ephemeral_1h_input_tokens || 0,
+      amount =
+        (options.usage?.cache_creation_input_tokens || 0) -
+        ephemeral_1h_input_tokens,
+      _ = options.usage?.cache_read_input_tokens || 0;
+    value6 = {
+      ...options,
+      ...(flag
         ? {
             tmMetadata: {
               incomplete: true,
@@ -718,84 +753,101 @@ export async function requestClaudeCompletion({
           }
         : {}),
     };
-    ex = {
-      completion_tokens: h,
-      prompt_tokens: g,
-      cache_creation_input_tokens: y,
-      extended_cache_creation_input_tokens: f,
+    value7 = {
+      completion_tokens: output_tokens,
+      prompt_tokens: input_tokens,
+      cache_creation_input_tokens: amount,
+      extended_cache_creation_input_tokens: ephemeral_1h_input_tokens,
       cache_read_input_tokens: _,
-      total_tokens: h + g + y + f + _,
+      total_tokens:
+        output_tokens + input_tokens + amount + ephemeral_1h_input_tokens + _,
     };
   } else {
-    let o = await el.json();
-    eS = o;
-    let s = o.usage?.cache_creation?.ephemeral_1h_input_tokens || 0,
-      l = (o.usage?.cache_creation_input_tokens || 0) - s,
-      u = o.usage?.cache_read_input_tokens || 0;
-    ex = {
-      completion_tokens: o.usage?.output_tokens,
-      prompt_tokens: o.usage?.input_tokens,
-      cache_creation_input_tokens: l,
-      cache_read_input_tokens: u,
-      extended_cache_creation_input_tokens: s,
-      total_tokens: o.usage?.output_tokens + o.usage?.input_tokens + l + s + u,
+    let data = await el.json();
+    value6 = data;
+    let ephemeral_1h_input_tokens =
+        data.usage?.cache_creation?.ephemeral_1h_input_tokens || 0,
+      amount =
+        (data.usage?.cache_creation_input_tokens || 0) -
+        ephemeral_1h_input_tokens,
+      cache_read_input_tokens = data.usage?.cache_read_input_tokens || 0;
+    value7 = {
+      completion_tokens: data.usage?.output_tokens,
+      prompt_tokens: data.usage?.input_tokens,
+      cache_creation_input_tokens: amount,
+      cache_read_input_tokens: cache_read_input_tokens,
+      extended_cache_creation_input_tokens: ephemeral_1h_input_tokens,
+      total_tokens:
+        data.usage?.output_tokens +
+        data.usage?.input_tokens +
+        amount +
+        ephemeral_1h_input_tokens +
+        cache_read_input_tokens,
     };
   }
-  Array.isArray(eS.content) &&
-    (eS.content = eS.content.filter(
-      (o) =>
+  Array.isArray(value6.content) &&
+    (value6.content = value6.content.filter(
+      (item) =>
         !(
-          ("tool_use" === o.type || "server_tool_use" === o.type) &&
-          o.name?.startsWith("openrouter:")
+          ("tool_use" === item.type || "server_tool_use" === item.type) &&
+          item.name?.startsWith("openrouter:")
         ),
     ));
-  if (eS?.stop_reason === "refusal") {
-    let o = eS.stop_details?.explanation?.trim();
+  if (value6?.stop_reason === "refusal") {
+    let trimmed = value6.stop_details?.explanation?.trim();
     return {
       error: [
         "Claude declined this request because it triggered a safety classifier. Please try again or switch to another model.",
-        o ? `Details: ${o}` : null,
+        trimmed ? `Details: ${trimmed}` : null,
       ]
         .filter(Boolean)
         .join(" "),
     };
   }
-  let ek =
-    Array.isArray(eS.content) &&
-    eS.content.filter((o) => "tool_use" === o.type);
-  if (ek?.length) {
-    let o = eS.content.filter((o) => "tool_use" !== o.type);
-    eS.content = o.length ? o : "";
-    let s = ek.filter((o) => "string" != typeof o.input_json_string);
-    s.length &&
-      (eS.tool_calls = s.map((o, s) => ({
-        index: s,
-        id: o.id,
+  let items4 =
+    Array.isArray(value6.content) &&
+    value6.content.filter((item) => "tool_use" === item.type);
+  if (items4?.length) {
+    let filtered2 = value6.content.filter((item) => "tool_use" !== item.type);
+    value6.content = filtered2.length ? filtered2 : "";
+    let filtered3 = items4.filter(
+      (item) => "string" != typeof item.input_json_string,
+    );
+    filtered3.length &&
+      (value6.tool_calls = filtered3.map((item, index) => ({
+        index: index,
+        id: item.id,
         type: "function",
         function: {
-          name: o.name,
-          arguments: JSON.stringify(o.input),
+          name: item.name,
+          arguments: JSON.stringify(item.input),
         },
       })));
   }
-  let eI = v(eS.content);
-  eI && (eS.webSearch = eI);
-  eS.content = transformAnthropicCodeExecution(eS.content);
+  let anthropicWebSearchCalls2 = buildAnthropicWebSearchCalls(value6.content);
+  anthropicWebSearchCalls2 && (value6.webSearch = anthropicWebSearchCalls2);
+  value6.content = transformAnthropicCodeExecution(value6.content);
   if (providerTools?.includes("PROVIDER_CODE_EXECUTION")) {
-    let s = await handleContentEndpoint({
-      content: eS.content,
+    let items3 = await handleContentEndpoint({
+      content: value6.content,
       endpoint: headers["x-target-endpoint"] || endpoint,
       headers,
     });
-    s?.length && (eS.content = [...eS.content, ...s]);
+    items3?.length && (value6.content = [...value6.content, ...items3]);
   }
-  let eC = A(eS.content);
-  eC && (eS.content = eC);
+  let mergeTextContentsWithCitationsResult2 = mergeTextContentsWithCitations(
+    value6.content,
+  );
+  mergeTextContentsWithCitationsResult2 &&
+    (value6.content = mergeTextContentsWithCitationsResult2);
   return {
     response: {
-      ...eS,
-      usage: ex,
-      finish: "max_tokens" === (es = eS?.stop_reason) ? "length" : es,
+      ...value6,
+      usage: value7,
+      finish:
+        "max_tokens" === (stop_reason = value6?.stop_reason)
+          ? "length"
+          : stop_reason,
     },
   };
 }

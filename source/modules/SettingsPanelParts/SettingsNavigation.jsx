@@ -4,77 +4,80 @@ import * as React from "react";
 import "../SettingsPanel.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
+import { SettingsPanel } from "../components/layout/SettingsPanel.jsx";
+import { SettingsSectionPanel } from "../components/layout/SettingsSectionPanel.jsx";
 export function SettingsNavigation({ sections = [] }) {
-  let [s, l] = React.useState(sections.filter((e) => !e.type)[0]),
-    [i, n] = React.useState(false),
-    [d, o] = React.useState({}),
-    c = sections.find((e) => e.id === s?.id) || s;
+  let [state, setState] = React.useState(
+      sections.filter((section) => !section.type)[0],
+    ),
+    [flag, setFlag] = React.useState(false),
+    [record, setRecord] = React.useState({}),
+    found = sections.find((section) => section.id === state?.id) || state;
   React.useEffect(() => {
-    function e() {
-      n(window.innerWidth < 768);
+    function handleResize() {
+      setFlag(window.innerWidth < 768);
     }
-    n(window.innerWidth < 768);
-    window.addEventListener("resize", e);
-    return () => window.removeEventListener("resize", e);
+    setFlag(window.innerWidth < 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
   return (
-    <div
-      data-element-id="settings-panel"
-      className="flex items-start justify-start gap-4"
-    >
+    <SettingsPanel>
       <nav
         data-element-id="settings-nav-list"
         className={joinClassNames(
           "flex-shrink-0",
-          i ? "w-full" : "w-[220px] bg-white dark:bg-[--main-dark-color]",
+          flag ? "w-full" : "w-[220px] bg-white dark:bg-[--main-dark-color]",
         )}
         aria-label={i18n._({
           id: "KNbXtB",
         })}
       >
-        {sections.map((e, a) =>
-          "group-header" === e.type ? (
+        {sections.map((section, index) =>
+          "group-header" === section.type ? (
             <h2
               className={joinClassNames(
                 "ps-2 text-xs text-slate-500 dark:text-slate-400 font-semibold",
-                a > 0 ? "mt-4" : "",
+                index > 0 ? "mt-4" : "",
               )}
-              key={e.label}
+              key={section.label}
             >
-              {e.label}
+              {section.label}
             </h2>
           ) : (
-            <React.Fragment key={e.label}>
+            <React.Fragment key={section.label}>
               <button
                 data-element-id="settings-nav-item"
-                data-element-key={e.id}
+                data-element-key={section.id}
                 className={joinClassNames(
                   "text-slate-900 dark:text-white w-full p-2 rounded-lg transition-colors text-start cursor-default flex items-center justify-start gap-2 my-1",
-                  i && d[e.label]
+                  flag && record[section.label]
                     ? "bg-slate-900/15 dark:bg-white/20"
-                    : i
+                    : flag
                       ? "bg-slate-900/5 dark:bg-white/5"
-                      : e.label === s.label
+                      : section.label === state.label
                         ? "dark:bg-white/20 bg-slate-900/15"
                         : "dark:hover:bg-white/10 dark:active:bg-white/20 hover:bg-slate-900/10 active:bg-slate-900/15",
                 )}
                 onClick={() => {
-                  i
-                    ? o((t) => ({
-                        ...t,
-                        [e.label]: !t[e.label],
+                  flag
+                    ? setRecord((previousRecord) => ({
+                        ...previousRecord,
+                        [section.label]: !previousRecord[section.label],
                       }))
-                    : l(e);
+                    : setState(section);
                 }}
-                aria-expanded={i ? d[e.label] : void 0}
-                aria-current={i || e.label !== s.label ? void 0 : "page"}
+                aria-expanded={flag ? record[section.label] : void 0}
+                aria-current={
+                  flag || section.label !== state.label ? void 0 : "page"
+                }
               >
-                {e.icon ? (
-                  <e.icon className="w-4 h-4" aria-hidden="true" />
+                {section.icon ? (
+                  <section.icon className="w-4 h-4" aria-hidden="true" />
                 ) : null}
-                <span>{e.label}</span>
-                {i ? (
-                  d[e.label] ? (
+                <span>{section.label}</span>
+                {flag ? (
+                  record[section.label] ? (
                     <ChevronDownIcon
                       className="w-3.5 h-3.5 -ms-1 text-slate-600 dark:text-slate-400"
                       aria-hidden="true"
@@ -87,32 +90,28 @@ export function SettingsNavigation({ sections = [] }) {
                   )
                 ) : null}
               </button>
-              {i && d[e.label] ? (
-                <div
-                  data-element-id="settings-section-panel"
-                  data-element-key={e.id}
-                  className="w-full p-2 mb-4"
-                >
-                  {e.renderSection?.()}
-                </div>
+              {flag && record[section.label] ? (
+                <SettingsSectionPanel data-element-key={section.id}>
+                  {section.renderSection?.()}
+                </SettingsSectionPanel>
               ) : null}
             </React.Fragment>
           ),
         )}
       </nav>
-      {i ? null : (
+      {flag ? null : (
         <div className="w-full min-w-0">
-          {c?.hideLabel ? null : (
-            <h1 className="text-xl font-bold mb-2">{c?.label}</h1>
+          {found?.hideLabel ? null : (
+            <h1 className="text-xl font-bold mb-2">{found?.label}</h1>
           )}
           <div
             data-element-id="settings-section-panel"
-            data-element-key={c?.id}
+            data-element-key={found?.id}
           >
-            {c?.renderSection?.()}
+            {found?.renderSection?.()}
           </div>
         </div>
       )}
-    </div>
+    </SettingsPanel>
   );
 }

@@ -6,11 +6,11 @@ export const handleMetadataSourceUUID = ({
   localBlobID,
   resourcesIndex,
 }) => {
-  let o = uuidv4();
+  let uuidv4Result = uuidv4();
   return {
     ...metadata,
-    id: o,
-    uuid: o,
+    id: uuidv4Result,
+    uuid: uuidv4Result,
     ...(sourceUUID
       ? {
           sourceUUID,

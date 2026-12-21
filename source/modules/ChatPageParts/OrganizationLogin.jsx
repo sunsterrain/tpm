@@ -34,120 +34,125 @@ export function OrganizationLogin({
   defaultEmail = "",
   allowChangeEmail = true,
 }) {
-  let [n, i] = React.useState(null),
-    [r, l] = React.useState(defaultEmail),
-    [o, d] = React.useState(false),
-    [c, u] = React.useState(""),
-    [m, x] = React.useState(false),
-    [p, f] = React.useState(false),
-    [b, j] = React.useState(false),
-    [v, w] = React.useState(false),
-    [y, k] = React.useState(null),
-    [N, C] = React.useState(false),
-    [_, O] = React.useState(null),
-    [S, L] = React.useState(null),
-    M = useChatRuntimeContext(),
+  let [state, setState] = React.useState(null),
+    [state2, setState2] = React.useState(defaultEmail),
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false),
+    [flag4, setFlag4] = React.useState(false),
+    [flag5, setFlag5] = React.useState(false),
+    [state3, setState3] = React.useState(null),
+    [flag6, setFlag6] = React.useState(false),
+    [_, callback] = React.useState(null),
+    [state4, setState4] = React.useState(null),
+    chatRuntimeContext = useChatRuntimeContext(),
     { user } = useHostedUser(),
-    { i18n, _: P } = useLingui(),
-    D = !!hostConfig.emailLoginCaptchaRequired,
-    [U, R] = React.useState(""),
-    [z, F] = React.useState(false),
+    { i18n, _: _10 } = useLingui(),
+    isMissing = !!hostConfig.emailLoginCaptchaRequired,
+    [text2, setText2] = React.useState(""),
+    [flag7, setFlag7] = React.useState(false),
     [refreshKey, setRefreshKey] = React.useState(0),
-    [W, G] = React.useState(false),
-    K = React.useCallback(() => F(true), []),
-    V = React.useCallback((e) => {
-      R(e);
-      e && G(false);
+    [flag8, setFlag8] = React.useState(false),
+    value = React.useCallback(() => setFlag7(true), []),
+    value2 = React.useCallback((text22) => {
+      setText2(text22);
+      text22 && setFlag8(false);
     }, []),
-    Y = !D || z || !!U,
-    J = React.useRef(null),
-    Z = React.useRef(null);
+    isMissing2 = !isMissing || flag7 || !!text2,
+    ref = React.useRef(null),
+    ref2 = React.useRef(null);
   React.useEffect(() => {
-    l(defaultEmail);
+    setState2(defaultEmail);
     setTimeout(() => {
-      Z.current?.focus();
+      ref2.current?.focus();
     }, []);
   }, [defaultEmail]);
   React.useEffect(() => {
-    new URL(window.location.href).searchParams.get("trylogin") && f(true);
+    new URL(window.location.href).searchParams.get("trylogin") &&
+      setFlag3(true);
   }, []);
-  let X = async () => {
-    let { ok: e, json } = await handlePathBody({
+  let handleRefreshMethods = async () => {
+    let { ok: ok, json } = await handlePathBody({
       path: "/login",
       method: "GET",
     });
-    return !!e && !!json.pending && (O(json), true);
+    return !!ok && !!json.pending && (callback(json), true);
   };
   React.useEffect(() => {
     new URL(window.location.href).searchParams.get("mfa")
-      ? X()
+      ? handleRefreshMethods()
       : window.sessionStorage.removeItem(CONNECTION_TRUST_DESTINATION_KEY);
   }, []);
   React.useEffect(() => {
     new URL(window.location.href).searchParams.get("connectionTrust") &&
       (async () => {
         try {
-          let e = await fetch("/api/hosted-users/connection-trust"),
-            t = await e.json();
-          if (e.ok && t.pending) return void L(t);
+          let response = await fetch("/api/hosted-users/connection-trust"),
+            data = await response.json();
+          if (response.ok && data.pending) return void setState4(data);
         } catch (error) {
           console.error(error);
         }
-        Q();
+        callback2();
       })();
   }, []);
-  let Q = () => {
+  let callback2 = () => {
       let uRL = new URL(window.location.href);
       if (uRL.searchParams.has("connectionTrust")) {
         uRL.searchParams.delete("connectionTrust");
         window.history.replaceState(null, "", uRL.toString());
       }
     },
-    ee = async ({ redirectPath, mfaRequired }) => {
-      Q();
-      let s =
+    handleVerified = async ({ redirectPath, mfaRequired }) => {
+      callback2();
+      let value3 =
         redirectPath ||
         (() => {
-          let e = window.localStorage.getItem("returnURL");
-          if (!e) return null;
+          let storedValue = window.localStorage.getItem("returnURL");
+          if (!storedValue) return null;
           try {
-            return new URL(e, window.location.origin).origin ===
+            return new URL(storedValue, window.location.origin).origin ===
               window.location.origin
-              ? e
+              ? storedValue
               : null;
           } catch {
             return null;
           }
         })();
       if (mfaRequired) {
-        s && window.sessionStorage.setItem(CONNECTION_TRUST_DESTINATION_KEY, s);
-        et();
-        L(null);
-        await X();
+        value3 &&
+          window.sessionStorage.setItem(
+            CONNECTION_TRUST_DESTINATION_KEY,
+            value3,
+          );
+        callback3();
+        setState4(null);
+        await handleRefreshMethods();
         return;
       }
-      if (s) {
-        window.location.href = s;
+      if (value3) {
+        window.location.href = value3;
         return;
       }
-      ea();
+      callback5();
     },
-    et = () => {
+    callback3 = () => {
       let uRL = new URL(window.location.href);
       uRL.searchParams.set("mfa", "1");
       window.history.replaceState(null, "", uRL.toString());
     },
-    es = () => {
+    callback4 = () => {
       let uRL = new URL(window.location.href);
       if (uRL.searchParams.has("mfa")) {
         uRL.searchParams.delete("mfa");
         window.history.replaceState(null, "", uRL.toString());
       }
     },
-    ea = async () => {
+    callback5 = async () => {
       if (
         user?.externalUserID === "anonymous" &&
-        M?.serverHostConfig?.publicModeAllowLogin
+        chatRuntimeContext?.serverHostConfig?.publicModeAllowLogin
       ) {
         window.localStorage.clear();
         await clearAllStorageEntries();
@@ -156,208 +161,224 @@ export function OrganizationLogin({
         onLoggedIn?.();
       }, 2e3);
     },
-    en = async () => {
-      if (Y && r) {
-        if (D) {
-          R("");
-          G(false);
-          setRefreshKey((e) => e + 1);
+    callback6 = async () => {
+      if (isMissing2 && state2) {
+        if (isMissing) {
+          setText2("");
+          setFlag8(false);
+          setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
         }
         try {
-          x(true);
-          i("");
-          ec.clearError();
-          k(null);
-          let t = window.localStorage.getItem("SKIP_EMAIL"),
-            s = await fetch("/api/hosted-users/login", {
+          setFlag2(true);
+          setState("");
+          value4.clearError();
+          setState3(null);
+          let storedValue = window.localStorage.getItem("SKIP_EMAIL"),
+            response = await fetch("/api/hosted-users/login", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                email: r,
+                email: state2,
                 orgID: hostConfig.orgID,
-                skipEmail: t,
-                useAltLogin: p,
-                ...(D
+                skipEmail: storedValue,
+                useAltLogin: flag3,
+                ...(isMissing
                   ? {
-                      cfToken: U,
+                      cfToken: text2,
                     }
                   : {}),
               }),
             });
-          if (s.status >= 400) {
-            let e = await s.json();
-            if ("org_unverified" === e.error) {
-              k({
-                maskedAdminEmail: e.maskedAdminEmail,
+          if (response.status >= 400) {
+            let data = await response.json();
+            if ("org_unverified" === data.error) {
+              setState3({
+                maskedAdminEmail: data.maskedAdminEmail,
                 verificationEmailSent: false,
               });
-              x(false);
+              setFlag2(false);
               return;
             }
-            i(
+            setState(
               handleI18nMessage({
                 i18n,
-                message: e.userMessage,
+                message: data.userMessage,
               }) || i18n._(organizationLoginFailedMessage),
             );
-            x(false);
+            setFlag2(false);
             return;
           }
-          if (!s.ok) {
-            i(i18n._(organizationLoginFailedMessage));
-            x(false);
+          if (!response.ok) {
+            setState(i18n._(organizationLoginFailedMessage));
+            setFlag2(false);
             return;
           }
-          d(true);
+          setFlag(true);
           setTimeout(() => {
-            J.current?.focus();
+            ref.current?.focus();
           }, 100);
         } catch (error) {
           console.error(error);
-          i(organizationLoginFailedMessage);
+          setState(organizationLoginFailedMessage);
         }
-        x(false);
+        setFlag2(false);
       }
     },
-    ei = async () => {
+    helper = async () => {
       try {
-        C(true);
-        i("");
-        let t = await fetch("/api/hosted-users/resend-org-verification", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
+        setFlag6(true);
+        setState("");
+        let response = await fetch(
+          "/api/hosted-users/resend-org-verification",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email: state2,
+              orgID: hostConfig.orgID,
+            }),
           },
-          body: JSON.stringify({
-            email: r,
-            orgID: hostConfig.orgID,
-          }),
-        });
-        if (t.status >= 400) {
-          let e = await t.json();
-          i(e.userMessage || organizationLoginFailedMessage);
+        );
+        if (response.status >= 400) {
+          let data = await response.json();
+          setState(data.userMessage || organizationLoginFailedMessage);
           return;
         }
-        if (!t.ok) return void i(organizationLoginFailedMessage);
-        k((e) =>
-          e
+        if (!response.ok) return void setState(organizationLoginFailedMessage);
+        setState3((previousState3) =>
+          previousState3
             ? {
-                ...e,
+                ...previousState3,
                 verificationEmailSent: true,
               }
-            : e,
+            : previousState3,
         );
       } catch (error) {
         console.error(error);
-        i(organizationLoginFailedMessage);
+        setState(organizationLoginFailedMessage);
       } finally {
-        C(false);
+        setFlag6(false);
       }
     },
-    er = async () => {
+    helper2 = async () => {
       try {
-        x(true);
-        i("");
-        let t = await fetch("/api/hosted-users/verify", {
+        setFlag2(true);
+        setState("");
+        let response = await fetch("/api/hosted-users/verify", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            email: r,
-            code: c,
+            email: state2,
+            code: text,
             orgID: hostConfig.orgID,
           }),
           credentials: "include",
         });
-        if (t.status >= 400) {
-          let e = await t.json();
-          i(e.userMessage || organizationLoginFailedMessage);
-          x(false);
+        if (response.status >= 400) {
+          let data = await response.json();
+          setState(data.userMessage || organizationLoginFailedMessage);
+          setFlag2(false);
           return;
         }
-        if (!t.ok) {
-          i(organizationLoginFailedMessage);
-          x(false);
+        if (!response.ok) {
+          setState(organizationLoginFailedMessage);
+          setFlag2(false);
           return;
         }
-        if ((await t.json().catch(() => ({}))).mfaRequired) {
-          (await X()) ||
-            O({
+        if ((await response.json().catch(() => ({}))).mfaRequired) {
+          (await handleRefreshMethods()) ||
+            callback({
               pending: true,
             });
-          x(false);
+          setFlag2(false);
           return;
         }
-        await ea();
+        await callback5();
       } catch (error) {
         console.error(error);
-        i(organizationLoginFailedMessage);
+        setState(organizationLoginFailedMessage);
       }
     },
-    el = hostConfig.allowLoginWithEmail || v,
-    eo = !p && !o && !_ && !v,
-    ed = !hostConfig.allowLoginWithEmail && !v && !b,
-    ec = (function ({ enabled, onSignedIn, onAttemptStart }) {
-      let [a, n] = React.useState(true),
-        [i, r] = React.useState(false),
-        [l, o] = React.useState(""),
-        [d, c] = React.useState(0),
-        u = React.useRef(0),
-        m = React.useRef(false),
-        h = React.useRef(null),
-        x = React.useRef(onSignedIn);
-      x.current = onSignedIn;
-      let p = React.useRef(onAttemptStart);
-      p.current = onAttemptStart;
-      let f = React.useCallback(() => c((e) => e + 1), []);
+    el = hostConfig.allowLoginWithEmail || flag5,
+    isMissing3 = !flag3 && !flag && !_ && !flag5,
+    isMissing4 = !hostConfig.allowLoginWithEmail && !flag5 && !flag4,
+    value4 = (function ({ enabled, onSignedIn, onAttemptStart }) {
+      let [flag9, setFlag9] = React.useState(true),
+        [flag10, setFlag10] = React.useState(false),
+        [text3, setText3] = React.useState(""),
+        [count, setCount] = React.useState(0),
+        ref3 = React.useRef(0),
+        ref4 = React.useRef(false),
+        ref5 = React.useRef(null),
+        ref6 = React.useRef(onSignedIn);
+      ref6.current = onSignedIn;
+      let ref7 = React.useRef(onAttemptStart);
+      ref7.current = onAttemptStart;
+      let callback7 = React.useCallback(
+        () => setCount((previousCount) => previousCount + 1),
+        [],
+      );
       React.useEffect(() => {
-        n(isPasskeySupported());
+        setFlag9(isPasskeySupported());
       }, []);
-      let g = !!enabled && a,
-        b = React.useCallback(
-          async (e) => {
-            r(true);
-            o("");
-            p.current?.();
-            let { ok: t, json } = await handlePathBody2({
+      let isMissing5 = !!enabled && flag9,
+        callback8 = React.useCallback(
+          async (value3) => {
+            setFlag10(true);
+            setText3("");
+            ref7.current?.();
+            let { ok: ok, json } = await handlePathBody2({
               path: "/verify",
               body: {
-                credential: e,
+                credential: value3,
               },
             });
-            return t
-              ? (x.current?.(), true)
-              : (r(false), o(getLoginErrorMessage(json)), f(), false);
+            return ok
+              ? (ref6.current?.(), true)
+              : (setFlag10(false),
+                setText3(getLoginErrorMessage(json)),
+                callback7(),
+                false);
           },
-          [f],
+          [callback7],
         );
       React.useEffect(() => {
-        if (!g) return;
-        let e = false,
-          t = u.current,
-          s = () => e || m.current || u.current !== t,
-          a = () => {
-            if (!s()) {
-              if (!document.hidden) return void f();
-              document.addEventListener("visibilitychange", a, {
-                once: true,
-              });
+        if (!isMissing5) return;
+        let flag11 = false,
+          current = ref3.current,
+          callback9 = () => flag11 || ref4.current || ref3.current !== current,
+          handleVisibilitychange = () => {
+            if (!callback9()) {
+              if (!document.hidden) return void callback7();
+              document.addEventListener(
+                "visibilitychange",
+                handleVisibilitychange,
+                {
+                  once: true,
+                },
+              );
             }
           };
         (async () => {
-          let e;
-          if (!(await startRegistration()) || s()) return;
-          let { ok: t, json } = await requestLoginOptions();
-          if (!t || s()) return;
-          let i = Math.max((json.expiresInSeconds || 0) - 30, 30);
-          clearTimeout(h.current);
-          let r = setTimeout(a, 1e3 * i);
-          h.current = r;
+          let startAuthenticationResult;
+          if (!(await startRegistration()) || callback9()) return;
+          let { ok: ok, json } = await requestLoginOptions();
+          if (!ok || callback9()) return;
+          let value3 = Math.max((json.expiresInSeconds || 0) - 30, 30);
+          clearTimeout(ref5.current);
+          let setTimeoutResult = setTimeout(
+            handleVisibilitychange,
+            1e3 * value3,
+          );
+          ref5.current = setTimeoutResult;
           try {
-            e = await startAuthentication({
+            startAuthenticationResult = await startAuthentication({
               optionsJSON: json.options,
               useBrowserAutofill: true,
             });
@@ -365,101 +386,107 @@ export function OrganizationLogin({
             isUserCancelledError(error) || console.error(error);
             return;
           }
-          clearTimeout(r);
-          s() || (await b(e));
+          clearTimeout(setTimeoutResult);
+          callback9() || (await callback8(startAuthenticationResult));
         })();
         return () => {
-          e = true;
-          clearTimeout(h.current);
-          document.removeEventListener("visibilitychange", a);
+          flag11 = true;
+          clearTimeout(ref5.current);
+          document.removeEventListener(
+            "visibilitychange",
+            handleVisibilitychange,
+          );
           WebAuthnAbortService.cancelCeremony();
         };
-      }, [g, d, f, b]);
+      }, [isMissing5, count, callback7, callback8]);
       return {
-        available: g,
-        signingIn: i,
-        error: l,
+        available: isMissing5,
+        signingIn: flag10,
+        error: text3,
         signInWithPasskey: async () => {
-          u.current += 1;
-          m.current = true;
-          clearTimeout(h.current);
-          r(true);
-          o("");
-          p.current?.();
+          ref3.current += 1;
+          ref4.current = true;
+          clearTimeout(ref5.current);
+          setFlag10(true);
+          setText3("");
+          ref7.current?.();
           WebAuthnAbortService.cancelCeremony();
-          let e = false;
+          let flag11 = false;
           try {
-            let t,
-              { ok: s, json } = await requestLoginOptions();
-            if (!s) {
-              r(false);
-              o(getLoginErrorMessage(json));
+            let startAuthenticationResult,
+              { ok: ok, json } = await requestLoginOptions();
+            if (!ok) {
+              setFlag10(false);
+              setText3(getLoginErrorMessage(json));
               return;
             }
             try {
-              t = await startAuthentication({
+              startAuthenticationResult = await startAuthentication({
                 optionsJSON: json.options,
               });
             } catch (error) {
-              r(false);
+              setFlag10(false);
               if (!isUserCancelledError(error)) {
                 console.error(error);
-                o(getLoginErrorMessage(null));
+                setText3(getLoginErrorMessage(null));
               }
               return;
             }
-            e = await b(t);
+            flag11 = await callback8(startAuthenticationResult);
           } finally {
-            m.current = false;
-            e || f();
+            ref4.current = false;
+            flag11 || callback7();
           }
         },
-        clearError: () => o(""),
+        clearError: () => setText3(""),
       };
     })({
       enabled:
         hostConfig.allowPasskeyLogin &&
         hostConfig.allowLoginWithEmail &&
         !!allowChangeEmail &&
-        !b &&
-        !o &&
+        !flag4 &&
+        !flag &&
         !_,
-      onSignedIn: ea,
-      onAttemptStart: () => i(""),
+      onSignedIn: callback5,
+      onAttemptStart: () => setState(""),
     }),
-    eu = React.useRef(""),
+    ref8 = React.useRef(""),
     { isQueued, requestSend, cancelQueuedSend } = handleIsReadyIsBusy({
-      isReady: Y,
-      isBusy: m || W || ec.signingIn,
+      isReady: isMissing2,
+      isBusy: flag2 || flag8 || value4.signingIn,
       send: () => {
-        r === eu.current && en();
+        state2 === ref8.current && callback6();
       },
     }),
-    ep = () => {
-      if (r) {
-        eu.current = r;
+    helper3 = () => {
+      if (state2) {
+        ref8.current = state2;
         requestSend();
       }
     },
-    ef = React.useCallback(() => {
-      G(true);
+    value5 = React.useCallback(() => {
+      setFlag8(true);
       cancelQueuedSend();
     }, [cancelQueuedSend]),
-    eg = m || ec.signingIn,
-    eb = hostConfig.allowPublicUse && hostConfig.publicModeAllowSignUp,
-    ej = <Trans id="11JwGr" />;
-  isQueued ? (ej = <Trans id="QOq-NN" />) : eb && (ej = <Trans id="FK_gUg" />);
-  let ev = n || ec.error;
-  return S ? (
+    value6 = flag2 || value4.signingIn,
+    allowPublicUse =
+      hostConfig.allowPublicUse && hostConfig.publicModeAllowSignUp,
+    value7 = <Trans id="11JwGr" />;
+  isQueued
+    ? (value7 = <Trans id="QOq-NN" />)
+    : allowPublicUse && (value7 = <Trans id="FK_gUg" />);
+  let value8 = state || value4.error;
+  return state4 ? (
     <div className="mx-auto w-full max-w-md">
       <TrustConnection
-        maskedEmail={S.maskedEmail}
-        connectionType={S.connectionType}
-        connectionName={S.connectionName}
-        onVerified={ee}
+        maskedEmail={state4.maskedEmail}
+        connectionType={state4.connectionType}
+        connectionName={state4.connectionName}
+        onVerified={handleVerified}
         onStartOver={() => {
-          L(null);
-          Q();
+          setState4(null);
+          callback2();
         }}
       />
     </div>
@@ -469,72 +496,72 @@ export function OrganizationLogin({
         workspaceName={hostConfig.name}
         adminContactEmail={_.adminContactEmail}
         methods={_.methods}
-        onRefreshMethods={X}
+        onRefreshMethods={handleRefreshMethods}
         lostAccessHelp={_.lostAccessHelp}
         onStartOver={() => {
-          O(null);
-          u("");
-          d(false);
-          x(false);
-          i("");
-          es();
+          callback(null);
+          setText("");
+          setFlag(false);
+          setFlag2(false);
+          setState("");
+          callback4();
           window.sessionStorage.removeItem(CONNECTION_TRUST_DESTINATION_KEY);
         }}
-        onVerified={(e) => {
-          es();
-          let t =
-            e?.redirectPath ||
+        onVerified={(event) => {
+          callback4();
+          let redirectPath =
+            event?.redirectPath ||
             window.sessionStorage.getItem(CONNECTION_TRUST_DESTINATION_KEY);
           window.sessionStorage.removeItem(CONNECTION_TRUST_DESTINATION_KEY);
-          if (t) {
-            window.location.href = t;
+          if (redirectPath) {
+            window.location.href = redirectPath;
             return;
           }
-          ea();
+          callback5();
         }}
       />
     </div>
   ) : (
     renderOrgLoginPanel({
-      b,
+      b: flag4,
       hostConfig,
-      eo,
+      eo: isMissing3,
       el,
-      o,
-      r,
-      J,
-      m,
-      c,
-      u,
-      er,
-      p,
-      f,
-      d,
-      n,
-      Z,
-      ec,
-      eg,
+      o: flag,
+      r: state2,
+      J: ref,
+      m: flag2,
+      c: text,
+      u: setText,
+      er: helper2,
+      p: flag3,
+      f: setFlag3,
+      d: setFlag,
+      n: state,
+      Z: ref2,
+      ec: value4,
+      eg: value6,
       allowChangeEmail,
-      l,
+      l: setState2,
       cancelQueuedSend,
-      ep,
-      D,
-      V,
-      K,
-      ef,
+      ep: helper3,
+      D: isMissing,
+      V: value2,
+      K: value,
+      ef: value5,
       refreshKey,
-      y,
-      ei,
-      N,
-      ev,
+      y: state3,
+      ei: helper,
+      N: flag6,
+      ev: value8,
       isQueued,
-      W,
-      ej,
-      v,
-      w,
-      i,
-      j,
-      ed,
+      W: flag8,
+      ej: value7,
+      v: flag5,
+      w: setFlag5,
+      i: setState,
+      j: setFlag4,
+      ed: isMissing4,
     })
   );
 }

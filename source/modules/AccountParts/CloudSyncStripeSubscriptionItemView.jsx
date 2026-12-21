@@ -2,11 +2,11 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import {
   resolveI18nLocale,
   getCloudStoragePlanName,
-  e_,
+  getSubscriptionItemProduct,
   handleI18nInterval,
   getSubscriptionItemAmount,
   getSubscriptionItemCurrency,
-  eC,
+  messageFWsBTs4,
   translateSubscriptionStatus,
   formatStripeAmount,
 } from "../Account.jsx";
@@ -15,43 +15,59 @@ import { resolveApiOrigin } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
+import { CloudSyncStripeSubscriptionItem } from "../components/layout/CloudSyncStripeSubscriptionItem.jsx";
+import { CloudSyncStripeSubscriptionManageBillingButton } from "../components/buttons/CloudSyncStripeSubscriptionManageBillingButton.jsx";
 export function CloudSyncStripeSubscriptionItemView({ subscription }) {
   let { i18n } = useLingui(),
-    l = resolveI18nLocale(i18n),
-    [i, r] = React.useState(false),
-    [n, d] = React.useState(""),
-    o = subscription?.data?.items?.data || [],
-    c = o.length > 1,
-    u = o[0] || null,
-    x = subscription?.data?.status,
-    m = !!subscription?.data?.cancel_at_period_end,
-    h = "cancelled" === x || "canceled" === x || ("active" === x && m),
-    f = "active" === x && !m,
-    p = getCloudStoragePlanName(e_(u) || subscription?.data?.plan?.product),
-    b = u?.quantity || subscription?.data?.quantity || 1,
-    g = handleI18nInterval({
+    i18nLocale = resolveI18nLocale(i18n),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [text, setText] = React.useState(""),
+    data = subscription?.data?.items?.data || [],
+    matches = data.length > 1,
+    dataEntry = data[0] || null,
+    status = subscription?.data?.status,
+    isMissing = !!subscription?.data?.cancel_at_period_end,
+    matches2 =
+      "cancelled" === status ||
+      "canceled" === status ||
+      ("active" === status && isMissing),
+    matches3 = "active" === status && !isMissing,
+    cloudStoragePlanName = getCloudStoragePlanName(
+      getSubscriptionItemProduct(dataEntry) ||
+        subscription?.data?.plan?.product,
+    ),
+    quantity = dataEntry?.quantity || subscription?.data?.quantity || 1,
+    handleI18nIntervalResult = handleI18nInterval({
       i18n,
       interval:
-        u?.price?.recurring?.interval ||
-        u?.plan?.interval ||
+        dataEntry?.price?.recurring?.interval ||
+        dataEntry?.plan?.interval ||
         subscription?.data?.plan?.interval,
       count:
-        u?.price?.recurring?.interval_count || u?.plan?.interval_count || 1,
+        dataEntry?.price?.recurring?.interval_count ||
+        dataEntry?.plan?.interval_count ||
+        1,
     }),
-    j = o.reduce(
-      (e, t) => e + getSubscriptionItemAmount(t) * (t?.quantity || 1),
+    total = data.reduce(
+      (accumulator, item) =>
+        accumulator + getSubscriptionItemAmount(item) * (item?.quantity || 1),
       0,
     ),
-    v = getSubscriptionItemCurrency(u) || subscription?.data?.currency || "usd",
-    y =
+    subscriptionItemCurrency =
+      getSubscriptionItemCurrency(dataEntry) ||
+      subscription?.data?.currency ||
+      "usd",
+    NumberResult =
       Number(
-        subscription?.data?.current_period_end ?? u?.current_period_end ?? 0,
+        subscription?.data?.current_period_end ??
+          dataEntry?.current_period_end ??
+          0,
       ) || null,
-    w = async () => {
-      r(true);
-      d("");
+    handleClick = async () => {
+      setIsDisabled(true);
+      setText("");
       try {
-        let e = await fetch(
+        let response = await fetch(
           resolveApiOrigin() + "/api/cloud/subscriptions/manage",
           {
             body: JSON.stringify({
@@ -65,50 +81,46 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
             method: "POST",
           },
         );
-        if (e.status >= 400) {
-          let t = await e.json();
-          d(
+        if (response.status >= 400) {
+          let data2 = await response.json();
+          setText(
             handleI18nMessage({
               i18n,
-              message: t.userMessage,
-            }) || i18n._(eC),
+              message: data2.userMessage,
+            }) || i18n._(messageFWsBTs4),
           );
-          r(false);
+          setIsDisabled(false);
           return;
         }
-        if (!e.ok) {
-          d(i18n._(eC));
-          r(false);
+        if (!response.ok) {
+          setText(i18n._(messageFWsBTs4));
+          setIsDisabled(false);
           return;
         }
-        let t = await e.json();
-        if (!t || !t.url) {
-          d(i18n._(eC));
-          r(false);
+        let data3 = await response.json();
+        if (!data3 || !data3.url) {
+          setText(i18n._(messageFWsBTs4));
+          setIsDisabled(false);
           return;
         }
-        window.location.href = t.url;
+        window.location.href = data3.url;
       } catch (error) {
-        d(i18n._(eC));
+        setText(i18n._(messageFWsBTs4));
         console.error(error);
       }
-      r(false);
+      setIsDisabled(false);
     };
   return (
-    <div
-      data-element-id="cloud-sync-stripe-subscription-item"
-      data-element-key={subscription.id}
-      className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 flex flex-col gap-1"
-    >
+    <CloudSyncStripeSubscriptionItem data-element-key={subscription.id}>
       <div className="flex flex-row items-start justify-between gap-3">
         <div className="text-sm font-medium inline-flex items-center flex-wrap gap-2">
-          <span>{c ? <Trans id="Ie5XDH" /> : p}</span>
-          {!c && b > 1 ? ` x ${b}` : null}
-          {h ? (
+          <span>{matches ? <Trans id="Ie5XDH" /> : cloudStoragePlanName}</span>
+          {!matches && quantity > 1 ? ` x ${quantity}` : null}
+          {matches2 ? (
             <div className="text-xs text-white px-2 py-1 bg-red-500 rounded-md inline-block">
               <Trans id="vv7kpg" />
             </div>
-          ) : f ? (
+          ) : matches3 ? (
             <div className="text-xs text-white px-2 py-1 bg-green-500 rounded-md inline-block">
               <Trans id="F6pfE9" />
             </div>
@@ -116,54 +128,52 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
             <div className="text-xs text-white px-2 py-1 bg-gray-500 rounded-md inline-block">
               {translateSubscriptionStatus({
                 i18n,
-                status: x,
+                status: status,
               })}
             </div>
           )}
         </div>
-        <button
-          data-element-id="cloud-sync-stripe-subscription-manage-billing-button"
+        <CloudSyncStripeSubscriptionManageBillingButton
           type="button"
-          onClick={w}
-          disabled={i}
-          className="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline transition-colors"
+          onClick={handleClick}
+          disabled={isDisabled}
         >
-          {i ? <LoadingSpinner /> : null}
+          {isDisabled ? <LoadingSpinner /> : null}
           <span>
             <Trans id="2Eoi_a" />
           </span>
-        </button>
+        </CloudSyncStripeSubscriptionManageBillingButton>
       </div>
-      {!c && u ? (
+      {!matches && dataEntry ? (
         <div className="text-xs text-slate-600 dark:text-slate-300">
           <Trans id="a7u1N9" />
           {":"}{" "}
           {formatStripeAmount(
-            getSubscriptionItemAmount(u),
-            getSubscriptionItemCurrency(u) || v,
+            getSubscriptionItemAmount(dataEntry),
+            getSubscriptionItemCurrency(dataEntry) || subscriptionItemCurrency,
           )}
-          {b > 1 ? ` x ${b}` : null}
-          {g}
+          {quantity > 1 ? ` x ${quantity}` : null}
+          {handleI18nIntervalResult}
         </div>
       ) : null}
-      {c ? (
+      {matches ? (
         <div className="text-xs text-slate-600 dark:text-slate-300 flex flex-col gap-1">
           <p className="font-medium text-slate-800 dark:text-slate-100">
             <Trans id="GuBBqJ" />
           </p>
-          {o.map((e, s) => (
+          {data.map((item, index) => (
             <div
               className="flex items-start justify-between gap-2 ps-2"
-              key={e.id || s}
+              key={item.id || index}
             >
               <span className="min-w-0 break-words">
-                {getCloudStoragePlanName(e_(e))}
-                {e.quantity > 1 ? ` x ${e.quantity}` : null}
+                {getCloudStoragePlanName(getSubscriptionItemProduct(item))}
+                {item.quantity > 1 ? ` x ${item.quantity}` : null}
               </span>
               <span className="shrink-0 tabular-nums">
                 {formatStripeAmount(
-                  getSubscriptionItemAmount(e) * (e.quantity || 1),
-                  getSubscriptionItemCurrency(e) || v,
+                  getSubscriptionItemAmount(item) * (item.quantity || 1),
+                  getSubscriptionItemCurrency(item) || subscriptionItemCurrency,
                 )}
               </span>
             </div>
@@ -173,25 +183,27 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
               <Trans id="72c5Qo" />
             </span>
             <span className="tabular-nums">
-              {formatStripeAmount(j, v)}
-              {g}
+              {formatStripeAmount(total, subscriptionItemCurrency)}
+              {handleI18nIntervalResult}
             </span>
           </div>
         </div>
       ) : null}
-      {h && y ? (
+      {matches2 && NumberResult ? (
         <div className="text-xs text-slate-600 dark:text-slate-300">
           <Trans id="FP9FYD" />
-          {":"} {new Date(1e3 * y).toLocaleString(l)}
+          {":"} {new Date(1e3 * NumberResult).toLocaleString(i18nLocale)}
         </div>
       ) : null}
-      {!h && y ? (
+      {!matches2 && NumberResult ? (
         <div className="text-xs text-slate-600 dark:text-slate-300">
           <Trans id="nusEoP" />
-          {":"} {new Date(1e3 * y).toLocaleString(l)}
+          {":"} {new Date(1e3 * NumberResult).toLocaleString(i18nLocale)}
         </div>
       ) : null}
-      {n ? <div className="text-sm text-red-500 text-center">{n}</div> : null}
-    </div>
+      {text ? (
+        <div className="text-sm text-red-500 text-center">{text}</div>
+      ) : null}
+    </CloudSyncStripeSubscriptionItem>
   );
 }

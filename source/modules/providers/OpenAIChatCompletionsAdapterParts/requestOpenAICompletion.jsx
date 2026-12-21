@@ -54,7 +54,7 @@ export async function requestOpenAICompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (o) => {},
+  onStreamTextChunk = (value) => {},
   onModelUnavailable = () => {},
   onContextSkipped = () => {},
   onFreeMessagesCountChanged = () => {},
@@ -64,8 +64,8 @@ export async function requestOpenAICompletion({
   cacheController,
   blobStorageController,
 } = {}) {
-  let eo,
-    es,
+  let value2,
+    handleMessagesCacheControllerResult,
     el = [
       "text",
       "image_url",
@@ -75,16 +75,16 @@ export async function requestOpenAICompletion({
       "file",
       ...SYNCABLE_BLOCK_TYPES,
     ],
-    eu = ["system", "user", "assistant", "function", "tool"],
+    items = ["system", "user", "assistant", "function", "tool"],
     { contextMessages, skipped } = truncateMessagesToContext({
       messages: messages
-        .filter((o) => eu.includes(o.role))
-        .map((o) =>
-          o.tool_calls
+        .filter((message2) => items.includes(message2.role))
+        .map((item) =>
+          item.tool_calls
             ? {
-                ...o,
-                tool_calls: o.tool_calls.map((o) =>
-                  Lodash.default.omit(o, [
+                ...item,
+                tool_calls: item.tool_calls.map((tool_call) =>
+                  Lodash.default.omit(tool_call, [
                     "index",
                     "pluginUUID",
                     "pluginFunctionID",
@@ -95,43 +95,45 @@ export async function requestOpenAICompletion({
                   ]),
                 ),
               }
-            : o,
+            : item,
         )
-        .map((o) => {
-          if (Array.isArray(o.content)) {
-            let s = o.content.filter((o) => el.includes(o.type));
-            s.length !== o.content.length &&
+        .map((item) => {
+          if (Array.isArray(item.content)) {
+            let filtered = item.content.filter((item2) =>
+              el.includes(item2.type),
+            );
+            filtered.length !== item.content.length &&
               console.warn(
-                `Some content in the message is not supported: ${o.content
-                  .filter((o) => !el.includes(o.type))
-                  .map((o) => o.type)
+                `Some content in the message is not supported: ${item.content
+                  .filter((item2) => !el.includes(item2.type))
+                  .map((item2) => item2.type)
                   .join(", ")}`,
               );
             return {
-              ...o,
-              content: s,
+              ...item,
+              content: filtered,
             };
           }
-          return o;
+          return item;
         })
-        .map((o) => {
-          if (Array.isArray(o.content) && 1 === o.content.length) {
-            let s = o.content[0];
-            if ("text" === s.type)
+        .map((item) => {
+          if (Array.isArray(item.content) && 1 === item.content.length) {
+            let value = item.content[0];
+            if ("text" === value.type)
               return {
-                ...o,
-                content: s.text || "",
+                ...item,
+                content: value.text || "",
               };
           }
-          return o;
+          return item;
         })
-        .map((o) =>
-          "system" === o.role && false === modelInfo.systemMessageSupported
+        .map((item) =>
+          "system" === item.role && false === modelInfo.systemMessageSupported
             ? {
-                ...o,
+                ...item,
                 role: "user",
               }
-            : o,
+            : item,
         ),
       contextLimit,
       allowedContextLength: reserveContextHeadroom(
@@ -148,26 +150,27 @@ export async function requestOpenAICompletion({
     return {
       error: `The model you are using (${modelInfo.title}) doesn't support streaming output. Please disable output streaming and try again.`,
     };
-  let ep =
+  let tryParseJsonResult =
     (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   try {
-    let l = "https://openrouter.ai/api/v1/chat/completions" === endpoint,
-      u = [
-        ...(l ? ["reasoning_details"] : []),
+    let matches = "https://openrouter.ai/api/v1/chat/completions" === endpoint,
+      items2 = [
+        ...(matches ? ["reasoning_details"] : []),
         ...("https://api.moonshot.ai/v1/chat/completions" === endpoint ||
         "https://api.deepseek.com/chat/completions" === endpoint ||
         "https://api.deepseek.com/v1/chat/completions" === endpoint
           ? ["reasoning_content"]
           : []),
       ],
-      c = {
-        ...(l || "https://ai-gateway.vercel.sh/v1/chat/completions" === endpoint
+      options = {
+        ...(matches ||
+        "https://ai-gateway.vercel.sh/v1/chat/completions" === endpoint
           ? {
               assistant: ["image_url"],
             }
           : {}),
       };
-    es = await handleMessagesCacheController({
+    handleMessagesCacheControllerResult = await handleMessagesCacheController({
       messages: contextMessages,
       cacheController,
       blobStorageController,
@@ -175,106 +178,110 @@ export async function requestOpenAICompletion({
       externalPDFURLSupported: modelInfo?.externalPDFURLSupported,
       externalImageURLSupported: modelInfo?.externalImageURLSupported,
     });
-    l &&
-      (es = await handleMessagesCacheController2({
-        messages: es,
-        cacheController,
-        blobStorageController,
-      }));
-    es = ((
-      o = [],
+    matches &&
+      (handleMessagesCacheControllerResult =
+        await handleMessagesCacheController2({
+          messages: handleMessagesCacheControllerResult,
+          cacheController,
+          blobStorageController,
+        }));
+    handleMessagesCacheControllerResult = ((
+      items3 = [],
       {
         extraSupportedMessageProperties = [],
         extraSupportedContentTypesByRole = {},
       } = {},
     ) =>
-      o.map((o) => {
-        var c;
-        let d = [...(_[o.role] || []), ...extraSupportedMessageProperties],
-          p = Lodash.default.pickBy(
-            Lodash.default.pick(o, d),
-            (o) => null != o,
+      items3.map((item) => {
+        var items4;
+        let items5 = [
+            ...(_[item.role] || []),
+            ...extraSupportedMessageProperties,
+          ],
+          value = Lodash.default.pickBy(
+            Lodash.default.pick(item, items5),
+            (value3) => null != value3,
           );
-        "content" in p &&
-          (p.content = (({
+        "content" in value &&
+          (value.content = (({
             content,
             role,
-            extraSupportedContentTypesByRole: u,
+            extraSupportedContentTypesByRole: extraSupportedContentTypesByRole2,
           }) => {
             if (!Array.isArray(content)) return content;
-            let c = [
+            let items6 = [
               ...(chatContentTypesByRole[role] || []),
-              ...(u[role] || []),
+              ...(extraSupportedContentTypesByRole2[role] || []),
             ];
             return content
-              .filter((o) => c.includes(o?.type))
-              .map((o) =>
+              .filter((item2) => items6.includes(item2?.type))
+              .map((item2) =>
                 (({ contentPart, fieldsByType }) => {
-                  let u = fieldsByType[contentPart?.type];
-                  if (!u) return null;
-                  let c = Lodash.default.pickBy(
-                    Lodash.default.pick(contentPart, u),
-                    (o) => null != o,
+                  let fieldsByTypeEntry = fieldsByType[contentPart?.type];
+                  if (!fieldsByTypeEntry) return null;
+                  let value3 = Lodash.default.pickBy(
+                    Lodash.default.pick(contentPart, fieldsByTypeEntry),
+                    (value4) => null != value4,
                   );
                   "image_url" === contentPart.type &&
-                    (c.image_url = Lodash.default.pickBy(
+                    (value3.image_url = Lodash.default.pickBy(
                       Lodash.default.pick(contentPart.image_url, [
                         "url",
                         "detail",
                       ]),
-                      (o) => null != o,
+                      (value4) => null != value4,
                     ));
                   "file" === contentPart.type &&
-                    (c.file = Lodash.default.pickBy(
+                    (value3.file = Lodash.default.pickBy(
                       Lodash.default.pick(contentPart.file, [
                         "file_data",
                         "file_id",
                         "filename",
                       ]),
-                      (o) => null != o,
+                      (value4) => null != value4,
                     ));
-                  return c;
+                  return value3;
                 })({
-                  contentPart: o,
+                  contentPart: item2,
                   fieldsByType: chatContentPartFields,
                 }),
               )
               .filter(Boolean);
           })({
-            content: p.content,
-            role: p.role,
+            content: value.content,
+            role: value.role,
             extraSupportedContentTypesByRole,
           }));
-        p.tool_calls &&
-          (p.tool_calls = Array.isArray((c = p.tool_calls))
-            ? c.map((o) =>
+        value.tool_calls &&
+          (value.tool_calls = Array.isArray((items4 = value.tool_calls))
+            ? items4.map((item2) =>
                 Lodash.default.pickBy(
                   {
-                    id: o.id,
-                    type: o.type,
-                    function: o.function
+                    id: item2.id,
+                    type: item2.type,
+                    function: item2.function
                       ? Lodash.default.pickBy(
-                          Lodash.default.pick(o.function, [
+                          Lodash.default.pick(item2.function, [
                             "name",
                             "arguments",
                           ]),
-                          (o) => null != o,
+                          (value3) => null != value3,
                         )
                       : void 0,
                   },
-                  (o) => null != o,
+                  (value3) => null != value3,
                 ),
               )
-            : c);
-        p.function_call &&
-          (p.function_call = Lodash.default.pickBy(
-            Lodash.default.pick(p.function_call, ["name", "arguments"]),
-            (o) => null != o,
+            : items4);
+        value.function_call &&
+          (value.function_call = Lodash.default.pickBy(
+            Lodash.default.pick(value.function_call, ["name", "arguments"]),
+            (value3) => null != value3,
           ));
-        return p;
-      }))(es, {
-      extraSupportedMessageProperties: u,
-      extraSupportedContentTypesByRole: c,
+        return value;
+      }))(handleMessagesCacheControllerResult, {
+      extraSupportedMessageProperties: items2,
+      extraSupportedContentTypesByRole: options,
     });
   } catch (error) {
     console.error(error);
@@ -283,11 +290,11 @@ export async function requestOpenAICompletion({
     };
   }
   try {
-    let s = {
+    let options = {
         "Content-Type": "application/json",
         ...headers,
       },
-      l = {
+      value = {
         model,
         stream,
         ...(modelInfo.hasStreamUsageReport &&
@@ -299,7 +306,7 @@ export async function requestOpenAICompletion({
               },
             }
           : {}),
-        messages: es,
+        messages: handleMessagesCacheControllerResult,
         ...(functions?.length || providerTools?.length
           ? {
               tools: [
@@ -308,11 +315,11 @@ export async function requestOpenAICompletion({
                   providerToolDefinitions,
                   apiType: "openai",
                 }),
-                ...(functions || []).map((o) => {
-                  let { annotations, ...l } = o;
+                ...(functions || []).map((item) => {
+                  let { annotations, ...value3 } = item;
                   return {
                     type: "function",
-                    function: l,
+                    function: value3,
                   };
                 }),
               ],
@@ -321,7 +328,7 @@ export async function requestOpenAICompletion({
           : {}),
       };
     handleBodyModelParameters({
-      body: l,
+      body: value,
       modelParameters: {
         temperature,
         presencePenalty,
@@ -335,23 +342,23 @@ export async function requestOpenAICompletion({
         parameterDefinitions,
       ),
     });
-    l = {
-      ...l,
-      ...ep,
+    value = {
+      ...value,
+      ...tryParseJsonResult,
       ...extras,
     };
     onRequestPrepared &&
       onRequestPrepared({
         endpoint,
-        headers: s,
-        body: l,
+        headers: options,
+        body: value,
       });
     try {
-      eo = await fetchUrl(endpoint, {
+      value2 = await fetchUrl(endpoint, {
         method: "POST",
         signal,
-        headers: s,
-        body: JSON.stringify(l),
+        headers: options,
+        body: JSON.stringify(value),
       });
     } catch (error) {
       if (error instanceof TypeError)
@@ -366,194 +373,194 @@ export async function requestOpenAICompletion({
     if ("AbortError" === error.name) return void onAborted();
     throw error;
   }
-  if (500 === eo.status)
+  if (500 === value2.status)
     return {
-      status: eo.status,
+      status: value2.status,
       error:
         "Could not connect to OpenAI API. Please try again later. This could be because OpenAI's server is experiencing high demand and rejected your request. Go to https://status.openai.com/ to check their status.",
     };
-  if (eo.status >= 400) {
-    let o;
+  if (value2.status >= 400) {
+    let value;
     try {
-      o = await eo.clone().json();
+      value = await value2.clone().json();
     } catch (error) {
       console.error("Could not parse JSON response from OpenAI API", error);
-      console.error("Original error message:", await eo.clone().text());
+      console.error("Original error message:", await value2.clone().text());
       return {
-        status: eo.status,
+        status: value2.status,
         error:
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
-    if ("access_denied" === o.error)
+    if ("access_denied" === value.error)
       return {
-        status: eo.status,
+        status: value2.status,
         error:
           "Access denied. Please try to reopen the app. If the issue persists, please contact support.",
       };
-    if (o.error?.code === "setapp_refresh_token_failed") {
+    if (value.error?.code === "setapp_refresh_token_failed") {
       window.webkit?.messageHandlers?.TypingMindMacApp?.postMessage(
         "SETAPP_REFRESH_TOKEN_FAILED",
       );
       return {
-        status: eo.status,
+        status: value2.status,
         error:
           "Your login session has expired. Please close the app and reopen again.",
       };
     }
-    if (o.error?.code === "setapp_insufficient_credits") {
-      let paymentUrl = o.error.paymentUrl;
+    if (value.error?.code === "setapp_insufficient_credits") {
+      let paymentUrl = value.error.paymentUrl;
       return {
-        status: eo.status,
+        status: value2.status,
         error: paymentUrl
           ? `You've run out of Setapp AI credits. Add more credits here: ${paymentUrl}`
           : "You've run out of Setapp AI credits. Please add more credits in your Setapp account and try again.",
       };
     }
-    if (o.error?.type === "insufficient_quota")
+    if (value.error?.type === "insufficient_quota")
       return {
-        status: eo.status,
+        status: value2.status,
         error:
           "Your OpenAI API key has run out of quota. Please go to your OpenAI Dashboard to fix this: https://platform.openai.com/account/billing/overview",
       };
-    if (429 === eo.status) {
-      if (o.userMessage)
+    if (429 === value2.status) {
+      if (value.userMessage)
         return {
-          status: eo.status,
-          error: o.userMessage,
+          status: value2.status,
+          error: value.userMessage,
         };
-      let s = modelInfo?.source || model;
+      let source = modelInfo?.source || model;
       return {
-        status: eo.status,
+        status: value2.status,
         error:
-          `${s} has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from ${s}: ` +
-          formatProviderError(o.error),
+          `${source} has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from ${source}: ` +
+          formatProviderError(value.error),
       };
     }
-    if (o.error && "invalid_api_key" === o.error.code) {
-      let o = headers?.Authorization || headers?.authorization;
-      return o && o.includes("encrypted-")
+    if (value.error && "invalid_api_key" === value.error.code) {
+      let Authorization = headers?.Authorization || headers?.authorization;
+      return Authorization && Authorization.includes("encrypted-")
         ? {
-            status: eo.status,
+            status: value2.status,
             error: "API Key is locked, please unlock it first.",
           }
         : {
-            status: eo.status,
+            status: value2.status,
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    if (o.error && "context_length_exceeded" === o.error.code)
+    if (value.error && "context_length_exceeded" === value.error.code)
       return {
-        status: eo.status,
+        status: value2.status,
         code: "context_length_exceeded",
-        error: o.error?.message,
+        error: value.error?.message,
       };
     if (
       modelInfo?.providerID === "xiaomi" &&
-      /webSearchEnabled is false/i.test(o.error?.param || "")
+      /webSearchEnabled is false/i.test(value.error?.param || "")
     )
       return {
-        status: eo.status,
+        status: value2.status,
         error:
           "To use Web browser with Xiaomi models, enable the “Web Search” plugin here: https://platform.xiaomimimo.com/console/plugin, then try again. It may take a few minutes to apply. Otherwise, turn off web search for this chat.",
       };
-    if (o.error && o.error.message) {
-      let s = formatProviderError(o.error);
-      s.match(/The model: `(.*)` does not exist/) &&
-        (s += `. You are using ${model} model. Please change the model in the setting and try again. Note that even if you have ChatGPT Plus, you still need to request access to the GPT-4 API in order to use it with your API Key. This is OpenAI's restriction and we can't do anything about it. You can join the waitlist here https://openai.com/waitlist/gpt-4-api.`);
+    if (value.error && value.error.message) {
+      let text = formatProviderError(value.error);
+      text.match(/The model: `(.*)` does not exist/) &&
+        (text += `. You are using ${model} model. Please change the model in the setting and try again. Note that even if you have ChatGPT Plus, you still need to request access to the GPT-4 API in order to use it with your API Key. This is OpenAI's restriction and we can't do anything about it. You can join the waitlist here https://openai.com/waitlist/gpt-4-api.`);
       onModelUnavailable();
-      let l = modelInfo?.source || model;
+      let source = modelInfo?.source || model;
       return {
-        status: eo.status,
+        status: value2.status,
         error:
-          `Sorry, ${l} has rejected your request. Here is the error message from ${l}: ` +
-          s,
+          `Sorry, ${source} has rejected your request. Here is the error message from ${source}: ` +
+          text,
       };
     }
-    return o.userMessage
+    return value.userMessage
       ? {
-          status: eo.status,
-          error: o.userMessage,
+          status: value2.status,
+          error: value.userMessage,
         }
-      : "tm_not_authorized" === o.code
+      : "tm_not_authorized" === value.code
         ? {
-            status: eo.status,
+            status: value2.status,
             error:
               "Your session has expired. Please reload the app and try again.",
           }
         : {
-            status: eo.status,
+            status: value2.status,
             error:
               openAIChatNetworkErrorMessage +
               " Technical details: " +
-              JSON.stringify(o),
-            serverError: o,
+              JSON.stringify(value),
+            serverError: value,
           };
   }
-  if (!eo.ok)
+  if (!value2.ok)
     return {
-      status: eo.status,
+      status: value2.status,
       error: openAIChatNetworkErrorMessage + " Technical details: Not OK.",
     };
-  let em = eo.headers.get("x-remaining-free-messages");
-  em && onFreeMessagesCountChanged(Number(em));
-  let eh = null,
+  let value5 = value2.headers.get("x-remaining-free-messages");
+  value5 && onFreeMessagesCountChanged(Number(value5));
+  let value6 = null,
     message = null,
-    ef = null,
+    value7 = null,
     citations = null,
-    e_ = false;
+    flag = false;
   if (stream) {
     if ("u" < typeof TextDecoderStream)
       return {
         error:
           "Your browser doesn't support streaming response. Please upgrade your browser to the latest version or turn off streaming.",
       };
-    let o = eo.body.pipeThrough(new TextDecoderStream()).getReader(),
-      s = {
+    let reader = value2.body.pipeThrough(new TextDecoderStream()).getReader(),
+      options = {
         content: "",
       };
     onStreamStarted();
     try {
-      let l = "",
-        u = false;
+      let text = "",
+        flag2 = false;
       for (;;) {
-        let { value, done } = await o.read();
-        if (done || u) break;
-        for (let o of value) {
-          l += o;
-          ":" === o && "data:" === l && (l = "");
-          if ("\n" === o) {
-            if ("[DONE]" === l.trim()) {
-              u = true;
-              l = "";
+        let { value, done } = await reader.read();
+        if (done || flag2) break;
+        for (let item of value) {
+          text += item;
+          ":" === item && "data:" === text && (text = "");
+          if ("\n" === item) {
+            if ("[DONE]" === text.trim()) {
+              flag2 = true;
+              text = "";
               break;
             }
-            let o = ContextWindowTruncation(
-              s,
-              l,
-              (o) => {
+            let ContextWindowTruncationResult = ContextWindowTruncation(
+              options,
+              text,
+              (value3) => {
                 onStreamTextChunk(
                   mergeImagesIntoContent({
-                    ...o,
+                    ...value3,
                   }),
                 );
               },
               onStreamError,
             );
-            eh = eh || o;
-            l = "";
+            value6 = value6 || ContextWindowTruncationResult;
+            text = "";
           }
         }
       }
     } catch (error) {
       if ("AbortError" === error.name) {
-        o.releaseLock();
-        e_ = true;
+        reader.releaseLock();
+        flag = true;
       } else onStreamError(error);
     }
     message = mergeImagesIntoContent({
-      ...s,
-      ...(e_
+      ...options,
+      ...(flag
         ? {
             tmMetadata: {
               incomplete: true,
@@ -561,25 +568,30 @@ export async function requestOpenAICompletion({
           }
         : {}),
     });
-    if (s.usage) ef = s.usage;
+    if (options.usage) value7 = options.usage;
     else {
-      let o = estimateTokenCountMemoized(s.content),
-        u = estimateTokenCountMemoized(
-          contextMessages.map((o) => getMessageText(o.content)).join("\n"),
+      let estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
+          options.content,
+        ),
+        estimateTokenCountMemoizedResult2 = estimateTokenCountMemoized(
+          contextMessages
+            .map((contextMessage) => getMessageText(contextMessage.content))
+            .join("\n"),
         );
-      ef = {
-        completion_tokens: o,
-        prompt_tokens: u,
-        total_tokens: o + u,
+      value7 = {
+        completion_tokens: estimateTokenCountMemoizedResult,
+        prompt_tokens: estimateTokenCountMemoizedResult2,
+        total_tokens:
+          estimateTokenCountMemoizedResult + estimateTokenCountMemoizedResult2,
       };
     }
-    s.citations && (citations = s.citations);
+    options.citations && (citations = options.citations);
   } else {
-    let o = await eo.json();
-    message = mergeImagesIntoContent(o.choices?.[0]?.message);
-    ef = o.usage;
-    eh = o.choices?.[0]?.finish_reason;
-    citations = o.citations || message?.annotations;
+    let data = await value2.json();
+    message = mergeImagesIntoContent(data.choices?.[0]?.message);
+    value7 = data.usage;
+    value6 = data.choices?.[0]?.finish_reason;
+    citations = data.citations || message?.annotations;
   }
   if (
     message &&
@@ -594,31 +606,37 @@ export async function requestOpenAICompletion({
     message.content &&
     delete message.tool_calls;
   message?.annotations && delete message.annotations;
-  let eb = ef?.prompt_tokens_details?.cached_tokens;
-  if (eb) {
-    ef.cache_read_input_tokens = eb;
-    ef.prompt_tokens = ef.prompt_tokens - eb;
+  let cached_tokens = value7?.prompt_tokens_details?.cached_tokens;
+  if (cached_tokens) {
+    value7.cache_read_input_tokens = cached_tokens;
+    value7.prompt_tokens = value7.prompt_tokens - cached_tokens;
   }
-  ({ message, citations } = (function ({ message: o, citations: s }) {
-    if (!o?.executed_tools)
+  ({ message, citations } = (function ({
+    message: message2,
+    citations: citations2,
+  }) {
+    if (!message2?.executed_tools)
       return {
-        message: o,
-        citations: s,
+        message: message2,
+        citations: citations2,
       };
-    let l = {
-        ...o,
+    let options = {
+        ...message2,
       },
-      u = l.executed_tools
-        .flatMap((o) => o?.search_results?.results || [])
-        .filter((o) => o?.url)
-        .map((o) => ({
-          title: o.title || o.url,
-          url: o.url,
+      mapped = options.executed_tools
+        .flatMap(
+          (executed_tool) => executed_tool?.search_results?.results || [],
+        )
+        .filter((item) => item?.url)
+        .map((item) => ({
+          title: item.title || item.url,
+          url: item.url,
         }));
-    delete l.executed_tools;
+    delete options.executed_tools;
     return {
-      message: l,
-      citations: Array.isArray(s) && s.length ? s : u,
+      message: options,
+      citations:
+        Array.isArray(citations2) && citations2.length ? citations2 : mapped,
     };
   })({
     message,
@@ -626,51 +644,51 @@ export async function requestOpenAICompletion({
   }));
   "object" == typeof citations?.[0] &&
     (citations = citations
-      .map((o) =>
-        o.url_citation?.url
+      .map((citation) =>
+        citation.url_citation?.url
           ? {
-              title: o.url_citation.title,
-              url: o.url_citation.url,
+              title: citation.url_citation.title,
+              url: citation.url_citation.url,
             }
-          : o.url
+          : citation.url
             ? {
-                title: o.title || o.url,
-                url: o.url,
+                title: citation.title || citation.url,
+                url: citation.url,
               }
             : null,
       )
       .filter(Boolean));
   "string" == typeof citations?.[0] &&
-    (citations = citations.map((o) => ({
-      title: o,
-      url: o,
+    (citations = citations.map((citation) => ({
+      title: citation,
+      url: citation,
     })));
-  let ew = [],
-    eS = JSON.stringify(message?.reasoning_details);
-  if (message?.reasoning_details && eS.length > ApplicationConstants) {
-    let o = uuidv4();
-    ew.push({
-      id: o,
+  let items7 = [],
+    json = JSON.stringify(message?.reasoning_details);
+  if (message?.reasoning_details && json.length > ApplicationConstants) {
+    let uuidv4Result = uuidv4();
+    items7.push({
+      id: uuidv4Result,
       type: "tm_blob_file",
       text: "[Openrouter reasoning details]",
       metadata: {
         name: `reasoning_details_${message?.id || uuidv4()}.txt`,
-        base64: textToBase64(eS),
+        base64: textToBase64(json),
         fileFormat: "text",
-        size: eS.length,
+        size: json.length,
       },
     });
     message.reasoning_details = {
-      metaBlobID: o,
+      metaBlobID: uuidv4Result,
     };
   }
   return {
     response: {
       ...message,
-      usage: ef,
-      finish: eh || "stop",
+      usage: value7,
+      finish: value6 || "stop",
       citations,
-      metaBlobs: ew,
+      metaBlobs: items7,
     },
   };
 }

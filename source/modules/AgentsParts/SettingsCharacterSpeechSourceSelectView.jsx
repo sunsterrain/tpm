@@ -11,18 +11,22 @@ import {
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { SettingsCharacterSpeechSourceSelect } from "../components/forms/SettingsCharacterSpeechSourceSelect.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { FieldLabel } from "../components/forms/Labels.jsx";
+import { SettingsCharacterSpeechTestInput } from "../components/forms/SettingsCharacterSpeechTestInput.jsx";
 export function SettingsCharacterSpeechSourceSelectView({
   isOrgAdmin,
   speechSettings,
   setSpeechSettings,
   showDisabledOption = true,
 }) {
-  let { _: a } = useLingui(),
-    r = useChatRuntimeContext(),
+  let { _: _ } = useLingui(),
+    chatRuntimeContext = useChatRuntimeContext(),
     { speechSource, autoSpeech = false } = speechSettings || {},
     [showAdvanced, setShowAdvanced] = React.useState(false),
     [content, setContent] = React.useState(
-      a({
+      _({
         id: "u3pv-W",
       }),
     );
@@ -31,23 +35,21 @@ export function SettingsCharacterSpeechSourceSelectView({
       <div className="font-semibold mb-2">
         <Trans id="GPIMoy" />
       </div>
-      <select
-        data-element-id="settings-character-speech-source-select"
+      <SettingsCharacterSpeechSourceSelect
         id="model"
-        className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-600 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
         value={speechSource}
-        onChange={(e) => {
+        onChange={(event) => {
           setSpeechSettings({
             ...DEFAULT_SPEECH_SETTINGS,
-            speechSource: e.target.value,
+            speechSource: event.target.value,
           });
         }}
       >
         {isOrgAdmin ||
-        !r.serverHostConfig?.managed ||
+        !chatRuntimeContext.serverHostConfig?.managed ||
         isChatFeatureEnabled(
           "useElevenLabsTextToSpeech",
-          r.serverHostConfig?.chatFeatures,
+          chatRuntimeContext.serverHostConfig?.chatFeatures,
         ) ? (
           <option value="elevenlabs">
             <Trans id="9r6uEg" />
@@ -55,15 +57,15 @@ export function SettingsCharacterSpeechSourceSelectView({
         ) : null}
         {"openai-text-to-speech" === speechSource ||
         (!isOrgAdmin &&
-          (!r.serverHostConfig?.managed ||
+          (!chatRuntimeContext.serverHostConfig?.managed ||
             isChatFeatureEnabled(
               "useOpenAITextToSpeech",
-              r.serverHostConfig?.chatFeatures,
+              chatRuntimeContext.serverHostConfig?.chatFeatures,
             ))) ||
         (isOrgAdmin &&
           isChatFeatureEnabled(
             "useOpenAITextToSpeech",
-            r.serverHostConfig?.chatFeatures,
+            chatRuntimeContext.serverHostConfig?.chatFeatures,
           )) ? (
           <option value="openai-text-to-speech">
             <Trans id="lKxYcA" />
@@ -79,17 +81,17 @@ export function SettingsCharacterSpeechSourceSelectView({
             <Trans id="E_QGRL" />
           </option>
         ) : null}
-      </select>
+      </SettingsCharacterSpeechSourceSelect>
       <div className="ps-4 mt-4 border-s-2 space-y-4 dark:border-zinc-600">
         {"elevenlabs" === speechSource ? (
           <ElevenLabsSpeechSettings
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
             speechSettings={speechSettings}
-            handleChangeSpeechSetting={(e) =>
+            handleChangeSpeechSetting={(value) =>
               setSpeechSettings({
                 ...speechSettings,
-                ...e,
+                ...value,
               })
             }
             useOrgEndpoint={isOrgAdmin}
@@ -99,59 +101,57 @@ export function SettingsCharacterSpeechSourceSelectView({
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
             speechSettings={speechSettings}
-            handleChangeSpeechSetting={(e) =>
+            handleChangeSpeechSetting={(value) =>
               setSpeechSettings({
                 ...speechSettings,
-                ...e,
+                ...value,
               })
             }
           />
         ) : "browser" === speechSource ? (
           <BrowserSpeechSettings
             speechSettings={speechSettings}
-            handleChangeSpeechSetting={(e) =>
+            handleChangeSpeechSetting={(value) =>
               setSpeechSettings({
                 ...speechSettings,
-                ...e,
+                ...value,
               })
             }
           />
         ) : null}
         {"disabled" === speechSource ||
         ("browser" === speechSource && isOrgAdmin) ? null : (
-          <div className="space-y-2">
-            <label className="font-semibold shrink-0">
+          <Stack2>
+            <FieldLabel>
               <Trans id="oRX7OJ" />
-            </label>
-            <input
-              data-element-id="settings-character-speech-test-input"
+            </FieldLabel>
+            <SettingsCharacterSpeechTestInput
               type="text"
-              placeholder={a({
+              placeholder={_({
                 id: "y8MW1k",
               })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 dark:border-gray-600"
               autoComplete="off"
               value={content}
-              onChange={(e) => setContent(e.target.value)}
+              onChange={(event) => setContent(event.target.value)}
             />
             <SpeechPlayer
               content={content}
               speechSettings={speechSettings}
               isOrgAdmin={isOrgAdmin}
             />
-          </div>
+          </Stack2>
         )}
         {"disabled" !== speechSource && (
           <LabeledToggleSwitch
             data-element-id="character-speech-auto-play-toggle"
-            label={a({
+            label={_({
               id: "rXlXlr",
             })}
             enabled={autoSpeech}
-            setEnabled={(e) => {
+            setEnabled={(value) => {
               setSpeechSettings({
                 ...speechSettings,
-                autoSpeech: e,
+                autoSpeech: value,
               });
             }}
           />

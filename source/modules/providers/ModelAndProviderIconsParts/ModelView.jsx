@@ -1,8 +1,8 @@
 export function ModelView({ size, model = "gpt-3.5-turbo" }) {
   return (
     <div
-      className={(function (...e) {
-        return e.filter(Boolean).join(" ");
+      className={(function (...args) {
+        return args.filter(Boolean).join(" ");
       })(
         model.startsWith("gpt-4") || model.startsWith("chatgpt-4o")
           ? "bg-[#a26bf7]"

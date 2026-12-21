@@ -4,7 +4,7 @@ import {
   estimateTokenCountMemoized,
   estimateTokenCount,
 } from "../attachments/TextRangeExtractor.jsx";
-import { captureException } from "@sentry/browser";
+import "@sentry/browser";
 import {
   truncateMessagesToContext,
   reserveContextHeadroom,
@@ -12,23 +12,15 @@ import {
 import * as Lodash from "lodash";
 import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
 import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
-import {
-  handleMessagesFunctions,
-  parseGeminiCandidates,
-} from "./ClaudeRequestAdapter.jsx";
-import { isGemini3OrNewer } from "./ModelImageMimeSupport.jsx";
-import { mergeAdjacentTextParts } from "../chat/ContextWindowTruncation.jsx";
+import "./ClaudeRequestAdapter.jsx";
+import "./ModelImageMimeSupport.jsx";
+import "../chat/ContextWindowTruncation.jsx";
 import {
   formatSearchLabel,
   formatOpenLabel,
   formatFindInPageLabel,
 } from "../chat/WebSearchActionLabels.jsx";
-import {
-  REASONING_EFFORT_RATIOS,
-  GEMINI_MAX_THINKING_BUDGET,
-  GEMINI_MIN_THINKING_BUDGET,
-  SYNCABLE_BLOCK_TYPES,
-} from "../state/ApplicationConstants.jsx";
+import { SYNCABLE_BLOCK_TYPES } from "../state/ApplicationConstants.jsx";
 import {
   handleBodyModelParameters,
   mergeByName,
@@ -41,807 +33,227 @@ import {
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_IDS,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
-  hasProviderToolCalls,
 } from "./ProviderToolConstants.jsx";
 import { resolveProviderTools } from "./OpenAIChatCompletionsAdapter.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "../ProviderCatalog.jsx";
 import { getCorsProxyPath } from "../state/RuntimeEnvironment.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
-import { handleGroundingMetadataTextContent } from "./GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx";
-let x =
-  "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
-let v = /^data\: (.*)(?:\n\n|\r\r|\r\n\r\n)/;
-let E = (o) => {
-  try {
-    if (!o || "object" != typeof o) return null;
-    let s = (Array.isArray(o.webSearchQueries) ? o.webSearchQueries : []).map(
-      (o, s) => {
-        let l = `gws_call_${md5Hash(`gemini:${s}:${o}`)}`,
-          c = o ? formatSearchLabel(o) : void 0;
-        return {
-          id: l,
-          provider: "gemini",
-          toolName: "web_search",
-          ...(c
-            ? {
-                description: c,
-              }
-            : {}),
-        };
-      },
-    );
-    return s.length > 0
-      ? {
-          version: 1,
-          calls: s,
-        }
-      : null;
-  } catch (error) {
-    console.error("Failed to build webSearch (gemini)", error);
-    captureException(error);
-    return null;
-  }
-};
-let A = [
-  {
-    name: "temperature",
-    keyName: "generationConfig.temperature",
-    type: "number",
-  },
-  {
-    name: "topP",
-    keyName: "generationConfig.topP",
-    type: "number",
-  },
-  {
-    name: "topK",
-    keyName: "generationConfig.topK",
-    type: "number",
-  },
-  {
-    name: "maxTokens",
-    keyName: "generationConfig.maxOutputTokens",
-    type: "number",
-  },
-  {
-    name: "reasoningEffort",
-    keyName: "generationConfig.thinkingConfig.thinkingLevel",
-    type: "enum",
-    options: ["low", "high"],
-  },
-  {
-    name: "imageSize",
-    keyName: "generationConfig.imageConfig.imageSize",
-    type: "enum",
-    options: ["1K", "2K", "4K"],
-  },
-];
-async function requestGeminiCompletion({
-  endpoint = "https://generativelanguage.googleapis.com/v1beta/models",
-  model: model2,
-  modelInfo,
-  temperature,
-  reasoningEffort,
-  topP,
-  topK,
-  maxTokens,
-  imageSize,
-  parameterDefinitions = [],
-  extraModelParamsEnabled,
-  extraModelParamsJSON,
-  safetySettings,
-  contextLimit = 0,
-  contextLengthOverride,
-  signal,
-  stream,
-  messages,
-  functions,
-  providerTools,
-  providerToolDefinitions = [],
-  extras = {},
-  headers = {},
-  proxyEnabled = false,
-  onStreamStarted = () => {},
-  onStreamTextChunk = (o) => {},
-  onContextSkipped = () => {},
-  onAborted = () => {},
-  onStreamError = () => {},
-  promptCachingEnabled,
-  onRequestPrepared,
-  cacheController,
-  blobStorageController,
-  thinkingOptions,
-} = {}) {
-  let et,
-    contents,
-    tools,
-    systemInstruction,
-    ei = ["system", "user", "assistant", "function", "tool"],
-    { contextMessages, skipped } = truncateMessagesToContext({
-      model: model2,
-      messages: messages.filter((o) => ei.includes(o.role)),
-      contextLimit,
-      allowedContextLength: reserveContextHeadroom(
-        contextLengthOverride || modelInfo?.contextLength,
-      ),
-      dependencies: {
-        getEstimatedTokens: estimateTokenCountMemoized,
-        getUncachedEstimatedTokens: estimateTokenCount,
-        getTextContent: getMessageText,
-      },
-    });
-  onContextSkipped?.(skipped);
-  try {
-    ({ contents, tools, systemInstruction } = await handleMessagesFunctions({
-      messages: contextMessages,
-      functions,
-      providerTools,
-      providerToolDefinitions,
-      cacheController,
-      blobStorageController,
-      pdfSupported: modelInfo?.pdfSupported,
-      multimodalFunctionResponseSupported: isGemini3OrNewer(modelInfo),
-      mixedToolsSupported: modelInfo?.mixedToolsSupported,
-    }));
-  } catch (error) {
-    console.error("failed to process request data", error);
-    return {
-      error: error.message || x,
-    };
-  }
-  let el = "gemini-pro" !== modelInfo.modelID;
-  !el &&
-    systemInstruction &&
-    contents.unshift(
-      {
-        role: "user",
-        parts: systemInstruction.parts,
-      },
-      {
-        role: "model",
-        parts: [
-          {
-            text: "Understood",
-          },
-        ],
-      },
-    );
-  let eu = el ? systemInstruction : void 0,
-    ec = (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {},
-    ed = {
-      system_instruction:
-        false !== modelInfo.systemMessageSupported ? eu : void 0,
-      contents,
-      tools,
-      toolConfig:
-        tools?.length && modelInfo?.mixedToolsSupported
-          ? {
-              includeServerSideToolInvocations: true,
-            }
-          : void 0,
-      generationConfig: {
-        ...(modelInfo.responseModalitiesSupported
-          ? {
-              responseModalities: ["Text", "Image"],
-            }
-          : {}),
-        ...(modelInfo.thinkingSupported
-          ? {
-              thinkingConfig: {
-                includeThoughts: !!thinkingOptions?.enabled,
-              },
-            }
-          : {}),
-      },
-      safetySettings: safetySettings
-        ? Object.entries(safetySettings).map(([o, s]) => ({
-            category: o,
-            threshold: s,
-          }))
-        : void 0,
-      ...ec,
-      ...extras,
-    };
-  handleBodyModelParameters({
-    body: ed,
-    modelParameters: {
-      temperature,
-      topP,
-      topK,
-      maxTokens,
-      reasoningEffort,
-      imageSize,
-    },
-    parameterDefinitions: mergeByName(A, parameterDefinitions),
-    parameterTransformers: {
-      geminiThinkingBugdet: ({ parameterDefinition }) => {
-        let s = (() => {
-          let o = reasoningEffort
-            ? REASONING_EFFORT_RATIOS[reasoningEffort]
-            : 0;
-          if (0 === o) return 0;
-          let s = parseInt(maxTokens) || modelInfo.maxOutputTokens;
-          return s && o
-            ? Math.max(
-                Math.min(parseInt(o * s), GEMINI_MAX_THINKING_BUDGET),
-                GEMINI_MIN_THINKING_BUDGET,
-              )
-            : null;
-        })();
-        return "number" == typeof s
-          ? {
-              keyName:
-                parameterDefinition.keyName ||
-                "generationConfig.thinkingConfig.thinkingBudgetTokens",
-              value: s,
-            }
-          : null;
-      },
-    },
-  });
-  try {
-    let { apiKey, ...u } = headers,
-      c = `${modelInfo.modelID}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`,
-      d = {
-        "Content-Type": "application/json",
-        ...u,
-        ...(apiKey
-          ? {
-              "x-goog-api-key": apiKey,
-            }
-          : {}),
-      },
-      p = endpoint;
-    proxyEnabled && d["x-target-endpoint"]
-      ? (d["x-target-endpoint"] = d["x-target-endpoint"].endsWith("/")
-          ? d["x-target-endpoint"] + c
-          : d["x-target-endpoint"] + "/" + c)
-      : (p = p.endsWith("/") ? p + c : p + "/" + c);
-    onRequestPrepared &&
-      onRequestPrepared({
-        endpoint: p,
-        headers: d,
-        body: ed,
-      });
-    performance.now();
-    try {
-      et = await fetchUrl(p, {
-        method: "POST",
-        signal,
-        body: JSON.stringify(ed),
-        headers: d,
-      });
-    } catch (error) {
-      if (error instanceof TypeError)
-        return {
-          code: "client_fetch_error",
-          error:
-            "Could not connect to the API. Please check your network connection and try again (code: 4).",
-        };
-      throw error;
-    }
-  } catch (error) {
-    if ("AbortError" === error.name) return void onAborted();
-    throw error;
-  }
-  if (500 === et.status)
-    return {
-      status: et.status,
-      error:
-        "Could not connect to API server. Usually this is a temporary problem. Please try again. If the problem persist, please contact support.",
-    };
-  if (et.status >= 400) {
-    let o;
-    try {
-      o = (await et.clone().json()) || {};
-    } catch {
-      console.error(
-        "Could not parse JSON response from Gemini API, status",
-        et.status,
-      );
-      return {
-        status: et.status,
-        error:
-          "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model.",
-      };
-    }
-    if (o.userMessage)
-      return {
-        status: et.status,
-        error: o.userMessage,
-      };
-    if ("tm_not_authorized" === o.code)
-      return {
-        status: et.status,
-        error: "Your session has expired. Please reload the app and try again.",
-      };
-    let s = o.error?.message || o[0]?.error?.message;
-    return "string" == typeof s &&
-      s.includes("not supported for StreamGenerateContent")
-      ? {
-          status: et.status,
-          error: `Sorry, your API Key does not have access to the model ${modelInfo.title} (${modelInfo.id}). Please select another model.`,
-        }
-      : {
-          status: et.status,
-          error: `Sorry, the provider of this model has rejected your request (Message: ${s || "(Unknown)"}). Please try again or contact support.`,
-        };
-  }
-  if (!et.ok)
-    return {
-      status: et.status,
-      error: x,
-    };
-  let ep = null,
-    em = false;
-  if (stream) {
-    let o = et.body
-      .pipeThrough(
-        new TextDecoderStream("utf8", {
-          fatal: true,
-        }),
-      )
-      .getReader();
-    onStreamStarted();
-    try {
-      let s = "";
-      for (;;) {
-        let { value, done } = await o.read();
-        if (done) break;
-        let d = (s += value).match(v);
-        for (; d; ) {
-          let o;
-          try {
-            o = JSON.parse(d[1]);
-          } catch (error) {
-            console.log(error.message);
-            throw error;
-          }
-          let {
-              content,
-              tool_calls,
-              usage,
-              reasoning_content,
-              finish,
-              metaBlobs,
-              groundingMetadata,
-              otherGeminiOutputs,
-              geminiOutputOrder,
-            } = parseGeminiCandidates(o),
-            x = groundingMetadata || ep?.groundingMetadata,
-            A = handleGroundingMetadataTextContent({
-              groundingMetadata,
-              textContent: getMessageText(content),
-            }),
-            k = mergeAdjacentTextParts(
-              (ep?.content || []).concat(content || []),
-              "",
-            ).map((o) =>
-              "text" === o.type && A?.length
-                ? {
-                    ...o,
-                    textAnnotations: A,
-                  }
-                : o,
-            ),
-            I = E(x);
-          ep = {
-            ...ep,
-            finish,
-            usage,
-            role: "assistant",
-            content: k,
-            reasoning_content:
-              (ep?.reasoning_content || "") + (reasoning_content || ""),
-            ...(tool_calls
-              ? {
-                  tool_calls: (ep?.tool_calls || []).concat(tool_calls),
-                }
-              : {}),
-            ...(otherGeminiOutputs?.length
-              ? {
-                  otherGeminiOutputs: (ep?.otherGeminiOutputs || []).concat(
-                    otherGeminiOutputs,
-                  ),
-                }
-              : {}),
-            ...(geminiOutputOrder?.length
-              ? {
-                  geminiOutputOrder: (ep?.geminiOutputOrder || []).concat(
-                    geminiOutputOrder.map((o) => ({
-                      ...o,
-                      index: (ep?.geminiOutputOrder?.length || 0) + o.index,
-                    })),
-                  ),
-                }
-              : {}),
-            ...(metaBlobs?.length
-              ? {
-                  metaBlobs: (ep?.metaBlobs || []).concat(metaBlobs),
-                }
-              : {}),
-            ...(x
-              ? {
-                  groundingMetadata: x,
-                }
-              : {}),
-            ...(I
-              ? {
-                  webSearch: I,
-                }
-              : {}),
-          };
-          reasoning_content &&
-            !ep._reasoning_start &&
-            (ep._reasoning_start = Date.now());
-          !ep._reasoning_start ||
-            reasoning_content ||
-            ep._reasoning_finish ||
-            (ep._reasoning_finish = Date.now());
-          onStreamTextChunk(ep);
-          d = (s = s.substring(d[0].length)).match(v);
-        }
-      }
-    } catch (error) {
-      if ("AbortError" === error.name) {
-        o.releaseLock();
-        em = true;
-      } else {
-        console.error("Stream processing error", error);
-        onStreamError(error);
-      }
-    } finally {
-      if (ep?.geminiOutputOrder?.length) {
-        let o = new Set(
-            []
-              .concat(
-                ep.content || [],
-                ep.tool_calls || [],
-                ep.otherGeminiOutputs || [],
-              )
-              .map((o) => o?.id)
-              .filter(Boolean),
-          ),
-          s = ep.geminiOutputOrder.filter((s) => s?.id && o.has(s.id));
-        s.length ? (ep.geminiOutputOrder = s) : delete ep.geminiOutputOrder;
-      }
-    }
-  } else {
-    let o = await et.json();
-    ep = {
-      role: "assistant",
-      ...parseGeminiCandidates(o),
-    };
-  }
-  let eh = handleGroundingMetadataTextContent({
-    groundingMetadata: ep.groundingMetadata,
-    textContent: getMessageText(ep.content),
-  });
-  Array.isArray(ep?.content) &&
-    (ep.content = ep.content.map((o) =>
-      "text" === o.type && eh?.length
-        ? {
-            ...o,
-            textAnnotations: eh,
-          }
-        : o,
-    ));
-  let eg = E(ep?.groundingMetadata);
-  eg && (ep.webSearch = eg);
-  let ef = ep?.usage;
-  if (!ef) {
-    let o = estimateTokenCountMemoized(ep?.content),
-      s = estimateTokenCountMemoized(messages.map((o) => o.content).join("\n"));
-    ef = {
-      completion_tokens: o,
-      prompt_tokens: s,
-      total_tokens: o + s,
-    };
-  }
-  return {
-    response: {
-      ...ep,
-      ...(em
-        ? {
-            tmMetadata: {
-              incomplete: true,
-            },
-          }
-        : {}),
-      model: model2,
-      usage: ef,
-      finish: ep?.finish,
-      ...(ep?.reasoning_content
-        ? {
-            _reasoning_finish: ep._reasoning_finish || Date.now(),
-          }
-        : {}),
-    },
-  };
-}
+import "./GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx";
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 var AttachmentTextExtractionApi = AttachmentTextExtractionApiImport;
-let responsesItemAllowedFields = {
-  message: ["id", "type", "role", "content", "status"],
-  function_call: [
-    "id",
-    "type",
-    "call_id",
-    "name",
-    "arguments",
-    "status",
-    "namespace",
-  ],
-  function_call_output: ["id", "type", "call_id", "output", "status"],
-  reasoning: ["id", "type", "summary", "encrypted_content", "status"],
-  code_interpreter_call: [
-    "id",
-    "type",
-    "code",
-    "container_id",
-    "outputs",
-    "status",
-  ],
-  web_search_call: ["id", "type", "action", "status"],
-  file_search_call: ["id", "type", "queries", "results", "status"],
-};
-let responsesMessageAllowedFields = [
-  "type",
-  "role",
-  "content",
-  "status",
-  "phase",
-];
-let responsesContentTypesByRole = {
-  system: ["input_text"],
-  user: ["input_text", "input_image", "input_file"],
-  assistant: ["output_text", "refusal"],
-  tool: ["input_text", "input_image", "input_file"],
-};
-let $ = {
-  input_text: ["type", "text"],
-  input_image: ["type", "image_url", "file_id", "detail"],
-  input_file: [
-    "type",
-    "file_id",
-    "filename",
-    "file_url",
-    "file_data",
-    "detail",
-  ],
-  output_text: ["type", "text", "annotations", "logprobs"],
-  refusal: ["type", "refusal"],
-};
-let filterResponsesContentParts = ({ content, role }) => {
-  if (!Array.isArray(content)) return content;
-  let l = responsesContentTypesByRole[role] || [];
-  return content
-    .filter((o) => l.includes(o?.type))
-    .map((o) =>
-      Lodash.default.pickBy(
-        Lodash.default.pick(o, $[o.type]),
-        (o) => null != o,
-      ),
-    );
-};
-let getResponsesOutputItemId = (o) => {
-  let s = Array.isArray(o?.content) ? o.content : null;
-  return (
-    o?.output_item_id ||
-    o?.id ||
-    s?.find((o) => o.output_item_id)?.output_item_id ||
-    s?.find((o) => o.id)?.id
-  );
-};
 import { handleMessagesCacheController } from "./GeminiRequestAdapterParts/handleMessagesCacheController.jsx";
-let parseResponsesApiOutput = (o) => {
-  var s;
-  if (!Array.isArray(o?.output)) {
-    console.warn("Invalid OpenAI response format:", o);
+let parseResponsesApiOutput = (value) => {
+  var reason;
+  if (!Array.isArray(value?.output)) {
+    console.warn("Invalid OpenAI response format:", value);
     return {
       content: [],
       tool_calls: [],
     };
   }
-  let l = ((o) => {
-      if (!Array.isArray(o)) return [];
-      let s = -1;
-      return (o.forEach((o, l) => {
-        o?.type === "message" && o?.role === "user" && (s = l);
+  let items2 = ((value3) => {
+      if (!Array.isArray(value3)) return [];
+      let value4 = -1;
+      return (value3.forEach((item, index) => {
+        item?.type === "message" && item?.role === "user" && (value4 = index);
       }),
-      -1 === s)
-        ? o
-        : o.slice(s + 1);
-    })(o.output),
-    c = l.flatMap((o) => {
-      if ("message" === o.type)
-        return (o.content || []).map((s) => ({
-          id: o.id,
-          output_item_id: o.id,
-          type: "refusal" === s.type ? "refusal" : "text",
-          text: s.text || s.refusal || "",
-          ...(Array.isArray(s.annotations) && s.annotations.length
+      -1 === value4)
+        ? value3
+        : value3.slice(value4 + 1);
+    })(value.output),
+    value5 = items2.flatMap((item) => {
+      if ("message" === item.type)
+        return (item.content || []).map((item2) => ({
+          id: item.id,
+          output_item_id: item.id,
+          type: "refusal" === item2.type ? "refusal" : "text",
+          text: item2.text || item2.refusal || "",
+          ...(Array.isArray(item2.annotations) && item2.annotations.length
             ? {
-                textAnnotations: s.annotations.map((o) =>
-                  "url_citation" === o.type
+                textAnnotations: item2.annotations.map((annotation) =>
+                  "url_citation" === annotation.type
                     ? {
                         apiType: "openai",
-                        startIndex: o.start_index,
-                        endIndex: o.end_index,
+                        startIndex: annotation.start_index,
+                        endIndex: annotation.end_index,
                         sources: [
                           {
-                            url: o.url,
-                            title: o.title,
+                            url: annotation.url,
+                            title: annotation.title,
                           },
                         ],
                         type: "tm_web_search_source",
-                        originalAnnotation: o,
+                        originalAnnotation: annotation,
                       }
-                    : "container_file_citation" === o.type
+                    : "container_file_citation" === annotation.type
                       ? {
                           apiType: "openai",
-                          startIndex: o.start_index,
-                          endIndex: o.end_index,
-                          fileID: o.file_id,
-                          fileName: o.filename,
+                          startIndex: annotation.start_index,
+                          endIndex: annotation.end_index,
+                          fileID: annotation.file_id,
+                          fileName: annotation.filename,
                           type: "tm_file_attachment",
-                          originalAnnotation: o,
+                          originalAnnotation: annotation,
                         }
                       : {
                           type: "tm_unsupported_annotation",
                           apiType: "openai",
-                          originalAnnotation: o,
+                          originalAnnotation: annotation,
                         },
                 ),
               }
             : {}),
         }));
-      if ("code_interpreter_call" === o.type) {
-        if (!o || "code_interpreter_call" !== o.type) return [];
-        let s = [];
-        s.push({
+      if ("code_interpreter_call" === item.type) {
+        if (!item || "code_interpreter_call" !== item.type) return [];
+        let items3 = [];
+        items3.push({
           type: PROVIDER_TOOL_CALL_TYPE,
-          id: o.id,
+          id: item.id,
           name: PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION,
           input: {
-            code: o.code || "",
+            code: item.code || "",
           },
-          originalCall: o,
+          originalCall: item,
         });
-        if (o.status && "in_progress" !== o.status) {
-          let l = "completed" === o.status;
-          s.push({
+        if (item.status && "in_progress" !== item.status) {
+          let matches = "completed" === item.status;
+          items3.push({
             type: PROVIDER_TOOL_CALL_RESULT_TYPE,
-            callID: o.id,
+            callID: item.id,
             name: PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION,
             output: {
               stdout: "",
-              stderr: l ? "" : "Code execution failed",
+              stderr: matches ? "" : "Code execution failed",
             },
-            originalResult: o,
+            originalResult: item,
           });
         }
-        return s;
+        return items3;
       }
       return [];
     }),
-    d = l.filter((o) => "reasoning" === o.type),
-    p = d
-      .flatMap((o) => (o.summary || []).map((o) => o.text || ""))
+    filtered = items2.filter((item) => "reasoning" === item.type),
+    joined = filtered
+      .flatMap((item) => (item.summary || []).map((item2) => item2.text || ""))
       .join("\n\n"),
-    h = l
-      .filter((o) => "function_call" === o.type)
-      .map((o) => ({
-        id: o.call_id,
-        output_item_id: o.id,
-        call_id: o.call_id,
+    mapped = items2
+      .filter((item) => "function_call" === item.type)
+      .map((item) => ({
+        id: item.call_id,
+        output_item_id: item.id,
+        call_id: item.call_id,
         type: "function",
         function: {
-          name: o.name,
-          arguments: o.arguments,
+          name: item.name,
+          arguments: item.arguments,
         },
       })),
-    g = o.usage?.input_tokens_details?.cached_tokens,
-    f = g ? o.usage?.input_tokens - g : o.usage?.input_tokens,
-    y = {
-      completion_tokens: o.usage?.output_tokens,
-      prompt_tokens: f,
-      total_tokens: o.usage?.total_tokens,
-      ...(g
+    cached_tokens = value.usage?.input_tokens_details?.cached_tokens,
+    amount = cached_tokens
+      ? value.usage?.input_tokens - cached_tokens
+      : value.usage?.input_tokens,
+    options = {
+      completion_tokens: value.usage?.output_tokens,
+      prompt_tokens: amount,
+      total_tokens: value.usage?.total_tokens,
+      ...(cached_tokens
         ? {
-            cache_read_input_tokens: g,
+            cache_read_input_tokens: cached_tokens,
           }
         : {}),
     },
-    b =
-      "max_output_tokens" === (s = o.incomplete_details?.reason) ? "length" : s,
-    w = {
-      content: c,
-      tool_calls: h,
-      otherOutputs: l.filter(
-        (o) =>
-          "message" !== o.type &&
-          "function_call" !== o.type &&
-          "reasoning" !== o.type &&
-          "code_interpreter_call" !== o.type,
+    text2 =
+      "max_output_tokens" === (reason = value.incomplete_details?.reason)
+        ? "length"
+        : reason,
+    options3 = {
+      content: value5,
+      tool_calls: mapped,
+      otherOutputs: items2.filter(
+        (item) =>
+          "message" !== item.type &&
+          "function_call" !== item.type &&
+          "reasoning" !== item.type &&
+          "code_interpreter_call" !== item.type,
       ),
-      outputOrder: l.map((o, s) =>
+      outputOrder: items2.map((item, index) =>
         Lodash.default.pickBy(
           {
-            index: s,
-            type: o?.type,
-            id: o?.id,
-            call_id: o?.call_id,
+            index: index,
+            type: item?.type,
+            id: item?.id,
+            call_id: item?.call_id,
           },
-          (o) => void 0 !== o,
+          (value3) => void 0 !== value3,
         ),
       ),
-      usage: y,
-      finish: b,
-      reasoning_summary: d,
-      reasoning_content: p,
-      _reasoning_start: o._reasoning_start,
-      _reasoning_finish: o._reasoning_finish,
+      usage: options,
+      finish: text2,
+      reasoning_summary: filtered,
+      reasoning_content: joined,
+      _reasoning_start: value._reasoning_start,
+      _reasoning_finish: value._reasoning_finish,
     },
-    S = null;
+    value6 = null;
   try {
-    S = (({ processedResponse }) => {
+    value6 = (({ processedResponse }) => {
       if (!processedResponse || "object" != typeof processedResponse)
         return null;
-      let s = (
+      let mapped2 = (
         Array.isArray(processedResponse.otherOutputs)
           ? processedResponse.otherOutputs
           : []
       )
-        .filter((o) => o?.type === "web_search_call")
-        .map((o, s) => {
-          let l,
-            c = "string" == typeof o?.id ? o.id : void 0,
-            d = o?.action?.type,
-            p = o?.action?.query,
-            m = o?.action?.url,
-            h = o?.action?.pattern;
-          "search" === d && p
-            ? (l = formatSearchLabel(p))
-            : "open_page" === d && m
-              ? (l = formatOpenLabel(m))
-              : "find_in_page" === d &&
-                h &&
-                m &&
-                (l = formatFindInPageLabel({
-                  pattern: h,
-                  url: m,
+        .filter((item) => item?.type === "web_search_call")
+        .map((item, index) => {
+          let formatSearchLabelResult,
+            id = "string" == typeof item?.id ? item.id : void 0,
+            type = item?.action?.type,
+            query = item?.action?.query,
+            url = item?.action?.url,
+            pattern = item?.action?.pattern;
+          "search" === type && query
+            ? (formatSearchLabelResult = formatSearchLabel(query))
+            : "open_page" === type && url
+              ? (formatSearchLabelResult = formatOpenLabel(url))
+              : "find_in_page" === type &&
+                pattern &&
+                url &&
+                (formatSearchLabelResult = formatFindInPageLabel({
+                  pattern: pattern,
+                  url: url,
                 }));
           return {
-            id: `ows_call_${md5Hash(c || `${s}:${p || m || ""}`)}`,
+            id: `ows_call_${md5Hash(id || `${index}:${query || url || ""}`)}`,
             provider: "openai",
             toolName: "web_search",
-            ...(l
+            ...(formatSearchLabelResult
               ? {
-                  description: l,
+                  description: formatSearchLabelResult,
                 }
               : {}),
           };
         });
-      return s.length > 0
+      return mapped2.length > 0
         ? {
             version: 1,
-            calls: s,
+            calls: mapped2,
           }
         : null;
     })({
-      processedResponse: w,
+      processedResponse: options3,
     });
   } catch (error) {
     console.error("Failed to build webSearch", error);
   }
   return {
-    ...w,
-    ...(S
+    ...options3,
+    ...(value6
       ? {
-          webSearch: S,
+          webSearch: value6,
         }
       : {}),
   };
@@ -850,8 +262,8 @@ import { handleDataBuffer } from "./GeminiRequestAdapterParts/handleDataBuffer.j
 import { handleContentEndpoint } from "./GeminiRequestAdapterParts/handleContentEndpoint.jsx";
 let geminiNetworkErrorMessage =
   "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
-let W = /(?:^|\r?\n)data:\s*(.*)(?:\n\n|\r\r|\r\n\r\n)/;
-let z = [
+let value8 = /(?:^|\r?\n)data:\s*(.*)(?:\n\n|\r\r|\r\n\r\n)/;
+let items4 = [
   {
     name: "temperature",
     keyName: "temperature",
@@ -908,7 +320,7 @@ async function requestOpenAIResponsesCompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (o) => {},
+  onStreamTextChunk = (value) => {},
   onModelUnavailable = () => {},
   onContextSkipped = () => {},
   onFreeMessagesCountChanged = () => {},
@@ -921,9 +333,9 @@ async function requestOpenAIResponsesCompletion({
   thinkingOptions,
   runInBackground = false,
 } = {}) {
-  let en,
-    ea,
-    ei = [
+  let value3,
+    handleMessagesCacheControllerResult,
+    items2 = [
       "text",
       "image_url",
       "input_audio",
@@ -932,20 +344,20 @@ async function requestOpenAIResponsesCompletion({
       "file",
       ...SYNCABLE_BLOCK_TYPES,
     ],
-    eo = ["system", "user", "assistant", "function", "tool"],
+    items3 = ["system", "user", "assistant", "function", "tool"],
     { contextMessages, skipped } = truncateMessagesToContext({
       messages: messages
-        .filter((o) => eo.includes(o.role))
-        .map((o) => ({
-          ...o,
+        .filter((message) => items3.includes(message.role))
+        .map((item) => ({
+          ...item,
           type: void 0,
         }))
-        .map((o) =>
-          o.tool_calls
+        .map((item) =>
+          item.tool_calls
             ? {
-                ...o,
-                tool_calls: o.tool_calls.map((o) =>
-                  Lodash.default.omit(o, [
+                ...item,
+                tool_calls: item.tool_calls.map((tool_call) =>
+                  Lodash.default.omit(tool_call, [
                     "index",
                     "pluginUUID",
                     "pluginFunctionID",
@@ -953,32 +365,34 @@ async function requestOpenAIResponsesCompletion({
                   ]),
                 ),
               }
-            : o,
+            : item,
         )
-        .map((o) => {
-          if (Array.isArray(o.content)) {
-            let s = o.content.filter((o) => ei.includes(o.type));
-            s.length !== o.content.length &&
+        .map((item) => {
+          if (Array.isArray(item.content)) {
+            let filtered = item.content.filter((item2) =>
+              items2.includes(item2.type),
+            );
+            filtered.length !== item.content.length &&
               console.warn(
-                `Some content in the message is not supported: ${o.content
-                  .filter((o) => !ei.includes(o.type))
-                  .map((o) => o.type)
+                `Some content in the message is not supported: ${item.content
+                  .filter((item2) => !items2.includes(item2.type))
+                  .map((item2) => item2.type)
                   .join(", ")}`,
               );
             return {
-              ...o,
-              content: s,
+              ...item,
+              content: filtered,
             };
           }
-          return o;
+          return item;
         })
-        .map((o) =>
-          "system" === o.role && false === modelInfo.systemMessageSupported
+        .map((item) =>
+          "system" === item.role && false === modelInfo.systemMessageSupported
             ? {
-                ...o,
+                ...item,
                 role: "user",
               }
-            : o,
+            : item,
         ),
       contextLimit,
       allowedContextLength: reserveContextHeadroom(
@@ -991,15 +405,15 @@ async function requestOpenAIResponsesCompletion({
       },
     });
   onContextSkipped?.(skipped);
-  let eu = stream && !runInBackground;
-  if (modelInfo?.streamOutputSupported === false && eu)
+  let isMissing = stream && !runInBackground;
+  if (modelInfo?.streamOutputSupported === false && isMissing)
     return {
       error: `The model you are using (${modelInfo.title}) doesn't support streaming output. Please disable output streaming and try again.`,
     };
-  let ec =
+  let tryParseJsonResult =
     (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   try {
-    ea = await handleMessagesCacheController({
+    handleMessagesCacheControllerResult = await handleMessagesCacheController({
       messages: contextMessages,
       cacheController,
       blobStorageController,
@@ -1015,29 +429,30 @@ async function requestOpenAIResponsesCompletion({
       error: error.message,
     };
   }
-  let ed = runInBackground && ["o3", "o4-mini"].includes(model2),
-    ep = runInBackground || providerTools?.includes("PROVIDER_CODE_EXECUTION"),
-    em = "gpt-5-chat-latest" !== model2;
+  let value4 = runInBackground && ["o3", "o4-mini"].includes(model2),
+    value5 =
+      runInBackground || providerTools?.includes("PROVIDER_CODE_EXECUTION"),
+    matches = "gpt-5-chat-latest" !== model2;
   try {
-    let u = {
+    let options = {
         "Content-Type": "application/json",
         ...headers,
       },
-      c = {
+      value = {
         model: model2,
         ...(modelInfo?.reasoningSupported || modelInfo?.thinkingSupported
           ? {
               reasoning: {
                 summary: thinkingOptions ? "auto" : void 0,
               },
-              include: em ? ["reasoning.encrypted_content"] : [],
+              include: matches ? ["reasoning.encrypted_content"] : [],
             }
           : {}),
-        stream: eu,
-        input: ea,
-        store: !!ep || void 0,
+        stream: isMissing,
+        input: handleMessagesCacheControllerResult,
+        store: !!value5 || void 0,
         background: !!runInBackground || void 0,
-        service_tier: ed ? "flex" : void 0,
+        service_tier: value4 ? "flex" : void 0,
         ...(functions?.length || providerTools?.length
           ? {
               tools: [
@@ -1046,17 +461,17 @@ async function requestOpenAIResponsesCompletion({
                   providerToolDefinitions,
                   apiType: "openai-response-api",
                 }),
-                ...(functions || []).map((o) => {
-                  let s = o.type || "function";
-                  return "function" !== s
+                ...(functions || []).map((item) => {
+                  let type = item.type || "function";
+                  return "function" !== type
                     ? {
-                        ...o,
-                        type: s,
+                        ...item,
+                        type: type,
                       }
                     : {
-                        ...o,
-                        type: s,
-                        strict: o.strict ?? false,
+                        ...item,
+                        type: type,
+                        strict: item.strict ?? false,
                       };
                 }),
               ],
@@ -1065,7 +480,7 @@ async function requestOpenAIResponsesCompletion({
           : {}),
       };
     handleBodyModelParameters({
-      body: c,
+      body: value,
       modelParameters: {
         temperature,
         presencePenalty,
@@ -1074,41 +489,41 @@ async function requestOpenAIResponsesCompletion({
         maxTokens: parseInt(maxTokens),
         reasoningEffort,
       },
-      parameterDefinitions: mergeByName(z, parameterDefinitions),
+      parameterDefinitions: mergeByName(items4, parameterDefinitions),
     });
-    c = {
-      ...c,
-      ...ec,
+    value = {
+      ...value,
+      ...tryParseJsonResult,
       ...extras,
       reasoning:
-        ec.reasoning || extras.reasoning
+        tryParseJsonResult.reasoning || extras.reasoning
           ? {
-              ...c.reasoning,
-              ...ec.reasoning,
+              ...value.reasoning,
+              ...tryParseJsonResult.reasoning,
               ...extras.reasoning,
             }
-          : c.reasoning,
+          : value.reasoning,
     };
     false === promptCachingEnabled
-      ? (c.prompt_cache_options = {
+      ? (value.prompt_cache_options = {
           mode: "explicit",
         })
       : "extended" === promptCachingEnabled &&
-        (c.prompt_cache_options = {
-          ...c.prompt_cache_options,
+        (value.prompt_cache_options = {
+          ...value.prompt_cache_options,
           ttl: "12h",
         });
     onRequestPrepared?.({
       endpoint,
-      headers: u,
-      body: c,
+      headers: options,
+      body: value,
     });
     try {
-      en = await fetchUrl(endpoint, {
+      value3 = await fetchUrl(endpoint, {
         method: "POST",
         signal,
-        headers: u,
-        body: JSON.stringify(c),
+        headers: options,
+        body: JSON.stringify(value),
       });
     } catch (error) {
       if (error instanceof TypeError)
@@ -1123,135 +538,135 @@ async function requestOpenAIResponsesCompletion({
     if ("AbortError" === error.name) return void onAborted();
     throw error;
   }
-  if (500 === en.status)
+  if (500 === value3.status)
     return {
-      status: en.status,
+      status: value3.status,
       error:
         "Could not connect to OpenAI API. Please try again later. This could be because OpenAI's server is experiencing high demand and rejected your request. Go to https://status.openai.com/ to check their status.",
     };
-  if (en.status >= 400) {
-    let o;
+  if (value3.status >= 400) {
+    let value;
     try {
-      o = await en.clone().json();
+      value = await value3.clone().json();
     } catch (error) {
       console.error("Could not parse JSON response from OpenAI API", error);
-      console.error("Original error message:", await en.clone().text());
+      console.error("Original error message:", await value3.clone().text());
       return {
-        status: en.status,
+        status: value3.status,
         error:
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
-    if ("access_denied" === o.error)
+    if ("access_denied" === value.error)
       return {
-        status: en.status,
+        status: value3.status,
         error:
           "Access denied. Please try to reopen the app. If the issue persists, please contact support.",
       };
-    if (o.error?.code === "setapp_refresh_token_failed") {
+    if (value.error?.code === "setapp_refresh_token_failed") {
       window.webkit?.messageHandlers?.TypingMindMacApp?.postMessage(
         "SETAPP_REFRESH_TOKEN_FAILED",
       );
       return {
-        status: en.status,
+        status: value3.status,
         error:
           "Your login session has expired. Please close the app and reopen again.",
       };
     }
-    if (o.error?.type === "insufficient_quota")
+    if (value.error?.type === "insufficient_quota")
       return {
-        status: en.status,
+        status: value3.status,
         error:
           "Your OpenAI API key has run out of quota. Please go to your OpenAI Dashboard to fix this: https://platform.openai.com/account/billing/overview",
       };
-    if (429 === en.status) {
-      if (o.userMessage)
+    if (429 === value3.status) {
+      if (value.userMessage)
         return {
-          status: en.status,
-          error: o.userMessage,
+          status: value3.status,
+          error: value.userMessage,
         };
-      let u = modelInfo?.source || model2;
+      let source = modelInfo?.source || model2;
       return {
-        status: en.status,
+        status: value3.status,
         error:
-          `${u} has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from ${u}: ` +
-          (o.error?.message || ""),
+          `${source} has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from ${source}: ` +
+          (value.error?.message || ""),
       };
     }
-    if (o.error && "invalid_api_key" === o.error.code) {
-      let o = headers?.Authorization || headers?.authorization;
-      return o && o.includes("encrypted-")
+    if (value.error && "invalid_api_key" === value.error.code) {
+      let Authorization = headers?.Authorization || headers?.authorization;
+      return Authorization && Authorization.includes("encrypted-")
         ? {
-            status: en.status,
+            status: value3.status,
             error: "API Key is locked, please unlock it first.",
           }
         : {
-            status: en.status,
+            status: value3.status,
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    if (o.error && "context_length_exceeded" === o.error.code)
+    if (value.error && "context_length_exceeded" === value.error.code)
       return {
-        status: en.status,
+        status: value3.status,
         code: "context_length_exceeded",
-        error: o.error?.message,
+        error: value.error?.message,
       };
-    if (o.error?.code === "model_not_found" && modelInfo.availableSoon)
+    if (value.error?.code === "model_not_found" && modelInfo.availableSoon)
       return {
-        status: en.status,
+        status: value3.status,
         code: "model_available_soon",
         error: `${modelInfo?.source} has not released the ${modelInfo.modelID} model for API use yet. Please try again later or check the latest announcement from ${modelInfo?.source}.`,
       };
-    if (o.error && o.error.message) {
-      let message = o.error.message;
+    if (value.error && value.error.message) {
+      let message = value.error.message;
       message.match(/The model: `(.*)` does not exist/) &&
         (message += `. You are using ${model2} model. Please change the model in the setting and try again.`);
       onModelUnavailable();
-      let c = modelInfo?.source || model2;
+      let source = modelInfo?.source || model2;
       return {
-        status: en.status,
+        status: value3.status,
         error:
-          `Sorry, ${c} has rejected your request. Here is the error message from ${c}: ` +
+          `Sorry, ${source} has rejected your request. Here is the error message from ${source}: ` +
           message,
       };
     }
-    return o.userMessage
+    return value.userMessage
       ? {
-          status: en.status,
-          error: o.userMessage,
+          status: value3.status,
+          error: value.userMessage,
         }
-      : "tm_not_authorized" === o.code
+      : "tm_not_authorized" === value.code
         ? {
-            status: en.status,
+            status: value3.status,
             error:
               "Your session has expired. Please reload the app and try again.",
           }
         : {
-            status: en.status,
+            status: value3.status,
             error:
               geminiNetworkErrorMessage +
               " Technical details: " +
-              JSON.stringify(o),
-            serverError: o,
+              JSON.stringify(value),
+            serverError: value,
           };
   }
-  if (!en.ok)
+  if (!value3.ok)
     return {
-      status: en.status,
+      status: value3.status,
       error: geminiNetworkErrorMessage + " Technical details: Not OK.",
     };
-  let eh = en.headers.get("x-remaining-free-messages");
-  eh && onFreeMessagesCountChanged(Number(eh));
-  let eg = null,
-    ef = null,
-    ey = false;
-  if (eu) {
+  let value6 = value3.headers.get("x-remaining-free-messages");
+  value6 && onFreeMessagesCountChanged(Number(value6));
+  let value7 = null,
+    value9 = null,
+    flag = false;
+  if (isMissing) {
     if ("u" < typeof TextDecoderStream)
       return {
         error:
           "Your browser doesn't support streaming response. Please upgrade your browser to the latest version or turn off streaming.",
       };
-    let o = en.body
+    let reader = value3.body
       .pipeThrough(
         new TextDecoderStream("utf8", {
           fatal: true,
@@ -1259,18 +674,18 @@ async function requestOpenAIResponsesCompletion({
       )
       .getReader();
     onStreamStarted();
-    let s = {};
+    let value10 = {};
     try {
-      let l = "";
+      let text2 = "";
       for (;;) {
-        let { value, done } = await o.read();
+        let { value, done } = await reader.read();
         if (done) break;
-        let d = (l += value).match(W);
-        for (; d && "[DONE]" !== d[1].trim(); ) {
-          let o = JSON.parse(d[1]);
-          s = handleDataBuffer({
-            data: o,
-            buffer: s,
+        let match = (text2 += value).match(value8);
+        for (; match && "[DONE]" !== match[1].trim(); ) {
+          let parsed = JSON.parse(match[1]);
+          value10 = handleDataBuffer({
+            data: parsed,
+            buffer: value10,
           });
           let {
             content,
@@ -1279,7 +694,7 @@ async function requestOpenAIResponsesCompletion({
             _reasoning_start,
             _reasoning_finish,
             webSearch,
-          } = parseResponsesApiOutput(s);
+          } = parseResponsesApiOutput(value10);
           (content.length ||
             tool_calls?.length ||
             webSearch?.calls?.length ||
@@ -1296,21 +711,23 @@ async function requestOpenAIResponsesCompletion({
                   }
                 : {}),
             });
-          d = (l = l.slice(d.index + d[0].length)).match(W);
+          match = (text2 = text2.slice(match.index + match[0].length)).match(
+            value8,
+          );
         }
       }
     } catch (error) {
       console.error("Error while reading streaming response:", error);
       if ("AbortError" === error.name) {
-        o.releaseLock();
-        ey = true;
+        reader.releaseLock();
+        flag = true;
       } else onStreamError(error);
     }
-    let l = parseResponsesApiOutput(s);
-    eg = {
+    let responsesApiOutput = parseResponsesApiOutput(value10);
+    value7 = {
       role: "assistant",
-      ...l,
-      ...(ey
+      ...responsesApiOutput,
+      ...(flag
         ? {
             tmMetadata: {
               incomplete: true,
@@ -1318,147 +735,84 @@ async function requestOpenAIResponsesCompletion({
           }
         : {}),
     };
-    if (l.usage) ef = l.usage;
+    if (responsesApiOutput.usage) value9 = responsesApiOutput.usage;
     else {
-      let o = estimateTokenCountMemoized(l.content),
-        s = estimateTokenCountMemoized(
-          contextMessages.map((o) => getMessageText(o.content)).join("\n"),
+      let estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
+          responsesApiOutput.content,
+        ),
+        estimateTokenCountMemoizedResult2 = estimateTokenCountMemoized(
+          contextMessages
+            .map((contextMessage) => getMessageText(contextMessage.content))
+            .join("\n"),
         );
-      ef = {
-        completion_tokens: o,
-        prompt_tokens: s,
-        total_tokens: o + s,
+      value9 = {
+        completion_tokens: estimateTokenCountMemoizedResult,
+        prompt_tokens: estimateTokenCountMemoizedResult2,
+        total_tokens:
+          estimateTokenCountMemoizedResult + estimateTokenCountMemoizedResult2,
       };
     }
   } else {
-    let o = await en.json();
+    let data = await value3.json();
     if (runInBackground)
       return {
-        backgroundRequestID: o.id,
+        backgroundRequestID: data.id,
       };
-    let s = parseResponsesApiOutput(o);
-    eg = {
+    let responsesApiOutput = parseResponsesApiOutput(data);
+    value7 = {
       role: "assistant",
-      ...s,
+      ...responsesApiOutput,
     };
-    ef = s.usage;
+    value9 = responsesApiOutput.usage;
   }
-  eg?.tool_calls &&
-    0 === eg.tool_calls.length &&
-    eg.content &&
-    delete eg.tool_calls;
+  value7?.tool_calls &&
+    0 === value7.tool_calls.length &&
+    value7.content &&
+    delete value7.tool_calls;
   if (providerTools?.includes("PROVIDER_CODE_EXECUTION")) {
-    let s = await handleContentEndpoint({
-      content: eg.content,
+    let items5 = await handleContentEndpoint({
+      content: value7.content,
       endpoint,
       headers,
     });
-    s?.length && (eg.content = [...eg.content, ...s]);
+    items5?.length && (value7.content = [...value7.content, ...items5]);
   }
   return {
     response: {
-      ...eg,
-      usage: ef,
+      ...value7,
+      usage: value9,
     },
   };
 }
 import { handleEndpointRequestID } from "./GeminiRequestAdapterParts/handleEndpointRequestID.jsx";
 var ProviderCatalogApi = ProviderCatalogApiImport;
-let reasoningFieldNames = [
-  "encrypted_content",
-  "reasoning_content",
-  "reasoning_details",
-  "reasoning",
-  "reasoning_summary",
-  "_reasoning_start",
-  "_reasoning_finish",
-];
-let signatureFieldNames = [
-  "signature",
-  "thoughtSignature",
-  "_reasoning_start",
-  "_reasoning_finish",
-];
-let omitKeysDeep = (o, s) =>
-  Array.isArray(o)
-    ? o.map((o) => omitKeysDeep(o, s))
-    : o && "object" == typeof o
-      ? Object.fromEntries(
-          Object.entries(o)
-            .filter(([o]) => !s.includes(o))
-            .map(([o, l]) => [o, omitKeysDeep(l, s)]),
-        )
-      : o;
 let corsProxyPath = getCorsProxyPath();
-let reasoningEffortParamPaths = {
-  openai: "reasoning_effort",
-  "openai-response-api": "reasoning.effort",
-};
-let reasoningEffortLevels = [
-  "none",
-  "minimal",
-  "low",
-  "medium",
-  "high",
-  "xhigh",
-  "max",
-];
 import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "./GeminiRequestAdapterParts/readOVERRIDEHOSTEDCOMPLETIONENDPOINT.jsx";
-const GeminiRequestAdapter = () => {
-  let o,
-    s = "";
-  return {
-    trackStream(l) {
-      let c = Date.now(),
-        d = getMessageText(l.content);
-      !o &&
-        hasProviderToolCalls(l) &&
-        (o = {
-          startedAt: c,
-        });
-      let p = !!d.trim() && d !== s;
-      o &&
-        null == o.finishedAt &&
-        p &&
-        (o = {
-          ...o,
-          finishedAt: c,
-        });
-      s = d;
-      return o;
-    },
-    finish() {
-      if (o)
-        return {
-          ...o,
-          finishedAt: o.finishedAt ?? Date.now(),
-        };
-    },
-  };
-};
+export { requestGeminiCompletion } from "./GeminiRequestAdapterParts/helpers/requestGeminiCompletion.jsx";
+export { responsesItemAllowedFields } from "./GeminiRequestAdapterParts/data/responsesItemAllowedFields.jsx";
+export { responsesMessageAllowedFields } from "./GeminiRequestAdapterParts/data/responsesMessageAllowedFields.jsx";
+export {
+  responsesContentTypesByRole,
+  filterResponsesContentParts,
+} from "./GeminiRequestAdapterParts/helpers/filterResponsesContentParts.jsx";
+export { getResponsesOutputItemId } from "./GeminiRequestAdapterParts/helpers/getResponsesOutputItemId.jsx";
+export { reasoningFieldNames } from "./GeminiRequestAdapterParts/data/reasoningFieldNames.jsx";
+export { signatureFieldNames } from "./GeminiRequestAdapterParts/data/signatureFieldNames.jsx";
+export { omitKeysDeep } from "./GeminiRequestAdapterParts/helpers/omitKeysDeep.jsx";
+export { reasoningEffortParamPaths } from "./GeminiRequestAdapterParts/data/reasoningEffortParamPaths.jsx";
+export { reasoningEffortLevels } from "./GeminiRequestAdapterParts/data/reasoningEffortLevels.jsx";
+export { GeminiRequestAdapter } from "./GeminiRequestAdapterParts/views/GeminiRequestAdapter.jsx";
 export {
   ChatUtilitiesApi,
-  responsesItemAllowedFields,
-  responsesMessageAllowedFields,
-  filterResponsesContentParts,
   AttachmentTextExtractionApi,
-  responsesContentTypesByRole,
-  getResponsesOutputItemId,
   PublicNetworkAddressValidationApi,
   AttachmentContentBuildersApi,
   UuidUtilitiesApi,
   geminiNetworkErrorMessage,
   parseResponsesApiOutput,
   ProviderCatalogApi,
-  requestGeminiCompletion,
   requestOpenAIResponsesCompletion,
   corsProxyPath,
-  reasoningFieldNames,
-  omitKeysDeep,
-  signatureFieldNames,
-  reasoningEffortParamPaths,
-  reasoningEffortLevels,
 };
 export { handleEndpointRequestID };
 export { readOVERRIDEHOSTEDCOMPLETIONENDPOINT };
-export { GeminiRequestAdapter };

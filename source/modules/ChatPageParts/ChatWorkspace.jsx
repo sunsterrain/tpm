@@ -13,11 +13,11 @@ import {
   useLastVerifiedToken,
   useDeletedMemoryIDs,
   defineProperties,
-  hq,
+  spreadValues,
   exitIntentSettings,
   getOwnPropertyDescriptors,
   runContextualHandler,
-  h_,
+  jsCookie,
   isMobileDevice,
   createDebouncedTrigger,
   removeActivityListeners,
@@ -165,13 +165,23 @@ import { AdminSessionExpiredDialogView } from "./AdminSessionExpiredDialogView.j
 import { ReviewWidget } from "./ReviewWidget.jsx";
 import { MobileAppTipDismissButtonView } from "./MobileAppTipDismissButtonView.jsx";
 import { CloudUserIDHasSentFirstMessageView } from "./CloudUserIDHasSentFirstMessageView.jsx";
+import { SmallText } from "../components/text/Text.jsx";
+import { ExportCopyJsonButton } from "../components/buttons/ExportCopyJsonButton.jsx";
+import { RowCentered2 } from "../components/layout/Row.jsx";
+import { PrimaryButtonLarge } from "../components/buttons/PrimaryButtons.jsx";
+import { SetappContinueWithoutModelsButton } from "../components/buttons/SetappContinueWithoutModelsButton.jsx";
+import { EmbedOpenPopupButton } from "../components/buttons/EmbedOpenPopupButton.jsx";
+import { EmbedOpenTabButton } from "../components/buttons/EmbedOpenTabButton.jsx";
+import { NavBuyButton } from "../components/buttons/NavBuyButton.jsx";
+import { CenteredHeading } from "../components/text/Headings.jsx";
+import { UnderlineLink } from "../components/links/Links.jsx";
 export function ChatWorkspace({ fatalError = false }) {
   let serverHostConfig = useServerHostConfig(),
     initialChatIdRef = React.useRef(createShortId()),
     chatStoreRef = React.useRef(chatStorage),
     chatControllersRef = React.useRef(chatControllers),
-    getChatController = (e) =>
-      chatControllersRef.current.has(e)
+    getChatController = (value) =>
+      chatControllersRef.current.has(value)
         ? chatControllersRef.current
         : chatStoreRef.current,
     requiresManagedProvider =
@@ -179,8 +189,8 @@ export function ChatWorkspace({ fatalError = false }) {
     { hasValidActiveProvider } = ProviderSettingsHook(),
     { createGenerator } = useGenerator(),
     { getModelInfo } = InstalledModelsHook(),
-    [c, u] = React.useState(false),
-    [m, b] = React.useState(""),
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
     [lastOpenedChatID, setLastOpenedChatID] = useLastOpenedChatID(),
     [reopenPreviousChat] = useReopenPreviousChat(false),
     [chatID, setChatID] = React.useState(initialChatIdRef.current),
@@ -189,14 +199,14 @@ export function ChatWorkspace({ fatalError = false }) {
     [licenseVerified, setLicenseVerified] = React.useState(
       (!!serverHostConfig.managed && !!serverHostConfig.licenseToken) || null,
     ),
-    [I, z] = React.useState(false),
-    [B, q] = React.useState(false),
-    [G, K] = React.useState(false),
-    [V, Y] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false),
+    [flag4, setFlag4] = React.useState(false),
+    [flag5, setFlag5] = React.useState(false),
     [initialType, setInitialType] = React.useState(null),
-    [Q, ee] = React.useState(0),
-    [et, es] = React.useState(false),
-    [ea, en] = React.useState(0),
+    [count, setCount] = React.useState(0),
+    [flag6, setFlag6] = React.useState(false),
+    [count2, setCount2] = React.useState(0),
     [hostConfig, setHostConfig] = React.useState(
       serverHostConfig || {
         hosted: false,
@@ -205,130 +215,165 @@ export function ChatWorkspace({ fatalError = false }) {
     [showNotification, setShowNotification] = React.useState(false),
     [licensePayload, setLicensePayload] = React.useState(null),
     [licenseError, setLicenseError] = React.useState(null),
-    [eh, ex] = React.useState(false),
+    [flag7, setFlag7] = React.useState(false),
     [data, setData] = React.useState(null),
     [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]),
     [defaultEdittingIndex, setDefaultEdittingIndex] = React.useState(-1),
     [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null),
-    [eO, eS] = React.useState(false),
-    [eL, eM] = React.useState(false),
+    [flag8, setFlag8] = React.useState(false),
+    [flag9, setFlag9] = React.useState(false),
     [globalLoading, setGlobalLoading] = React.useState({});
   ScreenWakeLockAndIcon(Object.keys(globalLoading).length > 0);
-  let [eP, eE] = React.useState(false),
-    [eT, eU] = React.useState(false),
+  let [flag10, setFlag10] = React.useState(false),
+    [flag11, setFlag11] = React.useState(false),
     { scheduleSync, syncEventRef, syncDetails, syncStats } = useSession(),
-    eW = syncDetails?.unsyncedChats,
-    eH = React.useMemo(
-      () => new Map((eW || []).map(({ chatID: e, reason }) => [e, reason])),
-      [eW],
+    unsyncedChats = syncDetails?.unsyncedChats,
+    value2 = React.useMemo(
+      () =>
+        new Map(
+          (unsyncedChats || []).map(({ chatID: chatID3, reason }) => [
+            chatID3,
+            reason,
+          ]),
+        ),
+      [unsyncedChats],
     ),
     { setUserMemories } = useUserMemories(),
-    [, eK] = useDeletedMemoryIDs([]),
-    eV = React.useRef({}),
-    [e$, eY] = React.useState(false),
-    [eJ, eZ] = React.useState(false),
+    [, callback] = useDeletedMemoryIDs([]),
+    ref = React.useRef({}),
+    [flag12, setFlag12] = React.useState(false),
+    [flag13, setFlag13] = React.useState(false),
     [initialGithubUrl, setInitialGithubUrl] = React.useState(null),
-    [e0, e1] = React.useState(false),
-    e2 = (0, NextRouter.useRouter)(),
-    query = e2.query,
+    [flag14, setFlag14] = React.useState(false),
+    list = (0, NextRouter.useRouter)(),
+    query = list.query,
     [data2, setData2] = React.useState(null),
-    [e6, e7] = React.useState(false),
-    { registerHandler, unsubscribe } = (function (e = {}) {
-      let t = defineProperties(
-          hq({}, exitIntentSettings),
+    [flag15, setFlag15] = React.useState(false),
+    { registerHandler, unsubscribe } = (function (value = {}) {
+      let definePropertiesResult = defineProperties(
+          spreadValues({}, exitIntentSettings),
           getOwnPropertyDescriptors({
-            cookie: hq(hq({}, exitIntentSettings.cookie), e?.cookie),
-            desktop: hq(hq({}, exitIntentSettings.desktop), e?.desktop),
-            mobile: hq(hq({}, exitIntentSettings.mobile), e?.mobile),
+            cookie: spreadValues(
+              spreadValues({}, exitIntentSettings.cookie),
+              value?.cookie,
+            ),
+            desktop: spreadValues(
+              spreadValues({}, exitIntentSettings.desktop),
+              value?.desktop,
+            ),
+            mobile: spreadValues(
+              spreadValues({}, exitIntentSettings.mobile),
+              value?.mobile,
+            ),
           }),
         ),
-        [s, a] = React.useState(t),
-        [n, i] = React.useState(false),
-        [r, l] = React.useState(false),
-        o = React.useRef([]).current,
-        d = React.useRef(false),
-        { mobile, desktop, cookie } = s;
-      d.current = r || n;
-      let h = React.useCallback(() => {
-          if (!d.current) {
-            i(true);
-            o.filter((e) => {
-              var t, s;
-              return (
-                (null == (t = e.context)
-                  ? void 0
-                  : t.filter((e) => "onDesktop" !== e && "onMobile" !== e)
-                      .length) === 0 ||
-                (null == (s = e.context) ? void 0 : s.includes("onTrigger"))
-              );
-            }).forEach(runContextualHandler);
+        [state, setState] = React.useState(definePropertiesResult),
+        [flag16, setFlag16] = React.useState(false),
+        [flag17, setFlag17] = React.useState(false),
+        current = React.useRef([]).current,
+        ref2 = React.useRef(false),
+        { mobile, desktop, cookie } = state;
+      ref2.current = flag17 || flag16;
+      let handleMouseleave = React.useCallback(() => {
+          if (!ref2.current) {
+            setFlag16(true);
+            current
+              .filter((item) => {
+                var items, context;
+                return (
+                  (null == (items = item.context)
+                    ? void 0
+                    : items.filter(
+                        (item2) =>
+                          "onDesktop" !== item2 && "onMobile" !== item2,
+                      ).length) === 0 ||
+                  (null == (context = item.context)
+                    ? void 0
+                    : context.includes("onTrigger"))
+                );
+              })
+              .forEach(runContextualHandler);
           }
         }, []),
-        x = React.useCallback(() => {
-          h_.set(cookie.key, "true", {
+        value3 = React.useCallback(() => {
+          jsCookie.set(cookie.key, "true", {
             expires: cookie.daysToExpire,
             sameSite: "Strict",
           });
-          o.filter((e) => {
-            var t;
-            return null == (t = e.context)
-              ? void 0
-              : t.includes("onUnsubscribe");
-          }).forEach(runContextualHandler);
-          l(true);
+          current
+            .filter((item) => {
+              var context;
+              return null == (context = item.context)
+                ? void 0
+                : context.includes("onUnsubscribe");
+            })
+            .forEach(runContextualHandler);
+          setFlag17(true);
         }, [cookie?.key]),
-        p = React.useCallback(() => {
-          h_.remove(cookie?.key, {
+        callback2 = React.useCallback(() => {
+          jsCookie.remove(cookie?.key, {
             sameSite: "Strict",
           });
           window.onbeforeunload = null;
-          i(false);
-          l(false);
+          setFlag16(false);
+          setFlag17(false);
         }, [cookie?.key]),
-        f = React.useCallback(() => {
-          p();
-          a(t);
+        value4 = React.useCallback(() => {
+          callback2();
+          setState(definePropertiesResult);
         }, []),
-        g = React.useCallback((e) => {
-          let t = o.find((t) => t.id === e.id),
-            s = defineProperties(
-              hq({}, e),
+        value5 = React.useCallback((value6) => {
+          let found = current.find((item) => item.id === value6.id),
+            definePropertiesResult2 = defineProperties(
+              spreadValues({}, value6),
               getOwnPropertyDescriptors({
-                context: e?.context || [],
+                context: value6?.context || [],
               }),
             );
-          if (t) {
-            o[o.indexOf(t)] = s;
+          if (found) {
+            current[current.indexOf(found)] = definePropertiesResult2;
             return;
           }
-          o.push(s);
+          current.push(definePropertiesResult2);
         }, []),
-        b = React.useCallback(
-          (e = exitIntentSettings) => {
-            p();
-            a((t) =>
+        value7 = React.useCallback(
+          (value6 = exitIntentSettings) => {
+            callback2();
+            setState((previousState) =>
               defineProperties(
-                hq(hq({}, t || {}), e || {}),
+                spreadValues(
+                  spreadValues({}, previousState || {}),
+                  value6 || {},
+                ),
                 getOwnPropertyDescriptors({
-                  cookie: hq(hq({}, t?.cookie || {}), e?.cookie || {}),
-                  desktop: hq(hq({}, t?.desktop || {}), e?.desktop || {}),
-                  mobile: hq(hq({}, t?.mobile || {}), e?.mobile || {}),
+                  cookie: spreadValues(
+                    spreadValues({}, previousState?.cookie || {}),
+                    value6?.cookie || {},
+                  ),
+                  desktop: spreadValues(
+                    spreadValues({}, previousState?.desktop || {}),
+                    value6?.desktop || {},
+                  ),
+                  mobile: spreadValues(
+                    spreadValues({}, previousState?.mobile || {}),
+                    value6?.mobile || {},
+                  ),
                 }),
               ),
             );
           },
-          [s],
+          [state],
         );
       React.useEffect(() => {
-        l("true" === h_.get(cookie.key));
+        setFlag17("true" === jsCookie.get(cookie.key));
       }, []);
       React.useEffect(() => {
         if (isMobileDevice()) {
           let { execute, abort } = createDebouncedTrigger(
-            h,
+            handleMouseleave,
             1e3 * mobile?.delayInSecondsToTrigger,
           );
-          return d.current
+          return ref2.current
             ? void removeActivityListeners(execute)
             : (isMobileDevice() &&
                 mobile?.triggerOnIdle &&
@@ -341,7 +386,7 @@ export function ChatWorkspace({ fatalError = false }) {
         }
         if (isDesktopDevice()) {
           let { execute, abort } = createDebouncedTrigger(
-            h,
+            handleMouseleave,
             1e3 * desktop?.delayInSecondsToTrigger,
           );
           null != desktop &&
@@ -349,32 +394,32 @@ export function ChatWorkspace({ fatalError = false }) {
             addActivityListeners(execute);
           null != desktop &&
             desktop.triggerOnMouseLeave &&
-            document.body.addEventListener("mouseleave", h);
+            document.body.addEventListener("mouseleave", handleMouseleave);
           null != desktop &&
             desktop.useBeforeUnload &&
             (window.onbeforeunload = () => {
-              if (!d.current) {
-                h();
+              if (!ref2.current) {
+                handleMouseleave();
                 return "";
               }
             });
           return () => {
             abort();
             removeActivityListeners(execute);
-            document.body.removeEventListener("mouseleave", h);
+            document.body.removeEventListener("mouseleave", handleMouseleave);
           };
         }
       });
       return {
-        settings: s,
-        resetState: p,
-        isTriggered: n,
-        unsubscribe: x,
-        resetSettings: f,
-        updateSettings: b,
-        isUnsubscribed: r,
-        registerHandler: g,
-        willBeTriggered: !(r || n),
+        settings: state,
+        resetState: callback2,
+        isTriggered: flag16,
+        unsubscribe: value3,
+        resetSettings: value4,
+        updateSettings: value7,
+        isUnsubscribed: flag17,
+        registerHandler: value5,
+        willBeTriggered: !(flag17 || flag16),
       };
     })(),
     { isDarkMode, setThemeMode } = Theme("system"),
@@ -385,146 +430,154 @@ export function ChatWorkspace({ fatalError = false }) {
       loadCloudSyncTokenFromCookie,
       logout,
     } = useHostedUser(),
-    tl = cloudTokenPayload?.user
+    text2 = cloudTokenPayload?.user
       ? `${cloudTokenPayload.user.id}:${cloudTokenPayload.iat}`
       : null,
     [enabledPluginsMap5, setEnabledPluginsMap5] = useEnabledPluginsMap5({}),
     [activatePlugins2, setActivatePlugins2] = useActivatePlugins2(true),
-    [tm, th] = React.useState(false),
+    [flag18, setFlag18] = React.useState(false),
     [chatsLoaded, setChatsLoaded] = React.useState(false),
     [chatUniqeTags2, setChatUniqeTags2] = useChatUniqeTags2([]),
-    [ty, tk] = React.useState(false),
-    [tN, tC] = React.useState(false),
-    [t_, tO] = React.useState(false),
-    [tS, tL] = React.useState(false),
+    [flag19, setFlag19] = React.useState(false),
+    [flag20, setFlag20] = React.useState(false),
+    [flag21, setFlag21] = React.useState(false),
+    [isOpen, setIsOpen] = React.useState(false),
     [plugin, setPlugin] = React.useState(null),
-    [tA, tP] = React.useState(false),
+    [flag22, setFlag22] = React.useState(false),
     [extensionURLs] = useExtensionURLs([]),
-    [tT, tD] = React.useState(null),
-    tU = React.useCallback((e) => tD(e ? "security" : null), []),
+    [state2, setState2] = React.useState(null),
+    value8 = React.useCallback(
+      (value) => setState2(value ? "security" : null),
+      [],
+    ),
     [autoArchiveOldChats] = useAutoArchiveOldChats(""),
     [autoDeleteArchivedChats] = useAutoDeleteArchivedChats(""),
-    [tB, tq] = React.useState(false),
+    [isOpen2, setIsOpen2] = React.useState(false),
     [remindBackupDone2] = useRemindBackupDone2(false),
-    [tH, tG] = React.useState(false),
+    [flag23, setFlag23] = React.useState(false),
     [shouldScrollToMessage, setShouldScrollToMessage] = React.useState(""),
     [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
       useSyncInitiatedOnDevice(false),
-    [tX] = React.useState(() => !!syncStats?.lastSyncAt),
-    [tQ, t0] = React.useState(false),
-    t1 = !!(
+    [value9] = React.useState(() => !!syncStats?.lastSyncAt),
+    [flag24, setFlag24] = React.useState(false),
+    isMissing = !!(
       serverHostConfig.managed &&
       user &&
       "anonymous" !== user.externalUserID
     ),
-    t2 = t1 && !!cloudTokenPayload?.user && !tX && !tQ,
-    [t5, t4] = React.useState(""),
+    isOpen3 = isMissing && !!cloudTokenPayload?.user && !value9 && !flag24,
+    [text3, setText3] = React.useState(""),
     [character, setCharacter] = React.useState(null),
-    [t7] = UserCharactersHook(null),
-    t9 = React.useMemo(
+    [value10] = UserCharactersHook(null),
+    items2 = React.useMemo(
       () => hostConfig.systemCharacters || [],
       [hostConfig.systemCharacters],
     ),
     [currentTab, setCurrentTab] = React.useState("chat"),
-    [st, ss] = React.useState(false),
-    [sa, sn] = React.useState(false),
-    [si, sr] = React.useState(false),
-    [sl, so] = React.useState(false),
+    [isOpen4, setIsOpen4] = React.useState(false),
+    [isOpen5, setIsOpen5] = React.useState(false),
+    [isOpen6, setIsOpen6] = React.useState(false),
+    [isOpen7, setIsOpen7] = React.useState(false),
     [sentFirstMessage2, setSentFirstMessage2] = useSentFirstMessage2(false),
-    [su, sm] = React.useState(false),
-    [sh, sp] = React.useState(false),
+    [isOpen8, setIsOpen8] = React.useState(false),
+    [isOpen9, setIsOpen9] = React.useState(false),
     [currentOpenProjectSettingsPopup, setCurrentOpenProjectSettingsPopup] =
       React.useState(null),
     [chatID2, setChatID2] = React.useState(null),
-    sv = React.useCallback(
-      (e) => [...(t7 || []), ...(t9 || [])].find((t) => t.id === e),
-      [t7, t9],
+    findCharacterByID = React.useCallback(
+      (value) =>
+        [...(value10 || []), ...(items2 || [])].find(
+          (item) => item.id === value,
+        ),
+      [value10, items2],
     ),
-    [sw, sy] = React.useState(query?.agent ? sv(query.agent) : null),
+    [state3, setState3] = React.useState(
+      query?.agent ? findCharacterByID(query.agent) : null,
+    ),
     [viewArchivedChats, setViewArchivedChats] = React.useState(false),
     [showFirstMsgTooltip, setShowFirstMsgTooltip] = React.useState(false),
-    [sO, sS] = React.useState(false),
-    [sM, sI] = React.useState(false),
+    [flag25, setFlag25] = React.useState(false),
+    [isOpen10, setIsOpen10] = React.useState(false),
     [initialChatSystemMessage, setInitialChatSystemMessage] =
       React.useState(""),
-    [sE, sT] = React.useState(false),
-    [sU, sR] = React.useState(false),
-    [sz, sF] = React.useState(null),
-    [sB] = p$(DEFAULT_SIDEBAR_COLOR_HUE),
+    [isOpen11, setIsOpen11] = React.useState(false),
+    [isOpen12, setIsOpen12] = React.useState(false),
+    [state4, setState4] = React.useState(null),
+    [value11] = p$(DEFAULT_SIDEBAR_COLOR_HUE),
     [resetOpenAIProxyAt, setResetOpenAIProxyAt] = useResetOpenAIProxyAt(0),
     [currentCompletionEndpoint, setCurrentCompletionEndpoint] =
       useCurrentCompletionEndpoint(
         "https://api.openai.com/v1/chat/completions",
       ),
-    [sK, sV] = React.useState(false),
-    s$ =
-      !tA &&
+    [isOpen13, setIsOpen13] = React.useState(false),
+    isMissing2 =
+      !flag22 &&
       (hostConfig.hosted
         ? hostConfig.requireLicenseKey
         : false === licenseVerified),
-    sY = Number.isInteger(hostConfig?.sidebarColorHue)
+    sidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
       ? hostConfig?.sidebarColorHue
-      : sB,
-    sJ = React.useCallback(
+      : value11,
+    value12 = React.useCallback(
       ({ action, memory } = {}) => {
         if (memory?.id) {
-          "delete" === action && eK((e) => [...e, memory.id]);
-          setUserMemories((s) =>
+          "delete" === action && callback((items) => [...items, memory.id]);
+          setUserMemories((previousUserMemories) =>
             "delete" === action
               ? handleStore2({
-                  store: s,
+                  store: previousUserMemories,
                   id: memory.id,
                 }).store
               : upsertMemory({
-                  store: s,
+                  store: previousUserMemories,
                   memory,
                 }).store,
           );
           scheduleSync();
         }
       },
-      [setUserMemories, eK, scheduleSync],
+      [setUserMemories, callback, scheduleSync],
     ),
-    sZ = React.useMemo(
+    record = React.useMemo(
       () => ({
         "--sidebar-menu-color": hueToColor({
-          hue: sY,
+          hue: sidebarColorHue,
           level: 17,
           saturation: 49,
         }),
         "--sidebar-color": hueToColor({
-          hue: sY,
+          hue: sidebarColorHue,
           level: 5,
           saturation: 76,
         }),
         "--popup-color": hueToColor({
-          hue: sY,
+          hue: sidebarColorHue,
           level: isDarkMode ? 20 : 5,
         }),
         "--workspace-color": hueToColor({
-          hue: sY,
+          hue: sidebarColorHue,
           level: 18,
           saturation: 29,
         }),
         "--main-dark-color": "#1b1d21",
         "--main-dark-popup-color": "#1A1C1F",
         "--brand-color": getHueBackgroundColor({
-          hue: sY,
+          hue: sidebarColorHue,
         }),
       }),
-      [sY, isDarkMode],
+      [sidebarColorHue, isDarkMode],
     ),
-    sX = React.useRef(() => {}),
-    sQ = React.useCallback((e) => {
-      if (e) {
-        setChats((t) =>
-          t.map((t) => {
-            let s = e[t.id];
-            if (!s) return t;
-            let a = normalizeChats([s])[0];
+    ref3 = React.useRef(() => {}),
+    callback3 = React.useCallback((value) => {
+      if (value) {
+        setChats((previousChats) =>
+          previousChats.map((previousChat) => {
+            let valueEntry = value[previousChat.id];
+            if (!valueEntry) return previousChat;
+            let value3 = normalizeChats([valueEntry])[0];
             return {
-              ...t,
-              ...a,
+              ...previousChat,
+              ...value3,
             };
           }),
         );
@@ -534,34 +587,38 @@ export function ChatWorkspace({ fatalError = false }) {
         );
       }
     }, []),
-    s0 = React.useCallback(
-      async (e, t = true) => {
-        sQ(
+    callback4 = React.useCallback(
+      async (items, value = true) => {
+        callback3(
           await chatStoreRef.current.bulkUpdateChatFields(
-            e.reduce((e, s) => {
-              e[s] = {
-                archivedAt: t ? new Date() : null,
+            items.reduce((accumulator, item) => {
+              accumulator[item] = {
+                archivedAt: value ? new Date() : null,
                 syncedAt: null,
               };
-              return e;
+              return accumulator;
             }, {}),
           ),
         );
         scheduleSync();
       },
-      [sQ, scheduleSync, chatStoreRef],
+      [callback3, scheduleSync, chatStoreRef],
     ),
-    s1 = React.useCallback(
+    callback5 = React.useCallback(
       async ({ withArchived = viewArchivedChats } = {}) => {
         try {
-          let t = await chatStoreRef.current.getAllChats({
+          let value = await chatStoreRef.current.getAllChats({
               withArchived,
             }),
-            s = false;
-          setChats((e) => (haveChatsChanged(e, t) ? ((s = true), t) : e));
+            flag16 = false;
+          setChats((previousChats) =>
+            haveChatsChanged(previousChats, value)
+              ? ((flag16 = true), value)
+              : previousChats,
+          );
           setChatsLoaded(true);
-          s && setChatUniqeTags2(uniqueTagsByName(t));
-          return t;
+          flag16 && setChatUniqeTags2(uniqueTagsByName(value));
+          return value;
         } catch (error) {
           captureException(error, {
             extra: {
@@ -573,88 +630,88 @@ export function ChatWorkspace({ fatalError = false }) {
       },
       [setChatUniqeTags2, viewArchivedChats],
     ),
-    s2 = React.useCallback(() => {
-      let e = JsCookieJsCookie.get("typingmindcloud_token");
+    callback6 = React.useCallback(() => {
+      let value = JsCookieJsCookie.get("typingmindcloud_token");
       licenseVerified &&
         hasValidActiveProvider &&
         !remindBackupDone2 &&
-        !e &&
-        ar();
+        !value &&
+        callback14();
     }, [licenseVerified, remindBackupDone2, hasValidActiveProvider]),
-    s5 = React.useCallback(async (e) => {
+    value13 = React.useCallback(async (value) => {
       initialChatIdRef.current = createShortId();
       await chatControllersRef.current.addChats([
         {
-          id: e,
+          id: value,
           messages: [],
           attachmentRegistry: {},
         },
       ]);
     }, []),
-    s4 = React.useCallback(
-      async (e) => {
+    callback7 = React.useCallback(
+      async (value) => {
         initialChatIdRef.current = createShortId();
         setSentFirstMessage2(true);
-        await chatStoreRef.current.addChats([e]);
-        await s1();
+        await chatStoreRef.current.addChats([value]);
+        await callback5();
         setViewArchivedChats(false);
-        e.title && b(e.title);
+        value.title && setText(value.title);
         window.location.hash.startsWith("#chat=") ||
-          (window.location.hash = "#chat=" + e.id);
-        s2();
+          (window.location.hash = "#chat=" + value.id);
+        callback6();
       },
-      [s2, b, setSentFirstMessage2, s1],
+      [callback6, setText, setSentFirstMessage2, callback5],
     ),
-    s3 = (e) => {
-      setCurrentTab(e);
-      if ("chat" === e)
+    callback8 = (currentTab2) => {
+      setCurrentTab(currentTab2);
+      if ("chat" === currentTab2)
         window.history.replaceState(void 0, void 0, window.location.pathname);
       else {
-        window.history.replaceState(void 0, void 0, "#" + e);
+        window.history.replaceState(void 0, void 0, "#" + currentTab2);
         setViewArchivedChats(false);
       }
     },
-    s6 = React.useCallback(
-      async ({ clonedChat, defaultEditting, character: a } = {}) => {
-        let n = initialChatIdRef.current;
+    handleNewChatRequested = React.useCallback(
+      async ({ clonedChat, defaultEditting, character: character2 } = {}) => {
+        let current = initialChatIdRef.current;
         if (clonedChat) {
           if (clonedChat.newID) {
-            n = clonedChat.newID;
+            current = clonedChat.newID;
             delete clonedChat.newID;
-          } else n = createShortId();
+          } else current = createShortId();
           defaultEditting
             ? setDefaultEdittingIndex(clonedChat.messages.length - 1)
             : setDefaultEdittingIndex(-1);
-          b(clonedChat.chatTitle);
-          await s4({
+          setText(clonedChat.chatTitle);
+          await callback7({
             ...clonedChat,
-            id: n,
+            id: current,
             createdAt: new Date(),
           });
         } else {
-          b("");
+          setText("");
           setDefaultEdittingIndex(-1);
         }
-        s3("chat");
-        setChatID(n);
-        setLastOpenedChatID(n);
-        sy(a);
-        window.history.replaceState(void 0, void 0, "#chat=" + n);
+        callback8("chat");
+        setChatID(current);
+        setLastOpenedChatID(current);
+        setState3(character2);
+        window.history.replaceState(void 0, void 0, "#chat=" + current);
         setTimeout(() => {
           window.document.getElementById("chat-input-textbox")?.focus();
         }, 100);
-        return n;
+        return current;
       },
-      [s4, setLastOpenedChatID],
+      [callback7, setLastOpenedChatID],
     ),
-    s7 = React.useCallback(
-      (e) => {
-        let t = createShortId(),
-          s = sv?.(e.settings?.assignedAgentID);
-        s6({
+    value14 = React.useCallback(
+      (value) => {
+        let shortId = createShortId(),
+          characterByID = findCharacterByID?.(value.settings?.assignedAgentID);
+        handleNewChatRequested({
           clonedChat: {
-            newID: t,
-            folderID: e.id,
+            newID: shortId,
+            folderID: value.id,
             messages: [],
             preview: i18n._({
               id: "hIQkLb",
@@ -662,72 +719,75 @@ export function ChatWorkspace({ fatalError = false }) {
             createdAt: new Date(),
             updatedAt: new Date(),
             syncedAt: null,
-            ...(s
+            ...(characterByID
               ? {
                   character: {
-                    id: s.id,
-                    title: s.title,
-                    avatarURL: s.avatarURL,
+                    id: characterByID.id,
+                    title: characterByID.title,
+                    avatarURL: characterByID.avatarURL,
                   },
                 }
               : {}),
           },
         });
       },
-      [s6, sv],
+      [handleNewChatRequested, findCharacterByID],
     ),
-    s9 = React.useCallback(
-      async (e) => {
-        await chatStoreRef.current.getChatsByIDs(e).then((e) => {
-          e.forEach((e) => {
-            collectLocalBlobAttachments(e).forEach((e) =>
-              deleteBlob(e.localBlobID),
+    callback9 = React.useCallback(
+      async (items) => {
+        await chatStoreRef.current.getChatsByIDs(items).then((result) => {
+          result.forEach((item) => {
+            collectLocalBlobAttachments(item).forEach((item2) =>
+              deleteBlob(item2.localBlobID),
             );
           });
         });
-        await chatStoreRef.current.deleteChatsByIDs(e);
-        setDeletedChatIDs((t) => [...t, ...e]);
-        await s1();
-        setChatID((t) => {
-          e.includes(t) && s6();
-          return t;
+        await chatStoreRef.current.deleteChatsByIDs(items);
+        setDeletedChatIDs((previousDeletedChatIDs) => [
+          ...previousDeletedChatIDs,
+          ...items,
+        ]);
+        await callback5();
+        setChatID((previousChatID) => {
+          items.includes(previousChatID) && handleNewChatRequested();
+          return previousChatID;
         });
         scheduleSync();
       },
-      [s1, scheduleSync, setDeletedChatIDs, s6],
+      [callback5, scheduleSync, setDeletedChatIDs, handleNewChatRequested],
     ),
-    s8 = React.useCallback(
-      async (e) => {
-        s0(e, true);
+    callback10 = React.useCallback(
+      async (value) => {
+        callback4(value, true);
       },
-      [s0],
+      [callback4],
     ),
-    ae = React.useCallback(
-      async (e, t) => {
-        let s = getChatController(e),
-          a = await s.bulkUpdateChatFields({
-            [e]: t,
+    callback11 = React.useCallback(
+      async (value, value3) => {
+        let chatController = getChatController(value),
+          value4 = await chatController.bulkUpdateChatFields({
+            [value]: value3,
           });
-        if (!(s === chatControllersRef.current)) {
-          sQ(a);
+        if (!(chatController === chatControllersRef.current)) {
+          callback3(value4);
           scheduleSync();
         }
-        return a;
+        return value4;
       },
-      [sQ, scheduleSync],
+      [callback3, scheduleSync],
     ),
-    as = React.useCallback(
-      async (e) => {
-        let t,
-          s = cloneValue(e),
-          a = e.id || e.chatID;
-        listMessageEntries(s).forEach((e) => {
-          e.uuid = uuidv4();
-          e.createdAt = new Date();
-          e.updatedAt = void 0;
+    callback12 = React.useCallback(
+      async (value) => {
+        let ErrorResult,
+          cloneValueResult = cloneValue(value),
+          id = value.id || value.chatID;
+        listMessageEntries(cloneValueResult).forEach((item) => {
+          item.uuid = uuidv4();
+          item.createdAt = new Date();
+          item.updatedAt = void 0;
         });
-        s = {
-          ...s,
+        cloneValueResult = {
+          ...cloneValueResult,
           chatID: null,
           createdAt: new Date(),
           updatedAt: new Date(),
@@ -735,172 +795,187 @@ export function ChatWorkspace({ fatalError = false }) {
           syncMetadata: void 0,
           tokenUsage: null,
         };
-        let n = collectLocalBlobAttachments(s),
-          i = await Promise.all(
-            n.map(async (e) => {
-              let t = await getBlob(e.localBlobID);
-              if (!t)
+        let localBlobAttachments =
+            collectLocalBlobAttachments(cloneValueResult),
+          items = await Promise.all(
+            localBlobAttachments.map(async (localBlobAttachment) => {
+              let blob = await getBlob(localBlobAttachment.localBlobID);
+              if (!blob)
                 throw Error(
-                  `Local blob not found while forking chat, blobID: ${e.localBlobID}, chatID: ${a}`,
+                  `Local blob not found while forking chat, blobID: ${localBlobAttachment.localBlobID}, chatID: ${id}`,
                 );
               return {
-                blobInfo: e,
-                fileBlob: t,
+                blobInfo: localBlobAttachment,
+                fileBlob: blob,
                 id: uuidv4(),
               };
             }),
           );
-        for (let { blobInfo, id: t } of i)
-          for (let n of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
+        for (let { blobInfo, id: id2 } of items)
+          for (let item of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
             Boolean,
           ))
             if (
               !ObjectPathPatcher({
-                object: s,
-                path: n,
-                patch: (e) => ({
+                object: cloneValueResult,
+                path: item,
+                patch: (value3) => ({
                   metadata: {
-                    ...e.metadata,
-                    localBlobID: t,
+                    ...value3.metadata,
+                    localBlobID: id2,
                   },
                 }),
               })
             )
               throw Error(
-                `Content not found for the local blob source in chat data, blob path: ${n}, chatID: ${a}`,
+                `Content not found for the local blob source in chat data, blob path: ${item}, chatID: ${id}`,
               );
-        let l = [...i],
-          o = collectSyncedBlobs(s),
-          d = new Set(
-            o.filter((e) => new URL(e.url).origin !== window.location.origin),
+        let items3 = [...items],
+          syncedBlobs = collectSyncedBlobs(cloneValueResult),
+          set = new Set(
+            syncedBlobs.filter(
+              (syncedBlob) =>
+                new URL(syncedBlob.url).origin !== window.location.origin,
+            ),
           ),
-          c = new Map(
-            (await getBlobPresignTokens([...d])).map((e) => [e.blobID, e.url]),
+          map = new Map(
+            (await getBlobPresignTokens([...set])).map((item) => [
+              item.blobID,
+              item.url,
+            ]),
           );
-        for (let e of o) {
-          let t = d.has(e) ? c.get(e.blobID) : e.url;
-          if (!t) throw Error(`Failed to access blob URL: ${e.url}`);
-          let s = await fetchPresignedBlob(t);
-          if (!s) throw Error(`Failed to clone blob from URL: ${e.url}`);
-          l.push({
-            blobInfo: e,
-            fileBlob: s,
+        for (let syncedBlob of syncedBlobs) {
+          let url = set.has(syncedBlob)
+            ? map.get(syncedBlob.blobID)
+            : syncedBlob.url;
+          if (!url) throw Error(`Failed to access blob URL: ${syncedBlob.url}`);
+          let presignedBlob = await fetchPresignedBlob(url);
+          if (!presignedBlob)
+            throw Error(`Failed to clone blob from URL: ${syncedBlob.url}`);
+          items3.push({
+            blobInfo: syncedBlob,
+            fileBlob: presignedBlob,
             id: uuidv4(),
           });
         }
         if (!requiresManagedProvider) {
-          l.forEach(({ blobInfo, id: t }) => {
+          items3.forEach(({ blobInfo, id: id2 }) => {
             if (
               !ObjectPathPatcher({
-                object: s,
+                object: cloneValueResult,
                 path: blobInfo.path,
-                patch: (e) => ({
+                patch: (value3) => ({
                   metadata: {
-                    ...e.metadata,
-                    localBlobID: t,
+                    ...value3.metadata,
+                    localBlobID: id2,
                   },
                   sync: null,
                 }),
               })
             )
               throw Error(
-                `Content not found for the blob source in chat data, blob path: ${blobInfo.path}, chatID: ${a} `,
+                `Content not found for the blob source in chat data, blob path: ${blobInfo.path}, chatID: ${id} `,
               );
           });
           await Promise.all(
-            l.map(({ id: e, fileBlob }) =>
+            items3.map(({ id: id2, fileBlob }) =>
               saveBlob({
-                id: e,
+                id: id2,
                 blob: fileBlob,
               }),
             ),
           );
-          return s;
+          return cloneValueResult;
         }
-        let u = new AsyncPriorityQueue({
+        let asyncPriorityQueue = new AsyncPriorityQueue({
           concurrency: 2,
         });
-        u.on("error", (e) => {
-          console.error("Failed to upload forked chats attachments:", e);
-          t = Error("Failed to upload forked chats attachments");
+        asyncPriorityQueue.on("error", (value3) => {
+          console.error("Failed to upload forked chats attachments:", value3);
+          ErrorResult = Error("Failed to upload forked chats attachments");
         });
-        l.forEach(({ blobInfo, fileBlob }) => {
-          u.add(async () => {
-            let n = new File(
+        items3.forEach(({ blobInfo, fileBlob }) => {
+          asyncPriorityQueue.add(async () => {
+            let file = new File(
               [fileBlob],
               blobInfo.metadata?.name || `file_${blobInfo.blobID}_cloned`,
               {
                 type: fileBlob.type,
               },
             );
-            if (!n.size)
+            if (!file.size)
               throw Error(
                 `Found empty file while forking chat: ${blobInfo.metadata?.name || blobInfo.blobID}`,
               );
             let { blobURL, errorMessage, blobID } = await uploadChatFile({
-              file: n,
+              file: file,
             });
             if (errorMessage) throw Error(errorMessage);
-            let o = {
+            let options = {
               at: new Date(),
               blobID,
               url: blobURL,
             };
-            for (let t of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
+            for (let item of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
               Boolean,
             ))
               if (
                 !ObjectPathPatcher({
-                  object: s,
-                  path: t,
-                  patch: (e) => ({
+                  object: cloneValueResult,
+                  path: item,
+                  patch: (value3) => ({
                     metadata: {
-                      ...e.metadata,
+                      ...value3.metadata,
                       localBlobID: void 0,
                     },
-                    sync: o,
+                    sync: options,
                   }),
                 })
               )
                 throw Error(
-                  `Content not found for the blob source in chat data, blob path: ${t}, chatID: ${a} `,
+                  `Content not found for the blob source in chat data, blob path: ${item}, chatID: ${id} `,
                 );
           });
         });
-        await u.onIdle();
-        if (t) throw t;
-        return s;
+        await asyncPriorityQueue.onIdle();
+        if (ErrorResult) throw ErrorResult;
+        return cloneValueResult;
       },
       [requiresManagedProvider],
     ),
-    aa = React.useCallback(
-      async (e, { defaultEditting, responseID, responseMessageIndex } = {}) => {
-        let i;
+    value15 = React.useCallback(
+      async (
+        value,
+        { defaultEditting, responseID, responseMessageIndex } = {},
+      ) => {
+        let setTimeoutResult;
         if (chatID)
           try {
-            let r = await chatStoreRef.current.getChatData(chatID);
-            if (!r) return;
-            i = setTimeout(() => {
-              sR(true);
+            let value3 = await chatStoreRef.current.getChatData(chatID);
+            if (!value3) return;
+            setTimeoutResult = setTimeout(() => {
+              setIsOpen12(true);
             }, 150);
-            let l = r.messages[e]?.responses?.find((e) => e.id === responseID);
-            if (responseID && !l)
+            let found = value3.messages[value]?.responses?.find(
+              (value4) => value4.id === responseID,
+            );
+            if (responseID && !found)
               throw Error("Multi-model response not found while forking chat");
-            let o = responseID
+            let items = responseID
                 ? [
-                    ...r.messages.slice(0, e),
-                    ...l.messages.slice(0, responseMessageIndex + 1),
+                    ...value3.messages.slice(0, value),
+                    ...found.messages.slice(0, responseMessageIndex + 1),
                   ]
-                : r.messages.slice(0, e + 1),
-              d = await as({
-                ...r,
-                messages: o,
+                : value3.messages.slice(0, value + 1),
+              callback12Result = await callback12({
+                ...value3,
+                messages: items,
               });
-            s6({
-              clonedChat: d,
+            handleNewChatRequested({
+              clonedChat: callback12Result,
               defaultEditting,
             });
-            sR(false);
+            setIsOpen12(false);
           } catch (error) {
             console.error("Fork chat error:", error);
             captureException(error, {
@@ -909,42 +984,42 @@ export function ChatWorkspace({ fatalError = false }) {
                 chatID,
               },
             });
-            sF(error);
-            sR(true);
+            setState4(error);
+            setIsOpen12(true);
           } finally {
-            clearTimeout(i);
+            clearTimeout(setTimeoutResult);
           }
       },
-      [chatID, s6, as],
+      [chatID, handleNewChatRequested, callback12],
     ),
-    an = React.useCallback(
-      async (e) => {
-        let t;
+    value16 = React.useCallback(
+      async (value) => {
+        let setTimeoutResult;
         try {
-          t = setTimeout(() => {
-            sR(true);
+          setTimeoutResult = setTimeout(() => {
+            setIsOpen12(true);
           }, 150);
-          let s =
-              e.chatTitle ||
+          let chatTitle =
+              value.chatTitle ||
               i18n._({
                 id: "q2-WzE",
               }),
-            a = await as({
-              ...e,
+            callback12Result = await callback12({
+              ...value,
               chatTitle: i18n._({
                 id: "gxplCC",
                 values: {
-                  restoredChatTitle: s,
+                  restoredChatTitle: chatTitle,
                 },
               }),
               createdAt: new Date(),
               updatedAt: new Date(),
               syncedAt: null,
             });
-          s6({
-            clonedChat: a,
+          handleNewChatRequested({
+            clonedChat: callback12Result,
           });
-          sR(false);
+          setIsOpen12(false);
         } catch (error) {
           console.error("Restore chat error:", error);
           captureException(error, {
@@ -953,103 +1028,103 @@ export function ChatWorkspace({ fatalError = false }) {
               chatID,
             },
           });
-          sF(error);
-          sR(true);
+          setState4(error);
+          setIsOpen12(true);
         } finally {
-          clearTimeout(t);
+          clearTimeout(setTimeoutResult);
         }
       },
-      [chatID, s6, as],
+      [chatID, handleNewChatRequested, callback12],
     ),
-    ai = React.useCallback(
-      async (e) => {
+    value17 = React.useCallback(
+      async (value) => {
         try {
-          let t = await chatStoreRef.current.getChatData(e);
-          if (!t) return;
-          let s =
-              t.chatTitle ||
+          let value3 = await chatStoreRef.current.getChatData(value);
+          if (!value3) return;
+          let chatTitle =
+              value3.chatTitle ||
               i18n._({
                 id: "q2-WzE",
               }),
-            n = await as({
-              ...t,
+            callback12Result = await callback12({
+              ...value3,
               chatTitle: i18n._({
                 id: "Z9ZxYR",
                 values: {
-                  duplicatedChatTitle: s,
+                  duplicatedChatTitle: chatTitle,
                 },
               }),
             });
-          await s6({
-            clonedChat: n,
+          await handleNewChatRequested({
+            clonedChat: callback12Result,
           });
         } catch (error) {
           console.error("Duplicate chat error:", error);
           captureException(error, {
             extra: {
               source: "duplicate-chat-error",
-              chatID: e,
+              chatID: value,
             },
           });
-          sF(error);
-          sR(true);
+          setState4(error);
+          setIsOpen12(true);
         }
       },
-      [s6, as],
+      [handleNewChatRequested, callback12],
     );
   MountEffectHook(() => {
     let { exec, returnValues } = createSyncExecutor(),
-      n =
-        t1 && !tX
+      options =
+        isMissing && !value9
           ? {
               debounceMs: 200,
             }
           : void 0,
-      i = async () => {
+      callback2 = async () => {
         if (!hostConfig.hosted && !hostConfig.firstParty)
           try {
-            let e = await fetch("/config.json"),
-              t = await e.json();
+            let response = await fetch("/config.json"),
+              data3 = await response.json();
             setHostConfig({
-              hosted: t.hosted,
-              brand: t.brand,
-              tagline: t.tagline,
-              logoURL: t.logoURL,
+              hosted: data3.hosted,
+              brand: data3.brand,
+              tagline: data3.tagline,
+              logoURL: data3.logoURL,
             });
           } catch (error) {
             console.error(error);
           }
       };
-    async function r() {
+    async function callback13() {
       if (!autoArchiveOldChats && !autoDeleteArchivedChats) return;
-      let e = await chatStoreRef.current.getAllChats({
+      let items = await chatStoreRef.current.getAllChats({
         withArchived: true,
       });
       autoArchiveOldChats &&
-        s8(
-          e
+        callback10(
+          items
             .filter(
-              (e) =>
-                !!e.createdAt &&
-                !e.archivedAt &&
-                !e.favoritedAt &&
-                !e.folderID &&
-                !e.tags?.length &&
-                new Date().getTime() - new Date(e.updatedAt).getTime() >
+              (item) =>
+                !!item.createdAt &&
+                !item.archivedAt &&
+                !item.favoritedAt &&
+                !item.folderID &&
+                !item.tags?.length &&
+                new Date().getTime() - new Date(item.updatedAt).getTime() >
                   36e5 * Number(autoArchiveOldChats),
             )
-            .map((e) => e.id),
+            .map((item) => item.id),
         );
       autoDeleteArchivedChats &&
-        s9(
-          e
+        callback9(
+          items
             .filter(
-              (e) =>
-                !!e.archivedAt &&
-                new Date().getTime() - new Date(e.archivedAt).getTime() >
+              (item) =>
+                !!item.archivedAt &&
+                new Date().getTime() - new Date(item.archivedAt).getTime() >
                   36e5 * Number(autoDeleteArchivedChats),
             )
-            .map((e) => e.id),
+            .map((item) => item.id),
         );
     }
     exec(
@@ -1061,15 +1136,19 @@ export function ChatWorkspace({ fatalError = false }) {
         ),
     );
     exec(
-      () => void ((query?.import_character || query?.character) && sm(true)),
+      () =>
+        void (
+          (query?.import_character || query?.character) &&
+          setIsOpen8(true)
+        ),
     );
-    exec(() => void (query?.import_plugin && eZ(true)));
+    exec(() => void (query?.import_plugin && setFlag13(true)));
     exec(() => {
-      let e, s;
-      e = (() => {
+      let initialGithubUrl2, isMissing3;
+      initialGithubUrl2 = (() => {
         let uRL = new URL(window.location.href);
         if (!uRL.searchParams.has(INSTALL_SKILL_PARAM)) {
-          let e = (() => {
+          let value = (() => {
             try {
               return parseGithubSkillUrl(
                 window.sessionStorage.getItem(PENDING_INSTALL_SKILL_URL_KEY),
@@ -1079,46 +1158,53 @@ export function ChatWorkspace({ fatalError = false }) {
             }
           })();
           setPendingInstallSkillUrl(null);
-          return e;
+          return value;
         }
-        let t = parseGithubSkillUrl(uRL.searchParams.get(INSTALL_SKILL_PARAM));
+        let githubSkillUrl = parseGithubSkillUrl(
+          uRL.searchParams.get(INSTALL_SKILL_PARAM),
+        );
         uRL.searchParams.delete(INSTALL_SKILL_PARAM);
         window.history.replaceState(window.history.state, document.title, uRL);
         setPendingInstallSkillUrl(null);
-        return t;
+        return githubSkillUrl;
       })();
-      s = !serverHostConfig?.managed && !serverHostConfig?.hosted;
-      return void (e && s && setInitialGithubUrl(e));
+      isMissing3 = !serverHostConfig?.managed && !serverHostConfig?.hosted;
+      return void (
+        initialGithubUrl2 &&
+        isMissing3 &&
+        setInitialGithubUrl(initialGithubUrl2)
+      );
     });
     exec(
       () =>
         void (new URLSearchParams(window.location.search).get("safe_mode")
           ? console.log("Safe mode enabled. Skip loading extensions.")
           : extensionURLs?.length &&
-            extensionURLs.forEach((e) => {
-              let t = document.createElement("script");
-              t.src = e;
-              t.async = true;
-              t.setAttribute("type", "text/javascript");
-              console.debug("Loading extension", e);
-              document.body.appendChild(t);
+            extensionURLs.forEach((extensionURL) => {
+              let element = document.createElement("script");
+              element.src = extensionURL;
+              element.async = true;
+              element.setAttribute("type", "text/javascript");
+              console.debug("Loading extension", extensionURL);
+              document.body.appendChild(element);
             })),
     );
     exec(
       () =>
         void (
-          serverHostConfig?.plugins?.some((e) => e.turnedOnByDefault) &&
+          serverHostConfig?.plugins?.some((value) => value.turnedOnByDefault) &&
           (setActivatePlugins2(true),
-          setEnabledPluginsMap5((e = {}) => ({
-            ...e,
+          setEnabledPluginsMap5((previousEnabledPluginsMap5 = {}) => ({
+            ...previousEnabledPluginsMap5,
             ...Object.fromEntries(
               serverHostConfig.plugins
-                .filter((t) => {
-                  let s = void 0 === e[t.id];
-                  return t.turnedOnByDefault && s;
+                .filter((plugin2) => {
+                  let matches =
+                    void 0 === previousEnabledPluginsMap5[plugin2.id];
+                  return plugin2.turnedOnByDefault && matches;
                 })
-                .map((e) => [
-                  e.id,
+                .map((item) => [
+                  item.id,
                   {
                     enabled: true,
                   },
@@ -1132,28 +1218,29 @@ export function ChatWorkspace({ fatalError = false }) {
         if (isInIframe())
           if ("function" == typeof window.document.hasStorageAccess)
             window.document.hasStorageAccess().then(
-              function (e) {
-                tk(!e);
+              function (result) {
+                setFlag19(!result);
               },
-              function (e) {
-                tk(true);
+              function (value) {
+                setFlag19(true);
               },
             );
           else
             try {
               document.cookie = "testcookie=1";
-              let e = document.cookie.includes("testcookie=1");
+              let value = document.cookie.includes("testcookie=1");
               document.cookie =
                 "testcookie=1; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-              tk(!e);
+              setFlag19(!value);
             } catch (error) {
-              tk(true);
+              setFlag19(true);
             }
       })(),
     );
     exec(() => {
-      let e = captureAttributionFromUrl();
-      e && trackVercelEvent("marketing-arrival", e);
+      let captureAttributionFromUrlResult = captureAttributionFromUrl();
+      captureAttributionFromUrlResult &&
+        trackVercelEvent("marketing-arrival", captureAttributionFromUrlResult);
     });
     exec(
       () =>
@@ -1162,56 +1249,56 @@ export function ChatWorkspace({ fatalError = false }) {
           "localhost" !== window.location.hostname &&
           window.location.hostname !==
             SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME &&
-          tC(true)
+          setFlag20(true)
         ),
     );
-    exec(() => void (ao() && setShowFirstMsgTooltip(true)));
+    exec(() => void (callback15() && setShowFirstMsgTooltip(true)));
     exec(
       () =>
         void (
           serverHostConfig?.managed &&
           serverHostConfig?.licenseToken &&
           setTimeout(() => {
-            ac(serverHostConfig?.licenseToken);
+            callback17(serverHostConfig?.licenseToken);
           }, 100)
         ),
     );
     exec(() => {
-      let e;
-      e = (e) => {
-        "TM_crossTabLastSynced" === e.key && s1();
+      let value;
+      value = (event) => {
+        "TM_crossTabLastSynced" === event.key && callback5();
       };
-      window.addEventListener("storage", e);
+      window.addEventListener("storage", value);
       return () => {
-        window.removeEventListener("storage", e);
+        window.removeEventListener("storage", value);
       };
     });
     exec(
       () =>
         void (
           "#pricing" === window.location.hash &&
-          (z(true), (window.location.hash = ""))
+          (setFlag2(true), (window.location.hash = ""))
         ),
     );
     exec(
       () =>
-        void (s1()
-          .then(() => r())
+        void (callback5()
+          .then(() => callback13())
           .then(() => {
-            u(true);
+            setFlag(true);
           })
-          .catch((e) => {
-            captureException(e, {
+          .catch((error) => {
+            captureException(error, {
               extra: {
                 source: "load-main-app-error",
               },
             });
-            console.error("load main app error", e);
-            u(true);
+            console.error("load main app error", error);
+            setFlag(true);
           }),
-        i(),
+        callback2(),
         setTimeout(() => {
-          u(true);
+          setFlag(true);
         }, 2e3)),
     );
     exec(
@@ -1223,14 +1310,14 @@ export function ChatWorkspace({ fatalError = false }) {
                 scope: ".",
               })
               .then(
-                function (e) {
+                function (result) {
                   console.log(
                     "Service Worker registration successful with scope: ",
-                    e.scope,
+                    result.scope,
                   );
                 },
-                function (e) {
-                  console.log("Service Worker registration failed: ", e);
+                function (value) {
+                  console.log("Service Worker registration failed: ", value);
                 },
               )),
     );
@@ -1238,38 +1325,38 @@ export function ChatWorkspace({ fatalError = false }) {
       () =>
         void (serverHostConfig?.managed !== true ||
         serverHostConfig?.requireLicenseKey
-          ? am(licenseKey4)
-          : au()),
+          ? callback19(licenseKey4)
+          : callback18()),
     );
-    exec(() => scheduleSync(n));
+    exec(() => scheduleSync(options));
     exec(() =>
       (function () {
-        let e = JsCookieJsCookie.get("typingmindcloud_token");
-        if (e) {
-          let t;
+        let value = JsCookieJsCookie.get("typingmindcloud_token");
+        if (value) {
+          let orgID;
           try {
-            t = (0, ToolboxSection4.f)(e).orgID;
+            orgID = (0, ToolboxSection4.f)(value).orgID;
           } catch (error) {
             console.error(error);
           }
-          if (t) return;
+          if (orgID) return;
           window.__STOP_LANDING_PAGE = true;
-          scheduleSync(n);
+          scheduleSync(options);
         }
       })(),
     );
     exec(() => {
-      let e;
-      e = () => {
+      let value;
+      value = () => {
         if ("visible" === document.visibilityState) {
           setShowNotification(false);
           scheduleSync();
-          ax();
+          callback20();
         }
       };
-      window.document.addEventListener("visibilitychange", e);
+      window.document.addEventListener("visibilitychange", value);
       return () => {
-        window.document.removeEventListener("visibilitychange", e);
+        window.document.removeEventListener("visibilitychange", value);
       };
     });
     exec(
@@ -1283,13 +1370,13 @@ export function ChatWorkspace({ fatalError = false }) {
         ),
     );
     exec(() => {
-      let e;
-      e = async () => {
-        sI(true);
+      let value;
+      value = async () => {
+        setIsOpen10(true);
       };
-      window.addEventListener("open-unsynced-chats", e);
+      window.addEventListener("open-unsynced-chats", value);
       return () => {
-        window.removeEventListener("open-unsynced-chats", e);
+        window.removeEventListener("open-unsynced-chats", value);
       };
     });
     exec(() => void chatStoreRef.current.cleanupZombieBlobs());
@@ -1297,20 +1384,20 @@ export function ChatWorkspace({ fatalError = false }) {
       purgeExpiredClientCache();
     });
     exec(() => {
-      let e;
-      e = async () => {
-        let e = parseChatHash(window.location.href);
-        if (e?.chatId) {
-          let t = await chatStoreRef.current.getChatData(e.chatId);
-          t &&
-            ap(t, void 0, {
+      let value;
+      value = async () => {
+        let chatHash = parseChatHash(window.location.href);
+        if (chatHash?.chatId) {
+          let value3 = await chatStoreRef.current.getChatData(chatHash.chatId);
+          value3 &&
+            callback21(value3, void 0, {
               replaceURL: false,
             });
         }
       };
-      window.addEventListener("hashchange", e, false);
+      window.addEventListener("hashchange", value, false);
       return () => {
-        window.removeEventListener("hashchange", e, false);
+        window.removeEventListener("hashchange", value, false);
       };
     });
     exec(
@@ -1333,62 +1420,62 @@ export function ChatWorkspace({ fatalError = false }) {
         ),
     );
     return () => {
-      returnValues.forEach((e) => e());
+      returnValues.forEach((returnValue) => returnValue());
     };
   });
   React.useEffect(() => {
-    let e, t, s, a, n;
-    e = syncEventRef.current;
-    t = () => {
-      syncInitiatedOnDevice || ao() || tG(true);
+    let current, value, value3, value4, value5;
+    current = syncEventRef.current;
+    value = () => {
+      syncInitiatedOnDevice || callback15() || setFlag23(true);
     };
-    s = ({ chatsChanged = true } = {}) => {
-      let a = () => {
-        tG(false);
-        t0(true);
+    value3 = ({ chatsChanged = true } = {}) => {
+      let callback2 = () => {
+        setFlag23(false);
+        setFlag24(true);
       };
-      chatsChanged ? s1().then(a) : a();
-      sX.current();
-      e.off("syncStarted", t);
+      chatsChanged ? callback5().then(callback2) : callback2();
+      ref3.current();
+      current.off("syncStarted", value);
     };
-    a = (e) => {
-      let t = eV.current[e];
-      t && t.reloadMessages();
+    value4 = (value6) => {
+      let value7 = ref.current[value6];
+      value7 && value7.reloadMessages();
     };
-    n = (e) => {
-      eV.current[e]?.reloadChatAttachmentRegistry();
+    value5 = (value6) => {
+      ref.current[value6]?.reloadChatAttachmentRegistry();
     };
-    e.on("syncStarted", t);
-    e.on("syncCompleted", s);
-    e.on("syncChatUpdated", a);
-    e.on("syncChatAttachmentRegistryUpdated", n);
+    current.on("syncStarted", value);
+    current.on("syncCompleted", value3);
+    current.on("syncChatUpdated", value4);
+    current.on("syncChatAttachmentRegistryUpdated", value5);
     return () => {
-      e.off("syncStarted", t);
-      e.off("syncCompleted", s);
-      e.off("syncChatUpdated", a);
-      e.off("syncChatAttachmentRegistryUpdated", n);
+      current.off("syncStarted", value);
+      current.off("syncCompleted", value3);
+      current.off("syncChatUpdated", value4);
+      current.off("syncChatAttachmentRegistryUpdated", value5);
     };
-  }, [s1, syncEventRef, syncInitiatedOnDevice]);
+  }, [callback5, syncEventRef, syncInitiatedOnDevice]);
   React.useEffect(() => {
-    if (!hostConfig.loginRequired && query.agent && !sw) {
-      let { agent, ...t } = query,
-        s = sv(agent);
-      if (s) {
-        sy(s);
-        e2.replace({
-          pathname: e2.pathname,
+    if (!hostConfig.loginRequired && query.agent && !state3) {
+      let { agent, ...value } = query,
+        characterByID = findCharacterByID(agent);
+      if (characterByID) {
+        setState3(characterByID);
+        list.replace({
+          pathname: list.pathname,
           query: {
-            ...t,
+            ...value,
           },
         });
       }
     }
-  }, [query, sw, sv, e2, hostConfig.loginRequired]);
+  }, [query, state3, findCharacterByID, list, hostConfig.loginRequired]);
   React.useEffect(() => {
-    Object.entries(sZ).forEach(([e, t]) => {
-      document.body.style.setProperty(e, t);
+    Object.entries(record).forEach(([value, value3]) => {
+      document.body.style.setProperty(value, value3);
     });
-  }, [sZ]);
+  }, [record]);
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentTab]);
@@ -1407,21 +1494,21 @@ export function ChatWorkspace({ fatalError = false }) {
               !window.document.getElementById("headlessui-portal-root") &&
                 (licenseVerified || hostConfig?.managed
                   ? unsubscribe()
-                  : isOwnAppUrl(window.location.origin) && sp(true));
+                  : isOwnAppUrl(window.location.origin) && setIsOpen9(true));
             },
           }));
   }, [licenseVerified, hostConfig, registerHandler, unsubscribe]);
-  let ar = () => {
+  let callback14 = () => {
     [
       "https://setapp.typingcloud.com",
       "https://www.typingmind.com",
       "http://localhost:8151",
-    ].includes(window.location.origin) && tq(true);
+    ].includes(window.location.origin) && setIsOpen2(true);
   };
   React.useEffect(() => {
-    if (hostConfig.managed || hostConfig.hosted) return void e1(true);
+    if (hostConfig.managed || hostConfig.hosted) return void setFlag14(true);
     if (null !== licenseVerified) {
-      if (true === licenseVerified) return void e1(true);
+      if (true === licenseVerified) return void setFlag14(true);
       setTimeout(() => {
         let uRLSearchParams = new URLSearchParams(window.location.search);
         if (
@@ -1430,56 +1517,57 @@ export function ChatWorkspace({ fatalError = false }) {
           "#thankyou" === window.location.hash ||
           window.__STOP_LANDING_PAGE
         )
-          return void e1(true);
+          return void setFlag14(true);
         if ("#show-license" === window.location.hash) {
-          e1(true);
-          q(true);
+          setFlag14(true);
+          setFlag3(true);
         } else {
-          let e = () => {
-            let e = getOrAssignAbVariant(AB_LANDING_CTA_KEY);
-            tP(true);
+          let callback2 = () => {
+            let orAssignAbVariant = getOrAssignAbVariant(AB_LANDING_CTA_KEY);
+            setFlag22(true);
             trackVercelEvent("show-landing-page", {
-              [AB_LANDING_CTA_KEY]: e,
+              [AB_LANDING_CTA_KEY]: orAssignAbVariant,
             });
           };
           if (!(isOwnAppUrl(window.location.origin) && !resolveStoredLocale()))
-            return void e();
-          let t = detectBrowserLocale();
-          syncSiteLocaleCookie(t);
-          if (t === i18n.locale) return void e();
-          (0, LocalizationApi.f)(t)
+            return void callback2();
+          let detectBrowserLocaleResult = detectBrowserLocale();
+          syncSiteLocaleCookie(detectBrowserLocaleResult);
+          if (detectBrowserLocaleResult === i18n.locale)
+            return void callback2();
+          (0, LocalizationApi.f)(detectBrowserLocaleResult)
             .then(() => {
               document.documentElement.setAttribute("lang", i18n.locale);
             })
-            .finally(e);
+            .finally(callback2);
         }
       }, 500);
     }
   }, [hostConfig, licenseVerified]);
-  let al = React.useCallback(
-      async (e) => await chatStoreRef.current.getChatData(e),
+  let value18 = React.useCallback(
+      async (value) => await chatStoreRef.current.getChatData(value),
       [],
     ),
-    ao = () =>
+    callback15 = () =>
       !!new URLSearchParams(window.location.search).get("send-first-message"),
-    ad = React.useCallback(() => {
-      let { "send-first-message": e, ...t } = e2.query;
-      e2.push(
+    callback16 = React.useCallback(() => {
+      let { "send-first-message": value, ...value3 } = list.query;
+      list.push(
         {
-          pathname: e2.pathname,
-          query: t,
+          pathname: list.pathname,
+          query: value3,
         },
         void 0,
         {
           shallow: true,
         },
       );
-    }, [e2]),
-    ac = async (e) => {
-      setLastVerifiedToken(e);
-      setLicensePayload(await verifyLicenseToken(e));
+    }, [list]),
+    callback17 = async (lastVerifiedToken2) => {
+      setLastVerifiedToken(lastVerifiedToken2);
+      setLicensePayload(await verifyLicenseToken(lastVerifiedToken2));
     },
-    au = React.useCallback(async () => {
+    callback18 = React.useCallback(async () => {
       if (
         serverHostConfig?.managed === true &&
         !serverHostConfig?.requireLicenseKey &&
@@ -1493,10 +1581,10 @@ export function ChatWorkspace({ fatalError = false }) {
         return;
       }
       try {
-        let e = await verifyLicenseToken(
+        let licensePayload2 = await verifyLicenseToken(
           serverHostConfig?.licenseToken || lastVerifiedToken,
         );
-        setLicensePayload(e);
+        setLicensePayload(licensePayload2);
         setLicenseVerified(true);
         if (
           serverHostConfig?.managed === true &&
@@ -1504,13 +1592,13 @@ export function ChatWorkspace({ fatalError = false }) {
           user &&
           !serverHostConfig.licenseToken
         ) {
-          let t = e?.payload?.exp;
-          if (t) {
-            let e = Math.floor((t - Date.now() / 1e3) / 86400);
+          let exp = licensePayload2?.payload?.exp;
+          if (exp) {
+            let value = Math.floor((exp - Date.now() / 1e3) / 86400);
             console.warn(
-              `License verification failed. Current expiration date: ${e} days. `,
+              `License verification failed. Current expiration date: ${value} days. `,
             );
-            e < 3 && e7(true);
+            value < 3 && setFlag15(true);
           }
         }
       } catch (error) {
@@ -1521,7 +1609,7 @@ export function ChatWorkspace({ fatalError = false }) {
           serverHostConfig?.requireLicenseKey ||
           !user ||
           serverHostConfig.licenseToken ||
-          e7(true);
+          setFlag15(true);
       }
     }, [
       lastVerifiedToken,
@@ -1529,68 +1617,72 @@ export function ChatWorkspace({ fatalError = false }) {
       setLicensePayload,
       serverHostConfig,
       user,
-      e7,
+      setFlag15,
     ]),
-    am = React.useCallback(
-      async (e) => {
-        if (!e) {
+    callback19 = React.useCallback(
+      async (licenseKey42) => {
+        if (!licenseKey42) {
           setLicenseVerified(false);
           setLicensePayload(null);
           return;
         }
         try {
-          let t = await handleKeyAsNewDevice({
-            key: e,
+          let handleKeyAsNewDeviceResult = await handleKeyAsNewDevice({
+            key: licenseKey42,
           });
-          if (t.status >= 500 || 429 === t.status) return void (await au());
-          if (t.status >= 400) {
-            let e = await t.json();
-            setLicenseError(e);
-            if (e.limitReached) {
+          if (
+            handleKeyAsNewDeviceResult.status >= 500 ||
+            429 === handleKeyAsNewDeviceResult.status
+          )
+            return void (await callback18());
+          if (handleKeyAsNewDeviceResult.status >= 400) {
+            let data3 = await handleKeyAsNewDeviceResult.json();
+            setLicenseError(data3);
+            if (data3.limitReached) {
               setLicenseVerified(false);
               setLicensePayload(null);
               setTimeout(() => {
-                q(true);
+                setFlag3(true);
               }, 1e3);
-            } else if (e.deviceUnlinked) {
+            } else if (data3.deviceUnlinked) {
               setLicenseVerified(false);
               setLicensePayload(null);
               setLastVerifiedToken("");
               setTimeout(() => {
-                q(true);
+                setFlag3(true);
                 setLicenseKey4("");
                 getAppStorage().del("INSTANCE_ID");
               }, 1e3);
             } else {
-              console.error(e);
-              await au();
+              console.error(data3);
+              await callback18();
             }
             return;
           }
-          if (!t.ok) {
-            console.error(t);
-            await au();
+          if (!handleKeyAsNewDeviceResult.ok) {
+            console.error(handleKeyAsNewDeviceResult);
+            await callback18();
             return;
           }
-          let s = await t.json();
+          let data4 = await handleKeyAsNewDeviceResult.json();
           try {
-            let e = await verifyLicenseToken(s.token);
-            s.instanceID &&
-              (await getAppStorage().set("INSTANCE_ID", s.instanceID));
-            setLastVerifiedToken(s.token);
-            setLicensePayload(e);
+            let licensePayload2 = await verifyLicenseToken(data4.token);
+            data4.instanceID &&
+              (await getAppStorage().set("INSTANCE_ID", data4.instanceID));
+            setLastVerifiedToken(data4.token);
+            setLicensePayload(licensePayload2);
           } catch (error) {
             console.error(error);
             setLicenseVerified(false);
             return;
           }
-          setLicenseKey4(e);
+          setLicenseKey4(licenseKey42);
           setLicenseError(null);
           setLicenseVerified(true);
           return true;
         } catch (error) {
           console.error(error);
-          await au();
+          await callback18();
         }
       },
       [
@@ -1599,10 +1691,10 @@ export function ChatWorkspace({ fatalError = false }) {
         setLicensePayload,
         setLicenseKey4,
         setLastVerifiedToken,
-        au,
+        callback18,
       ],
     ),
-    ah = React.useRef(Date.now());
+    ref4 = React.useRef(Date.now());
   React.useEffect(() => {
     if (
       (serverHostConfig?.managed === true &&
@@ -1610,228 +1702,230 @@ export function ChatWorkspace({ fatalError = false }) {
       !licenseKey4
     )
       return;
-    let e = () => {
-        ah.current = Date.now();
-        am(licenseKey4);
+    let interval = () => {
+        ref4.current = Date.now();
+        callback19(licenseKey4);
       },
-      s = setInterval(e, 36e5),
-      a = () => {
-        let t = Date.now() - ah.current;
-        "visible" === document.visibilityState && t >= 6e5 && e();
+      setIntervalResult = setInterval(interval, 36e5),
+      handleVisibilitychange = () => {
+        let amount = Date.now() - ref4.current;
+        "visible" === document.visibilityState && amount >= 6e5 && interval();
       };
-    document.addEventListener("visibilitychange", a);
+    document.addEventListener("visibilitychange", handleVisibilitychange);
     return () => {
-      clearInterval(s);
-      document.removeEventListener("visibilitychange", a);
+      clearInterval(setIntervalResult);
+      document.removeEventListener("visibilitychange", handleVisibilitychange);
     };
   }, [
     licenseKey4,
-    am,
+    callback19,
     serverHostConfig?.managed,
     serverHostConfig?.requireLicenseKey,
   ]);
   React.useEffect(() => {
-    sX.current = () => {
-      !lastVerifiedToken && licenseKey4 && am(licenseKey4);
+    ref3.current = () => {
+      !lastVerifiedToken && licenseKey4 && callback19(licenseKey4);
     };
-  }, [lastVerifiedToken, licenseKey4, am]);
+  }, [lastVerifiedToken, licenseKey4, callback19]);
   React.useEffect(() => {
-    let e = {};
-    cloudTokenPayload?.user?.id && (e.id = cloudTokenPayload.user.id);
+    let record2 = {};
+    cloudTokenPayload?.user?.id && (record2.id = cloudTokenPayload.user.id);
     licensePayload?.payload?.licenseID &&
-      (e.licenseID = licensePayload.payload.licenseID);
-    Object.keys(e).length && setUser(e);
+      (record2.licenseID = licensePayload.payload.licenseID);
+    Object.keys(record2).length && setUser(record2);
   }, [licensePayload, cloudTokenPayload]);
   React.useEffect(() => {
-    requiresManagedProvider && cloudTokenPayload?.user && !user && sV(true);
+    requiresManagedProvider &&
+      cloudTokenPayload?.user &&
+      !user &&
+      setIsOpen13(true);
   }, [requiresManagedProvider, cloudTokenPayload, user]);
-  let ax = async () => {
+  let callback20 = async () => {
       requiresManagedProvider &&
         user &&
         ((await loadUser()) || window.location.reload());
     },
-    ap = React.useCallback(
-      (e, t, { replaceURL = true } = {}) => {
-        replaceURL && window.history.replaceState(t, void 0, "#chat=" + e.id);
-        setChatID(e.id);
+    callback21 = React.useCallback(
+      (value, value3, { replaceURL = true } = {}) => {
+        replaceURL &&
+          window.history.replaceState(value3, void 0, "#chat=" + value.id);
+        setChatID(value.id);
         setCurrentTab("chat");
-        setLastOpenedChatID(e.id);
-        b(e.title);
+        setLastOpenedChatID(value.id);
+        setText(value.title);
         setDefaultEdittingIndex(-1);
-        t?.search && setShouldScrollToMessage(Date.now());
+        value3?.search && setShouldScrollToMessage(Date.now());
       },
       [
         setChatID,
         setLastOpenedChatID,
-        b,
+        setText,
         setDefaultEdittingIndex,
         setShouldScrollToMessage,
       ],
     ),
-    af = React.useCallback(
-      async (e) => {
-        let t = await chatStoreRef.current.getChatData(chatID);
-        if (t?.folderID && !t.messages?.length) {
-          await ae(t.id, {
+    value19 = React.useCallback(
+      async (value) => {
+        let value3 = await chatStoreRef.current.getChatData(chatID);
+        if (value3?.folderID && !value3.messages?.length) {
+          await callback11(value3.id, {
             character: {
-              id: e.id,
-              title: e.title,
-              avatarURL: e.avatarURL,
+              id: value.id,
+              title: value.title,
+              avatarURL: value.avatarURL,
             },
             chatParams: null,
             updatedAt: new Date(),
             syncedAt: null,
           });
-          ap({
-            id: t.id,
-            title: t.chatTitle,
+          callback21({
+            id: value3.id,
+            title: value3.chatTitle,
           });
         } else
-          s6({
-            character: e,
+          handleNewChatRequested({
+            character: value,
           });
       },
-      [chatID, s6, ae, ap],
+      [chatID, handleNewChatRequested, callback11, callback21],
     );
   React.useEffect(() => {
     if (
       chats.length &&
-      !e$ &&
-      (eY(true), window.location.hash.startsWith("#chat="))
+      !flag12 &&
+      (setFlag12(true), window.location.hash.startsWith("#chat="))
     ) {
       let { chatId } = parseChatHash(window.location.href),
-        t = chats.find((t) => t.id === chatId);
-      t &&
-        ap(t, void 0, {
+        found = chats.find((chat) => chat.id === chatId);
+      found &&
+        callback21(found, void 0, {
           replaceURL: false,
         });
     }
-  }, [chats, e$, ap]);
-  let ag = React.useCallback(() => {
-      th(true);
+  }, [chats, flag12, callback21]);
+  let value20 = React.useCallback(() => {
+      setFlag18(true);
     }, []),
-    aj = React.useCallback(
-      async (e, t) => {
-        let s = eV.current[e];
-        s
-          ? s?.updateChatTitle(t)
-          : ae(e, {
-              chatTitle: t,
+    value21 = React.useCallback(
+      async (value, value3) => {
+        let value4 = ref.current[value];
+        value4
+          ? value4?.updateChatTitle(value3)
+          : callback11(value, {
+              chatTitle: value3,
               syncedAt: null,
             });
       },
-      [ae],
+      [callback11],
     ),
-    av = React.useCallback(
-      async (e, t) => {
-        sQ(
+    value22 = React.useCallback(
+      async (value, value3) => {
+        callback3(
           await chatStoreRef.current.bulkUpdateChatFields({
-            [e]: {
-              tags: t,
+            [value]: {
+              tags: value3,
               syncedAt: null,
             },
           }),
         );
         scheduleSync();
       },
-      [scheduleSync, sQ],
+      [scheduleSync, callback3],
     ),
-    aw = React.useCallback(() => {
-      sI(true);
+    value23 = React.useCallback(() => {
+      setIsOpen10(true);
     }, []),
-    ay = React.useCallback(() => {
-      th(true);
+    value24 = React.useCallback(() => {
+      setFlag18(true);
     }, []),
-    ak = React.useCallback(
-      async (e) => {
-        let t = e.id;
-        sQ(
+    value25 = React.useCallback(
+      async (value) => {
+        let id = value.id;
+        callback3(
           await chatStoreRef.current.bulkUpdateChatFields({
-            [t]: {
-              favoritedAt: e.favoritedAt ? null : new Date(),
+            [id]: {
+              favoritedAt: value.favoritedAt ? null : new Date(),
               syncedAt: null,
             },
           }),
         );
         scheduleSync();
       },
-      [scheduleSync, sQ],
+      [scheduleSync, callback3],
     ),
-    aN = React.useCallback(
-      async (e) => {
-        s0([e], false);
+    value26 = React.useCallback(
+      async (value) => {
+        callback4([value], false);
       },
-      [s0],
+      [callback4],
     ),
-    aC = React.useCallback(
-      async (e) => {
-        s0(e, false);
+    value27 = React.useCallback(
+      async (value) => {
+        callback4(value, false);
       },
-      [s0],
+      [callback4],
     ),
-    a_ = React.useCallback(
-      async (e) => {
-        s0([e], true);
+    value28 = React.useCallback(
+      async (value) => {
+        callback4([value], true);
       },
-      [s0],
+      [callback4],
     ),
-    aO = React.useCallback(() => {
-      let e = Math.floor((Date.now() - ea) / 1e3);
-      if (false === licenseVerified && e > 120) {
-        es(true);
-        en(Date.now());
+    callback22 = React.useCallback(() => {
+      let value = Math.floor((Date.now() - count2) / 1e3);
+      if (false === licenseVerified && value > 120) {
+        setFlag6(true);
+        setCount2(Date.now());
       }
-    }, [ea, licenseVerified]),
-    aL = React.useCallback(
-      (e) => {
-        e > 3 && aO();
-        if (ao() && e > 0) {
-          sS(true);
-          ad();
+    }, [count2, licenseVerified]),
+    value29 = React.useCallback(
+      (value) => {
+        value > 3 && callback22();
+        if (callback15() && value > 0) {
+          setFlag25(true);
+          callback16();
         }
       },
-      [ad, aO],
+      [callback16, callback22],
     ),
-    aM = () => {
-      eS(true);
+    helper = () => {
+      setFlag8(true);
     },
-    aI = (e) => {
-      let t = Object.values(shareTypes).includes(e);
-      setInitialType(t ? e : null);
-      t && ee((e) => e + 1);
-      Y(true);
+    handleOpenManageSharedLinks = (value) => {
+      let value3 = Object.values(shareTypes).includes(value);
+      setInitialType(value3 ? value : null);
+      value3 && setCount((previousCount) => previousCount + 1);
+      setFlag5(true);
     },
-    aA = React.useCallback((e) => {
-      setChatID2(e);
+    value30 = React.useCallback((chatID22) => {
+      setChatID2(chatID22);
     }, []),
-    aP = React.useCallback(
-      async (e) => {
-        let s = {
+    handleExportChats = React.useCallback(
+      async (value) => {
+        let value3 = {
           data: {
-            chats: await chatStoreRef.current.getChatsByIDs(e),
+            chats: await chatStoreRef.current.getChatsByIDs(value),
           },
         };
         if (IS_TYPINGMIND_MAC_APP) {
-          let e = i18n._({
+          let value4 = i18n._({
             id: "N1xAiY",
           });
           try {
-            toast((t) => (
+            toast((value5) => (
               <div className="flex items-center justify-between gap-2 text-red-500 font-semibold">
-                <span className="text-sm">
+                <SmallText>
                   <Trans id="p6dT0Z" />
-                </span>
-                <button
-                  data-element-id="export-copy-json-button"
-                  className="whitespace-nowrap inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+                </SmallText>
+                <ExportCopyJsonButton
                   onClick={() => {
-                    navigator.clipboard.writeText(JSON.stringify(s));
-                    toast.dismiss(t.id);
-                    toast.success(e);
+                    navigator.clipboard.writeText(JSON.stringify(value3));
+                    toast.dismiss(value5.id);
+                    toast.success(value4);
                   }}
                 >
                   <Trans id="kjMqSj" />
-                </button>
+                </ExportCopyJsonButton>
               </div>
             ));
           } catch (error) {
@@ -1843,82 +1937,86 @@ export function ChatWorkspace({ fatalError = false }) {
           }
         } else {
           let date = new Date(),
-            a =
+            text4 =
               serverHostConfig?.displayBrand === "TypingMind" ||
               serverHostConfig?.displayBrand === "Typing Mind"
                 ? "_typingmind"
                 : serverHostConfig?.subdomain
                   ? "_" + serverHostConfig?.subdomain
                   : "",
-            n = `${format(date, "yyyyMMdd_HHmmss")}${a}_chats.json`,
-            i = new Blob([JSON.stringify(s)], {
+            text5 = `${format(date, "yyyyMMdd_HHmmss")}${text4}_chats.json`,
+            blob = new Blob([JSON.stringify(value3)], {
               type: "application/json",
             }),
-            r = URL.createObjectURL(i),
-            l = document.createElement("a");
-          l.setAttribute("href", r);
-          l.setAttribute("download", n);
-          document.body.appendChild(l);
-          l.click();
-          l.remove();
-          URL.revokeObjectURL(r);
+            objectUrl = URL.createObjectURL(blob),
+            element = document.createElement("a");
+          element.setAttribute("href", objectUrl);
+          element.setAttribute("download", text5);
+          document.body.appendChild(element);
+          element.click();
+          element.remove();
+          URL.revokeObjectURL(objectUrl);
         }
       },
       [serverHostConfig],
     ),
-    aE = React.useCallback(
-      async (e, t) => await chatStoreRef.current.searchChats(e, t),
+    value31 = React.useCallback(
+      async (value, value3) =>
+        await chatStoreRef.current.searchChats(value, value3),
       [],
     ),
-    aT = React.useCallback(() => {
-      eE(true);
+    value32 = React.useCallback(() => {
+      setFlag10(true);
     }, []),
-    aD = React.useCallback((e) => {
-      if (e) {
-        tL(true);
-        setPlugin(e);
-      } else s3("plugins");
+    value33 = React.useCallback((plugin2) => {
+      if (plugin2) {
+        setIsOpen(true);
+        setPlugin(plugin2);
+      } else callback8("plugins");
     }, []),
-    aU = React.useCallback(
-      async (e, t) => {
-        sQ(
+    value34 = React.useCallback(
+      async (items, value) => {
+        callback3(
           await chatStoreRef.current.bulkUpdateChatFields(
-            e.reduce((e, s) => {
-              e[s] = {
-                folderID: t,
+            items.reduce((accumulator, item) => {
+              accumulator[item] = {
+                folderID: value,
                 updatedAt: new Date(),
                 syncedAt: null,
               };
-              return e;
+              return accumulator;
             }, {}),
           ),
         );
         scheduleSync();
       },
-      [scheduleSync, sQ],
+      [scheduleSync, callback3],
     ),
-    aR = React.useCallback(
-      (e) => !!hostConfig.managed || hasPlanFeature(e, licensePayload),
+    value35 = React.useCallback(
+      (value) => !!hostConfig.managed || hasPlanFeature(value, licensePayload),
       [licensePayload, hostConfig],
     ),
-    az = hostConfig.defaultCharacterID
-      ? t9.find((e) => e.id === hostConfig.defaultCharacterID)
+    value36 = hostConfig.defaultCharacterID
+      ? items2.find((item) => item.id === hostConfig.defaultCharacterID)
       : void 0,
-    aF = isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures),
-    aB = React.useMemo(
+    isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "showWorkspaceBar",
+      hostConfig.chatFeatures,
+    ),
+    value37 = React.useMemo(
       () => ({
         serverHostConfig,
         licensePayload,
-        userCanUse: aR,
+        userCanUse: value35,
         lastVerifiedToken,
         userDataStoreRef: chatStoreRef,
-        decryptPassword: t5,
+        decryptPassword: text3,
       }),
-      [serverHostConfig, licensePayload, aR, lastVerifiedToken, t5],
+      [serverHostConfig, licensePayload, value35, lastVerifiedToken, text3],
     );
   if (fatalError) return <ReloadAfterDelay />;
   if (hostConfig.externalAuthError) {
-    let e =
+    let type =
       hostConfig.externalAuthConfig?.type ||
       i18n._({
         id: "rtir7c",
@@ -1926,16 +2024,16 @@ export function ChatWorkspace({ fatalError = false }) {
     return (
       <div className="flex items-center justify-center p-4 min-h-screen bg-[#f2edeb] flex-col gap-2">
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
-          <div className="flex items-center justify-center gap-2">
+          <RowCentered2>
             <img src="/assets/setapp-logo-vector.svg" className="h-48" />
-          </div>
+          </RowCentered2>
         ) : null}
         <div className="font-semibold text-gray-500 text-center tracking-wide">
           <span>
             <Trans
               id="mX4AEN"
               values={{
-                externalAuthType: e,
+                externalAuthType: type,
               }}
             />
           </span>
@@ -1983,10 +2081,10 @@ export function ChatWorkspace({ fatalError = false }) {
               <Trans id="M1bUR8" />
             </div>
             <div className="flex items-center justify-center gap-2 flex-wrap">
-              <button
+              <PrimaryButtonLarge
                 data-element-id="setapp-reload-button"
-                onClick={(e) => {
-                  e.currentTarget.disabled = true;
+                onClick={(event) => {
+                  event.currentTarget.disabled = true;
                   setTimeout(() => {
                     window.webkit?.messageHandlers?.TypingMindMacApp?.postMessage(
                       "SETAPP_FORCE_RELOAD",
@@ -1999,16 +2097,14 @@ export function ChatWorkspace({ fatalError = false }) {
                   }, 100);
                 }}
                 type="submit"
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
               >
                 <span>
                   <Trans id="SkV4Zk" />
                 </span>
-              </button>
-              <button
-                data-element-id="setapp-continue-without-models-button"
-                onClick={(e) => {
-                  e.currentTarget.disabled = true;
+              </PrimaryButtonLarge>
+              <SetappContinueWithoutModelsButton
+                onClick={(event) => {
+                  event.currentTarget.disabled = true;
                   setTimeout(() => {
                     let uRL = new URL(window.location.href);
                     uRL.searchParams.set("fallbackAnonymous", "1");
@@ -2016,26 +2112,24 @@ export function ChatWorkspace({ fatalError = false }) {
                   }, 100);
                 }}
                 type="submit"
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-gray-800 bg-gray-50 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-300 disabled:text-gray-500 gap-2"
               >
                 <span>
                   <Trans id="2DF-3B" />
                 </span>
-              </button>
+              </SetappContinueWithoutModelsButton>
             </div>
           </div>
         ) : null}
       </div>
     );
   }
-  if (ty)
+  if (flag19)
     return (
       <div className="flex items-center justify-center p-6 min-h-screen bg-gray-100 flex-col gap-4">
         <div className="font-medium text-center text-gray-700">
           <Trans id="F7-g6U" />
         </div>
-        <button
-          data-element-id="embed-open-popup-button"
+        <EmbedOpenPopupButton
           onClick={() => {
             window.open(
               window.location.href,
@@ -2043,22 +2137,19 @@ export function ChatWorkspace({ fatalError = false }) {
               `width=${window.innerWidth},height=${window.innerHeight}`,
             );
           }}
-          className="font-medium text-center text-blue-500 hover:underline text-sm"
         >
           <Trans id="EItKmT" />
-        </button>
-        <button
-          data-element-id="embed-open-tab-button"
+        </EmbedOpenPopupButton>
+        <EmbedOpenTabButton
           onClick={() => {
             window.open(window.location.href, "_blank");
           }}
-          className="font-medium text-center text-blue-500 hover:underline text-sm"
         >
           <Trans id="3b_hU4" />
-        </button>
+        </EmbedOpenTabButton>
       </div>
     );
-  if (tN) {
+  if (flag20) {
     let { protocol, hostname } = window.location;
     return (
       <div className="flex items-center justify-center p-6 min-h-screen bg-gray-100 flex-col gap-4">
@@ -2111,12 +2202,12 @@ export function ChatWorkspace({ fatalError = false }) {
       ) : null}
     </ReactJsxRuntime.Fragment>
   ) : (
-    <ChatRuntimeContextProvider value={aB}>
+    <ChatRuntimeContextProvider value={value37}>
       <InitialContextErrorDialogView
-        findCharacterByID={sv}
-        userCharactersLoaded={null !== t7}
+        findCharacterByID={findCharacterByID}
+        userCharactersLoaded={null !== value10}
         onInitialSystemMessageLoaded={setInitialChatSystemMessage}
-        onNewChatRequested={s6}
+        onNewChatRequested={handleNewChatRequested}
       />
       <noscript>
         <DescriptionIntroView />
@@ -2124,132 +2215,132 @@ export function ChatWorkspace({ fatalError = false }) {
       {renderWorkspaceLayout({
         hostConfig,
         showNotification,
-        m,
+        m: text,
         currentTab,
-        aF,
-        c,
-        s6,
-        s3,
+        aF: isChatFeatureEnabledResult,
+        c: flag,
+        s6: handleNewChatRequested,
+        s3: callback8,
         chatID,
-        ex,
-        so,
-        tD,
-        z,
+        ex: setFlag7,
+        so: setIsOpen7,
+        tD: setState2,
+        z: setFlag2,
         licensePayload,
-        ss,
-        sn,
+        ss: setIsOpen4,
+        sn: setIsOpen5,
         hasValidActiveProvider,
-        az,
-        tU,
+        az: value36,
+        tU: value8,
         chats,
-        eH,
-        aE,
-        aU,
+        eH: value2,
+        aE: value31,
+        aU: value34,
         chatsLoaded,
-        a_,
-        s8,
-        aN,
-        aC,
-        s9,
-        aj,
-        av,
-        ai,
-        s7,
-        ap,
-        ak,
+        a_: value28,
+        s8: callback10,
+        aN: value26,
+        aC: value27,
+        s9: callback9,
+        aj: value21,
+        av: value22,
+        ai: value17,
+        s7: value14,
+        ap: callback21,
+        ak: value25,
         globalLoading,
-        ay,
-        aP,
-        eM,
+        ay: value24,
+        aP: handleExportChats,
+        eM: setFlag9,
         licenseVerified,
         setCurrentOpenProjectSettingsPopup,
-        aA,
-        s$,
+        aA: value30,
+        s$: isMissing2,
         viewArchivedChats,
         setViewArchivedChats,
         cloudTokenPayload,
-        aw,
-        sv,
-        e6,
+        aw: value23,
+        sv: findCharacterByID,
+        e6: flag15,
         a: chatStoreRef,
         t: serverHostConfig,
         shouldScrollToMessage,
-        sw,
-        al,
+        sw: state3,
+        al: value18,
         lastVerifiedToken,
-        aM,
-        aL,
-        s5,
-        s4,
+        aM: helper,
+        aL: value29,
+        s5: value13,
+        s4: callback7,
         r: requiresManagedProvider,
         setShowNotification,
         defaultEdittingIndex,
         user,
-        eV,
-        ae,
+        eV: ref,
+        ae: callback11,
         i: getChatController,
         createGenerator,
         getModelInfo,
-        sJ,
+        sJ: value12,
         n: chatControllersRef,
-        b,
+        b: setText,
         setGlobalLoading,
-        aT,
-        ag,
-        aD,
-        aa,
-        aI,
+        aT: value32,
+        ag: value20,
+        aD: value33,
+        aa: value15,
+        aI: handleOpenManageSharedLinks,
         showFirstMsgTooltip,
         setShowFirstMsgTooltip,
         initialChatSystemMessage,
-        sT,
-        an,
+        sT: setIsOpen11,
+        an: value16,
         setData,
-        af,
+        af: value19,
         setCharacter,
-        G,
-        K,
+        G: flag4,
+        K: setFlag4,
         setData2,
-        tO,
+        tO: setFlag21,
         licenseError,
-        am,
-        s1,
-        e2,
-        sO,
-        sS,
-        tA,
-        tP,
-        e1,
-        sr,
-        q,
-        I,
-        B,
-        et,
-        es,
-        V,
-        Y,
+        am: callback19,
+        s1: callback5,
+        e2: list,
+        sO: flag25,
+        sS: setFlag25,
+        tA: flag22,
+        tP: setFlag22,
+        e1: setFlag14,
+        sr: setIsOpen6,
+        q: setFlag3,
+        I: flag2,
+        B: flag3,
+        et: flag6,
+        es: setFlag6,
+        V: flag5,
+        Y: setFlag5,
         initialType,
-        Q,
+        Q: count,
         data2,
-        eh,
+        eh: flag7,
         data,
-        eP,
-        eE,
-        eL,
-        t4,
-        eO,
-        eS,
+        eP: flag10,
+        eE: setFlag10,
+        eL: flag9,
+        t4: setText3,
+        eO: flag8,
+        eS: setFlag8,
         initialGithubUrl,
-        e0,
+        e0: flag14,
         setInitialGithubUrl,
-        tl,
-        eJ,
-        eZ,
-        eT,
-        eU,
-        tm,
-        th,
-        t_,
+        tl: text2,
+        eJ: flag13,
+        eZ: setFlag13,
+        eT: flag11,
+        eU: setFlag11,
+        tm: flag18,
+        th: setFlag18,
+        t_: flag21,
       })}
       {hostConfig.customCode?.bodyCode ? (
         <div
@@ -2258,35 +2349,37 @@ export function ChatWorkspace({ fatalError = false }) {
           }}
         />
       ) : null}
-      <button
-        data-element-id="nav-buy-button"
+      <NavBuyButton
         type="button"
         id="nav-buy-button"
-        className="hidden"
         onClick={() => {
-          z(true);
+          setFlag2(true);
         }}
       >
         <Trans id="nUFPp3" />
-      </button>
-      <PluginsDialogView open={tS} setOpen={tL} plugin={plugin} />
+      </NavBuyButton>
+      <PluginsDialogView open={isOpen} setOpen={setIsOpen} plugin={plugin} />
       {serverHostConfig?.managed ? (
         <AccountDialogView
-          target={t2 ? null : tT}
-          setTarget={tD}
+          target={isOpen3 ? null : state2}
+          setTarget={setState2}
           opensAfterLogin={true}
         />
       ) : null}
-      <BackupReminder open={tB} setOpen={tq} setOpenBackupSync={ex} />
+      <BackupReminder
+        open={isOpen2}
+        setOpen={setIsOpen2}
+        setOpenBackupSync={setFlag7}
+      />
       <AppDialog
         data-element-id="fork-chat-dialog"
-        open={sU}
+        open={isOpen12}
         setOpen={() => {}}
         wide={true}
         showCloseButton={false}
       >
         <div className="text-center">
-          {sz ? (
+          {state4 ? (
             <ReactJsxRuntime.Fragment>
               <div className="text-xl font-semibold mb-4 text-center">
                 <Trans id="jlkjMY" />
@@ -2305,8 +2398,8 @@ export function ChatWorkspace({ fatalError = false }) {
                   type="button"
                   theme="slate"
                   onClick={() => {
-                    sR(false);
-                    sF(null);
+                    setIsOpen12(false);
+                    setState4(null);
                   }}
                 >
                   <Trans id="yz7wBu" />
@@ -2334,14 +2427,14 @@ export function ChatWorkspace({ fatalError = false }) {
         </div>
       </AppDialog>
       <FirstSyncDialogView
-        open={tH && user?.externalUserID !== "anonymous" && !t2}
-        onClose={() => tG(false)}
+        open={flag23 && user?.externalUserID !== "anonymous" && !isOpen3}
+        onClose={() => setFlag23(false)}
         onPutToBackground={() => {
-          tG(false);
+          setFlag23(false);
           setSyncInitiatedOnDevice(true);
         }}
       />
-      <FirstSyncScreenView open={t2} />
+      <FirstSyncScreenView open={isOpen3} />
       <Tooltip
         className="hidden sm:block"
         id="global"
@@ -2363,39 +2456,39 @@ export function ChatWorkspace({ fatalError = false }) {
           character={character}
           onOpenManageSharedLinks={() => {
             setCharacter(null);
-            aI();
+            handleOpenManageSharedLinks();
           }}
-          showManageSharedLinks={!!aI}
+          showManageSharedLinks={!!handleOpenManageSharedLinks}
         />
       </AppDialog>
       <AppDialog
         data-element-id="support-dialog"
-        open={st}
-        setOpen={ss}
+        open={isOpen4}
+        setOpen={setIsOpen4}
         wide={true}
       >
         <FeedbackSupportItemView />
       </AppDialog>
       <AppDialog
         data-element-id="api-keys-dialog"
-        open={sa}
-        setOpen={sn}
+        open={isOpen5}
+        setOpen={setIsOpen5}
         showCloseButton={false}
         wide2={true}
       >
-        <h2 className="text-center text-xl font-bold">
+        <CenteredHeading>
           <Trans id="faXgrj" />
-        </h2>
+        </CenteredHeading>
         <ProviderSettings
           isAPIKeyOptional={hostConfig?.isAPIKeyOptional}
           onCompleted={() => {
-            sn(false);
+            setIsOpen5(false);
           }}
         />
       </AppDialog>
       <AppDialog
         data-element-id="data-mode-dialog"
-        open={si}
+        open={isOpen6}
         setOpen={() => {}}
         showCloseButton={false}
         wide2={true}
@@ -2405,10 +2498,10 @@ export function ChatWorkspace({ fatalError = false }) {
           licensePayload={licensePayload}
           savedLicenseKey={licenseKey4}
           onLocalOnlyModeConfirmed={() => {
-            sr(false);
+            setIsOpen6(false);
           }}
           onCloudSyncDone={() => {
-            sr(false);
+            setIsOpen6(false);
             loadCloudSyncTokenFromCookie();
             scheduleSync();
           }}
@@ -2416,8 +2509,8 @@ export function ChatWorkspace({ fatalError = false }) {
       </AppDialog>
       <AppDialog
         data-element-id="cloud-login-dialog"
-        open={sl}
-        setOpen={so}
+        open={isOpen7}
+        setOpen={setIsOpen7}
         showCloseButton={false}
         max={true}
         padding={false}
@@ -2458,23 +2551,21 @@ export function ChatWorkspace({ fatalError = false }) {
                 </div>
               </div>
               <div className="text-xs opacity-50">
-                <a
+                <UnderlineLink
                   data-element-id="cloud-login-privacy-link"
                   target="_blank"
                   href="/privacy"
-                  className="hover:underline"
                 >
                   <Trans id="LcET2C" />
-                </a>
+                </UnderlineLink>
                 {" | "}
-                <a
+                <UnderlineLink
                   data-element-id="cloud-login-terms-link"
                   target="_blank"
                   href="/terms"
-                  className="hover:underline"
                 >
                   <Trans id="xowcRf" />
-                </a>
+                </UnderlineLink>
               </div>
             </div>
           </div>
@@ -2482,7 +2573,7 @@ export function ChatWorkspace({ fatalError = false }) {
             <CloudLoginForm
               defaultEmail={licensePayload?.payload?.email}
               onLoggedIn={() => {
-                so(false);
+                setIsOpen7(false);
                 loadCloudSyncTokenFromCookie();
                 scheduleSync({
                   debounceMs: 200,
@@ -2501,44 +2592,48 @@ export function ChatWorkspace({ fatalError = false }) {
         />
       ) : null}
       <ImportAgentsDialog
-        open={su}
-        setOpen={sm}
-        selectCharacter={(e) =>
-          s6({
-            character: e,
+        open={isOpen8}
+        setOpen={setIsOpen8}
+        selectCharacter={(value) =>
+          handleNewChatRequested({
+            character: value,
           })
         }
       />
       <OauthCallbackDialogView />
-      <ExitIntentDialogView open={sh} setOpen={sp} setOpenBuy={z} />
+      <ExitIntentDialogView
+        open={isOpen9}
+        setOpen={setIsOpen9}
+        setOpenBuy={setFlag2}
+      />
       <ShareChatDialogView
         chatID={chatID2}
         open={!!chatID2}
         setOpen={() => setChatID2(null)}
-        onOpenManageSharedLinks={aI}
+        onOpenManageSharedLinks={handleOpenManageSharedLinks}
       />
       <UnsyncedChatsDialog
-        open={sM}
-        setOpen={sI}
-        onChatSelected={(e) => {
-          s3("chat");
-          ap(e);
+        open={isOpen10}
+        setOpen={setIsOpen10}
+        onChatSelected={(event) => {
+          callback8("chat");
+          callback21(event);
         }}
-        onExportChats={aP}
+        onExportChats={handleExportChats}
       />
       <KbWelcomeDialogView
-        open={sE}
-        setOpen={sT}
-        onGotoKBClicked={() => s3("files")}
+        open={isOpen11}
+        setOpen={setIsOpen11}
+        onGotoKBClicked={() => callback8("files")}
       />
       <SyncErrorDialogView
         onOpenSync={() => {
-          ex(true);
+          setFlag7(true);
         }}
       />
       {requiresManagedProvider ? (
         <AdminSessionExpiredDialogView
-          open={sK}
+          open={isOpen13}
           setOpen={() => {}}
           email={cloudTokenPayload?.user?.email}
         />

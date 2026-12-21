@@ -15,6 +15,7 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { OptionMenuButton } from "../components/buttons/MenuButtons.jsx";
 export function ChatTitleMenuContainerView({
   chatTitle,
   onEditChatTitle,
@@ -22,8 +23,8 @@ export function ChatTitleMenuContainerView({
   onShareChat,
   onExportChat,
 }) {
-  let i = useChatRuntimeContext(),
-    r = i.serverHostConfig?.chatFeatures;
+  let chatRuntimeContext = useChatRuntimeContext(),
+    chatFeatures = chatRuntimeContext.serverHostConfig?.chatFeatures;
   return (
     <Menu
       as="div"
@@ -61,54 +62,51 @@ export function ChatTitleMenuContainerView({
           className="flex flex-col justify-center w-52 mt-1 z-50 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] absolute top-full rounded-xl bg-white shadow-lg focus:outline-none"
         >
           <MenuItem>
-            <button
+            <OptionMenuButton
               data-element-id="chat-title-edit-menu-item"
               onClick={() => {
                 onEditChatTitle?.();
               }}
-              className="text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"
             >
               <EditPencilIcon className="w-[18px] h-[18px]" />
               <span>
                 <Trans id="ZBdbv9" />
               </span>
-            </button>
+            </OptionMenuButton>
           </MenuItem>
-          {isChatFeatureEnabled("actionButtons.share", r) ? (
+          {isChatFeatureEnabled("actionButtons.share", chatFeatures) ? (
             <MenuItem>
-              <button
+              <OptionMenuButton
                 data-element-id="chat-title-share-menu-item"
                 onClick={() => {
                   onShareChat?.();
                 }}
-                className="text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"
               >
                 <ShareIcon className="w-[18px] h-[18px]" />
                 <span>
                   <Trans id="Z8lGw6" />
                 </span>
-              </button>
+              </OptionMenuButton>
             </MenuItem>
           ) : null}
           <MenuItem>
-            <button
+            <OptionMenuButton
               data-element-id="chat-title-export-menu-item"
               onClick={() => {
                 onExportChat?.();
               }}
-              className="text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"
             >
               <DocumentExportIcon className="w-[18px] h-[18px]" />
               <span>
                 <Trans id="GS-Mus" />
               </span>
-            </button>
+            </OptionMenuButton>
           </MenuItem>
           <div className="my-2 border-t border-slate-200 dark:border-slate-700" />
           <MenuItem as="div">
             <ConfirmationButton
               data-element-id="chat-title-delete-menu-item"
-              onConfirmed={(e) => {
+              onConfirmed={(event) => {
                 onDeleteChat?.();
               }}
               className="text-red-600 dark:text-red-400 text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"

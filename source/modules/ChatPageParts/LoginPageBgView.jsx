@@ -8,21 +8,20 @@ import { MathRenderer } from "../MathRenderer.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
+import { LoginContainer } from "../components/layout/LoginContainer.jsx";
+import { LoginMessage } from "../components/layout/LoginMessage.jsx";
 export function LoginPageBgView({ hostConfig }) {
-  let t = hostConfig?.metadata?.loginMessage,
-    s = t?.trim()?.length > 0;
+  let loginMessage = hostConfig?.metadata?.loginMessage,
+    matches = loginMessage?.trim()?.length > 0;
   return (
     <div
       data-element-id="login-page-bg"
       className={joinClassNames(
-        s ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex",
+        matches ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex",
         "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto",
       )}
     >
-      <div
-        data-element-id="login-container"
-        className="antialiased w-full max-w-md m-auto bg-white dark:bg-white/5 p-6 sm:p-8 rounded-2xl"
-      >
+      <LoginContainer>
         <div className="text-center mb-6">
           <div className="mb-4 inline-flex items-center gap-x-2 rounded-lg">
             <img
@@ -42,7 +41,7 @@ export function LoginPageBgView({ hostConfig }) {
             window.location.reload();
           }}
         />
-      </div>
+      </LoginContainer>
       <Tooltip
         id="global"
         style={{
@@ -50,10 +49,8 @@ export function LoginPageBgView({ hostConfig }) {
           maxWidth: 280,
         }}
       />
-      {s ? (
-        <div
-          data-element-id="login-message"
-          className="grid place-items-center md:overflow-y-auto max-w-full px-2 md:px-10"
+      {matches ? (
+        <LoginMessage
           style={{
             msOverflowStyle: "none",
             scrollbarWidth: "none",
@@ -66,10 +63,10 @@ export function LoginPageBgView({ hostConfig }) {
               rehypePlugins={REHYPE_PLUGINS}
               components={MARKDOWN_COMPONENTS}
             >
-              {t}
+              {loginMessage}
             </MathRenderer>
           </div>
-        </div>
+        </LoginMessage>
       ) : null}
     </div>
   );

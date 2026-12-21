@@ -20,6 +20,10 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
+import { Column2, Column4 } from "../components/layout/Column.jsx";
+import { ModelSettingsSystemInstructionResetButton } from "../components/buttons/ModelSettingsSystemInstructionResetButton.jsx";
+import { NewSystemInstruction } from "../components/forms/NewSystemInstruction.jsx";
+import { RowEnd2 } from "../components/layout/Row.jsx";
 export function NewSystemInstructionView() {
   let [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
     [defaultSystemMessage, setDefaultSystemMessage] =
@@ -27,68 +31,69 @@ export function NewSystemInstructionView() {
     [streaming, setStreaming] = useStreaming(true),
     { defaultModelParameters, setDefaultModelParameters } =
       DefaultModelParametersHook(),
-    [u, x] = React.useState(defaultSystemMessage),
+    [value, setValue] = React.useState(defaultSystemMessage),
     serverHostConfig = useChatRuntimeContext().serverHostConfig,
-    f = isChatFeatureEnabled("systemMessage", serverHostConfig?.chatFeatures),
-    j = isChatFeatureEnabled(
+    isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "systemMessage",
+      serverHostConfig?.chatFeatures,
+    ),
+    isChatFeatureEnabledResult2 = isChatFeatureEnabled(
       "modelParametersSettings",
       serverHostConfig?.chatFeatures,
     ),
     { installedModels } = InstalledModelsHook(),
-    v = Array.isArray(defaultModel),
-    y = v ? defaultModel[0] : defaultModel;
+    value2 = Array.isArray(defaultModel),
+    model = value2 ? defaultModel[0] : defaultModel;
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
+    <Column4>
+      <Column2>
         <p className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
-          {v ? <Trans id="r_OXi2" /> : <Trans id="OtTlfU" />}
+          {value2 ? <Trans id="r_OXi2" /> : <Trans id="OtTlfU" />}
         </p>
         <div className="max-w-md w-full">
           <ModelSelector
-            model={y}
-            setModel={(t) => {
+            model={model}
+            setModel={(value3) => {
               setDefaultModel(
-                v ? [t, ...defaultModel.filter((e) => e !== t)] : t,
+                value2
+                  ? [value3, ...defaultModel.filter((item) => item !== value3)]
+                  : value3,
               );
             }}
             allModels={installedModels}
           />
         </div>
-      </div>
-      {f ? (
-        <div className="flex flex-col gap-2">
+      </Column2>
+      {isChatFeatureEnabledResult ? (
+        <Column2>
           <div className="flex items-center justify-between flex-wrap">
             <div className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
               <Trans id="WUMeSt" />{" "}
-              <button
-                data-element-id="model-settings-system-instruction-reset-button"
-                onClick={() => x(defaultSystemPrompt)}
-                className="text-blue-600 dark:text-blue-500 hover:underline text-xs"
+              <ModelSettingsSystemInstructionResetButton
+                onClick={() => setValue(defaultSystemPrompt)}
               >
                 (<Trans id="L-rMC9" />)
-              </button>
+              </ModelSettingsSystemInstructionResetButton>
             </div>
-            {u !== defaultSystemMessage ? (
+            {value !== defaultSystemMessage ? (
               <div className="text-xs text-orange-600 dark:text-orange-500">
                 <Trans id="TKppIR" />
               </div>
             ) : null}
           </div>
-          <textarea
-            data-element-id="new-system-instruction"
+          <NewSystemInstruction
             placeholder={i18n._({
               id: "rHUldn",
             })}
-            className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none w-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2.5 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base sm:text-sm font-normal leading-normal"
-            value={u}
+            value={value}
             rows={3}
-            onChange={(e) => x(e.target.value)}
+            onChange={(event) => setValue(event.target.value)}
           />
-          {u !== defaultSystemMessage ? (
-            <div className="flex items-center justify-end gap-2">
+          {value !== defaultSystemMessage ? (
+            <RowEnd2>
               <ConfirmationButton
                 data-element-id="model-settings-system-instruction-revert-button"
-                onConfirmed={() => x(defaultSystemMessage)}
+                onConfirmed={() => setValue(defaultSystemMessage)}
                 className="text-sm sm:text-base whitespace-nowrap antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
                 confirmText={() => (
                   <span
@@ -107,15 +112,15 @@ export function NewSystemInstructionView() {
               </ConfirmationButton>
               <ThemedButton
                 data-element-id="model-settings-system-instruction-save-button"
-                onClick={() => setDefaultSystemMessage(u)}
+                onClick={() => setDefaultSystemMessage(value)}
                 size="size10"
                 theme="slate"
               >
                 <Trans id="tfDRzk" />
               </ThemedButton>
-            </div>
+            </RowEnd2>
           ) : null}
-        </div>
+        </Column2>
       ) : null}
       <ConfigurableToggleSwitch
         data-element-id="model-settings-streaming-toggle"
@@ -129,20 +134,20 @@ export function NewSystemInstructionView() {
         enabled={streaming}
         setEnabled={setStreaming}
       />
-      {j ? (
+      {isChatFeatureEnabledResult2 ? (
         <div className="text-sm pb-6">
           <ModelParametersEditor
             modelParameters={defaultModelParameters}
-            onPatchModelParameters={(e) =>
-              setDefaultModelParameters((t) => ({
-                ...t,
-                ...e,
+            onPatchModelParameters={(event) =>
+              setDefaultModelParameters((previousDefaultModelParameters) => ({
+                ...previousDefaultModelParameters,
+                ...event,
               }))
             }
             supportedParameters={parameterGroups.global}
           />
         </div>
       ) : null}
-    </div>
+    </Column4>
   );
 }

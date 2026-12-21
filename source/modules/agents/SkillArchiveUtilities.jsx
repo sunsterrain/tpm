@@ -25,63 +25,63 @@ import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
 import { UserMcpConnectionsHook } from "../plugins/UserMcpConnectionsHook.jsx";
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
-let indexResourcesFromZipBlob = async (e) => {
-  if (!e || "function" != typeof e.arrayBuffer)
+let indexResourcesFromZipBlob = async (value) => {
+  if (!value || "function" != typeof value.arrayBuffer)
     throw Error("indexResourcesFromZipBlob: expected a Blob.");
-  let t = await loadJSZip(),
-    r = await t.loadAsync(await e.arrayBuffer()),
-    n = [];
-  r.forEach((e, t) => {
-    t.dir ||
-      n.push({
-        relPath: e,
-        entry: t,
+  let jSZip = await loadJSZip(),
+    items = await jSZip.loadAsync(await value.arrayBuffer()),
+    items2 = [];
+  items.forEach((item, index) => {
+    index.dir ||
+      items2.push({
+        relPath: item,
+        entry: index,
       });
   });
-  let l = await Promise.all(
-    n.map(async ({ relPath, entry }) => {
-      let r = await entry.async("uint8array");
+  let items3 = await Promise.all(
+    items2.map(async ({ relPath, entry }) => {
+      let value2 = await entry.async("uint8array");
       return {
         path: relPath,
         mimeType: getMimeTypeForPath(relPath),
-        size: r.byteLength,
+        size: value2.byteLength,
       };
     }),
   );
-  l.sort((e, t) => e.path.localeCompare(t.path));
-  return l;
+  items3.sort((left, right) => left.path.localeCompare(right.path));
+  return items3;
 };
-let readSkillZip = async (e) => {
-  let t;
-  if (!e || "function" != typeof e.arrayBuffer)
+let readSkillZip = async (value) => {
+  let items;
+  if (!value || "function" != typeof value.arrayBuffer)
     throw Error("Please select a .zip file.");
-  let r = await loadJSZip();
+  let jSZip = await loadJSZip();
   try {
-    t = await r.loadAsync(await e.arrayBuffer());
+    items = await jSZip.loadAsync(await value.arrayBuffer());
   } catch (error) {
     throw Error("Could not open the zip file: " + (error?.message || error));
   }
-  let n = [];
-  t.forEach((e, t) => {
-    t.dir || e.startsWith("__MACOSX/") || n.push(e);
+  let items2 = [];
+  items.forEach((item, index) => {
+    index.dir || item.startsWith("__MACOSX/") || items2.push(item);
   });
-  if (0 === n.length) throw Error("The zip file appears to be empty.");
+  if (0 === items2.length) throw Error("The zip file appears to be empty.");
   return {
-    inputZip: t,
-    allPaths: n,
+    inputZip: items,
+    allPaths: items2,
   };
 };
 import "./SkillArchiveUtilitiesParts/handleInputZipAllPaths.jsx";
-let readSkillManifest = async (e) => {
-  let t = e.file("manifest.json");
-  if (!t) return new Map();
+let readSkillManifest = async (value) => {
+  let value2 = value.file("manifest.json");
+  if (!value2) return new Map();
   try {
-    let e = JSON.parse(await t.async("string"));
-    if (!Array.isArray(e?.skills)) return new Map();
+    let parsed = JSON.parse(await value2.async("string"));
+    if (!Array.isArray(parsed?.skills)) return new Map();
     return new Map(
-      e.skills
-        .filter((e) => e?.name && "string" == typeof e.sourceURL)
-        .map((e) => [e.name, e.sourceURL]),
+      parsed.skills
+        .filter((skill) => skill?.name && "string" == typeof skill.sourceURL)
+        .map((item) => [item.name, item.sourceURL]),
     );
   } catch (error) {
     console.warn(
@@ -91,29 +91,32 @@ let readSkillManifest = async (e) => {
     return new Map();
   }
 };
-let applyManifestOverrides = (e, t) => {
-  let r = e?.catalogueEntry?.skill?.name,
-    n = r ? t.get(r) : null;
-  return n
+let applyManifestOverrides = (value, value2) => {
+  let name = value?.catalogueEntry?.skill?.name,
+    value3 = name ? value2.get(name) : null;
+  return value3
     ? {
-        ...e,
+        ...value,
         catalogueEntry: {
-          ...e.catalogueEntry,
+          ...value.catalogueEntry,
           skill: {
-            ...e.catalogueEntry.skill,
-            sourceURL: n,
+            ...value.catalogueEntry.skill,
+            sourceURL: value3,
           },
         },
       }
-    : e;
+    : value;
 };
 let handleFile = async ({ file }) => {
   if (!file || "function" != typeof file.text)
     throw Error("Please select a SKILL.md file.");
-  let t = await file.text(),
-    { frontmatter, body } = parseSkillFrontmatter(t),
-    l = validateSkillFrontmatter(frontmatter);
-  if (!l.ok) throw Error(`SKILL.md is invalid: ${l.errors.join(" ")}`);
+  let text = await file.text(),
+    { frontmatter, body } = parseSkillFrontmatter(text),
+    validateSkillFrontmatterResult = validateSkillFrontmatter(frontmatter);
+  if (!validateSkillFrontmatterResult.ok)
+    throw Error(
+      `SKILL.md is invalid: ${validateSkillFrontmatterResult.errors.join(" ")}`,
+    );
   return {
     catalogueEntry: buildSkillCatalogueEntry({
       frontmatter,
@@ -126,18 +129,18 @@ let handleFile = async ({ file }) => {
 import { handleFile2 } from "./SkillArchiveUtilitiesParts/handleFile2.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let SIGN_IN_REQUIRED_CODE = "sign_in_required";
-let readResponseUserMessage = async (e, t) => {
-  let r = await e.json().catch(() => ({}));
-  return r?.userMessage || t;
+let readResponseUserMessage = async (value, value2) => {
+  let value3 = await value.json().catch(() => ({}));
+  return value3?.userMessage || value2;
 };
 import { handleUrls } from "./SkillArchiveUtilitiesParts/handleUrls.jsx";
-let saveBlobAndGetID = async (e) => {
-  let t = uuidv4();
+let saveBlobAndGetID = async (value) => {
+  let uuidv4Result = uuidv4();
   await saveBlob({
-    id: t,
-    blob: e,
+    id: uuidv4Result,
+    blob: value,
   });
-  return t;
+  return uuidv4Result;
 };
 import "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID.jsx";
 import { handleMetadataSourceUUID2 } from "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID2.jsx";
@@ -146,8 +149,8 @@ var ToolboxSection6 = ToolboxSection6Import;
 let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
 let useUserPluginSettings = LocalState("useUserPluginSettings");
 let useActivatePlugins = LocalState("useActivatePlugins");
-let M = [];
-let I = {
+let items4 = [];
+let options = {
   generate_image_grok: {
     id: "gNrJ_W",
   },
@@ -160,114 +163,143 @@ let I = {
 };
 const SkillArchiveUtilities = ({ preloadedInstalledPlugins = null } = {}) => {
   let { i18n } = useLingui(),
-    u = useChatRuntimeContext(),
-    d = !!u?.serverHostConfig?.managed,
-    [f] = UserMcpConnectionsHook(),
+    chatRuntimeContext = useChatRuntimeContext(),
+    isMissing = !!chatRuntimeContext?.serverHostConfig?.managed,
+    [value] = UserMcpConnectionsHook(),
     [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({}),
-    [m, x, w] = InstalledPluginsHook(preloadedInstalledPlugins),
+    [value2, callback, value3] = InstalledPluginsHook(
+      preloadedInstalledPlugins,
+    ),
     [activatePlugins, setActivatePlugins] = useActivatePlugins(true),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
     { mcpAsPlugins } = useMcpConnector(),
-    C =
-      u?.serverHostConfig?.managed && !u?.serverHostConfig?.allowUserAPIKey
-        ? Array.isArray(u?.serverHostConfig?.metadata?.enabledProviderTools)
-          ? u.serverHostConfig.metadata.enabledProviderTools
-          : M
+    enabledProviderTools =
+      chatRuntimeContext?.serverHostConfig?.managed &&
+      !chatRuntimeContext?.serverHostConfig?.allowUserAPIKey
+        ? Array.isArray(
+            chatRuntimeContext?.serverHostConfig?.metadata
+              ?.enabledProviderTools,
+          )
+          ? chatRuntimeContext.serverHostConfig.metadata.enabledProviderTools
+          : items4
         : null,
-    S = React.useMemo(
-      () => (u?.serverHostConfig.managed && u?.serverHostConfig?.plugins) || [],
-      [u?.serverHostConfig],
+    items = React.useMemo(
+      () =>
+        (chatRuntimeContext?.serverHostConfig.managed &&
+          chatRuntimeContext?.serverHostConfig?.plugins) ||
+        [],
+      [chatRuntimeContext?.serverHostConfig],
     ),
-    L = React.useMemo(
+    items2 = React.useMemo(
       () =>
         [
-          ...(null === C
+          ...(null === enabledProviderTools
             ? getProviderTools()
-            : getProviderTools().filter((e) => C.includes(e.providerToolID))),
-          ...mapServerPlugins(f),
+            : getProviderTools().filter((item) =>
+                enabledProviderTools.includes(item.providerToolID),
+              )),
+          ...mapServerPlugins(value),
           ...(mcpAsPlugins || []),
-          ...S,
-          ...(!d ? [ToolboxSection6.f] : []),
-          ...(m || []),
-        ].map((e) => {
-          let t = I[e.id],
-            r = t ? i18n._(t) : void 0;
-          if (isSkillPlugin(e))
+          ...items,
+          ...(!isMissing ? [ToolboxSection6.f] : []),
+          ...(value2 || []),
+        ].map((item) => {
+          let option = options[item.id],
+            value4 = option ? i18n._(option) : void 0;
+          if (isSkillPlugin(item))
             return {
-              ...e,
-              deprecatedMessage: r,
+              ...item,
+              deprecatedMessage: value4,
             };
-          let l = BuiltInPluginCatalog.find(
-            (t) => t.uuid === e.sourceUUID || t.uuid === e.uuid,
+          let found = BuiltInPluginCatalog.find(
+            (item2) =>
+              item2.uuid === item.sourceUUID || item2.uuid === item.uuid,
           );
-          return l
+          return found
             ? {
-                ...e,
-                ...l,
-                uuid: e.uuid,
-                sourceUUID: e.sourceUUID,
-                createdAt: e.createdAt,
-                deprecatedMessage: r,
+                ...item,
+                ...found,
+                uuid: item.uuid,
+                sourceUUID: item.sourceUUID,
+                createdAt: item.createdAt,
+                deprecatedMessage: value4,
               }
             : {
-                ...e,
-                deprecatedMessage: r,
+                ...item,
+                deprecatedMessage: value4,
               };
         }),
-      [m, S, mcpAsPlugins, f, C, d, i18n],
+      [
+        value2,
+        items,
+        mcpAsPlugins,
+        value,
+        enabledProviderTools,
+        isMissing,
+        i18n,
+      ],
     );
   return {
     readyToUsePlugins: React.useMemo(
       () =>
         Object.keys(enabledPluginsMap)
-          .filter((e) => enabledPluginsMap[e]?.enabled)
+          .filter((item) => enabledPluginsMap[item]?.enabled)
           .filter(Boolean)
-          .map((e) => L.find((t) => t.id === e))
+          .map((item) => items2.find((item2) => item2.id === item))
           .filter(Boolean),
-      [enabledPluginsMap, L],
+      [enabledPluginsMap, items2],
     ),
-    allPlugins: L,
-    chatPlugins: S,
+    allPlugins: items2,
+    chatPlugins: items,
     enabledPluginsMap,
     setEnabledPluginsMap,
     userPluginSettings,
     activatePlugins,
     setActivatePlugins,
-    pluginsLoaded: w,
-    installBuiltInPlugins: async (e) => {
-      let t = BuiltInPluginCatalog.filter((t) => e.includes(t.uuid)),
-        l = t.filter((e) => isSkillPlugin(e));
-      for (let e of l)
-        if (!e.skill?.sourceURL)
+    pluginsLoaded: value3,
+    installBuiltInPlugins: async (value4) => {
+      let filtered = BuiltInPluginCatalog.filter((item) =>
+          value4.includes(item.uuid),
+        ),
+        filtered2 = filtered.filter((item) => isSkillPlugin(item));
+      for (let item of filtered2)
+        if (!item.skill?.sourceURL)
           throw Error(
-            `Built-in skill "${e.title || e.uuid}" has no sourceURL.`,
+            `Built-in skill "${item.title || item.uuid}" has no sourceURL.`,
           );
-      let o = l.map((e) => ({
-          sourceURL: e.skill.sourceURL,
-          sourceUUID: e.uuid,
+      let mapped = filtered2.map((item) => ({
+          sourceURL: item.skill.sourceURL,
+          sourceUUID: item.uuid,
         })),
-        i =
-          o.length > 0
+        handleItemsResult =
+          mapped.length > 0
             ? await handleItems({
-                items: o,
+                items: mapped,
               })
             : [],
-        s = new Map(l.map((e, t) => [e.uuid, i[t]])),
-        a = t.map((e) =>
-          isSkillPlugin(e)
-            ? s.get(e.uuid)
+        map = new Map(
+          filtered2.map((item, index) => [item.uuid, handleItemsResult[index]]),
+        ),
+        mapped2 = filtered.map((item) =>
+          isSkillPlugin(item)
+            ? map.get(item.uuid)
             : {
-                ...e,
+                ...item,
                 uuid: uuidv4(),
-                sourceUUID: e.uuid,
+                sourceUUID: item.uuid,
                 createdAt: new Date(),
               },
         );
-      x((e) => {
-        let t = e.flatMap((e) => [e.uuid, e.sourceUUID].filter(Boolean));
-        return [...e, ...a.filter((e) => !t.includes(e.sourceUUID))];
+      callback((items3) => {
+        let value5 = items3.flatMap((item) =>
+          [item.uuid, item.sourceUUID].filter(Boolean),
+        );
+        return [
+          ...items3,
+          ...mapped2.filter((item) => !value5.includes(item.sourceUUID)),
+        ];
       });
-      return a;
+      return mapped2;
     },
   };
 };

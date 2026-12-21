@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = [
+  exports = options.exports;
+options.exports = [
   {
     title: "Invoice Generator",
     premium: true,
@@ -103,5 +103,5 @@ t.exports = [
     categories: ["Finance and Accounting"],
   },
 ];
-const FinanceAndAccountingAgents = t.exports;
+const FinanceAndAccountingAgents = options.exports;
 export { FinanceAndAccountingAgents as default };

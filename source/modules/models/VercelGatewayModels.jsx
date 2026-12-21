@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/VercelGatewayModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const VercelGatewayModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const VercelGatewayModels = options.exports;
 export { VercelGatewayModels as default };

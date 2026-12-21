@@ -17,6 +17,8 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { ModelSelector } from "../providers/ModelSelector.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { DocumentUploadAndTextInput } from "../attachments/DocumentUploadAndTextInput.jsx";
+import { Stack1 } from "../components/layout/Stack.jsx";
+import { RowEnd } from "../components/layout/Row.jsx";
 function EmbeddedChat({
   plugins = [],
   pluginsUserSettings = {},
@@ -33,22 +35,22 @@ function EmbeddedChat({
   initialAttachmentRegistry = {},
   onEscapeWithoutContent,
 }) {
-  let { _: S } = useLingui(),
+  let { _: _ } = useLingui(),
     [model, setModel] = React.useState(defaultModel),
-    [E, P] = React.useState(false),
-    [I, R] = React.useState([]),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [items, setItems] = React.useState([]),
     [attachmentRegistry, setAttachmentRegistry] = React.useState(
       initialAttachmentRegistry,
     ),
-    L = React.useRef(attachmentRegistry),
-    [U, z] = React.useState(uuidv4),
-    [$, F] = React.useState(null);
-  ScreenWakeLockAndIcon(E);
+    ref = React.useRef(attachmentRegistry),
+    [state, setState] = React.useState(uuidv4),
+    [state2, setState2] = React.useState(null);
+  ScreenWakeLockAndIcon(isDisabled);
   let divRef = React.useRef(),
-    G = React.useRef(null),
-    W = React.useRef(null),
+    ref2 = React.useRef(null),
+    ref3 = React.useRef(null),
     { availableModels, createGenerator } = useGenerator(),
-    K = React.useCallback(() => {
+    callback = React.useCallback(() => {
       divRef.current &&
         setTimeout(() => {
           divRef.current.scrollTo({
@@ -57,95 +59,101 @@ function EmbeddedChat({
           });
         }, 100);
     }, []),
-    X = React.useCallback(() => {
-      G.current && G.current.stop();
-      let t = createGenerator({
-        chatID: U,
+    callback2 = React.useCallback(() => {
+      ref2.current && ref2.current.stop();
+      let generator = createGenerator({
+        chatID: state,
         pluginsUserSettings,
         plugins,
-        getChatAttachmentRegistry: async () => L.current,
-        saveChatAttachments: async (e) => {
-          if (G.current !== t) return e;
-          let n = {
-            ...L.current,
+        getChatAttachmentRegistry: async () => ref.current,
+        saveChatAttachments: async (items2) => {
+          if (ref2.current !== generator) return items2;
+          let attachmentRegistry2 = {
+            ...ref.current,
           };
-          for (let t of e) n[t.id] ||= t;
-          L.current = n;
-          setAttachmentRegistry(n);
-          return e;
+          for (let item of items2) attachmentRegistry2[item.id] ||= item;
+          ref.current = attachmentRegistry2;
+          setAttachmentRegistry(attachmentRegistry2);
+          return items2;
         },
       });
-      G.current = t;
-      let n = [];
-      function s(e, s) {
-        t.on(e, s);
-        n.push(() => t.off(e, s));
+      ref2.current = generator;
+      let items3 = [];
+      function callback3(value, value2) {
+        generator.on(value, value2);
+        items3.push(() => generator.off(value, value2));
       }
-      s("messagesAdded", (e) => {
-        R((t) => [...t, ...e]);
-        K();
+      callback3("messagesAdded", (items2) => {
+        setItems((previousItems) => [...previousItems, ...items2]);
+        callback();
       });
-      s("closed", () => {
-        P(false);
+      callback3("closed", () => {
+        setIsDisabled(false);
         setTimeout(() => {
-          W.current?.focus();
+          ref3.current?.focus();
         }, 100);
       });
-      s("error", (e) => {
-        console.error("Error in generator:", e);
-        F(
-          e?.message ||
-            S({
+      callback3("error", (value) => {
+        console.error("Error in generator:", value);
+        setState2(
+          value?.message ||
+            _({
               id: "Vw8l6h",
             }),
         );
       });
-      return t;
-    }, [U, plugins, pluginsUserSettings, K, createGenerator, S]);
+      return generator;
+    }, [state, plugins, pluginsUserSettings, callback, createGenerator, _]);
   React.useEffect(
     () => () => {
-      G.current?.stop();
+      ref2.current?.stop();
     },
     [],
   );
-  let Y = React.useCallback(
-      (e) => I.find((t) => "tool" === t.role && t.tool_call_id === e?.id),
-      [I],
+  let getToolResultMessage = React.useCallback(
+      (value) =>
+        items.find(
+          (item) => "tool" === item.role && item.tool_call_id === value?.id,
+        ),
+      [items],
     ),
-    J = React.useCallback(
+    handleToolCallClick = React.useCallback(
       ({ toolCall }) => {
-        let t = Y(toolCall);
+        let toolResultMessage = getToolResultMessage(toolCall);
         onToolCallDetailsClick?.({
           functionArguments: tryParseJson(toolCall.function.arguments),
-          toolResponse: ChatUtilities_o_(t),
+          toolResponse: ChatUtilities_o_(toolResultMessage),
           error:
-            t?.format === "error"
-              ? t.content ||
-                S({
+            toolResultMessage?.format === "error"
+              ? toolResultMessage.content ||
+                _({
                   id: "OvFVjH",
                 })
               : null,
         });
       },
-      [Y, onToolCallDetailsClick, S],
+      [getToolResultMessage, onToolCallDetailsClick, _],
     ),
-    Z = React.useCallback(
-      (t) =>
-        t.pluginUUID
-          ? plugins.find((e) => e.uuid === t.pluginUUID)
-          : t.function
-            ? plugins.find((e) =>
-                Array.isArray(e.mcpDetails?.tools)
-                  ? e.mcpDetails.tools.some((e) => e === t.function.name)
-                  : e.id === t.function.name,
+    lookupPluginByCallParam = React.useCallback(
+      (value) =>
+        value.pluginUUID
+          ? plugins.find((plugin) => plugin.uuid === value.pluginUUID)
+          : value.function
+            ? plugins.find((plugin) =>
+                Array.isArray(plugin.mcpDetails?.tools)
+                  ? plugin.mcpDetails.tools.some(
+                      (tool) => tool === value.function.name,
+                    )
+                  : plugin.id === value.function.name,
               )
             : void 0,
       [plugins],
     ),
-    Q = I.slice()
+    found = items
+      .slice()
       .reverse()
-      .find((e) => "user" === e.role),
-    ee = (
+      .find((item) => "user" === item.role),
+    value3 = (
       <div
         className={joinClassNames(
           "bg-white p-4 flex flex-col gap-4 h-full dark:bg-white/5 ",
@@ -160,33 +168,33 @@ function EmbeddedChat({
         {plugins.length || showModelPicker ? (
           <div className="flex items-center justify-between gap-4 flex-wrap">
             {plugins.length ? (
-              <div className="space-y-1">
+              <Stack1>
                 <div className="text-xs font-semibold">
                   <Trans id="SQGxEV" />
                 </div>
                 <div className="flex items-center justify-start gap-4 flex-wrap">
-                  {plugins.map((e) => (
+                  {plugins.map((plugin) => (
                     <div
                       className="text-sm text-slate-500 inline-flex items-center justify-start gap-2"
-                      key={e.uuid}
+                      key={plugin.uuid}
                     >
-                      <PluginIcon plugin={e} />
-                      <span>{e.title}</span>
+                      <PluginIcon plugin={plugin} />
+                      <span>{plugin.title}</span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </Stack1>
             ) : (
               <div />
             )}
             {showModelPicker ? (
-              <div className="flex items-center justify-end">
+              <RowEnd>
                 <div className="flex items-center justify-end gap-2 max-w-sm">
                   <ModelSelector
                     model={model}
-                    setModel={(e) => {
-                      setModel(e);
-                      onModelChange?.(e);
+                    setModel={(model2) => {
+                      setModel(model2);
+                      onModelChange?.(model2);
                     }}
                     allModels={availableModels}
                     size="small"
@@ -194,26 +202,26 @@ function EmbeddedChat({
                   <ThemedButton
                     data-element-id="simple-chat-clear-context-button"
                     onClick={() => {
-                      z(uuidv4());
-                      R([]);
-                      F("");
-                      P(false);
-                      G.current?.stop();
-                      G.current = null;
-                      L.current = initialAttachmentRegistry;
+                      setState(uuidv4());
+                      setItems([]);
+                      setState2("");
+                      setIsDisabled(false);
+                      ref2.current?.stop();
+                      ref2.current = null;
+                      ref.current = initialAttachmentRegistry;
                       setAttachmentRegistry(initialAttachmentRegistry);
                     }}
                     theme="white"
                     className="!w-10 !px-0 !aspect-square"
                     data-tooltip-id="global"
-                    data-tooltip-content={S({
+                    data-tooltip-content={_({
                       id: "B3nz9K",
                     })}
                   >
                     <BroomIcon className="w-5 h-5" />
                   </ThemedButton>
                 </div>
-              </div>
+              </RowEnd>
             ) : null}
           </div>
         ) : null}
@@ -221,34 +229,34 @@ function EmbeddedChat({
           ref={divRef}
           className="max-w-2xl mx-auto w-full flex-grow overflow-y-auto custom-scrollbar"
         >
-          {0 === I.length ? (
+          {0 === items.length ? (
             <div className="text-center text-slate-500 dark:text-slate-400 px-4 pb-4 pt-1 italic text-sm">
               {emptyPlaceholder ||
-                S({
+                _({
                   id: "lOG7Xw",
                 })}
             </div>
           ) : null}
-          {I.map((e, n) => (
-            <div className="px-4 rounded-lg mb-2" key={n}>
+          {items.map((item, index) => (
+            <div className="px-4 rounded-lg mb-2" key={index}>
               <ConversationMessages
                 fontSize="small"
-                message={e}
+                message={item}
                 showActions={false}
                 showAvatar={false}
                 showThinkingBlock={true}
-                onToolCallClick={J}
-                getToolResultMessage={Y}
-                lookupPluginByCallParam={Z}
+                onToolCallClick={handleToolCallClick}
+                getToolResultMessage={getToolResultMessage}
+                lookupPluginByCallParam={lookupPluginByCallParam}
               />
             </div>
           ))}
-          {$ ? (
+          {state2 ? (
             <div className="px-4 py-2 bg-red-100 text-red-800 rounded-lg mb-2">
-              <p className="text-sm">{$}</p>
+              <p className="text-sm">{state2}</p>
             </div>
           ) : null}
-          {E ? (
+          {isDisabled ? (
             <div className="px-6 my-4">
               <LoadingSpinner />
             </div>
@@ -256,60 +264,65 @@ function EmbeddedChat({
         </div>
         <div>
           <DocumentUploadAndTextInput
-            ref={W}
-            onSend={(t) => {
-              ((t) => {
-                if (E || !t) return;
-                let n =
-                  "string" == typeof t || Array.isArray(t)
+            ref={ref3}
+            onSend={(event) => {
+              ((text) => {
+                if (isDisabled || !text) return;
+                let options =
+                  "string" == typeof text || Array.isArray(text)
                     ? {
                         role: "user",
-                        content: t,
+                        content: text,
                       }
                     : null;
-                if (n) {
-                  X().run({
+                if (options) {
+                  callback2().run({
                     model,
-                    pluginUUIDs: plugins.map((e) => e.uuid),
-                    historyMessages: [...implicitHistoryMessages, ...I, n],
+                    pluginUUIDs: plugins.map((plugin) => plugin.uuid),
+                    historyMessages: [
+                      ...implicitHistoryMessages,
+                      ...items,
+                      options,
+                    ],
                     contextVariables: {
-                      chatID: U,
+                      chatID: state,
                     },
                   });
-                  R((e) => [...e, n]);
-                  K();
-                  P(true);
-                  F(null);
+                  setItems((previousItems) => [...previousItems, options]);
+                  callback();
+                  setIsDisabled(true);
+                  setState2(null);
                 } else
-                  F(
-                    S({
+                  setState2(
+                    _({
                       id: "vxdlS2",
                     }),
                   );
-              })(t);
+              })(event);
             }}
-            showRegenerate={showRegenerate && !!Q}
+            showRegenerate={showRegenerate && !!found}
             onRegenerate={() => {
-              if (E) return;
-              let t = I.slice()
+              if (isDisabled) return;
+              let found2 = items
+                .slice()
                 .reverse()
-                .find((e) => "user" === e.role);
-              if (!t) return;
-              let n = I.lastIndexOf(t),
-                s = I.slice(0, n + 1);
-              X().run({
+                .find((item) => "user" === item.role);
+              if (!found2) return;
+              let index = items.lastIndexOf(found2),
+                sliced = items.slice(0, index + 1);
+              callback2().run({
                 model,
-                pluginUUIDs: plugins.map((e) => e.uuid),
-                historyMessages: s,
+                pluginUUIDs: plugins.map((plugin) => plugin.uuid),
+                historyMessages: sliced,
                 contextVariables: {
-                  chatID: U,
+                  chatID: state,
                 },
               });
-              R(s);
-              F("");
-              P(true);
+              setItems(sliced);
+              setState2("");
+              setIsDisabled(true);
             }}
-            disabled={E}
+            disabled={isDisabled}
             defaultInputText={defaultInputText}
             onEscapeWithoutContent={onEscapeWithoutContent}
           />
@@ -318,7 +331,7 @@ function EmbeddedChat({
     );
   return (
     <AttachmentViewerProvider attachmentRegistry={attachmentRegistry}>
-      {ee}
+      {value3}
     </AttachmentViewerProvider>
   );
 }

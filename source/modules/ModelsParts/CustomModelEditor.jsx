@@ -11,7 +11,7 @@ import { renderModelApiOptions } from "./CustomModelEditorViews/ModelApiOptions.
 import { renderCustomModelCapabilitiesAutoCheckCheckbox } from "./CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx";
 import { renderModelHeaders } from "./CustomModelEditorViews/ModelHeaders.jsx";
 import {
-  O,
+  messageFWsBTs,
   SAMPLE_PDF_DATA_URL,
   mapOpenRouterModel,
   formLabelClasses,
@@ -33,6 +33,12 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { ModelsOpenrouterSearchInputView } from "./ModelsOpenrouterSearchInputView.jsx";
+import { Row2 } from "../components/layout/Row.jsx";
+import { CustomModelDocsLink } from "../components/links/CustomModelDocsLink.jsx";
+import { Stack3, Stack4, Stack5 } from "../components/layout/Stack.jsx";
+import { RedText } from "../components/text/Text.jsx";
+import { CustomModelIconRemoveButton } from "../components/buttons/CustomModelIconRemoveButton.jsx";
+import { CustomModelJsonTextarea } from "../components/forms/CustomModelJsonTextarea.jsx";
 export function CustomModelEditor({
   onClose,
   customModel,
@@ -49,149 +55,152 @@ export function CustomModelEditor({
   showProxyOptions = true,
   uploadIconAsPublic,
 }) {
-  let { i18n, _: Z } = useLingui(),
-    G = (e) =>
-      Z({
+  let { i18n, _: _ } = useLingui(),
+    callback = (value) =>
+      _({
         id: "xTs9ek",
         values: {
-          example: e,
+          example: value,
         },
       }),
-    q = [
+    items = [
       {
         id: "input-manually",
-        title: Z({
+        title: _({
           id: "bGJCGb",
         }),
       },
       {
         id: "import-json",
-        title: Z({
+        title: _({
           id: "v7TiAd",
         }),
       },
       {
         id: "import-openrouter",
-        title: Z({
+        title: _({
           id: "t5rMyT",
         }),
       },
     ],
-    Q = [
+    items2 = [
       {
         id: "temperature",
-        title: Z({
+        title: _({
           id: "oE-H8K",
         }),
-        description: Z({
+        description: _({
           id: "XY7Qpk",
         }),
       },
       {
         id: "presencePenalty",
-        title: Z({
+        title: _({
           id: "vfTpEm",
         }),
-        description: Z({
+        description: _({
           id: "P8FHon",
         }),
       },
       {
         id: "frequencyPenalty",
-        title: Z({
+        title: _({
           id: "G3pgNf",
         }),
-        description: Z({
+        description: _({
           id: "mIXXUw",
         }),
       },
       {
         id: "topP",
-        title: Z({
+        title: _({
           id: "rgdNYz",
         }),
-        description: Z({
+        description: _({
           id: "Xw7wxh",
         }),
       },
       {
         id: "topK",
-        title: Z({
+        title: _({
           id: "SycrMt",
         }),
-        description: Z({
+        description: _({
           id: "hbmWOb",
         }),
       },
       {
         id: "maxTokens",
-        title: Z({
+        title: _({
           id: "5AmFsu",
         }),
-        description: Z({
+        description: _({
           id: "MgzakY",
         }),
       },
       {
         id: "safetySettings",
-        title: Z({
+        title: _({
           id: "6DACOI",
         }),
-        description: Z({
+        description: _({
           id: "gnm6DR",
         }),
       },
       {
         id: "promptCachingEnabled",
-        title: Z({
+        title: _({
           id: "7x8YqS",
         }),
-        description: Z({
+        description: _({
           id: "BJglc3",
         }),
       },
       {
         id: "reasoningEffort",
-        title: Z({
+        title: _({
           id: "UTt_Ta",
         }),
-        description: Z({
+        description: _({
           id: "HjGHsZ",
         }),
       },
     ],
     [locked, setLocked] = React.useState(false),
-    [ee, et] = React.useState(false),
-    [es, ea] = React.useState(customModel?.id || uuidv4()),
-    [el, ei] = React.useState(customModel?.title || ""),
-    [ed, er] = React.useState(customModel?.description || ""),
-    [en, eo] = React.useState(customModel?.iconUrl || ""),
-    [ec, ep] = React.useState(customModel?.endpoint || ""),
-    [em, eu] = React.useState(customModel?.contextLength || 128e3),
-    [ex, eh] = React.useState(customModel?.modelID || ""),
-    [eg, ef] = React.useState(customModel?.apiType || "openai"),
-    [ej, eb] = React.useState(customModel?.useProxy ?? false),
-    [ev, ey] = React.useState(""),
-    ew = customModel?.headerRows?.filter((e) => true === e.isAuthHeader) || [],
-    [ek, eN] = React.useState(
-      customModel?.headerRows?.filter((e) => true !== e.isAuthHeader) || [],
+    [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(customModel?.id || uuidv4()),
+    [el, callback2] = React.useState(customModel?.title || ""),
+    [value2, setValue2] = React.useState(customModel?.description || ""),
+    [src, setSrc] = React.useState(customModel?.iconUrl || ""),
+    [state2, setState2] = React.useState(customModel?.endpoint || ""),
+    [value3, setValue3] = React.useState(customModel?.contextLength || 128e3),
+    [value4, setValue4] = React.useState(customModel?.modelID || ""),
+    [state3, setState3] = React.useState(customModel?.apiType || "openai"),
+    [state4, setState4] = React.useState(customModel?.useProxy ?? false),
+    [text, setText] = React.useState(""),
+    filtered =
+      customModel?.headerRows?.filter((value) => true === value.isAuthHeader) ||
+      [],
+    [state5, setState5] = React.useState(
+      customModel?.headerRows?.filter((value) => true !== value.isAuthHeader) ||
+        [],
     ),
-    [eS, eA] = React.useState(customModel?.bodyRows || []),
-    [eC, eM] = React.useState(
-      0 === ew.length
+    [state6, setState6] = React.useState(customModel?.bodyRows || []),
+    [state7, setState7] = React.useState(
+      0 === filtered.length
         ? "no-auth"
-        : ew.some(
-              (e) =>
-                "awsAccessKey" === e.key ||
-                "awsSecretKey" === e.key ||
-                "awsRegion" === e.key,
+        : filtered.some(
+              (item) =>
+                "awsAccessKey" === item.key ||
+                "awsSecretKey" === item.key ||
+                "awsRegion" === item.key,
             )
           ? "aws-credentials"
           : "api-key-header",
     ),
-    [eO, eI] = React.useState(
-      ew.length > 0
-        ? ew
+    [state8, setState8] = React.useState(
+      filtered.length > 0
+        ? filtered
         : [
             {
               id: uuidv4(),
@@ -200,19 +209,31 @@ export function CustomModelEditor({
             },
           ],
     ),
-    [eT, eD] = React.useState(customModel?.pluginSupported ?? false),
-    [eP, eE] = React.useState(customModel?.visionSupported ?? false),
-    [eL, eU] = React.useState(customModel?.pdfSupported ?? false),
-    [eK, e_] = React.useState(customModel?.externalImageURLSupported ?? true),
-    [eR, ez] = React.useState(customModel?.systemMessageSupported ?? true),
-    [eB, eW] = React.useState(customModel?.streamOutputSupported ?? true),
-    [eY, eF] = React.useState(customModel?.thinkingSupported ?? false),
-    [eH, eV] = React.useState(customModel?.promptCachingSupported ?? false),
-    [eJ, eZ] = React.useState(customModel?.providerTools || []),
+    [state9, setState9] = React.useState(customModel?.pluginSupported ?? false),
+    [state10, setState10] = React.useState(
+      customModel?.visionSupported ?? false,
+    ),
+    [state11, setState11] = React.useState(customModel?.pdfSupported ?? false),
+    [state12, setState12] = React.useState(
+      customModel?.externalImageURLSupported ?? true,
+    ),
+    [state13, setState13] = React.useState(
+      customModel?.systemMessageSupported ?? true,
+    ),
+    [state14, setState14] = React.useState(
+      customModel?.streamOutputSupported ?? true,
+    ),
+    [state15, setState15] = React.useState(
+      customModel?.thinkingSupported ?? false,
+    ),
+    [state16, setState16] = React.useState(
+      customModel?.promptCachingSupported ?? false,
+    ),
+    [state17, setState17] = React.useState(customModel?.providerTools || []),
     [enabled, setEnabled] = React.useState(
       customModel?.useTypingMindProxy ?? false,
     ),
-    [eQ, eX] = React.useState(
+    [state18, setState18] = React.useState(
       customModel?.expireTypingMindProxyAt
         ? Math.max(
             0,
@@ -222,14 +243,14 @@ export function CustomModelEditor({
           )
         : null,
     ),
-    [e$, e0] = React.useState(q[0].id),
-    [e1, e2] = React.useState(""),
-    [e5, e4] = React.useState(""),
+    [state19, setState19] = React.useState(items[0].id),
+    [value5, setValue5] = React.useState(""),
+    [value6, setValue6] = React.useState(""),
     [models, setModels] = React.useState([]),
     [selectedOrModels, setSelectedOrModels] = React.useState([]),
-    [e8, te] = React.useState(false),
-    [tt, ts] = React.useState(false),
-    [ta, tl] = React.useState({
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [record, setRecord] = React.useState({
       prompt: customModel?.pricePerMillionTokens?.prompt?.toString() || "",
       completion:
         customModel?.pricePerMillionTokens?.completion?.toString() || "",
@@ -238,87 +259,90 @@ export function CustomModelEditor({
       cache_read:
         customModel?.pricePerMillionTokens?.cache_read?.toString() || "",
     }),
-    ti = (e) => parameterGroups[e] || parameterGroups.global,
-    td = !customModel || (customModel?.capabilitiesAutoCheck ?? false),
-    [enabled2, setEnabled2] = React.useState(td),
-    [to, tc] = React.useState(customModel?.supportedParameters || ti(eg) || []),
-    [tp, tm] = React.useState("authentication"),
-    [tu, tx] = React.useState({
+    callback3 = (value) => parameterGroups[value] || parameterGroups.global,
+    enabled22 = !customModel || (customModel?.capabilitiesAutoCheck ?? false),
+    [enabled2, setEnabled2] = React.useState(enabled22),
+    [state20, setState20] = React.useState(
+      customModel?.supportedParameters || callback3(state3) || [],
+    ),
+    [text2, setText2] = React.useState("authentication"),
+    [record2, setRecord2] = React.useState({
       status: "idle",
       result: null,
     }),
     divRef = React.useRef(null),
-    tg = !!customModel,
-    tf = [
+    isMissing = !!customModel,
+    filtered2 = [
       {
         id: "authentication",
-        label: Z({
+        label: _({
           id: "P8fBlG",
         }),
       },
       showPricingInput
         ? {
             id: "pricing",
-            label: Z({
+            label: _({
               id: "aHCEmh",
             }),
           }
         : null,
       {
         id: "capabilities",
-        label: Z({
+        label: _({
           id: "Qx7DM7",
         }),
       },
       {
         id: "advanced",
-        label: Z({
+        label: _({
           id: "_XDceL",
         }),
       },
     ].filter(Boolean),
-    tj = (e) => ("" === e.trim() || Number.isNaN(Number(e)) ? null : Number(e)),
-    tb = {
+    callback4 = (value) =>
+      "" === value.trim() || Number.isNaN(Number(value)) ? null : Number(value),
+    options2 = {
       title: el,
-      description: ed,
-      iconUrl: en,
-      endpoint: ec,
-      id: es,
-      modelID: ex,
-      apiType: eg,
-      contextLength: em,
+      description: value2,
+      iconUrl: src,
+      endpoint: state2,
+      id: state,
+      modelID: value4,
+      apiType: state3,
+      contextLength: value3,
       headerRows:
-        "no-auth" === eC
-          ? ek
+        "no-auth" === state7
+          ? state5
           : [
-              ...eO
-                .filter((e) => e.key && e.value)
-                .map((e) => ({
-                  ...e,
+              ...state8
+                .filter((item) => item.key && item.value)
+                .map((item) => ({
+                  ...item,
                   isAuthHeader: true,
                 })),
-              ...ek,
+              ...state5,
             ],
-      bodyRows: eS,
+      bodyRows: state6,
       skipAPIKey: true,
-      pluginSupported: eT,
-      visionSupported: eP,
-      pdfSupported: eL,
-      externalImageURLSupported: eK,
-      systemMessageSupported: eR,
-      streamOutputSupported: eB,
-      thinkingSupported: eY,
-      promptCachingSupported: eH,
-      providerTools: eJ,
-      supportedParameters: to,
+      pluginSupported: state9,
+      visionSupported: state10,
+      pdfSupported: state11,
+      externalImageURLSupported: state12,
+      systemMessageSupported: state13,
+      streamOutputSupported: state14,
+      thinkingSupported: state15,
+      promptCachingSupported: state16,
+      providerTools: state17,
+      supportedParameters: state20,
       capabilitiesAutoCheck: enabled2,
       ...(showPricingInput
         ? {
             pricePerMillionTokens: {
-              prompt: tj(ta.prompt),
-              completion: tj(ta.completion),
-              cache_creation: tj(ta.cache_creation),
-              cache_read: tj(ta.cache_read),
+              prompt: callback4(record.prompt),
+              completion: callback4(record.completion),
+              cache_creation: callback4(record.cache_creation),
+              cache_read: callback4(record.cache_read),
             },
           }
         : {}),
@@ -326,38 +350,54 @@ export function CustomModelEditor({
         ? {
             useTypingMindProxy: enabled,
             expireTypingMindProxyAt:
-              enabled && eQ ? Date.now() + 60 * eQ * 6e4 : null,
+              enabled && state18 ? Date.now() + 60 * state18 * 6e4 : null,
           }
         : {}),
     };
   React.useEffect(() => {
-    void 0 !== error && ey(error);
+    void 0 !== error && setText(error);
   }, [error]);
   React.useEffect(() => {
-    "input-manually" === e$ && enabled2
-      ? tx((e) => ({
+    "input-manually" === state19 && enabled2
+      ? setRecord2((previousRecord2) => ({
           status:
-            "completed" === e.status || "failed" === e.status
+            "completed" === previousRecord2.status ||
+            "failed" === previousRecord2.status
               ? "idle"
-              : e.status,
+              : previousRecord2.status,
           result: null,
         }))
-      : tx({
+      : setRecord2({
           status: "idle",
           result: null,
         });
-  }, [e$, enabled2, ec, ex, eg, em, eC, eO, ek, eS, enabled, eQ]);
-  let tv = (e) =>
+  }, [
+    state19,
+    enabled2,
+    state2,
+    value4,
+    state3,
+    value3,
+    state7,
+    state8,
+    state5,
+    state6,
+    enabled,
+    state18,
+  ]);
+  let callback5 = (value) =>
       !!(
-        e.headerRows?.length &&
-        ["awsAccessKey", "awsSecretKey", "awsRegion"].every((t) =>
-          e.headerRows.some((e) => e.key === t && e.value),
+        value.headerRows?.length &&
+        ["awsAccessKey", "awsSecretKey", "awsRegion"].every((item) =>
+          value.headerRows.some(
+            (headerRow) => headerRow.key === item && headerRow.value,
+          ),
         )
       ),
-    ty = async ({ modelInfo, messages, options = {} }) => {
+    callback6 = async ({ modelInfo, messages, options = {} }) => {
       let modelID = modelInfo.modelID;
       if (runTestFromServer) {
-        let l = await fetch("/api/hosted/run_test_completions", {
+        let response = await fetch("/api/hosted/run_test_completions", {
           headers: {
             "Content-Type": "application/json",
           },
@@ -369,12 +409,14 @@ export function CustomModelEditor({
             options,
           }),
         });
-        if (!l.ok) {
-          let e = Error((await l.json()).userMessage || i18n._(O));
-          e.status = l.status;
-          throw e;
+        if (!response.ok) {
+          let ErrorResult = Error(
+            (await response.json()).userMessage || i18n._(messageFWsBTs),
+          );
+          ErrorResult.status = response.status;
+          throw ErrorResult;
         }
-        return await l.json();
+        return await response.json();
       }
       return await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
         model: modelID,
@@ -383,31 +425,39 @@ export function CustomModelEditor({
         options,
       });
     },
-    tw = async (e) => {
-      let t = async ({ modelInfo, messages, options = {} }) => {
+    callback7 = async (value) => {
+      let callback8 = async ({ modelInfo, messages, options = {} }) => {
           try {
-            let a,
-              l = await ty({
+            let status,
+              callback6Result = await callback6({
                 modelInfo,
                 messages,
                 options,
               });
             if (
-              l?.status &&
-              ((a = l.status), [401, 403, 429].includes(a) || a >= 500)
+              callback6Result?.status &&
+              ((status = callback6Result.status),
+              [401, 403, 429].includes(status) || status >= 500)
             )
-              return void console.warn("Capability probe failed", l);
-            return !!(l && l.response && !l.error);
-          } catch (e) {
-            console.warn("Capability probe failed", e);
+              return void console.warn(
+                "Capability probe failed",
+                callback6Result,
+              );
+            return !!(
+              callback6Result &&
+              callback6Result.response &&
+              !callback6Result.error
+            );
+          } catch (error2) {
+            console.warn("Capability probe failed", error2);
             return;
           }
         },
-        s = ti(e.apiType),
-        a = s.includes("promptCachingEnabled")
-          ? t({
+        items3 = callback3(value.apiType),
+        callback8Result = items3.includes("promptCachingEnabled")
+          ? callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 promptCachingSupported: true,
                 supportedParameters: ["promptCachingEnabled"],
               },
@@ -422,12 +472,12 @@ export function CustomModelEditor({
               },
             })
           : Promise.resolve(false),
-        l = [
+        items4 = [
           [
             "systemMessageSupported",
-            t({
+            callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 systemMessageSupported: true,
               },
               messages: [
@@ -444,9 +494,9 @@ export function CustomModelEditor({
           ],
           [
             "streamOutputSupported",
-            t({
+            callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 streamOutputSupported: true,
               },
               messages: [
@@ -462,9 +512,9 @@ export function CustomModelEditor({
           ],
           [
             "pluginSupported",
-            t({
+            callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 pluginSupported: true,
               },
               messages: [
@@ -495,9 +545,9 @@ export function CustomModelEditor({
           ],
           [
             "visionSupported",
-            t({
+            callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 visionSupported: true,
               },
               messages: [
@@ -521,9 +571,9 @@ export function CustomModelEditor({
           ],
           [
             "pdfSupported",
-            t({
+            callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 pdfSupported: true,
               },
               messages: [
@@ -551,9 +601,9 @@ export function CustomModelEditor({
           ],
           [
             "externalImageURLSupported",
-            t({
+            callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 visionSupported: true,
                 externalImageURLSupported: true,
               },
@@ -578,9 +628,9 @@ export function CustomModelEditor({
           ],
           [
             "thinkingSupported",
-            t({
+            callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 thinkingSupported: true,
                 supportedParameters: ["reasoningEffort", "maxTokens"],
               },
@@ -596,25 +646,29 @@ export function CustomModelEditor({
               },
             }),
           ],
-          ["promptCachingSupported", a],
+          ["promptCachingSupported", callback8Result],
         ],
-        i = Object.fromEntries(
-          await Promise.all(l.map(async ([e, t]) => [e, await t])),
+        value7 = Object.fromEntries(
+          await Promise.all(
+            items4.map(async ([value8, promise]) => [value8, await promise]),
+          ),
         ),
-        d = hasProviderTools(e.apiType),
-        r = Object.fromEntries(
-          providerToolDefinitions.map((e) => [
-            e.id,
-            !!d && void 0 === i.pluginSupported && void 0,
+        hasProviderToolsResult = hasProviderTools(value.apiType),
+        record3 = Object.fromEntries(
+          providerToolDefinitions.map((providerToolDefinition) => [
+            providerToolDefinition.id,
+            !!hasProviderToolsResult &&
+              void 0 === value7.pluginSupported &&
+              void 0,
           ]),
         );
-      if (i.pluginSupported && d)
-        for (let [s, a] of await Promise.all(
-          providerToolDefinitions.map(async (s) => [
-            s.id,
-            await t({
+      if (value7.pluginSupported && hasProviderToolsResult)
+        for (let [value8, value9] of await Promise.all(
+          providerToolDefinitions.map(async (providerToolDefinition) => [
+            providerToolDefinition.id,
+            await callback8({
               modelInfo: {
-                ...e,
+                ...value,
                 pluginSupported: true,
               },
               messages: [
@@ -624,32 +678,32 @@ export function CustomModelEditor({
                 },
               ],
               options: {
-                providerTools: [s.id],
+                providerTools: [providerToolDefinition.id],
               },
             }),
           ]),
         ))
-          r[s] = a;
-      let n = Object.entries(r)
-          .filter(([, e]) => e)
-          .map(([e]) => e),
-        o = [],
-        c = Object.fromEntries(s.map((e) => [e, false]));
-      if (s.includes("contextLimit")) {
-        o.push("contextLimit");
-        c.contextLimit = true;
+          record3[value8] = value9;
+      let mapped = Object.entries(record3)
+          .filter(([, value8]) => value8)
+          .map(([value8]) => value8),
+        items5 = [],
+        value10 = Object.fromEntries(items3.map((item) => [item, false]));
+      if (items3.includes("contextLimit")) {
+        items5.push("contextLimit");
+        value10.contextLimit = true;
       }
-      i.promptCachingSupported &&
-        s.includes("promptCachingEnabled") &&
-        o.push("promptCachingEnabled");
-      s.includes("promptCachingEnabled") &&
-        (c.promptCachingEnabled = i.promptCachingSupported);
-      i.thinkingSupported &&
-        s.includes("reasoningEffort") &&
-        o.push("reasoningEffort");
-      s.includes("reasoningEffort") &&
-        (c.reasoningEffort = i.thinkingSupported);
-      let p = {
+      value7.promptCachingSupported &&
+        items3.includes("promptCachingEnabled") &&
+        items5.push("promptCachingEnabled");
+      items3.includes("promptCachingEnabled") &&
+        (value10.promptCachingEnabled = value7.promptCachingSupported);
+      value7.thinkingSupported &&
+        items3.includes("reasoningEffort") &&
+        items5.push("reasoningEffort");
+      items3.includes("reasoningEffort") &&
+        (value10.reasoningEffort = value7.thinkingSupported);
+      let options3 = {
         temperature: 0.5,
         presencePenalty: 0.5,
         frequencyPenalty: 0.5,
@@ -660,22 +714,22 @@ export function CustomModelEditor({
           HARM_CATEGORY_HARASSMENT: "BLOCK_MEDIUM_AND_ABOVE",
         },
       };
-      for (let [a, l] of await Promise.all(
-        s
+      for (let [value8, value9] of await Promise.all(
+        items3
           .filter(
-            (e) =>
+            (item) =>
               ![
                 "contextLimit",
                 "promptCachingEnabled",
                 "reasoningEffort",
-              ].includes(e) && p[e],
+              ].includes(item) && options3[item],
           )
-          .map(async (s) => [
-            s,
-            await t({
+          .map(async (item) => [
+            item,
+            await callback8({
               modelInfo: {
-                ...e,
-                supportedParameters: [s],
+                ...value,
+                supportedParameters: [item],
               },
               messages: [
                 {
@@ -684,125 +738,139 @@ export function CustomModelEditor({
                 },
               ],
               options: {
-                [s]: p[s],
+                [item]: options3[item],
               },
             }),
           ]),
       )) {
-        c[a] = l;
-        l && o.push(a);
+        value10[value8] = value9;
+        value9 && items5.push(value8);
       }
-      tx({
+      setRecord2({
         status: "completed",
         result: {
           features: {
-            systemMessageSupported: i.systemMessageSupported,
-            streamOutputSupported: i.streamOutputSupported,
-            pluginSupported: i.pluginSupported,
-            visionSupported: i.visionSupported,
-            pdfSupported: i.pdfSupported,
-            externalImageURLSupported: i.externalImageURLSupported,
-            thinkingSupported: i.thinkingSupported,
-            promptCachingSupported: i.promptCachingSupported,
+            systemMessageSupported: value7.systemMessageSupported,
+            streamOutputSupported: value7.streamOutputSupported,
+            pluginSupported: value7.pluginSupported,
+            visionSupported: value7.visionSupported,
+            pdfSupported: value7.pdfSupported,
+            externalImageURLSupported: value7.externalImageURLSupported,
+            thinkingSupported: value7.thinkingSupported,
+            promptCachingSupported: value7.promptCachingSupported,
           },
-          providerTools: r,
-          supportedParameters: c,
+          providerTools: record3,
+          supportedParameters: value10,
         },
       });
       return {
-        ...i,
-        providerTools: n,
-        providerToolResults: r,
-        supportedParameters: o,
-        supportedParameterResults: c,
+        ...value7,
+        providerTools: mapped,
+        providerToolResults: record3,
+        supportedParameters: items5,
+        supportedParameterResults: value10,
       };
     },
-    tk = async () => {
-      let e = tb;
-      if ("import-json" === e$) {
-        (e = ((e) => {
-          if (!e || e.length < 1)
+    callback9 = async () => {
+      let value = options2;
+      if ("import-json" === state19) {
+        (value = ((json) => {
+          if (!json || json.length < 1)
             throw Error(
-              Z({
+              _({
                 id: "bTU6b0",
               }),
             );
-          let t = {};
+          let value7 = {};
           try {
-            t = JSON.parse(e);
+            value7 = JSON.parse(json);
           } catch {
             throw Error(
-              Z({
+              _({
                 id: "DlNlmg",
               }),
             );
           }
-          let s = [
+          let filtered3 = [
               "title",
-              t?.apiType === "bedrock-claude" ? null : "endpoint",
+              value7?.apiType === "bedrock-claude" ? null : "endpoint",
               "modelID",
               "apiType",
               "contextLength",
               "pluginSupported",
               "visionSupported",
             ].filter(Boolean),
-            a = ["key", "value"],
-            l = ["key", "value", "type"];
-          if (!s.every((e) => Object.prototype.hasOwnProperty.call(t, e))) {
-            let e = s.find((e) => !Object.prototype.hasOwnProperty.call(t, e));
+            items3 = ["key", "value"],
+            items4 = ["key", "value", "type"];
+          if (
+            !filtered3.every((item) =>
+              Object.prototype.hasOwnProperty.call(value7, item),
+            )
+          ) {
+            let found = filtered3.find(
+              (item) => !Object.prototype.hasOwnProperty.call(value7, item),
+            );
             throw Error(
-              Z({
+              _({
                 id: "lRVSrT",
-              }) + ` ${e}`,
+              }) + ` ${found}`,
             );
           }
           if (
-            t.headerRows &&
-            t.headerRows.length > 0 &&
-            !t.headerRows.every((e) => a.every((t) => t in e))
+            value7.headerRows &&
+            value7.headerRows.length > 0 &&
+            !value7.headerRows.every((headerRow) =>
+              items3.every((item) => item in headerRow),
+            )
           )
             throw Error(
-              Z({
+              _({
                 id: "ZHX2Nv",
               }),
             );
           if (
-            t.bodyRows &&
-            t.bodyRows.length > 0 &&
-            !t.bodyRows.every((e) => l.every((t) => t in e))
+            value7.bodyRows &&
+            value7.bodyRows.length > 0 &&
+            !value7.bodyRows.every((bodyRow) =>
+              items4.every((item) => item in bodyRow),
+            )
           )
             throw Error(
-              Z({
+              _({
                 id: "OvyFOO",
               }),
             );
-          if ("bedrock-claude" === t.apiType && !tv(t))
+          if ("bedrock-claude" === value7.apiType && !callback5(value7))
             throw Error(
-              Z({
+              _({
                 id: "EsZXjW",
               }),
             );
-          return t;
-        })(e1)).id = uuidv4();
-        e.skipAPIKey = true;
-        showPricingInput || delete e.pricePerMillionTokens;
-        e?.headerRows &&
-          e.headerRows.forEach((e) => {
-            e.id = uuidv4();
+          return value7;
+        })(value5)).id = uuidv4();
+        value.skipAPIKey = true;
+        showPricingInput || delete value.pricePerMillionTokens;
+        value?.headerRows &&
+          value.headerRows.forEach((headerRow) => {
+            headerRow.id = uuidv4();
           });
-        e?.bodyRows &&
-          e.bodyRows.forEach((e) => {
-            e.id = uuidv4();
+        value?.bodyRows &&
+          value.bodyRows.forEach((bodyRow) => {
+            bodyRow.id = uuidv4();
           });
       }
-      if ("input-manually" === e$ && "bedrock-claude" === eg && !tv(tb))
+      if (
+        "input-manually" === state19 &&
+        "bedrock-claude" === state3 &&
+        !callback5(options2)
+      )
         throw Error(
-          Z({
+          _({
             id: "KtsNzw",
           }),
         );
-      let t = await ty({
-        modelInfo: e,
+      let callback6Result = await callback6({
+        modelInfo: value,
         messages: [
           {
             role: "user",
@@ -810,220 +878,225 @@ export function CustomModelEditor({
           },
         ],
       });
-      if (t && t.response?.content) return e;
-      let endpoint = e.endpoint;
-      if (t?.serverError?.code === "endpoint_not_allowed" && endpoint)
+      if (callback6Result && callback6Result.response?.content) return value;
+      let endpoint = value.endpoint;
+      if (
+        callback6Result?.serverError?.code === "endpoint_not_allowed" &&
+        endpoint
+      )
         throw Error(
-          Z({
+          _({
             id: "68WwLM",
             values: {
               endpointToCheck: endpoint,
             },
           }),
         );
-      let a = !!(
-        e.useTypingMindProxy &&
-        (null === e.expireTypingMindProxyAt ||
-          Date.now() < e.expireTypingMindProxyAt)
+      let isMissing2 = !!(
+        value.useTypingMindProxy &&
+        (null === value.expireTypingMindProxyAt ||
+          Date.now() < value.expireTypingMindProxyAt)
       );
       if (
         !runTestFromServer &&
-        !a &&
+        !isMissing2 &&
         navigator.onLine &&
         endpoint &&
         (await checkEndpointReachability(endpoint)).isCORSBlocked
       ) {
-        tm("advanced");
+        setText2("advanced");
         throw Object.assign(
           Error(
-            Z({
+            _({
               id: "cefIJ3",
             }),
           ),
         );
       }
       throw Error(
-        t?.error ||
-          Z({
+        callback6Result?.error ||
+          _({
             id: "Yyo7E4",
           }),
       );
     },
-    tN = async (t) => {
-      if ("import-json" === e$) {
+    callback10 = async (value) => {
+      if ("import-json" === state19) {
         await onAdd([
           {
-            ...t,
+            ...value,
             createdAt: new Date(),
           },
         ]);
         onClose?.();
       } else if (
-        ("bedrock-claude" === t.apiType ? tv(t) : ec) &&
+        ("bedrock-claude" === value.apiType ? callback5(value) : state2) &&
         el &&
-        ex &&
-        eg
+        value4 &&
+        state3
       ) {
-        tg
-          ? await onUpdate(t)
+        isMissing
+          ? await onUpdate(value)
           : await onAdd([
               {
-                ...t,
+                ...value,
                 id: uuidv4(),
                 createdAt: new Date(),
               },
             ]);
-        ea("");
-        ei("");
-        er("");
-        eo("");
-        ep("");
-        eh("");
-        ef("openai");
-        tc(ti("openai"));
-        eu(128e3);
-        eb(false);
-        eN([]);
-        eA([]);
-        e_(true);
-        tl({
+        setState("");
+        callback2("");
+        setValue2("");
+        setSrc("");
+        setState2("");
+        setValue4("");
+        setState3("openai");
+        setState20(callback3("openai"));
+        setValue3(128e3);
+        setState4(false);
+        setState5([]);
+        setState6([]);
+        setState12(true);
+        setRecord({
           prompt: "",
           completion: "",
           cache_creation: "",
           cache_read: "",
         });
-        setEnabled2(td);
+        setEnabled2(enabled22);
         setEnabled(false);
-        eX(null);
+        setState18(null);
         onClose?.();
       } else
-        ey(
-          Z({
+        setText(
+          _({
             id: "wwrAsK",
           }),
         );
     },
-    tS = async () => {
+    callback11 = async () => {
       setLocked(true);
-      ey("");
+      setText("");
       try {
-        let e = await tk();
-        await tN(e);
-      } catch (e) {
-        console.error(e);
-        ey(e.message || i18n._(O));
+        let value = await callback9();
+        await callback10(value);
+      } catch (error2) {
+        console.error(error2);
+        setText(error2.message || i18n._(messageFWsBTs));
       } finally {
         setLocked(false);
       }
     },
-    tA = async () => {
+    callback12 = async () => {
       setLocked(true);
-      ey("");
-      tm("capabilities");
+      setText("");
+      setText2("capabilities");
       requestAnimationFrame(() => {
         divRef.current?.scrollIntoView({
           block: "center",
           behavior: "smooth",
         });
       });
-      tx({
+      setRecord2({
         status: "testing",
         result: null,
       });
       try {
-        var e;
-        let t = await tk();
-        e = await tw(t);
-        ez(!!e.systemMessageSupported);
-        eW(!!e.streamOutputSupported);
-        eD(!!e.pluginSupported);
-        eE(!!e.visionSupported);
-        eU(!!e.pdfSupported);
-        e_(!!e.externalImageURLSupported);
-        eF(!!e.thinkingSupported);
-        eV(!!e.promptCachingSupported);
-        eZ(e.providerTools || []);
-        tc(e.supportedParameters || []);
-      } catch (e) {
-        console.error(e);
-        tx({
+        var callback7Result;
+        let value = await callback9();
+        callback7Result = await callback7(value);
+        setState13(!!callback7Result.systemMessageSupported);
+        setState14(!!callback7Result.streamOutputSupported);
+        setState9(!!callback7Result.pluginSupported);
+        setState10(!!callback7Result.visionSupported);
+        setState11(!!callback7Result.pdfSupported);
+        setState12(!!callback7Result.externalImageURLSupported);
+        setState15(!!callback7Result.thinkingSupported);
+        setState16(!!callback7Result.promptCachingSupported);
+        setState17(callback7Result.providerTools || []);
+        setState20(callback7Result.supportedParameters || []);
+      } catch (error2) {
+        console.error(error2);
+        setRecord2({
           status: "failed",
           result: null,
         });
-        ey(e.message || i18n._(O));
+        setText(error2.message || i18n._(messageFWsBTs));
       } finally {
         setLocked(false);
       }
     },
-    tC = async () => {
+    callback13 = async () => {
       setLocked(true);
-      ey("");
+      setText("");
       try {
-        await tN(tb);
-      } catch (e) {
-        console.error(e);
-        ey(e.message || i18n._(O));
+        await callback10(options2);
+      } catch (error2) {
+        console.error(error2);
+        setText(error2.message || i18n._(messageFWsBTs));
       } finally {
         setLocked(false);
       }
     },
-    tM = async () => {
-      "input-manually" === e$ && enabled2
-        ? "completed" === tu.status
-          ? await tC()
-          : await tA()
-        : await tS();
+    callback14 = async () => {
+      "input-manually" === state19 && enabled2
+        ? "completed" === record2.status
+          ? await callback13()
+          : await callback12()
+        : await callback11();
     },
-    tO = async () => {
-      te(true);
-      ey("");
+    handleClick = async () => {
+      setIsDisabled(true);
+      setText("");
       try {
-        let e = await fetch("https://openrouter.ai/api/v1/models/user", {
+        let response = await fetch("https://openrouter.ai/api/v1/models/user", {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${e5}`,
+            Authorization: `Bearer ${value6}`,
             "Content-Type": "application/json",
           },
         });
-        if (401 === e.status || 403 === e.status)
-          return void ey(
-            Z({
+        if (401 === response.status || 403 === response.status)
+          return void setText(
+            _({
               id: "zEycHG",
             }),
           );
-        if (e.status >= 400) {
-          let t = await e.json();
-          ey(t.userMessage || i18n._(O));
+        if (response.status >= 400) {
+          let data = await response.json();
+          setText(data.userMessage || i18n._(messageFWsBTs));
           return;
         }
-        if (!e.ok) return void ey(i18n._(O));
-        let t = ((await e.json()).data || []).map(mapOpenRouterModel);
-        setModels(t);
+        if (!response.ok) return void setText(i18n._(messageFWsBTs));
+        let mapped = ((await response.json()).data || []).map(
+          mapOpenRouterModel,
+        );
+        setModels(mapped);
         setSelectedOrModels([]);
-      } catch (e) {
-        ey(i18n._(O));
-        console.error("or test failed", e);
+      } catch (error2) {
+        setText(i18n._(messageFWsBTs));
+        console.error("or test failed", error2);
       } finally {
-        te(false);
+        setIsDisabled(false);
       }
     },
-    tI = async () => {
-      ts(true);
-      ey("");
+    handleClick2 = async () => {
+      setFlag2(true);
+      setText("");
       try {
         await onAdd(
-          selectedOrModels.map((e) => ({
-            ...e,
+          selectedOrModels.map((selectedOrModel) => ({
+            ...selectedOrModel,
             id: uuidv4(),
-            bodyRows: e.bodyRows?.map((e) => ({
-              ...e,
+            bodyRows: selectedOrModel.bodyRows?.map((value) => ({
+              ...value,
               id: uuidv4(),
             })),
             headerRows: [
               {
                 id: uuidv4(),
                 key: "Authorization",
-                value: `Bearer ${e5}`,
+                value: `Bearer ${value6}`,
                 isAuthHeader: true,
               },
               {
@@ -1039,20 +1112,20 @@ export function CustomModelEditor({
             ],
             skipAPIKey: true,
             pricePerMillionTokens: showPricingInput
-              ? e.pricePerMillionTokens
+              ? selectedOrModel.pricePerMillionTokens
               : void 0,
             createdAt: new Date(),
           })),
         );
         onClose?.();
-      } catch (e) {
-        console.error(e);
-        ey(e.message || i18n._(O));
+      } catch (error2) {
+        console.error(error2);
+        setText(error2.message || i18n._(messageFWsBTs));
       } finally {
-        ts(false);
+        setFlag2(false);
       }
     },
-    tT = ({ id: e, label: label2 }) => (
+    callback15 = ({ id: id, label: label2 }) => (
       <div>
         <label className={formLabelClasses}>{label2}</label>
         <div className="relative">
@@ -1061,7 +1134,7 @@ export function CustomModelEditor({
           </div>
           <input
             data-element-id="custom-model-pricing-input"
-            data-element-key={e}
+            data-element-key={id}
             type="text"
             placeholder="0.00"
             className={joinClassNames(
@@ -1069,11 +1142,11 @@ export function CustomModelEditor({
               "!ps-7 !pe-[112px] min-w-[80px]",
             )}
             autoComplete="off"
-            value={ta[e]}
-            onChange={(t) =>
-              tl((s) => ({
-                ...s,
-                [e]: t.target.value,
+            value={record[id]}
+            onChange={(event) =>
+              setRecord((previousRecord) => ({
+                ...previousRecord,
+                [id]: event.target.value,
               }))
             }
             disabled={locked}
@@ -1086,10 +1159,10 @@ export function CustomModelEditor({
         </div>
       </div>
     ),
-    tD = ({
+    Component = ({
       key,
-      enabled: s,
-      setEnabled: a,
+      enabled: enabled3,
+      setEnabled: setEnabled3,
       label: label2,
       description,
       checkValue,
@@ -1099,72 +1172,72 @@ export function CustomModelEditor({
           <LabeledToggleSwitch
             data-element-id="custom-model-capability-checkbox"
             data-element-key={key}
-            enabled={s}
-            setEnabled={a}
+            enabled={enabled3}
+            setEnabled={setEnabled3}
             locked={locked}
             label={label2}
             description={description}
             key={key}
           />
         );
-      let n =
-          "completed" === tu.status
+      let text3 =
+          "completed" === record2.status
             ? void 0 === checkValue
               ? "failed"
               : checkValue
                 ? "supported"
                 : "unsupported"
-            : tu.status,
-        o = {
+            : record2.status,
+        value = {
           idle: {
             className: "text-slate-400 dark:text-slate-500",
-            tooltip: Z({
+            tooltip: _({
               id: "-1sr39",
             }),
             icon: <MagicWandIcon width={18} height={18} />,
           },
           testing: {
             className: "text-blue-600 dark:text-blue-400",
-            tooltip: Z({
+            tooltip: _({
               id: "iKvAeG",
             }),
             icon: <RadialSpinnerIcon width={18} height={18} />,
           },
           supported: {
             className: "text-green-600 dark:text-green-400",
-            tooltip: Z({
+            tooltip: _({
               id: "AYbtd_",
             }),
             icon: <SidebarIconButton width={18} height={18} />,
           },
           unsupported: {
             className: "text-red-600 dark:text-red-400",
-            tooltip: Z({
+            tooltip: _({
               id: "7aaD1O",
             }),
             icon: <ProhibitedAndGridIcons width={18} height={18} />,
           },
           failed: {
             className: "text-orange-600 dark:text-orange-400",
-            tooltip: Z({
+            tooltip: _({
               id: "-Bjgte",
             }),
             icon: <WarningTriangleIcon width={18} height={18} />,
           },
-        }[n];
+        }[text3];
       return (
         <div className="flex items-center justify-start" key={key}>
           <div className="inline-flex items-center justify-start flex-shrink-0 w-full">
             <span
               className={joinClassNames(
                 "inline-flex shrink-0 h-6 w-11 items-center justify-center",
-                o.className,
+                value.className,
               )}
               data-tooltip-id="global"
-              data-tooltip-content={o.tooltip}
+              data-tooltip-content={value.tooltip}
               data-tooltip-place="top"
             >
-              {o.icon}
+              {value.icon}
             </span>
             <div className="w-full">
               <div className="ms-2">{label2}</div>
@@ -1181,87 +1254,85 @@ export function CustomModelEditor({
   return (
     <div className="relative">
       <div className="mb-3 pb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-slate-200 dark:border-white/20">
-        <div className="flex items-center gap-2">
+        <Row2>
           <h1 className="text-xl font-bold tracking-tight">
-            {tg ? <Trans id="9GiKKG" /> : <Trans id="d2W4ef" />}
+            {isMissing ? <Trans id="9GiKKG" /> : <Trans id="d2W4ef" />}
           </h1>
-          <a
-            data-element-id="custom-model-docs-link"
+          <CustomModelDocsLink
             href="https://docs.typingmind.com/manage-and-connect-ai-models#custom-models"
             target="_blank"
             rel="noopener"
-            className="shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"
             data-tooltip-id="global"
-            data-tooltip-content={Z({
+            data-tooltip-content={_({
               id: "gxcccc",
             })}
-            aria-label={Z({
+            aria-label={_({
               id: "gxcccc",
             })}
           >
             <ExternalLinkIcon width={18} height={18} />
-          </a>
-        </div>
-        {tg ? null : (
+          </CustomModelDocsLink>
+        </Row2>
+        {isMissing ? null : (
           <div className="flex gap-1 antialiased flex-shrink-0 justify-start max-w-full overflow-x-auto">
             <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
-              {q.map((e) => (
+              {items.map((item) => (
                 <button
                   data-element-id="custom-model-input-method-tab"
-                  data-element-key={e.id}
+                  data-element-key={item.id}
                   type="button"
                   onClick={() => {
-                    e0(e.id);
-                    tm("authentication");
-                    ei("");
-                    er("");
-                    eo("");
-                    ep("");
-                    eh("");
-                    ef("openai");
-                    tc(ti("openai"));
-                    eu(128e3);
-                    eb(false);
-                    eN([]);
-                    eA([]);
-                    e_(true);
-                    ey("");
-                    e2("");
-                    tl({
+                    setState19(item.id);
+                    setText2("authentication");
+                    callback2("");
+                    setValue2("");
+                    setSrc("");
+                    setState2("");
+                    setValue4("");
+                    setState3("openai");
+                    setState20(callback3("openai"));
+                    setValue3(128e3);
+                    setState4(false);
+                    setState5([]);
+                    setState6([]);
+                    setState12(true);
+                    setText("");
+                    setValue5("");
+                    setRecord({
                       prompt: "",
                       completion: "",
                       cache_creation: "",
                       cache_read: "",
                     });
-                    setEnabled2(td);
+                    setEnabled2(enabled22);
                     setEnabled(false);
-                    eX(null);
-                    eM("no-auth");
-                    eI([
+                    setState18(null);
+                    setState7("no-auth");
+                    setState8([
                       {
                         id: uuidv4(),
                         key: "Authorization",
                         value: "",
                       },
                     ]);
-                    e4("");
+                    setValue6("");
                     setModels([]);
                     setSelectedOrModels([]);
-                    tx({
+                    setRecord2({
                       status: "idle",
                       result: null,
                     });
                   }}
-                  disabled={locked || e8 || tt}
+                  disabled={locked || isDisabled || flag2}
                   className={joinClassNames(
                     "px-3 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap",
-                    e$ === e.id
+                    state19 === item.id
                       ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm"
                       : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50",
                   )}
-                  key={e.id}
+                  key={item.id}
                 >
-                  {e.title}
+                  {item.title}
                 </button>
               ))}
             </div>
@@ -1269,38 +1340,37 @@ export function CustomModelEditor({
         )}
       </div>
       <div className="pt-2">
-        {"input-manually" === e$ ? (
+        {"input-manually" === state19 ? (
           <form
             data-element-id="custom-model-manual-form"
             id="manual-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              tM();
+            onSubmit={(event) => {
+              event.preventDefault();
+              callback14();
             }}
           >
-            <div className="space-y-3">
+            <Stack3>
               <div className="grid grid-cols-[1fr_auto] gap-3 items-end">
                 <div>
                   <label className={formLabelClasses}>
-                    <Trans id="6YtxFj" />{" "}
-                    <span className="text-red-500">*</span>
+                    <Trans id="6YtxFj" /> <RedText>*</RedText>
                   </label>
                   <input
                     data-element-id="custom-model-name-input"
                     type="text"
-                    placeholder={G("Kimi 2.5")}
+                    placeholder={callback("Kimi 2.5")}
                     className={modelInputClasses}
                     value={el}
-                    onChange={(e) => ei(e.target.value)}
+                    onChange={(event) => callback2(event.target.value)}
                     disabled={locked}
                     required={true}
                   />
                 </div>
                 {showIconInput ? (
-                  <div className="flex items-center gap-2">
-                    {en ? (
+                  <Row2>
+                    {src ? (
                       <img
-                        src={en}
+                        src={src}
                         alt={""}
                         className="w-11 h-11 rounded-xl object-cover border border-slate-900/20 dark:border-white/20"
                       />
@@ -1310,57 +1380,55 @@ export function CustomModelEditor({
                       </div>
                     )}
                     <ImageUploader
-                      onLoadingStateChanged={et}
-                      onUploaded={(e) => eo(e)}
+                      onLoadingStateChanged={setFlag}
+                      onUploaded={(event) => setSrc(event)}
                       disabled={locked}
                       isPublic={uploadIconAsPublic}
                     />
-                    {en ? (
-                      <button
-                        data-element-id="custom-model-icon-remove-button"
+                    {src ? (
+                      <CustomModelIconRemoveButton
                         type="button"
-                        onClick={() => eo("")}
-                        className="text-sm text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 focus:outline-none disabled:text-neutral-400 disabled:hover:bg-transparent dark:disabled:text-neutral-500"
-                        disabled={locked || ee}
+                        onClick={() => setSrc("")}
+                        disabled={locked || flag}
                       >
                         <Trans id="t_YqKh" />
-                      </button>
+                      </CustomModelIconRemoveButton>
                     ) : null}
-                  </div>
+                  </Row2>
                 ) : null}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                   <label className={formLabelClasses}>
-                    <Trans id="IzB3v0" />{" "}
-                    <span className="text-red-500">*</span>
+                    <Trans id="IzB3v0" /> <RedText>*</RedText>
                   </label>
                   <input
                     data-element-id="custom-model-id-input"
                     dir="ltr"
                     type="text"
-                    placeholder={G("kimi-2.5")}
+                    placeholder={callback("kimi-2.5")}
                     className={modelInputClasses}
                     autoComplete="off"
-                    value={ex}
-                    onChange={(e) => eh(e.target.value)}
+                    value={value4}
+                    onChange={(event) => setValue4(event.target.value)}
                     disabled={locked}
                     required={true}
                   />
                 </div>
                 <div>
                   <label className={formLabelClasses}>
-                    <Trans id="wmnTZp" />{" "}
-                    <span className="text-red-500">*</span>
+                    <Trans id="wmnTZp" /> <RedText>*</RedText>
                   </label>
                   <input
                     data-element-id="custom-model-context-length-input"
                     type="text"
-                    placeholder={G("128000")}
+                    placeholder={callback("128000")}
                     className={modelInputClasses}
                     autoComplete="off"
-                    value={em}
-                    onChange={(e) => eu(Number(e.target.value) || 0)}
+                    value={value3}
+                    onChange={(event) =>
+                      setValue3(Number(event.target.value) || 0)
+                    }
                     disabled={locked}
                     required={true}
                   />
@@ -1374,117 +1442,117 @@ export function CustomModelEditor({
                   <input
                     data-element-id="custom-model-description-input"
                     type="text"
-                    placeholder={Z({
+                    placeholder={_({
                       id: "H9-kKC",
                     })}
                     className={modelInputClasses}
-                    value={ed}
-                    onChange={(e) => er(e.target.value)}
+                    value={value2}
+                    onChange={(event) => setValue2(event.target.value)}
                     disabled={locked}
                   />
                 </div>
               ) : null}
-            </div>
+            </Stack3>
             <div className="mt-4 border-b border-slate-200 dark:border-white/20">
               <TabBar
                 data-element-id="custom-model-section-tab-list"
-                tabList={tf}
-                selectedTab={tf.find((e) => e.id === tp)}
-                setSelectedTab={(e) => tm(e.id)}
+                tabList={filtered2}
+                selectedTab={filtered2.find((item) => item.id === text2)}
+                setSelectedTab={(value) => setText2(value.id)}
                 disabled={locked}
                 className="border-none -mb-0.5"
               />
             </div>
             <div className="pt-4">
-              {"authentication" === tp ? (
+              {"authentication" === text2 ? (
                 renderModelApiOptions({
-                  eg,
-                  eM,
-                  eI,
-                  ef,
-                  tc,
-                  ti,
+                  eg: state3,
+                  eM: setState7,
+                  eI: setState8,
+                  ef: setState3,
+                  tc: setState20,
+                  ti: callback3,
                   locked,
                   showClaudeBedrockOption,
-                  G,
-                  ec,
-                  ep,
-                  eC,
-                  Z,
-                  eO,
+                  G: callback,
+                  ec: state2,
+                  ep: setState2,
+                  eC: state7,
+                  Z: _,
+                  eO: state8,
                 })
-              ) : "capabilities" === tp ? (
+              ) : "capabilities" === text2 ? (
                 renderCustomModelCapabilitiesAutoCheckCheckbox({
                   enabled2,
                   setEnabled2,
                   locked,
-                  Z,
-                  tD,
-                  eR,
-                  ez,
-                  tu,
-                  eB,
-                  eW,
-                  eT,
-                  eD,
-                  eP,
-                  eE,
-                  eL,
-                  eU,
-                  eK,
-                  e_,
-                  eY,
-                  eF,
-                  eH,
-                  eV,
-                  eJ,
-                  eZ,
-                  Q,
-                  ti,
-                  eg,
-                  to,
-                  tc,
+                  Z: _,
+                  tD: Component,
+                  eR: state13,
+                  ez: setState13,
+                  tu: record2,
+                  eB: state14,
+                  eW: setState14,
+                  eT: state9,
+                  eD: setState9,
+                  eP: state10,
+                  eE: setState10,
+                  eL: state11,
+                  eU: setState11,
+                  eK: state12,
+                  e_: setState12,
+                  eY: state15,
+                  eF: setState15,
+                  eH: state16,
+                  eV: setState16,
+                  eJ: state17,
+                  eZ: setState17,
+                  Q: items2,
+                  ti: callback3,
+                  eg: state3,
+                  to: state20,
+                  tc: setState20,
                 })
-              ) : "pricing" === tp ? (
+              ) : "pricing" === text2 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 gap-x-3">
-                  {tT({
+                  {callback15({
                     id: "prompt",
-                    label: Z({
+                    label: _({
                       id: "jEYe4x",
                     }),
                   })}
-                  {tT({
+                  {callback15({
                     id: "completion",
-                    label: Z({
+                    label: _({
                       id: "EgVu-4",
                     }),
                   })}
-                  {tT({
+                  {callback15({
                     id: "cache_creation",
-                    label: Z({
+                    label: _({
                       id: "l6s3wA",
                     }),
                   })}
-                  {tT({
+                  {callback15({
                     id: "cache_read",
-                    label: Z({
+                    label: _({
                       id: "YCXpaX",
                     }),
                   })}
                 </div>
-              ) : "advanced" === tp ? (
+              ) : "advanced" === text2 ? (
                 renderModelHeaders({
-                  ek,
-                  Z,
+                  ek: state5,
+                  Z: _,
                   locked,
-                  eN,
-                  eS,
-                  eA,
+                  eN: setState5,
+                  eS: state6,
+                  eA: setState6,
                   showProxyOptions,
                   enabled,
                   setEnabled,
-                  eQ,
-                  eX,
+                  eQ: state18,
+                  eX: setState18,
                 })
               ) : (
                 void 0
@@ -1492,64 +1560,62 @@ export function CustomModelEditor({
             </div>
           </form>
         ) : null}
-        {"import-json" === e$ ? (
+        {"import-json" === state19 ? (
           <form
             data-element-id="custom-model-import-json-form"
             id="manual-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              tS();
+            onSubmit={(event) => {
+              event.preventDefault();
+              callback11();
             }}
           >
-            <div className="space-y-4">
-              <textarea
+            <Stack4>
+              <CustomModelJsonTextarea
                 dir="ltr"
-                data-element-id="custom-model-json-textarea"
-                value={e1}
-                onChange={(e) => e2(e.target.value)}
+                value={value5}
+                onChange={(event) => setValue5(event.target.value)}
                 name="json-file"
                 id="json-file"
-                className="block w-full p-4 text-sm font-mono bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl leading-6"
-                placeholder={Z({
+                placeholder={_({
                   id: "rcutoA",
                 })}
                 rows={14}
               />
-            </div>
+            </Stack4>
           </form>
         ) : null}
-        {"import-openrouter" === e$ ? (
-          <div className="space-y-5">
+        {"import-openrouter" === state19 ? (
+          <Stack5>
             <div>
               <label className={formLabelClasses}>
-                <Trans id="gIGMO1" /> <span className="text-red-500">*</span>
+                <Trans id="gIGMO1" /> <RedText>*</RedText>
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   dir="ltr"
                   data-element-id="custom-model-openrouter-api-key-input"
                   type="password"
-                  disabled={e8}
-                  value={e5}
-                  onChange={(e) => e4(e.target.value)}
-                  placeholder={Z({
+                  disabled={isDisabled}
+                  value={value6}
+                  onChange={(event) => setValue6(event.target.value)}
+                  placeholder={_({
                     id: "hITuUq",
                   })}
                   className={modelInputClasses}
-                  onKeyDown={(e) => {
-                    if ("Enter" === e.key && e5) {
-                      e.preventDefault();
-                      tO();
+                  onKeyDown={(event) => {
+                    if ("Enter" === event.key && value6) {
+                      event.preventDefault();
+                      handleClick();
                     }
                   }}
                 />
                 <ThemedButton
                   data-element-id="custom-model-openrouter-load-button"
-                  onClick={tO}
-                  disabled={e8 || !e5}
+                  onClick={handleClick}
+                  disabled={isDisabled || !value6}
                   className="!h-11 flex-shrink-0"
                 >
-                  {e8 ? <LoadingSpinner /> : null}
+                  {isDisabled ? <LoadingSpinner /> : null}
                   <span>
                     <Trans id="q9j23-" />
                   </span>
@@ -1569,7 +1635,7 @@ export function CustomModelEditor({
                 setSelectedOrModels={setSelectedOrModels}
               />
             ) : null}
-          </div>
+          </Stack5>
         ) : null}
       </div>
       {showBrowserRequestMessage ? (
@@ -1581,8 +1647,8 @@ export function CustomModelEditor({
         ref={divRef}
         className="sticky bottom-0 z-10 flex flex-col gap-3 flex-wrap -mx-1 mt-4 px-1 pt-4 pb-1 border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-zinc-900"
       >
-        {ev ? (
-          <p className="text-sm text-red-600 dark:text-red-400">{ev}</p>
+        {text ? (
+          <p className="text-sm text-red-600 dark:text-red-400">{text}</p>
         ) : null}
         <div className="flex items-center self-end gap-2">
           <ThemedButton
@@ -1593,13 +1659,13 @@ export function CustomModelEditor({
           >
             <Trans id="dEgA5A" />
           </ThemedButton>
-          {"import-openrouter" === e$ ? (
+          {"import-openrouter" === state19 ? (
             <ThemedButton
               data-element-id="custom-model-openrouter-import-button"
-              onClick={tI}
-              disabled={tt || loading || 0 === selectedOrModels.length}
+              onClick={handleClick2}
+              disabled={flag2 || loading || 0 === selectedOrModels.length}
             >
-              {tt || loading ? <LoadingSpinner /> : null}
+              {flag2 || loading ? <LoadingSpinner /> : null}
               <span>
                 <Trans
                   id="zB_DkZ"
@@ -1614,13 +1680,13 @@ export function CustomModelEditor({
               data-element-id="custom-model-save-button"
               type="submit"
               form="manual-form"
-              disabled={locked || loading || ee}
+              disabled={locked || loading || flag}
             >
-              {locked || loading || ee ? <LoadingSpinner /> : null}
+              {locked || loading || flag ? <LoadingSpinner /> : null}
               <span>
-                {"input-manually" === e$ &&
+                {"input-manually" === state19 &&
                 enabled2 &&
-                "completed" === tu.status ? (
+                "completed" === record2.status ? (
                   <Trans id="NH0rQn" />
                 ) : (
                   <Trans id="S7g7Xb" />

@@ -18,16 +18,16 @@ export const handleBlockCacheController = async ({
   externalImageURLSupported,
 }) => {
   if ("image_url" === block.type && block.image_url?.url) {
-    let s = block.image_url?.url;
-    if (!externalImageURLSupported && !s?.startsWith("data:image")) {
-      if (!(await isPublicUrl(s)))
+    let url = block.image_url?.url;
+    if (!externalImageURLSupported && !url?.startsWith("data:image")) {
+      if (!(await isPublicUrl(url)))
         throw Error(
-          `This image can't be processed. Please re-upload the image and try again. Image URL: ${s}`,
+          `This image can't be processed. Please re-upload the image and try again. Image URL: ${url}`,
         );
-      s = await fetchResourceBlob(s);
+      url = await fetchResourceBlob(url);
     }
-    if (s?.startsWith("data:image")) {
-      let { mimeType, data } = Base64DataUrlParser(s);
+    if (url?.startsWith("data:image")) {
+      let { mimeType, data } = Base64DataUrlParser(url);
       return {
         type: "image",
         source: {
@@ -41,24 +41,24 @@ export const handleBlockCacheController = async ({
       type: "image",
       source: {
         type: "url",
-        url: s,
+        url: url,
       },
     };
   }
   if (["tm_image_file", "tm_text_file", "tm_blob_file"].includes(block.type)) {
     if ("tm_image_file" === block.type && block.sync?.url) {
       if (!externalImageURLSupported) {
-        let { base64: c } = await parseAttachmentWithCache(block, {
+        let { base64: base642 } = await parseAttachmentWithCache(block, {
             cacheController,
             blobStorageController,
           }),
-          { mimeType: p, data: m } = Base64DataUrlParser(c);
+          { mimeType: mimeType2, data: data2 } = Base64DataUrlParser(base642);
         return {
           type: "image",
           source: {
             type: "base64",
-            media_type: p,
-            data: m,
+            media_type: mimeType2,
+            data: data2,
           },
         };
       }
@@ -70,11 +70,11 @@ export const handleBlockCacheController = async ({
         },
       };
     }
-    let p =
+    let matches =
       pdfSupported &&
       block.metadata?.fileFormat === "pdf" &&
       block.metadata?.numPages <= 100;
-    if (p && externalImageURLSupported && block.sync?.url)
+    if (matches && externalImageURLSupported && block.sync?.url)
       return {
         type: "document",
         source: {
@@ -83,11 +83,11 @@ export const handleBlockCacheController = async ({
         },
       };
     let { text, base64 } = await parseAttachmentWithCache(block, {
-      rawPDF: p,
+      rawPDF: matches,
       cacheController,
       blobStorageController,
     });
-    if (p && base64)
+    if (matches && base64)
       return {
         type: "document",
         source: {
@@ -121,10 +121,10 @@ export const handleBlockCacheController = async ({
     Array.isArray(block.content) &&
     convertSubContent
   ) {
-    let l = await Promise.all(
-      block.content.map((o) =>
+    let value = await Promise.all(
+      block.content.map((item) =>
         handleBlockCacheController({
-          block: o,
+          block: item,
           cacheController,
           convertSubContent: false,
           blobStorageController,
@@ -135,7 +135,7 @@ export const handleBlockCacheController = async ({
     );
     return {
       ...block,
-      content: l,
+      content: value,
     };
   }
   if (

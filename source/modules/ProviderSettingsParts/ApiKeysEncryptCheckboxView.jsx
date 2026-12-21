@@ -21,6 +21,7 @@ import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
 export function ApiKeysEncryptCheckboxView({
   selectedProfile,
   setSelectedProfile,
@@ -28,126 +29,141 @@ export function ApiKeysEncryptCheckboxView({
   let [providerSettings, setProviderSettings] = useProviderSettings({}),
     [userProfiles, setUserProfiles] = useUserProfiles([]),
     { providers } = ProviderSettingsHook(),
-    w = providers.flatMap((e) => {
-      let t = e.settingDefinitions || [];
-      return t.length
-        ? t
-            .filter((e) => "password" === e.type)
-            .map((t) => ({
-              providerID: e.id,
-              name: t.name,
+    items = providers.flatMap((provider) => {
+      let settingDefinitions = provider.settingDefinitions || [];
+      return settingDefinitions.length
+        ? settingDefinitions
+            .filter(
+              (settingDefinition) => "password" === settingDefinition.type,
+            )
+            .map((item) => ({
+              providerID: provider.id,
+              name: item.name,
             }))
         : [];
     }),
-    k = w
+    filtered = items
       .map(
         ({ providerID, name }) => providerSettings?.[providerID]?.[name] || "",
       )
       .filter(Boolean),
-    j = (e) =>
-      w
-        .map(({ providerID, name }) => e?.[providerID]?.[name] || "")
+    callback = (value) =>
+      items
+        .map(({ providerID, name }) => value?.[providerID]?.[name] || "")
         .filter(Boolean),
-    C = selectedProfile ? j(selectedProfile.providerSettings) : [],
-    [D, E] = React.useState(""),
-    L = React.useId(),
-    [S, N] = React.useState(() => {
-      let e = k.some((e) => "string" == typeof e && e.startsWith("encrypted-")),
-        t = C.some((e) => "string" == typeof e && e.startsWith("encrypted-"));
-      return e || t;
+    items2 = selectedProfile ? callback(selectedProfile.providerSettings) : [],
+    [text, setText] = React.useState(""),
+    value2 = React.useId(),
+    [isChecked, setIsChecked] = React.useState(() => {
+      let value = filtered.some(
+          (item) => "string" == typeof item && item.startsWith("encrypted-"),
+        ),
+        value3 = items2.some(
+          (item) => "string" == typeof item && item.startsWith("encrypted-"),
+        );
+      return value || value3;
     }),
-    [M, O] = React.useState(""),
-    R = selectedProfile ? C.filter(Boolean).length > 0 : k.length > 0,
-    T = (e) => encryptSecret(e, M),
-    I = async () => {
-      E("");
-      let t = [...k];
-      userProfiles.forEach((e) => {
-        e?.providerSettings && t.push(...j(e.providerSettings));
+    [value4, setValue4] = React.useState(""),
+    matches = selectedProfile
+      ? items2.filter(Boolean).length > 0
+      : filtered.length > 0,
+    callback2 = (value) => encryptSecret(value, value4),
+    handleClick = async () => {
+      setText("");
+      let items3 = [...filtered];
+      userProfiles.forEach((userProfile) => {
+        userProfile?.providerSettings &&
+          items3.push(...callback(userProfile.providerSettings));
       });
       if (
-        t
+        items3
           .filter(
-            (e) => e && "string" == typeof e && e.startsWith("encrypted-"),
+            (item) =>
+              item && "string" == typeof item && item.startsWith("encrypted-"),
           )
           .some(
-            (e) =>
-              !((e, t) => {
+            (item) =>
+              !((value, value3) => {
                 try {
-                  return decryptPayload(e, t);
+                  return decryptPayload(value, value3);
                 } catch (error) {
                   console.error(error);
                   return false;
                 }
-              })(e, M),
+              })(item, value4),
           )
       )
-        return void E(
+        return void setText(
           i18n._({
             id: "VoO3VA",
           }),
         );
       if (selectedProfile) {
-        let t = selectedProfile.id,
-          n = (e) => {
-            if (!e || e.id !== t) return e;
-            let n = {
-              ...(e.providerSettings || {}),
+        let id = selectedProfile.id,
+          selectedProfile2 = (value) => {
+            if (!value || value.id !== id) return value;
+            let options = {
+              ...(value.providerSettings || {}),
             };
-            w.forEach(({ providerID, name }) => {
-              let i = e.providerSettings?.[providerID]?.[name];
-              i &&
-                !i.startsWith("encrypted-") &&
-                (n[providerID] = {
-                  ...(n[providerID] || {}),
-                  [name]: T(i),
+            items.forEach(({ providerID, name }) => {
+              let value3 = value.providerSettings?.[providerID]?.[name];
+              value3 &&
+                !value3.startsWith("encrypted-") &&
+                (options[providerID] = {
+                  ...(options[providerID] || {}),
+                  [name]: callback2(value3),
                 });
             });
             return {
-              ...e,
-              providerSettings: n,
+              ...value,
+              providerSettings: options,
             };
           };
-        setUserProfiles((e) => (Array.isArray(e) ? e.map(n) : e));
-        setSelectedProfile(n);
+        setUserProfiles((previousUserProfiles) =>
+          Array.isArray(previousUserProfiles)
+            ? previousUserProfiles.map(selectedProfile2)
+            : previousUserProfiles,
+        );
+        setSelectedProfile(selectedProfile2);
       } else
-        setProviderSettings((e = {}) => {
-          let t = {
-            ...e,
+        setProviderSettings((previousProviderSettings = {}) => {
+          let result = {
+            ...previousProviderSettings,
           };
-          w.forEach(({ providerID, name }) => {
-            let r = t[providerID] || {},
-              i = r[name];
-            i &&
-              !i.startsWith("encrypted-") &&
-              (t[providerID] = {
-                ...r,
-                [name]: T(i),
+          items.forEach(({ providerID, name }) => {
+            let resultEntry = result[providerID] || {},
+              value = resultEntry[name];
+            value &&
+              !value.startsWith("encrypted-") &&
+              (result[providerID] = {
+                ...resultEntry,
+                [name]: callback2(value),
               });
           });
-          return t;
+          return result;
         });
-      O("");
+      setValue4("");
     },
-    P = k.map((e) => ({
-      hasKey: !!e,
-      isEncrypted: e && e.startsWith("encrypted-"),
+    mapped = filtered.map((item) => ({
+      hasKey: !!item,
+      isEncrypted: item && item.startsWith("encrypted-"),
     })),
-    A = C.map((e) => ({
-      hasKey: !!e,
-      isEncrypted: e && e.startsWith("encrypted-"),
+    mapped2 = items2.map((item) => ({
+      hasKey: !!item,
+      isEncrypted: item && item.startsWith("encrypted-"),
     })),
-    W = (selectedProfile ? A : P).filter(
-      (e) => e.hasKey && !e.isEncrypted,
+    length = (selectedProfile ? mapped2 : mapped).filter(
+      (item) => item.hasKey && !item.isEncrypted,
     ).length,
-    z = [...P, ...A].filter((e) => e.isEncrypted).length > 0,
-    B = R && 0 === W,
-    F = R && W > 0;
+    matches2 =
+      [...mapped, ...mapped2].filter((item) => item.isEncrypted).length > 0,
+    matches3 = matches && 0 === length,
+    matches4 = matches && length > 0;
   return (React.useEffect(() => {
-    z && N(true);
-  }, [z]),
-  R) ? (
-    B ? (
+    matches2 && setIsChecked(true);
+  }, [matches2]),
+  matches) ? (
+    matches3 ? (
       <div className="space-y-1 text-center">
         <div className="flex items-center justify-center gap-1 text-sm font-semibold text-green-600 dark:text-green-400">
           <LockIcon className="h-4 w-4 shrink-0" />
@@ -158,30 +174,30 @@ export function ApiKeysEncryptCheckboxView({
         </div>
       </div>
     ) : (
-      <div className="space-y-4">
-        {z && F ? (
+      <Stack4>
+        {matches2 && matches4 ? (
           <div className={WARNING_NOTICE_CLASS}>
             <Trans
               id="Ud2w4n"
               values={{
-                unencryptedKeys: W,
+                unencryptedKeys: length,
               }}
             />
           </div>
         ) : null}
-        {z ? null : (
+        {matches2 ? null : (
           <LabeledCheckbox
             data-element-id="api-keys-encrypt-checkbox"
             containerClassName="justify-center"
-            checked={S}
-            onChange={(e) => N(e.target.checked)}
+            checked={isChecked}
+            onChange={(event) => setIsChecked(event.target.checked)}
             label={<Trans id="6NbliF" />}
           />
         )}
-        {S ? (
-          <div className="space-y-2">
+        {isChecked ? (
+          <Stack2>
             <div>
-              <label className={FIELD_LABEL_CLASS} htmlFor={L}>
+              <label className={FIELD_LABEL_CLASS} htmlFor={value2}>
                 <Trans id="f7sXvi" />
               </label>
               <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
@@ -190,31 +206,31 @@ export function ApiKeysEncryptCheckboxView({
             </div>
             <StyledTextInput
               data-element-id="api-keys-encrypt-password-input"
-              id={L}
+              id={value2}
               type="password"
               placeholder={i18n._({
                 id: "f7sXvi",
               })}
-              value={M}
+              value={value4}
               autoComplete="off"
-              onChange={(e) => O(e.target.value)}
-              onKeyDown={(e) => {
-                if ("Enter" === e.key) {
-                  e.preventDefault();
-                  I();
+              onChange={(event) => setValue4(event.target.value)}
+              onKeyDown={(event) => {
+                if ("Enter" === event.key) {
+                  event.preventDefault();
+                  handleClick();
                 }
               }}
             />
-            {D ? (
+            {text ? (
               <div role="alert" className={ERROR_NOTICE_CLASS}>
-                {D}
+                {text}
               </div>
             ) : null}
             <div className="flex justify-center">
               <ThemedButton
                 data-element-id="api-keys-encrypt-lock-button"
-                onClick={I}
-                disabled={!M}
+                onClick={handleClick}
+                disabled={!value4}
                 type="submit"
               >
                 <LockIcon className="w-4 h-4" />
@@ -223,9 +239,9 @@ export function ApiKeysEncryptCheckboxView({
                 </span>
               </ThemedButton>
             </div>
-          </div>
+          </Stack2>
         ) : null}
-      </div>
+      </Stack4>
     )
   ) : null;
 }

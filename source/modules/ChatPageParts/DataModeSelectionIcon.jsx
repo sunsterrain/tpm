@@ -1,6 +1,9 @@
 import * as React from "react";
 export function createDataModeSelectionIcon() {
-  return React.forwardRef(function ({ title: title2, titleId, ...s }, a) {
+  return React.forwardRef(function (
+    { title: title2, titleId, ...rest },
+    value,
+  ) {
     return React.createElement(
       "svg",
       Object.assign(
@@ -10,10 +13,10 @@ export function createDataModeSelectionIcon() {
           fill: "currentColor",
           "aria-hidden": "true",
           "data-slot": "icon",
-          ref: a,
+          ref: value,
           "aria-labelledby": titleId,
         },
-        s,
+        rest,
       ),
       title2
         ? React.createElement(

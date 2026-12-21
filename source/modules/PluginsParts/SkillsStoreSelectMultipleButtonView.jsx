@@ -16,6 +16,10 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SkillsStoreItemView } from "./SkillsStoreItemView.jsx";
+import { SkillsStoreSelectMultipleButton } from "../components/buttons/SkillsStoreSelectMultipleButton.jsx";
+import { SubtleTextButton } from "../components/buttons/TextButtons.jsx";
+import { RowStart2 } from "../components/layout/Row.jsx";
+import { ResponsiveCardGrid } from "../components/layout/Grid.jsx";
 export function SkillsStoreSelectMultipleButtonView({
   onSelected,
   installedUUIDs,
@@ -31,32 +35,32 @@ export function SkillsStoreSelectMultipleButtonView({
   onAddNew,
   locked = false,
 }) {
-  let v,
-    w,
-    { _: k } = useLingui(),
+  let uuid,
+    uuid2,
+    { _: _10 } = useLingui(),
     [plugin, setPlugin] = React.useState(null),
-    [_, O] = React.useState([]),
-    [C, S] = React.useState(""),
-    P = searchQuery ?? C,
+    [_, callback] = React.useState([]),
+    [text, setText] = React.useState(""),
+    value = searchQuery ?? text,
     [multiSelectMode, setMultiSelectMode] = React.useState(false),
-    [E, L] = React.useState(() => new Set()),
-    I = React.useRef(true);
+    [state, setState] = React.useState(() => new Set()),
+    ref = React.useRef(true);
   React.useEffect(() => {
-    I.current = true;
+    ref.current = true;
     return () => {
-      I.current = false;
+      ref.current = false;
     };
   }, []);
-  let U = async (t, s) => {
-      if (!t || 0 === t.length) return false;
-      L((e) => {
-        let s = new Set(e);
-        t.forEach((e) => s.add(e));
-        return s;
+  let callback2 = async (items, value2) => {
+      if (!items || 0 === items.length) return false;
+      setState((previousState) => {
+        let set = new Set(previousState);
+        items.forEach((item) => set.add(item));
+        return set;
       });
       try {
-        await onSelected(t, {
-          ...s,
+        await onSelected(items, {
+          ...value2,
           onSignInRequired: onLoginCloudSync,
           throwOnError: true,
         });
@@ -64,44 +68,44 @@ export function SkillsStoreSelectMultipleButtonView({
       } catch {
         return false;
       } finally {
-        I.current &&
-          L((e) => {
-            let s = new Set(e);
-            t.forEach((e) => s.delete(e));
-            return s;
+        ref.current &&
+          setState((previousState) => {
+            let set = new Set(previousState);
+            items.forEach((item) => set.delete(item));
+            return set;
           });
       }
     },
-    D = E.size > 0,
-    M = skillCatalog.filter((e) => !installedUUIDs.includes(e.uuid)),
-    R = React.useMemo(() => {
-      let e = multiSelectMode ? M : skillCatalog;
-      if ("" === P) return e;
-      let t = P.toLowerCase();
-      return e.filter(
-        (e) =>
-          (e.title || "").toLowerCase().includes(t) ||
-          (e.skill?.description || "").toLowerCase().includes(t),
+    isDisabled = state.size > 0,
+    filtered = skillCatalog.filter(
+      (item) => !installedUUIDs.includes(item.uuid),
+    ),
+    items2 = React.useMemo(() => {
+      let items = multiSelectMode ? filtered : skillCatalog;
+      if ("" === value) return items;
+      let lowerCased = value.toLowerCase();
+      return items.filter(
+        (item) =>
+          (item.title || "").toLowerCase().includes(lowerCased) ||
+          (item.skill?.description || "").toLowerCase().includes(lowerCased),
       );
-    }, [P, multiSelectMode, M]),
-    F = (
-      <button
-        data-element-id="skills-store-select-multiple-button"
+    }, [value, multiSelectMode, filtered]),
+    value3 = (
+      <SkillsStoreSelectMultipleButton
         type="button"
         onClick={() => setMultiSelectMode(true)}
-        className="h-10 aspect-square shrink-0 flex items-center justify-center rounded-xl text-slate-900 dark:text-white transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
         data-tooltip-id="global"
-        data-tooltip-content={k({
+        data-tooltip-content={_10({
           id: "xwI_lX",
         })}
-        aria-label={k({
+        aria-label={_10({
           id: "xwI_lX",
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </button>
+      </SkillsStoreSelectMultipleButton>
     ),
-    z = onAddSkill ? (
+    value4 = onAddSkill ? (
       <ThemedButton
         data-element-id="skills-store-add-button"
         onClick={() => onAddSkill()}
@@ -130,18 +134,18 @@ export function SkillsStoreSelectMultipleButtonView({
             <SearchExpandButtonView
               data-element-id="skills-store-search-input"
               type="search"
-              placeholder={k({
+              placeholder={_10({
                 id: "A1taO8",
               })}
-              value={P}
-              onChange={(e) => S(e.target.value)}
+              value={value}
+              onChange={(event) => setText(event.target.value)}
               containerClassName={JoinClassNames(
                 "flex-1 min-w-0 md:flex-initial",
                 hideTitle ? "md:w-1/2" : "md:w-full",
               )}
             />
-            {F}
-            {z}
+            {value3}
+            {value4}
           </ReactJsxRuntime.Fragment>
         )}
       </LeadingHiddenView>
@@ -154,36 +158,35 @@ export function SkillsStoreSelectMultipleButtonView({
             )}
           >
             <div className="flex items-center gap-2 text-base">
-              <button
+              <SubtleTextButton
                 data-element-id="skills-store-detail-breadcrumb-button"
                 onClick={() => {
                   setPlugin(null);
                   onDetailChange?.(false);
                 }}
-                className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline"
               >
                 <Trans id="PCSkw2" />
-              </button>
+              </SubtleTextButton>
               <span className="text-slate-600 dark:text-slate-400">/</span>
-              <div className="flex items-center justify-start gap-2">
+              <RowStart2>
                 <PluginIcon plugin={plugin} size="small" />
                 <p className="text-slate-900 font-semibold dark:text-white">
                   {plugin.title}
                 </p>
-              </div>
+              </RowStart2>
             </div>
             <ThemedButton
               data-element-id="skills-store-detail-install-button"
               onClick={async () => {
-                await U([plugin.uuid], {
+                await callback2([plugin.uuid], {
                   openSettings: true,
                 });
               }}
               type="button"
               theme="slate"
-              disabled={((v = plugin.uuid), E.has(v))}
+              disabled={((uuid = plugin.uuid), state.has(uuid))}
             >
-              {((w = plugin.uuid), E.has(w)) ? (
+              {((uuid2 = plugin.uuid), state.has(uuid2)) ? (
                 <LoadingSpinner className="w-4 h-4 shrink-0" />
               ) : (
                 <PlusIcon className="w-4 h-4 shrink-0" />
@@ -199,31 +202,35 @@ export function SkillsStoreSelectMultipleButtonView({
             <div className="flex items-center gap-8">
               <LabeledCheckbox
                 data-element-id="skills-store-select-all-checkbox"
-                checked={_.length === R.length}
+                checked={_.length === items2.length}
                 onChange={() => {
-                  _.length === R.length ? O([]) : O(R.map((e) => e.uuid));
+                  _.length === items2.length
+                    ? callback([])
+                    : callback(items2.map((item) => item.uuid));
                 }}
-                label={k({
+                label={_10({
                   id: "wgNoIs",
                 })}
-                disabled={D}
+                disabled={isDisabled}
               />
               <div className="flex items-center justify-center gap-2 whitespace-nowrap">
                 <ThemedButton
                   data-element-id="skills-store-install-selected-button"
                   onClick={async () => {
-                    if ((await U(_)) && I.current) {
-                      O([]);
+                    if ((await callback2(_)) && ref.current) {
+                      callback([]);
                       setMultiSelectMode(false);
                     }
                   }}
                   type="button"
-                  disabled={0 === _.length || D}
+                  disabled={0 === _.length || isDisabled}
                   theme="green"
                 >
-                  {D ? <LoadingSpinner className="text-white" /> : null}
+                  {isDisabled ? (
+                    <LoadingSpinner className="text-white" />
+                  ) : null}
                   <span>
-                    {D ? null : (
+                    {isDisabled ? null : (
                       <ReactJsxRuntime.Fragment>
                         <Trans id="TKQ7K-" />
                         {" ("}
@@ -235,12 +242,12 @@ export function SkillsStoreSelectMultipleButtonView({
                 <ThemedButton
                   data-element-id="skills-store-cancel-select-button"
                   onClick={() => {
-                    O([]);
+                    callback([]);
                     setMultiSelectMode(false);
                   }}
                   type="button"
                   theme="white"
-                  disabled={D}
+                  disabled={isDisabled}
                 >
                   <span>
                     <Trans id="dEgA5A" />
@@ -250,47 +257,51 @@ export function SkillsStoreSelectMultipleButtonView({
             </div>
           ) : null}
           <div className="overflow-auto @container">
-            {P && 0 === R.length ? (
+            {value && 0 === items2.length ? (
               <div className="text-center text-slate-500 dark:text-slate-400 py-10">
-                <Trans id="RLsYrv" />"{P}"
+                <Trans id="RLsYrv" />"{value}"
               </div>
             ) : null}
-            <div className="grid grid-cols-1 gap-4 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4">
-              {R.map((e) => {
-                let s;
+            <ResponsiveCardGrid>
+              {items2.map((item) => {
+                let uuid3;
                 return (
                   <SkillsStoreItemView
-                    plugin={e}
-                    installed={installedUUIDs.includes(e.uuid)}
-                    installing={((s = e.uuid), E.has(s))}
+                    plugin={item}
+                    installed={installedUUIDs.includes(item.uuid)}
+                    installing={((uuid3 = item.uuid), state.has(uuid3))}
                     multiSelectMode={multiSelectMode}
-                    checked={_.includes(e.uuid)}
+                    checked={_.includes(item.uuid)}
                     onCardClick={() => {
-                      let t;
+                      let value2;
                       if (
-                        (t = allPlugins?.find(
-                          (t) => t.sourceUUID === e.uuid || t.uuid === e.uuid,
+                        (value2 = allPlugins?.find(
+                          (value5) =>
+                            value5.sourceUUID === item.uuid ||
+                            value5.uuid === item.uuid,
                         ))
                       )
-                        onSelectSingleUUID(t.uuid);
+                        onSelectSingleUUID(value2.uuid);
                       else {
-                        setPlugin(e);
+                        setPlugin(item);
                         onDetailChange?.(true);
                       }
                     }}
                     onCheckboxChange={() => {
-                      var t;
-                      t = e.uuid;
-                      return void O((e) =>
-                        e.includes(t) ? e.filter((e) => e !== t) : [...e, t],
+                      var uuid4;
+                      uuid4 = item.uuid;
+                      return void callback((items) =>
+                        items.includes(uuid4)
+                          ? items.filter((item2) => item2 !== uuid4)
+                          : [...items, uuid4],
                       );
                     }}
                     onInstallClick={() =>
-                      U([e.uuid], {
+                      callback2([item.uuid], {
                         openSettings: true,
                       })
                     }
-                    key={e.uuid}
+                    key={item.uuid}
                   />
                 );
               })}
@@ -298,12 +309,12 @@ export function SkillsStoreSelectMultipleButtonView({
                 <PluginsView
                   data-element-id="skills-store-add-card-button"
                   onClick={onAddNew}
-                  disabled={locked || D}
+                  disabled={locked || isDisabled}
                 >
                   <Trans id="C_t3EV" />
                 </PluginsView>
               ) : null}
-            </div>
+            </ResponsiveCardGrid>
           </div>
         </div>
       )}

@@ -2,14 +2,14 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
   switch (data.type) {
     case "response.created":
     case "response.in_progress": {
-      let l = data.response || {};
+      let response = data.response || {};
       return {
         ...buffer,
-        ...l,
+        ...response,
         output:
-          Array.isArray(l.output) && l.output.length > 0
-            ? l.output
-            : buffer.output || l.output || [],
+          Array.isArray(response.output) && response.output.length > 0
+            ? response.output
+            : buffer.output || response.output || [],
       };
     }
     case "response.output_item.added":
@@ -26,15 +26,15 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       let { output_index, part } = data;
       return {
         ...buffer,
-        output: (buffer.output || []).map((o, s) => {
-          if (s === output_index) {
-            let s = o.content || [];
+        output: (buffer.output || []).map((item, index) => {
+          if (index === output_index) {
+            let content = item.content || [];
             return {
-              ...o,
-              content: s.concat(part || []),
+              ...item,
+              content: content.concat(part || []),
             };
           }
-          return o;
+          return item;
         }),
       };
     }
@@ -42,20 +42,20 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       let { output_index, content_index, delta } = data;
       return {
         ...buffer,
-        output: (buffer.output || []).map((o, s) => {
-          if (s !== output_index) return o;
-          let d = [...(o.content || [])],
-            p = d[content_index] || {
+        output: (buffer.output || []).map((item, index) => {
+          if (index !== output_index) return item;
+          let items = [...(item.content || [])],
+            item2 = items[content_index] || {
               type: "output_text",
               text: "",
             };
-          d[content_index] = {
-            ...p,
-            text: (p.text || "") + (delta || ""),
+          items[content_index] = {
+            ...item2,
+            text: (item2.text || "") + (delta || ""),
           };
           return {
-            ...o,
-            content: d,
+            ...item,
+            content: items,
           };
         }),
       };
@@ -64,20 +64,20 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       let { output_index, content_index, annotation } = data;
       return {
         ...buffer,
-        output: (buffer.output || []).map((o, s) => {
-          if (s !== output_index) return o;
-          let d = [...(o.content || [])],
-            p = d[content_index] || {
+        output: (buffer.output || []).map((item, index) => {
+          if (index !== output_index) return item;
+          let items = [...(item.content || [])],
+            item2 = items[content_index] || {
               type: "output_text",
               text: "",
             };
-          d[content_index] = {
-            ...p,
-            annotations: (p.annotations || []).concat(annotation || []),
+          items[content_index] = {
+            ...item2,
+            annotations: (item2.annotations || []).concat(annotation || []),
           };
           return {
-            ...o,
-            content: d,
+            ...item,
+            content: items,
           };
         }),
       };
@@ -87,39 +87,39 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       return {
         ...buffer,
         _reasoning_start: buffer._reasoning_start ?? Date.now(),
-        output: (buffer.output || []).map((o, s) => {
-          if (s === output_index) {
-            let s = o.summary || [];
+        output: (buffer.output || []).map((item, index) => {
+          if (index === output_index) {
+            let summary = item.summary || [];
             return {
-              ...o,
-              summary: s.concat(part || []),
+              ...item,
+              summary: summary.concat(part || []),
             };
           }
-          return o;
+          return item;
         }),
       };
     }
     case "response.reasoning_summary_text.delta":
     case "response.reasoning_text.delta": {
       let { output_index, delta } = data,
-        c = data.summary_index ?? data.content_index;
+        summary_index = data.summary_index ?? data.content_index;
       return {
         ...buffer,
         _reasoning_start: buffer._reasoning_start ?? Date.now(),
-        output: (buffer.output || []).map((o, s) => {
-          if (s !== output_index) return o;
-          let d = [...(o.summary || [])],
-            p = d[c] || {
+        output: (buffer.output || []).map((item, index) => {
+          if (index !== output_index) return item;
+          let items = [...(item.summary || [])],
+            item2 = items[summary_index] || {
               type: "summary_text",
               text: "",
             };
-          d[c] = {
-            ...p,
-            text: (p.text || "") + (delta || ""),
+          items[summary_index] = {
+            ...item2,
+            text: (item2.text || "") + (delta || ""),
           };
           return {
-            ...o,
-            summary: d,
+            ...item,
+            summary: items,
           };
         }),
       };
@@ -133,13 +133,13 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       let { output_index, delta } = data;
       return {
         ...buffer,
-        output: (buffer.output || []).map((o, s) =>
-          s === output_index
+        output: (buffer.output || []).map((item, index) =>
+          index === output_index
             ? {
-                ...o,
-                arguments: (o.arguments || "") + (delta || ""),
+                ...item,
+                arguments: (item.arguments || "") + (delta || ""),
               }
-            : o,
+            : item,
         ),
       };
     }
@@ -147,15 +147,15 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       let { output_index, delta } = data;
       return {
         ...buffer,
-        output: (buffer.output || []).map((o, s) => {
-          if (s === output_index) {
-            let s = o.code || "";
+        output: (buffer.output || []).map((item, index) => {
+          if (index === output_index) {
+            let code = item.code || "";
             return {
-              ...o,
-              code: s + (delta || ""),
+              ...item,
+              code: code + (delta || ""),
             };
           }
-          return o;
+          return item;
         }),
       };
     }
@@ -163,13 +163,13 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       let { output_index } = data;
       return {
         ...buffer,
-        output: (buffer.output || []).map((o, s) =>
-          s === output_index
+        output: (buffer.output || []).map((item, index) =>
+          index === output_index
             ? {
-                ...o,
+                ...item,
                 status: "completed",
               }
-            : o,
+            : item,
         ),
       };
     }
@@ -182,20 +182,22 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
               _reasoning_finish: Date.now(),
             }
           : {}),
-        output: (buffer.output || []).map((o) => (o.id === item.id ? item : o)),
+        output: (buffer.output || []).map((item2) =>
+          item2.id === item.id ? item : item2,
+        ),
       };
     }
     case "response.completed":
     case "response.incomplete":
     case "response.failed": {
-      let l = data.response || {};
+      let response = data.response || {};
       return {
         ...buffer,
-        ...l,
+        ...response,
         output:
-          Array.isArray(l.output) && l.output.length > 0
-            ? l.output
-            : buffer.output || l.output || [],
+          Array.isArray(response.output) && response.output.length > 0
+            ? response.output
+            : buffer.output || response.output || [],
       };
     }
     case "error":

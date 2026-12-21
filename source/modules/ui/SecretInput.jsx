@@ -6,10 +6,11 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { SecretInputFieldPanel } from "../components/layout/SecretInputFieldPanel.jsx";
 var ToolboxApi = ToolboxApiImport;
-let u =
+let text =
     "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50",
-  d =
+  text2 =
     "text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 disabled:opacity-50";
 export function SecretInput({
   value,
@@ -19,26 +20,26 @@ export function SecretInput({
   className,
   required,
   disabled,
-  ...w
+  ...rest
 }) {
-  let { _: g } = useLingui(),
-    [v, b] = React.useState(false),
-    [y, k] = React.useState(null),
-    j = (0, ToolboxApi.v)(value),
-    C = null !== y && y.lastSentValue === value,
-    S = "password" === type && !!value && !j;
-  return j && !C ? (
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(null),
+    value2 = (0, ToolboxApi.v)(value),
+    autoFocus = null !== state && state.lastSentValue === value,
+    matches = "password" === type && !!value && !value2;
+  return value2 && !autoFocus ? (
     <div
-      data-element-id={w["data-element-id"]}
+      data-element-id={rest["data-element-id"]}
       className={joinClassNames(className, "flex items-center gap-3")}
     >
       <span className="grow truncate">••••••••{(0, ToolboxApi.a)(value)}</span>
       <button
         data-element-id="secret-input-change-button"
         type="button"
-        className={d}
+        className={text2}
         onClick={() =>
-          k({
+          setState({
             storedValue: value,
             lastSentValue: value,
           })
@@ -51,14 +52,14 @@ export function SecretInput({
         <button
           data-element-id="secret-input-remove-button"
           type="button"
-          className={u}
+          className={text}
           onClick={() => onChange("")}
           disabled={disabled}
-          aria-label={g({
+          aria-label={_({
             id: "y2FLm7",
           })}
           data-tooltip-id="global"
-          data-tooltip-content={g({
+          data-tooltip-content={_({
             id: "y2FLm7",
           })}
         >
@@ -67,46 +68,44 @@ export function SecretInput({
       )}
     </div>
   ) : (
-    <div
-      data-element-id="secret-input-field-panel"
-      data-element-key={w["data-element-id"]}
-      className="relative w-full"
-      dir="ltr"
-    >
+    <SecretInputFieldPanel data-element-key={rest["data-element-id"]} dir="ltr">
       <input
-        {...w}
-        autoFocus={C}
-        type={S && v ? "text" : type}
+        {...rest}
+        autoFocus={autoFocus}
+        type={matches && flag ? "text" : type}
         autoComplete="new-password"
         data-1p-ignore={true}
         data-lpignore="true"
-        className={joinClassNames(className, C ? "pe-28" : S ? "pe-12" : "")}
+        className={joinClassNames(
+          className,
+          autoFocus ? "pe-28" : matches ? "pe-12" : "",
+        )}
         placeholder={placeholder}
-        required={!j && required}
+        required={!value2 && required}
         disabled={disabled}
-        value={j ? "" : value || ""}
-        onChange={(e) =>
-          ((e) => {
-            if (!C) return void onChange(e);
-            let t = e || y.storedValue;
-            k({
-              ...y,
-              lastSentValue: t,
+        value={value2 ? "" : value || ""}
+        onChange={(event) =>
+          ((value3) => {
+            if (!autoFocus) return void onChange(value3);
+            let value4 = value3 || state.storedValue;
+            setState({
+              ...state,
+              lastSentValue: value4,
             });
-            onChange(t);
-          })(e.target.value)
+            onChange(value4);
+          })(event.target.value)
         }
       />
       <div className="absolute inset-y-0 end-4 flex items-center gap-2">
-        {S ? (
+        {matches ? (
           <button
             data-element-id="secret-input-reveal-button"
             type="button"
-            className={u}
-            onClick={() => b(!v)}
+            className={text}
+            onClick={() => setFlag(!flag)}
             data-tooltip-id="global"
-            data-tooltip-content={g(
-              v
+            data-tooltip-content={_(
+              flag
                 ? {
                     id: "vLyv1R",
                   }
@@ -115,21 +114,21 @@ export function SecretInput({
                   },
             )}
           >
-            {v ? (
+            {flag ? (
               <EyeOffIcon width="16px" height="16px" />
             ) : (
               <EyeIcon width="16px" height="16px" />
             )}
           </button>
         ) : null}
-        {C ? (
+        {autoFocus ? (
           <button
             data-element-id="secret-input-cancel-button"
             type="button"
-            className={d}
+            className={text2}
             onClick={() => {
-              k(null);
-              onChange(y.storedValue);
+              setState(null);
+              onChange(state.storedValue);
             }}
             disabled={disabled}
           >
@@ -137,6 +136,6 @@ export function SecretInput({
           </button>
         ) : null}
       </div>
-    </div>
+    </SecretInputFieldPanel>
   );
 }

@@ -33,106 +33,108 @@ export function ChatSearch({
   toggleActions,
   renderShortcut,
 }) {
-  let k = OrganizationUsageMetricsHook(),
-    [N, C] = React.useState(""),
+  let OrganizationUsageMetricsHookResult = OrganizationUsageMetricsHook(),
+    [text, setText] = React.useState(""),
     [_] = SyncResponseParser([]),
-    [O] = UserCharactersHook(null),
-    S = React.useRef(),
-    L = useDebouncedValue(N, 500),
-    M = useChatRuntimeContext(),
-    { chatFeatures } = M.serverHostConfig,
+    [value] = UserCharactersHook(null),
+    ref = React.useRef(),
+    debouncedValue = useDebouncedValue(text, 500),
+    chatRuntimeContext = useChatRuntimeContext(),
+    { chatFeatures } = chatRuntimeContext.serverHostConfig,
     { installedModels } = InstalledModelsHook(),
     [customModels, setCustomModels] = useCustomModels([]),
-    userDataStoreRef = M.userDataStoreRef,
-    U = React.useMemo(
+    userDataStoreRef = chatRuntimeContext.userDataStoreRef,
+    items = React.useMemo(
       () =>
         allowChangeModel && showModel
-          ? installedModels.map((e) => ({
+          ? installedModels.map((installedModel) => ({
               formattedTitle:
-                e.title.toLowerCase() +
+                installedModel.title.toLowerCase() +
                 " " +
-                e.title.split("-").join(" ").toLowerCase(),
-              ...e,
+                installedModel.title.split("-").join(" ").toLowerCase(),
+              ...installedModel,
               type: "model",
             }))
           : [],
       [installedModels, allowChangeModel, showModel],
     ),
-    R = React.useMemo(
+    value2 = React.useMemo(
       () =>
-        N.length < 2
+        text.length < 2
           ? []
-          : U.filter((e) => e.formattedTitle.includes(N.toLowerCase())),
-      [U, N],
+          : items.filter((item) =>
+              item.formattedTitle.includes(text.toLowerCase()),
+            ),
+      [items, text],
     ),
-    [z, F] = React.useState({
+    [record, setRecord] = React.useState({
       filteredChats: [],
       highlighted: {},
     }),
     { i18n } = useLingui(),
-    q = React.useMemo(() => {
-      let e = [],
-        t = {};
+    value3 = React.useMemo(() => {
+      let items2 = [],
+        options = {};
       if (showPromptsLibrary) {
         let { filteredList, highlighted } = filterAndHighlightResults(
           [
             ..._,
-            ...(orgPrompts || []).map((e) => ({
-              ...e,
+            ...(orgPrompts || []).map((item) => ({
+              ...item,
               isFromOrg: true,
             })),
           ],
-          N,
+          text,
         );
-        e = filteredList;
-        t = highlighted;
+        items2 = filteredList;
+        options = highlighted;
       }
-      let s = [],
-        i = {};
+      let items3 = [],
+        options2 = {};
       if (showCharacters) {
         let { filteredList, highlighted } = filterAndHighlightResults(
           [
             ...(isChatFeatureEnabled("defaultCharacters", chatFeatures)
-              ? O || []
-              : (O || []).filter((e) => "system" !== e.type)),
-            ...(systemCharacters || []).map((e) => ({
-              ...e,
+              ? value || []
+              : (value || []).filter((item) => "system" !== item.type)),
+            ...(systemCharacters || []).map((item) => ({
+              ...item,
               isFromOrg: true,
             })),
           ],
-          N,
+          text,
         );
-        s = filteredList;
-        i = highlighted;
+        items3 = filteredList;
+        options2 = highlighted;
       }
       return {
-        prompts: e,
-        characters: s,
+        prompts: items2,
+        characters: items3,
         highlighted: {
-          ...t,
-          ...i,
+          ...options,
+          ...options2,
         },
       };
     }, [
       _,
-      O,
-      N,
+      value,
+      text,
       systemCharacters,
       orgPrompts,
       chatFeatures,
       showPromptsLibrary,
       showCharacters,
     ]),
-    W = React.useMemo(
+    value4 = React.useMemo(
       () =>
         SIDEBAR_NAV_ITEMS.filter(
-          (e) =>
-            !e.isToggle &&
-            ("open-prompt-library" !== e.id || !!showPromptsLibrary) &&
-            ("open-ai-characters" !== e.id || !!showCharacters) &&
-            ("open-output-settings" !== e.id || !!showOutputSettings) &&
-            ("upload-files" !== e.id || !!showFileUpload) &&
-            ("voice-input" !== e.id || !!showVoiceInput) &&
+          (item) =>
+            !item.isToggle &&
+            ("open-prompt-library" !== item.id || !!showPromptsLibrary) &&
+            ("open-ai-characters" !== item.id || !!showCharacters) &&
+            ("open-output-settings" !== item.id || !!showOutputSettings) &&
+            ("upload-files" !== item.id || !!showFileUpload) &&
+            ("voice-input" !== item.id || !!showVoiceInput) &&
             true,
         ),
       [
@@ -143,19 +145,20 @@ export function ChatSearch({
         showVoiceInput,
       ],
     ),
-    H = React.useMemo(
+    value5 = React.useMemo(
       () =>
         SIDEBAR_NAV_ITEMS.filter(
-          (e) =>
-            !!e.isToggle &&
-            ("toggle-kb" !== e.id || !!showKBToggle) &&
-            ("toggle-thinking" !== e.id || !!showThinkingToggle) &&
-            ("toggle-background-mode" !== e.id || !!showBackgroundModeToggle),
+          (item) =>
+            !!item.isToggle &&
+            ("toggle-kb" !== item.id || !!showKBToggle) &&
+            ("toggle-thinking" !== item.id || !!showThinkingToggle) &&
+            ("toggle-background-mode" !== item.id ||
+              !!showBackgroundModeToggle),
         ),
       [showKBToggle, showThinkingToggle, showBackgroundModeToggle],
     );
-  function G({ reset } = {}) {
-    C("");
+  function helper({ reset } = {}) {
+    setText("");
     onEscape &&
       onEscape({
         reset,
@@ -163,35 +166,35 @@ export function ChatSearch({
   }
   React.useEffect(() => {
     (async () => {
-      N.length >= 2
-        ? F(await userDataStoreRef.current.searchChats(N))
-        : F({
+      text.length >= 2
+        ? setRecord(await userDataStoreRef.current.searchChats(text))
+        : setRecord({
             filteredChats: [],
             highlighted: {},
           });
     })();
-  }, [L]);
+  }, [debouncedValue]);
   React.useEffect(() => {
-    S.current?.focus();
+    ref.current?.focus();
   }, []);
   return renderSearchInput({
-    G,
+    G: helper,
     onSelected,
-    N,
-    C,
-    k,
+    N: text,
+    C: setText,
+    k: OrganizationUsageMetricsHookResult,
     chatFeatures,
-    S,
-    z,
-    q,
-    R,
-    W,
+    S: ref,
+    z: record,
+    q: value3,
+    R: value2,
+    W: value4,
     i18n,
     hasOutputEffect,
     renderShortcut,
     hiddenInputActions,
     setHiddenInputActions,
-    H,
+    H: value5,
     toggleActions,
     showFooter,
   });

@@ -17,56 +17,59 @@ export const handleInputZipAllPaths = async ({
   skillPrefix,
   folderName,
 }) => {
-  let l = inputZip.file(`${skillPrefix}SKILL.md`);
-  if (!l)
+  let value = inputZip.file(`${skillPrefix}SKILL.md`);
+  if (!value)
     throw Error(
       skillPrefix
         ? `Missing SKILL.md at "${skillPrefix}".`
         : "No SKILL.md found at the root of the zip. Make sure the archive contains a SKILL.md file.",
     );
-  let o = await l.async("string"),
-    { frontmatter, body } = parseSkillFrontmatter(o),
-    a = validateSkillFrontmatter(frontmatter, {
+  let value2 = await value.async("string"),
+    { frontmatter, body } = parseSkillFrontmatter(value2),
+    validateSkillFrontmatterResult = validateSkillFrontmatter(frontmatter, {
       dirName: folderName,
     });
-  if (!a.ok) throw Error(`SKILL.md is invalid: ${a.errors.join(" ")}`);
-  let u = folderName ? `Skill "${folderName}"` : "The .zip",
-    f = new (await loadJSZip())(),
-    p = [],
-    h = 0;
-  for (let n of allPaths) {
-    if (!n.startsWith(skillPrefix)) continue;
-    let t = n.slice(skillPrefix.length);
+  if (!validateSkillFrontmatterResult.ok)
+    throw Error(
+      `SKILL.md is invalid: ${validateSkillFrontmatterResult.errors.join(" ")}`,
+    );
+  let text = folderName ? `Skill "${folderName}"` : "The .zip",
+    value3 = new (await loadJSZip())(),
+    items = [],
+    number = 0;
+  for (let allPath of allPaths) {
+    if (!allPath.startsWith(skillPrefix)) continue;
+    let sliced = allPath.slice(skillPrefix.length);
     if (
-      !t ||
-      "SKILL.md" === t ||
-      t.split("/").some((e) => isInvalidSkillPathSegment(e)) ||
-      !isValidSkillResourcePath(t)
+      !sliced ||
+      "SKILL.md" === sliced ||
+      sliced.split("/").some((item) => isInvalidSkillPathSegment(item)) ||
+      !isValidSkillResourcePath(sliced)
     )
       continue;
-    if (p.length >= MAX_SKILL_RESOURCE_FILES)
+    if (items.length >= MAX_SKILL_RESOURCE_FILES)
       throw Error(
-        `${u} has more than ${MAX_SKILL_RESOURCE_FILES} resource files. Trim the bundle and try again.`,
+        `${text} has more than ${MAX_SKILL_RESOURCE_FILES} resource files. Trim the bundle and try again.`,
       );
-    let l = await inputZip.file(n).async("uint8array");
-    if (l.byteLength > MAX_SKILL_RESOURCE_BYTES)
+    let value4 = await inputZip.file(allPath).async("uint8array");
+    if (value4.byteLength > MAX_SKILL_RESOURCE_BYTES)
       throw Error(
-        `Resource "${t}" is ${l.byteLength} bytes — the per-file limit is ${MAX_SKILL_RESOURCE_BYTES}.`,
+        `Resource "${sliced}" is ${value4.byteLength} bytes — the per-file limit is ${MAX_SKILL_RESOURCE_BYTES}.`,
       );
-    if ((h += l.byteLength) > ChatUtilities)
+    if ((number += value4.byteLength) > ChatUtilities)
       throw Error(
-        `${u} exceeds the ${ChatUtilities}-byte total resource limit. Trim the bundle and try again.`,
+        `${text} exceeds the ${ChatUtilities}-byte total resource limit. Trim the bundle and try again.`,
       );
-    f.file(t, l);
-    p.push({
-      path: t,
-      mimeType: getMimeTypeForPath(t),
-      size: l.byteLength,
+    value3.file(sliced, value4);
+    items.push({
+      path: sliced,
+      mimeType: getMimeTypeForPath(sliced),
+      size: value4.byteLength,
     });
   }
-  let m =
-    p.length > 0
-      ? await f.generateAsync({
+  let value5 =
+    items.length > 0
+      ? await value3.generateAsync({
           type: "blob",
           mimeType: "application/zip",
           compression: "DEFLATE",
@@ -79,8 +82,8 @@ export const handleInputZipAllPaths = async ({
     catalogueEntry: buildSkillCatalogueEntry({
       frontmatter,
       body,
-      resourcesIndex: p,
+      resourcesIndex: items,
     }),
-    repackagedBlob: m,
+    repackagedBlob: value5,
   };
 };

@@ -3,12 +3,18 @@ import * as Lodash from "lodash";
 import { Highlight } from "../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
+import { PillButton } from "../components/buttons/PrimaryButtons.jsx";
 export function ShareFineTuneCopyButtonView({ chatData }) {
-  let [t, s] = React.useState(!1),
-    a = () =>
+  let [state, setState] = React.useState(!1),
+    callback = () =>
       JSON.stringify({
-        messages: chatData.messages.map((e) =>
-          Lodash.default.pick(e, ["role", "content", "function_call", "name"]),
+        messages: chatData.messages.map((message) =>
+          Lodash.default.pick(message, [
+            "role",
+            "content",
+            "function_call",
+            "name",
+          ]),
         ),
       });
   return (
@@ -17,42 +23,44 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
         <Trans id="_hc_Aq" />
       </div>
       <div className="text-center space-x-2">
-        <button
+        <PillButton
           data-element-id="share-fine-tune-copy-button"
           onClick={() => {
-            navigator.clipboard.writeText(a());
-            s(!0);
+            navigator.clipboard.writeText(callback());
+            setState(!0);
             setTimeout(() => {
-              s(!1);
+              setState(!1);
             }, 2e3);
           }}
-          className="rounded-full bg-white py-1 px-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
         >
-          {t
+          {state
             ? i18n._({
                 id: "PiH3UR",
               })
             : i18n._({
                 id: "EXTouI",
               })}
-        </button>
-        <button
+        </PillButton>
+        <PillButton
           data-element-id="share-fine-tune-download-button"
           onClick={() => {
-            let t = window.document.createElement("a");
-            t.setAttribute(
+            let element = window.document.createElement("a");
+            element.setAttribute(
               "href",
-              "data:application/json;charset=utf-8," + encodeURIComponent(a()),
+              "data:application/json;charset=utf-8," +
+                encodeURIComponent(callback()),
             );
-            t.setAttribute("download", `messages-${chatData.chatID}.json`);
-            t.click();
+            element.setAttribute(
+              "download",
+              `messages-${chatData.chatID}.json`,
+            );
+            element.click();
           }}
-          className="rounded-full bg-white py-1 px-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
         >
           <Trans id="egdeNe" />
-        </button>
+        </PillButton>
       </div>
-      <Highlight.U language="json">{a()}</Highlight.U>
+      <Highlight.U language="json">{callback()}</Highlight.U>
     </div>
   );
 }

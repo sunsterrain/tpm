@@ -7,9 +7,9 @@ import {
 } from "../state/RuntimeEnvironment.jsx";
 import { isProduction } from "../state/RuntimeEnvironment.jsx";
 import SharedEnvironment from "../state/SharedEnvironment.jsx";
-let l = {},
-  o = {},
-  c = (e) => {
+let options = {},
+  options2 = {},
+  callback = (url) => {
     if (
       [
         window.location.origin,
@@ -22,16 +22,16 @@ let l = {},
           : []),
       ]
         .filter(Boolean)
-        .includes(e)
+        .includes(url)
     )
       return true;
-    let t = [
+    let items = [
       ...(isProduction() ? ["typingcloud.com"] : []),
       getInstanceBaseHostname().split(":")[0],
     ];
     try {
-      let { hostname } = new URL(e);
-      return t.some((e) => hostname.endsWith("." + e));
+      let { hostname } = new URL(url);
+      return items.some((item) => hostname.endsWith("." + item));
     } catch (error) {
       console.warn(
         "Invalid baseURL while checking presign URL whitelist:",
@@ -40,71 +40,80 @@ let l = {},
       return false;
     }
   },
-  d = async (e) => {
-    let r = e;
-    c(e) || (r = window.location.origin);
-    if (o[r]) return o[r];
-    let a = (async () => {
+  callback2 = async (url) => {
+    let value = url;
+    callback(url) || (value = window.location.origin);
+    if (options2[value]) return options2[value];
+    let value2 = (async () => {
       try {
-        let e = await fetch(`${r}/api/sync-v2/blobs/presign`, {
+        let response = await fetch(`${value}/api/sync-v2/blobs/presign`, {
           method: "POST",
           headers: {
             Authorization: `Bearer ${JsCookieJsCookie.get("typingmindcloud_token")}`,
           },
         });
-        if (!e.ok) {
-          console.error("Failed to get presign token from", r, e.status);
+        if (!response.ok) {
+          console.error(
+            "Failed to get presign token from",
+            value,
+            response.status,
+          );
           return null;
         }
-        return (await e.json()).token;
+        return (await response.json()).token;
       } catch (error) {
-        console.error("Error fetching presign token from", r, error);
+        console.error("Error fetching presign token from", value, error);
         return null;
       } finally {
-        delete o[r];
+        delete options2[value];
       }
     })();
-    o[r] = a;
-    return a;
+    options2[value] = value2;
+    return value2;
   },
-  getBlobPresignTokens = async (e) => {
-    let t = [...new Set(e.map((e) => e.url).map((e) => new URL(e).origin))],
-      r = {};
+  getBlobPresignTokens = async (items) => {
+    let items2 = [
+        ...new Set(
+          items.map((item) => item.url).map((item) => new URL(item).origin),
+        ),
+      ],
+      options3 = {};
     await Promise.all(
-      t.map(async (e) => {
-        if (l[e] && l[e].expiresAt > new Date()) r[e] = l[e].token;
+      items2.map(async (item) => {
+        if (options[item] && options[item].expiresAt > new Date())
+          options3[item] = options[item].token;
         else {
-          let t = await d(e);
-          if (t) {
-            r[e] = t;
-            l[e] = {
-              token: t,
+          let callback2Result = await callback2(item);
+          if (callback2Result) {
+            options3[item] = callback2Result;
+            options[item] = {
+              token: callback2Result,
               expiresAt: new Date(Date.now() + 36e5),
             };
           }
         }
       }),
     );
-    return e
-      .map((e) => {
-        let origin = new URL(e.url).origin,
-          a = r[origin];
-        return a
+    return items
+      .map((item) => {
+        let origin = new URL(item.url).origin,
+          options3Entry = options3[origin];
+        return options3Entry
           ? {
-              blobID: e.blobID,
-              url: ((e, t, r) => {
-                let uRL = new URL(e);
-                if (!c(uRL.origin)) {
-                  let e = new URL(
+              blobID: item.blobID,
+              url: ((url, value, value2) => {
+                let uRL = new URL(url);
+                if (!callback(uRL.origin)) {
+                  let uRL2 = new URL(
                     `${uRL.pathname}${uRL.search}${uRL.hash}`,
                     window.location.origin,
                   );
-                  e.searchParams.append(t, r);
-                  return e.toString();
+                  uRL2.searchParams.append(value, value2);
+                  return uRL2.toString();
                 }
-                uRL.searchParams.append(t, r);
+                uRL.searchParams.append(value, value2);
                 return uRL.toString();
-              })(e.url, "presign_token", a),
+              })(item.url, "presign_token", options3Entry),
             }
           : (console.warn("No presign token for baseURL", origin), null);
       })

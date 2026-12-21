@@ -3,8 +3,8 @@ import * as ReactImport from "react";
 import { Switch } from "@headlessui/react";
 let LabeledToggleSwitchApi;
 ReactImport;
-function n(...e) {
-  return e.filter(Boolean).join(" ");
+function callback(...args) {
+  return args.filter(Boolean).join(" ");
 }
 export function LabeledToggleSwitch({
   locked,
@@ -13,13 +13,13 @@ export function LabeledToggleSwitch({
   enabled,
   setEnabled,
   small,
-  "data-element-id": d,
-  "data-element-key": c,
+  "data-element-id": value,
+  "data-element-key": value2,
 }) {
   return (
     <div
-      data-element-id={d}
-      data-element-key={c}
+      data-element-id={value}
+      data-element-key={value2}
       className="flex items-center justify-start"
     >
       <label className="inline-flex items-center justify-start flex-shrink-0 w-full">
@@ -31,7 +31,7 @@ export function LabeledToggleSwitch({
           data-element-id={
             enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"
           }
-          className={n(
+          className={callback(
             locked ? "opacity-50" : "",
             enabled
               ? "bg-blue-600"
@@ -42,7 +42,7 @@ export function LabeledToggleSwitch({
         >
           <span
             aria-hidden="true"
-            className={n(
+            className={callback(
               enabled
                 ? small
                   ? "translate-x-3"

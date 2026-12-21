@@ -26,13 +26,13 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
   options = {},
   customLLMDependencies = {},
 }) => {
-  let f,
-    y = getProviderApiType({
+  let items,
+    providerApiType = getProviderApiType({
       providerInfo,
       apiType: modelInfo.apiType,
     }),
-    _ = modelInfo.apiType || y?.type,
-    b =
+    _ = modelInfo.apiType || providerApiType?.type,
+    callback =
       "claude" === _ || "bedrock-claude" === _
         ? requestClaudeCompletion
         : "gemini" === _
@@ -42,31 +42,34 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
             : "openai-response-api" === _
               ? requestOpenAIResponsesCompletion
               : null;
-  if (!b) throw Error("Unsupported API Type");
-  let w =
+  if (!callback) throw Error("Unsupported API Type");
+  let storedValue =
     window.localStorage.getItem("__OVERRIDE_HOSTED_COMPLETION_ENDPOINT__") ||
     proxyEndpoint ||
     modelInfo.endpoint ||
-    y?.endpoint ||
+    providerApiType?.endpoint ||
     ("bedrock-claude" === _ ? "tm_internal_bedrock_sdk://" : "");
-  if (!w) throw Error("No target API endpoint found");
-  let x =
+  if (!storedValue) throw Error("No target API endpoint found");
+  let useTypingMindProxy =
       modelInfo?.useTypingMindProxy &&
       (modelInfo?.expireTypingMindProxyAt === null ||
         Date.now() < modelInfo?.expireTypingMindProxyAt),
-    v = providerInfo?.useTypingMindProxy || x,
-    E = v ? corsProxyPath : w,
-    A = Object.fromEntries(
+    useTypingMindProxy2 =
+      providerInfo?.useTypingMindProxy || useTypingMindProxy,
+    value2 = useTypingMindProxy2 ? corsProxyPath : storedValue,
+    value3 = Object.fromEntries(
       [...(providerInfo?.headerRows || []), ...(modelInfo?.headerRows || [])]
-        .map((o) => [o.key, o.value])
-        .concat(v ? [["x-target-endpoint", w]] : []),
+        .map((item) => [item.key, item.value])
+        .concat(
+          useTypingMindProxy2 ? [["x-target-endpoint", storedValue]] : [],
+        ),
     );
   if (
     messages.some(
-      (o) =>
-        Array.isArray(o.content) &&
-        o.content.some(
-          (o) => "image_url" === o.type || "tm_image_file" === o.type,
+      (message) =>
+        Array.isArray(message.content) &&
+        message.content.some(
+          (item) => "image_url" === item.type || "tm_image_file" === item.type,
         ),
     ) &&
     !modelInfo.visionSupported
@@ -74,45 +77,49 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
     return {
       error: `The model you are using (${modelInfo.title}) doesn't support image input. Please select a different model and try again.`,
     };
-  let I = messages.filter((o) => "clear-context" !== o.type);
-  I.length !== messages.length &&
+  let filtered = messages.filter((message) => "clear-context" !== message.type);
+  filtered.length !== messages.length &&
     console.warn("Some messages have been filtered out due to invalid role.");
-  let C = (f = I.filter(
-    (o) =>
-      ("tool" !== o.role || !!o.tool_call_id) &&
-      (!o.tool_call_id ||
-        I.some(
-          (s) =>
-            s.tool_calls &&
-            s.tool_calls.some((s) => s && s.id === o.tool_call_id),
+  let filtered2 = (items = filtered.filter(
+    (item) =>
+      ("tool" !== item.role || !!item.tool_call_id) &&
+      (!item.tool_call_id ||
+        filtered.some(
+          (item2) =>
+            item2.tool_calls &&
+            item2.tool_calls.some(
+              (tool_call) => tool_call && tool_call.id === item.tool_call_id,
+            ),
         )),
   ))
-    .map((o) => {
-      let { tool_calls, ...l } = o;
+    .map((item) => {
+      let { tool_calls, ...value } = item;
       if (tool_calls && tool_calls.length > 0) {
-        let u = tool_calls.filter(
-          (o) => o && f.some((s) => s.tool_call_id === o.id),
+        let filtered3 = tool_calls.filter(
+          (tool_call) =>
+            tool_call &&
+            items.some((item2) => item2.tool_call_id === tool_call.id),
         );
-        return u.length > 0
+        return filtered3.length > 0
           ? {
-              ...l,
-              tool_calls: u,
+              ...value,
+              tool_calls: filtered3,
             }
           : (
-                Array.isArray(o.content)
-                  ? o.content.length > 0
-                  : o.content?.trim()
+                Array.isArray(item.content)
+                  ? item.content.length > 0
+                  : item.content?.trim()
               )
-            ? l
+            ? value
             : null;
       }
-      return o;
+      return item;
     })
     .filter(Boolean);
-  C.length !== I.length &&
+  filtered2.length !== filtered.length &&
     console.warn(
       "Some messages have been filtered out due to having invalid format.",
-      messages.filter((o) => !C.includes(o)).length,
+      messages.filter((message) => !filtered2.includes(message)).length,
     );
   let {
       contextLimit,
@@ -131,14 +138,14 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
       endpoint,
       headers,
       proxyEndpoint: proxyEndpoint2,
-      ...G
+      ...value4
     } = options,
-    W =
+    supportedParameters =
       modelInfo.supportedParameters ||
-      y?.supportedParameters ||
+      providerApiType?.supportedParameters ||
       parameterGroups[_] ||
       parameterGroups.global,
-    z = pickAllowedParameters(
+    pickAllowedParametersResult = pickAllowedParameters(
       {
         contextLimit,
         temperature,
@@ -152,21 +159,21 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
         reasoningEffort,
         imageSize,
       },
-      W,
+      supportedParameters,
     );
-  return await b({
-    ...G,
-    ...z,
+  return await callback({
+    ...value4,
+    ...pickAllowedParametersResult,
     functions: sortToolDefinitions(functions),
     model: model2,
     modelInfo,
     runInBackground: options.runInBackground && modelInfo.backgroundSupported,
-    messages: (({ messages: o, providerID, modelID }) =>
+    messages: (({ messages: messages2, providerID, modelID }) =>
       providerID || modelID
-        ? o.map((o) => {
+        ? messages2.map((item) => {
             if (
-              o?.role !== "assistant" ||
-              !o.provider ||
+              item?.role !== "assistant" ||
+              !item.provider ||
               (({
                 messageProviderID,
                 messageModelID,
@@ -177,57 +184,60 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
                 currentProviderID === CUSTOM_PROVIDER.id
                   ? messageModelID === currentModelID
                   : messageProviderID === currentProviderID)({
-                messageProviderID: o.provider,
-                messageModelID: o.model,
+                messageProviderID: item.provider,
+                messageModelID: item.model,
                 currentProviderID: providerID,
                 currentModelID: modelID,
               })
             )
-              return o;
-            let u = {
-              ...o,
+              return item;
+            let result = {
+              ...item,
             };
-            for (let o of reasoningFieldNames) delete u[o];
-            delete u.otherOutputs;
-            delete u.outputOrder;
-            Array.isArray(u.content) &&
-              (u.content = u.content
-                .map((o) =>
-                  o && "object" == typeof o
-                    ? "thinking" === o.type
+            for (let reasoningFieldName of reasoningFieldNames)
+              delete result[reasoningFieldName];
+            delete result.otherOutputs;
+            delete result.outputOrder;
+            Array.isArray(result.content) &&
+              (result.content = result.content
+                .map((item2) =>
+                  item2 && "object" == typeof item2
+                    ? "thinking" === item2.type
                       ? null
-                      : omitKeysDeep(o, signatureFieldNames)
-                    : o,
+                      : omitKeysDeep(item2, signatureFieldNames)
+                    : item2,
                 )
                 .filter(Boolean));
-            Array.isArray(u.tool_calls) &&
-              (u.tool_calls = u.tool_calls.map((o) =>
-                o && "object" == typeof o
-                  ? omitKeysDeep(o, signatureFieldNames)
-                  : o,
+            Array.isArray(result.tool_calls) &&
+              (result.tool_calls = result.tool_calls.map((tool_call) =>
+                tool_call && "object" == typeof tool_call
+                  ? omitKeysDeep(tool_call, signatureFieldNames)
+                  : tool_call,
               ));
-            delete u.otherGeminiOutputs;
-            delete u.geminiOutputOrder;
-            delete u.metaBlobs;
-            return u;
+            delete result.otherGeminiOutputs;
+            delete result.geminiOutputOrder;
+            delete result.metaBlobs;
+            return result;
           })
-        : o)({
-      messages: C,
+        : messages2)({
+      messages: filtered2,
       providerID: providerInfo?.id || CUSTOM_PROVIDER.id,
       modelID: modelInfo?.id,
     }),
-    endpoint: E,
-    headers: A,
-    proxyEnabled: v,
+    endpoint: value2,
+    headers: value3,
+    proxyEnabled: useTypingMindProxy2,
     orgID: modelInfo.connectionParams?.openAIOrgID,
     parameterDefinitions: mergeByName(
-      (({ providerInfo: o, apiType }) => {
-        let l = o ? null : reasoningEffortParamPaths[apiType];
-        return l
+      (({ providerInfo: providerInfo2, apiType }) => {
+        let reasoningEffortParamPath = providerInfo2
+          ? null
+          : reasoningEffortParamPaths[apiType];
+        return reasoningEffortParamPath
           ? [
               {
                 name: "reasoningEffort",
-                keyName: l,
+                keyName: reasoningEffortParamPath,
                 type: "enum",
                 options: reasoningEffortLevels,
               },
@@ -237,27 +247,27 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
         providerInfo,
         apiType: _,
       }),
-      y?.supportedParameters || [],
+      providerApiType?.supportedParameters || [],
       modelInfo.supportedParameters || [],
     ),
-    providerToolDefinitions: y?.providerToolDefinitions || [],
+    providerToolDefinitions: providerApiType?.providerToolDefinitions || [],
     thinkingOptions,
     extras: {
       ...options.extras,
       ...(modelInfo.bodyParams || {}),
       ...Object.fromEntries(
         [...(providerInfo?.bodyRows || []), ...(modelInfo?.bodyRows || [])].map(
-          (o) => {
-            let value = o.value;
-            "number" === o.type && (value = Number(value));
-            "boolean" === o.type && (value = "true" === value.trim());
-            if ("object" === o.type)
+          (item) => {
+            let value = item.value;
+            "number" === item.type && (value = Number(value));
+            "boolean" === item.type && (value = "true" === value.trim());
+            if ("object" === item.type)
               try {
                 value = JSON.parse(value);
               } catch (error) {
                 throw Error("Custom model body parsing error: ", error.message);
               }
-            return [o.key, value];
+            return [item.key, value];
           },
         ) || [],
       ),

@@ -26,20 +26,20 @@ let TOOLBOX_BUILTIN_LIBRARIES = [
   "jimp",
   "ffmpeg",
 ];
-let o =
+let text =
   "Always try to reuse an existing session_id for related work. If the response says sessions are unavailable, each call starts fresh; include all required inputs in every call.";
-let a = {
+let options = {
   type: "string",
-  description: `${o} Omit when no suitable session exists. If SESSION_UNAVAILABLE or SESSION_UNSUPPORTED is returned, omit session_id and recreate required state.`,
+  description: `${text} Omit when no suitable session exists. If SESSION_UNAVAILABLE or SESSION_UNSUPPORTED is returned, omit session_id and recreate required state.`,
 };
-let n = String.raw`
+let value = String.raw`
   const session = globalThis.__toolboxSession ||= {
     state: Object.create(null),
     libraries: new Map(),
     variables: [],
   };
 `;
-let i = String.raw`
+let value2 = String.raw`
     let libraryOffset = 0;
     for (const library of resources.libraryEntries || []) {
       const source = (resources.libraryCode || '').slice(libraryOffset, libraryOffset + library.length);
@@ -49,9 +49,9 @@ let i = String.raw`
       session.libraries.set(library.hash, library.name);
     }
 `;
-function wrapToolboxSession(e) {
+function wrapToolboxSession(value3) {
   return `<TOOLBOX_SESSION>
-${JSON.stringify(e)}
+${JSON.stringify(value3)}
 </TOOLBOX_SESSION>`;
 }
 function describeToolboxSession({ session, response, language }) {
@@ -68,8 +68,8 @@ function describeToolboxSession({ session, response, language }) {
             }),
         instructions:
           "python" === language
-            ? `${o} Use toolbox_run_python; listed variables and loaded packages remain available. Declare any additional packages before code.`
-            : `${o} Use toolbox_run_js; access saved variables through SESSION_STATE.`,
+            ? `${text} Use toolbox_run_python; listed variables and loaded packages remain available. Declare any additional packages before code.`
+            : `${text} Use toolbox_run_js; access saved variables through SESSION_STATE.`,
       }
     : {
         persistent: false,
@@ -77,58 +77,65 @@ function describeToolboxSession({ session, response, language }) {
           "Persistent sessions are unavailable. Each call starts fresh. Omit session_id; include all required attachments, libraries or packages, and code to recreate the state in every call.",
       };
 }
-let p = 2e4;
-let s = `${p.toLocaleString("en-US")} characters`;
-let u = "Use output.file to hand over large data.";
-let d = `Text output (returned values, printed text and logs together) is capped at ${s}: the start and the end are kept and the middle is cut. ${u}`;
-let l = (e, t) => {
-  let r = e.charCodeAt(t);
-  return r >= 56320 && r <= 57343;
+let number = 2e4;
+let text2 = `${number.toLocaleString("en-US")} characters`;
+let text3 = "Use output.file to hand over large data.";
+let text4 = `Text output (returned values, printed text and logs together) is capped at ${text2}: the start and the end are kept and the middle is cut. ${text3}`;
+let callback = (text5, value3) => {
+  let value4 = text5.charCodeAt(value3);
+  return value4 >= 56320 && value4 <= 57343;
 };
-let truncateTextsToBudget = (e) => {
-  if (e.reduce((e, t) => e + t.length, 0) <= p) return e;
-  let t = new Map(),
-    r = p,
-    o = e.map((e, t) => t).sort((t, r) => e[t].length - e[r].length);
-  o.forEach((a, n) => {
-    let i = Math.floor(r / (o.length - n)),
-      p = Math.min(e[a].length, i);
-    t.set(a, p);
-    r -= p;
+let truncateTextsToBudget = (items) => {
+  if (
+    items.reduce((accumulator, item) => accumulator + item.length, 0) <= number
+  )
+    return items;
+  let map = new Map(),
+    value3 = number,
+    sorted = items
+      .map((item, index) => index)
+      .sort((left, right) => items[left].length - items[right].length);
+  sorted.forEach((item, index) => {
+    let value4 = Math.floor(value3 / (sorted.length - index)),
+      value5 = Math.min(items[item].length, value4);
+    map.set(item, value5);
+    value3 -= value5;
   });
-  return e.map((e, r) =>
-    ((e, t = p) => {
-      if ("string" != typeof e || e.length <= t) return e;
-      let r = Math.floor(t / 2);
-      l(e, r) && r--;
-      let o = e.length - (t - r);
-      l(e, o) && o++;
-      let a = o - r;
+  return items.map((item, index) =>
+    ((text5, value4 = number) => {
+      if ("string" != typeof text5 || text5.length <= value4) return text5;
+      let value5 = Math.floor(value4 / 2);
+      callback(text5, value5) && value5--;
+      let amount = text5.length - (value4 - value5);
+      callback(text5, amount) && amount++;
+      let amount2 = amount - value5;
       return [
-        e.slice(0, r),
-        `[Toolbox cut ${a.toLocaleString("en-US")} of ${e.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${s}. ${u}]`,
-        e.slice(o),
+        text5.slice(0, value5),
+        `[Toolbox cut ${amount2.toLocaleString("en-US")} of ${text5.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${text2}. ${text3}]`,
+        text5.slice(amount),
       ].join("\n\n");
-    })(e, t.get(r)),
+    })(item, map.get(index)),
   );
 };
-const Toolbox_W = (e) => {
-  let t = e.filter((e) => e?.type === "text"),
-    r = t.map((e) => String(e.text ?? "")),
-    o = truncateTextsToBudget(r);
-  if (o === r) return e;
-  let a = new Map(t.map((e, t) => [e, o[t]]));
-  return e.map((e) => {
-    let t = a.get(e);
-    return void 0 === t || t === e.text
-      ? e
+const Toolbox_W = (props) => {
+  let filtered = props.filter((prop) => prop?.type === "text"),
+    mapped = filtered.map((item) => String(item.text ?? "")),
+    truncateTextsToBudgetResult = truncateTextsToBudget(mapped);
+  if (truncateTextsToBudgetResult === mapped) return props;
+  let map = new Map(
+    filtered.map((item, index) => [item, truncateTextsToBudgetResult[index]]),
+  );
+  return props.map((prop) => {
+    let value3 = map.get(prop);
+    return void 0 === value3 || value3 === prop.text
+      ? prop
       : {
-          ...e,
-          text: t,
+          ...prop,
+          text: value3,
         };
   });
 };
-let m = {
+let options2 = {
   id: "toolbox_run_js",
   name: "Run JavaScript",
   openaiSpec: {
@@ -137,7 +144,7 @@ let m = {
     description: `
 Run general-purpose JavaScript in Toolbox. Recommended for document generation, image processing, archives, and file creation.
 Choose the runtime whose listed libraries best support the task. Prefer available libraries over reimplementing their functionality. Runtime recommendations are not restrictions.
-${o}
+${text}
 Save reusable values in SESSION_STATE; ordinary const and let variables are local to each call.
 Responses list saved variables and loaded libraries.
 Select libraries with the libraries parameter: papaparse (Papa) for CSV/TSV, xlsx (XLSX) for spreadsheets,
@@ -170,7 +177,7 @@ Revoke the Blob URL after drawing.
 Export PNG with await canvas.convertToBlob({ type: "image/png" }) on an OffscreenCanvas.
 When network access is disabled, only blob: and data: image sources are allowed.
 Return a value to produce text output; objects and arrays are serialized as JSON.
-${d}
+${text4}
 Create chat attachments with output.file({ filename, data, mimeType }); data accepts a string, Blob, File, ArrayBuffer,
 or typed array.
 Use a filename without paths. mimeType is optional and defaults to text/plain for strings, the Blob type when available,
@@ -190,7 +197,7 @@ Network access is disabled by default and controlled by the Toolbox setting.
           description:
             'Describe what you are doing in 5 words or fewer, in the user\'s language, for the activity status. For example: "Creating the sales chart". Write this field first.',
         },
-        session_id: a,
+        session_id: options,
         code: {
           type: "string",
           description:
@@ -220,7 +227,7 @@ Network access is disabled by default and controlled by the Toolbox setting.
   outputType: "respond_to_ai",
 };
 let TOOLBOX_RUN_JS_SOURCE = String.raw`async function toolbox_run_js({ code }, settings, resources = {}) {
-${n}
+${value}
   const getLibraries = () => [...new Set(session.libraries.values())]
     .filter(name => ${JSON.stringify(TOOLBOX_BUILTIN_LIBRARIES)}.includes(name));
   const getVariables = () => Object.entries(Object.getOwnPropertyDescriptors(session.state))
@@ -252,7 +259,7 @@ ${n}
   ));
   let stage = 'library initialization';
   try {
-${i}
+${value2}
     stage = 'attachment preparation';
     const files = (resources.attachments || []).map(({ id, name, type, url }) => {
       const [header, base64] = url.split(';base64,');
@@ -352,9 +359,9 @@ ${i}
 }`;
 ToolboxSection11 = {
   i: TOOLBOX_RUN_JS_SOURCE,
-  h: m,
+  h: options2,
 };
-let h = [
+let value6 = [
   "numpy",
   "pandas",
   "matplotlib",
@@ -371,9 +378,9 @@ let h = [
   "jsonschema",
 ];
 ToolboxSection10 = {
-  f: h,
+  f: value6,
 };
-let f = String.raw`
+let value7 = String.raw`
 async def _toolbox_execute(source, files_json, namespace, output_files):
     import base64
     import contextlib
@@ -498,7 +505,7 @@ For pypdf2, import PdfReader and PdfWriter from PyPDF2. For python-docx, import 
 Save Excel, PDF, and Word documents to io.BytesIO and export its getvalue() through output.file.
 For HTTP, select requests and import requests. Network access must be enabled; browser CORS rules apply. Use a timeout and call response.raise_for_status() before reading the response.
 For HTML, use BeautifulSoup(markup, "html.parser").
-${o}
+${text}
 Variables, imports, loaded packages, and virtual files persist in that session.
 Responses list saved variables and loaded packages.
 Attachments selected for the current call appear in the files list in the requested order as dictionaries with id, name, type, and path.
@@ -506,7 +513,7 @@ Their bytes are available in the virtual filesystem at files[0]["path"].
 Read text with pathlib.Path(files[0]["path"]).read_text(), bytes with .read_bytes(), or CSV with
 pd.read_csv(files[0]["path"]).
 Use print() or a final expression for text output; values use their Python string representation.
-${d}
+${text4}
 Create chat attachments with output.file(filename, data, mime_type=None).
 Data must be a string, bytes, bytearray, or memoryview; filenames must not contain paths.
 Text defaults to text/plain and bytes to application/octet-stream.
@@ -529,12 +536,12 @@ Network access is disabled by default and controlled by the Toolbox setting.
           description:
             'Describe what you are doing in 5 words or fewer, in the user\'s language, for the activity status. For example: "Analyzing the sales data". Write this field first.',
         },
-        session_id: a,
+        session_id: options,
         packages: {
           type: "array",
           items: {
             type: "string",
-            enum: h,
+            enum: value6,
           },
           description:
             "Required dependency list, loaded before code runs. Write this field before code. Choose numpy for arrays, pandas for tabular data, matplotlib or seaborn for static charts, plotly or bokeh for HTML charts, pillow for images (import PIL), openpyxl for Excel, pypdf2 for PDFs (import PyPDF2), python-docx for Word (import docx), requests for HTTP (requires network access), beautifulsoup4 for HTML (import bs4), jinja2 for templates, or jsonschema for JSON validation. Dependencies load automatically. Include each package the code needs unless the session response already lists it as loaded. Use [] for standard-library-only code or when all dependencies are already loaded.",
@@ -559,17 +566,17 @@ Network access is disabled by default and controlled by the Toolbox setting.
   outputType: "respond_to_ai",
 };
 let TOOLBOX_RUN_PYTHON_SOURCE = String.raw`async function toolbox_run_python({ code, packages = [] }, settings, resources = {}) {
-${n}
+${value}
   let stage = 'library initialization';
   try {
-${i}
+${value2}
     const python = session.python ||= await ToolboxPythonRuntime.createRuntime({
       stdout: () => {},
       stderr: () => {},
     });
     if (packages.length) await python.loadPackage(packages);
     session.packages = new Set(Object.keys(python.loadedPackages).map(name => name.toLowerCase()).filter(name =>
-      ${JSON.stringify(h)}.includes(name)));
+      ${JSON.stringify(value6)}.includes(name)));
     stage = 'attachment preparation';
     const files = (resources.attachments || []).map(({ id, name, type, url }) => {
       const [header, base64] = url.split(';base64,');
@@ -586,7 +593,7 @@ ${i}
     python.globals.set('_toolbox_source', code);
     python.globals.set('_toolbox_files_json', JSON.stringify(files));
     stage = 'code execution';
-    const serialized = await python.runPythonAsync(${JSON.stringify(f)});
+    const serialized = await python.runPythonAsync(${JSON.stringify(value7)});
     const result = JSON.parse(serialized);
     session.variables = result.variables;
     return { ...result, packages: [...session.packages] };
@@ -600,28 +607,28 @@ ${i}
 }`;
 import { handleCodeFunctionBody } from "./ToolboxParts/handleCodeFunctionBody.jsx";
 function handleCodeLine({ code, line, column }) {
-  let o = code.split(/\r\n|[\r\n\u2028\u2029]/),
-    a = Math.max(0, line - 2);
-  return o
-    .slice(a, line + 1)
-    .flatMap((e, o) => {
-      let n = a + o + 1,
-        i = n === line ? Math.max(0, column - 101) : 0,
-        p = `${n} | ${i ? "…" : ""}`,
-        s = `${p}${e.slice(i, i + 300)}${e.length > i + 300 ? "…" : ""}`;
-      return n === line
+  let parts = code.split(/\r\n|[\r\n\u2028\u2029]/),
+    value3 = Math.max(0, line - 2);
+  return parts
+    .slice(value3, line + 1)
+    .flatMap((item, index) => {
+      let amount = value3 + index + 1,
+        number2 = amount === line ? Math.max(0, column - 101) : 0,
+        list = `${amount} | ${number2 ? "…" : ""}`,
+        text5 = `${list}${item.slice(number2, number2 + 300)}${item.length > number2 + 300 ? "…" : ""}`;
+      return amount === line
         ? [
-            s,
-            " ".repeat(p.length) +
-              e.slice(i, column - 1).replace(/[^\t]/g, " ") +
+            text5,
+            " ".repeat(list.length) +
+              item.slice(number2, column - 1).replace(/[^\t]/g, " ") +
               "^",
           ]
-        : [s];
+        : [text5];
     })
     .join("\n");
 }
 import { ErrorCodeView } from "./ToolboxParts/ErrorCodeView.jsx";
-let w = {
+let options3 = {
   uuid: "43999a74-c4df-4e64-a1ea-c16d22b7a607",
   id: "toolbox_run_js",
   title: "Toolbox",
@@ -656,14 +663,14 @@ Network access is disabled by default.`,
         "Allow Toolbox to make network requests. Disabled by default.",
     },
   ],
-  pluginFunctions: [m, TOOLBOX_RUN_PYTHON_TOOL],
+  pluginFunctions: [options2, TOOLBOX_RUN_PYTHON_TOOL],
   system: true,
   internalPlugin: true,
 };
 ToolboxSection6 = {
-  f: w,
+  f: options3,
 };
-let D = [
+let items2 = [
   {
     name: "MCP_CONNECTOR_URL",
     type: "text",
@@ -677,7 +684,7 @@ let D = [
     type: "password",
   },
 ];
-let b = [
+let items3 = [
   {
     name: "PLUGIN_OAUTH_CLIENT_ID",
     type: "text",
@@ -687,36 +694,41 @@ let b = [
     type: "password",
   },
 ];
-const resolveVariableDefaults = (e, t = []) => {
-  let r = {},
-    o = b.map((e) => e.name);
-  for (let a of [...(t || []), ...D].filter((e) => !o.includes(e?.name)))
-    a.name in e && "" !== e[a.name]
-      ? (r[a.name] = e[a.name])
-      : "defaultValue" in a
-        ? (r[a.name] = a.defaultValue)
-        : "enum" === a.type
-          ? (r[a.name] = a.values?.[0])
-          : "number" === a.type
-            ? (r[a.name] = 0)
-            : ("text" === a.type || "password" === a.type) && (r[a.name] = "");
-  return r;
+const resolveVariableDefaults = (value3, value4 = []) => {
+  let result = {},
+    mapped = items3.map((item) => item.name);
+  for (let item of [...(value4 || []), ...items2].filter(
+    (item2) => !mapped.includes(item2?.name),
+  ))
+    item.name in value3 && "" !== value3[item.name]
+      ? (result[item.name] = value3[item.name])
+      : "defaultValue" in item
+        ? (result[item.name] = item.defaultValue)
+        : "enum" === item.type
+          ? (result[item.name] = item.values?.[0])
+          : "number" === item.type
+            ? (result[item.name] = 0)
+            : ("text" === item.type || "password" === item.type) &&
+              (result[item.name] = "");
+  return result;
 };
-const getPasswordVariableNames = (e = []) =>
-  [...(e || []), ...D].filter((e) => e?.type === "password").map((e) => e.name);
-let T = "__TM_MASKED_SECRET__";
-let I = (e) => {
-  if (!e) return e;
-  let t = String(e);
-  return T + (t.length > 3 ? t.slice(-3) : "");
+const getPasswordVariableNames = (value3 = []) =>
+  [...(value3 || []), ...items2]
+    .filter((item) => item?.type === "password")
+    .map((item) => item.name);
+let list2 = "__TM_MASKED_SECRET__";
+let callback2 = (value3) => {
+  if (!value3) return value3;
+  let StringResult = String(value3);
+  return list2 + (StringResult.length > 3 ? StringResult.slice(-3) : "");
 };
-let P = (e) => "string" == typeof e && e.startsWith(T);
-new Set(b.map((e) => e.name));
+let callback3 = (text5) => "string" == typeof text5 && text5.startsWith(list2);
+new Set(items3.map((item) => item.name));
 ToolboxApi = {
-  a: (e) => (P(e) ? e.slice(T.length) : ""),
-  v: P,
-  g: (e) => {
-    let { clientID, clientSecret } = e || {};
+  a: (text5) => (callback3(text5) ? text5.slice(list2.length) : ""),
+  v: callback3,
+  g: (value3) => {
+    let { clientID, clientSecret } = value3 || {};
     return {
       ...(clientID
         ? {
@@ -725,36 +737,43 @@ ToolboxApi = {
         : {}),
       ...(clientSecret
         ? {
-            clientSecret: I(clientSecret),
+            clientSecret: callback2(clientSecret),
           }
         : {}),
     };
   },
-  f: (e) =>
-    Object.fromEntries(Object.entries(e || {}).map(([e, t]) => [e, I(t)])),
+  f: (value3) =>
+    Object.fromEntries(
+      Object.entries(value3 || {}).map(([value4, value32]) => [
+        value4,
+        callback2(value32),
+      ]),
+    ),
 };
-let C = (e) => {
-  if (!e) return null;
+let callback4 = (value3) => {
+  if (!value3) return null;
   try {
-    return WebCryptoUtilities(e);
+    return WebCryptoUtilities(value3);
   } catch {
     return null;
   }
 };
 ToolboxSection4 = {
-  f: C,
+  f: callback4,
 };
 var ChatStorageSection2 = ChatStorageSection2Import;
 var SharedEnvironmentApi = SharedEnvironmentApiImport;
-let clampPercent = (e) => {
-  let t = Number(e);
-  return Number.isFinite(t) ? Math.min(100, Math.max(0, t)) : 0;
+let clampPercent = (value3) => {
+  let NumberResult = Number(value3);
+  return Number.isFinite(NumberResult)
+    ? Math.min(100, Math.max(0, NumberResult))
+    : 0;
 };
-let readCloudUserFromCookie = (e) => {
-  let t = JsCookieJsCookie.get(e);
-  if (!t) return null;
-  let r = C(t)?.user;
-  return r?.id ? r : null;
+let readCloudUserFromCookie = (value3) => {
+  let value32 = JsCookieJsCookie.get(value3);
+  if (!value32) return null;
+  let user = callback4(value32)?.user;
+  return user?.id ? user : null;
 };
 let isAnonymousCloudUser = () =>
   readCloudUserFromCookie("typingmindcloud_token")?.externalUserID ===
@@ -766,138 +785,138 @@ ToolboxSection3 = {
   d: readOVERRIDESYNCENDPOINT,
   V: isAnonymousCloudUser,
 };
-let G = new Set([502, 503, 504]);
-let j = 0;
-class F extends Error {
-  constructor(e) {
-    super(e);
-    this.reason = e;
+let set = new Set([502, 503, 504]);
+let number3 = 0;
+class value8 extends Error {
+  constructor(value3) {
+    super(value3);
+    this.reason = value3;
   }
 }
-let V = async (e) => {
+let callback5 = async (value3) => {
   let abortController = new AbortController(),
-    r = setTimeout(() => abortController.abort(), 5e3);
+    setTimeoutResult = setTimeout(() => abortController.abort(), 5e3);
   try {
-    let r = await fetch(e + "/api/ping", {
+    let response = await fetch(value3 + "/api/ping", {
       cache: "no-store",
       signal: abortController.signal,
     });
-    r.body?.cancel().catch(() => {});
-    return r.ok;
+    response.body?.cancel().catch(() => {});
+    return response.ok;
   } catch (error) {
     return false;
   } finally {
-    clearTimeout(r);
+    clearTimeout(setTimeoutResult);
   }
 };
 let handlePathInit = ({ path, init, reason }) => {
-  let a = new Headers(init.headers);
-  a.set(SYNC_FALLBACK_HEADER, reason);
+  let headers = new Headers(init.headers);
+  headers.set(SYNC_FALLBACK_HEADER, reason);
   return fetch(path, {
     ...init,
-    headers: a,
+    headers: headers,
   });
 };
 let handlePathInit2 = async ({ path, init = {} }) => {
-  let r,
+  let text5,
     { endpoint, canFallBack } = readOVERRIDESYNCENDPOINT();
   if (!canFallBack) return fetch(endpoint + path, init);
-  if (Date.now() < j)
+  if (Date.now() < number3)
     return handlePathInit({
       path,
       init,
       reason: "remembered",
     });
   try {
-    let a = await (({ endpoint: e, path: t, init: r }) =>
-      new Promise((o, a) => {
+    let value3 = await (({ endpoint: endpoint2, path: path2, init: init2 }) =>
+      new Promise((resolve, reject) => {
         let abortController = new AbortController(),
-          signal = r.signal,
-          p = false,
-          s = null,
-          u = null,
-          d = (e, t) => {
-            if (!p) {
-              p = true;
-              clearTimeout(s);
-              clearTimeout(u);
-              signal?.removeEventListener("abort", l);
-              e(t);
+          signal = init2.signal,
+          flag = false,
+          value4 = null,
+          value5 = null,
+          callback6 = (callback7, value9) => {
+            if (!flag) {
+              flag = true;
+              clearTimeout(value4);
+              clearTimeout(value5);
+              signal?.removeEventListener("abort", helper);
+              callback7(value9);
             }
           };
-        function l() {
+        function helper() {
           abortController.abort(signal.reason);
         }
         signal?.aborted
           ? abortController.abort(signal.reason)
-          : signal?.addEventListener("abort", l);
-        let c = (e) => {
-            d(a, new F(e));
+          : signal?.addEventListener("abort", helper);
+        let callback8 = (value9) => {
+            callback6(reject, new value8(value9));
             abortController.abort();
           },
-          m = () => {
-            s = setTimeout(async () => {
-              let t = await V(e);
-              if (!p) {
-                if (t) return void m();
-                c("timeout");
+          callback9 = () => {
+            value4 = setTimeout(async () => {
+              let callback5Result = await callback5(endpoint2);
+              if (!flag) {
+                if (callback5Result) return void callback9();
+                callback8("timeout");
               }
             }, 2e4);
           };
-        m();
-        u = setTimeout(() => c("max_wait"), 6e5);
-        fetch(e + t, {
-          ...r,
+        callback9();
+        value5 = setTimeout(() => callback8("max_wait"), 6e5);
+        fetch(endpoint2 + path2, {
+          ...init2,
           signal: abortController.signal,
         }).then(
-          (e) => d(o, e),
-          (e) => d(a, e),
+          (result) => callback6(resolve, result),
+          (value9) => callback6(reject, value9),
         );
       }))({
       endpoint,
       path,
       init,
     });
-    if (!G.has(a.status)) return a;
-    r = `status_${a.status}`;
-    a.body?.cancel().catch(() => {});
+    if (!set.has(value3.status)) return value3;
+    text5 = `status_${value3.status}`;
+    value3.body?.cancel().catch(() => {});
   } catch (error) {
-    if (error instanceof F) r = error.reason;
-    else if (error instanceof TypeError) r = "network";
+    if (error instanceof value8) text5 = error.reason;
+    else if (error instanceof TypeError) text5 = "network";
     else throw error;
   }
-  j = Date.now() + 3e5;
+  number3 = Date.now() + 3e5;
   console.warn(
-    `Sync host ${endpoint} failed (${r}): using the current origin for 5 minutes`,
+    `Sync host ${endpoint} failed (${text5}): using the current origin for 5 minutes`,
   );
   return handlePathInit({
     path,
     init,
-    reason: r,
+    reason: text5,
   });
 };
-function W(e, t) {
-  return (e << t) | (e >>> (32 - t));
+function helper2(value3, value4) {
+  return (value3 << value4) | (value3 >>> (32 - value4));
 }
 const Toolbox = class {
   constructor() {
     this.ids = [];
   }
-  addItemID(e) {
-    this.ids.push(e);
+  addItemID(value3) {
+    this.ids.push(value3);
   }
   getShortIDs() {
-    return this.ids.filter(Boolean).map((e) => e.substring(0, 18));
+    return this.ids.filter(Boolean).map((item) => item.substring(0, 18));
   }
   getChecksum() {
     return this.getShortIDs().sort().join("\n");
   }
-  getChecksumDiff(e) {
-    let t = e.split("\n"),
-      r = this.getShortIDs();
+  getChecksumDiff(text5) {
+    let parts = text5.split("\n"),
+      items = this.getShortIDs();
     return {
-      extra: r.filter((e) => !t.includes(e)),
-      missing: t.filter((e) => !r.includes(e)),
+      extra: items.filter((item) => !parts.includes(item)),
+      missing: parts.filter((part) => !items.includes(part)),
     };
   }
 };

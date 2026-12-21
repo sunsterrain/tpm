@@ -4,18 +4,23 @@ import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
+import { Column1 } from "../../components/layout/Column.jsx";
+import { Stack2 } from "../../components/layout/Stack.jsx";
+import { RowBetween2 } from "../../components/layout/Row.jsx";
+import { AgentsEditorUnavailablePluginRemoveButton } from "../../components/buttons/AgentsEditorUnavailablePluginRemoveButton.jsx";
+import { AgentsEditorAddToolsLink } from "../../components/links/AgentsEditorAddToolsLink.jsx";
 export function renderAgentsEditorAssignPluginsCheckbox({
-  se,
-  D,
+  se: se2,
+  D: D10,
   enabled3,
-  t3,
-  eN,
+  t3: callback,
+  eN: eN2,
   setEnabled3,
-  ew,
-  eC,
+  ew: ew2,
+  eC: eC2,
   allPlugins,
-  t9,
-  eQ,
+  t9: callback2,
+  eQ: eQ2,
   enabled4,
   speechSettings,
   setEnabled4,
@@ -23,139 +28,134 @@ export function renderAgentsEditorAssignPluginsCheckbox({
   setSpeechSettings,
 }) {
   return (
-    <div className="flex flex-col gap-1">
+    <Column1>
       <p className="px-2 text-sm cursor-default text-gray-500 font-semibold">
         <Trans id="T7n9gH" />
       </p>
-      {se({
+      {se2({
         sectionCode: "assigned-tools",
-        title: D({
+        title: D10({
           id: "mNl4Hf",
         }),
         indicator: () => {
           if (enabled3)
-            return t3(Object.keys(eN).filter((e) => eN[e]).length || 0);
+            return callback(
+              Object.keys(eN2).filter((item) => eN2[item]).length || 0,
+            );
         },
         children: (
           <ReactJsxRuntime.Fragment>
             <LabeledToggleSwitch
               data-element-id="agents-editor-assign-plugins-checkbox"
               className="text-gray-200"
-              label={D({
+              label={D10({
                 id: "OW-aXt",
               })}
-              description={D({
+              description={D10({
                 id: "RmySwq",
               })}
               enabled={enabled3}
-              setEnabled={(e) => {
-                setEnabled3(e);
-                e || ew({});
+              setEnabled={(enabled32) => {
+                setEnabled3(enabled32);
+                enabled32 || ew2({});
               }}
             />
             {enabled3 ? (
               <div className="space-y-5 ps-4">
-                {eC.length > 0 ? (
-                  <div className="space-y-2">
+                {eC2.length > 0 ? (
+                  <Stack2>
                     <div className="text-xs font-semibold uppercase tracking-wide text-red-500">
                       <Trans id="jqzUyM" />
                       <span className="ms-1 font-medium normal-case tracking-normal">
-                        ({eC.length})
+                        ({eC2.length})
                       </span>
                     </div>
-                    <div className="space-y-2">
-                      {eC.map((e) => (
-                        <div
-                          className="flex items-center justify-between gap-2"
-                          key={e.id}
-                        >
+                    <Stack2>
+                      {eC2.map((item) => (
+                        <RowBetween2 key={item.id}>
                           <LabeledToggleSwitch
                             data-element-id="agents-editor-unavailable-plugin-checkbox"
-                            data-element-key={e.id}
+                            data-element-key={item.id}
                             label={
                               <span>
                                 <PluginIcon
                                   plugin={{
-                                    id: e.id,
-                                    uuid: e.uuid,
-                                    title: e.title,
-                                    emoji: e.emoji,
-                                    iconURL: e.iconURL,
+                                    id: item.id,
+                                    uuid: item.uuid,
+                                    title: item.title,
+                                    emoji: item.emoji,
+                                    iconURL: item.iconURL,
                                   }}
                                 />{" "}
                                 <span className="line-through">
-                                  {e.title || e.id}
+                                  {item.title || item.id}
                                 </span>{" "}
-                                <button
-                                  data-element-id="agents-editor-unavailable-plugin-remove-button"
-                                  data-element-key={e.id}
+                                <AgentsEditorUnavailablePluginRemoveButton
+                                  data-element-key={item.id}
                                   type="button"
                                   onClick={() => {
-                                    ew((t) => {
-                                      let s = {
-                                        ...t,
+                                    ew2((value) => {
+                                      let result = {
+                                        ...value,
                                       };
-                                      delete s[e.id];
-                                      return s;
+                                      delete result[item.id];
+                                      return result;
                                     });
                                   }}
-                                  className="text-sm font-semibold text-red-600 hover:underline"
                                   data-tooltip-id="global"
-                                  data-tooltip-content={D({
+                                  data-tooltip-content={D10({
                                     id: "jGH3eg",
                                   })}
                                 >
                                   <Trans id="t_YqKh" />
-                                </button>
+                                </AgentsEditorUnavailablePluginRemoveButton>
                               </span>
                             }
                             enabled={true}
                             setEnabled={() => {}}
                             locked={true}
                           />
-                        </div>
+                        </RowBetween2>
                       ))}
-                    </div>
-                  </div>
+                    </Stack2>
+                  </Stack2>
                 ) : null}
                 {allPlugins?.length > 0 ? (
                   <ReactJsxRuntime.Fragment>
-                    {t9({
-                      title: D({
+                    {callback2({
+                      title: D10({
                         id: "7rAV9D",
                       }),
-                      plugins: eQ.modelTools,
+                      plugins: eQ2.modelTools,
                     })}
-                    {t9({
-                      title: D({
+                    {callback2({
+                      title: D10({
                         id: "nA8kxD",
                       }),
-                      plugins: eQ.mcp,
+                      plugins: eQ2.mcp,
                     })}
-                    {t9({
-                      title: D({
+                    {callback2({
+                      title: D10({
                         id: "PCSkw2",
                       }),
-                      plugins: eQ.skills,
+                      plugins: eQ2.skills,
                     })}
-                    {t9({
-                      title: D({
+                    {callback2({
+                      title: D10({
                         id: "ohUJJM",
                       }),
-                      plugins: eQ.plugins,
+                      plugins: eQ2.plugins,
                     })}
                   </ReactJsxRuntime.Fragment>
-                ) : 0 === eC.length ? (
+                ) : 0 === eC2.length ? (
                   <div className="text-sm flex flex-wrap items-center justify-center gap-1.5 mx-auto text-center border border-dashed dark:border-zinc-700 p-3 rounded-md text-gray-500">
                     <Trans id="wWk1sO" />
-                    <a
-                      data-element-id="agents-editor-add-tools-link"
+                    <AgentsEditorAddToolsLink
                       target="_blank"
                       href="/admin/plugins"
-                      className="text-blue-600 flex hover:underline"
                     >
                       <Trans id="u6B27V" />
-                    </a>
+                    </AgentsEditorAddToolsLink>
                   </div>
                 ) : null}
               </div>
@@ -163,24 +163,24 @@ export function renderAgentsEditorAssignPluginsCheckbox({
           </ReactJsxRuntime.Fragment>
         ),
       })}
-      {se({
+      {se2({
         sectionCode: "text-to-speech",
-        title: D({
+        title: D10({
           id: "TTBVi5",
         }),
         indicator: () => {
           if (enabled4)
-            return t3(
+            return callback(
               speechSettings?.speechSource === "openai-text-to-speech"
-                ? D({
+                ? D10({
                     id: "GAv_8X",
                   })
                 : speechSettings?.speechSource === "elevenlabs"
-                  ? D({
+                  ? D10({
                       id: "o2is_9",
                     })
                   : speechSettings?.speechSource === "browser"
-                    ? D({
+                    ? D10({
                         id: "NKHjNY",
                       })
                     : null,
@@ -191,7 +191,7 @@ export function renderAgentsEditorAssignPluginsCheckbox({
             <LabeledToggleSwitch
               data-element-id="agents-editor-assign-speech-checkbox"
               className="text-gray-200"
-              label={D({
+              label={D10({
                 id: "-hGIlR",
               })}
               enabled={enabled4}
@@ -208,6 +208,6 @@ export function renderAgentsEditorAssignPluginsCheckbox({
           </div>
         ),
       })}
-    </div>
+    </Column1>
   );
 }

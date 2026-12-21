@@ -9,62 +9,66 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
   let { i18n } = useLingui(),
-    [a, n] = React.useState(false),
-    [i, r] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
     [modelsSettings, setModelsSettings] = useModelsSettings({}),
     { getProviderWithSettingsByID, isProviderOverriddenByProfile } =
       ProviderSettingsHook();
   MountEffectHook(() => {
-    u();
+    callback();
   });
-  let u = async () => {
-      let e = (() => {
+  let callback = async () => {
+      let value = (() => {
         if (!modelInfo || "setapp" === modelInfo.apiType) return null;
         if (modelInfo.endpoint) return modelInfo.endpoint;
         if (modelInfo.providerID) {
-          let e = getProviderWithSettingsByID(modelInfo.providerID),
-            s = getProviderApiType({
-              providerInfo: e,
+          let providerWithSettingsByID = getProviderWithSettingsByID(
+              modelInfo.providerID,
+            ),
+            providerApiType = getProviderApiType({
+              providerInfo: providerWithSettingsByID,
               apiType: modelInfo.apiType,
             });
-          if (s?.endpoint) return s.endpoint;
+          if (providerApiType?.endpoint) return providerApiType.endpoint;
         }
         return null;
       })();
-      e ? r((await checkEndpointReachability(e)).isCORSBlocked) : r(false);
+      value
+        ? setFlag2((await checkEndpointReachability(value)).isCORSBlocked)
+        : setFlag2(false);
     },
-    m = async (t) => {
-      t.target.setAttribute("disabled", true);
-      let s = Date.now() + 864e5;
-      setModelsSettings((t) => ({
-        ...t,
+    handleClick = async (event) => {
+      event.target.setAttribute("disabled", true);
+      let amount = Date.now() + 864e5;
+      setModelsSettings((previousModelsSettings) => ({
+        ...previousModelsSettings,
         [modelID]: {
-          ...t[modelID],
+          ...previousModelsSettings[modelID],
           useTypingMindProxy: true,
-          expireTypingMindProxyAt: s,
+          expireTypingMindProxyAt: amount,
         },
       }));
-      n(true);
+      setFlag(true);
     };
   if (!modelInfo) return null;
-  let x = modelInfo.providerID
+  let value2 = modelInfo.providerID
       ? getProviderWithSettingsByID(modelInfo.providerID)
       : null,
-    p = (x?.settingDefinitions || []).find(
-      (e) => "useTypingMindProxy" === e.name,
+    found = (value2?.settingDefinitions || []).find(
+      (item) => "useTypingMindProxy" === item.name,
     ),
-    f =
-      !!p &&
-      !x.useTypingMindProxy &&
+    isMissing =
+      !!found &&
+      !value2.useTypingMindProxy &&
       !isProviderOverriddenByProfile(modelInfo.providerID),
-    b = modelInfo.title || modelID,
-    j = x?.title,
-    v = handleI18nText({
+    title = modelInfo.title || modelID,
+    title2 = value2?.title,
+    handleI18nTextResult = handleI18nText({
       i18n,
-      text: p?.label,
+      text: found?.label,
     });
-  return i ? (
-    a ? (
+  return flag2 ? (
+    flag ? (
       <div className="my-4 font-semibold text-sm text-green-500">
         <Trans id="ksODI8" />
       </div>
@@ -74,7 +78,7 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
           <Trans
             id="Adz6Uy"
             values={{
-              modelName: b,
+              modelName: title,
             }}
           />
         </div>
@@ -83,7 +87,7 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
         </div>
         <ThemedButton
           data-element-id="cors-error-enable-proxy-button"
-          onClick={m}
+          onClick={handleClick}
           size="size10"
         >
           <Trans id="5EqvKl" />
@@ -91,13 +95,13 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
         <div className="font-normal">
           <Trans id="eqr3af" />
         </div>
-        {f ? (
+        {isMissing ? (
           <div className="font-normal">
             <Trans
               id="ISZEPH"
               values={{
-                providerTitle: j,
-                routingSettingLabel: v,
+                providerTitle: title2,
+                routingSettingLabel: handleI18nTextResult,
               }}
             />
           </div>

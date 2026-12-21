@@ -197,12 +197,12 @@ let MODEL_CATALOG = [
   "claude-3-sonnet-20240229",
   "claude-3-haiku-20240307",
   "claude-3-5-haiku-20241022",
-  ...providerModels.map((e) => e.id),
+  ...providerModels.map((providerModel) => providerModel.id),
 ]
-  .map((e) => builtInModels[e])
+  .map((item) => builtInModels[item])
   .filter(Boolean);
-let O = (e) =>
-  String(e || "")
+let callback = (value) =>
+  String(value || "")
     .toLowerCase()
     .trim()
     .replace(/^.*anthropic[./]/, "")
@@ -210,71 +210,81 @@ let O = (e) =>
     .replace(/@\d{8}$/, "")
     .replace(/\./g, "-")
     .replace(/-\d{8}$/, "");
-let C = MODEL_CATALOG.filter(
-  (e) =>
-    "anthropic" === e.providerID && "claude" === e.apiType && e.maxOutputTokens,
-).reduce((e, t) => {
-  let r = O(t.modelID);
-  e.has(r) || e.set(r, t.maxOutputTokens);
-  return e;
+let total = MODEL_CATALOG.filter(
+  (item) =>
+    "anthropic" === item.providerID &&
+    "claude" === item.apiType &&
+    item.maxOutputTokens,
+).reduce((accumulator, item) => {
+  let callbackResult = callback(item.modelID);
+  accumulator.has(callbackResult) ||
+    accumulator.set(callbackResult, item.maxOutputTokens);
+  return accumulator;
 }, new Map());
 import { createProviders } from "./ProviderCatalogParts/providers.jsx";
 let providers = createProviders();
-providers.map(({ useTypingMindProxy, ...t }) => ({
-  ...t,
-  settingDefinitions: (t.settingDefinitions || []).filter(
-    (e) => "useTypingMindProxy" !== e.name,
+providers.map(({ useTypingMindProxy, ...rest }) => ({
+  ...rest,
+  settingDefinitions: (rest.settingDefinitions || []).filter(
+    (item) => "useTypingMindProxy" !== item.name,
   ),
 }));
 import "./ProviderCatalogParts/calculateTokenCost.jsx";
 import { createModelPricing } from "./ProviderCatalogParts/modelPricing.jsx";
 let modelPricing = createModelPricing();
-let splitProviderSettings = (e) => {
-  let t = e?.settingDefinitions || [];
+let splitProviderSettings = (value) => {
+  let settingDefinitions = value?.settingDefinitions || [];
   return {
-    optionalSettings: t.filter((e) => !e.required || e.defaultValue),
-    requiredSettings: t.filter((e) => e.required && !e.defaultValue),
+    optionalSettings: settingDefinitions.filter(
+      (settingDefinition) =>
+        !settingDefinition.required || settingDefinition.defaultValue,
+    ),
+    requiredSettings: settingDefinitions.filter(
+      (settingDefinition) =>
+        settingDefinition.required && !settingDefinition.defaultValue,
+    ),
   };
 };
-let U = (e) => ("string" == typeof e ? e.trim() : e);
-async function A(e) {
-  let t;
-  if (!e.testAPIKeyEndpoint)
+let callback2 = (text) => ("string" == typeof text ? text.trim() : text);
+async function callback3(value) {
+  let fetchResult;
+  if (!value.testAPIKeyEndpoint)
     throw Error("No test endpoint defined for this provider");
-  let origin = new URL(e.testAPIKeyEndpoint).origin;
+  let origin = new URL(value.testAPIKeyEndpoint).origin;
   if (
     null != origin &&
-    (e?.apiTypes || []).some((e) => {
+    (value?.apiTypes || []).some((item) => {
       try {
-        return e?.endpoint && new URL(e.endpoint).origin !== origin;
+        return item?.endpoint && new URL(item.endpoint).origin !== origin;
       } catch {
         return false;
       }
     })
   )
     return true;
-  let a = e?.headerRows?.reduce((e, t) => {
-    e[t.key] = t.value;
-    return e;
+  let total2 = value?.headerRows?.reduce((value2, value3) => {
+    value2[value3.key] = value3.value;
+    return value2;
   }, {});
   try {
-    t = await fetchUrl(e.testAPIKeyEndpoint, {
+    fetchResult = await fetchUrl(value.testAPIKeyEndpoint, {
       method: "GET",
-      headers: a,
+      headers: total2,
     });
   } catch (error) {
-    if (!isKnownProviderApiUrl(e.testAPIKeyEndpoint)) throw error;
-    let r = getCorsProxyPath();
-    t = await fetch(r, {
+    if (!isKnownProviderApiUrl(value.testAPIKeyEndpoint)) throw error;
+    let corsProxyPath = getCorsProxyPath();
+    fetchResult = await fetch(corsProxyPath, {
       method: "GET",
       headers: {
-        ...a,
-        "x-target-endpoint": e.testAPIKeyEndpoint,
+        ...total2,
+        "x-target-endpoint": value.testAPIKeyEndpoint,
       },
     });
   }
-  if (404 === t.status) throw Error("API key test endpoint not found");
-  return 200 === t.status;
+  if (404 === fetchResult.status)
+    throw Error("API key test endpoint not found");
+  return 200 === fetchResult.status;
 }
 async function handleProviderInfoWithSettingsTestModel({
   providerInfoWithSettings,
@@ -287,7 +297,7 @@ async function handleProviderInfoWithSettingsTestModel({
     throw Error("No test method defined for this provider");
   if (providerInfoWithSettings?.testAPIKeyEndpoint)
     try {
-      if (await A(providerInfoWithSettings)) return true;
+      if (await callback3(providerInfoWithSettings)) return true;
       throw Error("Invalid API key or the API key has been revoked.");
     } catch (error) {
       if (!providerInfoWithSettings?.testModelID || !testModel) throw error;
@@ -1007,61 +1017,67 @@ const SETAPP_PROVIDER = {
   headerRows: [],
   modelIcon: "setapp",
 };
-const findProviderInfo = (e) => C.get(O(e)) || null;
+const findProviderInfo = (value) => total.get(callback(value)) || null;
 const getProvidedRequiredSettings = ({ provider, draftSettings }) =>
   splitProviderSettings(provider).requiredSettings.filter(
-    (e) =>
-      Object.prototype.hasOwnProperty.call(draftSettings || {}, e.name) &&
-      !U(draftSettings[e.name]),
+    (requiredSetting) =>
+      Object.prototype.hasOwnProperty.call(
+        draftSettings || {},
+        requiredSetting.name,
+      ) && !callback2(draftSettings[requiredSetting.name]),
   );
 const getProviderApiType = ({ providerInfo, apiType }) =>
   apiType
-    ? providerInfo?.apiTypes?.find((e) => e.type === apiType)
+    ? providerInfo?.apiTypes?.find((value) => value.type === apiType)
     : providerInfo?.apiTypes?.[0];
 const normalizeDraftSettings = ({ provider, draftSettings }) =>
   Object.fromEntries(
     Object.entries(draftSettings || {})
-      .map(([e, t]) => [e, U(t)])
-      .filter(([t, r]) => {
-        let o = provider?.settingDefinitions?.find((e) => e.name === t);
-        return o?.type !== "password" || !!r;
+      .map(([value, text]) => [value, callback2(text)])
+      .filter(([value, value2]) => {
+        let found = provider?.settingDefinitions?.find(
+          (value3) => value3.name === value,
+        );
+        return found?.type !== "password" || !!value2;
       }),
   );
-const maskSecret = (e) => {
-  let t = String(e || "");
-  return t.length <= 3
-    ? t
-    : `${"*".repeat(Math.min(t.length - 3, 20))}${t.slice(-3)}`;
+const maskSecret = (value) => {
+  let StringResult = String(value || "");
+  return StringResult.length <= 3
+    ? StringResult
+    : `${"*".repeat(Math.min(StringResult.length - 3, 20))}${StringResult.slice(-3)}`;
 };
 const getDefaultProviderSettings = ({
   settingDefinitions = [],
   settingsValues = {},
 }) => {
-  let r = Object.fromEntries(
+  let value = Object.fromEntries(
     settingDefinitions
-      .filter((e) => "defaultValue" in e)
-      .filter((e) => {
-        let r = settingsValues[e.name];
-        return void 0 == r || ("string" == typeof r && "" === r.trim());
+      .filter((settingDefinition) => "defaultValue" in settingDefinition)
+      .filter((item) => {
+        let text = settingsValues[item.name];
+        return (
+          void 0 == text || ("string" == typeof text && "" === text.trim())
+        );
       })
-      .map((e) => [e.name, e.defaultValue]),
+      .map((item) => [item.name, item.defaultValue]),
   );
   return {
     ...settingsValues,
-    ...r,
+    ...value,
   };
 };
 const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
   if (!providerInfo) return null;
-  let o = providerInfo.apiTypes?.map((e) => ({
-    ...e,
-    endpoint: e.endpoint
-      ? replaceWithVariables(e.endpoint, settingValues)
-      : e.endpoint,
+  let mapped = providerInfo.apiTypes?.map((value) => ({
+    ...value,
+    endpoint: value.endpoint
+      ? replaceWithVariables(value.endpoint, settingValues)
+      : value.endpoint,
   }));
   return {
     ...providerInfo,
-    apiTypes: o,
+    apiTypes: mapped,
     ...(void 0 !== providerInfo.useTypingMindProxy
       ? {
           useTypingMindProxy:
@@ -1078,26 +1094,29 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
       ? replaceWithVariables(providerInfo.testAPIKeyEndpoint, settingValues)
       : null,
     headerRows: providerInfo.headerRows
-      ?.map((e) => {
-        let o = replaceWithVariables(e.value, settingValues);
-        return o || e.required
+      ?.map((value) => {
+        let replaceWithVariablesResult = replaceWithVariables(
+          value.value,
+          settingValues,
+        );
+        return replaceWithVariablesResult || value.required
           ? {
-              ...e,
-              value: o,
+              ...value,
+              value: replaceWithVariablesResult,
             }
           : null;
       })
       .filter(Boolean),
     bodyRows: providerInfo.bodyRows
-      ?.map((e) => {
-        let o =
-          "string" == typeof e.value
-            ? replaceWithVariables(e.value, settingValues)
-            : e.value;
-        return "boolean" == typeof o || o || e.required
+      ?.map((value) => {
+        let flag =
+          "string" == typeof value.value
+            ? replaceWithVariables(value.value, settingValues)
+            : value.value;
+        return "boolean" == typeof flag || flag || value.required
           ? {
-              ...e,
-              value: o,
+              ...value,
+              value: flag,
             }
           : null;
       })

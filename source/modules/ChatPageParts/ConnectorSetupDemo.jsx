@@ -54,30 +54,30 @@ export const ConnectorSetupDemo = () => (
           right: "5%",
         },
       },
-    ].map((e) => (
+    ].map((item) => (
       <div
         className={joinClassNames(
           "z-10 absolute flex items-center gap-1.5 max-w-[120px]",
-          e.position?.transform || "",
+          item.position?.transform || "",
         )}
         style={{
-          top: e?.position?.top,
-          left: e?.position?.left,
-          right: e?.position?.right,
-          bottom: e?.position?.bottom,
+          top: item?.position?.top,
+          left: item?.position?.left,
+          right: item?.position?.right,
+          bottom: item?.position?.bottom,
         }}
-        key={e.name}
+        key={item.name}
       >
         <span className="w-8 h-8 rounded-md overflow-hidden shrink-0 block">
           <SpriteImage
-            src={e.logo}
-            alt={e.name}
+            src={item.logo}
+            alt={item.name}
             className="block w-full h-full object-cover"
           />
         </span>
         <span className="flex items-start flex-col gap-0.5">
           <span className="text-start whitespace-nowrap text-xs font-medium text-slate-500 leading-tight">
-            {e.name}
+            {item.name}
           </span>
         </span>
       </div>

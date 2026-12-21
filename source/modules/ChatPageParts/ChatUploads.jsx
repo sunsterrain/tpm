@@ -21,11 +21,11 @@ export function createChatUploads() {
       this.onProgressCallback = null;
       this.uploadEndpoint = uploadEndpoint;
     }
-    addToPending(e) {
+    addToPending(value) {
       this.pendingAttachmentSet.size || this.uploadProgressByAttachment.clear();
-      this.pendingAttachmentSet.add(e.id);
+      this.pendingAttachmentSet.add(value.id);
       this.updateProgress({
-        attachment: e,
+        attachment: value,
         progress: 0,
       });
       this.onPendingCallback?.(this.pendingAttachmentSet);
@@ -35,10 +35,10 @@ export function createChatUploads() {
       progress,
       total = attachment.metadata?.size || 0,
     }) {
-      let a = this.uploadProgressByAttachment.get(attachment.id);
+      let value = this.uploadProgressByAttachment.get(attachment.id);
       if (
-        a?.total !== total ||
-        Math.floor(100 * a.progress) !== Math.floor(100 * progress)
+        value?.total !== total ||
+        Math.floor(100 * value.progress) !== Math.floor(100 * progress)
       ) {
         this.uploadProgressByAttachment.set(attachment.id, {
           progress,
@@ -47,131 +47,134 @@ export function createChatUploads() {
         this.onProgressCallback?.(new Map(this.uploadProgressByAttachment));
       }
     }
-    removeFromPending(e, { completed = false } = {}) {
+    removeFromPending(value, { completed = false } = {}) {
       if (completed)
         this.updateProgress({
-          attachment: e,
+          attachment: value,
           progress: 1,
-          total: this.uploadProgressByAttachment.get(e.id)?.total,
+          total: this.uploadProgressByAttachment.get(value.id)?.total,
         });
       else {
-        this.uploadProgressByAttachment.delete(e.id);
+        this.uploadProgressByAttachment.delete(value.id);
         this.onProgressCallback?.(new Map(this.uploadProgressByAttachment));
       }
-      this.pendingAttachmentSet.delete(e.id);
+      this.pendingAttachmentSet.delete(value.id);
       this.onPendingCallback?.(this.pendingAttachmentSet);
     }
-    cancelUpload(e) {
-      let t = this.uploadControllers.get(e.id);
-      if (t) {
-        t.abort();
-        this.uploadControllers.delete(e.id);
-        this.removeFromPending(e);
+    cancelUpload(value) {
+      let value2 = this.uploadControllers.get(value.id);
+      if (value2) {
+        value2.abort();
+        this.uploadControllers.delete(value.id);
+        this.removeFromPending(value);
       }
     }
-    queueUpload(e, t) {
-      if (this.pendingAttachmentSet.has(e.id)) return;
+    queueUpload(value, value2) {
+      if (this.pendingAttachmentSet.has(value.id)) return;
       let abortController = new AbortController(),
         { signal } = abortController;
-      this.uploadControllers.set(e.id, abortController);
-      this.addToPending(e);
+      this.uploadControllers.set(value.id, abortController);
+      this.addToPending(value);
       this.queue.add(async () => {
         if (!signal.aborted)
           try {
             let { url, errorMessage, error, blobID } = await this.uploadFile(
-              e,
+              value,
               {
-                ...t,
+                ...value2,
                 signal,
               },
             );
             if (signal.aborted) return;
-            this.uploadControllers.delete(e.id);
+            this.uploadControllers.delete(value.id);
             if (errorMessage) {
               this.onErrorCallback?.(errorMessage, error);
               this.onUploadFailedCallback?.({
-                attachment: e,
+                attachment: value,
                 errorMessage,
                 error,
               });
-              this.removeFromPending(e);
+              this.removeFromPending(value);
               return;
             }
             this.onAttachmentUploadedCallback?.({
-              attachment: e,
+              attachment: value,
               url,
               blobID,
             });
-            this.removeFromPending(e, {
+            this.removeFromPending(value, {
               completed: true,
             });
           } catch (error) {
             if (signal.aborted) return;
-            this.uploadControllers.delete(e.id);
-            let t =
+            this.uploadControllers.delete(value.id);
+            let text =
               error instanceof ChatUploadError
-                ? `${e.metadata?.name} is not available on this device.`
+                ? `${value.metadata?.name} is not available on this device.`
                 : "Unexpected upload error: " + error.message;
             this.onUploadFailedCallback?.({
-              attachment: e,
-              errorMessage: t,
+              attachment: value,
+              errorMessage: text,
             });
-            this.onErrorCallback?.(t);
-            this.removeFromPending(e);
+            this.onErrorCallback?.(text);
+            this.removeFromPending(value);
             throw error;
           }
       });
     }
-    async onUploaded(e) {
-      this.onAttachmentUploadedCallback = e;
+    async onUploaded(value) {
+      this.onAttachmentUploadedCallback = value;
     }
-    async onUploadFailed(e) {
-      this.onUploadFailedCallback = e;
+    async onUploadFailed(value) {
+      this.onUploadFailedCallback = value;
     }
-    async onError(e) {
-      this.onErrorCallback = e;
+    async onError(value) {
+      this.onErrorCallback = value;
     }
-    async onPendingAttachmentsChanged(e) {
-      this.onPendingCallback = e;
+    async onPendingAttachmentsChanged(value) {
+      this.onPendingCallback = value;
     }
-    onProgress(e) {
-      this.onProgressCallback = e;
+    onProgress(value) {
+      this.onProgressCallback = value;
     }
-    async uploadFile(e, { temporary, signal } = {}) {
-      let a;
-      if ("tm_text_file" === e.type)
-        a = handleTextFilename({
-          text: e.text,
-          filename: e.metadata.name + ".txt",
-          type: e.metadata.type,
+    async uploadFile(value, { temporary, signal } = {}) {
+      let handleTextFilenameResult;
+      if ("tm_text_file" === value.type)
+        handleTextFilenameResult = handleTextFilename({
+          text: value.text,
+          filename: value.metadata.name + ".txt",
+          type: value.metadata.type,
         });
-      else if (e.metadata.base64) {
-        let base64 = e.metadata.base64;
-        a = dataUrlToFile(base64, e.metadata?.name);
-      } else if (e.metadata.localBlobID) {
+      else if (value.metadata.base64) {
+        let base64 = value.metadata.base64;
+        handleTextFilenameResult = dataUrlToFile(base64, value.metadata?.name);
+      } else if (value.metadata.localBlobID) {
         if (
-          !(a = await getBlobAsFile(e.metadata.localBlobID, e.metadata?.name))
+          !(handleTextFilenameResult = await getBlobAsFile(
+            value.metadata.localBlobID,
+            value.metadata?.name,
+          ))
         )
           throw new ChatUploadError();
       } else throw Error("Invalid attachment");
       if (signal?.aborted) throw Error("Upload aborted");
       this.updateProgress({
-        attachment: e,
+        attachment: value,
         progress: 0,
-        total: a.size,
+        total: handleTextFilenameResult.size,
       });
       let { blobURL, errorMessage, error, blobID } = await uploadChatFile({
-        file: a,
+        file: handleTextFilenameResult,
         chatID: this.chatID,
         uploadEndpoint: this.uploadEndpoint,
         temporary,
         signal,
-        onProgress: (t) => {
+        onProgress: (value2) => {
           signal?.aborted ||
             this.updateProgress({
-              attachment: e,
-              progress: Math.min(0.99, Math.max(0, t)),
-              total: a.size,
+              attachment: value,
+              progress: Math.min(0.99, Math.max(0, value2)),
+              total: handleTextFilenameResult.size,
             });
         },
       });
@@ -183,7 +186,7 @@ export function createChatUploads() {
         : (signal?.aborted ||
             (await handleUrlBlob({
               url: blobURL,
-              blob: a,
+              blob: handleTextFilenameResult,
             })),
           {
             url: blobURL,

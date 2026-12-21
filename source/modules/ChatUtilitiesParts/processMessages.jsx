@@ -1,36 +1,38 @@
 import { cloneValue } from "../ChatUtilities.jsx";
 export function processMessages({ messages, mode }) {
-  let r = cloneValue(messages),
-    o = {
+  let list = cloneValue(messages),
+    options = {
       type: "ephemeral",
       ttl: mode,
     };
-  for (let e = r.length - 1; e >= 0; e--) {
-    let t = r[e];
-    if ("string" == typeof t.content && t.content.trim()) {
-      t.content = [
+  for (let index = list.length - 1; index >= 0; index--) {
+    let listEntry = list[index];
+    if ("string" == typeof listEntry.content && listEntry.content.trim()) {
+      listEntry.content = [
         {
           type: "text",
-          text: t.content,
-          cache_control: o,
+          text: listEntry.content,
+          cache_control: options,
         },
       ];
       break;
     }
-    if (Array.isArray(t.content))
-      for (let e = t.content.length - 1; e >= 0; e--) {
-        let a = t.content[e];
+    if (Array.isArray(listEntry.content))
+      for (let index2 = listEntry.content.length - 1; index2 >= 0; index2--) {
+        let value = listEntry.content[index2];
         if (
-          "thinking" !== a.type &&
-          ("text" !== a.type || "string" != typeof a.text || a.text.trim())
+          "thinking" !== value.type &&
+          ("text" !== value.type ||
+            "string" != typeof value.text ||
+            value.text.trim())
         ) {
-          t.content[e] = {
-            ...a,
-            cache_control: o,
+          listEntry.content[index2] = {
+            ...value,
+            cache_control: options,
           };
-          return r;
+          return list;
         }
       }
   }
-  return r;
+  return list;
 }

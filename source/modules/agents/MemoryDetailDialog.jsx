@@ -12,11 +12,13 @@ import { LocalState } from "../LocalState.jsx";
 import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./MemoryCommandRuntime.jsx";
 import { getMemoryTitleAndDescription } from "./MemoryCommandRuntime.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
+import { RowTop3 } from "../components/layout/Row.jsx";
+import { MutedCaptionText } from "../components/text/Muted.jsx";
 function FolderFilledIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...r
+  ...rest
 }) {
   return (
     <svg
@@ -25,7 +27,7 @@ function FolderFilledIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...r}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -42,7 +44,7 @@ function FolderFilledIcon({
 }
 MemoryCommandRuntimeApiImport;
 let useFolderList = LocalState("useFolderList"),
-  m = {
+  options = {
     global: {
       Icon: GlobeIcon,
       className: "bg-green-50 text-green-500 dark:bg-green-500/10",
@@ -59,40 +61,46 @@ let useFolderList = LocalState("useFolderList"),
     },
   };
 function MemoryDetailDialog({ memory, open, setOpen }) {
-  let u = React.useMemo(() => getMemoryTitleAndDescription(memory), [memory]),
-    [g] = UserCharactersHook(null),
+  let value = React.useMemo(
+      () => getMemoryTitleAndDescription(memory),
+      [memory],
+    ),
+    [value2] = UserCharactersHook(null),
     [folderList] = useFolderList([]),
-    w = useChatRuntimeContext(),
-    b = w?.serverHostConfig?.systemCharacters || [],
-    j = ((e) => {
-      if (!e) return "";
-      let date = new Date(e);
+    chatRuntimeContext = useChatRuntimeContext(),
+    systemCharacters =
+      chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
+    value3 = ((value4) => {
+      if (!value4) return "";
+      let date = new Date(value4);
       return Number.isNaN(date.getTime())
         ? ""
         : formatDistanceToNow(date, {
             addSuffix: true,
           });
     })(memory?.updatedAt),
-    k = m[memory?.scope] || m.global,
-    _Viewv = k.Icon,
-    y = "";
+    option = options[memory?.scope] || options.global,
+    _Viewv = option.Icon,
+    text = "";
   if (memory?.scope === "global")
-    y = i18n._({
+    text = i18n._({
       id: "2GT3Hf",
     });
   else if (memory?.scope === "agent") {
-    let t = [...(g || []), ...b].find((t) => t?.id === memory.entityID);
-    y =
-      t?.title ||
-      t?.id ||
+    let found = [...(value2 || []), ...systemCharacters].find(
+      (item) => item?.id === memory.entityID,
+    );
+    text =
+      found?.title ||
+      found?.id ||
       i18n._({
         id: "Ef7StM",
       });
   } else if (memory?.scope === "project") {
-    let t = (folderList || []).find((t) => t?.id === memory.entityID);
-    y =
-      localizeExamplesFolderTitle(t) ||
-      t?.id ||
+    let found = (folderList || []).find((item) => item?.id === memory.entityID);
+    text =
+      localizeExamplesFolderTitle(found) ||
+      found?.id ||
       i18n._({
         id: "Ef7StM",
       });
@@ -104,35 +112,35 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
       setOpen={setOpen}
       wide={true}
     >
-      <div className="flex items-start gap-3">
+      <RowTop3>
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${k.className}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${option.className}`}
         >
           <_Viewv className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
-            {u.title}
+            {value.title}
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-            {y ? (
+            {text ? (
               <span className="max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
-                {y}
+                {text}
               </span>
             ) : null}
-            {j ? (
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+            {value3 ? (
+              <MutedCaptionText>
                 <Trans
                   id="arb7Bd"
                   values={{
-                    updatedLabel: j,
+                    updatedLabel: value3,
                   }}
                 />
-              </span>
+              </MutedCaptionText>
             ) : null}
           </div>
         </div>
-      </div>
+      </RowTop3>
       <div className="custom-scrollbar mt-4 max-h-[50vh] overflow-y-auto rounded-xl bg-slate-50 px-4 py-3 dark:bg-white/5">
         {memory ? (
           <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800 dark:text-slate-200">

@@ -3,7 +3,7 @@ export function ListLayoutIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ export function ListLayoutIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <rect

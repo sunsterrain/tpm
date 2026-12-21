@@ -3,7 +3,7 @@ export function ArrowUpIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...i
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ export function ArrowUpIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill="currentColor">
         <polyline

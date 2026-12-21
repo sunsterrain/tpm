@@ -18,128 +18,144 @@ export const buildSyncChangeSet = async ({
   skipBigChats = true,
   skipChatUploads = false,
 } = {}) => {
-  let u = tryParseJson(localStorage.getItem("TM_useStateUpdateHistory")) || {},
-    d = {
-      updateHistory: u,
+  let tryParseJsonResult =
+      tryParseJson(localStorage.getItem("TM_useStateUpdateHistory")) || {},
+    result = {
+      updateHistory: tryParseJsonResult,
       deviceInstanceID: await getAppStorage().get("INSTANCE_ID"),
     },
-    l = new Toolbox(),
-    c = 0;
+    toolbox = new Toolbox(),
+    number = 0;
   if (settingsEnabledMap.chats) {
-    let t = (await chatStorage.getAllChatData())
-        .filter((e) => !checkIsExampleChat(e.chatID) && e.messages)
-        .map((e) => {
-          l.addItemID(e.id || e.chatID);
-          return e;
+    let filtered = (await chatStorage.getAllChatData())
+        .filter((item) => !checkIsExampleChat(item.chatID) && item.messages)
+        .map((item) => {
+          toolbox.addItemID(item.id || item.chatID);
+          return item;
         })
-        .filter((t) => resync || !t.syncedAt),
-      r = skipChatUploads ? t.length : 0;
-    skipChatUploads && (t = []);
+        .filter((item) => resync || !item.syncedAt),
+      length = skipChatUploads ? filtered.length : 0;
+    skipChatUploads && (filtered = []);
     if (skipBigChats) {
-      let e = [];
-      for (let r of ((d.ignoredChatIDs = []), (d.failedChatIDs = []), t)) {
-        let t = r.chatID || r.id;
+      let items = [];
+      for (let item of ((result.ignoredChatIDs = []),
+      (result.failedChatIDs = []),
+      filtered)) {
+        let chatID = item.chatID || item.id;
         try {
-          jsonByteLength(r) > 8388608 ? d.ignoredChatIDs.push(t) : e.push(r);
+          jsonByteLength(item) > 8388608
+            ? result.ignoredChatIDs.push(chatID)
+            : items.push(item);
         } catch (error) {
-          d.failedChatIDs.push(t);
-          console.error("Unable to serialize chat for sync", t, error);
+          result.failedChatIDs.push(chatID);
+          console.error("Unable to serialize chat for sync", chatID, error);
         }
       }
-      d.ignoredCount = d.ignoredChatIDs.length;
-      t = e;
+      result.ignoredCount = result.ignoredChatIDs.length;
+      filtered = items;
     }
-    let o = tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
-    d.chats = t;
-    d.deletedChatIDs = o;
-    let a = (tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [])
-        .map((e) => {
-          l.addItemID(e.id);
-          return e;
+    let list = tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
+    result.chats = filtered;
+    result.deletedChatIDs = list;
+    let filtered2 = (
+        tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || []
+      )
+        .map((item) => {
+          toolbox.addItemID(item.id);
+          return item;
         })
-        .filter((e) => e.id !== examplesFolderId)
-        .filter((t) => resync || !t.syncedAt),
-      i =
+        .filter((item) => item.id !== examplesFolderId)
+        .filter((item) => resync || !item.syncedAt),
+      list2 =
         tryParseJson(getLocalStorage().getItem("TM_useDeletedFolderIDs")) || [];
-    d.folders = a;
-    d.deletedFolderIDs = i;
-    c += t.length + r + a.length + o.length + i.length;
+    result.folders = filtered2;
+    result.deletedFolderIDs = list2;
+    number +=
+      filtered.length + length + filtered2.length + list.length + list2.length;
   }
   if (settingsEnabledMap.prompts) {
-    let t =
+    let list =
         tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [],
-      r = ((await getAppStorage().get("TM_useUserPrompts")) || [])
-        .map((e) => {
-          l.addItemID(e.id);
-          return e;
+      filtered = ((await getAppStorage().get("TM_useUserPrompts")) || [])
+        .map((item) => {
+          toolbox.addItemID(item.id);
+          return item;
         })
-        .filter((t) => resync || !t.syncedAt);
-    d.userPrompts = r;
-    d.deletedPromptIDs = t;
-    c += r.length + t.length;
+        .filter((item) => resync || !item.syncedAt);
+    result.userPrompts = filtered;
+    result.deletedPromptIDs = list;
+    number += filtered.length + list.length;
   }
   if (settingsEnabledMap.characters) {
-    let t =
+    let list =
         tryParseJson(getLocalStorage().getItem("TM_useDeletedCharacterIDs")) ||
         [],
-      r = ((await getAppStorage().get("TM_useUserCharacters")) || [])
-        .map((e) => {
-          l.addItemID(e.id);
-          return e;
+      filtered = ((await getAppStorage().get("TM_useUserCharacters")) || [])
+        .map((item) => {
+          toolbox.addItemID(item.id);
+          return item;
         })
-        .filter((t) => resync || !t.syncedAt);
-    d.userCharacters = r;
-    d.deletedCharacterIDs = t;
-    c += r.length + t.length;
+        .filter((item) => resync || !item.syncedAt);
+    result.userCharacters = filtered;
+    result.deletedCharacterIDs = list;
+    number += filtered.length + list.length;
   }
   if (settingsEnabledMap.plugins) {
-    let t =
+    let list =
         tryParseJson(getLocalStorage().getItem("TM_useDeletedPluginIDs")) || [],
-      r = ((await getAppStorage().get("TM_useInstalledPlugins")) || [])
-        .map((e) => {
-          l.addItemID(e.uuid);
-          return e;
+      filtered = ((await getAppStorage().get("TM_useInstalledPlugins")) || [])
+        .map((item) => {
+          toolbox.addItemID(item.uuid);
+          return item;
         })
-        .filter((t) => resync || !t.syncedAt);
-    d.plugins = r;
-    d.deletedPluginIDs = t;
-    c += r.length + t.length;
+        .filter((item) => resync || !item.syncedAt);
+    result.plugins = filtered;
+    result.deletedPluginIDs = list;
+    number += filtered.length + list.length;
   }
   if (settingsEnabledMap.preferences) {
-    let t =
+    let list =
         tryParseJson(getLocalStorage().getItem("TM_useDeletedMemoryIDs")) || [],
-      r = (await getAppStorage().get("TM_useUserMemories")) || [],
-      o = (Array.isArray(r) ? r : [])
-        .map((e) => {
-          l.addItemID(e.id);
-          return e;
+      value = (await getAppStorage().get("TM_useUserMemories")) || [],
+      filtered = (Array.isArray(value) ? value : [])
+        .map((item) => {
+          toolbox.addItemID(item.id);
+          return item;
         })
-        .filter((t) => resync || !t.syncedAt);
-    d.userMemories = o;
-    d.deletedMemoryIDs = t;
-    c += o.length + t.length;
+        .filter((item) => resync || !item.syncedAt);
+    result.userMemories = filtered;
+    result.deletedMemoryIDs = list;
+    number += filtered.length + list.length;
   }
-  for (let e of ((d.userSettings = {}),
-  e3.filter((e) => "apiKeys" !== e || !skipAPIKeys)))
-    if (settingsEnabledMap[e])
-      for (let t of Object.keys(userSettings).filter(
-        (t) => userSettings[t].section === e,
+  for (let item of ((result.userSettings = {}),
+  e3.filter((item2) => "apiKeys" !== item2 || !skipAPIKeys)))
+    if (settingsEnabledMap[item])
+      for (let item2 of Object.keys(userSettings).filter(
+        (item3) => userSettings[item3].section === item,
       )) {
-        let n = userSettings[t],
-          i = lastSyncBySections ? lastSyncBySections[e] : lastSyncAt;
-        if (!i || new Date(u[t]) > new Date(i))
-          if (n.localStorageKey)
-            d.userSettings[t] = tryParseJson(
-              getLocalStorage().getItem(n.localStorageKey),
+        let userSetting = userSettings[item2],
+          lastSyncBySection = lastSyncBySections
+            ? lastSyncBySections[item]
+            : lastSyncAt;
+        if (
+          !lastSyncBySection ||
+          new Date(tryParseJsonResult[item2]) > new Date(lastSyncBySection)
+        )
+          if (userSetting.localStorageKey)
+            result.userSettings[item2] = tryParseJson(
+              getLocalStorage().getItem(userSetting.localStorageKey),
             );
-          else if (n.indexDBStorageKey)
-            d.userSettings[t] = await getAppStorage().get(n.indexDBStorageKey);
-          else throw Error(`Setting ${t} does not have storage key defined.`);
+          else if (userSetting.indexDBStorageKey)
+            result.userSettings[item2] = await getAppStorage().get(
+              userSetting.indexDBStorageKey,
+            );
+          else
+            throw Error(`Setting ${item2} does not have storage key defined.`);
       }
-  d.changesCount = c;
-  if (!(0 !== c || window.__INTEGRITY_CHECKED_FOR_THIS_SESSION)) {
+  result.changesCount = number;
+  if (!(0 !== number || window.__INTEGRITY_CHECKED_FOR_THIS_SESSION)) {
     window.__INTEGRITY_CHECKED_FOR_THIS_SESSION = true;
-    d.integrityChecksum = l.getChecksum();
+    result.integrityChecksum = toolbox.getChecksum();
   }
-  return d;
+  return result;
 };

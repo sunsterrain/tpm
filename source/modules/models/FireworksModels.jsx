@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/FireworksModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const FireworksModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const FireworksModels = options.exports;
 export { FireworksModels as default };

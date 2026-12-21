@@ -1,42 +1,42 @@
 import * as React from "react";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 let LocalStateApi;
-function useEventListener(r, n, o, i) {
-  void 0 === o && (o = globalThis);
-  void 0 === i && (i = {});
-  var a = React.useRef(),
-    capture = i.capture,
-    passive = i.passive,
-    once = i.once;
+function useEventListener(value, value2, element, value3) {
+  void 0 === element && (element = globalThis);
+  void 0 === value3 && (value3 = {});
+  var ref = React.useRef(),
+    capture = value3.capture,
+    passive = value3.passive,
+    once = value3.once;
   React.useEffect(
     function () {
-      a.current = n;
+      ref.current = value2;
     },
-    [n],
+    [value2],
   );
   React.useEffect(
     function () {
-      if (o && o.addEventListener) {
-        var e = function (e) {
-            return a.current(e);
+      if (element && element.addEventListener) {
+        var helper = function (value4) {
+            return ref.current(value4);
           },
-          t = {
+          options = {
             capture,
             passive,
             once,
           };
-        o.addEventListener(r, e, t);
+        element.addEventListener(value, helper, options);
         return function () {
-          o.removeEventListener(r, e, t);
+          element.removeEventListener(value, helper, options);
         };
       }
     },
-    [r, o, capture, passive, once],
+    [value, element, capture, passive, once],
   );
 }
-let o = {},
-  i = {},
-  a = () =>
+let options2 = {},
+  options3 = {},
+  callback = () =>
     globalThis.localStorage
       ? globalThis.localStorage
       : "u" > typeof globalThis && globalThis.localStorage
@@ -46,156 +46,161 @@ let o = {},
           : "u" > typeof localStorage
             ? localStorage
             : null;
-const LocalState = (e) =>
-  ((e, u = a()) => {
-    if (u) {
-      let a = {
-        get(e, t) {
-          let r = u.getItem(e),
-            n = "function" == typeof t ? t() : t;
-          return "null" === r && void 0 === t
+const LocalState = (props) =>
+  ((value, value2 = callback()) => {
+    if (value2) {
+      let options = {
+        get(value3, callback2) {
+          let storedValue = value2.getItem(value3),
+            callback2Result =
+              "function" == typeof callback2 ? callback2() : callback2;
+          return "null" === storedValue && void 0 === callback2
             ? null
-            : null === r || "null" === r || void 0 === r
-              ? n
-              : ((e, t) => {
+            : null === storedValue ||
+                "null" === storedValue ||
+                void 0 === storedValue
+              ? callback2Result
+              : ((json, value4) => {
                   try {
-                    return JSON.parse(e);
+                    return JSON.parse(json);
                   } catch (error) {
-                    return t;
+                    return value4;
                   }
-                })(r, n);
+                })(storedValue, callback2Result);
         },
-        set(e, t) {
-          u.setItem(e, JSON.stringify(t));
+        set(value3, value4) {
+          value2.setItem(value3, JSON.stringify(value4));
         },
       };
-      return (u) =>
-        ((e, r, { get, set }) => {
-          let u = React.useRef(null),
-            [s, l] = React.useState(() => get(r, e)),
-            c = React.useRef([]);
+      return (value3) =>
+        ((value4, value5, { get, set }) => {
+          let ref = React.useRef(null),
+            [state, setState] = React.useState(() => get(value5, value4)),
+            ref2 = React.useRef([]);
           useEventListener("storage", ({ key, newValue }) => {
-            if (key === r) {
-              let r;
+            if (key === value5) {
+              let state2;
               try {
-                r = JSON.parse(newValue);
+                state2 = JSON.parse(newValue);
               } catch (error) {
                 console.error("usePersistedState failed to parse", key, error);
-                r = e;
+                state2 = value4;
               }
-              s !== r && l(r);
+              state !== state2 && setState(state2);
             }
           });
           React.useEffect(() => {
-            o[r] ||
-              (o[r] = {
+            options2[value5] ||
+              (options2[value5] = {
                 callbacks: [],
-                value: s,
+                value: state,
               });
-            o[r].callbacks.push(l);
-            u.current = {
+            options2[value5].callbacks.push(setState);
+            ref.current = {
               deregister() {
-                let callbacks = o[r].callbacks,
-                  t = callbacks.indexOf(l);
-                t > -1 && callbacks.splice(t, 1);
+                let callbacks = options2[value5].callbacks,
+                  index = callbacks.indexOf(setState);
+                index > -1 && callbacks.splice(index, 1);
               },
-              emit(e) {
-                if (o[r].value !== e) {
-                  o[r].value = e;
-                  o[r].callbacks.forEach((t) => {
-                    l !== t &&
+              emit(value6) {
+                if (options2[value5].value !== value6) {
+                  options2[value5].value = value6;
+                  options2[value5].callbacks.forEach((callback2) => {
+                    setState !== callback2 &&
                       setTimeout(() => {
-                        t(e);
+                        callback2(value6);
                       }, 0);
                   });
                 }
               },
             };
             return () => {
-              if (c.current.length > 0) {
+              if (ref2.current.length > 0) {
                 console.warn(
                   "usePersistedState is unmounting with pending updates, flushing to storage",
                 );
-                let t = get(r, e);
-                for (let e of c.current) t = e(t);
-                set(r, t);
-                u.current.emit(t);
+                let getResult = get(value5, value4);
+                for (let item of ref2.current) getResult = item(getResult);
+                set(value5, getResult);
+                ref.current.emit(getResult);
               }
-              u.current.deregister();
+              ref.current.deregister();
             };
-          }, [r]);
+          }, [value5]);
           return [
-            s,
+            state,
             React.useCallback(
-              (t) => {
+              (callback2) => {
                 {
-                  let e = new Event("local-storage");
-                  e.key = r;
-                  window.dispatchEvent(e);
+                  let event = new Event("local-storage");
+                  event.key = value5;
+                  window.dispatchEvent(event);
                 }
-                if ("function" == typeof t) {
-                  c.current.push(t);
-                  l((n) => {
+                if ("function" == typeof callback2) {
+                  ref2.current.push(callback2);
+                  setState((previousState) => {
                     try {
-                      let o = t(n);
-                      if (null === o && void 0 !== e) {
-                        null !== e &&
+                      let callback2Result = callback2(previousState);
+                      if (null === callback2Result && void 0 !== value4) {
+                        null !== value4 &&
                           console.warn(
-                            `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${r} is now set to:`,
-                            e,
+                            `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
+                            value4,
                           );
-                        o = e;
+                        callback2Result = value4;
                       }
-                      set(r, o);
-                      u.current.emit(o);
-                      return o;
+                      set(value5, callback2Result);
+                      ref.current.emit(callback2Result);
+                      return callback2Result;
                     } finally {
-                      let e = c.current.findIndex((e) => e === t);
-                      -1 !== e && c.current.splice(e, 1);
+                      let index = ref2.current.findIndex(
+                        (item) => item === callback2,
+                      );
+                      -1 !== index && ref2.current.splice(index, 1);
                     }
                   });
                 } else {
-                  let n = t;
-                  if (null === n && void 0 !== e) {
-                    null !== e &&
+                  let state2 = callback2;
+                  if (null === state2 && void 0 !== value4) {
+                    null !== value4 &&
                       console.warn(
-                        `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${r} is now set to:`,
-                        e,
+                        `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
+                        value4,
                       );
-                    n = e;
+                    state2 = value4;
                   }
-                  set(r, n);
-                  l(n);
-                  u.current.emit(n);
+                  set(value5, state2);
+                  setState(state2);
+                  ref.current.emit(state2);
                 }
               },
-              [e, set, r],
+              [value4, set, value5],
             ),
           ];
         })(
-          ((e, t) => {
-            if (!(e in i)) {
-              i[e] = t;
-              return t;
+          ((value4, value5) => {
+            if (!(value4 in options3)) {
+              options3[value4] = value5;
+              return value5;
             }
             {
-              if (t === i[e]) return t;
-              let n = (0, FastJsonStableStringify.default)(t),
-                o = (0, FastJsonStableStringify.default)(i[e]);
-              return n === o
-                ? i[e]
+              if (value5 === options3[value4]) return value5;
+              let value6 = (0, FastJsonStableStringify.default)(value5),
+                value7 = (0, FastJsonStableStringify.default)(options3[value4]);
+              return value6 === value7
+                ? options3[value4]
                 : (console.error(
-                    `⚠️ createPersistedState: inconsistant initialState provided for key ${e} (changed from ${o} to ${n}). This can lead to unexpected behavior. usePersistedState should always be created with the same initialState for the same key.`,
+                    `⚠️ createPersistedState: inconsistant initialState provided for key ${value4} (changed from ${value7} to ${value6}). This can lead to unexpected behavior. usePersistedState should always be created with the same initialState for the same key.`,
                   ),
-                  t);
+                  value5);
             }
-          })(e, u),
-          e,
-          a,
+          })(value, value3),
+          value,
+          options,
         );
     }
     return React.useState;
-  })("TM_" + e);
+  })("TM_" + props);
 LocalStateApi = {
   f: LocalState,
 };

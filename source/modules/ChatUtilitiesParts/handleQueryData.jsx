@@ -1,22 +1,22 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
 export const handleQueryData = ({ query, data }) => {
-  let r = tryParseJson(
+  let tryParseJsonResult = tryParseJson(
       data.match(/<KB_QUERY_RESULT>([\s\S]*?)<\/KB_QUERY_RESULT>/)?.[1],
     ),
-    o = r?.sources || [];
-  return o?.length
+    sources = tryParseJsonResult?.sources || [];
+  return sources?.length
     ? {
         data: {
           title: `"${query}"`,
-          cards: o.map((e) => ({
-            id: e.documentID,
-            title: e.sourceSummary?.title || e.documentName,
+          cards: sources.map((source) => ({
+            id: source.documentID,
+            title: source.sourceSummary?.title || source.documentName,
             description:
-              e.sourceSummary?.description ||
-              `${e.sourceName} - ${e.sourceType}`,
-            icon: e.sourceSummary?.icon,
-            image: e.sourceSummary?.image,
-            link: e.sourceSummary?.link,
+              source.sourceSummary?.description ||
+              `${source.sourceName} - ${source.sourceType}`,
+            icon: source.sourceSummary?.icon,
+            image: source.sourceSummary?.image,
+            link: source.sourceSummary?.link,
           })),
         },
         type: "cards",

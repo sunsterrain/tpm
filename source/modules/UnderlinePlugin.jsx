@@ -1,33 +1,37 @@
 function UnderlinePlugin() {
-  return function e(t) {
-    if (!t.children) return;
-    let n = [],
-      r = [n];
-    for (let n of t.children)
-      if ("raw" === n.type && "<u>" === n.value) r.push([]);
-      else if ("raw" === n.type && "</u>" === n.value && r.length > 1) {
-        let e = r.pop();
-        r[r.length - 1].push({
+  return function e(value) {
+    if (!value.children) return;
+    let items = [],
+      items2 = [items];
+    for (let item of value.children)
+      if ("raw" === item.type && "<u>" === item.value) items2.push([]);
+      else if (
+        "raw" === item.type &&
+        "</u>" === item.value &&
+        items2.length > 1
+      ) {
+        let last = items2.pop();
+        items2[items2.length - 1].push({
           type: "element",
           tagName: "u",
           properties: {},
-          children: e,
+          children: last,
         });
       } else {
-        e(n);
-        r[r.length - 1].push(n);
+        e(item);
+        items2[items2.length - 1].push(item);
       }
-    for (; r.length > 1; ) {
-      let e = r.pop();
-      r[r.length - 1].push(
+    for (; items2.length > 1; ) {
+      let last = items2.pop();
+      items2[items2.length - 1].push(
         {
           type: "raw",
           value: "<u>",
         },
-        ...e,
+        ...last,
       );
     }
-    t.children = n;
+    value.children = items;
   };
 }
 export { UnderlinePlugin };

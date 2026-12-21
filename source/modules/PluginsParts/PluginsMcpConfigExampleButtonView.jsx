@@ -14,53 +14,55 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { WrappingRow2 } from "../components/layout/Row.jsx";
 export function PluginsMcpConfigExampleButtonView({
   details: details2 = {},
   setDetails,
   variables,
   disabled,
 }) {
-  let { _: r } = useLingui(),
-    [o, c] = React.useState(
+  let { _: _ } = useLingui(),
+    [value, setValue] = React.useState(
       details2?.serverConfig
         ? JSON.stringify(details2.serverConfig, null, 2)
         : "",
     ),
-    u = React.useCallback(
-      (e) => {
-        let t = JSON.parse(e);
-        if ("object" != typeof t)
+    parser = React.useCallback(
+      (json) => {
+        let parsed = JSON.parse(json);
+        if ("object" != typeof parsed)
           throw Error(
-            r({
+            _({
               id: "2fpb_E",
             }),
           );
-        if (!t.mcpServers)
+        if (!parsed.mcpServers)
           throw Error(
-            r({
+            _({
               id: "R3r8EV",
             }),
           );
-        if (1 !== Object.keys(t.mcpServers).length)
+        if (1 !== Object.keys(parsed.mcpServers).length)
           throw Error(
-            r({
+            _({
               id: "zhuEOK",
             }),
           );
-        return t;
+        return parsed;
       },
-      [r],
+      [_],
     ),
-    x = tryParseJson(o),
-    p = React.useMemo(() => {
+    tryParseJsonResult = tryParseJson(value),
+    value2 = React.useMemo(() => {
       try {
-        u(o);
+        parser(value);
         return true;
       } catch (error) {}
-    }, [o, u]);
+    }, [value, parser]);
   return (
     <div className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10">
-      <div className="space-y-2">
+      <Stack2>
         <div>
           <label className={FIELD_LABEL_CLASS}>
             <Trans id="o1czPW" />
@@ -70,13 +72,13 @@ export function PluginsMcpConfigExampleButtonView({
             <Trans id="ECF1fC" /> <Trans id="TJCWpw" />
             {":"}{" "}
             {variables.length
-              ? variables.map((e) => (
+              ? variables.map((variable) => (
                   <code
                     className={joinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
-                    key={e}
-                  >{`{${e}}`}</code>
+                    key={variable}
+                  >{`{${variable}}`}</code>
                 ))
-              : r({
+              : _({
                   id: "DzGwzA",
                 })}
           </div>
@@ -85,14 +87,14 @@ export function PluginsMcpConfigExampleButtonView({
           data-element-id="plugins-mcp-config-example-button"
           type="button"
           onClick={() => {
-            o === MCP_CONFIG_EXAMPLE ||
-              ((!o.length ||
+            value === MCP_CONFIG_EXAMPLE ||
+              ((!value.length ||
                 window.confirm(
-                  r({
+                  _({
                     id: "d_sOEJ",
                   }),
                 )) &&
-                c(MCP_CONFIG_EXAMPLE));
+                setValue(MCP_CONFIG_EXAMPLE));
           }}
           className={joinClassNames(
             LINK_BUTTON_CLASS,
@@ -109,34 +111,34 @@ export function PluginsMcpConfigExampleButtonView({
             placeholder={MCP_CONFIG_EXAMPLE}
             className="font-mono h-72"
             autoComplete="off"
-            value={o}
-            onChange={(e) => c(e.target.value)}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
             rows={5}
           />
-          <ParserOverridingErrorMessageView value={o} parser={u} />
+          <ParserOverridingErrorMessageView value={value} parser={parser} />
         </div>
-      </div>
-      {(0, FastJsonStableStringify.default)(x) !==
+      </Stack2>
+      {(0, FastJsonStableStringify.default)(tryParseJsonResult) !==
       (0, FastJsonStableStringify.default)(details2?.serverConfig || "") ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <WrappingRow2>
           <ThemedButton
             data-element-id="plugins-mcp-config-save-button"
             onClick={() => {
               setDetails({
-                serverConfig: x,
-                id: Object.keys(x.mcpServers)[0],
+                serverConfig: tryParseJsonResult,
+                id: Object.keys(tryParseJsonResult.mcpServers)[0],
               });
             }}
             type="submit"
             data-tooltip-id="global"
             data-tooltip-content={
-              p
+              value2
                 ? ""
-                : r({
+                : _({
                     id: "JuQIKl",
                   })
             }
-            disabled={disabled || !p}
+            disabled={disabled || !value2}
             className="!text-sm"
           >
             <CheckIcon className="w-4 h-4" />
@@ -148,7 +150,7 @@ export function PluginsMcpConfigExampleButtonView({
             data-element-id="plugins-mcp-config-discard-button"
             theme="light-slate"
             onClick={() => {
-              c(
+              setValue(
                 details2?.serverConfig
                   ? JSON.stringify(details2?.serverConfig, null, 2)
                   : "",
@@ -162,7 +164,7 @@ export function PluginsMcpConfigExampleButtonView({
               <Trans id="3EbjfR" />
             </span>
           </ThemedButton>
-        </div>
+        </WrappingRow2>
       ) : null}
     </div>
   );

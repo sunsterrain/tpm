@@ -21,72 +21,76 @@ import { MfaProofForm } from "../MfaProofForm.jsx";
 import { UserSecurityPasskeyNameFormView } from "../MfaProofForm.jsx";
 import { MfaProofCancelButtonView } from "../MfaProofForm.jsx";
 import { MfaRecoveryCodesPanel } from "../MfaRecoveryCodesPanel.jsx";
+import { AccountSecuritySection } from "../../components/layout/AccountSecuritySection.jsx";
+import { UserSecurityAuthenticatorRow } from "../../components/layout/UserSecurityAuthenticatorRow.jsx";
+import { UserSecurityBackupNote } from "../../components/text/UserSecurityBackupNote.jsx";
+import { UserSecurityLowCodesWarning } from "../../components/text/UserSecurityLowCodesWarning.jsx";
+import { AccountSecurityLoading } from "../../components/layout/AccountSecurityLoading.jsx";
+import { Column3 } from "../../components/layout/Column.jsx";
 export function renderAccountSecuritySection({
   sectionRef,
   divRef,
-  e8,
-  Z,
-  ep,
-  e_,
-  eh,
-  e7,
+  e8: value,
+  Z: Z10,
+  ep: ep2,
+  e_: e_2,
+  eh: eh2,
+  e7: value2,
   EnabledView,
-  eF,
-  eK,
-  e6,
-  eQ,
-  eV,
-  I,
-  eC,
-  e0,
-  eT,
-  eZ,
+  eF: eF2,
+  eK: eK2,
+  e6: value3,
+  eQ: eQ2,
+  eV: eV2,
+  I: I10,
+  eC: eC2,
+  e0: value4,
+  eT: eT2,
+  eZ: eZ2,
   canUsePasskeysHere,
-  eB,
-  e4,
-  e2,
-  e3,
-  e5,
-  Q,
-  eJ,
-  e1,
-  eY,
-  e$,
-  eG,
-  eW,
-  R,
-  G,
-  ea,
-  eH,
-  ek,
-  F,
-  B,
-  ev,
+  eB: eB2,
+  e4: value5,
+  e2: value6,
+  e3: value7,
+  e5: value8,
+  Q: Q10,
+  eJ: eJ2,
+  e1: value9,
+  eY: eY2,
+  e$: e$2,
+  eG: eG2,
+  eW: eW2,
+  R: R10,
+  G: G10,
+  ea: ea2,
+  eH: eH2,
+  ek: ek2,
+  F: F10,
+  B: B10,
+  ev: ev2,
   loading,
   error,
-  eD,
-  eN,
-  eU,
-  ez,
-  eA,
+  eD: eD2,
+  eN: eN2,
+  eU: eU2,
+  ez: ez2,
+  eA: eA2,
   codes,
-  eL,
+  eL: eL2,
   entryName,
   finishing,
-  eq,
-  eI,
-  eP,
-  eX,
-  z,
+  eq: eq2,
+  eI: eI2,
+  eP: eP2,
+  eX: eX2,
+  z: value10,
   divRef2,
 }) {
   return (
-    <section
+    <AccountSecuritySection
       ref={sectionRef}
       id="account-security"
-      data-element-id="account-security-section"
       aria-labelledby="account-security-title"
-      className="scroll-mt-4"
     >
       <h3
         id="account-security-title"
@@ -100,9 +104,9 @@ export function renderAccountSecuritySection({
         data-element-id="account-security-card"
         className={joinClassNames(CARD_BORDER_CLASS, "mt-3 p-4")}
       >
-        {"overview" === e8 ? (
+        {"overview" === value ? (
           <div data-element-id="user-security-overview-panel">
-            {Z ? (
+            {Z10 ? (
               <p
                 data-element-id="account-security-pending-note"
                 role="status"
@@ -115,7 +119,7 @@ export function renderAccountSecuritySection({
                 <Trans id="PbR51_" />
               </p>
             ) : null}
-            {ep ? (
+            {ep2 ? (
               <div
                 role="alert"
                 className={joinClassNames(
@@ -125,26 +129,26 @@ export function renderAccountSecuritySection({
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <div>{ep}</div>
+                  <div>{ep2}</div>
                   <ThemedButton
                     data-element-id="user-security-retry-button"
                     className="mt-2"
                     size="compact"
                     theme="light-slate"
-                    onClick={e_}
+                    onClick={e_2}
                   >
                     <Trans id="KDw4GX" />
                   </ThemedButton>
                 </div>
               </div>
-            ) : eh && !e7 ? (
+            ) : eh2 && !value2 ? (
               <p
                 data-element-id="account-security-unavailable-note"
                 className={MUTED_TEXT_CLASS}
               >
                 <Trans id="2qu9VX" />
               </p>
-            ) : eh ? (
+            ) : eh2 ? (
               <div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <h4
@@ -157,42 +161,36 @@ export function renderAccountSecuritySection({
                   >
                     <Trans id="EIU345" />
                   </h4>
-                  <EnabledView enabled={eF} />
+                  <EnabledView enabled={eF2} />
                 </div>
-                {eF ? (
+                {eF2 ? (
                   <dl className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm">
-                    <div
-                      data-element-id="user-security-authenticator-row"
-                      className="flex flex-col gap-1 pb-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                    >
+                    <UserSecurityAuthenticatorRow>
                       <div className="min-w-0 flex-1">
                         <dt className="font-medium text-slate-900 dark:text-white">
                           <Trans id="H7qgYQ" />
                         </dt>
                         <dd className="text-slate-600 dark:text-slate-400">
-                          {eK && e6 ? (
+                          {eK2 && value3 ? (
                             <Trans
                               id="-4lEiN"
                               values={{
-                                addedDate: e6,
+                                addedDate: value3,
                               }}
                             />
                           ) : null}
-                          {eQ ? (
-                            <p
-                              data-element-id="user-security-backup-note"
-                              className="break-words"
-                            >
+                          {eQ2 ? (
+                            <UserSecurityBackupNote>
                               <Trans id="riZcoL" />
-                            </p>
+                            </UserSecurityBackupNote>
                           ) : null}
                         </dd>
                       </div>
-                      {eK && eV ? (
+                      {eK2 && eV2 ? (
                         <button
                           type="button"
                           data-element-id="user-security-remove-authenticator-button"
-                          aria-label={I({
+                          aria-label={I10({
                             id: "OH33zi",
                           })}
                           className={joinClassNames(
@@ -200,14 +198,14 @@ export function renderAccountSecuritySection({
                             "shrink-0 self-start -my-2.5 py-2.5 sm:self-center",
                           )}
                           onClick={() => {
-                            eC(e0);
-                            eT("removeAuthenticator");
+                            eC2(value4);
+                            eT2("removeAuthenticator");
                           }}
                         >
                           <Trans id="t_YqKh" />
                         </button>
                       ) : null}
-                      {eK ? null : (
+                      {eK2 ? null : (
                         <button
                           type="button"
                           data-element-id="user-security-add-authenticator-button"
@@ -215,32 +213,32 @@ export function renderAccountSecuritySection({
                             LINK_BUTTON_CLASS,
                             "shrink-0 self-start -my-2.5 py-2.5 sm:self-center",
                           )}
-                          onClick={() => eT("addAuthenticator")}
+                          onClick={() => eT2("addAuthenticator")}
                         >
                           <Trans id="ULm7Fz" />
                         </button>
                       )}
-                    </div>
-                    {eh.passkeys ? (
+                    </UserSecurityAuthenticatorRow>
+                    {eh2.passkeys ? (
                       <PasskeyManagement
-                        passkeys={eh.passkeys}
-                        canRemove={eK || eZ.length > 1}
+                        passkeys={eh2.passkeys}
+                        canRemove={eK2 || eZ2.length > 1}
                         canUsePasskeysHere={canUsePasskeysHere}
                         onAdd={() =>
-                          eB({
+                          eB2({
                             nextView: "addPasskey",
                           })
                         }
-                        onRename={(e) =>
-                          eB({
+                        onRename={(event) =>
+                          eB2({
                             nextView: "renamePasskey",
-                            passkey: e,
+                            passkey: event,
                           })
                         }
-                        onRemove={(e) =>
-                          eB({
+                        onRemove={(event) =>
+                          eB2({
                             nextView: "removePasskey",
-                            passkey: e,
+                            passkey: event,
                           })
                         }
                       />
@@ -251,27 +249,26 @@ export function renderAccountSecuritySection({
                           <Trans id="x5rgeJ" />
                         </dt>
                         <dd className="text-slate-600 dark:text-slate-400">
-                          {e4 && 0 === e2 ? <Trans id="pHea0a" /> : null}
-                          {e4 && e3 ? (
-                            <span
-                              data-element-id="user-security-low-codes-warning"
-                              className="text-amber-700 dark:text-amber-400"
-                            >
+                          {value5 && 0 === value6 ? (
+                            <Trans id="pHea0a" />
+                          ) : null}
+                          {value5 && value7 ? (
+                            <UserSecurityLowCodesWarning>
                               <Trans
                                 id="nX4FfC"
                                 values={{
-                                  remaining: e2,
-                                  total: e5,
+                                  remaining: value6,
+                                  total: value8,
                                 }}
                               />
-                            </span>
+                            </UserSecurityLowCodesWarning>
                           ) : null}
-                          {e4 && e2 > LOW_RECOVERY_CODES_THRESHOLD ? (
+                          {value5 && value6 > LOW_RECOVERY_CODES_THRESHOLD ? (
                             <Trans
                               id="UWAieZ"
                               values={{
-                                remaining: e2,
-                                total: e5,
+                                remaining: value6,
+                                total: value8,
                               }}
                             />
                           ) : null}
@@ -284,8 +281,8 @@ export function renderAccountSecuritySection({
                           LINK_BUTTON_CLASS,
                           "-my-2.5 py-2.5",
                         )}
-                        disabled={!Q}
-                        onClick={() => eT("newCodes")}
+                        disabled={!Q10}
+                        onClick={() => eT2("newCodes")}
                       >
                         <Trans id="xMp41t" />
                       </button>
@@ -293,25 +290,25 @@ export function renderAccountSecuritySection({
                   </dl>
                 ) : (
                   <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
-                    {eJ ? <Trans id="Wk2T67" /> : <Trans id="ZyEPYY" />}
+                    {eJ2 ? <Trans id="Wk2T67" /> : <Trans id="ZyEPYY" />}
                   </p>
                 )}
                 <div
                   className={joinClassNames(
                     "flex flex-wrap items-center gap-3",
-                    eF
+                    eF2
                       ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10"
                       : "mt-4",
                   )}
                 >
-                  {eF && e1 ? (
+                  {eF2 && value9 ? (
                     <p
                       data-element-id="user-security-required-note"
                       className={MUTED_TEXT_CLASS}
                     >
                       <Trans id="t-edqY" />
                     </p>
-                  ) : eF ? (
+                  ) : eF2 ? (
                     <button
                       type="button"
                       data-element-id="user-security-turn-off-button"
@@ -319,15 +316,15 @@ export function renderAccountSecuritySection({
                         DANGER_LINK_CLASS,
                         "-my-2.5 py-2.5",
                       )}
-                      onClick={() => eT("disable")}
+                      onClick={() => eT2("disable")}
                     >
                       <Trans id="hY1AcQ" />
                     </button>
                   ) : (
                     <ThemedButton
                       data-element-id="user-security-set-up-button"
-                      disabled={!Q}
-                      onClick={() => eT(eJ ? "choose" : "setup")}
+                      disabled={!Q10}
+                      onClick={() => eT2(eJ2 ? "choose" : "setup")}
                     >
                       <Trans id="TqD3H5" />
                     </ThemedButton>
@@ -335,47 +332,47 @@ export function renderAccountSecuritySection({
                 </div>
               </div>
             ) : (
-              <div
-                data-element-id="account-security-loading"
+              <AccountSecurityLoading
                 role="status"
-                aria-label={I({
+                aria-label={I10({
                   id: "GMRbKz",
                 })}
-                className="flex min-h-[7.5rem] items-center justify-center"
               >
                 <LoadingSpinner />
-              </div>
+              </AccountSecurityLoading>
             )}
           </div>
         ) : null}
-        {"choose" === e8 ? (
+        {"choose" === value ? (
           <MfaMethodChooser
-            passkeyDomain={eY}
-            onCancel={() => eT("overview")}
-            onChoose={(e) => eT("passkey" === e ? "firstPasskey" : "setup")}
+            passkeyDomain={eY2}
+            onCancel={() => eT2("overview")}
+            onChoose={(event) =>
+              eT2("passkey" === event ? "firstPasskey" : "setup")
+            }
           />
         ) : null}
-        {"setup" === e8 || "addAuthenticator" === e8 ? (
+        {"setup" === value || "addAuthenticator" === value ? (
           <MfaRecoveryCodesSetupPanel
-            isSecondFactor={"addAuthenticator" === e8}
-            needsProof={"addAuthenticator" === e8 && e0}
-            canUsePasskeyProof={e$}
+            isSecondFactor={"addAuthenticator" === value}
+            needsProof={"addAuthenticator" === value && value4}
+            canUsePasskeyProof={e$2}
             onCancel={() => {
-              eT("overview");
-              e_();
+              eT2("overview");
+              e_2();
             }}
-            onConfirmingChange={"setup" === e8 ? eG : void 0}
-            onConfirmed={({ recoveryCodes, entryName: t }) => {
+            onConfirmingChange={"setup" === value ? eG2 : void 0}
+            onConfirmed={({ recoveryCodes, entryName: entryName2 }) => {
               if (recoveryCodes)
-                eW({
+                eW2({
                   codes: recoveryCodes,
-                  name: t,
+                  name: entryName2,
                 });
               else {
-                R(G);
-                ea(false);
-                eH({
-                  message: I({
+                R10(G10);
+                ea2(false);
+                eH2({
+                  message: I10({
                     id: "EkBBhW",
                   }),
                 });
@@ -383,28 +380,28 @@ export function renderAccountSecuritySection({
             }}
           />
         ) : null}
-        {"firstPasskey" === e8 ? (
+        {"firstPasskey" === value ? (
           <MfaProofForm
             isFirstFactor={true}
-            domain={eY}
+            domain={eY2}
             needsCode={false}
-            onBusyChange={ek}
-            onConfirmingChange={eG}
+            onBusyChange={ek2}
+            onConfirmingChange={eG2}
             onCancel={() => {
-              eT("overview");
-              e_();
+              eT2("overview");
+              e_2();
             }}
             onAdded={({ recoveryCodes }) => {
               if (recoveryCodes)
-                eW({
+                eW2({
                   codes: recoveryCodes,
                   name: null,
                 });
               else {
-                R(G);
-                ea(false);
-                eH({
-                  message: I({
+                R10(G10);
+                ea2(false);
+                eH2({
+                  message: I10({
                     id: "vX10em",
                   }),
                 });
@@ -412,31 +409,31 @@ export function renderAccountSecuritySection({
             }}
           />
         ) : null}
-        {"addPasskey" === e8 ? (
+        {"addPasskey" === value ? (
           <MfaProofForm
-            needsCode={!eh?.canChangePasskeysWithoutCode}
-            hasAuthenticator={eK}
-            canUsePasskeyProof={e$}
-            onBusyChange={ek}
-            onCancel={() => eT("overview")}
+            needsCode={!eh2?.canChangePasskeysWithoutCode}
+            hasAuthenticator={eK2}
+            canUsePasskeyProof={e$2}
+            onBusyChange={ek2}
+            onCancel={() => eT2("overview")}
             onAdded={({ recoveryCodes }) => {
               if (recoveryCodes) {
-                F.current = B();
-                eW({
+                F10.current = B10();
+                eW2({
                   codes: recoveryCodes,
                   name: null,
                 });
                 return;
               }
-              eH({
-                message: I({
+              eH2({
+                message: I10({
                   id: "vX10em",
                 }),
               });
             }}
           />
         ) : null}
-        {"renamePasskey" === e8 && ev ? (
+        {"renamePasskey" === value && ev2 ? (
           <div data-element-id="user-security-rename-passkey-panel">
             <div className="space-y-0.5 mb-4">
               <DialogSectionHeading>
@@ -444,28 +441,28 @@ export function renderAccountSecuritySection({
               </DialogSectionHeading>
             </div>
             <UserSecurityPasskeyNameFormView
-              initialName={ev.name}
-              submitLabel={I({
+              initialName={ev2.name}
+              submitLabel={I10({
                 id: "Acf6vF",
               })}
-              cancelLabel={I({
+              cancelLabel={I10({
                 id: "dEgA5A",
               })}
               loading={loading}
               error={error}
-              onSubmit={eD}
-              onCancel={() => eT("overview")}
+              onSubmit={eD2}
+              onCancel={() => eT2("overview")}
             />
           </div>
         ) : null}
-        {"removePasskey" === e8 && ev ? (
+        {"removePasskey" === value && ev2 ? (
           <div data-element-id="user-security-remove-passkey-panel">
             <div className="space-y-0.5 mb-4">
               <DialogSectionHeading className="break-words">
                 <Trans
                   id="wQUy6Y"
                   values={{
-                    0: ev.name,
+                    0: ev2.name,
                   }}
                 />
               </DialogSectionHeading>
@@ -473,23 +470,23 @@ export function renderAccountSecuritySection({
                 <Trans id="AqVzP6" />
               </p>
             </div>
-            {eN ? (
+            {eN2 ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-passkey-code-form"
-                submitLabel={I({
+                submitLabel={I10({
                   id: "IGepJ3",
                 })}
                 submitTheme="red"
-                hasAuthenticator={eK}
-                canUsePasskey={e$}
-                onSubmit={eU}
-                onCancel={() => eT("overview")}
+                hasAuthenticator={eK2}
+                canUsePasskey={e$2}
+                onSubmit={eU2}
+                onCancel={() => eT2("overview")}
                 loading={loading}
                 error={error}
-                key={String(e$)}
+                key={String(e$2)}
               />
             ) : (
-              <div className="flex flex-col gap-3">
+              <Column3>
                 {error ? (
                   <div
                     role="alert"
@@ -507,7 +504,7 @@ export function renderAccountSecuritySection({
                     data-element-id="user-security-remove-passkey-cancel-button"
                     theme="light-slate"
                     disabled={loading}
-                    onClick={() => eT("overview")}
+                    onClick={() => eT2("overview")}
                   >
                     <Trans id="dEgA5A" />
                   </ThemedButton>
@@ -515,17 +512,17 @@ export function renderAccountSecuritySection({
                     data-element-id="user-security-remove-passkey-confirm-button"
                     theme="red"
                     disabled={loading}
-                    onClick={() => eU()}
+                    onClick={() => eU2()}
                   >
                     {loading ? <LoadingSpinner /> : null}
                     <Trans id="IGepJ3" />
                   </ThemedButton>
                 </div>
-              </div>
+              </Column3>
             )}
           </div>
         ) : null}
-        {"removeAuthenticator" === e8 ? (
+        {"removeAuthenticator" === value ? (
           <div data-element-id="user-security-remove-authenticator-panel">
             <div className="space-y-0.5 mb-4">
               <DialogSectionHeading>
@@ -535,23 +532,23 @@ export function renderAccountSecuritySection({
                 <Trans id="hHcHgR" />
               </p>
             </div>
-            {eN ? (
+            {eN2 ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-authenticator-proof-form"
-                submitLabel={I({
+                submitLabel={I10({
                   id: "OH33zi",
                 })}
                 submitTheme="red"
                 hasAuthenticator={true}
-                canUsePasskey={e$}
-                onSubmit={ez}
-                onCancel={() => eT("overview")}
+                canUsePasskey={e$2}
+                onSubmit={ez2}
+                onCancel={() => eT2("overview")}
                 loading={loading}
                 error={error}
-                key={String(e$)}
+                key={String(e$2)}
               />
             ) : (
-              <div className="flex flex-col gap-3">
+              <Column3>
                 {error ? (
                   <div
                     role="alert"
@@ -569,7 +566,7 @@ export function renderAccountSecuritySection({
                     data-element-id="user-security-remove-authenticator-cancel-button"
                     theme="light-slate"
                     disabled={loading}
-                    onClick={() => eT("overview")}
+                    onClick={() => eT2("overview")}
                   >
                     <Trans id="dEgA5A" />
                   </ThemedButton>
@@ -577,43 +574,43 @@ export function renderAccountSecuritySection({
                     data-element-id="user-security-remove-authenticator-confirm-button"
                     theme="red"
                     disabled={loading}
-                    onClick={() => ez()}
+                    onClick={() => ez2()}
                   >
                     {loading ? <LoadingSpinner /> : null}
                     <Trans id="OH33zi" />
                   </ThemedButton>
                 </div>
-              </div>
+              </Column3>
             )}
           </div>
         ) : null}
-        {eA && codes && eL ? (
+        {eA2 && codes && eL2 ? (
           <MfaRecoveryCodesPanel
             codes={codes}
             entryName={entryName}
             finishing={finishing}
-            onDone={eq}
+            onDone={eq2}
           />
         ) : null}
-        {"newCodes" === e8 || "disable" === e8 ? (
+        {"newCodes" === value || "disable" === value ? (
           <div data-element-id="user-security-verify-panel">
             <div className="space-y-0.5 mb-4">
               <DialogSectionHeading>
-                {"newCodes" === e8 ? (
+                {"newCodes" === value ? (
                   <Trans id="xMp41t" />
                 ) : (
                   <Trans id="bHPcbJ" />
                 )}
               </DialogSectionHeading>
               <p className={MUTED_TEXT_CLASS}>
-                {"newCodes" === e8 ? (
+                {"newCodes" === value ? (
                   <Trans id="lJI2af" />
                 ) : (
                   <Trans id="eMF4JZ" />
                 )}
               </p>
             </div>
-            {"newCodes" === e8 && eh?.canGetNewCodesWithoutCode ? (
+            {"newCodes" === value && eh2?.canGetNewCodesWithoutCode ? (
               <div className="flex flex-wrap justify-end gap-3">
                 {error ? (
                   <div
@@ -627,15 +624,15 @@ export function renderAccountSecuritySection({
                   data-element-id="user-security-new-codes-cancel-button"
                   theme="light-slate"
                   disabled={loading}
-                  onClick={() => eT("overview")}
+                  onClick={() => eT2("overview")}
                 >
                   <Trans id="dEgA5A" />
                 </ThemedButton>
                 <ThemedButton
                   data-element-id="user-security-new-codes-confirm-button"
-                  disabled={loading || !Q}
+                  disabled={loading || !Q10}
                   onClick={() =>
-                    eI({
+                    eI2({
                       confirmRotation: true,
                     })
                   }
@@ -648,45 +645,45 @@ export function renderAccountSecuritySection({
               <MfaProofCancelButtonView
                 data-element-id="user-security-verify-form"
                 submitLabel={
-                  "newCodes" === e8
-                    ? I({
+                  "newCodes" === value
+                    ? I10({
                         id: "xMp41t",
                       })
-                    : I({
+                    : I10({
                         id: "hY1AcQ",
                       })
                 }
-                submitTheme={"newCodes" === e8 ? "blue" : "red"}
-                onSubmit={"newCodes" === e8 ? eI : eP}
-                hasAuthenticator={eK}
-                canUsePasskey={e$}
+                submitTheme={"newCodes" === value ? "blue" : "red"}
+                onSubmit={"newCodes" === value ? eI2 : eP2}
+                hasAuthenticator={eK2}
+                canUsePasskey={e$2}
                 unavailableMessage={
                   canUsePasskeysHere
-                    ? I({
+                    ? I10({
                         id: "DlIYAK",
                         values: {
-                          passkeyDomains: eX,
+                          passkeyDomains: eX2,
                         },
                       })
-                    : I({
+                    : I10({
                         id: "fYHT1Q",
                         values: {
-                          passkeyDomains: eX,
+                          passkeyDomains: eX2,
                         },
                       })
                 }
-                allowRecoveryCode={"newCodes" === e8}
-                onCancel={() => eT("overview")}
+                allowRecoveryCode={"newCodes" === value}
+                onCancel={() => eT2("overview")}
                 loading={loading}
-                disabled={"newCodes" === e8 && !Q}
+                disabled={"newCodes" === value && !Q10}
                 error={error}
-                key={z}
+                key={value10}
               />
             )}
           </div>
         ) : null}
       </div>
       <div ref={divRef2} aria-hidden="true" />
-    </section>
+    </AccountSecuritySection>
   );
 }

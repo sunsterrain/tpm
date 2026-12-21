@@ -55,6 +55,7 @@ import "./WebsearchCallsBlockView.jsx";
 import "./ToolUseDetailsButtonView.jsx";
 import "./ResponseCitationsToggleButtonView.jsx";
 import "./WebsearchSourcesButtonView.jsx";
+import { ResponseCollapseRawButton } from "../components/buttons/ResponseCollapseRawButton.jsx";
 export function createConversationMessages() {
   return React.memo(function ({
     index,
@@ -105,123 +106,134 @@ export function createConversationMessages() {
     onWebSearchSourcesClick,
     onShareArtifact,
   }) {
-    let { _: eU } = useLingui(),
-      ez = !renderOnlyPart || "content" === renderOnlyPart,
-      eG = ez && eb(message),
-      eW = eG ? getTruncationReason(message) : null,
-      eq = !renderOnlyPart || "thinking" === renderOnlyPart,
-      eV = !renderOnlyPart || "tools" === renderOnlyPart,
-      eK = !renderOnlyPart || "provider-tools" === renderOnlyPart,
+    let { _: _ } = useLingui(),
+      isMissing = !renderOnlyPart || "content" === renderOnlyPart,
+      value = isMissing && eb(message),
+      value2 = value ? getTruncationReason(message) : null,
+      isMissing2 = !renderOnlyPart || "thinking" === renderOnlyPart,
+      isMissing3 = !renderOnlyPart || "tools" === renderOnlyPart,
+      isMissing4 = !renderOnlyPart || "provider-tools" === renderOnlyPart,
       { attachmentRegistry } = useAttachmentViewer(),
       { getImageProps } = useViewableImageProps(),
       [showRaw, setShowRaw] = React.useState(false),
-      [eQ, e0] = React.useState(defaultShowAudio),
+      [state, setState] = React.useState(defaultShowAudio),
       [playOnMount, setPlayOnMount] = React.useState(false),
-      [e2, e4] = React.useState(animateCharacters ? "" : null),
+      [state2, setState2] = React.useState(animateCharacters ? "" : null),
       divRef = React.useRef(null);
     React.useEffect(() => {
-      defaultShowAudio && e0(true);
+      defaultShowAudio && setState(true);
     }, [defaultShowAudio]);
-    let e7 = React.useMemo(
+    let value3 = React.useMemo(
         () =>
           (function ({ contentBlocks }) {
-            let t = Array.isArray(contentBlocks) ? contentBlocks : [],
-              n = new Map();
-            for (let e of t)
-              if (e?.type === "text") {
-                for (let t of Array.isArray(e?.textAnnotations)
-                  ? e.textAnnotations
+            let items = Array.isArray(contentBlocks) ? contentBlocks : [],
+              map = new Map();
+            for (let item of items)
+              if (item?.type === "text") {
+                for (let item2 of Array.isArray(item?.textAnnotations)
+                  ? item.textAnnotations
                   : [])
-                  if (t?.type === "tm_web_search_source")
-                    for (let e of Array.isArray(t?.sources) ? t.sources : []) {
-                      let s = "string" == typeof e?.url ? e.url : "";
-                      if (!s) continue;
-                      let a = "string" == typeof e?.title ? e.title : void 0,
-                        i = "string" == typeof e?.snippet ? e.snippet : void 0,
-                        l =
-                          "string" == typeof e?.faviconDomain
-                            ? e.faviconDomain
+                  if (item2?.type === "tm_web_search_source")
+                    for (let item3 of Array.isArray(item2?.sources)
+                      ? item2.sources
+                      : []) {
+                      let url = "string" == typeof item3?.url ? item3.url : "";
+                      if (!url) continue;
+                      let title =
+                          "string" == typeof item3?.title
+                            ? item3.title
                             : void 0,
-                        r = `${s}::${i || ""}`;
-                      if (n.has(r)) continue;
-                      let o = createPrefixedUrlKey({
+                        snippet =
+                          "string" == typeof item3?.snippet
+                            ? item3.snippet
+                            : void 0,
+                        faviconDomain =
+                          "string" == typeof item3?.faviconDomain
+                            ? item3.faviconDomain
+                            : void 0,
+                        text = `${url}::${snippet || ""}`;
+                      if (map.has(text)) continue;
+                      let prefixedUrlKey = createPrefixedUrlKey({
                         prefix: "ws_src",
-                        url: r,
+                        url: text,
                       });
-                      n.set(r, {
-                        id: o || s,
-                        url: s,
-                        ...(a
+                      map.set(text, {
+                        id: prefixedUrlKey || url,
+                        url: url,
+                        ...(title
                           ? {
-                              title: a,
+                              title: title,
                             }
                           : {}),
-                        ...(i
+                        ...(snippet
                           ? {
-                              snippet: i,
+                              snippet: snippet,
                             }
                           : {}),
-                        ...(l
+                        ...(faviconDomain
                           ? {
-                              faviconDomain: l,
+                              faviconDomain: faviconDomain,
                             }
                           : {}),
-                        ...(t?.apiType
+                        ...(item2?.apiType
                           ? {
-                              provider: t.apiType,
+                              provider: item2.apiType,
                             }
                           : {}),
                       });
                     }
               }
-            return Array.from(n.values());
+            return Array.from(map.values());
           })({
             contentBlocks: message?.content,
           }),
         [message.content],
       ),
-      e8 = React.useMemo(
+      value4 = React.useMemo(
         () =>
           (function ({ contentBlocks }) {
-            let t = Array.isArray(contentBlocks) ? contentBlocks : [],
-              n = new Map(),
-              s = t.filter((e) => !!e?.metadata?.fileID);
-            for (let e of t)
-              if (e?.type === "text")
-                for (let t of Array.isArray(e?.textAnnotations)
-                  ? e.textAnnotations
+            let items = Array.isArray(contentBlocks) ? contentBlocks : [],
+              map = new Map(),
+              filtered = items.filter((item) => !!item?.metadata?.fileID);
+            for (let item of items)
+              if (item?.type === "text")
+                for (let item2 of Array.isArray(item?.textAnnotations)
+                  ? item.textAnnotations
                   : []) {
-                  if (t?.type !== "tm_file_attachment") continue;
-                  let e = "string" == typeof t?.fileID ? t.fileID : "",
-                    a = "string" == typeof t?.fileName ? t.fileName : "",
-                    i = "string" == typeof t?.apiType ? t.apiType : "",
-                    l = `${i}:${e || a}`;
-                  if (l.trim())
-                    if (n.has(l)) {
-                      let t = n.get(l);
-                      n.set(l, {
-                        ...t,
-                        fileID: t?.fileID || e,
-                        fileName: t?.fileName || a,
-                        apiType: t?.apiType || i,
+                  if (item2?.type !== "tm_file_attachment") continue;
+                  let fileID =
+                      "string" == typeof item2?.fileID ? item2.fileID : "",
+                    fileName =
+                      "string" == typeof item2?.fileName ? item2.fileName : "",
+                    apiType =
+                      "string" == typeof item2?.apiType ? item2.apiType : "",
+                    text = `${apiType}:${fileID || fileName}`;
+                  if (text.trim())
+                    if (map.has(text)) {
+                      let value5 = map.get(text);
+                      map.set(text, {
+                        ...value5,
+                        fileID: value5?.fileID || fileID,
+                        fileName: value5?.fileName || fileName,
+                        apiType: value5?.apiType || apiType,
                       });
                     } else {
-                      let r = s.find(
-                        (t) =>
-                          t?.metadata?.fileID === e ||
-                          (a && t?.metadata?.name === a),
+                      let found = filtered.find(
+                        (item3) =>
+                          item3?.metadata?.fileID === fileID ||
+                          (fileName && item3?.metadata?.name === fileName),
                       );
-                      n.set(l, {
-                        id: `tm_file_${md5Hash(l)}`,
-                        fileID: e,
-                        fileName: a,
-                        apiType: i,
-                        originalAnnotation: t?.originalAnnotation,
-                        attachmentFile: r || null,
+                      map.set(text, {
+                        id: `tm_file_${md5Hash(text)}`,
+                        fileID: fileID,
+                        fileName: fileName,
+                        apiType: apiType,
+                        originalAnnotation: item2?.originalAnnotation,
+                        attachmentFile: found || null,
                       });
                     }
                 }
-            return Array.from(n.values());
+            return Array.from(map.values());
           })({
             contentBlocks: handleContentAttachments({
               content: message?.content,
@@ -231,18 +243,18 @@ export function createConversationMessages() {
         [message.content, attachmentRegistry],
       ),
       { ref, inView } = useInView(),
-      te = React.useRef(null),
-      tt = React.useMemo(
+      ref2 = React.useRef(null),
+      value6 = React.useMemo(
         () =>
           Array.isArray(message.content)
-            ? message.content.filter((e) =>
-                "thinking" === e.type
-                  ? eq
-                  : e.type === PROVIDER_TOOL_CALL_TYPE
-                    ? eK
+            ? message.content.filter((item) =>
+                "thinking" === item.type
+                  ? isMissing2
+                  : item.type === PROVIDER_TOOL_CALL_TYPE
+                    ? isMissing4
                     : !(
-                        e.type === PROVIDER_TOOL_CALL_RESULT_TYPE ||
-                        !ez ||
+                        item.type === PROVIDER_TOOL_CALL_RESULT_TYPE ||
+                        !isMissing ||
                         [
                           "server_tool_use",
                           "web_search_tool_result",
@@ -250,34 +262,37 @@ export function createConversationMessages() {
                           "text_editor_code_execution_tool_result",
                           "bash_code_execution_tool_result",
                           "redacted_thinking",
-                        ].includes(e.type)
+                        ].includes(item.type)
                       ),
               )
             : message.content,
-        [message.content, ez, eq, eK],
+        [message.content, isMissing, isMissing2, isMissing4],
       ),
-      tn = ez ? getMessageText(message.content) : "";
-    "assistant" === message.role && (tn = wrapJsonInCodeFence(tn));
+      text2 = isMissing ? getMessageText(message.content) : "";
+    "assistant" === message.role && (text2 = wrapJsonInCodeFence(text2));
     MountEffectHook(() => {
       if (!animateCharacters) return;
-      let e = setInterval(() => {
-        e4((t) => {
-          if (null === t || !(t.length < tn.length)) {
-            clearInterval(e);
+      let setIntervalResult = setInterval(() => {
+        setState2((previousState2) => {
+          if (
+            null === previousState2 ||
+            !(previousState2.length < text2.length)
+          ) {
+            clearInterval(setIntervalResult);
             return null;
           }
           {
-            let e = Math.floor(8 * Math.random()) + 3;
-            return tn.substring(0, t.length + e);
+            let amount = Math.floor(8 * Math.random()) + 3;
+            return text2.substring(0, previousState2.length + amount);
           }
         });
       }, 50);
       return () => {
-        clearInterval(e);
+        clearInterval(setIntervalResult);
       };
     });
-    let ts = !!tn,
-      ta = React.useMemo(
+    let isMissing5 = !!text2,
+      value7 = React.useMemo(
         () =>
           message.function_call?.arguments
             ? handleArgsToolInfo({
@@ -287,10 +302,10 @@ export function createConversationMessages() {
             : "",
         [functionInfo, message],
       ),
-      ti = React.useCallback(() => {
+      value8 = React.useCallback(() => {
         onPinArtifact(message.uuid);
       }, [message.uuid, onPinArtifact]),
-      tl = React.useMemo(
+      components = React.useMemo(
         () =>
           MessageRenderingView({
             showTableActions: true,
@@ -298,7 +313,7 @@ export function createConversationMessages() {
           }),
         [showOpenInCodePen],
       ),
-      tr = React.useCallback(() => {
+      value9 = React.useCallback(() => {
         let { chatId } = parseChatHash(window.location.href);
         window.location.href = `${window.location.origin}/#chat=${chatId}&messageId=${message.uuid}`;
       }, [message]);
@@ -307,18 +322,21 @@ export function createConversationMessages() {
       "training-message" === message.type
     )
       return null;
-    let to = (e, { alwaysShowRichContent } = {}) => {
-        if (!e) return false;
-        let n = e?.uuid ? e : lookupPluginByCallParam?.(e);
+    let callback = (value5, { alwaysShowRichContent } = {}) => {
+        if (!value5) return false;
+        let lookupPluginByCallParamResult = value5?.uuid
+          ? value5
+          : lookupPluginByCallParam?.(value5);
         return (
-          ((n?.id !== SEARCH_KB_PLUGIN.id &&
-            n?.id !== READ_KB_DOCUMENT_PLUGIN.id) ||
+          ((lookupPluginByCallParamResult?.id !== SEARCH_KB_PLUGIN.id &&
+            lookupPluginByCallParamResult?.id !== READ_KB_DOCUMENT_PLUGIN.id) ||
             !!showKnowledgeBaseResults) &&
-          ((!!alwaysShowRichContent && n?.outputType !== "respond_to_ai") ||
-            !n?.hideUsageInUserConversation)
+          ((!!alwaysShowRichContent &&
+            lookupPluginByCallParamResult?.outputType !== "respond_to_ai") ||
+            !lookupPluginByCallParamResult?.hideUsageInUserConversation)
         );
       },
-      td =
+      plugin =
         "tool" === message.role &&
         lookupPluginByCallParam?.({
           pluginUUID: message.pluginUUID,
@@ -326,20 +344,22 @@ export function createConversationMessages() {
             name: message.name,
           },
         }),
-      tc = td?.authenticationType === "AUTH_TYPE_OAUTH" && false === to(td);
+      matches =
+        plugin?.authenticationType === "AUTH_TYPE_OAUTH" &&
+        false === callback(plugin);
     if ("tool-response" === message.type && "error" === message.format)
       return null;
-    if (tc)
+    if (matches)
       return (
         <div className="overflow-x-clip">
           <div className="text-start text-xs italic px-2 ps-[56px] bg-white dark:bg-gray-950 text-gray-500 [box-shadow:--shadow] dark:[box-shadow:--shadow-dark]">
             <Trans
               id="mo4Tok"
               values={{
-                0: td.title,
+                0: plugin.title,
               }}
               components={{
-                0: <PluginOauthDisconnectButtonView plugin={td} />,
+                0: <PluginOauthDisconnectButtonView plugin={plugin} />,
               }}
             />
           </div>
@@ -349,20 +369,22 @@ export function createConversationMessages() {
       ("tool" === message.role &&
         (!message.content ||
           message.content.startsWith?.(`<${TM_PLUGIN_OUTPUT_TYPE}`) ||
-          (td &&
+          (plugin &&
             false ===
-              to(td, {
+              callback(plugin, {
                 alwaysShowRichContent: true,
               })) ||
           message?.pluginResponse?.type === "hidden")) ||
       ("tool-response" === message.type &&
         message?.pluginResponse?.type === "respond_to_ai") ||
-      (eV &&
-        !eG &&
-        !(ez && getMessageText(message.content)) &&
-        !(eK && hasProviderToolCalls(message)) &&
+      (isMissing3 &&
+        !value &&
+        !(isMissing && getMessageText(message.content)) &&
+        !(isMissing4 && hasProviderToolCalls(message)) &&
         message.tool_calls &&
-        message.tool_calls.filter(Boolean).every((e) => false === to(e)))
+        message.tool_calls
+          .filter(Boolean)
+          .every((item) => false === callback(item)))
     )
       return null;
     if ("clear-context" === message.type)
@@ -402,7 +424,7 @@ export function createConversationMessages() {
       );
     if ("tm_context_summary" === message.type) {
       if (!showContextSummary) return null;
-      let s = !message.contextSummary?.content;
+      let isMissing6 = !message.contextSummary?.content;
       return (
         <div
           data-element-id="context-summary-divider"
@@ -415,7 +437,7 @@ export function createConversationMessages() {
           }}
         >
           <div className="font-semibold">
-            {s ? (
+            {isMissing6 ? (
               <ReactJsxRuntime.Fragment>
                 <LoadingSpinner className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />
                 <Trans id="y9yTo2" />
@@ -425,7 +447,7 @@ export function createConversationMessages() {
                 <MagicWandIcon className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />
                 <span
                   data-tooltip-id="global"
-                  data-tooltip-content={eU({
+                  data-tooltip-content={_({
                     id: "QodY4d",
                     values: {
                       0:
@@ -437,18 +459,14 @@ export function createConversationMessages() {
                   <Trans id="Gn62Xj" />{" "}
                 </span>
                 {showRaw ? (
-                  <button
-                    data-element-id="response-collapse-raw-button"
-                    onClick={() => setShowRaw(false)}
-                    className="underline font-normal"
-                  >
+                  <ResponseCollapseRawButton onClick={() => setShowRaw(false)}>
                     <Trans id="-53zPu" />
-                  </button>
+                  </ResponseCollapseRawButton>
                 ) : null}
               </span>
             )}
           </div>
-          {showRaw && !s ? (
+          {showRaw && !isMissing6 ? (
             <div>
               <div className="text-gray-500 mt-2 p-2 mx-2 border border-gray-200 rounded-md bg-gray-50 dark:bg-gray-800 dark:border-zinc-600 text-xs italic">
                 <Trans id="cJPJA9" />
@@ -458,7 +476,7 @@ export function createConversationMessages() {
               </div>
             </div>
           ) : null}
-          {s ? null : (
+          {isMissing6 ? null : (
             <MessageItem
               showCopy={false}
               index={index}
@@ -481,71 +499,85 @@ export function createConversationMessages() {
         </div>
       );
     }
-    let tu = (e, n) => (
+    let renderTextContent = (value5, value10) => (
         <MathRenderer
           remarkPlugins={REMARK_PLUGINS}
           rehypePlugins={REHYPE_PLUGINS}
-          components={tl}
-          key={n}
+          components={components}
+          key={value10}
         >
-          {null !== e2 ? e2 : wrapJsonInCodeFence(e)}
+          {null !== state2 ? state2 : wrapJsonInCodeFence(value5)}
         </MathRenderer>
       ),
-      tm = (e, s) =>
-        "text" === e.type ? (
-          tu(
-            e.textAnnotations
+      Component = (props, value5) =>
+        "text" === props.type ? (
+          renderTextContent(
+            props.textAnnotations
               ? (function ({ block, webSearchSources, fileAttachments }) {
                   let text = block.text,
-                    a = block.textAnnotations || [];
-                  if (!a.length) return text;
-                  let i = [...a].sort((e, t) => t.endIndex - e.endIndex),
-                    l = text;
-                  for (let e of i) {
-                    let startIndex = e.startIndex,
-                      endIndex = e.endIndex;
+                    textAnnotations = block.textAnnotations || [];
+                  if (!textAnnotations.length) return text;
+                  let sorted = [...textAnnotations].sort(
+                      (left, right) => right.endIndex - left.endIndex,
+                    ),
+                    value10 = text;
+                  for (let item of sorted) {
+                    let startIndex = item.startIndex,
+                      endIndex = item.endIndex;
                     if (
                       "number" == typeof endIndex &&
                       !(endIndex < 0) &&
-                      !(endIndex > l.length)
+                      !(endIndex > value10.length)
                     ) {
-                      if ("tm_file_attachment" === e.type) {
-                        let t = e.fileName || "file",
-                          i = e.fileID || "",
-                          r =
+                      if ("tm_file_attachment" === item.type) {
+                        let fileName = item.fileName || "file",
+                          fileID = item.fileID || "",
+                          value11 =
                             Array.isArray(fileAttachments) &&
                             fileAttachments.length > 0
                               ? fileAttachments.findIndex(
-                                  (e) => e.fileID === i || e.fileName === t,
+                                  (fileAttachment) =>
+                                    fileAttachment.fileID === fileID ||
+                                    fileAttachment.fileName === fileName,
                                 )
                               : -1,
-                          o = l.slice(0, startIndex).endsWith("]("),
-                          d = endIndex;
-                        o && ")" === l[endIndex] && (d = endIndex + 1);
-                        let c = `[file](#tm-file:${r}%7C${encodeURIComponent(t)})`;
-                        l = l.slice(0, d) + c + l.slice(d);
+                          value12 = value10.slice(0, startIndex).endsWith("]("),
+                          value13 = endIndex;
+                        value12 &&
+                          ")" === value10[endIndex] &&
+                          (value13 = endIndex + 1);
+                        let text3 = `[file](#tm-file:${value11}%7C${encodeURIComponent(fileName)})`;
+                        value10 =
+                          value10.slice(0, value13) +
+                          text3 +
+                          value10.slice(value13);
                         continue;
                       }
-                      if ("tm_web_search_source" === e.type) {
-                        let n = (Array.isArray(e.sources) ? e.sources : [])
-                          .map((e) => {
-                            let n = e.snippet || "",
-                              s = (webSearchSources || []).findIndex(
-                                (t) =>
-                                  t.url === e.url && (t.snippet || "") === n,
+                      if ("tm_web_search_source" === item.type) {
+                        let filtered = (
+                          Array.isArray(item.sources) ? item.sources : []
+                        )
+                          .map((item2) => {
+                            let snippet = item2.snippet || "",
+                              index2 = (webSearchSources || []).findIndex(
+                                (item3) =>
+                                  item3.url === item2.url &&
+                                  (item3.snippet || "") === snippet,
                               );
-                            return s >= 0 ? s : null;
+                            return index2 >= 0 ? index2 : null;
                           })
-                          .filter((e) => null !== e);
-                        if (!n.length) continue;
-                        let s = [
+                          .filter((item2) => null !== item2);
+                        if (!filtered.length) continue;
+                        let items = [
                             ...new Set(
-                              n
-                                .map((e) => {
-                                  let n = webSearchSources[e];
-                                  if (n?.faviconDomain) return n.faviconDomain;
+                              filtered
+                                .map((item2) => {
+                                  let webSearchSource = webSearchSources[item2];
+                                  if (webSearchSource?.faviconDomain)
+                                    return webSearchSource.faviconDomain;
                                   try {
-                                    return new URL(n.url).hostname;
+                                    return new URL(webSearchSource.url)
+                                      .hostname;
                                   } catch {
                                     return null;
                                   }
@@ -553,96 +585,106 @@ export function createConversationMessages() {
                                 .filter(Boolean),
                             ),
                           ],
-                          i = n.join(","),
-                          r = s.join(","),
-                          o = `[cite](#tm-cite:${i}%7C${r})`,
-                          d =
+                          joined = filtered.join(","),
+                          joined2 = items.join(","),
+                          text3 = `[cite](#tm-cite:${joined}%7C${joined2})`,
+                          text4 =
                             "```" ===
-                            l.slice(Math.max(0, endIndex - 3), endIndex)
+                            value10.slice(Math.max(0, endIndex - 3), endIndex)
                               ? "\n"
                               : "";
-                        l = l.slice(0, endIndex) + d + o + l.slice(endIndex);
+                        value10 =
+                          value10.slice(0, endIndex) +
+                          text4 +
+                          text3 +
+                          value10.slice(endIndex);
                       }
                     }
                   }
-                  return l;
+                  return value10;
                 })({
-                  block: e,
-                  webSearchSources: e7,
-                  fileAttachments: e8,
+                  block: props,
+                  webSearchSources: value3,
+                  fileAttachments: value4,
                 })
-              : e.text,
-            s,
+              : props.text,
+            value5,
           )
-        ) : "thinking" === e.type ? (
-          showThinkingBlock && e.thinking ? (
+        ) : "thinking" === props.type ? (
+          showThinkingBlock && props.thinking ? (
             <ThinkingBlockView
               durationSeconds={Math.round(
-                (e._reasoning_finish - e._reasoning_start) / 1e3,
+                (props._reasoning_finish - props._reasoning_start) / 1e3,
               )}
-              renderTextContent={tu}
-              content={e.thinking}
-              key={s}
+              renderTextContent={renderTextContent}
+              content={props.thinking}
+              key={value5}
             />
           ) : null
-        ) : "tool_use" === e.type ? null : e.type === ATTACHMENT_REF_TYPE ? (
-          <ImageContentBlock attachmentID={e.id} key={e.id || s} />
-        ) : "image_url" === e.type ? (
+        ) : "tool_use" === props.type ? null : props.type ===
+          ATTACHMENT_REF_TYPE ? (
+          <ImageContentBlock attachmentID={props.id} key={props.id || value5} />
+        ) : "image_url" === props.type ? (
           <div className="w-full">
             <img
-              src={e.image_url?.url}
+              src={props.image_url?.url}
               {...getImageProps({
-                src: e.image_url?.url,
+                src: props.image_url?.url,
                 className: "max-w-full rounded-md !my-0",
               })}
             />
           </div>
-        ) : "tm_image_file" === e.type ? (
+        ) : "tm_image_file" === props.type ? (
           <div className="w-full">
-            <AttachmentBlobUrlHook attachment={e}>
+            <AttachmentBlobUrlHook attachment={props}>
               {({ blobURL }) => (
                 <img
-                  src={blobURL || e.metadata?.base64}
+                  src={blobURL || props.metadata?.base64}
                   {...getImageProps({
-                    src: blobURL || e.metadata?.base64,
-                    alt: e.metadata?.alt,
-                    name: e.metadata?.name,
+                    src: blobURL || props.metadata?.base64,
+                    alt: props.metadata?.alt,
+                    name: props.metadata?.name,
                     className: "max-w-full rounded-md !my-0",
                   })}
                 />
               )}
             </AttachmentBlobUrlHook>
           </div>
-        ) : e.type === PROVIDER_TOOL_CALL_TYPE ? (
-          <ToolCodeBlock block={e} content={message.content} key={e.id || s} />
-        ) : e.type ===
+        ) : props.type === PROVIDER_TOOL_CALL_TYPE ? (
+          <ToolCodeBlock
+            block={props}
+            content={message.content}
+            key={props.id || value5}
+          />
+        ) : props.type ===
           PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
-            e.type,
+            props.type,
           ) ? (
           <div className="mt-1 flex items-start justify-start flex-col gap-2 mb-2 w-full">
-            <BlockAllowPreviewView block={e} />
+            <BlockAllowPreviewView block={props} />
           </div>
         ) : (
           <div
             className="text-gray-500 text-xs my-2 italic p-2 bg-gray-100 dark:bg-gray-800 rounded-md w-fit"
-            key={s}
+            key={value5}
           >
             <Trans id="Orqrxx" />
           </div>
         ),
-      tx =
-        !(eV && (message.function_call || message.tool_calls)) &&
+      isMissing7 =
+        !(isMissing3 && (message.function_call || message.tool_calls)) &&
         "attachment" !== message.type &&
         "tool-response" !== message.type &&
         message.content,
-      tp =
+      matches2 =
         "assistant" === message.role &&
         Array.isArray(message.content) &&
-        1 !== message.content.filter((e) => "text" === e.type).length,
-      th = message.function_call?.name,
-      tf = message.threads?.length
+        1 !== message.content.filter((item) => "text" === item.type).length,
+      name = message.function_call?.name,
+      amount2 = message.threads?.length
         ? message.threads.findLastIndex(
-            (e) => new Date(e.createdAt) <= new Date(message.createdAt),
+            (thread) =>
+              new Date(thread.createdAt) <= new Date(message.createdAt),
           ) + 1
         : 0;
     return renderResponseBlock({
@@ -660,23 +702,23 @@ export function createConversationMessages() {
       showActions,
       inView,
       index,
-      tn,
-      tx,
+      tn: text2,
+      tx: isMissing7,
       onRegenerateMessage,
-      tp,
+      tp: matches2,
       audioEnabled,
-      ts,
+      ts: isMissing5,
       showRaw,
       setShowRaw,
       onDeleteMessage,
       onEditMessage,
-      e0,
+      e0: setState,
       setPlayOnMount,
-      te,
+      te: ref2,
       onPinMessage,
       onForkChat,
       showTimestamp,
-      tr,
+      tr: value9,
       disabled,
       onlyShowActions,
       changeExcludeContextStatus,
@@ -684,41 +726,41 @@ export function createConversationMessages() {
       ref,
       fontSize,
       generalInstructions,
-      eV,
-      th,
+      eV: isMissing3,
+      th: name,
       divRef,
-      eq,
+      eq: isMissing2,
       showThinkingBlock,
-      tu,
+      tu: renderTextContent,
       showPinArtifact,
       artifactsPinned,
-      td,
+      td: plugin,
       artifactVersion,
       onArtifactSelect,
-      tl,
-      ti,
+      tl: components,
+      ti: value8,
       onShareArtifact,
-      eK,
-      ez,
-      tt,
-      tm,
+      eK: isMissing4,
+      ez: isMissing,
+      tt: value6,
+      tm: Component,
       functionInfo,
-      ta,
-      to,
+      ta: value7,
+      to: callback,
       getToolResultMessage,
       lookupPluginByCallParam,
       onToolCallClick,
-      eQ,
+      eQ: state,
       onSpeechSettingClick,
       playOnMount,
       speechSettings,
-      e7,
+      e7: value3,
       onWebSearchSourcesClick,
       onSetMessageThreadIndex,
-      tf,
-      eW,
-      eG,
-      e8,
+      tf: amount2,
+      eW: value2,
+      eG: value,
+      e8: value4,
     });
   });
 }

@@ -5,6 +5,7 @@ import { maskSecret } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { handleI18nText } from "./handleI18nText.jsx";
+import { ProviderSettingsSecretInput } from "../components/forms/ProviderSettingsSecretInput.jsx";
 export function ProviderSettingsSecretEditButtonView({
   provider,
   setting,
@@ -15,13 +16,13 @@ export function ProviderSettingsSecretEditButtonView({
   autoFocus = false,
   onChange,
 }) {
-  let { i18n, _: f } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     inputRef = React.useRef(null),
-    g = void 0 !== draftValue;
+    matches = void 0 !== draftValue;
   return (React.useEffect(() => {
     autoFocus && inputRef.current?.focus();
   }, [autoFocus]),
-  savedValue && !g) ? (
+  savedValue && !matches) ? (
     <div className="flex items-center gap-2 rounded-xl h-11 px-3 text-neutral-400 bg-gray-200 dark:bg-gray-700 dark:text-neutral-500">
       <span
         dir="ltr"
@@ -38,10 +39,10 @@ export function ProviderSettingsSecretEditButtonView({
           onClick={() => onChange("")}
           className={joinClassNames("shrink-0 -me-2", secretEditButtonClasses)}
           data-tooltip-id="global"
-          data-tooltip-content={f({
+          data-tooltip-content={_({
             id: "ePK91l",
           })}
-          aria-label={f({
+          aria-label={_({
             id: "ePK91l",
           })}
         >
@@ -50,18 +51,16 @@ export function ProviderSettingsSecretEditButtonView({
       ) : null}
     </div>
   ) : (
-    <input
+    <ProviderSettingsSecretInput
       dir="auto"
-      data-element-id="provider-settings-secret-input"
       data-element-key={setting.name}
       ref={inputRef}
       id={provider.id + setting.name}
-      className="min-w-0 w-full rounded-xl h-11 border-none bg-slate-100 px-3 text-sm text-slate-900 placeholder:text-slate-400 placeholder:opacity-70 focus:ring-0 disabled:text-neutral-400 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500"
       value={draftValue ?? ""}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(event) => onChange(event.target.value)}
       type="text"
       autoComplete="off"
-      placeholder={f({
+      placeholder={_({
         id: "tp5ZaW",
         values: {
           0: handleI18nText({
@@ -71,7 +70,7 @@ export function ProviderSettingsSecretEditButtonView({
         },
       })}
       disabled={disabled}
-      autoFocus={g || autoFocus}
+      autoFocus={matches || autoFocus}
     />
   );
 }

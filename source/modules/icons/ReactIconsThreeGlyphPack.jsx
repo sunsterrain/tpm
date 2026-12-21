@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-function CodeSlashIcon(e) {
+function CodeSlashIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -14,9 +14,9 @@ function CodeSlashIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function KeyAngledIcon(e) {
+function KeyAngledIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -31,9 +31,9 @@ function KeyAngledIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function AlertTriangleIcon(e) {
+function AlertTriangleIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -48,6 +48,6 @@ function AlertTriangleIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 export { CodeSlashIcon, KeyAngledIcon, AlertTriangleIcon };

@@ -9,190 +9,195 @@ import { ToolboxSection10 as ToolboxSection10Import } from "./Toolbox.jsx";
 import "./providers/UsageLimitUtilities.jsx";
 let ToolboxPayloadsSection1;
 var ToolboxSection11 = ToolboxSection11Import;
-let u = {
+let options = {
   papaparse: () =>
     fetch("/payloads/100703.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   xlsx: () =>
     fetch("/payloads/415304.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   lodash: () =>
     fetch("/payloads/963361.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   jszip: () =>
     fetch("/payloads/277394.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   "pdf-lib": () =>
     fetch("/payloads/619703.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   docx: () =>
     fetch("/payloads/5464.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   pptxgenjs: () =>
     fetch("/payloads/740658.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   jimp: () =>
     fetch("/payloads/662997.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   ffmpeg: () =>
     fetch("/payloads/879329.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
 };
-async function c(o = []) {
-  if (!Array.isArray(o) || o.some((o) => "string" != typeof o))
+async function callback(value = []) {
+  if (!Array.isArray(value) || value.some((item) => "string" != typeof item))
     throw Error("libraries must be an array of library names.");
-  let s = o.filter((o) => !TOOLBOX_BUILTIN_LIBRARIES.includes(o));
-  if (s.length)
+  let filtered = value.filter(
+    (item) => !TOOLBOX_BUILTIN_LIBRARIES.includes(item),
+  );
+  if (filtered.length)
     throw Error(
-      `Unsupported Toolbox libraries: ${s.join(", ")}. Available libraries: ${TOOLBOX_BUILTIN_LIBRARIES.join(", ")}.`,
+      `Unsupported Toolbox libraries: ${filtered.join(", ")}. Available libraries: ${TOOLBOX_BUILTIN_LIBRARIES.join(", ")}.`,
     );
-  if (new Set(o).size !== o.length)
+  if (new Set(value).size !== value.length)
     throw Error("libraries must not contain duplicate names.");
-  return (await Promise.all(o.map((o) => u[o]()))).flatMap(
-    ({ default: o }) =>
-      o.libraries || [
+  return (await Promise.all(value.map((item) => options[item]()))).flatMap(
+    ({ default: default2 }) =>
+      default2.libraries || [
         {
-          name: o.name,
-          hash: o.hash,
-          code: o.code,
+          name: default2.name,
+          hash: default2.hash,
+          code: default2.code,
         },
       ],
   );
 }
 var ToolboxSection10 = ToolboxSection10Import;
-let m = {
+let options2 = {
   numpy: () =>
     fetch("/payloads/586318.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   pandas: () =>
     fetch("/payloads/336199.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   matplotlib: () =>
     fetch("/payloads/782524.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   pillow: () =>
     fetch("/payloads/510329.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   seaborn: () =>
     fetch("/payloads/586922.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   plotly: () =>
     fetch("/payloads/133929.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   bokeh: () =>
     fetch("/payloads/26894.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   openpyxl: () =>
     fetch("/payloads/571565.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   pypdf2: () =>
     fetch("/payloads/273860.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   "python-docx": () =>
     fetch("/payloads/81610.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   requests: () =>
     fetch("/payloads/820466.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   beautifulsoup4: () =>
     fetch("/payloads/297990.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   jinja2: () =>
     fetch("/payloads/557252.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
   jsonschema: () =>
     fetch("/payloads/543674.json")
-      .then((r) => r.json())
+      .then((result) => result.json())
       .then((value) => ({
         default: value,
       })),
 };
-async function h(s = []) {
-  if (!Array.isArray(s) || s.some((o) => !ToolboxSection10.f.includes(o)))
+async function callback2(value2 = []) {
+  if (
+    !Array.isArray(value2) ||
+    value2.some((item) => !ToolboxSection10.f.includes(item))
+  )
     throw Error(
       `Python packages must be an array containing only: ${ToolboxSection10.f.join(", ")}.`,
     );
-  if (new Set(s).size !== s.length)
+  if (new Set(value2).size !== value2.length)
     throw Error("Python packages must not contain duplicate names.");
   return [
     ...new Map(
       (
         await Promise.all([
           fetch("/payloads/173080.json")
-            .then((r) => r.json())
+            .then((result) => result.json())
             .then((value) => ({
               default: value,
             })),
-          ...s.map((o) => m[o]()),
+          ...value2.map((item) => options2[item]()),
         ])
       ).flatMap(({ default: { libraries } }) =>
-        libraries.map((o) => [o.hash, o]),
+        libraries.map((library) => [library.hash, library]),
       ),
     ).values(),
   ];
@@ -205,7 +210,7 @@ async function handleFunctionNameParams({ functionName, params }) {
       params: {
         code: params.code,
       },
-      libraries: await c(params.libraries),
+      libraries: await callback(params.libraries),
     };
   if (functionName === TOOLBOX_RUN_PYTHON_TOOL.id)
     return {
@@ -215,40 +220,45 @@ async function handleFunctionNameParams({ functionName, params }) {
         code: params.code,
         packages: params.packages || [],
       },
-      libraries: await h(params.packages),
+      libraries: await callback2(params.packages),
     };
   throw Error(`Unsupported Toolbox function: ${functionName}`);
 }
-let f = (o) => `${((3 * o) / 4 / 1e6).toFixed(1)} MB`;
+let callback3 = (value) => `${((3 * value) / 4 / 1e6).toFixed(1)} MB`;
 function assertInlineContentFits({
   attachmentsLength,
   executionLength,
   maxRequestLength,
 }) {
   if (executionLength + attachmentsLength <= maxRequestLength) return;
-  let u = Math.max(0, maxRequestLength - executionLength),
-    c = Error(
-      `The selected attachments are too large for one Toolbox call. They total about ${f(attachmentsLength)}, but this call can accept at most ${f(u)} of attachments; the selected libraries or packages share the same request limit. Select fewer or smaller attachments per call, request only libraries or packages that are not already loaded in the session, or ask the user for a smaller file.`,
+  let value = Math.max(0, maxRequestLength - executionLength),
+    ErrorResult = Error(
+      `The selected attachments are too large for one Toolbox call. They total about ${callback3(attachmentsLength)}, but this call can accept at most ${callback3(value)} of attachments; the selected libraries or packages share the same request limit. Select fewer or smaller attachments per call, request only libraries or packages that are not already loaded in the session, or ask the user for a smaller file.`,
     );
-  c.code = "ATTACHMENTS_TOO_LARGE";
-  throw c;
+  ErrorResult.code = "ATTACHMENTS_TOO_LARGE";
+  throw ErrorResult;
 }
-const estimateBase64Length = (o) => 4 * Math.ceil(o / 3) + 128;
-const estimateExecutionPayloadLength = (o) =>
-  o.code.length +
-  JSON.stringify(o.params).length +
-  o.libraries.reduce((o, s) => o + s.code.length + 3, 0);
+const estimateBase64Length = (value) => 4 * Math.ceil(value / 3) + 128;
+const estimateExecutionPayloadLength = (value) =>
+  value.code.length +
+  JSON.stringify(value.params).length +
+  value.libraries.reduce(
+    (accumulator, item) => accumulator + item.code.length + 3,
+    0,
+  );
 const getMaxInlinePayloadLength = ({ runsOnServer }) =>
   (runsOnServer ? 0x6400000 : 0x10000000) - 4194304;
-let y = new Set(["http:", "https:"]);
-const ToolboxPayloads = (o) => {
-  let s;
+let set = new Set(["http:", "https:"]);
+const ToolboxPayloads = (props) => {
+  let value;
   try {
-    s = new URL(o);
+    value = new URL(props);
   } catch {
     return "[invalid URL]";
   }
-  return y.has(s.protocol) ? `${s.origin}${s.pathname}` : `[${s.protocol} URL]`;
+  return set.has(value.protocol)
+    ? `${value.origin}${value.pathname}`
+    : `[${value.protocol} URL]`;
 };
 ToolboxPayloadsSection1 = {
   f: ToolboxPayloads,

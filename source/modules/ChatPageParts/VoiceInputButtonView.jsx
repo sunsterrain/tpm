@@ -47,9 +47,9 @@ export function VoiceInputButtonView({
         draggable={true}
       >
         <Recording
-          onTextAvailable={(t, s) => {
+          onTextAvailable={(event, value) => {
             setOpen(false);
-            onCompleted?.(t, s);
+            onCompleted?.(event, value);
           }}
           onCancel={() => setOpen(false)}
         />

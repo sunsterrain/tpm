@@ -4,13 +4,15 @@ let UsageLimitUtilitiesSection1;
 const UsageLimitUtilities_w = 1e10;
 const REFERRAL_FRIENDS_PURCHASED_THRESHOLD = 3;
 const TWO_WEEKS_MS = 12096e5;
-function roundToBillions(e) {
-  return e ? Math.round((e / 1e9) * 100) / 100 : 0;
+function roundToBillions(value) {
+  return value ? Math.round((value / 1e9) * 100) / 100 : 0;
 }
-function maskEmail(e) {
-  if ("string" != typeof e || !e.includes("@")) return e;
-  let [t, r] = e.split("@");
-  return t.length <= 2 ? `${t[0] || "*"}***@${r}` : `${t.slice(0, 2)}***@${r}`;
+function maskEmail(text) {
+  if ("string" != typeof text || !text.includes("@")) return text;
+  let [value, value2] = text.split("@");
+  return value.length <= 2
+    ? `${value[0] || "*"}***@${value2}`
+    : `${value.slice(0, 2)}***@${value2}`;
 }
 let LIMIT_RULE_TYPE = {
   MESSAGES_BY_TIME: "messagesByTime",
@@ -22,7 +24,7 @@ LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME;
 LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE;
 LIMIT_RULE_TYPE.MESSAGES_BY_TIME;
 LIMIT_RULE_TYPE.TOKENS_BY_TIME;
-let isNamedLimitGroup = (e) => !!e?.name;
+let isNamedLimitGroup = (value) => !!value?.name;
 const LIMIT_CHECK_IN = {
   PERIOD: "period",
   EVERYTIME: "everytime",
@@ -66,30 +68,32 @@ const createLimitRule = ({
 const buildLimitGroupOptions = ({ limitGroups, limit, i18n }) =>
   limitGroups
     .filter(
-      (e) =>
-        isNamedLimitGroup(e) ||
-        e.id === limit.limitGroupID ||
-        e.id === limit.id,
+      (limitGroup) =>
+        isNamedLimitGroup(limitGroup) ||
+        limitGroup.id === limit.limitGroupID ||
+        limitGroup.id === limit.id,
     )
-    .map((e) => ({
-      value: e.id,
+    .map((item) => ({
+      value: item.id,
       label:
-        e.name ||
+        item.name ||
         i18n._({
           id: "PDJ-fA",
         }),
     }));
-const getNextRulesetName = (e) => {
-  let t = e.filter(isNamedLimitGroup).map((e) => e.name.trim().toLowerCase()),
-    r = t.length + 1;
-  for (; t.includes(`ruleset ${r}`); ) r += 1;
-  return `Ruleset ${r}`;
+const getNextRulesetName = (items) => {
+  let mapped = items
+      .filter(isNamedLimitGroup)
+      .map((item) => item.name.trim().toLowerCase()),
+    amount = mapped.length + 1;
+  for (; mapped.includes(`ruleset ${amount}`); ) amount += 1;
+  return `Ruleset ${amount}`;
 };
-const normalizeRuleNumbers = (e) =>
-  e.map((e) => ({
-    ...e,
-    timeValue: e.timeValue && Number(e.timeValue),
-    quantity: Number(e.quantity),
+const normalizeRuleNumbers = (items) =>
+  items.map((item) => ({
+    ...item,
+    timeValue: item.timeValue && Number(item.timeValue),
+    quantity: Number(item.quantity),
   }));
 UsageLimitUtilitiesSection1 = {
   W: LIMIT_RULE_TYPE,

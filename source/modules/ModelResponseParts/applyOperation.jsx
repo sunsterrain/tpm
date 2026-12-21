@@ -1,28 +1,31 @@
-export function applyOperation(o, [s, l, u]) {
-  if (0 === l.length) {
-    if ("s" === s) return u;
-    if ("a" === s && "string" == typeof o) return o + u;
+export function applyOperation(text, [value, list, value2]) {
+  if (0 === list.length) {
+    if ("s" === value) return value2;
+    if ("a" === value && "string" == typeof text) return text + value2;
     throw Error("Invalid model response stream delta");
   }
-  if (null === o || "object" != typeof o)
+  if (null === text || "object" != typeof text)
     throw Error("Missing model response stream delta base");
-  let [c, ...d] = l,
-    p = Array.isArray(o)
-      ? [...o]
+  let [value3, ...list2] = list,
+    value4 = Array.isArray(text)
+      ? [...text]
       : {
-          ...o,
+          ...text,
         };
-  if ("r" === s && 0 === d.length) delete p[c];
+  if ("r" === value && 0 === list2.length) delete value4[value3];
   else {
-    let l = applyOperation(Object.hasOwn(o, c) ? o[c] : void 0, [s, d, u]);
-    Array.isArray(p) && "length" === c
-      ? (p.length = l)
-      : Object.defineProperty(p, c, {
-          value: l,
+    let applyOperationResult = applyOperation(
+      Object.hasOwn(text, value3) ? text[value3] : void 0,
+      [value, list2, value2],
+    );
+    Array.isArray(value4) && "length" === value3
+      ? (value4.length = applyOperationResult)
+      : Object.defineProperty(value4, value3, {
+          value: applyOperationResult,
           enumerable: !0,
           configurable: !0,
           writable: !0,
         });
   }
-  return p;
+  return value4;
 }

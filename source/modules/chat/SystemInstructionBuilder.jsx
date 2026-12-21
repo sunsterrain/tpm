@@ -14,7 +14,7 @@ import { parseAttachmentWithCache } from "../attachments/AttachmentTextExtractio
 import { filterSkillPlugins, buildSkillsPrompt } from "../ChatUtilities.jsx";
 MemoryCommandRuntimeApiImport;
 let SystemInstructionBuilderView = async (
-  o = defaultSystemPrompt,
+  value = defaultSystemPrompt,
   {
     character,
     currentProject,
@@ -36,60 +36,62 @@ let SystemInstructionBuilderView = async (
     enableEnhancedRendering = true,
   } = {},
 ) => {
-  let R = async (o) => {
-      let { rawText } = await parseAttachmentWithCache(o, {
+  let helper = async (value2) => {
+      let { rawText } = await parseAttachmentWithCache(value2, {
         cacheController,
         blobStorageController,
       });
       return rawText
         ? {
-            ...o,
+            ...value2,
             text: rawText,
           }
-        : o;
+        : value2;
     },
-    M = "";
-  M = character?.overrideSystemInstruction ? "" : o;
-  let U = currentProject?.settings;
+    text = "";
+  text = character?.overrideSystemInstruction ? "" : value;
+  let settings = currentProject?.settings;
   if (currentProject) {
-    let o;
-    U?.dynamicContextEndpoints?.length &&
-      (o = await dynamicContextManager.run({
+    let value2;
+    settings?.dynamicContextEndpoints?.length &&
+      (value2 = await dynamicContextManager.run({
         source: {
           type: "project",
           name: currentProject.title,
           id: currentProject.id,
         },
-        endpoints: U.dynamicContextEndpoints,
+        endpoints: settings.dynamicContextEndpoints,
         variables: {
           ...(contextVariables || {}),
         },
       }));
-    let s = U?.files?.length ? await Promise.all(U?.files?.map(R)) : [];
-    M += [
+    let items = settings?.files?.length
+      ? await Promise.all(settings?.files?.map(helper))
+      : [];
+    text += [
       "",
       "",
       `<PROJECT_SPECIFIC_CONTEXT projectName="${currentProject?.title || ""}">`,
       "<INSTRUCTIONS>",
-      U?.systemMessage || "(No instruction provided for this project)",
+      settings?.systemMessage || "(No instruction provided for this project)",
       "</INSTRUCTIONS>",
-      ...(s?.length
+      ...(items?.length
         ? [
             "<FILES>",
-            ...s.map(
-              (o) =>
-                `<FILE_CONTENT name="${o.metadata?.name}">${o.text}</FILE_CONTENT>`,
+            ...items.map(
+              (item) =>
+                `<FILE_CONTENT name="${item.metadata?.name}">${item.text}</FILE_CONTENT>`,
             ),
             "</FILES>",
           ]
         : []),
-      ...(o ? [o] : []),
+      ...(value2 ? [value2] : []),
       "</PROJECT_SPECIFIC_CONTEXT>",
       "",
     ].join("\n");
   }
   character?.instruction &&
-    (M += [
+    (text += [
       "\n",
       `<ASSISTANT_PROFILE name="${character?.title}">`,
       "<INSTRUCTION>",
@@ -97,7 +99,7 @@ let SystemInstructionBuilderView = async (
       "</INSTRUCTION>\n</ASSISTANT_PROFILE>\n",
     ].join("\n"));
   character?.dynamicContextEndpoints?.length &&
-    (M += await dynamicContextManager.run({
+    (text += await dynamicContextManager.run({
       source: {
         type: "agent",
         name: character.title,
@@ -110,61 +112,67 @@ let SystemInstructionBuilderView = async (
       },
     }));
   if (character?.trainingFiles?.length) {
-    let o = await Promise.all(character.trainingFiles.map(R));
-    M += ChatUtilitiesView2(o || []);
+    let value2 = await Promise.all(character.trainingFiles.map(helper));
+    text += ChatUtilitiesView2(value2 || []);
   }
   (currentProfile?.information || currentProfile?.customInstruction) &&
-    (M += ["\n", ChatUtilitiesView(currentProfile), ""].join("\n"));
+    (text += ["\n", ChatUtilitiesView(currentProfile), ""].join("\n"));
   if (plugins?.length) {
-    let o = plugins.filter((o) => o.dynamicContextEndpoints?.length);
-    M += (
+    let filtered = plugins.filter(
+      (plugin) => plugin.dynamicContextEndpoints?.length,
+    );
+    text += (
       await Promise.all(
-        o.map(async (o) => {
-          let s = {};
+        filtered.map(async (item) => {
+          let options = {};
           if (getPluginSettingValuesByUUID)
             try {
-              let l = await getPluginSettingValuesByUUID(o.uuid);
-              s = resolveVariableDefaults(l, o.userSettings || []);
+              let pluginSettingValuesByUUID =
+                await getPluginSettingValuesByUUID(item.uuid);
+              options = resolveVariableDefaults(
+                pluginSettingValuesByUUID,
+                item.userSettings || [],
+              );
             } catch (error) {
               console.error("Failed to get plugin setting values", error);
             }
           return {
-            name: o.title,
+            name: item.title,
             context: await dynamicContextManager.run({
               source: {
                 type: "plugin",
-                name: o.title,
-                id: o.uuid,
+                name: item.title,
+                id: item.uuid,
               },
-              endpoints: o.dynamicContextEndpoints,
+              endpoints: item.dynamicContextEndpoints,
               variables: {
                 ...(contextVariables || {}),
-                ...(s || {}),
+                ...(options || {}),
               },
             }),
           };
         }),
       )
     )
-      .map((o) =>
+      .map((item) =>
         [
           "\n",
-          `<PLUGIN_CONTEXT name="${o.name}">`,
-          o.context,
+          `<PLUGIN_CONTEXT name="${item.name}">`,
+          item.context,
           "</PLUGIN_CONTEXT>\n",
         ].join("\n"),
       )
       .join("\n");
   }
-  let N = filterSkillPlugins(plugins);
-  if (N.length > 0) {
-    let o = buildSkillsPrompt(N);
-    o && (M += ["\n", o, ""].join("\n"));
+  let list = filterSkillPlugins(plugins);
+  if (list.length > 0) {
+    let skillsPrompt = buildSkillsPrompt(list);
+    skillsPrompt && (text += ["\n", skillsPrompt, ""].join("\n"));
   }
   let { tags } = getTrainingDataQuery(character);
   if (
     enableKnowledgeBase &&
-    ((M += [
+    ((text += [
       "\n<KNOWLEDGE_BASE_CONTEXT>",
       await getKnowledgeBaseIndex({
         tags,
@@ -173,49 +181,49 @@ let SystemInstructionBuilderView = async (
     ].join("\n")),
     !modelInfo.pluginSupported)
   ) {
-    let o = contextVariables.lastUserMessage?.substring(0, 1e3) || "";
-    M += [
+    let value2 = contextVariables.lastUserMessage?.substring(0, 1e3) || "";
+    text += [
       "",
-      `<KNOWLEDGE_BASE_QUERY_RESULT query="${o}">`,
+      `<KNOWLEDGE_BASE_QUERY_RESULT query="${value2}">`,
       await getKnowledgeBaseQueryResult({
         tags,
-        query: o,
+        query: value2,
       }),
       "</KNOWLEDGE_BASE_QUERY_RESULT>\n",
     ].join("\n");
   }
   if (memoryScopes?.length) {
-    let o = buildMemoryScopesPrompt({
+    let memoryScopesPrompt = buildMemoryScopesPrompt({
       store: memoryStore,
       scopes: memoryScopes,
     });
-    o && (M += ["", o, ""].join("\n"));
+    memoryScopesPrompt && (text += ["", memoryScopesPrompt, ""].join("\n"));
   }
   if (modelInfo?.pluginSupported) {
-    let o = buildAttachmentsPrompt({
+    let attachmentsPrompt = buildAttachmentsPrompt({
       attachments: chatAttachments,
       isAttachmentCmdAvailable: !!plugins?.some(
-        (o) => o?.uuid === ATTACHMENTS_PLUGIN.uuid,
+        (value2) => value2?.uuid === ATTACHMENTS_PLUGIN.uuid,
       ),
     });
-    o && (M += ["", o, ""].join("\n"));
+    attachmentsPrompt && (text += ["", attachmentsPrompt, ""].join("\n"));
   }
   (modelInfo?.reasoningSupported || modelInfo?.thinkingSupported) &&
     ("openai" === modelInfo.apiType ||
       "openai-response-api" === modelInfo.apiType) &&
     modelInfo.modelID?.startsWith("o") &&
-    (M += "\n\n`Formating re-enabled`\n\n");
+    (text += "\n\n`Formating re-enabled`\n\n");
   enableEnhancedRendering &&
-    (M +=
+    (text +=
       "\n<RENDERING_CAPABILITIES>\nThe app renders Mermaid diagrams. When a diagram would help explain your answer, use a fenced code block labeled mermaid (```mermaid) containing the diagram source.\n</RENDERING_CAPABILITIES>\n");
   let date = new Date();
   if (void 0 !== timezoneOffset) {
-    let o = date.getTimezoneOffset();
-    date.setTime(date.getTime() + (o - timezoneOffset) * 6e4);
+    let value2 = date.getTimezoneOffset();
+    date.setTime(date.getTime() + (value2 - timezoneOffset) * 6e4);
   }
   return {
     role: "system",
-    content: (M = (M || "")
+    content: (text = (text || "")
       .replaceAll("{local_date}", format(date, "eee MMM dd yyyy"))
       .replaceAll("{local_time}", format(date, "HH a"))),
   };

@@ -24,36 +24,39 @@ import {
 } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsListItemView } from "../PluginsListItemView.jsx";
+import { Row1, RowEnd2 } from "../../components/layout/Row.jsx";
+import { PluginsManagerBulkModeMenuItem } from "../../components/buttons/PluginsManagerBulkModeMenuItem.jsx";
+import { MenuRowButton } from "../../components/buttons/MenuButtons.jsx";
 export function renderPluginsManagerStoreTab({
   selectedUUID,
   preSelectedPlugin,
   isEditMode,
   showPluginsStore,
-  ek,
+  ek: ek2,
   setSelectedUUID,
-  Y,
-  H,
+  Y: Y10,
+  H: H10,
   setIsBulkActionMode,
   isBulkActionMode,
-  ef,
-  G,
-  B,
+  ef: ef2,
+  G: G10,
+  B: B10,
   allPlugins,
   setEnabledPluginsMap,
-  ew,
+  ew: ew2,
   scheduleSync,
-  z,
-  W,
-  ej,
-  ee,
+  z: value,
+  W: W10,
+  ej: ej2,
+  ee: ee2,
   el,
   enabledPluginsMap,
-  ec,
+  ec: ec2,
   userPluginSettings,
-  eu,
-  es,
-  ea,
-  et,
+  eu: eu2,
+  es: es2,
+  ea: ea2,
+  et: et2,
 }) {
   return (
     <div
@@ -68,26 +71,26 @@ export function renderPluginsManagerStoreTab({
           <div className="dark:text-slate-400 text-sm text-slate-500 font-medium">
             <Trans id="mZhteu" />
           </div>
-          {ek.map((e) => (
+          {ek2.map((item) => (
             <button
               data-element-id="plugins-manager-store-tab"
-              data-element-key={e.id}
+              data-element-key={item.id}
               className={joinClassNames(
                 "font-semibold focus-visible:outline-slate-900 dark:focus-visible:outline-white text-sm text-slate-900 dark:text-white truncate w-full relative flex items-center gap-2 transition-all px-3 py-2.5 rounded-xl",
-                selectedUUID === e.id
+                selectedUUID === item.id
                   ? "bg-slate-900/20 dark:bg-white/20"
                   : "hover:bg-slate-900/10 dark:hover:bg-white/20",
               )}
-              onClick={() => setSelectedUUID(e.id)}
-              aria-current={selectedUUID === e.id}
+              onClick={() => setSelectedUUID(item.id)}
+              aria-current={selectedUUID === item.id}
               role="tab"
-              key={e.id}
+              key={item.id}
             >
-              {e.icon}
+              {item.icon}
               <Trans
                 id="J_hVSQ"
                 values={{
-                  0: e.title,
+                  0: item.title,
                 }}
               />
             </button>
@@ -98,12 +101,12 @@ export function renderPluginsManagerStoreTab({
         <p className="dark:text-slate-400 text-sm text-slate-500 font-medium">
           <Trans id="eQkgKV" />
         </p>
-        <div className="flex items-center gap-1">
+        <Row1>
           <div className="flex-1">
             <SearchInput
               data-element-id="plugins-manager-search-input"
-              value={Y}
-              onChange={(e) => H(e.target.value)}
+              value={Y10}
+              onChange={(event) => H10(event.target.value)}
               placeholder={i18n._({
                 id: "YIix5Y",
               })}
@@ -122,27 +125,25 @@ export function renderPluginsManagerStoreTab({
               className="w-[160px] rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
             >
               <MenuItem>
-                <button
-                  data-element-id="plugins-manager-bulk-mode-menu-item"
-                  className="disabled:hover:bg-transparent disabled:text-neutral-400 dark:disabled:text-neutral-500 w-full rounded-lg text-slate-900 px-2 py-2 text-base flex items-center justify-start gap-2 hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
+                <PluginsManagerBulkModeMenuItem
                   onClick={() => setIsBulkActionMode(true)}
                 >
                   <ListLayoutIcon className="w-4 h-4" />
                   <Trans id="knMzjB" />
-                </button>
+                </PluginsManagerBulkModeMenuItem>
               </MenuItem>
             </MenuItems>
           </Menu>
-        </div>
+        </Row1>
         {isBulkActionMode ? (
-          <div className="flex items-center justify-end gap-2">
+          <RowEnd2>
             <LabeledCheckbox
               data-element-id="plugins-manager-select-all-checkbox"
-              checked={ef.length > 0 && G.size === ef.length}
-              onChange={(e) => {
-                e.target.checked
-                  ? B(new Set(ef.map((e) => e.uuid)))
-                  : B(new Set());
+              checked={ef2.length > 0 && G10.size === ef2.length}
+              onChange={(event) => {
+                event.target.checked
+                  ? B10(new Set(ef2.map((item) => item.uuid)))
+                  : B10(new Set());
               }}
             />
             <Menu
@@ -152,13 +153,13 @@ export function renderPluginsManagerStoreTab({
             >
               <MenuButton
                 data-element-id="plugins-manager-bulk-actions-menu-button"
-                disabled={!G.size}
+                disabled={!G10.size}
                 className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
               >
                 <span className="flex items-center gap-2 px-2">
                   <Trans id="knMzjB" />
                   <span className="flex items-center justify-center px-1.5 min-w-5 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
-                    <span>{G.size}</span>
+                    <span>{G10.size}</span>
                   </span>
                 </span>
                 <span className="p-0.5">
@@ -170,67 +171,69 @@ export function renderPluginsManagerStoreTab({
                 className="dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] overflow-hidden custom-scrollbar mt-1 rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 absolute z-20 w-[220px] max-h-72 flex flex-col gap-1 focus:outline-none"
               >
                 <MenuItem>
-                  <button
+                  <MenuRowButton
                     data-element-id="plugins-manager-bulk-enable-menu-item"
-                    className="disabled:hover:bg-transparent disabled:text-neutral-400 dark:disabled:text-neutral-500 w-full rounded-lg text-slate-900 px-4 py-2 text-base flex items-center justify-start gap-2 hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                     onClick={() => {
-                      let e = allPlugins.filter((e) => G.has(e.uuid));
-                      setEnabledPluginsMap((t) => {
-                        let s = {
-                          ...t,
+                      let filtered = allPlugins.filter((allPlugin) =>
+                        G10.has(allPlugin.uuid),
+                      );
+                      setEnabledPluginsMap((previousEnabledPluginsMap) => {
+                        let result = {
+                          ...previousEnabledPluginsMap,
                         };
-                        e.forEach((e) => {
-                          s[e.id] = {
+                        filtered.forEach((item) => {
+                          result[item.id] = {
                             enabled: true,
                           };
                         });
-                        return s;
+                        return result;
                       });
-                      ew();
+                      ew2();
                       scheduleSync();
                     }}
                   >
                     <CheckIcon className="w-4 h-4" />
                     <Trans id="PaQ3df" />
-                  </button>
+                  </MenuRowButton>
                 </MenuItem>
                 <MenuItem>
-                  <button
+                  <MenuRowButton
                     data-element-id="plugins-manager-bulk-disable-menu-item"
-                    className="disabled:hover:bg-transparent disabled:text-neutral-400 dark:disabled:text-neutral-500 w-full rounded-lg text-slate-900 px-4 py-2 text-base flex items-center justify-start gap-2 hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                     onClick={() => {
-                      let e = allPlugins.filter((e) => G.has(e.uuid));
-                      setEnabledPluginsMap((t) => {
-                        let s = {
-                          ...t,
+                      let filtered = allPlugins.filter((allPlugin) =>
+                        G10.has(allPlugin.uuid),
+                      );
+                      setEnabledPluginsMap((previousEnabledPluginsMap) => {
+                        let result = {
+                          ...previousEnabledPluginsMap,
                         };
-                        e.forEach((e) => {
-                          s[e.id] = {
+                        filtered.forEach((item) => {
+                          result[item.id] = {
                             enabled: false,
                           };
                         });
-                        return s;
+                        return result;
                       });
-                      ew();
+                      ew2();
                       scheduleSync();
                     }}
                   >
                     <ProhibitedAndGridIcons className="w-4 h-4" />
                     <Trans id="cO9-2L" />
-                  </button>
+                  </MenuRowButton>
                 </MenuItem>
-                {z ||
-                W ||
+                {value ||
+                W10 ||
                 !allPlugins.some(
-                  (e) =>
-                    G.has(e.uuid) &&
-                    !e.internalPlugin &&
-                    "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType,
+                  (allPlugin) =>
+                    G10.has(allPlugin.uuid) &&
+                    !allPlugin.internalPlugin &&
+                    "PLUGIN_TYPE_PROVIDER_TOOL" !== allPlugin.pluginType,
                 ) ? null : (
                   <ConfirmationButton
                     data-element-id="plugins-manager-bulk-uninstall-menu-item"
                     as="div"
-                    onConfirmed={ej}
+                    onConfirmed={ej2}
                     className="w-full"
                     confirmText={() => (
                       <span className="w-full text-start px-4 py-2 rounded-lg bg-red-600 text-white flex items-center gap-2 cursor-pointer">
@@ -249,11 +252,11 @@ export function renderPluginsManagerStoreTab({
             </Menu>
             <SidebarThemedIconButton
               data-element-id="plugins-manager-exit-bulk-mode-button"
-              onClick={ew}
+              onClick={ew2}
               icon={CloseIcon}
               followSidebarTheme={false}
             />
-          </div>
+          </RowEnd2>
         ) : null}
       </div>
       <div className="sm:overflow-x-hidden custom-scrollbar sm:flex-1 sm:overflow-y-auto sm:min-h-0 flex flex-col gap-1">
@@ -261,11 +264,11 @@ export function renderPluginsManagerStoreTab({
           <div className="text-sm text-slate-500 dark:text-slate-400 p-2 text-center">
             <Trans id="u2eIHw" />
           </div>
-        ) : 0 === ee.length && Y ? (
+        ) : 0 === ee2.length && Y10 ? (
           <div className="text-sm text-slate-500 dark:text-slate-400 p-2 text-center">
             <Trans id="1bv7rW" />
             {' "'}
-            {Y}"
+            {Y10}"
           </div>
         ) : null}
         {el.length > 0 ? (
@@ -289,19 +292,19 @@ export function renderPluginsManagerStoreTab({
                   />
                 </DisclosureButton>
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {el.map((e) => (
+                  {el.map((item) => (
                     <PluginsListItemView
-                      plugin={e}
+                      plugin={item}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec}
+                      getMCPConnectionByPluginID={ec2}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G.has(e.uuid)}
-                      onToggleSelection={eu}
-                      key={e.uuid}
+                      isSelected={G10.has(item.uuid)}
+                      onToggleSelection={eu2}
+                      key={item.uuid}
                     />
                   ))}
                 </DisclosurePanel>
@@ -309,7 +312,7 @@ export function renderPluginsManagerStoreTab({
             )}
           </Disclosure>
         ) : null}
-        {es.length > 0 ? (
+        {es2.length > 0 ? (
           <Disclosure defaultOpen={true}>
             {({ open }) => (
               <ReactJsxRuntime.Fragment>
@@ -320,7 +323,7 @@ export function renderPluginsManagerStoreTab({
                   <span>
                     <Trans id="nA8kxD" />
                     {" ("}
-                    {es.length})
+                    {es2.length})
                   </span>
                   <ChevronDownIcon
                     className={joinClassNames(
@@ -330,19 +333,19 @@ export function renderPluginsManagerStoreTab({
                   />
                 </DisclosureButton>
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {es.map((e) => (
+                  {es2.map((item) => (
                     <PluginsListItemView
-                      plugin={e}
+                      plugin={item}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec}
+                      getMCPConnectionByPluginID={ec2}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G.has(e.uuid)}
-                      onToggleSelection={eu}
-                      key={e.uuid}
+                      isSelected={G10.has(item.uuid)}
+                      onToggleSelection={eu2}
+                      key={item.uuid}
                     />
                   ))}
                 </DisclosurePanel>
@@ -350,7 +353,7 @@ export function renderPluginsManagerStoreTab({
             )}
           </Disclosure>
         ) : null}
-        {ea.length > 0 ? (
+        {ea2.length > 0 ? (
           <Disclosure defaultOpen={true}>
             {({ open }) => (
               <ReactJsxRuntime.Fragment>
@@ -361,7 +364,7 @@ export function renderPluginsManagerStoreTab({
                   <span>
                     <Trans id="PCSkw2" />
                     {" ("}
-                    {ea.length})
+                    {ea2.length})
                   </span>
                   <ChevronDownIcon
                     className={joinClassNames(
@@ -371,19 +374,19 @@ export function renderPluginsManagerStoreTab({
                   />
                 </DisclosureButton>
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {ea.map((e) => (
+                  {ea2.map((item) => (
                     <PluginsListItemView
-                      plugin={e}
+                      plugin={item}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec}
+                      getMCPConnectionByPluginID={ec2}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G.has(e.uuid)}
-                      onToggleSelection={eu}
-                      key={e.uuid}
+                      isSelected={G10.has(item.uuid)}
+                      onToggleSelection={eu2}
+                      key={item.uuid}
                     />
                   ))}
                 </DisclosurePanel>
@@ -391,7 +394,7 @@ export function renderPluginsManagerStoreTab({
             )}
           </Disclosure>
         ) : null}
-        {et.length > 0 ? (
+        {et2.length > 0 ? (
           <Disclosure defaultOpen={true}>
             {({ open }) => (
               <ReactJsxRuntime.Fragment>
@@ -402,7 +405,7 @@ export function renderPluginsManagerStoreTab({
                   <span>
                     <Trans id="7vG7kF" />
                     {" ("}
-                    {et.length})
+                    {et2.length})
                   </span>
                   <ChevronDownIcon
                     className={joinClassNames(
@@ -412,19 +415,19 @@ export function renderPluginsManagerStoreTab({
                   />
                 </DisclosureButton>
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {et.map((e) => (
+                  {et2.map((item) => (
                     <PluginsListItemView
-                      plugin={e}
+                      plugin={item}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec}
+                      getMCPConnectionByPluginID={ec2}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G.has(e.uuid)}
-                      onToggleSelection={eu}
-                      key={e.uuid}
+                      isSelected={G10.has(item.uuid)}
+                      onToggleSelection={eu2}
+                      key={item.uuid}
                     />
                   ))}
                 </DisclosurePanel>

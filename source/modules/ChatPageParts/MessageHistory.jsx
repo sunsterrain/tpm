@@ -80,19 +80,22 @@ export function createMessageHistory() {
       setArtifactsPinned,
       onShareArtifact,
     },
-    et,
+    value,
   ) {
     let [fontSize] = useFontSize("small"),
       [contentWidth2] = useContentWidth2(DEFAULT_CONTENT_WIDTH),
       [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad(
         DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
       ),
-      ei = parseInt(customNumberMessagesToLoad),
-      er = isChatFeatureEnabled("showThinkingProcess", chatFeatures),
+      int = parseInt(customNumberMessagesToLoad),
+      showThinkingBlock = isChatFeatureEnabled(
+        "showThinkingProcess",
+        chatFeatures,
+      ),
       [visibleRange, setVisibleRange] = React.useState(
-        ei
+        int
           ? {
-              start: Math.max(messages.length - ei, 0),
+              start: Math.max(messages.length - int, 0),
               end: 1 / 0,
             }
           : {
@@ -100,18 +103,18 @@ export function createMessageHistory() {
               end: 1 / 0,
             },
       ),
-      [ed, ec] = React.useState(-1),
-      eu = loading ? deltaMessage : null,
-      em = messages.at(-1),
-      eh = {
+      [state, setState] = React.useState(-1),
+      value2 = loading ? deltaMessage : null,
+      entry = messages.at(-1),
+      options = {
         role: "assistant",
         model,
-        ...eu,
+        ...value2,
         inlineCharacterInfo:
-          eu?.inlineCharacterInfo ??
-          (em?.role === "user" ? em.inlineCharacterInfo : void 0),
+          value2?.inlineCharacterInfo ??
+          (entry?.role === "user" ? entry.inlineCharacterInfo : void 0),
       },
-      ex = React.useMemo(
+      value3 = React.useMemo(
         () => [
           "copy",
           "show-raw",
@@ -123,93 +126,98 @@ export function createMessageHistory() {
         ],
         [],
       ),
-      ep = React.useCallback(
-        (t = "previous") => {
+      callback = React.useCallback(
+        (value4 = "previous") => {
           chatScrollerRef?.current &&
             chatScrollerRef.current.scrollTo({
               top: chatScrollerRef.current.scrollTop + 1,
             });
-          "previous" === t &&
-            setVisibleRange((e) => ({
-              start: Math.max(e.start - ei, 0),
-              end: e.end,
+          "previous" === value4 &&
+            setVisibleRange((previousVisibleRange) => ({
+              start: Math.max(previousVisibleRange.start - int, 0),
+              end: previousVisibleRange.end,
             }));
-          "next" === t &&
-            setVisibleRange((t) => ({
-              start: t.start,
-              end: Math.min(t.end + ei, messages.length - 1),
+          "next" === value4 &&
+            setVisibleRange((previousVisibleRange) => ({
+              start: previousVisibleRange.start,
+              end: Math.min(
+                previousVisibleRange.end + int,
+                messages.length - 1,
+              ),
             }));
         },
-        [chatScrollerRef, ei, messages.length],
+        [chatScrollerRef, int, messages.length],
       ),
-      ef = React.useCallback(
-        (t) => {
-          if (!t) return;
-          ec(t);
-          let s = messages.findIndex((e) => e.uuid === t),
-            a = s < visibleRange.start || s > visibleRange.end;
-          a &&
-            ei &&
+      value5 = React.useCallback(
+        (state2) => {
+          if (!state2) return;
+          setState(state2);
+          let index = messages.findIndex((message) => message.uuid === state2),
+            matches = index < visibleRange.start || index > visibleRange.end;
+          matches &&
+            int &&
             setVisibleRange({
-              start: Math.max(s - parseInt(ei / 2), 0),
-              end: Math.min(s + parseInt(ei / 2)),
+              start: Math.max(index - parseInt(int / 2), 0),
+              end: Math.min(index + parseInt(int / 2)),
             });
           setTimeout(() => {
-            let e =
-              document.querySelector(`.message-id-${t}`) ||
-              document.querySelector(`.message-index-${s}`) ||
+            let element =
+              document.querySelector(`.message-id-${state2}`) ||
+              document.querySelector(`.message-index-${index}`) ||
               document.querySelector(
-                `[data-activity-message-uuids~="${CSS.escape(t)}"]`,
+                `[data-activity-message-uuids~="${CSS.escape(state2)}"]`,
               );
             if (
-              !e ||
-              (e.scrollIntoView(
-                a
+              !element ||
+              (element.scrollIntoView(
+                matches
                   ? {}
                   : {
                       behavior: "smooth",
                     },
               ),
-              !e?.children?.[0])
+              !element?.children?.[0])
             )
               return;
-            let n = ["blink-focus", "bg-gray-50", "dark:bg-white/5"];
-            n.forEach((t) => e.children[0].classList.add(t));
+            let items = ["blink-focus", "bg-gray-50", "dark:bg-white/5"];
+            items.forEach((item) => element.children[0].classList.add(item));
             setTimeout(() => {
-              n.forEach((t) => e.children[0].classList.remove(t));
+              items.forEach((item) =>
+                element.children[0].classList.remove(item),
+              );
             }, 2e3);
           }, 150);
         },
-        [visibleRange, messages, ei],
+        [visibleRange, messages, int],
       ),
-      eg = React.useCallback(
+      handleResponseSelected = React.useCallback(
         ({ messageUUID, selected }) => {
-          setSelectedMessageUUIDs((s) => {
-            let a = new Set(s);
-            selected ? a.add(messageUUID) : a.delete(messageUUID);
-            return a;
+          setSelectedMessageUUIDs((previousSelectedMessageUUIDs) => {
+            let set = new Set(previousSelectedMessageUUIDs);
+            selected ? set.add(messageUUID) : set.delete(messageUUID);
+            return set;
           });
         },
         [setSelectedMessageUUIDs],
       ),
-      eb = React.useCallback(
-        (e) => {
+      handlePinArtifact = React.useCallback(
+        (value4) => {
           setArtifactsPinned(true);
-          selectArtifact(e);
+          selectArtifact(value4);
         },
         [setArtifactsPinned, selectArtifact],
       );
     React.useImperativeHandle(
-      et,
+      value,
       () => ({
-        scrollToMessageUUID: ef,
-        showMoreMessages: ep,
+        scrollToMessageUUID: value5,
+        showMoreMessages: callback,
         setVisibleMessagesRange: setVisibleRange,
       }),
-      [ef, ep],
+      [value5, callback],
     );
     let start = visibleRange.start,
-      ev = messages.length - 1 - visibleRange.end;
+      amount = messages.length - 1 - visibleRange.end;
     return (
       <ReactJsxRuntime.Fragment>
         {messages.length ? (
@@ -248,7 +256,7 @@ export function createMessageHistory() {
                 "antialiased text-center text-sm font-semibold leading-5",
                 "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
               )}
-              onClick={() => ep("previous")}
+              onClick={() => callback("previous")}
             >
               <DoubleChevronUpIcon size={18} />
               <span>
@@ -263,13 +271,15 @@ export function createMessageHistory() {
           </div>
         ) : null}
         <ChatAvatarContainerView
-          showThinkingBlock={er}
+          showThinkingBlock={showThinkingBlock}
           messages={messages}
           loading={loading}
           deltaMessage={deltaMessage}
           expandAllActivityGroups={selectMode}
           visibleRange={visibleRange}
-          renderAvatar={selectMode ? null : (e) => renderAvatar(e || eh)}
+          renderAvatar={
+            selectMode ? null : (value4) => renderAvatar(value4 || options)
+          }
           contentWidth={contentWidth2}
           activityGroupClassName="-mx-2"
           lookupPluginByCallParam={lookupPluginByCallParam}
@@ -280,62 +290,62 @@ export function createMessageHistory() {
             suppressAvatar,
             streaming = false,
           }) => {
-            let E = streaming ? eh : message,
-              Q =
+            let message2 = streaming ? options : message,
+              matches =
                 streaming &&
                 "content" === renderOnly &&
-                hasTextContent(E) &&
-                E.content === em?.content;
+                hasTextContent(message2) &&
+                message2.content === entry?.content;
             if (index > visibleRange.end || index < visibleRange.start)
               return null;
-            let et = index === messages.length - 1,
-              en = "tm_multi_responses" === E.type,
-              uuid = E.uuid,
-              ec = ({
-                message: e,
+            let isLastMessageInThread = index === messages.length - 1,
+              matches2 = "tm_multi_responses" === message2.type,
+              uuid = message2.uuid,
+              renderMessage = ({
+                message: message3,
                 indexInGroup,
-                renderOnly: o,
+                renderOnly: renderOnly2,
                 showAvatar,
-                suppressAvatar: m,
+                suppressAvatar: suppressAvatar2,
                 isStreaming,
                 responseID,
               }) => {
-                let y =
-                    (e.inlineCharacterInfo
-                      ? findCharacterByID(e.inlineCharacterInfo?.id)
+                let value4 =
+                    (message3.inlineCharacterInfo
+                      ? findCharacterByID(message3.inlineCharacterInfo?.id)
                       : null) || character,
-                  C = ["thinking", "provider-tools"].includes(o);
+                  value6 = ["thinking", "provider-tools"].includes(renderOnly2);
                 return (
                   <ArtifactErrorBoundary>
                     <ConversationMessages
-                      onlyShowActions={en ? ex : void 0}
+                      onlyShowActions={matches2 ? value3 : void 0}
                       showAvatar={showAvatar}
-                      renderOnlyPart={o}
-                      showActions={!isStreaming && !C && void 0}
-                      invisibleAvatar={m}
+                      renderOnlyPart={renderOnly2}
+                      showActions={!isStreaming && !value6 && void 0}
+                      invisibleAvatar={suppressAvatar2}
                       index={index}
                       isEditting={!isStreaming && index === edittingIndex}
                       renderAvatar={renderAvatar}
                       modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
                       lookupPluginByCallParam={lookupPluginByCallParam}
                       functionInfo={
-                        e.function_call || "function" === e.role
+                        message3.function_call || "function" === message3.role
                           ? allPlugins.find(
-                              (t) =>
-                                t.id === e.function_call?.name ||
-                                t.id === e.name,
+                              (allPlugin) =>
+                                allPlugin.id === message3.function_call?.name ||
+                                allPlugin.id === message3.name,
                             )
                           : null
                       }
-                      message={e}
+                      message={message3}
                       onWebSearchSourcesClick={onWebSearchSourcesClick}
                       onDeleteMessage={onDeleteMessage}
                       onEditMessage={onEditMessage}
                       onForkChat={
-                        en
-                          ? (e, t) =>
-                              onForkChat(e, {
-                                ...t,
+                        matches2
+                          ? (value7, value8) =>
+                              onForkChat(value7, {
+                                ...value8,
                                 responseID,
                                 responseMessageIndex: indexInGroup,
                               })
@@ -343,38 +353,40 @@ export function createMessageHistory() {
                       }
                       defaultShowAudio={
                         !isStreaming &&
-                        !C &&
+                        !value6 &&
                         (showPlayButton ||
-                          (y?.isEnforceSpeechSettings &&
-                            y?.speechSettings?.autoSpeech))
+                          (value4?.isEnforceSpeechSettings &&
+                            value4?.speechSettings?.autoSpeech))
                       }
                       onSpeechSettingClick={
-                        y?.isEnforceSpeechSettings ? null : onSpeechSettingClick
+                        value4?.isEnforceSpeechSettings
+                          ? null
+                          : onSpeechSettingClick
                       }
-                      speechSettings={y?.speechSettings}
+                      speechSettings={value4?.speechSettings}
                       audioEnabled={audioEnabled}
                       fontSize={fontSize}
                       onPinMessage={onPinMessage}
-                      isPinned={e.isPinned}
+                      isPinned={message3.isPinned}
                       artifactsPinned={
-                        artifactsPinned && isHtmlOrMarkdownToolMessage(e)
+                        artifactsPinned && isHtmlOrMarkdownToolMessage(message3)
                       }
-                      onPinArtifact={eb}
+                      onPinArtifact={handlePinArtifact}
                       onArtifactSelect={selectArtifact}
-                      artifactVersion={artifactVersions.get(e.uuid)}
+                      artifactVersion={artifactVersions.get(message3.uuid)}
                       showPinArtifact={!isStreaming}
                       onShareArtifact={onShareArtifact}
                       onToolCallClick={onToolCallClick}
                       getToolResultMessage={getToolResultMessage}
                       contentWidth={contentWidth2}
                       onRegenerateMessage={
-                        en
+                        matches2
                           ? responseID
-                            ? (e) =>
+                            ? (value7) =>
                                 onRegenerateResponseMessage({
                                   messageUUID: uuid,
                                   responseID,
-                                  responseMessageUUID: e.uuid,
+                                  responseMessageUUID: value7.uuid,
                                 })
                             : void 0
                           : onRegenerateMessage
@@ -383,33 +395,33 @@ export function createMessageHistory() {
                       disabled={!isStreaming && loading}
                       showKnowledgeBaseResults={showKnowledgeBaseResults}
                       showOpenInCodePen={showOpenInCodePen}
-                      showThinkingBlock={er}
+                      showThinkingBlock={showThinkingBlock}
                       showContextSummary={isChatFeatureEnabled(
                         "showContextSummary",
                         chatFeatures,
                       )}
                       changeExcludeContextStatus={onExcludeFromContext}
                       selectMode={!isStreaming && selectMode}
-                      responseSelected={selectedMessageUUIDs.has(e.uuid)}
-                      onResponseSelected={eg}
+                      responseSelected={selectedMessageUUIDs.has(message3.uuid)}
+                      onResponseSelected={handleResponseSelected}
                       onToggleSelectMode={onToggleSelectMode}
                     />
                   </ArtifactErrorBoundary>
                 );
               },
-              ep = () => {
-                let e;
+              callback2 = () => {
+                let isMissing;
                 return (
                   <div
                     data-element-id={streaming ? "streaming-block" : void 0}
                     className={(0, Classnames.default)(
                       "-mx-2 rounded-lg",
-                      Q ? "opacity-0" : "",
+                      matches ? "opacity-0" : "",
                       edittingIndex > -1 && index > edittingIndex
                         ? "opacity-50"
                         : "",
                       `message-index-${index}`,
-                      `message-id-${E.uuid}`,
+                      `message-id-${message2.uuid}`,
                     )}
                     id={
                       index === highlightedMessageIndex
@@ -418,19 +430,19 @@ export function createMessageHistory() {
                     }
                     key={void 0}
                   >
-                    {en ? (
+                    {matches2 ? (
                       <MultiResponseGroup
                         searchMatchedResponseID={
                           index === highlightedMessageIndex
                             ? matchedResponseID
                             : void 0
                         }
-                        showThinkingBlock={er}
+                        showThinkingBlock={showThinkingBlock}
                         lookupPluginByCallParam={lookupPluginByCallParam}
                         getGenerator={getGeneratorByResponseID}
                         getModelInfo={getModelInfo}
                         availableModels={installedModels}
-                        message={E}
+                        message={message2}
                         onSetPrimaryResponse={setPrimaryResponse}
                         onDeleteResponseItem={onDeleteResponseItem}
                         onAddFinalizeResponseClicked={
@@ -444,21 +456,23 @@ export function createMessageHistory() {
                         onResponseReplied={onResponseReplied}
                         onShowResponseInfo={onShowResponseInfo}
                         showMultiResponseInfo={showMultiResponseInfo}
-                        isLastMessageInThread={et}
-                        renderMessage={ec}
+                        isLastMessageInThread={isLastMessageInThread}
+                        renderMessage={renderMessage}
                         renderAvatar={renderAvatar}
                       />
                     ) : (
-                      ec({
-                        message: E,
+                      renderMessage({
+                        message: message2,
                         renderOnly,
                         suppressAvatar,
                         isStreaming: streaming,
                       })
                     )}
                     {streaming && "content" === renderOnly
-                      ? ((e = !!(eu?.tool_calls?.length || eu?.function_call)),
-                        loading && hasTextContent(eu) && !e ? (
+                      ? ((isMissing = !!(
+                          value2?.tool_calls?.length || value2?.function_call
+                        )),
+                        loading && hasTextContent(value2) && !isMissing ? (
                           <div
                             className="mx-auto mt-4"
                             style={{
@@ -480,18 +494,18 @@ export function createMessageHistory() {
               messages.length < 100 ||
               Math.min(visibleRange.end, messages.length) - visibleRange.start <
                 100 ||
-              0 === ei ? (
-              ep()
+              0 === int ? (
+              callback2()
             ) : (
               <ForceRenderView
                 forceRender={
                   index === highlightedMessageIndex ||
-                  E.isPinned ||
-                  E.uuid === ed
+                  message2.isPinned ||
+                  message2.uuid === state
                 }
                 key={index}
               >
-                {ep()}
+                {callback2()}
               </ForceRenderView>
             );
           }}
@@ -510,14 +524,14 @@ export function createMessageHistory() {
                 "antialiased text-center text-sm font-semibold leading-5",
                 "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
               )}
-              onClick={() => ep("next")}
+              onClick={() => callback("next")}
             >
               <DoubleChevronDownIcon size={18} />
               <span>
                 <Trans
                   id="71j7aG"
                   values={{
-                    count: ev,
+                    count: amount,
                   }}
                 />
               </span>

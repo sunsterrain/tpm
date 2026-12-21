@@ -12,7 +12,7 @@ import { SearchInput } from "../ui/SearchInput.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import {
-  eE,
+  messageFWsBTs2,
   SortDescendingIcon,
   Dragging2,
   ShowCustomParamsIndicatorShowLimitsIndicatorView,
@@ -32,6 +32,11 @@ import {
 } from "@dnd-kit/sortable";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Column4 } from "../components/layout/Column.jsx";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { MenuRowButton } from "../components/buttons/MenuButtons.jsx";
+import { Row2, RowEnd2 } from "../components/layout/Row.jsx";
+import { ModelsListModelSelectButton } from "../components/layout/ModelsListModelSelectButton.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -50,76 +55,90 @@ export function ModelList({
   modelsWithLimits = [],
   showModelSettingIndicators = true,
 }) {
-  let { i18n, _: N } = useLingui(),
-    [S, A] = React.useState(false),
-    [M, O] = React.useState(""),
-    [I, T] = React.useState(false),
-    [D, P] = React.useState(new Set()),
-    [E, L] = React.useState(false),
-    [U, K] = React.useState(null),
-    [_, R] = React.useState(false),
-    z = React.useMemo(() => allModels.map((e) => e.id), [S]),
-    B = allModels.filter((e) => !e.source && !e.system),
-    W = React.useMemo(() => {
-      if (I) return filterByTitleSearch(B, M);
-      if (S) {
-        let t = allModels.filter((e) => e.installed);
-        U && t.sort((e, t) => U.indexOf(e.id) - U.indexOf(t.id));
-        return t;
+  let { i18n, _: _10 } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [value, setValue] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    [state, setState] = React.useState(new Set()),
+    [flag3, setFlag3] = React.useState(false),
+    [state2, setState2] = React.useState(null),
+    [_, callback] = React.useState(false),
+    value2 = React.useMemo(
+      () => allModels.map((allModel) => allModel.id),
+      [flag],
+    ),
+    filtered = allModels.filter(
+      (allModel) => !allModel.source && !allModel.system,
+    ),
+    items = React.useMemo(() => {
+      if (flag2) return filterByTitleSearch(filtered, value);
+      if (flag) {
+        let filtered2 = allModels.filter((allModel) => allModel.installed);
+        state2 &&
+          filtered2.sort(
+            (left, right) => state2.indexOf(left.id) - state2.indexOf(right.id),
+          );
+        return filtered2;
       }
       return filterByTitleSearch(
-        [...allModels].sort((e, t) => z.indexOf(e.id) - z.indexOf(t.id)),
-        M,
+        [...allModels].sort(
+          (left, right) => value2.indexOf(left.id) - value2.indexOf(right.id),
+        ),
+        value,
       );
-    }, [allModels, M, I, B, S, U, z]);
+    }, [allModels, value, flag2, filtered, flag, state2, value2]);
   React.useEffect(() => {
-    let e;
-    if (E) {
-      e = setTimeout(() => {
-        L(false);
+    let setTimeoutResult;
+    if (flag3) {
+      setTimeoutResult = setTimeout(() => {
+        setFlag3(false);
       }, 2e3);
       return () => {
-        clearTimeout(e);
+        clearTimeout(setTimeoutResult);
       };
     }
-  }, [E]);
-  let size = D.size,
-    H = async () => {
-      R(true);
+  }, [flag3]);
+  let size = state.size,
+    callback2 = async () => {
+      callback(true);
       try {
-        await onDeleteModels([...D]);
-        P(new Set());
-        T(false);
-        O("");
+        await onDeleteModels([...state]);
+        setState(new Set());
+        setFlag2(false);
+        setValue("");
       } catch (error) {
-        toast.error(i18n._(eE));
+        toast.error(i18n._(messageFWsBTs2));
         console.error("Error while deleting models", error);
       } finally {
-        R(false);
+        callback(false);
       }
     },
-    V = !S,
-    J = React.useMemo(
+    isMissing = !flag,
+    value3 = React.useMemo(
       () => (Array.isArray(defaultModel) ? defaultModel : [defaultModel]),
       [defaultModel],
     );
   return (
     <div className="w-full flex flex-col h-full max-h-full gap-4">
-      {S ? (
+      {flag ? (
         <div className=" flex items-stretch justify-end gap-2">
           <ThemedButton
             data-element-id="models-list-sort-by-name-button"
             onClick={() => {
-              K(
+              setState2(
                 allModels
-                  .filter((e) => e.installed)
-                  .sort((e, t) =>
-                    (e.title || "").localeCompare(t.title || "", void 0, {
-                      numeric: true,
-                      sensitivity: "base",
-                    }),
+                  .filter((allModel) => allModel.installed)
+                  .sort((left, right) =>
+                    (left.title || "").localeCompare(
+                      right.title || "",
+                      void 0,
+                      {
+                        numeric: true,
+                        sensitivity: "base",
+                      },
+                    ),
                   )
-                  .map((e) => e.id),
+                  .map((item) => item.id),
               );
             }}
             theme="light-slate"
@@ -133,14 +152,14 @@ export function ModelList({
           <ConfirmationButton
             data-element-id="models-list-sort-reset-button"
             onConfirmed={() => {
-              K(null);
-              A(false);
+              setState2(null);
+              setFlag(false);
             }}
             className="antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
             confirmText={() => (
               <span
                 data-tooltip-id="global"
-                data-tooltip-content={N({
+                data-tooltip-content={_10({
                   id: "GdhD7H",
                 })}
               >
@@ -153,9 +172,9 @@ export function ModelList({
           <ThemedButton
             data-element-id="models-list-sort-save-button"
             onClick={async () => {
-              U && (await onUpdateInstalledModelsOrder(U));
-              K(null);
-              A(false);
+              state2 && (await onUpdateInstalledModelsOrder(state2));
+              setState2(null);
+              setFlag(false);
             }}
             theme="slate"
             size="size10"
@@ -164,21 +183,21 @@ export function ModelList({
           </ThemedButton>
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <Column4>
           <div className="flex items-center justify-center gap-1">
             <SearchInput
               data-element-id="models-list-search-input"
               type="search"
-              placeholder={N({
+              placeholder={_10({
                 id: "YIix5Y",
               })}
               containerClassName="w-full"
-              value={M}
+              value={value}
               autoComplete="off"
-              onChange={(e) => O(e.target.value)}
+              onChange={(event) => setValue(event.target.value)}
               disabled={updateModelSettingLoading}
             />
-            {M || !showMoreActionButtons ? null : (
+            {value || !showMoreActionButtons ? null : (
               <Menu
                 data-element-id="models-list-more-actions-menu"
                 as="div"
@@ -194,9 +213,9 @@ export function ModelList({
                       )}
                       disabled={updateModelSettingLoading}
                     >
-                      <span className="sr-only">
+                      <ScreenReaderOnly>
                         <Trans id="aR3Jrq" />
-                      </span>
+                      </ScreenReaderOnly>
                       <MoreVerticalIcon className="w-5 h-5 shrink-0" />
                     </MenuButton>
                     <MenuItems
@@ -205,35 +224,33 @@ export function ModelList({
                       className="rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
                     >
                       <MenuItem>
-                        <button
+                        <MenuRowButton
                           data-element-id="models-list-reorder-menu-item"
                           onClick={() => {
-                            A(true);
-                            O("");
+                            setFlag(true);
+                            setValue("");
                           }}
-                          className="disabled:hover:bg-transparent disabled:text-neutral-400 dark:disabled:text-neutral-500 w-full rounded-lg text-slate-900 px-4 py-2 text-base flex items-center justify-start gap-2 hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                         >
                           <SortDescendingIcon className="w-5 h-5" />
                           <span className="whitespace-nowrap">
                             <Trans id="toJdZA" />
                           </span>
-                        </button>
+                        </MenuRowButton>
                       </MenuItem>
                       <MenuItem>
-                        <button
+                        <MenuRowButton
                           data-element-id="models-list-bulk-select-menu-item"
                           onClick={() => {
-                            T(true);
-                            P(new Set());
+                            setFlag2(true);
+                            setState(new Set());
                           }}
-                          className="disabled:hover:bg-transparent disabled:text-neutral-400 dark:disabled:text-neutral-500 w-full rounded-lg text-slate-900 px-4 py-2 text-base flex items-center justify-start gap-2 hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
-                          disabled={!B.length}
+                          disabled={!filtered.length}
                         >
                           <ListLayoutIcon className="w-5 h-5" />
                           <span className="whitespace-nowrap">
                             <Trans id="knMzjB" />
                           </span>
-                        </button>
+                        </MenuRowButton>
                       </MenuItem>
                     </MenuItems>
                   </ReactJsxRuntime.Fragment>
@@ -241,15 +258,15 @@ export function ModelList({
               </Menu>
             )}
           </div>
-          {I ? (
-            <div className="flex items-center justify-end gap-2">
+          {flag2 ? (
+            <RowEnd2>
               <LabeledCheckbox
                 data-element-id="models-list-select-all-checkbox"
-                checked={size === W.length}
-                onChange={(e) => {
-                  e.target.checked
-                    ? P(new Set(W.map((e) => e.id)))
-                    : P(new Set());
+                checked={size === items.length}
+                onChange={(event) => {
+                  event.target.checked
+                    ? setState(new Set(items.map((item) => item.id)))
+                    : setState(new Set());
                 }}
                 disabled={_}
               />
@@ -284,17 +301,17 @@ export function ModelList({
                     {({ focus }) => (
                       <button
                         data-element-id="models-list-bulk-delete-menu-item"
-                        onClickCapture={(e) => {
-                          if (E) H();
+                        onClickCapture={(event) => {
+                          if (flag3) callback2();
                           else {
-                            e.stopPropagation();
-                            L(true);
+                            event.stopPropagation();
+                            setFlag3(true);
                           }
                         }}
                         className={joinClassNames(
                           "disabled:opacity-50 transition-colors p-2 hover:bg-red-600 text-red-600 active:bg-red-600/25 rounded-lg flex items-center gap-2",
                           focus ? "bg-red-600 text-white" : "text-red-500",
-                          E && "!bg-red-500 text-white",
+                          flag3 && "!bg-red-500 text-white",
                         )}
                         disabled={_}
                       >
@@ -302,7 +319,11 @@ export function ModelList({
                           <TrashIcon className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <span>
-                          {E ? <Trans id="Aqw8Kb" /> : <Trans id="cnGeoo" />}
+                          {flag3 ? (
+                            <Trans id="Aqw8Kb" />
+                          ) : (
+                            <Trans id="cnGeoo" />
+                          )}
                         </span>
                       </button>
                     )}
@@ -312,67 +333,70 @@ export function ModelList({
               <SidebarThemedIconButton
                 data-element-id="models-list-bulk-action-close-button"
                 onClick={() => {
-                  T(false);
-                  P(new Set());
+                  setFlag2(false);
+                  setState(new Set());
                 }}
                 icon={CloseIcon}
                 followSidebarTheme={false}
                 disabled={_}
               />
-            </div>
+            </RowEnd2>
           ) : null}
-        </div>
+        </Column4>
       )}
-      {M && 0 === W.length ? (
+      {value && 0 === items.length ? (
         <div className="text-sm my-4 antialiased text-center text-slate-600 dark:text-slate-400">
           <Trans id="N89cp7" />
           {' "'}
-          {M}"
+          {value}"
         </div>
       ) : null}
-      {W.length > 0 ? (
+      {items.length > 0 ? (
         <p className="text-slate-600 dark:text-slate-400 text-xs antialiased -mb-1">
-          <Trans id="g7jwTg" /> {W.length} <Trans id="BwJKBw" />{" "}
+          <Trans id="g7jwTg" /> {items.length} <Trans id="BwJKBw" />{" "}
           {allModels.length} <Trans id="1SZ1vp" />
         </p>
       ) : null}
       <Dragging2.f
         onDragEnd={({ active, over }) => {
-          let s = W.map((e) => e.id),
-            a = s.findIndex((t) => t === active.id),
-            l = s.findIndex((e) => e === over.id);
-          K(arrayMove(s, a, l));
+          let mapped = items.map((item) => item.id),
+            index = mapped.findIndex((item) => item === active.id),
+            index2 = mapped.findIndex((item) => item === over.id);
+          setState2(arrayMove(mapped, index, index2));
         }}
       >
-        <SortableContext items={W} strategy={verticalListSortingStrategy}>
+        <SortableContext items={items} strategy={verticalListSortingStrategy}>
           <div
             className={joinClassNames(
               "flex-grow min-h-0 overflow-y-auto custom-scrollbar",
               className,
-              S ? "space-y-2" : "",
+              flag ? "space-y-2" : "",
             )}
           >
             <div
               data-element-id="models-list-list"
               className={joinClassNames(
-                S ? "gap-2" : " gap-1",
+                flag ? "gap-2" : " gap-1",
                 "w-full flex flex-col",
                 modelListClassName,
               )}
             >
-              {W.map((e) => {
-                let l = modelsWithCustomParams.includes(e.id),
-                  i = modelsWithLimits.includes(e.id),
-                  d = Date.now() - new Date(e.releaseDate).getTime() <= 6048e5;
+              {items.map((item) => {
+                let showCustomParamsIndicator = modelsWithCustomParams.includes(
+                    item.id,
+                  ),
+                  showLimitsIndicator = modelsWithLimits.includes(item.id),
+                  matches =
+                    Date.now() - new Date(item.releaseDate).getTime() <= 6048e5;
                 return (
                   <SortableItem
-                    id={e.id}
+                    id={item.id}
                     customHandlePosition={true}
-                    key={e.id}
+                    key={item.id}
                   >
                     {({ listeners, attributes }) => (
                       <div
-                        {...(S
+                        {...(flag
                           ? {
                               ...listeners,
                               ...attributes,
@@ -382,49 +406,49 @@ export function ModelList({
                         <LazyRenderContainer minHeight={56}>
                           <div
                             data-element-id="models-list-model-item"
-                            data-element-key={e.id}
+                            data-element-key={item.id}
                             className={joinClassNames(
                               "relative flex items-center gap-4 transition-all px-2 py-1 rounded-xl",
                               itemClassName,
-                              I
-                                ? D.has(e.id)
+                              flag2
+                                ? state.has(item.id)
                                   ? "bg-slate-900/20 dark:bg-white/20"
                                   : "hover:bg-gray-100 text-gray-900 dark:text-white dark:hover:bg-zinc-900"
-                                : S
+                                : flag
                                   ? "shadow-sm border border-slate-200 dark:border-slate-700 cursor-grab"
-                                  : selectedModelID === e.id
+                                  : selectedModelID === item.id
                                     ? "bg-slate-900/20 dark:bg-white/20"
                                     : " hover:bg-slate-900/10 dark:hover:bg-white/20",
                             )}
                           >
-                            {I ? (
+                            {flag2 ? (
                               <LabeledCheckbox
                                 data-element-id="models-list-model-checkbox"
-                                id={`checkbox-${e.id}`}
+                                id={`checkbox-${item.id}`}
                                 type="checkbox"
-                                checked={D.has(e.id)}
+                                checked={state.has(item.id)}
                                 containerClassName="relative z-10"
                                 onChange={() => {
-                                  P((t) => {
-                                    let s = new Set(t);
-                                    t.has(e.id) ? s.delete(e.id) : s.add(e.id);
-                                    return s;
+                                  setState((previousState) => {
+                                    let set = new Set(previousState);
+                                    previousState.has(item.id)
+                                      ? set.delete(item.id)
+                                      : set.add(item.id);
+                                    return set;
                                   });
                                 }}
                               />
                             ) : null}
-                            <div
-                              data-element-id="models-list-model-select-button"
+                            <ModelsListModelSelectButton
                               role="button"
                               onClick={() => {
-                                V && !I && onModelSelected(e);
+                                isMissing && !flag2 && onModelSelected(item);
                               }}
-                              className="antialiased py-2 -my-1 relative z-10 min-w-0 w-full"
                             >
-                              <div className="flex items-center gap-2">
+                              <Row2>
                                 <ModelAndProviderIcons
-                                  model={e.id}
-                                  defaultURL={e.iconUrl}
+                                  model={item.id}
+                                  defaultURL={item.iconUrl}
                                   size="rounded-small"
                                 />
                                 <div
@@ -434,21 +458,21 @@ export function ModelList({
                                 >
                                   <div className="flex items-start gap-1">
                                     <span
-                                      title={e.title}
+                                      title={item.title}
                                       className="min-w-0 line-clamp-2 break-words text-sm font-semibold text-slate-900 dark:text-white transition-colors"
                                     >
-                                      {e.title}
+                                      {item.title}
                                     </span>
-                                    {d ? (
+                                    {matches ? (
                                       <span className="shrink-0 leading-5 text-xs font-semibold text-green-500">
                                         <Trans id="p6NueD" />
                                       </span>
                                     ) : null}
-                                    {J.includes(e.id) ? (
+                                    {value3.includes(item.id) ? (
                                       <span
                                         className="mt-0.5 shrink-0 p-0.5 text-white bg-green-600 dark:bg-green-500 rounded-full flex items-center justify-center"
                                         data-tooltip-id="global"
-                                        data-tooltip-content={N({
+                                        data-tooltip-content={_10({
                                           id: "OtTlfU",
                                         })}
                                       >
@@ -456,50 +480,57 @@ export function ModelList({
                                       </span>
                                     ) : null}
                                   </div>
-                                  <div className="flex items-center gap-2">
-                                    <ModelCapabilityIndicators modelInfo={e} />
+                                  <Row2>
+                                    <ModelCapabilityIndicators
+                                      modelInfo={item}
+                                    />
                                     {showModelSettingIndicators ? (
                                       <ShowCustomParamsIndicatorShowLimitsIndicatorView
-                                        showCustomParamsIndicator={l}
-                                        showLimitsIndicator={i}
+                                        showCustomParamsIndicator={
+                                          showCustomParamsIndicator
+                                        }
+                                        showLimitsIndicator={
+                                          showLimitsIndicator
+                                        }
                                       />
                                     ) : null}
-                                  </div>
+                                  </Row2>
                                 </div>
-                              </div>
-                            </div>
+                              </Row2>
+                            </ModelsListModelSelectButton>
                             <div
                               className={joinClassNames(
                                 "ms-auto flex items-center space-x-2 relative",
-                                I ? "pointer-events-none" : "",
+                                flag2 ? "pointer-events-none" : "",
                               )}
                             >
-                              {S ? (
+                              {flag ? (
                                 <Dragging.f className="w-5 h-5" />
                               ) : showToggleInstalled ? (
                                 <ConfigurableToggleSwitch
                                   data-element-id="models-list-model-installed-toggle"
-                                  enabled={e.installed}
+                                  enabled={item.installed}
                                   setEnabled={() => {
-                                    e.installed
+                                    item.installed
                                       ? onToggleModelInstalled({
-                                          modelID: e.id,
+                                          modelID: item.id,
                                           enabled: false,
                                         })
                                       : onToggleModelInstalled({
-                                          modelID: e.id,
+                                          modelID: item.id,
                                           enabled: true,
                                         });
                                   }}
                                   locked={
-                                    I ||
+                                    flag2 ||
                                     updateModelSettingLoading ||
-                                    (J.includes(e?.id) && e.installed)
+                                    (value3.includes(item?.id) &&
+                                      item.installed)
                                   }
                                   data-tooltip-id="global"
                                   data-tooltip-content={
-                                    J.includes(e?.id) && e.installed
-                                      ? N({
+                                    value3.includes(item?.id) && item.installed
+                                      ? _10({
                                           id: "t620--",
                                         })
                                       : null

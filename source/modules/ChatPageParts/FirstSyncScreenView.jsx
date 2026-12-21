@@ -11,32 +11,34 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { InitialSync } from "./InitialSync.jsx";
+import { OrgFirstSyncLogoutButton } from "../components/buttons/OrgFirstSyncLogoutButton.jsx";
 export function FirstSyncScreenView({ open }) {
   let { user, logout } = useHostedUser(),
     { syncStatus } = useSession(),
-    n = "error" === syncStatus,
-    i = user?.email,
+    matches = "error" === syncStatus,
+    email = user?.email,
     spanRef = React.useRef(null);
   React.useEffect(() => {
     if (!open) return;
-    let t = [...document.body.children].find((e) =>
-      e.contains(spanRef.current),
+    let found = [...document.body.children].find((item) =>
+      item.contains(spanRef.current),
     );
-    if (t && !t.inert) {
-      t.inert = true;
+    if (found && !found.inert) {
+      found.inert = true;
       return () => {
-        t.inert = false;
+        found.inert = false;
       };
     }
   }, [open]);
   React.useEffect(() => {
     if (!open) return;
-    let t = (e) => {
-      (e.ctrlKey || e.metaKey || e.altKey) && e.stopImmediatePropagation();
+    let handleKeydown = (event) => {
+      (event.ctrlKey || event.metaKey || event.altKey) &&
+        event.stopImmediatePropagation();
     };
-    window.addEventListener("keydown", t, true);
+    window.addEventListener("keydown", handleKeydown, true);
     return () => {
-      window.removeEventListener("keydown", t, true);
+      window.removeEventListener("keydown", handleKeydown, true);
     };
   }, [open]);
   return (
@@ -71,26 +73,24 @@ export function FirstSyncScreenView({ open }) {
                     active={open}
                     failedHint={<Trans id="UGe6Kl" />}
                     footer={
-                      i || n ? (
+                      email || matches ? (
                         <div className="mt-8 border-t border-gray-100 pt-4 text-center text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                          {i ? (
+                          {email ? (
                             <Trans
                               id="fLuooo"
                               values={{
-                                signedInEmail: i,
+                                signedInEmail: email,
                               }}
                             />
                           ) : null}
-                          {i && n ? " · " : null}
-                          {n ? (
-                            <button
-                              data-element-id="org-first-sync-logout-button"
+                          {email && matches ? " · " : null}
+                          {matches ? (
+                            <OrgFirstSyncLogoutButton
                               type="button"
                               onClick={logout}
-                              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
                             >
                               <Trans id="FgAxTj" />
-                            </button>
+                            </OrgFirstSyncLogoutButton>
                           ) : null}
                         </div>
                       ) : null

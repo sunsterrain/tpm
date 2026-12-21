@@ -1,12 +1,14 @@
 import { Highlight } from "../Plugins.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { PillButton } from "../components/buttons/PrimaryButtons.jsx";
 export function PluginsShareJsonCopyButtonView({ plugin }) {
-  let { _: a } = useLingui(),
-    [l, i] = React.useState(!1),
-    r = () => {
-      let { system, org, isServerPlugin, deletedAt, syncedAt, ...n } = plugin;
-      return JSON.stringify(n, null, 4);
+  let { _: _ } = useLingui(),
+    [state, setState] = React.useState(!1),
+    callback = () => {
+      let { system, org, isServerPlugin, deletedAt, syncedAt, ...value } =
+        plugin;
+      return JSON.stringify(value, null, 4);
     };
   return plugin ? (
     <div>
@@ -14,19 +16,18 @@ export function PluginsShareJsonCopyButtonView({ plugin }) {
         <Trans id="zTGSja" />
       </div>
       <div className="text-center space-x-2">
-        <button
+        <PillButton
           data-element-id="plugins-share-json-copy-button"
           onClick={() => {
-            navigator.clipboard.writeText(r());
-            i(!0);
+            navigator.clipboard.writeText(callback());
+            setState(!0);
             setTimeout(() => {
-              i(!1);
+              setState(!1);
             }, 2e3);
           }}
-          className="rounded-full bg-white py-1 px-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
         >
-          {a(
-            l
+          {_(
+            state
               ? {
                   id: "PiH3UR",
                 }
@@ -34,24 +35,24 @@ export function PluginsShareJsonCopyButtonView({ plugin }) {
                   id: "EXTouI",
                 },
           )}
-        </button>
-        <button
+        </PillButton>
+        <PillButton
           data-element-id="plugins-share-json-download-button"
           onClick={() => {
-            let t = window.document.createElement("a");
-            t.setAttribute(
+            let element = window.document.createElement("a");
+            element.setAttribute(
               "href",
-              "data:application/json;charset=utf-8," + encodeURIComponent(r()),
+              "data:application/json;charset=utf-8," +
+                encodeURIComponent(callback()),
             );
-            t.setAttribute("download", `plugin-${plugin.uuid}.json`);
-            t.click();
+            element.setAttribute("download", `plugin-${plugin.uuid}.json`);
+            element.click();
           }}
-          className="rounded-full bg-white py-1 px-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
         >
           <Trans id="egdeNe" />
-        </button>
+        </PillButton>
       </div>
-      <Highlight.U language="json">{r()}</Highlight.U>
+      <Highlight.U language="json">{callback()}</Highlight.U>
     </div>
   ) : null;
 }

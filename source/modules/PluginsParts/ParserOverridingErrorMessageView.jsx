@@ -9,21 +9,21 @@ export const ParserOverridingErrorMessageView = ({
   overridingErrorMessage,
 }) => {
   let { i18n } = useLingui(),
-    r = DebouncedValueHook(value, 300),
-    [d, o] = React.useState("");
+    DebouncedValueHookResult = DebouncedValueHook(value, 300),
+    [text, setText] = React.useState("");
   return (React.useEffect(() => {
     try {
-      o("");
-      r && parser(r);
+      setText("");
+      DebouncedValueHookResult && parser(DebouncedValueHookResult);
     } catch (error) {
-      o(overridingErrorMessage || error.message);
+      setText(overridingErrorMessage || error.message);
     }
-  }, [r]),
-  d) ? (
+  }, [DebouncedValueHookResult]),
+  text) ? (
     <div className="text-red-500 text-sm mt-1">
       {handleI18nMessage({
         i18n,
-        message: d,
+        message: text,
       })}
     </div>
   ) : null;

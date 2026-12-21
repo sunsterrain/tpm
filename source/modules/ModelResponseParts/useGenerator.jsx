@@ -20,26 +20,30 @@ import { useFileUploader } from "./useFileUploader.jsx";
 import * as ReactBinding from "react";
 import { runPlugin } from "./runPlugin.jsx";
 export const useGenerator = () => {
-  let o = useServerHostConfig(),
-    s = useChatRuntimeContext(),
+  let serverHostConfig = useServerHostConfig(),
+    chatRuntimeContext = useChatRuntimeContext(),
     { getModelInfo, allModels } = InstalledModelsHook(),
     { uploadFileToCurrentUserStorage } = useFileUploader(),
     { getProviderWithSettingsByID } = ProviderSettingsHook(),
-    [p] = InstalledPluginsHook(),
-    m = (0, ReactBinding.useMemo)(() => o.managed && !o.allowUserAPIKey, [o]),
-    h = (0, ReactBinding.useCallback)(
+    [items] = InstalledPluginsHook(),
+    value = (0, ReactBinding.useMemo)(
+      () => serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
+      [serverHostConfig],
+    ),
+    callback = (0, ReactBinding.useCallback)(
       ({
         chatID,
         plugins = [],
         pluginsUserSettings = {},
         getChatAttachmentRegistry,
         saveChatAttachments,
-        getProviderWithSettingsByID: f = getProviderWithSettingsByID,
+        getProviderWithSettingsByID:
+          getProviderWithSettingsByID2 = getProviderWithSettingsByID,
       } = {}) => {
-        let y = (0, undefinedBinding14.f)();
-        return m
+        let value2 = (0, undefinedBinding14.f)();
+        return value
           ? new RemoteModelResponseGenerator({
-              id: y,
+              id: value2,
               getChatAttachmentRegistry,
               saveChatAttachments,
               ...(plugins.length
@@ -56,28 +60,31 @@ export const useGenerator = () => {
               },
             })
           : new ModelResponseGenerator({
-              id: y,
+              id: value2,
               getChatAttachmentRegistry,
               saveChatAttachments,
               getSystemPrompt: () => "",
-              getModelByID: (o) => getModelInfo(o),
-              getProviderWithSettingsByID: (s) =>
-                f(s, {
-                  chatID: chatID || y,
+              getModelByID: (value3) => getModelInfo(value3),
+              getProviderWithSettingsByID: (value3) =>
+                getProviderWithSettingsByID2(value3, {
+                  chatID: chatID || value2,
                 }),
               getContextSummarySettings: async () => ({
                 enabled: false,
               }),
-              getPluginByUUID: (o) =>
-                plugins.find((s) => s.uuid === o) ||
-                p.find((s) => s.uuid === o && (0, undefinedBinding15.Z)(s)),
+              getPluginByUUID: (value3) =>
+                plugins.find((plugin) => plugin.uuid === value3) ||
+                items.find(
+                  (item) =>
+                    item.uuid === value3 && (0, undefinedBinding15.Z)(item),
+                ),
               loadSkillResource: loadSkillResourceFromLocalBlob,
               ...(plugins.length
                 ? {
-                    getPluginByFunctionName: (o) =>
-                      plugins.find((s) => s.id === o),
-                    getPluginSettingValuesByUUID: (o) =>
-                      pluginsUserSettings[o] || {},
+                    getPluginByFunctionName: (value3) =>
+                      plugins.find((plugin) => plugin.id === value3),
+                    getPluginSettingValuesByUUID: (value3) =>
+                      pluginsUserSettings[value3] || {},
                     pluginRunner: {
                       runPlugin,
                     },
@@ -91,32 +98,35 @@ export const useGenerator = () => {
       },
       [
         getModelInfo,
-        p,
-        m,
+        items,
+        value,
         uploadFileToCurrentUserStorage,
         getProviderWithSettingsByID,
       ],
     ),
-    g = (0, ReactBinding.useCallback)(
+    value4 = (0, ReactBinding.useCallback)(
       async ({ modelID, messages, onGeneratorCreated }) => {
-        let u = h();
-        onGeneratorCreated?.(u);
-        return await u.getFirstResponseMessage({
+        let callbackResult = callback();
+        onGeneratorCreated?.(callbackResult);
+        return await callbackResult.getFirstResponseMessage({
           model: modelID,
           historyMessages: messages,
         });
       },
-      [h],
+      [callback],
     );
   return {
     availableModels: (0, ReactBinding.useMemo)(
       () =>
-        s.isAdminPanel
-          ? [...undefinedBinding24.Q, ...(s.serverOrg?.systemModels || [])]
-          : allModels.filter((o) => o.installed),
-      [allModels, s],
+        chatRuntimeContext.isAdminPanel
+          ? [
+              ...undefinedBinding24.Q,
+              ...(chatRuntimeContext.serverOrg?.systemModels || []),
+            ]
+          : allModels.filter((allModel) => allModel.installed),
+      [allModels, chatRuntimeContext],
     ),
-    getSimpleCompletion: g,
-    createGenerator: h,
+    getSimpleCompletion: value4,
+    createGenerator: callback,
   };
 };

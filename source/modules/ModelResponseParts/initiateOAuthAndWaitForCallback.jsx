@@ -1,45 +1,45 @@
 import { getOAuthStorageKey } from "../ModelResponse.jsx";
 export const initiateOAuthAndWaitForCallback = async (
-  o,
+  url,
   { pollInterval = 500, timeout = 3e5 } = {},
 ) => {
-  let u;
+  let value;
   try {
-    if (!(u = new URL(o).searchParams.get("state")))
+    if (!(value = new URL(url).searchParams.get("state")))
       throw Error("State parameter not found in authURL");
   } catch (error2) {
     throw Error(`Invalid authURL: ${error2.message}`);
   }
-  let c = getOAuthStorageKey(u);
-  localStorage.removeItem(c);
+  let oAuthStorageKey = getOAuthStorageKey(value);
+  localStorage.removeItem(oAuthStorageKey);
   if (
     !window.open(
-      o,
+      url,
       "oauth_popup",
       `width=800,height=800,left=${window.screen.width / 2 - 400},top=${window.screen.height / 2 - 300}`,
     )
   )
     throw Error("Popup blocked. Please allow popups for this site.");
-  let d = Date.now();
-  return new Promise((o, u) => {
-    let p = setInterval(() => {
-      if (Date.now() - d > timeout) {
-        clearInterval(p);
-        localStorage.removeItem(c);
-        u(Error("OAuth flow timed out"));
+  let now = Date.now();
+  return new Promise((resolve, reject) => {
+    let setIntervalResult = setInterval(() => {
+      if (Date.now() - now > timeout) {
+        clearInterval(setIntervalResult);
+        localStorage.removeItem(oAuthStorageKey);
+        reject(Error("OAuth flow timed out"));
         return;
       }
-      let s = localStorage.getItem(c);
-      if (s)
+      let storedValue = localStorage.getItem(oAuthStorageKey);
+      if (storedValue)
         try {
-          let l = JSON.parse(s);
-          clearInterval(p);
-          localStorage.removeItem(c);
-          o(l);
+          let parsed = JSON.parse(storedValue);
+          clearInterval(setIntervalResult);
+          localStorage.removeItem(oAuthStorageKey);
+          resolve(parsed);
         } catch (error2) {
-          clearInterval(p);
-          localStorage.removeItem(c);
-          u(Error(`Failed to parse callback data: ${error2.message}`));
+          clearInterval(setIntervalResult);
+          localStorage.removeItem(oAuthStorageKey);
+          reject(Error(`Failed to parse callback data: ${error2.message}`));
         }
     }, pollInterval);
   });

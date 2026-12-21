@@ -9,12 +9,12 @@ import {
 } from "../state/PublicNetworkAddressValidation.jsx";
 let PresignedResourceFetchApi;
 ProcessImport;
-let n = {
+let options = {
     "Cache-Control": "no-cache",
   },
-  i = false,
-  o = (t) => {
-    let uRL = new URL(t);
+  flag = false,
+  callback = (url) => {
+    let uRL = new URL(url);
     uRL.searchParams.delete("presign_token");
     return "file-blob-" + uRL.toString();
   },
@@ -22,7 +22,7 @@ let n = {
     if (url && blob instanceof Blob)
       try {
         await handleCacheKeyCacheGroup2({
-          cacheKey: o(url),
+          cacheKey: callback(url),
           cacheGroup: "file_blobs",
           expireInSeconds: 604800,
           fn: async () => blob,
@@ -31,121 +31,128 @@ let n = {
         console.warn("Unable to cache uploaded file:", error);
       }
   },
-  readCachedFileBlob = async (t) => {
-    if (!t) return null;
+  readCachedFileBlob = async (url) => {
+    if (!url) return null;
     try {
-      let r = await getCachedValue(o(t));
-      return r?.value instanceof Blob ? r.value : null;
+      let cachedValue = await getCachedValue(callback(url));
+      return cachedValue?.value instanceof Blob ? cachedValue.value : null;
     } catch (error) {
       console.warn("Unable to read cached file:", error);
       return null;
     }
   },
-  f = async (t, e) => {
-    if ((!e.redirect || "follow" === e.redirect) && !i)
+  callback2 = async (url, value) => {
+    if ((!value.redirect || "follow" === value.redirect) && !flag)
       try {
-        let r,
-          n = await fetch(
-            ((r = new URL(t, window.location.href)).searchParams.set(
+        let value2,
+          response = await fetch(
+            ((value2 = new URL(url, window.location.href)).searchParams.set(
               "cors",
               "1",
             ),
-            r.toString()),
-            e,
+            value2.toString()),
+            value,
           );
-        if (!(n.redirected && !n.ok)) return n;
+        if (!(response.redirected && !response.ok)) return response;
       } catch (error) {
         if ("AbortError" === error.name) throw error;
-        i = true;
+        flag = true;
       }
-    return fetch(t, {
-      ...e,
-      headers: n,
+    return fetch(url, {
+      ...value,
+      headers: options,
     });
   },
-  l = async (t, e = {}) => {
-    e.signal?.throwIfAborted();
-    let i = await readCachedFileBlob(t);
-    return (e.signal?.throwIfAborted(), i)
-      ? new Response(i)
-      : String(t).startsWith("data:")
-        ? fetch(t, e)
-        : ((t) => {
+  callback3 = async (url, value = {}) => {
+    value.signal?.throwIfAborted();
+    let cachedFileBlob = await readCachedFileBlob(url);
+    return (value.signal?.throwIfAborted(), cachedFileBlob)
+      ? new Response(cachedFileBlob)
+      : String(url).startsWith("data:")
+        ? fetch(url, value)
+        : ((url2) => {
               try {
-                return new URL(t, window.location.href).pathname.includes(
+                return new URL(url2, window.location.href).pathname.includes(
                   "/api/sync-v2/blobs/",
                 );
               } catch {
                 return false;
               }
-            })(t)
-          ? f(t, e)
-          : fetchUrl(t, {
-              ...e,
-              headers: n,
+            })(url)
+          ? callback2(url, value)
+          : fetchUrl(url, {
+              ...value,
+              headers: options,
             });
   },
-  u = (t) => new Promise((e) => setTimeout(e, t)),
-  h = async (t, e = 3, n = 2e3) => {
-    for (let i = 0; i < e; i++)
+  callback4 = (value) => new Promise((resolve) => setTimeout(resolve, value)),
+  callback5 = async (callback6, value = 3, value2 = 2e3) => {
+    for (let index = 0; index < value; index++)
       try {
-        return await t();
+        return await callback6();
       } catch (error) {
         if (
           "AbortError" === error.name ||
           error instanceof BlockedAddressError ||
-          i === e - 1
+          index === value - 1
         )
           throw error;
-        let t = i * n;
-        console.warn(`Attempt ${i + 1} failed, retrying in ${t}ms...`, error);
-        await u(t);
+        let value3 = index * value2;
+        console.warn(
+          `Attempt ${index + 1} failed, retrying in ${value3}ms...`,
+          error,
+        );
+        await callback4(value3);
       }
   },
-  c = (t) => {
-    let e = new Map();
-    return async (...r) => {
-      let n = JSON.stringify(r);
-      if (e.has(n)) return e.get(n);
-      let i = await t(...r);
-      e.set(n, i);
-      return i;
+  callback7 = (callback6) => {
+    let map = new Map();
+    return async (...args) => {
+      let json = JSON.stringify(args);
+      if (map.has(json)) return map.get(json);
+      let callback6Result = await callback6(...args);
+      map.set(json, callback6Result);
+      return callback6Result;
     };
   },
-  p = async function (t, e = {}) {
-    return await h(async () => {
-      e.signal?.throwIfAborted();
-      let r = await l(t, e);
-      if (!r.ok) throw Error(`HTTP error! status: ${r.status}`);
-      let n = await r.blob(),
+  callback62 = async function (url, value = {}) {
+    return await callback5(async () => {
+      value.signal?.throwIfAborted();
+      let callback3Result = await callback3(url, value);
+      if (!callback3Result.ok)
+        throw Error(`HTTP error! status: ${callback3Result.status}`);
+      let blob = await callback3Result.blob(),
         fileReader = new FileReader();
-      return new Promise((t, e) => {
-        fileReader.onload = function (e) {
-          t(e.target.result);
+      return new Promise((resolve, reject) => {
+        fileReader.onload = function (event) {
+          resolve(event.target.result);
         };
-        fileReader.onerror = function (t) {
-          e(t);
+        fileReader.onerror = function (value2) {
+          reject(value2);
         };
-        fileReader.readAsDataURL(n);
+        fileReader.readAsDataURL(blob);
       });
     });
   },
-  g = c(p),
-  fetchPresignedText = c(async function (t) {
-    return await h(async () => {
-      let e = await l(t);
-      if (!e.ok) throw Error(`HTTP error! status: ${e.status}`);
-      return await e.text();
+  callback8 = callback7(callback62),
+  fetchPresignedText = callback7(async function (url) {
+    return await callback5(async () => {
+      let callback3Result = await callback3(url);
+      if (!callback3Result.ok)
+        throw Error(`HTTP error! status: ${callback3Result.status}`);
+      return await callback3Result.text();
     });
   }),
-  fetchPresignedBlob = c(async function (t) {
-    return await h(async () => {
-      let e = await l(t);
-      if (!e.ok) throw Error(`HTTP error! status: ${e.status}`);
-      return await e.blob();
+  fetchPresignedBlob = callback7(async function (url) {
+    return await callback5(async () => {
+      let callback3Result = await callback3(url);
+      if (!callback3Result.ok)
+        throw Error(`HTTP error! status: ${callback3Result.status}`);
+      return await callback3Result.blob();
     });
   });
-const fetchResourceBlob = (t, e) => (e ? p(t, e) : g(t));
+const fetchResourceBlob = (url, value) =>
+  value ? callback62(url, value) : callback8(url);
 PresignedResourceFetchApi = {
   J: handleUrlBlob,
   D: fetchResourceBlob,

@@ -7,13 +7,16 @@ import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { FaintSlateText } from "../components/text/Text.jsx";
+import { AgentMemoriesList } from "../components/layout/AgentMemoriesList.jsx";
+import { AgentMemoriesItemButton } from "../components/buttons/AgentMemoriesItemButton.jsx";
 export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
   let [memory, setMemory] = React.useState(null),
-    n = React.useMemo(
+    items = React.useMemo(
       () =>
-        memories.map((e) => ({
-          memory: e,
-          metadata: getMemoryTitleAndDescription(e),
+        memories.map((memory2) => ({
+          memory: memory2,
+          metadata: getMemoryTitleAndDescription(memory2),
         })),
       [memories],
     );
@@ -33,7 +36,7 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
               <Trans
                 id="xcx021"
                 values={{
-                  0: n.length,
+                  0: items.length,
                 }}
               />
             </span>
@@ -62,47 +65,40 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
             <span>
               <Trans id="QCEzof" />
             </span>
-            {n.length > 0 ? (
-              <span className="text-slate-400 dark:text-slate-500">
-                ({n.length})
-              </span>
+            {items.length > 0 ? (
+              <FaintSlateText>({items.length})</FaintSlateText>
             ) : null}
           </p>
-          {0 === n.length ? (
+          {0 === items.length ? (
             <p className="px-2 py-6 text-center text-sm italic text-slate-500 dark:text-slate-400">
               <Trans id="bzsFGp" />
             </p>
           ) : (
-            <ul
-              data-element-id="agent-memories-list"
-              className="custom-scrollbar mt-2 max-h-[7.5rem] overflow-y-auto"
-            >
-              {n.map(({ memory: e, metadata }) => (
+            <AgentMemoriesList>
+              {items.map(({ memory: memory2, metadata }) => (
                 <li
                   data-element-id="agent-memories-item"
-                  data-element-key={e.id}
-                  key={e.id}
+                  data-element-key={memory2.id}
+                  key={memory2.id}
                 >
-                  <button
-                    data-element-id="agent-memories-item-button"
+                  <AgentMemoriesItemButton
                     type="button"
                     title={metadata.title}
-                    onClick={() => setMemory(e)}
-                    className="block w-full cursor-pointer truncate rounded-md px-2 py-1 text-start text-xs leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
+                    onClick={() => setMemory(memory2)}
                   >
                     {metadata.title}
-                  </button>
+                  </AgentMemoriesItemButton>
                 </li>
               ))}
-            </ul>
+            </AgentMemoriesList>
           )}
         </PopoverPanel>
       </Popover>
       <MemoryDetailDialog
         memory={memory}
         open={!!memory}
-        setOpen={(e) => {
-          e || setMemory(null);
+        setOpen={(value) => {
+          value || setMemory(null);
         }}
       />
     </ReactJsxRuntime.Fragment>

@@ -68,7 +68,7 @@ function ChatBubbleIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -77,7 +77,7 @@ function ChatBubbleIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -101,27 +101,28 @@ let FILE_FILTER = {
 };
 let VIEW_GRID = "grid";
 let VIEW_LIST = "list";
-let isMediaMimeType = (e) => e?.startsWith("image/") || e?.startsWith("video/");
-let toTimestamp = (e) => {
-  let t = e ? new Date(e).getTime() : 0 / 0;
-  return Number.isNaN(t) ? 0 : t;
+let isMediaMimeType = (text) =>
+  text?.startsWith("image/") || text?.startsWith("video/");
+let toTimestamp = (value) => {
+  let amount = value ? new Date(value).getTime() : 0 / 0;
+  return Number.isNaN(amount) ? 0 : amount;
 };
 import "./ChatFilesPanelParts/ChatFileActions.jsx";
 var JsCookie = JsCookieImport;
 var ToolboxSection3 = ToolboxSection3Import;
-let U = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 import "./ChatFilesPanelParts/ChatSnapshotsListView.jsx";
-let $ = LocalState("useShowEstimatedCost");
+let callback = LocalState("useShowEstimatedCost");
 let useShowContextLengthIndicator = LocalState("useShowContextLengthIndicator");
 let useShowNextMessageContentTokens = LocalState(
   "useShowNextMessageContentTokens",
 );
-let ea = {
+let messageFWsBTs2 = {
   id: "fWsBTs",
 };
-let es = (e) => (null == e ? "0" : e.toLocaleString("en-US"));
+let helper = (value) => (null == value ? "0" : value.toLocaleString("en-US"));
 function ChatFilesPanel({
   chatID,
   modelInfo,
@@ -143,7 +144,7 @@ function ChatFilesPanel({
 }) {
   let { i18n } = (0, LinguiReact.z)(),
     { getModelInfo } = InstalledModelsHook(),
-    [enabled, setEnabled] = $(false),
+    [enabled, setEnabled] = callback(false),
     [showContextLengthIndicator, setShowContextLengthIndicator] =
       useShowContextLengthIndicator(true),
     [showNextMessageContentTokens, setShowNextMessageContentTokens] =
@@ -158,8 +159,8 @@ function ChatFilesPanel({
       modelInfo,
       selectedMultimodelIDs,
     }),
-    B = estimatedCost?.totalTokens || 0,
-    U = messages.find((e) => "user" === e.role)?.createdAt,
+    totalTokens = estimatedCost?.totalTokens || 0,
+    createdAt = messages.find((message) => "user" === message.role)?.createdAt,
     el = [
       {
         label: LinguiCore.f._({
@@ -188,77 +189,78 @@ function ChatFilesPanel({
     ],
     [selectedTab, setSelectedTab] = React.useState(el[0]),
     [downloading, setDownloading] = React.useState(false),
-    [ec, eo] = React.useState(0);
+    [count, setCount] = React.useState(0);
   React.useEffect(() => {
     chatID &&
       getAppStorage()
         .get("CHAT_" + chatID)
-        .then((e) => {
-          e && eo(JSON.stringify(e).length);
+        .then((result) => {
+          result && setCount(JSON.stringify(result).length);
         });
   }, [chatID]);
-  let ex = React.useMemo(
+  let items = React.useMemo(
       () =>
         messages
-          .map((e) =>
-            "tm_multi_responses" === e.type
-              ? e.responses.map((e) => e.messages).flat()
-              : e,
+          .map((message) =>
+            "tm_multi_responses" === message.type
+              ? message.responses.map((response) => response.messages).flat()
+              : message,
           )
           .flat(),
       [messages],
     ),
-    em = React.useMemo(
+    value = React.useMemo(
       () =>
-        ex
-          .map((e) => e.model)
+        items
+          .map((item) => item.model)
           .filter(Boolean)
-          .filter((e, t, a) => a.indexOf(e) === t)
-          .map((e) => getModelInfo(e))
+          .filter((item, index, list) => list.indexOf(item) === index)
+          .map((item) => getModelInfo(item))
           .filter(Boolean),
-      [ex, getModelInfo],
+      [items, getModelInfo],
     ),
     { attachments, internalDataSize } = React.useMemo(() => {
-      let e = new Map(),
-        t = [],
-        a = {
+      let map = new Map(),
+        items2 = [],
+        options = {
           messages,
         };
-      Object.entries(attachmentRegistry || {}).forEach(([a, s]) => {
-        if (s.source?.kind === BLOCK_SOURCE.INTERNAL) return void t.push(s);
-        let l = s.sync?.blobID || s.metadata?.localBlobID;
-        l &&
-          !e.has(l) &&
-          e.set(l, {
-            attachmentID: a,
-            createdAt: s.createdAt,
-            ...(s.sync?.blobID && {
-              blobID: s.sync.blobID,
+      Object.entries(attachmentRegistry || {}).forEach(([value2, value3]) => {
+        if (value3.source?.kind === BLOCK_SOURCE.INTERNAL)
+          return void items2.push(value3);
+        let blobID = value3.sync?.blobID || value3.metadata?.localBlobID;
+        blobID &&
+          !map.has(blobID) &&
+          map.set(blobID, {
+            attachmentID: value2,
+            createdAt: value3.createdAt,
+            ...(value3.sync?.blobID && {
+              blobID: value3.sync.blobID,
             }),
-            ...(s.metadata?.localBlobID && {
-              localBlobID: s.metadata.localBlobID,
+            ...(value3.metadata?.localBlobID && {
+              localBlobID: value3.metadata.localBlobID,
             }),
-            metadata: s.metadata,
-            syncURL: s.sync?.url,
+            metadata: value3.metadata,
+            syncURL: value3.sync?.url,
           });
       });
-      collectLocalBlobAttachments(a).forEach((t) => {
-        let { localBlobID, metadata, messageUUID } = t;
+      collectLocalBlobAttachments(options).forEach((item) => {
+        let { localBlobID, metadata, messageUUID } = item;
         messageUUID &&
           localBlobID &&
-          !e.has(localBlobID) &&
-          e.set(localBlobID, {
+          !map.has(localBlobID) &&
+          map.set(localBlobID, {
             localBlobID,
             metadata,
             messageUUID,
           });
       });
-      collectSyncedBlobs(a).forEach((t) => {
-        let { blobID, metadata, messageUUID, url } = t;
+      collectSyncedBlobs(options).forEach((item) => {
+        let { blobID, metadata, messageUUID, url } = item;
         blobID &&
           messageUUID &&
-          !e.has(blobID) &&
-          e.set(blobID, {
+          !map.has(blobID) &&
+          map.set(blobID, {
             blobID,
             ...(metadata?.localBlobID && {
               localBlobID: metadata.localBlobID,
@@ -268,30 +270,33 @@ function ChatFilesPanel({
             messageUUID,
           });
       });
-      let s = (e) =>
+      let callback2 = (value2) =>
           !!(
-            e.metadata?.name?.match(/^thought-signature-.*\.txt$/) ||
-            e.metadata?.name?.match(/^reasoning_details_.*\.txt$/) ||
-            e.internalBlob
+            value2.metadata?.name?.match(/^thought-signature-.*\.txt$/) ||
+            value2.metadata?.name?.match(/^reasoning_details_.*\.txt$/) ||
+            value2.internalBlob
           ),
-        l = Array.from(e.values());
-      t.push(...l.filter(s));
+        array = Array.from(map.values());
+      items2.push(...array.filter(callback2));
       return {
-        attachments: l.filter((e) => !s(e)),
-        internalDataSize: t.length
-          ? t.reduce((e, t) => e + (t.metadata?.size || 0), 0)
+        attachments: array.filter((item) => !callback2(item)),
+        internalDataSize: items2.length
+          ? items2.reduce(
+              (accumulator, item) => accumulator + (item.metadata?.size || 0),
+              0,
+            )
           : null,
       };
     }, [messages, attachmentRegistry]),
-    eu = async (e) => {
+    helper2 = async (value2) => {
       try {
-        let t;
+        let text;
         setDownloading(true);
-        let a = e.metadata?.name || "attachment";
-        if (e?.syncURL) {
-          let a;
+        let name = value2.metadata?.name || "attachment";
+        if (value2?.syncURL) {
+          let fetchResult;
           try {
-            a = await fetch(e.syncURL);
+            fetchResult = await fetch(value2.syncURL);
           } catch (error) {
             toast.error(
               i18n._(
@@ -302,10 +307,12 @@ function ChatFilesPanel({
             );
             return;
           }
-          let l = await a.blob();
-          t = URL.createObjectURL(l);
-        } else e?.localBlobID && (t = await getBlobObjectURL(e.localBlobID));
-        if (!t)
+          let blob = await fetchResult.blob();
+          text = URL.createObjectURL(blob);
+        } else
+          value2?.localBlobID &&
+            (text = await getBlobObjectURL(value2.localBlobID));
+        if (!text)
           return void toast.error(
             i18n._(
               LinguiCore.f._({
@@ -313,16 +320,17 @@ function ChatFilesPanel({
               }),
             ),
           );
-        let l = document.createElement("a");
-        l.setAttribute("href", t);
-        l.setAttribute("download", a);
-        document.body.appendChild(l);
-        l.click();
-        l.remove();
-        t.startsWith("blob:") && setTimeout(() => URL.revokeObjectURL(t), 100);
+        let element = document.createElement("a");
+        element.setAttribute("href", text);
+        element.setAttribute("download", name);
+        document.body.appendChild(element);
+        element.click();
+        element.remove();
+        text.startsWith("blob:") &&
+          setTimeout(() => URL.revokeObjectURL(text), 100);
       } catch (error) {
         console.error("Failed to download attachment", error);
-        toast.error(i18n._(ea));
+        toast.error(i18n._(messageFWsBTs2));
       } finally {
         setDownloading(false);
       }
@@ -338,7 +346,7 @@ function ChatFilesPanel({
     attachments,
     internalDataSize,
     downloading,
-    eu,
+    eu: helper2,
     onDeleteAttachment,
     messages,
     onMessageSelected,
@@ -346,23 +354,23 @@ function ChatFilesPanel({
     chatTitle,
     onRegenerateTitleClicked,
     currentFolder,
-    U,
+    U: createdAt,
     lastAssistantMessage,
     selectedMultimodelIDs,
     showContextLengthIndicator,
     contextLengthImage,
     currentContextLength,
     currentContextLengthPercent,
-    ex,
-    es,
-    B,
+    ex: items,
+    es: helper,
+    B: totalTokens,
     estimatedCost,
     modelInfo,
     promptCachingEnabled,
     isTemporaryChat,
-    ec,
+    ec: count,
     showCostEstimation,
-    em,
+    em: value,
     setShowContextLengthIndicator,
     showNextMessageContentTokens,
     setShowNextMessageContentTokens,
@@ -389,5 +397,5 @@ export {
   VIEW_GRID,
   JsCookie,
   ToolboxSection3,
-  U,
+  messageFWsBTs,
 };

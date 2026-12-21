@@ -75,7 +75,7 @@ function PencilSparkleIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...o
+  ...rest
 }) {
   return (
     <svg
@@ -84,7 +84,7 @@ function PencilSparkleIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -122,7 +122,7 @@ function PencilSparkleIcon({
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let EMPTY_TAGS = [];
 let EMPTY_USER_TAGS = [];
-let k = "{local_date}";
+let text2 = "{local_date}";
 let promptEditorExamples = [
   {
     id: "queue",
@@ -134,7 +134,7 @@ let promptEditorExamples = [
         <LinguiReact.O
           id="PP85h2"
           components={{
-            0: <span className="text-green-600" />,
+            0: <GreenText />,
           }}
         />
       </span>,
@@ -162,7 +162,7 @@ let promptEditorExamples = [
         <LinguiReact.O
           id="xZQmAy"
           components={{
-            0: <span className="text-green-600" />,
+            0: <GreenText />,
           }}
         />
       </ReactJsxRuntime.Fragment>,
@@ -203,7 +203,7 @@ let promptEditorExamples = [
               CUSTOM_VARIABLE_SAMPLE: "{{variable name}}",
             }}
             components={{
-              0: <span className="text-green-600" />,
+              0: <GreenText />,
             }}
           />
         </span>
@@ -216,7 +216,7 @@ let promptEditorExamples = [
                 CUSTOM_VARIABLE_EXAMPLE: "{{your content}}",
               }}
               components={{
-                0: <span className="text-green-600" />,
+                0: <GreenText />,
               }}
             />
           </span>
@@ -230,10 +230,10 @@ let promptEditorExamples = [
           <LinguiReact.O
             id="Zi1WCC"
             values={{
-              LOCAL_DATE_VARIABLE: k,
+              LOCAL_DATE_VARIABLE: text2,
             }}
             components={{
-              0: <span className="text-green-600" />,
+              0: <GreenText />,
             }}
           />
         </span>
@@ -243,10 +243,10 @@ let promptEditorExamples = [
             <LinguiReact.O
               id="CWoc--"
               values={{
-                LOCAL_DATE_VARIABLE: k,
+                LOCAL_DATE_VARIABLE: text2,
               }}
               components={{
-                0: <span className="text-green-600" />,
+                0: <GreenText />,
               }}
             />
           </span>
@@ -260,7 +260,7 @@ function HexagonCircleIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...o
+  ...rest
 }) {
   return (
     <svg
@@ -269,7 +269,7 @@ function HexagonCircleIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <circle
@@ -298,7 +298,7 @@ function WidthHeightView3({
   className = "",
   width = "18px",
   height = "18px",
-  ...o
+  ...rest
 }) {
   return (
     <svg
@@ -307,7 +307,7 @@ function WidthHeightView3({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <rect
@@ -349,10 +349,10 @@ function WidthHeightView3({
     </svg>
   );
 }
-let G = {
+let options = {
   en: BuiltInPromptCatalog,
 };
-let getLocalePromptStore = (e) => G[e] || G.en;
+let getLocalePromptStore = (value) => options[value] || options.en;
 import "./SettingsParts/TagFilterMenuButtonView.jsx";
 import { PromptStoreSelectAllCheckboxView } from "./SettingsParts/PromptStoreSelectAllCheckboxView.jsx";
 function PromptStoreDialogView({ open, setOpen, onSelected }) {
@@ -366,8 +366,8 @@ function PromptStoreDialogView({ open, setOpen, onSelected }) {
       position="top"
     >
       <PromptStoreSelectAllCheckboxView
-        onSelected={(e) => {
-          onSelected(e);
+        onSelected={(event) => {
+          onSelected(event);
           setOpen(false);
         }}
       />
@@ -397,25 +397,28 @@ let promptLibraryEmptyActions = [
   },
 ];
 import "./SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
+import { GreenText } from "./components/text/Text.jsx";
+import { PromptLibraryUseButton } from "./components/buttons/PromptLibraryUseButton.jsx";
+import { PromptLibrarySearchInput } from "./components/forms/PromptLibrarySearchInput.jsx";
 let useDeletedPromptIDs = LocalState("useDeletedPromptIDs");
 let usePromptSettings = LocalState("usePromptSettings");
 let usePromptLibrarySortBy = LocalState("usePromptLibrarySortBy");
 let usePromptListLayout = LocalState("usePromptListLayout");
-let er = (e, t) =>
-  "" === t
-    ? e
-    : e.filter(
-        (e) =>
-          e.prompt?.toLowerCase()?.includes(t.toLowerCase()) ||
-          e.description?.toLowerCase()?.includes(t.toLowerCase()) ||
-          e.title?.toLowerCase()?.includes(t.toLowerCase()),
+let helper = (items, text) =>
+  "" === text
+    ? items
+    : items.filter(
+        (item) =>
+          item.prompt?.toLowerCase()?.includes(text.toLowerCase()) ||
+          item.description?.toLowerCase()?.includes(text.toLowerCase()) ||
+          item.title?.toLowerCase()?.includes(text.toLowerCase()),
       );
 function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
   let { scheduleSync } = useSession(),
-    p = OrganizationUsageMetricsHook(),
-    [h, m] = SyncResponseParser(null),
+    callback = OrganizationUsageMetricsHook(),
+    [items, callback2] = SyncResponseParser(null),
     [promptItem, setPromptItem] = React.useState(null),
-    [v, x] = React.useState(""),
+    [value, setValue] = React.useState(""),
     [show, setShow] = React.useState(false),
     [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
     { user, loading } = useHostedUser(),
@@ -425,74 +428,76 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       usePromptLibrarySortBy("title"),
     [promptSettings, setPromptSettings] = usePromptSettings({}),
     [promptListLayout, setPromptListLayout] = usePromptListLayout("grid"),
-    [ed, eu] = React.useState(false),
-    [ep, eh] = React.useState([]),
-    [em, eg] = React.useState(false),
-    ey = getLocalePromptStore(i18n.locale);
+    [flag, setFlag] = React.useState(false),
+    [items2, setItems2] = React.useState([]),
+    [flag2, setFlag2] = React.useState(false),
+    localePromptStore = getLocalePromptStore(i18n.locale);
   React.useEffect(() => {
-    let e = setTimeout(() => {
-      eg(true);
+    let setTimeoutResult = setTimeout(() => {
+      setFlag2(true);
     }, 50);
-    return () => clearTimeout(e);
+    return () => clearTimeout(setTimeoutResult);
   }, []);
-  let ef = React.useMemo(
+  let items3 = React.useMemo(
       () =>
-        h
+        items
           ? [
-              ...(orgPrompts || []).map((e) => ({
-                ...e,
+              ...(orgPrompts || []).map((item) => ({
+                ...item,
                 isOrgPrompt: true,
-                favoritedAt: promptSettings[e.id]?.favoritedAt,
-                lastUsedAt: promptSettings[e.id]?.lastUsedAt,
+                favoritedAt: promptSettings[item.id]?.favoritedAt,
+                lastUsedAt: promptSettings[item.id]?.lastUsedAt,
               })),
-              ...h,
+              ...items,
             ]
           : [],
-      [h, orgPrompts, promptSettings],
+      [items, orgPrompts, promptSettings],
     ),
-    ew = (e) => {
-      e.isOrgPrompt
+    helper2 = (value2) => {
+      value2.isOrgPrompt
         ? setPromptSettings({
             ...promptSettings,
-            [e.id]: {
-              ...(promptSettings[e.id] || {}),
-              favoritedAt: e.favoritedAt ? void 0 : new Date(),
+            [value2.id]: {
+              ...(promptSettings[value2.id] || {}),
+              favoritedAt: value2.favoritedAt ? void 0 : new Date(),
             },
           })
-        : m(
-            h.map((t) => {
-              t.id === e.id &&
-                (t.favoritedAt
-                  ? delete t.favoritedAt
-                  : (t.favoritedAt = new Date()));
-              return t;
+        : callback2(
+            items.map((item) => {
+              item.id === value2.id &&
+                (item.favoritedAt
+                  ? delete item.favoritedAt
+                  : (item.favoritedAt = new Date()));
+              return item;
             }),
           );
     },
-    eb = React.useMemo(() => {
-      let e = new Map();
-      ef.forEach(({ tags }) => {
+    value3 = React.useMemo(() => {
+      let map = new Map();
+      items3.forEach(({ tags }) => {
         tags &&
-          tags.forEach((t) => {
-            e.has(t.id) || e.set(t.id, t);
+          tags.forEach((tag) => {
+            map.has(tag.id) || map.set(tag.id, tag);
           });
       });
-      return Array.from(e.values());
-    }, [ef]),
-    ev = React.useMemo(
+      return Array.from(map.values());
+    }, [items3]),
+    value4 = React.useMemo(
       () =>
-        0 === ep.length
-          ? ef
-          : ef.filter((e) =>
-              e.tags?.some((e) => ep.find((t) => t.id === e.id)),
+        0 === items2.length
+          ? items3
+          : items3.filter((item) =>
+              item.tags?.some((value2) =>
+                items2.find((item2) => item2.id === value2.id),
+              ),
             ),
-      [ef, ep],
+      [items3, items2],
     ),
-    ex = React.useMemo(
+    value5 = React.useMemo(
       () => !!chatFeatures?.systemPromptsForOnlyMembers,
       [chatFeatures?.systemPromptsForOnlyMembers],
     ),
-    ek = ({
+    callback3 = ({
       elementId,
       disabled,
       onClick,
@@ -530,9 +535,8 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         ) : null}
       </button>
     ),
-    eI = ({ prompt }) => (
-      <button
-        data-element-id="prompt-library-use-button"
+    Component = ({ prompt }) => (
+      <PromptLibraryUseButton
         onClick={() => {
           prompt.isOrgPrompt
             ? setPromptSettings({
@@ -542,15 +546,15 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
                   lastUsedAt: Date.now(),
                 },
               })
-            : m(
-                h.map((e) => {
-                  e.id === prompt.id && (e.lastUsedAt = Date.now());
-                  return e;
+            : callback2(
+                items.map((item) => {
+                  item.id === prompt.id && (item.lastUsedAt = Date.now());
+                  return item;
                 }),
               );
           usePrompt(prompt);
           prompt.isOrgPrompt &&
-            p({
+            callback({
               promptID: prompt.id,
             });
         }}
@@ -558,23 +562,22 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         style={{
           boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
         }}
-        className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
       >
         <LinguiReact.O id="v5uSXR" />
-      </button>
+      </PromptLibraryUseButton>
     ),
-    ej = ({ prompt }) =>
-      ek({
+    helper3 = ({ prompt }) =>
+      callback3({
         elementId: "prompt-library-clone-button",
         icon: CopyIcon,
         tooltipContent: LinguiCore.f._({
           id: "9UQ730",
         }),
         onClick: () => {
-          ((e) => {
-            let { title } = e,
-              a = {
-                ...e,
+          ((value2) => {
+            let { title } = value2,
+              options2 = {
+                ...value2,
                 id: "pr-" + uuidv4(),
                 title: LinguiCore.f._({
                   id: "d3xB1J",
@@ -591,13 +594,13 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
                 id: "-ZJAD0",
               }),
             );
-            m([...h, a]);
+            callback2([...items, options2]);
             scheduleSync();
           })(prompt);
         },
       }),
-    eA = ({ prompt }) =>
-      ek({
+    helper4 = ({ prompt }) =>
+      callback3({
         elementId: "prompt-library-edit-button",
         icon: EditPencilIcon,
         tooltipContent: LinguiCore.f._({
@@ -607,13 +610,16 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           setPromptItem(prompt);
         },
       }),
-    eM = ({ prompt }) => (
+    Component2 = ({ prompt }) => (
       <ConfirmationButton
         data-element-id="prompt-library-delete-button"
         data-element-key={prompt.id}
         onConfirmed={() => {
-          m(h.filter((t) => t.id !== prompt.id));
-          setDeletedPromptIDs((t) => [...t, prompt.id]);
+          callback2(items.filter((item) => item.id !== prompt.id));
+          setDeletedPromptIDs((previousDeletedPromptIDs) => [
+            ...previousDeletedPromptIDs,
+            prompt.id,
+          ]);
         }}
         className="text-red-500 p-1.5 focus-visible:outline-red-500"
         confirmText={() => (
@@ -642,21 +648,19 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         </span>
       </ConfirmationButton>
     ),
-    eN = () => (
+    Component3 = () => (
       <div className="relative w-full">
-        <input
-          data-element-id="prompt-library-search-input"
+        <PromptLibrarySearchInput
           type="text"
           placeholder={LinguiCore.f._({
             id: "9Bfco2",
           })}
-          className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
-          value={v}
-          onChange={(e) => x(e.target.value)}
-          onKeyDown={(e) => {
-            if ("Escape" === e.key && "" !== v) {
-              e.preventDefault();
-              x("");
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onKeyDown={(event) => {
+            if ("Escape" === event.key && "" !== value) {
+              event.preventDefault();
+              setValue("");
             }
           }}
         />
@@ -668,40 +672,40 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
   return renderAddPromptButton({
     promptItem,
     show,
-    em,
-    ef,
-    eN,
+    em: flag2,
+    ef: items3,
+    eN: Component3,
     setShow,
     canUseCommunityPrompts,
-    eu,
-    v,
-    eb,
-    eh,
-    ep,
+    eu: setFlag,
+    v: value,
+    eb: value3,
+    eh: setItems2,
+    ep: items2,
     promptLibrarySortBy,
     setPromptLibrarySortBy,
     setPromptListLayout,
     promptListLayout,
-    ex,
+    ex: value5,
     user,
-    er,
-    ev,
+    er: helper,
+    ev: value4,
     setPromptItem,
     i18n,
     WidthHeightView2: HexagonCircleIcon,
     WidthHeightView3,
-    ek,
-    ew,
-    ej,
-    eA,
-    eM,
-    eI,
-    m,
+    ek: callback3,
+    ew: helper2,
+    ej: helper3,
+    eA: helper4,
+    eM: Component2,
+    eI: Component,
+    m: callback2,
     scheduleSync,
-    h,
+    h: items,
     PromptStoreDialogView,
-    ed,
-    ey,
+    ed: flag,
+    ey: localePromptStore,
   });
 }
 SettingsApi = {

@@ -6,7 +6,7 @@ import {
   useLicenseKey2,
   licensePlans,
   initializePaddle,
-  tA,
+  messageAskSmK,
   AB_LANDING_CTA_KEY,
   readStoredAbVariant,
   AB_PRICING_TIERS_KEY,
@@ -50,123 +50,131 @@ import { TestimonialShowSourceView } from "./TestimonialShowSourceView.jsx";
 import { LicenseCostComparison } from "./LicenseCostComparison.jsx";
 import { ApiKeyIcon } from "./ApiKeyIcon.jsx";
 import { ShowTitleView } from "./ShowTitleView.jsx";
+import { PricingChangeLicenseKeyButton } from "../components/buttons/PricingChangeLicenseKeyButton.jsx";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { Column2, Column4 } from "../components/layout/Column.jsx";
+import { SmallText } from "../components/text/Text.jsx";
+import { PricingFeatureListLink } from "../components/links/PricingFeatureListLink.jsx";
 export function LicensePricing({
   onChangeLicenseKey,
   licensePayload,
   showBranding = true,
 }) {
-  let { i18n, _: n } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     { localizeHref, rememberPageLocale } = SiteLocaleHook(),
     [licenseKey2, setLicenseKey2] = useLicenseKey2(""),
-    [d, c] = React.useState(false),
-    [u, m] = React.useState(false),
-    [x, p] = React.useState(false),
-    b = React.useRef(null),
-    j = getActivePromotion(),
-    v = licensePlans.map((e) =>
-      "premium" === e.id
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [x, callback] = React.useState(false),
+    ref = React.useRef(null),
+    activePromotion = getActivePromotion(),
+    mapped = licensePlans.map((licensePlan) =>
+      "premium" === licensePlan.id
         ? {
-            ...e,
-            ...j.premium,
+            ...licensePlan,
+            ...activePromotion.premium,
           }
-        : e,
+        : licensePlan,
     ),
-    w = ActivePromotionHook(),
-    y = async () => {
+    ActivePromotionHookResult = ActivePromotionHook(),
+    callback2 = async () => {
       try {
-        b.current = await initializePaddle({
+        ref.current = await initializePaddle({
           environment: getBillingEnvironment(),
           token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
-          eventCallback: function (e) {
-            if ("checkout.completed" === e.name) {
-              let t = e.data?.transaction_id;
-              window.location.href = "/?paddle_transaction_id=" + t;
+          eventCallback: function (value) {
+            if ("checkout.completed" === value.name) {
+              let transaction_id = value.data?.transaction_id;
+              window.location.href =
+                "/?paddle_transaction_id=" + transaction_id;
             }
           },
         });
       } catch (error) {
-        window.alert(CoreI18n._(tA));
+        window.alert(CoreI18n._(messageAskSmK));
         console.error("Failed to load Paddle", error);
         captureException(error);
       }
     },
-    k = React.useEffectEvent(() => y());
+    callback3 = React.useEffectEvent(() => callback2());
   React.useEffect(() => {
-    k();
+    callback3();
     captureAttributionFromUrl();
     trackVercelEvent("show-pricing-page", {
       [AB_LANDING_CTA_KEY]: readStoredAbVariant(AB_LANDING_CTA_KEY),
       [AB_PRICING_TIERS_KEY]: getOrAssignAbVariant(AB_PRICING_TIERS_KEY),
     });
   }, []);
-  let N = (e) => {
-      let t, s;
+  let callback4 = (value) => {
+      let value2, pricingLocaleMapEntry;
       if (!isOwnAppUrl(window.location.origin)) {
         window.location.href = `${getNormalizedIndividualAppUrl()}/buy`;
         return;
       }
-      let n = (t = document.cookie.match(/(?:^|;\s*)tm_referral=([^;]+)/))
-          ? decodeURIComponent(t[1])
+      let decodeURIComponentResult = (value2 = document.cookie.match(
+          /(?:^|;\s*)tm_referral=([^;]+)/,
+        ))
+          ? decodeURIComponent(value2[1])
           : null,
-        i = (() => {
+        value3 = (() => {
           try {
             return window.localStorage.getItem("tmReferralCode") || null;
           } catch {
             return null;
           }
         })(),
-        l = n || i || null,
-        o = readStoredAbVariant(AB_LANDING_CTA_KEY),
-        d = readStoredAbVariant(AB_PRICING_TIERS_KEY),
-        c = {
-          ...(l
+        value4 = decodeURIComponentResult || value3 || null,
+        storedAbVariant = readStoredAbVariant(AB_LANDING_CTA_KEY),
+        storedAbVariant2 = readStoredAbVariant(AB_PRICING_TIERS_KEY),
+        record = {
+          ...(value4
             ? {
-                tmReferralCode: l,
+                tmReferralCode: value4,
               }
             : {}),
           ...getAttributionParams(),
-          ...(o
+          ...(storedAbVariant
             ? {
-                [AB_LANDING_CTA_KEY]: o,
+                [AB_LANDING_CTA_KEY]: storedAbVariant,
               }
             : {}),
-          ...(d
+          ...(storedAbVariant2
             ? {
-                [AB_PRICING_TIERS_KEY]: d,
+                [AB_PRICING_TIERS_KEY]: storedAbVariant2,
               }
             : {}),
         };
       rememberPageLocale();
-      b.current?.Checkout.open({
-        ...((s = pricingLocaleMap[i18n.locale])
+      ref.current?.Checkout.open({
+        ...((pricingLocaleMapEntry = pricingLocaleMap[i18n.locale])
           ? {
               settings: {
-                locale: s,
+                locale: pricingLocaleMapEntry,
               },
             }
           : {}),
-        discountCode: e.paddleDiscountCode,
+        discountCode: value.paddleDiscountCode,
         items: [
           {
-            priceId: e.paddlePriceID,
+            priceId: value.paddlePriceID,
             quantity: 1,
           },
         ],
-        ...(Object.keys(c).length > 0
+        ...(Object.keys(record).length > 0
           ? {
-              customData: c,
+              customData: record,
             }
           : {}),
       });
     },
-    C = paidLicensePlans.includes(licensePayload?.payload?.plan);
+    value5 = paidLicensePlans.includes(licensePayload?.payload?.plan);
   return (
     <div className="text-slate-900 dark:text-white antialiased">
-      {licenseKey2 && onChangeLicenseKey && !d ? (
+      {licenseKey2 && onChangeLicenseKey && !flag ? (
         <section className="text-center space-y-2 border-b border-slate-900/10 pb-12 pt-8 border-dashed dark:border-white/10">
           <div className="space-y-2 text-sm text-center">
             <h2 className="text-3xl sm:text-4xl font-semibold">
-              {C ? <Trans id="XZFk-E" /> : <Trans id="ivQI97" />}
+              {value5 ? <Trans id="XZFk-E" /> : <Trans id="ivQI97" />}
             </h2>
             <div className="text-slate-600 dark:text-slate-300 space-x-1">
               <Trans
@@ -178,17 +186,13 @@ export function LicensePricing({
                   0: <code />,
                 }}
               />
-              <button
-                data-element-id="pricing-change-license-key-button"
-                onClick={onChangeLicenseKey}
-                className="text-blue-600 hover:underline dark:text-blue-400 font-semibold transition-all inline-block"
-              >
+              <PricingChangeLicenseKeyButton onClick={onChangeLicenseKey}>
                 (<Trans id="o-XJ9D" />)
-              </button>
+              </PricingChangeLicenseKeyButton>
             </div>
           </div>
           {licensePayload ? (
-            <div className="space-y-4">
+            <Stack4>
               <div>
                 <Trans
                   id="2LLYJB"
@@ -200,18 +204,18 @@ export function LicensePricing({
                   }}
                 />
               </div>
-              {C ? (
+              {value5 ? (
                 <UpgradeLicenseButtonView licensePayload={licensePayload} />
               ) : null}
-            </div>
+            </Stack4>
           ) : null}
           <ThemedButton
             data-element-id="buy-another-license-button"
-            theme={C ? "slate" : "blue"}
+            theme={value5 ? "slate" : "blue"}
             onClick={() => {
-              c(true);
+              setFlag(true);
               setTimeout(() => {
-                y();
+                callback2();
               }, 500);
             }}
             className="!text-sm"
@@ -223,15 +227,15 @@ export function LicensePricing({
       ) : (
         renderPricingPlanItem({
           showBranding,
-          n,
-          w,
-          v,
+          n: _,
+          w: ActivePromotionHookResult,
+          v: mapped,
           i18n,
-          j,
-          N,
+          j: activePromotion,
+          N: callback4,
           onChangeLicenseKey,
-          u,
-          m,
+          u: flag2,
+          m: setFlag2,
         })
       )}
       <section className="mt-12 relative -mx-4 sm:-mx-6 overflow-hidden">
@@ -262,8 +266,8 @@ export function LicensePricing({
             >
               <div className="columns-1 sm:columns-2 gap-4">
                 {(x ? customerReviews : customerReviews.slice(0, 10)).map(
-                  (e, t) => (
-                    <TestimonialShowSourceView testimonial={e} key={t} />
+                  (item, index) => (
+                    <TestimonialShowSourceView testimonial={item} key={index} />
                   ),
                 )}
               </div>
@@ -275,7 +279,7 @@ export function LicensePricing({
                   theme="transparent"
                   className="!text-sm"
                   aria-expanded={x}
-                  onClick={() => p((e) => !e)}
+                  onClick={() => callback((value) => !value)}
                 >
                   {x ? <Trans id="6lGV3K" /> : <Trans id="EBL9TK" />}
                   <WidthHeightView3
@@ -297,15 +301,15 @@ export function LicensePricing({
         <h2 className="sm:text-center text-start text-3xl sm:text-4xl font-semibold">
           <Trans id="ZR-NTl" />
         </h2>
-        <div className="flex flex-col gap-4">
+        <Column4>
           <div className="p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 sm:flex sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div className="contents sm:block sm:space-y-2">
-              <div className="flex flex-col gap-2">
+              <Column2>
                 <ApiKeyIcon className="w-5 h-5 text-green-600 dark:text-green-400" />
                 <h3 className="text-lg sm:text-xl font-semibold whitespace-nowrap sm:whitespace-normal">
                   <Trans id="HttmMg" />
                 </h3>
-              </div>
+              </Column2>
               <div className="col-span-2 row-start-2 sm:col-auto sm:row-auto text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="9IfllE"
@@ -337,7 +341,7 @@ export function LicensePricing({
                 theme="blue"
                 className="col-span-2 row-start-3 w-full sm:col-auto sm:row-auto sm:w-fit"
                 onClick={() => {
-                  N({
+                  callback4({
                     name: "Bulk License",
                     id: "bulk_license",
                     paddlePriceID:
@@ -352,7 +356,7 @@ export function LicensePricing({
             </div>
           </div>
           <div className="p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="space-y-2">
+            <Stack2>
               <UserGroupIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <h3 className="text-lg sm:text-xl font-semibold">
                 {"TypingMind "}
@@ -367,7 +371,7 @@ export function LicensePricing({
                   }}
                 />
               </div>
-            </div>
+            </Stack2>
             <div className="flex w-full flex-col gap-2 items-start w-full sm:max-w-[155px] sm:items-end">
               <ThemedButton
                 data-element-id="pricing-custom-link"
@@ -381,7 +385,7 @@ export function LicensePricing({
               </ThemedButton>
             </div>
           </div>
-        </div>
+        </Column4>
       </section>
       <section className="mt-24 text-white p-4 sm:p-10 flex flex-col gap-4 text-center rounded-3xl bg-[url('/assets/landing-page/cta-bg.webp')] bg-cover bg-top">
         <h3 className="text-center text-xl sm:text-2xl font-semibold">
@@ -411,70 +415,70 @@ export function LicensePricing({
           <Trans id="I8g_BK" />
         </h2>
         <div className="w-full columns-1 gap-x-10 sm:columns-2">
-          {pricingSections.map((e) => (
+          {pricingSections.map((pricingSection) => (
             <div
               className="mb-6 break-inside-avoid cursor-default text-start"
-              key={e.title.id}
+              key={pricingSection.title.id}
             >
               <h3 className="pb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                {i18n._(e.title)}
+                {i18n._(pricingSection.title)}
               </h3>
               <ul>
-                {e.items.map((e) => (
+                {pricingSection.items.map((item) => (
                   <li
                     className="flex items-center justify-between py-1.5"
-                    key={e.label.id}
+                    key={item.label.id}
                   >
-                    <span className="text-sm">{i18n._(e.label)}</span>
-                    {e.icons ? (
+                    <SmallText>{i18n._(item.label)}</SmallText>
+                    {item.icons ? (
                       <span className="flex shrink-0 items-center gap-1">
-                        {e.icons.map((_Viewe3, t) => (
+                        {item.icons.map((_Viewe3, index) => (
                           <_Viewe3
                             aria-hidden="true"
                             className="h-4 w-4 shrink-0"
                             width="100%"
                             height="100%"
-                            key={t}
+                            key={index}
                           />
                         ))}
                       </span>
-                    ) : e.logos ? (
+                    ) : item.logos ? (
                       <span className="flex shrink-0 items-center gap-1">
-                        {e.logos.map((e) =>
-                          e.icon ? (
-                            <e.icon
+                        {item.logos.map((logo) =>
+                          logo.icon ? (
+                            <logo.icon
                               aria-hidden="true"
                               className="h-4 w-4 shrink-0 text-slate-600 dark:text-slate-300"
                               width="100%"
                               height="100%"
-                              key={e.alt}
+                              key={logo.alt}
                             />
-                          ) : e.flag ? (
-                            <span title={i18n._(e.alt)} key={e.flag}>
-                              {e.flag}
+                          ) : logo.flag ? (
+                            <span title={i18n._(logo.alt)} key={logo.flag}>
+                              {logo.flag}
                             </span>
-                          ) : e.text ? (
+                          ) : logo.text ? (
                             <span
                               className={joinClassNames(
-                                e.color,
+                                logo.color,
                                 "rounded px-1.5 py-[0.5px] text-[8px] font-semibold uppercase",
                               )}
-                              key={e.text}
+                              key={logo.text}
                             >
-                              {e.text}
+                              {logo.text}
                             </span>
                           ) : (
                             <NameAltView
-                              name={e.sprite}
-                              alt={e.alt}
+                              name={logo.sprite}
+                              alt={logo.alt}
                               className="block h-4 w-4 shrink-0 overflow-hidden rounded-full bg-white"
-                              key={e.alt}
+                              key={logo.alt}
                             />
                           ),
                         )}
                       </span>
                     ) : (
-                      <e.icon
+                      <item.icon
                         aria-hidden="true"
                         className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500"
                         width="100%"
@@ -488,15 +492,13 @@ export function LicensePricing({
           ))}
         </div>
         <div className="flex justify-center -mt-6">
-          <a
-            data-element-id="pricing-feature-list-link"
+          <PricingFeatureListLink
             href="https://docs.typingmind.com/feature-list"
             target="_blank"
-            className="flex items-center justify-center gap-1 w-fit font-medium text-blue-600 dark:text-blue-400 mx-auto hover:underline text-center transition-all"
           >
             <Trans id="EVqBJV" />
             <ArrowRightIcon className="h-4 w-4 shrink-0" />
-          </a>
+          </PricingFeatureListLink>
         </div>
       </section>
       <div className="mt-24">

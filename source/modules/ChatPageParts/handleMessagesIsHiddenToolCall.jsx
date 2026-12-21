@@ -11,80 +11,84 @@ export const handleMessagesIsHiddenToolCall = ({
   isHiddenToolCall,
 }) => {
   if (!Array.isArray(messages)) return messages;
-  let s = new Set();
-  return messages.flatMap((e) => {
-    if (!e) return [e];
-    if ("tool" === e.role) {
-      let a;
-      return (e.tool_call_id
-        ? s.has(e.tool_call_id)
+  let set = new Set();
+  return messages.flatMap((message) => {
+    if (!message) return [message];
+    if ("tool" === message.role) {
+      let type;
+      return (message.tool_call_id
+        ? set.has(message.tool_call_id)
         : isHiddenToolCall({
-            pluginUUID: e.pluginUUID,
+            pluginUUID: message.pluginUUID,
             function: {
-              name: e.name,
+              name: message.name,
             },
           })) &&
-        ((a = e.pluginResponse?.type),
-        "error" === e.format || !a || hiddenToolCallStates.includes(a))
+        ((type = message.pluginResponse?.type),
+        "error" === message.format ||
+          !type ||
+          hiddenToolCallStates.includes(type))
         ? []
-        : [e];
+        : [message];
     }
-    let a = e;
-    if (Array.isArray(e.tool_calls)) {
-      let n = e.tool_calls.filter(
-        (e) => !isHiddenToolCall(e) || (e?.id && s.add(e.id), false),
+    let value = message;
+    if (Array.isArray(message.tool_calls)) {
+      let filtered = message.tool_calls.filter(
+        (tool_call) =>
+          !isHiddenToolCall(tool_call) ||
+          (tool_call?.id && set.add(tool_call.id), false),
       );
-      if (n.length !== e.tool_calls.length) {
-        let t;
-        a = n.length
+      if (filtered.length !== message.tool_calls.length) {
+        let value2;
+        value = filtered.length
           ? {
-              ...e,
-              tool_calls: n,
+              ...message,
+              tool_calls: filtered,
             }
-          : (0, LodashOmit.default)(e, "tool_calls");
+          : (0, LodashOmit.default)(message, "tool_calls");
         if (
-          !n.length &&
-          ((t = a),
+          !filtered.length &&
+          ((value2 = value),
           !(
-            hasVisibleContent(t) ||
-            hasReasoningContent(t) ||
-            hasProviderToolCalls(t) ||
-            isMessageIncomplete(t)
+            hasVisibleContent(value2) ||
+            hasReasoningContent(value2) ||
+            hasProviderToolCalls(value2) ||
+            isMessageIncomplete(value2)
           ))
         )
           return [];
       }
     }
-    Array.isArray(a.threads) &&
-      (a = {
-        ...a,
-        threads: a.threads.map((e) =>
-          e
+    Array.isArray(value.threads) &&
+      (value = {
+        ...value,
+        threads: value.threads.map((thread) =>
+          thread
             ? {
-                ...e,
+                ...thread,
                 messages: handleMessagesIsHiddenToolCall({
-                  messages: e.messages,
+                  messages: thread.messages,
                   isHiddenToolCall,
                 }),
               }
-            : e,
+            : thread,
         ),
       });
-    Array.isArray(a.responses) &&
-      (a = {
-        ...a,
-        responses: a.responses.map((e) =>
-          e
+    Array.isArray(value.responses) &&
+      (value = {
+        ...value,
+        responses: value.responses.map((response) =>
+          response
             ? {
-                ...e,
+                ...response,
                 messages: handleMessagesIsHiddenToolCall({
-                  messages: e.messages,
+                  messages: response.messages,
                   isHiddenToolCall,
                 }),
               }
-            : e,
+            : response,
         ),
       });
-    return [a];
+    return [value];
   });
 };

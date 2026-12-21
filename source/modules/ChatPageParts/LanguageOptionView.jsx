@@ -9,7 +9,7 @@ export function LanguageOptionView({
   onSelect,
 }) {
   let { locale, name, nativeName } = language,
-    l = !!nativeName && nativeName !== name;
+    isMissing = !!nativeName && nativeName !== name;
   return (
     <button
       type="button"
@@ -35,12 +35,12 @@ export function LanguageOptionView({
       </span>
       <span className="min-w-0 flex-1">
         <span
-          lang={l ? locale : void 0}
+          lang={isMissing ? locale : void 0}
           className="block truncate text-sm font-medium text-slate-900 dark:text-white"
         >
-          {l ? nativeName : name}
+          {isMissing ? nativeName : name}
         </span>
-        {l ? (
+        {isMissing ? (
           <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
             {name}
           </span>

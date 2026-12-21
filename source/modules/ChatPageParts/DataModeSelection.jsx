@@ -7,13 +7,17 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { RadioGroup, Radio } from "@headlessui/react";
 import * as React from "react";
+import { DataModeCopyLicenseKeyButton } from "../components/layout/DataModeCopyLicenseKeyButton.jsx";
+import { DataModeUnderstoodCheckbox } from "../components/forms/DataModeUnderstoodCheckbox.jsx";
+import { SmallText } from "../components/text/Text.jsx";
+import { DataModeLocalConfirmButton } from "../components/buttons/DataModeLocalConfirmButton.jsx";
 export function DataModeSelection({
   licensePayload,
   savedLicenseKey,
   onCloudSyncDone,
   onLocalOnlyModeConfirmed,
 }) {
-  let n = [
+  let items = [
       {
         id: "cloud",
         title: i18n._({
@@ -36,22 +40,22 @@ export function DataModeSelection({
         icon: () => <DevicesIcon className="h-6 w-6 text-red-500" />,
       },
     ],
-    [i, r] = React.useState(n[0]),
-    [l, o] = React.useState(false),
-    [d, c] = React.useState(false),
-    [u, m] = React.useState(null);
+    [value, setValue] = React.useState(items[0]),
+    [flag, setFlag] = React.useState(false),
+    [isChecked, setIsChecked] = React.useState(false),
+    [state, setState] = React.useState(null);
   React.useEffect(() => {
     try {
       navigator.storage &&
         navigator.storage.estimate &&
-        navigator.storage.estimate().then((e) => {
-          m(e.quota - e.usage);
+        navigator.storage.estimate().then((result) => {
+          setState(result.quota - result.usage);
         });
     } catch (error) {
       console.error("evaluating storage estimate failed", error);
     }
   }, []);
-  let x = () => {
+  let callback = () => {
     let uRL = new URL(window.location.href);
     uRL.searchParams.delete("paddle_transaction_id");
     window.history.replaceState({}, document.title, uRL);
@@ -64,47 +68,51 @@ export function DataModeSelection({
         </legend>
         <RadioGroup
           data-element-id="data-mode-list"
-          value={i}
-          onChange={r}
+          value={value}
+          onChange={setValue}
           className="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4"
         >
-          {n.map((e) => (
+          {items.map((item) => (
             <Radio
               data-element-id="data-mode-item"
-              data-element-key={e.id}
-              value={e}
-              aria-label={e.title}
-              aria-description={`${e.description}`}
+              data-element-key={item.id}
+              value={item}
+              aria-label={item.title}
+              aria-description={`${item.description}`}
               className="group relative flex cursor-pointer rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm focus:outline-none data-[focus]:border-blue-600 data-[focus]:ring-2 data-[focus]:ring-blue-600"
-              key={e.id}
+              key={item.id}
             >
               <span className="flex flex-1">
                 <span className="flex flex-col">
                   <span className=" flex items-center justify-start gap-2 text-sm font-medium text-gray-900 dark:text-white">
-                    {e.icon()}
-                    <span>{e.title}</span>
+                    {item.icon()}
+                    <span>{item.title}</span>
                   </span>
                   <span className="mt-1 flex items-center text-sm text-gray-500">
-                    {e.description}
+                    {item.description}
                   </span>
-                  {e.recommended ? (
+                  {item.recommended ? (
                     <span className="text-xs font-semibold mt-1 text-blue-500">
                       <Trans id="WEYdDv" />
                       {" ⋅ "}
                       <Trans id="E4xoys" />
                     </span>
                   ) : null}
-                  {"local" === e.id && null !== u ? (
+                  {"local" === item.id && null !== state ? (
                     <span className="text-xs font-semibold mt-1 text-orange-500">
-                      {(function (e) {
-                        if (0 === e) return "0 B";
-                        let t = Math.floor(Math.log(e) / Math.log(1024));
-                        return (
-                          parseFloat((e / Math.pow(1024, t)).toFixed(1)) +
-                          " " +
-                          ["B", "KB", "MB", "GB", "TB"][t]
+                      {(function (value2) {
+                        if (0 === value2) return "0 B";
+                        let value3 = Math.floor(
+                          Math.log(value2) / Math.log(1024),
                         );
-                      })(u)}{" "}
+                        return (
+                          parseFloat(
+                            (value2 / Math.pow(1024, value3)).toFixed(1),
+                          ) +
+                          " " +
+                          ["B", "KB", "MB", "GB", "TB"][value3]
+                        );
+                      })(state)}{" "}
                       <Trans id="4jM5os" />
                     </span>
                   ) : null}
@@ -124,7 +132,7 @@ export function DataModeSelection({
           ))}
         </RadioGroup>
       </fieldset>
-      {i?.id === "cloud" ? (
+      {value?.id === "cloud" ? (
         <div className="py-4 ">
           <CloudLoginForm
             showPasskeyOption={false}
@@ -133,7 +141,7 @@ export function DataModeSelection({
               id: "Xyoped",
             })}
             onLoggedIn={() => {
-              x();
+              callback();
               onCloudSyncDone();
             }}
           />
@@ -165,7 +173,7 @@ export function DataModeSelection({
             </li>
           </ul>
         </div>
-      ) : i?.id === "local" ? (
+      ) : value?.id === "local" ? (
         <div className="p-4 ">
           <div className="font-semibold my-2">
             <Trans id="rXS98F" />
@@ -214,13 +222,11 @@ export function DataModeSelection({
                 }}
               />
             </div>
-            <div
-              data-element-id="data-mode-copy-license-key-button"
-              className="text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"
+            <DataModeCopyLicenseKeyButton
               onClick={() => navigator.clipboard.writeText(savedLicenseKey)}
             >
               {savedLicenseKey}
-            </div>
+            </DataModeCopyLicenseKeyButton>
             <div className="my-2">
               <Trans
                 id="d_uOLs"
@@ -232,36 +238,32 @@ export function DataModeSelection({
           </div>
           <div className="my-4">
             <label className="flex items-center justify-start gap-1 text-red-500">
-              <input
-                data-element-id="data-mode-understood-checkbox"
+              <DataModeUnderstoodCheckbox
                 type="checkbox"
-                className="me-2"
-                checked={d}
-                onChange={(e) => {
-                  c(e.target.checked);
+                checked={isChecked}
+                onChange={(event) => {
+                  setIsChecked(event.target.checked);
                 }}
               />
-              <span className="text-sm">
+              <SmallText>
                 <Trans id="24Fs8p" />
-              </span>
+              </SmallText>
             </label>
           </div>
           <div className="my-2 text-center">
-            <button
-              data-element-id="data-mode-local-confirm-button"
+            <DataModeLocalConfirmButton
               onClick={() => {
-                x();
+                callback();
                 onLocalOnlyModeConfirmed();
               }}
               type="submit"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
-              disabled={!d}
+              disabled={!isChecked}
             >
-              {l ? <LoadingSpinner /> : "→"}
+              {flag ? <LoadingSpinner /> : "→"}
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </button>
+            </DataModeLocalConfirmButton>
           </div>
         </div>
       ) : (

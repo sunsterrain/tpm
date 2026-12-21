@@ -114,7 +114,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -123,7 +123,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g fill="currentColor">
                   <circle
@@ -203,7 +203,7 @@ export function createPricingSections() {
             secondaryfill,
             width = "1em",
             height = "1em",
-            ...n
+            ...rest
           }) {
             secondaryfill = secondaryfill || fill;
             return (
@@ -212,7 +212,7 @@ export function createPricingSections() {
                 width={width}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...n}
+                {...rest}
               >
                 <g fill={fill}>
                   <path
@@ -276,7 +276,7 @@ export function createPricingSections() {
               className = "",
               width = "18px",
               height = "18px",
-              ...a
+              ...rest
             }) {
               return (
                 <svg
@@ -285,7 +285,7 @@ export function createPricingSections() {
                   height={height}
                   viewBox="0 0 18 18"
                   xmlns="http://www.w3.org/2000/svg"
-                  {...a}
+                  {...rest}
                 >
                   <g fill="currentColor">
                     <path
@@ -306,7 +306,7 @@ export function createPricingSections() {
               className = "",
               width = "18px",
               height = "18px",
-              ...a
+              ...rest
             }) {
               return (
                 <svg
@@ -315,7 +315,7 @@ export function createPricingSections() {
                   height={height}
                   viewBox="0 0 18 18"
                   xmlns="http://www.w3.org/2000/svg"
-                  {...a}
+                  {...rest}
                 >
                   <g fill="currentColor">
                     <path
@@ -347,7 +347,7 @@ export function createPricingSections() {
               className = "",
               width = "18px",
               height = "18px",
-              ...a
+              ...rest
             }) {
               return (
                 <svg
@@ -356,7 +356,7 @@ export function createPricingSections() {
                   height={height}
                   viewBox="0 0 18 18"
                   xmlns="http://www.w3.org/2000/svg"
-                  {...a}
+                  {...rest}
                 >
                   <g fill="currentColor">
                     <path
@@ -380,7 +380,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -389,7 +389,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g fill="currentColor">
                   <path
@@ -451,7 +451,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -460,7 +460,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g fill="currentColor">
                   <circle cx="9" cy="12.25" fill="currentColor" r=".75" />
@@ -648,7 +648,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -657,7 +657,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g fill="currentColor">
                   <path
@@ -701,7 +701,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -710,7 +710,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g
                   fill="none"
@@ -768,14 +768,14 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
                 className={className}
                 width={width}
                 height={height}
-                {...a}
+                {...rest}
                 viewBox="0 0 18 18"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -922,7 +922,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -931,7 +931,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g fill="currentColor">
                   <path
@@ -1043,27 +1043,27 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function (e) {
-            let t = e.fill || "currentColor",
-              s = e.secondaryfill || t,
-              a = e.width || "1em",
-              n = e.height || "1em";
+          icon: function (items) {
+            let fill = items.fill || "currentColor",
+              secondaryfill = items.secondaryfill || fill,
+              width = items.width || "1em",
+              height = items.height || "1em";
             return (
               <svg
-                height={n}
-                width={a}
+                height={height}
+                width={width}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...e}
+                {...items}
               >
-                <g fill={t}>
+                <g fill={fill}>
                   <rect
                     height="13.5"
                     width="5"
                     fill="none"
                     rx="1"
                     ry="1"
-                    stroke={t}
+                    stroke={fill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1073,7 +1073,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={t}
+                    stroke={fill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1084,7 +1084,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={t}
+                    stroke={fill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1095,7 +1095,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={t}
+                    stroke={fill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1106,7 +1106,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={t}
+                    stroke={fill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1117,7 +1117,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={s}
+                    stroke={secondaryfill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1128,7 +1128,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={s}
+                    stroke={secondaryfill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1139,7 +1139,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={s}
+                    stroke={secondaryfill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1151,7 +1151,7 @@ export function createPricingSections() {
                   <polyline
                     fill="none"
                     points="11.25 2.75 13.25 4.75 11.25 6.75"
-                    stroke={s}
+                    stroke={secondaryfill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1171,27 +1171,27 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function (e) {
-            let t = e.fill || "currentColor",
-              s = e.secondaryfill || t,
-              a = e.width || "1em",
-              n = e.height || "1em";
+          icon: function (items) {
+            let fill = items.fill || "currentColor",
+              secondaryfill = items.secondaryfill || fill,
+              width = items.width || "1em",
+              height = items.height || "1em";
             return (
               <svg
-                height={n}
-                width={a}
+                height={height}
+                width={width}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...e}
+                {...items}
               >
-                <g fill={t}>
+                <g fill={fill}>
                   <rect
                     height="12.5"
                     width="12.5"
                     fill="none"
                     rx="2"
                     ry="2"
-                    stroke={t}
+                    stroke={fill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1200,7 +1200,7 @@ export function createPricingSections() {
                   />
                   <line
                     fill="none"
-                    stroke={s}
+                    stroke={secondaryfill}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="1.5"
@@ -1302,7 +1302,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -1311,7 +1311,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g fill="currentColor">
                   <line
@@ -1408,7 +1408,7 @@ export function createPricingSections() {
             className = "",
             width = "18px",
             height = "18px",
-            ...a
+            ...rest
           }) {
             return (
               <svg
@@ -1417,7 +1417,7 @@ export function createPricingSections() {
                 height={height}
                 viewBox="0 0 18 18"
                 xmlns="http://www.w3.org/2000/svg"
-                {...a}
+                {...rest}
               >
                 <g
                   fill="none"

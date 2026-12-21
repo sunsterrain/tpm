@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/OpenRouterModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const OpenRouterModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const OpenRouterModels = options.exports;
 export { OpenRouterModels as default };

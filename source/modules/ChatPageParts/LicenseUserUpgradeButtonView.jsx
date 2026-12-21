@@ -3,6 +3,8 @@ import { AlertTriangleIcon } from "../icons/ReactIconsThreeGlyphPack.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { RowStart2 } from "../components/layout/Row.jsx";
+import { LicenseUserUpgradeButton } from "../components/buttons/LicenseUserUpgradeButton.jsx";
 export function LicenseUserUpgradeButtonView({
   licensePayload,
   cloudTokenPayload,
@@ -11,7 +13,7 @@ export function LicenseUserUpgradeButtonView({
   return (
     <div>
       <div className="text-white/80 font-semibold inline-flex items-center justify-start gap-2 flex-wrap">
-        <div className="flex items-center justify-start gap-2">
+        <RowStart2>
           {licensePayload?.payload?.plan ? (
             <div className="truncate">
               <span className="capitalize">
@@ -27,22 +29,18 @@ export function LicenseUserUpgradeButtonView({
           {licensePayload?.payload?.plan ? (
             <ReactJsxRuntime.Fragment>
               {licensePayload?.payload?.plan !== "premium" ? (
-                <button
-                  data-element-id="license-user-upgrade-button"
-                  onClick={onUpgradeClick}
-                  className="text-xs font-semibold bg-green-700 rounded-md px-2 py-0.5 cursor-default hover:bg-green-600 transition-colors flex items-center justify-center gap-1"
-                >
+                <LicenseUserUpgradeButton onClick={onUpgradeClick}>
                   <GemIcon className="w-3.5 h-3.5 inline -ms-1" />
                   <span>
                     <Trans id="kwkhPe" />
                   </span>
-                </button>
+                </LicenseUserUpgradeButton>
               ) : (
                 <GemIcon className="w-3.5 h-3.5 inline text-green-500 -ms-1" />
               )}
             </ReactJsxRuntime.Fragment>
           ) : null}
-        </div>
+        </RowStart2>
         {cloudTokenPayload?.user ? null : (
           <div
             data-tooltip-id="global"

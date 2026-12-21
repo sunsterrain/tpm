@@ -4,36 +4,39 @@ import { AppDialog } from "../Dialog.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { SyncErrorOpenSyncButton } from "../components/buttons/SyncErrorOpenSyncButton.jsx";
+import { SyncErrorDismissButton } from "../components/buttons/SyncErrorDismissButton.jsx";
 export function SyncErrorDialogView({ onOpenSync }) {
-  let { i18n, _: s } = useLingui(),
-    [a, n] = React.useState(false),
+  let { i18n, _: _ } = useLingui(),
+    [isOpen, setIsOpen] = React.useState(false),
     [lastDismissedSyncErrorAt, setLastDismissedSyncErrorAt] =
       useLastDismissedSyncErrorAt(""),
     { syncDetails, syncStats } = useSession();
   React.useEffect(() => {
-    let e = syncStats?.lastSyncAt,
-      t = syncDetails?.pendingChangesCount;
-    if (e && t) {
-      let date = new Date(e),
-        s = (new Date() - date) / 1e3 / 60,
-        a = (new Date() - new Date(lastDismissedSyncErrorAt)) / 1e3 / 60 / 60;
-      s > 60 && a > 24 && n(true);
+    let lastSyncAt = syncStats?.lastSyncAt,
+      pendingChangesCount = syncDetails?.pendingChangesCount;
+    if (lastSyncAt && pendingChangesCount) {
+      let date = new Date(lastSyncAt),
+        amount = (new Date() - date) / 1e3 / 60,
+        amount2 =
+          (new Date() - new Date(lastDismissedSyncErrorAt)) / 1e3 / 60 / 60;
+      amount > 60 && amount2 > 24 && setIsOpen(true);
     }
   }, [syncDetails, syncStats, lastDismissedSyncErrorAt]);
-  let d = () => {
+  let handleClick = () => {
       setLastDismissedSyncErrorAt(new Date().toISOString());
-      n(false);
+      setIsOpen(false);
     },
-    c = syncStats?.lastSyncAt
+    value = syncStats?.lastSyncAt
       ? new Date(syncStats.lastSyncAt).toLocaleString()
-      : s({
+      : _({
           id: "eHLI7G",
         });
   return (
     <AppDialog
       data-element-id="sync-error-dialog"
-      open={a}
-      setOpen={n}
+      open={isOpen}
+      setOpen={setIsOpen}
       showCloseButton={false}
     >
       <h2 className="text-center text-xl font-semibold">
@@ -47,7 +50,7 @@ export function SyncErrorDialogView({ onOpenSync }) {
           id="CWC32N"
           values={{
             0: syncDetails?.pendingChangesCount,
-            lastSyncTime: c,
+            lastSyncTime: value,
             1: DateTimeFormatting(syncStats?.lastSyncAt, {
               locale: i18n.locale,
             }),
@@ -59,29 +62,23 @@ export function SyncErrorDialogView({ onOpenSync }) {
         />
       </div>
       <div className="flex items-center justify-center gap-2 mt-4">
-        <button
-          data-element-id="sync-error-open-sync-button"
+        <SyncErrorOpenSyncButton
           onClick={() => {
-            d();
+            handleClick();
             setTimeout(() => {
               onOpenSync();
             }, 300);
           }}
-          className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
         >
           <span>
             <Trans id="0Zv01M" />
           </span>
-        </button>
-        <button
-          data-element-id="sync-error-dismiss-button"
-          onClick={d}
-          className="px-3 py-2 text-blue-500 hover:underline"
-        >
+        </SyncErrorOpenSyncButton>
+        <SyncErrorDismissButton onClick={handleClick}>
           <span>
             <Trans id="y_AqEB" />
           </span>
-        </button>
+        </SyncErrorDismissButton>
       </div>
     </AppDialog>
   );

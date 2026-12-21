@@ -26,6 +26,9 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
 import { PluginPresetMenuItemView } from "../PluginPresetMenuItemView.jsx";
+import { DisableAllPluginsButton } from "../../components/buttons/DisableAllPluginsButton.jsx";
+import { NewPluginPresetButton } from "../../components/buttons/NewPluginPresetButton.jsx";
+import { ManagePluginsRow } from "../../components/layout/ManagePluginsRow.jsx";
 export function renderPluginsNavMenuButton({
   hidePluginsOnMobile,
   preset,
@@ -34,32 +37,32 @@ export function renderPluginsNavMenuButton({
   savePreset,
   deletePreset,
   activatePlugins,
-  Z,
-  Y,
+  Z: Z10,
+  Y: Y10,
   readyToUsePlugins,
-  w,
+  w: callback,
   enabledPluginsMap,
-  y,
+  y: ref,
   allowModifyPlugins,
-  b,
-  j,
+  b: value,
+  j: callback2,
   enabledPluginUUIDs,
   disableAllPlugins,
-  q,
+  q: value2,
   pluginPresets,
-  W,
+  W: W10,
   getPresetState,
   applyPreset,
-  O,
-  J,
-  K,
-  H,
-  G,
-  L,
+  O: O10,
+  J: J10,
+  K: K10,
+  H: H10,
+  G: G10,
+  L: L10,
   _,
   inactive,
   onOpenPluginSettings,
-  V,
+  V: V10,
   setActivatePlugins,
 }) {
   return (
@@ -91,10 +94,10 @@ export function renderPluginsNavMenuButton({
               "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors",
             )}
           >
-            {activatePlugins && Z?.length > 0 ? (
-              Y(Z)
+            {activatePlugins && Z10?.length > 0 ? (
+              Y10(Z10)
             ) : activatePlugins && readyToUsePlugins?.length > 0 ? (
-              Y(readyToUsePlugins)
+              Y10(readyToUsePlugins)
             ) : (
               <ReactJsxRuntime.Fragment>
                 <span
@@ -113,7 +116,7 @@ export function renderPluginsNavMenuButton({
           </MenuButton>
           <Transition
             as={React.Fragment}
-            beforeEnter={() => w(enabledPluginsMap)}
+            beforeEnter={() => callback(enabledPluginsMap)}
             enter="transition ease-out duration-100"
             enterFrom="transform opacity-0 scale-95"
             enterTo="transform opacity-100 scale-100"
@@ -121,7 +124,7 @@ export function renderPluginsNavMenuButton({
             leaveFrom="transform opacity-100 scale-100"
             leaveTo="transform opacity-0 scale-95"
             afterEnter={() => {
-              open && y.current && !isTouchDevice() && y.current.focus();
+              open && ref.current && !isTouchDevice() && ref.current.focus();
             }}
           >
             <MenuItems
@@ -142,13 +145,13 @@ export function renderPluginsNavMenuButton({
                       <div className="flex-1 min-w-0">
                         <SearchInput
                           data-element-id="plugins-nav-search-input"
-                          ref={y}
-                          value={b}
-                          onKeyDown={(e) => {
-                            " " === e.key && e.stopPropagation();
+                          ref={ref}
+                          value={value}
+                          onKeyDown={(event) => {
+                            " " === event.key && event.stopPropagation();
                           }}
-                          onChange={(e) => {
-                            j(e.target.value);
+                          onChange={(event) => {
+                            callback2(event.target.value);
                           }}
                           placeholder={i18n._({
                             id: "A1taO8",
@@ -157,9 +160,8 @@ export function renderPluginsNavMenuButton({
                           type="search"
                         />
                       </div>
-                      <button
+                      <DisableAllPluginsButton
                         type="button"
-                        data-element-id="disable-all-plugins-button"
                         aria-label={i18n._({
                           id: "B4j_x4",
                         })}
@@ -168,14 +170,12 @@ export function renderPluginsNavMenuButton({
                           id: "B4j_x4",
                         })}
                         disabled={0 === enabledPluginUUIDs.length}
-                        className="flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400 disabled:cursor-default"
                         onClick={disableAllPlugins}
                       >
                         <WidthHeightView2 className="w-5 h-5" />
-                      </button>
-                      <button
+                      </DisableAllPluginsButton>
+                      <NewPluginPresetButton
                         type="button"
-                        data-element-id="new-plugin-preset-button"
                         aria-label={i18n._({
                           id: "dMVx8s",
                         })}
@@ -183,11 +183,10 @@ export function renderPluginsNavMenuButton({
                         data-tooltip-content={i18n._({
                           id: "dMVx8s",
                         })}
-                        className="flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20"
-                        onClick={q}
+                        onClick={value2}
                       >
                         <WidthHeightView16 className="w-5 h-5" />
-                      </button>
+                      </NewPluginPresetButton>
                     </div>
                     {0 === allPlugins.length ? (
                       <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-2">
@@ -197,7 +196,7 @@ export function renderPluginsNavMenuButton({
                     <div className="overflow-y-auto custom-scrollbar flex-1">
                       {pluginPresets.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="plugins-nav-presets-section-button"
@@ -206,22 +205,22 @@ export function renderPluginsNavMenuButton({
                                 <span>
                                   <Trans id="_TEOcd" />
                                   {" ("}
-                                  {W.length})
+                                  {W10.length})
                                 </span>
                                 <ReactChevronDownIcon
                                   className={joinClassNames(
                                     "w-4 h-4 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
                               <DisclosurePanel role="group">
-                                {W.map((e) => {
+                                {W10.map((item) => {
                                   let { members, active, disabledReason } =
-                                    getPresetState(e);
+                                    getPresetState(item);
                                   return (
                                     <PluginPresetMenuItemView
-                                      preset={e}
+                                      preset={item}
                                       members={members}
                                       active={active}
                                       disabled={
@@ -230,7 +229,7 @@ export function renderPluginsNavMenuButton({
                                       disabledReason={disabledReason}
                                       onApply={applyPreset}
                                       onEdit={setPreset}
-                                      key={e.id}
+                                      key={item.id}
                                     />
                                   );
                                 })}
@@ -239,9 +238,9 @@ export function renderPluginsNavMenuButton({
                           )}
                         </Disclosure>
                       ) : null}
-                      {O.length > 0 ? (
+                      {O10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="plugins-nav-enabled-section-button"
@@ -250,23 +249,23 @@ export function renderPluginsNavMenuButton({
                                 <span>
                                   <Trans id="RxzN1M" />
                                   {" ("}
-                                  {O.length})
+                                  {O10.length})
                                 </span>
                                 <ReactChevronDownIcon
                                   className={joinClassNames(
                                     "w-4 h-4 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
-                              <DisclosurePanel>{O.map(J)}</DisclosurePanel>
+                              <DisclosurePanel>{O10.map(J10)}</DisclosurePanel>
                             </ReactJsxRuntime.Fragment>
                           )}
                         </Disclosure>
                       ) : null}
-                      {K.length > 0 ? (
+                      {K10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="plugins-nav-plugins-section-button"
@@ -275,23 +274,23 @@ export function renderPluginsNavMenuButton({
                                 <span>
                                   <Trans id="ohUJJM" />
                                   {" ("}
-                                  {K.length})
+                                  {K10.length})
                                 </span>
                                 <ReactChevronDownIcon
                                   className={joinClassNames(
                                     "w-4 h-4 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
-                              <DisclosurePanel>{K.map(J)}</DisclosurePanel>
+                              <DisclosurePanel>{K10.map(J10)}</DisclosurePanel>
                             </ReactJsxRuntime.Fragment>
                           )}
                         </Disclosure>
                       ) : null}
-                      {H.length > 0 ? (
+                      {H10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="plugins-nav-mcp-section-button"
@@ -300,23 +299,23 @@ export function renderPluginsNavMenuButton({
                                 <span>
                                   <Trans id="nA8kxD" />
                                   {" ("}
-                                  {H.length})
+                                  {H10.length})
                                 </span>
                                 <ReactChevronDownIcon
                                   className={joinClassNames(
                                     "w-4 h-4 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
-                              <DisclosurePanel>{H.map(J)}</DisclosurePanel>
+                              <DisclosurePanel>{H10.map(J10)}</DisclosurePanel>
                             </ReactJsxRuntime.Fragment>
                           )}
                         </Disclosure>
                       ) : null}
-                      {G.length > 0 ? (
+                      {G10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="plugins-nav-skills-section-button"
@@ -325,23 +324,23 @@ export function renderPluginsNavMenuButton({
                                 <span>
                                   <Trans id="PCSkw2" />
                                   {" ("}
-                                  {G.length})
+                                  {G10.length})
                                 </span>
                                 <ReactChevronDownIcon
                                   className={joinClassNames(
                                     "w-4 h-4 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
-                              <DisclosurePanel>{G.map(J)}</DisclosurePanel>
+                              <DisclosurePanel>{G10.map(J10)}</DisclosurePanel>
                             </ReactJsxRuntime.Fragment>
                           )}
                         </Disclosure>
                       ) : null}
-                      {L.length > 0 ? (
+                      {L10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="plugins-nav-model-tools-section-button"
@@ -350,26 +349,26 @@ export function renderPluginsNavMenuButton({
                                 <span>
                                   <Trans id="7vG7kF" />
                                   {" ("}
-                                  {L.length})
+                                  {L10.length})
                                 </span>
                                 <ReactChevronDownIcon
                                   className={joinClassNames(
                                     "w-4 h-4 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
-                              <DisclosurePanel>{L.map(J)}</DisclosurePanel>
+                              <DisclosurePanel>{L10.map(J10)}</DisclosurePanel>
                             </ReactJsxRuntime.Fragment>
                           )}
                         </Disclosure>
                       ) : null}
-                      {b && 0 === _.length && 0 === W.length ? (
+                      {value && 0 === _.length && 0 === W10.length ? (
                         <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
                           <Trans
                             id="a7C1a-"
                             values={{
-                              searchKeyword: b,
+                              searchKeyword: value,
                             }}
                           />
                         </div>
@@ -389,9 +388,7 @@ export function renderPluginsNavMenuButton({
                     </div>
                   ) : null}
                   <MenuItem>
-                    <div
-                      data-element-id="manage-plugins-row"
-                      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between gap-2 px-2 py-1.5 text-base sm:text-sm cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                    <ManagePluginsRow
                       onClick={() => {
                         onOpenPluginSettings();
                       }}
@@ -403,10 +400,10 @@ export function renderPluginsNavMenuButton({
                         <span className="truncate">
                           <Trans id="ohUJJM" />
                         </span>
-                        {allowModifyPlugins && V?.togglePlugins ? (
+                        {allowModifyPlugins && V10?.togglePlugins ? (
                           <span className="ms-1 text-slate-500 dark:text-slate-400 text-xs">
                             <PlatformShortcut showBracket={true}>
-                              {"⌘⌥" + V.togglePlugins}
+                              {"⌘⌥" + V10.togglePlugins}
                             </PlatformShortcut>
                           </span>
                         ) : null}
@@ -414,7 +411,7 @@ export function renderPluginsNavMenuButton({
                       {allowModifyPlugins ? (
                         <span
                           data-element-id="plugins-nav-activate-panel"
-                          onClick={(e) => e.stopPropagation()}
+                          onClick={(event) => event.stopPropagation()}
                         >
                           <ConfigurableToggleSwitch
                             data-element-id="plugins-nav-activate-toggle"
@@ -423,7 +420,7 @@ export function renderPluginsNavMenuButton({
                           />
                         </span>
                       ) : null}
-                    </div>
+                    </ManagePluginsRow>
                   </MenuItem>
                 </div>
               </div>

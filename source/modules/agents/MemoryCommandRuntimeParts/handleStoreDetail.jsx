@@ -14,41 +14,41 @@ export const handleStoreDetail = ({
   sourceChatID = null,
 }) => {
   let { title } = parseMemoryPage(detail),
-    a = cloneMemoryList(store),
-    m = "global" === scope ? null : entityID,
-    f = a.find(
-      (e) =>
-        matchesMemoryScope(e, {
+    items = cloneMemoryList(store),
+    value = "global" === scope ? null : entityID,
+    found = items.find(
+      (item) =>
+        matchesMemoryScope(item, {
           scope,
-          entityID: m,
-        }) && c(e).title.toLowerCase() === title.toLowerCase(),
+          entityID: value,
+        }) && c(item).title.toLowerCase() === title.toLowerCase(),
     );
-  if (f) {
-    f.detail = detail;
-    f.updatedAt = new Date().toISOString();
-    f.syncedAt = null;
+  if (found) {
+    found.detail = detail;
+    found.updatedAt = new Date().toISOString();
+    found.syncedAt = null;
     return {
-      store: a,
-      memory: f,
+      store: items,
+      memory: found,
       deduped: true,
     };
   }
-  let h = new Date().toISOString(),
-    g = {
+  let value2 = new Date().toISOString(),
+    options = {
       id: `m-${uuidv4().slice(0, 8)}`,
       detail,
       scope,
-      entityID: m,
+      entityID: value,
       source,
       sourceChatID,
-      createdAt: h,
-      updatedAt: h,
+      createdAt: value2,
+      updatedAt: value2,
       syncedAt: null,
     };
-  a.push(g);
+  items.push(options);
   return {
-    store: a,
-    memory: g,
+    store: items,
+    memory: options,
     deduped: false,
   };
 };

@@ -5,46 +5,51 @@ export const handleRemoteResponsesLocalResponses = ({
   deletedMessageUUIDs,
   deletedResponseIDs,
 }) => {
-  let a = [...remoteResponses],
-    n = Object.fromEntries(remoteResponses.map((e) => [e.id, e])),
-    o = new Set(deletedResponseIDs),
-    l = !1;
-  for (let e of localResponses) {
-    if (o.has(e.id)) continue;
-    let t = n[e.id];
-    if (t) {
+  let items = [...remoteResponses],
+    value = Object.fromEntries(
+      remoteResponses.map((remoteResponse) => [
+        remoteResponse.id,
+        remoteResponse,
+      ]),
+    ),
+    set = new Set(deletedResponseIDs),
+    isMissing = !1;
+  for (let localResponse of localResponses) {
+    if (set.has(localResponse.id)) continue;
+    let valueEntry = value[localResponse.id];
+    if (valueEntry) {
       let { hasChanges, resolvedMessages } = handleRemoteMessagesLocalMessages({
-          remoteMessages: t.messages || [],
-          localMessages: e.messages || [],
+          remoteMessages: valueEntry.messages || [],
+          localMessages: localResponse.messages || [],
           deletedMessageUUIDs,
           deletedResponseIDs,
         }),
-        i =
-          e.tokenUsage &&
-          (!t.tokenUsage ||
-            new Date(e.tokenUsage.recordedAt || 0) >
-              new Date(t.tokenUsage.recordedAt || 0));
-      if (hasChanges || i) {
-        let t = a.findIndex((t) => t.id === e.id);
-        -1 !== t &&
-          (a[t] = {
-            ...a[t],
-            ...(i
+        tokenUsage =
+          localResponse.tokenUsage &&
+          (!valueEntry.tokenUsage ||
+            new Date(localResponse.tokenUsage.recordedAt || 0) >
+              new Date(valueEntry.tokenUsage.recordedAt || 0));
+      if (hasChanges || tokenUsage) {
+        let index = items.findIndex((item) => item.id === localResponse.id);
+        -1 !== index &&
+          (items[index] = {
+            ...items[index],
+            ...(tokenUsage
               ? {
-                  tokenUsage: e.tokenUsage,
+                  tokenUsage: localResponse.tokenUsage,
                 }
               : {}),
             messages: resolvedMessages,
           });
-        l = !0;
+        isMissing = !0;
       }
     } else {
-      a.push(e);
-      l = !0;
+      items.push(localResponse);
+      isMissing = !0;
     }
   }
   return {
-    hasChanges: l,
-    resolvedResponses: a,
+    hasChanges: isMissing,
+    resolvedResponses: items,
   };
 };

@@ -1,19 +1,19 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import { usePluginOAuthTokens, ez } from "../MessageContent.jsx";
+import { usePluginOAuthTokens, messageLkE00_ } from "../MessageContent.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function PluginOauthDisconnectButtonView({ plugin }) {
-  let { i18n, _: a } = useLingui(),
-    [i, l] = React.useState(false),
-    [r, o] = React.useState(false),
+  let { i18n, _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [isDisabled, setIsDisabled] = React.useState(false),
     [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({}),
-    u = async () => {
+    handleConfirmed = async () => {
       if (plugin.isServerPlugin)
         try {
-          o(true);
-          let t = await fetch(
+          setIsDisabled(true);
+          let response = await fetch(
             `/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`,
             {
               headers: {
@@ -22,34 +22,34 @@ export function PluginOauthDisconnectButtonView({ plugin }) {
               method: "DELETE",
             },
           );
-          if (!t.ok) return void toast.error(i18n._(ez));
-          let n = await t.json();
-          l(n?.authenticated);
+          if (!response.ok) return void toast.error(i18n._(messageLkE00_));
+          let data = await response.json();
+          setFlag(data?.authenticated);
         } catch (error) {
-          toast.error(i18n._(ez));
+          toast.error(i18n._(messageLkE00_));
           console.error(error);
         } finally {
-          o(false);
+          setIsDisabled(false);
         }
       else {
-        setPluginOAuthTokens((t) => {
-          let n = {
-            ...t,
+        setPluginOAuthTokens((previousPluginOAuthTokens) => {
+          let result = {
+            ...previousPluginOAuthTokens,
           };
-          delete n[plugin.uuid];
-          return n;
+          delete result[plugin.uuid];
+          return result;
         });
-        l(false);
+        setFlag(false);
       }
     };
   return (React.useEffect(() => {
     (async () => {
       if (plugin?.authenticationType !== "AUTH_TYPE_OAUTH")
-        return void l(false);
+        return void setFlag(false);
       if (plugin.isServerPlugin) {
-        o(true);
+        setIsDisabled(true);
         try {
-          let t = await fetch(
+          let response = await fetch(
             `/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`,
             {
               headers: {
@@ -58,38 +58,38 @@ export function PluginOauthDisconnectButtonView({ plugin }) {
               method: "GET",
             },
           );
-          if (!t.ok) return;
-          let n = await t.json();
-          l(n?.authenticated);
+          if (!response.ok) return;
+          let data = await response.json();
+          setFlag(data?.authenticated);
         } catch (error) {
           console.error(error);
         } finally {
-          o(false);
+          setIsDisabled(false);
         }
       } else {
-        let t = pluginOAuthTokens?.[plugin.uuid];
-        if (!t) return;
-        let { accessToken, expiresIn, createdAtUnixTime } = t;
+        let pluginOAuthToken = pluginOAuthTokens?.[plugin.uuid];
+        if (!pluginOAuthToken) return;
+        let { accessToken, expiresIn, createdAtUnixTime } = pluginOAuthToken;
         if (
           !accessToken ||
           Math.floor(Date.now() / 1e3) > createdAtUnixTime + expiresIn
         )
           return;
-        l(true);
+        setFlag(true);
       }
     })();
   }, [pluginOAuthTokens, plugin]),
-  i) ? (
+  flag) ? (
     <ReactJsxRuntime.Fragment>
       (
       <ConfirmationButton
         data-element-id="plugin-oauth-disconnect-button"
-        onConfirmed={u}
+        onConfirmed={handleConfirmed}
         className="text-red-500 italic enabled:hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
         confirmText={() => (
           <span
             data-tooltip-id="global"
-            data-tooltip-content={a({
+            data-tooltip-content={_({
               id: "GdhD7H",
             })}
             className="text-red-500 hover:underline"
@@ -97,7 +97,7 @@ export function PluginOauthDisconnectButtonView({ plugin }) {
             <Trans id="Aqw8Kb" />
           </span>
         )}
-        disabled={r}
+        disabled={isDisabled}
       >
         <Trans id="-K0AvT" />
       </ConfirmationButton>

@@ -1,43 +1,44 @@
 import { applyOperation } from "./applyOperation.jsx";
 import { completesStream } from "../ModelResponse.jsx";
 export function createModelResponseStreamDecoder() {
-  let o = null;
-  return (s) => {
-    if (Array.isArray(s)) {
+  let value = null;
+  return (value2) => {
+    if (Array.isArray(value2)) {
       if (
-        2 !== s.length ||
-        ("d" !== s[0] && "f" !== s[0]) ||
-        !Array.isArray(s[1])
+        2 !== value2.length ||
+        ("d" !== value2[0] && "f" !== value2[0]) ||
+        !Array.isArray(value2[1])
       )
         throw Error("Invalid model response stream delta");
-      s = {
-        event: s[0],
-        data: s[1],
+      value2 = {
+        event: value2[0],
+        data: value2[1],
       };
     }
-    if ("f" === s.event) {
-      if (null === o) throw Error("Missing model response stream delta base");
-      let l = s.data.reduce(applyOperation, o);
-      if (l?.role !== "assistant")
+    if ("f" === value2.event) {
+      if (null === value)
+        throw Error("Missing model response stream delta base");
+      let total = value2.data.reduce(applyOperation, value);
+      if (total?.role !== "assistant")
         throw Error("Invalid model response stream delta");
-      o = null;
+      value = null;
       return {
         event: "messagesAdded",
         data: [
           {
-            ...l,
+            ...total,
           },
         ],
       };
     }
-    return (completesStream(s) && (o = null),
-    "streamTextChunk" === s.event && (o = s.data),
-    "d" !== s.event)
-      ? s
+    return (completesStream(value2) && (value = null),
+    "streamTextChunk" === value2.event && (value = value2.data),
+    "d" !== value2.event)
+      ? value2
       : {
           event: "streamTextChunk",
           data: {
-            ...(o = s.data.reduce(applyOperation, o)),
+            ...(value = value2.data.reduce(applyOperation, value)),
           },
         };
   };

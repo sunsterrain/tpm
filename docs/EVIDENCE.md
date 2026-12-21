@@ -86,3 +86,18 @@ These are documented in HANDOFF section 9 for a follow-up that can inspect each 
 **Unverified.**
 - Only the landing page, trial screen, composer, reload, mobile viewport and 404 are compared against the original in a browser. Chat sending, storage migrations, settings panels, plugins and live services are not exercised, so the import rewrite is covered for those paths by static checks and the build only.
 - Side-effect import order in a few modules differs from the previous tree; no runtime difference was observed in the exercised paths.
+
+## Addendum: components, local names and file splits (regenerations `v` and `w`)
+
+**Matched.**
+- `v` ran the whole pipeline from `../src` and exited 0 with digest `7676f954e8572c0fa85baa2e631e59d6d215157f709c75234fb0fcbca3340f6f`. `next build source` compiled, browser parity matched (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft, reload restore, mobile viewport, 404), check-tree 1881 files with 0 issues, orphans 0.
+- `w`, a second run from the same input, gave the same digest, an empty `diff -r` of `source/modules` and an identical `recovery.json`.
+- alpha-check on the locals pass: 1,539 files compared before and after, 0 differ. It renames bindings consistently in both trees and compares the rest of the syntax, so the pass changed names only.
+- Components: unit tests render the markup with `react-dom/server` before and after and compare. 10 component tests, 14 locals tests, 10 split tests; whole suite 104 of 104.
+
+**Not matched or changed on purpose.**
+- Split and components change module boundaries and file names. Behaviour is not compared beyond the exercised pages. Imports of moved exports still resolve (check-tree), but module evaluation order inside the import cycle can differ for names that are no longer in their original file; the split pass leaves exported names alone that the cycle analysis marks as used early, which is an argument, not a run-time proof.
+- 3,153 locals have placeholder names because the code gave no evidence. Names of derived components come from the author's `data-element-id` values; 97 table names are my choice.
+
+**Unverified.**
+- Chat sending, storage migrations, settings panels, plugins and live services are not exercised in a browser, so these passes are covered there by static checks, alpha-check and the build only.

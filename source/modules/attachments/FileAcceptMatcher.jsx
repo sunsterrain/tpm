@@ -1,28 +1,28 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
+  exports = options.exports;
 exports.__esModule = true;
-exports.default = function (e, t) {
-  if (e && t) {
-    var s = Array.isArray(t) ? t : t.split(","),
-      a = e.name || "",
-      n = (e.type || "").toLowerCase(),
-      i = n.replace(/\/.*$/, "");
-    return s.some(function (e) {
-      var t = e.trim().toLowerCase();
-      return "." === t.charAt(0)
-        ? a.toLowerCase().endsWith(t)
-        : t.endsWith("/*")
-          ? i === t.replace(/\/.*$/, "")
-          : n === t;
+exports.default = function (value, value2) {
+  if (value && value2) {
+    var items = Array.isArray(value2) ? value2 : value2.split(","),
+      name = value.name || "",
+      lowerCased = (value.type || "").toLowerCase(),
+      replaced = lowerCased.replace(/\/.*$/, "");
+    return items.some(function (item) {
+      var lowerCased2 = item.trim().toLowerCase();
+      return "." === lowerCased2.charAt(0)
+        ? name.toLowerCase().endsWith(lowerCased2)
+        : lowerCased2.endsWith("/*")
+          ? replaced === lowerCased2.replace(/\/.*$/, "")
+          : lowerCased === lowerCased2;
     });
   }
   return true;
 };
-const FileAcceptMatcher = t.exports;
+const FileAcceptMatcher = options.exports;
 const FileAcceptMatcherApi = {
-  ...t.exports,
+  ...options.exports,
   default: FileAcceptMatcher,
 };
 export { FileAcceptMatcherApi };

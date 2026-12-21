@@ -1,18 +1,18 @@
 import { i18n } from "@lingui/core";
 import { formatBytes } from "../ChatUtilities.jsx";
-let a = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"];
-function LocalizedFileSizeFormatter(e, s = 2) {
-  let i = i18n.locale || "en";
-  if ("en" === i) return formatBytes(e, s);
-  let n =
-    e >= 1
-      ? Math.min(Math.floor(Math.log(e) / Math.log(1e3)), a.length - 1)
+let list = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"];
+function LocalizedFileSizeFormatter(props, number = 2) {
+  let locale = i18n.locale || "en";
+  if ("en" === locale) return formatBytes(props, number);
+  let number2 =
+    props >= 1
+      ? Math.min(Math.floor(Math.log(props) / Math.log(1e3)), list.length - 1)
       : 0;
-  return new Intl.NumberFormat([i, "en"], {
+  return new Intl.NumberFormat([locale, "en"], {
     style: "unit",
-    unit: a[n],
+    unit: list[number2],
     unitDisplay: "short",
-    maximumFractionDigits: Math.max(s, 0),
-  }).format(e / 1e3 ** n);
+    maximumFractionDigits: Math.max(number, 0),
+  }).format(props / 1e3 ** number2);
 }
 export { LocalizedFileSizeFormatter };

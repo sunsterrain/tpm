@@ -21,24 +21,26 @@ export const handleMessagesFunctions = async ({
   multimodalFunctionResponseSupported,
   mixedToolsSupported,
 }) => {
-  let g = await handleMessagesCacheController({
-      messages: messages.filter((o) => "system" !== o.role),
-      cacheController,
-      blobStorageController,
-      pdfSupported,
-      multimodalFunctionResponseSupported,
-    }),
-    f = messages
-      .filter((o) => "system" === o.role)
-      .flatMap((o) =>
-        Array.isArray(o.content)
-          ? o.content
-              .filter((o) => o.text)
-              .map((o) => ({
-                text: o.text,
+  let handleMessagesCacheControllerResult = await handleMessagesCacheController(
+      {
+        messages: messages.filter((message) => "system" !== message.role),
+        cacheController,
+        blobStorageController,
+        pdfSupported,
+        multimodalFunctionResponseSupported,
+      },
+    ),
+    list = messages
+      .filter((message) => "system" === message.role)
+      .flatMap((item) =>
+        Array.isArray(item.content)
+          ? item.content
+              .filter((item2) => item2.text)
+              .map((item2) => ({
+                text: item2.text,
               }))
           : {
-              text: o.content,
+              text: item.content,
             },
       ),
     _ = (functions || []).filter(({ name }) =>
@@ -46,19 +48,22 @@ export const handleMessagesFunctions = async ({
         SEARCH_KB_PLUGIN.id,
         READ_KB_DOCUMENT_PLUGIN.id,
         ATTACHMENTS_PLUGIN.id,
-        ...ToolboxSection6.f.pluginFunctions.map((o) => o.openaiSpec.name),
+        ...ToolboxSection6.f.pluginFunctions.map(
+          (pluginFunction) => pluginFunction.openaiSpec.name,
+        ),
         MEMORY_COMMAND_FUNCTION_ID,
       ].includes(name),
     ),
-    b = (functions || []).filter((o) => !_.includes(o));
-  if (providerTools?.length && !mixedToolsSupported && b.length)
+    filtered = (functions || []).filter((item) => !_.includes(item));
+  if (providerTools?.length && !mixedToolsSupported && filtered.length)
     throw Error(
       "Gemini API does not support using the provider tools and plugins together at the same time. Please turn off one of them and try again.",
     );
-  let S = mixedToolsSupported || !providerTools?.length ? [...b, ..._] : [];
+  let items =
+    mixedToolsSupported || !providerTools?.length ? [...filtered, ..._] : [];
   return {
-    contents: g,
-    ...(S.length || providerTools?.length
+    contents: handleMessagesCacheControllerResult,
+    ...(items.length || providerTools?.length
       ? {
           tools: [
             ...resolveProviderTools({
@@ -66,14 +71,14 @@ export const handleMessagesFunctions = async ({
               providerToolDefinitions,
               apiType: "gemini",
             }),
-            ...(S.length
+            ...(items.length
               ? [
                   {
-                    function_declarations: S.map((o) => ({
-                      name: o.name,
-                      description: o.description,
+                    function_declarations: items.map((item) => ({
+                      name: item.name,
+                      description: item.description,
                       parameters: normalizeToolParametersSchema(
-                        o.parameters,
+                        item.parameters,
                       ) || {
                         type: "object",
                         properties: {},
@@ -85,9 +90,9 @@ export const handleMessagesFunctions = async ({
           ],
         }
       : {}),
-    systemInstruction: f.length
+    systemInstruction: list.length
       ? {
-          parts: f,
+          parts: list,
         }
       : void 0,
   };

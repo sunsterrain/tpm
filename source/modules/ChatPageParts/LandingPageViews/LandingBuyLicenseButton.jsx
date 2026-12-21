@@ -8,14 +8,20 @@ import {
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 import { ReverseDurationView } from "../ReverseDurationView.jsx";
-export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
+import { PillBadge } from "../../components/surfaces/Cards.jsx";
+import { GradientDot } from "../../components/surfaces/Dots.jsx";
+export function renderLandingBuyLicenseButton({
+  p: value,
+  ctaText,
+  m: callback,
+}) {
   return (
     <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
       <div className="items-center mx-auto flex flex-col gap-4">
-        <div className="w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">
-          <div className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
+        <PillBadge>
+          <GradientDot />
           <Trans id="8ZThxJ" />
-        </div>
+        </PillBadge>
         <h2 className="text-3xl sm:text-5xl font-semibold text-center">
           <Trans
             id="AQ-gYl"
@@ -30,11 +36,11 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="customer-count"
-          onClick={p}
+          onClick={value}
           className="group w-fit"
         >
           {ctaText ||
-            m({
+            callback({
               id: "Wc4YZZ",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -42,10 +48,10 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
       </div>
       <FeatureGrid>
         <ContentSectionClassNameTitleSectionClassNameView
-          title={m({
+          title={callback({
             id: "hOiMDD",
           })}
-          description={m({
+          description={callback({
             id: "8EPs3C",
           })}
           contentSectionClassName="flex items-center justify-center mx-auto overflow-hidden w-full h-full"
@@ -132,11 +138,11 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
           </div>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
-          title={m({
+          title={callback({
             id: "VKHfTO",
           })}
           className="col-span-1"
-          description={m({
+          description={callback({
             id: "3uPmxM",
           })}
           contentSectionClassName="overflow-hidden h-fit"
@@ -150,11 +156,11 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
           </div>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
-          title={m({
+          title={callback({
             id: "AqvbUg",
           })}
           className="col-span-1"
-          description={m({
+          description={callback({
             id: "iz6kHk",
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center h-fit w-fit mx-auto"
@@ -164,18 +170,18 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/privacy-first-local-storage-chat.webp"
-              alt={m({
+              alt={callback({
                 id: "895Ba6",
               })}
             />
           </div>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
-          title={m({
+          title={callback({
             id: "Q9JgY7",
           })}
           className="col-span-1"
-          description={m({
+          description={callback({
             id: "7K1Yjn",
           })}
           contentSectionClassName="overflow-hidden mx-auto w-fit"
@@ -185,18 +191,18 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/many-powerful-features.webp"
-              alt={m({
+              alt={callback({
                 id: "Q9JgY7",
               })}
             />
           </div>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
-          title={m({
+          title={callback({
             id: "lMdUc4",
           })}
           className="col-span-1"
-          description={m({
+          description={callback({
             id: "qdbGgI",
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center"
@@ -206,19 +212,19 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/smart-ai-agents.webp"
-              alt={m({
+              alt={callback({
                 id: "vCiOeW",
               })}
             />
           </div>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
-          title={m({
+          title={callback({
             id: "cEQHs-",
           })}
           className="col-span-1"
           contentSectionClassName="h-full overflow-hidden flex justify-center mx-auto my-6 mx-4"
-          description={m({
+          description={callback({
             id: "cGrG-3",
           })}
         >
@@ -230,12 +236,12 @@ export function renderLandingBuyLicenseButton({ p, ctaText, m }) {
               "dall-e",
               "mermaid-diagram",
               "interactive-canvas",
-            ].map((e, t) => (
-              <div className="w-[250px] aspect-[1158/280]" key={t}>
+            ].map((item, index) => (
+              <div className="w-[250px] aspect-[1158/280]" key={index}>
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={`/assets/landing-page/${e}.webp`}
+                  src={`/assets/landing-page/${item}.webp`}
                 />
               </div>
             ))}

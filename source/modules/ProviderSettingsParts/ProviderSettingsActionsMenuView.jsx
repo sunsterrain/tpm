@@ -8,6 +8,7 @@ import {
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
 export function ProviderSettingsActionsMenuView({
   disabled = false,
   canTestConnection = false,
@@ -15,17 +16,17 @@ export function ProviderSettingsActionsMenuView({
   onTestConnection,
   onClearSettings,
 }) {
-  let [a, d] = React.useState(false);
+  let [flag, setFlag] = React.useState(false);
   React.useEffect(() => {
-    if (a) {
-      let e = setTimeout(() => {
-        d(false);
+    if (flag) {
+      let setTimeoutResult = setTimeout(() => {
+        setFlag(false);
       }, 3e3);
-      return () => clearTimeout(e);
+      return () => clearTimeout(setTimeoutResult);
     }
-  }, [a]);
+  }, [flag]);
   if (!canTestConnection && !canClearSettings) return null;
-  let u =
+  let text =
     "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-base transition-colors disabled:opacity-50";
   return (
     <Menu
@@ -38,9 +39,9 @@ export function ProviderSettingsActionsMenuView({
         className={secretEditButtonClasses}
         disabled={disabled}
       >
-        <span className="sr-only">
+        <ScreenReaderOnly>
           <Trans id="cMq8Ah" />
-        </span>
+        </ScreenReaderOnly>
         <MoreVerticalIcon className="w-5 h-5" />
       </MenuButton>
       <MenuItems
@@ -58,11 +59,11 @@ export function ProviderSettingsActionsMenuView({
                 disabled={disabled}
                 onClick={() => {
                   onTestConnection?.();
-                  d(false);
+                  setFlag(false);
                   close();
                 }}
                 className={joinClassNames(
-                  u,
+                  text,
                   "text-slate-900 dark:text-white",
                   disabled
                     ? ""
@@ -82,19 +83,19 @@ export function ProviderSettingsActionsMenuView({
                 data-element-id="provider-settings-clear-menu-item"
                 type="button"
                 disabled={disabled}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  if (a) {
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  if (flag) {
                     onClearSettings?.();
-                    d(false);
+                    setFlag(false);
                     close();
                     return;
                   }
-                  d(true);
+                  setFlag(true);
                 }}
                 className={joinClassNames(
-                  u,
+                  text,
                   "text-red-600 dark:text-red-400",
                   disabled
                     ? ""
@@ -102,7 +103,7 @@ export function ProviderSettingsActionsMenuView({
                 )}
               >
                 <TrashIcon className="w-5 h-5 shrink-0" />
-                {a ? <Trans id="Aqw8Kb" /> : <Trans id="dKyuDO" />}
+                {flag ? <Trans id="Aqw8Kb" /> : <Trans id="dKyuDO" />}
               </button>
             )}
           </MenuItem>

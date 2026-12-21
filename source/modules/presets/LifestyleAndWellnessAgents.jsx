@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = [
+  exports = options.exports;
+options.exports = [
   {
     id: "character-6e237f36-4270-4079-b5a9-f572dd2a983a",
     type: "system",
@@ -94,5 +94,5 @@ t.exports = [
     categories: ["Lifestyle and Wellness"],
   },
 ];
-const LifestyleAndWellnessAgents = t.exports;
+const LifestyleAndWellnessAgents = options.exports;
 export { LifestyleAndWellnessAgents as default };

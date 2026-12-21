@@ -31,6 +31,10 @@ import {
 } from "@headlessui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { ChatFilterSortPanel } from "../components/layout/ChatFilterSortPanel.jsx";
+import { Column2 } from "../components/layout/Column.jsx";
+import { ChatFilterSortOptionsList } from "../components/layout/ChatFilterSortOptionsList.jsx";
+import { ChatFilterSortOptionInput } from "../components/forms/ChatFilterSortOptionInput.jsx";
 export const ChatFilterSort = ({
   tags = [],
   setTags,
@@ -42,26 +46,32 @@ export const ChatFilterSort = ({
 }) => {
   let [chatUniqeTags] = useChatUniqeTags([]),
     { i18n } = useLingui(),
-    [d, c] = React.useState("filter"),
-    [u, m] = React.useState(tags),
-    [x, p] = React.useState(""),
-    [b, j] = React.useState(selectedModelIDs),
-    [v, w] = React.useState(selectedOption),
-    y = useDebouncedValue(x, 500).toLowerCase(),
-    k = React.useMemo(
-      () => chatUniqeTags.filter((e) => e.name.toLowerCase().includes(y)),
-      [y, chatUniqeTags],
+    [text, setText] = React.useState("filter"),
+    [state, setState] = React.useState(tags),
+    [value, setValue] = React.useState(""),
+    [state2, setState2] = React.useState(selectedModelIDs),
+    [state3, setState3] = React.useState(selectedOption),
+    lowerCased = useDebouncedValue(value, 500).toLowerCase(),
+    items = React.useMemo(
+      () =>
+        chatUniqeTags.filter((chatUniqeTag) =>
+          chatUniqeTag.name.toLowerCase().includes(lowerCased),
+        ),
+      [lowerCased, chatUniqeTags],
     ),
-    N = React.useMemo(
-      () => models.filter((e) => e.title.toLowerCase().includes(y)),
-      [y, models],
+    items2 = React.useMemo(
+      () =>
+        models.filter((model) =>
+          model.title.toLowerCase().includes(lowerCased),
+        ),
+      [lowerCased, models],
     ),
-    C = N.length > 0 || k.length > 0,
+    matches = items2.length > 0 || items.length > 0,
     _ = tags.length > 0 || selectedModelIDs.length > 0,
-    O = selectedOption !== SORT_RECENT_FIRST,
-    S = _ || O,
-    [L] = SidebarThemeHook(FOLLOW_APP_THEME),
-    M = [
+    matches2 = selectedOption !== SORT_RECENT_FIRST,
+    value2 = _ || matches2,
+    [value3] = SidebarThemeHook(FOLLOW_APP_THEME),
+    tabList = [
       {
         id: "filter",
         label: CoreI18n._({
@@ -75,7 +85,7 @@ export const ChatFilterSort = ({
         }),
       },
     ],
-    I = M.find((e) => e.id === d);
+    found = tabList.find((item) => item.id === text);
   return (
     <Popover className="relative">
       {({ open, close }) => (
@@ -87,10 +97,10 @@ export const ChatFilterSort = ({
                 trackVercelEvent("sidebar-buttons", {
                   type: "filter-sort",
                 });
-              m(tags);
-              j(selectedModelIDs);
-              w(selectedOption);
-              p("");
+              setState(tags);
+              setState2(selectedModelIDs);
+              setState3(selectedOption);
+              setValue("");
             }}
             aria-label={CoreI18n._({
               id: "QrWSOW",
@@ -100,10 +110,10 @@ export const ChatFilterSort = ({
               id: "QrWSOW",
             })}
             className={joinClassNames(
-              "always-dark" === L
+              "always-dark" === value3
                 ? "text-white sm:hover:bg-white/20"
                 : "text-slate-900 sm:hover:bg-slate-900/20 dark:text-white sm:dark:hover:bg-white/20",
-              "always-dark" === L
+              "always-dark" === value3
                 ? open
                   ? "bg-white/25"
                   : ""
@@ -116,7 +126,7 @@ export const ChatFilterSort = ({
             <div className="relative flex items-center justify-center">
               <WidthHeightView21 className="w-5 h-5 flex-shrink-0" />
             </div>
-            {S && (
+            {value2 && (
               <span className="absolute bottom-2 end-2 w-2 h-2 rounded-full bg-orange-500" />
             )}
           </PopoverButton>
@@ -134,20 +144,17 @@ export const ChatFilterSort = ({
               anchor="bottom end"
               className="antialiased [--anchor-padding:1rem] [--anchor-gap:4px] z-[60] w-[calc(100vw-2rem)] sm:w-[320px] p-2 ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none"
             >
-              <div
-                data-element-id="chat-filter-sort-panel"
-                className="text-slate-900 dark:text-white flex flex-col gap-2"
-              >
+              <ChatFilterSortPanel>
                 <div className="-mx-2 -mt-2">
                   <TabBar
                     data-element-id="chat-filter-sort-tabs"
-                    tabList={M}
-                    selectedTab={I}
-                    setSelectedTab={(e) => c(e.id)}
+                    tabList={tabList}
+                    selectedTab={found}
+                    setSelectedTab={(value4) => setText(value4.id)}
                   />
                 </div>
-                {"filter" === d ? (
-                  <div className="flex flex-col gap-2">
+                {"filter" === text ? (
+                  <Column2>
                     <SearchInput
                       data-element-id="chat-filter-search-input"
                       placeholder={CoreI18n._({
@@ -155,13 +162,13 @@ export const ChatFilterSort = ({
                       })}
                       type="search"
                       autoComplete="off"
-                      value={x}
-                      onChange={(e) => p(e.target.value)}
+                      value={value}
+                      onChange={(event) => setValue(event.target.value)}
                     />
                     <div className="max-h-[260px] overflow-y-auto custom-scrollbar">
-                      {N.length > 0 ? (
+                      {items2.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="chat-filter-models-toggle"
@@ -170,12 +177,12 @@ export const ChatFilterSort = ({
                                 <span>
                                   <Trans id="__nm2_" />
                                   {" ("}
-                                  {N.length})
+                                  {items2.length})
                                 </span>
                                 <ChevronDownIcon
                                   className={joinClassNames(
                                     "w-3.5 h-3.5 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
@@ -183,35 +190,37 @@ export const ChatFilterSort = ({
                                 data-element-id="chat-filter-models-list"
                                 role="group"
                               >
-                                {N.map((e) => {
-                                  let t = b.includes(e.id);
+                                {items2.map((item) => {
+                                  let isChecked = state2.includes(item.id);
                                   return (
                                     <LabeledCheckbox
                                       data-element-id="chat-filter-model-checkbox"
-                                      data-element-key={e.id}
-                                      checked={t}
+                                      data-element-key={item.id}
+                                      checked={isChecked}
                                       label={
                                         <span className="flex items-center gap-1.5 min-w-0">
                                           <ModelAndProviderIcons
-                                            model={e.id}
-                                            defaultURL={e.iconUrl}
+                                            model={item.id}
+                                            defaultURL={item.iconUrl}
                                             size="size4"
                                           />
                                           <span className="truncate">
-                                            {e.title}
+                                            {item.title}
                                           </span>
                                         </span>
                                       }
                                       containerClassName={chatFilterRowClasses}
                                       labelClassName="min-w-0 truncate"
                                       onChange={() =>
-                                        j((s) =>
-                                          t
-                                            ? s.filter((t) => t !== e.id)
-                                            : [...s, e.id],
+                                        setState2((previousState2) =>
+                                          isChecked
+                                            ? previousState2.filter(
+                                                (item2) => item2 !== item.id,
+                                              )
+                                            : [...previousState2, item.id],
                                         )
                                       }
-                                      key={e.id}
+                                      key={item.id}
                                     />
                                   );
                                 })}
@@ -220,9 +229,9 @@ export const ChatFilterSort = ({
                           )}
                         </Disclosure>
                       ) : null}
-                      {k.length > 0 ? (
+                      {items.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: e }) => (
+                          {({ open: open2 }) => (
                             <ReactJsxRuntime.Fragment>
                               <DisclosureButton
                                 data-element-id="chat-filter-tags-toggle"
@@ -231,12 +240,12 @@ export const ChatFilterSort = ({
                                 <span>
                                   <Trans id="OYHzN1" />
                                   {" ("}
-                                  {k.length})
+                                  {items.length})
                                 </span>
                                 <ChevronDownIcon
                                   className={joinClassNames(
                                     "w-3.5 h-3.5 transition-transform",
-                                    e ? "rotate-180" : "",
+                                    open2 ? "rotate-180" : "",
                                   )}
                                 />
                               </DisclosureButton>
@@ -244,13 +253,15 @@ export const ChatFilterSort = ({
                                 data-element-id="chat-filter-tags-list"
                                 role="group"
                               >
-                                {k.map((e) => {
-                                  let t = !!u.find((t) => t.name === e.name);
+                                {items.map((item) => {
+                                  let isChecked = !!state.find(
+                                    (item2) => item2.name === item.name,
+                                  );
                                   return (
                                     <LabeledCheckbox
                                       data-element-id="chat-filter-tag-checkbox"
-                                      data-element-key={e.id}
-                                      checked={t}
+                                      data-element-key={item.id}
+                                      checked={isChecked}
                                       label={
                                         <span className="flex items-center gap-1.5 min-w-0">
                                           <span className="w-4 h-4 flex items-center justify-center flex-shrink-0">
@@ -258,26 +269,28 @@ export const ChatFilterSort = ({
                                               className="w-2.5 h-2.5 rounded-full"
                                               style={{
                                                 backgroundColor: nameToHexColor(
-                                                  e.name,
+                                                  item.name,
                                                 ),
                                               }}
                                             />
                                           </span>
                                           <span className="truncate">
-                                            {e.name}
+                                            {item.name}
                                           </span>
                                         </span>
                                       }
                                       containerClassName={chatFilterRowClasses}
                                       labelClassName="min-w-0 truncate"
                                       onChange={() =>
-                                        m((s) =>
-                                          t
-                                            ? s.filter((t) => t.id !== e.id)
-                                            : [...s, e],
+                                        setState((previousState) =>
+                                          isChecked
+                                            ? previousState.filter(
+                                                (item2) => item2.id !== item.id,
+                                              )
+                                            : [...previousState, item],
                                         )
                                       }
-                                      key={e.id}
+                                      key={item.id}
                                     />
                                   );
                                 })}
@@ -286,44 +299,39 @@ export const ChatFilterSort = ({
                           )}
                         </Disclosure>
                       ) : null}
-                      {C ? null : (
+                      {matches ? null : (
                         <p className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
                           <Trans id="AxPAXW" />
                         </p>
                       )}
                     </div>
-                  </div>
+                  </Column2>
                 ) : null}
-                {"sort" === d ? (
-                  <div className="flex flex-col gap-2">
+                {"sort" === text ? (
+                  <Column2>
                     <div className="px-2 pt-1 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
                       <Trans id="_HgF9q" />
                     </div>
-                    <div
-                      data-element-id="chat-filter-sort-options-list"
-                      className="max-h-[200px] overflow-y-auto custom-scrollbar"
-                    >
-                      {chatSortOptions.map((e) => (
+                    <ChatFilterSortOptionsList>
+                      {chatSortOptions.map((chatSortOption) => (
                         <label
                           data-element-id="chat-filter-sort-option-item"
-                          data-element-key={e.id}
+                          data-element-key={chatSortOption.id}
                           className={chatFilterRowClasses}
-                          key={e.id}
+                          key={chatSortOption.id}
                         >
-                          <input
-                            data-element-id="chat-filter-sort-option-input"
+                          <ChatFilterSortOptionInput
                             type="radio"
-                            checked={e.id === v}
-                            className="h-5 w-5 bg-slate-100 border-slate-400 text-blue-600 focus:ring-blue-600 cursor-pointer"
-                            onChange={() => w(e.id)}
+                            checked={chatSortOption.id === state3}
+                            onChange={() => setState3(chatSortOption.id)}
                           />
                           <span className="truncate font-semibold">
-                            {i18n._(e.name)}
+                            {i18n._(chatSortOption.name)}
                           </span>
                         </label>
                       ))}
-                    </div>
-                  </div>
+                    </ChatFilterSortOptionsList>
+                  </Column2>
                 ) : null}
                 <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-end items-center gap-1">
                   <ThemedButton
@@ -334,9 +342,9 @@ export const ChatFilterSort = ({
                       "me-auto",
                     )}
                     onClick={() => {
-                      m([]);
-                      j([]);
-                      w(SORT_RECENT_FIRST);
+                      setState([]);
+                      setState2([]);
+                      setState3(SORT_RECENT_FIRST);
                     }}
                   >
                     <Trans id="OfhWJH" />
@@ -346,10 +354,10 @@ export const ChatFilterSort = ({
                     theme="transparent"
                     className={chatFilterButtonClasses}
                     onClick={() => {
-                      m(tags);
-                      j(selectedModelIDs);
-                      w(selectedOption);
-                      p("");
+                      setState(tags);
+                      setState2(selectedModelIDs);
+                      setState3(selectedOption);
+                      setValue("");
                       close();
                     }}
                   >
@@ -359,17 +367,17 @@ export const ChatFilterSort = ({
                     data-element-id="chat-filter-sort-apply-button"
                     className={chatFilterButtonClasses}
                     onClick={() => {
-                      setTags(u);
-                      setSelectedModelIDs(b);
-                      setSelectedOption(v);
-                      p("");
+                      setTags(state);
+                      setSelectedModelIDs(state2);
+                      setSelectedOption(state3);
+                      setValue("");
                       close();
                     }}
                   >
                     <Trans id="DB8zMK" />
                   </ThemedButton>
                 </div>
-              </div>
+              </ChatFilterSortPanel>
             </PopoverPanel>
           </Transition>
         </ReactJsxRuntime.Fragment>

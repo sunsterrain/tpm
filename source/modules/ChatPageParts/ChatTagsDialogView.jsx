@@ -28,9 +28,9 @@ export function ChatTagsDialogView({ chat, open, setOpen, onUpdateTags }) {
               data-element-id="chat-tags-input"
               allowNew={true}
               tags={tags}
-              setTags={(t) => {
-                onUpdateTags(chat.id, t);
-                setTags(t);
+              setTags={(tags2) => {
+                onUpdateTags(chat.id, tags2);
+                setTags(tags2);
               }}
               suggestions={suggestions}
             />

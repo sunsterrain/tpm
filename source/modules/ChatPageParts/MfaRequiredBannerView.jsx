@@ -12,6 +12,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { AccountDialogView } from "./AccountDialogView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { MfaRequiredBannerDismissButton } from "../components/buttons/MfaRequiredBannerDismissButton.jsx";
 export function MfaRequiredBannerView({
   requirement,
   orgID,
@@ -19,42 +20,42 @@ export function MfaRequiredBannerView({
   fullWidth = false,
   onOpenSecurity,
 }) {
-  let { i18n, _: r } = useLingui(),
-    l = requirement?.state === "upcoming",
-    o = getMfaBannerDismissedKey({
+  let { i18n, _: _ } = useLingui(),
+    matches = requirement?.state === "upcoming",
+    mfaBannerDismissedKey = getMfaBannerDismissedKey({
       orgID,
       userID: requirement?.userID,
       requiredFrom: requirement?.requiredFrom,
     }),
-    [d, c] = React.useState(true);
+    [flag, setFlag] = React.useState(true);
   React.useEffect(() => {
-    c(
-      (function (e) {
+    setFlag(
+      (function (value) {
         try {
-          return "1" === window.localStorage.getItem(e);
+          return "1" === window.localStorage.getItem(value);
         } catch (error) {
           return false;
         }
-      })(o),
+      })(mfaBannerDismissedKey),
     );
-  }, [o]);
-  let [u, m] = React.useState(false),
-    [x, p] = React.useState(false);
+  }, [mfaBannerDismissedKey]);
+  let [flag2, setFlag2] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false);
   React.useEffect(() => {
-    let e = (e) => {
-      e.detail?.enabled && m(true);
+    let helper = (value) => {
+      value.detail?.enabled && setFlag2(true);
     };
-    window.addEventListener(MFA_STATUS_CHANGED_EVENT, e);
-    return () => window.removeEventListener(MFA_STATUS_CHANGED_EVENT, e);
+    window.addEventListener(MFA_STATUS_CHANGED_EVENT, helper);
+    return () => window.removeEventListener(MFA_STATUS_CHANGED_EVENT, helper);
   }, []);
-  let f = onOpenSecurity ? null : (
+  let value2 = onOpenSecurity ? null : (
     <AccountDialogView
-      target={x ? "security" : null}
-      setTarget={(e) => p(!!e)}
+      target={flag3 ? "security" : null}
+      setTarget={(value) => setFlag3(!!value)}
     />
   );
-  if (!(l && !d && !u)) return f;
-  let b = formatMfaRequirementDate({
+  if (!(matches && !flag && !flag2)) return value2;
+  let formatMfaRequirementDateResult = formatMfaRequirementDate({
     i18n,
     requiredFrom: requirement.requiredFrom,
   });
@@ -78,19 +79,19 @@ export function MfaRequiredBannerView({
           <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
             <p className="min-w-0 break-words py-1.5">
-              {workspaceName && b ? (
+              {workspaceName && formatMfaRequirementDateResult ? (
                 <Trans
                   id="zReXaF"
                   values={{
                     workspaceName,
-                    date: b,
+                    date: formatMfaRequirementDateResult,
                   }}
                 />
-              ) : b ? (
+              ) : formatMfaRequirementDateResult ? (
                 <Trans
                   id="mHYemb"
                   values={{
-                    date: b,
+                    date: formatMfaRequirementDateResult,
                   }}
                 />
               ) : (
@@ -102,33 +103,31 @@ export function MfaRequiredBannerView({
               theme="slate"
               className="!h-8 shrink-0 !rounded-lg !px-3 !text-xs"
               onClick={() => {
-                onOpenSecurity ? onOpenSecurity() : p(true);
+                onOpenSecurity ? onOpenSecurity() : setFlag3(true);
               }}
             >
               <Trans id="TqD3H5" />
             </ThemedButton>
           </div>
-          <button
+          <MfaRequiredBannerDismissButton
             type="button"
-            data-element-id="mfa-required-banner-dismiss-button"
-            aria-label={r({
+            aria-label={_({
               id: "1QfxQT",
             })}
-            className="-me-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-blue-100 focus-visible:outline-blue-600 dark:hover:bg-blue-500/20"
             onClick={() => {
               try {
-                window.localStorage.setItem(o, "1");
+                window.localStorage.setItem(mfaBannerDismissedKey, "1");
               } catch (error) {
                 console.error(error);
               }
-              c(true);
+              setFlag(true);
             }}
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </button>
+          </MfaRequiredBannerDismissButton>
         </div>
       </div>
-      {f}
+      {value2}
     </ReactJsxRuntime.Fragment>
   );
 }

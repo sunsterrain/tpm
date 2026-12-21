@@ -10,6 +10,11 @@ import { splitProviderSettings, maskSecret } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
+import { ProviderSettingsFormFieldItem } from "../components/layout/ProviderSettingsFormFieldItem.jsx";
+import { PlainColumn } from "../components/layout/Column.jsx";
+import { ProviderSettingsFormGuideLink } from "../components/links/ProviderSettingsFormGuideLink.jsx";
+import { ProviderSettingsFormFieldInput } from "../components/forms/ProviderSettingsFormFieldInput.jsx";
+import { Stack2, Stack3 } from "../components/layout/Stack.jsx";
 export function ProviderFormField({
   provider,
   settings,
@@ -20,39 +25,44 @@ export function ProviderFormField({
   autoFocus = false,
 }) {
   let { i18n } = useLingui(),
-    [o, d] = React.useState(false),
-    c = React.useRef(null),
+    [flag, setFlag] = React.useState(false),
+    ref = React.useRef(null),
     { optionalSettings, requiredSettings } = React.useMemo(
       () => splitProviderSettings(provider),
       [provider],
     ),
-    x = optionalSettings.length,
-    p = ({ field, value }) => {
+    length = optionalSettings.length,
+    callback = ({ field, value }) => {
       onSettingFieldChange?.(field, value);
     };
   React.useEffect(() => {
-    if (autoFocus && c.current) {
-      c.current.focus();
-      c.current.select?.();
+    if (autoFocus && ref.current) {
+      ref.current.focus();
+      ref.current.select?.();
     }
   }, [autoFocus]);
-  let b = ({ setting, required = false, autoFocus: d, showGuideURL }) => {
-    let m = settings?.[setting.name] || "",
-      x = draftSettings?.hasOwnProperty(setting.name),
-      b = "password" === setting.type,
-      j = draftSettings?.[setting.name],
-      v = x ? (void 0 !== j ? j : "") : m,
-      w = m && !x,
-      y = b ? maskSecret(m) : m,
-      k = m && !x;
+  let callback2 = ({
+    setting,
+    required = false,
+    autoFocus: autoFocus2,
+    showGuideURL,
+  }) => {
+    let setting2 = settings?.[setting.name] || "",
+      value = draftSettings?.hasOwnProperty(setting.name),
+      matches = "password" === setting.type,
+      draftSetting = draftSettings?.[setting.name],
+      value2 = value ? (void 0 !== draftSetting ? draftSetting : "") : setting2,
+      isMissing = setting2 && !value,
+      maskSecretResult = matches ? maskSecret(setting2) : setting2,
+      isMissing2 = setting2 && !value;
     if ("boolean" === setting.type) {
-      let s = settings?.[setting.name],
-        a = x ? !!j : !!("boolean" == typeof s ? s : setting.defaultValue);
+      let flag2 = settings?.[setting.name],
+        enabled = value
+          ? !!draftSetting
+          : !!("boolean" == typeof flag2 ? flag2 : setting.defaultValue);
       return (
-        <div
-          data-element-id="provider-settings-form-field-item"
+        <ProviderSettingsFormFieldItem
           data-element-key={setting.name}
-          className="flex items-center gap-3 py-2"
           key={setting.name}
         >
           <div className="flex flex-col flex-1">
@@ -79,22 +89,21 @@ export function ProviderFormField({
             data-element-id="provider-settings-form-field-toggle"
             ariaLabel={setting.label}
             locked={disabled}
-            enabled={a}
-            setEnabled={(e) =>
-              p({
+            enabled={enabled}
+            setEnabled={(value3) =>
+              callback({
                 field: setting.name,
-                value: e,
+                value: value3,
               })
             }
           />
-        </div>
+        </ProviderSettingsFormFieldItem>
       );
     }
     return (
-      <div
+      <PlainColumn
         data-element-id="provider-settings-form-field-item"
         data-element-key={setting.name}
-        className="flex flex-col"
         key={setting.name}
       >
         <label
@@ -109,12 +118,10 @@ export function ProviderFormField({
             {required ? <span className="text-red-500 ms-1">*</span> : null}
           </span>
           {provider.guideURL && showGuideURL ? (
-            <a
-              data-element-id="provider-settings-form-guide-link"
+            <ProviderSettingsFormGuideLink
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"
               data-tooltip-id="global"
               data-tooltip-content={CoreI18n._({
                 id: "R70oN4",
@@ -124,7 +131,7 @@ export function ProviderFormField({
               })}
             >
               <ExternalLinkIcon width={14} height={14} />
-            </a>
+            </ProviderSettingsFormGuideLink>
           ) : null}
         </label>
         {setting.description ? (
@@ -135,12 +142,12 @@ export function ProviderFormField({
             })}
           </p>
         ) : null}
-        {w ? (
+        {isMissing ? (
           <div className="mt-2 rounded-xl h-11 w-full overflow-hidden text-start cursor-text bg-slate-200/60 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow border-none focus:ring-inset py-2 border border-gray-300  sm:text-sm dark:border-gray-500 dark:bg-zinc-700  flex items-center gap-2 min-w-0">
             <span dir="ltr" className="truncate">
-              {y}
+              {maskSecretResult}
             </span>
-            {k ? (
+            {isMissing2 ? (
               <button
                 data-element-id="provider-settings-form-change-button"
                 type="button"
@@ -153,7 +160,7 @@ export function ProviderFormField({
                     );
                   })({
                     field: setting.name,
-                    isPassword: b,
+                    isPassword: matches,
                   })
                 }
                 className={joinClassNames(
@@ -167,26 +174,24 @@ export function ProviderFormField({
           </div>
         ) : (
           <div className="mt-2 flex gap-2">
-            <input
+            <ProviderSettingsFormFieldInput
               dir="ltr"
-              data-element-id="provider-settings-form-field-input"
               id={provider.id + setting.name}
-              ref={d ? c : null}
-              className="px-4 h-11 grow w-full text-sm bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 "
-              value={v}
-              onChange={(e) =>
-                p({
+              ref={autoFocus2 ? ref : null}
+              value={value2}
+              onChange={(event) =>
+                callback({
                   field: setting.name,
-                  value: e.target.value,
+                  value: event.target.value,
                 })
               }
               type="text"
               autoComplete="off"
               placeholder={setting.placeholder || ""}
               disabled={disabled}
-              autoFocus={x || d}
+              autoFocus={value || autoFocus2}
             />
-            {showCancelEditButton && x ? (
+            {showCancelEditButton && value ? (
               <ThemedButton
                 data-element-id="provider-settings-form-cancel-edit-button"
                 type="button"
@@ -206,27 +211,27 @@ export function ProviderFormField({
             ) : null}
           </div>
         )}
-      </div>
+      </PlainColumn>
     );
   };
   return (
-    <div className="space-y-3">
-      <div className="space-y-3">
-        {requiredSettings.map((e, t) =>
-          b({
-            setting: e,
+    <Stack3>
+      <Stack3>
+        {requiredSettings.map((requiredSetting, index) =>
+          callback2({
+            setting: requiredSetting,
             required: true,
-            autoFocus: 0 === t && autoFocus,
-            showGuideURL: 0 === t,
+            autoFocus: 0 === index && autoFocus,
+            showGuideURL: 0 === index,
           }),
         )}
-      </div>
+      </Stack3>
       {optionalSettings.length > 0 ? (
-        <div className="space-y-2">
+        <Stack2>
           <button
             data-element-id="provider-settings-form-optional-fields-button"
             type="button"
-            onClick={() => d((e) => !e)}
+            onClick={() => setFlag((previousFlag) => !previousFlag)}
             disabled={disabled}
             className={joinClassNames(
               "flex items-center gap-2 transition-colors antialiased text-blue-600 dark:text-blue-500 font-semibold text-xs disabled:opacity-50",
@@ -234,35 +239,35 @@ export function ProviderFormField({
             )}
           >
             <span>
-              {o ? (
+              {flag ? (
                 <Trans id="6lGV3K" />
               ) : (
                 <Trans
                   id="DdOZKu"
                   values={{
-                    optionalSettingsCount: x,
+                    optionalSettingsCount: length,
                   }}
                 />
               )}
             </span>
-            {o ? (
+            {flag ? (
               <ChevronUpIcon width={12} height={12} />
             ) : (
               <ChevronDownIcon width={12} height={12} />
             )}
           </button>
-          {o ? (
+          {flag ? (
             <div className="pt-2 border-s border-slate-200 dark:border-slate-800 ms-1.5 ps-4 space-y-4">
-              {optionalSettings.map((e) =>
-                b({
-                  setting: e,
+              {optionalSettings.map((optionalSetting) =>
+                callback2({
+                  setting: optionalSetting,
                   required: false,
                 }),
               )}
             </div>
           ) : null}
-        </div>
+        </Stack2>
       ) : null}
-    </div>
+    </Stack3>
   );
 }

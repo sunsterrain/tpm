@@ -29,32 +29,32 @@ export function ModelDetails({
   multiModelsSelected,
   showAddMultipleModelsAsDefault = true,
 }) {
-  let { _: b } = useLingui(),
-    v = [
+  let { _: _ } = useLingui(),
+    items = [
       {
         id: "overview",
-        label: b({
+        label: _({
           id: "6_dCYd",
         }),
       },
-      ...extraTabs.map(({ id: e, label: label2, hasIndicator }) => ({
-        id: e,
+      ...extraTabs.map(({ id: id, label: label2, hasIndicator }) => ({
+        id: id,
         label: label2,
         hasIndicator,
       })),
     ],
-    [selectedTab, setSelectedTab] = React.useState(v[0]),
-    [N, S] = React.useState(false),
-    [A, M] = React.useState(false),
-    [O, I] = React.useState(false);
+    [selectedTab, setSelectedTab] = React.useState(items[0]),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false);
   if (!modelInfo) return null;
-  let T = async () => {
-      I(true);
+  let helper = async () => {
+      setFlag3(true);
       await onDuplicate();
-      I(false);
+      setFlag3(false);
     },
-    D = modelPricing[modelInfo?.id] || {},
-    P = ({ price, label: label2, tooltip, id: l }) => (
+    modelPricingEntry = modelPricing[modelInfo?.id] || {},
+    Component = ({ price, label: label2, tooltip, id: id }) => (
       <span
         className={joinClassNames(
           "flex items-center gap-1 cursor-default",
@@ -65,105 +65,109 @@ export function ModelDetails({
         data-tooltip-id="global"
         data-tooltip-content={label2 + (tooltip ? ` (${tooltip})` : "")}
       >
-        {"input_price" === l ? (
+        {"input_price" === id ? (
           <WidthHeightView2 className="rotate-180 w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : "output_price" === l ? (
+        ) : "output_price" === id ? (
           <ArrowUpIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : "cache_read_price" === l ? (
+        ) : "cache_read_price" === id ? (
           <HistoryRefreshIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : "cache_creation_price" === l ? (
+        ) : "cache_creation_price" === id ? (
           <AddCircleDashedIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
         ) : null}
         <span>${price}</span>
       </span>
     ),
-    E = [
+    items2 = [
       {
-        label: b({
+        label: _({
           id: "ohUJJM",
         }),
         isSupported: modelInfo?.pluginSupported,
         icon: PuzzlePieceIcon,
       },
       {
-        label: b({
+        label: _({
           id: "KMO2YP",
         }),
         isSupported: modelInfo?.visionSupported,
         icon: EyeIcon,
       },
       {
-        label: b({
+        label: _({
           id: "g0_9nA",
         }),
         isSupported: modelInfo?.promptCachingSupported,
         icon: HistoryRefreshIcon,
       },
       {
-        label: b({
+        label: _({
           id: "n39nZ6",
         }),
         isSupported: modelInfo?.systemMessageSupported !== false,
         icon: UserOutlineIcon,
       },
       {
-        label: b({
+        label: _({
           id: "_vJase",
         }),
         isSupported: modelInfo?.streamOutputSupported !== false,
         icon: PlayIcon,
       },
       {
-        label: b({
+        label: _({
           id: "Uxo4-G",
         }),
         isSupported: modelInfo?.thinkingSupported,
         icon: RadialIndicatorIcon,
       },
       {
-        label: b({
+        label: _({
           id: "rWBNca",
         }),
         isSupported: modelInfo?.backgroundSupported,
         icon: ClockHistoryIcon,
       },
     ],
-    L = (modelInfo?.providerTools || [])
-      .map((e) => providerToolDefinitions.find((t) => t.id === e))
+    filtered = (modelInfo?.providerTools || [])
+      .map((item) =>
+        providerToolDefinitions.find(
+          (providerToolDefinition) => providerToolDefinition.id === item,
+        ),
+      )
       .filter(Boolean);
-  if (O)
+  if (flag3)
     return (
       <div className="w-full flex items-center justify-center h-full">
         <LoadingSpinner />
       </div>
     );
-  let U = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
+  let isMissing = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
   return renderModelsDetailEditButton({
     modelInfo,
     isDefault,
     onEdit,
-    b,
-    O,
+    b: _,
+    O: flag3,
     updateModelSettingLoading,
-    T,
+    T: helper,
     onDelete,
-    U,
+    U: isMissing,
     onSetDefault,
     showAddMultipleModelsAsDefault,
     multiModelsSelected,
     onToggleMultiDefault,
-    v,
+    v: items,
     selectedTab,
     setSelectedTab,
     showModelPricing,
-    D,
-    P,
-    E,
-    L,
-    M,
-    A,
-    S,
-    N,
+    D: modelPricingEntry,
+    P: Component,
+    E: items2,
+    L: filtered,
+    M: setFlag2,
+    A: flag2,
+    S: setFlag,
+    N: flag,
     extraTabs,
   });
 }

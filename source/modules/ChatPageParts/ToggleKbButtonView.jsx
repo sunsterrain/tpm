@@ -1,11 +1,12 @@
 import { joinClassNames3 } from "../ChatPage.jsx";
 import { StackedCopyIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { i18n } from "@lingui/core";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
 export function ToggleKbButtonView({ enableKB, setEnableKB, onTrack }) {
   return (
     <button
       onClick={() => {
-        setEnableKB((e) => !e);
+        setEnableKB((previousEnableKB) => !previousEnableKB);
         onTrack?.();
       }}
       data-element-id="toggle-kb-button"
@@ -31,7 +32,7 @@ export function ToggleKbButtonView({ enableKB, setEnableKB, onTrack }) {
         id: "UF1S-C",
       })}
     >
-      <span className="sr-only">
+      <ScreenReaderOnly>
         {enableKB
           ? i18n._({
               id: "buY827",
@@ -39,7 +40,7 @@ export function ToggleKbButtonView({ enableKB, setEnableKB, onTrack }) {
           : i18n._({
               id: "W5l4zQ",
             })}
-      </span>
+      </ScreenReaderOnly>
       <StackedCopyIcon
         className={joinClassNames3("w-5 h-5 flex-shrink-0")}
         aria-hidden="true"

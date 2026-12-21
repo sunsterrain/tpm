@@ -6,87 +6,91 @@ import { SYNCABLE_BLOCK_TYPES } from "../state/ApplicationConstants.jsx";
 import { readCachedFileBlob } from "./PresignedResourceFetch.jsx";
 import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { getBlobObjectURL } from "../ChatStorage.jsx";
-function useAttachmentBlobUrl(e) {
-  let [t, r] = React.useState(null),
-    [o, c] = React.useState(false),
-    [d, u] = React.useState(false);
+import { PlainColumn } from "../components/layout/Column.jsx";
+function useAttachmentBlobUrl(value) {
+  let [state, setState] = React.useState(null),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false);
   React.useEffect(() => {
-    let t,
-      a = false;
+    let value2,
+      flag3 = false;
     (async () => {
-      let n = await readCachedFileBlob(e?.sync?.url);
-      if (a) return;
-      let s = n || (await h());
-      if (!a && s) {
-        r((t = URL.createObjectURL(s)));
-        u(true);
+      let cachedFileBlob = await readCachedFileBlob(value?.sync?.url);
+      if (flag3) return;
+      let blob = cachedFileBlob || (await callback());
+      if (!flag3 && blob) {
+        setState((value2 = URL.createObjectURL(blob)));
+        setFlag2(true);
       }
     })();
     return () => {
-      a = true;
-      t && URL.revokeObjectURL(t);
+      flag3 = true;
+      value2 && URL.revokeObjectURL(value2);
     };
   }, []);
-  let h = async () => {
-      if (!e) return void u(true);
-      SYNCABLE_BLOCK_TYPES.includes(e.type) ||
+  let callback = async () => {
+      if (!value) return void setFlag2(true);
+      SYNCABLE_BLOCK_TYPES.includes(value.type) ||
         console.warn(
-          `Warning: useBlobURL received attachment with unsupported type "${e.type}". Check and update your code.`,
+          `Warning: useBlobURL received attachment with unsupported type "${value.type}". Check and update your code.`,
         );
-      if (e.sync?.url)
+      if (value.sync?.url)
         try {
           if (
-            e.sync.url.includes("presign_token=") ||
-            new URL(e.sync.url).origin === window.location.origin
+            value.sync.url.includes("presign_token=") ||
+            new URL(value.sync.url).origin === window.location.origin
           ) {
-            r(e.sync.url);
-            u(true);
+            setState(value.sync.url);
+            setFlag2(true);
             return;
           }
-          let t = await getBlobPresignTokens([e.sync]);
-          if (t?.[0]?.url) {
-            r(t[0].url);
-            u(true);
+          let blobPresignTokens = await getBlobPresignTokens([value.sync]);
+          if (blobPresignTokens?.[0]?.url) {
+            setState(blobPresignTokens[0].url);
+            setFlag2(true);
           } else {
-            c("Failed to get access URL for this attachment.");
-            u(true);
+            setFlag("Failed to get access URL for this attachment.");
+            setFlag2(true);
             return;
           }
         } catch (error) {
           console.error("Error loading synced blob:", error);
-          c("Failed to load synced attachment.");
-          u(true);
+          setFlag("Failed to load synced attachment.");
+          setFlag2(true);
         }
-      else if (e.metadata?.localBlobID) await x(e.metadata.localBlobID);
-      else if (e.metadata?.memoryBlobURL) {
-        r(e.metadata.memoryBlobURL);
-        u(true);
+      else if (value.metadata?.localBlobID)
+        await callback2(value.metadata.localBlobID);
+      else if (value.metadata?.memoryBlobURL) {
+        setState(value.metadata.memoryBlobURL);
+        setFlag2(true);
       } else {
-        if ("tm_text_file" === e.type && "string" == typeof e.text)
-          return new Blob([e.text], {
-            type: e.metadata?.type || "text/plain",
+        if ("tm_text_file" === value.type && "string" == typeof value.text)
+          return new Blob([value.text], {
+            type: value.metadata?.type || "text/plain",
           });
-        e.metadata?.base64 ||
-          "string" == typeof e.text ||
-          c("No valid blob source found for this attachment.");
-        u(true);
+        value.metadata?.base64 ||
+          "string" == typeof value.text ||
+          setFlag("No valid blob source found for this attachment.");
+        setFlag2(true);
       }
     },
-    x = async (e) => {
-      if (e)
+    callback2 = async (value2) => {
+      if (value2)
         try {
-          let t = await getBlobObjectURL(e);
-          t ? r(t) : c(`Blob with ID ${e} not found.`);
+          let blobObjectURL = await getBlobObjectURL(value2);
+          blobObjectURL
+            ? setState(blobObjectURL)
+            : setFlag(`Blob with ID ${value2} not found.`);
         } catch (error) {
-          console.error(`Error loading blob ${e}:`, error);
-          c(`Error loading blob ${e}: ${error?.message}`);
+          console.error(`Error loading blob ${value2}:`, error);
+          setFlag(`Error loading blob ${value2}: ${error?.message}`);
         }
-      u(true);
+      setFlag2(true);
     };
   return {
-    blobURL: t,
-    error: o,
-    loading: !d,
+    blobURL: state,
+    error: flag,
+    loading: !flag2,
   };
 }
 function AttachmentBlobUrlHook({
@@ -110,7 +114,7 @@ function AttachmentBlobUrlHook({
         <div className="dark:text-slate-400 dark:bg-white/10 text-slate-600 h-[44px] aspect-square bg-slate-100 rounded flex items-center justify-center flex-shrink-0">
           <WarningTriangleIcon className="w-5 h-5 text-red-500" />
         </div>
-        <div className="flex flex-col">
+        <PlainColumn>
           <div className="flex items-start flex-col max-w-[300px]">
             <div className="dark:text-white text-slate-900 text-sm font-medium leading-5 truncate">
               {attachment.metadata?.name ? (
@@ -125,7 +129,7 @@ function AttachmentBlobUrlHook({
               <Trans id="_p3htb" />
             </div>
           </div>
-        </div>
+        </PlainColumn>
       </div>
     </div>
   ) : (

@@ -14,19 +14,19 @@ import { i18n } from "@lingui/core";
 export function createDocumentPreviewView() {
   return React.forwardRef(function (
     { src, title, blob, onLoad, onPageChange, onError },
-    w,
+    value,
   ) {
     let iframeRef = React.useRef(null),
-      [v, j] = React.useState(!1);
+      [state, setState] = React.useState(!1);
     React.useImperativeHandle(
-      w,
+      value,
       () => ({
-        scrollToPage(e) {
+        scrollToPage(value2) {
           postMessageToIframe({
             iframe: iframeRef.current,
             message: {
               type: "tm-document-viewer-go-to-page",
-              page: e,
+              page: value2,
             },
           });
         },
@@ -34,65 +34,68 @@ export function createDocumentPreviewView() {
       [],
     );
     React.useEffect(() => {
-      let e = (e) => {
-        if (!iframeRef.current || e.source !== iframeRef.current.contentWindow)
+      let handleMessage = (value2) => {
+        if (
+          !iframeRef.current ||
+          value2.source !== iframeRef.current.contentWindow
+        )
           return;
-        let t = (function (e) {
-          switch (e?.type) {
+        let value3 = (function (value4) {
+          switch (value4?.type) {
             case VIEWER_READY_EVENT:
             case VIEWER_ERROR_EVENT:
               return {
-                type: e.type,
+                type: value4.type,
               };
             case VIEWER_LOADED_EVENT:
               return {
-                type: e.type,
-                pageCount: toPositivePageCount(e.pageCount) || 0,
+                type: value4.type,
+                pageCount: toPositivePageCount(value4.pageCount) || 0,
               };
             case VIEWER_PAGE_EVENT: {
-              let t = toPositivePageCount(e.page);
-              return t
+              let positivePageCount = toPositivePageCount(value4.page);
+              return positivePageCount
                 ? {
-                    type: e.type,
-                    page: t,
+                    type: value4.type,
+                    page: positivePageCount,
                   }
                 : null;
             }
             default:
               return null;
           }
-        })(e.data);
-        t?.type === VIEWER_READY_EVENT
-          ? j(!0)
-          : t?.type === VIEWER_LOADED_EVENT
-            ? onLoad(t.pageCount)
-            : t?.type === VIEWER_PAGE_EVENT
-              ? onPageChange(t.page)
-              : t?.type === VIEWER_ERROR_EVENT && onError();
+        })(value2.data);
+        value3?.type === VIEWER_READY_EVENT
+          ? setState(!0)
+          : value3?.type === VIEWER_LOADED_EVENT
+            ? onLoad(value3.pageCount)
+            : value3?.type === VIEWER_PAGE_EVENT
+              ? onPageChange(value3.page)
+              : value3?.type === VIEWER_ERROR_EVENT && onError();
       };
-      window.addEventListener("message", e);
-      return () => window.removeEventListener("message", e);
+      window.addEventListener("message", handleMessage);
+      return () => window.removeEventListener("message", handleMessage);
     }, [onLoad, onPageChange, onError]);
     React.useEffect(() => {
-      if (v) return;
-      let e = setTimeout(onError, 15e3);
-      return () => clearTimeout(e);
-    }, [v, onError]);
+      if (state) return;
+      let setTimeoutResult = setTimeout(onError, 15e3);
+      return () => clearTimeout(setTimeoutResult);
+    }, [state, onError]);
     React.useEffect(() => {
-      if (!v || !blob) return;
-      let e = !1;
-      blob.arrayBuffer().then((t) => {
-        let a;
-        if (!e) {
+      if (!state || !blob) return;
+      let isMissing = !1;
+      blob.arrayBuffer().then((result) => {
+        let value2;
+        if (!isMissing) {
           try {
-            var s;
-            let e, t, r;
-            e = [i18n.locale || "en", "en"];
-            t = new Intl.PluralRules(e).resolvedOptions().locale;
-            r = `${i18n.locale}:${t}`;
-            renderCountFormatCache.has(r) ||
-              renderCountFormatCache.set(r, {
-                locale: (s = t),
+            var value3;
+            let items, locale, text;
+            items = [i18n.locale || "en", "en"];
+            locale = new Intl.PluralRules(items).resolvedOptions().locale;
+            text = `${i18n.locale}:${locale}`;
+            renderCountFormatCache.has(text) ||
+              renderCountFormatCache.set(text, {
+                locale: (value3 = locale),
                 spreadsheetTools: i18n._({
                   id: "xwMYWT",
                 }),
@@ -234,27 +237,27 @@ export function createDocumentPreviewView() {
                   },
                 }),
                 rowCount: handleLocaleRenderCount({
-                  locale: s,
-                  renderCount: (e) =>
+                  locale: value3,
+                  renderCount: (value4) =>
                     i18n._({
                       id: "dxKZ7P",
                       values: {
-                        count: e,
+                        count: value4,
                       },
                     }),
                 }),
                 columnCount: handleLocaleRenderCount({
-                  locale: s,
-                  renderCount: (e) =>
+                  locale: value3,
+                  renderCount: (value4) =>
                     i18n._({
                       id: "OODJK9",
                       values: {
-                        count: e,
+                        count: value4,
                       },
                     }),
                 }),
               });
-            a = renderCountFormatCache.get(r);
+            value2 = renderCountFormatCache.get(text);
           } catch (error) {
             console.error(error);
             onError();
@@ -264,20 +267,20 @@ export function createDocumentPreviewView() {
             iframe: iframeRef.current,
             message: {
               type: "tm-document-viewer-file",
-              data: t,
-              labels: a,
+              data: result,
+              labels: value2,
               theme: document.documentElement.classList.contains("dark")
                 ? "dark"
                 : "light",
             },
-            transfer: [t],
+            transfer: [result],
           });
         }
       }, onError);
       return () => {
-        e = !0;
+        isMissing = !0;
       };
-    }, [v, blob, onError]);
+    }, [state, blob, onError]);
     return (
       <iframe
         ref={iframeRef}

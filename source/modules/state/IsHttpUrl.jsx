@@ -1,8 +1,8 @@
-let e = ["http:", "https:"];
-function IsHttpUrl(t) {
-  if ("string" != typeof t) return false;
+let items = ["http:", "https:"];
+function IsHttpUrl(props) {
+  if ("string" != typeof props) return false;
   try {
-    return e.includes(new URL(t).protocol);
+    return items.includes(new URL(props).protocol);
   } catch {
     return false;
   }

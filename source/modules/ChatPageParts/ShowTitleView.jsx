@@ -11,20 +11,20 @@ export function ShowTitleView({ showTitle = false }) {
         </h2>
       )}
       <div className="divide-y divide-slate-900/10 dark:divide-white/10">
-        {frequentlyAskedQuestions.map((e) => (
-          <details className="group" key={e.question}>
+        {frequentlyAskedQuestions.map((frequentlyAskedQuestion) => (
+          <details className="group" key={frequentlyAskedQuestion.question}>
             <summary
               className={
                 "py-4 flex w-full cursor-pointer items-start justify-between text-start list-none [&::-webkit-details-marker]:hidden"
               }
             >
               <span className="text-base font-medium">
-                {i18n._(e.questionMsg)}
+                {i18n._(frequentlyAskedQuestion.questionMsg)}
               </span>
               <ChevronDownIcon className="shrink-0 h-3 w-3 text-slate-600 dark:text-slate-300 group-open:rotate-180 transition-transform" />
             </summary>
             <p className="pb-4 text-base leading-7 text-slate-600 dark:text-slate-300">
-              {i18n._(e.answerMsg)}
+              {i18n._(frequentlyAskedQuestion.answerMsg)}
             </p>
           </details>
         ))}

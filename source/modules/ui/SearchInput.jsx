@@ -7,7 +7,7 @@ export function SearchInput({
   onChange,
   onKeyDown,
   placeholder,
-  ...a
+  ...rest
 }) {
   return (
     <div
@@ -21,7 +21,7 @@ export function SearchInput({
         className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400"
       />
       <input
-        {...a}
+        {...rest}
         placeholder={placeholder}
         value={value}
         onChange={onChange}

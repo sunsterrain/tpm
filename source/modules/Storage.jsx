@@ -1,40 +1,44 @@
 import { captureException } from "@sentry/browser";
-let r = null,
-  n = (...t) => {},
-  i = (t) => {
+let value = null,
+  callback = (...args) => {},
+  callback2 = (json) => {
     try {
-      return JSON.parse(t);
+      return JSON.parse(json);
     } catch (error) {
       return null;
     }
   },
-  o = {
-    get: (t) => i(window.localStorage.getItem(t)),
-    set: (t, e) => window.localStorage.setItem(t, JSON.stringify(e)),
-    del: (t) => window.localStorage.removeItem(t),
-    getMany: (t) => t.map((t) => i(window.localStorage.getItem(t))),
-    setMany(t) {
-      t.forEach(([t, e]) => window.localStorage.setItem(t, JSON.stringify(e)));
+  options = {
+    get: (value2) => callback2(window.localStorage.getItem(value2)),
+    set: (value2, value3) =>
+      window.localStorage.setItem(value2, JSON.stringify(value3)),
+    del: (value2) => window.localStorage.removeItem(value2),
+    getMany: (items) =>
+      items.map((item) => callback2(window.localStorage.getItem(item))),
+    setMany(items) {
+      items.forEach(([value2, value3]) =>
+        window.localStorage.setItem(value2, JSON.stringify(value3)),
+      );
     },
-    delMany(t) {
-      t.forEach((t) => window.localStorage.removeItem(t));
+    delMany(items) {
+      items.forEach((item) => window.localStorage.removeItem(item));
     },
     entries() {
-      let t = {
+      let record = {
         ...window.localStorage,
       };
-      return Object.keys(t).map((e) => [e, i(t[e])]);
+      return Object.keys(record).map((item) => [item, callback2(record[item])]);
     },
     keys: () => Object.keys(window.localStorage),
   },
-  a = async () => {
-    if (!r) {
+  callback3 = async () => {
+    if (!value) {
       if (!("indexedDB" in window)) {
         console.warn("indexDB not supported, falling back to localStorage");
-        return (r = o);
+        return (value = options);
       }
       try {
-        r = await import("idb-keyval");
+        value = await import("idb-keyval");
       } catch (error) {
         console.warn(
           "Cannot import idb-keyval, falling back to localStorage",
@@ -45,11 +49,11 @@ let r = null,
             source: "indexdb-error",
           },
         });
-        return (r = o);
+        return (value = options);
       }
       try {
-        await r.set("test", "test");
-        await r.del("test");
+        await value.set("test", "test");
+        await value.del("test");
       } catch (error) {
         captureException(error, {
           extra: {
@@ -58,95 +62,99 @@ let r = null,
         });
         if (error instanceof DOMException) {
           console.warn("IndexedDB not available, using localStorage", error);
-          r = o;
+          value = options;
         } else {
           console.error("IndexedDB error:", error);
           throw error;
         }
       }
     }
-    return r;
+    return value;
   },
-  isUsingLocalStorageFallback = async () => (await a()) === o,
+  isUsingLocalStorageFallback = async () => (await callback3()) === options,
   isIndexedDbAvailable = async () => {
     if (!("indexedDB" in window)) return false;
     try {
-      let e = await import("idb-keyval");
-      await e.set("__tm_indexeddb_test__", "test");
-      await e.del("__tm_indexeddb_test__");
+      let value2 = await import("idb-keyval");
+      await value2.set("__tm_indexeddb_test__", "test");
+      await value2.del("__tm_indexeddb_test__");
       return true;
     } catch (error) {
       error instanceof DOMException;
       return false;
     }
   },
-  l = (t) =>
-    t().catch((e) => {
+  callback4 = (callback5) =>
+    callback5().catch((error) => {
       if (
-        e instanceof DOMException &&
-        "UnknownError" === e.name &&
-        e.message.includes("without an in-progress transaction")
+        error instanceof DOMException &&
+        "UnknownError" === error.name &&
+        error.message.includes("without an in-progress transaction")
       )
-        return t();
-      throw e;
+        return callback5();
+      throw error;
     }),
-  u = new Set(),
+  set = new Set(),
   handleErrorKeys = ({ error, keys }) => {
-    let n = keys.join(",").slice(0, 200);
-    if (!u.has(n)) {
-      u.add(n);
+    let sliced = keys.join(",").slice(0, 200);
+    if (!set.has(sliced)) {
+      set.add(sliced);
       captureException(error, {
         tags: {
-          storageKey: n,
+          storageKey: sliced,
         },
       });
     }
   };
 const getAppStorage = () => ({
-  set: (t, e) => {
-    n("set", t, e);
-    return a().then((r) => r.set(t, e));
+  set: (value2, value3) => {
+    callback("set", value2, value3);
+    return callback3().then((result) => result.set(value2, value3));
   },
-  get: (t) => {
-    n("get", t);
-    return l(() => a().then((e) => e.get(t))).catch((e) => {
+  get: (value2) => {
+    callback("get", value2);
+    return callback4(() =>
+      callback3().then((result) => result.get(value2)),
+    ).catch((error) => {
       handleErrorKeys({
-        error: e,
-        keys: [t],
+        error: error,
+        keys: [value2],
       });
-      throw e;
+      throw error;
     });
   },
-  del: (t) => {
-    n("del", t);
-    return a().then((e) => e.del(t));
+  del: (value2) => {
+    callback("del", value2);
+    return callback3().then((result) => result.del(value2));
   },
-  getMany: (t) => {
-    n("getMany", t);
-    return l(() => a().then((e) => e.getMany(t))).catch((e) => {
+  getMany: (value2) => {
+    callback("getMany", value2);
+    return callback4(() =>
+      callback3().then((result) => result.getMany(value2)),
+    ).catch((error) => {
       handleErrorKeys({
-        error: e,
-        keys: t,
+        error: error,
+        keys: value2,
       });
-      throw e;
+      throw error;
     });
   },
-  setMany: (t) => {
-    n("setMany", t);
-    return a().then((e) => e.setMany(t));
+  setMany: (value2) => {
+    callback("setMany", value2);
+    return callback3().then((result) => result.setMany(value2));
   },
-  delMany: (t) => {
-    n("delMany", t);
-    return a().then((e) => e.delMany(t));
+  delMany: (value2) => {
+    callback("delMany", value2);
+    return callback3().then((result) => result.delMany(value2));
   },
   entries: () => {
-    n("entries");
+    callback("entries");
     console.warn("Usage of entries() is deprecated. Stop using this method.");
-    return l(() => a().then((t) => t.entries()));
+    return callback4(() => callback3().then((result) => result.entries()));
   },
   keys: () => {
-    n("keys");
-    return l(() => a().then((t) => t.keys()));
+    callback("keys");
+    return callback4(() => callback3().then((result) => result.keys()));
   },
 });
 const getLocalStorage = () => window.localStorage;

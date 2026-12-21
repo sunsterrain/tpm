@@ -2,146 +2,186 @@ import { EventEmitterAdapterApi as EventEmitterAdapterApiImport } from "./EventE
 import * as Eventemitter3Package from "eventemitter3";
 const Eventemitter3Import = Eventemitter3Package;
 EventEmitterAdapterApiImport;
-var t;
-var r;
-var i;
-var n;
-var s;
-var o;
-var a;
-var u;
-var l;
-var c;
-var d;
-var f;
-var h;
-var p;
-var m;
-var y;
+var value;
+var value2;
+var value3;
+var value4;
+var value5;
+var value6;
+var value7;
+var value8;
+var value9;
+var value10;
+var value11;
+var value12;
+var value13;
+var value14;
+var value15;
+var value16;
 var _;
-var v;
-var g;
-var w;
-var b;
-var S;
-var C;
-var T;
-var E;
-var P;
-var k;
+var value17;
+var value18;
+var value19;
+var value20;
+var value21;
+var value22;
+var value23;
+var value24;
+var value25;
+var value26;
 var Eventemitter3 = Eventemitter3Import;
 var Eventemitter3 = Eventemitter3;
-class O extends Error {
-  constructor(e) {
-    super(e);
+class value27 extends Error {
+  constructor(value28) {
+    super(value28);
     this.name = "TimeoutError";
   }
 }
-class j extends Error {
-  constructor(e) {
+class value29 extends Error {
+  constructor(value28) {
     super();
     this.name = "AbortError";
-    this.message = e;
+    this.message = value28;
   }
 }
-let x = (e) =>
-  void 0 === globalThis.DOMException ? new j(e) : new DOMException(e);
-let R = (e) => {
-  let t = void 0 === e.reason ? x("This operation was aborted.") : e.reason;
-  return t instanceof Error ? t : x(t);
+let callback = (value28) =>
+  void 0 === globalThis.DOMException
+    ? new value29(value28)
+    : new DOMException(value28);
+let callback2 = (value28) => {
+  let value282 =
+    void 0 === value28.reason
+      ? callback("This operation was aborted.")
+      : value28.reason;
+  return value282 instanceof Error ? value282 : callback(value282);
 };
-var z = function (e, t, r, i) {
-  if ("a" === r && !i)
+var callback3 = function (value28, callback4, value30, value31) {
+  if ("a" === value30 && !value31)
     throw TypeError("Private accessor was defined without a getter");
-  if ("function" == typeof t ? e !== t || !i : !t.has(e))
+  if (
+    "function" == typeof callback4
+      ? value28 !== callback4 || !value31
+      : !callback4.has(value28)
+  )
     throw TypeError(
       "Cannot read private member from an object whose class did not declare it",
     );
-  return "m" === r ? i : "a" === r ? i.call(e) : i ? i.value : t.get(e);
+  return "m" === value30
+    ? value31
+    : "a" === value30
+      ? value31.call(value28)
+      : value31
+        ? value31.value
+        : callback4.get(value28);
 };
-t = new WeakMap();
-let F = class {
+value = new WeakMap();
+let value32 = class {
   constructor() {
-    t.set(this, []);
+    value.set(this, []);
   }
-  enqueue(e, r) {
-    let i = {
-      priority: (r = {
+  enqueue(value28, value30) {
+    let options = {
+      priority: (value30 = {
         priority: 0,
-        ...r,
+        ...value30,
       }).priority,
-      run: e,
+      run: value28,
     };
-    if (this.size && z(this, t, "f")[this.size - 1].priority >= r.priority)
-      return void z(this, t, "f").push(i);
-    let n = (function (e, t, r) {
-      let i = 0,
-        n = e.length;
-      for (; n > 0; ) {
-        let s = Math.trunc(n / 2),
-          o = i + s;
-        if (0 >= r(e[o], t)) {
-          i = ++o;
-          n -= s + 1;
-        } else n = s;
+    if (
+      this.size &&
+      callback3(this, value, "f")[this.size - 1].priority >= value30.priority
+    )
+      return void callback3(this, value, "f").push(options);
+    let value31 = (function (list, value33, callback4) {
+      let number = 0,
+        length = list.length;
+      for (; length > 0; ) {
+        let value34 = Math.trunc(length / 2),
+          amount = number + value34;
+        if (0 >= callback4(list[amount], value33)) {
+          number = ++amount;
+          length -= value34 + 1;
+        } else length = value34;
       }
-      return i;
-    })(z(this, t, "f"), i, (e, t) => t.priority - e.priority);
-    z(this, t, "f").splice(n, 0, i);
+      return number;
+    })(
+      callback3(this, value, "f"),
+      options,
+      (value33, value34) => value34.priority - value33.priority,
+    );
+    callback3(this, value, "f").splice(value31, 0, options);
   }
   dequeue() {
-    let e = z(this, t, "f").shift();
-    return null == e ? void 0 : e.run;
+    let first = callback3(this, value, "f").shift();
+    return null == first ? void 0 : first.run;
   }
-  filter(e) {
-    return z(this, t, "f")
-      .filter((t) => t.priority === e.priority)
-      .map((e) => e.run);
+  filter(value28) {
+    return callback3(this, value, "f")
+      .filter((item) => item.priority === value28.priority)
+      .map((item) => item.run);
   }
   get size() {
-    return z(this, t, "f").length;
+    return callback3(this, value, "f").length;
   }
 };
-var A = function (e, t, r, i, n) {
-  if ("m" === i) throw TypeError("Private method is not writable");
-  if ("a" === i && !n)
+var callback5 = function (value28, callback4, value30, value31, value33) {
+  if ("m" === value31) throw TypeError("Private method is not writable");
+  if ("a" === value31 && !value33)
     throw TypeError("Private accessor was defined without a setter");
-  if ("function" == typeof t ? e !== t || !n : !t.has(e))
+  if (
+    "function" == typeof callback4
+      ? value28 !== callback4 || !value33
+      : !callback4.has(value28)
+  )
     throw TypeError(
       "Cannot write private member to an object whose class did not declare it",
     );
-  "a" === i ? n.call(e, r) : n ? (n.value = r) : t.set(e, r);
-  return r;
+  "a" === value31
+    ? value33.call(value28, value30)
+    : value33
+      ? (value33.value = value30)
+      : callback4.set(value28, value30);
+  return value30;
 };
-var L = function (e, t, r, i) {
-  if ("a" === r && !i)
+var callback6 = function (value28, callback4, value30, value31) {
+  if ("a" === value30 && !value31)
     throw TypeError("Private accessor was defined without a getter");
-  if ("function" == typeof t ? e !== t || !i : !t.has(e))
+  if (
+    "function" == typeof callback4
+      ? value28 !== callback4 || !value31
+      : !callback4.has(value28)
+  )
     throw TypeError(
       "Cannot read private member from an object whose class did not declare it",
     );
-  return "m" === r ? i : "a" === r ? i.call(e) : i ? i.value : t.get(e);
+  return "m" === value30
+    ? value31
+    : "a" === value30
+      ? value31.call(value28)
+      : value31
+        ? value31.value
+        : callback4.get(value28);
 };
-class I extends Error {}
+class value35 extends Error {}
 class AsyncPriorityQueue extends Eventemitter3.default {
-  constructor(e) {
-    var t, _, v, g;
+  constructor(value28) {
+    var intervalCap, _, interval, value30;
     super();
-    r.add(this);
-    i.set(this, void 0);
-    n.set(this, void 0);
-    s.set(this, 0);
-    o.set(this, void 0);
-    a.set(this, void 0);
-    u.set(this, 0);
-    l.set(this, void 0);
-    c.set(this, void 0);
-    d.set(this, void 0);
-    f.set(this, void 0);
-    h.set(this, 0);
-    p.set(this, void 0);
-    m.set(this, void 0);
-    y.set(this, void 0);
+    value2.add(this);
+    value3.set(this, void 0);
+    value4.set(this, void 0);
+    value5.set(this, 0);
+    value6.set(this, void 0);
+    value7.set(this, void 0);
+    value8.set(this, 0);
+    value9.set(this, void 0);
+    value10.set(this, void 0);
+    value11.set(this, void 0);
+    value12.set(this, void 0);
+    value13.set(this, 0);
+    value14.set(this, void 0);
+    value15.set(this, void 0);
+    value16.set(this, void 0);
     Object.defineProperty(this, "timeout", {
       enumerable: true,
       configurable: true,
@@ -151,282 +191,341 @@ class AsyncPriorityQueue extends Eventemitter3.default {
     if (
       !(
         "number" ==
-          typeof (e = {
+          typeof (value28 = {
             carryoverConcurrencyCount: false,
             intervalCap: 1 / 0,
             interval: 0,
             concurrency: 1 / 0,
             autoStart: true,
-            queueClass: F,
-            ...e,
-          }).intervalCap && e.intervalCap >= 1
+            queueClass: value32,
+            ...value28,
+          }).intervalCap && value28.intervalCap >= 1
       )
     )
       throw TypeError(
-        `Expected \`intervalCap\` to be a number from 1 and up, got \`${null != (_ = null == (t = e.intervalCap) ? void 0 : t.toString()) ? _ : ""}\` (${typeof e.intervalCap})`,
+        `Expected \`intervalCap\` to be a number from 1 and up, got \`${null != (_ = null == (intervalCap = value28.intervalCap) ? void 0 : intervalCap.toString()) ? _ : ""}\` (${typeof value28.intervalCap})`,
       );
     if (
-      void 0 === e.interval ||
-      !(Number.isFinite(e.interval) && e.interval >= 0)
+      void 0 === value28.interval ||
+      !(Number.isFinite(value28.interval) && value28.interval >= 0)
     )
       throw TypeError(
-        `Expected \`interval\` to be a finite number >= 0, got \`${null != (g = null == (v = e.interval) ? void 0 : v.toString()) ? g : ""}\` (${typeof e.interval})`,
+        `Expected \`interval\` to be a finite number >= 0, got \`${null != (value30 = null == (interval = value28.interval) ? void 0 : interval.toString()) ? value30 : ""}\` (${typeof value28.interval})`,
       );
-    A(this, i, e.carryoverConcurrencyCount, "f");
-    A(this, n, 1 / 0 === e.intervalCap || 0 === e.interval, "f");
-    A(this, o, e.intervalCap, "f");
-    A(this, a, e.interval, "f");
-    A(this, d, new e.queueClass(), "f");
-    A(this, f, e.queueClass, "f");
-    this.concurrency = e.concurrency;
-    this.timeout = e.timeout;
-    A(this, y, true === e.throwOnTimeout, "f");
-    A(this, m, false === e.autoStart, "f");
+    callback5(this, value3, value28.carryoverConcurrencyCount, "f");
+    callback5(
+      this,
+      value4,
+      1 / 0 === value28.intervalCap || 0 === value28.interval,
+      "f",
+    );
+    callback5(this, value6, value28.intervalCap, "f");
+    callback5(this, value7, value28.interval, "f");
+    callback5(this, value11, new value28.queueClass(), "f");
+    callback5(this, value12, value28.queueClass, "f");
+    this.concurrency = value28.concurrency;
+    this.timeout = value28.timeout;
+    callback5(this, value16, true === value28.throwOnTimeout, "f");
+    callback5(this, value15, false === value28.autoStart, "f");
   }
   get concurrency() {
-    return L(this, p, "f");
+    return callback6(this, value14, "f");
   }
-  set concurrency(e) {
-    if (!("number" == typeof e && e >= 1))
+  set concurrency(number) {
+    if (!("number" == typeof number && number >= 1))
       throw TypeError(
-        `Expected \`concurrency\` to be a number from 1 and up, got \`${e}\` (${typeof e})`,
+        `Expected \`concurrency\` to be a number from 1 and up, got \`${number}\` (${typeof number})`,
       );
-    A(this, p, e, "f");
-    L(this, r, "m", E).call(this);
+    callback5(this, value14, number, "f");
+    callback6(this, value2, "m", value24).call(this);
   }
-  async add(e, t = {}) {
-    t = {
+  async add(callback4, value28 = {}) {
+    value28 = {
       timeout: this.timeout,
-      throwOnTimeout: L(this, y, "f"),
-      ...t,
+      throwOnTimeout: callback6(this, value16, "f"),
+      ...value28,
     };
-    return new Promise((i, n) => {
-      L(this, d, "f").enqueue(async () => {
-        var o, a, u, l, c, d;
-        A(this, h, ((a = L(this, h, "f")), ++a), "f");
-        A(this, s, ((u = L(this, s, "f")), ++u), "f");
+    return new Promise((resolve, reject) => {
+      callback6(this, value11, "f").enqueue(async () => {
+        var signal2,
+          callback6Result,
+          callback6Result2,
+          promise,
+          number,
+          options;
+        callback5(
+          this,
+          value13,
+          ((callback6Result = callback6(this, value13, "f")),
+          ++callback6Result),
+          "f",
+        );
+        callback5(
+          this,
+          value5,
+          ((callback6Result2 = callback6(this, value5, "f")),
+          ++callback6Result2),
+          "f",
+        );
         try {
-          let n, s;
-          if (null == (o = t.signal) ? void 0 : o.aborted)
-            throw new I("The task was aborted.");
-          let a = e({
-            signal: t.signal,
+          let value30, value31;
+          if (null == (signal2 = value28.signal) ? void 0 : signal2.aborted)
+            throw new value35("The task was aborted.");
+          let value33 = callback4({
+            signal: value28.signal,
           });
-          if (t.timeout) {
-            l = Promise.resolve(a);
-            c = t.timeout;
-            (s = new Promise((e, t) => {
-              if ("number" != typeof c || 1 !== Math.sign(c))
+          if (value28.timeout) {
+            promise = Promise.resolve(value33);
+            number = value28.timeout;
+            (value31 = new Promise((resolve2, reject2) => {
+              if ("number" != typeof number || 1 !== Math.sign(number))
                 throw TypeError(
-                  `Expected \`milliseconds\` to be a positive number, got \`${c}\``,
+                  `Expected \`milliseconds\` to be a positive number, got \`${number}\``,
                 );
-              if (1 / 0 === c) return void e(l);
+              if (1 / 0 === number) return void resolve2(promise);
               if (
-                (d = {
+                (options = {
                   customTimers: {
                     setTimeout,
                     clearTimeout,
                   },
-                  ...d,
+                  ...options,
                 }).signal
               ) {
-                let { signal } = d;
-                signal.aborted && t(R(signal));
+                let { signal } = options;
+                signal.aborted && reject2(callback2(signal));
                 signal.addEventListener("abort", () => {
-                  t(R(signal));
+                  reject2(callback2(signal));
                 });
               }
-              n = d.customTimers.setTimeout.call(
+              value30 = options.customTimers.setTimeout.call(
                 void 0,
                 () => {
-                  let e = new O(`Promise timed out after ${c} milliseconds`);
-                  "function" == typeof l.cancel && l.cancel();
-                  t(e);
+                  let value272 = new value27(
+                    `Promise timed out after ${number} milliseconds`,
+                  );
+                  "function" == typeof promise.cancel && promise.cancel();
+                  reject2(value272);
                 },
-                c,
+                number,
               );
               (async () => {
                 try {
-                  e(await l);
+                  resolve2(await promise);
                 } catch (error) {
-                  t(error);
+                  reject2(error);
                 } finally {
-                  d.customTimers.clearTimeout.call(void 0, n);
+                  options.customTimers.clearTimeout.call(void 0, value30);
                 }
               })();
             })).clear = () => {
-              clearTimeout(n);
-              n = void 0;
+              clearTimeout(value30);
+              value30 = void 0;
             };
-            a = s;
+            value33 = value31;
           }
-          t.signal &&
-            (a = Promise.race([a, L(this, r, "m", P).call(this, t.signal)]));
-          let u = await a;
-          i(u);
-          this.emit("completed", u);
+          value28.signal &&
+            (value33 = Promise.race([
+              value33,
+              callback6(this, value2, "m", value25).call(this, value28.signal),
+            ]));
+          let value34 = await value33;
+          resolve(value34);
+          this.emit("completed", value34);
         } catch (error) {
-          if (error instanceof O && !t.throwOnTimeout) return void i();
-          n(error);
+          if (error instanceof value27 && !value28.throwOnTimeout)
+            return void resolve();
+          reject(error);
           this.emit("error", error);
         } finally {
-          L(this, r, "m", g).call(this);
+          callback6(this, value2, "m", value18).call(this);
         }
-      }, t);
+      }, value28);
       this.emit("add");
-      L(this, r, "m", S).call(this);
+      callback6(this, value2, "m", value21).call(this);
     });
   }
-  async addAll(e, t) {
-    return Promise.all(e.map(async (e) => this.add(e, t)));
+  async addAll(items, value28) {
+    return Promise.all(items.map(async (item) => this.add(item, value28)));
   }
   start() {
-    if (L(this, m, "f")) {
-      A(this, m, false, "f");
-      L(this, r, "m", E).call(this);
+    if (callback6(this, value15, "f")) {
+      callback5(this, value15, false, "f");
+      callback6(this, value2, "m", value24).call(this);
     }
     return this;
   }
   pause() {
-    A(this, m, true, "f");
+    callback5(this, value15, true, "f");
   }
   clear() {
-    A(this, d, new (L(this, f, "f"))(), "f");
+    callback5(this, value11, new (callback6(this, value12, "f"))(), "f");
   }
   async onEmpty() {
-    0 !== L(this, d, "f").size &&
-      (await L(this, r, "m", k).call(this, "empty"));
+    0 !== callback6(this, value11, "f").size &&
+      (await callback6(this, value2, "m", value26).call(this, "empty"));
   }
-  async onSizeLessThan(e) {
-    L(this, d, "f").size < e ||
-      (await L(this, r, "m", k).call(
+  async onSizeLessThan(value28) {
+    callback6(this, value11, "f").size < value28 ||
+      (await callback6(this, value2, "m", value26).call(
         this,
         "next",
-        () => L(this, d, "f").size < e,
+        () => callback6(this, value11, "f").size < value28,
       ));
   }
   async onIdle() {
-    (0 !== L(this, h, "f") || 0 !== L(this, d, "f").size) &&
-      (await L(this, r, "m", k).call(this, "idle"));
+    (0 !== callback6(this, value13, "f") ||
+      0 !== callback6(this, value11, "f").size) &&
+      (await callback6(this, value2, "m", value26).call(this, "idle"));
   }
   get size() {
-    return L(this, d, "f").size;
+    return callback6(this, value11, "f").size;
   }
-  sizeBy(e) {
-    return L(this, d, "f").filter(e).length;
+  sizeBy(value28) {
+    return callback6(this, value11, "f").filter(value28).length;
   }
   get pending() {
-    return L(this, h, "f");
+    return callback6(this, value13, "f");
   }
   get isPaused() {
-    return L(this, m, "f");
+    return callback6(this, value15, "f");
   }
 }
-i = new WeakMap();
-n = new WeakMap();
-s = new WeakMap();
-o = new WeakMap();
-a = new WeakMap();
-u = new WeakMap();
-l = new WeakMap();
-c = new WeakMap();
-d = new WeakMap();
-f = new WeakMap();
-h = new WeakMap();
-p = new WeakMap();
-m = new WeakMap();
-y = new WeakMap();
-r = new WeakSet();
+value3 = new WeakMap();
+value4 = new WeakMap();
+value5 = new WeakMap();
+value6 = new WeakMap();
+value7 = new WeakMap();
+value8 = new WeakMap();
+value9 = new WeakMap();
+value10 = new WeakMap();
+value11 = new WeakMap();
+value12 = new WeakMap();
+value13 = new WeakMap();
+value14 = new WeakMap();
+value15 = new WeakMap();
+value16 = new WeakMap();
+value2 = new WeakSet();
 _ = function () {
-  return L(this, n, "f") || L(this, s, "f") < L(this, o, "f");
+  return (
+    callback6(this, value4, "f") ||
+    callback6(this, value5, "f") < callback6(this, value6, "f")
+  );
 };
-v = function () {
-  return L(this, h, "f") < L(this, p, "f");
+value17 = function () {
+  return callback6(this, value13, "f") < callback6(this, value14, "f");
 };
-g = function () {
-  var e;
-  A(this, h, ((e = L(this, h, "f")), --e), "f");
-  L(this, r, "m", S).call(this);
+value18 = function () {
+  var callback6Result;
+  callback5(
+    this,
+    value13,
+    ((callback6Result = callback6(this, value13, "f")), --callback6Result),
+    "f",
+  );
+  callback6(this, value2, "m", value21).call(this);
   this.emit("next");
 };
-w = function () {
-  L(this, r, "m", T).call(this);
-  L(this, r, "m", C).call(this);
-  A(this, c, void 0, "f");
+value19 = function () {
+  callback6(this, value2, "m", value23).call(this);
+  callback6(this, value2, "m", value22).call(this);
+  callback5(this, value10, void 0, "f");
 };
-b = function () {
-  let e = Date.now();
-  if (void 0 === L(this, l, "f")) {
-    let t = L(this, u, "f") - e;
-    if (!(t < 0)) {
-      void 0 === L(this, c, "f") &&
-        A(
+value20 = function () {
+  let now = Date.now();
+  if (void 0 === callback6(this, value9, "f")) {
+    let amount = callback6(this, value8, "f") - now;
+    if (!(amount < 0)) {
+      void 0 === callback6(this, value10, "f") &&
+        callback5(
           this,
-          c,
+          value10,
           setTimeout(() => {
-            L(this, r, "m", w).call(this);
-          }, t),
+            callback6(this, value2, "m", value19).call(this);
+          }, amount),
           "f",
         );
       return true;
     }
-    A(this, s, L(this, i, "f") ? L(this, h, "f") : 0, "f");
+    callback5(
+      this,
+      value5,
+      callback6(this, value3, "f") ? callback6(this, value13, "f") : 0,
+      "f",
+    );
   }
   return false;
 };
-S = function () {
-  if (0 === L(this, d, "f").size) {
-    L(this, l, "f") && clearInterval(L(this, l, "f"));
-    A(this, l, void 0, "f");
+value21 = function () {
+  if (0 === callback6(this, value11, "f").size) {
+    callback6(this, value9, "f") && clearInterval(callback6(this, value9, "f"));
+    callback5(this, value9, void 0, "f");
     this.emit("empty");
-    0 === L(this, h, "f") && this.emit("idle");
+    0 === callback6(this, value13, "f") && this.emit("idle");
     return false;
   }
-  if (!L(this, m, "f")) {
-    let e = !L(this, r, "a", b);
-    if (L(this, r, "a", _) && L(this, r, "a", v)) {
-      let t = L(this, d, "f").dequeue();
+  if (!callback6(this, value15, "f")) {
+    let isMissing = !callback6(this, value2, "a", value20);
+    if (
+      callback6(this, value2, "a", _) &&
+      callback6(this, value2, "a", value17)
+    ) {
+      let callback4 = callback6(this, value11, "f").dequeue();
       return (
-        !!t &&
-        (this.emit("active"), t(), e && L(this, r, "m", C).call(this), true)
+        !!callback4 &&
+        (this.emit("active"),
+        callback4(),
+        isMissing && callback6(this, value2, "m", value22).call(this),
+        true)
       );
     }
   }
   return false;
 };
-C = function () {
-  if (!(L(this, n, "f") || void 0 !== L(this, l, "f"))) {
-    A(
+value22 = function () {
+  if (
+    !(callback6(this, value4, "f") || void 0 !== callback6(this, value9, "f"))
+  ) {
+    callback5(
       this,
-      l,
+      value9,
       setInterval(
         () => {
-          L(this, r, "m", T).call(this);
+          callback6(this, value2, "m", value23).call(this);
         },
-        L(this, a, "f"),
+        callback6(this, value7, "f"),
       ),
       "f",
     );
-    A(this, u, Date.now() + L(this, a, "f"), "f");
+    callback5(this, value8, Date.now() + callback6(this, value7, "f"), "f");
   }
 };
-T = function () {
-  if (0 === L(this, s, "f") && 0 === L(this, h, "f") && L(this, l, "f")) {
-    clearInterval(L(this, l, "f"));
-    A(this, l, void 0, "f");
+value23 = function () {
+  if (
+    0 === callback6(this, value5, "f") &&
+    0 === callback6(this, value13, "f") &&
+    callback6(this, value9, "f")
+  ) {
+    clearInterval(callback6(this, value9, "f"));
+    callback5(this, value9, void 0, "f");
   }
-  A(this, s, L(this, i, "f") ? L(this, h, "f") : 0, "f");
-  L(this, r, "m", E).call(this);
+  callback5(
+    this,
+    value5,
+    callback6(this, value3, "f") ? callback6(this, value13, "f") : 0,
+    "f",
+  );
+  callback6(this, value2, "m", value24).call(this);
 };
-E = function () {
-  for (; L(this, r, "m", S).call(this); );
+value24 = function () {
+  for (; callback6(this, value2, "m", value21).call(this); );
 };
-P = async function (e) {
-  return new Promise((t, r) => {
-    e.addEventListener(
+value25 = async function (element) {
+  return new Promise((resolve, reject) => {
+    element.addEventListener(
       "abort",
       () => {
-        r(new I("The task was aborted."));
+        reject(new value35("The task was aborted."));
       },
       {
         once: true,
@@ -434,15 +533,15 @@ P = async function (e) {
     );
   });
 };
-k = async function (e, t) {
-  return new Promise((r) => {
-    let i = () => {
-      if (!t || t()) {
-        this.off(e, i);
-        r();
+value26 = async function (value28, callback4) {
+  return new Promise((resolve) => {
+    let helper = () => {
+      if (!callback4 || callback4()) {
+        this.off(value28, helper);
+        resolve();
       }
     };
-    this.on(e, i);
+    this.on(value28, helper);
   });
 };
 export { AsyncPriorityQueue };

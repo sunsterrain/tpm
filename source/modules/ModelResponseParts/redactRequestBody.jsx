@@ -3,31 +3,32 @@ import {
   REDACTED_PLACEHOLDER,
   redactBodyObject,
 } from "../ModelResponse.jsx";
-export const redactRequestBody = (o) => {
-  if (null == o) return o;
-  if ("u" > typeof URLSearchParams && o instanceof URLSearchParams) {
-    let uRLSearchParams = new URLSearchParams(o);
-    for (let o of SENSITIVE_BODY_KEYS)
-      uRLSearchParams.has(o) && uRLSearchParams.set(o, REDACTED_PLACEHOLDER);
+export const redactRequestBody = (object) => {
+  if (null == object) return object;
+  if ("u" > typeof URLSearchParams && object instanceof URLSearchParams) {
+    let uRLSearchParams = new URLSearchParams(object);
+    for (let item of SENSITIVE_BODY_KEYS)
+      uRLSearchParams.has(item) &&
+        uRLSearchParams.set(item, REDACTED_PLACEHOLDER);
     return uRLSearchParams.toString();
   }
-  if ("object" == typeof o) return redactBodyObject(o);
-  if ("string" == typeof o)
+  if ("object" == typeof object) return redactBodyObject(object);
+  if ("string" == typeof object)
     try {
-      let s = JSON.parse(o);
-      if (s && "object" == typeof s && !Array.isArray(s))
-        return JSON.stringify(redactBodyObject(s));
+      let parsed = JSON.parse(object);
+      if (parsed && "object" == typeof parsed && !Array.isArray(parsed))
+        return JSON.stringify(redactBodyObject(parsed));
     } catch {
       try {
-        let uRLSearchParams = new URLSearchParams(o),
-          l = !1;
-        for (let o of SENSITIVE_BODY_KEYS)
-          if (uRLSearchParams.has(o)) {
-            uRLSearchParams.set(o, REDACTED_PLACEHOLDER);
-            l = !0;
+        let uRLSearchParams = new URLSearchParams(object),
+          isMissing = !1;
+        for (let item of SENSITIVE_BODY_KEYS)
+          if (uRLSearchParams.has(item)) {
+            uRLSearchParams.set(item, REDACTED_PLACEHOLDER);
+            isMissing = !0;
           }
-        if (l) return uRLSearchParams.toString();
+        if (isMissing) return uRLSearchParams.toString();
       } catch {}
     }
-  return o;
+  return object;
 };

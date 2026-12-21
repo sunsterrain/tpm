@@ -16,6 +16,7 @@ import {
   getMfaErrorMessage,
 } from "../MfaVerificationForm.jsx";
 import { Trans } from "@lingui/react";
+import { Column2, Column3 } from "../../components/layout/Column.jsx";
 export function MfaProofCancelButtonView({
   submitLabel,
   submitTheme = "blue",
@@ -32,38 +33,38 @@ export function MfaProofCancelButtonView({
   onMethodChange,
   disabled = false,
   unavailableMessage,
-  "data-element-id": O,
+  "data-element-id": value,
 }) {
-  let S = hasAuthenticator || allowRecoveryCode,
-    [_, L] = React.useState(canUsePasskey ? "passkey" : "code"),
-    [A, E] = React.useState(false),
-    [R, T] = React.useState(null),
-    [I, P] = React.useState(false),
-    B = I ? null : error,
-    H = async (e) => {
-      P(false);
-      await onSubmit(e);
+  let value2 = hasAuthenticator || allowRecoveryCode,
+    [_, callback] = React.useState(canUsePasskey ? "passkey" : "code"),
+    [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [flag2, setFlag2] = React.useState(false),
+    error2 = flag2 ? null : error,
+    handleSubmit = async (value3) => {
+      setFlag2(false);
+      await onSubmit(value3);
     },
-    M = (e) => {
-      (T(null), P(true), L(e), "passkey" === e)
+    callback2 = (value3) => {
+      (setState(null), setFlag2(true), callback(value3), "passkey" === value3)
         ? onMethodChange?.("passkey")
         : onMethodChange?.(hasAuthenticator ? "totp" : "recovery_code");
     },
-    D = async () => {
-      E(true);
-      T(null);
-      let { proof, error: t } = await authenticateWithPasskey();
-      (E(false), t)
-        ? T(
+    handleClick = async () => {
+      setFlag(true);
+      setState(null);
+      let { proof, error: error3 } = await authenticateWithPasskey();
+      (setFlag(false), error3)
+        ? setState(
             getMfaErrorMessage({
-              json: t,
+              json: error3,
             }),
           )
-        : await H(proof);
+        : await handleSubmit(proof);
     };
-  if (!canUsePasskey && !S)
+  if (!canUsePasskey && !value2)
     return (
-      <div data-element-id={O} className="flex flex-col gap-3">
+      <Column3 data-element-id={value}>
         <div
           role="alert"
           className={joinClassNames(
@@ -85,18 +86,18 @@ export function MfaProofCancelButtonView({
             </ThemedButton>
           </div>
         ) : null}
-      </div>
+      </Column3>
     );
   if ("code" === _ || !canUsePasskey)
     return (
       <MfaCodeForm
-        data-element-id={O}
+        data-element-id={value}
         submitLabel={submitLabel}
         submitTheme={submitTheme}
-        onSubmit={H}
+        onSubmit={handleSubmit}
         onCancel={onCancel}
         loading={loading}
-        error={B}
+        error={error2}
         errorAction={errorAction}
         allowRecoveryCode={allowRecoveryCode}
         allowAuthenticator={hasAuthenticator}
@@ -111,7 +112,7 @@ export function MfaProofCancelButtonView({
               data-element-id="mfa-use-passkey-button"
               className={joinClassNames(LINK_BUTTON_CLASS, "py-1")}
               disabled={loading || disabled}
-              onClick={() => M("passkey")}
+              onClick={() => callback2("passkey")}
             >
               <Trans id="IPYRha" />
             </button>
@@ -119,29 +120,29 @@ export function MfaProofCancelButtonView({
         }
       />
     );
-  let U = loading || A,
-    z = R || B;
+  let isDisabled = loading || flag,
+    value4 = state || error2;
   return (
-    <div data-element-id={O} className="flex flex-col gap-2">
+    <Column2 data-element-id={value}>
       {showHelp ? (
         <p className={MUTED_TEXT_CLASS}>
           <Trans id="5gGH3B" />
         </p>
       ) : null}
-      {S ? (
+      {value2 ? (
         <div className="flex flex-col items-start">
           <button
             type="button"
             data-element-id="mfa-use-code-button"
             className={joinClassNames(LINK_BUTTON_CLASS, "-my-2.5 py-2.5")}
-            disabled={U || disabled}
-            onClick={() => M("code")}
+            disabled={isDisabled || disabled}
+            onClick={() => callback2("code")}
           >
             {hasAuthenticator ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
           </button>
         </div>
       ) : null}
-      {z ? (
+      {value4 ? (
         <div
           role="alert"
           className={joinClassNames(
@@ -151,8 +152,8 @@ export function MfaProofCancelButtonView({
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="min-w-0 flex-1">
-            <div>{z}</div>
-            {errorAction && !R ? (
+            <div>{value4}</div>
+            {errorAction && !state ? (
               <div className="mt-2">{errorAction}</div>
             ) : null}
           </div>
@@ -171,7 +172,7 @@ export function MfaProofCancelButtonView({
             data-element-id="mfa-proof-cancel-button"
             theme="light-slate"
             onClick={onCancel}
-            disabled={U}
+            disabled={isDisabled}
           >
             <Trans id="dEgA5A" />
           </ThemedButton>
@@ -179,11 +180,11 @@ export function MfaProofCancelButtonView({
         <ThemedButton
           data-element-id="mfa-proof-passkey-button"
           theme={submitTheme}
-          disabled={U || disabled}
+          disabled={isDisabled || disabled}
           className={fullWidthSubmit ? "w-full !h-11" : ""}
-          onClick={D}
+          onClick={handleClick}
         >
-          {U ? <LoadingSpinner /> : null}
+          {isDisabled ? <LoadingSpinner /> : null}
           {submitLabel}
         </ThemedButton>
         {onCancel && fullWidthSubmit ? (
@@ -192,12 +193,12 @@ export function MfaProofCancelButtonView({
             theme="transparent"
             className="w-full !h-11"
             onClick={onCancel}
-            disabled={U}
+            disabled={isDisabled}
           >
             <Trans id="dEgA5A" />
           </ThemedButton>
         ) : null}
       </div>
-    </div>
+    </Column2>
   );
 }

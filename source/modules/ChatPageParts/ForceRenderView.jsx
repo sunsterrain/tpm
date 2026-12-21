@@ -7,37 +7,39 @@ export function ForceRenderView({
   style: style2,
   forceRender,
 }) {
-  let [n, i] = React.useState(0),
+  let [count, setCount] = React.useState(0),
     divRef = React.useRef(null),
     { ref, inView } = useInView({
       threshold: 0,
       rootMargin: "200px 0px 200px 0px",
     });
   React.useLayoutEffect(() => {
-    let e,
-      t = divRef.current?.children?.[0];
-    if (inView && t) {
-      (e = new ResizeObserver((e) => {
-        e && e.length > 0 && i(Math.round(e[0].contentRect.height));
-      })).observe(t);
-      let s = Math.round(t.offsetHeight);
-      i((e) => {
-        if (!e) return s;
+    let value,
+      element = divRef.current?.children?.[0];
+    if (inView && element) {
+      (value = new ResizeObserver((list) => {
+        list &&
+          list.length > 0 &&
+          setCount(Math.round(list[0].contentRect.height));
+      })).observe(element);
+      let value2 = Math.round(element.offsetHeight);
+      setCount((previousCount) => {
+        if (!previousCount) return value2;
       });
     }
     return () => {
-      e?.disconnect();
+      value?.disconnect();
     };
   }, [inView, children]);
-  let d = inView || 0 === n || forceRender;
+  let value3 = inView || 0 === count || forceRender;
   return (
     <div ref={ref} style={style2} className={className}>
-      {d ? (
+      {value3 ? (
         <div
           style={
-            n
+            count
               ? {
-                  height: n,
+                  height: count,
                 }
               : {}
           }
@@ -48,9 +50,9 @@ export function ForceRenderView({
       ) : (
         <div
           style={
-            n
+            count
               ? {
-                  height: n,
+                  height: count,
                 }
               : {}
           }

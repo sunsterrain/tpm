@@ -15,6 +15,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import * as React from "react";
+import { SmallText } from "../components/text/Text.jsx";
 export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
   let { user, logout } = useHostedUser();
   return (
@@ -34,7 +35,7 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
         </div>
         <div className="break-all text-sm truncate">
           {user?.externalUserData?.provider ? (
-            <span className="text-sm">
+            <SmallText>
               <Trans
                 id="twilsj"
                 values={{
@@ -44,7 +45,7 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
                   0: <span className="capitalize" />,
                 }}
               />
-            </span>
+            </SmallText>
           ) : (
             user.email || user.externalUserID
           )}

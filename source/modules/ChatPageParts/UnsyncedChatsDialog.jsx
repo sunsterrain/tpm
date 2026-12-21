@@ -9,6 +9,8 @@ import { useSession } from "../Session.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { UnsyncedChatsList } from "../components/layout/UnsyncedChatsList.jsx";
+import { UnsyncedChatsChatItem } from "../components/buttons/UnsyncedChatsChatItem.jsx";
 export function UnsyncedChatsDialog({
   open,
   setOpen,
@@ -16,66 +18,69 @@ export function UnsyncedChatsDialog({
   onExportChats,
 }) {
   let { syncDetails } = useSession(),
-    [, i] = useLastRemindedUnsyncedChats2(0),
-    [r, l] = React.useState([]),
-    [o, d] = React.useState(false),
-    [c, u] = React.useState(""),
-    [m, x] = React.useState(false),
-    p = syncDetails?.unsyncedChats,
-    b = React.useMemo(() => (p || []).map(({ chatID }) => chatID), [p]),
-    j = React.useMemo(
+    [, callback] = useLastRemindedUnsyncedChats2(0),
+    [items, setItems] = React.useState([]),
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    unsyncedChats = syncDetails?.unsyncedChats,
+    list = React.useMemo(
+      () => (unsyncedChats || []).map(({ chatID }) => chatID),
+      [unsyncedChats],
+    ),
+    value = React.useMemo(
       () =>
         new Set(
-          (p || [])
+          (unsyncedChats || [])
             .filter(({ reason }) => "too_large" === reason)
             .map(({ chatID }) => chatID),
         ),
-      [p],
+      [unsyncedChats],
     );
   React.useEffect(() => {
     if (!open) return;
-    let t = false;
-    d(true);
-    u("");
-    l([]);
+    let flag3 = false;
+    setFlag(true);
+    setText("");
+    setItems([]);
     (async () => {
       try {
-        let e = await chatStorage.getChatsByIDs(b || []);
-        t || l(e);
+        let items2 = await chatStorage.getChatsByIDs(list || []);
+        flag3 || setItems(items2);
       } catch (error) {
         console.error("Unable to load unsynced chats", error);
-        t ||
-          u(
+        flag3 ||
+          setText(
             i18n._({
               id: "r0lCQR",
             }),
           );
       } finally {
-        t || d(false);
+        flag3 || setFlag(false);
       }
     })();
     return () => {
-      t = true;
+      flag3 = true;
     };
-  }, [b, open]);
-  let v = async () => {
-      x(true);
-      u("");
+  }, [list, open]);
+  let handleClick = async () => {
+      setFlag2(true);
+      setText("");
       try {
-        await onExportChats(b);
-        i(Date.now());
+        await onExportChats(list);
+        callback(Date.now());
       } catch (error) {
         console.error("Unable to export unsynced chats", error);
-        u(
+        setText(
           i18n._({
             id: "KJ-FME",
           }),
         );
       } finally {
-        x(false);
+        setFlag2(false);
       }
     },
-    w = r.length > 0;
+    matches = items.length > 0;
   return (
     <AppDialog
       data-element-id="unsynced-chats-dialog"
@@ -90,61 +95,56 @@ export function UnsyncedChatsDialog({
         <Trans
           id="vu7M43"
           values={{
-            0: b?.length || 0,
+            0: list?.length || 0,
           }}
         />
       </div>
-      {c ? <p className="mt-2 text-red-500">{c}</p> : null}
-      {b?.length ? (
+      {text ? <p className="mt-2 text-red-500">{text}</p> : null}
+      {list?.length ? (
         <div className="mt-2">
-          {o ? (
+          {flag ? (
             <div className="flex justify-center">
               <LoadingSpinner />
             </div>
           ) : (
-            <div
-              data-element-id="unsynced-chats-list"
-              className="flex flex-col max-h-[50vh] overflow-y-auto overflow-x-hidden -mx-2"
-            >
-              {r.map((e) => (
-                <button
-                  data-element-id="unsynced-chats-chat-item"
-                  data-element-key={e.chatID || e.id}
-                  className="flex space-x-2 text-start group hover:bg-gray-100 dark:hover:bg-gray-600 p-2 rounded-lg"
+            <UnsyncedChatsList>
+              {items.map((item) => (
+                <UnsyncedChatsChatItem
+                  data-element-key={item.chatID || item.id}
                   onClick={() => {
-                    onChatSelected(e);
+                    onChatSelected(item);
                     setOpen(false);
                   }}
-                  key={e.chatID || e.id}
+                  key={item.chatID || item.id}
                 >
                   <span>
                     <div className="text-gray-300 h-9 w-9 flex-shrink-0">
                       <ModelAndProviderIcons
                         size="medium"
-                        model={e.model}
-                        defaultURL={e.modelInfo?.iconUrl}
+                        model={item.model}
+                        defaultURL={item.modelInfo?.iconUrl}
                       />
                     </div>
                   </span>
                   <span className="flex flex-col w-full min-w-0">
                     <span className="font-semibold truncate max-w-full">
-                      {e.chatTitle || (
+                      {item.chatTitle || (
                         <i>
                           <Trans id="q2-WzE" />
                         </i>
                       )}
                     </span>
                     <span className="text-gray-500 break-words max-w-full">
-                      {j.has(e.chatID || e.id) ? (
+                      {value.has(item.chatID || item.id) ? (
                         <Trans id="Rn8CeS" />
                       ) : (
                         <Trans id="sS9ydK" />
                       )}
                     </span>
                   </span>
-                </button>
+                </UnsyncedChatsChatItem>
               ))}
-            </div>
+            </UnsyncedChatsList>
           )}
         </div>
       ) : null}
@@ -156,13 +156,13 @@ export function UnsyncedChatsDialog({
         >
           <Trans id="yz7wBu" />
         </ThemedButton>
-        {w ? (
+        {matches ? (
           <ThemedButton
             data-element-id="unsynced-chats-export-button"
-            onClick={v}
-            disabled={m || o}
+            onClick={handleClick}
+            disabled={flag2 || flag}
           >
-            {m ? <LoadingSpinner /> : <ArrowUpIcon className="w-4 h-4" />}
+            {flag2 ? <LoadingSpinner /> : <ArrowUpIcon className="w-4 h-4" />}
             <span>
               <Trans id="_j9Vjn" />
             </span>

@@ -2,28 +2,28 @@ import * as React from "react";
 import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
 LocalStateApiImport;
-const UserCharactersHook = (e = []) => {
-  let [r, a] = React.useState(e);
+const UserCharactersHook = (value = []) => {
+  let [state, setState] = React.useState(value);
   React.useEffect(() => {
-    let e = async () => {
-      a((await getAppStorage().get("TM_useUserCharacters")) || []);
+    let callback = async () => {
+      setState((await getAppStorage().get("TM_useUserCharacters")) || []);
     };
-    e();
-    window.addEventListener("update-user-characters", e);
+    callback();
+    window.addEventListener("update-user-characters", callback);
     return () => {
-      window.removeEventListener("update-user-characters", e);
+      window.removeEventListener("update-user-characters", callback);
     };
   }, []);
   return [
-    r,
-    React.useCallback(async (e) => {
-      let t = (await getAppStorage().get("TM_useUserCharacters")) || [],
-        r = "function" == typeof e ? e(t) : e;
-      a(r);
-      await getAppStorage().set("TM_useUserCharacters", r);
+    state,
+    React.useCallback(async (callback) => {
+      let value2 = (await getAppStorage().get("TM_useUserCharacters")) || [],
+        state2 = "function" == typeof callback ? callback(value2) : callback;
+      setState(state2);
+      await getAppStorage().set("TM_useUserCharacters", state2);
       {
-        let e = new Event("update-user-characters");
-        window.dispatchEvent(e);
+        let event = new Event("update-user-characters");
+        window.dispatchEvent(event);
       }
     }, []),
   ];

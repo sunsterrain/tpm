@@ -1,7 +1,8 @@
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
+import { FeatureNotAvailableBuyButton } from "../components/buttons/FeatureNotAvailableBuyButton.jsx";
 function FeatureUpgradeNotice({ name }) {
-  let { _: n } = useLingui();
+  let { _: _ } = useLingui();
   return (
     <div className="font-semibold bg-white dark:bg-zinc-900 text-red-600 dark:text-red-400 rounded-md py-2 px-4 text-xs border border-red-500">
       <Trans
@@ -9,19 +10,17 @@ function FeatureUpgradeNotice({ name }) {
         values={{
           0:
             name ||
-            n({
+            _({
               id: "FHVG-T",
             }),
         }}
       />
       {"."}{" "}
-      <button
-        data-element-id="feature-not-available-buy-button"
+      <FeatureNotAvailableBuyButton
         onClick={() => document.getElementById("nav-buy-button").click()}
-        className="underline"
       >
         <Trans id="HPC6Gz" />
-      </button>
+      </FeatureNotAvailableBuyButton>
       .
     </div>
   );

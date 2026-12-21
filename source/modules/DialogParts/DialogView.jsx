@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-export function DialogView(t) {
+export function DialogView(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -22,5 +22,5 @@ export function DialogView(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }

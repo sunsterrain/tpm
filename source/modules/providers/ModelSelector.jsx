@@ -11,11 +11,14 @@ import { useLingui, Trans } from "@lingui/react";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import * as React from "react";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
+import { ModelSelect } from "../components/layout/ModelSelect.jsx";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { Row2 } from "../components/layout/Row.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
   height = "18px",
-  ...o
+  ...rest
 }) {
   return (
     <svg
@@ -24,7 +27,7 @@ function WidthHeightView({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <polyline
@@ -47,8 +50,8 @@ function WidthHeightView({
     </svg>
   );
 }
-function u(...e) {
-  return e.filter(Boolean).join(" ");
+function callback(...args) {
+  return args.filter(Boolean).join(" ");
 }
 function ModelSelector({
   model,
@@ -58,28 +61,31 @@ function ModelSelector({
   size = "medium",
   inputClassName,
 }) {
-  let { _: m } = useLingui(),
-    v = allModels.find((t) => t.id === model) || allModels[0],
-    [g, b] = React.useState(""),
-    x = React.useMemo(() => filterByTitleSearch(allModels, g), [g, allModels]);
+  let { _: _ } = useLingui(),
+    found = allModels.find((allModel) => allModel.id === model) || allModels[0],
+    [text, setText] = React.useState(""),
+    items = React.useMemo(
+      () => filterByTitleSearch(allModels, text),
+      [text, allModels],
+    );
   return (
     <Combobox
-      value={v}
-      onChange={(e) => {
-        if (e) {
-          setModel(e.id);
-          b("");
+      value={found}
+      onChange={(event) => {
+        if (event) {
+          setModel(event.id);
+          setText("");
         }
       }}
-      onClose={() => b("")}
+      onClose={() => setText("")}
       disabled={disabled || 0 === allModels.length}
     >
-      <div data-element-id="model-select" className="flex relative w-full">
+      <ModelSelect>
         <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
-          {v ? (
+          {found ? (
             <ModelAndProviderIcons
-              model={v.id}
-              defaultURL={v.iconUrl}
+              model={found.id}
+              defaultURL={found.iconUrl}
               size="rounded-small"
             />
           ) : (
@@ -91,17 +97,17 @@ function ModelSelector({
           disabled={disabled || 0 === allModels.length}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
-          <span className="sr-only">
+          <ScreenReaderOnly>
             <Trans id="9cUjxN" />
-          </span>
+          </ScreenReaderOnly>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
         <ComboboxInput
           data-element-id="model-search-input"
           disabled={disabled || 0 === allModels.length}
-          displayValue={(e) => e?.title || ""}
-          onChange={(e) => b(e.target.value)}
-          placeholder={m(
+          displayValue={(value) => value?.title || ""}
+          onChange={(event) => setText(event.target.value)}
+          placeholder={_(
             0 === allModels.length
               ? {
                   id: "aKhyhj",
@@ -110,13 +116,13 @@ function ModelSelector({
                   id: "cxgWdM",
                 },
           )}
-          className={u(
+          className={callback(
             "w-full flex-grow disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl ps-[45px] pe-8 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 font-normal leading-normal",
             "small" === size ? "text-base sm:text-sm py-3" : "text-base py-2.5",
             inputClassName,
           )}
         />
-      </div>
+      </ModelSelect>
       <ComboboxOptions
         data-element-id="model-select-options"
         anchor={{
@@ -130,38 +136,38 @@ function ModelSelector({
         }}
       >
         <div className="overflow-auto custom-scrollbar">
-          {x.map((e) => (
+          {items.map((item) => (
             <ComboboxOption
               data-element-id="model-picker-model-item"
-              data-element-key={e.id}
+              data-element-key={item.id}
               className="text-slate-900 dark:text-white relative cursor-default select-none p-2 rounded-xl"
-              value={e}
-              key={e.id}
+              value={item}
+              key={item.id}
             >
               {({ selected, focus }) => (
                 <ReactJsxRuntime.Fragment>
                   <span
-                    className={u(
+                    className={callback(
                       focus ? "bg-slate-900/10 dark:bg-white/20" : "",
                       "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
                     )}
                   />
-                  <div className="flex items-center gap-2">
+                  <Row2>
                     <ModelAndProviderIcons
-                      model={e.id}
-                      defaultURL={e.iconUrl}
+                      model={item.id}
+                      defaultURL={item.iconUrl}
                       size="rounded-small"
                     />
                     <span
-                      className={u(
+                      className={callback(
                         selected ? "font-semibold" : "font-normal",
                         "small" === size ? "text-base sm:text-sm" : "text-base",
                         "block truncate antialiased text-slate-900 dark:text-white",
                       )}
                     >
-                      {e.title}
+                      {item.title}
                     </span>
-                  </div>
+                  </Row2>
                   {selected ? (
                     <span className="text-blue-600 dark:text-blue-500 absolute inset-y-0 end-0 flex items-center pe-2">
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />
@@ -171,11 +177,11 @@ function ModelSelector({
               )}
             </ComboboxOption>
           ))}
-          {0 === x.length && "" !== g && (
+          {0 === items.length && "" !== text && (
             <div className="text-center antialiased cursor-default p-2 text-slate-600 dark:text-slate-400">
               <Trans id="ensdru" />
               {' "'}
-              {g}"
+              {text}"
             </div>
           )}
         </div>

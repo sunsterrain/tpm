@@ -3,7 +3,7 @@ function ChatEditIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...a
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ function ChatEditIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g
         fill="none"
@@ -32,7 +32,7 @@ function BranchSplitIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...a
+  ...rest
 }) {
   return (
     <svg
@@ -41,7 +41,7 @@ function BranchSplitIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g fill="currentColor">
         <path d="M15.942,2.463c-.076-.183-.222-.329-.405-.406-.092-.038-.189-.058-.287-.058h-4.25c-.414,0-.75,.336-.75,.75s.336,.75,.75,.75h2.439l-3.22,3.22c-.293,.293-.293,.768,0,1.061,.146,.146,.338,.22,.53,.22s.384-.073,.53-.22l3.22-3.22v2.439c0,.414,.336,.75,.75,.75s.75-.336,.75-.75V2.75c0-.098-.02-.195-.058-.287Z" />

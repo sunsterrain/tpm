@@ -19,6 +19,8 @@ import { SettingsTitleGenerationModelSelectView } from "./SettingsTitleGeneratio
 import { SettingsContextSummaryResetButtonView } from "./SettingsContextSummaryResetButtonView.jsx";
 import { SettingsFinalizeResponseResetButtonView } from "./SettingsFinalizeResponseResetButtonView.jsx";
 import { SettingsInternalPromptsSideChatModelSelectView } from "./SettingsInternalPromptsSideChatModelSelectView.jsx";
+import { Stack4 } from "../components/layout/Stack.jsx";
+import { DisclosureGroup } from "../components/surfaces/Disclosure.jsx";
 export function SettingsPanelView() {
   let [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true),
     [titleGenerationSettings, setTitleGenerationSettings] =
@@ -39,9 +41,9 @@ export function SettingsPanelView() {
       model: "",
     }),
     { installedModels } = InstalledModelsHook(),
-    p = useChatRuntimeContext();
+    chatRuntimeContext = useChatRuntimeContext();
   return (
-    <div className="space-y-4">
+    <Stack4>
       <div className="text-xs text-slate-600 dark:text-slate-300">
         {i18n._({
           id: "lO8gYi",
@@ -49,7 +51,7 @@ export function SettingsPanelView() {
       </div>
       {isChatFeatureEnabled(
         "useAutoGenerateChatTitle",
-        p.serverHostConfig?.chatFeatures,
+        chatRuntimeContext.serverHostConfig?.chatFeatures,
       ) ? (
         <div>
           <ConfigurableToggleSwitch
@@ -64,27 +66,29 @@ export function SettingsPanelView() {
               id: "BrM1bb",
             })}
             enabled={automaticTitle}
-            setEnabled={(e) => {
-              setAutomaticTitle(e);
+            setEnabled={(automaticTitle2) => {
+              setAutomaticTitle(automaticTitle2);
             }}
           />
-          {automaticTitle && !p.serverHostConfig?.managed ? (
+          {automaticTitle && !chatRuntimeContext.serverHostConfig?.managed ? (
             <div className="!mt-2 ps-1 ms-12">
               <SettingsTitleGenerationModelSelectView
                 modelOptions={installedModels}
                 initialValues={titleGenerationSettings}
-                onUpdate={(e, t) =>
-                  setTitleGenerationSettings((s) => ({
-                    ...s,
-                    [e]: t,
-                  }))
+                onUpdate={(event, value) =>
+                  setTitleGenerationSettings(
+                    (previousTitleGenerationSettings) => ({
+                      ...previousTitleGenerationSettings,
+                      [event]: value,
+                    }),
+                  )
                 }
               />
             </div>
           ) : null}
         </div>
       ) : null}
-      {p.serverHostConfig?.managed ? null : (
+      {chatRuntimeContext.serverHostConfig?.managed ? null : (
         <div>
           <ConfigurableToggleSwitch
             data-element-id="settings-internal-prompts-context-summary-toggle"
@@ -98,12 +102,12 @@ export function SettingsPanelView() {
               id: "Crz3ak",
             })}
             enabled={contextSummarySettings?.enabled ?? true}
-            setEnabled={(e) => {
-              setContextSummarySettings((t) => ({
-                ...(t || {
+            setEnabled={(value) => {
+              setContextSummarySettings((previousContextSummarySettings) => ({
+                ...(previousContextSummarySettings || {
                   prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
                 }),
-                enabled: e,
+                enabled: value,
               }));
             }}
           />
@@ -111,22 +115,27 @@ export function SettingsPanelView() {
             <div className="!mt-2 ps-1 ms-12">
               <SettingsContextSummaryResetButtonView
                 initialValues={contextSummarySettings}
-                onUpdate={(e, t) =>
-                  setContextSummarySettings((s) => ({
-                    ...(s || {
-                      enabled: true,
-                      prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
+                onUpdate={(event, value) =>
+                  setContextSummarySettings(
+                    (previousContextSummarySettings) => ({
+                      ...(previousContextSummarySettings || {
+                        enabled: true,
+                        prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
+                      }),
+                      [event]: value,
                     }),
-                    [e]: t,
-                  }))
+                  )
                 }
               />
             </div>
           ) : null}
         </div>
       )}
-      {isChatFeatureEnabled("multiModels", p.serverHostConfig?.chatFeatures) ? (
-        <details className="group no-marker">
+      {isChatFeatureEnabled(
+        "multiModels",
+        chatRuntimeContext.serverHostConfig?.chatFeatures,
+      ) ? (
+        <DisclosureGroup>
           <summary className="cursor-pointer">
             <div className="flex items-center gap-x-2">
               <div className="flex h-6 w-10 flex-shrink-0 items-center justify-center">
@@ -153,28 +162,30 @@ export function SettingsPanelView() {
           <div className="!mt-2 ps-1 ms-12">
             <SettingsFinalizeResponseResetButtonView
               initialValues={finalizeResponseSettings}
-              onUpdate={(e, t) =>
-                setFinalizeResponseSettings((s) => ({
-                  ...(s || {
-                    prompt: FINALIZE_RESPONSES_PROMPT,
+              onUpdate={(event, value) =>
+                setFinalizeResponseSettings(
+                  (previousFinalizeResponseSettings) => ({
+                    ...(previousFinalizeResponseSettings || {
+                      prompt: FINALIZE_RESPONSES_PROMPT,
+                    }),
+                    [event]: value,
                   }),
-                  [e]: t,
-                }))
+                )
               }
             />
           </div>
-        </details>
+        </DisclosureGroup>
       ) : null}
       <SettingsInternalPromptsSideChatModelSelectView
         modelOptions={installedModels}
         initialValues={sideChatSettings}
-        onUpdate={(e, t) =>
-          setSideChatSettings((s) => ({
-            ...s,
-            [e]: t,
+        onUpdate={(event, value) =>
+          setSideChatSettings((previousSideChatSettings) => ({
+            ...previousSideChatSettings,
+            [event]: value,
           }))
         }
       />
-    </div>
+    </Stack4>
   );
 }

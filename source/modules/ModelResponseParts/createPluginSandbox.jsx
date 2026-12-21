@@ -5,57 +5,57 @@ import {
   executionBootstrap,
 } from "../ModelResponse.jsx";
 export function createPluginSandbox({ name, networkAccess, onClose }) {
-  let u,
-    c,
-    d,
-    p = getWrapper(),
+  let options,
+    callback,
+    callback2,
+    wrapper = getWrapper(),
     { port1, port2 } = new MessageChannel(),
-    g = !1,
-    f = new Promise((o, s) => {
-      c = o;
-      d = s;
+    isMissing = !1,
+    promise = new Promise((resolve, reject) => {
+      callback = resolve;
+      callback2 = reject;
     }),
-    y = ({ result, error: error2 }) => {
-      if (!u) return;
-      clearTimeout(u.timer);
-      let l = u;
-      u = null;
-      error2 ? l.reject(error2) : l.resolve(result);
+    callback3 = ({ result, error: error2 }) => {
+      if (!options) return;
+      clearTimeout(options.timer);
+      let value = options;
+      options = null;
+      error2 ? value.reject(error2) : value.resolve(result);
     },
     _ = {
-      isConnected: () => !g && p.iframe.isConnected,
-      fail(o) {
-        d(o);
-        y({
-          error: o,
+      isConnected: () => !isMissing && wrapper.iframe.isConnected,
+      fail(value) {
+        callback2(value);
+        callback3({
+          error: value,
         });
         _.destroy();
       },
       destroy() {
-        if (!g) {
-          g = !0;
-          p.clients.delete(_);
+        if (!isMissing) {
+          isMissing = !0;
+          wrapper.clients.delete(_);
           port1.postMessage({
             type: "destroy",
           });
           port1.close();
           port2.close();
-          d(sandboxError("Plugin execution frame was removed."));
-          y({
+          callback2(sandboxError("Plugin execution frame was removed."));
+          callback3({
             error: sandboxError("Plugin execution frame was removed."),
           });
           onClose?.();
         }
       },
-      execute: ({ id: o, untrustedCode, timeout = 12e4 }) =>
+      execute: ({ id: id, untrustedCode, timeout = 12e4 }) =>
         _.isConnected()
-          ? u
+          ? options
             ? Promise.reject(Error("Plugin execution frame is already busy."))
-            : new Promise((c, d) => {
-                u = {
-                  id: o,
-                  resolve: c,
-                  reject: d,
+            : new Promise((resolve, reject) => {
+                options = {
+                  id: id,
+                  resolve: resolve,
+                  reject: reject,
                   timer: setTimeout(() => {
                     _.fail(
                       sandboxError(
@@ -64,15 +64,17 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
                     );
                   }, timeout),
                 };
-                f.then(() => {
-                  u &&
-                    !g &&
-                    port1.postMessage({
-                      type: "execute",
-                      id: o,
-                      code: untrustedCode,
-                    });
-                }).catch(_.fail);
+                promise
+                  .then(() => {
+                    options &&
+                      !isMissing &&
+                      port1.postMessage({
+                        type: "execute",
+                        id: id,
+                        code: untrustedCode,
+                      });
+                  })
+                  .catch(_.fail);
               })
           : Promise.reject(
               sandboxError("Plugin execution frame is unavailable."),
@@ -80,23 +82,23 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
     };
   port1.onmessage = ({ data }) => {
     data?.type === "ready"
-      ? c()
+      ? callback()
       : data?.type === "closed"
         ? _.fail(sandboxError(data.message))
         : data?.type === "result" &&
-          data.result?.id === u?.id &&
-          y({
+          data.result?.id === options?.id &&
+          callback3({
             result: data.result,
           });
   };
   port1.onmessageerror = () =>
     _.fail(sandboxError("Invalid plugin sandbox message."));
-  p.clients.add(_);
-  f.catch(() => {});
-  p.ready
+  wrapper.clients.add(_);
+  promise.catch(() => {});
+  wrapper.ready
     .then(() => {
-      g ||
-        p.iframe.contentWindow.postMessage(
+      isMissing ||
+        wrapper.iframe.contentWindow.postMessage(
           {
             type: "typingmind-plugin-create",
             name,

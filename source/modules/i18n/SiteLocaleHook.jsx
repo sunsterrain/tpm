@@ -7,35 +7,41 @@ import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
 import "react/jsx-runtime";
 import SpriteSheetManifest from "../data/SpriteSheetManifest.jsx";
 function SiteLocaleHook() {
-  let e = (0, NextRouter.useRouter)(),
-    l = (0, SiteLocaleAndPathUtilities.getSiteLocaleFromPath)(e.asPath),
-    [o] = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(
-      e.asPath,
+  let value = (0, NextRouter.useRouter)(),
+    value2 = (0, SiteLocaleAndPathUtilities.getSiteLocaleFromPath)(
+      value.asPath,
+    ),
+    [value3] = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(
+      value.asPath,
     ).split(/[?#]/),
-    d = (0, SiteLocaleAndPathUtilities.isLocalizedMarketingPath)(o),
+    value4 = (0, SiteLocaleAndPathUtilities.isLocalizedMarketingPath)(value3),
     { i18n } = useLingui(),
     locale = i18n.locale,
-    g = React.useCallback(
-      (e) =>
-        "string" == typeof e && e.startsWith("/") && !e.startsWith("//")
-          ? (0, SiteLocaleAndPathUtilities.getLocalizedPath)(e, l)
-          : (0, LocalizedRouteUtilities.localizeCrossSiteURL)(e, locale),
-      [l, locale],
+    value5 = React.useCallback(
+      (text) =>
+        "string" == typeof text &&
+        text.startsWith("/") &&
+        !text.startsWith("//")
+          ? (0, SiteLocaleAndPathUtilities.getLocalizedPath)(text, value2)
+          : (0, LocalizedRouteUtilities.localizeCrossSiteURL)(text, locale),
+      [value2, locale],
     ),
-    p = React.useCallback(() => {
-      let e = l !== SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
-      d && (e || !resolveStoredLocale()) && syncSiteLocaleCookie(l);
-    }, [d, l]);
+    value6 = React.useCallback(() => {
+      let matches = value2 !== SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
+      value4 &&
+        (matches || !resolveStoredLocale()) &&
+        syncSiteLocaleCookie(value2);
+    }, [value4, value2]);
   return {
-    pageLocale: l,
-    isMarketingPage: d,
-    localizeHref: g,
-    rememberPageLocale: p,
+    pageLocale: value2,
+    isMarketingPage: value4,
+    localizeHref: value5,
+    rememberPageLocale: value6,
   };
 }
 function SpriteImage({ src, alt = "", className }) {
-  let n = SpriteSheetManifest.images[src];
-  if (!n)
+  let value = SpriteSheetManifest.images[src];
+  if (!value)
     return (
       <img
         src={src}
@@ -45,9 +51,9 @@ function SpriteImage({ src, alt = "", className }) {
         decoding="async"
       />
     );
-  let [r, i, a] = n,
+  let [value2, value3, value4] = value,
     { url, width, height, imageWidth, imageHeight } =
-      SpriteSheetManifest.sheets[r];
+      SpriteSheetManifest.sheets[value2];
   return (
     <span
       role={alt ? "img" : void 0}
@@ -58,7 +64,7 @@ function SpriteImage({ src, alt = "", className }) {
         backgroundImage: `url(${url})`,
         aspectRatio: `${imageWidth} / ${imageHeight}`,
         backgroundSize: `${(width / imageWidth) * 100}% ${(height / imageHeight) * 100}%`,
-        backgroundPosition: `${(i / (width - imageWidth)) * 100}% ${(a / (height - imageHeight)) * 100}%`,
+        backgroundPosition: `${(value3 / (width - imageWidth)) * 100}% ${(value4 / (height - imageHeight)) * 100}%`,
         backgroundRepeat: "no-repeat",
       }}
     />

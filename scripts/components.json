@@ -1,0 +1,584 @@
+[
+ {
+  "tag": "div",
+  "className": "space-y-2",
+  "name": "Stack2",
+  "file": "layout/Stack"
+ },
+ {
+  "tag": "span",
+  "className": "bg-yellow-100",
+  "name": "MatchHighlight",
+  "file": "text/Text"
+ },
+ {
+  "tag": "div",
+  "className": "space-y-4",
+  "name": "Stack4",
+  "file": "layout/Stack"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col gap-2",
+  "name": "Column2",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center gap-2",
+  "name": "Row2",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "span",
+  "className": "sr-only",
+  "name": "ScreenReaderOnly",
+  "file": "text/Text"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col gap-4",
+  "name": "Column4",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "label",
+  "className": "font-semibold shrink-0",
+  "name": "FieldLabel",
+  "file": "forms/Labels"
+ },
+ {
+  "tag": "a",
+  "className": "text-blue-500 hover:underline",
+  "name": "BlueLink",
+  "file": "links/Links"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center justify-start gap-2",
+  "name": "RowStart2",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "div",
+  "className": "space-y-1",
+  "name": "Stack1",
+  "file": "layout/Stack"
+ },
+ {
+  "tag": "button",
+  "className": "text-blue-600 hover:underline dark:text-blue-500 font-semibold text-xs",
+  "name": "LinkButton",
+  "file": "buttons/TextButtons"
+ },
+ {
+  "tag": "div",
+  "className": "space-y-3",
+  "name": "Stack3",
+  "file": "layout/Stack"
+ },
+ {
+  "tag": "span",
+  "className": "font-medium",
+  "name": "MediumText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "div",
+  "className": "text-xs text-gray-500",
+  "name": "GrayCaptionBlock",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "a",
+  "className": "hover:underline",
+  "name": "UnderlineLink",
+  "file": "links/Links"
+ },
+ {
+  "tag": "div",
+  "className": "pb-5 flex flex-col gap-5",
+  "name": "PaddedColumn5",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "span",
+  "className": "text-red-500",
+  "name": "RedText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "label",
+  "className": "text-base font-semibold",
+  "name": "SectionLabel",
+  "file": "forms/Labels"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center justify-center gap-2",
+  "name": "RowCentered2",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center justify-between",
+  "name": "RowBetween",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "div",
+  "className": "gap-2 p-4 bg-slate-50 dark:bg-white/10 flex flex-col rounded-xl",
+  "name": "InfoCard",
+  "file": "surfaces/Cards"
+ },
+ {
+  "tag": "p",
+  "className": "text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1",
+  "name": "MutedInlineParagraph",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "div",
+  "className": "text-xs text-slate-600 dark:text-slate-400 my-1",
+  "name": "HintBlock",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center justify-between gap-2",
+  "name": "RowBetween2",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "button",
+  "className": "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400",
+  "name": "PrimaryButton",
+  "file": "buttons/PrimaryButtons"
+ },
+ {
+  "tag": "input",
+  "className": "transparent h-1.5 w-full cursor-pointer appearance-none rounded-lg border-transparent bg-neutral-200",
+  "name": "RangeInput",
+  "file": "forms/Inputs"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-wrap items-center gap-2",
+  "name": "WrappingRow2",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col gap-1",
+  "name": "Column1",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "span",
+  "className": "text-sm",
+  "name": "SmallText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "span",
+  "className": "font-semibold",
+  "name": "SemiboldText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "span",
+  "className": "text-slate-400 dark:text-slate-500",
+  "name": "FaintSlateText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "p",
+  "className": "text-slate-900 dark:text-white font-semibold text-base",
+  "name": "StrongParagraph",
+  "file": "text/Headings"
+ },
+ {
+  "tag": "div",
+  "className": "text-xs text-slate-500 dark:text-slate-400",
+  "name": "MutedCaptionBlock",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center gap-3",
+  "name": "Row3",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "details",
+  "className": "group no-marker",
+  "name": "DisclosureGroup",
+  "file": "surfaces/Disclosure"
+ },
+ {
+  "tag": "div",
+  "className": "text-gray-500 italic",
+  "name": "ItalicGrayBlock",
+  "file": "text/Text"
+ },
+ {
+  "tag": "button",
+  "className": "inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2",
+  "name": "PrimaryButtonLarge",
+  "file": "buttons/PrimaryButtons"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col",
+  "name": "PlainColumn",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center justify-end",
+  "name": "RowEnd",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "button",
+  "className": "rounded-full bg-white py-1 px-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50",
+  "name": "PillButton",
+  "file": "buttons/PrimaryButtons"
+ },
+ {
+  "tag": "span",
+  "className": "text-gray-400 dark:text-gray-500",
+  "name": "FaintGrayText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "input",
+  "className": "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 dark:border-gray-500 dark:focus:border-blue-600",
+  "name": "DarkTextInput",
+  "file": "forms/Inputs"
+ },
+ {
+  "tag": "select",
+  "className": "h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg",
+  "name": "FilledSelect",
+  "file": "forms/Selects"
+ },
+ {
+  "tag": "h3",
+  "className": "text-xl font-bold",
+  "name": "SectionHeading",
+  "file": "text/Headings"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col gap-3",
+  "name": "Column3",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center gap-1",
+  "name": "Row1",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "div",
+  "className": "space-y-5",
+  "name": "Stack5",
+  "file": "layout/Stack"
+ },
+ {
+  "tag": "span",
+  "className": "text-gray-500 italic",
+  "name": "ItalicGrayText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "span",
+  "className": "hidden sm:inline",
+  "name": "DesktopOnlyText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "label",
+  "className": "font-semibold text-sm",
+  "name": "SmallFieldLabel",
+  "file": "forms/Labels"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col gap-y-4",
+  "name": "Column4Y",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-start gap-3",
+  "name": "RowTop3",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "span",
+  "className": "text-xs text-slate-500 dark:text-slate-400",
+  "name": "MutedCaptionText",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center",
+  "name": "Row",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "h2",
+  "className": "text-center text-xl font-bold",
+  "name": "CenteredHeading",
+  "file": "text/Headings"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center justify-end gap-2",
+  "name": "RowEnd2",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "span",
+  "className": "bg-orange-500 w-2 h-2 rounded-full inline-block",
+  "name": "OrangeDot",
+  "file": "surfaces/Dots"
+ },
+ {
+  "tag": "input",
+  "className": "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700",
+  "name": "TextInput",
+  "file": "forms/Inputs"
+ },
+ {
+  "tag": "p",
+  "className": "text-xs text-slate-500 dark:text-slate-400",
+  "name": "MutedCaptionParagraph",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "hr",
+  "className": "flex-1 border-slate-200 dark:border-white/10",
+  "name": "DividerLine",
+  "file": "surfaces/Divider"
+ },
+ {
+  "tag": "button",
+  "className": "text-blue-500 hover:underline",
+  "name": "UnderlineButton",
+  "file": "buttons/TextButtons"
+ },
+ {
+  "tag": "summary",
+  "className": "cursor-default flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white",
+  "name": "DisclosureSummary",
+  "file": "surfaces/Disclosure"
+ },
+ {
+  "tag": "span",
+  "className": "text-green-600",
+  "name": "GreenText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "div",
+  "className": "flex items-center justify-center",
+  "name": "RowCentered",
+  "file": "layout/Row"
+ },
+ {
+  "tag": "div",
+  "className": "border border-gray-300 dark:border-gray-700 bg-white dark:bg-zinc-900 rounded-md p-4 shadow",
+  "name": "BorderedCard",
+  "file": "surfaces/Cards"
+ },
+ {
+  "tag": "button",
+  "className": "inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2",
+  "name": "DangerButtonLarge",
+  "file": "buttons/PrimaryButtons"
+ },
+ {
+  "tag": "button",
+  "className": "cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2",
+  "name": "SidebarMenuButton",
+  "file": "buttons/MenuButtons"
+ },
+ {
+  "tag": "div",
+  "className": "text-gray-500 text-xs",
+  "name": "GrayCaption",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "p",
+  "className": "text-sm text-slate-500 dark:text-slate-400",
+  "name": "MutedSmallParagraph",
+  "file": "text/Muted"
+ },
+ {
+  "tag": "button",
+  "className": "text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate",
+  "name": "OptionMenuButton",
+  "file": "buttons/MenuButtons"
+ },
+ {
+  "tag": "div",
+  "className": "h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]",
+  "name": "GradientDot",
+  "file": "surfaces/Dots"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col gap-y-1",
+  "name": "Column1Y",
+  "file": "layout/Column"
+ },
+ {
+  "tag": "label",
+  "className": "block text-sm font-medium mb-1",
+  "name": "BlockFieldLabel",
+  "file": "forms/Labels"
+ },
+ {
+  "tag": "input",
+  "className": "hidden",
+  "name": "HiddenInput",
+  "file": "forms/Inputs"
+ },
+ {
+  "tag": "button",
+  "className": "hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400",
+  "name": "TextButton",
+  "file": "buttons/TextButtons"
+ },
+ {
+  "tag": "div",
+  "className": "flex flex-col divide-y divide-slate-900/5 dark:divide-white/5",
+  "name": "DividedColumn",
+  "file": "surfaces/Divider"
+ },
+ {
+  "tag": "h2",
+  "className": "text-3xl font-bold",
+  "name": "LargeHeading",
+  "file": "text/Headings"
+ },
+ {
+  "tag": "div",
+  "className": "grid grid-cols-1 gap-4 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4",
+  "name": "ResponsiveCardGrid",
+  "file": "layout/Grid"
+ },
+ {
+  "tag": "h2",
+  "className": "text-xl font-semibold text-center",
+  "name": "CenteredSubheading",
+  "file": "text/Headings"
+ },
+ {
+  "tag": "span",
+  "className": "sm:hidden",
+  "name": "MobileOnlyText",
+  "file": "text/Text"
+ },
+ {
+  "tag": "p",
+  "className": "pb-2 sticky top-0 bg-white dark:bg-[--main-dark-popup-color] z-10 px-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-semibold",
+  "name": "StickyListHeader",
+  "file": "surfaces/Lists"
+ },
+ {
+  "tag": "kbd",
+  "className": "text-white rounded-md bg-gray-700 py-0.5 px-2",
+  "name": "KeyboardKey",
+  "file": "surfaces/Cards"
+ },
+ {
+  "tag": "span",
+  "className": "w-5 h-5 block bg-slate-900/10 p-0.5 rounded-md",
+  "name": "IconBadge",
+  "file": "surfaces/Cards"
+ },
+ {
+  "tag": "div",
+  "className": "w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium",
+  "name": "PillBadge",
+  "file": "surfaces/Cards"
+ },
+ {
+  "tag": "button",
+  "className": "text-blue-500 hover:underline text-xs",
+  "name": "UnderlineButtonXs",
+  "file": "buttons/TextButtons"
+ },
+ {
+  "tag": "button",
+  "className": "inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2",
+  "name": "PrimaryButtonSmall",
+  "file": "buttons/PrimaryButtons"
+ },
+ {
+  "tag": "button",
+  "className": "text-blue-500 font-semibold hover:underline text-sm",
+  "name": "LinkButtonSmall",
+  "file": "buttons/TextButtons"
+ },
+ {
+  "tag": "select",
+  "className": "dark:bg-slate-950 focus:outline-blue-600 focus:outline-offset-0 text-slate-900 dark:text-white text-base font-normal leading-normal py-2 ps-4 pe-2 bg-slate-100 rounded-xl border-0",
+  "name": "RoundedSelect",
+  "file": "forms/Selects"
+ },
+ {
+  "tag": "div",
+  "className": "space-y-6",
+  "name": "Stack6",
+  "file": "layout/Stack"
+ },
+ {
+  "tag": "button",
+  "className": "disabled:hover:bg-transparent disabled:text-neutral-400 dark:disabled:text-neutral-500 w-full rounded-lg text-slate-900 px-4 py-2 text-base flex items-center justify-start gap-2 hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25",
+  "name": "MenuRowButton",
+  "file": "buttons/MenuButtons"
+ },
+ {
+  "tag": "th",
+  "className": "py-2 px-4 text-start font-semibold",
+  "name": "TableHeaderCell",
+  "file": "surfaces/Table"
+ },
+ {
+  "tag": "input",
+  "className": "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg",
+  "name": "FilledTextInput",
+  "file": "forms/Inputs"
+ },
+ {
+  "tag": "button",
+  "className": "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline",
+  "name": "SubtleTextButton",
+  "file": "buttons/TextButtons"
+ },
+ {
+  "tag": "th",
+  "className": "px-3 py-2 text-start font-medium",
+  "name": "CompactTableHeaderCell",
+  "file": "surfaces/Table"
+ },
+ {
+  "tag": "button",
+  "className": "text-blue-500 flex-shrink-0",
+  "name": "LinkIconButton",
+  "file": "buttons/TextButtons"
+ },
+ {
+  "tag": "select",
+  "className": "block w-full rounded-lg border-0 py-2 ps-3 pe-10 text-slate-900 dark:text-white dark:bg-zinc-800 ring-1 ring-inset ring-slate-200 dark:ring-white/20 dark:focus:ring-blue-500 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6",
+  "name": "RingSelect",
+  "file": "forms/Selects"
+ }
+]

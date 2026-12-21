@@ -14,7 +14,7 @@ import {
 import * as ReactDraggable from "react-draggable";
 import { usePopupStack } from "./state/PopupStackContext.jsx";
 import { DialogView } from "./DialogParts/DialogView.jsx";
-function DevicesIcon(t) {
+function DevicesIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -37,9 +37,9 @@ function DevicesIcon(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }
-function DownloadIcon(t) {
+function DownloadIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -62,9 +62,9 @@ function DownloadIcon(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }
-function FeedbackIcon(t) {
+function FeedbackIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -87,9 +87,9 @@ function FeedbackIcon(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }
-function InstallDesktopIcon(t) {
+function InstallDesktopIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -119,9 +119,9 @@ function InstallDesktopIcon(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }
-function MoreVerticalIcon(t) {
+function MoreVerticalIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -144,17 +144,17 @@ function MoreVerticalIcon(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }
-function c(...t) {
-  return t.filter(Boolean).join(" ");
+function callback(...args) {
+  return args.filter(Boolean).join(" ");
 }
 let FreezeView = ({ children, freeze }) => {
-  let r = React.useRef(children);
-  freeze || (r.current = children);
+  let ref = React.useRef(children);
+  freeze || (ref.current = children);
   return (
     <ReactJsxRuntime.Fragment>
-      {freeze ? r.current : children}
+      {freeze ? ref.current : children}
     </ReactJsxRuntime.Fragment>
   );
 };
@@ -178,22 +178,32 @@ function AppDialog({
   draggable = false,
   transparentBackdrop,
   padding = true,
-  "data-element-id": E,
+  "data-element-id": value,
 }) {
-  let { _: C } = useLingui(),
+  let { _: _10 } = useLingui(),
     { openingPopupIDs, setOpeningPopupIDs } = usePopupStack(),
-    H = React.useId(),
-    [z, Y] = React.useState(0),
-    V = React.useRef(null);
+    value2 = React.useId(),
+    [count, setCount] = React.useState(0),
+    ref = React.useRef(null);
   React.useEffect(() => {
-    open || Y(0);
+    open || setCount(0);
   }, [open]);
   React.useEffect(() => {
-    open && setOpeningPopupIDs((t) => [...t, H]);
+    open &&
+      setOpeningPopupIDs((previousOpeningPopupIDs) => [
+        ...previousOpeningPopupIDs,
+        value2,
+      ]);
     return () => {
-      setOpeningPopupIDs((t) => (t.includes(H) ? t.filter((t) => t !== H) : t));
+      setOpeningPopupIDs((previousOpeningPopupIDs) =>
+        previousOpeningPopupIDs.includes(value2)
+          ? previousOpeningPopupIDs.filter(
+              (previousOpeningPopupID) => previousOpeningPopupID !== value2,
+            )
+          : previousOpeningPopupIDs,
+      );
     };
-  }, [open, H, setOpeningPopupIDs]);
+  }, [open, value2, setOpeningPopupIDs]);
   let _ = (
     <TransitionChild
       as={React.Fragment}
@@ -205,9 +215,9 @@ function AppDialog({
       leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
     >
       <DialogPanel
-        ref={V}
+        ref={ref}
         data-element-id="pop-up-modal"
-        className={c(
+        className={callback(
           "inline-block w-full align-bottom bg-white dark:bg-zinc-950 rounded-3xl text-start  shadow-xl transform transition-all sm:my-8",
           "top" === position ? " sm:align-top" : " sm:align-middle",
           hideOverflow ? "overflow-hidden" : "",
@@ -252,11 +262,11 @@ function AppDialog({
               data-element-id="close-modal-button"
               type="button"
               theme="slate"
-              className={c(closeButtonClassName || "")}
+              className={callback(closeButtonClassName || "")}
               onClick={() => setOpen(false)}
             >
               {closeButtonText ||
-                C({
+                _10({
                   id: "yz7wBu",
                 })}
             </ThemedButton>
@@ -269,17 +279,19 @@ function AppDialog({
     <Transition show={open} as={React.Fragment} className="custom-theme">
       <Dialog
         as="div"
-        data-element-id={E}
-        className={c(
+        data-element-id={value}
+        className={callback(
           "fixed inset-0 overflow-y-auto w-screen",
           customZ || "z-[70] ",
         )}
         onClose={
-          openingPopupIDs[openingPopupIDs.length - 1] === H ? setOpen : () => {}
+          openingPopupIDs[openingPopupIDs.length - 1] === value2
+            ? setOpen
+            : () => {}
         }
       >
         <div
-          className={c(
+          className={callback(
             "flex justify-center min-h-screen px-4 pb-20 text-center sm:block sm:p-0",
             "top" === position ? "items-start pt-12" : "items-center pt-4",
           )}
@@ -294,11 +306,11 @@ function AppDialog({
             leaveTo="opacity-0"
           >
             <DialogBackdrop
-              className={c(
+              className={callback(
                 "fixed inset-0 bg-gray-800 transition-all",
                 transparentBackdrop
                   ? "bg-opacity-0"
-                  : draggable && z
+                  : draggable && count
                     ? " bg-opacity-10"
                     : " bg-opacity-75",
               )}
@@ -313,13 +325,13 @@ function AppDialog({
           <FreezeView freeze={!open}>
             {draggable ? (
               <ReactDraggable.default
-                nodeRef={V}
+                nodeRef={ref}
                 handle=".modal-handle"
                 onStart={() => {
-                  Y((t) => t + 1);
+                  setCount((previousCount) => previousCount + 1);
                 }}
                 onStop={() => {
-                  Y((t) => t - 1);
+                  setCount((previousCount) => previousCount - 1);
                 }}
               >
                 {_}

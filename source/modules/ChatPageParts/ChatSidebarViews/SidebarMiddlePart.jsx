@@ -26,23 +26,23 @@ import * as React from "react";
 import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
 export function renderSidebarMiddlePart({
   chatsLoaded,
-  K,
+  K: K10,
   viewArchivedChats,
   setViewArchivedChats,
-  eb,
-  eO,
-  tr,
+  eb: eb2,
+  eO: eO2,
+  tr: tr2,
   setFolderCategoryExpanded,
   folderCategoryExpanded,
-  Q,
-  eg,
+  Q: Q10,
+  eg: eg2,
   folderList4,
   setSavedFolderOpenState,
   filteredChats,
   moveChatsToFolder,
-  tm,
+  tm: tm2,
   compactSidebarLine,
-  tc,
+  tc: tc2,
 }) {
   return (
     <div
@@ -56,7 +56,7 @@ export function renderSidebarMiddlePart({
       }
     >
       <SidebarThemeContainer>
-        {!K && viewArchivedChats ? (
+        {!K10 && viewArchivedChats ? (
           <ReactJsxRuntime.Fragment>
             <button
               data-element-id="sidebar-archived-back-button"
@@ -65,7 +65,7 @@ export function renderSidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "rounded-lg cursor-default px-2 py-2 text-sm text-center mb-2 font-semibold w-full transition-colors flex items-center justify-center gap-1",
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "text-white/70 hover:text-white"
                     : "text-slate-900/70 hover:text-slate-900 dark:text-white/70 dark:hover:text-white",
                 ) || "")
@@ -81,7 +81,7 @@ export function renderSidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "font-semibold px-2 py-2",
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "text-white"
                     : "dark:text-slate-300 text-slate-900",
                 ) || "")
@@ -90,22 +90,25 @@ export function renderSidebarMiddlePart({
               <Trans
                 id="_KP5IY"
                 values={{
-                  0: eO.length,
+                  0: eO2.length,
                 }}
               />
             </p>
           </ReactJsxRuntime.Fragment>
         ) : null}
-        {!(viewArchivedChats && 0 === tr.length) && (
+        {!(viewArchivedChats && 0 === tr2.length) && (
           <div
             onClick={() => {
-              setFolderCategoryExpanded((e) => !e);
+              setFolderCategoryExpanded(
+                (previousFolderCategoryExpanded) =>
+                  !previousFolderCategoryExpanded,
+              );
             }}
             data-element-id="folders-category-toggle-button"
             className={
               "jsx-7078ffb922cb3c38 " +
               (joinClassNames(
-                "always-dark" === eb
+                "always-dark" === eb2
                   ? "sm:hover:bg-white/10 sm:active:bg-white/15"
                   : "sm:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:sm:hover:bg-white/10 dark:sm:active:bg-white/15",
                 "flex items-center justify-between pe-0.5 rounded-lg",
@@ -117,7 +120,7 @@ export function renderSidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "cursor-default font-semibold text-sm px-2 py-2.5 flex items-center justify-start gap-2",
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "text-white"
                     : "dark:text-slate-300 text-slate-900",
                 ) || "")
@@ -135,30 +138,30 @@ export function renderSidebarMiddlePart({
                 className={
                   "jsx-7078ffb922cb3c38 " +
                   (joinClassNames(
-                    "always-dark" === eb
+                    "always-dark" === eb2
                       ? "text-white/70 bg-white/10"
                       : "text-slate-900/70 bg-slate-900/10 dark:text-white/70 dark:bg-white/10",
                     "whitespace-nowrap text-xs h-4 px-1 rounded-full flex items-center justify-center",
                   ) || "")
                 }
               >
-                {tr.filter((e) => !e.parentID).length}
+                {tr2.filter((item) => !item.parentID).length}
               </span>
             </span>
             <div className="jsx-7078ffb922cb3c38  flex items-center justify-center px-2 gap-2">
               <SidebarThemedIconButton
-                onClick={(e) => {
-                  let t;
-                  e.stopPropagation();
+                onClick={(event) => {
+                  let text;
+                  event.stopPropagation();
                   setFolderCategoryExpanded(true);
-                  t = "fo-" + uuidv4();
-                  Q((e) => {
-                    let s = [...e].sort(
-                      (e, t) => (e.order || 0) - (t.order || 0),
+                  text = "fo-" + uuidv4();
+                  Q10((items) => {
+                    let sorted = [...items].sort(
+                      (left, right) => (left.order || 0) - (right.order || 0),
                     );
                     return [
                       {
-                        id: t,
+                        id: text,
                         title: i18n._({
                           id: "-VXUp8",
                         }),
@@ -166,14 +169,14 @@ export function renderSidebarMiddlePart({
                         updatedAt: new Date(),
                         syncedAt: null,
                       },
-                      ...s,
-                    ].map((e, t) => ({
-                      ...e,
-                      order: t,
+                      ...sorted,
+                    ].map((item, index) => ({
+                      ...item,
+                      order: index,
                     }));
                   });
                   setFolderCategoryExpanded(true);
-                  eg((e) => new Set([...e, t]));
+                  eg2((items) => new Set([...items, text]));
                 }}
                 data-element-id="create-new-folder"
                 data-tooltip-id="global"
@@ -193,12 +196,12 @@ export function renderSidebarMiddlePart({
                     id: "oQ_KtC",
                   })}
                   className={joinClassNames(
-                    "always-dark" === eb
+                    "always-dark" === eb2
                       ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                       : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                     "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
                   )}
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={(event) => event.stopPropagation()}
                 >
                   <MoreVerticalIcon className="w-4 h-4" />
                 </MenuButton>
@@ -220,17 +223,21 @@ export function renderSidebarMiddlePart({
                     <MenuItem>
                       <button
                         data-element-id="sidebar-folders-expand-all-menu-item"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          let t = asArray(folderList4).map((e) => e.id),
-                            s = {};
-                          t.forEach((e) => {
-                            s[e] = true;
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          let mapped = asArray(folderList4).map(
+                              (item) => item.id,
+                            ),
+                            options = {};
+                          mapped.forEach((item) => {
+                            options[item] = true;
                           });
-                          setSavedFolderOpenState((e) => ({
-                            ...e,
-                            ...s,
-                          }));
+                          setSavedFolderOpenState(
+                            (previousSavedFolderOpenState) => ({
+                              ...previousSavedFolderOpenState,
+                              ...options,
+                            }),
+                          );
                         }}
                         className={
                           "jsx-7078ffb922cb3c38 " +
@@ -250,17 +257,21 @@ export function renderSidebarMiddlePart({
                     <MenuItem>
                       <button
                         data-element-id="sidebar-folders-collapse-all-menu-item"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          let t = asArray(folderList4).map((e) => e.id),
-                            s = {};
-                          t.forEach((e) => {
-                            s[e] = false;
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          let mapped = asArray(folderList4).map(
+                              (item) => item.id,
+                            ),
+                            options = {};
+                          mapped.forEach((item) => {
+                            options[item] = false;
                           });
-                          setSavedFolderOpenState((e) => ({
-                            ...e,
-                            ...s,
-                          }));
+                          setSavedFolderOpenState(
+                            (previousSavedFolderOpenState) => ({
+                              ...previousSavedFolderOpenState,
+                              ...options,
+                            }),
+                          );
                         }}
                         className={
                           "jsx-7078ffb922cb3c38 " +
@@ -284,7 +295,7 @@ export function renderSidebarMiddlePart({
           </div>
         )}
         {0 === filteredChats.length && 0 === asArray(folderList4).length ? (
-          K ? (
+          K10 ? (
             <div className="jsx-7078ffb922cb3c38 space-y-1 text-gray-500 text-center my-2">
               <p className="jsx-7078ffb922cb3c38 text-sm">
                 <Trans id="Ev2r9A" />
@@ -293,7 +304,7 @@ export function renderSidebarMiddlePart({
                 <Trans
                   id="tSEkZI"
                   values={{
-                    searchKeyword: K,
+                    searchKeyword: K10,
                   }}
                 />
               </p>
@@ -303,7 +314,7 @@ export function renderSidebarMiddlePart({
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "border-slate-900/20 text-white/70"
                     : "border-slate-900/20 text-slate-900/60 dark:border-white/20 dark:text-white/70",
                   "text-center space-y-1 flex flex-col items-center justify-center p-4 border-dashed border-2 rounded-lg mx-2 my-2",
@@ -321,15 +332,17 @@ export function renderSidebarMiddlePart({
         ) : null}
         <SetFolderOpenStateSetFolderListView
           setFolderOpenState={setSavedFolderOpenState}
-          setFolderList={Q}
+          setFolderList={Q10}
           moveChatsToFolder={moveChatsToFolder}
         >
           {folderCategoryExpanded
-            ? tr
+            ? tr2
                 .filter(
-                  (e) => !e.parentID || !tr.some((t) => t.id === e.parentID),
+                  (item) =>
+                    !item.parentID ||
+                    !tr2.some((item2) => item2.id === item.parentID),
                 )
-                .map(tm)
+                .map(tm2)
             : null}
           <DataView
             id="ROOT"
@@ -343,7 +356,7 @@ export function renderSidebarMiddlePart({
               compactSidebarLine ? "" : "space-y-2 mt-2",
             )}
           >
-            {tc("ROOT", 0)}
+            {tc2("ROOT", 0)}
           </DataView>
         </SetFolderOpenStateSetFolderListView>
       </SidebarThemeContainer>

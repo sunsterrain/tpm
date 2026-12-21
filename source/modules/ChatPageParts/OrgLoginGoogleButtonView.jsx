@@ -7,17 +7,17 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function OrgLoginGoogleButtonView() {
-  let { i18n, _: t } = useLingui(),
-    [s, a] = React.useState(false),
-    [n, i] = React.useState("");
+  let { i18n, _: _ } = useLingui(),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [text, setText] = React.useState("");
   React.useEffect(() => {
     let uRL = new URL(window.location.href),
-      s = uRL.searchParams.get(GOOGLE_LOGIN_ERROR_PARAM);
-    if (s) {
-      i(
+      value = uRL.searchParams.get(GOOGLE_LOGIN_ERROR_PARAM);
+    if (value) {
+      setText(
         i18n._(
-          ((e) => {
-            switch (e) {
+          ((value2) => {
+            switch (value2) {
               case "not_admin":
                 return {
                   id: "v61gW6",
@@ -35,7 +35,7 @@ export function OrgLoginGoogleButtonView() {
                   id: "BO3L_l",
                 };
             }
-          })(s),
+          })(value),
         ),
       );
       uRL.searchParams.delete(GOOGLE_LOGIN_ERROR_PARAM);
@@ -47,36 +47,36 @@ export function OrgLoginGoogleButtonView() {
     }
   }, [i18n]);
   React.useEffect(() => {
-    let e = (e) => {
-      e.persisted && a(false);
+    let handlePageshow = (value) => {
+      value.persisted && setIsDisabled(false);
     };
-    window.addEventListener("pageshow", e);
-    return () => window.removeEventListener("pageshow", e);
+    window.addEventListener("pageshow", handlePageshow);
+    return () => window.removeEventListener("pageshow", handlePageshow);
   }, []);
-  let r = async () => {
+  let handleClick = async () => {
     try {
-      a(true);
-      i("");
-      let e = await fetch("/api/hosted-users/start-google-login", {
+      setIsDisabled(true);
+      setText("");
+      let response = await fetch("/api/hosted-users/start-google-login", {
         method: "POST",
       });
-      if (e.status >= 400) {
-        let t = await e.json();
-        i(t.userMessage || loginFailedMessage);
-        a(false);
+      if (response.status >= 400) {
+        let data = await response.json();
+        setText(data.userMessage || loginFailedMessage);
+        setIsDisabled(false);
         return;
       }
-      if (!e.ok) {
-        i(loginFailedMessage);
-        a(false);
+      if (!response.ok) {
+        setText(loginFailedMessage);
+        setIsDisabled(false);
         return;
       }
-      let { authorizationURL } = await e.json();
+      let { authorizationURL } = await response.json();
       window.location.assign(authorizationURL);
     } catch (error) {
       console.error(error);
-      i(loginFailedMessage);
-      a(false);
+      setText(loginFailedMessage);
+      setIsDisabled(false);
     }
   };
   return (
@@ -85,10 +85,10 @@ export function OrgLoginGoogleButtonView() {
         data-element-id="org-login-google-button"
         className="!h-11 w-full !text-sm"
         theme="outline"
-        onClick={r}
-        disabled={s}
+        onClick={handleClick}
+        disabled={isDisabled}
       >
-        {s ? (
+        {isDisabled ? (
           <LoadingSpinner />
         ) : (
           <img
@@ -101,7 +101,7 @@ export function OrgLoginGoogleButtonView() {
           <Trans id="oZyG4C" />
         </span>
       </ThemedButton>
-      {n ? (
+      {text ? (
         <div
           role="alert"
           className={joinClassNames(
@@ -110,7 +110,7 @@ export function OrgLoginGoogleButtonView() {
           )}
         >
           <WarningTriangleIcon className="h-4 w-4 shrink-0" />
-          {n}
+          {text}
         </div>
       ) : null}
     </div>

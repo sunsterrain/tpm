@@ -8,6 +8,8 @@ import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAnd
 import { useLingui } from "@lingui/react";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { MessagePluginAvatarButton } from "../components/buttons/MessagePluginAvatarButton.jsx";
+import { MessageAssistantAvatarButton } from "../components/buttons/MessageAssistantAvatarButton.jsx";
 export function MessageUserAvatarButtonView({
   message,
   fallbackCharacter,
@@ -22,13 +24,13 @@ export function MessageUserAvatarButtonView({
   onBotAvatarClick,
   onPluginClick,
 }) {
-  let { _: m } = useLingui();
+  let { _: _ } = useLingui();
   if ("system" === message.role) return null;
-  let x = message.inlineCharacterInfo
+  let value = message.inlineCharacterInfo
     ? findCharacterByID?.(message.inlineCharacterInfo.id)
     : null;
   if ("user" === message.role) {
-    let e = x ? x.avatarURL || "" : void 0;
+    let avatarURL = value ? value.avatarURL || "" : void 0;
     return (
       <button
         data-element-id="message-user-avatar-button"
@@ -43,7 +45,7 @@ export function MessageUserAvatarButtonView({
           <img
             className="w-8 h-8 user-avatar object-cover error-fallback-gray"
             src={userProfilePicURL}
-            alt={m({
+            alt={_({
               id: "fVja9T",
             })}
           />
@@ -63,12 +65,12 @@ export function MessageUserAvatarButtonView({
             />
           </ReactJsxRuntime.Fragment>
         )}
-        {void 0 !== e ? (
+        {void 0 !== avatarURL ? (
           <div className="absolute -bottom-1 -end-1 w-5 h-5 rounded-full flex items-center justify-center overflow-hidden">
             <ResolvedImageAndCharacterAvatar
               size="small"
               character={{
-                avatarURL: e,
+                avatarURL: avatarURL,
               }}
             />
           </div>
@@ -77,7 +79,7 @@ export function MessageUserAvatarButtonView({
     );
   }
   if ("tool" === message.role || "function" === message.role) {
-    let t = lookupPluginByCallParam?.({
+    let plugin = lookupPluginByCallParam?.({
       pluginUUID: message.pluginUUID,
       function: {
         name: message.name,
@@ -86,59 +88,55 @@ export function MessageUserAvatarButtonView({
     if ("function" === message.role)
       return (
         <div className="w-8 h-8 bg-gray-200 rounded-full flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden">
-          <PluginIcon size="extra-small" plugin={t} />
+          <PluginIcon size="extra-small" plugin={plugin} />
         </div>
       );
-    if (!t?.hideUsageInUserConversation)
+    if (!plugin?.hideUsageInUserConversation)
       return (
-        <button
-          data-element-id="message-plugin-avatar-button"
+        <MessagePluginAvatarButton
           type="button"
-          onClick={() => onPluginClick?.(t)}
-          className="flex w-8 h-8 bg-gray-200 rounded-full flex-none items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"
+          onClick={() => onPluginClick?.(plugin)}
         >
-          <PluginIcon size="extra-small" plugin={t} />
-        </button>
+          <PluginIcon size="extra-small" plugin={plugin} />
+        </MessagePluginAvatarButton>
       );
   }
-  let p = x || fallbackCharacter,
-    f = message.model || fallbackModel,
-    b = getModelInfo?.(f),
-    j = fallbackAvatarURL;
-  p ? (j = p.avatarURL) : b && (j = b.iconUrl);
+  let value2 = value || fallbackCharacter,
+    model = message.model || fallbackModel,
+    modelInfo = getModelInfo?.(model),
+    src = fallbackAvatarURL;
+  value2 ? (src = value2.avatarURL) : modelInfo && (src = modelInfo.iconUrl);
   return (
-    <button
-      data-element-id="message-assistant-avatar-button"
+    <MessageAssistantAvatarButton
       type="button"
-      aria-label={m({
+      aria-label={_({
         id: "aOB_1b",
       })}
       onClick={() =>
         message.inlineCharacterInfo
           ? onCharacterAvatarClick?.(message.inlineCharacterInfo)
-          : onBotAvatarClick?.(f)
+          : onBotAvatarClick?.(model)
       }
-      className="relative w-8 h-8 flex"
     >
       {message.inlineCharacterInfo ? (
         <ResolvedImageAndCharacterAvatar
           size="rounded-medium"
           character={{
-            avatarURL: j,
+            avatarURL: src,
           }}
         />
-      ) : j ? (
+      ) : src ? (
         <SrcView
-          src={j}
+          src={src}
           className="w-8 h-8 rounded-full flex-none object-cover error-fallback-gray"
         />
       ) : (
         <ModelAndProviderIcons
           size="rounded-medium"
-          model={f}
+          model={model}
           defaultURL={DEFAULT_FAVICON_URL}
         />
       )}
-    </button>
+    </MessageAssistantAvatarButton>
   );
 }

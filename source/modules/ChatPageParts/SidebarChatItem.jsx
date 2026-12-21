@@ -34,46 +34,46 @@ export function createSidebarChatItem() {
     showShareMenu = true,
     depth = 0,
   }) {
-    let [S, L] = React.useState(false),
-      [M, I] = React.useState(
+    let [flag, setFlag] = React.useState(false),
+      [state, setState] = React.useState(
         chat.title ||
           i18n._({
             id: "q2-WzE",
           }),
       ),
-      A = React.useRef(null);
+      ref = React.useRef(null);
     React.useEffect(() => {
-      I(
+      setState(
         chat.title ||
           i18n._({
             id: "q2-WzE",
           }),
       );
     }, [chat.title]);
-    let P = (t) => {
+    let helper = (event) => {
         onToggleFavorite?.(chat);
-        t.preventDefault();
-        t.stopPropagation();
+        event.preventDefault();
+        event.stopPropagation();
       },
-      D = () => {
-        L(true);
+      helper2 = () => {
+        setFlag(true);
         setTimeout(() => {
-          A.current.focus();
-          A.current.setSelectionRange(M?.length || 0, M?.length || 0);
+          ref.current.focus();
+          ref.current.setSelectionRange(state?.length || 0, state?.length || 0);
         }, 100);
       },
-      U = () => {
-        L(false);
-        I(chat.title);
+      helper3 = () => {
+        setFlag(false);
+        setState(chat.title);
       },
-      R = () => {
-        if (M) {
-          L(false);
-          onEditName(chat.id, M);
+      helper4 = () => {
+        if (state) {
+          setFlag(false);
+          onEditName(chat.id, state);
         }
       },
-      [z] = SidebarThemeHook(FOLLOW_APP_THEME),
-      F = () =>
+      [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+      helper5 = () =>
         "too_large" === syncFailureReason
           ? i18n._({
               id: "JaOTT3",
@@ -98,27 +98,27 @@ export function createSidebarChatItem() {
           {renderChatItemSelectPanel({
             selected,
             chat,
-            S,
+            S: flag,
             onSelect,
-            z,
+            z: value,
             thin,
             loading,
             onCheck,
             checked,
             overrideBotAvatarURL,
             fallbackAvatarURL,
-            A,
-            M,
-            R,
-            U,
-            I,
+            A: ref,
+            M: state,
+            R: helper4,
+            U: helper3,
+            I: setState,
             highlightedTitle,
             syncFailureReason,
-            F,
+            F: helper5,
             onDelete,
-            P,
+            P: helper,
             onUnarchive,
-            D,
+            D: helper2,
             onOpenTagsPopup,
             onMoveToFolder,
             onDuplicate,

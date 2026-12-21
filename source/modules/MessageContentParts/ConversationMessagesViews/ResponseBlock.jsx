@@ -30,6 +30,11 @@ import { WebsearchCallsBlockView } from "../WebsearchCallsBlockView.jsx";
 import { ToolUseDetailsButtonView } from "../ToolUseDetailsButtonView.jsx";
 import { ResponseCitationsToggleButtonView } from "../ResponseCitationsToggleButtonView.jsx";
 import { WebsearchSourcesButtonView } from "../WebsearchSourcesButtonView.jsx";
+import { ResponseSelectPanel } from "../../components/layout/ResponseSelectPanel.jsx";
+import { GrayCaptionBlock } from "../../components/text/Muted.jsx";
+import { ForkChatButton } from "../../components/buttons/ForkChatButton.jsx";
+import { AdditionalActionsOfResponseContainer } from "../../components/layout/AdditionalActionsOfResponseContainer.jsx";
+import { CitationsBlock } from "../../components/layout/CitationsBlock.jsx";
 export function renderResponseBlock({
   message,
   showAvatar,
@@ -45,23 +50,23 @@ export function renderResponseBlock({
   showActions,
   inView,
   index,
-  tn,
-  tx,
+  tn: tn2,
+  tx: tx2,
   onRegenerateMessage,
-  tp,
+  tp: tp2,
   audioEnabled,
-  ts,
+  ts: ts2,
   showRaw,
   setShowRaw,
   onDeleteMessage,
   onEditMessage,
-  e0,
+  e0: callback,
   setPlayOnMount,
-  te,
+  te: te2,
   onPinMessage,
   onForkChat,
   showTimestamp,
-  tr,
+  tr: tr2,
   disabled,
   onlyShowActions,
   changeExcludeContextStatus,
@@ -69,41 +74,41 @@ export function renderResponseBlock({
   ref,
   fontSize,
   generalInstructions,
-  eV,
-  th,
+  eV: eV2,
+  th: th2,
   divRef,
-  eq,
+  eq: eq2,
   showThinkingBlock,
-  tu,
+  tu: tu2,
   showPinArtifact,
   artifactsPinned,
-  td,
+  td: td2,
   artifactVersion,
   onArtifactSelect,
-  tl,
-  ti,
+  tl: tl2,
+  ti: ti2,
   onShareArtifact,
-  eK,
-  ez,
-  tt,
-  tm,
+  eK: eK2,
+  ez: ez2,
+  tt: tt2,
+  tm: tm2,
   functionInfo,
-  ta,
-  to,
+  ta: ta2,
+  to: to2,
   getToolResultMessage,
   lookupPluginByCallParam,
   onToolCallClick,
-  eQ,
+  eQ: eQ2,
   onSpeechSettingClick,
   playOnMount,
   speechSettings,
-  e7,
+  e7: list,
   onWebSearchSourcesClick,
   onSetMessageThreadIndex,
-  tf,
-  eW,
-  eG,
-  e8,
+  tf: tf2,
+  eW: eW2,
+  eG: eG2,
+  e8: list2,
 }) {
   return (
     <ArtifactErrorBoundary>
@@ -140,11 +145,7 @@ export function renderResponseBlock({
         }
       >
         {selectMode ? (
-          <div
-            data-element-id="response-select-panel"
-            className="absolute top-2 start-2 z-10"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <ResponseSelectPanel onClick={(event) => event.stopPropagation()}>
             <LabeledCheckbox
               data-element-id="response-select-checkbox"
               checked={responseSelected}
@@ -156,7 +157,7 @@ export function renderResponseBlock({
               }}
               containerClassName="relative z-10"
             />
-          </div>
+          </ResponseSelectPanel>
         ) : null}
         {isPinned && (
           <PinFilledIcon
@@ -175,26 +176,26 @@ export function renderResponseBlock({
         {!isEditting && showActions && !selectMode && inView ? (
           <MessageItem
             index={index}
-            textContent={tn}
-            showRegenerate={tx && !!onRegenerateMessage}
-            showEdit={tx}
-            editDisabled={tp}
+            textContent={tn2}
+            showRegenerate={tx2 && !!onRegenerateMessage}
+            showEdit={tx2}
+            editDisabled={tp2}
             showCopy={
               "attachment" !== message.type &&
               "tool-response" !== message.type &&
-              tn.length
+              tn2.length
             }
             showRawButton={"assistant" === message.role}
-            showPlayButton={"assistant" === message.role && audioEnabled && ts}
+            showPlayButton={"assistant" === message.role && audioEnabled && ts2}
             showRaw={showRaw}
             setShowRaw={setShowRaw}
             showDeleteButton={"system" !== message.role}
             onDelete={onDeleteMessage}
             onEditMessage={onEditMessage}
             onPlay={() => {
-              e0(true);
+              callback(true);
               setPlayOnMount(true);
-              te.current?.play();
+              te2.current?.play();
             }}
             showPin={"system" !== message.role}
             pinned={isPinned}
@@ -202,7 +203,7 @@ export function renderResponseBlock({
             onForkChat={onForkChat}
             message={message}
             showTimestamp={showTimestamp}
-            pinMessageToUrl={tr}
+            pinMessageToUrl={tr2}
             onlyShowActions={disabled ? ["copy"] : onlyShowActions}
             onRegenerateMessage={onRegenerateMessage}
             changeExcludeContextStatus={changeExcludeContextStatus}
@@ -231,7 +232,7 @@ export function renderResponseBlock({
                         )}
                       </div>
                       {message.metadata ? (
-                        <div className="text-xs text-gray-500">
+                        <GrayCaptionBlock>
                           <Trans
                             id="IPXOXm"
                             values={{
@@ -245,7 +246,7 @@ export function renderResponseBlock({
                               0: message.metadata.estimatedTokens,
                             }}
                           />
-                        </div>
+                        </GrayCaptionBlock>
                       ) : null}
                     </div>
                   </div>
@@ -263,20 +264,18 @@ export function renderResponseBlock({
                   <div className="my-2 text-slate-600 dark:text-slate-400 text-xs font-normal">
                     <Trans id="1w2Cpf" />
                   </div>
-                  <button
-                    data-element-id="fork-chat-button"
+                  <ForkChatButton
                     onClick={() =>
                       onForkChat(index, {
                         defaultEditting: true,
                       })
                     }
-                    className="dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 focus-visible:outline-offset-2 focus-visible:outline-slate-500 hover:bg-slate-900/80 active:bg-slate-900/75 h-9 text-center text-white text-sm font-semibold leading-5 ps-2.5 pe-3.5 bg-slate-900 rounded-lg fork-chat-button inline-flex items-center justify-center transition-all group space-x-1.5"
                   >
                     <BranchSplitIcon className="w-[18px] h-[18px]" />
                     <span>
                       <Trans id="JRJf8U" />
                     </span>
-                  </button>
+                  </ForkChatButton>
                   <Tooltip anchorSelect=".fork-chat-button" place="top">
                     <Trans id="d9HU83" />
                   </Tooltip>
@@ -290,16 +289,16 @@ export function renderResponseBlock({
                   <div className="text-gray-500 text-xs mb-1">
                     <Trans id="Fi2lyo" />
                   </div>
-                  <RawContentPreview rawContent={tn} />
+                  <RawContentPreview rawContent={tn2} />
                 </ReactJsxRuntime.Fragment>
               ) : null}
-              {eV && message.function_call ? (
+              {eV2 && message.function_call ? (
                 <ReactJsxRuntime.Fragment>
                   <div className="text-gray-500 text-xs mb-1">
                     <Trans
                       id="to1iY8"
                       values={{
-                        functionCallName: th,
+                        functionCallName: th2,
                       }}
                       components={{
                         0: <code className="font-semibold" />,
@@ -311,7 +310,7 @@ export function renderResponseBlock({
                   />
                 </ReactJsxRuntime.Fragment>
               ) : null}
-              {eV && message.tool_calls ? (
+              {eV2 && message.tool_calls ? (
                 <ReactJsxRuntime.Fragment>
                   <div className="text-gray-500 text-xs mb-1">
                     <Trans id="d8cGhk" />
@@ -339,13 +338,13 @@ export function renderResponseBlock({
                 }[fontSize] || "",
               )}
             >
-              {eq && message.reasoning_content && showThinkingBlock ? (
+              {eq2 && message.reasoning_content && showThinkingBlock ? (
                 <ThinkingBlockView
                   durationSeconds={Math.round(
                     (message._reasoning_finish - message._reasoning_start) /
                       1e3,
                   )}
-                  renderTextContent={tu}
+                  renderTextContent={tu2}
                   content={message.reasoning_content}
                 />
               ) : null}
@@ -354,7 +353,7 @@ export function renderResponseBlock({
                 artifactsPinned &&
                 isHtmlOrMarkdownToolMessage(message) ? (
                   <ArtifactCardsAndSearchSources_ArtifactCardsAndSearchSources_f
-                    plugin={td}
+                    plugin={td2}
                     version={artifactVersion}
                     onClick={() => onArtifactSelect(message.uuid)}
                   />
@@ -364,7 +363,7 @@ export function renderResponseBlock({
                   <MathRenderer
                     remarkPlugins={REMARK_PLUGINS}
                     rehypePlugins={REHYPE_PLUGINS}
-                    components={tl}
+                    components={tl2}
                   >
                     {(
                       message.pluginResponse?.data ||
@@ -389,7 +388,7 @@ export function renderResponseBlock({
                           }
                         : message.pluginResponse?.data
                     }
-                    onPinArtifact={showPinArtifact ? ti : void 0}
+                    onPinArtifact={showPinArtifact ? ti2 : void 0}
                     onShareArtifact={onShareArtifact}
                   />
                 ) : message.pluginResponse?.type === "cards" ? (
@@ -411,36 +410,33 @@ export function renderResponseBlock({
                     </summary>
                     {Array.isArray(message.content) ? (
                       <div className="my-4 space-y-2">
-                        {message.content.map((e, n) => (
-                          <BlockView block={e} key={n} />
+                        {message.content.map((item, index2) => (
+                          <BlockView block={item} key={index2} />
                         ))}
                       </div>
                     ) : (
                       <RawContentPreview
-                        rawContent={tn.replace("<<<<<<\n", "").trim()}
+                        rawContent={tn2.replace("<<<<<<\n", "").trim()}
                       />
                     )}
                   </details>
                 )
               ) : (
                 <ReactJsxRuntime.Fragment>
-                  {eK && message.webSearch?.calls?.length ? (
+                  {eK2 && message.webSearch?.calls?.length ? (
                     <WebsearchCallsBlockView calls={message.webSearch.calls} />
                   ) : null}
-                  {message.content && (ez || eq || eK) ? (
+                  {message.content && (ez2 || eq2 || eK2) ? (
                     Array.isArray(message.content) ? (
-                      tt.map(tm)
-                    ) : ez ? (
-                      tu(tn)
+                      tt2.map(tm2)
+                    ) : ez2 ? (
+                      tu2(tn2)
                     ) : null
                   ) : message.function_call || message.tool_calls ? null : (
                     <i className="text-gray-500 text-xs"> </i>
                   )}
-                  <div
-                    data-element-id="additional-actions-of-response-container"
-                    className="flex items-start empty:min-h-0 min-h-8 justify-center flex-col gap-4"
-                  >
-                    {eV && message.function_call ? (
+                  <AdditionalActionsOfResponseContainer>
+                    {eV2 && message.function_call ? (
                       <div className="flex items-start justify-start gap-2 w-full">
                         <div className="w-9 h-9 bg-gray-200 rounded-md  flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-700 overflow-hidden">
                           <PluginIcon size="regular" plugin={functionInfo} />
@@ -458,63 +454,64 @@ export function renderResponseBlock({
                             />
                           </div>
                           <div className="w-full truncate">
-                            <i>{ta}</i>
+                            <i>{ta2}</i>
                           </div>
                         </div>
                       </div>
                     ) : null}
-                    {eV &&
+                    {eV2 &&
                     message.tool_calls &&
                     Array.isArray(message.tool_calls)
                       ? message.tool_calls
-                          .filter((e) => to(e))
-                          .map((e, n) => {
-                            let s = getToolResultMessage?.(e),
-                              a = s?.format === "error";
+                          .filter((tool_call) => to2(tool_call))
+                          .map((item, index2) => {
+                            let toolResultMessage =
+                                getToolResultMessage?.(item),
+                              hasError = toolResultMessage?.format === "error";
                             return (
                               <ToolUseDetailsButtonView
-                                toolCall={e}
-                                hasError={a}
+                                toolCall={item}
+                                hasError={hasError}
                                 lookupPluginByCallParam={
                                   lookupPluginByCallParam
                                 }
                                 onToolCallClick={() => {
                                   onToolCallClick?.({
-                                    toolCall: e,
+                                    toolCall: item,
                                     message,
                                   });
                                 }}
-                                key={n}
+                                key={index2}
                               />
                             );
                           })
                       : null}
-                    {audioEnabled && eQ && ts ? (
+                    {audioEnabled && eQ2 && ts2 ? (
                       <SpeechPlayer
                         onSettingClick={onSpeechSettingClick}
-                        content={tn}
+                        content={tn2}
                         playOnMount={playOnMount}
-                        ref={te}
+                        ref={te2}
                         speechSettings={speechSettings}
                       />
                     ) : null}
-                  </div>
+                  </AdditionalActionsOfResponseContainer>
                 </ReactJsxRuntime.Fragment>
               )}
-              {ez && message.citations?.length ? (
-                <div data-element-id="citations-block" className="mt-2">
+              {ez2 && message.citations?.length ? (
+                <CitationsBlock>
                   <ResponseCitationsToggleButtonView
                     citations={message.citations}
                   />
-                </div>
+                </CitationsBlock>
               ) : null}
-              {ez && e7.length && showActions ? (
+              {ez2 && list.length && showActions ? (
                 <WebsearchSourcesButtonView
-                  sources={e7}
+                  sources={list}
                   onClick={() =>
                     onWebSearchSourcesClick
                       ? onWebSearchSourcesClick({
-                          sources: e7,
+                          sources: list,
                         })
                       : null
                   }
@@ -538,7 +535,7 @@ export function renderResponseBlock({
                 onClick={() =>
                   onSetMessageThreadIndex?.({
                     message,
-                    threadIndex: tf - 1,
+                    threadIndex: tf2 - 1,
                   })
                 }
                 disabled={disabled || message.contextClearedAt}
@@ -546,7 +543,7 @@ export function renderResponseBlock({
                 <ChevronRightIcon className="w-4 h-4 rotate-180" />
               </button>{" "}
               <span>
-                {tf + 1}
+                {tf2 + 1}
                 {" / "}
                 {message.threads.length + 1}
               </span>
@@ -557,7 +554,7 @@ export function renderResponseBlock({
                 onClick={() =>
                   onSetMessageThreadIndex?.({
                     message,
-                    threadIndex: tf,
+                    threadIndex: tf2,
                   })
                 }
               >
@@ -566,14 +563,14 @@ export function renderResponseBlock({
             </div>
           ) : null}
         </div>
-        {eW ? <ResponseTruncatedNotice reason={eW} /> : null}
-        {eG && "incomplete" === message.finish ? <MessageContentView /> : null}
+        {eW2 ? <ResponseTruncatedNotice reason={eW2} /> : null}
+        {eG2 && "incomplete" === message.finish ? <MessageContentView /> : null}
       </div>
-      {e7.length > 0 || e8.length > 0 ? (
+      {list.length > 0 || list2.length > 0 ? (
         <SearchSourcesPopover
           containerRef={divRef}
-          webSearchSources={e7}
-          fileAttachments={e8}
+          webSearchSources={list}
+          fileAttachments={list2}
         />
       ) : null}
     </ArtifactErrorBoundary>

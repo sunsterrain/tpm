@@ -11,6 +11,12 @@ import { ChevronRightIcon } from "../icons/ReactIconsSevenGlyphPack.jsx";
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { PaddedColumn5 } from "../components/layout/Column.jsx";
+import { SectionLabel } from "../components/forms/Labels.jsx";
+import { ItalicGrayBlock, ItalicGrayText } from "../components/text/Text.jsx";
+import { Stack4 } from "../components/layout/Stack.jsx";
+import { BorderedCard } from "../components/surfaces/Cards.jsx";
+import { RowBetween2 } from "../components/layout/Row.jsx";
 export const TrainingExamples = ({
   character,
   showKnowledgeBaseSection,
@@ -19,49 +25,53 @@ export const TrainingExamples = ({
   orgUserGroups,
   allModels = MODEL_CATALOG,
 }) => {
-  let { _: d } = useLingui();
+  let { _: _ } = useLingui();
   if (!character) return null;
-  let o = (character.appliedLimits || [])
-      .filter((e) => limitGroups?.find((t) => t.id === e.limitGroupID))
-      .map((e) => {
-        let t =
-            limitGroups.find((t) => t.id === e.limitGroupID).name ||
-            d({
+  let mapped = (character.appliedLimits || [])
+      .filter((item) =>
+        limitGroups?.find((value) => value.id === item.limitGroupID),
+      )
+      .map((item) => {
+        let name =
+            limitGroups.find(
+              (limitGroup) => limitGroup.id === item.limitGroupID,
+            ).name ||
+            _({
               id: "PDJ-fA",
             }),
-          s =
-            "include" === e.appliedRule
-              ? d({
+          value =
+            "include" === item.appliedRule
+              ? _({
                   id: "CgnWAt",
                 })
-              : "exclude" === e.appliedRule
-                ? d({
+              : "exclude" === item.appliedRule
+                ? _({
                     id: "dEuLtQ",
                   })
-                : d({
+                : _({
                     id: "UBpkWM",
                   }),
-          l =
-            (orgUserGroups && e.userTags
+          joined =
+            (orgUserGroups && item.userTags
               ? handleTagsOrgUserGroups({
-                  tags: e.userTags,
+                  tags: item.userTags,
                   orgUserGroups,
                 })
               : []
             )
-              .map((e) => e.name)
+              .map((item2) => item2.name)
               .join(", ") ||
-            d({
+            _({
               id: "EdQY6l",
             });
         return {
-          ...e,
-          limitGroup: t,
-          applyForUsers: s,
-          userGroups: l,
+          ...item,
+          limitGroup: name,
+          applyForUsers: value,
+          userGroups: joined,
         };
       }),
-    c = ({ title, content }) => (
+    callback = ({ title, content }) => (
       <ReactJsxRuntime.Fragment>
         <div className="h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden" />
         <details open={true} className="group no-marker space-y-2">
@@ -79,64 +89,64 @@ export const TrainingExamples = ({
     );
   return (
     <div>
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "Mc4C-Q",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="M8er_5" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character?.title || (
-                  <span className="text-gray-500 italic">
+                  <ItalicGrayText>
                     <Trans id="EdQY6l" />
-                  </span>
+                  </ItalicGrayText>
                 )}
               </div>
             </div>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="Dvc8Qg" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character?.description || (
-                  <span className="text-gray-500 italic">
+                  <ItalicGrayText>
                     <Trans id="EdQY6l" />
-                  </span>
+                  </ItalicGrayText>
                 )}
               </div>
             </div>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="U3s1Np" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character?.categories?.join(", ") || (
-                  <span className="text-gray-500 italic">
+                  <ItalicGrayText>
                     <Trans id="EdQY6l" />
-                  </span>
+                  </ItalicGrayText>
                 )}
               </div>
             </div>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="xvRniw" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character?.avatarURL || (
-                  <span className="text-gray-500 italic">
+                  <ItalicGrayText>
                     <Trans id="EdQY6l" />
-                  </span>
+                  </ItalicGrayText>
                 )}
               </div>
             </div>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="VKWKHR" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character?.pinned ? (
                   <Trans id="l75CjT" />
@@ -145,31 +155,31 @@ export const TrainingExamples = ({
                 )}
               </div>
             </div>
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "WUMeSt",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="7RHUPf" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character?.instruction || (
-                  <span className="text-gray-500 italic">
+                  <ItalicGrayText>
                     <Trans id="EdQY6l" />
-                  </span>
+                  </ItalicGrayText>
                 )}
               </div>
             </div>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="6lc3sN" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character?.overrideSystemInstruction ? (
                   <Trans id="l75CjT" />
@@ -178,37 +188,38 @@ export const TrainingExamples = ({
                 )}
               </div>
             </div>
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "2_J7Pw",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="hDkkvu" />
-              </label>
+              </SectionLabel>
               <div className="whitespace-pre-line">
                 {character.isEnforceDefaultModel && character?.defaultModel ? (
-                  allModels.find((t) => t.id === character.defaultModel)
-                    ?.title ||
-                  d({
+                  allModels.find(
+                    (allModel) => allModel.id === character.defaultModel,
+                  )?.title ||
+                  _({
                     id: "hedKHR",
                   })
                 ) : (
-                  <span className="text-gray-500 italic">
+                  <ItalicGrayText>
                     <Trans id="EdQY6l" />
-                  </span>
+                  </ItalicGrayText>
                 )}
               </div>
             </div>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="n90Qyc" />
-              </label>
+              </SectionLabel>
               {character.isEnforceDefaultModel &&
               character.isEnforceModelParameters ? (
                 <div className="p-4 border-s-2 dark:border-zinc-600">
@@ -225,48 +236,48 @@ export const TrainingExamples = ({
                 </div>
               )}
             </div>
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "ohUJJM",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             {Object.values(character?.assignedPlugins || {})?.length ? (
               <ol className="list-decimal space-y-2">
                 {Object.values(character?.assignedPlugins || {})?.map(
-                  (e, t) => (
+                  (value, value2) => (
                     <li
                       className="whitespace-pre-line flex items-center gap-2"
-                      key={t}
+                      key={value2}
                     >
-                      <span>{t + 1}.</span>
-                      <PluginIcon plugin={e} />
-                      <span>{e.title}</span>
+                      <span>{value2 + 1}.</span>
+                      <PluginIcon plugin={value} />
+                      <span>{value.title}</span>
                     </li>
                   ),
                 )}
               </ol>
             ) : (
-              <div className="text-gray-500 italic">
+              <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
-              </div>
+              </ItalicGrayBlock>
             )}
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "TTBVi5",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             <div>
-              <label className="text-base font-semibold">
+              <SectionLabel>
                 <Trans id="GPIMoy" />
-              </label>
+              </SectionLabel>
               {character?.isEnforceSpeechSettings ? (
                 character.speechSettings?.speechSource ===
                 "openai-text-to-speech" ? (
@@ -287,43 +298,46 @@ export const TrainingExamples = ({
                   </div>
                 )
               ) : (
-                <div className="text-gray-500 italic">
+                <ItalicGrayBlock>
                   <Trans id="EdQY6l" />
-                </div>
+                </ItalicGrayBlock>
               )}
             </div>
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "cy9hKy",
         }),
         content: (
           <div className="pb-5 flex flex-wrap gap-2">
             {character?.trainingFiles?.length ? (
-              character?.trainingFiles.map((e) => (
-                <AttachmentAndImageViewer attachmentFile={e} key={e.id} />
+              character?.trainingFiles.map((value) => (
+                <AttachmentAndImageViewer
+                  attachmentFile={value}
+                  key={value.id}
+                />
               ))
             ) : (
-              <div className="text-gray-500 italic">
+              <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
-              </div>
+              </ItalicGrayBlock>
             )}
           </div>
         ),
       })}
       {showKnowledgeBaseSection
-        ? c({
-            title: d({
+        ? callback({
+            title: _({
               id: "P0InwF",
             }),
             content: (
-              <div className="pb-5 flex flex-col gap-5">
+              <PaddedColumn5>
                 <div>
-                  <label className="text-base font-semibold">
+                  <SectionLabel>
                     <Trans id="i192JR" />
-                  </label>
+                  </SectionLabel>
                   <div className="whitespace-pre-line">
                     {character.trainingDataAcessibility ===
                     TRAINING_DATA_ACCESSIBILITY.NONE ? (
@@ -339,28 +353,28 @@ export const TrainingExamples = ({
                 {character.trainingDataAcessibility ===
                 TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                   <div>
-                    <label className="text-base font-semibold">
+                    <SectionLabel>
                       <Trans id="CXbH0B" />
-                    </label>
+                    </SectionLabel>
                     <div className="whitespace-pre-line">
                       {character?.trainingDataTags?.join(", ") || (
-                        <span className="text-gray-500 italic">
+                        <ItalicGrayText>
                           <Trans id="EdQY6l" />
-                        </span>
+                        </ItalicGrayText>
                       )}
                     </div>
                   </div>
                 ) : null}
-              </div>
+              </PaddedColumn5>
             ),
           })
         : null}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "tonI3H",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             {character?.dynamicContextEndpoints?.length ? (
               <div>
                 <DynamicContextEndpointEditor
@@ -371,153 +385,150 @@ export const TrainingExamples = ({
                 />
               </div>
             ) : (
-              <div className="text-gray-500 italic">
+              <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
-              </div>
+              </ItalicGrayBlock>
             )}
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "ZFQJCK",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             {character.trainingExamples?.length ? (
-              <div className="space-y-4">
-                {character.trainingExamples.map((e, t) => (
-                  <div
+              <Stack4>
+                {character.trainingExamples.map((trainingExample, index) => (
+                  <BorderedCard
                     data-element-id="one-training-example-block"
-                    data-element-key={e.id}
-                    className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-zinc-900 rounded-md p-4 shadow"
-                    key={e.id}
+                    data-element-key={trainingExample.id}
+                    key={trainingExample.id}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
+                      <RowBetween2>
                         <div className="font-semibold mb-1">
                           <Trans id="y9LVx0" />:
                         </div>
-                      </div>
-                      <p className="mt-1">{e.userText}</p>
+                      </RowBetween2>
+                      <p className="mt-1">{trainingExample.userText}</p>
                     </div>
                     <div className="mt-4">
                       <div className="font-semibold">
                         <Trans id="fyOcj3" />
                       </div>
-                      <p className="mt-1">{e.assistantText}</p>
+                      <p className="mt-1">{trainingExample.assistantText}</p>
                     </div>
-                  </div>
+                  </BorderedCard>
                 ))}
-              </div>
+              </Stack4>
             ) : (
-              <div className="text-gray-500 italic">
+              <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
-              </div>
+              </ItalicGrayBlock>
             )}
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "_IAPcI",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             {character.welcomeMessage ? (
-              <div className="space-y-4">
-                <div className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-zinc-900 rounded-md p-4 shadow">
+              <Stack4>
+                <BorderedCard>
                   <p className="mt-1">{character.welcomeMessage}</p>
-                </div>
-              </div>
+                </BorderedCard>
+              </Stack4>
             ) : (
-              <div className="text-gray-500 italic">
+              <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
-              </div>
+              </ItalicGrayBlock>
             )}
-          </div>
+          </PaddedColumn5>
         ),
       })}
-      {c({
-        title: d({
+      {callback({
+        title: _({
           id: "sogJwa",
         }),
         content: (
-          <div className="pb-5 flex flex-col gap-5">
+          <PaddedColumn5>
             {character.conversationStarters?.length ? (
-              <div className="space-y-4">
-                {character.conversationStarters.map((e, t) => (
-                  <div
-                    className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-zinc-900 rounded-md p-4 shadow"
-                    key={e.id}
-                  >
-                    <div>
-                      <p className="mt-1">{e.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <Stack4>
+                {character.conversationStarters.map(
+                  (conversationStarter, index) => (
+                    <BorderedCard key={conversationStarter.id}>
+                      <div>
+                        <p className="mt-1">{conversationStarter.text}</p>
+                      </div>
+                    </BorderedCard>
+                  ),
+                )}
+              </Stack4>
             ) : (
-              <div className="text-gray-500 italic">
+              <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
-              </div>
+              </ItalicGrayBlock>
             )}
-          </div>
+          </PaddedColumn5>
         ),
       })}
       {showUsageLimitsSection
-        ? c({
-            title: d({
+        ? callback({
+            title: _({
               id: "uFPO5Q",
             }),
             content: (
-              <div className="pb-5 flex flex-col gap-5">
-                {o?.length ? (
-                  <div className="space-y-4">
-                    {o.map((e, t) => (
-                      <div
+              <PaddedColumn5>
+                {mapped?.length ? (
+                  <Stack4>
+                    {mapped.map((item, index) => (
+                      <BorderedCard
                         data-element-id="one-training-example-block"
-                        data-element-key={e.id}
-                        className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-zinc-900 rounded-md p-4 shadow"
-                        key={e.id}
+                        data-element-key={item.id}
+                        key={item.id}
                       >
                         <div>
-                          <div className="flex items-center justify-between gap-2">
+                          <RowBetween2>
                             <div className="font-semibold mb-1">
                               <Trans
                                 id="p1R7Bt"
                                 values={{
-                                  0: t + 1,
+                                  0: index + 1,
                                 }}
                               />
                               :
                             </div>
-                          </div>
-                          <p className="mt-1">{e.limitGroup}</p>
+                          </RowBetween2>
+                          <p className="mt-1">{item.limitGroup}</p>
                         </div>
                         <div className="mt-4">
                           <div className="font-semibold">
                             <Trans id="LAoKgo" />
                           </div>
-                          <p className="mt-1">{e.applyForUsers}</p>
+                          <p className="mt-1">{item.applyForUsers}</p>
                         </div>
-                        {"all" != e.appliedRule ? (
+                        {"all" != item.appliedRule ? (
                           <div className="mt-4">
                             <div className="font-semibold">
                               <Trans id="or5TTa" />
                             </div>
-                            <p className="mt-1">{e.userGroups}</p>
+                            <p className="mt-1">{item.userGroups}</p>
                           </div>
                         ) : null}
-                      </div>
+                      </BorderedCard>
                     ))}
-                  </div>
+                  </Stack4>
                 ) : (
-                  <div className="text-gray-500 italic">
+                  <ItalicGrayBlock>
                     <Trans id="EdQY6l" />
-                  </div>
+                  </ItalicGrayBlock>
                 )}
-              </div>
+              </PaddedColumn5>
             ),
           })
         : null}

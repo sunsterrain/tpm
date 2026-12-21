@@ -121,7 +121,7 @@ var LoadingSpinnerApi = LoadingSpinnerApiImport;
 import "./ModelsParts/ModelsOpenrouterSearchInputView.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
-let O = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 let SAMPLE_PDF_DATA_URL =
@@ -138,76 +138,79 @@ let formLabelClasses =
   "block antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white mb-2";
 let modelSectionHeadingClasses =
   "text-sm font-semibold text-slate-900 dark:text-white antialiased";
-let mapOpenRouterModel = (e) => {
-  let t,
-    s = e.id.startsWith("anthropic/") || e.id.startsWith("~anthropic/"),
-    a = e.architecture?.input_modalities?.includes("image"),
-    l = e.architecture?.output_modalities,
-    i = "openrouter/auto" !== e.id && l?.includes("image"),
-    d =
-      e.supported_parameters?.includes("tools") ||
-      e.supported_parameters?.includes("tool_choice"),
-    r = e.architecture?.input_modalities?.includes("file"),
-    n =
-      e.supported_parameters?.includes("reasoning") ||
-      e.supported_parameters?.includes("include_reasoning");
-  if (e.pricing) {
-    let s = (e) => {
-      let t = Number(e || 0);
-      return -1 === t ? -1 : Number((1e6 * t).toFixed(4));
+let mapOpenRouterModel = (value) => {
+  let options,
+    startsWithPrefix =
+      value.id.startsWith("anthropic/") || value.id.startsWith("~anthropic/"),
+    value2 = value.architecture?.input_modalities?.includes("image"),
+    output_modalities = value.architecture?.output_modalities,
+    matches =
+      "openrouter/auto" !== value.id && output_modalities?.includes("image"),
+    value3 =
+      value.supported_parameters?.includes("tools") ||
+      value.supported_parameters?.includes("tool_choice"),
+    value4 = value.architecture?.input_modalities?.includes("file"),
+    value5 =
+      value.supported_parameters?.includes("reasoning") ||
+      value.supported_parameters?.includes("include_reasoning");
+  if (value.pricing) {
+    let callback = (value6) => {
+      let NumberResult = Number(value6 || 0);
+      return -1 === NumberResult ? -1 : Number((1e6 * NumberResult).toFixed(4));
     };
     (-1 ===
-      (t = {
-        prompt: s(e.pricing?.prompt),
-        completion: s(e.pricing?.completion),
-        cache_creation: s(e.pricing?.input_cache_write),
-        cache_read: s(e.pricing?.input_cache_read),
+      (options = {
+        prompt: callback(value.pricing?.prompt),
+        completion: callback(value.pricing?.completion),
+        cache_creation: callback(value.pricing?.input_cache_write),
+        cache_read: callback(value.pricing?.input_cache_read),
       }).prompt ||
-      -1 === t.completion) &&
-      (t = void 0);
+      -1 === options.completion) &&
+      (options = void 0);
   }
-  let o = {
-    modelID: e.id,
-    title: e.name,
-    contextLength: e.context_length || 128e3,
+  let result = {
+    modelID: value.id,
+    title: value.name,
+    contextLength: value.context_length || 128e3,
     iconUrl: "/assets/providers/openrouter-logo.png",
-    endpoint: s
+    endpoint: startsWithPrefix
       ? "https://openrouter.ai/api/v1/messages"
       : "https://openrouter.ai/api/v1/chat/completions",
-    description: e.description || e.name,
-    apiType: s ? "claude" : "openai",
-    pluginSupported: d,
-    visionSupported: a,
-    pdfSupported: r,
+    description: value.description || value.name,
+    apiType: startsWithPrefix ? "claude" : "openai",
+    pluginSupported: value3,
+    visionSupported: value2,
+    pdfSupported: value4,
     systemMessageSupported: true,
     hasStreamUsageReport: true,
-    promptCachingSupported: e.pricing?.input_cache_read !== void 0,
-    reasoningSupported: n,
-    thinkingSupported: n,
+    promptCachingSupported: value.pricing?.input_cache_read !== void 0,
+    reasoningSupported: value5,
+    thinkingSupported: value5,
     streamOutputSupported: true,
-    deprecated: !!e.expiration_date && new Date(e.expiration_date) < new Date(),
-    knowledgeCutoffDate: e.knowledge_cutoff,
+    deprecated:
+      !!value.expiration_date && new Date(value.expiration_date) < new Date(),
+    knowledgeCutoffDate: value.knowledge_cutoff,
     supportedParameters: [],
-    bodyRows: i
+    bodyRows: matches
       ? [
           {
             key: "modalities",
-            value: JSON.stringify(l),
+            value: JSON.stringify(output_modalities),
             type: "object",
           },
         ]
       : [],
-    pricePerMillionTokens: t,
+    pricePerMillionTokens: options,
   };
-  e.supported_parameters?.includes("temperature") &&
-    o.supportedParameters.push("temperature");
-  e.supported_parameters?.includes("top_p") &&
-    o.supportedParameters.push("topP");
-  e.supported_parameters?.includes("max_tokens") &&
-    o.supportedParameters.push("maxTokens", "contextLimit");
-  n &&
-    o.supportedParameters.push(
-      s
+  value.supported_parameters?.includes("temperature") &&
+    result.supportedParameters.push("temperature");
+  value.supported_parameters?.includes("top_p") &&
+    result.supportedParameters.push("topP");
+  value.supported_parameters?.includes("max_tokens") &&
+    result.supportedParameters.push("maxTokens", "contextLimit");
+  value5 &&
+    result.supportedParameters.push(
+      startsWithPrefix
         ? {
             name: "reasoningEffort",
             transformer: "claudeThinkingAdaptive",
@@ -215,16 +218,18 @@ let mapOpenRouterModel = (e) => {
           }
         : "reasoningEffort",
     );
-  e.supported_parameters?.includes("frequency_penalty") &&
-    o.supportedParameters.push("frequencyPenalty");
-  e.supported_parameters?.includes("presence_penalty") &&
-    o.supportedParameters.push("presencePenalty");
-  s && o.supportedParameters.push("promptCachingEnabled");
-  e.top_provider?.max_completion_tokens &&
-    (o.maxOutputTokens = e.top_provider.max_completion_tokens);
-  e.created &&
-    (o.releaseDate = new Date(1e3 * e.created).toISOString().split("T")[0]);
-  return o;
+  value.supported_parameters?.includes("frequency_penalty") &&
+    result.supportedParameters.push("frequencyPenalty");
+  value.supported_parameters?.includes("presence_penalty") &&
+    result.supportedParameters.push("presencePenalty");
+  startsWithPrefix && result.supportedParameters.push("promptCachingEnabled");
+  value.top_provider?.max_completion_tokens &&
+    (result.maxOutputTokens = value.top_provider.max_completion_tokens);
+  value.created &&
+    (result.releaseDate = new Date(1e3 * value.created)
+      .toISOString()
+      .split("T")[0]);
+  return result;
 };
 let customParamTypeOptions = ["string", "number", "boolean", "object"];
 import "./ModelsParts/CustomModelEditor.jsx";
@@ -238,7 +243,7 @@ function AddCircleDashedIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -247,7 +252,7 @@ function AddCircleDashedIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g
         fill="none"
@@ -272,7 +277,7 @@ function WidthHeightView2({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -281,7 +286,7 @@ function WidthHeightView2({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <polyline
@@ -328,7 +333,7 @@ function SortDescendingIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -337,7 +342,7 @@ function SortDescendingIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -367,14 +372,14 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
   showLimitsIndicator,
   className,
 }) {
-  let { _: i } = (0, LinguiReact.z)();
+  let { _: _ } = (0, LinguiReact.z)();
   return showCustomParamsIndicator || showLimitsIndicator ? (
     <div className={joinClassNames("flex items-center gap-2", className)}>
       {showCustomParamsIndicator ? (
         <span
           className="inline-flex shrink-0 text-orange-600"
           data-tooltip-id="global"
-          data-tooltip-content={i({
+          data-tooltip-content={_({
             id: "x8gUnR",
           })}
         >
@@ -385,7 +390,7 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
         <span
           className="inline-flex shrink-0 text-slate-400"
           data-tooltip-id="global"
-          data-tooltip-content={i({
+          data-tooltip-content={_({
             id: "FWdNXB",
           })}
         >
@@ -395,30 +400,30 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
     </div>
   ) : null;
 }
-let eE = {
+let messageFWsBTs2 = {
   id: "fWsBTs",
 };
 import "./ModelsParts/ModelList.jsx";
 import { ModelSettingsOverrideGlobalToggleView } from "./ModelsParts/ModelSettingsOverrideGlobalToggleView.jsx";
 let useModelsSettings = LocalState("useModelsSettings");
 function ModelInfoView({ modelInfo }) {
-  let s = modelInfo.id,
+  let id = modelInfo.id,
     [modelsSettings, setModelsSettings] = useModelsSettings({}),
-    i = modelsSettings?.[s];
+    modelSettings = modelsSettings?.[id];
   return (
     <ModelSettingsOverrideGlobalToggleView
       modelInfo={modelInfo}
-      modelSettings={i}
-      onUpdate={(e) => {
-        setModelsSettings((t) => ({
-          ...t,
-          [s]: {
-            ...t?.[s],
-            ...e,
+      modelSettings={modelSettings}
+      onUpdate={(event) => {
+        setModelsSettings((previousModelsSettings) => ({
+          ...previousModelsSettings,
+          [id]: {
+            ...previousModelsSettings?.[id],
+            ...event,
           },
         }));
       }}
-      key={s}
+      key={id}
     />
   );
 }
@@ -430,7 +435,7 @@ let useModelsSettings2 = LocalState("useModelsSettings");
 let useProviderSettings = LocalState("useProviderSettings");
 function Models({}) {
   let serverHostConfig = useChatRuntimeContext().serverHostConfig,
-    i =
+    managed =
       serverHostConfig.managed &&
       serverHostConfig.externalAuthConfig?.type !== "setapp",
     {
@@ -448,8 +453,8 @@ function Models({}) {
       getProviderWithSettingsByID,
     } = ProviderSettingsHook(),
     { createGenerator } = useGenerator(),
-    b = React.useMemo(() => {
-      let e = [
+    value = React.useMemo(() => {
+      let items = [
         {
           id: "model-list",
           label: LinguiCore.f._({
@@ -457,99 +462,111 @@ function Models({}) {
           }),
         },
       ];
-      i ||
-        e.push({
+      managed ||
+        items.push({
           id: "api-keys",
           label: LinguiCore.f._({
             id: "5h8ooz",
           }),
         });
-      e.push({
+      items.push({
         id: "global-settings",
         label: LinguiCore.f._({
           id: "qENI8q",
         }),
       });
-      return e;
-    }, [i]),
+      return items;
+    }, [managed]),
     [providerSettings, setProviderSettings] = useProviderSettings({}),
     [selectedProviderID, setSelectedProviderID] = React.useState("all"),
     [defaultModel2, setDefaultModel2] = useDefaultModel2(defaultModelId),
     [modelsSettings2, setModelsSettings2] = useModelsSettings2({}),
-    T = React.useMemo(
+    value2 = React.useMemo(
       () => getAvailableDefaultModel(),
       [getAvailableDefaultModel],
     ),
-    [selectedModelID, setSelectedModelID] = React.useState(T),
+    [selectedModelID, setSelectedModelID] = React.useState(value2),
     [customModels, setCustomModels] = useCustomModels([]),
-    [U, _] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
     [customModel, setCustomModel] = React.useState(null),
-    [selectedTab, setSelectedTab] = React.useState(b[0]),
-    H = isChatFeatureEnabled("customModels", serverHostConfig.chatFeatures),
-    V = isChatFeatureEnabled(
+    [selectedTab, setSelectedTab] = React.useState(value[0]),
+    isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "customModels",
+      serverHostConfig.chatFeatures,
+    ),
+    isChatFeatureEnabledResult2 = isChatFeatureEnabled(
       "modelParametersSettings",
       serverHostConfig.chatFeatures,
     ),
-    J = !!serverHostConfig?.useDefaultModelSettings,
-    G = Object.entries(modelsSettings2)
-      .filter(([e, t]) => t?.overrideGlobalParams)
-      .map(([e]) => e),
-    q = React.useMemo(() => {
-      let e = allModels.filter((e) => !e.deprecated || e.installed),
-        t = e.reduce((e, t) => {
-          let s =
-            t.providerID && getProviderInfoByID(t.providerID)
-              ? t.providerID
+    isMissing = !!serverHostConfig?.useDefaultModelSettings,
+    mapped = Object.entries(modelsSettings2)
+      .filter(([value3, value4]) => value4?.overrideGlobalParams)
+      .map(([value3]) => value3),
+    record = React.useMemo(() => {
+      let filtered = allModels.filter(
+          (allModel) => !allModel.deprecated || allModel.installed,
+        ),
+        total = filtered.reduce((accumulator, item) => {
+          let providerID =
+            item.providerID && getProviderInfoByID(item.providerID)
+              ? item.providerID
               : CUSTOM_PROVIDER.id;
-          e[s] || (e[s] = []);
-          e[s].push(t);
-          return e;
+          accumulator[providerID] || (accumulator[providerID] = []);
+          accumulator[providerID].push(item);
+          return accumulator;
         }, {});
-      t.all = e;
-      return t;
+      total.all = filtered;
+      return total;
     }, [allModels, getProviderInfoByID]),
-    Q = React.useMemo(
+    value5 = React.useMemo(
       () =>
-        Object.fromEntries(Object.entries(q).map(([e, t]) => [e, t.length])),
-      [q],
+        Object.fromEntries(
+          Object.entries(record).map(([value3, list]) => [value3, list.length]),
+        ),
+      [record],
     ),
-    X = React.useMemo(() => {
-      let e = installedModels.reduce((e, t) => {
-        let s =
-          t.providerID && getProviderInfoByID(t.providerID)
-            ? t.providerID
+    value6 = React.useMemo(() => {
+      let total = installedModels.reduce((accumulator, item) => {
+        let providerID =
+          item.providerID && getProviderInfoByID(item.providerID)
+            ? item.providerID
             : CUSTOM_PROVIDER.id;
-        e[s] = (e[s] || 0) + 1;
-        return e;
+        accumulator[providerID] = (accumulator[providerID] || 0) + 1;
+        return accumulator;
       }, {});
-      e.all = installedModels.length;
-      return e;
+      total.all = installedModels.length;
+      return total;
     }, [installedModels, getProviderInfoByID]),
-    $ = React.useMemo(
-      () => (i ? providers.filter((e) => q[e.id]?.length) : providers),
-      [i, providers, q],
+    value7 = React.useMemo(
+      () =>
+        managed
+          ? providers.filter((provider) => record[provider.id]?.length)
+          : providers,
+      [managed, providers, record],
     ),
-    ee = async ({ providerID, settings = {} }) => {
-      let s = getProviderInfoByID(providerID),
-        l = resolveProviderEndpoints({
-          providerInfo: s,
+    callback = async ({ providerID, settings = {} }) => {
+      let providerInfoByID = getProviderInfoByID(providerID),
+        providerEndpoints = resolveProviderEndpoints({
+          providerInfo: providerInfoByID,
           settingValues: getDefaultProviderSettings({
-            settingDefinitions: s.settingDefinitions,
+            settingDefinitions: providerInfoByID.settingDefinitions,
             settingsValues: {
               ...(getProviderSettingsByID(providerID) || {}),
               ...settings,
             },
           }),
         }),
-        i = createGenerator({
-          getProviderWithSettingsByID: (t) =>
-            t === providerID ? l : getProviderWithSettingsByID(t),
+        generator = createGenerator({
+          getProviderWithSettingsByID: (value3) =>
+            value3 === providerID
+              ? providerEndpoints
+              : getProviderWithSettingsByID(value3),
         });
       try {
         await handleProviderInfoWithSettingsTestModel({
-          providerInfoWithSettings: l,
+          providerInfoWithSettings: providerEndpoints,
           testModel: ({ modelID }) =>
-            i.getFirstResponseMessage({
+            generator.getFirstResponseMessage({
               model: modelID,
               historyMessages: [
                 {
@@ -568,55 +585,55 @@ function Models({}) {
         );
       }
     },
-    et = async ({ providerID, settings, shouldTest }) => {
+    helper = async ({ providerID, settings, shouldTest }) => {
       shouldTest &&
-        (await ee({
+        (await callback({
           providerID,
           settings,
         }));
-      setProviderSettings((s) => ({
-        ...s,
+      setProviderSettings((previousProviderSettings) => ({
+        ...previousProviderSettings,
         [providerID]: {
-          ...s[providerID],
+          ...previousProviderSettings[providerID],
           ...settings,
         },
       }));
     };
   return renderModelsTabContent({
-    H,
-    _,
-    b,
+    H: isChatFeatureEnabledResult,
+    _: setFlag,
+    b: value,
     selectedTab,
     setSelectedTab,
     selectedModelID,
     setSelectedModelID,
-    i,
-    $,
+    i: managed,
+    $: value7,
     selectedProviderID,
     setSelectedProviderID,
-    Q,
-    X,
+    Q: value5,
+    X: value6,
     providerSettings,
     checkProviderConfigured,
-    et,
-    ee,
+    et: helper,
+    ee: callback,
     defaultModel2,
-    q,
+    q: record,
     setUserInstalledModelIDs,
     setCustomModels,
-    G,
+    G: mapped,
     setCustomModel,
     customModels,
     setDefaultModel2,
     modelsSettings2,
     setModelsSettings2,
     allModels,
-    J,
-    V,
+    J: isMissing,
+    V: isChatFeatureEnabledResult2,
     ModelInfoView,
     getModelInfo,
     serverHostConfig,
-    U,
+    U: flag,
     customModel,
   });
 }
@@ -628,7 +645,7 @@ export {
   LinguiReact,
   UuidUtilitiesApi,
   ChatUtilitiesApi,
-  O,
+  messageFWsBTs,
   SAMPLE_PDF_DATA_URL,
   mapOpenRouterModel,
   formLabelClasses,
@@ -649,7 +666,7 @@ export {
   detailEditButtonClasses,
   HeadlessuiReact,
   ReactHotToast,
-  eE,
+  messageFWsBTs2,
   SortDescendingIcon,
   Dragging2,
   DndKitSortable,

@@ -9,7 +9,7 @@ import {
   useCharacterListLayout,
   useSyncSettingsEnabledMap,
   useMemorySettings,
-  sh,
+  messageFWsBTs3,
   AgentsStoreDialogView,
 } from "../Agents.jsx";
 import { AppDialog } from "../Dialog.jsx";
@@ -48,6 +48,16 @@ import { AgentEditor } from "./AgentEditor.jsx";
 import { AgentsMobileCategoryItemView } from "./AgentsMobileCategoryItemView.jsx";
 import "./AgentsEmptyCreateButtonView.jsx";
 import { TrainingExamples } from "./TrainingExamples.jsx";
+import { LargeHeading } from "../components/text/Headings.jsx";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { AgentsImportJsonMenuItem } from "../components/buttons/AgentsImportJsonMenuItem.jsx";
+import { CharacterListHeader } from "../components/layout/CharacterListHeader.jsx";
+import { CreateChatacter2 } from "../components/buttons/CreateChatacter2.jsx";
+import { StickyAgentHeaderMobile } from "../components/layout/StickyAgentHeaderMobile.jsx";
+import { CreateChatacter } from "../components/buttons/CreateChatacter.jsx";
+import { Column4 } from "../components/layout/Column.jsx";
+import { SaveAiCharacterChangesButton } from "../components/buttons/SaveAiCharacterChangesButton.jsx";
+import { AgentsHistoryVersionCancelButton } from "../components/buttons/AgentsHistoryVersionCancelButton.jsx";
 export function AgentLibrary({
   onCharacterSelected,
   systemCharacters,
@@ -58,60 +68,63 @@ export function AgentLibrary({
   editingCharacter,
   setEditingCharacter,
 }) {
-  let g,
+  let value,
     { i18n } = useLingui(),
     { scheduleSync, syncStats } = useSession(),
     { installedModels, allModels } = InstalledModelsHook(),
-    [N, w] = React.useState(""),
-    k = useDebouncedValue(N, 300),
-    [O, S] = UserCharactersHook(null),
+    [value2, setValue2] = React.useState(""),
+    debouncedValue = useDebouncedValue(value2, 300),
+    [items, callback] = UserCharactersHook(null),
     {
       getCharacterVersions,
       recordNewCharacterVersion,
       deleteAllCharacterVersions,
     } =
-      ((g = React.useCallback(
-        async (e) =>
-          (await getAppStorage().get("CHARACTER_VERSIONS_" + e)) || [],
+      ((value = React.useCallback(
+        async (value3) =>
+          (await getAppStorage().get("CHARACTER_VERSIONS_" + value3)) || [],
         [],
       )),
       {
-        getCharacterVersions: g,
+        getCharacterVersions: value,
         recordNewCharacterVersion: React.useCallback(
           async ({ characterID, versionData, revertedFromID }) => {
-            let i = await getAppStorage().get(
+            let value3 = await getAppStorage().get(
                 "CHARACTER_VERSIONS_" + characterID,
               ),
-              a = [
+              items2 = [
                 {
                   id: uuidv4(),
                   createdAt: Date.now(),
                   data: versionData,
                   revertedFromID,
                 },
-                ...(i || []),
+                ...(value3 || []),
               ];
-            await getAppStorage().set("CHARACTER_VERSIONS_" + characterID, a);
+            await getAppStorage().set(
+              "CHARACTER_VERSIONS_" + characterID,
+              items2,
+            );
           },
           [],
         ),
-        deleteAllCharacterVersions: React.useCallback(async (e) => {
-          await getAppStorage().del("CHARACTER_VERSIONS_" + e);
+        deleteAllCharacterVersions: React.useCallback(async (value3) => {
+          await getAppStorage().del("CHARACTER_VERSIONS_" + value3);
         }, []),
       }),
     [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs([]),
     [selectedCategory, setSelectedCategory] = React.useState("Your agents"),
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
-    P = useChatRuntimeContext(),
-    { chatFeatures } = P.serverHostConfig,
+    chatRuntimeContext = useChatRuntimeContext(),
+    { chatFeatures } = chatRuntimeContext.serverHostConfig,
     [characterListSortBy, setCharacterListSortBy] =
       useCharacterListSortBy("title"),
-    [F, U] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
     [pinnedCharacterOrder, setPinnedCharacterOrder] =
       usePinnedCharacterOrder(null),
-    [Q, W] = React.useState(false),
-    Y = React.useMemo(() => getBuiltInAgents(), []),
-    [K, G] = React.useState(false),
+    [isOpen, setIsOpen] = React.useState(false),
+    items3 = React.useMemo(() => getBuiltInAgents(), []),
+    [isDisabled, setIsDisabled] = React.useState(false),
     [characterListLayout, setCharacterListLayout] =
       useCharacterListLayout("grid"),
     [knowledgeBaseTags, setKnowledgeBaseTags] = React.useState({
@@ -119,45 +132,48 @@ export function AgentLibrary({
     }),
     [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
     { cloudTokenPayload, user } = useHostedUser(),
-    [es, ei] = React.useState(null),
-    [ea, el] = React.useState([]),
+    [state, setState] = React.useState(null),
+    [items4, setItems4] = React.useState([]),
     [memorySettings] = useMemorySettings({
       ...DEFAULT_MEMORY_SETTINGS,
     }),
-    er = React.useMemo(
+    historyVersions = React.useMemo(
       () =>
-        ea?.map((e) => ({
-          id: e.id,
-          createdAt: e.createdAt,
-          revertedFromID: e.revertedFromID,
+        items4?.map((value3) => ({
+          id: value3.id,
+          createdAt: value3.createdAt,
+          revertedFromID: value3.revertedFromID,
         })) || [],
-      [ea],
+      [items4],
     );
   React.useEffect(() => {
-    let e = setTimeout(() => {
-      U(true);
+    let setTimeoutResult = setTimeout(() => {
+      setFlag(true);
     }, 50);
-    ed();
-    return () => clearTimeout(e);
+    callback2();
+    return () => clearTimeout(setTimeoutResult);
   }, []);
-  let ed = async () => {
+  let callback2 = async () => {
       try {
-        let e = await fetch(resolveApiOrigin() + "/api/cloud/knowledge/tags", {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization:
-              "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
+        let response = await fetch(
+          resolveApiOrigin() + "/api/cloud/knowledge/tags",
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization:
+                "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
+            },
           },
-        });
-        if (e.status >= 400) {
-          let t = await e.json();
-          console.error(t);
+        );
+        if (response.status >= 400) {
+          let data = await response.json();
+          console.error(data);
           return;
         }
-        if (!e.ok) return;
-        let t = await e.json();
+        if (!response.ok) return;
+        let data2 = await response.json();
         setKnowledgeBaseTags({
-          data: t.tags,
+          data: data2.tags,
           loading: false,
         });
       } catch (error) {
@@ -169,19 +185,19 @@ export function AgentLibrary({
         });
       }
     },
-    eo = P.userCanUse("premiumCharacters"),
+    value4 = chatRuntimeContext.userCanUse("premiumCharacters"),
     { allPlugins } = SkillArchiveUtilities(),
-    eu = (e) => {
-      let t = document.getElementById(e);
-      if (t) {
-        t.scrollIntoView({
+    handleClick = (selectedCategory2) => {
+      let element = document.getElementById(selectedCategory2);
+      if (element) {
+        element.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });
-        setSelectedCategory(e);
+        setSelectedCategory(selectedCategory2);
       }
     },
-    em = React.useMemo(
+    value5 = React.useMemo(
       () =>
         !!(
           !user &&
@@ -189,63 +205,70 @@ export function AgentLibrary({
         ),
       [user, chatFeatures],
     ),
-    ex = React.useMemo(
-      () => [...(O || []), ...(systemCharacters || [])],
-      [O, systemCharacters],
+    items5 = React.useMemo(
+      () => [...(items || []), ...(systemCharacters || [])],
+      [items, systemCharacters],
     ),
-    eh =
+    isChatFeatureEnabledResult =
       allowEditCreate && isChatFeatureEnabled("addNewCharacters", chatFeatures),
-    ep = isChatFeatureEnabled("defaultCharacters", chatFeatures) && !em,
-    eg = isChatFeatureEnabled("modelParametersSettings", chatFeatures),
-    ef = React.useMemo(() => filterAgentsBySearch(ex, k), [k, ex]),
-    eb = (e) => {
-      let t = {
-        ...O.find((t) => t.id === e.id),
-        ...e,
+    isChatFeatureEnabledResult2 =
+      isChatFeatureEnabled("defaultCharacters", chatFeatures) && !value5,
+    allowSettingModelParameters = isChatFeatureEnabled(
+      "modelParametersSettings",
+      chatFeatures,
+    ),
+    items6 = React.useMemo(
+      () => filterAgentsBySearch(items5, debouncedValue),
+      [debouncedValue, items5],
+    ),
+    handleUpdate = (value3) => {
+      let options = {
+        ...items.find((item) => item.id === value3.id),
+        ...value3,
         syncedAt: null,
       };
-      S(O.map((s) => (s.id === e.id ? t : s)));
+      callback(items.map((item) => (item.id === value3.id ? options : item)));
       scheduleSync();
       recordNewCharacterVersion({
-        characterID: t.id,
-        versionData: t,
+        characterID: options.id,
+        versionData: options,
       });
     },
-    ev = React.useMemo(
+    userCategories = React.useMemo(
       () =>
-        [...(O || []), ...(systemCharacters || [])]
-          .reduce((e, t) => {
-            Array.isArray(t.categories) &&
-              t.categories.forEach((t) => {
-                e.includes(t) || e.push(t);
+        [...(items || []), ...(systemCharacters || [])]
+          .reduce((accumulator, item) => {
+            Array.isArray(item.categories) &&
+              item.categories.forEach((category) => {
+                accumulator.includes(category) || accumulator.push(category);
               });
-            return e;
+            return accumulator;
           }, [])
           .filter(Boolean)
-          .sort((e, t) => e.localeCompare(t)),
-      [O, systemCharacters],
+          .sort((left, right) => left.localeCompare(right)),
+      [items, systemCharacters],
     ),
-    ej = React.useMemo(
+    items7 = React.useMemo(
       () =>
-        ef
+        items6
           .reduce(
-            (e, t) => {
-              (t.categories?.length
-                ? t.categories
+            (accumulator, item) => {
+              (item.categories?.length
+                ? item.categories
                 : [UNCATEGORIZED_CATEGORY]
-              ).forEach((s) => {
-                let i = e.find((e) => e.id === s);
-                if (!i) {
-                  i = {
-                    id: s,
-                    title: s,
+              ).forEach((item2) => {
+                let found = accumulator.find((item3) => item3.id === item2);
+                if (!found) {
+                  found = {
+                    id: item2,
+                    title: item2,
                     data: [],
                   };
-                  e.push(i);
+                  accumulator.push(found);
                 }
-                i.data.push(t);
+                found.data.push(item);
               });
-              return e;
+              return accumulator;
             },
             [
               {
@@ -257,33 +280,37 @@ export function AgentLibrary({
               },
             ],
           )
-          .map((e) => {
-            let t = e.data.filter(
-              (e, t, s) =>
-                t === s.findIndex((t) => t.id === e.id || t.sourceID === e.id),
+          .map((item) => {
+            let filtered = item.data.filter(
+              (item2, index, list) =>
+                index ===
+                list.findIndex(
+                  (item3) =>
+                    item3.id === item2.id || item3.sourceID === item2.id,
+                ),
             );
             return {
-              ...e,
-              data: t,
+              ...item,
+              data: filtered,
             };
           })
-          .filter((e) => e.data.length > 0)
-          .sort((e, t) => {
-            if (e.id === UNCATEGORIZED_CATEGORY) return -1;
-            if (t.id === UNCATEGORIZED_CATEGORY) return 1;
-            let s = AGENT_CATEGORY_ORDER.indexOf(e.id),
-              i = AGENT_CATEGORY_ORDER.indexOf(t.id);
-            return -1 === s && -1 === i
-              ? e.title.localeCompare(t.title)
-              : -1 === s
+          .filter((item) => item.data.length > 0)
+          .sort((left, right) => {
+            if (left.id === UNCATEGORIZED_CATEGORY) return -1;
+            if (right.id === UNCATEGORIZED_CATEGORY) return 1;
+            let index = AGENT_CATEGORY_ORDER.indexOf(left.id),
+              index2 = AGENT_CATEGORY_ORDER.indexOf(right.id);
+            return -1 === index && -1 === index2
+              ? left.title.localeCompare(right.title)
+              : -1 === index
                 ? -1
-                : -1 === i
+                : -1 === index2
                   ? 1
-                  : s - i;
+                  : index - index2;
           }),
-      [ef],
+      [items6],
     ),
-    ey = ({
+    Component = ({
       disabled,
       onClick,
       disabledContent,
@@ -307,53 +334,53 @@ export function AgentLibrary({
         </span>
       </button>
     ),
-    eN = ({ className }) => (
+    callback3 = ({ className }) => (
       <div className={className}>
-        <h2 className="text-3xl font-bold">
+        <LargeHeading>
           <Trans id="8Uv5e6" />
-        </h2>
+        </LargeHeading>
         <p className="text-gray-500 text-sm">
           <Trans id="AP0pC3" />
         </p>
       </div>
     ),
-    ew = ({ className }) => (
+    callback4 = ({ className }) => (
       <SearchInput
         containerClassName={className}
         data-element-id="search-characters"
         placeholder={CoreI18n._({
           id: "4IdIIf",
         })}
-        value={N}
-        onChange={(e) => w(e.target.value)}
-        onKeyDown={(e) => {
-          if ("Escape" === e.key && "" !== N) {
-            e.preventDefault();
-            w("");
+        value={value2}
+        onChange={(event) => setValue2(event.target.value)}
+        onKeyDown={(event) => {
+          if ("Escape" === event.key && "" !== value2) {
+            event.preventDefault();
+            setValue2("");
           }
         }}
       />
     ),
-    ek = async (e = []) => {
-      let t = [];
-      for (let s of e) {
-        let e = await uploadAttachment(s);
-        if (!e)
+    callback5 = async (items2 = []) => {
+      let items8 = [];
+      for (let item of items2) {
+        let uploadAttachmentResult = await uploadAttachment(item);
+        if (!uploadAttachmentResult)
           throw {
             userMessage: CoreI18n._({
               id: "TdwkIA",
               values: {
-                0: s.metadata?.name,
+                0: item.metadata?.name,
               },
             }),
           };
-        t.push(e);
+        items8.push(uploadAttachmentResult);
       }
-      return t;
+      return items8;
     },
-    eO = (e) => {
-      let t = {
-        ...e,
+    handleAdd = (value3) => {
+      let options = {
+        ...value3,
         id: "a-" + uuidv4(),
         type: "user",
         color: "#fff",
@@ -361,42 +388,42 @@ export function AgentLibrary({
         lastUsedAt: new Date(),
         syncedAt: null,
       };
-      S([t, ...(O || [])]);
+      callback([options, ...(items || [])]);
       scheduleSync();
       recordNewCharacterVersion({
-        characterID: t.id,
-        versionData: t,
+        characterID: options.id,
+        versionData: options,
       });
     },
-    eS = () => {
-      if (K) return;
-      let e = document.createElement("input");
-      e.type = "file";
-      e.accept = "application/json";
-      e.onchange = (e) => {
-        let t = e.target.files[0],
+    handleClick2 = () => {
+      if (isDisabled) return;
+      let element = document.createElement("input");
+      element.type = "file";
+      element.accept = "application/json";
+      element.onchange = (event) => {
+        let value3 = event.target.files[0],
           fileReader = new FileReader();
-        fileReader.onload = async (e) => {
-          G(true);
-          let t = toast.loading(
+        fileReader.onload = async (event2) => {
+          setIsDisabled(true);
+          let value6 = toast.loading(
               CoreI18n._({
                 id: "hdsaJo",
               }),
             ),
-            result = e.target.result;
+            result = event2.target.result;
           try {
-            let e = JSON.parse(result),
-              t = md5Hash(JSON.stringify(e.data));
-            if (e.checksum !== t)
+            let parsed = JSON.parse(result),
+              md5HashResult = md5Hash(JSON.stringify(parsed.data));
+            if (parsed.checksum !== md5HashResult)
               return void toast.error(
                 CoreI18n._({
                   id: "tea9y8",
                 }),
               );
-            let data = e.data,
-              a = await ek(data.trainingFiles || []);
-            data.trainingFiles = a;
-            eO(data);
+            let data = parsed.data,
+              callback5Result = await callback5(data.trainingFiles || []);
+            data.trainingFiles = callback5Result;
+            handleAdd(data);
             toast.success(
               CoreI18n._({
                 id: "PZkaBL",
@@ -404,26 +431,26 @@ export function AgentLibrary({
             );
           } catch (error) {
             console.error("Failed to import AI agent from JSON", error);
-            toast.error(error?.userMessage || i18n._(sh));
+            toast.error(error?.userMessage || i18n._(messageFWsBTs3));
           } finally {
-            G(false);
-            toast.dismiss(t);
+            setIsDisabled(false);
+            toast.dismiss(value6);
           }
         };
-        fileReader.readAsText(t);
+        fileReader.readAsText(value3);
       };
-      e.click();
+      element.click();
     },
-    eC = () => (
+    callback6 = () => (
       <Menu as="div" className="relative -ms-px block">
         <MenuButton
           data-element-id="create-chatacter"
           className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors p-2.5 rounded-xl rounded-s-none border-s border-black border-opacity-40 inline-flex justify-center items-center gap-2 overflow-hidden text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 h-10"
-          disabled={K}
+          disabled={isDisabled}
         >
-          <span className="sr-only">
+          <ScreenReaderOnly>
             <Trans id="aR3Jrq" />
-          </span>
+          </ScreenReaderOnly>
           <ChevronDownIcon className="w-6 h-6" aria-hidden="true" />
         </MenuButton>
         <MenuItems
@@ -433,40 +460,38 @@ export function AgentLibrary({
         >
           <div className="p-1">
             <MenuItem>
-              <button
-                data-element-id="agents-import-json-menu-item"
-                className="rounded-[5px] text-slate-900 px-4 py-2 text-sm flex items-center justify-end gap-2 whitespace-nowrap hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"
-                onClick={eS}
-                disabled={K}
+              <AgentsImportJsonMenuItem
+                onClick={handleClick2}
+                disabled={isDisabled}
               >
-                {K ? (
+                {isDisabled ? (
                   CoreI18n._({
                     id: "hdsaJo",
                   })
                 ) : (
                   <Trans id="Owtkdq" />
                 )}
-              </button>
+              </AgentsImportJsonMenuItem>
             </MenuItem>
           </div>
         </MenuItems>
       </Menu>
     ),
-    eE = React.useCallback(
-      async (e) => {
-        el(await getCharacterVersions(e));
+    callback7 = React.useCallback(
+      async (value3) => {
+        setItems4(await getCharacterVersions(value3));
       },
       [getCharacterVersions],
     );
   React.useEffect(() => {
-    editingCharacter ? eE(editingCharacter.id) : el([]);
-  }, [editingCharacter, eE]);
+    editingCharacter ? callback7(editingCharacter.id) : setItems4([]);
+  }, [editingCharacter, callback7]);
   return (
     <ReactJsxRuntime.Fragment>
       {showAddCharacter || editingCharacter ? (
         <div className="h-full">
           <AgentEditor
-            userCategories={ev}
+            userCategories={userCategories}
             showHeaderButtons={true}
             shouldSyncTrainingFiles={
               !!(
@@ -490,8 +515,8 @@ export function AgentLibrary({
               setShowAddCharacter(false);
               setEditingCharacter(null);
             }}
-            onAdd={eO}
-            onUpdate={eb}
+            onAdd={handleAdd}
+            onUpdate={handleUpdate}
             availableModels={installedModels}
             allowSelectModelAutoFill={isChatFeatureEnabled(
               "modelSettings",
@@ -503,51 +528,45 @@ export function AgentLibrary({
             )}
             allPlugins={allPlugins}
             instanceBaseURL={window.location.origin}
-            allowSettingModelParameters={eg}
+            allowSettingModelParameters={allowSettingModelParameters}
             knowledgeBaseTags={knowledgeBaseTags}
             showKnowledgeBaseSection={
-              !P.serverHostConfig.managed || P.serverHostConfig.allowUserAPIKey
+              !chatRuntimeContext.serverHostConfig.managed ||
+              chatRuntimeContext.serverHostConfig.allowUserAPIKey
             }
             showDynamicContextSection={isChatFeatureEnabled(
               "allowDynamicContext",
               chatFeatures,
             )}
-            historyVersions={er}
-            onSelectHistoryVersion={async (e) => {
-              ei(ea.find((t) => t.id === e.id));
+            historyVersions={historyVersions}
+            onSelectHistoryVersion={async (event) => {
+              setState(items4.find((item) => item.id === event.id));
             }}
             showUpdateHistory={true}
           />
         </div>
       ) : (
         <div>
-          <div
-            data-element-id="character-list-header"
-            className="z-10 px-6 py-4 hidden lg:flex items-center justify-between gap-5 lg:sticky top-0 bg-white dark:bg-[--main-dark-color]"
-          >
-            {eN({
+          <CharacterListHeader>
+            {callback3({
               className: "space-y-1",
             })}
             <div className="flex gap-2">
-              {ew({
+              {callback4({
                 className: "relative w-full",
               })}
-              {eh ? (
+              {isChatFeatureEnabledResult ? (
                 <div className="antialiased rounded-xl flex justify-start items-center">
-                  <button
-                    data-element-id="create-chatacter"
-                    onClick={() => setShowAddCharacter(true)}
-                    className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal rounded-e-none inline-flex items-center gap-2 whitespace-nowrap h-10 px-4 rounded-xl"
-                  >
+                  <CreateChatacter2 onClick={() => setShowAddCharacter(true)}>
                     <Trans id="1DAtaq" />
-                  </button>
-                  {eC()}
+                  </CreateChatacter2>
+                  {callback6()}
                 </div>
               ) : null}
-              {ep ? (
+              {isChatFeatureEnabledResult2 ? (
                 <ThemedButton
                   data-element-id="agents-browse-button"
-                  onClick={() => W(true)}
+                  onClick={() => setIsOpen(true)}
                   type="button"
                   theme="slate"
                 >
@@ -557,38 +576,33 @@ export function AgentLibrary({
                 </ThemedButton>
               ) : null}
             </div>
-          </div>
-          {eN({
+          </CharacterListHeader>
+          {callback3({
             className: "block lg:hidden px-6 pt-4 space-y-1",
           })}
-          <div
-            data-element-id="sticky-agent-header-mobile"
-            className="block lg:hidden px-6 pt-4 pb-1.5 lg:py-4 bg-white dark:bg-[--main-dark-color] sticky top-0 w-full z-10 space-y-2"
-          >
+          <StickyAgentHeaderMobile>
             <div className="justify-between flex gap-2 flex-wrap">
-              {ew({
+              {callback4({
                 className: "relative grow w-full",
               })}
-              {eh || ep ? (
+              {isChatFeatureEnabledResult || isChatFeatureEnabledResult2 ? (
                 <div className="justify-end flex gap-2 flex-1">
-                  {eh ? (
+                  {isChatFeatureEnabledResult ? (
                     <div className="antialiased rounded-xl flex justify-start items-center w-full sm:w-fit">
-                      <button
-                        data-element-id="create-chatacter"
+                      <CreateChatacter
                         onClick={() => setShowAddCharacter(true)}
-                        className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal px-4 rounded-xl rounded-e-none inline-flex items-center gap-2 w-full flex-grow self-stretch whitespace-nowrap h-10"
                       >
                         <span>
                           <Trans id="1DAtaq" />
                         </span>
-                      </button>
-                      {eC()}
+                      </CreateChatacter>
+                      {callback6()}
                     </div>
                   ) : null}
-                  {ep ? (
+                  {isChatFeatureEnabledResult2 ? (
                     <ThemedButton
                       data-element-id="agents-browse-button"
-                      onClick={() => W(true)}
+                      onClick={() => setIsOpen(true)}
                       type="button"
                       theme="slate"
                     >
@@ -600,69 +614,73 @@ export function AgentLibrary({
                 </div>
               ) : null}
             </div>
-            {em || !F ? null : (
+            {value5 || !flag ? null : (
               <AgentsMobileCategoryItemView
-                items={ej}
-                onClick={eu}
+                items={items7}
+                onClick={handleClick}
                 selectedCategory={selectedCategory}
               />
             )}
-          </div>
+          </StickyAgentHeaderMobile>
           {renderStaticCategoryNavigation({
-            em,
-            F,
-            ej,
-            eu,
+            em: value5,
+            F: flag,
+            ej: items7,
+            eu: handleClick,
             selectedCategory,
             setCharacterListLayout,
             characterListLayout,
             characterListSortBy,
             setCharacterListSortBy,
             setEditingCharacter,
-            eo,
-            ey,
-            S,
-            O,
+            eo: value4,
+            ey: Component,
+            S: callback,
+            O: items,
             scheduleSync,
             onShare,
             setDeletedCharacterIDs,
             deleteAllCharacterVersions,
             characterSettings,
             setCharacterSettings,
-            eb,
+            eb: handleUpdate,
             pinnedCharacterOrder,
             setPinnedCharacterOrder,
             onCharacterSelected,
             allowEditCreate,
-            k,
-            eh,
+            k: debouncedValue,
+            eh: isChatFeatureEnabledResult,
             setShowAddCharacter,
           })}
         </div>
       )}
-      {ep ? (
+      {isChatFeatureEnabledResult2 ? (
         <AgentsStoreDialogView
-          open={Q}
-          setOpen={W}
-          onSelected={(e) => {
-            let t = e
-              .map((e) => {
-                let t = Y.find((t) => t.id === e);
-                if (!(ex || []).find((t) => t.id === e || t.sourceID === e))
-                  return t;
+          open={isOpen}
+          setOpen={setIsOpen}
+          onSelected={(event) => {
+            let mapped = event
+              .map((item) => {
+                let found = items3.find((item2) => item2.id === item);
+                if (
+                  !(items5 || []).find(
+                    (item2) => item2.id === item || item2.sourceID === item,
+                  )
+                )
+                  return found;
               })
               .filter(Boolean)
-              .map((e) => ({
-                ...e,
+              .map((item) => ({
+                ...item,
                 id: "a-" + uuidv4(),
-                sourceID: e.id,
+                sourceID: item.id,
               }));
-            S([...(O || []), ...t]);
+            callback([...(items || []), ...mapped]);
             scheduleSync();
-            t.forEach((e) => {
+            mapped.forEach((item) => {
               recordNewCharacterVersion({
-                characterID: e.id,
-                versionData: e,
+                characterID: item.id,
+                versionData: item,
               });
             });
             toast.success(
@@ -672,90 +690,92 @@ export function AgentLibrary({
             );
           }}
           installedIDs={
-            ex?.flatMap((e) => [e.id, e.sourceID]).filter(Boolean) || []
+            items5
+              ?.flatMap((value3) => [value3.id, value3.sourceID])
+              .filter(Boolean) || []
           }
         />
       ) : null}
       <AppDialog
         data-element-id="agents-history-version-dialog"
         max2={true}
-        open={!!es}
+        open={!!state}
         setOpen={() => {
-          ei(null);
+          setState(null);
         }}
         showCloseButton={false}
       >
         <div className="min-h-screen">
-          {es ? (
-            <div className="flex flex-col gap-4">
+          {state ? (
+            <Column4>
               <TrainingExamples
-                character={es.data}
+                character={state.data}
                 showKnowledgeBaseSection={true}
                 allModels={allModels}
               />
               <div className="flex gap-2 justify-center">
-                {es.id === er[0]?.id ? (
-                  <button
-                    data-element-id="save-ai-character-changes-button"
+                {state.id === historyVersions[0]?.id ? (
+                  <SaveAiCharacterChangesButton
                     onClick={() => {
-                      ei(null);
+                      setState(null);
                     }}
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap gap-1 dark:focus-visible:ring-offset-black"
                   >
                     <span>
                       <Trans id="yz7wBu" />
                     </span>
-                  </button>
+                  </SaveAiCharacterChangesButton>
                 ) : (
                   <ReactJsxRuntime.Fragment>
-                    <button
-                      data-element-id="save-ai-character-changes-button"
+                    <SaveAiCharacterChangesButton
                       onClick={() => {
-                        if (!es || !editingCharacter) return;
-                        let e = O.find((e) => e.id === editingCharacter.id);
-                        if (!e) return;
-                        let t = {
-                          ...e,
-                          ...es.data,
+                        if (!state || !editingCharacter) return;
+                        let found = items.find(
+                          (item) => item.id === editingCharacter.id,
+                        );
+                        if (!found) return;
+                        let options = {
+                          ...found,
+                          ...state.data,
                           syncedAt: null,
                         };
-                        S((s) => s.map((s) => (s.id === e.id ? t : s)));
+                        callback((items2) =>
+                          items2.map((item) =>
+                            item.id === found.id ? options : item,
+                          ),
+                        );
                         scheduleSync();
                         recordNewCharacterVersion({
-                          characterID: t.id,
-                          versionData: t,
-                          revertedFromID: es.id,
+                          characterID: options.id,
+                          versionData: options,
+                          revertedFromID: state.id,
                         });
                         setShowAddCharacter(false);
                         setEditingCharacter(null);
-                        ei(null);
+                        setState(null);
                         toast.success(
                           CoreI18n._({
                             id: "sRepeD",
                           }),
                         );
                       }}
-                      className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap gap-1 dark:focus-visible:ring-offset-black"
                     >
                       <span>
                         <Trans id="vHfdKp" />
                       </span>
-                    </button>
-                    <button
-                      data-element-id="agents-history-version-cancel-button"
+                    </SaveAiCharacterChangesButton>
+                    <AgentsHistoryVersionCancelButton
                       onClick={() => {
-                        ei(null);
+                        setState(null);
                       }}
-                      className="-me-2 sm:me-0 aspect-square h-fit sm:h-auto sm:aspect-auto inline-flex items-center p-2 sm:px-4 sm:py-2 border border-transparent text-sm font-medium rounded-md text-gray-900 sm:bg-gray-200 dark:text-white hover:bg-gray-300 dark:sm:bg-gray-700 dark:hover:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:cursor-not-allowed dark:focus-visible:ring-offset-black transition-colors whitespace-nowrap gap-1"
                     >
                       <span>
                         <Trans id="dEgA5A" />
                       </span>
-                    </button>
+                    </AgentsHistoryVersionCancelButton>
                   </ReactJsxRuntime.Fragment>
                 )}
               </div>
-            </div>
+            </Column4>
           ) : null}
         </div>
       </AppDialog>

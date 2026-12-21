@@ -20,23 +20,18 @@ import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx"
 import { toast } from "react-hot-toast";
 import { PROVIDER_TOOL_CALL_RESULT_TYPE } from "../providers/ProviderToolConstants.jsx";
 function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
-  let { _: o } = useLingui(),
-    d = !plugin?.hideUsageInUserConversation,
-    c =
-      (d && plugin?.title) ||
-      o({
+  let { _: _ } = useLingui(),
+    isMissing = !plugin?.hideUsageInUserConversation,
+    title =
+      (isMissing && plugin?.title) ||
+      _({
         id: "xdkqLV",
       }),
     { versionNumber, versionCount } = version || {};
   return (
-    <button
-      data-element-id="artifact-card-button"
-      type="button"
-      onClick={onClick}
-      className="flex w-72 max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 text-start text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white/25 dark:hover:bg-white/10"
-    >
+    <ArtifactCardButton type="button" onClick={onClick}>
       <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
-        {d ? (
+        {isMissing ? (
           <PluginIcon plugin={plugin} size="regular" />
         ) : (
           <ModularGridIcon className="h-6 w-6" />
@@ -45,9 +40,9 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
       <span className="min-w-0 flex-1">
         <span
           className="block truncate text-sm font-medium leading-5"
-          title={c}
+          title={title}
         >
-          {c}
+          {title}
         </span>
         <span className="mt-0.5 block truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
           {versionCount > 1 ? (
@@ -63,69 +58,69 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
         </span>
       </span>
       <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
-    </button>
+    </ArtifactCardButton>
   );
 }
 function ResponseTruncatedNotice({ message, reason = "answer" }) {
-  let a,
-    i,
-    r,
-    o = (
+  let value,
+    value2,
+    items,
+    value3 = (
       <li key="raise-max-tokens">
         <Trans id="cCnpv8" />
       </li>
     ),
-    d = (
+    value4 = (
       <li key="split-task">
         <Trans id="u2ZV2Q" />
       </li>
     ),
-    c = (
+    value5 = (
       <li key="lower-thinking-effort">
         <Trans id="F1aTJW" />
       </li>
     ),
-    u = (
+    value6 = (
       <li key="shorten-chat">
         <Trans id="y7CPvF" />
       </li>
     ),
-    m = (
+    value7 = (
       <li key="check-custom-model">
         <Trans id="mYZR41" />
       </li>
     );
   if ("thinking" === reason) {
-    a = <Trans id="g-iCag" />;
-    i = <Trans id="XhadCl" />;
-    r = [c, d, o];
+    value = <Trans id="g-iCag" />;
+    value2 = <Trans id="XhadCl" />;
+    items = [value5, value4, value3];
   } else if ("no-answer" === reason) {
-    a = <Trans id="zmpPL5" />;
-    i = <Trans id="9UdA2t" />;
-    r = [
+    value = <Trans id="zmpPL5" />;
+    value2 = <Trans id="9UdA2t" />;
+    items = [
       <li key="smaller-parts">
         <Trans id="rTxxHg" />
       </li>,
-      o,
-      c,
+      value3,
+      value5,
     ];
   } else if ("context-window" === reason) {
-    a = <Trans id="G7m68n" />;
-    i = <Trans id="THWO8g" />;
-    r = [u, m];
+    value = <Trans id="G7m68n" />;
+    value2 = <Trans id="THWO8g" />;
+    items = [value6, value7];
   } else {
-    a = <Trans id="N0L0Vs" />;
-    i = <Trans id="4vYsz2" />;
-    r = [
+    value = <Trans id="N0L0Vs" />;
+    value2 = <Trans id="4vYsz2" />;
+    items = [
       <li key="continue">
         <Trans id="AfZ3Pv" />
       </li>,
-      o,
-      d,
+      value3,
+      value4,
       <li key="long-chat">
         <Trans id="lLfLic" />
       </li>,
-      m,
+      value7,
     ];
   }
   return (
@@ -133,32 +128,32 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
       {message ? <div className="my-2 text-red-500">{message}</div> : null}
       <div className="font-semibold my-2">
         <WarningIcon className="inline-block me-1 w-4 h-4" />
-        {a}
+        {value}
       </div>
-      <div>{i}</div>
+      <div>{value2}</div>
       <div>
         <div className="font-semibold my-2">
           <Trans id="PfQA36" />:
         </div>
-        <ul className="list-decimal ps-4">{r}</ul>
+        <ul className="list-decimal ps-4">{items}</ul>
       </div>
     </div>
   );
 }
 class ArtifactErrorBoundary extends React.default.Component {
-  constructor(e) {
-    super(e);
+  constructor(value) {
+    super(value);
     this.state = {
       hasError: false,
     };
   }
-  static getDerivedStateFromError(e) {
+  static getDerivedStateFromError(value) {
     return {
       hasError: true,
     };
   }
-  componentDidCatch(e, t) {
-    console.error("render error", e, t);
+  componentDidCatch(value, value2) {
+    console.error("render error", value, value2);
   }
   render() {
     return this.state.hasError ? (
@@ -170,25 +165,29 @@ class ArtifactErrorBoundary extends React.default.Component {
     );
   }
 }
-function u(...e) {
-  return e.filter(Boolean).join(" ");
+function u(...args) {
+  return args.filter(Boolean).join(" ");
 }
-function getHostname(e) {
-  if ("string" != typeof e || !e.trim()) return "";
+function getHostname(text) {
+  if ("string" != typeof text || !text.trim()) return "";
   try {
-    return new URL(e).hostname || "";
+    return new URL(text).hostname || "";
   } catch (error) {
-    let t = e.trim().match(/^https?:\/\/([^/]+)/i);
-    return t?.[1] || "";
+    let match = text.trim().match(/^https?:\/\/([^/]+)/i);
+    return match?.[1] || "";
   }
 }
 import { WebSearchSourcesListView } from "./ArtifactCardsAndSearchSourcesParts/WebSearchSourcesListView.jsx";
+import { ArtifactCardButton } from "../components/buttons/ArtifactCardButton.jsx";
+import { ProviderToolCallBlock } from "../components/layout/ProviderToolCallBlock.jsx";
+import { ProviderToolCallToggleButton } from "../components/buttons/ProviderToolCallToggleButton.jsx";
+import { ProviderToolCallCopyButton } from "../components/buttons/ProviderToolCallCopyButton.jsx";
 function SearchSourcesPopover({
   containerRef,
   webSearchSources,
   fileAttachments,
 }) {
-  let [a, i] = React.useState({
+  let [record, setRecord] = React.useState({
       visible: false,
       x: 0,
       y: 0,
@@ -197,140 +196,147 @@ function SearchSourcesPopover({
       file: null,
       popupType: null,
     }),
-    l = React.useRef(null),
-    o = React.useCallback(() => {
-      i((e) => ({
-        ...e,
+    ref = React.useRef(null),
+    handleMouseLeave = React.useCallback(() => {
+      setRecord((previousRecord) => ({
+        ...previousRecord,
         visible: false,
       }));
     }, []),
-    d = React.useCallback(() => {
-      l.current && clearTimeout(l.current);
-      l.current = setTimeout(() => {
-        o();
+    callback = React.useCallback(() => {
+      ref.current && clearTimeout(ref.current);
+      ref.current = setTimeout(() => {
+        handleMouseLeave();
       }, 150);
-    }, [o]),
-    c = React.useCallback(() => {
-      if (l.current) {
-        clearTimeout(l.current);
-        l.current = null;
+    }, [handleMouseLeave]),
+    handleMouseEnter = React.useCallback(() => {
+      if (ref.current) {
+        clearTimeout(ref.current);
+        ref.current = null;
       }
     }, []);
   React.useEffect(
     () => () => {
-      l.current && clearTimeout(l.current);
+      ref.current && clearTimeout(ref.current);
     },
     [],
   );
-  let u = React.useCallback((e) => {
-    let t = e.getBoundingClientRect(),
+  let callback2 = React.useCallback((value) => {
+    let rect = value.getBoundingClientRect(),
       innerWidth = window.innerWidth,
       innerHeight = window.innerHeight,
-      left = t.left;
+      left = rect.left;
     left + 320 > innerWidth - 16 && (left = innerWidth - 320 - 16);
     left < 16 && (left = 16);
-    let i = innerHeight - t.bottom,
-      l = t.top,
-      r = i < 280 && l > i;
+    let amount = innerHeight - rect.bottom,
+      top = rect.top,
+      matches = amount < 280 && top > amount;
     return {
       x: left,
-      y: r ? t.top : t.bottom + 4,
-      openAbove: r,
+      y: matches ? rect.top : rect.bottom + 4,
+      openAbove: matches,
     };
   }, []);
   return (React.useEffect(() => {
-    let t = containerRef.current;
-    if (!t) return;
-    let a = (e) => {
-        let t = e.target.closest("[data-source-indices]");
-        if (t) {
-          c();
-          let e = t
+    let current = containerRef.current;
+    if (!current) return;
+    let handleMouseover = (event) => {
+        let element = event.target.closest("[data-source-indices]");
+        if (element) {
+          handleMouseEnter();
+          let filtered = element
             .getAttribute("data-source-indices")
             .split(",")
-            .map((e) => parseInt(e, 10))
-            .filter((e) => !isNaN(e))
-            .map((e) => webSearchSources[e])
+            .map((item) => parseInt(item, 10))
+            .filter((item) => !isNaN(item))
+            .map((item) => webSearchSources[item])
             .filter(Boolean);
-          if (e.length) {
-            let { x: n, y: s, openAbove } = u(t);
-            i({
+          if (filtered.length) {
+            let { x: value, y: value2, openAbove } = callback2(element);
+            setRecord({
               visible: true,
-              x: n,
-              y: s,
+              x: value,
+              y: value2,
               openAbove,
-              sources: e,
+              sources: filtered,
               file: null,
               popupType: "webSearch",
             });
           }
           return;
         }
-        let a = e.target.closest("[data-file-index]");
-        if (a) {
-          c();
-          let e = parseInt(a.getAttribute("data-file-index"), 10),
-            t = Array.isArray(fileAttachments) ? fileAttachments : [],
-            n = !isNaN(e) && e >= 0 ? t[e] : null;
-          if (n) {
-            let { x: e, y: t, openAbove } = u(a);
-            i({
+        let element2 = event.target.closest("[data-file-index]");
+        if (element2) {
+          handleMouseEnter();
+          let int = parseInt(element2.getAttribute("data-file-index"), 10),
+            items = Array.isArray(fileAttachments) ? fileAttachments : [],
+            item = !isNaN(int) && int >= 0 ? items[int] : null;
+          if (item) {
+            let { x: value, y: value2, openAbove } = callback2(element2);
+            setRecord({
               visible: true,
-              x: e,
-              y: t,
+              x: value,
+              y: value2,
               openAbove,
               sources: [],
-              file: n,
+              file: item,
               popupType: "file",
             });
           }
         }
       },
-      l = (e) => {
-        let t = e.target.closest("[data-source-indices]"),
-          n = e.target.closest("[data-file-index]");
-        (t || n) && d();
+      handleMouseout = (event) => {
+        let element = event.target.closest("[data-source-indices]"),
+          element2 = event.target.closest("[data-file-index]");
+        (element || element2) && callback();
       };
-    t.addEventListener("mouseover", a);
-    t.addEventListener("mouseout", l);
+    current.addEventListener("mouseover", handleMouseover);
+    current.addEventListener("mouseout", handleMouseout);
     return () => {
-      t.removeEventListener("mouseover", a);
-      t.removeEventListener("mouseout", l);
+      current.removeEventListener("mouseover", handleMouseover);
+      current.removeEventListener("mouseout", handleMouseout);
     };
-  }, [webSearchSources, fileAttachments, c, d, u, containerRef]),
-  a.visible &&
-    (("webSearch" === a.popupType && a.sources.length > 0) ||
-      ("file" === a.popupType && a.file))) ? (
+  }, [
+    webSearchSources,
+    fileAttachments,
+    handleMouseEnter,
+    callback,
+    callback2,
+    containerRef,
+  ]),
+  record.visible &&
+    (("webSearch" === record.popupType && record.sources.length > 0) ||
+      ("file" === record.popupType && record.file))) ? (
     <div
       id="annotation-popup"
       className="fixed z-50 flex flex-col"
       style={{
-        left: a.x,
-        ...(a.openAbove
+        left: record.x,
+        ...(record.openAbove
           ? {
-              bottom: window.innerHeight - a.y + 4,
+              bottom: window.innerHeight - record.y + 4,
             }
           : {
-              top: a.y - 8,
+              top: record.y - 8,
             }),
       }}
-      onMouseEnter={c}
-      onMouseLeave={o}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
-      {a.openAbove ? null : <div className="h-2" />}
+      {record.openAbove ? null : <div className="h-2" />}
       <div className="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg border border-gray-200 dark:border-zinc-700 p-2 max-w-sm w-80 max-h-64 overflow-y-auto">
-        {"webSearch" === a.popupType ? (
-          <WebSearchSourcesListView sources={a.sources} compact={true} />
+        {"webSearch" === record.popupType ? (
+          <WebSearchSourcesListView sources={record.sources} compact={true} />
         ) : null}
-        {"file" === a.popupType && a.file ? (
+        {"file" === record.popupType && record.file ? (
           <AttachmentAndImageViewer
             previewImage={false}
             fullWidth={true}
             attachmentFile={
-              a.file.attachmentFile || {
+              record.file.attachmentFile || {
                 type: "tm_blob_file",
                 metadata: {
-                  name: a.file.fileName || "File",
+                  name: record.file.fileName || "File",
                 },
               }
             }
@@ -338,28 +344,28 @@ function SearchSourcesPopover({
           />
         ) : null}
       </div>
-      {a.openAbove ? <div className="h-2" /> : null}
+      {record.openAbove ? <div className="h-2" /> : null}
     </div>
   ) : null;
 }
 function ArtifactCards({ cards, title }) {
   let { attachmentRegistry } = useAttachmentViewer(),
     { getImageProps } = useViewableImageProps(),
-    i = cards
-      .map((e) =>
-        ((e, t) => {
-          if (e?.type !== ATTACHMENT_REF_TYPE) return e;
-          let n = t?.[e.id];
-          return n
+    filtered = cards
+      .map((card) =>
+        ((value, value2) => {
+          if (value?.type !== ATTACHMENT_REF_TYPE) return value;
+          let value2Entry = value2?.[value.id];
+          return value2Entry
             ? {
-                ...n,
-                image: e.image,
+                ...value2Entry,
+                image: value.image,
               }
             : null;
-        })(e, attachmentRegistry),
+        })(card, attachmentRegistry),
       )
       .filter(Boolean),
-    l = ({ card, src }) =>
+    callback = ({ card, src }) =>
       getImageProps({
         src,
         alt: card.image?.alt,
@@ -373,31 +379,31 @@ function ArtifactCards({ cards, title }) {
         <div className="text-sm text-gray-500 font-semibold mb-2">{title}</div>
       )}
       <div className="flex items-start justify-start max-w-full gap-2 w-full overflow-auto no-scrollbar fade-right-edge py-2 ps-[2px]">
-        {i.map((e, n) => {
-          var s;
-          let a;
-          s =
-            "image" === e.type ? (
+        {filtered.map((item, index) => {
+          var value;
+          let text;
+          value =
+            "image" === item.type ? (
               <img
-                src={e.image?.url}
-                alt={e.image?.alt}
+                src={item.image?.url}
+                alt={item.image?.alt}
                 data-element-id="plugin-response-card-image"
-                {...l({
-                  card: e,
-                  src: e.image?.url,
+                {...callback({
+                  card: item,
+                  src: item.image?.url,
                 })}
               />
-            ) : "tm_image_file" === e.type ? (
+            ) : "tm_image_file" === item.type ? (
               <div className="h-[100px]">
-                <AttachmentBlobUrlHook attachment={e}>
+                <AttachmentBlobUrlHook attachment={item}>
                   {({ blobURL }) => (
                     <img
-                      src={blobURL || e.metadata?.base64}
-                      alt={e.image?.alt}
+                      src={blobURL || item.metadata?.base64}
+                      alt={item.image?.alt}
                       data-element-id="plugin-response-card-image"
-                      {...l({
-                        card: e,
-                        src: blobURL || e.metadata?.base64,
+                      {...callback({
+                        card: item,
+                        src: blobURL || item.metadata?.base64,
                       })}
                     />
                   )}
@@ -405,47 +411,49 @@ function ArtifactCards({ cards, title }) {
               </div>
             ) : (
               <ReactJsxRuntime.Fragment>
-                {e.icon ? (
-                  <img src={e.icon} className="w-8 h-8 m-0 rounded-md" />
+                {item.icon ? (
+                  <img src={item.icon} className="w-8 h-8 m-0 rounded-md" />
                 ) : null}
                 <div className=" truncate">
-                  <div className="font-semibold truncate">{e.title}</div>
+                  <div className="font-semibold truncate">{item.title}</div>
                   <div className="text-gray-500 text-xs truncate">
-                    {e.description}
+                    {item.description}
                   </div>
                 </div>
               </ReactJsxRuntime.Fragment>
             );
-          a =
-            "image" === e.type || "tm_image_file" === e.type
+          text =
+            "image" === item.type || "tm_image_file" === item.type
               ? "shrink-0 overflow-hidden"
               : "p-2";
-          return IsHttpUrl(e.link) ? (
+          return IsHttpUrl(item.link) ? (
             <a
               data-element-id="plugins-response-card-link"
-              data-element-key={e.id || e.link}
+              data-element-key={item.id || item.link}
               className={joinClassNames(
                 "rounded-md shadow bg-white dark:bg-gray-700 max-w-[300px] flex items-center justify-start gap-2 no-underline font-normal hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-md transition-all",
-                a,
+                text,
               )}
-              href={e.link}
+              href={item.link}
               target="_blank"
               rel="noreferrer noopener"
-              key={e.id || n}
+              key={item.id || index}
             >
-              {s}
+              {value}
             </a>
           ) : (
             <div
               data-element-id="plugins-response-card-item"
-              data-element-key={e.id || e.image?.url || e.metadata?.name}
+              data-element-key={
+                item.id || item.image?.url || item.metadata?.name
+              }
               className={joinClassNames(
                 "rounded-md shadow bg-white dark:bg-gray-700 max-w-[450px] flex items-center justify-start gap-2",
-                a,
+                text,
               )}
-              key={e.id || n}
+              key={item.id || index}
             >
-              {s}
+              {value}
             </div>
           );
         })}
@@ -453,8 +461,8 @@ function ArtifactCards({ cards, title }) {
     </div>
   );
 }
-let A = "running";
-function C({ status }) {
+let text2 = "running";
+function Component({ status }) {
   return "running" === status ? (
     <LoadingSpinner className="w-3 h-3 text-blue-500" />
   ) : "finished" === status ? (
@@ -464,58 +472,53 @@ function C({ status }) {
   ) : null;
 }
 function ToolCodeBlock({ block, content }) {
-  let { _: l } = useLingui(),
-    [o, d] = React.useState(false),
-    c = block?.input?.code || "",
-    u = c.length > 100 ? `${c.slice(0, 100)}...` : c,
-    m = Array.isArray(content)
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    code2 = block?.input?.code || "",
+    text = code2.length > 100 ? `${code2.slice(0, 100)}...` : code2,
+    value = Array.isArray(content)
       ? content.find(
-          (t) =>
-            t?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
-            t?.callID === block?.id,
+          (item) =>
+            item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
+            item?.callID === block?.id,
         )
       : null,
-    x = (({ content: e, callID }) => {
-      if (!Array.isArray(e) || !callID) return A;
-      let n = e.find(
-        (e) =>
-          e?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && e?.callID === callID,
+    status = (({ content: content2, callID }) => {
+      if (!Array.isArray(content2) || !callID) return text2;
+      let found = content2.find(
+        (item) =>
+          item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
+          item?.callID === callID,
       );
-      if (!n) return A;
-      let output = n.output;
+      if (!found) return text2;
+      let output = found.output;
       return output?.stderr ? "error" : "finished";
     })({
       content,
       callID: block?.id,
     }),
-    p =
+    found2 =
       (getProviderTools() || []).find(
-        (e) => "PROVIDER_CODE_EXECUTION" === e.providerToolID,
+        (item) => "PROVIDER_CODE_EXECUTION" === item.providerToolID,
       ) || null;
   return (
-    <div
-      data-element-id="provider-tool-call-block"
-      className="w-full mb-2"
-      key={block?.id}
-    >
-      <button
-        data-element-id="provider-tool-call-toggle-button"
+    <ProviderToolCallBlock key={block?.id}>
+      <ProviderToolCallToggleButton
         type="button"
-        onClick={() => d(!o)}
-        className="flex items-center justify-start gap-2 w-full text-start hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md p-1 -ms-1 transition-colors"
+        onClick={() => setFlag(!flag)}
       >
         <ChevronRightIcon
-          className={`w-3 h-3 text-gray-400 transition-transform ${o ? "rotate-90 rtl:-rotate-90" : ""}`}
+          className={`w-3 h-3 text-gray-400 transition-transform ${flag ? "rotate-90 rtl:-rotate-90" : ""}`}
         />
         <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
-          <PluginIcon size="extra-small" plugin={p} />
+          <PluginIcon size="extra-small" plugin={found2} />
         </div>
         <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full flex items-center justify-start gap-2">
           <span className="font-semibold flex items-center gap-1">
-            {p?.title || <Trans id="tyxkc0" />}
-            <C status={x} />
+            {found2?.title || <Trans id="tyxkc0" />}
+            <Component status={status} />
           </span>
-          {o ? null : (
+          {flag ? null : (
             <code
               style={{
                 fontFeatureSettings: "tnum",
@@ -523,59 +526,57 @@ function ToolCodeBlock({ block, content }) {
               }}
               className="italic truncate"
             >
-              {u}
+              {text}
             </code>
           )}
         </div>
-      </button>
-      {o ? (
+      </ProviderToolCallToggleButton>
+      {flag ? (
         <div className="mt-2 ms-5 relative">
-          <button
-            data-element-id="provider-tool-call-copy-button"
+          <ProviderToolCallCopyButton
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigator.clipboard.writeText(c);
+            onClick={(event) => {
+              event.stopPropagation();
+              navigator.clipboard.writeText(code2);
               toast.success(
-                l({
+                _({
                   id: "PiH3UR",
                 }),
               );
             }}
-            className="absolute top-2 end-2 p-1.5 rounded-md bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
             data-tooltip-id="global"
-            data-tooltip-content={l({
+            data-tooltip-content={_({
               id: "NmPNJJ",
             })}
           >
             <ClipboardIcon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
-          </button>
+          </ProviderToolCallCopyButton>
           <pre className="text-xs bg-gray-100 dark:bg-gray-800 p-3 pe-10 rounded-md overflow-x-auto whitespace-pre-wrap break-words">
-            <code>{c}</code>
+            <code>{code2}</code>
           </pre>
-          {m?.output?.stdout ? (
+          {value?.output?.stdout ? (
             <div className="mt-2">
               <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
                 <Trans id="xmmt-l" />
               </div>
               <pre className="text-xs bg-gray-50 dark:bg-gray-900 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-gray-700 dark:text-gray-300">
-                {m.output.stdout}
+                {value.output.stdout}
               </pre>
             </div>
           ) : null}
-          {m?.output?.stderr ? (
+          {value?.output?.stderr ? (
             <div className="mt-2">
               <div className="text-xs text-red-500 mb-1">
                 <Trans id="4BITzH" />
               </div>
               <pre className="text-xs bg-red-50 dark:bg-red-900/20 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-red-700 dark:text-red-300">
-                {m.output.stderr}
+                {value.output.stderr}
               </pre>
             </div>
           ) : null}
         </div>
       ) : null}
-    </div>
+    </ProviderToolCallBlock>
   );
 }
 export { u, getHostname };

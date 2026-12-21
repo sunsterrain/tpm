@@ -1,7 +1,11 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { useLicenseKey, eO, initializePaddle } from "../ChatPage.jsx";
+import {
+  useLicenseKey,
+  messageFWsBTs,
+  initializePaddle,
+} from "../ChatPage.jsx";
 import {
   getPromotionUpgradePrice,
   getActivePromotion,
@@ -16,15 +20,15 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function UpgradeLicenseButtonView() {
-  let { i18n, _: t } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     [licenseKey] = useLicenseKey(""),
-    [a, n] = React.useState(false),
-    [i, r] = React.useState(null),
-    l = async () => {
-      n(true);
-      r("");
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [state, setState] = React.useState(null),
+    handleClick = async () => {
+      setIsDisabled(true);
+      setState("");
       try {
-        let a = await fetch("/api/upgrade-license", {
+        let response = await fetch("/api/upgrade-license", {
           body: JSON.stringify({
             key: licenseKey,
           }),
@@ -33,103 +37,109 @@ export function UpgradeLicenseButtonView() {
           },
           method: "POST",
         });
-        if (a.status >= 400) {
-          let t = await a.json();
-          r(
+        if (response.status >= 400) {
+          let data = await response.json();
+          setState(
             handleI18nMessage({
               i18n,
-              message: t.userMessage,
-            }) || i18n._(eO),
+              message: data.userMessage,
+            }) || i18n._(messageFWsBTs),
           );
-          n(false);
+          setIsDisabled(false);
           return;
         }
-        if (!a.ok) {
-          r(i18n._(eO));
-          n(false);
+        if (!response.ok) {
+          setState(i18n._(messageFWsBTs));
+          setIsDisabled(false);
           return;
         }
-        let i = await a.json();
+        let data2 = await response.json();
         if (
-          "paddle" === i.paymentProvider ||
-          "migrate-from-stripe" === i.paymentProvider
+          "paddle" === data2.paymentProvider ||
+          "migrate-from-stripe" === data2.paymentProvider
         ) {
-          let e = await initializePaddle({
+          let initializePaddleResult = await initializePaddle({
             environment: getBillingEnvironment(),
             token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
-            eventCallback: function (e) {
-              "checkout.completed" === e.name &&
+            eventCallback: function (value) {
+              "checkout.completed" === value.name &&
                 window.alert(
-                  t({
+                  _({
                     id: "AuQKQz",
                   }),
                 );
             },
           });
           if (!isOwnAppUrl(window.location.origin)) {
-            let e = getNormalizedIndividualAppUrl();
+            let normalizedIndividualAppUrl = getNormalizedIndividualAppUrl();
             window.alert(
-              t({
+              _({
                 id: "KSJ7kd",
                 values: {
-                  appOrigin: e,
+                  appOrigin: normalizedIndividualAppUrl,
                 },
               }),
             );
-            n(false);
+            setIsDisabled(false);
             return;
           }
-          let s = getPromotionUpgradePrice({
+          let promotionUpgradePrice = getPromotionUpgradePrice({
             promotion: getActivePromotion(),
-            plan: i.plan,
+            plan: data2.plan,
           });
-          e.Checkout.open({
+          initializePaddleResult.Checkout.open({
             settings: {
               allowLogout: false,
             },
             customer: {
-              id: i.previousCustomerID,
+              id: data2.previousCustomerID,
             },
             items: [
               {
-                priceId: i.priceID,
+                priceId: data2.priceID,
                 quantity: 1,
               },
             ],
             customData: {
-              licenseKeyID: i.licenseKeyID,
+              licenseKeyID: data2.licenseKeyID,
             },
-            ...(s
+            ...(promotionUpgradePrice
               ? {
-                  discountCode: s.paddleDiscountCode,
+                  discountCode: promotionUpgradePrice.paddleDiscountCode,
                 }
               : {}),
           });
-        } else if (i.url) window.location.href = i.url;
+        } else if (data2.url) window.location.href = data2.url;
         else {
-          r(i18n._(eO));
-          console.error("Unexpected response from server", i);
+          setState(i18n._(messageFWsBTs));
+          console.error("Unexpected response from server", data2);
         }
       } catch (error) {
-        r(i18n._(eO));
+        setState(i18n._(messageFWsBTs));
         console.error(error);
       }
-      n(false);
+      setIsDisabled(false);
     };
   return (
     <div>
       <ThemedButton
         data-element-id="upgrade-license-button"
-        onClick={l}
-        disabled={a}
+        onClick={handleClick}
+        disabled={isDisabled}
         className="!text-sm"
       >
         <span>
           <Trans id="XZFk-E" />
         </span>
-        {a ? <LoadingSpinner /> : <ArrowRightIcon className="w-4 h-4" />}
+        {isDisabled ? (
+          <LoadingSpinner />
+        ) : (
+          <ArrowRightIcon className="w-4 h-4" />
+        )}
       </ThemedButton>
-      {i && <div className="text-red-600 dark:text-red-400 text-sm">{i}</div>}
+      {state && (
+        <div className="text-red-600 dark:text-red-400 text-sm">{state}</div>
+      )}
     </div>
   );
 }

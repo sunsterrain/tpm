@@ -14,7 +14,7 @@ export function PluginsListItemView({
   isSelected,
   onToggleSelection,
 }) {
-  let m = "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType;
+  let isDisabled = "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType;
   return (
     <button
       data-element-id="plugins-list-item"
@@ -22,11 +22,11 @@ export function PluginsListItemView({
       disabled={isEditMode}
       onClick={() => {
         isBulkActionMode
-          ? m || onToggleSelection?.(plugin.uuid)
+          ? isDisabled || onToggleSelection?.(plugin.uuid)
           : onSelect(plugin.uuid);
       }}
-      className={(function (...e) {
-        return e.filter(Boolean).join(" ");
+      className={(function (...args) {
+        return args.filter(Boolean).join(" ");
       })(
         "justify-between focus-visible:outline-slate-900 dark:focus-visible:outline-white text-sm text-slate-900 dark:text-white w-full relative flex items-center gap-2 transition-all px-3 py-2.5 rounded-xl",
         isBulkActionMode && isSelected
@@ -34,7 +34,7 @@ export function PluginsListItemView({
           : plugin.uuid !== selectedUUID || isBulkActionMode
             ? "hover:bg-slate-900/10 dark:hover:bg-white/20"
             : "bg-slate-900/20 dark:bg-white/20",
-        isBulkActionMode && m ? "opacity-50 cursor-not-allowed" : "",
+        isBulkActionMode && isDisabled ? "opacity-50 cursor-not-allowed" : "",
       )}
     >
       {isBulkActionMode ? (
@@ -42,7 +42,7 @@ export function PluginsListItemView({
           <LabeledCheckbox
             data-element-id="plugins-list-item-checkbox"
             checked={isSelected}
-            disabled={m}
+            disabled={isDisabled}
             onChange={() => {}}
           />
         </span>

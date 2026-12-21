@@ -22,6 +22,7 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
 export function PluginsActionVariablesDocsLinkView({
   onDelete,
   onFieldChange,
@@ -32,26 +33,30 @@ export function PluginsActionVariablesDocsLinkView({
   hideDetails,
 }) {
   let { i18n, _ } = useLingui(),
-    [O, C] = React.useState(false),
-    [S, P] = React.useState(null),
-    [T, A] = React.useState(false),
-    [E, L] = React.useState(""),
-    I = async () => {
-      C(true);
-      P(null);
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [isChecked, setIsChecked] = React.useState(false),
+    [value, setValue] = React.useState(""),
+    callback = async () => {
+      setIsDisabled(true);
+      setState(null);
       if (
-        E &&
-        !(function (e) {
+        value &&
+        !(function (json) {
           try {
-            let t = JSON.parse(e);
-            return "object" == typeof t && null !== t && !Array.isArray(t);
+            let parsed = JSON.parse(json);
+            return (
+              "object" == typeof parsed &&
+              null !== parsed &&
+              !Array.isArray(parsed)
+            );
           } catch {
             return false;
           }
-        })(E)
+        })(value)
       ) {
-        C(false);
-        P({
+        setIsDisabled(false);
+        setState({
           error: _({
             id: "ECmZ6p",
           }),
@@ -59,23 +64,26 @@ export function PluginsActionVariablesDocsLinkView({
         return;
       }
       try {
-        let e = await testFunction(httpAction, E ? JSON.parse(E) : void 0);
-        P({
+        let testFunctionResult = await testFunction(
+          httpAction,
+          value ? JSON.parse(value) : void 0,
+        );
+        setState({
           error: "",
-          text: e,
+          text: testFunctionResult,
         });
       } catch (error) {
         console.log("httpAction error", error);
-        P({
+        setState({
           error: handleI18nMessage({
             i18n,
             message: error?.message,
           }),
         });
       }
-      C(false);
+      setIsDisabled(false);
     },
-    U = (e) => ["POST", "PUT", "PATCH"].includes(e);
+    callback2 = (value2) => ["POST", "PUT", "PATCH"].includes(value2);
   return (
     <div className={JoinClassNames(CARD_BORDER_CLASS, "p-4 space-y-4")}>
       <div className={MUTED_TEXT_CLASS}>
@@ -83,11 +91,11 @@ export function PluginsActionVariablesDocsLinkView({
           <Trans id="TJCWpw" />
           {":"}{" "}
           {variables.length
-            ? variables.map((e) => (
+            ? variables.map((variable) => (
                 <code
                   className={JoinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
-                  key={e}
-                >{`{${e}}`}</code>
+                  key={variable}
+                >{`{${variable}}`}</code>
               ))
             : _({
                 id: "DzGwzA",
@@ -112,11 +120,11 @@ export function PluginsActionVariablesDocsLinkView({
               </div>
               <PrefixedSelect
                 data-element-id="plugins-action-method-select"
-                disabled={O || readOnly}
+                disabled={isDisabled || readOnly}
                 value={httpAction.method}
-                onChange={(e) => {
-                  onFieldChange("method", e.target.value);
-                  !U(e.target.value) &&
+                onChange={(event) => {
+                  onFieldChange("method", event.target.value);
+                  !callback2(event.target.value) &&
                     httpAction.hasBody &&
                     onFieldChange("hasBody", false);
                 }}
@@ -132,33 +140,33 @@ export function PluginsActionVariablesDocsLinkView({
                 dir="ltr"
                 placeholder="https://yourapi.example.com/last-10-tweets.json"
                 value={httpAction.url}
-                onChange={(e) => {
-                  onFieldChange("url", e.target.value);
+                onChange={(event) => {
+                  onFieldChange("url", event.target.value);
                 }}
-                disabled={O || readOnly}
+                disabled={isDisabled || readOnly}
               />
             </div>
           </div>
-          <div className="space-y-4">
+          <Stack4>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <LabeledCheckbox
                 data-element-id="plugins-action-headers-checkbox"
                 checked={!!httpAction.hasHeaders}
-                onChange={(e) => {
-                  onFieldChange("hasHeaders", e.target.checked);
+                onChange={(event) => {
+                  onFieldChange("hasHeaders", event.target.checked);
                 }}
-                disabled={O || readOnly}
+                disabled={isDisabled || readOnly}
                 labelClassName="text-sm"
                 label={<Trans id="Ghn0ZA" />}
               />
-              {U(httpAction.method) ? (
+              {callback2(httpAction.method) ? (
                 <LabeledCheckbox
                   data-element-id="plugins-action-body-checkbox"
                   checked={!!httpAction.hasBody}
-                  onChange={(e) => {
-                    onFieldChange("hasBody", e.target.checked);
+                  onChange={(event) => {
+                    onFieldChange("hasBody", event.target.checked);
                   }}
-                  disabled={O || readOnly}
+                  disabled={isDisabled || readOnly}
                   labelClassName="text-sm"
                   label={<Trans id="KVJGUP" />}
                 />
@@ -166,22 +174,22 @@ export function PluginsActionVariablesDocsLinkView({
               <LabeledCheckbox
                 data-element-id="plugins-action-post-processing-checkbox"
                 checked={!!httpAction.hasResultTransform}
-                onChange={(e) => {
-                  onFieldChange("hasResultTransform", e.target.checked);
-                  e.target.checked &&
+                onChange={(event) => {
+                  onFieldChange("hasResultTransform", event.target.checked);
+                  event.target.checked &&
                     !httpAction.resultTransform &&
                     onFieldChange("resultTransform", {
                       engine: "jmes",
                       expression: "",
                     });
                 }}
-                disabled={O || readOnly}
+                disabled={isDisabled || readOnly}
                 labelClassName="text-sm"
                 label={<Trans id="QGP6it" />}
               />
             </div>
             {httpAction.hasHeaders ? (
-              <div className="space-y-2">
+              <Stack2>
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="ArNNAV" />
                 </div>
@@ -192,15 +200,15 @@ export function PluginsActionVariablesDocsLinkView({
 }`}
                   rows={3}
                   value={httpAction.requestHeaders}
-                  onChange={(e) => {
-                    onFieldChange("requestHeaders", e.target.value);
+                  onChange={(event) => {
+                    onFieldChange("requestHeaders", event.target.value);
                   }}
-                  disabled={O || readOnly}
+                  disabled={isDisabled || readOnly}
                 />
-              </div>
+              </Stack2>
             ) : null}
             {httpAction.hasBody ? (
-              <div className="space-y-2">
+              <Stack2>
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="yWOswz" />
                 </div>
@@ -211,15 +219,15 @@ export function PluginsActionVariablesDocsLinkView({
 }`}
                   rows={3}
                   value={httpAction.requestBody}
-                  onChange={(e) => {
-                    onFieldChange("requestBody", e.target.value);
+                  onChange={(event) => {
+                    onFieldChange("requestBody", event.target.value);
                   }}
-                  disabled={O || readOnly}
+                  disabled={isDisabled || readOnly}
                 />
-              </div>
+              </Stack2>
             ) : null}
             {httpAction.hasBody ? (
-              <div className="space-y-2">
+              <Stack2>
                 <div>
                   <div className={FIELD_LABEL_CLASS}>
                     <Trans id="dZjnSE" />
@@ -231,16 +239,16 @@ export function PluginsActionVariablesDocsLinkView({
                 <PrefixedSelect
                   data-element-id="plugins-action-body-format-select"
                   value={httpAction.requestBodyFormat || "json"}
-                  onChange={(e) => {
-                    onFieldChange("requestBodyFormat", e.target.value);
+                  onChange={(event) => {
+                    onFieldChange("requestBodyFormat", event.target.value);
                   }}
-                  disabled={O || readOnly}
+                  disabled={isDisabled || readOnly}
                   options={requestBodyFormatOptions}
                 />
-              </div>
+              </Stack2>
             ) : null}
             {httpAction.hasResultTransform ? (
-              <div className="space-y-2">
+              <Stack2>
                 <div>
                   <div className={FIELD_LABEL_CLASS}>
                     <Trans id="gF9SeK" />
@@ -264,18 +272,20 @@ export function PluginsActionVariablesDocsLinkView({
                     </div>
                     <PrefixedSelect
                       data-element-id="plugins-action-engine-select"
-                      disabled={O || readOnly}
+                      disabled={isDisabled || readOnly}
                       value={httpAction.resultTransform?.engine}
-                      onChange={(e) => {
+                      onChange={(event) => {
                         onFieldChange("resultTransform", {
                           ...(httpAction.resultTransform || {}),
-                          engine: e.target.value,
+                          engine: event.target.value,
                         });
                       }}
-                      options={responseTransformOptions.map((e) => ({
-                        ...e,
-                        label: i18n._(e.label),
-                      }))}
+                      options={responseTransformOptions.map(
+                        (responseTransformOption) => ({
+                          ...responseTransformOption,
+                          label: i18n._(responseTransformOption.label),
+                        }),
+                      )}
                     />
                   </div>
                   {httpAction.resultTransform?.engine === "jmes" ? (
@@ -287,13 +297,13 @@ export function PluginsActionVariablesDocsLinkView({
                         data-element-id="plugins-action-expression-input"
                         placeholder="locations[?state == 'WA'].name | sort(@) | {WashingtonCities: join(', ', @)}"
                         value={httpAction.resultTransform?.expression}
-                        onChange={(e) => {
+                        onChange={(event) => {
                           onFieldChange("resultTransform", {
                             ...(httpAction.resultTransform || {}),
-                            expression: e.target.value,
+                            expression: event.target.value,
                           });
                         }}
-                        disabled={O || readOnly}
+                        disabled={isDisabled || readOnly}
                       />
                     </div>
                   ) : httpAction.resultTransform?.engine === "handlebars" ? (
@@ -306,24 +316,24 @@ export function PluginsActionVariablesDocsLinkView({
                         rows={3}
                         placeholder="<p>{{firstname}} {{lastname}}</p>"
                         value={httpAction.resultTransform?.templateString}
-                        onChange={(e) => {
+                        onChange={(event) => {
                           onFieldChange("resultTransform", {
                             ...(httpAction.resultTransform || {}),
-                            templateString: e.target.value,
+                            templateString: event.target.value,
                           });
                         }}
-                        disabled={O || readOnly}
+                        disabled={isDisabled || readOnly}
                       />
                     </div>
                   ) : null}
                 </div>
-              </div>
+              </Stack2>
             ) : null}
-          </div>
+          </Stack4>
         </ReactJsxRuntime.Fragment>
       )}
-      {T ? (
-        <div className="space-y-2">
+      {isChecked ? (
+        <Stack2>
           <div className={FIELD_LABEL_CLASS}>
             <Trans id="cQfI46" />
           </div>
@@ -333,25 +343,25 @@ export function PluginsActionVariablesDocsLinkView({
   "userID": "{userID}"
 }`}
             rows={3}
-            value={E}
-            onChange={(e) => {
-              L(e.target.value);
+            value={value}
+            onChange={(event) => {
+              setValue(event.target.value);
             }}
-            disabled={O}
+            disabled={isDisabled}
           />
-        </div>
+        </Stack2>
       ) : null}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ThemedButton
           data-element-id="plugins-action-test-button"
           onClick={() => {
-            I();
+            callback();
           }}
           type="submit"
           className="!text-sm"
-          disabled={O}
+          disabled={isDisabled}
         >
-          {O ? (
+          {isDisabled ? (
             <LoadingSpinner className="w-4 h-4" />
           ) : (
             <ArrowRightIcon className="w-4 h-4" />
@@ -362,30 +372,30 @@ export function PluginsActionVariablesDocsLinkView({
         </ThemedButton>
         <LabeledCheckbox
           data-element-id="plugins-action-add-test-variables-checkbox"
-          checked={T}
-          onChange={(e) => {
-            A(e.target.checked);
-            e.target.checked &&
-              !E &&
-              L(
+          checked={isChecked}
+          onChange={(event) => {
+            setIsChecked(event.target.checked);
+            event.target.checked &&
+              !value &&
+              setValue(
                 JSON.stringify(
-                  variables.reduce((e, t) => {
-                    e[t] = "test value";
-                    return e;
+                  variables.reduce((accumulator, item) => {
+                    accumulator[item] = "test value";
+                    return accumulator;
                   }, {}),
                   null,
                   2,
                 ),
               );
           }}
-          disabled={O}
+          disabled={isDisabled}
           labelClassName="text-sm"
           label={<Trans id="QfjSf_" />}
         />
       </div>
-      {S ? (
-        <div className="space-y-2">
-          {S.error ? (
+      {state ? (
+        <Stack2>
+          {state.error ? (
             <div className="text-sm font-semibold text-red-600 dark:text-red-400">
               <Trans id="sCG3Yu" />
             </div>
@@ -397,29 +407,29 @@ export function PluginsActionVariablesDocsLinkView({
                 <Trans
                   id="IPXOXm"
                   values={{
-                    0: S.text?.length || 0,
+                    0: state.text?.length || 0,
                   }}
                 />
                 )
               </div>
             </ReactJsxRuntime.Fragment>
           )}
-          {S.error ? (
+          {state.error ? (
             <StyledTextarea
               data-element-id="plugins-action-test-result-textarea"
               rows={3}
-              value={S?.error}
+              value={state?.error}
               readOnly={true}
             />
           ) : (
             <StyledTextarea
               data-element-id="plugins-action-test-result-textarea"
               rows={3}
-              value={S?.text}
+              value={state?.text}
               readOnly={true}
             />
           )}
-        </div>
+        </Stack2>
       ) : null}
     </div>
   );

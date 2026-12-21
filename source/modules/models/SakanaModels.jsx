@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = [
+  exports = options.exports;
+options.exports = [
   {
     id: "sakana/sakana-namazu",
     providerID: "sakana",
@@ -89,5 +89,5 @@ t.exports = [
     maxOutputTokens: 1e6,
   },
 ];
-const SakanaModels = t.exports;
+const SakanaModels = options.exports;
 export { SakanaModels as default };

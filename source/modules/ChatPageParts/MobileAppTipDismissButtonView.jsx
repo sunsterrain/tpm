@@ -13,18 +13,19 @@ import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
+import { Stack2 } from "../components/layout/Stack.jsx";
 export function MobileAppTipDismissButtonView({ requestShowTip }) {
   let [show, setShow] = React.useState(false),
     [installMobileTipDismissed, setInstallMobileTipDismissed] =
       useInstallMobileTipDismissed(false),
-    i = useServerHostConfig(),
-    r = i.managed && !i.allowUserAPIKey;
+    serverHostConfig = useServerHostConfig(),
+    managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
   MountEffectHook(() => {
-    l();
+    callback();
   });
-  let l = async () => {
+  let callback = async () => {
     installMobileTipDismissed ||
-      r ||
+      managed ||
       (await countUserChats()) < 2 ||
       (isWideViewport() &&
         setTimeout(() => {
@@ -34,7 +35,7 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
           }
         }, 15e3));
   };
-  return installMobileTipDismissed || r ? null : (
+  return installMobileTipDismissed || managed ? null : (
     <Transition show={show}>
       <div
         className={joinClassNames(
@@ -71,7 +72,7 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
               })}
               className="w-24 h-24 mx-auto shrink-0"
             />
-            <div className="space-y-2">
+            <Stack2>
               <div className="text-sm text-gray-800">
                 <Trans id="VIBRY9" />
               </div>
@@ -79,7 +80,7 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
                 <span>typingmind.com/mobile</span>
                 <CopyContentButton content="https://www.typingmind.com/mobile" />
               </div>
-            </div>
+            </Stack2>
           </div>
         </div>
       </div>

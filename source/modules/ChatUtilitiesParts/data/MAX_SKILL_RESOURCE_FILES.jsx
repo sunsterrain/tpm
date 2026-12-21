@@ -1,0 +1,1 @@
+export const MAX_SKILL_RESOURCE_FILES = 500;

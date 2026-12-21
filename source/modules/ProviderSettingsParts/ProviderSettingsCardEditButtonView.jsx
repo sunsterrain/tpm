@@ -15,6 +15,8 @@ import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEd
 import { handleI18nText } from "./handleI18nText.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderSettingsFieldToggleView } from "./ProviderSettingsFieldToggleView.jsx";
+import { RedText } from "../components/text/Text.jsx";
+import { ProviderSettingsCardGuideLink } from "../components/links/ProviderSettingsCardGuideLink.jsx";
 export function ProviderSettingsCardEditButtonView({
   provider,
   settings,
@@ -34,73 +36,79 @@ export function ProviderSettingsCardEditButtonView({
   onClearSettings,
   onTestConnection,
 }) {
-  let { i18n, _: R } = useLingui(),
-    [T, I] = React.useState(false),
-    P = requiredSettings.find((e) => settings?.[e.name]),
-    z = !!P,
-    K = z && void 0 === draftSettings[P.name],
-    U = requiredSettings[0] ? provider.id + requiredSettings[0].name : void 0,
+  let { i18n, _: _10 } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    found = requiredSettings.find(
+      (requiredSetting) => settings?.[requiredSetting.name],
+    ),
+    canClearSettings = !!found,
+    matches = canClearSettings && void 0 === draftSettings[found.name],
+    htmlFor = requiredSettings[0]
+      ? provider.id + requiredSettings[0].name
+      : void 0,
     _ =
-      z &&
+      canClearSettings &&
       !!onTestConnection &&
       !!(provider.testModelID || provider.testAPIKeyEndpoint),
-    X =
-      showActionsMenu && (_ || z) ? (
+    value =
+      showActionsMenu && (_ || canClearSettings) ? (
         <ProviderSettingsActionsMenuView
           disabled={loading}
           canTestConnection={_}
-          canClearSettings={z}
+          canClearSettings={canClearSettings}
           onTestConnection={onTestConnection}
           onClearSettings={onClearSettings}
         />
       ) : null,
-    Y =
+    value2 =
       loading && !editing ? (
         <div className="flex h-9 w-9 items-center justify-center">
           <LoadingSpinner width={20} height={20} />
         </div>
       ) : (
-        X
+        value
       ),
-    q = (
+    value3 = (
       <div className="min-w-0 flex-1 space-y-2">
-        {requiredSettings.map((n, l) => (
+        {requiredSettings.map((requiredSetting, index) => (
           <ProviderSettingsSecretEditButtonView
             provider={provider}
-            setting={n}
-            savedValue={settings?.[n.name]}
-            draftValue={draftSettings[n.name]}
+            setting={requiredSetting}
+            savedValue={settings?.[requiredSetting.name]}
+            draftValue={draftSettings[requiredSetting.name]}
             disabled={loading}
             showEditButton={false}
-            autoFocus={autoFocus && 0 === l}
-            onChange={(e) => onSettingFieldChange?.(n.name, e)}
-            key={n.name}
+            autoFocus={autoFocus && 0 === index}
+            onChange={(event) =>
+              onSettingFieldChange?.(requiredSetting.name, event)
+            }
+            key={requiredSetting.name}
           />
         ))}
       </div>
     ),
-    V =
-      K || X ? (
+    value4 =
+      matches || value ? (
         <div className="flex shrink-0 items-center gap-1">
-          {K ? (
+          {matches ? (
             <button
               data-element-id="provider-settings-card-edit-button"
               type="button"
               disabled={loading}
-              onClick={() => onSettingFieldChange?.(P.name, "")}
+              onClick={() => onSettingFieldChange?.(found.name, "")}
               className={joinClassNames("shrink-0", secretEditButtonClasses)}
               data-tooltip-id="global"
-              data-tooltip-content={R({
+              data-tooltip-content={_10({
                 id: "ePK91l",
               })}
-              aria-label={R({
+              aria-label={_10({
                 id: "ePK91l",
               })}
             >
               <EditPencilIcon className="w-5 h-5" />
             </button>
           ) : null}
-          {Y ? <div className="hidden md:flex">{Y}</div> : null}
+          {value2 ? <div className="hidden md:flex">{value2}</div> : null}
         </div>
       ) : null;
   return (
@@ -131,16 +139,14 @@ export function ProviderSettingsCardEditButtonView({
         >
           {"popup" === variant ? (
             <label
-              htmlFor={U}
+              htmlFor={htmlFor}
               className="min-w-0 truncate text-sm font-semibold"
             >
               {handleI18nText({
                 i18n,
                 text: requiredSettings[0]?.label,
               })}{" "}
-              <span className="text-red-500" aria-hidden="true">
-                *
-              </span>
+              <RedText aria-hidden="true">*</RedText>
             </label>
           ) : (
             <ReactJsxRuntime.Fragment>
@@ -149,7 +155,7 @@ export function ProviderSettingsCardEditButtonView({
                 defaultURL={provider.iconURL}
               />
               <label
-                htmlFor={U}
+                htmlFor={htmlFor}
                 className="min-w-0 truncate text-sm font-semibold"
               >
                 {provider.title}
@@ -157,28 +163,28 @@ export function ProviderSettingsCardEditButtonView({
             </ReactJsxRuntime.Fragment>
           )}
           {provider.guideURL ? (
-            <a
-              data-element-id="provider-settings-card-guide-link"
+            <ProviderSettingsCardGuideLink
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-slate-400 transition-colors hover:text-blue-600 dark:text-slate-500 dark:hover:text-blue-400"
               data-tooltip-id="global"
-              data-tooltip-content={R({
+              data-tooltip-content={_10({
                 id: "R70oN4",
               })}
-              aria-label={R({
+              aria-label={_10({
                 id: "R70oN4",
               })}
             >
               <ExternalLinkIcon className="w-4 h-4" />
-            </a>
+            </ProviderSettingsCardGuideLink>
           ) : null}
-          {Y ? <div className="ms-auto shrink-0 md:hidden">{Y}</div> : null}
+          {value2 ? (
+            <div className="ms-auto shrink-0 md:hidden">{value2}</div>
+          ) : null}
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          {q}
-          {V}
+          {value3}
+          {value4}
         </div>
       </div>
       {optionalSettings.length > 0 ? (
@@ -187,30 +193,32 @@ export function ProviderSettingsCardEditButtonView({
             data-element-id="provider-settings-card-advanced-button"
             type="button"
             disabled={loading}
-            onClick={() => I((e) => !e)}
+            onClick={() => setFlag((previousFlag) => !previousFlag)}
             className={joinClassNames(
               "flex items-center gap-1.5 text-xs font-semibold text-blue-600 disabled:opacity-50 dark:text-blue-400",
               loading ? "" : "hover:underline",
             )}
           >
-            {T ? (
+            {flag ? (
               <ChevronDownIcon width={12} height={12} />
             ) : (
               <ChevronRightIcon width={12} height={12} />
             )}
-            {T ? <Trans id="NNnsM0" /> : <Trans id="WwlM8F" />}
+            {flag ? <Trans id="NNnsM0" /> : <Trans id="WwlM8F" />}
           </button>
-          {T ? (
+          {flag ? (
             <div className="ms-1.5 space-y-4 border-s border-slate-200 ps-4 pt-3 dark:border-white/10">
-              {optionalSettings.map((n) => (
+              {optionalSettings.map((optionalSetting) => (
                 <ProviderSettingsFieldToggleView
                   provider={provider}
-                  setting={n}
-                  savedValue={settings?.[n.name]}
-                  draftValue={draftSettings[n.name]}
+                  setting={optionalSetting}
+                  savedValue={settings?.[optionalSetting.name]}
+                  draftValue={draftSettings[optionalSetting.name]}
                   disabled={loading}
-                  onChange={(e) => onSettingFieldChange?.(n.name, e)}
-                  key={n.name}
+                  onChange={(event) =>
+                    onSettingFieldChange?.(optionalSetting.name, event)
+                  }
+                  key={optionalSetting.name}
                 />
               ))}
             </div>

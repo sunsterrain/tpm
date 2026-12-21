@@ -15,26 +15,26 @@ export function ResponseDeltaMessageView({
   showThinkingBlock,
   contentWidth,
 }) {
-  let d = React.useMemo(
+  let messages = React.useMemo(
       () => (response.messages || []).filter(Boolean),
       [response.messages],
     ),
-    c = {
+    options = {
       role: "assistant",
       model: response.model,
       ...deltaMessage,
     },
-    u =
+    hasTextContentResult =
       loading &&
       hasTextContent(deltaMessage) &&
       0 === getToolCalls(deltaMessage).length;
   return (
     <ReactJsxRuntime.Fragment>
       <ChatAvatarContainerView
-        messages={d}
+        messages={messages}
         loading={loading}
         deltaMessage={deltaMessage}
-        renderAvatar={(e) => renderAvatar(e || c)}
+        renderAvatar={(value) => renderAvatar(value || options)}
         showAvatar={showAvatar}
         showThinkingBlock={showThinkingBlock}
         contentWidth={contentWidth}
@@ -47,7 +47,7 @@ export function ResponseDeltaMessageView({
           suppressAvatar,
         }) =>
           renderMessage({
-            message: streaming ? c : message,
+            message: streaming ? options : message,
             renderOnly,
             indexInGroup: index,
             responseID: response.id,
@@ -57,7 +57,7 @@ export function ResponseDeltaMessageView({
           })
         }
       />
-      {u ? (
+      {hasTextContentResult ? (
         <div
           className="mx-auto mt-4"
           style={{

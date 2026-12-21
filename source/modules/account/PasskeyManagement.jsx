@@ -7,7 +7,11 @@ import {
   MUTED_TEXT_CLASS,
 } from "../ui/AccountFormStyles.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-let r = {
+import { UserSecurityPasskeys } from "../components/layout/UserSecurityPasskeys.jsx";
+import { UserSecurityPasskeyList } from "../components/layout/UserSecurityPasskeyList.jsx";
+import { UserSecurityPasskeyItem } from "../components/layout/UserSecurityPasskeyItem.jsx";
+import { UserSecurityPasskeyReaddHint } from "../components/layout/UserSecurityPasskeyReaddHint.jsx";
+let options = {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -20,90 +24,78 @@ function PasskeyManagement({
   onRename,
   onRemove,
 }) {
-  let { i18n, _: m } = useLingui(),
-    h = passkeys.items || [],
-    f = h.length >= passkeys.max,
-    p = 0 === h.length && canUsePasskeysHere,
-    b = (e) => i18n.date(new Date(e), r),
-    g = null;
+  let { i18n, _: _ } = useLingui(),
+    items = passkeys.items || [],
+    matches = items.length >= passkeys.max,
+    matches2 = 0 === items.length && canUsePasskeysHere,
+    callback = (value) => i18n.date(new Date(value), options),
+    value2 = null;
   canUsePasskeysHere
     ? passkeys.canAddHere
-      ? f &&
-        (g = m({
+      ? matches &&
+        (value2 = _({
           id: "0pSIGv",
           values: {
             max: passkeys.max,
           },
         }))
-      : (g = m({
+      : (value2 = _({
           id: "xSylY_",
         }))
-    : (g = m({
+    : (value2 = _({
         id: "YjvhJv",
       }));
   return (
-    <div data-element-id="user-security-passkeys" className="py-3">
+    <UserSecurityPasskeys>
       <dt className="font-medium text-slate-900 dark:text-white">
         <Trans id="UZKLEA" />
       </dt>
       <dd className="text-slate-600 dark:text-slate-400">
-        {p ? (
+        {matches2 ? (
           <p>
             <Trans id="tEyAdG" />
           </p>
         ) : null}
-        {h.length > 0 ? (
-          <ul
-            data-element-id="user-security-passkey-list"
-            className="divide-y divide-slate-200 dark:divide-white/10"
-          >
-            {h.map((e) => (
-              <li
-                data-element-id="user-security-passkey-item"
-                data-element-key={e.id}
-                className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                key={e.id}
-              >
+        {items.length > 0 ? (
+          <UserSecurityPasskeyList>
+            {items.map((item) => (
+              <UserSecurityPasskeyItem data-element-key={item.id} key={item.id}>
                 <div className="min-w-0 flex-1">
                   <div
-                    title={e.name}
+                    title={item.name}
                     className="line-clamp-2 break-words text-slate-900 dark:text-white"
                   >
-                    {e.name}
+                    {item.name}
                   </div>
                   <div>
-                    {e.lastUsedAt ? (
+                    {item.lastUsedAt ? (
                       <Trans
                         id="13frX3"
                         values={{
-                          0: b(e.createdAt),
-                          1: b(e.lastUsedAt),
+                          0: callback(item.createdAt),
+                          1: callback(item.lastUsedAt),
                         }}
                       />
                     ) : (
                       <Trans
                         id="phr7Gl"
                         values={{
-                          0: b(e.createdAt),
+                          0: callback(item.createdAt),
                         }}
                       />
                     )}
                   </div>
-                  {false === e.canSignIn ? (
-                    <div
-                      data-element-id="user-security-passkey-readd-hint"
-                      data-element-key={e.id}
-                      className="break-words"
-                    >
+                  {false === item.canSignIn ? (
+                    <UserSecurityPasskeyReaddHint data-element-key={item.id}>
                       <Trans id="QssVEf" />
-                    </div>
+                    </UserSecurityPasskeyReaddHint>
                   ) : null}
-                  {e.usableHere ? null : (
+                  {item.usableHere ? null : (
                     <div className="break-words">
                       <Trans
                         id="ZxKZCn"
                         values={{
-                          0: e.domain,
+                          0: item.domain,
                         }}
                       />
                     </div>
@@ -113,18 +105,18 @@ function PasskeyManagement({
                   <button
                     type="button"
                     data-element-id="user-security-passkey-rename-button"
-                    data-element-key={e.id}
-                    aria-label={m({
+                    data-element-key={item.id}
+                    aria-label={_({
                       id: "0TnCvC",
                       values: {
-                        0: e.name,
+                        0: item.name,
                       },
                     })}
                     className={joinClassNames(
                       LINK_BUTTON_CLASS,
                       "-my-2.5 py-2.5",
                     )}
-                    onClick={() => onRename(e)}
+                    onClick={() => onRename(item)}
                   >
                     <Trans id="2wxgft" />
                   </button>
@@ -132,33 +124,33 @@ function PasskeyManagement({
                     <button
                       type="button"
                       data-element-id="user-security-passkey-remove-button"
-                      data-element-key={e.id}
-                      aria-label={m({
+                      data-element-key={item.id}
+                      aria-label={_({
                         id: "w61W3L",
                         values: {
-                          0: e.name,
+                          0: item.name,
                         },
                       })}
                       className={joinClassNames(
                         DANGER_LINK_CLASS,
                         "-my-2.5 py-2.5",
                       )}
-                      onClick={() => onRemove(e)}
+                      onClick={() => onRemove(item)}
                     >
                       <Trans id="t_YqKh" />
                     </button>
                   ) : null}
                 </div>
-              </li>
+              </UserSecurityPasskeyItem>
             ))}
-          </ul>
+          </UserSecurityPasskeyList>
         ) : null}
-        {g ? (
+        {value2 ? (
           <p
             data-element-id="user-security-passkey-unavailable"
             className={joinClassNames(MUTED_TEXT_CLASS, "mt-2")}
           >
-            {g}
+            {value2}
           </p>
         ) : (
           <button
@@ -175,7 +167,7 @@ function PasskeyManagement({
           </button>
         )}
       </dd>
-    </div>
+    </UserSecurityPasskeys>
   );
 }
 export { PasskeyManagement };

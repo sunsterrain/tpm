@@ -8,17 +8,17 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 export function OnLoadedView({ onLoaded }) {
   let [exampleFilled, setExampleFilled] = useExampleFilled(false),
     [folderList2, setFolderList2] = useFolderList2([]),
-    i = useChatRuntimeContext(),
-    { exampleChats } = i.serverHostConfig || {},
-    { chatFeatures } = i.serverHostConfig;
+    chatRuntimeContext = useChatRuntimeContext(),
+    { exampleChats } = chatRuntimeContext.serverHostConfig || {},
+    { chatFeatures } = chatRuntimeContext.serverHostConfig;
   (0, MountEffectHook)(() => {
     isChatFeatureEnabled("addExampleChats", chatFeatures) &&
       setTimeout(async () => {
         try {
           if (exampleFilled) return;
           let date = new Date();
-          folderList2.some((e) => e.id === examplesFolderId) ||
-            setFolderList2((e) =>
+          folderList2.some((item) => item.id === examplesFolderId) ||
+            setFolderList2((previousFolderList2) =>
               [
                 {
                   id: examplesFolderId,
@@ -28,21 +28,23 @@ export function OnLoadedView({ onLoaded }) {
                   updatedAt: date,
                   syncedAt: null,
                 },
-                ...e,
-              ].map((e, t) => ({
-                ...e,
-                order: t,
+                ...previousFolderList2,
+              ].map((item, index) => ({
+                ...item,
+                order: index,
               })),
             );
-          let l = (
+          let mapped = (
             exampleChats?.length ? exampleChats : ExampleChatData.chats
-          ).map((e) => ({
-            ...e,
+          ).map((item) => ({
+            ...item,
             updatedAt: date,
             lastMessageCreatedAt: date,
             folderID: examplesFolderId,
           }));
-          await getAppStorage().setMany(l.map((e) => ["CHAT_" + e.chatID, e]));
+          await getAppStorage().setMany(
+            mapped.map((item) => ["CHAT_" + item.chatID, item]),
+          );
           setExampleFilled(true);
           onLoaded && onLoaded();
         } catch (error) {

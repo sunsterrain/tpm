@@ -24,10 +24,10 @@ let handleWidthHeight = ({ width, height }) => ({
     : {}),
 });
 function BlockAllowPreviewView({ block, allowPreview = true }) {
-  let { _: s } = useLingui(),
+  let { _: _ } = useLingui(),
     { getImageProps } = useViewableImageProps();
   if (!block) return null;
-  let d = ({ alt, src, width, height }) => (
+  let callback = ({ alt, src, width, height }) => (
     <img
       alt={alt}
       src={src}
@@ -51,12 +51,12 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
     <div className="w-full">
       {"image_url" === block.type ? (
         <div className="w-full">
-          {d({
+          {callback({
             src: block.image_url?.url,
             alt:
               block.metadata?.alt ||
               block.metadata?.name ||
-              s({
+              _({
                 id: "msjSlw",
               }),
             width: block.metadata?.width,
@@ -77,11 +77,11 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
         >
           <AttachmentBlobUrlHook attachment={block}>
             {({ blobURL }) =>
-              d({
+              callback({
                 alt:
                   block.metadata?.alt ||
                   block.metadata?.name ||
-                  s({
+                  _({
                     id: "msjSlw",
                   }),
                 src: blobURL || block.metadata?.base64,
@@ -109,42 +109,47 @@ function ImageContentBlock({
   renderVideo = false,
 }) {
   let { attachmentRegistry, onViewAttachment } = useAttachmentViewer(),
-    f = attachmentRegistry?.[attachmentID];
+    attachment = attachmentRegistry?.[attachmentID];
   if (inline) {
-    let r = f?.metadata?.name || children || alt || attachmentID,
-      o = !!(f && onViewAttachment);
-    return (0, ReactJsxRuntime.jsxs)(o ? "button" : "span", {
-      type: o ? "button" : void 0,
-      title: "string" == typeof r ? r : void 0,
-      className: `inline-flex max-w-full items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 align-middle text-start text-xs font-medium leading-4 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${o ? "cursor-pointer transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:border-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300" : ""}`,
-      onClick: o
+    let name = attachment?.metadata?.name || children || alt || attachmentID,
+      isMissing = !!(attachment && onViewAttachment);
+    return (0, ReactJsxRuntime.jsxs)(isMissing ? "button" : "span", {
+      type: isMissing ? "button" : void 0,
+      title: "string" == typeof name ? name : void 0,
+      className: `inline-flex max-w-full items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 align-middle text-start text-xs font-medium leading-4 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${isMissing ? "cursor-pointer transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:border-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300" : ""}`,
+      onClick: isMissing
         ? () =>
             onViewAttachment({
-              attachment: f,
+              attachment: attachment,
             })
         : void 0,
       children: [
         <span aria-hidden="true" className="flex shrink-0 items-center">
-          {f ? (
-            <AttachmentTypeIcon attachment={f} className="h-3.5 w-3.5" />
+          {attachment ? (
+            <AttachmentTypeIcon
+              attachment={attachment}
+              className="h-3.5 w-3.5"
+            />
           ) : (
             <PaperclipIcon className="h-3.5 w-3.5" />
           )}
         </span>,
-        <span className="min-w-0 truncate">{r}</span>,
+        <span className="min-w-0 truncate">{name}</span>,
       ],
     });
   }
-  return f ? (
-    renderVideo && classifyPreviewFormat(f) === FILE_FORMAT.VIDEO ? (
-      <AttachmentBlobUrlHook attachment={f}>
+  return attachment ? (
+    renderVideo && classifyPreviewFormat(attachment) === FILE_FORMAT.VIDEO ? (
+      <AttachmentBlobUrlHook attachment={attachment}>
         {({ blobURL }) => (
           <video
             controls={true}
             playsInline={true}
             preload="metadata"
-            src={blobURL || f.metadata?.base64}
-            aria-label={alt || f.metadata?.alt || f.metadata?.name}
+            src={blobURL || attachment.metadata?.base64}
+            aria-label={
+              alt || attachment.metadata?.alt || attachment.metadata?.name
+            }
             className="block max-h-[70vh] w-full max-w-[500px] rounded-lg border border-gray-200 bg-black dark:border-gray-600"
           />
         )}
@@ -154,13 +159,13 @@ function ImageContentBlock({
         block={
           alt
             ? {
-                ...f,
+                ...attachment,
                 metadata: {
-                  ...f.metadata,
+                  ...attachment.metadata,
                   alt,
                 },
               }
-            : f
+            : attachment
         }
       />
     )

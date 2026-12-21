@@ -15,7 +15,7 @@ import { TableIcon } from "../icons/VideoAndSpreadsheetIcons.jsx";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
-let i =
+let text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 function PluginOAuthCredentialsForm({
   getCallbackURL,
@@ -24,104 +24,105 @@ function PluginOAuthCredentialsForm({
   onUpdated,
   sharedOAuthConnection,
 }) {
-  let { _: u } = useLingui(),
-    m = oauthCredentials?.clientID || "",
-    p = oauthCredentials?.clientSecret || "",
-    [x, f] = React.useState(m),
-    [h, g] = React.useState(p),
-    b = !sharedOAuthConnection && (x !== m || h !== p);
+  let { _: _ } = useLingui(),
+    clientID = oauthCredentials?.clientID || "",
+    clientSecret = oauthCredentials?.clientSecret || "",
+    [value, setValue] = React.useState(clientID),
+    [value2, setValue2] = React.useState(clientSecret),
+    isMissing =
+      !sharedOAuthConnection && (value !== clientID || value2 !== clientSecret);
   return (
-    <div className="flex flex-col gap-4">
+    <Column4>
       {sharedOAuthConnection ? (
         <p className="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 rounded-xl p-4">
           <Trans id="Uq12gN" />
         </p>
       ) : null}
-      <div className="space-y-2">
+      <Stack2>
         {getCallbackURL ? (
-          <div className="flex flex-col gap-2">
+          <Column2>
             <div>
               <label className="block text-sm font-medium leading-6">
                 <Trans id="cPsPnt" />
               </label>
-              <div className="text-xs text-slate-500 dark:text-slate-400">
+              <MutedCaptionBlock>
                 <Trans id="0WKTdg" />
-              </div>
+              </MutedCaptionBlock>
             </div>
             <input
               data-element-id="plugins-oauth-credentials-redirect-url-input"
-              className={i}
+              className={text}
               type="text"
               value={getCallbackURL()}
               readOnly={true}
             />
-          </div>
+          </Column2>
         ) : null}
-        <div className="flex flex-col gap-2">
+        <Column2>
           <div>
             <label className="block text-sm font-medium leading-6">
               <Trans id="FHJMtd" />
             </label>
-            <div className="text-xs text-slate-500 dark:text-slate-400">
+            <MutedCaptionBlock>
               <Trans id="adLo0Q" />
-            </div>
+            </MutedCaptionBlock>
           </div>
           <input
             data-element-id="plugins-oauth-credentials-client-id-input"
-            className={i}
+            className={text}
             type="text"
             autoCorrect="off"
             autoComplete="off"
-            placeholder={u({
+            placeholder={_({
               id: "FHJMtd",
             })}
             disabled={disabled}
-            value={x}
-            onChange={(e) => f(e.target.value)}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
           />
-        </div>
-        <div className="flex flex-col gap-2">
+        </Column2>
+        <Column2>
           <div>
             <label className="block text-sm font-medium leading-6">
               <Trans id="EAEmSC" />
             </label>
-            <div className="text-xs text-slate-500 dark:text-slate-400">
+            <MutedCaptionBlock>
               <Trans id="oKCuHn" />
-            </div>
+            </MutedCaptionBlock>
           </div>
           <SecretInput
             data-element-id="plugins-oauth-credentials-client-secret-input"
-            className={i}
-            placeholder={u({
+            className={text}
+            placeholder={_({
               id: "uDlpb7",
             })}
             disabled={disabled}
-            value={h}
-            onChange={g}
+            value={value2}
+            onChange={setValue2}
           />
-        </div>
-      </div>
-      <div className="flex items-center gap-2">
+        </Column2>
+      </Stack2>
+      <Row2>
         <ThemedButton
           data-element-id="plugins-oauth-credentials-save-button"
           onClick={() => {
             onUpdated({
-              clientID: x,
-              clientSecret: h,
+              clientID: value,
+              clientSecret: value2,
             });
           }}
           theme="blue"
           className="w-fit"
-          disabled={disabled || !b}
+          disabled={disabled || !isMissing}
         >
           <Trans id="YqNpok" />
         </ThemedButton>
-        {b ? (
+        {isMissing ? (
           <ThemedButton
             data-element-id="plugins-oauth-credentials-discard-button"
             onClick={() => {
-              f(m);
-              g(p);
+              setValue(clientID);
+              setValue2(clientSecret);
             }}
             theme="transparent"
             disabled={disabled}
@@ -129,12 +130,12 @@ function PluginOAuthCredentialsForm({
             <Trans id="3EbjfR" />
           </ThemedButton>
         ) : null}
-      </div>
-    </div>
+      </Row2>
+    </Column4>
   );
 }
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-let h = {
+let options = {
   Word: "word",
   Excel: "excel",
   PowerPoint: "powerpoint",
@@ -155,7 +156,7 @@ let h = {
   Jinja2: "jinja",
 };
 function NameView({ name }) {
-  let s = h[name];
+  let option = options[name];
   return (
     <span
       className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-slate-200/70"
@@ -165,7 +166,7 @@ function NameView({ name }) {
       role="img"
     >
       <svg aria-hidden="true" className="h-4 w-4" width="16" height="16">
-        <use href={`/assets/toolbox/sprite.svg#${s}`} />
+        <use href={`/assets/toolbox/sprite.svg#${option}`} />
       </svg>
     </span>
   );
@@ -196,7 +197,12 @@ let documentFormatFeatures = [
     title: {
       id: "kV3Y_p",
     },
-    icon: function ({ className = "", width = "18px", height = "18px", ...r }) {
+    icon: function ({
+      className = "",
+      width = "18px",
+      height = "18px",
+      ...rest
+    }) {
       return (
         <svg
           className={className}
@@ -204,7 +210,7 @@ let documentFormatFeatures = [
           height={height}
           viewBox="0 0 18 18"
           xmlns="http://www.w3.org/2000/svg"
-          {...r}
+          {...rest}
         >
           <g fill="currentColor">
             <rect
@@ -287,23 +293,30 @@ let documentFormatFeatures = [
   },
 ];
 import { PluginOAuthCredentialsFormView } from "./PluginOAuthCredentialsFormParts/PluginOAuthCredentialsFormView.jsx";
+import { Column2, Column4 } from "../components/layout/Column.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { MutedCaptionBlock } from "../components/text/Muted.jsx";
+import { Row2 } from "../components/layout/Row.jsx";
 var ToolboxSection6 = ToolboxSection6Import;
 function PluginOverview({ plugin }) {
-  let s = plugin.uuid === ToolboxSection6.f.uuid,
-    a = React.useMemo(() => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks], []),
-    n = React.useMemo(
+  let matches = plugin.uuid === ToolboxSection6.f.uuid,
+    remarkPlugins = React.useMemo(
+      () => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks],
+      [],
+    ),
+    components = React.useMemo(
       () => ({
-        table: ({ node, inline, className, children, ...n }) => (
+        table: ({ node, inline, className, children, ...rest }) => (
           <div className="overflow-auto">
-            <table className={className} {...n}>
+            <table className={className} {...rest}>
               {children}
             </table>
           </div>
         ),
-        a: ({ node, inline, className, children, ...n }) => (
+        a: ({ node, inline, className, children, ...rest }) => (
           <a
             className={className}
-            {...n}
+            {...rest}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -314,23 +327,27 @@ function PluginOverview({ plugin }) {
       [],
     );
   return (
-    <div className={s ? void 0 : "bg-slate-50 dark:bg-white/5 p-4 rounded-xl"}>
+    <div
+      className={
+        matches ? void 0 : "bg-slate-50 dark:bg-white/5 p-4 rounded-xl"
+      }
+    >
       {plugin.deprecatedMessage ? (
         <div
           className={
             "prose prose-sm max-w-full bg-yellow-50 border border-yellow-200 text-yellow-900 p-4 rounded-lg mb-6 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-200 [&_ul]:list-disc [&_ul]:ms-5 [&_ul]:mb-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:underline [&_a]:text-yellow-700 dark:[&_a]:text-yellow-400 [&_a:hover]:text-yellow-800 dark:[&_a:hover]:text-yellow-300"
           }
         >
-          <MathRenderer remarkPlugins={a} components={n}>
+          <MathRenderer remarkPlugins={remarkPlugins} components={components}>
             {plugin.deprecatedMessage}
           </MathRenderer>
         </div>
       ) : null}
-      {s ? (
+      {matches ? (
         <PluginOAuthCredentialsFormView />
       ) : (
         <div className="prose prose-sm dark:prose-invert">
-          <MathRenderer remarkPlugins={a} components={n}>
+          <MathRenderer remarkPlugins={remarkPlugins} components={components}>
             {plugin.overviewMarkdown}
           </MathRenderer>
         </div>

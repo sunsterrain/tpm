@@ -14,23 +14,23 @@ let EndpointsVariablesView = async ({
   }) =>
     (
       await Promise.all(
-        endpoints.slice(0, 10).map(async (o) => {
+        endpoints.slice(0, 10).map(async (item) => {
           try {
-            if ("static" === o.source)
+            if ("static" === item.source)
               return {
-                name: o.name,
-                text: m(o.staticContent, variables),
+                name: item.name,
+                text: callback2(item.staticContent, variables),
               };
-            let u = await handleEndpointVariables({
-              endpoint: o,
+            let handleEndpointVariablesResult = await handleEndpointVariables({
+              endpoint: item,
               variables,
               withCache,
               extraCacheKey,
               signal,
             });
             return {
-              name: o.name,
-              text: u,
+              name: item.name,
+              text: handleEndpointVariablesResult,
             };
           } catch (error) {
             if ("AbortError" === error.name) throw error;
@@ -56,39 +56,42 @@ let EndpointsVariablesView = async ({
     extraCacheKey,
     signal,
   }) => {
-    let g = endpoint.hasBody ? endpoint.requestBody : void 0,
-      f = endpoint.hasBody && g ? m(g, variables) : void 0,
-      y = endpoint.requestHeaders
-        ? m(endpoint.requestHeaders, variables)
+    let requestBody = endpoint.hasBody ? endpoint.requestBody : void 0,
+      json =
+        endpoint.hasBody && requestBody
+          ? callback2(requestBody, variables)
+          : void 0,
+      json2 = endpoint.requestHeaders
+        ? callback2(endpoint.requestHeaders, variables)
         : void 0;
-    if (f)
+    if (json)
       try {
-        JSON.parse(f);
+        JSON.parse(json);
       } catch (error) {
         throw Error(
           `Invalid JSON in request body for endpoint ${endpoint.name}`,
         );
       }
-    if (y)
+    if (json2)
       try {
-        JSON.parse(y);
+        JSON.parse(json2);
       } catch (error) {
         throw Error(
           `Invalid JSON in request headers for endpoint ${endpoint.name}`,
         );
       }
-    let _ = m(endpoint.url, variables);
+    let _ = callback2(endpoint.url, variables);
     try {
       if (!new URL(_).hostname)
         throw Error(`Invalid URL for endpoint ${endpoint.name}`);
     } catch (error) {
       throw Error(`Invalid URL for endpoint ${endpoint.name} (${_})`);
     }
-    let b = {
+    let options = {
         signal,
         method: endpoint.method,
         headers: {
-          ...(endpoint.hasHeaders ? JSON.parse(y) : {}),
+          ...(endpoint.hasHeaders ? JSON.parse(json2) : {}),
           ...(endpoint.hasBody
             ? {
                 "Content-Type": "application/json",
@@ -97,11 +100,11 @@ let EndpointsVariablesView = async ({
         },
         ...("POST" === endpoint.method
           ? {
-              body: f,
+              body: json,
             }
           : {}),
       },
-      w =
+      amount =
         (endpoint.name || "").substring(0, 100) +
         "-" +
         (0, Md5.default)(
@@ -121,42 +124,46 @@ let EndpointsVariablesView = async ({
             ].filter(Boolean),
           ),
         ),
-      S =
+      callback =
         endpoint.enableCache && endpoint.cacheDurationHours && withCache
           ? withCache
-          : ({ fn: o }) => o(),
-      x = endpoint.cacheDurationHours * (endpoint.cacheDurationHours, 3600);
-    return await S({
-      cacheKey: w,
+          : ({ fn: fn }) => fn(),
+      amount2 =
+        endpoint.cacheDurationHours * (endpoint.cacheDurationHours, 3600);
+    return await callback({
+      cacheKey: amount,
       cacheGroup: "DCE-" + endpoint.id,
-      expireInSeconds: x,
+      expireInSeconds: amount2,
       fn: async () => {
         if (!(await isPublicUrl(_)))
           throw Error(`URL not allowed for endpoint ${endpoint.name} (${_})`);
-        let s = await fetchUrl(_, b),
-          c = await s.text();
-        if (!s.ok)
+        let url = await fetchUrl(_, options),
+          text = await url.text();
+        if (!url.ok)
           throw Error(
             "Request failed: " +
-              (c || "(No response)") +
+              (text || "(No response)") +
               "\nOpen the web console for more info.",
           );
-        return c;
+        return text;
       },
     });
   },
-  m = (o, s) =>
-    o
-      ? o.replace(/{(.+?)}/g, (o, l) => {
-          let u =
-            "string" == typeof s[l]
-              ? escapeJsonString(s[l])
-              : "object" == typeof s[l] || "array" == typeof s[l]
-                ? JSON.stringify(s[l])
-                : s[l];
-          return void 0 !== u ? u : o;
+  callback2 = (text, value) =>
+    text
+      ? text.replace(/{(.+?)}/g, (value2, value3) => {
+          let escapeJsonStringResult =
+            "string" == typeof value[value3]
+              ? escapeJsonString(value[value3])
+              : "object" == typeof value[value3] ||
+                  "array" == typeof value[value3]
+                ? JSON.stringify(value[value3])
+                : value[value3];
+          return void 0 !== escapeJsonStringResult
+            ? escapeJsonStringResult
+            : value2;
         })
-      : o;
+      : text;
 const MAX_DYNAMIC_CONTEXT_ENDPOINTS = 10;
 export {
   EndpointsVariablesView,

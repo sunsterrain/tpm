@@ -1,34 +1,37 @@
 import { PendingCallDeduplication } from "./PendingCallDeduplication.jsx";
 import { getAppStorage } from "../Storage.jsx";
-let n = "CLIENT_CACHE_",
-  i = new Map(),
-  getCachedValue = async (t) => {
-    let e = await getAppStorage().get(n + t);
-    if (!e) return null;
-    let { expireAt, value } = e;
+let text = "CLIENT_CACHE_",
+  map = new Map(),
+  getCachedValue = async (value2) => {
+    let value3 = await getAppStorage().get(text + value2);
+    if (!value3) return null;
+    let { expireAt, value } = value3;
     return !expireAt || expireAt < Date.now()
-      ? (await getAppStorage().del(n + t), null)
-      : e;
+      ? (await getAppStorage().del(text + value2), null)
+      : value3;
   };
 async function purgeExpiredClientCache() {
-  let t = getAppStorage(),
-    e = (await t.keys()).filter((t) => t.startsWith(n));
-  if (0 === e.length)
+  let appStorage = getAppStorage(),
+    filtered = (await appStorage.keys()).filter((item) =>
+      item.startsWith(text),
+    );
+  if (0 === filtered.length)
     return {
       deleted: 0,
       total: 0,
     };
-  let i = await t.getMany(e),
-    o = Date.now(),
-    a = [];
-  for (let t = 0; t < e.length; t++) {
-    let r = i[t];
-    (r && r.expireAt && !(r.expireAt < o)) || a.push(e[t]);
+  let value = await appStorage.getMany(filtered),
+    now = Date.now(),
+    items = [];
+  for (let index = 0; index < filtered.length; index++) {
+    let valueEntry = value[index];
+    (valueEntry && valueEntry.expireAt && !(valueEntry.expireAt < now)) ||
+      items.push(filtered[index]);
   }
-  a.length > 0 && (await t.delMany(a));
+  items.length > 0 && (await appStorage.delMany(items));
   return {
-    deleted: a.length,
-    total: e.length,
+    deleted: items.length,
+    total: filtered.length,
   };
 }
 let handleCacheKeyCacheGroup = async ({
@@ -37,9 +40,9 @@ let handleCacheKeyCacheGroup = async ({
   expireInSeconds,
   value,
 }) => {
-  let a = Date.now() + 1e3 * expireInSeconds;
-  await getAppStorage().set(n + cacheKey, {
-    expireAt: a,
+  let amount = Date.now() + 1e3 * expireInSeconds;
+  await getAppStorage().set(text + cacheKey, {
+    expireAt: amount,
     value,
     cacheGroup,
   });
@@ -48,26 +51,26 @@ async function handleCacheKeyCacheGroup2({
   cacheKey,
   cacheGroup,
   expireInSeconds,
-  fn: a,
+  fn: fn,
 }) {
   if (!cacheKey) throw Error("cacheKey is required");
   if (cacheKey.length > 1e3)
     throw Error("cacheKey cannot be longer than 1000 characters");
-  let l = await getCachedValue(cacheKey);
-  return l
-    ? l.value
+  let cachedValue = await getCachedValue(cacheKey);
+  return cachedValue
+    ? cachedValue.value
     : await PendingCallDeduplication({
-        pendingCalls: i,
+        pendingCalls: map,
         key: cacheKey,
         fn: async () => {
-          let e = await a();
+          let value = await fn();
           await handleCacheKeyCacheGroup({
             cacheKey,
             cacheGroup,
             expireInSeconds,
-            value: e,
+            value: value,
           });
-          return e;
+          return value;
         },
       });
 }

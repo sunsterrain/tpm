@@ -1,7 +1,7 @@
 import "../AttachmentContentBuilders.jsx";
 import { uuidv4 } from "../../state/UuidUtilities.jsx";
 export const handleNameType2 = ({
-  id: t,
+  id: id,
   name,
   type,
   size,
@@ -11,7 +11,7 @@ export const handleNameType2 = ({
   height,
   includeFullText,
 }) => ({
-  id: t || uuidv4(),
+  id: id || uuidv4(),
   type: "tm_image_file",
   includeFullText,
   text: `[Image Attachment: ${name} (${type})]`,

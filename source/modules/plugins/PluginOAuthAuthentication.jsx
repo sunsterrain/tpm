@@ -19,14 +19,14 @@ let useOAuthStateStore = LocalState("useOAuthStateStore");
 let usePluginOAuthTokens = LocalState("usePluginOAuthTokens");
 let useUserPluginSettings = LocalState("useUserPluginSettings");
 import { PluginUserSettingEntriesView } from "./PluginOAuthAuthenticationParts/PluginUserSettingEntriesView.jsx";
-let j = {
+let messageLkE00_ = {
   id: "lkE00_",
 };
 import { PluginUUIDOnAuthenticatedView } from "./PluginOAuthAuthenticationParts/PluginUUIDOnAuthenticatedView.jsx";
 let useUserPluginSettings2 = LocalState("useUserPluginSettings");
 function PluginOAuthAuthentication({ plugin, onAuthenticated }) {
   let [userPluginSettings2] = useUserPluginSettings2({}),
-    r = userPluginSettings2?.[plugin.id] || {};
+    userSettingEntries = userPluginSettings2?.[plugin.id] || {};
   return "AUTH_TYPE_OAUTH" === plugin.authenticationType ? (
     plugin.isServerPlugin ? (
       <PluginUUIDOnAuthenticatedView
@@ -36,7 +36,7 @@ function PluginOAuthAuthentication({ plugin, onAuthenticated }) {
     ) : (
       <PluginUserSettingEntriesView
         plugin={plugin}
-        userSettingEntries={r}
+        userSettingEntries={userSettingEntries}
         onAuthenticated={onAuthenticated}
       />
     )
@@ -49,6 +49,6 @@ export {
   useUserPluginSettings,
   UuidUtilitiesApi,
   ChatUtilitiesApi,
-  j,
+  messageLkE00_,
 };
 export { PluginOAuthAuthentication };

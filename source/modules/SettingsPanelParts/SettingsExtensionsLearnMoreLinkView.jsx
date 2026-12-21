@@ -4,133 +4,133 @@ import { useExtensionURLs } from "../SettingsPanel.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
+import { SettingsExtensionsLearnMoreLink } from "../components/links/SettingsExtensionsLearnMoreLink.jsx";
+import { SettingsExtensionsUrlInput } from "../components/forms/SettingsExtensionsUrlInput.jsx";
+import { PrimaryButtonSmall } from "../components/buttons/PrimaryButtons.jsx";
+import { SettingsExtensionsRestartButton } from "../components/buttons/SettingsExtensionsRestartButton.jsx";
+import { SettingsExtensionsItem } from "../components/layout/SettingsExtensionsItem.jsx";
 export function SettingsExtensionsLearnMoreLinkView() {
   let [extensionURLs, setExtensionURLs] = useExtensionURLs([]),
-    [i, n] = React.useState(""),
-    [r, d] = React.useState(""),
-    [o, c] = React.useState(false),
-    [u, x] = React.useState(false);
+    [value, setValue] = React.useState(""),
+    [text, setText] = React.useState(""),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [flag, setFlag] = React.useState(false);
   return (
     <div className={""}>
       <div className="text-xs">
         <Trans id="K8lalb" />
-        <a
-          data-element-id="settings-extensions-learn-more-link"
+        <SettingsExtensionsLearnMoreLink
           href="https://docs.typingmind.com/typingmind-extensions"
-          className="text-blue-500 font-semibold text-blue-500 text-xs hover:underline ms-1"
           target="_blank"
           rel="noreferrer noopener"
         >
           <Trans id="8RknI_" />
-        </a>
+        </SettingsExtensionsLearnMoreLink>
       </div>
       <div className="text-xs text-orange-500">
         <Trans id="2T68PV" />
       </div>
       <div className="flex items-stretch justify-center gap-2 my-2">
-        <input
-          data-element-id="settings-extensions-url-input"
+        <SettingsExtensionsUrlInput
           type="text"
-          value={i}
-          onChange={(e) => n(e.target.value)}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
           placeholder={i18n._({
             id: "rcyeIO",
           })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700  disabled:text-gray-500 w-full"
         />
-        <button
+        <PrimaryButtonSmall
           data-element-id="settings-extensions-install-button"
           onClick={function () {
-            let t;
-            if ("" === i.trim())
-              d(
+            let value2;
+            if ("" === value.trim())
+              setText(
                 i18n._({
                   id: "9Rz3G_",
                 }),
               );
-            else if (extensionURLs.includes(i))
-              d(
+            else if (extensionURLs.includes(value))
+              setText(
                 i18n._({
                   id: "Mwh_zr",
                 }),
               );
             else {
-              c(true);
-              (t = document.createElement("script")).setAttribute(
+              setIsDisabled(true);
+              (value2 = document.createElement("script")).setAttribute(
                 "type",
                 "text/javascript",
               );
-              t.src = i;
-              t.onload = () => {
-                setExtensionURLs([...extensionURLs, i]);
-                x(true);
-                n("");
-                c(false);
-                d("");
-                document.head.removeChild(t);
-                t.onload = () => {};
+              value2.src = value;
+              value2.onload = () => {
+                setExtensionURLs([...extensionURLs, value]);
+                setFlag(true);
+                setValue("");
+                setIsDisabled(false);
+                setText("");
+                document.head.removeChild(value2);
+                value2.onload = () => {};
               };
-              t.onerror = (e) => {
-                console.error(`Failed to load extension: ${i}`);
-                d(
+              value2.onerror = (value3) => {
+                console.error(`Failed to load extension: ${value}`);
+                setText(
                   i18n._({
                     id: "0aIV5B",
                     values: {
-                      url: i,
+                      url: value,
                     },
                   }),
                 );
-                c(false);
-                document.head.removeChild(t);
-                t.onerror = () => {};
+                setIsDisabled(false);
+                document.head.removeChild(value2);
+                value2.onerror = () => {};
               };
-              document.head.appendChild(t);
+              document.head.appendChild(value2);
             }
           }}
-          className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
-          disabled={o}
+          disabled={isDisabled}
         >
-          {o ? <LoadingSpinner /> : null}
+          {isDisabled ? <LoadingSpinner /> : null}
           <span>
             <Trans id="TKQ7K-" />
           </span>
-        </button>
+        </PrimaryButtonSmall>
       </div>
-      {u ? (
+      {flag ? (
         <div className="text-xs text-orange-500">
           <Trans id="ZbQrfp" />{" "}
-          <button
-            data-element-id="settings-extensions-restart-button"
-            className="text-blue-500 hover:underline font-semibold text-xs"
+          <SettingsExtensionsRestartButton
             onClick={() => {
               window.location.reload();
             }}
           >
             <Trans id="u6QeR6" />
-          </button>
+          </SettingsExtensionsRestartButton>
         </div>
       ) : null}
-      {r && <p className="text-red-500 text-xs mt-2">{r}</p>}
+      {text && <p className="text-red-500 text-xs mt-2">{text}</p>}
       <div className="my-2">
-        {extensionURLs.map((a, i) => (
-          <div
-            data-element-id="settings-extensions-item"
-            data-element-key={a}
-            className="mt-1 w-full p-2 bg-gray-100 dark:bg-zinc-800 rounded-md flex items-center justify-center gap-2"
-            key={a}
+        {extensionURLs.map((extensionURL, index) => (
+          <SettingsExtensionsItem
+            data-element-key={extensionURL}
+            key={extensionURL}
           >
-            <div className="w-full break-all">{a}</div>
+            <div className="w-full break-all">{extensionURL}</div>
             <ConfirmationButton
               data-element-id="settings-extensions-uninstall-button"
               onConfirmed={() => {
-                setExtensionURLs(extensionURLs.filter((e) => e !== a));
-                x(true);
+                setExtensionURLs(
+                  extensionURLs.filter(
+                    (extensionURL2) => extensionURL2 !== extensionURL,
+                  ),
+                );
+                setFlag(true);
               }}
               className="text-red-500 font-semibold hover:underline"
             >
               <Trans id="fo0VXg" />
             </ConfirmationButton>
-          </div>
+          </SettingsExtensionsItem>
         ))}
       </div>
     </div>

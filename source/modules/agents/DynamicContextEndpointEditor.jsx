@@ -41,6 +41,7 @@ let endpointMethodOptions = [
   },
 ];
 import { EndpointList } from "./DynamicContextEndpointEditorParts/EndpointList.jsx";
+import { Stack4 } from "../components/layout/Stack.jsx";
 function DynamicContextEndpointEditor({
   dynamicContextEndpoints,
   setDynamicContextEndpoints,
@@ -52,9 +53,9 @@ function DynamicContextEndpointEditor({
   defaultSource = "http",
   additionalVariables,
 }) {
-  let x = useChatRuntimeContext(),
-    h = async ({ endpoint, variables }) => {
-      let a = await fetch("/api/hosted/dynamic-context-endpoint-test", {
+  let chatRuntimeContext = useChatRuntimeContext(),
+    helper = async ({ endpoint, variables }) => {
+      let response = await fetch("/api/hosted/dynamic-context-endpoint-test", {
           method: "POST",
           body: JSON.stringify({
             endpoint,
@@ -64,9 +65,9 @@ function DynamicContextEndpointEditor({
             "Content-Type": "application/json",
           },
         }),
-        s = await a.text();
-      if (!a.ok) throw Error(s);
-      return s;
+        text = await response.text();
+      if (!response.ok) throw Error(text);
+      return text;
     };
   return (
     <div>
@@ -79,7 +80,7 @@ function DynamicContextEndpointEditor({
             rel="noreferrer"
             className={INLINE_LINK_CLASS}
             href={
-              x?.serverHostConfig?.links?.docsDynamicContext ||
+              chatRuntimeContext?.serverHostConfig?.links?.docsDynamicContext ||
               "/guides/dynamic-context"
             }
           >
@@ -87,31 +88,39 @@ function DynamicContextEndpointEditor({
           </a>
         </div>
       )}
-      <div className="space-y-4">
-        {dynamicContextEndpoints.map((e) => (
+      <Stack4>
+        {dynamicContextEndpoints.map((dynamicContextEndpoint) => (
           <EndpointList
-            endpoint={e}
+            endpoint={dynamicContextEndpoint}
             onDelete={() => {
-              setDynamicContextEndpoints((t) => t.filter((t) => t.id !== e.id));
+              setDynamicContextEndpoints((previousDynamicContextEndpoints) =>
+                previousDynamicContextEndpoints.filter(
+                  (previousDynamicContextEndpoint) =>
+                    previousDynamicContextEndpoint.id !==
+                    dynamicContextEndpoint.id,
+                ),
+              );
             }}
             hasUserIDVariable={isOrgAdmin}
             hasCharacterIDVariable={hasCharacterIDVariable}
-            testFunction={isOrgAdmin ? h : handleEndpointVariables}
-            onFieldChange={(t, a) => {
-              setDynamicContextEndpoints((s) =>
-                s.map((s) =>
-                  s.id === e.id
-                    ? {
-                        ...s,
-                        [t]: a,
-                      }
-                    : s,
+            testFunction={isOrgAdmin ? helper : handleEndpointVariables}
+            onFieldChange={(event, value) => {
+              setDynamicContextEndpoints((previousDynamicContextEndpoints) =>
+                previousDynamicContextEndpoints.map(
+                  (previousDynamicContextEndpoint) =>
+                    previousDynamicContextEndpoint.id ===
+                    dynamicContextEndpoint.id
+                      ? {
+                          ...previousDynamicContextEndpoint,
+                          [event]: value,
+                        }
+                      : previousDynamicContextEndpoint,
                 ),
               );
             }}
             disabled={disabled || readOnly}
             additionalVariables={additionalVariables}
-            key={e.id}
+            key={dynamicContextEndpoint.id}
           />
         ))}
         <div>
@@ -121,18 +130,20 @@ function DynamicContextEndpointEditor({
               data-element-id="dynamic-context-add-endpoint-button"
               type="button"
               onClick={() => {
-                setDynamicContextEndpoints((e) => [
-                  ...e,
-                  {
-                    id: uuidv4(),
-                    name: "",
-                    url: "",
-                    source: defaultSource,
-                    method: "GET",
-                    cacheRefreshPolicy: "REFRESH_NEVER",
-                    cacheDurationHours: 1,
-                  },
-                ]);
+                setDynamicContextEndpoints(
+                  (previousDynamicContextEndpoints) => [
+                    ...previousDynamicContextEndpoints,
+                    {
+                      id: uuidv4(),
+                      name: "",
+                      url: "",
+                      source: defaultSource,
+                      method: "GET",
+                      cacheRefreshPolicy: "REFRESH_NEVER",
+                      cacheDurationHours: 1,
+                    },
+                  ],
+                );
               }}
               className={JoinClassNames(
                 LINK_BUTTON_CLASS,
@@ -151,11 +162,11 @@ function DynamicContextEndpointEditor({
             </div>
           )}
         </div>
-      </div>
+      </Stack4>
     </div>
   );
 }
-function ArrowRightIcon(e) {
+function ArrowRightIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -182,9 +193,9 @@ function ArrowRightIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function ChevronDownIcon(e) {
+function ChevronDownIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -204,9 +215,9 @@ function ChevronDownIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function CodeBracketsIcon(e) {
+function CodeBracketsIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -233,9 +244,9 @@ function CodeBracketsIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function JsonFileIcon(e) {
+function JsonFileIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -276,9 +287,9 @@ function JsonFileIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function LinkIcon(e) {
+function LinkIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -305,7 +316,7 @@ function LinkIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 export { PrefixedSelectApi, endpointMethodOptions, LoadingSpinnerApi };
 export { DynamicContextEndpointEditor };

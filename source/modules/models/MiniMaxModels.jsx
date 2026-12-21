@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = [
+  exports = options.exports;
+options.exports = [
   {
     id: "minimax/MiniMax-M3.1-Flash",
     providerID: "minimax",
@@ -275,5 +275,5 @@ t.exports = [
     maxOutputTokens: 131072,
   },
 ];
-const MiniMaxModels = t.exports;
+const MiniMaxModels = options.exports;
 export { MiniMaxModels as default };

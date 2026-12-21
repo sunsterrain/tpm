@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/XaiModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const XaiModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const XaiModels = options.exports;
 export { XaiModels as default };

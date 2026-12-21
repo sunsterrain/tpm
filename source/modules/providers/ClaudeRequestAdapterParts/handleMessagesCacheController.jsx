@@ -22,21 +22,21 @@ export const handleMessagesCacheController = async ({
 }) =>
   (
     await Promise.all(
-      messages.map(async (o, d) => {
-        if ("assistant" === o.role) {
-          let u = {
+      messages.map(async (message, index) => {
+        if ("assistant" === message.role) {
+          let options = {
               role: "model",
               parts: [],
             },
-            c =
-              !!Array.isArray(o.content) &&
-              o.content.some((o) => "tm_image_file" === o.type),
-            p = Array.isArray(o.content)
+            isMissing =
+              !!Array.isArray(message.content) &&
+              message.content.some((item) => "tm_image_file" === item.type),
+            items2 = Array.isArray(message.content)
               ? await Promise.all(
-                  o.content.map(async (u) => {
-                    if (u.image_url?.url) {
+                  message.content.map(async (item) => {
+                    if (item.image_url?.url) {
                       let { mimeType, data } = Base64DataUrlParser(
-                        u.image_url.url,
+                        item.image_url.url,
                       );
                       return {
                         type: "inlineData",
@@ -48,41 +48,41 @@ export const handleMessagesCacheController = async ({
                         },
                       };
                     }
-                    if (["tm_image_file"].includes(u.type)) {
-                      let { base64 } = await parseAttachmentWithCache(u, {
+                    if (["tm_image_file"].includes(item.type)) {
+                      let { base64 } = await parseAttachmentWithCache(item, {
                           cacheController,
                           blobStorageController,
                         }),
                         { data, mimeType } = Base64DataUrlParser(base64),
-                        m = await resolveMetaBlobText(
-                          u.metadata?.thoughtSignature,
-                          o.metaBlobs,
+                        metaBlobText = await resolveMetaBlobText(
+                          item.metadata?.thoughtSignature,
+                          message.metaBlobs,
                           {
                             cacheController,
                             blobStorageController,
                           },
                         );
                       return {
-                        id: u.id,
+                        id: item.id,
                         type: "inlineData",
                         part: {
                           inlineData: {
                             mimeType,
                             data,
                           },
-                          ...(m
+                          ...(metaBlobText
                             ? {
-                                thoughtSignature: m,
+                                thoughtSignature: metaBlobText,
                               }
                             : {}),
                         },
                       };
                     }
                     if (
-                      u.type === PROVIDER_TOOL_CALL_TYPE ||
-                      u.type === PROVIDER_TOOL_CALL_RESULT_TYPE
+                      item.type === PROVIDER_TOOL_CALL_TYPE ||
+                      item.type === PROVIDER_TOOL_CALL_RESULT_TYPE
                     ) {
-                      let c = (({ block }) =>
+                      let value = (({ block }) =>
                         block
                           ? block.type === PROVIDER_TOOL_CALL_TYPE &&
                             block.name ===
@@ -94,118 +94,120 @@ export const handleMessagesCacheController = async ({
                               ? block.originalResult
                               : null
                           : null)({
-                        block: u,
+                        block: item,
                       });
-                      if (!c) return null;
-                      let d = await resolveMetaBlobText(
-                        u.thoughtSignature,
-                        o.metaBlobs,
+                      if (!value) return null;
+                      let metaBlobText = await resolveMetaBlobText(
+                        item.thoughtSignature,
+                        message.metaBlobs,
                         {
                           cacheController,
                           blobStorageController,
                         },
                       );
                       return {
-                        id: u.id || u.callID,
+                        id: item.id || item.callID,
                         type:
-                          u.type === PROVIDER_TOOL_CALL_TYPE
+                          item.type === PROVIDER_TOOL_CALL_TYPE
                             ? "executableCode"
                             : "codeExecutionResult",
                         part: {
-                          ...c,
-                          ...(d
+                          ...value,
+                          ...(metaBlobText
                             ? {
-                                thoughtSignature: d,
+                                thoughtSignature: metaBlobText,
                               }
                             : {}),
                         },
                       };
                     }
-                    if (!u.text || (c && !u.thoughtSignature)) return null;
-                    let d = await resolveMetaBlobText(
-                      u.thoughtSignature,
-                      o.metaBlobs,
+                    if (!item.text || (isMissing && !item.thoughtSignature))
+                      return null;
+                    let metaBlobText2 = await resolveMetaBlobText(
+                      item.thoughtSignature,
+                      message.metaBlobs,
                       {
                         cacheController,
                         blobStorageController,
                       },
                     );
                     return {
-                      id: u.id,
+                      id: item.id,
                       type: "text",
                       part: {
-                        text: u.text,
-                        ...(d
+                        text: item.text,
+                        ...(metaBlobText2
                           ? {
-                              thoughtSignature: d,
+                              thoughtSignature: metaBlobText2,
                             }
                           : {}),
                       },
                     };
                   }),
                 )
-              : o.content
+              : message.content
                 ? [
                     {
                       part: {
-                        text: o.content,
+                        text: message.content,
                       },
                     },
                   ]
                 : [],
-            m = await Promise.all(
-              (o.otherGeminiOutputs || []).map(async (u) => {
-                let { id: c, ...d } = u,
-                  p = await resolveMetaBlobText(
-                    d.thoughtSignature,
-                    o.metaBlobs,
+            items3 = await Promise.all(
+              (message.otherGeminiOutputs || []).map(async (item) => {
+                let { id: id, ...record } = item,
+                  metaBlobText = await resolveMetaBlobText(
+                    record.thoughtSignature,
+                    message.metaBlobs,
                     {
                       cacheController,
                       blobStorageController,
                     },
                   );
                 return {
-                  id: c,
-                  type: d.toolCall
+                  id: id,
+                  type: record.toolCall
                     ? "toolCall"
-                    : d.toolResponse
+                    : record.toolResponse
                       ? "toolResponse"
-                      : Object.keys(d).find((o) => "thoughtSignature" !== o) ||
-                        "unknown",
+                      : Object.keys(record).find(
+                          (item2) => "thoughtSignature" !== item2,
+                        ) || "unknown",
                   part: {
-                    ...d,
-                    ...(p
+                    ...record,
+                    ...(metaBlobText
                       ? {
-                          thoughtSignature: p,
+                          thoughtSignature: metaBlobText,
                         }
                       : {}),
                   },
                 };
               }),
             ),
-            h = o.tool_calls || [],
-            g = h?.length
+            tool_calls = message.tool_calls || [],
+            items4 = tool_calls?.length
               ? await Promise.all(
-                  h.map(async (u) => {
-                    let c = await resolveMetaBlobText(
-                      u.thoughtSignature,
-                      o.metaBlobs,
+                  tool_calls.map(async (tool_call) => {
+                    let metaBlobText = await resolveMetaBlobText(
+                      tool_call.thoughtSignature,
+                      message.metaBlobs,
                       {
                         cacheController,
                         blobStorageController,
                       },
                     );
                     return {
-                      id: u.id,
+                      id: tool_call.id,
                       type: "functionCall",
                       part: {
                         functionCall: {
-                          name: u.function.name,
-                          args: JSON.parse(u.function.arguments),
+                          name: tool_call.function.name,
+                          args: JSON.parse(tool_call.function.arguments),
                         },
-                        ...(c
+                        ...(metaBlobText
                           ? {
-                              thoughtSignature: c,
+                              thoughtSignature: metaBlobText,
                             }
                           : {}),
                       },
@@ -213,44 +215,49 @@ export const handleMessagesCacheController = async ({
                   }),
                 )
               : [],
-            f = (({ items, geminiOutputOrder }) => {
+            mapped = (({ items, geminiOutputOrder }) => {
               if (
                 !Array.isArray(geminiOutputOrder) ||
                 !geminiOutputOrder.length
               )
                 return items;
-              let l = new Map();
-              geminiOutputOrder.forEach((o, s) => {
-                let u = o?.id && o?.type ? `${o.type}:${o.id}` : null;
-                u && !l.has(u) && l.set(u, s);
-                o?.id && !l.has(o.id) && l.set(o.id, s);
+              let map = new Map();
+              geminiOutputOrder.forEach((item, index2) => {
+                let text =
+                  item?.id && item?.type ? `${item.type}:${item.id}` : null;
+                text && !map.has(text) && map.set(text, index2);
+                item?.id && !map.has(item.id) && map.set(item.id, index2);
               });
               return [...items].sort(
-                (o, s) =>
-                  (l.get(`${o.type}:${o.id}`) ?? l.get(o.id) ?? 1 / 0) -
-                  (l.get(`${s.type}:${s.id}`) ?? l.get(s.id) ?? 1 / 0),
+                (left, right) =>
+                  (map.get(`${left.type}:${left.id}`) ??
+                    map.get(left.id) ??
+                    1 / 0) -
+                  (map.get(`${right.type}:${right.id}`) ??
+                    map.get(right.id) ??
+                    1 / 0),
               );
             })({
               items: [
-                ...p.filter(Boolean),
-                ...m.filter(Boolean),
-                ...g.filter(Boolean),
+                ...items2.filter(Boolean),
+                ...items3.filter(Boolean),
+                ...items4.filter(Boolean),
               ],
-              geminiOutputOrder: o.geminiOutputOrder,
-            }).map((o) => o.part),
-            y = "length" === o.finish,
-            _ = 0 === f.length;
-          u.parts.push(
-            ...(y && _
+              geminiOutputOrder: message.geminiOutputOrder,
+            }).map((item) => item.part),
+            matches = "length" === message.finish,
+            _ = 0 === mapped.length;
+          options.parts.push(
+            ...(matches && _
               ? await handleMessageCacheController({
-                  message: o,
+                  message: message,
                   cacheController,
                   blobStorageController,
                 })
-              : f),
+              : mapped),
           );
           return [
-            0 === d && {
+            0 === index && {
               role: "user",
               parts: [
                 {
@@ -258,24 +265,24 @@ export const handleMessagesCacheController = async ({
                 },
               ],
             },
-            u,
+            options,
           ].filter(Boolean);
         }
-        let p = [
+        let items5 = [
           {
-            text: o.content,
+            text: message.content,
           },
         ];
-        ["user", "tool"].includes(o.role) &&
-          Array.isArray(o.content) &&
-          (p = (
+        ["user", "tool"].includes(message.role) &&
+          Array.isArray(message.content) &&
+          (items5 = (
             await Promise.all(
-              o.content.map(async (d) => {
-                if ("image_url" === d.type && d.image_url?.url) {
-                  let o = d.image_url.url;
-                  o?.startsWith("data:image") ||
-                    (o = await fetchResourceBlob(d.image_url?.url));
-                  let { mimeType, data } = Base64DataUrlParser(o);
+              message.content.map(async (item) => {
+                if ("image_url" === item.type && item.image_url?.url) {
+                  let url = item.image_url.url;
+                  url?.startsWith("data:image") ||
+                    (url = await fetchResourceBlob(item.image_url?.url));
+                  let { mimeType, data } = Base64DataUrlParser(url);
                   return {
                     inlineData: {
                       mimeType,
@@ -285,21 +292,21 @@ export const handleMessagesCacheController = async ({
                 }
                 if (
                   ["tm_image_file", "tm_text_file", "tm_blob_file"].includes(
-                    d.type,
+                    item.type,
                   )
                 ) {
-                  let p =
+                  let matches =
                       pdfSupported &&
-                      ("user" === o.role ||
+                      ("user" === message.role ||
                         multimodalFunctionResponseSupported) &&
-                      d.metadata?.fileFormat === "pdf" &&
-                      d.metadata?.size <= 0x5000000,
-                    { text, base64 } = await parseAttachmentWithCache(d, {
-                      rawPDF: p,
+                      item.metadata?.fileFormat === "pdf" &&
+                      item.metadata?.size <= 0x5000000,
+                    { text, base64 } = await parseAttachmentWithCache(item, {
+                      rawPDF: matches,
                       cacheController,
                       blobStorageController,
                     });
-                  if (p && base64)
+                  if (matches && base64)
                     return {
                       inline_data: {
                         mime_type: "application/pdf",
@@ -315,7 +322,9 @@ export const handleMessagesCacheController = async ({
                     };
                   let { data, mimeType } = Base64DataUrlParser(base64);
                   return documentMimeTypes.has(mimeType) ||
-                    mediaMimePrefixes.some((o) => mimeType.startsWith(o))
+                    mediaMimePrefixes.some((mediaMimePrefixe) =>
+                      mimeType.startsWith(mediaMimePrefixe),
+                    )
                     ? {
                         inlineData: {
                           mimeType,
@@ -323,36 +332,40 @@ export const handleMessagesCacheController = async ({
                         },
                       }
                     : {
-                        text: formatAttachmentDescription(d),
+                        text: formatAttachmentDescription(item),
                       };
                 }
                 return {
-                  text: d.text,
+                  text: item.text,
                 };
               }),
             )
-          ).filter((o) => "string" != typeof o.text || "" !== o.text.trim()));
-        if ("tool" === o.role) {
-          let s = multimodalFunctionResponseSupported
-            ? p.filter((o) => o.inlineData || o.inline_data)
+          ).filter(
+            (item) => "string" != typeof item.text || "" !== item.text.trim(),
+          ));
+        if ("tool" === message.role) {
+          let items = multimodalFunctionResponseSupported
+            ? items5.filter((item) => item.inlineData || item.inline_data)
             : [];
           return {
             role: "user",
             parts: [
               {
                 functionResponse: {
-                  name: o.name,
+                  name: message.name,
                   response: {
-                    name: o.name,
-                    content: p.filter((o) => !s.includes(o)),
+                    name: message.name,
+                    content: items5.filter((item) => !items.includes(item)),
                   },
-                  ...(s.length
+                  ...(items.length
                     ? {
-                        parts: s.map((o) => ({
+                        parts: items.map((item) => ({
                           inlineData: {
                             mimeType:
-                              o.inlineData?.mimeType ?? o.inline_data.mime_type,
-                            data: o.inlineData?.data ?? o.inline_data.data,
+                              item.inlineData?.mimeType ??
+                              item.inline_data.mime_type,
+                            data:
+                              item.inlineData?.data ?? item.inline_data.data,
                           },
                         })),
                       }
@@ -364,15 +377,16 @@ export const handleMessagesCacheController = async ({
         }
         return {
           role: "user",
-          parts: p,
+          parts: items5,
         };
       }),
     )
   )
     .flat()
-    .map((o, s, l) =>
-      o.parts[0]?.functionResponse && l[s + 1]?.parts[0]?.functionResponse
-        ? (l[s + 1].parts.push(...o.parts), null)
-        : o,
+    .map((item, index, list) =>
+      item.parts[0]?.functionResponse &&
+      list[index + 1]?.parts[0]?.functionResponse
+        ? (list[index + 1].parts.push(...item.parts), null)
+        : item,
     )
     .filter(Boolean);

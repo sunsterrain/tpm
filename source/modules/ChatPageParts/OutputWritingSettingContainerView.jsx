@@ -1,44 +1,40 @@
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Column1Y } from "../components/layout/Column.jsx";
+import { OutputWritingSettingTitle } from "../components/forms/OutputWritingSettingTitle.jsx";
+import { OrangeDot } from "../components/surfaces/Dots.jsx";
+import { LinkButtonSmall } from "../components/buttons/TextButtons.jsx";
+import { RoundedSelect } from "../components/forms/Selects.jsx";
 export function OutputWritingSettingContainerView({
   outputStyle,
   setOutputStyle,
 }) {
   return (
-    <div
-      data-element-id="output-writing-setting-container"
-      className="flex flex-col gap-y-1"
-    >
-      <label
-        data-element-id="output-writing-setting-title"
-        htmlFor="name"
-        className="text-slate-900 dark:text-white text-base font-semibold leading-normal flex items-center justify-start gap-2"
-      >
+    <Column1Y data-element-id="output-writing-setting-container">
+      <OutputWritingSettingTitle htmlFor="name">
         <span>
           <Trans id="R2ZXpR" />
         </span>
         {"" !== outputStyle ? (
           <ReactJsxRuntime.Fragment>
-            <span className="bg-orange-500 w-2 h-2 rounded-full inline-block" />
-            <button
+            <OrangeDot />
+            <LinkButtonSmall
               data-element-id="output-writing-setting-reset-button"
               onClick={() => {
                 setOutputStyle("");
               }}
-              className="text-blue-500 font-semibold hover:underline text-sm"
             >
               <Trans id="OfhWJH" />
-            </button>
+            </LinkButtonSmall>
           </ReactJsxRuntime.Fragment>
         ) : null}
-      </label>
-      <select
+      </OutputWritingSettingTitle>
+      <RoundedSelect
         data-element-id="output-writing-setting-options"
         value={outputStyle}
-        onChange={(e) => {
-          setOutputStyle(e.target.value);
+        onChange={(event) => {
+          setOutputStyle(event.target.value);
         }}
-        className="dark:bg-slate-950 focus:outline-blue-600 focus:outline-offset-0 text-slate-900 dark:text-white text-base font-normal leading-normal py-2 ps-4 pe-2 bg-slate-100 rounded-xl border-0"
       >
         <option value={""}>
           <Trans id="ovBPCi" />
@@ -100,7 +96,7 @@ export function OutputWritingSettingContainerView({
         <option value="Technical">
           <Trans id="wanXT9" />
         </option>
-      </select>
-    </div>
+      </RoundedSelect>
+    </Column1Y>
   );
 }

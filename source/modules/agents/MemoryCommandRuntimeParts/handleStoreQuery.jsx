@@ -7,43 +7,43 @@ export const handleStoreQuery = ({
   scopes,
   limit = DEFAULT_MEMORY_QUERY_LIMIT,
 }) => {
-  let s = String(query || "").trim();
-  if (!s) return [];
-  let a = f({
+  let trimmed = String(query || "").trim();
+  if (!trimmed) return [];
+  let items = f({
     store,
     scopes,
   });
-  scope && (a = a.filter((e) => e.scope === scope));
-  let l = s.toLowerCase(),
-    d = [];
-  for (let e of a) {
-    let { title, description } = c(e),
-      detail = e.detail;
+  scope && (items = items.filter((item) => item.scope === scope));
+  let lowerCased = trimmed.toLowerCase(),
+    items2 = [];
+  for (let item of items) {
+    let { title, description } = c(item),
+      detail = item.detail;
     if (
       !`${title}
 ${detail}`
         .toLowerCase()
-        .includes(l)
+        .includes(lowerCased)
     )
       continue;
-    let i = detail.toLowerCase().includes(l),
-      a = handleTextQuery({
-        text: i ? detail : title,
-        query: s,
+    let value = detail.toLowerCase().includes(lowerCased),
+      handleTextQueryResult = handleTextQuery({
+        text: value ? detail : title,
+        query: trimmed,
       });
-    d.push({
-      id: e.id,
+    items2.push({
+      id: item.id,
       title,
       description,
-      scope: e.scope,
-      ...(i
+      scope: item.scope,
+      ...(value
         ? {
-            line: a.line,
+            line: handleTextQueryResult.line,
           }
         : {}),
-      snippet: i ? a.snippet : title,
+      snippet: value ? handleTextQueryResult.snippet : title,
     });
-    if (d.length >= limit) break;
+    if (items2.length >= limit) break;
   }
-  return d;
+  return items2;
 };

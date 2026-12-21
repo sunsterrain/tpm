@@ -17,26 +17,26 @@ export function TeamPromotionPanelView() {
         </div>
         <div className="relative flex-1 w-full overflow-hidden marquee-mask">
           <div className="flex marquee-track">
-            {trustedBrandLogos.map((e, s) => (
+            {trustedBrandLogos.map((trustedBrandLogo, index) => (
               <div
                 className="shrink-0 flex items-center justify-center px-5 md:px-8"
-                key={`a-${s}`}
+                key={`a-${index}`}
               >
                 <SpriteImage
-                  src={e.src}
-                  alt={e.name}
+                  src={trustedBrandLogo.src}
+                  alt={trustedBrandLogo.name}
                   className="block h-7 md:h-14 aspect-[1080/470] brightness-0 invert"
                 />
               </div>
             ))}
-            {trustedBrandLogos.map((e, s) => (
+            {trustedBrandLogos.map((trustedBrandLogo, index) => (
               <div
                 className="shrink-0 flex items-center justify-center px-5 md:px-8"
-                key={`b-${s}`}
+                key={`b-${index}`}
               >
                 <SpriteImage
-                  src={e.src}
-                  alt={e.name}
+                  src={trustedBrandLogo.src}
+                  alt={trustedBrandLogo.name}
                   className="block h-7 md:h-14 aspect-[1080/470] brightness-0 invert"
                 />
               </div>

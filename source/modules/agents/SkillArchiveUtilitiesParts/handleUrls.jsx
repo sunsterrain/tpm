@@ -3,27 +3,30 @@ import { resolveApiOrigin } from "../../ChatUtilities.jsx";
 import JsCookieJsCookie from "js-cookie";
 import { i18n } from "@lingui/core";
 export const handleUrls = async ({ urls }) => {
-  let t,
-    r = Array.isArray(urls) ? urls : [urls];
-  if (0 === r.length) throw Error("At least one GitHub URL is required.");
-  let n =
+  let fetchResult,
+    list = Array.isArray(urls) ? urls : [urls];
+  if (0 === list.length) throw Error("At least one GitHub URL is required.");
+  let value =
     JsCookieJsCookie.get("typingmindcloud_token") ||
     JsCookieJsCookie.get("org_token");
   try {
-    t = await fetch(`${resolveApiOrigin()}/api/cloud/skills/from-github`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(n
-          ? {
-              Authorization: `Bearer ${n}`,
-            }
-          : {}),
+    fetchResult = await fetch(
+      `${resolveApiOrigin()}/api/cloud/skills/from-github`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(value
+            ? {
+                Authorization: `Bearer ${value}`,
+              }
+            : {}),
+        },
+        body: JSON.stringify({
+          urls: list,
+        }),
       },
-      body: JSON.stringify({
-        urls: r,
-      }),
-    });
+    );
   } catch (error) {
     throw Error(
       i18n._({
@@ -31,26 +34,26 @@ export const handleUrls = async ({ urls }) => {
       }),
     );
   }
-  if (401 === t.status) {
-    let e;
-    (e = Error(
+  if (401 === fetchResult.status) {
+    let ErrorResult;
+    (ErrorResult = Error(
       i18n._({
         id: "M5GKoe",
       }),
     )).code = k;
-    throw e;
+    throw ErrorResult;
   }
-  if (!t.ok)
+  if (!fetchResult.ok)
     throw Error(
       await readResponseUserMessage(
-        t,
+        fetchResult,
         i18n._({
           id: "TPr8U_",
           values: {
-            0: t.status,
+            0: fetchResult.status,
           },
         }),
       ),
     );
-  return await t.blob();
+  return await fetchResult.blob();
 };

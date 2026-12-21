@@ -13,100 +13,112 @@ import {
   EXPLANATION_ARG_KEY,
 } from "../state/ApplicationConstants.jsx";
 import { useLingui } from "@lingui/react";
+import { SemiboldText } from "../components/text/Text.jsx";
+import { ToolUseDetailsButton } from "../components/buttons/ToolUseDetailsButton.jsx";
+import { ToolUseErrorButton } from "../components/buttons/ToolUseErrorButton.jsx";
 export function ToolUseDetailsButtonView({
   toolCall,
   onToolCallClick,
   lookupPluginByCallParam,
   hasError = false,
 }) {
-  let { _: l } = useLingui(),
-    r = lookupPluginByCallParam?.(toolCall),
-    o = r?.id === ATTACHMENT_CMD_TYPE,
+  let { _: _ } = useLingui(),
+    plugin = lookupPluginByCallParam?.(toolCall),
+    matches = plugin?.id === ATTACHMENT_CMD_TYPE,
     { attachmentRegistry } = useAttachmentViewer(),
-    c = r ? getPluginFunctions(r) : [],
-    u = c.find((t) => t.id === toolCall.pluginFunctionID),
-    x = (() => {
-      let t = toolCall.function.arguments;
-      if (o)
+    items = plugin ? getPluginFunctions(plugin) : [],
+    found = items.find((item) => item.id === toolCall.pluginFunctionID),
+    value = (() => {
+      let arguments2 = toolCall.function.arguments;
+      if (matches)
         return describeAttachmentCommand({
-          args: t,
+          args: arguments2,
           attachmentRegistry,
         });
-      let n = (u || c[0])?.openaiSpec?.parameters,
-        s = tryParseJson(t),
-        a = resolveAttachmentParameters({
-          parameters: n,
-          params: s,
+      let parameters = (found || items[0])?.openaiSpec?.parameters,
+        tryParseJsonResult = tryParseJson(arguments2),
+        attachmentParameters = resolveAttachmentParameters({
+          parameters: parameters,
+          params: tryParseJsonResult,
           attachmentRegistry,
         });
       return handleArgsToolInfo({
-        args: a === s ? t : JSON.stringify(a),
-        toolInfo: r,
+        args:
+          attachmentParameters === tryParseJsonResult
+            ? arguments2
+            : JSON.stringify(attachmentParameters),
+        toolInfo: plugin,
       });
     })(),
-    p = c?.find(
-      (e) =>
-        "mcp" === e.implementationType || "mcp_http" === e.implementationType,
+    found2 = items?.find(
+      (value2) =>
+        "mcp" === value2.implementationType ||
+        "mcp_http" === value2.implementationType,
     ),
-    h = (() => {
-      let t = tryParseJson(toolCall?.function?.arguments) || {};
+    value3 = (() => {
+      let tryParseJsonResult =
+        tryParseJson(toolCall?.function?.arguments) || {};
       switch (
         toolCall?.function?.name === MEMORY_COMMAND_FUNCTION_ID
-          ? t.command
+          ? tryParseJsonResult.command
           : null
       ) {
         case MemoryCommandRuntimeSection5.c.HELP:
           return {
-            label: l({
+            label: _({
               id: "SYN37y",
             }),
           };
         case MemoryCommandRuntimeSection5.c.SEARCH:
           return {
-            label: l({
+            label: _({
               id: "mv_PQi",
             }),
-            detail: t.query,
+            detail: tryParseJsonResult.query,
           };
         case MemoryCommandRuntimeSection5.c.READ:
           return {
-            label: l({
+            label: _({
               id: "cnYVYR",
             }),
-            detail: t.from && t.to ? `${t.from}–${t.to}` : t.id,
+            detail:
+              tryParseJsonResult.from && tryParseJsonResult.to
+                ? `${tryParseJsonResult.from}–${tryParseJsonResult.to}`
+                : tryParseJsonResult.id,
           };
         case MemoryCommandRuntimeSection5.c.EDIT:
           return {
-            label: l({
+            label: _({
               id: "rcEKhP",
             }),
           };
         case MemoryCommandRuntimeSection5.c.ADD: {
-          let e = {
+          let result = {
             label:
               {
-                global: l({
+                global: _({
                   id: "nwGbSn",
                 }),
-                agent: l({
+                agent: _({
                   id: "a4bpal",
                 }),
-                project: l({
+                project: _({
                   id: "QfEW3D",
                 }),
-              }[t.scope] ||
-              l({
+              }[tryParseJsonResult.scope] ||
+              _({
                 id: "cl49g5",
               }),
           };
           try {
-            e.detail = getMemoryTitleAndDescription(t).title;
+            result.detail =
+              getMemoryTitleAndDescription(tryParseJsonResult).title;
           } catch {}
-          return e;
+          return result;
         }
         case MemoryCommandRuntimeSection5.c.DELETE:
           return {
-            label: l({
+            label: _({
               id: "6P13ja",
             }),
           };
@@ -114,59 +126,58 @@ export function ToolUseDetailsButtonView({
           return null;
       }
     })(),
-    f = tryParseJson(toolCall.function.arguments),
-    g = f?.task_description,
-    y = h ? h.detail : f?.[EXPLANATION_ARG_KEY] || x;
-  !h && "string" == typeof g && g.trim() && (y = g.trim());
+    tryParseJsonResult2 = tryParseJson(toolCall.function.arguments),
+    task_description = tryParseJsonResult2?.task_description,
+    detail = value3
+      ? value3.detail
+      : tryParseJsonResult2?.[EXPLANATION_ARG_KEY] || value;
+  !value3 &&
+    "string" == typeof task_description &&
+    task_description.trim() &&
+    (detail = task_description.trim());
   return (
     <div
       className="flex items-center justify-start gap-2 w-full"
       key={toolCall.id}
     >
       <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
-        <PluginIcon size="extra-small" plugin={r} />
+        <PluginIcon size="extra-small" plugin={plugin} />
       </div>
       <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full flex items-center justify-start gap-2">
-        {h ? (
-          <span className="font-semibold flex-none">{h.label}</span>
-        ) : o ? (
-          <span className="font-semibold">{r.title}</span>
+        {value3 ? (
+          <span className="font-semibold flex-none">{value3.label}</span>
+        ) : matches ? (
+          <SemiboldText>{plugin.title}</SemiboldText>
         ) : (
-          <button
-            data-element-id="tool-use-details-button"
-            onClick={onToolCallClick}
-            className="hover:underline cursor-pointer"
-          >
-            <span className="font-semibold">
-              {r?.title || toolCall.function?.name}
-            </span>
-            {c?.length > 1 && u ? (
-              <span className="ms-1">{u.name}</span>
-            ) : p ? (
+          <ToolUseDetailsButton onClick={onToolCallClick}>
+            <SemiboldText>
+              {plugin?.title || toolCall.function?.name}
+            </SemiboldText>
+            {items?.length > 1 && found ? (
+              <span className="ms-1">{found.name}</span>
+            ) : found2 ? (
               <span className="ms-1">
                 {toolCall.annotations?.title || toolCall.function.name}
               </span>
             ) : null}
-          </button>
+          </ToolUseDetailsButton>
         )}
         {hasError ? (
-          <button
-            data-element-id="tool-use-error-button"
+          <ToolUseErrorButton
             type="button"
             onClick={onToolCallClick}
-            aria-label={l({
+            aria-label={_({
               id: "8KfdG4",
             })}
             data-tooltip-id="global"
-            data-tooltip-content={l({
+            data-tooltip-content={_({
               id: "oegfSO",
             })}
-            className="shrink-0 text-red-500 hover:text-red-600 dark:text-red-400"
           >
             <AlertCircleIcon className="w-4 h-4" />
-          </button>
+          </ToolUseErrorButton>
         ) : null}
-        {y ? (
+        {detail ? (
           <span
             style={{
               fontFeatureSettings: "tnum",
@@ -174,7 +185,7 @@ export function ToolUseDetailsButtonView({
             }}
             className="italic truncate"
           >
-            {y}
+            {detail}
           </span>
         ) : null}
       </div>

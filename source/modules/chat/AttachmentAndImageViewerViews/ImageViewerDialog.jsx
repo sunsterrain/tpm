@@ -11,47 +11,48 @@ import {
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ChatUtilities.jsx";
+import { ScreenReaderOnly } from "../../components/text/Text.jsx";
 export function renderImageViewerDialog({
   show,
   onClose,
-  X,
-  Y,
-  d,
-  ee,
-  V,
-  Q,
-  N,
-  C,
+  X: X10,
+  Y: Y10,
+  d: callback,
+  ee: ee2,
+  V: V10,
+  Q: Q10,
+  N: N10,
+  C: C10,
   _,
-  et,
+  et: et2,
   WidthHeightView,
-  K,
+  K: K10,
   handleSrcName,
-  z,
+  z: value,
   name,
-  F,
+  F: F10,
   divRef,
-  q,
-  S,
-  er,
-  I,
+  q: callback2,
+  S: S10,
+  er: er2,
+  I: I10,
   imgRef,
-  R,
-  P,
-  J,
-  U,
-  v,
-  ea,
-  B,
+  R: R10,
+  P: P10,
+  J: J10,
+  U: U10,
+  v: callback3,
+  ea: ea2,
+  B: B10,
   alt,
-  $,
-  O,
+  $: $10,
+  O: O10,
   imageClassName,
-  H,
+  H: H10,
 }) {
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
-      <Dialog onClose={X} className="relative z-[90]">
+      <Dialog onClose={X10} className="relative z-[90]">
         <DialogPanel
           data-element-id="image-viewer-dialog"
           transition={true}
@@ -60,13 +61,13 @@ export function renderImageViewerDialog({
           <div className="flex shrink-0 items-center gap-2 px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:gap-3 sm:px-4">
             <DialogTitle
               className="min-w-0 flex-1 truncate px-1 text-sm font-medium"
-              title={Y}
+              title={Y10}
             >
-              {Y}
+              {Y10}
             </DialogTitle>
             <div
               role="group"
-              aria-label={d({
+              aria-label={callback({
                 id: "ACjxWW",
               })}
               className="flex shrink-0 items-center rounded-full bg-white/10 p-0.5"
@@ -74,38 +75,38 @@ export function renderImageViewerDialog({
               <button
                 data-element-id="image-viewer-zoom-out-button"
                 type="button"
-                onClick={() => ee(1 / 1.5)}
-                disabled={"loaded" !== V || !Q}
-                aria-label={d({
+                onClick={() => ee2(1 / 1.5)}
+                disabled={"loaded" !== V10 || !Q10}
+                aria-label={callback({
                   id: "FjkaiT",
                 })}
-                className={N}
+                className={N10}
               >
-                <MinusIcon className={C} />
+                <MinusIcon className={C10} />
               </button>
               <button
                 data-element-id="image-viewer-zoom-in-button"
                 type="button"
-                onClick={() => ee(1.5)}
-                disabled={"loaded" !== V || _.scale >= 8}
-                aria-label={d({
+                onClick={() => ee2(1.5)}
+                disabled={"loaded" !== V10 || _.scale >= 8}
+                aria-label={callback({
                   id: "AWOSPo",
                 })}
-                className={N}
+                className={N10}
               >
-                <PlusIcon className={C} />
+                <PlusIcon className={C10} />
               </button>
               <button
                 data-element-id="image-viewer-reset-zoom-button"
                 type="button"
-                onClick={et}
-                disabled={"loaded" !== V || !Q}
-                aria-label={d({
+                onClick={et2}
+                disabled={"loaded" !== V10 || !Q10}
+                aria-label={callback({
                   id: "1xdJD7",
                 })}
-                className={N}
+                className={N10}
               >
-                <WidthHeightView className={C} />
+                <WidthHeightView className={C10} />
               </button>
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -113,103 +114,112 @@ export function renderImageViewerDialog({
                 data-element-id="image-viewer-download-button"
                 type="button"
                 onClick={async () => {
-                  K(true);
+                  K10(true);
                   await handleSrcName({
-                    src: z,
+                    src: value,
                     name,
                   });
-                  K(false);
+                  K10(false);
                 }}
-                disabled={F}
-                aria-label={d({
+                disabled={F10}
+                aria-label={callback({
                   id: "dhu12h",
                 })}
-                className={N}
+                className={N10}
               >
-                {F ? (
-                  <LoadingSpinner className={C} />
+                {F10 ? (
+                  <LoadingSpinner className={C10} />
                 ) : (
-                  <DownloadIcon className={C} />
+                  <DownloadIcon className={C10} />
                 )}
               </button>
               <button
                 data-element-id="image-viewer-close-button"
                 type="button"
-                onClick={X}
-                aria-label={d({
+                onClick={X10}
+                aria-label={callback({
                   id: "l49ujN",
                 })}
                 data-autofocus={true}
-                className={N}
+                className={N10}
               >
-                <CloseIcon className={C} />
+                <CloseIcon className={C10} />
               </button>
             </div>
           </div>
           <div
             ref={divRef}
-            onPointerDown={(e) => {
-              if ("mouse" === e.pointerType && 0 !== e.button) return;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              let t = q(e);
-              S.current.set(e.pointerId, t);
-              er();
-              let r = 1 === S.current.size;
-              I.current &&
-                (I.current.tap = r
+            onPointerDown={(event) => {
+              if ("mouse" === event.pointerType && 0 !== event.button) return;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              let callback2Result = callback2(event);
+              S10.current.set(event.pointerId, callback2Result);
+              er2();
+              let matches = 1 === S10.current.size;
+              I10.current &&
+                (I10.current.tap = matches
                   ? {
-                      point: t,
+                      point: callback2Result,
                       moved: false,
-                      onImage: e.target === imgRef.current,
+                      onImage: event.target === imgRef.current,
                     }
                   : null);
             }}
-            onPointerMove={(e) => {
-              if (!S.current.has(e.pointerId)) return;
-              let t = q(e);
-              S.current.set(e.pointerId, t);
-              let r = I.current;
-              if (!r) return;
-              let a = [...S.current.values()];
-              r.tap && R(t, r.tap.point) > 8 && (r.tap.moved = true);
-              if ("loaded" === V) {
-                if ("pan" === r.type) {
-                  let e = t.x - r.start.x,
-                    a = t.y - r.start.y;
-                  if (r.startView.scale <= 1) return;
-                  P(true);
-                  J({
+            onPointerMove={(event) => {
+              if (!S10.current.has(event.pointerId)) return;
+              let callback2Result = callback2(event);
+              S10.current.set(event.pointerId, callback2Result);
+              let current = I10.current;
+              if (!current) return;
+              let list = [...S10.current.values()];
+              current.tap &&
+                R10(callback2Result, current.tap.point) > 8 &&
+                (current.tap.moved = true);
+              if ("loaded" === V10) {
+                if ("pan" === current.type) {
+                  let amount = callback2Result.x - current.start.x,
+                    amount2 = callback2Result.y - current.start.y;
+                  if (current.startView.scale <= 1) return;
+                  P10(true);
+                  J10({
                     nextView: {
-                      ...r.startView,
-                      x: r.startView.x + e,
-                      y: r.startView.y + a,
+                      ...current.startView,
+                      x: current.startView.x + amount,
+                      y: current.startView.y + amount2,
                     },
                     animated: false,
                   });
-                } else if ("pinch" === r.type && 2 === a.length) {
-                  let e = U(a[0], a[1]),
-                    t = v({
-                      view: r.startView,
+                } else if ("pinch" === current.type && 2 === list.length) {
+                  let U10Result = U10(list[0], list[1]),
+                    callback3Result = callback3({
+                      view: current.startView,
                       scale:
-                        (r.startView.scale * R(a[0], a[1])) / r.startDistance,
-                      point: r.startMidpoint,
+                        (current.startView.scale * R10(list[0], list[1])) /
+                        current.startDistance,
+                      point: current.startMidpoint,
                     });
-                  J({
+                  J10({
                     nextView: {
-                      ...t,
-                      x: t.x + e.x - r.startMidpoint.x,
-                      y: t.y + e.y - r.startMidpoint.y,
+                      ...callback3Result,
+                      x:
+                        callback3Result.x +
+                        U10Result.x -
+                        current.startMidpoint.x,
+                      y:
+                        callback3Result.y +
+                        U10Result.y -
+                        current.startMidpoint.y,
                     },
                     animated: false,
                   });
                 }
               }
             }}
-            onPointerUp={ea}
-            onPointerCancel={ea}
+            onPointerUp={ea2}
+            onPointerCancel={ea2}
             className="relative flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
           >
-            {"error" === V || B ? (
+            {"error" === V10 || B10 ? (
               <div
                 role="alert"
                 className="px-6 text-center text-sm text-white/80"
@@ -219,36 +229,36 @@ export function renderImageViewerDialog({
             ) : (
               <img
                 ref={imgRef}
-                src={z}
+                src={value}
                 alt={alt || name || ""}
                 draggable={false}
-                onLoad={() => $("loaded")}
-                onError={() => $("error")}
+                onLoad={() => $10("loaded")}
+                onError={() => $10("error")}
                 style={{
                   transform: `translate3d(${_.x}px, ${_.y}px, 0) scale(${_.scale})`,
-                  transition: O ? "transform 150ms ease-out" : "none",
+                  transition: O10 ? "transform 150ms ease-out" : "none",
                 }}
                 className={joinClassNames(
                   "max-h-full max-w-full object-contain",
                   imageClassName,
-                  "loaded" === V ? "" : "opacity-0",
-                  Q
-                    ? H
+                  "loaded" === V10 ? "" : "opacity-0",
+                  Q10
+                    ? H10
                       ? "cursor-grabbing"
                       : "cursor-grab"
                     : "cursor-zoom-in",
                 )}
               />
             )}
-            {"loading" !== V || B ? null : (
+            {"loading" !== V10 || B10 ? null : (
               <div
                 role="status"
                 className="absolute inset-0 flex items-center justify-center"
               >
                 <LoadingSpinner className="h-6 w-6" />
-                <span className="sr-only">
+                <ScreenReaderOnly>
                   <Trans id="YXowJ8" />
-                </span>
+                </ScreenReaderOnly>
               </div>
             )}
           </div>

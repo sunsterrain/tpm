@@ -8,118 +8,121 @@ import {
 } from "../chat/WebSearchActionLabels.jsx";
 import { getProviderTools } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
+import { WebsearchCallsBlock } from "../components/layout/WebsearchCallsBlock.jsx";
+import { SemiboldText } from "../components/text/Text.jsx";
 export function WebsearchCallsBlockView({ calls }) {
-  let { i18n, _: a } = useLingui(),
-    i = Array.isArray(calls) ? calls.filter(Boolean) : [];
-  if (!i.length) return null;
-  let l =
+  let { i18n, _: _ } = useLingui(),
+    items = Array.isArray(calls) ? calls.filter(Boolean) : [];
+  if (!items.length) return null;
+  let found =
     (getProviderTools() || []).find(
-      (e) => "PROVIDER_WEB_SEARCH" === e.providerToolID,
+      (item) => "PROVIDER_WEB_SEARCH" === item.providerToolID,
     ) || null;
   return (
-    <div data-element-id="websearch-calls-block" className="mb-2">
-      {i.map((e, a) => {
-        let i = "string" == typeof e?.description ? e.description : "",
-          r = "string" == typeof e?.query ? e.query : "",
-          o = "string" == typeof e?.status ? e.status : "",
-          d = i
-            ? (function ({ description, i18n: t }) {
-                let n = description.match(SEARCH_ACTION_PATTERN);
-                if (n) {
-                  let [, e] = n;
-                  return t._({
+    <WebsearchCallsBlock>
+      {items.map((item, index) => {
+        let description2 =
+            "string" == typeof item?.description ? item.description : "",
+          query2 = "string" == typeof item?.query ? item.query : "",
+          status2 = "string" == typeof item?.status ? item.status : "",
+          value = description2
+            ? (function ({ description, i18n: i18n2 }) {
+                let match = description.match(SEARCH_ACTION_PATTERN);
+                if (match) {
+                  let [, value2] = match;
+                  return i18n2._({
                     id: "Ms8Yyg",
                     values: {
-                      query: e,
+                      query: value2,
                     },
                   });
                 }
-                let s = description.match(FIND_IN_PAGE_PATTERN);
-                if (s) {
-                  let [, e, n] = s;
-                  return t._({
+                let match2 = description.match(FIND_IN_PAGE_PATTERN);
+                if (match2) {
+                  let [, value2, value3] = match2;
+                  return i18n2._({
                     id: "9cDyAH",
                     values: {
-                      pattern: e,
-                      url: n,
+                      pattern: value2,
+                      url: value3,
                     },
                   });
                 }
-                let a = description.match(OPEN_ACTION_PATTERN);
-                if (a) {
-                  let [, e] = a;
-                  return t._({
+                let match3 = description.match(OPEN_ACTION_PATTERN);
+                if (match3) {
+                  let [, value2] = match3;
+                  return i18n2._({
                     id: "lLEF7o",
                     values: {
-                      url: e,
+                      url: value2,
                     },
                   });
                 }
-                let i = description.match(READ_PAGE_PATTERN);
-                if (i) {
-                  let [, e] = i;
-                  return t._({
+                let match4 = description.match(READ_PAGE_PATTERN);
+                if (match4) {
+                  let [, value2] = match4;
+                  return i18n2._({
                     id: "YaYh5W",
                     values: {
-                      url: e,
+                      url: value2,
                     },
                   });
                 }
                 return description;
               })({
-                description: i,
+                description: description2,
                 i18n,
               })
-            : (function ({ status, query, i18n: n }) {
+            : (function ({ status, query, i18n: i18n2 }) {
                 return "completed" === status
                   ? query
-                    ? n._({
+                    ? i18n2._({
                         id: "rpif_d",
                         values: {
                           query,
                         },
                       })
-                    : n._({
+                    : i18n2._({
                         id: "Lv5YgE",
                       })
                   : "in_progress" === status || "running" === status
                     ? query
-                      ? n._({
+                      ? i18n2._({
                           id: "nBSB4s",
                           values: {
                             query,
                           },
                         })
-                      : n._({
+                      : i18n2._({
                           id: "WRNXKp",
                         })
                     : query
-                      ? n._({
+                      ? i18n2._({
                           id: "5_P2-4",
                           values: {
                             query,
                           },
                         })
-                      : n._({
+                      : i18n2._({
                           id: "AD2cb3",
                         });
               })({
-                status: o,
-                query: r,
+                status: status2,
+                query: query2,
                 i18n,
               });
         return (
           <div
             className="flex items-center justify-start gap-2 w-full mb-2"
-            key={e?.id || `${a}:${r || i}`}
+            key={item?.id || `${index}:${query2 || description2}`}
           >
             <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
-              <PluginIcon size="extra-small" plugin={l} />
+              <PluginIcon size="extra-small" plugin={found} />
             </div>
             <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full flex items-center justify-start gap-2">
-              <span className="font-semibold">
-                {l?.title || <Trans id="waaE9P" />}
-              </span>
+              <SemiboldText>
+                {found?.title || <Trans id="waaE9P" />}
+              </SemiboldText>
               <span
                 style={{
                   fontFeatureSettings: "tnum",
@@ -127,12 +130,12 @@ export function WebsearchCallsBlockView({ calls }) {
                 }}
                 className="italic truncate"
               >
-                {d}
+                {value}
               </span>
             </div>
           </div>
         );
       })}
-    </div>
+    </WebsearchCallsBlock>
   );
 }

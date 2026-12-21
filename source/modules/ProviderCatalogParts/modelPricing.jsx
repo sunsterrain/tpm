@@ -521,7 +521,7 @@ export function createModelPricing() {
         extendedCacheCreationTokens = 0,
         cacheReadTokens = 0,
       }) => {
-        let n = {
+        let options = {
           prompt: 0.1,
           completion: 0.5,
           cacheCreation: 0.125,
@@ -533,7 +533,7 @@ export function createModelPricing() {
           extendedCacheCreationTokens +
           cacheReadTokens >
           1e5 &&
-          (n = {
+          (options = {
             prompt: 0.5,
             completion: 2.5,
             cacheCreation: 0.625,
@@ -541,11 +541,11 @@ export function createModelPricing() {
             cacheRead: 0.05,
           });
         return (
-          (n.prompt * promptTokens +
-            n.completion * completionTokens +
-            n.cacheCreation * cacheCreationTokens +
-            n.extendedCacheCreation * extendedCacheCreationTokens +
-            n.cacheRead * cacheReadTokens) /
+          (options.prompt * promptTokens +
+            options.completion * completionTokens +
+            options.cacheCreation * cacheCreationTokens +
+            options.extendedCacheCreation * extendedCacheCreationTokens +
+            options.cacheRead * cacheReadTokens) /
           1e6
         );
       },
@@ -916,9 +916,9 @@ export function createModelPricing() {
       cache_read_tooltip: ">200k tokens: $0.4",
       costFunction: calculateTokenCost,
     },
-    ...R.filter((e) => e.cost).reduce((e, t) => {
-      e[t.id] = t.cost;
-      return e;
+    ...R.filter((item) => item.cost).reduce((accumulator, item) => {
+      accumulator[item.id] = item.cost;
+      return accumulator;
     }, {}),
   };
 }

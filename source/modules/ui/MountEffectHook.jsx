@@ -1,4 +1,4 @@
 import * as React from "react";
-export function MountEffectHook(e) {
-  React.useEffect(e, []);
+export function MountEffectHook(props) {
+  React.useEffect(props, []);
 }

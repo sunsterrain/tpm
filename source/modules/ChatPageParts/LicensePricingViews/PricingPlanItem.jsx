@@ -19,17 +19,23 @@ import { PricingSaleHeadlinePanelView } from "../PricingSaleHeadlinePanelView.js
 import { PromotionView } from "../PromotionView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PlansRenderBuyButtonView } from "../PlansRenderBuyButtonView.jsx";
+import {
+  DesktopOnlyText,
+  MobileOnlyText,
+  SemiboldText,
+} from "../../components/text/Text.jsx";
+import { Stack1, Stack2 } from "../../components/layout/Stack.jsx";
 export function renderPricingPlanItem({
   showBranding,
-  n,
-  w,
-  v,
+  n: callback,
+  w: value,
+  v: items,
   i18n,
-  j,
-  N,
+  j: value2,
+  N: N10,
   onChangeLicenseKey,
-  u,
-  m,
+  u: value3,
+  m: callback2,
 }) {
   return (
     <section>
@@ -61,7 +67,7 @@ export function renderPricingPlanItem({
           <div className="flex w-fit max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-green-500/10 dark:bg-green-500/20 px-3 py-1.5 text-xs">
             <img
               src="/assets/onboarding/four-half-stars-trustpilot.svg"
-              alt={n({
+              alt={callback({
                 id: "QuiHOK",
               })}
               width="512"
@@ -72,7 +78,7 @@ export function renderPricingPlanItem({
               <Trans
                 id="a0cKW1"
                 components={{
-                  0: <span className="font-semibold" />,
+                  0: <SemiboldText />,
                 }}
               />
             </span>
@@ -91,7 +97,7 @@ export function renderPricingPlanItem({
             </span>
           </div>
         </div>
-        <div className="space-y-2">
+        <Stack2>
           <h2 className="text-3xl sm:text-4xl font-semibold text-center">
             <Trans id="Wc4YZZ" />
           </h2>
@@ -99,28 +105,28 @@ export function renderPricingPlanItem({
             <div>
               <Trans id="4KL39D" />
             </div>
-            {w ? <PricingSaleHeadlinePanelView campaign={w} /> : null}
+            {value ? <PricingSaleHeadlinePanelView campaign={value} /> : null}
           </div>
-        </div>
-        <div className="space-y-2">
+        </Stack2>
+        <Stack2>
           <div className="grid grid-cols-1 sm:grid-cols-3 sm:grid-rows-[auto_auto_1fr] gap-x-3 gap-y-3 sm:gap-y-3">
-            {v.map((e) => (
+            {items.map((item) => (
               <div
                 data-element-id="pricing-plan-item"
-                data-element-key={e.id}
+                data-element-key={item.id}
                 className={joinClassNames(
-                  e?.isPopular
+                  item?.isPopular
                     ? "border-2 border-sky-500 shadow-md rounded-2xl p-[15px]"
                     : "border border-slate-900/10 dark:border-white/15 rounded-2xl p-4",
                   "bg-white dark:bg-[#09090b]",
                   "relative w-full max-w-sm sm:max-w-none mx-auto transition-all grid grid-cols-[minmax(0,45fr)_minmax(0,55fr)] gap-x-2 gap-y-3 sm:grid-cols-[minmax(0,1fr)] sm:grid-rows-subgrid sm:row-span-3 sm:gap-y-2",
                 )}
-                key={e.name}
+                key={item.name}
               >
-                {e?.isPopular && e?.originalPrice ? (
+                {item?.isPopular && item?.originalPrice ? (
                   <PercentView
                     className="absolute -top-2 -start-1 sm:start-auto sm:-end-1 z-10"
-                    percent={discountPercentage(e)}
+                    percent={discountPercentage(item)}
                   />
                 ) : null}
                 <div
@@ -130,80 +136,80 @@ export function renderPricingPlanItem({
                   )}
                 >
                   <div className="flex items-center sm:justify-center gap-2">
-                    {e.icon}
+                    {item.icon}
                     <p className="text-slate-700 dark:text-slate-300 text-start sm:text-center text-lg sm:text-base font-semibold">
                       <Trans
                         id="J_hVSQ"
                         values={{
-                          0: e.name,
+                          0: item.name,
                         }}
                       />
                     </p>
                   </div>
-                  <div className="space-y-2">
-                    {e?.originalPrice ? (
-                      <div className="space-y-1">
+                  <Stack2>
+                    {item?.originalPrice ? (
+                      <Stack1>
                         <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 sm:flex-nowrap sm:gap-x-2">
                           <div
                             className={joinClassNames(
-                              formatPrice(e.price).length > 3
+                              formatPrice(item.price).length > 3
                                 ? "text-3xl sm:text-4xl"
                                 : "text-4xl",
                               "shrink-0 whitespace-nowrap bg-gradient-to-r from-pink-500 to-red-600 bg-clip-text text-center font-extrabold text-transparent dark:from-pink-400 dark:to-red-500",
                             )}
                           >
-                            ${formatPrice(e.price)}
+                            ${formatPrice(item.price)}
                           </div>
                           <span className="relative shrink-0 whitespace-nowrap text-xl font-medium text-slate-600 dark:text-slate-300">
-                            ${e.originalPrice}
+                            ${item.originalPrice}
                             <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
                           </span>
                         </div>
-                      </div>
+                      </Stack1>
                     ) : (
                       <div className="text-center text-4xl font-extrabold">
-                        ${e.price}
+                        ${item.price}
                       </div>
                     )}
-                  </div>
-                  {e?.subtitle ? (
+                  </Stack2>
+                  {item?.subtitle ? (
                     <p className="text-center text-sm text-slate-600 dark:text-slate-300">
-                      {i18n._(e.subtitle)}
+                      {i18n._(item.subtitle)}
                     </p>
                   ) : null}
-                  {e?.originalPrice ? (
+                  {item?.originalPrice ? (
                     <PromotionView
                       className="text-center leading-tight tracking-tight text-xs sm:text-sm"
-                      promotion={j}
+                      promotion={value2}
                     />
                   ) : null}
                 </div>
                 <ThemedButton
                   data-element-id="pricing-plan-buy-button"
                   className="group col-span-2 row-start-2 sm:col-auto sm:row-auto"
-                  theme={e?.isPopular ? "blue" : "slate"}
-                  onClick={() => N(e)}
+                  theme={item?.isPopular ? "blue" : "slate"}
+                  onClick={() => N10(item)}
                 >
                   <ArrowRightIcon className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform duration-200" />
                   <Trans id="jlui7X" />
-                  {e.name}
+                  {item.name}
                 </ThemedButton>
                 <div className="col-start-2 row-start-1 sm:col-auto sm:row-auto sm:space-y-2 sm:mt-2">
                   <p className="sm:block hidden text-xs font-medium text-slate-500 dark:text-slate-400 select-none">
-                    {i18n._(e.featuresHeading)}
+                    {i18n._(item.featuresHeading)}
                   </p>
                   <ul className="space-y-1">
-                    {e.features.map((e) => (
-                      <li className="cursor-default" key={e.name.id}>
+                    {item.features.map((feature) => (
+                      <li className="cursor-default" key={feature.name.id}>
                         <div
                           data-tooltip-id={
-                            e?.tooltip ? PRICING_TOOLTIP_ID : void 0
+                            feature?.tooltip ? PRICING_TOOLTIP_ID : void 0
                           }
                           data-tooltip-content={
-                            e.tooltip ? i18n._(e.tooltip) : void 0
+                            feature.tooltip ? i18n._(feature.tooltip) : void 0
                           }
                           className={joinClassNames(
-                            e?.tooltip
+                            feature?.tooltip
                               ? "underline decoration-dotted decoration-slate-500"
                               : "",
                             "flex items-center gap-1",
@@ -211,33 +217,33 @@ export function renderPricingPlanItem({
                         >
                           <CheckCircleFilledIcon className="text-blue-600 dark:text-blue-400 w-3 h-3 shrink-0" />
                           <p className="text-sm">
-                            {e.shortName ? (
+                            {feature.shortName ? (
                               <ReactJsxRuntime.Fragment>
-                                <span className="sm:hidden">
-                                  {i18n._(e.shortName)}
-                                </span>
-                                <span className="hidden sm:inline">
-                                  {i18n._(e.name)}
-                                </span>
+                                <MobileOnlyText>
+                                  {i18n._(feature.shortName)}
+                                </MobileOnlyText>
+                                <DesktopOnlyText>
+                                  {i18n._(feature.name)}
+                                </DesktopOnlyText>
                               </ReactJsxRuntime.Fragment>
                             ) : (
-                              i18n._(e.name)
+                              i18n._(feature.name)
                             )}
                           </p>
                         </div>
-                        {e?.logos ? (
+                        {feature?.logos ? (
                           <div className="flex flex-wrap items-center gap-1 ps-4 pt-1">
-                            {e.logos.map((e, t) => (
+                            {feature.logos.map((logo, index) => (
                               <span
                                 className={joinClassNames(
-                                  t >= 5 ? "hidden sm:flex" : "flex",
+                                  index >= 5 ? "hidden sm:flex" : "flex",
                                   "overflow-hidden h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-white",
                                 )}
-                                key={e.alt}
+                                key={logo.alt}
                               >
                                 <NameAltView
-                                  name={e.sprite}
-                                  alt={e.alt}
+                                  name={logo.sprite}
+                                  alt={logo.alt}
                                   className="h-full w-full"
                                 />
                               </span>
@@ -273,7 +279,7 @@ export function renderPricingPlanItem({
               </LocalizedLink>
             </div>
           </div>
-        </div>
+        </Stack2>
         <LicenseGuarantees />
       </div>
       <div className="w-full text-center space-y-4">
@@ -293,33 +299,35 @@ export function renderPricingPlanItem({
             data-element-id="pricing-compare-plans-button"
             className="!text-sm group"
             theme="transparent"
-            aria-expanded={u}
-            onClick={() => m((e) => !e)}
+            aria-expanded={value3}
+            onClick={() => callback2((value4) => !value4)}
           >
             <WidthHeightView3
               className={joinClassNames(
                 "w-4 h-4 transition-transform duration-300",
-                u ? "rotate-180" : "group-hover:translate-y-0.5 duration-200",
+                value3
+                  ? "rotate-180"
+                  : "group-hover:translate-y-0.5 duration-200",
               )}
             />
             <Trans id="qCo0Wf" />
           </ThemedButton>
         </div>
-        {u ? (
+        {value3 ? (
           <PlansRenderBuyButtonView
-            plans={v}
-            renderBuyButton={(e) => {
-              let t = e?.isPopular ? "blue" : "slate";
+            plans={items}
+            renderBuyButton={(value4) => {
+              let theme = value4?.isPopular ? "blue" : "slate";
               return (
                 <ThemedButton
                   data-element-id="pricing-comparison-buy-button"
-                  data-element-key={e.id}
+                  data-element-key={value4.id}
                   className="w-full !h-9 !px-2 !text-sm"
-                  theme={t}
-                  onClick={() => N(e)}
+                  theme={theme}
+                  onClick={() => N10(value4)}
                 >
                   <Trans id="jlui7X" />
-                  <span className="hidden sm:inline">{e.name}</span>
+                  <DesktopOnlyText>{value4.name}</DesktopOnlyText>
                 </ThemedButton>
               );
             }}

@@ -20,6 +20,13 @@ import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { RowEnd2, RowStart2 } from "../components/layout/Row.jsx";
+import { McpServersExampleButton } from "../components/buttons/McpServersExampleButton.jsx";
+import { McpServersFormatJsonButton } from "../components/buttons/McpServersFormatJsonButton.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { McpServersPluginsShortcutButton } from "../components/buttons/McpServersPluginsShortcutButton.jsx";
+import { GrayCaption } from "../components/text/Muted.jsx";
+import { McpServersItem } from "../components/layout/McpServersItem.jsx";
 export function McpServersSetupConnectorButtonView({
   onSetupConnector,
   onPluginShortcutClick,
@@ -37,11 +44,11 @@ export function McpServersSetupConnectorButtonView({
     [draftMCPServersJSON, setDraftMCPServersJSON] =
       useDraftMCPServersJSON(savedMCPServersJSON),
     { allPlugins } = SkillArchiveUtilities(),
-    [v] = React.useState(savedMCPServersJSON),
-    [y, w] = React.useState(""),
-    [N, k] = React.useState(false),
-    [O, C] = React.useState(false),
-    S = React.useMemo(
+    [value] = React.useState(savedMCPServersJSON),
+    [text, setText] = React.useState(""),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
+    value2 = React.useMemo(
       () =>
         new Set(
           Object.keys(tryParseJson(savedMCPServersJSON)?.mcpServers || {}),
@@ -49,23 +56,23 @@ export function McpServersSetupConnectorButtonView({
       [savedMCPServersJSON],
     ),
     _ = React.useMemo(
-      () => mcpServers.filter((e) => S.has(e.id)),
-      [mcpServers, S],
+      () => mcpServers.filter((mcpServer) => value2.has(mcpServer.id)),
+      [mcpServers, value2],
     );
   MountEffectHook(() => {
-    A();
+    callback();
   });
-  let A = async (e) => {
-      k(true);
-      w("");
+  let callback = async (value3) => {
+      setIsDisabled(true);
+      setText("");
       try {
-        await new Promise((e) => setTimeout(e, 500));
-        await startServers(e);
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await startServers(value3);
         loadServers();
       } catch (error) {
         console.error(error);
         let { message } = error;
-        w(
+        setText(
           i18n._({
             id: "Ma08jC",
             values: {
@@ -74,38 +81,40 @@ export function McpServersSetupConnectorButtonView({
           }),
         );
       } finally {
-        k(false);
+        setIsDisabled(false);
       }
     },
-    E = async () => {
+    handleClick = async () => {
       if (!draftMCPServersJSON) {
         setSavedMCPServersJSON(draftMCPServersJSON);
-        C(false);
-        A();
+        setFlag(false);
+        callback();
         return;
       }
-      k(true);
-      w("");
+      setIsDisabled(true);
+      setText("");
       try {
         JSON.parse(draftMCPServersJSON);
         try {
-          let e = tryParseJson(savedMCPServersJSON)?.mcpServers || {},
-            t = tryParseJson(draftMCPServersJSON)?.mcpServers || {},
-            s = Object.keys(e).filter((e) => !Object.keys(t).includes(e));
+          let mcpServers2 = tryParseJson(savedMCPServersJSON)?.mcpServers || {},
+            mcpServers3 = tryParseJson(draftMCPServersJSON)?.mcpServers || {},
+            filtered = Object.keys(mcpServers2).filter(
+              (item) => !Object.keys(mcpServers3).includes(item),
+            );
           try {
-            await Promise.all(s.map((e) => stopServer(e)));
+            await Promise.all(filtered.map((item) => stopServer(item)));
           } catch (error) {}
-          await A(draftMCPServersJSON);
+          await callback(draftMCPServersJSON);
           setSavedMCPServersJSON(draftMCPServersJSON);
-          C(false);
+          setFlag(false);
         } catch (error) {
           console.error("save server error", error);
-          w(error.message);
+          setText(error.message);
         }
       } catch (error) {
         console.log(error.message);
         let { message } = error;
-        w(
+        setText(
           i18n._({
             id: "-8_yEM",
             values: {
@@ -114,58 +123,62 @@ export function McpServersSetupConnectorButtonView({
           }),
         );
       } finally {
-        k(false);
+        setIsDisabled(false);
       }
     },
-    M = savedMCPConnectorDetails?.url,
-    L = async () => {
-      C(false);
-      w("");
+    url = savedMCPConnectorDetails?.url,
+    handleClick2 = async () => {
+      setFlag(false);
+      setText("");
       setDraftMCPServersJSON(savedMCPServersJSON);
     };
   return (
     <div className="grow flex items-start justify-start flex-col gap-4">
-      {O ? (
+      {flag ? (
         <div className="flex items-center justify-between gap-2 w-full">
           <div>
             <ThemedButton
               data-element-id="mcp-servers-setup-connector-button"
               theme="slate"
-              disabled={N}
+              disabled={isDisabled}
               onClick={onSetupConnector}
             >
               <WifiIcon className="w-4 h-4" />
               <Trans id="cJN_mG" />
             </ThemedButton>
           </div>
-          <div className="flex items-center justify-end gap-2">
+          <RowEnd2>
             <ThemedButton
               data-element-id="mcp-servers-cancel-button"
               theme="red"
-              disabled={N}
-              onClick={L}
+              disabled={isDisabled}
+              onClick={handleClick2}
             >
               <CloseIcon className="w-4 h-4" />
               <Trans id="dEgA5A" />
             </ThemedButton>
             <ThemedButton
               data-element-id="mcp-servers-save-button"
-              disabled={N}
-              onClick={E}
+              disabled={isDisabled}
+              onClick={handleClick}
             >
-              {N ? <LoadingSpinner /> : <CheckIcon className="w-4 h-4" />}
+              {isDisabled ? (
+                <LoadingSpinner />
+              ) : (
+                <CheckIcon className="w-4 h-4" />
+              )}
               <Trans id="IUwGEM" />
             </ThemedButton>
-          </div>
+          </RowEnd2>
         </div>
       ) : (
         <div className=" flex items-center justify-between gap-2 w-full">
           <div className="flex-shrink-0">
-            {y ? (
+            {text ? (
               <ThemedButton
                 data-element-id="mcp-servers-setup-connector-button"
                 theme="slate"
-                disabled={N}
+                disabled={isDisabled}
                 onClick={onSetupConnector}
               >
                 <WifiIcon className="w-4 h-4 text-red-500" />
@@ -176,20 +189,23 @@ export function McpServersSetupConnectorButtonView({
           <div className="flex items-center justify-end gap-2 w-full">
             <ThemedButton
               data-element-id="mcp-servers-refresh-button"
-              disabled={N}
-              onClick={() => A()}
+              disabled={isDisabled}
+              onClick={() => callback()}
               theme="slate"
             >
               <RefreshIcon
-                className={joinClassNames("w-4 h-4", N && "animate-spin")}
+                className={joinClassNames(
+                  "w-4 h-4",
+                  isDisabled && "animate-spin",
+                )}
               />
               <Trans id="lCF0wC" />
             </ThemedButton>
             <ThemedButton
               data-element-id="mcp-servers-edit-button"
-              disabled={N}
+              disabled={isDisabled}
               onClick={() => {
-                C(true);
+                setFlag(true);
               }}
               theme="slate"
             >
@@ -199,35 +215,32 @@ export function McpServersSetupConnectorButtonView({
           </div>
         </div>
       )}
-      {!v && O ? (
-        <button
-          data-element-id="mcp-servers-example-button"
+      {!value && flag ? (
+        <McpServersExampleButton
           onClick={() => {
             setDraftMCPServersJSON(mcpServersConfigExample);
           }}
-          className="text-blue-500 hover:underline font-semibold"
         >
           <Trans id="rBufMP" />
-        </button>
+        </McpServersExampleButton>
       ) : null}
-      {y ? <div className="text-red-500 text-sm w-full">{y}</div> : null}
-      {O ? (
+      {text ? <div className="text-red-500 text-sm w-full">{text}</div> : null}
+      {flag ? (
         <div className="relative w-full h-full">
-          <button
-            data-element-id="mcp-servers-format-json-button"
+          <McpServersFormatJsonButton
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
               id: "7NUdYt",
             })}
             onClick={() => {
               try {
-                let e = JSON.parse(draftMCPServersJSON),
-                  t = JSON.stringify(e, null, 2);
-                setDraftMCPServersJSON(t);
-                w("");
+                let parsed = JSON.parse(draftMCPServersJSON),
+                  json = JSON.stringify(parsed, null, 2);
+                setDraftMCPServersJSON(json);
+                setText("");
               } catch (error) {
                 let { message } = error;
-                w(
+                setText(
                   i18n._({
                     id: "-8_yEM",
                     values: {
@@ -237,23 +250,22 @@ export function McpServersSetupConnectorButtonView({
                 );
               }
             }}
-            className="absolute end-2 top-2 text-slate-800 dark:text-white ms-2 p-2 bg-white shadow rounded-md inline-flex items-center justify-center hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-sm active:bg-slate-200 dark:active:bg-slate-700 gap-2"
           >
             <MagicWandIcon className="w-4 h-4" />
-          </button>
+          </McpServersFormatJsonButton>
           <textarea
             data-element-id="mcp-servers-json-textarea"
             rows={15}
-            disabled={N}
+            disabled={isDisabled}
             className={joinClassNames(
               "bg-slate-100 dark:bg-white/10 placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full font-mono text-sm py-4 h-full disabled:text-slate-500",
-              y ? "text-red-500" : "text-slate-900 dark:text-white",
+              text ? "text-red-500" : "text-slate-900 dark:text-white",
             )}
             placeholder={mcpServersConfigExample}
             value={draftMCPServersJSON}
-            onChange={(e) => {
-              setDraftMCPServersJSON(e.target.value);
-              w("");
+            onChange={(event) => {
+              setDraftMCPServersJSON(event.target.value);
+              setText("");
             }}
           />
         </div>
@@ -261,85 +273,85 @@ export function McpServersSetupConnectorButtonView({
         <div
           className={joinClassNames(
             "relative w-full h-full",
-            N ? "opacity-50 pointer-events-none " : "",
+            isDisabled ? "opacity-50 pointer-events-none " : "",
           )}
         >
-          <div className="space-y-2">
+          <Stack2>
             {0 === _.length ? (
               <div className="text-slate-500 text-sm w-full p-4 text-center border-2 border-slate-300 border-dashed rounded-lg dark:bg-white/10 dark:border-slate-600">
                 <Trans id="lVU8r2" />
               </div>
             ) : (
               <div className=" flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center justify-start gap-2">
+                <RowStart2>
                   <div>
                     <Trans id="YRCl6R" />
                   </div>
-                  <button
-                    data-element-id="mcp-servers-plugins-shortcut-button"
+                  <McpServersPluginsShortcutButton
                     onClick={onPluginShortcutClick}
-                    className="inline-flex items-center justify-start gap-2 p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/20"
                   >
                     <ModularGridIcon className="text-blue-500" />{" "}
                     <span className="font-medium text-sm">
                       <Trans id="ohUJJM" />
                     </span>
-                  </button>
-                </div>
+                  </McpServersPluginsShortcutButton>
+                </RowStart2>
                 {savedMCPConnectorDetails?.url ? (
-                  <div className="text-gray-500 text-xs">
+                  <GrayCaption>
                     <Trans
                       id="_NmTN4"
                       values={{
-                        connectorURL: M,
+                        connectorURL: url,
                       }}
                     />
-                  </div>
+                  </GrayCaption>
                 ) : null}
               </div>
             )}
-            {_.map((e) => {
-              let a = allPlugins.find((t) => t.uuid === e.id);
+            {_.map((item) => {
+              let found = allPlugins.find(
+                (allPlugin) => allPlugin.uuid === item.id,
+              );
               return (
-                <div
-                  data-element-id="mcp-servers-item"
-                  data-element-key={e.id}
-                  className="p-4 border border-slate-300 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-between gap-2"
-                  key={e.id}
-                >
-                  <div className="flex items-center justify-start gap-2">
+                <McpServersItem data-element-key={item.id} key={item.id}>
+                  <RowStart2>
                     <HammerIcon className="w-5 h-5" />
-                    {a ? <span>{a.title}</span> : <span>{e.id}</span>}
+                    {found ? (
+                      <span>{found.title}</span>
+                    ) : (
+                      <span>{item.id}</span>
+                    )}
                     <span>
                       (
                       <Trans
                         id="Q8HU50"
                         values={{
-                          0: e.tools?.length || 0,
+                          0: item.tools?.length || 0,
                         }}
                       />
                       )
                     </span>
-                  </div>
+                  </RowStart2>
                   {mcpAsPlugins.find(
-                    (t) => t.mcpDetails?.staticServerID === e.id,
+                    (mcpAsPlugin) =>
+                      mcpAsPlugin.mcpDetails?.staticServerID === item.id,
                   ) ? null : (
                     <ConfirmationButton
                       data-element-id="mcp-servers-stop-button"
-                      disabled={N}
+                      disabled={isDisabled}
                       className="text-red-500 font-medium hover:underline"
                       onConfirmed={async () => {
-                        await stopServer(e.id);
-                        await A();
+                        await stopServer(item.id);
+                        await callback();
                       }}
                     >
                       <Trans id="e2tFG2" />
                     </ConfirmationButton>
                   )}
-                </div>
+                </McpServersItem>
               );
             })}
-          </div>
+          </Stack2>
         </div>
       )}
     </div>

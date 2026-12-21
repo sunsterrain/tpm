@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = [
+  exports = options.exports;
+options.exports = [
   {
     id: "deepseek/deepseek-flash",
     providerID: "deepseek",
@@ -211,5 +211,5 @@ t.exports = [
     maxOutputTokens: 384e3,
   },
 ];
-const DeepSeekModels = t.exports;
+const DeepSeekModels = options.exports;
 export { DeepSeekModels as default };

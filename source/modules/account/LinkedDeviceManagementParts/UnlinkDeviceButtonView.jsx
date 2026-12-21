@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import { useLicenseKey, u } from "../LinkedDeviceManagement.jsx";
+import { useLicenseKey, messageFWsBTs } from "../LinkedDeviceManagement.jsx";
 import {
   DANGER_LINK_CLASS,
   NEUTRAL_BUTTON_CLASS,
@@ -10,26 +10,26 @@ import { getAppStorage } from "../../Storage.jsx";
 import { getIndividualAppBaseUrl } from "../../state/RuntimeEnvironment.jsx";
 import { useLingui, Trans } from "@lingui/react";
 export function UnlinkDeviceButtonView() {
-  let [e, a] = React.useState(false),
-    [n, x] = React.useState(false),
-    [m, h] = React.useState(false),
+  let [flag, setFlag] = React.useState(false),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
     [licenseKey, setLicenseKey] = useLicenseKey(""),
     { i18n } = useLingui(),
-    g = async () => {
+    handleClick = async () => {
       try {
-        x(true);
-        h("");
-        let e = getIndividualAppBaseUrl(),
-          t = await getAppStorage().get("INSTANCE_ID");
+        setIsDisabled(true);
+        setFlag2("");
+        let individualAppBaseUrl = getIndividualAppBaseUrl(),
+          value = await getAppStorage().get("INSTANCE_ID");
         (
-          await fetch(e + "/api/unlink-license", {
+          await fetch(individualAppBaseUrl + "/api/unlink-license", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
               key: licenseKey,
-              instanceID: t,
+              instanceID: value,
             }),
           })
         ).ok;
@@ -38,32 +38,32 @@ export function UnlinkDeviceButtonView() {
         window.location.reload();
       } catch (error) {
         console.error(error);
-        h(i18n._(u));
+        setFlag2(i18n._(messageFWsBTs));
       }
-      x(false);
+      setIsDisabled(false);
     };
   return licenseKey ? (
     <div className="mt-4 text-center">
       <div>
         <button
           data-element-id="unlink-device-button"
-          onClick={() => a(true)}
+          onClick={() => setFlag(true)}
           className={DANGER_LINK_CLASS}
         >
           <Trans id="W2RH-r" />
         </button>
       </div>
-      {e ? (
+      {flag ? (
         <div className="mt-2">
           <div className="text-sm text-slate-600 dark:text-slate-400">
             <Trans id="qZyW8X" />
           </div>
-          {m ? (
+          {flag2 ? (
             <div
               className="mt-1.5 text-sm text-red-600 dark:text-red-400"
               role="alert"
             >
-              {m}
+              {flag2}
             </div>
           ) : null}
           <div className="mt-3 flex flex-col sm:flex-row sm:justify-center gap-2">
@@ -71,8 +71,8 @@ export function UnlinkDeviceButtonView() {
               data-element-id="unlink-device-cancel-button"
               type="button"
               className={NEUTRAL_BUTTON_CLASS}
-              onClick={() => a(false)}
-              disabled={n}
+              onClick={() => setFlag(false)}
+              disabled={isDisabled}
             >
               <Trans id="dEgA5A" />
             </button>
@@ -80,10 +80,10 @@ export function UnlinkDeviceButtonView() {
               data-element-id="unlink-device-confirm-button"
               type="button"
               className={DANGER_BUTTON_CLASS}
-              onClick={g}
-              disabled={n}
+              onClick={handleClick}
+              disabled={isDisabled}
             >
-              {n ? <LoadingSpinner className="w-4 h-4" /> : null}
+              {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
               <Trans id="ghhuly" />
             </button>
           </div>

@@ -28,27 +28,32 @@ import { ParserOverridingErrorMessageView } from "../ParserOverridingErrorMessag
 import { PluginsOauthDocsLinkView } from "../PluginsOauthDocsLinkView.jsx";
 import { PluginFunctions } from "../PluginFunctions.jsx";
 import { PluginsJsonDocsLinkView } from "../PluginsJsonDocsLinkView.jsx";
+import { Stack2, Stack4, Stack6 } from "../../components/layout/Stack.jsx";
+import {
+  DisclosureGroup,
+  DisclosureSummary,
+} from "../../components/surfaces/Disclosure.jsx";
 export function renderPluginsEditorModeTab({
   isSystemPlugin,
   plugin,
-  G,
-  q,
-  V,
+  G: G10,
+  q: value,
+  V: V10,
   loading,
   readOnly,
-  U,
-  ex,
-  ep,
-  eh,
-  eg,
-  ef,
-  ej,
-  eb,
+  U: U10,
+  ex: ex2,
+  ep: ep2,
+  eh: eh2,
+  eg: eg2,
+  ef: ef2,
+  ej: ej2,
+  eb: eb2,
   links,
-  ev,
-  D,
-  ey,
-  eN,
+  ev: ev2,
+  D: D10,
+  ey: ey2,
+  eN: eN2,
   oauthConfig,
   setOauthConfig,
   setSharedOAuthConnectionID,
@@ -60,21 +65,21 @@ export function renderPluginsEditorModeTab({
   setPermissions,
   dynamicContextEndpoints,
   setDynamicContextEndpoints,
-  ez,
-  eM,
-  eD,
-  eA,
-  Q,
-  X,
-  eE,
-  eL,
-  eI,
+  ez: ez2,
+  eM: eM2,
+  eD: eD2,
+  eA: eA2,
+  Q: Q10,
+  X: X10,
+  eE: eE2,
+  eL: eL2,
+  eI: eI2,
   error,
   setError,
   extraHTTPActionVariables,
 }) {
   return (
-    <div className="space-y-6">
+    <Stack6>
       {isSystemPlugin ? (
         <div className={WARNING_NOTICE_CLASS}>
           <Trans id="aLYsEA" />
@@ -83,35 +88,31 @@ export function renderPluginsEditorModeTab({
       {plugin.system ? null : (
         <TabBar
           data-element-id="plugins-editor-mode-tab"
-          tabList={G}
-          selectedTab={G.find((e) => e.id === q)}
-          setSelectedTab={(e) => V(e.id)}
+          tabList={G10}
+          selectedTab={G10.find((item) => item.id === value)}
+          setSelectedTab={(value2) => V10(value2.id)}
           disabled={loading}
         />
       )}
-      {"manually" === q ? (
-        <div className="space-y-4">
+      {"manually" === value ? (
+        <Stack4>
           <div className="antialiased flex flex-col gap-1">
             <p className="px-2 text-sm font-semibold text-slate-500">
               <Trans id="a-arkZ" />
             </p>
-            <details
+            <DisclosureGroup
               data-element-id="plugins-editor-section-item"
               data-element-key="name-description"
               open={true}
-              className="group no-marker"
             >
-              <summary
-                data-element-id="plugins-editor-section-toggle-button"
-                className="cursor-default flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
-              >
+              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="vDh3Tu" />
                 </span>
-              </summary>
+              </DisclosureSummary>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
-                <div className="space-y-2">
+                <Stack2>
                   <div className="flex flex-wrap items-baseline gap-x-2">
                     <label htmlFor="plugin-name" className={FIELD_LABEL_CLASS}>
                       <Trans id="OQiR6L" />
@@ -125,20 +126,20 @@ export function renderPluginsEditorModeTab({
                     data-element-id="plugins-editor-name-input"
                     id="plugin-name"
                     disabled={loading || readOnly}
-                    placeholder={U({
+                    placeholder={U10({
                       id: "LnnVIT",
                     })}
                     autoComplete="off"
-                    value={ex}
-                    onChange={(e) => ep(e.target.value)}
+                    value={ex2}
+                    onChange={(event) => ep2(event.target.value)}
                   />
-                </div>
+                </Stack2>
                 <div className="flex items-start gap-4">
                   <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
-                    {eh ? (
+                    {eh2 ? (
                       <img
-                        src={eh}
-                        alt={U({
+                        src={eh2}
+                        alt={U10({
                           id: "yWuxBW",
                         })}
                         className="w-full h-full object-cover"
@@ -164,21 +165,21 @@ export function renderPluginsEditorModeTab({
                         data-element-id="plugins-editor-icon-url-input"
                         id="plugin-icon-url"
                         disabled={loading || readOnly}
-                        placeholder={U({
+                        placeholder={U10({
                           id: "0X8rUE",
                         })}
                         autoComplete="off"
-                        value={eh}
-                        onChange={(e) => eg(e.target.value)}
+                        value={eh2}
+                        onChange={(event) => eg2(event.target.value)}
                       />
                       <ImageUploader
-                        onUploaded={eg}
+                        onUploaded={eg2}
                         disabled={loading || readOnly}
                       />
                     </div>
                   </div>
                 </div>
-                <div className="space-y-2">
+                <Stack2>
                   <div>
                     <div className="flex flex-wrap items-baseline gap-x-2">
                       <label
@@ -199,32 +200,28 @@ export function renderPluginsEditorModeTab({
                     data-element-id="plugins-editor-overview-textarea"
                     id="plugin-overview"
                     disabled={loading || readOnly}
-                    placeholder={U({
+                    placeholder={U10({
                       id: "F1uW_d",
                     })}
                     autoComplete="off"
-                    value={ef}
-                    onChange={(e) => ej(e.target.value)}
+                    value={ef2}
+                    onChange={(event) => ej2(event.target.value)}
                     rows={5}
                   />
-                </div>
+                </Stack2>
               </div>
-            </details>
+            </DisclosureGroup>
           </div>
           <span className="block h-px w-full bg-slate-200 dark:bg-white/10" />
           <div className="antialiased flex flex-col gap-1">
             <p className="px-2 text-sm font-semibold text-slate-500">
               <Trans id="tEYN0-" />
             </p>
-            <details
+            <DisclosureGroup
               data-element-id="plugins-editor-section-item"
               data-element-key="user-settings"
-              className="group no-marker"
             >
-              <summary
-                data-element-id="plugins-editor-section-toggle-button"
-                className="cursor-default flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
-              >
+              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="lcDO4m" />
@@ -233,20 +230,20 @@ export function renderPluginsEditorModeTab({
                   theme="default-light"
                   className="ms-1 dark:bg-white/10 dark:text-white"
                 >
-                  {tryParseJson(eb)?.length ? (
+                  {tryParseJson(eb2)?.length ? (
                     <Trans
                       id="OgxyfT"
                       values={{
-                        0: tryParseJson(eb).length,
+                        0: tryParseJson(eb2).length,
                       }}
                     />
                   ) : (
-                    U({
+                    U10({
                       id: "EdQY6l",
                     })
                   )}
                 </ThemedBadge>
-              </summary>
+              </DisclosureSummary>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans
@@ -269,13 +266,13 @@ export function renderPluginsEditorModeTab({
                     data-element-id="plugins-editor-fill-example-settings-button"
                     type="button"
                     onClick={() => {
-                      (!eb?.trim() ||
+                      (!eb2?.trim() ||
                         window.confirm(
-                          U({
+                          U10({
                             id: "QhTPx2",
                           }),
                         )) &&
-                        ev(JSON.stringify(EXAMPLE_USER_SETTINGS, null, 2));
+                        ev2(JSON.stringify(EXAMPLE_USER_SETTINGS, null, 2));
                     }}
                     className={joinClassNames(
                       LINK_BUTTON_CLASS,
@@ -289,30 +286,26 @@ export function renderPluginsEditorModeTab({
                     data-element-id="plugins-editor-user-settings-textarea"
                     id="plugin-user-settings"
                     disabled={loading || readOnly}
-                    placeholder={U({
+                    placeholder={U10({
                       id: "Yj2_Tk",
                     })}
                     autoComplete="off"
                     rows={5}
-                    value={eb}
-                    onChange={(e) => ev(e.target.value)}
+                    value={eb2}
+                    onChange={(event) => ev2(event.target.value)}
                   />
                   <ParserOverridingErrorMessageView
-                    value={eb}
-                    parser={(e) => validateUserSettings(JSON.parse(e))}
+                    value={eb2}
+                    parser={(json) => validateUserSettings(JSON.parse(json))}
                   />
                 </div>
               </div>
-            </details>
-            <details
+            </DisclosureGroup>
+            <DisclosureGroup
               data-element-id="plugins-editor-section-item"
               data-element-key="authentication"
-              className="group no-marker"
             >
-              <summary
-                data-element-id="plugins-editor-section-toggle-button"
-                className="cursor-default flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
-              >
+              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="P8fBlG" />
@@ -321,24 +314,24 @@ export function renderPluginsEditorModeTab({
                   theme="default-light"
                   className="ms-1 dark:bg-white/10 dark:text-white"
                 >
-                  {D.find((e) => e.value === ey)?.label ||
-                    U({
+                  {D10.find((item) => item.value === ey2)?.label ||
+                    U10({
                       id: "EdQY6l",
                     })}
                 </ThemedBadge>
-              </summary>
+              </DisclosureSummary>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <PrefixedSelect
                   data-element-id="plugins-editor-auth-type-select"
-                  value={ey}
-                  onChange={(e) => eN(e.target.value)}
+                  value={ey2}
+                  onChange={(event) => eN2(event.target.value)}
                   disabled={loading || readOnly}
-                  options={D}
+                  options={D10}
                 />
-                {"AUTH_TYPE_NONE" === ey ? null : (
+                {"AUTH_TYPE_NONE" === ey2 ? null : (
                   <div className="ms-1.5 border-s border-slate-200 ps-4 dark:border-white/10">
-                    {"AUTH_TYPE_OAUTH" === ey ? (
-                      <div className="space-y-2">
+                    {"AUTH_TYPE_OAUTH" === ey2 ? (
+                      <Stack2>
                         <div
                           className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}
                         >
@@ -347,16 +340,18 @@ export function renderPluginsEditorModeTab({
                         <PluginsOauthDocsLinkView
                           links={links}
                           oauthConfig={oauthConfig}
-                          onUpdated={(e, t) => {
-                            setOauthConfig(e);
-                            setSharedOAuthConnectionID(t);
+                          onUpdated={(event, sharedOAuthConnectionID2) => {
+                            setOauthConfig(event);
+                            setSharedOAuthConnectionID(
+                              sharedOAuthConnectionID2,
+                            );
                           }}
                           sharedOAuthConnectionID={sharedOAuthConnectionID}
                           sharedOAuthConnections={sharedOAuthConnections}
                           isAdmin={isAdmin}
                         />
-                      </div>
-                    ) : "AUTH_TYPE_API_KEY" === ey ? (
+                      </Stack2>
+                    ) : "AUTH_TYPE_API_KEY" === ey2 ? (
                       <div
                         className={joinClassNames(
                           WARNING_NOTICE_CLASS,
@@ -416,16 +411,12 @@ export function renderPluginsEditorModeTab({
                   </div>
                 )}
               </div>
-            </details>
-            <details
+            </DisclosureGroup>
+            <DisclosureGroup
               data-element-id="plugins-editor-section-item"
               data-element-key="permissions"
-              className="group no-marker"
             >
-              <summary
-                data-element-id="plugins-editor-section-toggle-button"
-                className="cursor-default flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
-              >
+              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="9cDpsw" />
@@ -442,12 +433,12 @@ export function renderPluginsEditorModeTab({
                       }}
                     />
                   ) : (
-                    U({
+                    U10({
                       id: "EdQY6l",
                     })
                   )}
                 </ThemedBadge>
-              </summary>
+              </DisclosureSummary>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="iYKV2o" />
@@ -458,22 +449,18 @@ export function renderPluginsEditorModeTab({
                   disabled={loading || readOnly}
                 />
               </div>
-            </details>
+            </DisclosureGroup>
           </div>
           <span className="block h-px w-full bg-slate-200 dark:bg-white/10" />
           <div className="antialiased flex flex-col gap-1">
             <p className="px-2 text-sm font-semibold text-slate-500">
               <Trans id="TwnPwd" />
             </p>
-            <details
+            <DisclosureGroup
               data-element-id="plugins-editor-section-item"
               data-element-key="context"
-              className="group no-marker"
             >
-              <summary
-                data-element-id="plugins-editor-section-toggle-button"
-                className="cursor-default flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
-              >
+              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="M73whl" />
@@ -490,12 +477,12 @@ export function renderPluginsEditorModeTab({
                       }}
                     />
                   ) : (
-                    U({
+                    U10({
                       id: "EdQY6l",
                     })
                   )}
                 </ThemedBadge>
-              </summary>
+              </DisclosureSummary>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="ChOctX" />
@@ -507,19 +494,15 @@ export function renderPluginsEditorModeTab({
                   setDynamicContextEndpoints={setDynamicContextEndpoints}
                   hasCharacterIDVariable={false}
                   disabled={loading || readOnly}
-                  additionalVariables={ez}
+                  additionalVariables={ez2}
                 />
               </div>
-            </details>
-            <details
+            </DisclosureGroup>
+            <DisclosureGroup
               data-element-id="plugins-editor-section-item"
               data-element-key="functions"
-              className="group no-marker"
             >
-              <summary
-                data-element-id="plugins-editor-section-toggle-button"
-                className="cursor-default flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
-              >
+              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="xbRJgw" />
@@ -531,45 +514,53 @@ export function renderPluginsEditorModeTab({
                   <Trans
                     id="EXq5NQ"
                     values={{
-                      0: eM.length,
+                      0: eM2.length,
                     }}
                   />
                 </ThemedBadge>
-              </summary>
+              </DisclosureSummary>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="2xo_Qy" />
                 </div>
-                <div className="space-y-4">
-                  {eM.map((e) => (
+                <Stack4>
+                  {eM2.map((item) => (
                     <PluginFunctions
-                      pluginFunction={e}
+                      pluginFunction={item}
                       disabled={loading || readOnly}
-                      availableVariables={ez}
+                      availableVariables={ez2}
                       links={links}
-                      runTestHttpAction={eD}
-                      defaultExpanded={e.id === eA}
-                      onChange={(t) => {
-                        "LEGACY_DEFAULT_FUNCTION" !== e.id ||
-                        Q.find((e) => "LEGACY_DEFAULT_FUNCTION" === e.id)
-                          ? X((e) => e.map((e) => (e.id === t.id ? t : e)))
-                          : X((e) => [...e, t]);
+                      runTestHttpAction={eD2}
+                      defaultExpanded={item.id === eA2}
+                      onChange={(event) => {
+                        "LEGACY_DEFAULT_FUNCTION" !== item.id ||
+                        Q10.find(
+                          (item2) => "LEGACY_DEFAULT_FUNCTION" === item2.id,
+                        )
+                          ? X10((items) =>
+                              items.map((item2) =>
+                                item2.id === event.id ? event : item2,
+                              ),
+                            )
+                          : X10((items) => [...items, event]);
                       }}
                       onDelete={() => {
-                        X((t) => t.filter((t) => t.id !== e.id));
+                        X10((items) =>
+                          items.filter((item2) => item2.id !== item.id),
+                        );
                       }}
-                      showDeleteButton={eM.length > 1 && !readOnly}
-                      key={e.id}
+                      showDeleteButton={eM2.length > 1 && !readOnly}
+                      key={item.id}
                     />
                   ))}
-                </div>
+                </Stack4>
                 <button
                   data-element-id="plugins-editor-add-function-button"
                   type="button"
                   onClick={() => {
-                    let e = createNewFunction();
-                    eE(e.id);
-                    X((t) => [...t, e]);
+                    let newFunction = createNewFunction();
+                    eE2(newFunction.id);
+                    X10((items) => [...items, newFunction]);
                   }}
                   className={joinClassNames(
                     LINK_BUTTON_CLASS,
@@ -583,23 +574,23 @@ export function renderPluginsEditorModeTab({
                   </span>
                 </button>
               </div>
-            </details>
+            </DisclosureGroup>
           </div>
-        </div>
-      ) : "json" === q ? (
+        </Stack4>
+      ) : "json" === value ? (
         <PluginsJsonDocsLinkView
-          value={eL}
-          setValue={eI}
+          value={eL2}
+          setValue={eI2}
           error={error}
           setError={setError}
           extraHTTPActionVariables={extraHTTPActionVariables}
-          testFunction={eD}
+          testFunction={eD2}
         />
       ) : (
         <div>
           <Trans id="DuNZOe" />
         </div>
       )}
-    </div>
+    </Stack6>
   );
 }

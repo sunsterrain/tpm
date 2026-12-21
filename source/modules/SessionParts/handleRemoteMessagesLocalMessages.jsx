@@ -5,49 +5,53 @@ export const handleRemoteMessagesLocalMessages = ({
   deletedMessageUUIDs = [],
   deletedResponseIDs = [],
 }) => {
-  let a = [...remoteMessages],
-    n = ((e) => {
-      let t = {},
-        s = (e) => {
-          for (let r of ((t[e.uuid] = e), e.threads || []))
-            for (let e of r.messages) s(e);
+  let items = [...remoteMessages],
+    value = ((items2) => {
+      let result = {},
+        callback = (value2) => {
+          for (let item of ((result[value2.uuid] = value2),
+          value2.threads || []))
+            for (let item2 of item.messages) callback(item2);
         };
-      for (let t of e) s(t);
-      return t;
+      for (let item of items2) callback(item);
+      return result;
     })(remoteMessages),
-    o = !1,
-    l = new Set(deletedMessageUUIDs);
-  for (let e of localMessages) {
-    let t = n[e.uuid];
-    if (!l.has(e.uuid)) {
-      if (!t) {
-        a.push(e);
-        o = !0;
+    isMissing = !1,
+    set = new Set(deletedMessageUUIDs);
+  for (let localMessage of localMessages) {
+    let valueEntry = value[localMessage.uuid];
+    if (!set.has(localMessage.uuid)) {
+      if (!valueEntry) {
+        items.push(localMessage);
+        isMissing = !0;
         continue;
       }
-      if (t && "tm_multi_responses" === e.type) {
+      if (valueEntry && "tm_multi_responses" === localMessage.type) {
         let { hasChanges, resolvedResponses } =
           handleRemoteResponsesLocalResponses({
-            remoteResponses: t.responses || [],
-            localResponses: e.responses || [],
+            remoteResponses: valueEntry.responses || [],
+            localResponses: localMessage.responses || [],
             deletedMessageUUIDs,
             deletedResponseIDs,
           });
         if (hasChanges) {
-          let e = a.findIndex((e) => e.uuid === t.uuid);
-          -1 !== e &&
-            (a[e] = {
-              ...a[e],
+          let index = items.findIndex((item) => item.uuid === valueEntry.uuid);
+          -1 !== index &&
+            (items[index] = {
+              ...items[index],
               responses: resolvedResponses,
             });
-          o = !0;
+          isMissing = !0;
         }
       }
     }
   }
-  o && a.sort((e, t) => new Date(e?.createdAt) - new Date(t?.createdAt));
+  isMissing &&
+    items.sort(
+      (left, right) => new Date(left?.createdAt) - new Date(right?.createdAt),
+    );
   return {
-    hasChanges: o,
-    resolvedMessages: a,
+    hasChanges: isMissing,
+    resolvedMessages: items,
   };
 };

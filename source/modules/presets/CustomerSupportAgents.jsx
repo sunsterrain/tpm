@@ -1,8 +1,8 @@
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = [
+const exports = options.exports;
+options.exports = [
   {
     title: "Customer Email Responder",
     avatarURL:
@@ -174,5 +174,5 @@ t.exports = [
     categories: ["Customer Support"],
   },
 ];
-const CustomerSupportAgents = t.exports;
+const CustomerSupportAgents = options.exports;
 export { CustomerSupportAgents as default };

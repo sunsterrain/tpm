@@ -6,11 +6,11 @@ export function ReversePauseOnHoverView({
   children,
   vertical = !1,
   repeat = 4,
-  ...r
+  ...rest
 }) {
   return (
     <div
-      {...r}
+      {...rest}
       className={(0, Classnames.default)(
         "group flex overflow-hidden p-2 marquee-container",
         {
@@ -22,7 +22,7 @@ export function ReversePauseOnHoverView({
     >
       {Array(repeat)
         .fill(0)
-        .map((e, i) => (
+        .map((item, index) => (
           <div
             className={(0, Classnames.default)(
               "flex shrink-0 justify-around marquee-content",
@@ -33,7 +33,7 @@ export function ReversePauseOnHoverView({
                 "marquee-reverse": reverse,
               },
             )}
-            key={i}
+            key={index}
           >
             {children}
           </div>

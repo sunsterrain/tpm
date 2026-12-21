@@ -13,7 +13,7 @@ import { createModelResponseStreamDecoder } from "./createModelResponseStreamDec
 export function createRemoteModelResponseGenerator() {
   return class RemoteModelResponseGenerator extends undefinedBinding11.f {
     constructor({
-      id: o,
+      id: id,
       metadata = {},
       getClientPluginSettings,
       getClientPluginCredentials,
@@ -24,7 +24,7 @@ export function createRemoteModelResponseGenerator() {
       saveChatAttachments,
     }) {
       super();
-      this.id = o;
+      this.id = id;
       this.metadata = metadata;
       this.stateful = false;
       this.canQueueDuringGeneration = false;
@@ -43,111 +43,116 @@ export function createRemoteModelResponseGenerator() {
     getID = () => this.id;
     getMetadata = () => this.metadata;
     isClosed = () => this.closed;
-    async run(o) {
-      let s = false;
+    async run(value) {
+      let flag = false;
       try {
-        let l,
-          u,
-          c = [...(o.historyMessages || [])],
-          d = o.queuedMessages || [],
-          p = false,
-          m = [],
-          h = await this.getClientPluginSettings?.(),
-          g = await this.getClientPluginCredentials?.(),
-          f = await this.getClientPluginsData?.(),
-          y = (await this.getChatAttachmentRegistry?.()) || {},
+        let continuationToken,
+          value2,
+          items = [...(value.historyMessages || [])],
+          queuedMessages = value.queuedMessages || [],
+          flag2 = false,
+          items2 = [],
+          value3 = await this.getClientPluginSettings?.(),
+          value4 = await this.getClientPluginCredentials?.(),
+          value5 = await this.getClientPluginsData?.(),
+          value6 = (await this.getChatAttachmentRegistry?.()) || {},
           _ = await this._prepareBlobData({
-            messages: o.historyMessages,
-            attachmentRegistry: y,
+            messages: value.historyMessages,
+            attachmentRegistry: value6,
           });
         this.emit("started");
-        let b = {
-            ...o,
+        let value7 = {
+            ...value,
             id: this.id,
             metadata: this.metadata,
-            clientPluginSettings: h,
-            clientPluginCredentials: g,
-            clientPluginsData: f,
-            clientAttachmentRegistry: y,
+            clientPluginSettings: value3,
+            clientPluginCredentials: value4,
+            clientPluginsData: value5,
+            clientAttachmentRegistry: value6,
             clientBlobData: _,
             clientTimezoneOffset: new Date().getTimezoneOffset(),
             streamTextDeltaVersion: MODEL_RESPONSE_STREAM_DELTA_VERSION,
           },
-          w = await fetch("/api/hosted/model_response", {
+          response = await fetch("/api/hosted/model_response", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
-            body: JSON.stringify(b),
+            body: JSON.stringify(value7),
             signal: this.abortController.signal,
           });
-        if (!w.ok) {
-          if (401 === w.status)
+        if (!response.ok) {
+          if (401 === response.status)
             return void this.emit("error", {
               code: "unauthorized",
               message: "Unauthorized.",
             });
           try {
-            let o = await w.clone().json();
-            o?.userMessage
+            let data = await response.clone().json();
+            data?.userMessage
               ? this.emit("error", {
-                  code: o.code || "bad_request",
-                  message: o.userMessage,
+                  code: data.code || "bad_request",
+                  message: data.userMessage,
                 })
               : this.emit("error", {
                   code: "internal",
-                  message: "Unhandled error: " + JSON.stringify(o),
+                  message: "Unhandled error: " + JSON.stringify(data),
                 });
           } catch (error2) {
-            let o = await w.clone().text();
+            let text = await response.clone().text();
             this.emit("error", {
               code: "internal",
-              message: "Request error: " + o,
+              message: "Request error: " + text,
             });
           }
           return;
         }
-        let S = new EventStreamParser({
-            response: w,
+        let eventStreamParser = new EventStreamParser({
+            response: response,
             signal: this.abortController.signal,
           }),
-          x = false,
-          v = createModelResponseStreamDecoder();
-        S.on("data", (o) => {
-          if ("ping" === o.event) return;
-          let s = v(o);
-          if ("saveChatAttachments" === s.event)
-            return void m.push(
-              Promise.resolve(this.saveChatAttachments?.(s.data)).catch((o) => {
-                console.error("Failed to save chat attachments", o);
-                toast.error(
-                  i18n._({
-                    id: "wHEEup",
-                  }),
-                );
-              }),
+          flag3 = false,
+          modelResponseStreamDecoder = createModelResponseStreamDecoder();
+        eventStreamParser.on("data", (value8) => {
+          if ("ping" === value8.event) return;
+          let object = modelResponseStreamDecoder(value8);
+          if ("saveChatAttachments" === object.event)
+            return void items2.push(
+              Promise.resolve(this.saveChatAttachments?.(object.data)).catch(
+                (error) => {
+                  console.error("Failed to save chat attachments", error);
+                  toast.error(
+                    i18n._({
+                      id: "wHEEup",
+                    }),
+                  );
+                },
+              ),
             );
-          if (s.event) {
-            "messagesAdded" === s.event && c.push(...s.data);
-            "queuedMessagesChanged" === s.event && (d = s.data);
-            if ("continuationRequired" === s.event) {
-              if (!s.data?.continuationToken)
+          if (object.event) {
+            "messagesAdded" === object.event && items.push(...object.data);
+            "queuedMessagesChanged" === object.event &&
+              (queuedMessages = object.data);
+            if ("continuationRequired" === object.event) {
+              if (!object.data?.continuationToken)
                 throw Error("Missing response continuation token.");
-              l = s.data.continuationToken;
+              continuationToken = object.data.continuationToken;
               return;
             }
             if (
-              ("closed" === s.event && ((p = true), l)) ||
-              ("finished" === s.event && l)
+              ("closed" === object.event &&
+                ((flag2 = true), continuationToken)) ||
+              ("finished" === object.event && continuationToken)
             )
               return;
-            if ("streamTextChunk" === s.event) {
-              if (null === s.data && null === this.lastIncompleteMessage)
+            if ("streamTextChunk" === object.event) {
+              if (null === object.data && null === this.lastIncompleteMessage)
                 return;
-              this.lastIncompleteMessage = s.data;
+              this.lastIncompleteMessage = object.data;
             }
-            "backgroundModeStateChanged" === s.event && (this.stateful = true);
-            if ("background_poll_timeout" === s.event) {
+            "backgroundModeStateChanged" === object.event &&
+              (this.stateful = true);
+            if ("background_poll_timeout" === object.event) {
               this.pendingRestart = true;
               setTimeout(() => {
                 this.pendingRestart = false;
@@ -156,56 +161,58 @@ export function createRemoteModelResponseGenerator() {
                 });
               }, 6e3);
             }
-            if ("closed" === s.event && this.pendingRestart) return;
-            let o =
-              "messagesAdded" === s.event &&
+            if ("closed" === object.event && this.pendingRestart) return;
+            let matches =
+              "messagesAdded" === object.event &&
               this.lastIncompleteMessage &&
-              s.data.some((o) => "assistant" === o.role);
-            o && (this.lastIncompleteMessage = null);
-            this.emit(s.event, s.data);
-            o && this.emit("streamTextChunk", null);
+              object.data.some((item) => "assistant" === item.role);
+            matches && (this.lastIncompleteMessage = null);
+            this.emit(object.event, object.data);
+            matches && this.emit("streamTextChunk", null);
           } else
             console.error(
               "Unknown item type",
-              s && "object" == typeof s ? Object.keys(s) : typeof s,
+              object && "object" == typeof object
+                ? Object.keys(object)
+                : typeof object,
             );
         });
-        S.on("aborted", () => {
-          x = true;
+        eventStreamParser.on("aborted", () => {
+          flag3 = true;
         });
-        S.on("error", (o) => {
-          u = o;
-          captureException(u, {
+        eventStreamParser.on("error", (value8) => {
+          value2 = value8;
+          captureException(value2, {
             extra: {
               source: "Parse RemoteModelResponseGenerator stream",
             },
           });
         });
-        await S.process();
+        await eventStreamParser.process();
         if (this.pendingRestart) return;
-        if (u) throw u;
-        if (l) {
-          await Promise.all(m);
-          if (this.abortController.signal.aborted || x) return;
-          if (!p)
+        if (value2) throw value2;
+        if (continuationToken) {
+          await Promise.all(items2);
+          if (this.abortController.signal.aborted || flag3) return;
+          if (!flag2)
             throw Error(
               "The response stream ended before plugin execution could resume.",
             );
-          s = true;
+          flag = true;
           return this.run({
-            ...o,
-            historyMessages: c,
-            queuedMessages: d,
-            continuationToken: l,
+            ...value,
+            historyMessages: items,
+            queuedMessages: queuedMessages,
+            continuationToken: continuationToken,
           });
         }
         if (!this.lastIncompleteMessage)
           return void this.emit("finished", {
             reason: "success",
           });
-        let E = {
+        let options = {
           ...this.lastIncompleteMessage,
-          ...(x
+          ...(flag3
             ? {
                 tmMetadata: {
                   incomplete: true,
@@ -216,17 +223,20 @@ export function createRemoteModelResponseGenerator() {
           uuid: (0, undefinedBinding12.f)(),
         };
         this.emit("streamTextChunk", null);
-        Array.isArray(E.content) &&
-          (E.content = E.content.filter(
-            (o) =>
-              "tool_use" !== o.type || "string" != typeof o.input_json_string,
+        Array.isArray(options.content) &&
+          (options.content = options.content.filter(
+            (item) =>
+              "tool_use" !== item.type ||
+              "string" != typeof item.input_json_string,
           ));
-        if (E.tool_calls) {
-          E.tool_calls = E.tool_calls.filter((o) => !o.incomplete);
-          E.tool_calls.length || delete E.tool_calls;
+        if (options.tool_calls) {
+          options.tool_calls = options.tool_calls.filter(
+            (tool_call) => !tool_call.incomplete,
+          );
+          options.tool_calls.length || delete options.tool_calls;
         }
-        if (E.tmMetadata?.incomplete && E.tool_calls) return;
-        this.emit("messagesAdded", [E]);
+        if (options.tmMetadata?.incomplete && options.tool_calls) return;
+        this.emit("messagesAdded", [options]);
         this.emit("finished", {
           reason: "success",
         });
@@ -238,63 +248,63 @@ export function createRemoteModelResponseGenerator() {
           message: error2.message,
         });
       } finally {
-        if (!(this.pendingRestart || s)) {
+        if (!(this.pendingRestart || flag)) {
           this.emit("closed");
           this.closed = true;
         }
       }
     }
     _prepareBlobData = async ({ messages, attachmentRegistry }) => {
-      let l = collectLocalBlobAttachments({
+      let localBlobAttachments = collectLocalBlobAttachments({
         messages,
         attachmentRegistry,
         chatID: "remote-generator",
       });
-      if (!l.length) return {};
+      if (!localBlobAttachments.length) return {};
       if (!this.blobUploader)
         throw Error("Blob found but no blobUploader provided");
       if (!this.blobStorageController?.getBlobAsFile)
         throw Error("Blob found but no blobStorageController provided");
-      let u = {};
-      for (let o of l) {
-        let { localBlobID, metadata } = o;
+      let result = {};
+      for (let localBlobAttachment of localBlobAttachments) {
+        let { localBlobID, metadata } = localBlobAttachment;
         if (BLOB_CACHE[localBlobID]) {
-          u[localBlobID] = BLOB_CACHE[localBlobID];
+          result[localBlobID] = BLOB_CACHE[localBlobID];
           continue;
         }
-        let c = await this.blobStorageController.getBlobAsFile(localBlobID);
-        if (!c)
+        let value = await this.blobStorageController.getBlobAsFile(localBlobID);
+        if (!value)
           throw Error(
             `Unable to access the attachment "${metadata?.name || localBlobID}". Please try again or check your attachments.`,
           );
         let { blobURL, blobID, errorMessage } =
           await this.blobUploader.uploadFileToCurrentUserStorage({
-            file: c,
+            file: value,
             temporary: true,
           });
         if (errorMessage) throw Error(`Error uploading file: ${errorMessage}`);
-        u[localBlobID] = {
+        result[localBlobID] = {
           blobURL,
           blobID,
           metadata,
         };
-        BLOB_CACHE[localBlobID] = u[localBlobID];
+        BLOB_CACHE[localBlobID] = result[localBlobID];
       }
-      return u;
+      return result;
     };
     stop = () => {
       this.abortController.abort();
       this.emit("aborted");
     };
-    getFirstResponseMessage = async (o) =>
-      new Promise((s, l) => {
-        this.on("messagesAdded", (o) => {
-          s(o[0]);
+    getFirstResponseMessage = async (value) =>
+      new Promise((resolve, reject) => {
+        this.on("messagesAdded", (value2) => {
+          resolve(value2[0]);
         });
-        this.on("error", (o) => {
-          l(o);
+        this.on("error", (value2) => {
+          reject(value2);
         });
-        this.run(o);
+        this.run(value);
       });
     getSerializedState = () =>
       this.stateful
@@ -303,9 +313,9 @@ export function createRemoteModelResponseGenerator() {
             metadata: this.metadata,
           }
         : null;
-    restore = (o) => {
-      this.id = o.id;
-      this.metadata = o.metadata;
+    restore = (value) => {
+      this.id = value.id;
+      this.metadata = value.metadata;
       this.stateful = true;
       this.run({
         restore: true,

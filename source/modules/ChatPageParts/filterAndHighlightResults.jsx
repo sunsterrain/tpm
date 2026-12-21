@@ -1,55 +1,60 @@
-export const filterAndHighlightResults = (e, t, s = 50, a = 2) => {
-  if (t.trim().length < a)
+export const filterAndHighlightResults = (
+  items,
+  text,
+  value = 50,
+  value2 = 2,
+) => {
+  if (text.trim().length < value2)
     return {
       filteredList: [],
       highlighted: {},
     };
-  let n = {},
-    i = t.toLowerCase();
+  let options = {},
+    lowerCased = text.toLowerCase();
   return {
-    filteredList: e
-      .map((e) => {
-        let s = (e.title || "").toLowerCase(),
-          a = (e.description || "").toLowerCase(),
-          r = s.includes(i),
-          l = a.includes(i);
-        if (!r && !l) return null;
-        n[e.id] = {};
-        if (r) {
-          let a = [],
-            r = s.indexOf(i);
-          a.push(
-            e.title.substring(0, r),
+    filteredList: items
+      .map((item) => {
+        let lowerCased2 = (item.title || "").toLowerCase(),
+          lowerCased3 = (item.description || "").toLowerCase(),
+          value3 = lowerCased2.includes(lowerCased),
+          value4 = lowerCased3.includes(lowerCased);
+        if (!value3 && !value4) return null;
+        options[item.id] = {};
+        if (value3) {
+          let items2 = [],
+            index = lowerCased2.indexOf(lowerCased);
+          items2.push(
+            item.title.substring(0, index),
             <span className="bg-yellow-500 text-black">
-              {e.title.substring(r, r + t.length)}
+              {item.title.substring(index, index + text.length)}
             </span>,
-            e.title.substring(r + t.length),
+            item.title.substring(index + text.length),
           );
-          n[e.id].title = a;
+          options[item.id].title = items2;
         }
-        if (l) {
-          let s = [],
-            r = a.indexOf(i);
-          s.push(
-            r > 50
-              ? "..." + e.description.substring(r - 20, r)
-              : e.description.substring(0, r),
+        if (value4) {
+          let items2 = [],
+            index = lowerCased3.indexOf(lowerCased);
+          items2.push(
+            index > 50
+              ? "..." + item.description.substring(index - 20, index)
+              : item.description.substring(0, index),
             <span className="bg-yellow-500 text-black">
-              {e.description.substring(r, r + t.length)}
+              {item.description.substring(index, index + text.length)}
             </span>,
-            e.description.substring(r + t.length),
+            item.description.substring(index + text.length),
           );
-          n[e.id].description = s;
+          options[item.id].description = items2;
         }
         return {
-          item: e,
-          score: +!!r,
+          item: item,
+          score: +!!value3,
         };
       })
       .filter(Boolean)
-      .sort((e, t) => t.score - e.score)
-      .map((e) => e.item)
-      .slice(0, s),
-    highlighted: n,
+      .sort((left, right) => right.score - left.score)
+      .map((item) => item.item)
+      .slice(0, value),
+    highlighted: options,
   };
 };

@@ -33,38 +33,41 @@ import { ChatBubbleIcon } from "../ChatBubbleIcon.jsx";
 import { UserProfileImageView } from "../UserProfileImageView.jsx";
 import { ChatFilterSort } from "../ChatFilterSort.jsx";
 import * as React from "react";
+import { SidebarTagFilterButton } from "../../components/buttons/SidebarTagFilterButton.jsx";
+import { SidebarModelFilterButton } from "../../components/buttons/SidebarModelFilterButton.jsx";
+import { SidebarSelectAllCheckbox } from "../../components/forms/SidebarSelectAllCheckbox.jsx";
 export function renderSidebarBeginningPart({
-  eb,
-  eJ,
-  ev,
+  eb: eb2,
+  eJ: eJ2,
+  ev: ev2,
   hostConfig,
   onProfileClick,
-  th,
+  th: th2,
   setSidebarOpen,
-  K,
-  V,
-  eF,
-  e1,
-  eB,
+  K: K10,
+  V: V10,
+  eF: eF2,
+  e1: callback,
+  eB: eB2,
   tags,
   setTags,
-  eU,
+  eU: eU2,
   selectedModelIDs,
   setSelectedModelIDs,
   selectedChatSortOption,
   setSelectedChatSortOption,
-  eq,
+  eq: eq2,
   filteredChats,
-  eW,
-  ew,
+  eW: eW2,
+  ew: ew2,
   moveChatsToFolder,
   viewArchivedChats,
   onUnarchiveMultipleChats,
   onArchiveMultipleChats,
   onExportChats,
-  e$,
+  e$: e$2,
   onDeleteChats,
-  eY,
+  eY: eY2,
 }) {
   return (
     <div className="jsx-7078ffb922cb3c38 flex-shrink-0">
@@ -73,7 +76,7 @@ export function renderSidebarBeginningPart({
         className={
           "jsx-7078ffb922cb3c38 " +
           (joinClassNames(
-            "always-dark" === eb
+            "always-dark" === eb2
               ? "bg-[--workspace-color]"
               : "bg-slate-100 dark:bg-[--workspace-color]",
             "p-2 space-y-3",
@@ -82,7 +85,7 @@ export function renderSidebarBeginningPart({
       >
         <div className="jsx-7078ffb922cb3c38 flex items-center justify-center gap-x-2 @container">
           <IconIconPositionView
-            onClick={eJ}
+            onClick={eJ2}
             data-element-id="new-chat-button-in-side-bar"
             text={i18n._({
               id: "hIQkLb",
@@ -94,7 +97,7 @@ export function renderSidebarBeginningPart({
             textClassName="hidden @[250px]:inline"
             style={{
               backgroundColor: getHueBackgroundColor({
-                hue: ev,
+                hue: ev2,
               }),
             }}
           />
@@ -105,7 +108,7 @@ export function renderSidebarBeginningPart({
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "hover:bg-white/20 focus:bg-white/20"
                     : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
                   "p-1 -m-1 cursor-default group flex items-center justify-center font-medium flex-col focus:outline-none focus:ring-0 rounded-[15px] flex-shrink-0 focus:outline-0 transition-colors",
@@ -118,7 +121,7 @@ export function renderSidebarBeginningPart({
               </span>
             </button>
           ) : null}
-          {th ? null : (
+          {th2 ? null : (
             <SidebarThemedIconButton
               data-element-id="sidebar-close-button"
               onClick={() => setSidebarOpen(false)}
@@ -146,16 +149,16 @@ export function renderSidebarBeginningPart({
               placeholder={i18n._({
                 id: "a4xYoA",
               })}
-              value={K}
-              onChange={(e) => V(e.target.value)}
-              onKeyDown={(e) => {
-                27 === e.keyCode && V("");
+              value={K10}
+              onChange={(event) => V10(event.target.value)}
+              onKeyDown={(event) => {
+                27 === event.keyCode && V10("");
               }}
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "w-full grow h-full ps-8 pe-6 text-base leading-normal rounded-xl col-start-1 row-start-1 border-0 focus:ring-2 focus:ring-blue-600 focus:ring-inset",
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "placeholder:text-white/70 text-white bg-[color:--sidebar-color] "
                     : "dark:placeholder:text-white/70 placeholder:text-slate-500 text-slate-900 bg-slate-900/10 dark:text-white dark:bg-[color:--sidebar-color] ",
                 ) || "")
@@ -166,7 +169,7 @@ export function renderSidebarBeginningPart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "pointer-events-none absolute inset-x-0 ps-2 self-center justify-self-start",
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "text-white/70"
                     : "dark:text-white/70 text-slate-500",
                 ) || "")
@@ -179,14 +182,14 @@ export function renderSidebarBeginningPart({
               aria-label={i18n._({
                 id: "V8yTm6",
               })}
-              onClick={() => V("")}
+              onClick={() => V10("")}
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "text-white"
                     : "dark:text-white text-slate-500",
-                  K ? "block" : "hidden",
+                  K10 ? "block" : "hidden",
                   "ms-auto transition-all me-2 w-4 h-4 absolute inset-x-0 self-center justify-self-end focus-visible:outline-blue-600",
                 ) || "")
               }
@@ -203,9 +206,9 @@ export function renderSidebarBeginningPart({
               ) || "")
             }
           >
-            {eF ? (
+            {eF2 ? (
               <SidebarThemedIconButton
-                onClick={e1}
+                onClick={callback}
                 data-element-id="select-chats-symbol"
                 icon={CloseIcon}
                 size="medium"
@@ -219,7 +222,7 @@ export function renderSidebarBeginningPart({
                   trackVercelEvent("sidebar-buttons", {
                     type: "select-multiple",
                   });
-                  eB(true);
+                  eB2(true);
                 }}
                 data-element-id="select-chats-symbol"
                 data-tooltip-id="global"
@@ -236,7 +239,7 @@ export function renderSidebarBeginningPart({
             <ChatFilterSort
               tags={tags}
               setTags={setTags}
-              models={eU}
+              models={eU2}
               selectedModelIDs={selectedModelIDs}
               setSelectedModelIDs={setSelectedModelIDs}
               selectedOption={selectedChatSortOption}
@@ -246,64 +249,67 @@ export function renderSidebarBeginningPart({
         </div>
         {tags.length > 0 || selectedModelIDs.length > 0 ? (
           <div className="jsx-7078ffb922cb3c38 gap-2 flex flex-wrap items-center">
-            {tags.map((e, t) => (
-              <button
-                data-element-id="sidebar-tag-filter-button"
-                data-element-key={e.id}
-                onClick={(t) => {
-                  setTags((t) => t.filter((t) => t.name !== e.name));
+            {tags.map((tag, index) => (
+              <SidebarTagFilterButton
+                data-element-key={tag.id}
+                onClick={(event) => {
+                  setTags((previousTags) =>
+                    previousTags.filter(
+                      (previousTag) => previousTag.name !== tag.name,
+                    ),
+                  );
                 }}
                 style={{
-                  backgroundColor: nameToHexColor(e.name),
+                  backgroundColor: nameToHexColor(tag.name),
                 }}
-                className="jsx-7078ffb922cb3c38 cursor-default text-white text-xs space-x-1 flex items-center px-1 py-[2px] rounded-sm whitespace-nowrap hover:opacity-70"
-                key={e.id}
+                key={tag.id}
               >
-                <span className="jsx-7078ffb922cb3c38">{e.name}</span>
+                <span className="jsx-7078ffb922cb3c38">{tag.name}</span>
                 <CloseThinIcon />
-              </button>
+              </SidebarTagFilterButton>
             ))}
-            {selectedModelIDs.map((e) => {
-              let t = eU.find((t) => t.id === e);
+            {selectedModelIDs.map((selectedModelID) => {
+              let found = eU2.find((item) => item.id === selectedModelID);
               return (
-                <button
-                  data-element-id="sidebar-model-filter-button"
-                  data-element-key={e}
+                <SidebarModelFilterButton
+                  data-element-key={selectedModelID}
                   onClick={() => {
-                    setSelectedModelIDs((t) => t.filter((t) => t !== e));
+                    setSelectedModelIDs((previousSelectedModelIDs) =>
+                      previousSelectedModelIDs.filter(
+                        (previousSelectedModelID) =>
+                          previousSelectedModelID !== selectedModelID,
+                      ),
+                    );
                   }}
-                  className="jsx-7078ffb922cb3c38 cursor-default bg-slate-500 text-white text-xs space-x-1 flex items-center px-1 py-[2px] rounded-sm whitespace-nowrap max-w-full hover:opacity-70"
-                  key={e}
+                  key={selectedModelID}
                 >
                   <span className="jsx-7078ffb922cb3c38 truncate">
-                    {t?.title || e}
+                    {found?.title || selectedModelID}
                   </span>
                   <CloseIcon className="w-3 h-3 shrink-0" />
-                </button>
+                </SidebarModelFilterButton>
               );
             })}
           </div>
         ) : null}
-        {eF && (
+        {eF2 && (
           <div className="jsx-7078ffb922cb3c38 flex w-full gap-x-2 items-center">
-            <input
-              data-element-id="sidebar-select-all-checkbox"
+            <SidebarSelectAllCheckbox
               type="checkbox"
-              checked={eq.length > 0 && eq.length === filteredChats.length}
+              checked={eq2.length > 0 && eq2.length === filteredChats.length}
               onChange={() => {
-                eq.length !== filteredChats.length
-                  ? eW(filteredChats.map((e) => e.id))
-                  : eW([]);
+                eq2.length !== filteredChats.length
+                  ? eW2(filteredChats.map((filteredChat) => filteredChat.id))
+                  : eW2([]);
               }}
-              className="jsx-7078ffb922cb3c38 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
             />
             <Menu as="div" className="relative w-full grow">
               <MenuButton
                 data-element-id="sidebar-bulk-action-menu-button"
-                disabled={!eq.length}
+                disabled={!eq2.length}
                 className={joinClassNames(
                   "w-full rounded-lg border ps-3.5 pe-2.5 group flex items-center justify-center h-9 text-center text-sm font-semibold leading-tight gap-x-1.5 transition-all cursor-default disabled:bg-transparent",
-                  "always-dark" === eb
+                  "always-dark" === eb2
                     ? "hover:bg-gray-500 disabled:border-neutral-600 disabled:text-neutral-500 border-slate-600 text-white hover:bg-white/20 active:bg-white/25"
                     : "text-slate-900 border-slate-400 hover:bg-slate-900/10 active:bg-slate-900/15 disabled:text-neutral-400 disabled:border-neutral-300 dark:disabled:border-neutral-600 dark:disabled:text-neutral-500 dark:border-slate-600 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25",
                 )}
@@ -315,13 +321,13 @@ export function renderSidebarBeginningPart({
                       "jsx-7078ffb922cb3c38 " +
                       (joinClassNames(
                         "text-sm font-medium leading-tight",
-                        "always-dark" === eb
+                        "always-dark" === eb2
                           ? "group-disabled:text-neutral-500 text-slate-400 "
                           : "text-slate-400 group-disabled:text-neutral-300 dark:group-disabled:text-neutral-500 dark:text-slate-400 ",
                       ) || "")
                     }
                   >
-                    ({eq.length})
+                    ({eq2.length})
                   </span>
                 </span>
                 <ChevronDownIcon
@@ -348,13 +354,13 @@ export function renderSidebarBeginningPart({
                       <button
                         data-element-id="sidebar-bulk-move-menu-item"
                         onClick={() => {
-                          ew({
-                            onFolderSelected: async (e) => {
+                          ew2({
+                            onFolderSelected: async (value) => {
                               await moveChatsToFolder(
-                                eq,
-                                "ROOT" === e ? null : e,
+                                eq2,
+                                "ROOT" === value ? null : value,
                               );
-                              e1();
+                              callback();
                             },
                           });
                         }}
@@ -380,8 +386,8 @@ export function renderSidebarBeginningPart({
                         <button
                           data-element-id="sidebar-bulk-unarchive-menu-item"
                           onClick={() => {
-                            onUnarchiveMultipleChats(eq);
-                            e1();
+                            onUnarchiveMultipleChats(eq2);
+                            callback();
                           }}
                           className={
                             "jsx-7078ffb922cb3c38 " +
@@ -405,8 +411,8 @@ export function renderSidebarBeginningPart({
                         <button
                           data-element-id="sidebar-bulk-archive-menu-item"
                           onClick={() => {
-                            onArchiveMultipleChats(eq);
-                            e1();
+                            onArchiveMultipleChats(eq2);
+                            callback();
                           }}
                           className={
                             "jsx-7078ffb922cb3c38 " +
@@ -430,7 +436,7 @@ export function renderSidebarBeginningPart({
                       <button
                         data-element-id="sidebar-bulk-export-menu-item"
                         onClick={() => {
-                          onExportChats(eq);
+                          onExportChats(eq2);
                         }}
                         className={
                           "jsx-7078ffb922cb3c38 " +
@@ -452,13 +458,13 @@ export function renderSidebarBeginningPart({
                     <MenuItem>
                       <button
                         data-element-id="sidebar-bulk-delete-menu-item"
-                        onClickCapture={(e) => {
-                          if (e$) {
-                            onDeleteChats(eq);
-                            e1();
+                        onClickCapture={(event) => {
+                          if (e$2) {
+                            onDeleteChats(eq2);
+                            callback();
                           } else {
-                            e.stopPropagation();
-                            eY(true);
+                            event.stopPropagation();
+                            eY2(true);
                           }
                         }}
                         className={
@@ -466,13 +472,13 @@ export function renderSidebarBeginningPart({
                           (joinClassNames(
                             "cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md px-2 py-2 text-sm",
                             "data-[focus]:bg-red-600 data-[focus]:text-white text-red-500",
-                            e$ && "!bg-red-500 text-white",
+                            e$2 && "!bg-red-500 text-white",
                           ) || "")
                         }
                       >
                         <TrashIcon className="w-4 h-4" aria-hidden="true" />
                         <span className="jsx-7078ffb922cb3c38">
-                          {e$ ? <Trans id="Aqw8Kb" /> : <Trans id="cnGeoo" />}
+                          {e$2 ? <Trans id="Aqw8Kb" /> : <Trans id="cnGeoo" />}
                         </span>
                       </button>
                     </MenuItem>

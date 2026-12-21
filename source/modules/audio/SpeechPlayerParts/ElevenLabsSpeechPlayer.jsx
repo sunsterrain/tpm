@@ -22,18 +22,19 @@ export function ElevenLabsSpeechPlayer({
     [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL"),
     [elevenModelID] = useElevenModelID(ChatStorageSection4.z),
     [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey(""),
-    x = useChatRuntimeContext(),
-    { chatFeatures } = x.serverHostConfig;
+    chatRuntimeContext = useChatRuntimeContext(),
+    { chatFeatures } = chatRuntimeContext.serverHostConfig;
   return (
     <FetchedAudioPlayer
       onCancelled={onCancelled}
       onRefused={onRefused}
       fetchAudio={() => {
-        let t = speechSettings?.elevenVoice ?? elevenVoice;
+        let elevenVoice2 = speechSettings?.elevenVoice ?? elevenVoice;
         return fetch(
-          useOrgEndpoint || x.serverHostConfig?.hasElevenLabsAPIKey
-            ? `/api/hosted/voice/elevenlabs?voiceID=${t}&stream=true`
-            : `https://api.elevenlabs.io/v1/text-to-speech/${t}/stream`,
+          useOrgEndpoint ||
+            chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey
+            ? `/api/hosted/voice/elevenlabs?voiceID=${elevenVoice2}&stream=true`
+            : `https://api.elevenlabs.io/v1/text-to-speech/${elevenVoice2}/stream`,
           {
             headers: {
               "Content-Type": "application/json",

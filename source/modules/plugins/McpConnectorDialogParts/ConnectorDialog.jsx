@@ -19,6 +19,10 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { McpConnectorLoginBackButton } from "../../components/buttons/McpConnectorLoginBackButton.jsx";
+import { SmallText } from "../../components/text/Text.jsx";
+import { McpConnectorPrivateSetupLinkButton } from "../../components/buttons/McpConnectorPrivateSetupLinkButton.jsx";
+import { Row2 } from "../../components/layout/Row.jsx";
 export function ConnectorDialog({
   open,
   setOpen,
@@ -28,139 +32,141 @@ export function ConnectorDialog({
   let { getAvailableConnectors } = OAuthClient(),
     { savedMCPConnectorDetails } = useMcpConnector(),
     { cloudTokenPayload } = CloudTokenHook(),
-    O = getAvailableConnectors(),
-    [I, P] = React.useState(currentConnectorID || null),
-    [T, E] = React.useState(false),
-    [A, L] = React.useState({}),
-    [D, R] = React.useState({}),
-    [M, F] = React.useState(false),
-    [U, z] = React.useState(false),
-    G = React.useCallback(async () => {
-      let e = getAvailableConnectors(),
-        t = {};
-      for (let s of e)
+    availableConnectors = getAvailableConnectors(),
+    [state, setState] = React.useState(currentConnectorID || null),
+    [isChecked, setIsChecked] = React.useState(false),
+    [record, setRecord] = React.useState({}),
+    [record2, setRecord2] = React.useState({}),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    callback = React.useCallback(async () => {
+      let availableConnectors2 = getAvailableConnectors(),
+        options = {};
+      for (let item of availableConnectors2)
         try {
-          t[s.id] = "checking";
-          L({
-            ...t,
+          options[item.id] = "checking";
+          setRecord({
+            ...options,
           });
-          let e = await s.getReadyStatus();
-          t[s.id] = e ? "ready" : "not-ready";
-          L({
-            ...t,
+          let value = await item.getReadyStatus();
+          options[item.id] = value ? "ready" : "not-ready";
+          setRecord({
+            ...options,
           });
         } catch (error) {
-          console.error(`Error checking status for ${s.id}:`, error);
-          t[s.id] = "not-ready";
-          L({
-            ...t,
+          console.error(`Error checking status for ${item.id}:`, error);
+          options[item.id] = "not-ready";
+          setRecord({
+            ...options,
           });
         }
     }, [getAvailableConnectors]),
-    B = React.useCallback(async (e) => {
+    callback2 = React.useCallback(async (value) => {
       try {
-        L((t) => ({
-          ...t,
-          [e.id]: "checking",
+        setRecord((previousRecord) => ({
+          ...previousRecord,
+          [value.id]: "checking",
         }));
-        await new Promise((e) => setTimeout(e, 1e3));
-        let t = await e.getReadyStatus();
-        L((s) => ({
-          ...s,
-          [e.id]: t ? "ready" : "not-ready",
+        await new Promise((resolve) => setTimeout(resolve, 1e3));
+        let value2 = await value.getReadyStatus();
+        setRecord((previousRecord) => ({
+          ...previousRecord,
+          [value.id]: value2 ? "ready" : "not-ready",
         }));
       } catch (error) {
-        console.error(`Error checking status for ${e.id}:`, error);
-        L((t) => ({
-          ...t,
-          [e.id]: "not-ready",
+        console.error(`Error checking status for ${value.id}:`, error);
+        setRecord((previousRecord) => ({
+          ...previousRecord,
+          [value.id]: "not-ready",
         }));
       }
     }, []);
   React.useEffect(() => {
     if (open) {
-      P(currentConnectorID || null);
-      E(false);
-      F(false);
-      z(false);
-      G();
+      setState(currentConnectorID || null);
+      setIsChecked(false);
+      setFlag(false);
+      setFlag2(false);
+      callback();
     } else {
-      L({});
-      R({});
-      F(false);
-      z(false);
+      setRecord({});
+      setRecord2({});
+      setFlag(false);
+      setFlag2(false);
     }
-  }, [open, currentConnectorID, G]);
-  let K = async (e, t) => {
-      e.stopPropagation();
-      R((e) => ({
-        ...e,
-        [t.id]: true,
+  }, [open, currentConnectorID, callback]);
+  let callback3 = async (event, value) => {
+      event.stopPropagation();
+      setRecord2((previousRecord2) => ({
+        ...previousRecord2,
+        [value.id]: true,
       }));
-      L((e) => ({
-        ...e,
-        [t.id]: "checking",
+      setRecord((previousRecord) => ({
+        ...previousRecord,
+        [value.id]: "checking",
       }));
-      let s = +Math.random() + 0.5;
-      await new Promise((e) => setTimeout(e, 1e3 * s));
-      await B(t);
-      R((e) => ({
-        ...e,
-        [t.id]: false,
+      let amount = +Math.random() + 0.5;
+      await new Promise((resolve) => setTimeout(resolve, 1e3 * amount));
+      await callback2(value);
+      setRecord2((previousRecord2) => ({
+        ...previousRecord2,
+        [value.id]: false,
       }));
     },
-    V = cloudTokenPayload?.user?.email,
-    $ = (() => {
+    email = cloudTokenPayload?.user?.email,
+    value3 = (() => {
       if (!savedMCPConnectorDetails?.url) return null;
       try {
         let uRL = new URL(savedMCPConnectorDetails.url),
           hostname = uRL.hostname,
-          s = uRL.port || ("https:" === uRL.protocol ? "443" : "80");
-        return `${hostname}:${s}`;
+          port = uRL.port || ("https:" === uRL.protocol ? "443" : "80");
+        return `${hostname}:${port}`;
       } catch {
         return savedMCPConnectorDetails.url;
       }
     })(),
-    W = () => {
+    helper = () => {
       setOpen(false);
-      P(null);
-      E(false);
+      setState(null);
+      setIsChecked(false);
     };
   return (
     <AppDialog
       data-element-id="mcp-connector-dialog"
       position="top"
       open={open}
-      setOpen={W}
+      setOpen={helper}
       wide2={true}
       showCloseButton={false}
     >
-      {M ? (
+      {flag ? (
         <McpSetupPanel
           onDoneClick={async () => {
-            F(false);
-            let e = O.find((e) => "MCP_CONNECTOR_PRIVATE" === e.id);
-            e && (await B(e));
+            setFlag(false);
+            let found = availableConnectors.find(
+              (availableConnector) =>
+                "MCP_CONNECTOR_PRIVATE" === availableConnector.id,
+            );
+            found && (await callback2(found));
           }}
         />
-      ) : U ? (
+      ) : flag2 ? (
         <div className="flex flex-col items-center">
           <div className="w-full max-w-[350px]">
-            <button
-              data-element-id="mcp-connector-login-back-button"
-              onClick={() => z(false)}
-              className="flex items-center gap-2 mb-4 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
-            >
+            <McpConnectorLoginBackButton onClick={() => setFlag2(false)}>
               <ChevronLeftIcon className="w-4 h-4" />
-              <span className="text-sm">
+              <SmallText>
                 <Trans id="iH8pgl" />
-              </span>
-            </button>
+              </SmallText>
+            </McpConnectorLoginBackButton>
             <CloudLoginForm
               onLoggedIn={async () => {
-                z(false);
-                let e = O.find((e) => "MCP_CONNECTOR_TM_CLOUD" === e.id);
-                e && (await B(e));
+                setFlag2(false);
+                let found = availableConnectors.find(
+                  (availableConnector) =>
+                    "MCP_CONNECTOR_TM_CLOUD" === availableConnector.id,
+                );
+                found && (await callback2(found));
               }}
             />
           </div>
@@ -213,66 +219,70 @@ export function ConnectorDialog({
             </div>
           </div>
           <div className="space-y-3 mb-6">
-            {O.map((e) => (
+            {availableConnectors.map((availableConnector) => (
               <button
                 data-element-id="mcp-connector-item"
-                data-element-key={e.id}
-                onClick={() => P(e.id)}
+                data-element-key={availableConnector.id}
+                onClick={() => setState(availableConnector.id)}
                 className={joinClassNames(
                   "w-full text-start p-4 rounded-lg border-2 transition-all",
-                  I === e.id
+                  state === availableConnector.id
                     ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
                     : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600",
                 )}
-                key={e.id}
+                key={availableConnector.id}
               >
                 <div className="flex flex-col sm:flex-row sm:items-start gap-3">
                   <div
                     className={joinClassNames(
                       "w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center flex-shrink-0",
-                      I === e.id
+                      state === availableConnector.id
                         ? "border-blue-500 bg-blue-500"
                         : "border-gray-400 dark:border-gray-500",
                     )}
                   >
-                    {I === e.id ? (
+                    {state === availableConnector.id ? (
                       <div className="w-2 h-2 rounded-full bg-white" />
                     ) : null}
                   </div>
                   <div className="flex-1 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 font-semibold text-gray-900 dark:text-white">
-                        {"MCP_CONNECTOR_TM_CLOUD" === e.id ? (
+                        {"MCP_CONNECTOR_TM_CLOUD" === availableConnector.id ? (
                           <CloudIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                        ) : "MCP_CONNECTOR_PRIVATE" === e.id ? (
+                        ) : "MCP_CONNECTOR_PRIVATE" ===
+                          availableConnector.id ? (
                           <DisconnectedPlugIcon className="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0" />
                         ) : null}
-                        <span>{e.name}</span>
+                        <span>{availableConnector.name}</span>
                       </div>
-                      {e.description ? (
+                      {availableConnector.description ? (
                         <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                          {e.description}
+                          {availableConnector.description}
                         </div>
                       ) : null}
                     </div>
-                    {A[e.id] ? (
+                    {record[availableConnector.id] ? (
                       <div className="flex items-center gap-2 flex-shrink-0">
-                        {"checking" === A[e.id] ? (
+                        {"checking" === record[availableConnector.id] ? (
                           <ReactJsxRuntime.Fragment>
                             <LoadingSpinner className="w-3 h-3 text-gray-400" />
                             <span className="text-xs text-gray-600 dark:text-gray-400">
                               <Trans id="pWT04I" />
                             </span>
                           </ReactJsxRuntime.Fragment>
-                        ) : "ready" === A[e.id] ? (
+                        ) : "ready" === record[availableConnector.id] ? (
                           <ReactJsxRuntime.Fragment>
                             <button
                               data-element-id="mcp-connector-refresh-button"
-                              onClick={(t) => K(t, e)}
-                              disabled={D[e.id]}
+                              onClick={(event) =>
+                                callback3(event, availableConnector)
+                              }
+                              disabled={record2[availableConnector.id]}
                               className={joinClassNames(
                                 "p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500",
-                                D[e.id] && "opacity-50 cursor-not-allowed",
+                                record2[availableConnector.id] &&
+                                  "opacity-50 cursor-not-allowed",
                               )}
                               title={i18n._({
                                 id: "pTGa_J",
@@ -281,7 +291,8 @@ export function ConnectorDialog({
                               <RefreshIcon
                                 className={joinClassNames(
                                   "w-3 h-3",
-                                  D[e.id] && "animate-spin",
+                                  record2[availableConnector.id] &&
+                                    "animate-spin",
                                 )}
                               />
                             </button>
@@ -290,15 +301,18 @@ export function ConnectorDialog({
                               <Trans id="oXOSPE" />
                             </span>
                           </ReactJsxRuntime.Fragment>
-                        ) : "not-ready" === A[e.id] ? (
+                        ) : "not-ready" === record[availableConnector.id] ? (
                           <ReactJsxRuntime.Fragment>
                             <button
                               data-element-id="mcp-connector-refresh-button"
-                              onClick={(t) => K(t, e)}
-                              disabled={D[e.id]}
+                              onClick={(event) =>
+                                callback3(event, availableConnector)
+                              }
+                              disabled={record2[availableConnector.id]}
                               className={joinClassNames(
                                 "p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500",
-                                D[e.id] && "opacity-50 cursor-not-allowed",
+                                record2[availableConnector.id] &&
+                                  "opacity-50 cursor-not-allowed",
                               )}
                               title={i18n._({
                                 id: "pTGa_J",
@@ -307,7 +321,8 @@ export function ConnectorDialog({
                               <RefreshIcon
                                 className={joinClassNames(
                                   "w-3 h-3",
-                                  D[e.id] && "animate-spin",
+                                  record2[availableConnector.id] &&
+                                    "animate-spin",
                                 )}
                               />
                             </button>
@@ -324,8 +339,8 @@ export function ConnectorDialog({
               </button>
             ))}
           </div>
-          {"MCP_CONNECTOR_TM_CLOUD" === I &&
-          "ready" === A[I] &&
+          {"MCP_CONNECTOR_TM_CLOUD" === state &&
+          "ready" === record[state] &&
           cloudTokenPayload?.user?.email ? (
             <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
               <div>
@@ -333,7 +348,7 @@ export function ConnectorDialog({
                   <Trans
                     id="jm8fwM"
                     values={{
-                      cloudUserEmail: V,
+                      cloudUserEmail: email,
                     }}
                     components={{
                       0: <span className="font-mono" />,
@@ -345,8 +360,8 @@ export function ConnectorDialog({
                 </p>
               </div>
             </div>
-          ) : "MCP_CONNECTOR_PRIVATE" === I &&
-            "ready" === A[I] &&
+          ) : "MCP_CONNECTOR_PRIVATE" === state &&
+            "ready" === record[state] &&
             savedMCPConnectorDetails?.url ? (
             <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
               <div>
@@ -354,17 +369,15 @@ export function ConnectorDialog({
                   <Trans
                     id="esxpva"
                     values={{
-                      privateConnectorAddress: $,
+                      privateConnectorAddress: value3,
                     }}
                     components={{
                       0: (
-                        <button
-                          data-element-id="mcp-connector-private-setup-link-button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            F(true);
+                        <McpConnectorPrivateSetupLinkButton
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setFlag(true);
                           }}
-                          className="font-mono underline hover:text-green-800 dark:hover:text-green-200 transition-colors"
                         />
                       ),
                     }}
@@ -375,12 +388,12 @@ export function ConnectorDialog({
                 </p>
               </div>
             </div>
-          ) : I && "not-ready" === A[I] ? (
+          ) : state && "not-ready" === record[state] ? (
             <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex-1">
                   <p className="text-sm font-medium text-yellow-900 dark:text-yellow-100">
-                    {"MCP_CONNECTOR_TM_CLOUD" === I
+                    {"MCP_CONNECTOR_TM_CLOUD" === state
                       ? i18n._({
                           id: "SYIxS6",
                         })
@@ -389,7 +402,7 @@ export function ConnectorDialog({
                         })}
                   </p>
                   <p className="text-xs text-yellow-700 dark:text-yellow-300 mt-1">
-                    {"MCP_CONNECTOR_TM_CLOUD" === I
+                    {"MCP_CONNECTOR_TM_CLOUD" === state
                       ? i18n._({
                           id: "D1RVvv",
                         })
@@ -398,30 +411,30 @@ export function ConnectorDialog({
                         })}
                   </p>
                 </div>
-                {"MCP_CONNECTOR_TM_CLOUD" === I ? (
+                {"MCP_CONNECTOR_TM_CLOUD" === state ? (
                   <ThemedButton
                     data-element-id="mcp-connector-login-button"
                     theme="blue"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      z(true);
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setFlag2(true);
                     }}
                     className="px-6"
                   >
-                    <div className="flex items-center gap-2">
+                    <Row2>
                       <CloudIcon className="w-4 h-4" />
                       <span>
                         <Trans id="z0t9bb" />
                       </span>
-                    </div>
+                    </Row2>
                   </ThemedButton>
-                ) : "MCP_CONNECTOR_PRIVATE" === I ? (
+                ) : "MCP_CONNECTOR_PRIVATE" === state ? (
                   <ThemedButton
                     data-element-id="mcp-connector-private-setup-button"
                     theme="slate"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      F(true);
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setFlag(true);
                     }}
                     className="px-6"
                   >
@@ -434,8 +447,8 @@ export function ConnectorDialog({
           <div className="mb-6">
             <LabeledCheckbox
               data-element-id="mcp-connector-remember-checkbox"
-              checked={T}
-              onChange={(e) => E(e.target.checked)}
+              checked={isChecked}
+              onChange={(event) => setIsChecked(event.target.checked)}
               label={i18n._({
                 id: "18_9zf",
               })}
@@ -446,7 +459,7 @@ export function ConnectorDialog({
             <ThemedButton
               data-element-id="mcp-connector-cancel-button"
               theme="slate"
-              onClick={W}
+              onClick={helper}
               className="px-6"
             >
               <Trans id="dEgA5A" />
@@ -455,17 +468,17 @@ export function ConnectorDialog({
               data-element-id="mcp-connector-select-button"
               theme="blue"
               onClick={() => {
-                if (I) {
+                if (state) {
                   onSelect({
-                    connectorID: I,
-                    rememberChoice: T,
+                    connectorID: state,
+                    rememberChoice: isChecked,
                   });
                   setOpen(false);
-                  P(null);
-                  E(false);
+                  setState(null);
+                  setIsChecked(false);
                 }
               }}
-              disabled={!I || "ready" !== A[I]}
+              disabled={!state || "ready" !== record[state]}
               className="px-6"
             >
               <Trans id="ojBKr2" />

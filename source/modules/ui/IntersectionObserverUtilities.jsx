@@ -1,100 +1,106 @@
 import * as React from "react";
 var defineProperty = Object.defineProperty,
-  i = (e, t, i) => {
-    let o;
-    return (o = "symbol" != typeof t ? t + "" : t) in e
-      ? defineProperty(e, o, {
+  callback = (value, value2, value3) => {
+    let text;
+    return (text = "symbol" != typeof value2 ? value2 + "" : value2) in value
+      ? defineProperty(value, text, {
           enumerable: true,
           configurable: true,
           writable: true,
-          value: i,
+          value: value3,
         })
-      : (e[o] = i);
+      : (value[text] = value3);
   },
-  o = new Map(),
-  s = new WeakMap(),
-  l = 0,
-  r = void 0;
-function a(e, t, n = {}, i = r) {
-  if (void 0 === window.IntersectionObserver && void 0 !== i) {
-    let o = e.getBoundingClientRect();
-    t(i, {
-      isIntersecting: i,
-      target: e,
-      intersectionRatio: "number" == typeof n.threshold ? n.threshold : 0,
+  map = new Map(),
+  weakMap = new WeakMap(),
+  number = 0,
+  value4 = void 0;
+function callback2(value, callback3, value2 = {}, value3 = value4) {
+  if (void 0 === window.IntersectionObserver && void 0 !== value3) {
+    let rect = value.getBoundingClientRect();
+    callback3(value3, {
+      isIntersecting: value3,
+      target: value,
+      intersectionRatio:
+        "number" == typeof value2.threshold ? value2.threshold : 0,
       time: 0,
-      boundingClientRect: o,
-      intersectionRect: o,
-      rootBounds: o,
+      boundingClientRect: rect,
+      intersectionRect: rect,
+      rootBounds: rect,
     });
     return () => {};
   }
   let {
-      id: u,
+      id: id,
       observer,
       elements,
-    } = (function (e) {
-      let t = Object.keys(e)
+    } = (function (record) {
+      let value5 = Object.keys(record)
           .sort()
-          .filter((t) => void 0 !== e[t])
-          .map((t) => {
-            var n;
-            return `${t}_${"root" === t ? (!(n = e.root) ? "0" : (s.has(n) || ((l += 1), s.set(n, l.toString())), s.get(n))) : e[t]}`;
+          .filter((item) => void 0 !== record[item])
+          .map((item) => {
+            var root;
+            return `${item}_${"root" === item ? (!(root = record.root) ? "0" : (weakMap.has(root) || ((number += 1), weakMap.set(root, number.toString())), weakMap.get(root))) : record[item]}`;
           })
           .toString(),
-        n = o.get(t);
-      if (!n) {
-        let i,
-          s = new Map(),
-          l = new IntersectionObserver((t) => {
-            t.forEach((t) => {
-              var n;
-              let o =
-                t.isIntersecting && i.some((e) => t.intersectionRatio >= e);
-              e.trackVisibility && void 0 === t.isVisible && (t.isVisible = o);
-              null == (n = s.get(t.target)) ||
-                n.forEach((e) => {
-                  e(o, t);
+        value6 = map.get(value5);
+      if (!value6) {
+        let items,
+          map2 = new Map(),
+          intersectionObserver = new IntersectionObserver((items2) => {
+            items2.forEach((item) => {
+              var items3;
+              let isIntersecting =
+                item.isIntersecting &&
+                items.some((item2) => item.intersectionRatio >= item2);
+              record.trackVisibility &&
+                void 0 === item.isVisible &&
+                (item.isVisible = isIntersecting);
+              null == (items3 = map2.get(item.target)) ||
+                items3.forEach((item2) => {
+                  item2(isIntersecting, item);
                 });
             });
-          }, e);
-        i =
-          l.thresholds ||
-          (Array.isArray(e.threshold) ? e.threshold : [e.threshold || 0]);
-        n = {
-          id: t,
-          observer: l,
-          elements: s,
+          }, record);
+        items =
+          intersectionObserver.thresholds ||
+          (Array.isArray(record.threshold)
+            ? record.threshold
+            : [record.threshold || 0]);
+        value6 = {
+          id: value5,
+          observer: intersectionObserver,
+          elements: map2,
         };
-        o.set(t, n);
+        map.set(value5, value6);
       }
-      return n;
-    })(n),
-    p = elements.get(e) || [];
-  elements.has(e) || elements.set(e, p);
-  p.push(t);
-  observer.observe(e);
+      return value6;
+    })(value2),
+    items4 = elements.get(value) || [];
+  elements.has(value) || elements.set(value, items4);
+  items4.push(callback3);
+  observer.observe(value);
   return function () {
-    p.splice(p.indexOf(t), 1);
-    if (0 === p.length) {
-      elements.delete(e);
-      observer.unobserve(e);
+    items4.splice(items4.indexOf(callback3), 1);
+    if (0 === items4.length) {
+      elements.delete(value);
+      observer.unobserve(value);
     }
     if (0 === elements.size) {
       observer.disconnect();
-      o.delete(u);
+      map.delete(id);
     }
   };
 }
 var InView = class extends React.Component {
-  constructor(e) {
-    super(e);
-    i(this, "node", null);
-    i(this, "_unobserveCb", null);
-    i(this, "handleNode", (e) => {
+  constructor(value) {
+    super(value);
+    callback(this, "node", null);
+    callback(this, "_unobserveCb", null);
+    callback(this, "handleNode", (value2) => {
       if (this.node) {
         this.unobserve();
-        e ||
+        value2 ||
           this.props.triggerOnce ||
           this.props.skip ||
           this.setState({
@@ -102,20 +108,20 @@ var InView = class extends React.Component {
             entry: void 0,
           });
       }
-      this.node = e || null;
+      this.node = value2 || null;
       this.observeNode();
     });
-    i(this, "handleChange", (e, t) => {
-      e && this.props.triggerOnce && this.unobserve();
+    callback(this, "handleChange", (value2, value3) => {
+      value2 && this.props.triggerOnce && this.unobserve();
       "function" == typeof this.props.children &&
         this.setState({
-          inView: e,
-          entry: t,
+          inView: value2,
+          entry: value3,
         });
-      this.props.onChange && this.props.onChange(e, t);
+      this.props.onChange && this.props.onChange(value2, value3);
     });
     this.state = {
-      inView: !!e.initialInView,
+      inView: !!value.initialInView,
       entry: void 0,
     };
   }
@@ -123,14 +129,14 @@ var InView = class extends React.Component {
     this.unobserve();
     this.observeNode();
   }
-  componentDidUpdate(e) {
+  componentDidUpdate(value) {
     if (
-      e.rootMargin !== this.props.rootMargin ||
-      e.root !== this.props.root ||
-      e.threshold !== this.props.threshold ||
-      e.skip !== this.props.skip ||
-      e.trackVisibility !== this.props.trackVisibility ||
-      e.delay !== this.props.delay
+      value.rootMargin !== this.props.rootMargin ||
+      value.root !== this.props.root ||
+      value.threshold !== this.props.threshold ||
+      value.skip !== this.props.skip ||
+      value.trackVisibility !== this.props.trackVisibility ||
+      value.delay !== this.props.delay
     ) {
       this.unobserve();
       this.observeNode();
@@ -149,7 +155,7 @@ var InView = class extends React.Component {
       delay,
       fallbackInView,
     } = this.props;
-    this._unobserveCb = a(
+    this._unobserveCb = callback2(
       this.node,
       this.handleChange,
       {
@@ -179,7 +185,7 @@ var InView = class extends React.Component {
       });
     }
     let {
-      as: n,
+      as: as2,
       triggerOnce,
       threshold,
       root,
@@ -190,13 +196,13 @@ var InView = class extends React.Component {
       delay,
       initialInView,
       fallbackInView,
-      ...h
+      ...value
     } = this.props;
     return React.createElement(
-      n || "div",
+      as2 || "div",
       {
         ref: this.handleNode,
-        ...h,
+        ...value,
       },
       children,
     );
@@ -214,28 +220,28 @@ function useInView({
   fallbackInView,
   onChange,
 } = {}) {
-  var p;
-  let [h, f] = React.useState(null),
-    m = React.useRef(onChange),
-    [v, g] = React.useState({
+  var entry;
+  let [state, setState] = React.useState(null),
+    ref = React.useRef(onChange),
+    [record, setRecord] = React.useState({
       inView: !!initialInView,
       entry: void 0,
     });
-  m.current = onChange;
+  ref.current = onChange;
   React.useEffect(() => {
-    let t;
-    if (!skip && h) {
-      t = a(
-        h,
-        (e, n) => {
-          g({
-            inView: e,
-            entry: n,
+    let callback3;
+    if (!skip && state) {
+      callback3 = callback2(
+        state,
+        (value, value2) => {
+          setRecord({
+            inView: value,
+            entry: value2,
           });
-          m.current && m.current(e, n);
-          if (n.isIntersecting && triggerOnce && t) {
-            t();
-            t = void 0;
+          ref.current && ref.current(value, value2);
+          if (value2.isIntersecting && triggerOnce && callback3) {
+            callback3();
+            callback3 = void 0;
           }
         },
         {
@@ -248,12 +254,12 @@ function useInView({
         fallbackInView,
       );
       return () => {
-        t && t();
+        callback3 && callback3();
       };
     }
   }, [
     Array.isArray(threshold) ? threshold.toString() : threshold,
-    h,
+    state,
     root,
     rootMargin,
     triggerOnce,
@@ -262,19 +268,19 @@ function useInView({
     fallbackInView,
     delay,
   ]);
-  let b = null == (p = v.entry) ? void 0 : p.target,
-    x = React.useRef(void 0);
-  if (!(h || !b || triggerOnce || skip || x.current === b)) {
-    x.current = b;
-    g({
+  let target = null == (entry = record.entry) ? void 0 : entry.target,
+    ref2 = React.useRef(void 0);
+  if (!(state || !target || triggerOnce || skip || ref2.current === target)) {
+    ref2.current = target;
+    setRecord({
       inView: !!initialInView,
       entry: void 0,
     });
   }
-  let O = [f, v.inView, v.entry];
-  O.ref = O[0];
-  O.inView = O[1];
-  O.entry = O[2];
-  return O;
+  let items = [setState, record.inView, record.entry];
+  items.ref = items[0];
+  items.inView = items[1];
+  items.entry = items[2];
+  return items;
 }
 export { useInView, InView };

@@ -6,61 +6,60 @@ import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
 import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { PluginsGithubImportForm } from "../components/forms/PluginsGithubImportForm.jsx";
 export const PluginsGithubImportFormView = ({ onSuccess }) => {
-  let { _: a } = useLingui(),
-    [l, i] = React.useState(""),
-    [o, c] = React.useState(""),
-    [u, m] = React.useState(false),
-    p = async (t) => {
-      t.preventDefault();
+  let { _: _ } = useLingui(),
+    [value, setValue] = React.useState(""),
+    [text, setText] = React.useState(""),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    handleSubmit = async (event) => {
+      event.preventDefault();
       try {
-        c("");
-        m(true);
-        let t = await (0, PluginImportAndValidation.fetchPluginFromGithub)(l);
-        onSuccess(t);
+        setText("");
+        setIsDisabled(true);
+        let value2 = await (0, PluginImportAndValidation.fetchPluginFromGithub)(
+          value,
+        );
+        onSuccess(value2);
       } catch (error) {
         console.error(error);
-        c(
-          a({
+        setText(
+          _({
             id: "e6Mc3R",
           }),
         );
       } finally {
-        m(false);
+        setIsDisabled(false);
       }
     };
   return (
-    <form
-      data-element-id="plugins-github-import-form"
-      onSubmit={p}
-      className="mt-2 space-y-2"
-    >
+    <PluginsGithubImportForm onSubmit={handleSubmit}>
       <div className="flex flex-col sm:flex-row sm:items-center gap-2">
         <StyledTextInput
           data-element-id="plugin-url-input"
           name="url"
           required={true}
           pattern={PluginImportAndValidation.GITHUB_PLUGIN_REGEX.source}
-          placeholder={a({
+          placeholder={_({
             id: "c6C22d",
           })}
-          value={l}
-          onChange={(e) => i(e.target.value)}
-          disabled={u}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          disabled={isDisabled}
         />
         <ThemedButton
           type="submit"
-          disabled={u}
+          disabled={isDisabled}
           data-element-id="continue-import-plugin-button"
           className="shrink-0"
         >
-          {u ? <LoadingSpinner className="w-4 h-4" /> : null}
+          {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
           <span>
             <Trans id="KhmHXQ" />
           </span>
         </ThemedButton>
       </div>
-      {o ? <div className={ERROR_NOTICE_CLASS}>{o}</div> : null}
-    </form>
+      {text ? <div className={ERROR_NOTICE_CLASS}>{text}</div> : null}
+    </PluginsGithubImportForm>
   );
 };

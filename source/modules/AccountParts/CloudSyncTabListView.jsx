@@ -4,7 +4,7 @@ import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { TabBar } from "../ui/TabBar.jsx";
 import * as React from "react";
-import { to } from "../Account.jsx";
+import { messageFWsBTs7 } from "../Account.jsx";
 import { CloudLoginForm } from "../account/CloudLoginForm.jsx";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.jsx";
 import { getApiOrigin, resourceTypes } from "../ChatUtilities.jsx";
@@ -21,35 +21,46 @@ import { SettingsCloudAccountSyncButtonView } from "./SettingsCloudAccountSyncBu
 import { SettingsReferralLinkInputView } from "./SettingsReferralLinkInputView.jsx";
 import { SharedLinks } from "./SharedLinks.jsx";
 import { CloudFiles } from "./CloudFiles.jsx";
+import { Row2, RowTop3 } from "../components/layout/Row.jsx";
+import { Stack1, Stack3, Stack4 } from "../components/layout/Stack.jsx";
+import { CloudSyncClearAllConfirmInput } from "../components/forms/CloudSyncClearAllConfirmInput.jsx";
+import { CloudSyncClearAllConfirmButton } from "../components/buttons/CloudSyncClearAllConfirmButton.jsx";
+import { CloudSyncClearAllCancelButton } from "../components/buttons/CloudSyncClearAllCancelButton.jsx";
+import { Column4, Column4Y } from "../components/layout/Column.jsx";
+import { CloudSyncKbBackButton } from "../components/buttons/CloudSyncKbBackButton.jsx";
+import { SectionHeading } from "../components/text/Headings.jsx";
+import { CloudSyncOpenKbButton } from "../components/buttons/CloudSyncOpenKbButton.jsx";
+import { CloudSyncPrivacyLink } from "../components/links/CloudSyncPrivacyLink.jsx";
+import { CloudSyncTermsLink } from "../components/links/CloudSyncTermsLink.jsx";
 export function CloudSyncTabListView({
   licensePayload,
   allowCloudSubscription,
   onNavigateToKB,
 }) {
-  let [d, o] = React.useState("MAIN"),
+  let [text, setText] = React.useState("MAIN"),
     { i18n } = useLingui(),
-    u = new Intl.NumberFormat(i18n.locale, {
+    value = new Intl.NumberFormat(i18n.locale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
       useGrouping: false,
     }),
     { resetUserSettings, scheduleSync, syncStats } = useSession(),
-    f = useChatRuntimeContext(),
+    chatRuntimeContext = useChatRuntimeContext(),
     { user, cloudTokenPayload, loadCloudSyncTokenFromCookie } = useHostedUser(),
-    { serverHostConfig } = f || {};
+    { serverHostConfig } = chatRuntimeContext || {};
   React.useEffect(() => {
     loadCloudSyncTokenFromCookie();
   }, [licensePayload]);
-  let v =
+  let allowChangeEmail =
       !serverHostConfig.managed ||
       !!serverHostConfig.requireLicenseKey ||
       serverHostConfig.externalAuthConfig?.type === "setapp" ||
       !!serverHostConfig.allowAnyCloudSyncEmail,
-    y =
+    managed =
       serverHostConfig?.managed &&
       !serverHostConfig.allowGuests &&
       !serverHostConfig.allowUserAPIKey,
-    w = [
+    tabList = [
       {
         label: CoreI18n._({
           id: "qhpgFG",
@@ -62,7 +73,7 @@ export function CloudSyncTabListView({
         }),
         id: "account-settings",
       },
-      ...(y
+      ...(managed
         ? []
         : [
             {
@@ -73,38 +84,38 @@ export function CloudSyncTabListView({
             },
           ]),
     ],
-    C = y
+    text2 = managed
       ? "delete all data from my cloud account"
       : "delete all data and knowledge base",
-    O =
+    showKBTab =
       !serverHostConfig.managed ||
       serverHostConfig?.externalAuthConfig?.type === "setapp",
     [loading, setLoading] = React.useState(false),
-    [L, A] = React.useState(null),
-    [E, R] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [flag, setFlag] = React.useState(false),
     [dataType, setDataType] = React.useState(null),
-    [F, K] = React.useState(false),
-    [Z, V] = React.useState(""),
-    [selectedTab, setSelectedTab] = React.useState(w[0]),
-    J = async (e) => {
-      o(e);
-      setDataType(e);
-      A(null);
-      K(false);
-      R(false);
+    [flag2, setFlag2] = React.useState(false),
+    [value2, setValue2] = React.useState(""),
+    [selectedTab, setSelectedTab] = React.useState(tabList[0]),
+    handleChangeType = async (text3) => {
+      setText(text3);
+      setDataType(text3);
+      setState(null);
+      setFlag2(false);
+      setFlag(false);
     };
   React.useEffect(() => {
-    F || V("");
-  }, [F]);
-  let Y = async () => {
+    flag2 || setValue2("");
+  }, [flag2]);
+  let callback = async () => {
     setLoading(true);
-    A(null);
-    R(true);
+    setState(null);
+    setFlag(true);
     try {
       if (
         !(
           await fetch(
-            getApiOrigin(f.serverHostConfig?.orgURL) +
+            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
               "/api/cloud/storage/delete",
             {
               headers: {
@@ -120,7 +131,7 @@ export function CloudSyncTabListView({
           )
         ).ok
       )
-        return void A(i18n._(to));
+        return void setState(i18n._(messageFWsBTs7));
       await resetUserSettings();
       scheduleSync();
       toast.success(
@@ -129,46 +140,46 @@ export function CloudSyncTabListView({
         }),
       );
     } catch (error) {
-      A(i18n._(to));
+      setState(i18n._(messageFWsBTs7));
       console.error(error);
     } finally {
       setLoading(false);
-      R(false);
-      K(false);
+      setFlag(false);
+      setFlag2(false);
     }
   };
   return (
     <div>
       {cloudTokenPayload ? (
         <div>
-          {"MAIN" === d ? (
+          {"MAIN" === text ? (
             <div className="gap-4 flex flex-col">
               <h3 className="md:block hidden text-xl font-bold">
                 <Trans id="UbVRmW" />
               </h3>
-              {y ? null : (
+              {managed ? null : (
                 <TabBar
                   data-element-id="cloud-sync-tab-list"
-                  tabList={w}
+                  tabList={tabList}
                   selectedTab={selectedTab}
-                  setSelectedTab={(e) => {
-                    setSelectedTab(e);
-                    A(null);
-                    K(false);
+                  setSelectedTab={(selectedTab2) => {
+                    setSelectedTab(selectedTab2);
+                    setState(null);
+                    setFlag2(false);
                   }}
                 />
               )}
-              {L ? <div className="text-red-500">{L}</div> : null}
+              {state ? <div className="text-red-500">{state}</div> : null}
               {"cloud-data" === selectedTab.id ? (
                 <ReactJsxRuntime.Fragment>
-                  {F ? (
+                  {flag2 ? (
                     <div
                       className={JoinClassNames(
                         loading ? "opacity-70" : "",
                         "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl",
                       )}
                     >
-                      <div className="flex items-start gap-3">
+                      <RowTop3>
                         <WarningTriangleIcon
                           className="h-5 w-5 text-yellow-500 shrink-0"
                           aria-hidden="true"
@@ -177,114 +188,114 @@ export function CloudSyncTabListView({
                           <p>
                             <Trans id="aS8e0y" />
                           </p>
-                          <div className="space-y-1">
+                          <Stack1>
                             <p>
                               <Trans
                                 id="3reH7m"
                                 values={{
-                                  confirmPhrase: C,
+                                  confirmPhrase: text2,
                                 }}
                                 components={{
                                   0: <b />,
                                 }}
                               />
                             </p>
-                            <input
-                              data-element-id="cloud-sync-clear-all-confirm-input"
+                            <CloudSyncClearAllConfirmInput
                               type="text"
-                              className="sm:text-sm text-base border border-slate-300 dark:border-white/30 py-2.5 disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 px-3 grow sm:min-w-[300px] h-full rounded-lg"
-                              value={Z}
-                              onChange={(e) => V(e.target.value)}
-                              disabled={loading || E}
+                              value={value2}
+                              onChange={(event) =>
+                                setValue2(event.target.value)
+                              }
+                              disabled={loading || flag}
                             />
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <button
-                              data-element-id="cloud-sync-clear-all-confirm-button"
+                          </Stack1>
+                          <Row2>
+                            <CloudSyncClearAllConfirmButton
                               type="button"
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
-                              onClick={() => Y()}
+                              onClick={() => callback()}
                               disabled={
-                                loading || E || Z.trim().toLowerCase() !== C
+                                loading ||
+                                flag ||
+                                value2.trim().toLowerCase() !== text2
                               }
                             >
                               <span
-                                className={JoinClassNames(E ? "opacity-0" : "")}
+                                className={JoinClassNames(
+                                  flag ? "opacity-0" : "",
+                                )}
                               >
                                 <Trans id="dz1nHT" />
                               </span>
-                              {E && (
+                              {flag && (
                                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                                   <LoadingSpinner />
                                 </div>
                               )}
-                            </button>
-                            <button
-                              data-element-id="cloud-sync-clear-all-cancel-button"
+                            </CloudSyncClearAllConfirmButton>
+                            <CloudSyncClearAllCancelButton
                               type="button"
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-slate-900 text-white justify-center items-center inline-flex focus-visible:outline-slate-900 focus-visible:outline-offset-2 overflow-hidden relative"
                               onClick={() => {
-                                K(false);
-                                V("");
+                                setFlag2(false);
+                                setValue2("");
                               }}
-                              disabled={loading || E}
+                              disabled={loading || flag}
                             >
                               <Trans id="dEgA5A" />
-                            </button>
-                          </div>
+                            </CloudSyncClearAllCancelButton>
+                          </Row2>
                         </div>
-                      </div>
+                      </RowTop3>
                     </div>
                   ) : null}
                   <CloudSyncSettings
-                    showSyncStorageStats={!y}
-                    showKBTab={O}
-                    handleChangeType={J}
-                    setShowClearAllWarning={K}
+                    showSyncStorageStats={!managed}
+                    showKBTab={showKBTab}
+                    handleChangeType={handleChangeType}
+                    setShowClearAllWarning={setFlag2}
                     loading={loading}
                     cloudUser={cloudTokenPayload?.user}
-                    setShowSharedLinksManagement={() => o("SHARED_LINKS")}
+                    setShowSharedLinksManagement={() => setText("SHARED_LINKS")}
                     setShowRecentlyDeleted={() => {
-                      o("RECENTLY_DELETED");
+                      setText("RECENTLY_DELETED");
                     }}
                     onSwitchToAccountSettings={() => {
-                      let e = w.find((e) => "account-settings" === e.id);
-                      e && setSelectedTab(e);
+                      let found = tabList.find(
+                        (item) => "account-settings" === item.id,
+                      );
+                      found && setSelectedTab(found);
                     }}
                   />
                 </ReactJsxRuntime.Fragment>
               ) : "account-settings" === selectedTab.id ? (
                 <SettingsCloudAccountSyncButtonView
                   cloudUser={cloudTokenPayload?.user}
-                  showSyncSettings={!y}
+                  showSyncSettings={!managed}
                   allowCloudSubscription={allowCloudSubscription}
                 />
-              ) : "refer-friends" !== selectedTab.id || y ? null : (
+              ) : "refer-friends" !== selectedTab.id || managed ? null : (
                 <SettingsReferralLinkInputView />
               )}
             </div>
-          ) : "SHARED_LINKS" === d ? (
+          ) : "SHARED_LINKS" === text ? (
             <SharedLinks
-              onBackButtonClicked={() => o("MAIN")}
+              onBackButtonClicked={() => setText("MAIN")}
               licensePayload={licensePayload}
             />
-          ) : d === resourceTypes.KB ? (
-            <div className="space-y-4">
-              <div className="flex flex-col gap-y-4">
-                <button
-                  data-element-id="cloud-sync-kb-back-button"
+          ) : text === resourceTypes.KB ? (
+            <Stack4>
+              <Column4Y>
+                <CloudSyncKbBackButton
                   onClick={() => {
-                    o("MAIN");
+                    setText("MAIN");
                   }}
-                  className="font-medium hover:text-blue-700 dark:hover:text-blue-400 flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400"
                 >
                   <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
                   <Trans id="h4ON-K" />
-                </button>
-                <h3 className="text-xl font-bold">
+                </CloudSyncKbBackButton>
+                <SectionHeading>
                   <Trans id="yWH3P0" />
-                </h3>
-              </div>
+                </SectionHeading>
+              </Column4Y>
               <div className="flex flex-col gap-4 p-4 bg-slate-50 dark:bg-white/5 rounded-xl">
                 <div className="flex flex-row items-center gap-2">
                   <p className="leading-none text-base font-medium">
@@ -300,7 +311,7 @@ export function CloudSyncTabListView({
                       <Trans
                         id="4ZWIlk"
                         values={{
-                          0: u.format(
+                          0: value.format(
                             ((syncStats?.totalKBUsageBytes || 0) /
                               syncStats.totalUsageBytes) *
                               100,
@@ -310,32 +321,30 @@ export function CloudSyncTabListView({
                     ) : null}
                   </span>
                 </div>
-                <div className="space-y-3">
+                <Stack3>
                   <div className="text-sm text-slate-600 dark:text-slate-300o">
                     <Trans id="9PQi_F" />
                   </div>
                   <div>
-                    <button
-                      data-element-id="cloud-sync-open-kb-button"
+                    <CloudSyncOpenKbButton
                       onClick={() => {
                         onNavigateToKB();
                       }}
-                      className="gap-2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-blue-600 text-white justify-center items-center inline-flex focus-visible:outline-blue-600 focus-visible:outline-offset-2 overflow-hidden relative"
                     >
                       <Trans id="1zanHO" />
-                    </button>
+                    </CloudSyncOpenKbButton>
                   </div>
-                </div>
+                </Stack3>
               </div>
-            </div>
-          ) : "RECENTLY_DELETED" === d ? (
+            </Stack4>
+          ) : "RECENTLY_DELETED" === text ? (
             <CloudFiles
-              onBackButtonClicked={() => o("MAIN")}
+              onBackButtonClicked={() => setText("MAIN")}
               dataType={resourceTypes.RECENTLY_DELETED}
             />
-          ) : d === dataType ? (
+          ) : text === dataType ? (
             <CloudFiles
-              onBackButtonClicked={() => o("MAIN")}
+              onBackButtonClicked={() => setText("MAIN")}
               dataType={dataType}
             />
           ) : null}
@@ -346,18 +355,18 @@ export function CloudSyncTabListView({
             !serverHostConfig.requireLicenseKey &&
             serverHostConfig.externalAuthConfig?.type !== "setapp" &&
             !user) ||
-          y ? (
+          managed ? (
             <div className="text-center text-red-500 py-4">
               <Trans id="49_2RF" />
             </div>
           ) : (
-            <div className="flex flex-col gap-4">
-              <h3 className="text-xl font-bold">
+            <Column4>
+              <SectionHeading>
                 <Trans id="UbVRmW" />
-              </h3>
+              </SectionHeading>
               <div className="max-w-sm mx-auto">
                 <CloudLoginForm
-                  allowChangeEmail={v}
+                  allowChangeEmail={allowChangeEmail}
                   defaultEmail={licensePayload?.payload?.email}
                   onLoggedIn={() => {
                     loadCloudSyncTokenFromCookie();
@@ -369,28 +378,24 @@ export function CloudSyncTabListView({
                     id="sNAHE5"
                     components={{
                       0: (
-                        <a
-                          data-element-id="cloud-sync-privacy-link"
+                        <CloudSyncPrivacyLink
                           href={serverHostConfig?.links?.privacy || "/privacy"}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-blue-500"
                         />
                       ),
                       1: (
-                        <a
-                          data-element-id="cloud-sync-terms-link"
+                        <CloudSyncTermsLink
                           href={serverHostConfig?.links?.terms || "/terms"}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-blue-500"
                         />
                       ),
                     }}
                   />
                 </div>
               </div>
-            </div>
+            </Column4>
           )}
         </div>
       )}

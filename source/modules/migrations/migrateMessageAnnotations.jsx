@@ -5,28 +5,29 @@ import { getLocalStorage } from "../Storage.jsx";
 export const migrateMessageAnnotations = async () => {
   if ("done" === getLocalStorage().getItem("TM_MIGRATE_MESSAGE_ANNOTATIONS"))
     return;
-  let e = await chatStorage.getAllChatIDs(),
-    t = [];
-  for (let r of e) {
-    let e = await chatStorage.getChatData(r);
-    if (!e) continue;
-    let o = listMessageEntries(e),
-      a = false;
-    for (let { message } of o)
+  let items = await chatStorage.getAllChatIDs(),
+    items2 = [];
+  for (let item of items) {
+    let value = await chatStorage.getChatData(item);
+    if (!value) continue;
+    let items3 = listMessageEntries(value),
+      flag = false;
+    for (let { message } of items3)
       if (message.annotations) {
         delete message.annotations;
-        a = true;
+        flag = true;
       }
-    if (a) {
-      t.push(r);
+    if (flag) {
+      items2.push(item);
       await chatStorage.bulkUpdateChatFields({
-        [r]: {
-          messages: e.messages,
+        [item]: {
+          messages: value.messages,
           syncedAt: null,
         },
       });
     }
   }
-  t.length > 0 && console.log("Migrated message annotations for chats:", t);
+  items2.length > 0 &&
+    console.log("Migrated message annotations for chats:", items2);
   getLocalStorage().setItem("TM_MIGRATE_MESSAGE_ANNOTATIONS", "done");
 };

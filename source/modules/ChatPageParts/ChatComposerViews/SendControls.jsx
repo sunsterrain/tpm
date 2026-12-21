@@ -12,34 +12,38 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { SendButton } from "../../components/buttons/SendButton.jsx";
+import { CancelPendingSendButton } from "../../components/buttons/CancelPendingSendButton.jsx";
+import { ScreenReaderOnly } from "../../components/text/Text.jsx";
+import { ChatInputInsertSeparatorButton } from "../../components/buttons/ChatInputInsertSeparatorButton.jsx";
 export function renderSendControls({
   loading,
   edittingIndex,
-  dF,
-  oi,
+  dF: dF2,
+  oi: oi2,
   inert,
-  aD,
-  aF,
-  rL,
-  lF,
-  l6,
+  aD: aD2,
+  aF: aF2,
+  rL: rL2,
+  lF: lF2,
+  l6: value,
   messages,
   enterToSend,
   setEnterToSend,
-  rt,
-  rw,
-  l3,
+  rt: rt2,
+  rw: rw2,
+  l3: callback,
   content,
-  a_,
-  on,
+  a_: a_2,
+  on: on2,
 }) {
   return (
     <div className="flex items-center justify-end gap-1">
-      {loading && -1 === edittingIndex && !dF ? (
+      {loading && -1 === edittingIndex && !dF2 ? (
         <ThemedButton
           theme="red"
           size="compact"
-          onClick={oi}
+          onClick={oi2}
           data-element-id="stop-button"
         >
           <span>
@@ -49,19 +53,14 @@ export function renderSendControls({
       ) : null}
       {inert ? (
         <div className="inline-flex rounded-md items-stretch">
-          <button
-            type="button"
-            disabled={true}
-            data-element-id="send-button"
-            className="antialiased inline-flex h-9 items-center justify-center gap-1.5 rounded-s-lg px-3 text-sm font-medium leading-5 text-slate-600 dark:text-slate-300 sm:px-3.5"
-          >
+          <SendButton type="button" disabled={true}>
             <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span role="status">
               <Trans id="GxkJXS" />
-              <span className="ms-1 tabular-nums">{aD}%</span>
+              <span className="ms-1 tabular-nums">{aD2}%</span>
             </span>
-          </button>
-          <button
+          </SendButton>
+          <CancelPendingSendButton
             type="button"
             aria-label={i18n._({
               id: "dEgA5A",
@@ -70,22 +69,20 @@ export function renderSendControls({
             data-tooltip-content={i18n._({
               id: "dEgA5A",
             })}
-            data-element-id="cancel-pending-send-button"
             onClick={() => {
-              aF();
-              requestAnimationFrame(() => rL(true));
+              aF2();
+              requestAnimationFrame(() => rL2(true));
             }}
-            className="antialiased h-9 rounded-lg justify-center items-center gap-1.5 inline-flex text-center text-sm font-semibold leading-5 focus-visible:outline-offset-2 transition-colors rounded-s-none !px-0 w-9 aspect-square border-s border-slate-300 text-slate-600 hover:bg-black/5 active:bg-black/10 focus-visible:outline-slate-500 dark:border-neutral-700 dark:text-slate-300 dark:hover:bg-white/10 dark:active:bg-white/15 dark:focus-visible:outline-slate-400"
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </button>
+          </CancelPendingSendButton>
         </div>
       ) : loading ? (
-        dF && -1 === edittingIndex && lF ? (
+        dF2 && -1 === edittingIndex && lF2 ? (
           <ThemedButton
             size="compact"
-            onClick={l6}
-            disabled={!dF || inert}
+            onClick={value}
+            disabled={!dF2 || inert}
             data-element-id="send-button"
             className="truncate"
           >
@@ -93,13 +90,13 @@ export function renderSendControls({
             <Trans id="b24kPi" />
           </ThemedButton>
         ) : null
-      ) : edittingIndex > -1 || dF ? (
+      ) : edittingIndex > -1 || dF2 ? (
         <div>
           <div className="inline-flex rounded-md items-stretch">
             <ThemedButton
               size="compact"
-              onClick={l6}
-              disabled={!dF || inert}
+              onClick={value}
+              disabled={!dF2 || inert}
               data-element-id="send-button"
               className={joinClassNames4(
                 -1 === edittingIndex ? "rounded-e-none" : "",
@@ -132,12 +129,12 @@ export function renderSendControls({
                   as={MenuButton}
                   size="compact"
                   data-element-id="more-options-button"
-                  disabled={!dF || inert}
+                  disabled={!dF2 || inert}
                   className="data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"
                 >
-                  <span className="sr-only">
+                  <ScreenReaderOnly>
                     <Trans id="aR3Jrq" />
-                  </span>
+                  </ScreenReaderOnly>
                   <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
                 </ThemedButton>
                 <MenuItems
@@ -159,28 +156,26 @@ export function renderSendControls({
                       />
                     </MenuItem>
                     <MenuItem>
-                      <button
-                        data-element-id="chat-input-insert-separator-button"
+                      <ChatInputInsertSeparatorButton
                         onClick={() => {
-                          rt((e) => {
-                            let t = e + "\n----\n";
+                          rt2((value2) => {
+                            let list = value2 + "\n----\n";
                             setTimeout(() => {
-                              rL();
-                              rw.current?.setSelectionRange?.(
-                                t.length,
-                                t.length,
+                              rL2();
+                              rw2.current?.setSelectionRange?.(
+                                list.length,
+                                list.length,
                                 "forward",
                               );
                             }, 200);
-                            return t;
+                            return list;
                           });
                         }}
-                        className="antialiased p-2 text-slate-900 dark:text-white rounded-lg text-sm font-normal leading-5 data-[focus]:bg-slate-100 dark:data-[focus]:bg-white/20 dark:active:bg-white/25 w-full flex items-center justify-start gap-2"
                       >
                         <span>
                           <Trans id="RQWuCs" />
                         </span>
-                      </button>
+                      </ChatInputInsertSeparatorButton>
                     </MenuItem>
                   </div>
                 </MenuItems>
@@ -197,14 +192,14 @@ export function renderSendControls({
               size="compact"
               data-element-id="replace-only-button"
               onClick={() =>
-                l3({
+                callback({
                   edittingIndex,
                   content,
-                  attachmentFiles: a_,
+                  attachmentFiles: a_2,
                   regenerate: false,
                 })
               }
-              disabled={loading || !dF}
+              disabled={loading || !dF2}
               data-tooltip-id="global"
               data-tooltip-content={i18n._({
                 id: "alTZor",
@@ -219,7 +214,7 @@ export function renderSendControls({
           <ThemedButton
             theme="transparent"
             size="compact"
-            onClick={on}
+            onClick={on2}
             disabled={loading}
             data-element-id="cancel-edit-message-button"
             className="truncate"

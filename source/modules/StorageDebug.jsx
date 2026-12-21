@@ -7,39 +7,47 @@ import { toast } from "react-hot-toast";
 import { isIndexedDbAvailable } from "./Storage.jsx";
 import { tryParseJson } from "./ChatUtilities.jsx";
 import { LocalizedFileSizeFormatter } from "./attachments/LocalizedFileSizeFormatter.jsx";
+import { FaintGrayText } from "./components/text/Text.jsx";
+import { CompactTableHeaderCell } from "./components/surfaces/Table.jsx";
+import { StorageReportItemList } from "./components/tables/StorageReportItemList.jsx";
+import { StorageReportItem } from "./components/tables/StorageReportItem.jsx";
+import { StorageReportExportChatButton } from "./components/buttons/StorageReportExportChatButton.jsx";
+import { StorageReportDeleteItemButton } from "./components/buttons/StorageReportDeleteItemButton.jsx";
 LoadingSpinnerApiImport;
 const StorageDebug = () => {
-  let [e, d] = React.useState(null),
-    [c, u] = React.useState(true),
-    [m, f] = React.useState(null),
-    [p, h] = React.useState(null),
-    g = React.useCallback(async () => {
+  let [state, setState] = React.useState(null),
+    [flag, setFlag] = React.useState(true),
+    [state2, setState2] = React.useState(null),
+    [isDisabled, setIsDisabled] = React.useState(null),
+    callback = React.useCallback(async () => {
       try {
-        let e, t, a;
-        u(true);
-        let s =
-            ((e = navigator.userAgent),
-            (t = i18n._({
+        let text, text2, text3;
+        setFlag(true);
+        let value =
+            ((text = navigator.userAgent),
+            (text2 = i18n._({
               id: "Ef7StM",
             })),
-            (a = ""),
-            e.includes("Firefox/")
-              ? ((t = "Firefox"), (a = e.match(/Firefox\/([\d.]+)/)?.[1] || ""))
-              : e.includes("Edg/")
-                ? ((t = "Edge"), (a = e.match(/Edg\/([\d.]+)/)?.[1] || ""))
-                : e.includes("Chrome/")
-                  ? ((t = "Chrome"),
-                    (a = e.match(/Chrome\/([\d.]+)/)?.[1] || ""))
-                  : e.includes("Safari/") &&
-                    !e.includes("Chrome") &&
-                    ((t = "Safari"),
-                    (a = e.match(/Version\/([\d.]+)/)?.[1] || "")),
+            (text3 = ""),
+            text.includes("Firefox/")
+              ? ((text2 = "Firefox"),
+                (text3 = text.match(/Firefox\/([\d.]+)/)?.[1] || ""))
+              : text.includes("Edg/")
+                ? ((text2 = "Edge"),
+                  (text3 = text.match(/Edg\/([\d.]+)/)?.[1] || ""))
+                : text.includes("Chrome/")
+                  ? ((text2 = "Chrome"),
+                    (text3 = text.match(/Chrome\/([\d.]+)/)?.[1] || ""))
+                  : text.includes("Safari/") &&
+                    !text.includes("Chrome") &&
+                    ((text2 = "Safari"),
+                    (text3 = text.match(/Version\/([\d.]+)/)?.[1] || "")),
             {
-              browser: t,
-              version: a,
+              browser: text2,
+              version: text3,
               platform: navigator.platform,
             }),
-          i = (() => {
+          value2 = (() => {
             try {
               localStorage.setItem("__test__", "__test__");
               localStorage.removeItem("__test__");
@@ -48,37 +56,39 @@ const StorageDebug = () => {
               return false;
             }
           })(),
-          l = await isIndexedDbAvailable();
-        f({
-          browser: `${s.browser} ${s.version}`,
-          platform: s.platform,
+          isIndexedDbAvailableResult = await isIndexedDbAvailable();
+        setState2({
+          browser: `${value.browser} ${value.version}`,
+          platform: value.platform,
           hostname: window.location.hostname,
           port: window.location.port,
           protocol: window.location.protocol,
-          localStorageAvailable: i,
-          indexedDBAvailable: l,
+          localStorageAvailable: value2,
+          indexedDBAvailable: isIndexedDbAvailableResult,
         });
-        let c = [];
-        i &&
-          Object.keys(localStorage || {}).forEach((e) => {
-            let t = localStorage.getItem(e) || "",
-              size = new Blob([t]).size,
-              s = e.startsWith("CHAT_"),
-              i = e.startsWith("BLOB_"),
-              n = s ? tryParseJson(t) : null;
-            c.push({
-              key: e,
+        let items = [];
+        value2 &&
+          Object.keys(localStorage || {}).forEach((item) => {
+            let storedValue = localStorage.getItem(item) || "",
+              size = new Blob([storedValue]).size,
+              startsWithPrefix = item.startsWith("CHAT_"),
+              startsWithPrefix2 = item.startsWith("BLOB_"),
+              tryParseJsonResult = startsWithPrefix
+                ? tryParseJson(storedValue)
+                : null;
+            items.push({
+              key: item,
               sizeInBytes: size,
-              isChatKey: s,
-              isBlobKey: i,
-              data: n,
-              label: s
-                ? n?.chatTitle ||
-                  n?.title ||
+              isChatKey: startsWithPrefix,
+              isBlobKey: startsWithPrefix2,
+              data: tryParseJsonResult,
+              label: startsWithPrefix
+                ? tryParseJsonResult?.chatTitle ||
+                  tryParseJsonResult?.title ||
                   i18n._({
                     id: "Ds-arr",
                   })
-                : i
+                : startsWithPrefix2
                   ? i18n._({
                       id: "gsYOOC",
                     })
@@ -87,29 +97,32 @@ const StorageDebug = () => {
                     }),
             });
           });
-        c.sort((e, t) => t.sizeInBytes - e.sizeInBytes);
-        let m = (c = c.slice(0, 15)).reduce((e, t) => e + t.sizeInBytes, 0);
-        d({
-          localItems: c,
-          totalLocalBytes: m,
+        items.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
+        let total = (items = items.slice(0, 15)).reduce(
+          (accumulator, item) => accumulator + item.sizeInBytes,
+          0,
+        );
+        setState({
+          localItems: items,
+          totalLocalBytes: total,
         });
       } catch (error) {
         console.error("Error analyzing storage:", error);
-        d(null);
+        setState(null);
       } finally {
-        u(false);
+        setFlag(false);
       }
     }, []),
-    y = React.useCallback(async (e) => {
-      if (!e) return;
+    callback2 = React.useCallback(async (value) => {
+      if (!value) return;
       let date = new Date(),
-        r = window.location.hostname ? `_${window.location.hostname}` : "",
-        a = `${format(date, "yyyyMMdd_HHmmss")}${r}_chat.json`,
-        i = new Blob(
+        text = window.location.hostname ? `_${window.location.hostname}` : "",
+        text2 = `${format(date, "yyyyMMdd_HHmmss")}${text}_chat.json`,
+        blob = new Blob(
           [
             JSON.stringify({
               data: {
-                chats: [e],
+                chats: [value],
               },
             }),
           ],
@@ -117,27 +130,27 @@ const StorageDebug = () => {
             type: "application/json",
           },
         ),
-        n = URL.createObjectURL(i),
-        o = document.createElement("a");
-      o.setAttribute("href", n);
-      o.setAttribute("download", a);
-      document.body.appendChild(o);
-      o.click();
-      o.remove();
-      URL.revokeObjectURL(n);
+        objectUrl = URL.createObjectURL(blob),
+        element = document.createElement("a");
+      element.setAttribute("href", objectUrl);
+      element.setAttribute("download", text2);
+      document.body.appendChild(element);
+      element.click();
+      element.remove();
+      URL.revokeObjectURL(objectUrl);
     }, []),
-    x = React.useCallback(
-      async (e) => {
-        if (e?.key)
+    callback3 = React.useCallback(
+      async (event) => {
+        if (event?.key)
           try {
-            h(true);
-            localStorage.removeItem(e.key);
+            setIsDisabled(true);
+            localStorage.removeItem(event.key);
             toast.success(
               i18n._({
                 id: "JDsqyg",
               }),
             );
-            await g();
+            await callback();
           } catch (error) {
             console.error(error);
             toast.error(
@@ -146,21 +159,21 @@ const StorageDebug = () => {
               }),
             );
           } finally {
-            h(false);
+            setIsDisabled(false);
           }
       },
-      [g],
+      [callback],
     );
   React.useEffect(() => {
-    g();
-  }, [g]);
-  if (c)
+    callback();
+  }, [callback]);
+  if (flag)
     return (
       <div className="flex items-center justify-center h-48">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 dark:border-blue-400" />
       </div>
     );
-  if (!e)
+  if (!state)
     return (
       <div className="p-2 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-sm rounded">
         {i18n._({
@@ -168,67 +181,69 @@ const StorageDebug = () => {
         })}
       </div>
     );
-  let b = LocalizedFileSizeFormatter(e.totalLocalBytes),
-    w = e.localItems.length;
+  let LocalizedFileSizeFormatterResult = LocalizedFileSizeFormatter(
+      state.totalLocalBytes,
+    ),
+    length = state.localItems.length;
   return (
     <div className="max-w-4xl mx-auto p-2 space-y-4">
-      {m ? (
+      {state2 ? (
         <div className="bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 text-xs text-gray-600 dark:text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
           <span>
-            <span className="text-gray-400 dark:text-gray-500">
+            <FaintGrayText>
               {i18n._({
                 id: "jCqIvz",
               })}
-            </span>{" "}
-            {m.browser}
+            </FaintGrayText>{" "}
+            {state2.browser}
           </span>
           <span>
-            <span className="text-gray-400 dark:text-gray-500">
+            <FaintGrayText>
               {i18n._({
                 id: "Ub5E2C",
               })}
-            </span>{" "}
-            {m.platform}
+            </FaintGrayText>{" "}
+            {state2.platform}
           </span>
           <span>
-            <span className="text-gray-400 dark:text-gray-500">
+            <FaintGrayText>
               {i18n._({
                 id: "zwE9Td",
               })}
-            </span>{" "}
-            {m.hostname}
-            {m.port ? `:${m.port}` : ""}
+            </FaintGrayText>{" "}
+            {state2.hostname}
+            {state2.port ? `:${state2.port}` : ""}
           </span>
           <span>
-            <span className="text-gray-400 dark:text-gray-500">
+            <FaintGrayText>
               {i18n._({
                 id: "eOtMnD",
               })}
-            </span>{" "}
+            </FaintGrayText>{" "}
             <span
               className={
-                m.localStorageAvailable
+                state2.localStorageAvailable
                   ? "text-green-600 dark:text-green-400"
                   : "text-red-600 dark:text-red-400"
               }
             >
-              {m.localStorageAvailable ? "✓" : "✗"}
+              {state2.localStorageAvailable ? "✓" : "✗"}
             </span>
           </span>
           <span>
-            <span className="text-gray-400 dark:text-gray-500">
+            <FaintGrayText>
               {i18n._({
                 id: "bV4ePT",
               })}
-            </span>{" "}
+            </FaintGrayText>{" "}
             <span
               className={
-                m.indexedDBAvailable
+                state2.indexedDBAvailable
                   ? "text-green-600 dark:text-green-400"
                   : "text-red-600 dark:text-red-400"
               }
             >
-              {m.indexedDBAvailable ? "✓" : "✗"}
+              {state2.indexedDBAvailable ? "✓" : "✗"}
             </span>
           </span>
         </div>
@@ -245,7 +260,7 @@ const StorageDebug = () => {
               {i18n._({
                 id: "AJZP4o",
                 values: {
-                  totalLocalSize: b,
+                  totalLocalSize: LocalizedFileSizeFormatterResult,
                 },
               })}
             </p>
@@ -254,7 +269,7 @@ const StorageDebug = () => {
             {i18n._({
               id: "GFMj49",
               values: {
-                localItemCount: w,
+                localItemCount: length,
               },
             })}
           </div>
@@ -263,86 +278,77 @@ const StorageDebug = () => {
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
-                <th className="px-3 py-2 text-start font-medium">#</th>
-                <th className="px-3 py-2 text-start font-medium">
+                <CompactTableHeaderCell>#</CompactTableHeaderCell>
+                <CompactTableHeaderCell>
                   {i18n._({
                     id: "7sMeHQ",
                   })}
-                </th>
-                <th className="px-3 py-2 text-start font-medium">
+                </CompactTableHeaderCell>
+                <CompactTableHeaderCell>
                   {i18n._({
                     id: "Cj2Gtd",
                   })}
-                </th>
-                <th className="px-3 py-2 text-start font-medium">
+                </CompactTableHeaderCell>
+                <CompactTableHeaderCell>
                   {i18n._({
                     id: "7L01XJ",
                   })}
-                </th>
+                </CompactTableHeaderCell>
               </tr>
             </thead>
-            <tbody
-              data-element-id="storage-report-item-list"
-              className="divide-y divide-gray-100 dark:divide-gray-700"
-            >
-              {e.localItems.map((e, a) => (
-                <tr
-                  data-element-id="storage-report-item"
-                  data-element-key={e.key}
-                  className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-                  key={e.key}
+            <StorageReportItemList>
+              {state.localItems.map((localItem, index) => (
+                <StorageReportItem
+                  data-element-key={localItem.key}
+                  key={localItem.key}
                 >
                   <td className="px-3 py-2 text-gray-500 dark:text-gray-400">
-                    {a + 1}
+                    {index + 1}
                   </td>
                   <td className="px-3 py-2">
                     <div
                       className="font-medium text-gray-700 dark:text-gray-200 truncate max-w-[220px]"
-                      title={e.key}
+                      title={localItem.key}
                     >
-                      {e.key}
+                      {localItem.key}
                     </div>
                     <div className="text-[11px] text-gray-400 truncate max-w-[220px]">
-                      {e.label}
+                      {localItem.label}
                     </div>
                   </td>
                   <td className="px-3 py-2 text-gray-600 dark:text-gray-300">
-                    {LocalizedFileSizeFormatter(e.sizeInBytes)}
+                    {LocalizedFileSizeFormatter(localItem.sizeInBytes)}
                   </td>
                   <td className="px-3 py-2">
-                    {e.isChatKey || e.isBlobKey ? (
+                    {localItem.isChatKey || localItem.isBlobKey ? (
                       <div className="flex flex-wrap gap-2">
-                        {e.isChatKey ? (
-                          <button
-                            data-element-id="storage-report-export-chat-button"
+                        {localItem.isChatKey ? (
+                          <StorageReportExportChatButton
                             type="button"
-                            className="text-blue-600 hover:underline text-xs"
-                            onClick={() => y(e.data)}
+                            onClick={() => callback2(localItem.data)}
                           >
                             {i18n._({
                               id: "GS-Mus",
                             })}
-                          </button>
+                          </StorageReportExportChatButton>
                         ) : null}
-                        <button
-                          data-element-id="storage-report-delete-item-button"
+                        <StorageReportDeleteItemButton
                           type="button"
-                          className="text-red-600 hover:underline text-xs"
-                          disabled={p}
-                          onClick={() => x(e)}
+                          disabled={isDisabled}
+                          onClick={() => callback3(localItem)}
                         >
                           {i18n._({
                             id: "cnGeoo",
                           })}
-                        </button>
+                        </StorageReportDeleteItemButton>
                       </div>
                     ) : (
                       <span className="text-gray-400">—</span>
                     )}
                   </td>
-                </tr>
+                </StorageReportItem>
               ))}
-            </tbody>
+            </StorageReportItemList>
           </table>
         </div>
       </div>

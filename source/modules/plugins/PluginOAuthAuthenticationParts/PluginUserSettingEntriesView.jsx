@@ -22,72 +22,72 @@ export function PluginUserSettingEntriesView({
     [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({}),
     [userPluginSettings] = useUserPluginSettings({}),
     [loading, setLoading] = React.useState(true),
-    w = React.useRef(new Set()),
-    k = async () => {
+    ref = React.useRef(new Set()),
+    callback = async () => {
       setLoading(true);
-      let t = pluginOAuthTokens?.[plugin.uuid] || {},
-        s = await getPluginOAuthAccessToken({
+      let pluginOAuthToken = pluginOAuthTokens?.[plugin.uuid] || {},
+        pluginOAuthAccessToken = await getPluginOAuthAccessToken({
           oauthConfig: plugin.oauthConfig,
           oauthCredentials: userPluginSettings?.[plugin.id] || {},
-          pluginCredentials: t,
-          onPluginOAuthTokenRefreshed: (t) => {
-            setPluginOAuthTokens((s) => ({
-              ...s,
+          pluginCredentials: pluginOAuthToken,
+          onPluginOAuthTokenRefreshed: (value) => {
+            setPluginOAuthTokens((previousPluginOAuthTokens) => ({
+              ...previousPluginOAuthTokens,
               [plugin.uuid]: {
-                ...s[plugin.uuid],
-                accessToken: t.access_token,
-                expiresIn: t.expires_in,
-                refreshTokenExpiresIn: t.refresh_token_expires_in,
-                createdAtUnixTime: t.createdAtUnixTime,
+                ...previousPluginOAuthTokens[plugin.uuid],
+                accessToken: value.access_token,
+                expiresIn: value.expires_in,
+                refreshTokenExpiresIn: value.refresh_token_expires_in,
+                createdAtUnixTime: value.createdAtUnixTime,
               },
             }));
           },
         });
       setLoading(false);
-      if (s) {
+      if (pluginOAuthAccessToken) {
         setAuthenticated(true);
         onAuthenticated?.();
       }
     },
     _ = async () => {
-      setPluginOAuthTokens((t) => {
-        let s = {
-          ...t,
+      setPluginOAuthTokens((previousPluginOAuthTokens) => {
+        let result = {
+          ...previousPluginOAuthTokens,
         };
-        delete s[plugin.uuid];
-        return s;
+        delete result[plugin.uuid];
+        return result;
       });
       setAuthenticated(false);
     },
-    N = async ({ code, state, stateRecord }) => {
+    callback2 = async ({ code, state, stateRecord }) => {
       if (!stateRecord) return void console.error("Invalid state record");
-      if (w.current.has(state)) return;
-      w.current.add(state);
-      let r = userPluginSettings?.[plugin.id] || {},
-        n = plugin?.oauthConfig,
-        i = {
+      if (ref.current.has(state)) return;
+      ref.current.add(state);
+      let userPluginSetting = userPluginSettings?.[plugin.id] || {},
+        oauthConfig = plugin?.oauthConfig,
+        value = {
           code,
-          client_id: r?.PLUGIN_OAUTH_CLIENT_ID,
-          client_secret: r?.PLUGIN_OAUTH_CLIENT_SECRET,
+          client_id: userPluginSetting?.PLUGIN_OAUTH_CLIENT_ID,
+          client_secret: userPluginSetting?.PLUGIN_OAUTH_CLIENT_SECRET,
           redirect_uri: stateRecord.redirectURI,
           grant_type: "authorization_code",
         },
-        l =
-          "urlencoded" === n.contentType
-            ? new URLSearchParams(i)
-            : "json" === n.contentType
-              ? JSON.stringify(i)
+        value2 =
+          "urlencoded" === oauthConfig.contentType
+            ? new URLSearchParams(value)
+            : "json" === oauthConfig.contentType
+              ? JSON.stringify(value)
               : null;
-      if (!l) return void console.error("Invalid connection contentType");
+      if (!value2) return void console.error("Invalid connection contentType");
       try {
-        let t = await fetch(n.tokenURL, {
+        let response = await fetch(oauthConfig.tokenURL, {
           method: "POST",
           headers: {
-            ...("json" === n.contentType
+            ...("json" === oauthConfig.contentType
               ? {
                   "Content-Type": "application/json",
                 }
-              : "urlencoded" === n.contentType
+              : "urlencoded" === oauthConfig.contentType
                 ? {
                     "Content-Type":
                       "application/x-www-form-urlencoded;charset=UTF-8",
@@ -95,94 +95,98 @@ export function PluginUserSettingEntriesView({
                 : {}),
             Accept: "application/json",
           },
-          body: l,
+          body: value2,
         });
-        if (!t.ok) {
+        if (!response.ok) {
           try {
-            let e = await t.text();
-            console.error("request to tokenURL failed", e);
+            let text = await response.text();
+            console.error("request to tokenURL failed", text);
           } catch (error) {
             console.error("failed to get error response", error);
           }
           return;
         }
-        let a = await t.json();
-        if (!a.access_token)
+        let data = await response.json();
+        if (!data.access_token)
           return void console.error("No access token in response");
-        setPluginOAuthTokens((t) => ({
-          ...t,
+        setPluginOAuthTokens((previousPluginOAuthTokens) => ({
+          ...previousPluginOAuthTokens,
           [plugin.uuid]: {
-            accessToken: a.access_token,
-            refreshToken: a.refresh_token,
-            expiresIn: a.expires_in,
+            accessToken: data.access_token,
+            refreshToken: data.refresh_token,
+            expiresIn: data.expires_in,
             createdAtUnixTime: Math.round(Date.now() / 1e3),
-            refreshTokenExpiresIn: a.refresh_token_expires_in,
+            refreshTokenExpiresIn: data.refresh_token_expires_in,
           },
         }));
-        setOAuthStateStore((e) => {
-          let t = {
-            ...e,
+        setOAuthStateStore((previousOAuthStateStore) => {
+          let result = {
+            ...previousOAuthStateStore,
           };
-          delete t[state];
-          return t;
+          delete result[state];
+          return result;
         });
-        await k();
+        await callback();
       } catch (error) {
         console.error("Failed to exchange token", error);
       } finally {
-        w.current.delete(state);
+        ref.current.delete(state);
       }
     };
   React.useEffect(() => {
-    k();
+    callback();
   }, [pluginOAuthTokens]);
-  let S = async () => {
-    let t = uuidv4(),
-      r = getOAuthAuthorizeURL({
+  let handleAuthenticate = async () => {
+    let uuidv4Result = uuidv4(),
+      oAuthAuthorizeURL = getOAuthAuthorizeURL({
         redirectURI: getOAuthCallbackURL(),
         scope: plugin.oauthConfig.scopes,
-        state: t,
+        state: uuidv4Result,
         responseType: "code",
         clientID: userSettingEntries?.PLUGIN_OAUTH_CLIENT_ID,
         authorizationURL: plugin.oauthConfig.authorizationURL,
         prompt: plugin.oauthConfig.prompt || "login",
         accessType: plugin.oauthConfig.accessType || "offline",
       }),
-      n = {
+      options = {
         pluginUUID: plugin.uuid,
         redirectURI: getOAuthCallbackURL(),
         scope: plugin.oauthConfig.scopes,
       };
-    setOAuthStateStore((e) => ({
-      ...e,
-      [t]: n,
+    setOAuthStateStore((previousOAuthStateStore) => ({
+      ...previousOAuthStateStore,
+      [uuidv4Result]: options,
     }));
     try {
-      let e = await initiateOAuthAndWaitForCallback(r);
-      if (e.error) {
-        console.error("OAuth error:", e.error);
-        setOAuthStateStore((e) => {
-          let s = {
-            ...e,
+      let initiateOAuthAndWaitForCallbackResult =
+        await initiateOAuthAndWaitForCallback(oAuthAuthorizeURL);
+      if (initiateOAuthAndWaitForCallbackResult.error) {
+        console.error(
+          "OAuth error:",
+          initiateOAuthAndWaitForCallbackResult.error,
+        );
+        setOAuthStateStore((previousOAuthStateStore) => {
+          let result = {
+            ...previousOAuthStateStore,
           };
-          delete s[t];
-          return s;
+          delete result[uuidv4Result];
+          return result;
         });
         return;
       }
-      await N({
-        code: e.code,
-        state: e.state,
-        stateRecord: n,
+      await callback2({
+        code: initiateOAuthAndWaitForCallbackResult.code,
+        state: initiateOAuthAndWaitForCallbackResult.state,
+        stateRecord: options,
       });
     } catch (error) {
       console.error("OAuth flow failed:", error);
-      setOAuthStateStore((e) => {
-        let s = {
-          ...e,
+      setOAuthStateStore((previousOAuthStateStore) => {
+        let result = {
+          ...previousOAuthStateStore,
         };
-        delete s[t];
-        return s;
+        delete result[uuidv4Result];
+        return result;
       });
     }
   };
@@ -190,7 +194,7 @@ export function PluginUserSettingEntriesView({
     <PluginsOauthDisconnectButtonView
       loading={loading}
       authenticated={authenticated}
-      onAuthenticate={S}
+      onAuthenticate={handleAuthenticate}
       onDisconnect={_}
     />
   );

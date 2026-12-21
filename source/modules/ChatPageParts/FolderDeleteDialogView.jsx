@@ -17,9 +17,9 @@ export function FolderDeleteDialogView({
           chatsCount: 0,
           subfoldersCount: 0,
         },
-    l = null;
+    value = null;
   subfoldersCount > 0 && chatsCount > 0
-    ? (l = (
+    ? (value = (
         <Trans
           id="8oH0sZ"
           values={{
@@ -29,7 +29,7 @@ export function FolderDeleteDialogView({
         />
       ))
     : subfoldersCount > 0
-      ? (l = (
+      ? (value = (
           <Trans
             id="Uk3MeX"
             values={{
@@ -38,7 +38,7 @@ export function FolderDeleteDialogView({
           />
         ))
       : chatsCount > 0 &&
-        (l = (
+        (value = (
           <Trans
             id="l_Y5BD"
             values={{
@@ -67,7 +67,7 @@ export function FolderDeleteDialogView({
           />
         </span>
         <div className="text-center text-sm text-gray-600 dark:text-gray-400 mb-4">
-          {l}
+          {value}
         </div>
         <ThemedButton
           data-element-id="folder-delete-confirm-button"

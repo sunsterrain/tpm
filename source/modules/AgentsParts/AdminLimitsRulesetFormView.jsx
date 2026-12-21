@@ -1,7 +1,11 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { tO, tS, UsedByLimitsView } from "../Agents.jsx";
+import {
+  UsageLimitUtilitiesSectionAlias,
+  messageFWsBTs,
+  UsedByLimitsView,
+} from "../Agents.jsx";
 import {
   FIELD_TITLE_CLASS,
   MUTED_TEXT_CLASS,
@@ -14,6 +18,7 @@ import { toast } from "react-hot-toast";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
 import { AdminLimitsRuleItemView } from "./AdminLimitsRuleItemView.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
 export const AdminLimitsRulesetFormView = ({
   group,
   title,
@@ -23,35 +28,35 @@ export const AdminLimitsRulesetFormView = ({
   onSavingChange,
   usedByLimits = [],
   supportedLimitTypes = [
-    tO.W.MESSAGES_BY_TIME,
-    tO.W.CHARACTERS_BY_MESSAGE_AND_TIME,
-    tO.W.CHARACTERS_BY_MESSAGE,
-    tO.W.TOKENS_BY_TIME,
+    UsageLimitUtilitiesSectionAlias.W.MESSAGES_BY_TIME,
+    UsageLimitUtilitiesSectionAlias.W.CHARACTERS_BY_MESSAGE_AND_TIME,
+    UsageLimitUtilitiesSectionAlias.W.CHARACTERS_BY_MESSAGE,
+    UsageLimitUtilitiesSectionAlias.W.TOKENS_BY_TIME,
   ],
 }) => {
-  let { i18n, _: m } = useLingui(),
-    [x, p] = React.useState(group.name),
+  let { i18n, _: _ } = useLingui(),
+    [value, setValue] = React.useState(group.name),
     [rules, setRules] = React.useState(group.rules || []),
-    [b, v] = React.useState(""),
-    [j, y] = React.useState(""),
-    [N, w] = React.useState(false),
-    k = usedByLimits.length,
-    O = async () => {
+    [text, setText] = React.useState(""),
+    [isDisabled, setIsDisabled] = React.useState(""),
+    [N, callback] = React.useState(false),
+    length = usedByLimits.length,
+    callback2 = async () => {
       try {
-        y("save");
+        setIsDisabled("save");
         onSavingChange?.(true);
-        v("");
-        if (!x.trim()) return;
+        setText("");
+        if (!value.trim()) return;
         if (0 === rules.length)
-          return void v(
-            m({
+          return void setText(
+            _({
               id: "K94kXQ",
             }),
           );
-        let t = {
+        let value2 = {
           id: group.id || group.tempID || uuidv4(),
-          name: x,
-          rules: (0, tO.s)(rules),
+          name: value,
+          rules: (0, UsageLimitUtilitiesSectionAlias.s)(rules),
         };
         if (
           !(
@@ -61,37 +66,37 @@ export const AdminLimitsRulesetFormView = ({
                     "Content-Type": "application/json",
                   },
                   method: "PATCH",
-                  body: JSON.stringify(t),
+                  body: JSON.stringify(value2),
                 })
               : await fetch("/api/hosted/limit-groups", {
                   headers: {
                     "Content-Type": "application/json",
                   },
                   method: "POST",
-                  body: JSON.stringify(t),
+                  body: JSON.stringify(value2),
                 })
           ).ok
         )
-          return void v(i18n._(tS));
+          return void setText(i18n._(messageFWsBTs));
         toast.success(
-          m({
+          _({
             id: "AKZN8U",
           }),
         );
-        onSaved?.(t);
+        onSaved?.(value2);
       } catch (error) {
-        v(i18n._(tS));
+        setText(i18n._(messageFWsBTs));
       } finally {
-        y("");
+        setIsDisabled("");
         onSavingChange?.(false);
       }
     };
   return (
     <form
       data-element-id="admin-limits-ruleset-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        O();
+      onSubmit={(event) => {
+        event.preventDefault();
+        callback2();
       }}
       className={joinClassNames(
         "antialiased border border-slate-200 rounded-xl p-4 bg-white space-y-6",
@@ -112,21 +117,21 @@ export const AdminLimitsRulesetFormView = ({
         </span>
         <StyledTextInput
           data-element-id="admin-limits-ruleset-form-name-input"
-          placeholder={m({
+          placeholder={_({
             id: "nUY_TW",
           })}
-          value={x}
-          onChange={(e) => p(e.target.value)}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
           required={true}
         />
       </label>
       {usedByLimits.length > 0 ? (
-        <div className="space-y-2">
+        <Stack2>
           <p className={MUTED_TEXT_CLASS}>
-            {m({
+            {_({
               id: "yG8LKz",
               values: {
-                usedByLimitsCount: k,
+                usedByLimitsCount: length,
               },
             })}{" "}
             <button
@@ -134,21 +139,21 @@ export const AdminLimitsRulesetFormView = ({
               type="button"
               className={LINK_BUTTON_CLASS}
               aria-expanded={N}
-              onClick={() => w((e) => !e)}
+              onClick={() => callback((value2) => !value2)}
             >
               {N
-                ? m({
+                ? _({
                     id: "VwziL4",
                   })
-                : m({
+                : _({
                     id: "EAlyBt",
                   })}
             </button>
           </p>
           {N ? <UsedByLimitsView usedByLimits={usedByLimits} /> : null}
-        </div>
+        </Stack2>
       ) : null}
-      <div className="space-y-2">
+      <Stack2>
         <div className={FIELD_TITLE_CLASS}>
           <Trans id="4EZrJN" />
         </div>
@@ -156,21 +161,21 @@ export const AdminLimitsRulesetFormView = ({
           rules={rules}
           setRules={setRules}
           supportedLimitTypes={supportedLimitTypes}
-          disabled={!!j}
+          disabled={!!isDisabled}
         />
-      </div>
+      </Stack2>
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {b ? (
+        {text ? (
           <p
             role="alert"
             className="w-full text-sm text-red-600 dark:text-red-400"
           >
-            {b}
+            {text}
           </p>
         ) : null}
         <ThemedButton
           data-element-id="admin-limits-ruleset-form-cancel-button"
-          disabled={!!j}
+          disabled={!!isDisabled}
           onClick={onCancel}
           theme="light-slate"
         >
@@ -181,9 +186,9 @@ export const AdminLimitsRulesetFormView = ({
         <ThemedButton
           data-element-id="admin-limits-ruleset-form-save-button"
           type="submit"
-          disabled={j}
+          disabled={isDisabled}
         >
-          {"save" === j ? <LoadingSpinner /> : null}
+          {"save" === isDisabled ? <LoadingSpinner /> : null}
           {group.id ? (
             <span>
               <Trans id="EkH9pt" />

@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/ZaiModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const ZaiModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const ZaiModels = options.exports;
 export { ZaiModels as default };

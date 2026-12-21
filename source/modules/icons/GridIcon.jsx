@@ -3,7 +3,7 @@ export function GridIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...r
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ export function GridIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...r}
+      {...rest}
     >
       <g fill="currentColor" strokeLinejoin="miter" strokeLinecap="butt">
         <rect

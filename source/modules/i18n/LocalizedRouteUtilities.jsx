@@ -2,57 +2,61 @@ import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } 
 import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
 import { SharedLocaleCookieUtilitiesApi as SharedLocaleCookieUtilitiesApiImport } from "./SharedLocaleCookieUtilities.jsx";
 import SharedLocaleCookieUtilities from "./SharedLocaleCookieUtilities.jsx";
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
+  exports = options.exports;
 let { DEFAULT_SITE_LOCALE } =
     SiteLocaleAndPathUtilities ?? SiteLocaleAndPathUtilitiesApiImport,
   { toSharedLocale } =
     SharedLocaleCookieUtilities ?? SharedLocaleCookieUtilitiesApiImport,
-  i = ["api", "manage", "signup"],
-  a = ["feedback.typingmind.com", "typingmind.com", "www.typingmind.com"],
-  l = ["/changelog", "/changelog/"];
-t.exports = {
-  localizeCrossSiteURL: (e, t) => {
-    let s = toSharedLocale(t),
-      o = ((e) => {
-        if ("string" != typeof e || !/^https?:\/\//i.test(e)) return null;
+  items = ["api", "manage", "signup"],
+  items2 = ["feedback.typingmind.com", "typingmind.com", "www.typingmind.com"],
+  items3 = ["/changelog", "/changelog/"];
+options.exports = {
+  localizeCrossSiteURL: (value, value2) => {
+    let sharedLocale = toSharedLocale(value2),
+      value3 = ((text) => {
+        if ("string" != typeof text || !/^https?:\/\//i.test(text)) return null;
         try {
-          return new URL(e);
+          return new URL(text);
         } catch {
           return null;
         }
-      })(e);
+      })(value);
     return (
-      (s &&
-        s !== DEFAULT_SITE_LOCALE &&
-        o &&
-        ("custom.typingmind.com" === o.hostname
+      (sharedLocale &&
+        sharedLocale !== DEFAULT_SITE_LOCALE &&
+        value3 &&
+        ("custom.typingmind.com" === value3.hostname
           ? (({ url, locale }) => {
-              let [, s] = url.pathname.split("/");
-              if (i.includes(s) || toSharedLocale(s)) return null;
-              let n =
+              let [, value4] = url.pathname.split("/");
+              if (items.includes(value4) || toSharedLocale(value4)) return null;
+              let text =
                 "/" === url.pathname
                   ? `/${locale}`
                   : `/${locale}${url.pathname}`;
-              return `${url.origin}${n}${url.search}${url.hash}`;
+              return `${url.origin}${text}${url.search}${url.hash}`;
             })({
-              url: o,
-              locale: s,
+              url: value3,
+              locale: sharedLocale,
             })
           : (({ url, locale }) => {
-              if (!(a.includes(url.hostname) && l.includes(url.pathname)))
+              if (
+                !(
+                  items2.includes(url.hostname) && items3.includes(url.pathname)
+                )
+              )
                 return null;
-              let s = url.pathname.endsWith("/") ? "/" : "";
-              return `https://feedback.typingmind.com/changelog/${locale}${s}${url.search}${url.hash}`;
+              let text = url.pathname.endsWith("/") ? "/" : "";
+              return `https://feedback.typingmind.com/changelog/${locale}${text}${url.search}${url.hash}`;
             })({
-              url: o,
-              locale: s,
+              url: value3,
+              locale: sharedLocale,
             }))) ||
-      e
+      value
     );
   },
 };
-const LocalizedRouteUtilities = t.exports;
+const LocalizedRouteUtilities = options.exports;
 export { LocalizedRouteUtilities as default };

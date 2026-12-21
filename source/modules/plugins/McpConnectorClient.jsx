@@ -1,14 +1,14 @@
 import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
 import { fetchPublicUrl } from "../ChatStorage.jsx";
 class McpConnectorFetchError extends Error {
-  constructor(e) {
-    super(e);
+  constructor(value) {
+    super(value);
     this.name = "MCPConnectorFetchError";
   }
 }
 class McpConnectorUpgradeRequiredError extends Error {
-  constructor(e) {
-    super(e);
+  constructor(value) {
+    super(value);
     this.name = "MCPConnectorUpgradeRequiredError";
   }
 }
@@ -18,9 +18,9 @@ const McpConnectorClient = class {
     this.authToken = authToken;
   }
   getServers = async () => {
-    let e;
+    let value;
     try {
-      e = await fetchUrl(this.url + "/clients", {
+      value = await fetchUrl(this.url + "/clients", {
         headers: {
           Authorization: `Bearer ${this.authToken}`,
         },
@@ -29,11 +29,11 @@ const McpConnectorClient = class {
       if (error instanceof TypeError) return [];
       throw error;
     }
-    if (!e.ok) {
-      console.error("Failed to get servers", e.statusText);
-      throw Error("Failed to get servers: " + (await e.text()));
+    if (!value.ok) {
+      console.error("Failed to get servers", value.statusText);
+      throw Error("Failed to get servers: " + (await value.text()));
     }
-    return await e.json();
+    return await value.json();
   };
   startSingleServer = async ({ serverID, serverConfig }) => {
     if (serverConfig)
@@ -43,39 +43,39 @@ const McpConnectorClient = class {
         },
       });
   };
-  startServers = async (e) => {
-    let r = await fetchUrl(this.url + "/start", {
+  startServers = async (value) => {
+    let url = await fetchUrl(this.url + "/start", {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
         "Content-Type": "application/json",
       },
       method: "POST",
-      body: JSON.stringify(e),
+      body: JSON.stringify(value),
     });
-    if (!r.ok) {
-      console.error("Failed to start servers", r.statusText);
-      throw Error("Failed to start servers: " + (await r.text()));
+    if (!url.ok) {
+      console.error("Failed to start servers", url.statusText);
+      throw Error("Failed to start servers: " + (await url.text()));
     }
-    return await r.json();
+    return await url.json();
   };
   getTools = async ({ serverID, serverConfig }) => {
     await this.startSingleServer({
       serverID,
       serverConfig,
     });
-    let a = await fetchUrl(`${this.url}/clients/${serverID}/tools`, {
+    let url = await fetchUrl(`${this.url}/clients/${serverID}/tools`, {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
       },
     });
-    return await a.json();
+    return await url.json();
   };
   callTool = async ({ serverID, name, params, serverConfig } = {}) => {
     await this.startSingleServer({
       serverID,
       serverConfig,
     });
-    let i = await fetchUrl(this.url + `/clients/${serverID}/call_tools`, {
+    let url = await fetchUrl(this.url + `/clients/${serverID}/call_tools`, {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
         "Content-Type": "application/json",
@@ -86,25 +86,25 @@ const McpConnectorClient = class {
         arguments: params,
       }),
     });
-    if (!i.ok) throw Error("Failed to call tool: " + (await i.text()));
-    return await i.json();
+    if (!url.ok) throw Error("Failed to call tool: " + (await url.text()));
+    return await url.json();
   };
-  stopServer = async (e) => {
-    let r = await fetchUrl(this.url + `/clients/${e}`, {
+  stopServer = async (value) => {
+    let url = await fetchUrl(this.url + `/clients/${value}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${this.authToken}`,
       },
     });
-    if (!r.ok) {
-      console.error("Failed to stop server", r.statusText);
-      throw Error("Failed to stop server: " + (await r.text()));
+    if (!url.ok) {
+      console.error("Failed to stop server", url.statusText);
+      throw Error("Failed to stop server: " + (await url.text()));
     }
-    return await r.json();
+    return await url.json();
   };
   ping = async () => {
     try {
-      let e = await fetchPublicUrl({
+      let publicUrl = await fetchPublicUrl({
         url: this.url + "/ping",
         options: {
           headers: {
@@ -113,19 +113,19 @@ const McpConnectorClient = class {
         },
         timeout: 1e4,
       });
-      if (!e.ok) {
-        console.error("Failed to ping server", e.statusText);
-        let t = await e.text();
-        throw Error("Failed to ping server: " + t);
+      if (!publicUrl.ok) {
+        console.error("Failed to ping server", publicUrl.statusText);
+        let text = await publicUrl.text();
+        throw Error("Failed to ping server: " + text);
       }
-      return await e.json();
+      return await publicUrl.json();
     } catch (error) {
       return false;
     }
   };
-  fetch = async (e, t) => {
+  fetch = async (value, value2) => {
     try {
-      let a = await fetchPublicUrl({
+      let publicUrl = await fetchPublicUrl({
         url: this.url + "/mcp-connect",
         options: {
           headers: {
@@ -134,17 +134,17 @@ const McpConnectorClient = class {
           },
           method: "POST",
           body: JSON.stringify({
-            url: e,
-            options: t,
+            url: value,
+            options: value2,
           }),
         },
         timeout: 3e4,
       });
-      if (404 === a.status)
+      if (404 === publicUrl.status)
         throw new McpConnectorUpgradeRequiredError(
           "Update required. Please restart your MCP Connector to upgrade to the latest version that support Remote MCP servers with authentication.",
         );
-      return a;
+      return publicUrl;
     } catch (error) {
       if (error instanceof McpConnectorUpgradeRequiredError) throw error;
       throw new McpConnectorFetchError(

@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-function CloseCircleIcon(c) {
+function CloseCircleIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -16,9 +16,9 @@ function CloseCircleIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function ServerIcon(c) {
+function ServerIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -33,9 +33,9 @@ function ServerIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function EyeIcon(c) {
+function EyeIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -50,9 +50,9 @@ function EyeIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function GiftIcon(c) {
+function GiftIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -67,9 +67,9 @@ function GiftIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function HelpCircleIcon(c) {
+function HelpCircleIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -84,9 +84,9 @@ function HelpCircleIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function WarningIcon(c) {
+function WarningIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -101,9 +101,9 @@ function WarningIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function CaretDownIcon(c) {
+function CaretDownIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -118,9 +118,9 @@ function CaretDownIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function CheckIcon(c) {
+function CheckIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -135,9 +135,9 @@ function CheckIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function CloseThinIcon(c) {
+function CloseThinIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -154,9 +154,9 @@ function CloseThinIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function SaveDownloadIcon(c) {
+function SaveDownloadIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -171,9 +171,9 @@ function SaveDownloadIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function OpenInNewIcon(c) {
+function OpenInNewIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -191,9 +191,9 @@ function OpenInNewIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function FrownIcon(c) {
+function FrownIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -208,9 +208,9 @@ function FrownIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function ImportIcon(c) {
+function ImportIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -228,9 +228,9 @@ function ImportIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function ShareOutlineIcon(c) {
+function ShareOutlineIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -245,9 +245,9 @@ function ShareOutlineIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function SmileIcon(c) {
+function SmileIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -262,7 +262,7 @@ function SmileIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
 export {
   HelpCircleIcon,

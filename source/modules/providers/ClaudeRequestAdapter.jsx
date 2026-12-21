@@ -64,46 +64,48 @@ let claudeParameterDefinitions = [
     transformer: "claudeThinkingBudget",
   },
 ];
-let v = (o) => {
+let buildAnthropicWebSearchCalls = (value) => {
   try {
     return (({ content }) => {
       if (!Array.isArray(content)) return null;
-      let s = content
+      let mapped = content
         .filter(
-          (o) =>
-            o?.type === "server_tool_use" &&
-            (o?.name === "web_search" || o?.name === "web_fetch"),
+          (item) =>
+            item?.type === "server_tool_use" &&
+            (item?.name === "web_search" || item?.name === "web_fetch"),
         )
-        .map((o, s) => {
-          let u,
-            c = "string" == typeof o?.id ? o.id : void 0,
-            d = o?.name;
-          if ("web_search" === d) {
-            let s = "string" == typeof o?.input?.query ? o.input.query : void 0;
-            u = s ? formatSearchLabel(s) : void 0;
-          } else if ("web_fetch" === d) {
-            let s = "string" == typeof o?.input?.url ? o.input.url : void 0;
-            u = s ? formatReadPageLabel(s) : void 0;
+        .map((item, index) => {
+          let formatSearchLabelResult,
+            id = "string" == typeof item?.id ? item.id : void 0,
+            name = item?.name;
+          if ("web_search" === name) {
+            let query =
+              "string" == typeof item?.input?.query ? item.input.query : void 0;
+            formatSearchLabelResult = query ? formatSearchLabel(query) : void 0;
+          } else if ("web_fetch" === name) {
+            let url =
+              "string" == typeof item?.input?.url ? item.input.url : void 0;
+            formatSearchLabelResult = url ? formatReadPageLabel(url) : void 0;
           }
           return {
-            id: `aws_call_${md5Hash(c || `${s}:${u || ""}`)}`,
+            id: `aws_call_${md5Hash(id || `${index}:${formatSearchLabelResult || ""}`)}`,
             provider: "anthropic",
-            toolName: d,
-            ...(u
+            toolName: name,
+            ...(formatSearchLabelResult
               ? {
-                  description: u,
+                  description: formatSearchLabelResult,
                 }
               : {}),
           };
         });
-      return s.length > 0
+      return mapped.length > 0
         ? {
             version: 1,
-            calls: s,
+            calls: mapped,
           }
         : null;
     })({
-      content: o,
+      content: value,
     });
   } catch (error) {
     console.error("Failed to build webSearch (anthropic)", error);
@@ -111,62 +113,62 @@ let v = (o) => {
     return null;
   }
 };
-let transformAnthropicCodeExecution = (o) => {
+let transformAnthropicCodeExecution = (value) => {
   try {
     return convertAnthropicCodeExecutionContent({
-      content: o,
+      content: value,
     });
   } catch (error) {
     console.error("Failed to transform codeExecution (anthropic)", error);
     captureException(error);
-    return o;
+    return value;
   }
 };
-let A = (o) => {
+let mergeTextContentsWithCitations = (value) => {
   try {
-    if (!Array.isArray(o)) return o;
-    let s = [],
-      l = null,
-      u = () => {
-        l && l.text && s.push(l);
-        l = null;
+    if (!Array.isArray(value)) return value;
+    let items = [],
+      value2 = null,
+      callback = () => {
+        value2 && value2.text && items.push(value2);
+        value2 = null;
       };
-    for (let c of o) {
-      if ("text" !== c.type) {
-        u();
-        s.push(c);
+    for (let item of value) {
+      if ("text" !== item.type) {
+        callback();
+        items.push(item);
         continue;
       }
-      l ||
-        (l = {
+      value2 ||
+        (value2 = {
           type: "text",
           text: "",
         });
-      l.text += c.text || "";
-      if (!Array.isArray(c.citations) || !c.citations?.length) continue;
-      l.textAnnotations = l.textAnnotations || [];
-      let o = {
+      value2.text += item.text || "";
+      if (!Array.isArray(item.citations) || !item.citations?.length) continue;
+      value2.textAnnotations = value2.textAnnotations || [];
+      let options = {
         type: "tm_web_search_source",
         apiType: "anthropic",
-        startIndex: l.text.length - (c.text ? c.text.length : 0),
-        endIndex: l.text.length,
+        startIndex: value2.text.length - (item.text ? item.text.length : 0),
+        endIndex: value2.text.length,
         sources: [],
-        originalAnnotation: c.citations,
+        originalAnnotation: item.citations,
       };
-      for (let s of c.citations)
-        o.sources.push({
-          title: s.title,
-          url: s.url,
-          snippet: s.cited_text,
+      for (let item2 of item.citations)
+        options.sources.push({
+          title: item2.title,
+          url: item2.url,
+          snippet: item2.cited_text,
         });
-      l.textAnnotations.push(o);
+      value2.textAnnotations.push(options);
     }
-    u();
-    return s;
+    callback();
+    return items;
   } catch (error) {
     console.error("Failed to merge text contents with citations", error);
     captureException(error);
-    return o;
+    return value;
   }
 };
 import { requestClaudeCompletion } from "./ClaudeRequestAdapterParts/requestClaudeCompletion.jsx";
@@ -184,16 +186,16 @@ let documentMimeTypes = new Set([
   "application/vnd.oasis.opendocument.spreadsheet",
 ]);
 let resolveMetaBlobText = async (
-  o,
-  s,
+  text,
+  items,
   { cacheController, blobStorageController },
 ) => {
-  if (!o) return null;
-  if ("string" == typeof o) return o;
-  if ("object" != typeof o || !o.metaBlobID) return null;
-  let c = s?.find((s) => s.id === o.metaBlobID);
-  if (!c) return null;
-  let { rawText } = await parseAttachmentWithCache(c, {
+  if (!text) return null;
+  if ("string" == typeof text) return text;
+  if ("object" != typeof text || !text.metaBlobID) return null;
+  let found = items?.find((value) => value.id === text.metaBlobID);
+  if (!found) return null;
+  let { rawText } = await parseAttachmentWithCache(found, {
     cacheController,
     blobStorageController,
   });
@@ -204,7 +206,7 @@ let handleMessageCacheController = async ({
   cacheController,
   blobStorageController,
 }) => {
-  let u = message.reasoning_content?.trim()
+  let items = message.reasoning_content?.trim()
       ? [
           {
             text: message.reasoning_content,
@@ -212,19 +214,19 @@ let handleMessageCacheController = async ({
           },
         ]
       : [],
-    c = Array.isArray(message.content)
+    items2 = Array.isArray(message.content)
       ? message.content.filter(
-          (o) => "text" === o.type && !o.text && o.thoughtSignature,
+          (item) => "text" === item.type && !item.text && item.thoughtSignature,
         )
       : [];
   return [
-    ...u,
+    ...items,
     ...(
       await Promise.all(
-        c.map(async (u) => ({
+        items2.map(async (item) => ({
           text: "",
           thoughtSignature: await resolveMetaBlobText(
-            u.thoughtSignature,
+            item.thoughtSignature,
             message.metaBlobs,
             {
               cacheController,
@@ -233,42 +235,44 @@ let handleMessageCacheController = async ({
           ),
         })),
       )
-    ).filter((o) => o.thoughtSignature),
+    ).filter((item) => item.thoughtSignature),
   ];
 };
 import "./ClaudeRequestAdapterParts/handleMessagesCacheController.jsx";
-let F = (o, s) => {
-  if (Array.isArray(o)) {
-    let l = o.map((o) => F(o));
-    return ["enum", "required", "type"].includes(s) &&
-      l.every(
-        (o) => null === o || ["string", "number", "boolean"].includes(typeof o),
+let callback2 = (value, value2) => {
+  if (Array.isArray(value)) {
+    let mapped = value.map((item) => callback2(item));
+    return ["enum", "required", "type"].includes(value2) &&
+      mapped.every(
+        (item) =>
+          null === item ||
+          ["string", "number", "boolean"].includes(typeof item),
       )
-      ? l.sort((o, s) => {
-          let l = (0, FastJsonStableStringify.default)(o),
-            u = (0, FastJsonStableStringify.default)(s);
-          return l < u ? -1 : +(l > u);
+      ? mapped.sort((left, right) => {
+          let value3 = (0, FastJsonStableStringify.default)(left),
+            value4 = (0, FastJsonStableStringify.default)(right);
+          return value3 < value4 ? -1 : +(value3 > value4);
         })
-      : l;
+      : mapped;
   }
-  return o && "object" == typeof o
+  return value && "object" == typeof value
     ? Object.fromEntries(
-        Object.keys(o)
+        Object.keys(value)
           .sort()
-          .map((s) => [s, F(o[s], s)]),
+          .map((item) => [item, callback2(value[item], item)]),
       )
-    : o;
+    : value;
 };
-let normalizeToolParametersSchema = (o) => {
+let normalizeToolParametersSchema = (object) => {
   if (
-    !o ||
-    "object" != typeof o ||
-    Array.isArray(o) ||
-    (!o.type && !o.anyOf && !o.oneOf && !o.allOf)
+    !object ||
+    "object" != typeof object ||
+    Array.isArray(object) ||
+    (!object.type && !object.anyOf && !object.oneOf && !object.allOf)
   )
     return null;
-  let s = {};
-  if (o.type) {
+  let record = {};
+  if (object.type) {
     if (
       ![
         "string",
@@ -278,327 +282,343 @@ let normalizeToolParametersSchema = (o) => {
         "array",
         "object",
         "null",
-      ].includes(String(o.type).toLowerCase())
+      ].includes(String(object.type).toLowerCase())
     )
       return null;
-    s.type = o.type;
+    record.type = object.type;
   }
-  "string" == typeof o.description && (s.description = o.description);
-  "string" == typeof o.title && (s.title = o.title);
-  void 0 !== o.enum &&
-    Array.isArray(o.enum) &&
-    o.enum.every((o) => "string" == typeof o) &&
-    (s.enum = o.enum);
-  if ("string" == typeof o.format) {
-    let l = o.format.toLowerCase();
+  "string" == typeof object.description &&
+    (record.description = object.description);
+  "string" == typeof object.title && (record.title = object.title);
+  void 0 !== object.enum &&
+    Array.isArray(object.enum) &&
+    object.enum.every((item) => "string" == typeof item) &&
+    (record.enum = object.enum);
+  if ("string" == typeof object.format) {
+    let lowerCased = object.format.toLowerCase();
     ({
       number: ["float", "double"],
       integer: ["int32", "int64"],
       string: ["enum", "date-time"],
-    })[s.type]?.includes(l) && (s.format = l);
+    })[record.type]?.includes(lowerCased) && (record.format = lowerCased);
   }
-  "boolean" == typeof o.nullable && (s.nullable = o.nullable);
-  "boolean" == typeof o.nullable && (s.nullable = o.nullable);
-  void 0 !== o.default && (s.default = o.default);
-  void 0 !== o.example && (s.example = o.example);
-  void 0 !== o.minLength &&
-    "string" == typeof o.minLength &&
-    /^\d+$/.test(o.minLength) &&
-    (s.minLength = o.minLength);
-  void 0 !== o.maxLength &&
-    "string" == typeof o.maxLength &&
-    /^\d+$/.test(o.maxLength) &&
-    (s.maxLength = o.maxLength);
-  "string" == typeof o.pattern && (s.pattern = o.pattern);
-  "number" == typeof o.minimum && (s.minimum = o.minimum);
-  "number" == typeof o.maximum && (s.maximum = o.maximum);
-  ["anyOf", "oneOf", "allOf"].forEach((l) => {
-    if (Array.isArray(o[l])) {
-      let u = o[l].map((o) => normalizeToolParametersSchema(o)).filter(Boolean);
-      u.length > 0 && (s[l] = u);
+  "boolean" == typeof object.nullable && (record.nullable = object.nullable);
+  "boolean" == typeof object.nullable && (record.nullable = object.nullable);
+  void 0 !== object.default && (record.default = object.default);
+  void 0 !== object.example && (record.example = object.example);
+  void 0 !== object.minLength &&
+    "string" == typeof object.minLength &&
+    /^\d+$/.test(object.minLength) &&
+    (record.minLength = object.minLength);
+  void 0 !== object.maxLength &&
+    "string" == typeof object.maxLength &&
+    /^\d+$/.test(object.maxLength) &&
+    (record.maxLength = object.maxLength);
+  "string" == typeof object.pattern && (record.pattern = object.pattern);
+  "number" == typeof object.minimum && (record.minimum = object.minimum);
+  "number" == typeof object.maximum && (record.maximum = object.maximum);
+  ["anyOf", "oneOf", "allOf"].forEach((item) => {
+    if (Array.isArray(object[item])) {
+      let filtered = object[item]
+        .map((item2) => normalizeToolParametersSchema(item2))
+        .filter(Boolean);
+      filtered.length > 0 && (record[item] = filtered);
     }
   });
-  if ("object" === o.type) {
-    "string" == typeof o.minProperties &&
-      /^\d+$/.test(o.minProperties) &&
-      (s.minProperties = o.minProperties);
-    "string" == typeof o.maxProperties &&
-      /^\d+$/.test(o.maxProperties) &&
-      (s.maxProperties = o.maxProperties);
-    Array.isArray(o.propertyOrdering) &&
-      o.propertyOrdering.every((o) => "string" == typeof o) &&
-      (s.propertyOrdering = o.propertyOrdering);
-    s.properties = {};
-    Object.keys(o.properties || {}).forEach((l) => {
-      let u = normalizeToolParametersSchema(o.properties[l]);
-      u && (s.properties[l] = u);
+  if ("object" === object.type) {
+    "string" == typeof object.minProperties &&
+      /^\d+$/.test(object.minProperties) &&
+      (record.minProperties = object.minProperties);
+    "string" == typeof object.maxProperties &&
+      /^\d+$/.test(object.maxProperties) &&
+      (record.maxProperties = object.maxProperties);
+    Array.isArray(object.propertyOrdering) &&
+      object.propertyOrdering.every((item) => "string" == typeof item) &&
+      (record.propertyOrdering = object.propertyOrdering);
+    record.properties = {};
+    Object.keys(object.properties || {}).forEach((item) => {
+      let toolParametersSchema = normalizeToolParametersSchema(
+        object.properties[item],
+      );
+      toolParametersSchema && (record.properties[item] = toolParametersSchema);
     });
-    Array.isArray(o.required) &&
-      o.required.every((o) => "string" == typeof o) &&
-      (s.required = o.required.filter((o) => s.properties[o]));
+    Array.isArray(object.required) &&
+      object.required.every((item) => "string" == typeof item) &&
+      (record.required = object.required.filter(
+        (item) => record.properties[item],
+      ));
   }
-  if ("array" === o.type) {
-    "string" == typeof o.minItems &&
-      /^\d+$/.test(o.minItems) &&
-      (s.minItems = o.minItems);
-    "string" == typeof o.maxItems &&
-      /^\d+$/.test(o.maxItems) &&
-      (s.maxItems = o.maxItems);
-    s.items = normalizeToolParametersSchema(o.items) || {};
+  if ("array" === object.type) {
+    "string" == typeof object.minItems &&
+      /^\d+$/.test(object.minItems) &&
+      (record.minItems = object.minItems);
+    "string" == typeof object.maxItems &&
+      /^\d+$/.test(object.maxItems) &&
+      (record.maxItems = object.maxItems);
+    record.items = normalizeToolParametersSchema(object.items) || {};
   }
-  return Object.keys(s).length > 0 ? s : null;
+  return Object.keys(record).length > 0 ? record : null;
 };
-const sortToolDefinitions = (o) =>
-  Array.isArray(o)
-    ? o
+const sortToolDefinitions = (value) =>
+  Array.isArray(value)
+    ? value
         .filter(Boolean)
-        .map((o) => JSON.parse((0, FastJsonStableStringify.default)(F(o))))
-        .sort((o, s) => {
-          let l = o?.name || o?.function?.name || "",
-            u = s?.name || s?.function?.name || "";
-          if (l < u) return -1;
-          if (l > u) return 1;
-          let c = (0, FastJsonStableStringify.default)(o),
-            d = (0, FastJsonStableStringify.default)(s);
-          return c < d ? -1 : +(c > d);
+        .map((item) =>
+          JSON.parse((0, FastJsonStableStringify.default)(callback2(item))),
+        )
+        .sort((left, right) => {
+          let name = left?.name || left?.function?.name || "",
+            name2 = right?.name || right?.function?.name || "";
+          if (name < name2) return -1;
+          if (name > name2) return 1;
+          let value2 = (0, FastJsonStableStringify.default)(left),
+            value3 = (0, FastJsonStableStringify.default)(right);
+          return value2 < value3 ? -1 : +(value2 > value3);
         })
     : [];
 import { handleMessagesFunctions } from "./ClaudeRequestAdapterParts/handleMessagesFunctions.jsx";
-const parseGeminiCandidates = (o) => {
-  var s;
-  let l = [],
-    u = o.candidates?.[0]?.content?.parts || [],
-    c = [],
-    d = [],
-    p = [],
-    m = [];
-  u.filter((o) => !o.thought).forEach((s, l) => {
-    let u =
-      s.functionCall?.id ||
-      s.toolCall?.id ||
-      s.toolResponse?.id ||
-      (s.executableCode || s.codeExecutionResult ? o.responseId : uuidv4());
-    p.push({
-      index: l,
-      id: u,
-      type: s.functionCall
-        ? "functionCall"
-        : s.text
-          ? "text"
-          : s.inlineData
-            ? "inlineData"
-            : s.toolCall
-              ? "toolCall"
-              : s.toolResponse
-                ? "toolResponse"
-                : s.executableCode
-                  ? "executableCode"
-                  : s.codeExecutionResult
-                    ? "codeExecutionResult"
-                    : Object.keys(s).find((o) => "thoughtSignature" !== o) ||
-                      "unknown",
-    });
-    if (s.functionCall) {
-      let o = {
-        id: u,
-        type: "function",
-        function: {
-          name: s.functionCall.name,
-          arguments: JSON.stringify(s.functionCall.args),
-        },
-        ...(s.thoughtSignature
-          ? {
-              thoughtSignature: s.thoughtSignature,
-            }
-          : {}),
-      };
-      c.push(o);
-      return;
-    }
-    if ("string" == typeof s.text)
-      return void m.push({
-        id: u,
-        type: "text",
-        text: s.text,
-        ...(s.thoughtSignature
-          ? {
-              thoughtSignature: s.thoughtSignature,
-            }
-          : {}),
+const parseGeminiCandidates = (value) => {
+  var finishReason;
+  let items = [],
+    parts = value.candidates?.[0]?.content?.parts || [],
+    items2 = [],
+    items3 = [],
+    items4 = [],
+    items5 = [];
+  parts
+    .filter((part) => !part.thought)
+    .forEach((item, index) => {
+      let id =
+        item.functionCall?.id ||
+        item.toolCall?.id ||
+        item.toolResponse?.id ||
+        (item.executableCode || item.codeExecutionResult
+          ? value.responseId
+          : uuidv4());
+      items4.push({
+        index: index,
+        id: id,
+        type: item.functionCall
+          ? "functionCall"
+          : item.text
+            ? "text"
+            : item.inlineData
+              ? "inlineData"
+              : item.toolCall
+                ? "toolCall"
+                : item.toolResponse
+                  ? "toolResponse"
+                  : item.executableCode
+                    ? "executableCode"
+                    : item.codeExecutionResult
+                      ? "codeExecutionResult"
+                      : Object.keys(item).find(
+                          (item2) => "thoughtSignature" !== item2,
+                        ) || "unknown",
       });
-    if (s.inlineData) {
-      let o =
-        `file-${Date.now()}` +
-        (s.inlineData?.mimeType
-          ? `.${getExtensionFromMimeType(s.inlineData?.mimeType)}`
-          : "");
-      s.inlineData.mimeType.startsWith("image/")
-        ? m.push({
-            id: u,
-            type: "tm_image_file",
-            metadata: {
-              name: o,
-              type: s.inlineData.mimeType,
-              base64: `data:${s.inlineData.mimeType};base64,${s.inlineData.data}`,
-              ...(s.thoughtSignature
-                ? {
-                    thoughtSignature: s.thoughtSignature,
-                  }
-                : {}),
-            },
-          })
-        : m.push({
-            id: u,
-            type: "tm_blob_file",
-            metadata: {
-              name: o,
-              base64: `data:${s.inlineData.mimeType};base64,${s.inlineData.data}`,
-              ...(s.thoughtSignature
-                ? {
-                    thoughtSignature: s.thoughtSignature,
-                  }
-                : {}),
-            },
-          });
-      return;
-    }
-    s.executableCode || s.codeExecutionResult
-      ? m.push(
-          (({ part, id: s }) => {
-            if (!part) return null;
-            if (part.executableCode)
-              return {
-                type: PROVIDER_TOOL_CALL_TYPE,
-                id: s,
-                name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
-                input: {
-                  code: part.executableCode.code || "",
-                },
-                originalCall: part,
-                ...(part.thoughtSignature
+      if (item.functionCall) {
+        let options = {
+          id: id,
+          type: "function",
+          function: {
+            name: item.functionCall.name,
+            arguments: JSON.stringify(item.functionCall.args),
+          },
+          ...(item.thoughtSignature
+            ? {
+                thoughtSignature: item.thoughtSignature,
+              }
+            : {}),
+        };
+        items2.push(options);
+        return;
+      }
+      if ("string" == typeof item.text)
+        return void items5.push({
+          id: id,
+          type: "text",
+          text: item.text,
+          ...(item.thoughtSignature
+            ? {
+                thoughtSignature: item.thoughtSignature,
+              }
+            : {}),
+        });
+      if (item.inlineData) {
+        let text =
+          `file-${Date.now()}` +
+          (item.inlineData?.mimeType
+            ? `.${getExtensionFromMimeType(item.inlineData?.mimeType)}`
+            : "");
+        item.inlineData.mimeType.startsWith("image/")
+          ? items5.push({
+              id: id,
+              type: "tm_image_file",
+              metadata: {
+                name: text,
+                type: item.inlineData.mimeType,
+                base64: `data:${item.inlineData.mimeType};base64,${item.inlineData.data}`,
+                ...(item.thoughtSignature
                   ? {
-                      thoughtSignature: part.thoughtSignature,
+                      thoughtSignature: item.thoughtSignature,
                     }
                   : {}),
-              };
-            if (part.codeExecutionResult) {
-              let l = "OUTCOME_OK" === part.codeExecutionResult.outcome;
-              return {
-                type: PROVIDER_TOOL_CALL_RESULT_TYPE,
-                callID: s,
-                name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
-                output: {
-                  stdout: (l && part.codeExecutionResult.output) || "",
-                  stderr: l ? "" : part.codeExecutionResult.output || "",
-                },
-                originalResult: part,
-              };
-            }
-            return null;
-          })({
-            part: s,
-            id: u,
-          }),
-        )
-      : d.push({
-          id: u,
-          ...s,
-        });
-  });
-  c.concat(d).forEach((o) => {
+              },
+            })
+          : items5.push({
+              id: id,
+              type: "tm_blob_file",
+              metadata: {
+                name: text,
+                base64: `data:${item.inlineData.mimeType};base64,${item.inlineData.data}`,
+                ...(item.thoughtSignature
+                  ? {
+                      thoughtSignature: item.thoughtSignature,
+                    }
+                  : {}),
+              },
+            });
+        return;
+      }
+      item.executableCode || item.codeExecutionResult
+        ? items5.push(
+            (({ part, id: id2 }) => {
+              if (!part) return null;
+              if (part.executableCode)
+                return {
+                  type: PROVIDER_TOOL_CALL_TYPE,
+                  id: id2,
+                  name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
+                  input: {
+                    code: part.executableCode.code || "",
+                  },
+                  originalCall: part,
+                  ...(part.thoughtSignature
+                    ? {
+                        thoughtSignature: part.thoughtSignature,
+                      }
+                    : {}),
+                };
+              if (part.codeExecutionResult) {
+                let matches = "OUTCOME_OK" === part.codeExecutionResult.outcome;
+                return {
+                  type: PROVIDER_TOOL_CALL_RESULT_TYPE,
+                  callID: id2,
+                  name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
+                  output: {
+                    stdout: (matches && part.codeExecutionResult.output) || "",
+                    stderr: matches
+                      ? ""
+                      : part.codeExecutionResult.output || "",
+                  },
+                  originalResult: part,
+                };
+              }
+              return null;
+            })({
+              part: item,
+              id: id,
+            }),
+          )
+        : items3.push({
+            id: id,
+            ...item,
+          });
+    });
+  items2.concat(items3).forEach((item) => {
     if (
-      o.thoughtSignature &&
-      o.thoughtSignature.length > ApplicationConstants
+      item.thoughtSignature &&
+      item.thoughtSignature.length > ApplicationConstants
     ) {
-      let s = uuidv4();
-      l.push({
-        id: s,
+      let uuidv4Result = uuidv4();
+      items.push({
+        id: uuidv4Result,
         type: "tm_blob_file",
         internalBlob: true,
         text: "[Gemini thought signature]",
         metadata: {
-          name: `thought-signature-${o.id}.txt`,
-          base64: textToBase64(o.thoughtSignature),
+          name: `thought-signature-${item.id}.txt`,
+          base64: textToBase64(item.thoughtSignature),
           fileFormat: "text",
-          size: o.thoughtSignature.length,
+          size: item.thoughtSignature.length,
         },
       });
-      o.thoughtSignature = {
-        metaBlobID: s,
+      item.thoughtSignature = {
+        metaBlobID: uuidv4Result,
       };
     }
   });
-  m.forEach((o) => {
+  items5.forEach((item) => {
     if (
-      o.metadata?.thoughtSignature &&
-      o.metadata?.thoughtSignature.length > ApplicationConstants
+      item.metadata?.thoughtSignature &&
+      item.metadata?.thoughtSignature.length > ApplicationConstants
     ) {
-      let s = uuidv4();
-      l.push({
-        id: s,
+      let uuidv4Result = uuidv4();
+      items.push({
+        id: uuidv4Result,
         type: "tm_blob_file",
         text: "[Gemini thought signature]",
         internalBlob: true,
         metadata: {
-          name: `thought-signature-${o.id}.txt`,
-          base64: textToBase64(o.metadata.thoughtSignature),
+          name: `thought-signature-${item.id}.txt`,
+          base64: textToBase64(item.metadata.thoughtSignature),
           fileFormat: "text",
-          size: o.metadata?.thoughtSignature.length,
+          size: item.metadata?.thoughtSignature.length,
         },
       });
-      o.metadata.thoughtSignature = {
-        metaBlobID: s,
+      item.metadata.thoughtSignature = {
+        metaBlobID: uuidv4Result,
       };
     }
   });
-  let h = u
-      .filter((o) => o.thought && o.text)
-      .map((o) => o.text)
+  let joined = parts
+      .filter((part) => part.thought && part.text)
+      .map((item) => item.text)
       .join("\n\n"),
-    g = o.candidates?.[0]?.groundingMetadata,
-    f = o.usageMetadata?.promptTokenCount || 0,
-    _ = o.usageMetadata?.candidatesTokenCount || 0,
-    b = o.usageMetadata?.cachedContentTokenCount || 0,
-    w =
-      o.usageMetadata?.candidatesTokensDetails?.find(
-        (o) => "IMAGE" === o.modality,
+    groundingMetadata = value.candidates?.[0]?.groundingMetadata,
+    promptTokenCount = value.usageMetadata?.promptTokenCount || 0,
+    _ = value.usageMetadata?.candidatesTokenCount || 0,
+    cachedContentTokenCount = value.usageMetadata?.cachedContentTokenCount || 0,
+    tokenCount =
+      value.usageMetadata?.candidatesTokensDetails?.find(
+        (value2) => "IMAGE" === value2.modality,
       )?.tokenCount || 0;
   return {
-    content: m,
-    ...(c.length > 0
+    content: items5,
+    ...(items2.length > 0
       ? {
-          tool_calls: c,
+          tool_calls: items2,
         }
       : {}),
-    ...(d.length > 0
+    ...(items3.length > 0
       ? {
-          otherGeminiOutputs: d,
+          otherGeminiOutputs: items3,
         }
       : {}),
-    ...(p.length > 0
+    ...(items4.length > 0
       ? {
-          geminiOutputOrder: p,
+          geminiOutputOrder: items4,
         }
       : {}),
-    usage: o.usageMetadata
+    usage: value.usageMetadata
       ? {
-          completion_tokens: _ - w,
-          prompt_tokens: f - b,
-          total_tokens: o.usageMetadata?.totalTokenCount,
-          cache_read_input_tokens: b,
-          thinking_tokens: o.usageMetadata?.thoughtsTokenCount || 0,
-          image_completion_tokens: w,
+          completion_tokens: _ - tokenCount,
+          prompt_tokens: promptTokenCount - cachedContentTokenCount,
+          total_tokens: value.usageMetadata?.totalTokenCount,
+          cache_read_input_tokens: cachedContentTokenCount,
+          thinking_tokens: value.usageMetadata?.thoughtsTokenCount || 0,
+          image_completion_tokens: tokenCount,
         }
       : void 0,
     finish:
-      "MAX_TOKENS" === (s = o.candidates?.[0]?.finishReason)
+      "MAX_TOKENS" === (finishReason = value.candidates?.[0]?.finishReason)
         ? "length"
-        : ["SAFETY", "PROHIBITED_CONTENT"].includes(s)
+        : ["SAFETY", "PROHIBITED_CONTENT"].includes(finishReason)
           ? "incomplete"
-          : s,
-    reasoning_content: h,
-    groundingMetadata: g,
-    metaBlobs: l,
+          : finishReason,
+    reasoning_content: joined,
+    groundingMetadata: groundingMetadata,
+    metaBlobs: items,
   };
 };
 export {
@@ -607,8 +627,8 @@ export {
   claudeParameterDefinitions,
   PublicNetworkAddressValidationApi,
   claudeNetworkErrorMessage,
-  v,
-  A,
+  buildAnthropicWebSearchCalls,
+  mergeTextContentsWithCitations,
   transformAnthropicCodeExecution,
   AttachmentTextExtractionApi,
   resolveMetaBlobText,

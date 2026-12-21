@@ -5,12 +5,12 @@ import * as React from "react";
 export function CopyContentButton({
   content,
   className,
-  "data-element-id": a = "copy-content-button",
+  "data-element-id": value = "copy-content-button",
 }) {
-  let { _: l } = useLingui(),
-    [d, o] = React.useState(false),
-    c = l(
-      d
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    value2 = _(
+      flag
         ? {
             id: "PiH3UR",
           }
@@ -20,12 +20,12 @@ export function CopyContentButton({
     );
   return (
     <button
-      data-element-id={a}
+      data-element-id={value}
       onClick={() => {
         navigator.clipboard.writeText(content);
-        o(true);
+        setFlag(true);
         setTimeout(() => {
-          o(false);
+          setFlag(false);
         }, 2e3);
       }}
       type="button"
@@ -33,9 +33,9 @@ export function CopyContentButton({
         className ||
         "justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors p-2 rounded-lg dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500"
       }
-      aria-label={c}
+      aria-label={value2}
       data-tooltip-id="global"
-      data-tooltip-content={c}
+      data-tooltip-content={value2}
     >
       <CopyIcon className="w-4 h-4" />
     </button>

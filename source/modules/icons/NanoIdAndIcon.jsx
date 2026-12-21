@@ -1,18 +1,18 @@
 import "react/jsx-runtime";
-const nanoid = (e = 21) => {
-  let t = "",
-    r = crypto.getRandomValues(new Uint8Array((e |= 0)));
-  for (; e--; )
-    t += "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict"[
-      63 & r[e]
+const nanoid = (value = 21) => {
+  let text = "",
+    value2 = crypto.getRandomValues(new Uint8Array((value |= 0)));
+  for (; value--; )
+    text += "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict"[
+      63 & value2[value]
     ];
-  return t;
+  return text;
 };
 function ReturnArrowIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...a
+  ...rest
 }) {
   return (
     <svg
@@ -21,7 +21,7 @@ function ReturnArrowIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g
         fill="none"

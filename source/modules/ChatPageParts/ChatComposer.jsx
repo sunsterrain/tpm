@@ -9,7 +9,7 @@ import { renderComposerActions } from "./ChatComposerViews/ComposerActions.jsx";
 import { renderSendControls } from "./ChatComposerViews/SendControls.jsx";
 import {
   useDraftContent,
-  o8,
+  getTextOrContent,
   useFolderList,
   useDefaultModel,
   useDefaultSystemMessage,
@@ -43,7 +43,7 @@ import {
   ChatUploads,
   usePluginOAuthTokens,
   useTitleGenerationSettings,
-  o$,
+  useSideChatSettings,
   useEnableBackgroundMode,
   useEnableKB,
   useMemorySettings,
@@ -56,7 +56,7 @@ import {
   mergeIntoMessageField,
   useDropzone,
   replaceFirstTextPart,
-  oy,
+  messageX2knav,
   ToolboxSection6,
   handleMessagesMessageUUID,
   joinClassNames4,
@@ -207,6 +207,20 @@ import { SideChat } from "./SideChat.jsx";
 import { ChatSnapshotViewerDialogView } from "./ChatSnapshotViewerDialogView.jsx";
 import { ShareArtifact } from "./ShareArtifact.jsx";
 import { ResponseStatsDialog } from "./ResponseStatsDialog.jsx";
+import { ChatSpaceBackground } from "../components/layout/ChatSpaceBackground.jsx";
+import { ChatConversationStarterItem } from "../components/layout/ChatConversationStarterItem.jsx";
+import { ChatConversationStarterEditButton } from "../components/buttons/ChatConversationStarterEditButton.jsx";
+import { Column1 } from "../components/layout/Column.jsx";
+import { ChatInputQueueDisableButton } from "../components/buttons/ChatInputQueueDisableButton.jsx";
+import { Row1, RowCentered2, RowEnd2 } from "../components/layout/Row.jsx";
+import { ChatSpaceEndPart } from "../components/layout/ChatSpaceEndPart.jsx";
+import { EditMessageLabel } from "../components/layout/EditMessageLabel.jsx";
+import { MessageInput } from "../components/layout/MessageInput.jsx";
+import { ChatInputUsageLimitsDetailsButton } from "../components/buttons/ChatInputUsageLimitsDetailsButton.jsx";
+import { ChatPinnedMessageItem } from "../components/layout/ChatPinnedMessageItem.jsx";
+import { GrayCaption } from "../components/text/Muted.jsx";
+import { ChatPromptPreviewUseButton } from "../components/buttons/ChatPromptPreviewUseButton.jsx";
+import { ChatPromptPreviewCloseButton } from "../components/buttons/ChatPromptPreviewCloseButton.jsx";
 export function ChatComposer({
   chatID,
   overrideBotAvatarURL,
@@ -269,27 +283,27 @@ export function ChatComposer({
   setCloudStorageExceedPopupData,
   onOpenManageSharedLinks,
 }) {
-  let ev,
-    ew,
-    ey,
-    ek,
-    eN,
-    eC,
-    e_,
-    eO,
-    eS = ActivePromotionHook(),
-    { percentOff, endDateShort } = eS || {},
+  let value,
+    value2,
+    matches,
+    total_tokens,
+    matches2,
+    value3,
+    value4,
+    value5,
+    ActivePromotionHookResult = ActivePromotionHook(),
+    { percentOff, endDateShort } = ActivePromotionHookResult || {},
     [loading, setLoading] = React.useState(!!chatController?.getIsLoading()),
-    [eP, eE] = React.useState(""),
-    [eT, eU] = React.useState(""),
-    eR = React.useRef(onUnauthorized);
+    [text, setText] = React.useState(""),
+    [text2, setText2] = React.useState(""),
+    ref = React.useRef(onUnauthorized);
   React.useEffect(() => {
-    eR.current = onUnauthorized;
+    ref.current = onUnauthorized;
   }, [onUnauthorized]);
   let [draftContent, setDraftContent] = useDraftContent({}),
-    eq = preloadChatData ? chatID : "GLOBAL_NEW_CHAT_DRAFT_ID",
-    [eW, eH] = React.useState(eq),
-    eG = draftContent?.[eW],
+    text3 = preloadChatData ? chatID : "GLOBAL_NEW_CHAT_DRAFT_ID",
+    [state, setState] = React.useState(text3),
+    draftContentEntry = draftContent?.[state],
     [messages, setMessages] = React.useState(preloadChatData?.messages || []),
     [attachmentRegistry, setAttachmentRegistry] = React.useState(
       preloadChatData?.attachmentRegistry || {},
@@ -297,55 +311,57 @@ export function ChatComposer({
     [chatTitle, setChatTitle] = React.useState(
       preloadChatData?.chatTitle || "",
     ),
-    [eX, eQ] = React.useState(false),
-    [e0, e1] = React.useState(null),
-    [e2, e5] = React.useState(false),
-    e4 = React.useCallback(
-      (e) => {
-        chatController.saveMessages(e);
+    [flag, setFlag] = React.useState(false),
+    [state2, setState2] = React.useState(null),
+    [flag2, setFlag2] = React.useState(false),
+    callback = React.useCallback(
+      (value6) => {
+        chatController.saveMessages(value6);
       },
       [chatController],
     ),
-    e3 = 0 === messages.length,
+    isNewChat = 0 === messages.length,
     [content, setContent] = React.useState(
-      o8(eG) ||
+      getTextOrContent(draftContentEntry) ||
         (defaultEdittingIndex > -1 &&
           getMessageText(messages[defaultEdittingIndex]?.content)) ||
         "",
     ),
     [folderList] = useFolderList([]),
-    e8 =
+    currentFolder =
       preloadChatData &&
-      folderList.find((e) => e.id === preloadChatData.folderID),
-    te = isChatFeatureEnabled("modelSettings", chatFeatures)
-      ? e8?.settings?.model
+      folderList.find((item) => item.id === preloadChatData.folderID),
+    model2 = isChatFeatureEnabled("modelSettings", chatFeatures)
+      ? currentFolder?.settings?.model
       : null,
-    tt = e3 && !te,
+    isMissing = isNewChat && !model2,
     [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
     [defaultSystemMessage] = useDefaultSystemMessage(defaultSystemPrompt),
     [customModels2] = useCustomModels2([]),
     [characterSettings2] = useCharacterSettings2({}),
-    to = preloadUserData?.userCharacters,
-    td =
+    userCharacters = preloadUserData?.userCharacters,
+    text4 =
       0 ===
       React.useMemo(
         () =>
-          [...(to || []), ...(systemCharacters || [])]
+          [...(userCharacters || []), ...(systemCharacters || [])]
             .filter(Boolean)
-            .filter((e) =>
+            .filter((item) =>
               isAgentPinned({
-                character: e,
+                character: item,
                 characterSettings: characterSettings2,
               }),
             ),
-        [to, systemCharacters, characterSettings2],
+        [userCharacters, systemCharacters, characterSettings2],
       ).length
         ? "center"
         : "top",
-    tc = React.useCallback(
-      (e) =>
-        [...(to || []), ...(systemCharacters || [])].find((t) => t.id === e),
-      [to, systemCharacters],
+    findCharacterByID = React.useCallback(
+      (value6) =>
+        [...(userCharacters || []), ...(systemCharacters || [])].find(
+          (item) => item.id === value6,
+        ),
+      [userCharacters, systemCharacters],
     ),
     {
       getModelInfo,
@@ -360,16 +376,16 @@ export function ChatComposer({
     } = ProviderSettingsHook(),
     [fallbackCharacter, setFallbackCharacter] = React.useState(() => {
       if (preloadChatData) {
-        let e = tc(preloadChatData.character?.id);
-        return !e && e3
-          ? e8?.settings?.assignedAgentID
-            ? tc(e8?.settings?.assignedAgentID)
+        let characterByID = findCharacterByID(preloadChatData.character?.id);
+        return !characterByID && isNewChat
+          ? currentFolder?.settings?.assignedAgentID
+            ? findCharacterByID(currentFolder?.settings?.assignedAgentID)
             : null
-          : e;
+          : characterByID;
       }
       return defaultSelectedCharacter || null;
     }),
-    ty = () =>
+    callback2 = () =>
       fallbackCharacter?.isEnforceDefaultModel &&
       fallbackCharacter?.defaultModel
         ? {
@@ -381,9 +397,9 @@ export function ChatComposer({
                 model: preloadChatData.model,
                 multiModels: preloadChatData?.selectedMultimodelIDs,
               }
-            : te
+            : model2
               ? {
-                  model: te,
+                  model: model2,
                 }
               : {
                   model: getAvailableDefaultModel(),
@@ -394,33 +410,33 @@ export function ChatComposer({
           : {
               model: orgDefaultModel,
             },
-    [fallbackModel, setFallbackModel] = React.useState(() => ty().model),
-    tC = React.useMemo(
-      () => customModels2.find((e) => e.id === fallbackModel),
+    [fallbackModel, setFallbackModel] = React.useState(() => callback2().model),
+    value7 = React.useMemo(
+      () => customModels2.find((item) => item.id === fallbackModel),
       [customModels2, fallbackModel],
     ),
-    t_ = React.useMemo(
+    modelInfo = React.useMemo(
       () =>
-        tC ||
+        value7 ||
         getModelInfo(fallbackModel) || {
           ...getModelInfo(getAvailableDefaultModel()),
           isUsingFallbackModel: true,
         },
-      [fallbackModel, getModelInfo, tC, getAvailableDefaultModel],
+      [fallbackModel, getModelInfo, value7, getAvailableDefaultModel],
     ),
     [selectedMultimodelIDs, setSelectedMultimodelIDs] = React.useState(() => {
-      let { multiModels } = ty(),
-        t = (Array.isArray(multiModels) ? multiModels : []).filter((e) =>
-          getModelInfo(e),
+      let { multiModels } = callback2(),
+        filtered = (Array.isArray(multiModels) ? multiModels : []).filter(
+          (item) => getModelInfo(item),
         );
-      return t.length ? t : [t_.id];
+      return filtered.length ? filtered : [modelInfo.id];
     }),
     { defaultModelParameters, setDefaultModelParameters } =
       DefaultModelParametersHook(),
     [streaming] = useStreaming(true),
     [modelsSettings2] = useModelsSettings2({}),
     [thinkingOptions, setThinkingOptions] = useThinkingOptions(null),
-    tT = React.useMemo(
+    value8 = React.useMemo(
       () => ({
         ...defaultModelParameters,
         streaming,
@@ -439,22 +455,23 @@ export function ChatComposer({
         thinkingOptions,
       ],
     ),
-    tD = React.useCallback(
-      (e) => {
-        let t = getModelInfo(e),
-          s = t?.reasoningSupported || t?.thinkingSupported;
+    callback3 = React.useCallback(
+      (value6) => {
+        let modelInfo2 = getModelInfo(value6),
+          reasoningSupported =
+            modelInfo2?.reasoningSupported || modelInfo2?.thinkingSupported;
         return {
-          ...(t?.streamOutputSupported === false
+          ...(modelInfo2?.streamOutputSupported === false
             ? {
                 streaming: false,
               }
             : {}),
-          ...(!s
+          ...(!reasoningSupported
             ? {
                 reasoningEffort: null,
               }
             : {}),
-          ...(!t?.thinkingSupported
+          ...(!modelInfo2?.thinkingSupported
             ? {
                 thinkingOptions: null,
               }
@@ -463,32 +480,35 @@ export function ChatComposer({
       },
       [getModelInfo],
     ),
-    tU = React.useCallback(
-      ({ model: e, character: t }) => {
-        let s = preloadChatData?.chatParams,
-          a = OpenAIChatCompletionsAdapter(t),
-          n = modelsSettings2[e]?.overrideGlobalParams
-            ? modelsSettings2[e].modelParameters
+    callback4 = React.useCallback(
+      ({ model: model3, character: character2 }) => {
+        let chatParams = preloadChatData?.chatParams,
+          OpenAIChatCompletionsAdapterResult =
+            OpenAIChatCompletionsAdapter(character2),
+          modelParameters2 = modelsSettings2[model3]?.overrideGlobalParams
+            ? modelsSettings2[model3].modelParameters
             : null,
-          i = tD(e);
+          callback3Result = callback3(model3);
         return {
-          ...tT,
-          ...(s || a || n),
-          ...i,
+          ...value8,
+          ...(chatParams ||
+            OpenAIChatCompletionsAdapterResult ||
+            modelParameters2),
+          ...callback3Result,
         };
       },
-      [tT, tD, modelsSettings2, preloadChatData],
+      [value8, callback3, modelsSettings2, preloadChatData],
     ),
     {
       streaming: streaming2,
       systemMessage,
       thinkingOptions: thinkingOptions2,
-      ...tW
-    } = tU({
+      ...value9
+    } = callback4({
       model: fallbackModel,
       character: fallbackCharacter,
     }),
-    [modelParameters, setModelParameters] = React.useState(tW),
+    [modelParameters, setModelParameters] = React.useState(value9),
     [streaming3, setStreaming3] = React.useState(streaming2),
     [systemMessage2, setSystemMessage2] = React.useState(systemMessage),
     [estimatedCost, setEstimatedCost] = React.useState(
@@ -497,13 +517,13 @@ export function ChatComposer({
     [persisted, setPersisted] = React.useState(!!preloadChatData),
     [deltaMessage, setDeltaMessage] = React.useState({}),
     [userProfiles] = useUserProfiles([]),
-    st = React.useMemo(
-      () => (userProfiles || []).find((e) => e.isCurrent),
+    value10 = React.useMemo(
+      () => (userProfiles || []).find((item) => item.isCurrent),
       [userProfiles],
     ),
     [enterToSend, setEnterToSend] = useEnterToSend(true),
     [soundMode] = useSoundMode(true),
-    [si, sr] = React.useState(
+    [isOpen, setIsOpen] = React.useState(
       preloadChatData?.chatParams?.showOutputSettings || "",
     ),
     [outputTone, setOutputTone] = React.useState(
@@ -521,7 +541,7 @@ export function ChatComposer({
     [outputCustomInstructions, setOutputCustomInstructions] = React.useState(
       getOutputCustomInstructions(preloadChatData?.chatParams),
     ),
-    sC = !!(
+    isMissing2 = !!(
       outputTone ||
       outputLanguage ||
       outputStyle ||
@@ -529,7 +549,7 @@ export function ChatComposer({
       outputCustomInstructions
     ),
     [voiceAutoSend] = useVoiceAutoSend(false),
-    [sM, sI] = React.useState(false),
+    [isOpen2, setIsOpen2] = React.useState(false),
     [automaticTitle] = useAutomaticTitle(true),
     [contextSummarySettings] = useContextSummarySettings({
       enabled: true,
@@ -546,12 +566,12 @@ export function ChatComposer({
     [skippedMessagesCount, setSkippedMessagesCount] = React.useState(0),
     [showPlayButton] = useShowPlayButton(false),
     [autoSpeech] = useAutoSpeech(false),
-    [sY, sJ] = React.useState(false),
-    [sZ, sX] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false),
+    [flag4, setFlag4] = React.useState(false),
     [enabledPluginsMap2] = useEnabledPluginsMap2({}),
     [activatePlugins, setActivatePlugins] = useActivatePlugins(true),
     [userPluginSettings] = useUserPluginSettings({}),
-    s5 = useChatRuntimeContext(),
+    chatRuntimeContext = useChatRuntimeContext(),
     {
       firstAssistantMessage,
       assistantTitle,
@@ -564,135 +584,142 @@ export function ChatComposer({
       allowUserAPIKey,
       showKnowledgeBaseResults,
       currentUser,
-    } = s5.serverHostConfig || {},
-    ah = currentUser?.externalUserID === "anonymous",
-    ax = metadata?.fileUploadMaxTokens,
-    ap =
+    } = chatRuntimeContext.serverHostConfig || {},
+    matches3 = currentUser?.externalUserID === "anonymous",
+    fileUploadMaxTokens = metadata?.fileUploadMaxTokens,
+    trimmed =
       metadata?.finalizeResponsePrompt?.trim() ||
       finalizeResponseSettings2?.prompt?.trim() ||
       FINALIZE_RESPONSES_PROMPT,
-    [af, ag] = React.useState(false),
-    [aj, av] = React.useState(false),
+    [flag5, setFlag5] = React.useState(false),
+    [flag6, setFlag6] = React.useState(false),
     [fontSize2] = useFontSize2("small"),
-    [ay, ak] = React.useState(false),
-    [aN, aC] = React.useState({
+    [isOpen3, setIsOpen3] = React.useState(false),
+    [record, setRecord] = React.useState({
       open: false,
       sources: [],
     }),
-    [a_, aO] = React.useState(
+    [state3, setState3] = React.useState(
       (defaultEdittingIndex > -1 &&
         Array.isArray(messages[defaultEdittingIndex]?.content) &&
         handleContentAttachments({
           content: messages[defaultEdittingIndex].content,
           attachments: attachmentRegistry,
-        }).filter((e) => "text" !== e.type)) ||
-        getAttachmentFiles(eG) ||
+        }).filter((item) => "text" !== item.type)) ||
+        getAttachmentFiles(draftContentEntry) ||
         [],
     ),
-    [aS, aL] = React.useState(false),
-    [aM, aI] = React.useState(0),
-    [aA, aP] = React.useState(new Set()),
-    [aE, aT] = React.useState(new Map()),
-    aD = React.useMemo(() => {
-      let e = 0,
-        t = 0;
-      for (let s of a_) {
-        let a = aE.get(s.id);
-        if (a) {
-          e += a.progress * a.total;
-          t += a.total;
+    [flag7, setFlag7] = React.useState(false),
+    [count, setCount] = React.useState(0),
+    [state4, setState4] = React.useState(new Set()),
+    [state5, setState5] = React.useState(new Map()),
+    value11 = React.useMemo(() => {
+      let number = 0,
+        number2 = 0;
+      for (let item of state3) {
+        let value6 = state5.get(item.id);
+        if (value6) {
+          number += value6.progress * value6.total;
+          number2 += value6.total;
         }
       }
-      return t ? Math.floor((e / t) * 100) : 0;
-    }, [a_, aE]),
+      return number2 ? Math.floor((number / number2) * 100) : 0;
+    }, [state3, state5]),
     [inert, setInert] = React.useState(false),
-    az = React.useRef(false),
-    aF = React.useCallback(() => {
-      az.current = false;
+    ref2 = React.useRef(false),
+    callback5 = React.useCallback(() => {
+      ref2.current = false;
       setInert(false);
     }, []),
-    [aB, aq] = React.useState(new Set()),
-    [aW, aH] = React.useState(false),
-    [aG, aK] = React.useState(false),
-    aV = !!content && aG,
+    [state6, setState6] = React.useState(new Set()),
+    [flag8, setFlag8] = React.useState(false),
+    [flag9, setFlag9] = React.useState(false),
+    isMissing3 = !!content && flag9,
     [openEditorClicked, setOpenEditorClicked] = useOpenEditorClicked(false),
-    [aX, aQ] = React.useState(false),
+    [flag10, setFlag10] = React.useState(false),
     [model, setModel] = React.useState(false),
     [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
     [inputQueue, setInputQueue] = React.useState([]),
     [showEstimatedCost2] = useShowEstimatedCost2(false),
-    [a6, a7] = React.useState(true),
-    [a8, ne] = React.useState(false),
+    [flag11, setFlag11] = React.useState(true),
+    [isOpen4, setIsOpen4] = React.useState(false),
     [pinArtifacts, setPinArtifacts] = usePinArtifacts(true),
     [results, setResults] = React.useState([]),
-    ni = isChatFeatureEnabled("allowTemporaryChats", chatFeatures),
+    canUseTemporaryChats = isChatFeatureEnabled(
+      "allowTemporaryChats",
+      chatFeatures,
+    ),
     [isTemporaryChat, setIsTemporaryChat] = React.useState(
       () =>
-        ni &&
+        canUseTemporaryChats &&
         !preloadChatData &&
         fallbackCharacter?.temporaryChatByDefault === true,
     ),
     { activePanel, openPanel, closePanel } = (function ({
-      sidebarOpen: e,
-      sidebarWidth: t,
-      onCloseDesktopSidebar: s,
+      sidebarOpen: sidebarOpen2,
+      sidebarWidth: sidebarWidth2,
+      onCloseDesktopSidebar: onCloseDesktopSidebar2,
     }) {
-      let [a, n] = React.useState(null),
-        i = React.useCallback(() => n(null), []),
-        r = React.useCallback(
-          (e) => {
-            hasRoomForSidePanel(e, t) || s();
-            n(e);
+      let [state7, setState7] = React.useState(null),
+        callback6 = React.useCallback(() => setState7(null), []),
+        value6 = React.useCallback(
+          (state72) => {
+            hasRoomForSidePanel(state72, sidebarWidth2) ||
+              onCloseDesktopSidebar2();
+            setState7(state72);
           },
-          [s, t],
+          [onCloseDesktopSidebar2, sidebarWidth2],
         );
       React.useEffect(() => {
-        let s = () => {
-          a && e && !hasRoomForSidePanel(a, t) && i();
+        let handleResize = () => {
+          state7 &&
+            sidebarOpen2 &&
+            !hasRoomForSidePanel(state7, sidebarWidth2) &&
+            callback6();
         };
-        s();
-        window.addEventListener("resize", s);
-        return () => window.removeEventListener("resize", s);
-      }, [a, e, t, i]);
+        handleResize();
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+      }, [state7, sidebarOpen2, sidebarWidth2, callback6]);
       return {
-        activePanel: a,
-        openPanel: r,
-        closePanel: i,
+        activePanel: state7,
+        openPanel: value6,
+        closePanel: callback6,
       };
     })({
       sidebarOpen,
       sidebarWidth,
       onCloseDesktopSidebar,
     }),
-    np = activePanel?.type === "draft",
-    ng = React.useCallback(() => {
+    matches4 = activePanel?.type === "draft",
+    callback7 = React.useCallback(() => {
       openPanel({
         type: "draft",
         editingIndex: edittingIndex,
       });
     }, [openPanel, edittingIndex]);
   React.useEffect(() => {
-    np && activePanel.editingIndex !== edittingIndex && closePanel();
-  }, [np, activePanel, edittingIndex, closePanel]);
-  let [nb, nj] = React.useState(null),
-    nv = React.useCallback(
+    matches4 && activePanel.editingIndex !== edittingIndex && closePanel();
+  }, [matches4, activePanel, edittingIndex, closePanel]);
+  let [state8, setState8] = React.useState(null),
+    handleViewImage = React.useCallback(
       ({ src, alt, name }) =>
-        nj({
+        setState8({
           src,
           alt,
           name,
         }),
       [],
     ),
-    nw = React.useCallback(
+    handleViewAttachment = React.useCallback(
       ({ attachment }) => {
         if (isImageAttachment(attachment))
-          return void nj({
+          return void setState8({
             attachment,
           });
-        let t =
+        let isMissing4 =
           !!attachment.id && activePanel?.attachment?.id === attachment.id;
-        activePanel?.type === "attachment" && t
+        activePanel?.type === "attachment" && isMissing4
           ? closePanel()
           : openPanel({
               type: "attachment",
@@ -701,20 +728,20 @@ export function ChatComposer({
       },
       [activePanel, openPanel, closePanel],
     ),
-    ny = activePanel?.type === "chat-info",
-    nk = React.useCallback(() => {
-      ny
+    matches5 = activePanel?.type === "chat-info",
+    value12 = React.useCallback(() => {
+      matches5
         ? closePanel()
         : openPanel({
             type: "chat-info",
             maxWidth: 450,
           });
-    }, [ny, openPanel, closePanel]),
-    nN = React.useCallback(
-      (e) =>
+    }, [matches5, openPanel, closePanel]),
+    value13 = React.useCallback(
+      (value6) =>
         openPanel({
           type: "artifacts",
-          id: e,
+          id: value6,
         }),
       [openPanel],
     ),
@@ -725,76 +752,81 @@ export function ChatComposer({
       artifactVersions,
       selectArtifact,
     } = (function ({
-      messages: e,
+      messages: messages2,
       selectedArtifactID,
       autoOpenEnabled,
       onSelect,
       onClose,
     }) {
-      let i = React.useRef(false),
-        r = React.useMemo(
+      let ref3 = React.useRef(false),
+        items = React.useMemo(
           () =>
-            e
-              .flatMap((e) =>
-                "tm_multi_responses" === e.type
-                  ? e.responses.flatMap((e) => e.messages)
-                  : e,
+            messages2
+              .flatMap((item) =>
+                "tm_multi_responses" === item.type
+                  ? item.responses.flatMap((response2) => response2.messages)
+                  : item,
               )
               .filter(isHtmlOrMarkdownToolMessage),
-          [e],
+          [messages2],
         ),
-        l = React.useMemo(() => {
-          let e = new Map();
-          for (let t = r.length - 1; t >= 0; t--) {
-            let s = r[t],
-              a = PluginIdentity(s),
-              n = e.get(a);
-            n ? n.unshift(s) : e.set(a, [s]);
+        value6 = React.useMemo(() => {
+          let map = new Map();
+          for (let index = items.length - 1; index >= 0; index--) {
+            let item = items[index],
+              PluginIdentityResult = PluginIdentity(item),
+              items2 = map.get(PluginIdentityResult);
+            items2
+              ? items2.unshift(item)
+              : map.set(PluginIdentityResult, [item]);
           }
-          return e;
-        }, [r]),
-        o = React.useMemo(() => {
-          let e = new Map();
-          for (let t of l.values())
-            t.forEach((s, a) => {
-              e.set(s.uuid, {
-                versionNumber: a + 1,
-                versionCount: t.length,
+          return map;
+        }, [items]),
+        value14 = React.useMemo(() => {
+          let map = new Map();
+          for (let item of value6.values())
+            item.forEach((item2, index) => {
+              map.set(item2.uuid, {
+                versionNumber: index + 1,
+                versionCount: item.length,
               });
             });
-          return e;
-        }, [l]),
-        d = React.useCallback(
-          (e) => {
-            r.some((t) => t.uuid === e) && onSelect(e);
+          return map;
+        }, [value6]),
+        value15 = React.useCallback(
+          (value16) => {
+            items.some((item) => item.uuid === value16) && onSelect(value16);
           },
-          [r, onSelect],
+          [items, onSelect],
         ),
-        c = React.useCallback(() => {
-          i.current = true;
+        value17 = React.useCallback(() => {
+          ref3.current = true;
         }, []);
       React.useEffect(() => {
-        if (i.current) {
-          i.current = false;
-          r.length &&
+        if (ref3.current) {
+          ref3.current = false;
+          items.length &&
             autoOpenEnabled &&
             window.innerWidth >= 1024 &&
-            onSelect(r[r.length - 1].uuid);
+            onSelect(items[items.length - 1].uuid);
         }
-      }, [r, autoOpenEnabled, onSelect]);
-      let u = selectedArtifactID
-        ? r.find((e) => e.uuid === selectedArtifactID) || r[r.length - 1]
+      }, [items, autoOpenEnabled, onSelect]);
+      let value18 = selectedArtifactID
+        ? items.find((item) => item.uuid === selectedArtifactID) ||
+          items[items.length - 1]
         : null;
       React.useEffect(() => {
         selectedArtifactID &&
-          (u ? u.uuid !== selectedArtifactID && onSelect(u.uuid) : onClose());
-      }, [selectedArtifactID, u, onSelect, onClose]);
+          (value18
+            ? value18.uuid !== selectedArtifactID && onSelect(value18.uuid)
+            : onClose());
+      }, [selectedArtifactID, value18, onSelect, onClose]);
       return {
-        selectedArtifact: u,
-        artifactsGroupsMap: l,
-        artifactVersions: o,
-        selectArtifact: d,
-        showNextLatestArtifact: c,
+        selectedArtifact: value18,
+        artifactsGroupsMap: value6,
+        artifactVersions: value14,
+        selectArtifact: value15,
+        showNextLatestArtifact: value17,
       };
     })({
       messages,
@@ -802,10 +834,10 @@ export function ChatComposer({
         activePanel?.type === "artifacts" ? activePanel.id : null,
       autoOpenEnabled:
         pinArtifacts && (!activePanel || "artifacts" === activePanel.type),
-      onSelect: nN,
+      onSelect: value13,
       onClose: closePanel,
     }),
-    nT = React.useRef(
+    ref4 = React.useRef(
       new ChatUploads({
         chatID,
       }),
@@ -816,19 +848,19 @@ export function ChatComposer({
     [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({}),
     [plugin, setPlugin] = React.useState(null),
     [character, setCharacter] = React.useState(() => {
-      let e =
+      let id2 =
         preloadChatData?.messages?.[preloadChatData?.messages?.length - 1]
           ?.inlineCharacterInfo?.id;
-      return (e && tc(e)) || null;
+      return (id2 && findCharacterByID(id2)) || null;
     }),
     [titleGenerationSettings] = useTitleGenerationSettings({
       prompt: chatTitlePrompt,
       model: "",
     }),
-    [nK, nJ] = o$({
+    [value19, callback8] = useSideChatSettings({
       model: "",
     }),
-    [nZ, nX] = React.useState(thinkingOptions2),
+    [state9, setState9] = React.useState(thinkingOptions2),
     [enableBackgroundMode, setEnableBackgroundMode] =
       useEnableBackgroundMode(false),
     [enableKB, setEnableKB] = useEnableKB(false),
@@ -838,104 +870,111 @@ export function ChatComposer({
     [customNumberMessagesToLoad2] = useCustomNumberMessagesToLoad2(
       DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
     ),
-    [ie, is] = React.useState(null),
+    [isOpen5, setIsOpen5] = React.useState(null),
     [response, setResponse] = React.useState(null),
     id = React.useRef(new Set()),
     [queueDelaySeconds] = useQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS),
-    [iu, im] = React.useState([]),
+    [items3, setItems3] = React.useState([]),
     { mcpConnections, getClientSideMCPClient } = OAuthClient(),
     [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(
       DEFAULT_HIDDEN_INPUT_ACTIONS,
     ),
-    [iw, iy] = React.useState(false),
+    [flag12, setFlag12] = React.useState(false),
     { renderShortcut } = useShortcutRenderer(),
     [selectMode, setSelectMode] = React.useState(false),
     [selectedMessageUUIDs, setSelectedMessageUUIDs] = React.useState(new Set()),
-    iM = React.useMemo(
+    showOpenInCodePen = React.useMemo(
       () => isChatFeatureEnabled("openInCodePen", chatFeatures),
       [chatFeatures],
     ),
-    iI = isChatFeatureEnabled("showMultiResponseInfo", chatFeatures),
-    iA =
+    isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "showMultiResponseInfo",
+      chatFeatures,
+    ),
+    matches6 =
       chatFeatures?.actionButtons !== false &&
       isChatFeatureEnabled("actionButtons.select-mode", chatFeatures),
-    iP = parseInt(customNumberMessagesToLoad2),
-    [iE, iR] = React.useState(false),
-    [iz, iB] = React.useState(null),
+    int = parseInt(customNumberMessagesToLoad2),
+    [isOpen6, setIsOpen6] = React.useState(false),
+    [state10, setState10] = React.useState(null),
     [enableFloatingToolbar2] = useEnableFloatingToolbar2(true),
-    [i0, i1] = React.useState(null),
-    [i2, i5] = React.useState(false),
+    [state11, setState11] = React.useState(null),
+    [isOpen7, setIsOpen7] = React.useState(false),
     [snapshotID, setSnapshotID] = React.useState(null),
-    i6 = isChatFeatureEnabled("useMemory", chatFeatures),
-    i7 = React.useMemo(
+    isChatFeatureEnabledResult2 = isChatFeatureEnabled(
+      "useMemory",
+      chatFeatures,
+    ),
+    memories = React.useMemo(
       () =>
-        i6 && fallbackCharacter
+        isChatFeatureEnabledResult2 && fallbackCharacter
           ? getMemoriesByEntity({
               entity: "agent",
               entityID: fallbackCharacter.id,
             })
           : [],
-      [i6, fallbackCharacter, getMemoriesByEntity],
+      [isChatFeatureEnabledResult2, fallbackCharacter, getMemoriesByEntity],
     ),
-    i9 = React.useMemo(
+    memories2 = React.useMemo(
       () =>
-        i6 && aX?.id
+        isChatFeatureEnabledResult2 && flag10?.id
           ? getMemoriesByEntity({
               entity: "agent",
-              entityID: aX.id,
+              entityID: flag10.id,
             })
           : [],
-      [i6, aX?.id, getMemoriesByEntity],
+      [isChatFeatureEnabledResult2, flag10?.id, getMemoriesByEntity],
     ),
-    i8 = i6 ? memorySettings : null,
-    re = React.useCallback(() => {
-      setDraftContent((e) => {
-        if (!e || !(eW in e)) return e || {};
-        let { [eW]: t, ...s } = e;
-        return s;
+    value20 = isChatFeatureEnabledResult2 ? memorySettings : null,
+    callback9 = React.useCallback(() => {
+      setDraftContent((previousDraftContent) => {
+        if (!previousDraftContent || !(state in previousDraftContent))
+          return previousDraftContent || {};
+        let { [state]: value6, ...value14 } = previousDraftContent;
+        return value14;
       });
-    }, [eW, setDraftContent]),
-    rt = React.useCallback(
-      (e) => {
-        if ("function" == typeof e)
-          setContent((t) => {
-            let s = e(t);
-            "string" != typeof s ||
+    }, [state, setDraftContent]),
+    handleMessageContentUpdate = React.useCallback(
+      (callback6) => {
+        if ("function" == typeof callback6)
+          setContent((previousContent) => {
+            let text5 = callback6(previousContent);
+            "string" != typeof text5 ||
               -1 !== edittingIndex ||
               isTemporaryChat ||
-              setDraftContent((e) =>
-                mergeIntoMessageField(e, eW, {
-                  content: s,
+              setDraftContent((previousDraftContent) =>
+                mergeIntoMessageField(previousDraftContent, state, {
+                  content: text5,
                 }),
               );
-            return s;
+            return text5;
           });
         else {
-          setContent(e);
-          "string" != typeof e ||
+          setContent(callback6);
+          "string" != typeof callback6 ||
             -1 !== edittingIndex ||
             isTemporaryChat ||
-            setDraftContent((t) =>
-              mergeIntoMessageField(t, eW, {
-                content: e,
+            setDraftContent((previousDraftContent) =>
+              mergeIntoMessageField(previousDraftContent, state, {
+                content: callback6,
               }),
             );
         }
       },
-      [eW, edittingIndex, isTemporaryChat, setDraftContent, setContent],
+      [state, edittingIndex, isTemporaryChat, setDraftContent, setContent],
     );
   React.useEffect(() => {
     -1 !== edittingIndex ||
       isTemporaryChat ||
-      setDraftContent((e) =>
-        mergeIntoMessageField(e, eW, {
-          attachmentFiles: a_,
+      setDraftContent((previousDraftContent) =>
+        mergeIntoMessageField(previousDraftContent, state, {
+          attachmentFiles: state3,
         }),
       );
-  }, [eW, a_, edittingIndex, isTemporaryChat, setDraftContent]);
+  }, [state, state3, edittingIndex, isTemporaryChat, setDraftContent]);
   React.useEffect(() => {
-    isTemporaryChat && re();
-  }, [re, isTemporaryChat]);
+    isTemporaryChat && callback9();
+  }, [callback9, isTemporaryChat]);
   React.useEffect(() => {
     if (isTemporaryChat && persisted)
       return () => {
@@ -947,23 +986,23 @@ export function ChatComposer({
     divRef2 = React.useRef(),
     divRef3 = React.useRef(),
     _ViewlSRef = React.useRef(),
-    rr = React.useRef(),
+    ref5 = React.useRef(),
     divRef4 = React.useRef(),
     buttonRef = React.useRef(),
     buttonRef2 = React.useRef();
-  useClickOutside(divRef, () => sJ(false));
-  useClickOutside(divRef2, (e) => {
-    buttonRef2.current?.contains(e.target) || sX(false);
+  useClickOutside(divRef, () => setFlag3(false));
+  useClickOutside(divRef2, (event) => {
+    buttonRef2.current?.contains(event.target) || setFlag4(false);
   });
-  useClickOutside(divRef4, (e) => {
-    buttonRef.current?.contains(e.target) || av(false);
+  useClickOutside(divRef4, (event) => {
+    buttonRef.current?.contains(event.target) || setFlag6(false);
   });
-  let rc = React.useCallback((e, t = true, s) => {
+  let callback10 = React.useCallback((value6, value14 = true, value15) => {
       if (!divRef3.current) return;
-      let a = e;
-      a || (a = divRef3.current.scrollHeight);
+      let value16 = value6;
+      value16 || (value16 = divRef3.current.scrollHeight);
       divRef3.current.scrollTo({
-        top: a,
+        top: value16,
         behavior:
           (function () {
             try {
@@ -971,133 +1010,155 @@ export function ChatComposer({
             } catch (error) {
               return true;
             }
-          })() || !t
+          })() || !value14
             ? void 0
             : "smooth",
       });
     }, []),
-    ru = React.useCallback(
-      (e, t) => {
-        rc(e, false, t);
+    callback11 = React.useCallback(
+      (value6, value14) => {
+        callback10(value6, false, value14);
       },
-      [rc],
+      [callback10],
     ),
-    rm = React.useCallback(
-      (e = "end", t) => {
-        let s = document.querySelectorAll(".response-block")[0];
-        rc(
-          Math.max(s?.offsetTop - 100 + ("end" === e ? s?.offsetHeight : 0), 0),
+    callback12 = React.useCallback(
+      (value6 = "end", value14) => {
+        let element = document.querySelectorAll(".response-block")[0];
+        callback10(
+          Math.max(
+            element?.offsetTop -
+              100 +
+              ("end" === value6 ? element?.offsetHeight : 0),
+            0,
+          ),
           true,
-          t,
+          value14,
         );
       },
-      [rc],
+      [callback10],
     ),
-    rh = React.useMemo(
-      () => Lodash.default.throttle(() => ru(void 0, "throttle_scroll"), 100),
-      [ru],
+    callback13 = React.useMemo(
+      () =>
+        Lodash.default.throttle(
+          () => callback11(void 0, "throttle_scroll"),
+          100,
+        ),
+      [callback11],
     ),
-    rx = React.useCallback(
-      ({ model: e, character: t }) => {
-        if (!e3) {
-          let { streaming: t, reasoningEffort, thinkingOptions: a } = tD(e);
-          void 0 !== t && setStreaming3(t);
+    callback14 = React.useCallback(
+      ({ model: model3, character: character2 }) => {
+        if (!isNewChat) {
+          let {
+            streaming: streaming4,
+            reasoningEffort,
+            thinkingOptions: thinkingOptions3,
+          } = callback3(model3);
+          void 0 !== streaming4 && setStreaming3(streaming4);
           void 0 !== reasoningEffort &&
-            setModelParameters((e) => ({
-              ...e,
+            setModelParameters((previousModelParameters) => ({
+              ...previousModelParameters,
               reasoningEffort,
             }));
-          void 0 !== a && nX(a);
+          void 0 !== thinkingOptions3 && setState9(thinkingOptions3);
           return;
         }
         let {
-          streaming: s,
-          systemMessage: a,
-          thinkingOptions: n,
-          ...i
-        } = tU({
-          model: e,
-          character: t,
+          streaming: streaming5,
+          systemMessage: systemMessage3,
+          thinkingOptions: thinkingOptions4,
+          ...modelParameters2
+        } = callback4({
+          model: model3,
+          character: character2,
         });
-        setModelParameters(i);
-        setStreaming3(s);
-        nX(n);
-        void 0 !== a && setSystemMessage2(a);
+        setModelParameters(modelParameters2);
+        setStreaming3(streaming5);
+        setState9(thinkingOptions4);
+        void 0 !== systemMessage3 && setSystemMessage2(systemMessage3);
       },
-      [tD, tU, e3],
+      [callback3, callback4, isNewChat],
     ),
-    rp = (e) => {
-      setFallbackCharacter(e);
-      !persisted && ni && e?.temporaryChatByDefault && setIsTemporaryChat(true);
-      let t = fallbackModel;
-      if (e?.isEnforceDefaultModel && e?.defaultModel) {
-        setFallbackModel((t = e.defaultModel));
-        setSelectedMultimodelIDs([t]);
+    callback15 = (fallbackCharacter2) => {
+      setFallbackCharacter(fallbackCharacter2);
+      !persisted &&
+        canUseTemporaryChats &&
+        fallbackCharacter2?.temporaryChatByDefault &&
+        setIsTemporaryChat(true);
+      let value6 = fallbackModel;
+      if (
+        fallbackCharacter2?.isEnforceDefaultModel &&
+        fallbackCharacter2?.defaultModel
+      ) {
+        setFallbackModel((value6 = fallbackCharacter2.defaultModel));
+        setSelectedMultimodelIDs([value6]);
       }
-      rx({
-        model: t,
-        character: e,
+      callback14({
+        model: value6,
+        character: fallbackCharacter2,
       });
     },
-    rf = React.useCallback(
-      (e) => {
-        setFallbackModel(e);
-        rx({
-          model: e,
+    callback16 = React.useCallback(
+      (fallbackModel2) => {
+        setFallbackModel(fallbackModel2);
+        callback14({
+          model: fallbackModel2,
           character: fallbackCharacter,
         });
       },
-      [fallbackCharacter, rx],
+      [fallbackCharacter, callback14],
     ),
-    rg = {
+    options = {
       ...keyboardShortcuts,
       ...keyboardShortcuts6,
     },
     { getRootProps, isDragActive } = useDropzone({
       onDrop: React.useCallback(
-        async (e) => {
+        async (value6) => {
           try {
-            let t = await filesToAttachments(e, {
+            let items = await filesToAttachments(value6, {
                 saveBlob: ChatStorage_y,
               }),
-              s = t.filter((e) => e instanceof Error).map((e) => e.message);
-            if (s.length) {
-              let e = s.join(", ");
+              mapped = items
+                .filter((item) => item instanceof Error)
+                .map((item) => item.message);
+            if (mapped.length) {
+              let joined = mapped.join(", ");
               toast.error(
                 CoreI18n._({
                   id: "n8MJ9m",
                   values: {
-                    unsupportedFileNames: e,
+                    unsupportedFileNames: joined,
                   },
                 }),
               );
             }
-            let a = [...a_, ...t].filter(Boolean);
-            if (ax) {
-              let e = a.reduce(
-                (e, t) => e + t.metadata?.estimatedTokens || 0,
+            let filtered = [...state3, ...items].filter(Boolean);
+            if (fileUploadMaxTokens) {
+              let total = filtered.reduce(
+                (accumulator, item) =>
+                  accumulator + item.metadata?.estimatedTokens || 0,
                 0,
               );
-              if (a.length > 100)
+              if (filtered.length > 100)
                 throw Error(
                   CoreI18n._({
                     id: "5u-jhV",
                     values: {
-                      fileUploadMaxTokens: ax,
+                      fileUploadMaxTokens: fileUploadMaxTokens,
                     },
                   }),
                 );
-              if (e > ax)
+              if (total > fileUploadMaxTokens)
                 throw Error(
                   CoreI18n._({
                     id: "-mOvod",
                     values: {
-                      fileUploadMaxTokens: ax,
+                      fileUploadMaxTokens: fileUploadMaxTokens,
                     },
                   }),
                 );
             }
-            aO(a);
+            setState3(filtered);
           } catch (error) {
             console.error("error while parsing dropped files:", error);
             let message = error.message;
@@ -1111,43 +1172,46 @@ export function ChatComposer({
             );
           }
         },
-        [a_, ax],
+        [state3, fileUploadMaxTokens],
       ),
       noClick: true,
       multiple: true,
       disabled: inert || !isChatFeatureEnabled("uploadDocument", chatFeatures),
     }),
     { i18n } = useLingui(),
-    rw = React.useRef(null),
+    ref6 = React.useRef(null),
     divRef5 = React.useRef(null),
     divRef6 = React.useRef(null),
-    rN = useIsFirstRender(),
-    rC = React.useRef(false),
-    r_ = (0, NextRouter.useRouter)(),
-    query = r_.query,
-    rS = isChatFeatureEnabled("communityPrompts", chatFeatures),
-    rL = React.useCallback((e) => {
-      (e || isWideViewport()) && rw.current?.focus();
+    isFirstRender = useIsFirstRender(),
+    ref7 = React.useRef(false),
+    text6 = (0, NextRouter.useRouter)(),
+    query = text6.query,
+    isChatFeatureEnabledResult3 = isChatFeatureEnabled(
+      "communityPrompts",
+      chatFeatures,
+    ),
+    callback17 = React.useCallback((value6) => {
+      (value6 || isWideViewport()) && ref6.current?.focus();
     }, []),
-    rM = React.useCallback(() => {
+    handleClose = React.useCallback(() => {
       closePanel();
-      requestAnimationFrame(() => rL(true));
-    }, [closePanel, rL]),
-    rI = managed && !allowUserAPIKey,
-    rA = !rI,
-    rP = !rI,
-    rE = messages[messages.length - 1],
-    rT = selectedMultimodelIDs.length > 1,
-    rD =
-      rT &&
-      rE &&
-      "tm_multi_responses" === rE.type &&
-      !rE.primaryResponseID &&
-      selectedMultimodelIDs.length === rE.responses.length &&
+      requestAnimationFrame(() => callback17(true));
+    }, [closePanel, callback17]),
+    isMissing5 = managed && !allowUserAPIKey,
+    isMissing6 = !isMissing5,
+    isMissing7 = !isMissing5,
+    message2 = messages[messages.length - 1],
+    matches7 = selectedMultimodelIDs.length > 1,
+    matches8 =
+      matches7 &&
+      message2 &&
+      "tm_multi_responses" === message2.type &&
+      !message2.primaryResponseID &&
+      selectedMultimodelIDs.length === message2.responses.length &&
       Lodash.default.isEmpty(
         Lodash.default.xor(
           selectedMultimodelIDs,
-          rE.responses.map((e) => e.model),
+          message2.responses.map((response2) => response2.model),
         ),
       );
   MountEffectHook(() => {
@@ -1158,169 +1222,177 @@ export function ChatComposer({
           defaultModel &&
           orgModelSettings &&
           !orgModelSettings[defaultModel] &&
-          !customModels2?.find((e) => e.id === defaultModel) &&
+          !customModels2?.find((value6) => value6.id === defaultModel) &&
           setDefaultModel(orgDefaultModel)
         ),
     );
     exec(() => {
-      let e;
-      (e = nT.current).onProgress(aT);
-      e.onPendingAttachmentsChanged((e) => {
-        aP(new Set(e));
+      let current;
+      (current = ref4.current).onProgress(setState5);
+      current.onPendingAttachmentsChanged((value6) => {
+        setState4(new Set(value6));
       });
-      e.onUploaded(({ attachment, url, blobID }) => {
-        aO((a) =>
-          a.map((a) =>
-            a.id === attachment.id
+      current.onUploaded(({ attachment, url, blobID }) => {
+        setState3((previousState3) =>
+          previousState3.map((item) =>
+            item.id === attachment.id
               ? {
-                  ...a,
+                  ...item,
                   metadata: {
-                    ...a.metadata,
+                    ...item.metadata,
                     base64: void 0,
                     localBlobID: void 0,
                   },
-                  text: "tm_text_file" === a.type ? void 0 : a.text,
+                  text: "tm_text_file" === item.type ? void 0 : item.text,
                   sync: {
                     at: new Date(),
                     blobID,
                     url,
                   },
                 }
-              : a,
+              : item,
           ),
         );
       });
-      e.onError((e, t) => {
-        t
-          ? toast.error(e)
+      current.onError((value6, value14) => {
+        value14
+          ? toast.error(value6)
           : toast.error(
               CoreI18n._({
                 id: "xC39vd",
                 values: {
-                  errorMessage: e,
+                  errorMessage: value6,
                 },
               }),
             );
       });
-      e.onUploadFailed(({ attachment, error }) => {
-        aF();
+      current.onUploadFailed(({ attachment, error }) => {
+        callback5();
         "storage_limit_exceeded" === error &&
           setCloudStorageExceedPopupData?.({
             exceededAttachment: attachment,
           });
-        rP
-          ? aq((t) => {
-              t.add(attachment.id);
-              return new Set(t);
+        isMissing7
+          ? setState6((previousState6) => {
+              previousState6.add(attachment.id);
+              return new Set(previousState6);
             })
-          : aO((t) => t.filter((t) => t.id !== attachment.id));
+          : setState3((previousState3) =>
+              previousState3.filter((item) => item.id !== attachment.id),
+            );
       });
       return () => {
-        az.current = false;
-        e.clearCallbacks();
+        ref2.current = false;
+        current.clearCallbacks();
       };
     });
     exec(() => {
-      rC.current = true;
+      ref7.current = true;
       return () => {
-        rC.current = false;
+        ref7.current = false;
       };
     });
     exec(() =>
       (function () {
-        let e = [],
-          t = (t, s) => {
-            chatController.on(t, s);
-            e.push(() => chatController.off(t, s));
+        let items = [],
+          callback6 = (value6, value14) => {
+            chatController.on(value6, value14);
+            items.push(() => chatController.off(value6, value14));
           };
-        t("messagesUpdated", (e) => {
-          setMessages(e);
+        callback6("messagesUpdated", (messages2) => {
+          setMessages(messages2);
         });
-        t("attachmentRegistryUpdated", (e) => {
-          setAttachmentRegistry(e);
+        callback6("attachmentRegistryUpdated", (attachmentRegistry2) => {
+          setAttachmentRegistry(attachmentRegistry2);
         });
-        t("loadingStateUpdated", (e) => {
-          setLoading(e);
+        callback6("loadingStateUpdated", (loading2) => {
+          setLoading(loading2);
         });
-        t("titleUpdated", (e) => {
-          setChatTitle(e);
+        callback6("titleUpdated", (chatTitle2) => {
+          setChatTitle(chatTitle2);
         });
-        t("tokenUsageUpdated", (e) => {
-          setEstimatedCost(e);
+        callback6("tokenUsageUpdated", (estimatedCost2) => {
+          setEstimatedCost(estimatedCost2);
         });
         if (preloadChatData?.savedControllerState) {
           let { activeResponseGenerators = [] } =
             preloadChatData.savedControllerState;
-          activeResponseGenerators.map((e) => {
+          activeResponseGenerators.map((activeResponseGenerator) => {
             if (
               chatController
                 .getActiveGenerators()
-                .find((t) => t.getID() === e.id)
+                .find((item) => item.getID() === activeResponseGenerator.id)
             )
               return;
-            let t = lB({
-              generatorID: e.id,
-              metadata: e.metadata,
+            let value6 = callback23({
+              generatorID: activeResponseGenerator.id,
+              metadata: activeResponseGenerator.metadata,
             });
-            t.restore(e);
-            e.metadata?.type === "GEN_MAIN_CHAT"
-              ? chatController.setMainChatGenerator(t)
-              : e.metadata?.type === "GEN_MULTI_RESPONSE" &&
+            value6.restore(activeResponseGenerator);
+            activeResponseGenerator.metadata?.type === "GEN_MAIN_CHAT"
+              ? chatController.setMainChatGenerator(value6)
+              : activeResponseGenerator.metadata?.type ===
+                  "GEN_MULTI_RESPONSE" &&
                 chatController.setMultiResponseGenerator({
-                  generator: t,
-                  responseID: e.metadata?.responseID,
-                  messageUUID: e.metadata?.messageUUID,
-                  getErrorMessage: lH,
+                  generator: value6,
+                  responseID: activeResponseGenerator.metadata?.responseID,
+                  messageUUID: activeResponseGenerator.metadata?.messageUUID,
+                  getErrorMessage: callback26,
                 });
           });
         }
-        chatController.getActiveGenerators().forEach((e) => {
-          e.getMetadata()?.type === "GEN_MAIN_CHAT" && lK(e);
+        chatController.getActiveGenerators().forEach((item) => {
+          item.getMetadata()?.type === "GEN_MAIN_CHAT" && callback28(item);
         });
         return () => {
-          e.forEach((e) => e());
+          items.forEach((item) => item());
           0 === chatController.getActiveGenerators().length &&
             chatController.destroy();
         };
       })(),
     );
     exec(() => {
-      var e;
-      let t, s, a, n;
-      t = true;
-      s = (e) => {
-        if (e && e.length) {
-          if (t) {
-            t = false;
+      var callback6;
+      let flag13, value6, value14, setTimeoutResult;
+      flag13 = true;
+      value6 = (list) => {
+        if (list && list.length) {
+          if (flag13) {
+            flag13 = false;
             return;
           }
-          lk();
+          callback18();
         }
       };
-      a = null;
-      e = function (e, t) {
-        var s;
+      value14 = null;
+      callback6 = function (value15, value16) {
+        var setTimeoutResult2;
         return function () {
-          clearTimeout(s);
-          var a = Array.prototype.slice.call(arguments);
-          a.unshift(this);
-          s = setTimeout(t.bind.apply(t, a), e);
+          clearTimeout(setTimeoutResult2);
+          var items = Array.prototype.slice.call(arguments);
+          items.unshift(this);
+          setTimeoutResult2 = setTimeout(
+            value16.bind.apply(value16, items),
+            value15,
+          );
         };
       };
-      n = setTimeout(() => {
-        (a = new ResizeObserver(e(500, s))).observe(divRef5.current);
-        a.observe(divRef6.current);
+      setTimeoutResult = setTimeout(() => {
+        (value14 = new ResizeObserver(callback6(500, value6))).observe(
+          divRef5.current,
+        );
+        value14.observe(divRef6.current);
       }, 1e3);
       return () => {
-        a?.disconnect();
-        clearTimeout(n);
+        value14?.disconnect();
+        clearTimeout(setTimeoutResult);
       };
     });
     exec(
       () =>
         void (
           content?.length &&
-          rw.current?.setSelectionRange(
+          ref6.current?.setSelectionRange(
             content.length,
             content.length,
             "forward",
@@ -1328,33 +1400,40 @@ export function ChatComposer({
         ),
     );
     exec(
-      () => void (preloadChatData && !dv() && ru(null, "preload_chat_data")),
+      () =>
+        void (
+          preloadChatData &&
+          !callback47() &&
+          callback11(null, "preload_chat_data")
+        ),
     );
     exec(() =>
       (function () {
         let { messageId } = parseChatHash(window.location.href);
         if (messageId) {
-          let t = messages.findIndex((t) => t.uuid === messageId),
-            s = messages[t];
-          s && _ViewlSRef.current?.scrollToMessageUUID(s.uuid);
+          let index = messages.findIndex(
+              (message) => message.uuid === messageId,
+            ),
+            message3 = messages[index];
+          message3 && _ViewlSRef.current?.scrollToMessageUUID(message3.uuid);
         }
       })(),
     );
     exec(
       () =>
         void setTimeout(() => {
-          rL();
+          callback17();
         }, 300),
     );
-    exec(() => () => id.current.forEach((e) => e()));
+    exec(() => () => id.current.forEach((item) => item()));
     return () => {
-      returnValues.forEach((e) => e());
+      returnValues.forEach((returnValue) => returnValue());
     };
   });
   React.useEffect(() => {
     if (query.message && chatID) {
-      rt(query.message);
-      r_.replace(
+      handleMessageContentUpdate(query.message);
+      text6.replace(
         {
           pathname: "/",
         },
@@ -1364,45 +1443,54 @@ export function ChatComposer({
         },
       );
     }
-  }, [chatID, query.message, r_, rt]);
-  let rU =
-    t_?.thinkingSupported &&
+  }, [chatID, query.message, text6, handleMessageContentUpdate]);
+  let thinkingSupported =
+    modelInfo?.thinkingSupported &&
     isChatFeatureEnabled("showThinkingProcess", chatFeatures);
   React.useEffect(() => {
-    rU || nX(null);
-  }, [rU, nX]);
+    thinkingSupported || setState9(null);
+  }, [thinkingSupported, setState9]);
   React.useEffect(() => {
-    !modelParameters.reasoningEffort && nZ && nX(null);
-  }, [modelParameters.reasoningEffort, nZ]);
-  let rR =
+    !modelParameters.reasoningEffort && state9 && setState9(null);
+  }, [modelParameters.reasoningEffort, state9]);
+  let attachments2 =
     syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments;
   React.useEffect(() => {
-    (!isTemporaryChat || rI) &&
+    (!isTemporaryChat || isMissing5) &&
       syncStats?.apis?.blobv2 &&
-      rR &&
+      attachments2 &&
       JsCookieJsCookie.get("typingmindcloud_token") &&
-      a_
+      state3
         .filter(
-          (e) =>
-            !e.sync &&
-            e.type !== ATTACHMENT_REF_TYPE &&
-            !attachmentRegistry[e.id] &&
-            !aA.has(e.id) &&
-            !aB.has(e.id),
+          (item) =>
+            !item.sync &&
+            item.type !== ATTACHMENT_REF_TYPE &&
+            !attachmentRegistry[item.id] &&
+            !state4.has(item.id) &&
+            !state6.has(item.id),
         )
-        .forEach((e) => {
-          nT.current.queueUpload(e, {
+        .forEach((item) => {
+          ref4.current.queueUpload(item, {
             temporary: true,
           });
         });
-  }, [a_, attachmentRegistry, rR, syncStats, aA, aB, isTemporaryChat, rI]);
-  let rz = searchTarget?.messageIndex ?? -1;
+  }, [
+    state3,
+    attachmentRegistry,
+    attachments2,
+    syncStats,
+    state4,
+    state6,
+    isTemporaryChat,
+    isMissing5,
+  ]);
+  let messageIndex = searchTarget?.messageIndex ?? -1;
   React.useEffect(() => {
-    if (iP && preloadChatData?.messages && -1 !== rz) {
-      let e = preloadChatData.messages;
+    if (int && preloadChatData?.messages && -1 !== messageIndex) {
+      let messages2 = preloadChatData.messages;
       _ViewlSRef.current?.setVisibleMessagesRange({
-        start: Math.max(rz - parseInt(iP / 2), 0),
-        end: Math.min(rz + parseInt(iP / 2), e.length - 1),
+        start: Math.max(messageIndex - parseInt(int / 2), 0),
+        end: Math.min(messageIndex + parseInt(int / 2), messages2.length - 1),
       });
       setTimeout(() => {
         document.getElementById("highlighted-message")?.scrollIntoView({
@@ -1410,43 +1498,53 @@ export function ChatComposer({
         });
       }, 100);
     }
-  }, [preloadChatData, rz, iP]);
-  let rB = React.useMemo(
+  }, [preloadChatData, messageIndex, int]);
+  let value21 = React.useMemo(
       () =>
         fallbackCharacter?.avatarURL ||
-        t_.iconUrl ||
+        modelInfo.iconUrl ||
         overrideBotAvatarURL ||
         void 0,
-      [fallbackCharacter?.avatarURL, t_.iconUrl, overrideBotAvatarURL],
+      [fallbackCharacter?.avatarURL, modelInfo.iconUrl, overrideBotAvatarURL],
     ),
-    rq = React.useMemo(() => {
-      let e = charactersByMessageLimits
-          .filter((e) => e.entity === LIMIT_BY.MODEL && e.entityID === t_.id)
-          .map((e) => e.rule.quantity),
-        t = charactersByMessageLimits
+    value22 = React.useMemo(() => {
+      let mapped = charactersByMessageLimits
           .filter(
-            (e) =>
-              e.entity === LIMIT_BY.CHARACTER &&
-              e.entityID === fallbackCharacter?.id,
+            (charactersByMessageLimit) =>
+              charactersByMessageLimit.entity === LIMIT_BY.MODEL &&
+              charactersByMessageLimit.entityID === modelInfo.id,
           )
-          .map((e) => e.rule.quantity),
-        s = charactersByMessageLimits
-          .filter((e) => e.entity === LIMIT_BY.USER)
-          .map((e) => e.rule.quantity),
-        a = [
-          ...e,
-          ...t,
+          .map((item) => item.rule.quantity),
+        mapped2 = charactersByMessageLimits
+          .filter(
+            (charactersByMessageLimit) =>
+              charactersByMessageLimit.entity === LIMIT_BY.CHARACTER &&
+              charactersByMessageLimit.entityID === fallbackCharacter?.id,
+          )
+          .map((item) => item.rule.quantity),
+        mapped3 = charactersByMessageLimits
+          .filter(
+            (charactersByMessageLimit) =>
+              charactersByMessageLimit.entity === LIMIT_BY.USER,
+          )
+          .map((item) => item.rule.quantity),
+        list = [
+          ...mapped,
+          ...mapped2,
           ...charactersByMessageLimits
-            .filter((e) => e.entity === LIMIT_BY.ORG)
-            .map((e) => e.rule.quantity),
-          ...s,
+            .filter(
+              (charactersByMessageLimit) =>
+                charactersByMessageLimit.entity === LIMIT_BY.ORG,
+            )
+            .map((item) => item.rule.quantity),
+          ...mapped3,
         ];
-      return a.length ? Math.min(...a) : 0;
-    }, [fallbackCharacter, charactersByMessageLimits, t_]),
-    r1 = rq > 0,
-    r5 = r1
+      return list.length ? Math.min(...list) : 0;
+    }, [fallbackCharacter, charactersByMessageLimits, modelInfo]),
+    matches9 = value22 > 0,
+    maxLength = matches9
       ? Math.max(
-          rq -
+          value22 -
             countOutputSettingsChars({
               outputTone,
               outputLanguage,
@@ -1457,70 +1555,77 @@ export function ChatComposer({
           0,
         )
       : void 0,
-    lh = React.useMemo(
+    value23 = React.useMemo(
       () =>
         Object.keys(enabledPluginsMap2)
-          .filter((e) => enabledPluginsMap2[e]?.enabled)
+          .filter((item) => enabledPluginsMap2[item]?.enabled)
           .filter(Boolean)
-          .map((e) => allPlugins.find((t) => t.id === e))
+          .map((item) => allPlugins.find((allPlugin) => allPlugin.id === item))
           .filter(Boolean),
       [enabledPluginsMap2, allPlugins],
     ),
-    lx = React.useMemo(() => {
-      let e = getProviderInfoByID(t_?.providerID),
-        t = getProviderApiType({
-          providerInfo: e,
-          apiType: t_?.apiType,
+    items4 = React.useMemo(() => {
+      let providerInfoByID = getProviderInfoByID(modelInfo?.providerID),
+        providerApiType = getProviderApiType({
+          providerInfo: providerInfoByID,
+          apiType: modelInfo?.apiType,
         }),
-        s = mergeByName(
-          t?.supportedParameters || [],
-          t_?.supportedParameters || [],
-        ).find((e) => "reasoningEffort" === e.name);
-      return Array.isArray(s?.options) ? s.options : null;
-    }, [getProviderInfoByID, t_]),
-    lp = rU && (!lx || lx.some((e) => "none" !== e)),
-    lg = React.useCallback(
-      (e) => {
-        let t = e?.reasoningEffort || null,
-          s = e?.enabled
+        found = mergeByName(
+          providerApiType?.supportedParameters || [],
+          modelInfo?.supportedParameters || [],
+        ).find((item) => "reasoningEffort" === item.name);
+      return Array.isArray(found?.options) ? found.options : null;
+    }, [getProviderInfoByID, modelInfo]),
+    isMissing8 =
+      thinkingSupported && (!items4 || items4.some((item) => "none" !== item)),
+    value24 = React.useCallback(
+      (value6) => {
+        let reasoningEffort = value6?.reasoningEffort || null,
+          state92 = value6?.enabled
             ? {
                 enabled: true,
               }
             : null;
-        nX(s);
-        setModelParameters((e) => ({
-          ...e,
-          reasoningEffort: t,
+        setState9(state92);
+        setModelParameters((previousModelParameters) => ({
+          ...previousModelParameters,
+          reasoningEffort: reasoningEffort,
         }));
-        if (e3) {
-          setThinkingOptions(s);
-          setDefaultModelParameters((e) => ({
-            ...e,
-            reasoningEffort: t,
+        if (isNewChat) {
+          setThinkingOptions(state92);
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            reasoningEffort: reasoningEffort,
           }));
         }
       },
-      [e3, setDefaultModelParameters, setThinkingOptions],
+      [isNewChat, setDefaultModelParameters, setThinkingOptions],
     ),
-    lb = React.useMemo(
-      () => (t_.pluginSupported && activatePlugins ? lh : []),
-      [t_, activatePlugins, lh],
+    items5 = React.useMemo(
+      () => (modelInfo.pluginSupported && activatePlugins ? value23 : []),
+      [modelInfo, activatePlugins, value23],
     ),
-    lw = React.useMemo(
+    value25 = React.useMemo(
       () =>
         messages
-          .filter((e) => e.tool_calls?.length)
-          .map((e) => e.tool_calls)
+          .filter((message) => message.tool_calls?.length)
+          .map((item) => item.tool_calls)
           .flat()
-          .map((e) => e?.function?.name)
+          .map((item) => item?.function?.name)
           .filter(Boolean)
-          .map((e) => allPlugins.find((t) => t.id === e))
-          .map((e) =>
-            Lodash.default.pick(e, ["id", "uuid", "title", "emoji", "iconURL"]),
+          .map((item) => allPlugins.find((allPlugin) => allPlugin.id === item))
+          .map((item) =>
+            Lodash.default.pick(item, [
+              "id",
+              "uuid",
+              "title",
+              "emoji",
+              "iconURL",
+            ]),
           ),
       [messages, allPlugins],
     ),
-    ly = React.useMemo(
+    value26 = React.useMemo(
       () => ({
         ...modelParameters,
         streaming: streaming3,
@@ -1529,9 +1634,9 @@ export function ChatComposer({
         outputStyle,
         outputFormat,
         outputCustomInstructions,
-        showOutputSettings: si,
+        showOutputSettings: isOpen,
         systemMessage: systemMessage2,
-        thinkingOptions: nZ,
+        thinkingOptions: state9,
       }),
       [
         modelParameters,
@@ -1541,28 +1646,33 @@ export function ChatComposer({
         outputStyle,
         outputFormat,
         outputCustomInstructions,
-        si,
+        isOpen,
         systemMessage2,
-        nZ,
+        state9,
       ],
     ),
-    lk = () => {
-      let e = document.querySelectorAll(".dynamic-chat-content-container > *");
-      if (0 === e.length) return void aI(1);
-      let t = divRef6.current?.offsetHeight || 0,
-        s = divRef3.current?.clientHeight || 0,
-        a = e[e.length - 1];
-      aI(
+    callback18 = () => {
+      let elements = document.querySelectorAll(
+        ".dynamic-chat-content-container > *",
+      );
+      if (0 === elements.length) return void setCount(1);
+      let offsetHeight = divRef6.current?.offsetHeight || 0,
+        clientHeight = divRef3.current?.clientHeight || 0,
+        element = elements[elements.length - 1];
+      setCount(
         Math.max(
           1,
-          Math.min(s - t - (a?.offsetHeight || 0) - 100, window.innerHeight),
+          Math.min(
+            clientHeight - offsetHeight - (element?.offsetHeight || 0) - 100,
+            window.innerHeight,
+          ),
         ),
       );
     };
   useKeyboardShortcut(
     "/",
     () => {
-      rL();
+      callback17();
     },
     {
       enableOnFormTags: false,
@@ -1570,65 +1680,65 @@ export function ChatComposer({
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${rg.togglePlugins}`,
+    `mod+alt+${options.togglePlugins}`,
     () => {
-      setActivatePlugins((e) => !e);
+      setActivatePlugins((previousActivatePlugins) => !previousActivatePlugins);
     },
     {
-      enabled: !inert && !!rg.togglePlugins,
+      enabled: !inert && !!options.togglePlugins,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${rg.toggleTempChat}`,
+    `mod+alt+${options.toggleTempChat}`,
     () => {
-      setIsTemporaryChat((e) => !e);
-      re();
+      setIsTemporaryChat((previousIsTemporaryChat) => !previousIsTemporaryChat);
+      callback9();
     },
     {
       enabled: !!(
-        ni &&
+        canUseTemporaryChats &&
         !inert &&
-        rg.toggleTempChat &&
+        options.toggleTempChat &&
         !isTemporaryChat &&
         !persisted &&
-        !e8
+        !currentFolder
       ),
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${rg.copyLastMessage}`,
+    `mod+alt+${options.copyLastMessage}`,
     () => {
-      let e = getMessageText(rE?.content);
-      e && navigator.clipboard.writeText(e);
+      let messageText = getMessageText(message2?.content);
+      messageText && navigator.clipboard.writeText(messageText);
     },
     {
-      enabled: !!rg.copyLastMessage,
+      enabled: !!options.copyLastMessage,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${rg.openVoiceInput}`,
+    `mod+alt+${options.openVoiceInput}`,
     () => {
-      iy(true);
+      setFlag12(true);
     },
     {
-      enabled: !inert && !!rg.openVoiceInput,
+      enabled: !inert && !!options.openVoiceInput,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   React.useEffect(() => {
-    if (!(rN || !chatID || !persisted || isTemporaryChat)) {
+    if (!(isFirstRender || !chatID || !persisted || isTemporaryChat)) {
       ChatUtilities__3("saveChat");
-      chatController.saveChat((e) => ({
-        createdAt: e.createdAt || new Date(),
+      chatController.saveChat((value6) => ({
+        createdAt: value6.createdAt || new Date(),
         model: fallbackModel,
-        modelInfo: Lodash.default.pick(t_, ["title", "id", "iconUrl"]),
+        modelInfo: Lodash.default.pick(modelInfo, ["title", "id", "iconUrl"]),
         character: fallbackCharacter
           ? {
               id: fallbackCharacter.id,
@@ -1636,68 +1746,83 @@ export function ChatComposer({
               avatarURL: fallbackCharacter.avatarURL,
             }
           : null,
-        linkedPlugins: lw,
-        chatParams: ly,
+        linkedPlugins: value25,
+        chatParams: value26,
         selectedMultimodelIDs,
         updatedAt: new Date(),
         syncedAt: null,
       }));
     }
-  }, [ly, fallbackCharacter, t_, fallbackModel, selectedMultimodelIDs, nZ]);
-  let lN = React.useCallback(() => {
-      iP &&
+  }, [
+    value26,
+    fallbackCharacter,
+    modelInfo,
+    fallbackModel,
+    selectedMultimodelIDs,
+    state9,
+  ]);
+  let callback19 = React.useCallback(() => {
+      int &&
         _ViewlSRef.current?.setVisibleMessagesRange({
-          start: Math.max(messages.length - iP, 0),
+          start: Math.max(messages.length - int, 0),
           end: 1 / 0,
         });
-    }, [iP, messages]),
-    lC = (e) =>
-      !!e &&
-      !!installedModels.find((t) => t.id === e.id) &&
-      (!orgModelSettings || !!orgModelSettings[e.id]),
-    l_ = lC((ev = getModelInfo(t_.fastCheapFallback))) ? ev : t_,
-    lO =
-      ((ew = getModelInfo(
+    }, [int, messages]),
+    callback20 = (value6) =>
+      !!value6 &&
+      !!installedModels.find(
+        (installedModel) => installedModel.id === value6.id,
+      ) &&
+      (!orgModelSettings || !!orgModelSettings[value6.id]),
+    value27 = callback20((value = getModelInfo(modelInfo.fastCheapFallback)))
+      ? value
+      : modelInfo,
+    value28 =
+      ((value2 = getModelInfo(
         metadata?.chatTitleGenerationModel || titleGenerationSettings?.model,
       )),
-      rI ? (lC(ew) ? ew : l_) : ew || l_),
-    lL =
+      isMissing5 ? (callback20(value2) ? value2 : value27) : value2 || value27),
+    showModelPicker =
       isChatFeatureEnabled("showSideChatModel", chatFeatures) &&
       isChatFeatureEnabled("modelSettings", chatFeatures),
-    lM = (() => {
-      if (!lL) return t_;
-      let e = getModelInfo(nK?.model);
-      return rI ? (lC(e) ? e : t_) : e || t_;
+    value29 = (() => {
+      if (!showModelPicker) return modelInfo;
+      let modelInfo2 = getModelInfo(value19?.model);
+      return isMissing5
+        ? callback20(modelInfo2)
+          ? modelInfo2
+          : modelInfo
+        : modelInfo2 || modelInfo;
     })(),
-    lI = async ({ prompt, content: t }) => {
-      let s;
+    handleGetAIResponse = async ({ prompt, content: content2 }) => {
+      let items;
       if (-1 === edittingIndex)
-        s = messages.concat({
+        items = messages.concat({
           role: "user",
-          content: t,
+          content: content2,
         });
       else {
-        let e = messages[edittingIndex];
-        if (!e) return;
-        s = messages.slice(0, edittingIndex).concat({
-          ...e,
-          content: replaceFirstTextPart(e.content, t),
+        let message = messages[edittingIndex];
+        if (!message) return;
+        items = messages.slice(0, edittingIndex).concat({
+          ...message,
+          content: replaceFirstTextPart(message.content, content2),
         });
       }
-      s = s.concat({
+      items = items.concat({
         role: "user",
         content: prompt,
       });
-      return await lB({
+      return await callback23({
         metadata: {
           type: "GEN_CANVAS_RESPONSE",
         },
       }).getFirstResponseMessage({
-        model: t_.id,
-        historyMessages: s,
+        model: modelInfo.id,
+        historyMessages: items,
       });
     },
-    lA = () => [
+    callback21 = () => [
       ...(fallbackCharacter && fallbackCharacter.welcomeMessage
         ? [
             {
@@ -1721,51 +1846,53 @@ export function ChatComposer({
           ]
         : []),
     ],
-    lP = React.useCallback(
-      (e) =>
-        [...(to || []), ...(systemCharacters || [])].find((t) => t.title === e),
-      [to, systemCharacters],
+    callback22 = React.useCallback(
+      (value6) =>
+        [...(userCharacters || []), ...(systemCharacters || [])].find(
+          (item) => item.title === value6,
+        ),
+      [userCharacters, systemCharacters],
     ),
-    lE = async ({ tags = [] } = {}) => {
-      let t = JsCookieJsCookie.get("typingmindcloud_token");
-      if (!t) return "Knowledge base is not enabled";
-      let s = resolveApiOrigin() || window.location.origin,
-        a = await fetch(
-          `${s}/api/cloud/knowledge/context?tags=${encodeURIComponent(tags)}`,
+    helper = async ({ tags = [] } = {}) => {
+      let value6 = JsCookieJsCookie.get("typingmindcloud_token");
+      if (!value6) return "Knowledge base is not enabled";
+      let apiOrigin = resolveApiOrigin() || window.location.origin,
+        response2 = await fetch(
+          `${apiOrigin}/api/cloud/knowledge/context?tags=${encodeURIComponent(tags)}`,
           {
             headers: {
-              Authorization: `Bearer ${t}`,
+              Authorization: `Bearer ${value6}`,
             },
           },
         );
-      return await a.text();
+      return await response2.text();
     },
-    lT = async ({ query: e, tags = [] } = {}) => {
-      let s = JsCookieJsCookie.get("typingmindcloud_token");
-      if (!s) return "Error: Knowledge base is not enabled";
-      let a = resolveApiOrigin() || window.location.origin,
-        n = await fetch(a + "/api/cloud/knowledge/query", {
+    helper2 = async ({ query: query2, tags = [] } = {}) => {
+      let value6 = JsCookieJsCookie.get("typingmindcloud_token");
+      if (!value6) return "Error: Knowledge base is not enabled";
+      let apiOrigin = resolveApiOrigin() || window.location.origin,
+        response2 = await fetch(apiOrigin + "/api/cloud/knowledge/query", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + s,
+            Authorization: "Bearer " + value6,
           },
           body: JSON.stringify({
-            query: e,
+            query: query2,
             tags,
           }),
         });
-      return await n.text();
+      return await response2.text();
     },
-    lD = async ({ documentID, chunkIndex, chunkCount = 1 } = {}) => {
-      let a = JsCookieJsCookie.get("typingmindcloud_token");
-      if (!a) return "Error: Knowledge base is not enabled";
-      let n = resolveApiOrigin() || window.location.origin,
-        i = await fetch(n + "/api/cloud/knowledge/read", {
+    helper3 = async ({ documentID, chunkIndex, chunkCount = 1 } = {}) => {
+      let value6 = JsCookieJsCookie.get("typingmindcloud_token");
+      if (!value6) return "Error: Knowledge base is not enabled";
+      let apiOrigin = resolveApiOrigin() || window.location.origin,
+        response2 = await fetch(apiOrigin + "/api/cloud/knowledge/read", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: "Bearer " + a,
+            Authorization: "Bearer " + value6,
           },
           body: JSON.stringify({
             documentID,
@@ -1773,13 +1900,13 @@ export function ChatComposer({
             chunkCount,
           }),
         });
-      return await i.text();
+      return await response2.text();
     },
-    lU = React.useCallback(
+    value30 = React.useCallback(
       async ({ entity, entityID }) => {
-        let s = await getLatestUserMemories();
+        let latestUserMemories = await getLatestUserMemories();
         return filterMemoriesByScopes({
-          store: s,
+          store: latestUserMemories,
           scopes: [
             {
               scope: entity,
@@ -1790,83 +1917,89 @@ export function ChatComposer({
       },
       [getLatestUserMemories],
     ),
-    lR = React.useCallback(
-      async (e) => {
-        let t = [],
-          s = e.map((e) => {
-            if (!e.metadata?.base64) return e;
-            let { base64, ...a } = e.metadata,
-              n = dataUrlToFile(base64, a.name);
-            t.push({
-              id: e.id,
-              blob: n,
+    value31 = React.useCallback(
+      async (items) => {
+        let items2 = [],
+          mapped = items.map((item) => {
+            if (!item.metadata?.base64) return item;
+            let { base64, ...value6 } = item.metadata,
+              dataUrlToFileResult = dataUrlToFile(base64, value6.name);
+            items2.push({
+              id: item.id,
+              blob: dataUrlToFileResult,
             });
             return {
-              ...e,
+              ...item,
               metadata: {
-                ...a,
-                localBlobID: e.id,
-                size: a.size || n.size,
+                ...value6,
+                localBlobID: item.id,
+                size: value6.size || dataUrlToFileResult.size,
               },
             };
           });
-        await chatController.saveAttachments(s);
+        await chatController.saveAttachments(mapped);
         try {
-          await Promise.all(t.map((e) => ChatStorage_y(e)));
+          await Promise.all(items2.map((item) => ChatStorage_y(item)));
         } catch (error) {
-          for (let { id: e } of t)
+          for (let { id: id2 } of items2)
             await chatController.deleteAttachment({
-              attachmentID: e,
-              localBlobID: e,
+              attachmentID: id2,
+              localBlobID: id2,
             });
           throw error;
         }
-        return s;
+        return mapped;
       },
       [chatController],
     ),
-    lz = !!tC,
-    lF = useClientSideModel || lz,
-    lB = React.useCallback(
-      ({ generatorID, metadata: s = {}, customSystemPrompt } = {}) => {
-        let n,
-          i = generatorID || uuidv4(),
+    isMissing9 = !!value7,
+    value32 = useClientSideModel || isMissing9,
+    callback23 = React.useCallback(
+      ({ generatorID, metadata: metadata2 = {}, customSystemPrompt } = {}) => {
+        let value6,
+          value14 = generatorID || uuidv4(),
           { getAttachmentRegistry } = chatController;
-        n = lF
+        value6 = value32
           ? new ModelResponseGenerator({
-              id: i,
-              metadata: s,
-              getModelByID: (e) => {
-                let t = getModelInfo(e);
-                if (!t) return null;
-                let s = modelsSettings2[e];
-                return s?.useTypingMindProxy
+              id: value14,
+              metadata: metadata2,
+              getModelByID: (value15) => {
+                let modelInfo2 = getModelInfo(value15);
+                if (!modelInfo2) return null;
+                let modelsSettings2Entry = modelsSettings2[value15];
+                return modelsSettings2Entry?.useTypingMindProxy
                   ? {
-                      ...t,
+                      ...modelInfo2,
                       useTypingMindProxy: true,
-                      expireTypingMindProxyAt: s.expireTypingMindProxyAt,
+                      expireTypingMindProxyAt:
+                        modelsSettings2Entry.expireTypingMindProxyAt,
                     }
-                  : t;
+                  : modelInfo2;
               },
-              getProviderWithSettingsByID: (e) =>
-                getProviderWithSettingsByID(e, {
+              getProviderWithSettingsByID: (value15) =>
+                getProviderWithSettingsByID(value15, {
                   chatID,
                 }),
-              getAgentByID: (e) => tc(e),
-              getAgentByName: (e) => lP(e),
-              getPluginByUUID: (e) => allPlugins.find((t) => t.uuid === e),
-              getPluginByFunctionName: (e) =>
-                allPlugins.find((t) => t.id === e),
-              getPluginSettingValuesByUUID: (e) => {
-                let t = allPlugins.find((t) => t.uuid === e);
-                return (t && userPluginSettings[t.id]) || {};
+              getAgentByID: (value15) => findCharacterByID(value15),
+              getAgentByName: (value15) => callback22(value15),
+              getPluginByUUID: (value15) =>
+                allPlugins.find((allPlugin) => allPlugin.uuid === value15),
+              getPluginByFunctionName: (value15) =>
+                allPlugins.find((allPlugin) => allPlugin.id === value15),
+              getPluginSettingValuesByUUID: (value15) => {
+                let found = allPlugins.find(
+                  (allPlugin) => allPlugin.uuid === value15,
+                );
+                return (found && userPluginSettings[found.id]) || {};
               },
-              getPluginUserCredentialsByUUID: (e) => pluginOAuthTokens?.[e],
-              getSystemPrompt: () => customSystemPrompt ?? ly.systemMessage,
-              getKnowledgeBaseIndex: lE,
-              getKnowledgeBaseQueryResult: lT,
-              getKnowledgeBaseChunksContent: lD,
-              getMemoriesByEntity: lU,
+              getPluginUserCredentialsByUUID: (value15) =>
+                pluginOAuthTokens?.[value15],
+              getSystemPrompt: () =>
+                customSystemPrompt ?? value26.systemMessage,
+              getKnowledgeBaseIndex: helper,
+              getKnowledgeBaseQueryResult: helper2,
+              getKnowledgeBaseChunksContent: helper3,
+              getMemoriesByEntity: value30,
               getContextSummarySettings: async () => ({
                 enabled: contextSummarySettings?.enabled ?? true,
                 prompt:
@@ -1882,208 +2015,224 @@ export function ChatComposer({
                 runPlugin,
               },
               pluginExecutionTimeout: 0x3b9ac9ff,
-              saveChatAttachments: lR,
+              saveChatAttachments: value31,
               backgroundRequestTimeout: 0x3b9ac9ff,
-              getMCPClientWithLock: async (e, s) => {
-                let a = mcpConnections.find((t) => t.id === e);
+              getMCPClientWithLock: async (value15, value16) => {
+                let found = mcpConnections.find(
+                  (mcpConnection) => mcpConnection.id === value15,
+                );
                 return await getClientSideMCPClient({
-                  mcpConnection: a,
+                  mcpConnection: found,
                   key: `chat:${chatID}`,
-                  fn: s,
+                  fn: value16,
                 });
               },
               createPresignedBlobURLs: async ({ syncedAttachments }) =>
                 await getBlobPresignTokens(
-                  syncedAttachments.map((e) => e.sync),
+                  syncedAttachments.map(
+                    (syncedAttachment) => syncedAttachment.sync,
+                  ),
                 ),
               getChatAttachmentRegistry: getAttachmentRegistry,
             })
           : new RemoteModelResponseGenerator({
-              id: i,
-              metadata: s,
+              id: value14,
+              metadata: metadata2,
               getChatAttachmentRegistry: getAttachmentRegistry,
-              saveChatAttachments: lR,
+              saveChatAttachments: value31,
               getClientPluginSettings: () => {
-                let e = {};
-                Object.entries(userPluginSettings).forEach(([t, s]) => {
-                  let a = allPlugins.find((e) => e.id === t);
-                  a && (e[a.uuid] = s);
-                });
-                return e;
+                let result = {};
+                Object.entries(userPluginSettings).forEach(
+                  ([value15, value16]) => {
+                    let found = allPlugins.find(
+                      (allPlugin) => allPlugin.id === value15,
+                    );
+                    found && (result[found.uuid] = value16);
+                  },
+                );
+                return result;
               },
               getClientPluginCredentials: () => pluginOAuthTokens,
             });
-        chatController.addGenerator(n);
-        return n;
+        chatController.addGenerator(value6);
+        return value6;
       },
       [
         getClientSideMCPClient,
         mcpConnections,
         chatID,
         allPlugins,
-        tc,
-        lP,
+        findCharacterByID,
+        callback22,
         getModelInfo,
         pluginOAuthTokens,
         userPluginSettings,
-        lR,
+        value31,
         chatController,
-        ly.systemMessage,
-        lF,
+        value26.systemMessage,
+        value32,
         getProviderWithSettingsByID,
         modelsSettings2,
         contextSummarySettings,
-        lU,
+        value30,
       ],
     ),
-    lq = React.useCallback(
+    callback24 = React.useCallback(
       ({ modelID }) => {
-        if (OpenAIChatCompletionsAdapter(fallbackCharacter)) return ly;
-        let t = modelsSettings2[modelID];
-        if (t?.overrideGlobalParams) {
-          let e = t.modelParameters || {};
+        if (OpenAIChatCompletionsAdapter(fallbackCharacter)) return value26;
+        let modelsSettings2Entry = modelsSettings2[modelID];
+        if (modelsSettings2Entry?.overrideGlobalParams) {
+          let modelParameters2 = modelsSettings2Entry.modelParameters || {};
           return {
             ...ChatUtilities_defaultModelParameters,
-            ...e,
-            outputTone: ly.outputTone,
-            outputLanguage: ly.outputLanguage,
-            outputStyle: ly.outputStyle,
-            outputFormat: ly.outputFormat,
-            outputCustomInstructions: ly.outputCustomInstructions,
-            streaming: e.streaming ?? true,
-            systemMessage: e.systemMessage ?? defaultSystemPrompt,
+            ...modelParameters2,
+            outputTone: value26.outputTone,
+            outputLanguage: value26.outputLanguage,
+            outputStyle: value26.outputStyle,
+            outputFormat: value26.outputFormat,
+            outputCustomInstructions: value26.outputCustomInstructions,
+            streaming: modelParameters2.streaming ?? true,
+            systemMessage:
+              modelParameters2.systemMessage ?? defaultSystemPrompt,
           };
         }
-        return ly;
+        return value26;
       },
-      [fallbackCharacter, ly, modelsSettings2],
+      [fallbackCharacter, value26, modelsSettings2],
     ),
-    lW = React.useCallback(() => {
-      e4((e) => {
-        let t = e.findLastIndex((e) => "user" === e.role || "tool" === e.role);
-        return e.slice(0, t + 1);
+    callback25 = React.useCallback(() => {
+      callback((items) => {
+        let value6 = items.findLastIndex(
+          (item) => "user" === item.role || "tool" === item.role,
+        );
+        return items.slice(0, value6 + 1);
       });
-    }, [e4]),
-    lH = React.useCallback(
-      (e) =>
-        "model_not_found" === e.code
-          ? rI
+    }, [callback]),
+    callback26 = React.useCallback(
+      (value6) =>
+        "model_not_found" === value6.code
+          ? isMissing5
             ? CoreI18n._({
                 id: "U3Uwvd",
               })
             : CoreI18n._({
                 id: "wzJYHg",
               })
-          : e.message,
-      [rI],
+          : value6.message,
+      [isMissing5],
     ),
-    lG = React.useCallback(
-      ({ response: e, messageUUID, historyMessages, queuedMessages } = {}) => {
-        let i = lq({
-            modelID: e.model,
+    callback27 = React.useCallback(
+      ({
+        response: response2,
+        messageUUID,
+        historyMessages,
+        queuedMessages,
+      } = {}) => {
+        let callback24Result = callback24({
+            modelID: response2.model,
           }),
-          r = lB({
+          callback23Result = callback23({
             metadata: {
               type: "GEN_MULTI_RESPONSE",
-              responseID: e.id,
+              responseID: response2.id,
               messageUUID,
             },
-            customSystemPrompt: i.systemMessage,
+            customSystemPrompt: callback24Result.systemMessage,
           });
         chatController.setMultiResponseGenerator({
-          generator: r,
-          responseID: e.id,
+          generator: callback23Result,
+          responseID: response2.id,
           messageUUID,
-          getErrorMessage: lH,
+          getErrorMessage: callback26,
         });
-        r.run({
-          model: e.model,
+        callback23Result.run({
+          model: response2.model,
           agentID: fallbackCharacter?.id,
-          pluginUUIDs: lb.map((e) => e.uuid),
-          generationParams: i,
+          pluginUUIDs: items5.map((item) => item.uuid),
+          generationParams: callback24Result,
           historyMessages,
           contextVariables: {
             chatID,
           },
-          project: e8,
-          userProfile: st,
-          thinkingOptions: nZ,
+          project: currentFolder,
+          userProfile: value10,
+          thinkingOptions: state9,
           runInBackground: enableBackgroundMode,
           queuedMessages: queuedMessages || [],
           queueDelaySeconds,
-          enableKnowledgeBase: rA && enableKB,
-          memorySettings: i8,
+          enableKnowledgeBase: isMissing6 && enableKB,
+          memorySettings: value20,
           enableEnhancedRendering: enhancedRendering,
         });
       },
       [
-        rA,
+        isMissing6,
         fallbackCharacter,
         chatID,
-        lB,
-        e8,
-        st,
+        callback23,
+        currentFolder,
+        value10,
         enableKB,
-        lb,
-        lq,
-        lH,
-        nZ,
+        items5,
+        callback24,
+        callback26,
+        state9,
         enableBackgroundMode,
         chatController,
         queueDelaySeconds,
-        i8,
+        value20,
         enhancedRendering,
       ],
     ),
-    lK = React.useCallback(
-      (s, { currentMessageCount } = {}) => {
-        let i = currentMessageCount,
-          r = false,
-          l = [],
-          o = (e, t) => {
-            s.on(e, t);
-            l.push(() => {
-              s.off(e, t);
+    callback28 = React.useCallback(
+      (value6, { currentMessageCount } = {}) => {
+        let value14 = currentMessageCount,
+          flag13 = false,
+          items = [],
+          callback6 = (value15, value16) => {
+            value6.on(value15, value16);
+            items.push(() => {
+              value6.off(value15, value16);
             });
           },
-          c = () => {
-            l.forEach((e) => e());
+          callback29 = () => {
+            items.forEach((item) => item());
           };
-        id.current.add(c);
-        o("closed", () => {
-          c();
-          id.current.delete(c);
+        id.current.add(callback29);
+        callback6("closed", () => {
+          callback29();
+          id.current.delete(callback29);
         });
-        o("finished", () => {
+        callback6("finished", () => {
           if (window.document.hidden) {
             soundMode &&
               import("../NotificationSound.jsx")
-                .then((m) => m.NotificationSoundApi)
+                .then((result) => result.NotificationSoundApi)
                 .then(({ playDing }) => playDing());
             onNotification?.(true);
           }
-          !r && autoSpeech && ot();
+          !flag13 && autoSpeech && callback41();
         });
-        o("messagesAdded", (e) => {
-          i += e.length;
-          onMessagesCountChanged && onMessagesCountChanged(i);
-          e.some((e) => isHtmlOrMarkdownToolMessage(e)) &&
+        callback6("messagesAdded", (items2) => {
+          value14 += items2.length;
+          onMessagesCountChanged && onMessagesCountChanged(value14);
+          items2.some((item) => isHtmlOrMarkdownToolMessage(item)) &&
             showNextLatestArtifact();
         });
-        o("playAudioRequested", () => {
-          r = true;
-          ot();
+        callback6("playAudioRequested", () => {
+          flag13 = true;
+          callback41();
         });
-        o("pluginAuthRequired", (e) => {
-          setPlugin(e);
+        callback6("pluginAuthRequired", (plugin2) => {
+          setPlugin(plugin2);
         });
-        o(
+        callback6(
           "pluginOAuthTokenRefreshed",
           ({ pluginUUID, refreshedTokenPayload }) => {
-            setPluginOAuthTokens((s) => ({
-              ...s,
+            setPluginOAuthTokens((previousPluginOAuthTokens) => ({
+              ...previousPluginOAuthTokens,
               [pluginUUID]: {
-                ...s[pluginUUID],
+                ...previousPluginOAuthTokens[pluginUUID],
                 accessToken: refreshedTokenPayload.access_token,
                 expiresIn: refreshedTokenPayload.expires_in,
                 refreshTokenExpiresIn:
@@ -2093,159 +2242,168 @@ export function ChatComposer({
             }));
           },
         );
-        o("streamTextChunk", (e) => {
-          isSafariBrowser() && !e
+        callback6("streamTextChunk", (value15) => {
+          isSafariBrowser() && !value15
             ? setTimeout(() => {
                 setDeltaMessage({});
               }, 100)
             : setDeltaMessage({
-                ...e,
+                ...value15,
               });
         });
-        o("contextSkipped", (e) => {
-          setSkippedMessagesCount(e);
+        callback6("contextSkipped", (skippedMessagesCount2) => {
+          setSkippedMessagesCount(skippedMessagesCount2);
         });
-        o("toolAborted", () => {
-          lW();
+        callback6("toolAborted", () => {
+          callback25();
         });
-        o("aborted", () => {
-          lW();
+        callback6("aborted", () => {
+          callback25();
         });
-        o("error", (e) => {
-          e.message?.match(
+        callback6("error", (value15) => {
+          value15.message?.match(
             "type 'reasoning' was provided without its required following item",
           ) &&
             captureMessage("OpenAI reasoning response error", {
               extra: {
-                message: e.message,
+                message: value15.message,
                 chatID,
               },
             });
-          e.message && eE(lH(e));
-          e.code && eU(e.code);
-          "free_messages_exhausted" === e.code && eR.current?.();
-          rh();
+          value15.message && setText(callback26(value15));
+          value15.code && setText2(value15.code);
+          "free_messages_exhausted" === value15.code && ref.current?.();
+          callback13();
         });
-        o("clientFetchFailed", (e) => {
-          i1(e);
-          rh();
+        callback6("clientFetchFailed", (state112) => {
+          setState11(state112);
+          callback13();
         });
-        o("streamError", (e) => {
-          e.message && eE(e.message);
-          e.code && eU(e.code);
-          rh();
+        callback6("streamError", (value15) => {
+          value15.message && setText(value15.message);
+          value15.code && setText2(value15.code);
+          callback13();
         });
-        o("maxTokensReached", () => {
-          rh();
+        callback6("maxTokensReached", () => {
+          callback13();
         });
-        o("queuedMessagesChanged", (e) => {
-          setInputQueue(e);
+        callback6("queuedMessagesChanged", (inputQueue2) => {
+          setInputQueue(inputQueue2);
         });
-        o("dynamicContextEndpointsUpdated", (e) => {
-          setResults(e);
+        callback6("dynamicContextEndpointsUpdated", (results2) => {
+          setResults(results2);
         });
       },
       [
         autoSpeech,
-        lW,
+        callback25,
         onMessagesCountChanged,
         onNotification,
         setPluginOAuthTokens,
         showNextLatestArtifact,
         soundMode,
-        rh,
+        callback13,
         chatID,
-        lH,
+        callback26,
       ],
     ),
-    lY = React.useCallback(
+    callback30 = React.useCallback(
       () =>
         chatController
           .getActiveGenerators()
-          ?.filter((e) => e.getMetadata()?.type === "GEN_MULTI_RESPONSE")
-          .reduce((e, t) => {
-            let s = t.getMetadata()?.responseID;
-            s && (e[s] = t);
-            return e;
+          ?.filter(
+            (value6) => value6.getMetadata()?.type === "GEN_MULTI_RESPONSE",
+          )
+          .reduce((value6, value14) => {
+            let responseID = value14.getMetadata()?.responseID;
+            responseID && (value6[responseID] = value14);
+            return value6;
           }, {}),
       [chatController],
     ),
-    lJ = React.useCallback(
-      (e, { queuedMessages = [] } = {}) => {
-        let s,
-          a = e[e.length - 1];
-        if ("tm_multi_responses" === a.type) s = a;
+    callback31 = React.useCallback(
+      (list, { queuedMessages = [] } = {}) => {
+        let options2,
+          listEntry = list[list.length - 1];
+        if ("tm_multi_responses" === listEntry.type) options2 = listEntry;
         else {
-          s = {
+          options2 = {
             uuid: uuidv4(),
             type: "tm_multi_responses",
-            responses: selectedMultimodelIDs.map((e) => ({
+            responses: selectedMultimodelIDs.map((selectedMultimodelID) => ({
               id: uuidv4(),
-              model: e,
+              model: selectedMultimodelID,
               messages: [],
             })),
             createdAt: new Date(),
           };
-          e4((e) => [...e, s]);
+          callback((items) => [...items, options2]);
         }
-        let n = lY(),
-          i = [...(inputQueue || []), ...queuedMessages];
-        for (let t of (setInputQueue([]),
+        let callback30Result = callback30(),
+          items2 = [...(inputQueue || []), ...queuedMessages];
+        for (let item of (setInputQueue([]),
         chatController.setLoading(true),
-        s.responses))
-          n[t.id] ||
-            lG({
-              response: t,
-              messageUUID: s.uuid,
+        options2.responses))
+          callback30Result[item.id] ||
+            callback27({
+              response: item,
+              messageUUID: options2.uuid,
               historyMessages: handleHistoryMessagesResponseID({
-                historyMessages: e,
-                responseID: t.id,
+                historyMessages: list,
+                responseID: item.id,
               }),
-              queuedMessages: i,
+              queuedMessages: items2,
             });
       },
-      [e4, lG, chatController, lY, selectedMultimodelIDs, inputQueue],
+      [
+        callback,
+        callback27,
+        chatController,
+        callback30,
+        selectedMultimodelIDs,
+        inputQueue,
+      ],
     ),
-    lX = React.useCallback(
-      async (e, { queuedMessages = [] } = {}) => {
+    callback32 = React.useCallback(
+      async (list, { queuedMessages = [] } = {}) => {
         try {
-          l2();
+          callback34();
           chatController.setLoading(true);
           setPlugin(null);
-          let a = lB({
+          let callback23Result = callback23({
             metadata: {
               type: "GEN_MAIN_CHAT",
             },
           });
-          chatController.setMainChatGenerator(a);
-          lK(a, {
-            currentMessageCount: e.length,
+          chatController.setMainChatGenerator(callback23Result);
+          callback28(callback23Result, {
+            currentMessageCount: list.length,
           });
-          a.run({
-            model: t_.id,
+          callback23Result.run({
+            model: modelInfo.id,
             agentID: fallbackCharacter?.id,
-            pluginUUIDs: lb.map((e) => e.uuid),
-            generationParams: ly,
-            historyMessages: e,
+            pluginUUIDs: items5.map((item) => item.uuid),
+            generationParams: value26,
+            historyMessages: list,
             contextVariables: {
               chatID,
             },
-            project: e8,
-            userProfile: st,
-            thinkingOptions: nZ,
+            project: currentFolder,
+            userProfile: value10,
+            thinkingOptions: state9,
             runInBackground: enableBackgroundMode,
             queuedMessages: [...(inputQueue || []), ...(queuedMessages || [])],
             queueDelaySeconds,
-            enableKnowledgeBase: rA && enableKB,
-            memorySettings: i8,
+            enableKnowledgeBase: isMissing6 && enableKB,
+            memorySettings: value20,
             enableEnhancedRendering: enhancedRendering,
           });
         } catch (error) {
           if (!("The user aborted a request." === error.message)) {
             if (window.navigator.onLine) {
               console.error(error);
-              eE(
-                i18n._(oy) +
+              setText(
+                i18n._(messageX2knav) +
                   CoreI18n._({
                     id: "bTghXz",
                   }) +
@@ -2257,282 +2415,299 @@ export function ChatComposer({
                 },
               });
             } else
-              eE(
+              setText(
                 CoreI18n._({
                   id: "-Obvhr",
                 }),
               );
             setTimeout(() => {
-              rc(void 0, true, "last_message_failed");
+              callback10(void 0, true, "last_message_failed");
             }, 300);
           }
           chatController.setLoading(false);
         }
       },
       [
-        lK,
-        rA,
+        callback28,
+        isMissing6,
         fallbackCharacter,
         chatID,
-        ly,
-        lB,
-        e8,
-        st,
+        value26,
+        callback23,
+        currentFolder,
+        value10,
         enableKB,
-        lb,
+        items5,
         i18n,
         inputQueue,
-        rc,
-        nZ,
+        callback10,
+        state9,
         enableBackgroundMode,
         chatController,
         queueDelaySeconds,
-        t_?.id,
-        i8,
+        modelInfo?.id,
+        value20,
         enhancedRendering,
       ],
     ),
-    l0 = React.useMemo(
-      () => !t_.providerID || checkProviderConfigured(t_.providerID),
-      [t_?.providerID, checkProviderConfigured],
+    value33 = React.useMemo(
+      () =>
+        !modelInfo.providerID || checkProviderConfigured(modelInfo.providerID),
+      [modelInfo?.providerID, checkProviderConfigured],
     ),
-    l1 = ({ allowPendingAttachments = false } = {}) => {
-      if (!aA.size || allowPendingAttachments)
+    callback33 = ({ allowPendingAttachments = false } = {}) => {
+      if (!state4.size || allowPendingAttachments)
         return !authenticated && onUnauthorized
           ? void onUnauthorized()
-          : !!l0 ||
+          : !!value33 ||
               void (!authenticated && onUnauthorized
                 ? onUnauthorized()
                 : (window.document.getElementById("enter-api-key-btn")?.click(),
-                  eE(
+                  setText(
                     CoreI18n._({
                       id: "rvyFY9",
                     }),
                   ),
-                  rc(void 0, true, "after_enter_apikey")));
+                  callback10(void 0, true, "after_enter_apikey")));
     },
-    l2 = () => {
-      eE("");
-      eU("");
+    callback34 = () => {
+      setText("");
+      setText2("");
     },
-    l5 = () =>
-      (l2(),
-      aL(false),
+    callback35 = () =>
+      (callback34(),
+      setFlag7(false),
       fallbackCharacter &&
         fallbackCharacter.premium &&
-        !s5.userCanUse("premiumCharacters"))
-        ? (eE(
+        !chatRuntimeContext.userCanUse("premiumCharacters"))
+        ? (setText(
             CoreI18n._({
               id: "QJz_m1",
             }),
           ),
-          aL(true),
+          setFlag7(true),
           setTimeout(() => {
-            rc(void 0, true, "after_premium_character_error");
+            callback10(void 0, true, "after_premium_character_error");
           }, 300),
           false)
-        : a_.some((e) => "image_url" === e.type) && !s5.userCanUse("vision")
-          ? (eE(
+        : state3.some((item) => "image_url" === item.type) &&
+            !chatRuntimeContext.userCanUse("vision")
+          ? (setText(
               CoreI18n._({
                 id: "tb6hYw",
               }),
             ),
-            aL(true),
+            setFlag7(true),
             setTimeout(() => {
-              rc(void 0, true, "after_vision_error");
+              callback10(void 0, true, "after_vision_error");
             }, 300),
             false)
-          : !(a_.length > 0) ||
-            !!s5.userCanUse("uploadDocuments") ||
-            (eE(
+          : !(state3.length > 0) ||
+            !!chatRuntimeContext.userCanUse("uploadDocuments") ||
+            (setText(
               CoreI18n._({
                 id: "k39Ghd",
               }),
             ),
-            aL(true),
+            setFlag7(true),
             setTimeout(() => {
-              rc(void 0, true, "after_upload_documents_error");
+              callback10(void 0, true, "after_upload_documents_error");
             }, 300),
             false),
-    l4 = (e) => {
-      if (!e || -1 === e.indexOf("\n----\n"))
+    callback36 = (text5) => {
+      if (!text5 || -1 === text5.indexOf("\n----\n"))
         return {
-          content: e,
+          content: text5,
           queueItems: [],
         };
-      let t = e.split("\n----\n"),
-        s = t
+      let parts = text5.split("\n----\n"),
+        mapped = parts
           .slice(1)
-          .filter((e) => e.trim())
-          .map((e) => ({
-            content: e.trim(),
+          .filter((item) => item.trim())
+          .map((item) => ({
+            content: item.trim(),
           }));
       return {
-        content: t[0].trim(),
-        queueItems: s,
+        content: parts[0].trim(),
+        queueItems: mapped,
       };
     },
-    l3 = async ({
-      edittingIndex: e,
-      content: t,
+    callback37 = async ({
+      edittingIndex: edittingIndex2,
+      content: content2,
       attachmentFiles = [],
       regenerate = false,
     }) => {
-      let n,
-        i = [...messages],
-        r = i[e];
-      if ("assistant" === r.role && Array.isArray(r.content))
-        n = replaceFirstTextPart(r.content, t);
+      let replaceFirstTextPartResult,
+        items = [...messages],
+        item = items[edittingIndex2];
+      if ("assistant" === item.role && Array.isArray(item.content))
+        replaceFirstTextPartResult = replaceFirstTextPart(
+          item.content,
+          content2,
+        );
       else {
-        let e = [],
-          a = attachmentFiles.map((t) => {
-            let s = r.content?.find?.(
-              (e) => e === t || (t.id && e.id === t.id),
+        let items2 = [],
+          mapped = attachmentFiles.map((attachmentFile) => {
+            let found = item.content?.find?.(
+              (value6) =>
+                value6 === attachmentFile ||
+                (attachmentFile.id && value6.id === attachmentFile.id),
             );
-            if (s) return s.type === ATTACHMENT_REF_TYPE ? s : t;
-            let a = createMessageBlock({
-              block: t,
+            if (found)
+              return found.type === ATTACHMENT_REF_TYPE
+                ? found
+                : attachmentFile;
+            let messageBlock = createMessageBlock({
+              block: attachmentFile,
               source: {
                 kind: BLOCK_SOURCE.USER_UPLOAD,
               },
             });
-            e.push(a);
-            return toAttachmentReference(a);
+            items2.push(messageBlock);
+            return toAttachmentReference(messageBlock);
           });
-        await chatController.saveAttachments(e);
-        n = a.length
+        await chatController.saveAttachments(items2);
+        replaceFirstTextPartResult = mapped.length
           ? [
               {
                 type: "text",
-                text: t,
+                text: content2,
               },
-              ...a,
+              ...mapped,
             ]
-          : t;
+          : content2;
       }
-      if (regenerate && "user" === r.role)
-        oc({
-          index: e,
-          updatedContent: n,
+      if (regenerate && "user" === item.role)
+        callback44({
+          index: edittingIndex2,
+          updatedContent: replaceFirstTextPartResult,
         });
       else {
-        i[e].content = n;
-        i[e].updatedAt = new Date();
-        e4(i);
+        items[edittingIndex2].content = replaceFirstTextPartResult;
+        items[edittingIndex2].updatedAt = new Date();
+        callback(items);
       }
       setEdittingIndex(-1);
-      rt("");
-      aO([]);
+      handleMessageContentUpdate("");
+      setState3([]);
     },
-    l6 = async () => {
-      let e;
+    callback38 = async () => {
+      let options2;
       if (
-        az.current ||
-        (!content && !a_.length) ||
-        !l1({
+        ref2.current ||
+        (!content && !state3.length) ||
+        !callback33({
           allowPendingAttachments: true,
         }) ||
-        !l5() ||
-        (loading && !lF)
+        !callback35() ||
+        (loading && !value32)
       )
         return;
-      if (aA.size || nT.current.pendingAttachmentSet.size) {
-        az.current = true;
+      if (state4.size || ref4.current.pendingAttachmentSet.size) {
+        ref2.current = true;
         setInert(true);
-        np && rM();
+        matches4 && handleClose();
         return;
       }
       if (edittingIndex > -1)
-        return void l3({
+        return void callback37({
           edittingIndex,
           content,
-          attachmentFiles: a_,
+          attachmentFiles: state3,
           regenerate: true,
         });
-      let t = [],
-        s = content,
-        a = a_.map((e) =>
+      let items = [],
+        text5 = content,
+        mapped = state3.map((item) =>
           createMessageBlock({
-            block: e,
+            block: item,
             source: {
               kind: BLOCK_SOURCE.USER_UPLOAD,
             },
           }),
         ),
-        n = a.map(toAttachmentReference),
-        i = l4(content);
-      if (a6 && i.queueItems.length) {
-        t = i.queueItems.map((e) => ({
+        mapped2 = mapped.map(toAttachmentReference),
+        callback36Result = callback36(content);
+      if (flag11 && callback36Result.queueItems.length) {
+        items = callback36Result.queueItems.map((queueItem) => ({
           content: [
             {
               type: "text",
-              text: e.content,
+              text: queueItem.content,
             },
           ],
           role: "user",
         }));
-        e = {
+        options2 = {
           role: "user",
           content: [
             {
               type: "text",
-              text: i.content,
+              text: callback36Result.content,
             },
-            ...n,
+            ...mapped2,
           ],
         };
-        s = i.content;
+        text5 = callback36Result.content;
       } else
-        e = {
+        options2 = {
           role: "user",
           content: [
             {
               type: "text",
               text: content,
             },
-            ...n,
+            ...mapped2,
           ],
         };
-      let r = s.match(/@\[([^\]]+)\]/)?.[1],
-        l = r ? lP(r) : character;
-      l &&
-        (e.inlineCharacterInfo = {
-          id: l.id,
-          title: l.title,
+      let value6 = text5.match(/@\[([^\]]+)\]/)?.[1],
+        callback22Result = value6 ? callback22(value6) : character;
+      callback22Result &&
+        (options2.inlineCharacterInfo = {
+          id: callback22Result.id,
+          title: callback22Result.title,
         });
-      l9(e, {
-        queuedMessages: t,
-        attachments: a,
+      appendReplyAndSubmit(options2, {
+        queuedMessages: items,
+        attachments: mapped,
       });
-      np && rM();
-      rt("");
-      aO([]);
+      matches4 && handleClose();
+      handleMessageContentUpdate("");
+      setState3([]);
       setShowFirstMsgTooltip?.(false);
       trackVercelEvent("send-message");
-      l && trackVercelEvent("inline-agent-message-sent");
+      callback22Result && trackVercelEvent("inline-agent-message-sent");
       enableBackgroundMode && trackVercelEvent("background_mode_message_sent");
     },
-    l7 = React.useEffectEvent(() => {
-      if (az.current && !nT.current.pendingAttachmentSet.size) {
-        aF();
-        l6();
+    callback39 = React.useEffectEvent(() => {
+      if (ref2.current && !ref4.current.pendingAttachmentSet.size) {
+        callback5();
+        callback38();
       }
     });
   React.useEffect(() => {
-    inert && 0 === aA.size && l7();
-  }, [inert, aA.size]);
-  let l9 = async (e, { queuedMessages, attachments } = {}) => {
-      let n;
+    inert && 0 === state4.size && callback39();
+  }, [inert, state4.size]);
+  let appendReplyAndSubmit = async (
+      text5,
+      { queuedMessages, attachments } = {},
+    ) => {
+      let list;
       if (!persisted) {
         setPersisted(true);
         if (isTemporaryChat) await onTemporaryChatStarted(chatID);
         else {
-          re();
-          eH(chatID);
+          callback9();
+          setState(chatID);
           await onNewChatPersisted({
             id: chatID,
             model: fallbackModel,
-            modelInfo: Lodash.default.pick(t_, ["title", "id", "iconUrl"]),
+            modelInfo: Lodash.default.pick(modelInfo, [
+              "title",
+              "id",
+              "iconUrl",
+            ]),
             character: fallbackCharacter
               ? Lodash.default.pick(fallbackCharacter, [
                   "id",
@@ -2540,7 +2715,7 @@ export function ChatComposer({
                   "avatarURL",
                 ])
               : null,
-            chatParams: ly,
+            chatParams: value26,
             selectedMultimodelIDs,
             messages: [],
             createdAt: new Date(),
@@ -2550,221 +2725,236 @@ export function ChatComposer({
         }
       }
       await chatController.saveAttachments(attachments);
-      let l = pickOutputSettings(ly) || {},
-        o = (e) => ({
-          ...e,
-          outputSettings: l,
+      let pickOutputSettingsResult = pickOutputSettings(value26) || {},
+        callback6 = (value6) => ({
+          ...value6,
+          outputSettings: pickOutputSettingsResult,
         }),
-        d = o({
-          ...("string" == typeof e
+        callback6Result = callback6({
+          ...("string" == typeof text5
             ? {
                 role: "user",
-                content: e,
+                content: text5,
               }
-            : e),
+            : text5),
           uuid: uuidv4(),
           createdAt: new Date(),
         });
-      queuedMessages = queuedMessages?.map(o);
-      let c = chatController.getMainChatGenerator();
-      if (c) {
-        if (c.canQueueDuringGeneration) {
-          [d, ...(queuedMessages || [])].forEach((e) => {
-            c.addToQueue(e);
+      queuedMessages = queuedMessages?.map(callback6);
+      let value14 = chatController.getMainChatGenerator();
+      if (value14) {
+        if (value14.canQueueDuringGeneration) {
+          [callback6Result, ...(queuedMessages || [])].forEach((item) => {
+            value14.addToQueue(item);
           });
           trackVercelEvent("queue-message");
         }
         return;
       }
-      let u = [...(persisted ? [] : lA()), ...messages];
-      lN();
-      if (rT) {
-        if (rD) {
-          let e = lY();
-          for (let t of (n = structuredClone([...u]))[n.length - 1].responses) {
-            if (e[t.id]) {
-              [d, ...(queuedMessages || [])].forEach((s) => {
-                e[t.id].addToQueue(s);
+      let items = [...(persisted ? [] : callback21()), ...messages];
+      callback19();
+      if (matches7) {
+        if (matches8) {
+          let callback30Result = callback30();
+          for (let item of (list = structuredClone([...items]))[list.length - 1]
+            .responses) {
+            if (callback30Result[item.id]) {
+              [callback6Result, ...(queuedMessages || [])].forEach((item2) => {
+                callback30Result[item.id].addToQueue(item2);
               });
               continue;
             }
-            t.messages = [
-              ...(t.messages || []),
+            item.messages = [
+              ...(item.messages || []),
               {
-                ...d,
+                ...callback6Result,
                 uuid: uuidv4(),
               },
             ];
           }
-        } else n = [...u, d];
-        e4(n);
-        lJ(n, {
+        } else list = [...items, callback6Result];
+        callback(list);
+        callback31(list, {
           queuedMessages,
         });
       } else {
-        e4((n = [...u, d]));
-        lX(n, {
+        callback((list = [...items, callback6Result]));
+        callback32(list, {
           queuedMessages,
         });
       }
-      !chatTitle && automaticTitle && oe(n);
-      if (rD) rh();
+      !chatTitle && automaticTitle && callback40(list);
+      if (matches8) callback13();
       else {
-        var m;
-        m = n;
+        var list2;
+        list2 = list;
         setTimeout(() => {
-          let e = m[m.length - 1]?.role;
-          ("user" !== e && streaming3) ||
-            ((e = "end", t) => {
-              let s = document.querySelectorAll(".response-block"),
-                a = s[s.length - 1];
-              rc(
+          let role = list2[list2.length - 1]?.role;
+          ("user" !== role && streaming3) ||
+            ((value6 = "end", value15) => {
+              let elements = document.querySelectorAll(".response-block"),
+                element = elements[elements.length - 1];
+              callback10(
                 Math.max(
-                  a?.offsetTop - 100 + ("end" === e ? a?.offsetHeight : 0),
+                  element?.offsetTop -
+                    100 +
+                    ("end" === value6 ? element?.offsetHeight : 0),
                   0,
                 ),
                 true,
-                t,
+                value15,
               );
             })(
-              "user" === e ? "end" : "beginning",
-              "after_non_streaming_message_" + e,
+              "user" === role ? "end" : "beginning",
+              "after_non_streaming_message_" + role,
             );
-          rL();
+          callback17();
         }, 200);
       }
     },
-    oe = React.useCallback(
-      async (e) => {
-        let t = resolveStoredLocale() || "en",
-          s = SupportedLocaleCatalog.find((e) => e.locale === t),
-          a = titleGenerationSettings?.prompt,
-          n = !!a && a !== chatTitlePrompt,
-          i = metadata?.chatTitleGenerationPrompt || (n ? a : ""),
-          r = i || !s ? "" : `Answer in ${s.name}`;
-        chatController.updateCreateGenerator(lB);
+    callback40 = React.useCallback(
+      async (value6) => {
+        let storedLocale = resolveStoredLocale() || "en",
+          found = SupportedLocaleCatalog.find(
+            (item) => item.locale === storedLocale,
+          ),
+          prompt = titleGenerationSettings?.prompt,
+          isMissing4 = !!prompt && prompt !== chatTitlePrompt,
+          chatTitleGenerationPrompt =
+            metadata?.chatTitleGenerationPrompt || (isMissing4 ? prompt : ""),
+          text5 =
+            chatTitleGenerationPrompt || !found
+              ? ""
+              : `Answer in ${found.name}`;
+        chatController.updateCreateGenerator(callback23);
         return await chatController.generateChatTitle({
-          messages: e,
-          modelID: lO.id,
-          prompt: [i || chatTitlePrompt, r].join("\n"),
+          messages: value6,
+          modelID: value28.id,
+          prompt: [chatTitleGenerationPrompt || chatTitlePrompt, text5].join(
+            "\n",
+          ),
         });
       },
-      [chatController, lO, metadata, titleGenerationSettings, lB],
+      [chatController, value28, metadata, titleGenerationSettings, callback23],
     ),
-    ot = () => {
+    callback41 = () => {
       setTimeout(() => {
-        let e = document.querySelectorAll(".tts-play-button");
-        if (!e.length) return;
-        let t = e[e.length - 1];
-        t && t.click();
+        let elements = document.querySelectorAll(".tts-play-button");
+        if (!elements.length) return;
+        let element = elements[elements.length - 1];
+        element && element.click();
       }, 200);
     },
     os = async () => {
-      rp(null);
+      callback15(null);
     },
-    oa = async () => {
-      l1() &&
+    handleRegenerate = async () => {
+      callback33() &&
         0 !== messages.length &&
-        oc({
+        callback44({
           index: messages.length - 1,
         });
     };
   React.useEffect(() => {
     setTimeout(() => {
-      lk();
+      callback18();
     }, 0);
   }, [messages]);
-  let on = () => {
-      if (!az.current) {
-        rt("");
-        aO([]);
+  let helper4 = () => {
+      if (!ref2.current) {
+        handleMessageContentUpdate("");
+        setState3([]);
         setEdittingIndex(-1);
       }
     },
-    oi = async () => {
+    helper5 = async () => {
       try {
         chatController.stopAllGenerators();
       } catch (error) {}
       chatController.setLoading(false);
     },
-    or = React.useCallback(() => {
+    value34 = React.useCallback(() => {
       chatController.clearContext();
       setSkippedMessagesCount(0);
-      rh();
-      lN();
+      callback13();
+      callback19();
       setTimeout(() => {
-        rL();
+        callback17();
       }, 200);
-    }, [chatController, rL, lN, rh]),
-    ol = (e) => {
+    }, [chatController, callback17, callback19, callback13]),
+    callback42 = (value6) => {
       let {
-        content: t,
+        content: content2,
         promptStart,
         promptEnd,
       } = (function ({ draft, prompt, selectionStart, selectionEnd }) {
-        let n = draft || "",
-          i = prompt || "",
-          r = "/" === n.trim();
-        if (!n.trim() || r)
+        let text5 = draft || "",
+          list = prompt || "",
+          matches10 = "/" === text5.trim();
+        if (!text5.trim() || matches10)
           return {
-            content: i,
+            content: list,
             promptStart: 0,
-            promptEnd: i.length,
+            promptEnd: list.length,
           };
-        let l = n.length,
-          o = (e) => Number.isInteger(e) && e >= 0 && e <= l,
-          d = o(selectionStart) ? selectionStart : l,
-          c = o(selectionEnd) && selectionEnd >= d ? selectionEnd : d,
-          u = n.slice(0, d),
-          m = n.slice(c),
-          h = u && !/\s$/.test(u) ? "\n\n" : "",
-          x = m && !/^\s/.test(m) ? "\n\n" : "",
-          p = u.length + h.length,
-          f = p + i.length;
+        let length = text5.length,
+          callback6 = (value14) =>
+            Number.isInteger(value14) && value14 >= 0 && value14 <= length,
+          value15 = callback6(selectionStart) ? selectionStart : length,
+          value16 =
+            callback6(selectionEnd) && selectionEnd >= value15
+              ? selectionEnd
+              : value15,
+          sliced = text5.slice(0, value15),
+          sliced2 = text5.slice(value16),
+          list2 = sliced && !/\s$/.test(sliced) ? "\n\n" : "",
+          text7 = sliced2 && !/^\s/.test(sliced2) ? "\n\n" : "",
+          amount = sliced.length + list2.length,
+          amount2 = amount + list.length;
         return {
-          content: u + h + i + x + m,
-          promptStart: p,
-          promptEnd: f,
+          content: sliced + list2 + list + text7 + sliced2,
+          promptStart: amount,
+          promptEnd: amount2,
         };
       })({
         draft: content,
-        prompt: e.prompt,
-        selectionStart: rw.current?.selectionStart,
-        selectionEnd: rw.current?.selectionEnd,
+        prompt: value6.prompt,
+        selectionStart: ref6.current?.selectionStart,
+        selectionEnd: ref6.current?.selectionEnd,
       });
-      rt(t);
+      handleMessageContentUpdate(content2);
       setTimeout(() => {
-        rL(true);
-        oo({
+        callback17(true);
+        callback43({
           promptRange: {
             start: promptStart,
             end: promptEnd,
           },
-        }) || rw.current?.setSelectionRange(promptEnd, promptEnd);
+        }) || ref6.current?.setSelectionRange(promptEnd, promptEnd);
       }, 600);
     },
-    oo = ({ promptRange } = {}) => {
-      let t = rw.current?.value || "",
-        s = promptRange
+    callback43 = ({ promptRange } = {}) => {
+      let value6 = ref6.current?.value || "",
+        start = promptRange
           ? promptRange.start
-          : (rw.current?.selectionStart || 0) + 1,
-        a = promptRange ? promptRange.end : t.length,
-        n = t.indexOf("{{", s),
-        i = -1 === n ? -1 : t.indexOf("}}", n);
+          : (ref6.current?.selectionStart || 0) + 1,
+        end = promptRange ? promptRange.end : value6.length,
+        index = value6.indexOf("{{", start),
+        value14 = -1 === index ? -1 : value6.indexOf("}}", index);
       return (
-        -1 !== n &&
-        -1 !== i &&
-        i + 2 <= a &&
-        (rw.current.setSelectionRange(n, i + 2, "forward"), true)
+        -1 !== index &&
+        -1 !== value14 &&
+        value14 + 2 <= end &&
+        (ref6.current.setSelectionRange(index, value14 + 2, "forward"), true)
       );
     },
-    od = React.useCallback(
-      (e) => {
-        chatController.deleteMessageByUUID(e);
+    value35 = React.useCallback(
+      (value6) => {
+        chatController.deleteMessageByUUID(value6);
       },
       [chatController],
     ),
-    oc = React.useCallback(
+    callback44 = React.useCallback(
       ({ index, updatedContent }) => {
         if (loading)
           return void toast.error(
@@ -2772,99 +2962,109 @@ export function ChatComposer({
               id: "wNB7kz",
             }),
           );
-        let s = messages.slice(0, index + 1),
-          a = s[index],
-          n = !!("tool" === a.role || a.tool_calls?.length),
-          i = (e) =>
+        let sliced = messages.slice(0, index + 1),
+          slicedEntry = sliced[index],
+          isMissing4 = !!(
+            "tool" === slicedEntry.role || slicedEntry.tool_calls?.length
+          ),
+          callback6 = (value6) =>
             !!(
-              "tm_multi_responses" === e.type &&
-              e.responses.some((e) => e.messages.find((e) => "user" === e.role))
+              "tm_multi_responses" === value6.type &&
+              value6.responses.some((response2) =>
+                response2.messages.find((message) => "user" === message.role),
+              )
             ) ||
-            (n ? "user" === e.role || "tool" === e.role : "user" === e.role);
-        for (; s.length > 0; ) {
-          if (!i(s[s.length - 1])) {
-            s.pop();
+            (isMissing4
+              ? "user" === value6.role || "tool" === value6.role
+              : "user" === value6.role);
+        for (; sliced.length > 0; ) {
+          if (!callback6(sliced[sliced.length - 1])) {
+            sliced.pop();
             continue;
           }
           break;
         }
-        if (0 === s.length)
+        if (0 === sliced.length)
           return void toast.error(
             CoreI18n._({
               id: "b4ICwD",
             }),
           );
-        let r = s.length - 1,
-          l = structuredClone(s.pop());
-        if ("tm_multi_responses" === l.type)
-          for (let e of l.responses)
-            for (; e.messages.length > 0; ) {
-              if (!i(e.messages[e.messages.length - 1])) {
-                e.messages.pop();
+        let amount = sliced.length - 1,
+          structuredCloneResult = structuredClone(sliced.pop());
+        if ("tm_multi_responses" === structuredCloneResult.type)
+          for (let item of structuredCloneResult.responses)
+            for (; item.messages.length > 0; ) {
+              if (!callback6(item.messages[item.messages.length - 1])) {
+                item.messages.pop();
                 continue;
               }
               break;
             }
         if (
-          "user" !== l.role &&
-          "tool" !== l.role &&
-          "tm_multi_responses" !== l.type
+          "user" !== structuredCloneResult.role &&
+          "tool" !== structuredCloneResult.role &&
+          "tm_multi_responses" !== structuredCloneResult.type
         )
           return void toast.error(
             CoreI18n._({
               id: "pYWUg-",
             }),
           );
-        let o = messages.slice(r + 1),
-          d = [
-            ...s,
+        let sliced2 = messages.slice(amount + 1),
+          items = [
+            ...sliced,
             {
-              ...l,
+              ...structuredCloneResult,
               updatedAt: new Date(),
               ...(updatedContent
                 ? {
                     content: updatedContent,
                   }
                 : {}),
-              ...(updatedContent && "user" === l.role
+              ...(updatedContent && "user" === structuredCloneResult.role
                 ? {
-                    outputSettings: pickOutputSettings(ly) || {},
+                    outputSettings: pickOutputSettings(value26) || {},
                   }
                 : {}),
-              ...(o.length
+              ...(sliced2.length
                 ? {
                     createdAt: new Date(),
                     threads: [
-                      ...(l.threads || []),
+                      ...(structuredCloneResult.threads || []),
                       {
-                        messages: o,
-                        createdAt: l.createdAt,
-                        userMessageContent: l.content,
-                        userMessageOutputSettings: l.outputSettings ?? null,
+                        messages: sliced2,
+                        createdAt: structuredCloneResult.createdAt,
+                        userMessageContent: structuredCloneResult.content,
+                        userMessageOutputSettings:
+                          structuredCloneResult.outputSettings ?? null,
                       },
                     ].sort(
-                      (e, t) => new Date(e.createdAt) - new Date(t.createdAt),
+                      (left, right) =>
+                        new Date(left.createdAt) - new Date(right.createdAt),
                     ),
                   }
                 : {}),
             },
           ];
-        e4(d);
-        rT ? lJ(d) : lX(d);
+        callback(items);
+        matches7 ? callback31(items) : callback32(items);
       },
-      [lX, rT, lJ, messages, loading, e4, ly],
+      [callback32, matches7, callback31, messages, loading, callback, value26],
     ),
-    ou = React.useCallback(
-      (e) => {
-        let t = messages.findIndex((t) => t.uuid === e.uuid);
-        -1 !== t &&
-          oc({
-            index: t,
+    value36 = React.useCallback(
+      (value6) => {
+        let index = messages.findIndex(
+          (message) => message.uuid === value6.uuid,
+        );
+        -1 !== index &&
+          callback44({
+            index: index,
           });
       },
-      [oc, messages],
+      [callback44, messages],
     ),
-    om = React.useCallback(
+    value37 = React.useCallback(
       ({ messageUUID, exclude }) => {
         chatController.excludeMessagesFromContext({
           messageUUIDs: [messageUUID],
@@ -2873,275 +3073,292 @@ export function ChatComposer({
       },
       [chatController],
     ),
-    oh = React.useCallback(
+    value38 = React.useCallback(
       ({ message, threadIndex }) => {
-        e4((s) => {
-          let a = s.findIndex((t) => t.uuid === message.uuid),
-            n = s[a];
-          if (!n?.threads?.length) return s;
-          let i = n.threads[threadIndex];
-          if (!i) return s;
-          let r = s.slice(a + 1),
-            l = s.slice(0, a),
-            o =
-              "userMessageOutputSettings" in i
-                ? i.userMessageOutputSettings
-                : n.outputSettings;
+        callback((items) => {
+          let index = items.findIndex((item) => item.uuid === message.uuid),
+            item2 = items[index];
+          if (!item2?.threads?.length) return items;
+          let value6 = item2.threads[threadIndex];
+          if (!value6) return items;
+          let sliced = items.slice(index + 1),
+            sliced2 = items.slice(0, index),
+            userMessageOutputSettings =
+              "userMessageOutputSettings" in value6
+                ? value6.userMessageOutputSettings
+                : item2.outputSettings;
           return [
-            ...l,
+            ...sliced2,
             {
-              ...Lodash.default.omit(n, "outputSettings"),
-              ...(o
+              ...Lodash.default.omit(item2, "outputSettings"),
+              ...(userMessageOutputSettings
                 ? {
-                    outputSettings: o,
+                    outputSettings: userMessageOutputSettings,
                   }
                 : {}),
               updatedAt: new Date(),
-              createdAt: i.createdAt,
-              content: i.userMessageContent || n.content,
+              createdAt: value6.createdAt,
+              content: value6.userMessageContent || item2.content,
               threads: [
-                ...n.threads.filter((e, s) => s !== threadIndex),
+                ...item2.threads.filter(
+                  (thread, index2) => index2 !== threadIndex,
+                ),
                 {
-                  messages: r,
-                  createdAt: n.createdAt,
-                  userMessageContent: n.content,
-                  userMessageOutputSettings: n.outputSettings ?? null,
+                  messages: sliced,
+                  createdAt: item2.createdAt,
+                  userMessageContent: item2.content,
+                  userMessageOutputSettings: item2.outputSettings ?? null,
                 },
-              ].sort((e, t) => new Date(e.createdAt) - new Date(t.createdAt)),
+              ].sort(
+                (left, right) =>
+                  new Date(left.createdAt) - new Date(right.createdAt),
+              ),
             },
-            ...i.messages,
+            ...value6.messages,
           ];
         });
       },
-      [e4],
+      [callback],
     ),
-    op = React.useCallback(
-      (e) => {
-        az.current ||
-          e4((t) => {
-            let s = t[e];
-            s &&
+    callback45 = React.useCallback(
+      (edittingIndex2) => {
+        ref2.current ||
+          callback((value6) => {
+            let value6Entry = value6[edittingIndex2];
+            value6Entry &&
               setTimeout(() => {
-                if (!az.current) {
-                  setEdittingIndex(e);
-                  aO([]);
-                  if ("system" === s.role && s.originalContent)
-                    setContent(s.originalContent);
-                  else if ("string" == typeof s.content) setContent(s.content);
+                if (!ref2.current) {
+                  setEdittingIndex(edittingIndex2);
+                  setState3([]);
+                  if (
+                    "system" === value6Entry.role &&
+                    value6Entry.originalContent
+                  )
+                    setContent(value6Entry.originalContent);
+                  else if ("string" == typeof value6Entry.content)
+                    setContent(value6Entry.content);
                   else {
                     setContent(
-                      s.content?.find?.((e) => "text" === e.type)?.text || "",
+                      value6Entry.content?.find?.(
+                        (value14) => "text" === value14.type,
+                      )?.text || "",
                     );
-                    "assistant" !== s.role &&
-                      aO(
+                    "assistant" !== value6Entry.role &&
+                      setState3(
                         handleContentAttachments({
-                          content: s.content,
+                          content: value6Entry.content,
                           attachments: attachmentRegistry,
-                        })?.filter?.((e) => "text" !== e.type) || [],
+                        })?.filter?.((value14) => "text" !== value14.type) ||
+                          [],
                       );
                   }
-                  rL(true);
-                  rw.current?.setSelectionRange(
-                    rw.current?.value?.length || 0,
-                    rw.current?.value?.length || 0,
+                  callback17(true);
+                  ref6.current?.setSelectionRange(
+                    ref6.current?.value?.length || 0,
+                    ref6.current?.value?.length || 0,
                   );
                 }
               }, 200);
-            return t;
+            return value6;
           });
       },
-      [attachmentRegistry, rL, e4],
+      [attachmentRegistry, callback17, callback],
     ),
-    dn = React.useCallback(() => {
-      op(messages.findIndex((e) => "user" === e.role));
-      rm();
-    }, [messages, op, rm]),
-    di = React.useCallback(
-      (e) => {
-        onOpenPluginsSetings(e);
+    value39 = React.useCallback(() => {
+      callback45(messages.findIndex((message) => "user" === message.role));
+      callback12();
+    }, [messages, callback45, callback12]),
+    handlePluginClick = React.useCallback(
+      (value6) => {
+        onOpenPluginsSetings(value6);
       },
       [onOpenPluginsSetings],
     ),
-    dr = React.useCallback(({ toolCall, message }) => {
-      is({
+    value40 = React.useCallback(({ toolCall, message }) => {
+      setIsOpen5({
         toolCall,
         message,
       });
     }, []),
-    dl = React.useCallback((e) => {
-      setResponse(e);
+    value41 = React.useCallback((response2) => {
+      setResponse(response2);
     }, []),
-    dd = React.useMemo(
+    value42 = React.useMemo(
       () =>
         new Map(
           messages
-            .flatMap((e) =>
-              "tm_multi_responses" === e.type
-                ? e.responses.flatMap((e) => e.messages)
-                : e,
+            .flatMap((message) =>
+              "tm_multi_responses" === message.type
+                ? message.responses.flatMap((response2) => response2.messages)
+                : message,
             )
-            .filter((e) => "tool" === e.role && e.tool_call_id)
-            .map((e) => [e.tool_call_id, e]),
+            .filter((item) => "tool" === item.role && item.tool_call_id)
+            .map((item) => [item.tool_call_id, item]),
         ),
       [messages],
     ),
-    dc = React.useCallback((e) => dd.get(e?.id), [dd]),
-    du = React.useCallback(
-      (e) => {
-        e4((t) => {
-          let s = [...t];
-          if (t[e].isPinned) {
-            let t = {
-              ...s[e],
+    getToolResultMessage = React.useCallback(
+      (value6) => value42.get(value6?.id),
+      [value42],
+    ),
+    callback46 = React.useCallback(
+      (value6) => {
+        callback((items) => {
+          let items2 = [...items];
+          if (items[value6].isPinned) {
+            let options2 = {
+              ...items2[value6],
             };
-            delete t.isPinned;
-            s[e] = t;
+            delete options2.isPinned;
+            items2[value6] = options2;
           } else
-            s[e] = {
-              ...t[e],
+            items2[value6] = {
+              ...items[value6],
               isPinned: true,
             };
-          s.filter((e) => e.isPinned).length || ak(false);
-          return s;
+          items2.filter((item) => item.isPinned).length || setIsOpen3(false);
+          return items2;
         });
       },
-      [e4],
+      [callback],
     ),
-    dm = React.useCallback((e) => {
-      setSelectMode((t) => {
-        t
+    handleExit = React.useCallback((value6) => {
+      setSelectMode((previousSelectMode) => {
+        previousSelectMode
           ? setSelectedMessageUUIDs(new Set())
-          : e && setSelectedMessageUUIDs(new Set([e]));
-        return !t;
+          : value6 && setSelectedMessageUUIDs(new Set([value6]));
+        return !previousSelectMode;
       });
     }, []),
-    dh = React.useCallback(() => {
+    handleSelectAll = React.useCallback(() => {
       setSelectedMessageUUIDs(
-        new Set(messages.map((e) => e.uuid).filter(Boolean)),
+        new Set(messages.map((message) => message.uuid).filter(Boolean)),
       );
     }, [messages]),
     dx = React.useCallback(() => {
       setSelectedMessageUUIDs(new Set());
     }, []),
-    dp = React.useCallback(() => {
-      let e = new Set(messages.map((e) => e.uuid).filter(Boolean));
-      setSelectedMessageUUIDs((t) => {
-        let s = new Set();
-        e.forEach((e) => {
-          t.has(e) || s.add(e);
+    handleInvertSelections = React.useCallback(() => {
+      let set = new Set(
+        messages.map((message) => message.uuid).filter(Boolean),
+      );
+      setSelectedMessageUUIDs((previousSelectedMessageUUIDs) => {
+        let set2 = new Set();
+        set.forEach((item) => {
+          previousSelectedMessageUUIDs.has(item) || set2.add(item);
         });
-        return s;
+        return set2;
       });
     }, [messages]),
-    df = React.useCallback(() => {
-      let e = Array.from(selectedMessageUUIDs);
-      if (0 !== e.length) {
+    handleIncludeInContext = React.useCallback(() => {
+      let array = Array.from(selectedMessageUUIDs);
+      if (0 !== array.length) {
         chatController.excludeMessagesFromContext({
-          messageUUIDs: e,
+          messageUUIDs: array,
           exclude: false,
         });
         setSelectedMessageUUIDs(new Set());
-        dm();
+        handleExit();
       }
-    }, [selectedMessageUUIDs, chatController, dm]),
-    dg = React.useCallback(() => {
-      let e = Array.from(selectedMessageUUIDs);
-      if (0 !== e.length) {
+    }, [selectedMessageUUIDs, chatController, handleExit]),
+    handleExcludeFromContext = React.useCallback(() => {
+      let array = Array.from(selectedMessageUUIDs);
+      if (0 !== array.length) {
         chatController.excludeMessagesFromContext({
-          messageUUIDs: e,
+          messageUUIDs: array,
           exclude: true,
         });
         setSelectedMessageUUIDs(new Set());
-        dm();
+        handleExit();
       }
-    }, [selectedMessageUUIDs, chatController, dm]),
+    }, [selectedMessageUUIDs, chatController, handleExit]),
     db = React.useCallback(() => {
-      let e = Array.from(selectedMessageUUIDs);
-      if (0 !== e.length) {
-        chatController.deleteMessagesByUUIDs(e);
+      let array = Array.from(selectedMessageUUIDs);
+      if (0 !== array.length) {
+        chatController.deleteMessagesByUUIDs(array);
         setSelectedMessageUUIDs(new Set());
-        dm();
+        handleExit();
       }
-    }, [selectedMessageUUIDs, chatController, dm]),
-    dj = (e) => {
-      aO([...a_, ...e]);
-      rL();
+    }, [selectedMessageUUIDs, chatController, handleExit]),
+    helper6 = (items) => {
+      setState3([...state3, ...items]);
+      callback17();
     },
-    dv = () =>
+    callback47 = () =>
       (exampleChats?.length ? exampleChats : ExampleChatData.chats)
-        .map((e) => e.chatID)
+        .map((item) => item.chatID)
         .includes(chatID),
-    dw = React.useCallback(() => {
+    value43 = React.useCallback(() => {
       setTimeout(() => {
-        l2();
-        rL();
+        callback34();
+        callback17();
       }, 500);
-    }, [rL]),
+    }, [callback17]),
     dy = React.useMemo(
       () =>
         isChatFeatureEnabled("textToSpeech", chatFeatures) &&
         fallbackCharacter?.speechSettings?.speechSource !== "disabled",
       [chatFeatures, fallbackCharacter],
     ),
-    dk = async (e, t) => {
-      if (e?.type === "model") {
-        rf(e.id);
-        setSelectedMultimodelIDs([e.id]);
+    helper7 = async (value6, value14) => {
+      if (value6?.type === "model") {
+        callback16(value6.id);
+        setSelectedMultimodelIDs([value6.id]);
         setTimeout(() => {
-          rL();
+          callback17();
         }, 400);
         return;
       }
-      if (e?.action) {
-        "/" === content && rt("");
-        "open-prompt-library" === e.action
-          ? av(true)
-          : "open-ai-characters" === e.action
-            ? sX(true)
-            : "open-output-settings" === e.action
-              ? sr(true)
-              : "upload-files" === e.action
-                ? rr.current?.click()
-                : "voice-input" === e.action
-                  ? iy(true)
-                  : "open-editor" === e.action && ng();
+      if (value6?.action) {
+        "/" === content && handleMessageContentUpdate("");
+        "open-prompt-library" === value6.action
+          ? setFlag6(true)
+          : "open-ai-characters" === value6.action
+            ? setFlag4(true)
+            : "open-output-settings" === value6.action
+              ? setIsOpen(true)
+              : "upload-files" === value6.action
+                ? ref5.current?.click()
+                : "voice-input" === value6.action
+                  ? setFlag12(true)
+                  : "open-editor" === value6.action && callback7();
         return;
       }
-      "prompt" === e.type
-        ? ol(e)
-        : "character" === e.type
+      "prompt" === value6.type
+        ? callback42(value6)
+        : "character" === value6.type
           ? onNewChatRequested({
-              character: e,
+              character: value6,
             })
           : setTimeout(() => {
-              onChatSelected(e, {
-                search: t,
+              onChatSelected(value6, {
+                search: value14,
               });
             }, 100);
     },
-    dN = React.useCallback(
-      (e) => {
-        let t = messages[e];
-        t && _ViewlSRef.current?.scrollToMessageUUID(t.uuid);
+    callback48 = React.useCallback(
+      (value6) => {
+        let message = messages[value6];
+        message && _ViewlSRef.current?.scrollToMessageUUID(message.uuid);
       },
       [messages],
     ),
-    dC =
+    content3 =
       deltaMessage?.content ||
       deltaMessage?.reasoning_content ||
       deltaMessage?.function_call ||
       deltaMessage?.tool_calls,
-    d_ =
-      ((ey =
-        rE?.role === "assistant" &&
-        "length" === rE.finish &&
-        !getToolCallsFromMessage(rE)?.length),
-      (eN =
-        (ek = rE?.usage?.total_tokens) > 0 &&
-        t_.contextLength > 0 &&
-        ek < t_.contextLength),
-      !loading && !dC && ey && eN),
-    dO = React.useMemo(
+    value44 =
+      ((matches =
+        message2?.role === "assistant" &&
+        "length" === message2.finish &&
+        !getToolCallsFromMessage(message2)?.length),
+      (matches2 =
+        (total_tokens = message2?.usage?.total_tokens) > 0 &&
+        modelInfo.contextLength > 0 &&
+        total_tokens < modelInfo.contextLength),
+      !loading && !content3 && matches && matches2),
+    items6 = React.useMemo(
       () => [
         ...allPlugins,
         SEARCH_KB_PLUGIN,
@@ -3154,244 +3371,251 @@ export function ChatComposer({
       ],
       [allPlugins],
     ),
-    dS = React.useCallback(
-      (e) =>
-        dO.find((t) =>
-          Array.isArray(t.mcpDetails?.tools)
-            ? t.mcpDetails.tools.some((t) => t === e)
-            : t.id === e ||
-              getPluginFunctions(t).some((t) => t.openaiSpec?.name === e),
+    toolInfoLookup = React.useCallback(
+      (value6) =>
+        items6.find((item) =>
+          Array.isArray(item.mcpDetails?.tools)
+            ? item.mcpDetails.tools.some((tool) => tool === value6)
+            : item.id === value6 ||
+              getPluginFunctions(item).some(
+                (item2) => item2.openaiSpec?.name === value6,
+              ),
         ),
-      [dO],
+      [items6],
     ),
-    dL = React.useCallback(
-      (e) =>
-        e.pluginUUID
-          ? dO.find((t) => t.uuid === e.pluginUUID)
-          : e.function
-            ? dO.find((t) =>
-                Array.isArray(t.mcpDetails?.tools)
-                  ? t.mcpDetails.tools.some((t) => t === e.function.name)
-                  : !!getPluginFunctions(t).some(
-                      (t) => t.openaiSpec?.name === e.function.name,
-                    ) || t.id === e.function.name,
+    lookupPluginByCallParam = React.useCallback(
+      (value6) =>
+        value6.pluginUUID
+          ? items6.find((item) => item.uuid === value6.pluginUUID)
+          : value6.function
+            ? items6.find((item) =>
+                Array.isArray(item.mcpDetails?.tools)
+                  ? item.mcpDetails.tools.some(
+                      (tool) => tool === value6.function.name,
+                    )
+                  : !!getPluginFunctions(item).some(
+                      (item2) =>
+                        item2.openaiSpec?.name === value6.function.name,
+                    ) || item.id === value6.function.name,
               )
             : void 0,
-      [dO],
+      [items6],
     ),
-    dM = React.useCallback(
-      (e) => (
+    renderAvatar = React.useCallback(
+      (value6) => (
         <MessageUserAvatarButtonView
-          message={e}
+          message={value6}
           fallbackCharacter={fallbackCharacter}
           fallbackModel={fallbackModel}
-          fallbackAvatarURL={rB}
-          findCharacterByID={tc}
+          fallbackAvatarURL={value21}
+          findCharacterByID={findCharacterByID}
           getModelInfo={getModelInfo}
-          userProfilePicURL={st?.picURL}
-          lookupPluginByCallParam={dL}
+          userProfilePicURL={value10?.picURL}
+          lookupPluginByCallParam={lookupPluginByCallParam}
           onUserProfileClick={onUserProfileClick}
-          onCharacterAvatarClick={aQ}
+          onCharacterAvatarClick={setFlag10}
           onBotAvatarClick={setModel}
-          onPluginClick={di}
+          onPluginClick={handlePluginClick}
         />
       ),
       [
         fallbackCharacter,
         fallbackModel,
-        rB,
-        tc,
+        value21,
+        findCharacterByID,
         getModelInfo,
-        st?.picURL,
-        dL,
+        value10?.picURL,
+        lookupPluginByCallParam,
         onUserProfileClick,
-        aQ,
+        setFlag10,
         setModel,
-        di,
+        handlePluginClick,
       ],
     ),
-    dI = (e, t) => ({
-      ...e,
+    callback49 = (value6, value14) => ({
+      ...value6,
       role: "assistant",
-      primaryResponseID: t.id,
-      model: t?.model,
-      usage: (t?.messages || []).slice(-1)?.[0]?.usage,
+      primaryResponseID: value14.id,
+      model: value14?.model,
+      usage: (value14?.messages || []).slice(-1)?.[0]?.usage,
     }),
-    dA = React.useCallback(
+    value45 = React.useCallback(
       ({ messageUUID, responseID }) => {
-        e4((s) =>
-          s.map((s) => {
-            if (s.uuid === messageUUID)
+        callback((items) =>
+          items.map((item) => {
+            if (item.uuid === messageUUID)
               if (!responseID)
                 return {
-                  ...s,
+                  ...item,
                   primaryResponseID: null,
                 };
               else {
-                let e = s.responses.find((e) => e.id === responseID);
-                return dI(s, e);
+                let found = item.responses.find(
+                  (response2) => response2.id === responseID,
+                );
+                return callback49(item, found);
               }
-            return s;
+            return item;
           }),
         );
       },
-      [e4],
+      [callback],
     ),
-    dP = React.useCallback(
+    value46 = React.useCallback(
       ({ messageUUID, modelID, finalizePrompt }) => {
-        let n = finalizePrompt?.trim() || ap,
-          i = {
+        let trimmed2 = finalizePrompt?.trim() || trimmed,
+          result = {
             id: uuidv4(),
             model: modelID,
             messages: [],
             combined: true,
-            finalizePrompt: n,
+            finalizePrompt: trimmed2,
           };
         chatController.setLoading(true);
-        e4((t) =>
-          t.map((t) =>
-            t.uuid === messageUUID
-              ? dI(
+        callback((items) =>
+          items.map((item) =>
+            item.uuid === messageUUID
+              ? callback49(
                   {
-                    ...t,
-                    responses: [i, ...(t.responses || [])],
-                    primaryResponseID: i.id,
+                    ...item,
+                    responses: [result, ...(item.responses || [])],
+                    primaryResponseID: result.id,
                   },
-                  i,
+                  result,
                 )
-              : t,
+              : item,
           ),
         );
-        let r = lq({
-            modelID: i.model,
+        let callback24Result = callback24({
+            modelID: result.model,
           }),
-          l = lB({
+          callback23Result = callback23({
             metadata: {
               type: "GEN_MULTI_RESPONSE",
-              responseID: i.id,
+              responseID: result.id,
               messageUUID,
             },
-            customSystemPrompt: r.systemMessage,
+            customSystemPrompt: callback24Result.systemMessage,
           });
         chatController.setMultiResponseGenerator({
-          generator: l,
-          responseID: i.id,
+          generator: callback23Result,
+          responseID: result.id,
           messageUUID,
-          getErrorMessage: lH,
+          getErrorMessage: callback26,
         });
-        let o = handleMessagesMessageUUID({
+        let handleMessagesMessageUUIDResult = handleMessagesMessageUUID({
           messages,
           messageUUID,
-          finalizePrompt: n,
+          finalizePrompt: trimmed2,
         });
-        l.run({
-          model: i.model,
+        callback23Result.run({
+          model: result.model,
           agentID: fallbackCharacter?.id,
-          pluginUUIDs: lb.map((e) => e.uuid),
-          generationParams: r,
-          historyMessages: o,
+          pluginUUIDs: items5.map((item) => item.uuid),
+          generationParams: callback24Result,
+          historyMessages: handleMessagesMessageUUIDResult,
           contextVariables: {
             chatID,
           },
-          project: e8,
-          userProfile: st,
-          memorySettings: i8,
+          project: currentFolder,
+          userProfile: value10,
+          memorySettings: value20,
           enableEnhancedRendering: enhancedRendering,
         });
-        return i;
+        return result;
       },
       [
-        lb,
+        items5,
         chatController,
-        lB,
+        callback23,
         fallbackCharacter,
-        e8,
-        st,
-        lq,
-        lH,
-        ap,
+        currentFolder,
+        value10,
+        callback24,
+        callback26,
+        trimmed,
         chatID,
         messages,
-        e4,
-        i8,
+        callback,
+        value20,
         enhancedRendering,
       ],
     ),
-    dE = React.useCallback(
+    value47 = React.useCallback(
       ({ messageUUID, modelID }) => {
-        let a = {
+        let result = {
           id: uuidv4(),
           model: modelID,
           messages: [],
         };
         chatController.setLoading(true);
-        e4((t) =>
-          t.map((t) =>
-            t.uuid === messageUUID
+        callback((items) =>
+          items.map((item) =>
+            item.uuid === messageUUID
               ? {
-                  ...t,
-                  responses: [...(t.responses || []), a],
+                  ...item,
+                  responses: [...(item.responses || []), result],
                 }
-              : t,
+              : item,
           ),
         );
-        let n = lq({
-            modelID: a.model,
+        let callback24Result = callback24({
+            modelID: result.model,
           }),
-          i = lB({
+          callback23Result = callback23({
             metadata: {
               type: "GEN_MULTI_RESPONSE",
-              responseID: a.id,
+              responseID: result.id,
               messageUUID,
             },
-            customSystemPrompt: n.systemMessage,
+            customSystemPrompt: callback24Result.systemMessage,
           });
         chatController.setMultiResponseGenerator({
-          generator: i,
-          responseID: a.id,
+          generator: callback23Result,
+          responseID: result.id,
           messageUUID,
-          getErrorMessage: lH,
+          getErrorMessage: callback26,
         });
-        let r = [];
-        for (let t of messages) {
-          if (t.uuid === messageUUID) break;
-          r.push(t);
+        let items2 = [];
+        for (let message of messages) {
+          if (message.uuid === messageUUID) break;
+          items2.push(message);
         }
-        i.run({
-          model: a.model,
+        callback23Result.run({
+          model: result.model,
           agentID: fallbackCharacter?.id,
-          pluginUUIDs: lb.map((e) => e.uuid),
-          generationParams: n,
-          historyMessages: r,
+          pluginUUIDs: items5.map((item) => item.uuid),
+          generationParams: callback24Result,
+          historyMessages: items2,
           contextVariables: {
             chatID,
           },
-          project: e8,
-          userProfile: st,
-          memorySettings: i8,
+          project: currentFolder,
+          userProfile: value10,
+          memorySettings: value20,
           enableEnhancedRendering: enhancedRendering,
         });
-        return a;
+        return result;
       },
       [
-        lb,
+        items5,
         chatController,
-        lB,
+        callback23,
         fallbackCharacter,
-        e8,
-        st,
-        lq,
-        lH,
+        currentFolder,
+        value10,
+        callback24,
+        callback26,
         chatID,
         messages,
-        e4,
-        i8,
+        callback,
+        value20,
         enhancedRendering,
       ],
     ),
-    dT = React.useCallback(
+    value48 = React.useCallback(
       ({ messageUUID, responseID, replyContent }) => {
-        let n =
+        let items =
           "string" == typeof replyContent
             ? [
                 {
@@ -3402,163 +3626,169 @@ export function ChatComposer({
             : Array.isArray(replyContent)
               ? replyContent
               : null;
-        if (!n) return;
-        let i = messages
-          .find((t) => t.uuid === messageUUID)
-          ?.responses.find((e) => e.id === responseID);
-        if (!i) return;
+        if (!items) return;
+        let found = messages
+          .find((message) => message.uuid === messageUUID)
+          ?.responses.find((value6) => value6.id === responseID);
+        if (!found) return;
         chatController.setLoading(true);
-        let r = messages.map((t) =>
-          t.uuid === messageUUID
+        let mapped = messages.map((message) =>
+          message.uuid === messageUUID
             ? {
-                ...t,
-                responses: t.responses?.map((e) =>
-                  e.id === responseID
+                ...message,
+                responses: message.responses?.map((value6) =>
+                  value6.id === responseID
                     ? {
-                        ...e,
+                        ...value6,
                         messages: [
-                          ...(e.messages || []),
+                          ...(value6.messages || []),
                           {
                             role: "user",
-                            content: n,
+                            content: items,
                             uuid: uuidv4(),
                             createdAt: new Date(),
-                            outputSettings: pickOutputSettings(ly) || {},
+                            outputSettings: pickOutputSettings(value26) || {},
                           },
                         ],
                       }
-                    : e,
+                    : value6,
                 ),
               }
-            : t,
+            : message,
         );
-        e4(r);
-        let l = lq({
-            modelID: i.model,
+        callback(mapped);
+        let callback24Result = callback24({
+            modelID: found.model,
           }),
-          o = lB({
+          callback23Result = callback23({
             metadata: {
               type: "GEN_MULTI_RESPONSE",
               responseID,
               messageUUID,
             },
-            customSystemPrompt: l.systemMessage,
+            customSystemPrompt: callback24Result.systemMessage,
           });
         chatController.setMultiResponseGenerator({
-          generator: o,
+          generator: callback23Result,
           responseID,
           messageUUID,
-          getErrorMessage: lH,
+          getErrorMessage: callback26,
         });
-        let d = [];
-        for (let t of r) {
-          if (t.uuid === messageUUID) {
-            d.push(
-              ...(t.responses?.find((e) => e.id === responseID)?.messages ||
-                []),
+        let items2 = [];
+        for (let item of mapped) {
+          if (item.uuid === messageUUID) {
+            items2.push(
+              ...(item.responses?.find((value6) => value6.id === responseID)
+                ?.messages || []),
             );
             break;
           }
-          d.push(t);
+          items2.push(item);
         }
-        o.run({
-          model: i.model,
+        callback23Result.run({
+          model: found.model,
           agentID: fallbackCharacter?.id,
-          pluginUUIDs: lb.map((e) => e.uuid),
-          generationParams: l,
-          historyMessages: d,
+          pluginUUIDs: items5.map((item) => item.uuid),
+          generationParams: callback24Result,
+          historyMessages: items2,
           contextVariables: {
             chatID,
           },
-          project: e8,
-          userProfile: st,
-          memorySettings: i8,
+          project: currentFolder,
+          userProfile: value10,
+          memorySettings: value20,
           enableEnhancedRendering: enhancedRendering,
         });
-        return i;
+        return found;
       },
       [
-        lb,
+        items5,
         chatController,
-        lB,
+        callback23,
         fallbackCharacter,
-        ly,
-        e8,
-        st,
-        lq,
-        lH,
+        value26,
+        currentFolder,
+        value10,
+        callback24,
+        callback26,
         chatID,
         messages,
-        e4,
-        i8,
+        callback,
+        value20,
         enhancedRendering,
       ],
     ),
-    dD = React.useCallback(
+    value49 = React.useCallback(
       ({ messageUUID, responseID, responseMessageUUID }) => {
-        let a = messages
-          .find((t) => t.uuid === messageUUID)
-          ?.responses.find((e) => e.id === responseID);
-        if (!a) return;
-        let n = (a.messages || []).findIndex(
-          (e) => e.uuid === responseMessageUUID,
+        let found = messages
+          .find((message) => message.uuid === messageUUID)
+          ?.responses.find((value6) => value6.id === responseID);
+        if (!found) return;
+        let index = (found.messages || []).findIndex(
+          (item) => item.uuid === responseMessageUUID,
         );
-        if (-1 === n) return;
+        if (-1 === index) return;
         chatController.setLoading(true);
-        let i = messages.map((s) =>
-          s.uuid === messageUUID
+        let mapped = messages.map((message) =>
+          message.uuid === messageUUID
             ? {
-                ...s,
-                responses: s.responses?.map((e) => {
-                  if (e.id === responseID) {
-                    let t = (e.messages || []).slice(0, n + 1);
-                    for (; t.length > 0 && "user" !== t[t.length - 1].role; )
-                      t.pop();
+                ...message,
+                responses: message.responses?.map((value6) => {
+                  if (value6.id === responseID) {
+                    let sliced = (value6.messages || []).slice(0, index + 1);
+                    for (
+                      ;
+                      sliced.length > 0 &&
+                      "user" !== sliced[sliced.length - 1].role;
+
+                    )
+                      sliced.pop();
                     return {
-                      ...e,
-                      messages: t,
+                      ...value6,
+                      messages: sliced,
                       error: null,
                     };
                   }
-                  return e;
+                  return value6;
                 }),
               }
-            : s,
+            : message,
         );
-        e4(i);
-        let r =
-            i
-              .find((t) => t.uuid === messageUUID)
-              ?.responses.find((e) => e.id === responseID)?.messages || [],
-          l =
-            a.combined && !r.some((e) => "user" === e.role)
+        callback(mapped);
+        let messages2 =
+            mapped
+              .find((item) => item.uuid === messageUUID)
+              ?.responses.find((value6) => value6.id === responseID)
+              ?.messages || [],
+          items =
+            found.combined && !messages2.some((item) => "user" === item.role)
               ? handleMessagesMessageUUID({
-                  messages: i,
+                  messages: mapped,
                   messageUUID,
-                  finalizePrompt: a.finalizePrompt?.trim() || ap,
+                  finalizePrompt: found.finalizePrompt?.trim() || trimmed,
                 })
               : [];
-        if (!l.length)
-          for (let s of i) {
-            if (s.uuid === messageUUID) {
-              l.push(
-                ...(s.responses?.find((e) => e.id === responseID)?.messages ||
-                  []),
+        if (!items.length)
+          for (let item of mapped) {
+            if (item.uuid === messageUUID) {
+              items.push(
+                ...(item.responses?.find((value6) => value6.id === responseID)
+                  ?.messages || []),
               );
               break;
             }
-            l.push(s);
+            items.push(item);
           }
-        lG({
-          response: a,
+        callback27({
+          response: found,
           messageUUID,
-          historyMessages: l,
+          historyMessages: items,
         });
-        return a;
+        return found;
       },
-      [chatController, lG, ap, messages, e4],
+      [chatController, callback27, trimmed, messages, callback],
     ),
-    dU = React.useCallback(
+    value50 = React.useCallback(
       ({ messageUUID, responseID }) => {
         chatController.deleteResponseItem({
           messageUUID,
@@ -3567,182 +3797,191 @@ export function ChatComposer({
       },
       [chatController],
     ),
-    dR = React.useCallback(
-      (e) =>
+    value51 = React.useCallback(
+      (value6) =>
         chatController
           .getActiveGenerators()
-          .find((t) => t.getMetadata()?.responseID === e),
+          .find((item) => item.getMetadata()?.responseID === value6),
       [chatController],
     ),
-    dz =
+    isChatFeatureEnabledResult4 =
       isChatFeatureEnabled("pickCharacters", chatFeatures) &&
       !orgForcedCharacter,
-    dF = !!(content.length || a_.length),
-    dB = React.useMemo(() => {
-      let e = (selectedMultimodelIDs || [])
-        .map((e) => getModelInfo(e))
+    isMissing10 = !!(content.length || state3.length),
+    availableProviderToolIDs = React.useMemo(() => {
+      let filtered = (selectedMultimodelIDs || [])
+        .map((item) => getModelInfo(item))
         .filter(Boolean);
-      return e.length
-        ? e
-            .map((e) => (Array.isArray(e.providerTools) ? e.providerTools : []))
-            .reduce((e, t) => e.filter((e) => t.includes(e)))
+      return filtered.length
+        ? filtered
+            .map((item) =>
+              Array.isArray(item.providerTools) ? item.providerTools : [],
+            )
+            .reduce((accumulator, item) =>
+              accumulator.filter((item2) => item.includes(item2)),
+            )
         : [];
     }, [selectedMultimodelIDs, getModelInfo]),
-    dq = React.useMemo(
+    responseModels = React.useMemo(
       () =>
         (selectedMultimodelIDs || [])
-          .map((e) => getModelInfo(e))
+          .map((item) => getModelInfo(item))
           .filter(Boolean),
       [selectedMultimodelIDs, getModelInfo],
     ),
-    dW = React.useCallback(
-      async (...e) => {
-        onForkChat(...e);
+    value52 = React.useCallback(
+      async (...args) => {
+        onForkChat(...args);
       },
       [onForkChat],
     ),
-    dH = React.useCallback(({ sources }) => {
-      aC({
+    handleWebSearchSourcesClick = React.useCallback(({ sources }) => {
+      setRecord({
         open: true,
         sources: sources || [],
       });
     }, []),
-    dG = React.useCallback((e) => {
-      _ViewlSRef.current?.scrollToMessageUUID(e);
+    handleMessageSelected = React.useCallback((value6) => {
+      _ViewlSRef.current?.scrollToMessageUUID(value6);
     }, []),
-    dK = React.useMemo(() => messages.filter((e) => e.isPinned), [messages]),
-    dV = React.useCallback(() => oe(messages), [oe, messages]),
-    d$ = React.useCallback(() => {
-      ak(true);
+    value53 = React.useMemo(
+      () => messages.filter((message) => message.isPinned),
+      [messages],
+    ),
+    handleRegenerateTitleClicked = React.useCallback(
+      () => callback40(messages),
+      [callback40, messages],
+    ),
+    value54 = React.useCallback(() => {
+      setIsOpen3(true);
     }, []),
-    dY = React.useCallback(() => {
+    value55 = React.useCallback(() => {
       onOpenShareChatPopup?.(chatID);
     }, [chatID, onOpenShareChatPopup]),
-    dJ = React.useCallback(({ source, inputParams }) => {
-      e1({
+    value56 = React.useCallback(({ source, inputParams }) => {
+      setState2({
         source,
         inputParams,
       });
     }, []),
-    dZ = React.useCallback(
-      (e) => {
-        setIsTemporaryChat(e);
-        e && re();
+    value57 = React.useCallback(
+      (isTemporaryChat2) => {
+        setIsTemporaryChat(isTemporaryChat2);
+        isTemporaryChat2 && callback9();
         setTimeout(() => {
-          rL();
+          callback17();
         }, 200);
       },
-      [re, rL, setIsTemporaryChat],
+      [callback9, callback17, setIsTemporaryChat],
     ),
-    dX = React.useCallback((e) => {
-      setSnapshotID(e);
-      i5(true);
+    handleViewSnapshot = React.useCallback((snapshotID2) => {
+      setSnapshotID(snapshotID2);
+      setIsOpen7(true);
     }, []),
-    dQ = React.useCallback(() => {
-      sI(true);
+    handleModelSettingsClick = React.useCallback(() => {
+      setIsOpen2(true);
     }, []);
-  function d0(e) {
+  function helper8(enableKB2) {
     JsCookieJsCookie.get("typingmindcloud_token")
-      ? setEnableKB(e)
+      ? setEnableKB(enableKB2)
       : enableKB
         ? setEnableKB(false)
         : setKBWelcomePopup(true);
   }
-  let d1 = React.useCallback(
-      (e) => {
-        let t = (Array.isArray(e) ? e : []).filter((e) => getModelInfo(e));
-        if (t.length) {
-          setUserInstalledModelIDs((e) => {
-            let s = e || [],
-              a = t.filter((e) => !s.includes(e));
-            return a.length ? [...a, ...s] : s;
+  let handleModelsSelected = React.useCallback(
+      (value6) => {
+        let filtered = (Array.isArray(value6) ? value6 : []).filter((item) =>
+          getModelInfo(item),
+        );
+        if (filtered.length) {
+          setUserInstalledModelIDs((previousUserInstalledModelIDs) => {
+            let items = previousUserInstalledModelIDs || [],
+              filtered2 = filtered.filter((item) => !items.includes(item));
+            return filtered2.length ? [...filtered2, ...items] : items;
           });
-          setSelectedMultimodelIDs(t);
-          rf(t[0]);
-          tt && setDefaultModel(1 === t.length ? t[0] : t);
+          setSelectedMultimodelIDs(filtered);
+          callback16(filtered[0]);
+          isMissing &&
+            setDefaultModel(1 === filtered.length ? filtered[0] : filtered);
           setTimeout(() => {
-            rL();
+            callback17();
           }, 400);
         }
       },
       [
-        rL,
+        callback17,
         getModelInfo,
         setSelectedMultimodelIDs,
         setDefaultModel,
         setUserInstalledModelIDs,
-        tt,
-        rf,
+        isMissing,
+        callback16,
       ],
     ),
-    d2 = (
-      <div
-        className="resize-container relative @container dark:bg-[--main-dark-color] flex h-full min-h-0 flex-1"
-        data-element-id="chat-space-background"
-        key={chatID}
-      >
+    value58 = (
+      <ChatSpaceBackground key={chatID}>
         <div className="h-full flex flex-col flex-1 min-w-0">
           {renderChatHeader({
             chatFeatures,
             onSidebarMenuClick,
             sidebarOpen,
-            e8,
-            i6,
-            tc,
+            e8: currentFolder,
+            i6: isChatFeatureEnabledResult2,
+            tc: findCharacterByID,
             onOpenProjectSettings,
             onCreateNewChatInFolder,
-            e3,
+            e3: isNewChat,
             persisted,
             chatTitle,
-            eQ,
+            eQ: setFlag,
             onDeleteChat,
             chatID,
             onOpenShareChatPopup,
             onExportChat,
-            eX,
+            eX: flag,
             setChatTitle,
             preloadChatData,
             onEditChatTitle,
-            e2,
-            e5,
-            oe,
+            e2: flag2,
+            e5: setFlag2,
+            oe: callback40,
             messages,
             showBuyButton,
-            eS,
+            eS: ActivePromotionHookResult,
             setOpenBuy,
-            ag,
-            af,
+            ag: setFlag5,
+            af: flag5,
             percentOff,
             endDateShort,
             showNavBar,
-            ny,
-            nk,
-            dV,
-            t_,
+            ny: matches5,
+            nk: value12,
+            dV: handleRegenerateTitleClicked,
+            t_: modelInfo,
             allowToShowCostEstimation,
-            dK,
-            d$,
+            dK: value53,
+            d$: value54,
             estimatedCost,
-            dG,
-            st,
+            dG: handleMessageSelected,
+            st: value10,
             selectedMultimodelIDs,
-            dY,
-            dn,
-            or,
+            dY: value55,
+            dn: value39,
+            or: value34,
             isTemporaryChat,
-            dZ,
-            ni,
+            dZ: value57,
+            ni: canUseTemporaryChats,
             selectMode,
-            iA,
-            dm,
+            iA: matches6,
+            dm: handleExit,
           })}
           {renderConversationBody({
             divRef3,
             isTemporaryChat,
             fallbackCharacter,
-            e3,
+            e3: isNewChat,
             customBrandSection,
-            td,
+            td: text4,
             welcomeMessage,
             showWelcomeMessage,
             contentWidth3,
@@ -3751,33 +3990,33 @@ export function ChatComposer({
             systemCharacters,
             persisted,
             onNewChatRequested,
-            rp,
+            rp: callback15,
             setOpenCharacterList,
             messages,
             allowResetCharacter,
-            r_,
-            l2,
+            r_: text6,
+            l2: callback34,
             allPlugins,
-            dq,
-            i7,
+            dq: responseModels,
+            i7: memories,
             setModel,
             fallbackModel,
             initialChatSystemMessage,
-            sI,
+            sI: setIsOpen2,
             results,
-            lA,
-            dM,
-            t_,
-            dH,
+            lA: callback21,
+            dM: renderAvatar,
+            t_: modelInfo,
+            dH: handleWebSearchSourcesClick,
             dy,
             fontSize2,
-            iM,
+            iM: showOpenInCodePen,
             _ViewlSRef,
             loading,
             deltaMessage,
             installedModels,
             edittingIndex,
-            rz,
+            rz: messageIndex,
             searchTarget,
             showPlayButton,
             pinArtifacts,
@@ -3787,61 +4026,63 @@ export function ChatComposer({
             selectMode,
             selectedMessageUUIDs,
             setSelectedMessageUUIDs,
-            iA,
-            dm,
-            dR,
+            iA: matches6,
+            dm: handleExit,
+            dR: value51,
             getModelInfo,
-            tc,
-            dL,
-            od,
-            op,
-            du,
-            dU,
-            dP,
-            dE,
-            dT,
-            dW,
+            tc: findCharacterByID,
+            dL: lookupPluginByCallParam,
+            od: value35,
+            op: callback45,
+            du: callback46,
+            dU: value50,
+            dP: value46,
+            dE: value47,
+            dT: value48,
+            dW: value52,
             onSpeechSettingClick,
-            ou,
-            dD,
-            oh,
-            om,
-            dr,
-            dc,
-            dl,
-            iI,
-            dA,
+            ou: value36,
+            dD: value49,
+            oh: value38,
+            om: value37,
+            dr: value40,
+            dc: getToolResultMessage,
+            dl: value41,
+            iI: isChatFeatureEnabledResult,
+            dA: value45,
             selectArtifact,
             setPinArtifacts,
-            ah,
-            dJ,
+            ah: matches3,
+            dJ: value56,
             divRef6,
             plugin,
             setPlugin,
-            lX,
+            lX: callback32,
             skippedMessagesCount,
             searchEngine,
-            dv,
+            dv: callback47,
             useClientSideModel,
-            dw,
-            dC,
-            d_,
-            l1,
-            l5,
-            rE,
-            l9,
-            eP,
-            l0,
-            aS,
-            rI,
-            i0,
-            eT,
+            dw: value43,
+            dC: content3,
+            d_: value44,
+            l1: callback33,
+            l5: callback35,
+            rE: message2,
+            l9: appendReplyAndSubmit,
+            eP: text,
+            l0: value33,
+            aS: flag7,
+            rI: isMissing5,
+            i0: state11,
+            eT: text2,
             os,
-            oa,
+            oa: handleRegenerate,
             setOpenBuy,
-            aM,
+            aM: count,
           })}
-          {requireSelectCharacterBeforeChat && !fallbackCharacter && e3 ? (
+          {requireSelectCharacterBeforeChat &&
+          !fallbackCharacter &&
+          isNewChat ? (
             <div
               className={joinClassNames4(
                 "z-30 w-full transition-all duration-300",
@@ -3856,24 +4097,26 @@ export function ChatComposer({
             <BulkChatActions
               selectedCount={selectedMessageUUIDs.size}
               contentWidth={contentWidth3}
-              onSelectAll={dh}
+              onSelectAll={handleSelectAll}
               onDeselectAll={dx}
-              onInvertSelections={dp}
-              onIncludeInContext={df}
-              onExcludeFromContext={dg}
+              onInvertSelections={handleInvertSelections}
+              onIncludeInContext={handleIncludeInContext}
+              onExcludeFromContext={handleExcludeFromContext}
               onDelete={db}
-              onExit={dm}
+              onExit={handleExit}
             />
           ) : null}
           <div
             ref={divRef5}
             className={joinClassNames4(
               "z-30 transition-all duration-300 px-4",
-              dv() ||
-                (requireSelectCharacterBeforeChat && !fallbackCharacter && e3)
+              callback47() ||
+                (requireSelectCharacterBeforeChat &&
+                  !fallbackCharacter &&
+                  isNewChat)
                 ? "hidden"
                 : "",
-              selectMode || np ? "hidden" : "",
+              selectMode || matches4 ? "hidden" : "",
             )}
           >
             <div
@@ -3884,10 +4127,10 @@ export function ChatComposer({
                 maxWidth: contentWidth3,
               }}
             >
-              {e3 &&
+              {isNewChat &&
               fallbackCharacter &&
               fallbackCharacter.conversationStarters?.length &&
-              !dF ? (
+              !isMissing10 ? (
                 <div
                   className={joinClassNames4(
                     "grid grid-cols-1 sm:grid-cols-2 gap-2 mb-1",
@@ -3901,84 +4144,91 @@ export function ChatComposer({
                   <div className="col-span-full text-xs font-medium text-slate-500 dark:text-slate-400">
                     <Trans id="eP1iDc" />
                   </div>
-                  {fallbackCharacter.conversationStarters.map((e, t) => (
-                    <DelayEnterView
-                      style={{
-                        transitionDelay: `${t / 10}s`,
-                      }}
-                      className="flex"
-                      enter="ease-out duration-300"
-                      enterFrom="opacity-0 translate-y-4"
-                      enterTo="opacity-100 translate-y-0"
-                      leave="ease-in duration-200"
-                      leaveFrom="opacity-100 translate-y-0"
-                      leaveTo="opacity-0 translate-y-4 h-0"
-                      key={e.id}
-                    >
-                      <div
-                        data-element-id="chat-conversation-starter-item"
-                        data-element-key={e.id}
-                        onClick={() => {
-                          l1() && l9(e.text || "");
+                  {fallbackCharacter.conversationStarters.map(
+                    (conversationStarter, index) => (
+                      <DelayEnterView
+                        style={{
+                          transitionDelay: `${index / 10}s`,
                         }}
-                        className="text-slate-900 dark:text-white bg-slate-900/5 hover:bg-slate-900/10 dark:hover:bg-white/10 dark:bg-white/5 transition-colors w-full rounded-lg line-clamp-2 py-2 px-3 text-sm text-start flex items-center justify-between gap-2 cursor-pointer group"
+                        className="flex"
+                        enter="ease-out duration-300"
+                        enterFrom="opacity-0 translate-y-4"
+                        enterTo="opacity-100 translate-y-0"
+                        leave="ease-in duration-200"
+                        leaveFrom="opacity-100 translate-y-0"
+                        leaveTo="opacity-0 translate-y-4 h-0"
+                        key={conversationStarter.id}
                       >
-                        <div className=" flex items-center justify-center gap-2">
-                          <span className="line-clamp-2">{e.text}</span>
-                        </div>
-                        <button
-                          data-element-id="chat-conversation-starter-edit-button"
-                          aria-label={CoreI18n._({
-                            id: "_t9Hiz",
-                          })}
-                          onClick={(t) => {
-                            t.stopPropagation();
-                            t.preventDefault();
-                            rt(e.text);
-                            rL(true);
+                        <ChatConversationStarterItem
+                          data-element-key={conversationStarter.id}
+                          onClick={() => {
+                            callback33() &&
+                              appendReplyAndSubmit(
+                                conversationStarter.text || "",
+                              );
                           }}
-                          data-tooltip-id="starter-tooltip"
-                          className="group-hover:opacity-100 opacity-0 ring-1 ring-slate-400 dark:ring-white/20 justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20  text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                         >
-                          <EditPencilIcon className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </DelayEnterView>
-                  ))}
+                          <div className=" flex items-center justify-center gap-2">
+                            <span className="line-clamp-2">
+                              {conversationStarter.text}
+                            </span>
+                          </div>
+                          <ChatConversationStarterEditButton
+                            aria-label={CoreI18n._({
+                              id: "_t9Hiz",
+                            })}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              event.preventDefault();
+                              handleMessageContentUpdate(
+                                conversationStarter.text,
+                              );
+                              callback17(true);
+                            }}
+                            data-tooltip-id="starter-tooltip"
+                          >
+                            <EditPencilIcon className="w-4 h-4" />
+                          </ChatConversationStarterEditButton>
+                        </ChatConversationStarterItem>
+                      </DelayEnterView>
+                    ),
+                  )}
                   <Tooltip id="starter-tooltip" place="top">
                     <Trans id="MMcsI2" />
                   </Tooltip>
                 </div>
               ) : null}
               <div inert={inert} className={inert ? "opacity-50" : ""}>
-                {a_.length ? (
+                {state3.length ? (
                   <div
                     data-element-id="chat-input-attachment-list"
                     className={joinClassNames4(
                       "flex items-center justify-start gap-2 flex-wrap mb-2",
                     )}
                   >
-                    {a_.map((e, t) => (
+                    {state3.map((item, index) => (
                       <AttachmentAndImageViewer
-                        attachmentFile={e}
+                        attachmentFile={item}
                         allowPreview={false}
-                        loading={e.id && aA.has(e.id)}
-                        showError={aB.has(e.id)}
-                        uploadProgress={aE.get(e.id)?.progress}
+                        loading={item.id && state4.has(item.id)}
+                        showError={state6.has(item.id)}
+                        uploadProgress={state5.get(item.id)?.progress}
                         onRemove={() => {
-                          nT.current.cancelUpload(e);
-                          aO(a_.filter((e, s) => s !== t));
+                          ref4.current.cancelUpload(item);
+                          setState3(
+                            state3.filter((item2, index2) => index2 !== index),
+                          );
                         }}
                         onPasteAsText={async () => {
-                          let s = e.text || "";
-                          if (!s && e.sync?.url)
+                          let text5 = item.text || "";
+                          if (!text5 && item.sync?.url)
                             try {
-                              aP((t) => {
-                                let s = new Set(t);
-                                s.add(e.id);
-                                return s;
+                              setState4((previousState4) => {
+                                let set = new Set(previousState4);
+                                set.add(item.id);
+                                return set;
                               });
-                              s = await fetchPresignedText(e.sync.url);
+                              text5 = await fetchPresignedText(item.sync.url);
                             } catch (error) {
                               console.error("error fetching attachment", error);
                               toast.error(
@@ -3988,55 +4238,68 @@ export function ChatComposer({
                               );
                               return;
                             } finally {
-                              aP((t) => {
-                                let s = new Set(t);
-                                s.delete(e.id);
-                                return s;
+                              setState4((previousState4) => {
+                                let set = new Set(previousState4);
+                                set.delete(item.id);
+                                return set;
                               });
                             }
                           if (
-                            rw.current?.selectionStart !== void 0 &&
-                            rw.current?.selectionEnd !== void 0
+                            ref6.current?.selectionStart !== void 0 &&
+                            ref6.current?.selectionEnd !== void 0
                           ) {
-                            let e = rw.current?.selectionStart,
-                              a = rw.current?.selectionEnd;
-                            rt(content.slice(0, e) + s + content.slice(a));
-                            aO(a_.filter((e, s) => s !== t));
+                            let selectionStart = ref6.current?.selectionStart,
+                              selectionEnd = ref6.current?.selectionEnd;
+                            handleMessageContentUpdate(
+                              content.slice(0, selectionStart) +
+                                text5 +
+                                content.slice(selectionEnd),
+                            );
+                            setState3(
+                              state3.filter(
+                                (item2, index2) => index2 !== index,
+                              ),
+                            );
                             setTimeout(() => {
-                              rL(true);
-                              rw.current?.setSelectionRange(e, e + s.length);
+                              callback17(true);
+                              ref6.current?.setSelectionRange(
+                                selectionStart,
+                                selectionStart + text5.length,
+                              );
                             }, 300);
                             return;
                           }
-                          rt(s);
-                          aO(a_.filter((e, s) => s !== t));
-                          rw.current &&
+                          handleMessageContentUpdate(text5);
+                          setState3(
+                            state3.filter((item2, index2) => index2 !== index),
+                          );
+                          ref6.current &&
                             setTimeout(() => {
-                              rL(true);
-                              rw.current?.setSelectionRange(
-                                rw.current.value.length,
-                                rw.current.value.length,
+                              callback17(true);
+                              ref6.current?.setSelectionRange(
+                                ref6.current.value.length,
+                                ref6.current.value.length,
                               );
-                              rw.current?.scrollTo?.(
+                              ref6.current?.scrollTo?.(
                                 0,
-                                rw.current.scrollHeight,
+                                ref6.current.scrollHeight,
                               );
                             }, 300);
                         }}
                         onRename={
                           -1 === edittingIndex
-                            ? (e) => {
-                                aO(
-                                  a_.map((s, a) =>
-                                    a === t
+                            ? (value6) => {
+                                setState3(
+                                  state3.map((item2, index2) =>
+                                    index2 === index
                                       ? {
-                                          ...s,
+                                          ...item2,
                                           metadata: {
-                                            ...s.metadata,
-                                            name: e,
+                                            ...item2.metadata,
+                                            name: value6,
                                           },
                                         }
-                                      : s,
+                                      : item2,
                                   ),
                                 );
                               }
@@ -4048,35 +4311,33 @@ export function ChatComposer({
                           allowToShowCostEstimation &&
                           showEstimatedCost2
                         }
-                        modelInfo={t_}
-                        key={e.id || e.metadata?.localBlobID || t}
+                        modelInfo={modelInfo}
+                        key={item.id || item.metadata?.localBlobID || index}
                       />
                     ))}
                   </div>
                 ) : null}
-                {a6 && (content || "").indexOf("\n----") > -1 ? (
+                {flag11 && (content || "").indexOf("\n----") > -1 ? (
                   <div className="w-full antialiased dark:text-white text-slate-900 p-3 mb-2 bg-white dark:bg-[--main-dark-color] rounded-xl ring-inset ring-1 ring-slate-400 dark:ring-slate-600 justify-start inline-flex gap-2">
                     <InfoCircleIcon className="w-5 h-5 flex-shrink-0" />
-                    <div className="flex flex-col gap-1">
+                    <Column1>
                       <div className="text-sm font-semibold leading-5">
                         <Trans
                           id="A8sVYP"
                           values={{
-                            0: l4(content).queueItems?.length + 1 || 0,
+                            0: callback36(content).queueItems?.length + 1 || 0,
                           }}
                         />{" "}
-                        <button
-                          data-element-id="chat-input-queue-disable-button"
-                          onClick={() => a7(false)}
-                          className="dark:text-red-500 text-red-600 font-semibold hover:underline"
+                        <ChatInputQueueDisableButton
+                          onClick={() => setFlag11(false)}
                         >
                           (<Trans id="cO9-2L" />)
-                        </button>
+                        </ChatInputQueueDisableButton>
                       </div>
                       <div className="text-sm font-normal leading-5">
                         <Trans id="7fH3I5" />
                       </div>
-                    </div>
+                    </Column1>
                   </div>
                 ) : null}
               </div>
@@ -4089,24 +4350,24 @@ export function ChatComposer({
               >
                 {isChatFeatureEnabled("modelSettings", chatFeatures) ||
                 isChatFeatureEnabled("usePlugins", chatFeatures) ? (
-                  <div className="flex items-center gap-1">
+                  <Row1>
                     {isChatFeatureEnabled("modelSettings", chatFeatures) ? (
                       <ModelPicker
-                        onModelSettingsClick={dQ}
+                        onModelSettingsClick={handleModelSettingsClick}
                         onGlobalModelSettingsClick={onGlobalModelSettingsClick}
-                        fallbackModelIcon={t_?.iconUrl}
+                        fallbackModelIcon={modelInfo?.iconUrl}
                         allowChangeModel={
                           allowChangeModel &&
                           !fallbackCharacter?.isEnforceDefaultModel
                         }
-                        isNewChat={e3}
+                        isNewChat={isNewChat}
                         selectedMultimodelIDs={selectedMultimodelIDs}
                         showMultiModelSelection={isChatFeatureEnabled(
                           "multiModels",
                           chatFeatures,
                         )}
                         disabled={loading}
-                        onModelsSelected={d1}
+                        onModelsSelected={handleModelsSelected}
                       />
                     ) : null}
                     {isChatFeatureEnabled("usePlugins", chatFeatures) ? (
@@ -4114,28 +4375,28 @@ export function ChatComposer({
                         allowModifyPlugins={
                           !fallbackCharacter?.isEnforceAssignedPlugins
                         }
-                        onOpenPluginSettings={(e) => {
-                          onOpenPluginsSetings(e);
+                        onOpenPluginSettings={(event) => {
+                          onOpenPluginsSetings(event);
                         }}
                         hidePluginsOnMobile={showBuyButton}
                         characterAssignedPlugins={
                           fallbackCharacter?.assignedPlugins
                         }
-                        availableProviderToolIDs={dB}
+                        availableProviderToolIDs={availableProviderToolIDs}
                         selectedMultimodelIDs={selectedMultimodelIDs}
                         getModelInfo={getModelInfo}
                         inactive={
                           selectedMultimodelIDs.length <= 1 &&
-                          !t_.pluginSupported
+                          !modelInfo.pluginSupported
                         }
                       />
                     ) : null}
-                  </div>
+                  </Row1>
                 ) : null}
                 <div
                   className={joinClassNames4(
                     "transition-all ms-auto shrink-0",
-                    dF || loading || -1 !== edittingIndex
+                    isMissing10 || loading || -1 !== edittingIndex
                       ? "opacity-0 pointer-events-none"
                       : "opacity-100",
                     selectMode ? "hidden" : "",
@@ -4143,23 +4404,20 @@ export function ChatComposer({
                 >
                   <ConversationActions
                     messages={messages}
-                    onRegenerate={oa}
+                    onRegenerate={handleRegenerate}
                     onNewChatRequested={onNewChatRequested}
-                    appendReplyAndSubmit={l9}
+                    appendReplyAndSubmit={appendReplyAndSubmit}
                   />
                 </div>
               </div>
-              <div data-element-id="chat-space-end-part" className="pb-safe">
+              <ChatSpaceEndPart>
                 {edittingIndex > -1 ? (
-                  <div
-                    data-element-id="edit-message-label"
-                    className="text-white text-xs font-normal px-3 py-1 bg-blue-600 rounded-ss-lg rounded-se-lg justify-center items-center gap-1 inline-flex leading-4 w-fit truncate"
-                  >
+                  <EditMessageLabel>
                     <span>
                       <Trans id="QjH-ZX" />
                     </span>
                     <PencilFilledIcon className="w-3 h-3 shrink-0" />
-                  </div>
+                  </EditMessageLabel>
                 ) : null}
                 <div
                   {...getRootProps()}
@@ -4184,7 +4442,7 @@ export function ChatComposer({
                       </span>
                     </div>
                   ) : null}
-                  <div data-element-id="message-input" className="w-full">
+                  <MessageInput>
                     <div
                       data-element-id="input-row"
                       className={joinClassNames4("relative w-full")}
@@ -4204,12 +4462,12 @@ export function ChatComposer({
                         character,
                         setCharacter,
                         edittingIndex,
-                        sY,
+                        sY: flag3,
                         divRef,
-                        sJ,
-                        rt,
-                        rL,
-                        dk,
+                        sJ: setFlag3,
+                        rt: handleMessageContentUpdate,
+                        rL: callback17,
+                        dk: helper7,
                         systemCharacters,
                         orgPrompts,
                         systemModels,
@@ -4218,54 +4476,54 @@ export function ChatComposer({
                         fallbackCharacter,
                         chatFeatures,
                         orgForcedCharacter,
-                        sC,
+                        sC: isMissing2,
                         hiddenInputActions,
                         setHiddenInputActions,
-                        rA,
-                        lp,
-                        t_,
+                        rA: isMissing6,
+                        lp: isMissing8,
+                        t_: modelInfo,
                         enableKB,
-                        d0,
-                        nZ,
-                        lx,
-                        lg,
+                        d0: helper8,
+                        nZ: state9,
+                        lx: items4,
+                        lg: value24,
                         enableBackgroundMode,
                         setEnableBackgroundMode,
                         renderShortcut,
-                        sZ,
+                        sZ: flag4,
                         divRef2,
-                        sX,
-                        aj,
+                        sX: setFlag4,
+                        aj: flag6,
                         divRef4,
-                        ol,
-                        av,
-                        iB,
-                        iR,
-                        rw,
-                        aK,
+                        ol: callback42,
+                        av: setFlag6,
+                        iB: setState10,
+                        iR: setIsOpen6,
+                        rw: ref6,
+                        aK: setFlag9,
                         onNotification,
-                        aH,
-                        dj,
-                        aO,
-                        a_,
-                        l6,
-                        l3,
+                        aH: setFlag8,
+                        dj: helper6,
+                        aO: setState3,
+                        a_: state3,
+                        l6: callback38,
+                        l3: callback37,
                         content,
                         enterToSend,
-                        dF,
+                        dF: isMissing10,
                         loading,
-                        op,
+                        op: callback45,
                         messages,
-                        on,
-                        e3,
+                        on: helper4,
+                        e3: isNewChat,
                         onNewChatRequested,
-                        oi,
-                        oo,
+                        oi: helper5,
+                        oo: callback43,
                         sidebarOpen,
-                        dz,
-                        aW,
+                        dz: isChatFeatureEnabledResult4,
+                        aW: flag8,
                         fontSize2,
-                        r5,
+                        r5: maxLength,
                       })}
                       <div
                         className={joinClassNames4(
@@ -4276,53 +4534,53 @@ export function ChatComposer({
                         {renderComposerActions({
                           inert,
                           edittingIndex,
-                          rS,
-                          dk,
-                          sJ,
+                          rS: isChatFeatureEnabledResult3,
+                          dk: helper7,
+                          sJ: setFlag3,
                           systemCharacters,
                           orgPrompts,
                           orgModelSettings,
                           systemModels,
-                          rf,
+                          rf: callback16,
                           chatFeatures,
                           orgForcedCharacter,
                           allowChangeModel,
                           fallbackCharacter,
                           hiddenInputActions,
                           buttonRef2,
-                          sX,
+                          sX: setFlag4,
                           buttonRef,
-                          av,
-                          sr,
-                          sC,
-                          rr,
-                          dj,
+                          av: setFlag6,
+                          sr: setIsOpen,
+                          sC: isMissing2,
+                          rr: ref5,
+                          dj: helper6,
                           messages,
-                          az,
+                          az: ref2,
                           content,
                           voiceAutoSend,
                           loading,
-                          rt,
-                          rw,
-                          rL,
-                          l1,
-                          l9,
-                          iy,
-                          iw,
+                          rt: handleMessageContentUpdate,
+                          rw: ref6,
+                          rL: callback17,
+                          l1: callback33,
+                          l9: appendReplyAndSubmit,
+                          iy: setFlag12,
+                          iw: flag12,
                           renderShortcut,
-                          rA,
+                          rA: isMissing6,
                           enableKB,
-                          d0,
-                          lp,
-                          nZ,
+                          d0: helper8,
+                          lp: isMissing8,
+                          nZ: state9,
                           modelParameters,
-                          lx,
-                          lg,
-                          t_,
+                          lx: items4,
+                          lg: value24,
+                          t_: modelInfo,
                           enableBackgroundMode,
                           setEnableBackgroundMode,
-                          aV,
-                          ng,
+                          aV: isMissing3,
+                          ng: callback7,
                           setOpenEditorClicked,
                           openEditorClicked,
                           fallbackModel,
@@ -4332,51 +4590,51 @@ export function ChatComposer({
                         {renderSendControls({
                           loading,
                           edittingIndex,
-                          dF,
-                          oi,
+                          dF: isMissing10,
+                          oi: helper5,
                           inert,
-                          aD,
-                          aF,
-                          rL,
-                          lF,
-                          l6,
+                          aD: value11,
+                          aF: callback5,
+                          rL: callback17,
+                          lF: value32,
+                          l6: callback38,
                           messages,
                           enterToSend,
                           setEnterToSend,
-                          rt,
-                          rw,
-                          l3,
+                          rt: handleMessageContentUpdate,
+                          rw: ref6,
+                          l3: callback37,
                           content,
-                          a_,
-                          on,
+                          a_: state3,
+                          on: helper4,
                         })}
                       </div>
                     </div>
-                  </div>
-                  {dF &&
-                  ((e) => {
-                    let t =
-                      "string" == typeof e
-                        ? e
-                        : Array.isArray(e)
-                          ? e.find((e) => "text" === e.type)?.text
+                  </MessageInput>
+                  {isMissing10 &&
+                  ((text5) => {
+                    let text7 =
+                      "string" == typeof text5
+                        ? text5
+                        : Array.isArray(text5)
+                          ? text5.find((item) => "text" === item.type)?.text
                           : "";
-                    if (!t) return false;
-                    let s = t.match(/{{(.*?)}}/g);
-                    return !!s && !!(s.length > 1);
+                    if (!text7) return false;
+                    let match = text7.match(/{{(.*?)}}/g);
+                    return !!match && !!(match.length > 1);
                   })(content) ? (
                     <div className="text-xs p-2">
                       {"💡"} <Trans id="PeRQRx" />
                     </div>
                   ) : null}
                 </div>
-                {rq ||
+                {value22 ||
                 footerMessage ||
                 isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
                   <div className="flex items-center justify-center flex-wrap text-gray-500 gap-2 px-4 pb-2">
-                    {dF && rq ? (
+                    {isMissing10 && value22 ? (
                       <div className="text-xs text-center">
-                        ({content?.length || 0}/{r5})
+                        ({content?.length || 0}/{maxLength})
                       </div>
                     ) : null}
                     {footerMessage ? (
@@ -4390,12 +4648,10 @@ export function ChatComposer({
                           id="SaOL3y"
                           components={{
                             0: (
-                              <button
-                                data-element-id="chat-input-usage-limits-details-button"
+                              <ChatInputUsageLimitsDetailsButton
                                 onClick={() => {
-                                  ne(true);
+                                  setIsOpen4(true);
                                 }}
-                                className="underline font-bold"
                               />
                             ),
                           }}
@@ -4404,7 +4660,7 @@ export function ChatComposer({
                     ) : null}
                   </div>
                 ) : null}
-              </div>
+              </ChatSpaceEndPart>
             </div>
           </div>
         </div>
@@ -4412,13 +4668,13 @@ export function ChatComposer({
           open={null !== activePanel}
           maxWidth={activePanel?.maxWidth}
         >
-          {np ? (
+          {matches4 ? (
             <LazyCanvas
               value={content}
-              maxLength={r5}
-              onMessageContentUpdate={rt}
-              onGetAIResponse={lI}
-              onClose={rM}
+              maxLength={maxLength}
+              onMessageContentUpdate={handleMessageContentUpdate}
+              onGetAIResponse={handleGetAIResponse}
+              onClose={handleClose}
               key={`draft-${chatID}-${edittingIndex}`}
             />
           ) : activePanel?.type === "attachment" ? (
@@ -4430,7 +4686,7 @@ export function ChatComposer({
           ) : selectedArtifact ? (
             <LazyArtifactsPanel
               onClose={closePanel}
-              toolInfoLookup={dS}
+              toolInfoLookup={toolInfoLookup}
               selectedArtifact={selectedArtifact}
               artifactsGroupsMap={artifactsGroupsMap}
               selectArtifact={selectArtifact}
@@ -4438,13 +4694,13 @@ export function ChatComposer({
                 setPinArtifacts(false);
                 closePanel();
               }}
-              onShareArtifact={ah ? void 0 : dJ}
-              isExampleChat={dv()}
+              onShareArtifact={matches3 ? void 0 : value56}
+              isExampleChat={callback47()}
             />
-          ) : ny ? (
+          ) : matches5 ? (
             <LazyChatFilesPanel
               chatID={chatID}
-              modelInfo={t_}
+              modelInfo={modelInfo}
               messages={messages}
               estimatedCost={estimatedCost}
               promptCachingEnabled={modelParameters.promptCachingEnabled}
@@ -4453,12 +4709,12 @@ export function ChatComposer({
               onDeleteAttachment={chatController.deleteAttachment}
               selectedMultimodelIDs={selectedMultimodelIDs}
               isTemporaryChat={isTemporaryChat}
-              onRegenerateTitleClicked={dV}
-              currentFolder={e8}
+              onRegenerateTitleClicked={handleRegenerateTitleClicked}
+              currentFolder={currentFolder}
               showCostEstimation={allowToShowCostEstimation}
-              onMessageSelected={dG}
+              onMessageSelected={handleMessageSelected}
               onRequestCloudLogin={onRequestCloudLogin}
-              onViewSnapshot={dX}
+              onViewSnapshot={handleViewSnapshot}
               onClose={closePanel}
               key={chatID}
             />
@@ -4472,14 +4728,14 @@ export function ChatComposer({
             )}
             systemMessage={systemMessage2}
             setSystemMessage={setSystemMessage2}
-            open={sM}
-            setOpen={sI}
-            modelInfo={t_}
-            setModel={(e) => {
-              rf(e);
-              setSelectedMultimodelIDs([e]);
+            open={isOpen2}
+            setOpen={setIsOpen2}
+            modelInfo={modelInfo}
+            setModel={(value6) => {
+              callback16(value6);
+              setSelectedMultimodelIDs([value6]);
               setTimeout(() => {
-                rL();
+                callback17();
               }, 400);
             }}
             modelParameters={modelParameters}
@@ -4497,8 +4753,8 @@ export function ChatComposer({
         )}
         <AppDialog
           data-element-id="chat-pinned-messages-dialog"
-          open={ay}
-          setOpen={ak}
+          open={isOpen3}
+          setOpen={setIsOpen3}
           wide={true}
         >
           <h3 className="text-lg font-semibold text-center">
@@ -4506,47 +4762,44 @@ export function ChatComposer({
           </h3>
           <div className="mt-6 mb-8 ">
             {messages
-              .map((e, t) => ({
-                ...e,
-                index: t,
+              .map((message, index) => ({
+                ...message,
+                index: index,
               }))
-              .filter((e) => e.isPinned)
-              .map((e) => (
-                <div
-                  data-element-id="chat-pinned-message-item"
-                  data-element-key={e.uuid}
-                  className={
-                    "my-4 relative hover:first:[&>div]:bg-[unset] bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer\n                    dark:bg-zinc-800 dark:hover:bg-zinc-600\n                  "
-                  }
+              .filter((item) => item.isPinned)
+              .map((item) => (
+                <ChatPinnedMessageItem
+                  data-element-key={item.uuid}
                   onClick={() => {
-                    ak(false);
-                    dN(e.index);
+                    setIsOpen3(false);
+                    callback48(item.index);
                   }}
-                  key={e.index}
+                  key={item.index}
                 >
                   <ConversationMessages
                     showActions={false}
-                    message={e}
-                    onWebSearchSourcesClick={dH}
-                    lookupPluginByCallParam={dL}
+                    message={item}
+                    onWebSearchSourcesClick={handleWebSearchSourcesClick}
+                    lookupPluginByCallParam={lookupPluginByCallParam}
                     functionInfo={
-                      e.function_call || "function" === e.role
+                      item.function_call || "function" === item.role
                         ? allPlugins.find(
-                            (t) =>
-                              t.id === e.function_call?.name || t.id === e.name,
+                            (allPlugin) =>
+                              allPlugin.id === item.function_call?.name ||
+                              allPlugin.id === item.name,
                           )
                         : null
                     }
                     fontSize={fontSize2}
                     showTimestamp={false}
-                    renderAvatar={dM}
+                    renderAvatar={renderAvatar}
                     contentWidth={contentWidth3}
                     showKnowledgeBaseResults={showKnowledgeBaseResults}
-                    showOpenInCodePen={iM}
+                    showOpenInCodePen={showOpenInCodePen}
                   />
                   <ConfirmationButton
                     data-element-id="chat-pinned-message-unpin-button"
-                    onConfirmed={() => du(e.index)}
+                    onConfirmed={() => callback46(item.index)}
                     className="absolute -top-2 -end-2 z-10"
                   >
                     <CloseCircleIcon
@@ -4555,42 +4808,42 @@ export function ChatComposer({
                       }
                     />
                   </ConfirmationButton>
-                </div>
+                </ChatPinnedMessageItem>
               ))}
           </div>
         </AppDialog>
         <WebSearchSourcesDialogView
-          open={aN.open}
-          setOpen={(e) =>
-            aC((t) => ({
-              ...t,
-              open: e,
+          open={record.open}
+          setOpen={(value6) =>
+            setRecord((previousRecord) => ({
+              ...previousRecord,
+              open: value6,
             }))
           }
-          sources={aN.sources}
+          sources={record.sources}
         />
         <AppDialog
           data-element-id="chat-agent-info-dialog"
-          open={!!aX}
-          setOpen={aQ}
+          open={!!flag10}
+          setOpen={setFlag10}
           wide={true}
         >
-          {aX
-            ? ((eC = tc(aX.id)),
-              (e_ = eC?.isEnforceDefaultModel
-                ? getModelInfo(eC?.defaultModel)
+          {flag10
+            ? ((value3 = findCharacterByID(flag10.id)),
+              (value4 = value3?.isEnforceDefaultModel
+                ? getModelInfo(value3?.defaultModel)
                 : null),
               (
                 <CurrentCharacter
-                  character={eC}
+                  character={value3}
                   installedPlugins={allPlugins}
-                  responseModels={e_ ? [e_] : dq}
+                  responseModels={value4 ? [value4] : responseModels}
                   allowChange={false}
                   showDetails={true}
-                  modelTitle={e_?.title}
+                  modelTitle={value4?.title}
                   showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)}
-                  memories={i9}
-                  canUseTemporaryChats={ni}
+                  memories={memories2}
+                  canUseTemporaryChats={canUseTemporaryChats}
                 />
               ))
             : null}
@@ -4602,43 +4855,42 @@ export function ChatComposer({
           wide={!!fallbackCharacter}
         >
           {model
-            ? ((eO = getModelInfo(model)),
+            ? ((value5 = getModelInfo(model)),
               fallbackCharacter ? (
                 <CurrentCharacter
                   character={fallbackCharacter}
                   installedPlugins={allPlugins}
-                  responseModels={dq}
+                  responseModels={responseModels}
                   allowChange={false}
                   showDetails={true}
                   modelTitle={
                     getModelInfo(fallbackCharacter.defaultModel)?.title
                   }
                   showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)}
-                  memories={i7}
-                  canUseTemporaryChats={ni}
+                  memories={memories}
+                  canUseTemporaryChats={canUseTemporaryChats}
                 />
               ) : (
                 <div>
-                  {eO && isChatFeatureEnabled("modelSettings", chatFeatures) ? (
+                  {value5 &&
+                  isChatFeatureEnabled("modelSettings", chatFeatures) ? (
                     <div>
-                      <div className="flex items-center justify-center gap-2">
+                      <RowCentered2>
                         <div>
                           <ModelAndProviderIcons
                             size="medium"
                             model={model}
-                            defaultURL={rB}
+                            defaultURL={value21}
                           />
                         </div>
                         <div>
                           <div className="text-base font-semibold">
-                            {eO.title}
+                            {value5.title}
                           </div>
-                          <div className="text-gray-500 text-xs">
-                            {eO.modelID}
-                          </div>
+                          <GrayCaption>{value5.modelID}</GrayCaption>
                         </div>
-                      </div>
-                      <div className="mt-4">{eO?.details}</div>
+                      </RowCentered2>
+                      <div className="mt-4">{value5?.details}</div>
                     </div>
                   ) : (
                     <div>
@@ -4657,11 +4909,11 @@ export function ChatComposer({
         </AppDialog>
         {isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) && (
           <ChatLimitsDialog
-            open={a8}
-            setOpen={ne}
+            open={isOpen4}
+            setOpen={setIsOpen4}
             modelID={fallbackModel}
             characterID={fallbackCharacter?.id}
-            pluginUUIDs={lb?.map((e) => e.uuid)}
+            pluginUUIDs={items5?.map((value6) => value6.uuid)}
           />
         )}
         {inputQueue?.length ? (
@@ -4670,8 +4922,8 @@ export function ChatComposer({
           </div>
         ) : null}
         <OutputSettingsDialogView
-          open={si}
-          setOpen={sr}
+          open={isOpen}
+          setOpen={setIsOpen}
           outputFormat={outputFormat}
           setOutputFormat={setOutputFormat}
           outputTone={outputTone}
@@ -4682,84 +4934,86 @@ export function ChatComposer({
           setOutputLanguage={setOutputLanguage}
           outputCustomInstructions={outputCustomInstructions}
           setOutputCustomInstructions={setOutputCustomInstructions}
-          customInstructionsMaxLength={r1 ? rq : void 0}
+          customInstructionsMaxLength={matches9 ? value22 : void 0}
           actionButtonClassNames={composerActionButtonClasses}
         />
         <AppDialog
           data-element-id="chat-tool-call-detail-dialog"
-          open={ie}
-          setOpen={is}
+          open={isOpen5}
+          setOpen={setIsOpen5}
           wide2={true}
           position="top"
         >
-          {ie ? (
+          {isOpen5 ? (
             <ToolCallDetails
-              toolCall={ie?.toolCall}
-              lookupPluginByCallParam={dL}
-              getToolResultMessage={dc}
+              toolCall={isOpen5?.toolCall}
+              lookupPluginByCallParam={lookupPluginByCallParam}
+              getToolResultMessage={getToolResultMessage}
             />
           ) : null}
         </AppDialog>
         {enableFloatingToolbar2 ? (
           <SelectionPanel
             cssSelector={'[data-element-id="response-block"]'}
-            onQuote={(e) => {
-              rt((t) => {
-                let s = t ? t.trim() + "\n\n" : "";
-                return `${s}> ${e.replace(/\n/g, "\n> ")}
+            onQuote={(event) => {
+              handleMessageContentUpdate((text5) => {
+                let text7 = text5 ? text5.trim() + "\n\n" : "";
+                return `${text7}> ${event.replace(/\n/g, "\n> ")}
 
 `;
               });
-              rL();
+              callback17();
             }}
             onAsk={({ selectedText, position }) => {
-              im((s) => [
-                ...s,
+              setItems3((previousItems3) => [
+                ...previousItems3,
                 {
                   id: uuidv4(),
                   question: selectedText,
                   historyMessages: messages,
-                  modelID: lM?.id,
+                  modelID: value29?.id,
                   position,
                 },
               ]);
             }}
           />
         ) : null}
-        {iu.map((e) => (
+        {items3.map((item) => (
           <SideChat
-            question={e.question}
-            position={e.position}
-            historyMessages={e.historyMessages}
-            modelID={e.modelID}
-            showModelPicker={lL}
-            onModelChange={(e) => {
-              nJ((t) => ({
-                ...t,
-                model: e,
+            question={item.question}
+            position={item.position}
+            historyMessages={item.historyMessages}
+            modelID={item.modelID}
+            showModelPicker={showModelPicker}
+            onModelChange={(event) => {
+              callback8((value6) => ({
+                ...value6,
+                model: event,
               }));
-              let t = getModelInfo(e)?.title || e;
+              let title = getModelInfo(event)?.title || event;
               toast.success(
                 CoreI18n._({
                   id: "v_N3fQ",
                   values: {
-                    newModelTitle: t,
+                    newModelTitle: title,
                   },
                 }),
               );
             }}
             onClose={() => {
-              im((t) => t.filter((t) => t.id !== e.id));
+              setItems3((previousItems3) =>
+                previousItems3.filter((item2) => item2.id !== item.id),
+              );
             }}
-            key={e.id}
+            key={item.id}
           />
         ))}
         <AppDialog
           data-element-id="chat-prompt-preview-dialog"
-          open={iE}
-          setOpen={iR}
+          open={isOpen6}
+          setOpen={setIsOpen6}
           title={
-            iz?.title ||
+            state10?.title ||
             CoreI18n._({
               id: "mryL0B",
             })
@@ -4770,59 +5024,55 @@ export function ChatComposer({
         >
           <div className="mt-4 space-y-4">
             <div className="whitespace-pre-wrap break-words text-sm">
-              {iz?.prompt || ""}
+              {state10?.prompt || ""}
             </div>
-            <div className="flex items-center justify-end gap-2">
-              <button
-                data-element-id="chat-prompt-preview-use-button"
-                className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 py-2.5 px-4 rounded-xl antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors"
+            <RowEnd2>
+              <ChatPromptPreviewUseButton
                 onClick={() => {
-                  av(false);
-                  ol(iz);
-                  iR(false);
+                  setFlag6(false);
+                  callback42(state10);
+                  setIsOpen6(false);
                 }}
               >
                 <Trans id="v5uSXR" />
-              </button>
-              <button
-                data-element-id="chat-prompt-preview-close-button"
+              </ChatPromptPreviewUseButton>
+              <ChatPromptPreviewCloseButton
                 onClick={() => {
-                  iR(false);
+                  setIsOpen6(false);
                 }}
-                className="focus-visible:outline-white bg-white text-slate-800 hover:bg-slate-200 active:bg-slate-300 py-2.5 px-4 rounded-xl antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors"
               >
                 <Trans id="yz7wBu" />
-              </button>
-            </div>
+              </ChatPromptPreviewCloseButton>
+            </RowEnd2>
           </div>
         </AppDialog>
         <ChatSnapshotViewerDialogView
-          open={i2}
-          setOpen={i5}
+          open={isOpen7}
+          setOpen={setIsOpen7}
           chatID={chatID}
           snapshotID={snapshotID}
-          onRestore={(e) => {
-            onRestoreToNewChat(e);
+          onRestore={(event) => {
+            onRestoreToNewChat(event);
           }}
         />
         <AppDialog
           data-element-id="chat-share-artifact-dialog"
-          open={!!e0}
-          setOpen={(e) => {
-            e || e1(null);
+          open={!!state2}
+          setOpen={(value6) => {
+            value6 || setState2(null);
           }}
           wide={true}
         >
-          {e0 ? (
+          {state2 ? (
             <ShareArtifact
-              source={e0.source}
-              inputParams={e0.inputParams}
+              source={state2.source}
+              inputParams={state2.inputParams}
               title={chatTitle}
               onOpenManageSharedLinks={
                 onOpenManageSharedLinks
-                  ? (e) => {
-                      e1(null);
-                      onOpenManageSharedLinks(e);
+                  ? (value6) => {
+                      setState2(null);
+                      onOpenManageSharedLinks(value6);
                     }
                   : void 0
               }
@@ -4832,23 +5082,25 @@ export function ChatComposer({
         </AppDialog>
         <ResponseStatsDialog
           open={!!response}
-          setOpen={(e) => {
-            e || setResponse(null);
+          setOpen={(value6) => {
+            value6 || setResponse(null);
           }}
           response={response}
           modelInfo={response ? getModelInfo(response.model) : void 0}
           showCostEstimation={allowToShowCostEstimation}
         />
-        {nb ? <ImageViewerDialog {...nb} onClose={() => nj(null)} /> : null}
-      </div>
+        {state8 ? (
+          <ImageViewerDialog {...state8} onClose={() => setState8(null)} />
+        ) : null}
+      </ChatSpaceBackground>
     );
   return (
     <AttachmentViewerProvider
       attachmentRegistry={attachmentRegistry}
-      onViewAttachment={nw}
-      onViewImage={nv}
+      onViewAttachment={handleViewAttachment}
+      onViewImage={handleViewImage}
     >
-      {d2}
+      {value58}
     </AttachmentViewerProvider>
   );
 }

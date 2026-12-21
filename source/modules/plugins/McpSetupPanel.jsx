@@ -16,68 +16,70 @@ import { DateTimeFormatting } from "../i18n/DateTimeFormatting.jsx";
 import { useMcpConnector } from "./McpConnectorProvider.jsx";
 PrefixedSelectApiImport;
 let useLastConnectorChecked = LocalState("useLastConnectorChecked");
-let p = [50880, 50881];
-let j = ["http", "https"];
+let items = [50880, 50881];
+let items2 = ["http", "https"];
 let handleConnectorURLAuthToken = ({ connectorURL, authToken }) => {
   let uRL = new URL(connectorURL),
-    n = "";
+    text = "";
   "https:" === uRL.protocol &&
-    (n += "CERTFILE=cert_file_path KEYFILE=key_file_path ");
-  uRL.port && (n += `PORT=${uRL.port} `);
-  return (n += `npx @typingmind/mcp ${authToken}`);
+    (text += "CERTFILE=cert_file_path KEYFILE=key_file_path ");
+  uRL.port && (text += `PORT=${uRL.port} `);
+  return (text += `npx @typingmind/mcp ${authToken}`);
 };
 function McpSetupPanel({ onDoneClick }) {
-  let { i18n, _: b } = useLingui(),
-    [y, v] = React.useState(false),
+  let { i18n, _: _10 } = useLingui(),
+    [flag, setFlag] = React.useState(false),
     [lastConnectorChecked, setLastConnectorChecked] = useLastConnectorChecked(),
-    [N, O] = React.useState(false),
-    [S, C] = React.useState(""),
-    [_, L] = React.useState(""),
-    [T, $] = React.useState("waiting"),
-    [E, M] = React.useState(""),
-    [D, R] = React.useState(""),
-    [z, A] = React.useState(""),
-    [P, B] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [_, callback] = React.useState(""),
+    [text2, setText2] = React.useState("waiting"),
+    [text3, setText3] = React.useState(""),
+    [text4, setText4] = React.useState(""),
+    [text5, setText5] = React.useState(""),
+    [text6, setText6] = React.useState(""),
     { savedMCPConnectorDetails, setSavedMCPConnectorDetails } =
       useMcpConnector(),
-    F = React.useRef(null);
+    ref = React.useRef(null);
   React.useEffect(
     () => () => {
-      I();
+      callback3();
     },
     [],
   );
-  let J = () => {
+  let helper = () => {
       setSavedMCPConnectorDetails({
-        url: z,
+        url: text5,
         token: _,
-        lastSetupServerMode: S,
+        lastSetupServerMode: text,
       });
-      W({
-        connectorURL: z,
+      callback2({
+        connectorURL: text5,
         authToken: _,
       });
     },
-    W = async ({ connectorURL, authToken }) => {
+    callback2 = async ({ connectorURL, authToken }) => {
       try {
-        B("");
-        O(true);
-        await new Promise((e) => setTimeout(e, 500 + 1500 * Math.random()));
-        let s = await fetch(connectorURL + "/ping", {
+        setText6("");
+        setFlag2(true);
+        await new Promise((resolve) =>
+          setTimeout(resolve, 500 + 1500 * Math.random()),
+        );
+        let response = await fetch(connectorURL + "/ping", {
           headers: {
             Authorization: `Bearer ${authToken}`,
           },
           signal: AbortSignal.timeout(1e3),
         });
-        if (!s.ok) {
-          let status = s.status,
-            t = (await s.text()).substring(0, 100);
-          B(
-            b({
+        if (!response.ok) {
+          let status = response.status,
+            value = (await response.text()).substring(0, 100);
+          setText6(
+            _10({
               id: "HwILdj",
               values: {
                 status,
-                text: t,
+                text: value,
               },
             }),
           );
@@ -86,148 +88,150 @@ function McpSetupPanel({ onDoneClick }) {
         setLastConnectorChecked(new Date());
         return true;
       } catch (error) {
-        B(error.message);
+        setText6(error.message);
       } finally {
-        O(false);
+        setFlag2(false);
       }
     },
-    I = () => {
-      if (F.current) {
-        clearInterval(F.current);
-        F.current = null;
+    callback3 = () => {
+      if (ref.current) {
+        clearInterval(ref.current);
+        ref.current = null;
       }
     },
-    q = (e) => {
-      A(e);
+    callback4 = (text52) => {
+      setText5(text52);
     },
-    H = async () => {
-      if (!D) {
-        M(
-          b({
+    helper2 = async () => {
+      if (!text4) {
+        setText3(
+          _10({
             id: "uNn7c1",
           }),
         );
-        $("error");
+        setText2("error");
         return;
       }
       try {
-        new URL(D);
+        new URL(text4);
       } catch (error) {
-        M(
-          b({
+        setText3(
+          _10({
             id: "dQP_IT",
           }),
         );
-        $("error");
+        setText2("error");
         return;
       }
-      $("waiting");
-      await new Promise((e) => setTimeout(e, 3e3 * Math.random() + 2e3));
+      setText2("waiting");
+      await new Promise((resolve) =>
+        setTimeout(resolve, 3e3 * Math.random() + 2e3),
+      );
       try {
-        let e = D.endsWith("/") ? `${D}ping` : `${D}/ping`,
-          t = await fetch(e, {
+        let url = text4.endsWith("/") ? `${text4}ping` : `${text4}/ping`,
+          response = await fetch(url, {
             headers: {
               Authorization: `Bearer ${_}`,
             },
             signal: AbortSignal.timeout(5e3),
           });
-        if (t.ok) {
-          $("connected");
-          q(D);
+        if (response.ok) {
+          setText2("connected");
+          callback4(text4);
         } else {
-          let { status } = t;
-          M(
-            b({
+          let { status } = response;
+          setText3(
+            _10({
               id: "stPAUx",
               values: {
                 status,
               },
             }),
           );
-          $("error");
+          setText2("error");
         }
       } catch (error) {
         let { message } = error;
-        M(
-          b({
+        setText3(
+          _10({
             id: "w0zKT8",
             values: {
               message,
             },
           }),
         );
-        $("error");
+        setText2("error");
       }
     },
-    V = (e) => {
-      let t = NanoIdAndIcon();
-      C(e);
-      I();
-      L("");
-      if ("local" === e) {
-        L(t);
-        $("waiting");
-        M("");
-        F.current = setInterval(async () => {
-          for (let e of p)
-            for (let s of j) {
-              let n = `${s}://localhost:${e}`;
+    helper3 = (text7) => {
+      let NanoIdAndIconResult = NanoIdAndIcon();
+      setText(text7);
+      callback3();
+      callback("");
+      if ("local" === text7) {
+        callback(NanoIdAndIconResult);
+        setText2("waiting");
+        setText3("");
+        ref.current = setInterval(async () => {
+          for (let item of items)
+            for (let item2 of items2) {
+              let text52 = `${item2}://localhost:${item}`;
               if (
-                await W({
-                  connectorURL: n,
-                  authToken: t,
+                await callback2({
+                  connectorURL: text52,
+                  authToken: NanoIdAndIconResult,
                 })
               ) {
-                $("connected");
-                q(n);
-                I();
+                setText2("connected");
+                callback4(text52);
+                callback3();
                 break;
               }
             }
         }, 3e3);
-      } else if ("remote" === e) {
-        L(t);
-        $("input");
-        M("");
+      } else if ("remote" === text7) {
+        callback(NanoIdAndIconResult);
+        setText2("input");
+        setText3("");
       }
     },
-    X = lastConnectorChecked
+    DateTimeFormattingResult = lastConnectorChecked
       ? DateTimeFormatting(lastConnectorChecked, {
           locale: i18n.locale,
         })
       : "",
-    K = `npx @typingmind/mcp ${_}`,
-    Y = `PORT=8080 npx @typingmind/mcp ${_}`;
+    text8 = `npx @typingmind/mcp ${_}`,
+    text9 = `PORT=8080 npx @typingmind/mcp ${_}`;
   return renderMcpSetupLearnMoreLink({
     savedMCPConnectorDetails,
     handleConnectorURLAuthToken,
-    N,
-    W,
+    N: flag2,
+    W: callback2,
     lastConnectorChecked,
-    P,
-    X,
+    P: text6,
+    X: DateTimeFormattingResult,
     setSavedMCPConnectorDetails,
-    C,
-    L,
-    $,
-    M,
-    I,
+    C: setText,
+    L: callback,
+    $: setText2,
+    M: setText3,
+    I: callback3,
     onDoneClick,
-    S,
-    b,
-    y,
-    v,
-    V,
-    H,
-    Y,
-    D,
-    R,
+    S: text,
+    b: _10,
+    y: flag,
+    v: setFlag,
+    V: helper3,
+    H: helper2,
+    Y: text9,
+    D: text4,
+    R: setText4,
     _,
-    T,
-    J,
-    E,
-    K,
-    z,
+    T: text2,
+    J: helper,
+    E: text3,
+    K: text8,
+    z: text5,
   });
 }
 export { McpSetupPanel };

@@ -654,222 +654,222 @@ let errorMessages = new Map([
     },
   ],
 ]);
-let r = [
+let items = [
   {
     pattern:
       /^Create a TypingMind Cloud account with (.+) first, then claim the bonus\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "dEHMpH",
         values: {
-          email: t,
+          email: value,
         },
       }),
   },
   {
     pattern: /^Too many attempts\. Try again in (\d+) minutes?\.$/,
-    translate: ({ i18n, values: [t] }) =>
-      1 === Number(t)
+    translate: ({ i18n, values: [value] }) =>
+      1 === Number(value)
         ? i18n._({
             id: "cnkJvp",
           })
         : i18n._({
             id: "-nfzWv",
             values: {
-              minutes: t,
+              minutes: value,
             },
           }),
   },
   {
     pattern: /^The uploaded file is too big, max file size is (.+)\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "0O-08f",
         values: {
-          maxFileSize: t,
+          maxFileSize: value,
         },
       }),
   },
   {
     pattern: /^Failed to get pre-signed URL \(Status: (\d+)\)$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "Hl9ufY",
         values: {
-          status: t,
+          status: value,
         },
       }),
   },
   {
     pattern: /^Upload failed \((\d+)\): (.*)$/s,
-    translate: ({ i18n, values: [t, r] }) =>
+    translate: ({ i18n, values: [value, value2] }) =>
       i18n._({
         id: "iTp2Aw",
         values: {
-          status: t,
-          details: r,
+          status: value,
+          details: value2,
         },
       }),
   },
   {
     pattern: /^Upload failed: ([^\s]+) - (.*)$/s,
-    translate: ({ i18n, values: [t, r] }) =>
+    translate: ({ i18n, values: [value, value2] }) =>
       i18n._({
         id: "qm_OaW",
         values: {
-          code: t,
-          details: r,
+          code: value,
+          details: value2,
         },
       }),
   },
   {
     pattern: /^Could not read the file: (.+)$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "D26ZGh",
         values: {
-          fileName: t,
+          fileName: value,
         },
       }),
   },
   {
     pattern:
       /^File "(.+)" is empty \(zero bytes\)\. Please select a valid file\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "-E5a9P",
         values: {
-          fileName: t,
+          fileName: value,
         },
       }),
   },
   {
     pattern:
       /^Skill has more than (\d+) resource files\. Trim the bundle or split it into multiple skills\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "4eDmYx",
         values: {
-          maxFiles: t,
+          maxFiles: value,
         },
       }),
   },
   {
     pattern:
       /^Resource "([^"]+)" in skill "([^"]+)" is (\d+) bytes — the per-file limit is (\d+)\.$/,
-    translate: ({ i18n, values: [t, r, i, a] }) =>
+    translate: ({ i18n, values: [value, value2, value3, value4] }) =>
       i18n._({
         id: "HUc4CH",
         values: {
-          fileName: t,
-          skillName: r,
-          fileSize: i,
-          maxSize: a,
+          fileName: value,
+          skillName: value2,
+          fileSize: value3,
+          maxSize: value4,
         },
       }),
   },
   {
     pattern:
       /^Skill "([^"]+)" exceeds the (\d+)-byte total resource limit\. Trim the bundle or split it into multiple skills\.$/,
-    translate: ({ i18n, values: [t, r] }) =>
+    translate: ({ i18n, values: [value, value2] }) =>
       i18n._({
         id: "zNn4-z",
         values: {
-          skillName: t,
-          maxSize: r,
+          skillName: value,
+          maxSize: value2,
         },
       }),
   },
   {
     pattern:
       /^Skill "([^"]+)" has more than (\d+) resource files\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [t, r] }) =>
+    translate: ({ i18n, values: [value, value2] }) =>
       i18n._({
         id: "-zXUE-",
         values: {
-          skillName: t,
-          maxFiles: r,
+          skillName: value,
+          maxFiles: value2,
         },
       }),
   },
   {
     pattern:
       /^The \.zip has more than (\d+) resource files\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "5LgxYK",
         values: {
-          maxFiles: t,
+          maxFiles: value,
         },
       }),
   },
   {
     pattern:
       /^Resource "([^"]+)" is (\d+) bytes — the per-file limit is (\d+)\.$/,
-    translate: ({ i18n, values: [t, r, i] }) =>
+    translate: ({ i18n, values: [value, value2, value3] }) =>
       i18n._({
         id: "oO-xZO",
         values: {
-          fileName: t,
-          fileSize: r,
-          maxSize: i,
+          fileName: value,
+          fileSize: value2,
+          maxSize: value3,
         },
       }),
   },
   {
     pattern:
       /^Skill "([^"]+)" exceeds the (\d+)-byte total resource limit\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [t, r] }) =>
+    translate: ({ i18n, values: [value, value2] }) =>
       i18n._({
         id: "31PR1t",
         values: {
-          skillName: t,
-          maxSize: r,
+          skillName: value,
+          maxSize: value2,
         },
       }),
   },
   {
     pattern:
       /^The \.zip exceeds the (\d+)-byte total resource limit\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "Yf_d0A",
         values: {
-          maxSize: t,
+          maxSize: value,
         },
       }),
   },
   {
     pattern: /^Missing SKILL\.md at "(.+)"\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "ZVIpoR",
         values: {
-          skillPath: t,
+          skillPath: value,
         },
       }),
   },
   {
     pattern: /^Could not open the zip file: (.*)$/s,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "23zGo0",
         values: {
-          reason: t,
+          reason: value,
         },
       }),
   },
   {
     pattern: /^SKILL\.md is invalid: (.*)$/s,
-    translate: ({ i18n, values: [t] }) => {
-      let r = handleI18nMessage({
+    translate: ({ i18n, values: [value] }) => {
+      let handleI18nMessageResult = handleI18nMessage({
         i18n,
-        message: t,
+        message: value,
       });
       return i18n._({
         id: "IFZmeV",
         values: {
-          translatedDetails: r,
+          translatedDetails: handleI18nMessageResult,
         },
       });
     },
@@ -877,60 +877,60 @@ let r = [
   {
     pattern:
       /^Function name: (.+) is not defined in your code\. Please check your code\.$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "iS-zlW",
         values: {
-          functionName: t,
+          functionName: value,
         },
       }),
   },
   {
     pattern: /^Invalid HTTP Action: (.*)$/s,
-    translate: ({ i18n, values: [t] }) => {
-      let r = handleI18nMessage({
+    translate: ({ i18n, values: [value] }) => {
+      let handleI18nMessageResult = handleI18nMessage({
         i18n,
-        message: t,
+        message: value,
       });
       return i18n._({
         id: "1hDZI2",
         values: {
-          translatedReason: r,
+          translatedReason: handleI18nMessageResult,
         },
       });
     },
   },
   {
     pattern: /^Post-processing error: (.*)$/s,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "Bh6s7t",
         values: {
-          reason: t,
+          reason: value,
         },
       }),
   },
   {
     pattern: /^Unsupported transform engine: (.*)$/,
-    translate: ({ i18n, values: [t] }) =>
+    translate: ({ i18n, values: [value] }) =>
       i18n._({
         id: "kWwe5d",
         values: {
-          engine: t,
+          engine: value,
         },
       }),
   },
 ];
 function handleI18nMessage({ i18n, message }) {
   if ("string" != typeof message) return message;
-  let n = errorMessages.get(message);
-  if (n) return i18n._(n);
-  for (let { pattern, translate } of r) {
-    let r = message.match(pattern);
-    if (r)
+  let value = errorMessages.get(message);
+  if (value) return i18n._(value);
+  for (let { pattern, translate } of items) {
+    let match = message.match(pattern);
+    if (match)
       return translate({
         i18n,
-        values: r.slice(1),
+        values: match.slice(1),
       });
   }
   return message;

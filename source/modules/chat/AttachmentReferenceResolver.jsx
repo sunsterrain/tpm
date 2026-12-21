@@ -3,60 +3,65 @@ import {
   TM_ATTACHMENT_HASH_PREFIX,
 } from "../state/ApplicationConstants.jsx";
 import { getMessageText } from "../ChatUtilities.jsx";
-let r = () =>
+let callback = () =>
     RegExp(
       `(?:${TM_ATTACHMENT_URL_PREFIX.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}|${TM_ATTACHMENT_HASH_PREFIX.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})([A-Za-z0-9_-]+)`,
       "g",
     ),
-  extractAttachmentRefIds = (e) =>
-    "string" == typeof e
-      ? [...new Set([...e.matchAll(r())].map((e) => e[1]))]
+  extractAttachmentRefIds = (text) =>
+    "string" == typeof text
+      ? [...new Set([...text.matchAll(callback())].map((item) => item[1]))]
       : [];
 const replaceAttachmentReferences = ({ html, urls }) =>
-  "string" == typeof html ? html.replace(r(), (e, r) => urls?.[r] || e) : html;
+  "string" == typeof html
+    ? html.replace(callback(), (value, value2) => urls?.[value2] || value)
+    : html;
 let ATTACHMENT_REF_TYPE = "tm_attachment_ref",
   handleContentAttachments = ({ content, attachments }) =>
     Array.isArray(content)
       ? content
-          .map((e) =>
-            (({ part, attachments: t }) => {
+          .map((item) =>
+            (({ part, attachments: attachments2 }) => {
               if (part?.type !== ATTACHMENT_REF_TYPE) return part;
-              let r = t?.[part.id];
-              return r
+              let attachments2Entry = attachments2?.[part.id];
+              return attachments2Entry
                 ? "boolean" == typeof part.includeFullText
                   ? {
-                      ...r,
+                      ...attachments2Entry,
                       includeFullText: part.includeFullText,
                     }
-                  : r
+                  : attachments2Entry
                 : part;
             })({
-              part: e,
+              part: item,
               attachments,
             }),
           )
           .filter(Boolean)
       : content,
-  l = (e) =>
-    Array.isArray(e)
-      ? e
-          .filter((e) => e?.type === ATTACHMENT_REF_TYPE && e.id)
-          .map((e) => e.id)
+  callback2 = (value) =>
+    Array.isArray(value)
+      ? value
+          .filter((item) => item?.type === ATTACHMENT_REF_TYPE && item.id)
+          .map((item) => item.id)
       : [],
-  o = (e) => [...l(e?.content), ...l(e?.metaBlobs)],
-  collectReferencedAttachmentIds = (e) => [
+  callback3 = (value) => [
+    ...callback2(value?.content),
+    ...callback2(value?.metaBlobs),
+  ],
+  collectReferencedAttachmentIds = (value) => [
     ...new Set(
-      (e || []).flatMap((e) =>
-        e?.type === "tm_multi_responses"
-          ? (e.responses || []).flatMap((e) =>
-              collectReferencedAttachmentIds(e?.messages),
+      (value || []).flatMap((item) =>
+        item?.type === "tm_multi_responses"
+          ? (item.responses || []).flatMap((item2) =>
+              collectReferencedAttachmentIds(item2?.messages),
             )
           : [
-              ...o(e),
-              ...l(e?.pluginResponse?.data?.cards),
-              ...l(e?.pluginResponse?.files),
-              ...extractAttachmentRefIds(getMessageText(e?.content)),
-              ...extractAttachmentRefIds(e?.pluginResponse?.data),
+              ...callback3(item),
+              ...callback2(item?.pluginResponse?.data?.cards),
+              ...callback2(item?.pluginResponse?.files),
+              ...extractAttachmentRefIds(getMessageText(item?.content)),
+              ...extractAttachmentRefIds(item?.pluginResponse?.data),
             ],
       ),
     ),
@@ -66,41 +71,41 @@ let ATTACHMENT_REF_TYPE = "tm_attachment_ref",
     getAttachmentsByIDs,
   }) => {
     if (!Array.isArray(messages)) return messages;
-    let r = [...new Set(messages.flatMap(o))];
-    if (!r.length) return messages;
-    let a = new Map(
-        ((await getAttachmentsByIDs?.(r)) || [])
+    let items = [...new Set(messages.flatMap(callback3))];
+    if (!items.length) return messages;
+    let map = new Map(
+        ((await getAttachmentsByIDs?.(items)) || [])
           .filter(Boolean)
-          .map((e) => [e.id, e]),
+          .map((item) => [item.id, item]),
       ),
-      n = Object.fromEntries(
-        r.map((e) => [
-          e,
-          a.get(e) || {
+      value = Object.fromEntries(
+        items.map((item) => [
+          item,
+          map.get(item) || {
             type: "text",
             text: "[Attachment deleted]",
           },
         ]),
       );
-    return messages.map((e) =>
-      o(e).length
+    return messages.map((message) =>
+      callback3(message).length
         ? {
-            ...e,
+            ...message,
             content: handleContentAttachments({
-              content: e.content,
-              attachments: n,
+              content: message.content,
+              attachments: value,
             }),
             metaBlobs: handleContentAttachments({
-              content: e.metaBlobs,
-              attachments: n,
+              content: message.metaBlobs,
+              attachments: value,
             }),
           }
-        : e,
+        : message,
     );
   };
-const toAttachmentReference = (e) => ({
+const toAttachmentReference = (value) => ({
   type: ATTACHMENT_REF_TYPE,
-  id: e.id,
+  id: value.id,
 });
 export { extractAttachmentRefIds, replaceAttachmentReferences };
 export {

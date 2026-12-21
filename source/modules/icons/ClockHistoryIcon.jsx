@@ -5,7 +5,7 @@ export function ClockHistoryIcon({
   secondaryfill,
   width = "1em",
   height = "1em",
-  ...l
+  ...rest
 }) {
   secondaryfill = secondaryfill || fill;
   return (
@@ -14,7 +14,7 @@ export function ClockHistoryIcon({
       width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill={fill}>
         <path

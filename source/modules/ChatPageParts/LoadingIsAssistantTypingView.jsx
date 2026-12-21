@@ -8,11 +8,11 @@ export function LoadingIsAssistantTypingView({
   isAssistantTyping,
   assistantTitle,
 }) {
-  let { _: a } = useLingui(),
+  let { _: _ } = useLingui(),
     [show, setShow] = React.useState(false),
-    r =
+    value =
       assistantTitle ||
-      a({
+      _({
         id: "d_bvvp",
       });
   return (React.useEffect(() => {
@@ -40,14 +40,14 @@ export function LoadingIsAssistantTypingView({
                 <Trans
                   id="l-URiJ"
                   values={{
-                    assistantName: r,
+                    assistantName: value,
                   }}
                 />
               ) : (
                 <Trans
                   id="B65M3a"
                   values={{
-                    assistantName: r,
+                    assistantName: value,
                   }}
                 />
               )}

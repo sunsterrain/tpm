@@ -1,29 +1,29 @@
-let t = new Set(["ar", "fa", "he", "ur"]);
-function getTextDirection(e) {
-  let r = String(e || "")
+let set = new Set(["ar", "fa", "he", "ur"]);
+function getTextDirection(value) {
+  let value2 = String(value || "")
     .toLowerCase()
     .split(/[-_]/)[0];
-  return t.has(r) ? "rtl" : "ltr";
+  return set.has(value2) ? "rtl" : "ltr";
 }
 function isRtlDocument() {
   return "rtl" === document.documentElement.getAttribute("dir");
 }
-function applyLocaleToDocument(e) {
+function applyLocaleToDocument(value) {
   let documentElement = document.documentElement;
-  documentElement.setAttribute("lang", e);
-  documentElement.setAttribute("dir", getTextDirection(e));
-  document.body.setAttribute("lang", e);
+  documentElement.setAttribute("lang", value);
+  documentElement.setAttribute("dir", getTextDirection(value));
+  document.body.setAttribute("lang", value);
 }
 function getDirectionalClientX({ clientX }) {
   return isRtlDocument()
     ? document.documentElement.clientWidth - clientX
     : clientX;
 }
-function getAbsoluteScrollLeft(e) {
-  return Math.abs(e.scrollLeft);
+function getAbsoluteScrollLeft(value) {
+  return Math.abs(value.scrollLeft);
 }
-function RightToLeftLayoutUtilities(e) {
-  return isRtlDocument() ? -e : e;
+function RightToLeftLayoutUtilities(props) {
+  return isRtlDocument() ? -props : props;
 }
 export {
   applyLocaleToDocument,

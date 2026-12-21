@@ -146,8 +146,8 @@ let CanvasApi;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var LinguiReact = LinguiReactImport;
 var LinguiCore = LinguiCoreImport;
-function convertMarkdownImage(e) {
-  let { alt, src } = e;
+function convertMarkdownImage(value) {
+  let { alt, src } = value;
   return {
     node: uc({
       altText: alt,
@@ -160,118 +160,136 @@ const ImageNode = createImageNode();
 function uc({ altText, src, key }) {
   return $applyNodeReplacement(new ImageNode(src, altText, key));
 }
-let ug = /^(?:\|)(.+)(?:\|)\s?$/;
-let uf = /^\|(?:[: ]*-+[: ]*\|)+\s?$/;
-let uh = (e) => {
-  e = e.replace(/\\n/g, "\n");
-  let t = $createTableCellNode(0);
-  $convertFromMarkdownString(e, canvasMarkdownTransformers, t);
-  return t;
+let value2 = /^(?:\|)(.+)(?:\|)\s?$/;
+let value3 = /^\|(?:[: ]*-+[: ]*\|)+\s?$/;
+let callback = (text) => {
+  text = text.replace(/\\n/g, "\n");
+  let $createTableCellNodeResult = $createTableCellNode(0);
+  $convertFromMarkdownString(
+    text,
+    canvasMarkdownTransformers,
+    $createTableCellNodeResult,
+  );
+  return $createTableCellNodeResult;
 };
-let up = (e) => {
-  let t = e.match(ug);
-  return t && t[1] ? t[1].split("|").map((e) => uh(e)) : null;
+let callback2 = (text) => {
+  let match = text.match(value2);
+  return match && match[1]
+    ? match[1].split("|").map((item) => callback(item))
+    : null;
 };
 let canvasMarkdownTransformers = [
   {
     dependencies: [TableNode, TableRowNode, TableCellNode],
-    export: (e) => {
-      if (!$isTableNode(e)) return null;
-      let t = [];
-      for (let n of e.getChildren()) {
-        let e = [];
-        if (!$isTableRowNode(n)) continue;
-        let r = false;
-        for (let t of n.getChildren())
-          if ($isTableCellNode(t)) {
-            e.push(
-              $convertToMarkdownString(canvasMarkdownTransformers, t).replace(
-                /\n/g,
-                "\\n",
-              ),
+    export: (node) => {
+      if (!$isTableNode(node)) return null;
+      let items = [];
+      for (let item of node.getChildren()) {
+        let items2 = [];
+        if (!$isTableRowNode(item)) continue;
+        let flag = false;
+        for (let item2 of item.getChildren())
+          if ($isTableCellNode(item2)) {
+            items2.push(
+              $convertToMarkdownString(
+                canvasMarkdownTransformers,
+                item2,
+              ).replace(/\n/g, "\\n"),
             );
-            1 === t.__headerState && (r = true);
+            1 === item2.__headerState && (flag = true);
           }
-        t.push(`| ${e.join(" | ")} |`);
-        r && t.push(`| ${e.map((e) => "---").join(" | ")} |`);
+        items.push(`| ${items2.join(" | ")} |`);
+        flag && items.push(`| ${items2.map((item2) => "---").join(" | ")} |`);
       }
-      return t.join("\n");
+      return items.join("\n");
     },
-    regExp: ug,
-    replace: (e, t, n) => {
-      let r;
-      if (uf.test(n[0])) {
-        let t = e.getPreviousSibling();
-        if (!t || !$isTableNode(t)) return;
-        let n = t.getChildren(),
-          r = n[n.length - 1];
-        if (!r || !$isTableRowNode(r)) return;
-        r.getChildren().forEach((e) => {
-          $isTableCellNode(e) && e.setHeaderStyles(1, 1);
+    regExp: value2,
+    replace: (text, value, value4) => {
+      let value5;
+      if (value3.test(value4[0])) {
+        let node = text.getPreviousSibling();
+        if (!node || !$isTableNode(node)) return;
+        let list = node.getChildren(),
+          node2 = list[list.length - 1];
+        if (!node2 || !$isTableRowNode(node2)) return;
+        node2.getChildren().forEach((item) => {
+          $isTableCellNode(item) && item.setHeaderStyles(1, 1);
         });
-        e.remove();
+        text.remove();
         return;
       }
-      let i = up(n[0]);
-      if (null == i) return;
-      let l = [i],
-        o = e.getPreviousSibling(),
-        s = i.length;
-      for (; o && $isParagraphNode(o) && 1 === o.getChildrenSize(); ) {
-        let e = o.getFirstChild();
-        if (!$isTextNode(e)) break;
-        let t = up(e.getTextContent());
-        if (null == t) break;
-        s = Math.max(s, t.length);
-        l.unshift(t);
-        let n = o.getPreviousSibling();
-        o.remove();
-        o = n;
-      }
-      let a = $createTableNode();
-      for (let e of l) {
-        let t = $createTableRowNode();
-        a.append(t);
-        for (let n = 0; n < s; n++) t.append(n < e.length ? e[n] : uh(""));
-      }
-      let u = e.getPreviousSibling();
-      if (
-        $isTableNode(u) &&
-        ($isTableRowNode((r = u.getFirstChild())) ? r.getChildrenSize() : 0) ===
-          s
+      let list2 = callback2(value4[0]);
+      if (null == list2) return;
+      let items = [list2],
+        value6 = text.getPreviousSibling(),
+        length = list2.length;
+      for (
+        ;
+        value6 && $isParagraphNode(value6) && 1 === value6.getChildrenSize();
+
       ) {
-        u.append(...a.getChildren());
-        e.remove();
-      } else e.replace(a);
-      a.selectEnd();
+        let node = value6.getFirstChild();
+        if (!$isTextNode(node)) break;
+        let list = callback2(node.getTextContent());
+        if (null == list) break;
+        length = Math.max(length, list.length);
+        items.unshift(list);
+        let value7 = value6.getPreviousSibling();
+        value6.remove();
+        value6 = value7;
+      }
+      let node3 = $createTableNode();
+      for (let item of items) {
+        let $createTableRowNodeResult = $createTableRowNode();
+        node3.append($createTableRowNodeResult);
+        for (let index = 0; index < length; index++)
+          $createTableRowNodeResult.append(
+            index < item.length ? item[index] : callback(""),
+          );
+      }
+      let value8 = text.getPreviousSibling();
+      if (
+        $isTableNode(value8) &&
+        ($isTableRowNode((value5 = value8.getFirstChild()))
+          ? value5.getChildrenSize()
+          : 0) === length
+      ) {
+        value8.append(...node3.getChildren());
+        text.remove();
+      } else text.replace(node3);
+      node3.selectEnd();
     },
     type: "element",
   },
   {
     dependencies: [HorizontalRuleNode],
-    export: (e) => ($isHorizontalRuleNode(e) ? "***" : null),
+    export: (value) => ($isHorizontalRuleNode(value) ? "***" : null),
     regExp: /^(---|\*\*\*|___)\s?$/,
-    replace: (e, t, n) => {
-      let r = $createHorizontalRuleNode();
-      null != e.getNextSibling() ? e.replace(r) : e.insertBefore(r);
-      r.selectNext();
+    replace: (text, value, value4) => {
+      let $createHorizontalRuleNodeResult = $createHorizontalRuleNode();
+      null != text.getNextSibling()
+        ? text.replace($createHorizontalRuleNodeResult)
+        : text.insertBefore($createHorizontalRuleNodeResult);
+      $createHorizontalRuleNodeResult.selectNext();
     },
     type: "element",
   },
   {
     dependencies: [ImageNode],
-    export: (e) =>
-      e instanceof ImageNode ? `![${e.getAltText()}](${e.getSrc()})` : null,
+    export: (value) =>
+      value instanceof ImageNode
+        ? `![${value.getAltText()}](${value.getSrc()})`
+        : null,
     importRegExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))/,
     regExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))$/,
-    replace: (e, t) => {
-      let [, n, r] = t,
-        i = uc({
-          altText: n,
+    replace: (text, value) => {
+      let [, value4, value5] = value,
+        value6 = uc({
+          altText: value4,
           maxWidth: 800,
-          src: r,
+          src: value5,
         });
-      e.replace(i);
+      text.replace(value6);
     },
     trigger: ")",
     type: "text-match",
@@ -291,25 +309,25 @@ let canvasMarkdownTransformers = [
   STRIKETHROUGH,
   {
     dependencies: [],
-    export: (e, t, n) =>
-      $isTextNode(e) && e.hasFormat("underline")
-        ? e.hasFormat("code")
-          ? `<u>${n(e, e.getTextContent())}</u>`
-          : n(e, `<u>${e.getTextContent()}</u>`)
+    export: (node, value, callback3) =>
+      $isTextNode(node) && node.hasFormat("underline")
+        ? node.hasFormat("code")
+          ? `<u>${callback3(node, node.getTextContent())}</u>`
+          : callback3(node, `<u>${node.getTextContent()}</u>`)
         : null,
     importRegExp: /<u>(.+?)<\/u>/,
     regExp: /<u>(.+?)<\/u>$/,
-    replace: (e, t) => {
-      e.setTextContent(t[1]);
-      e.hasFormat("underline") || e.toggleFormat("underline");
-      return e;
+    replace: (value, value4) => {
+      value.setTextContent(value4[1]);
+      value.hasFormat("underline") || value.toggleFormat("underline");
+      return value;
     },
     trigger: ">",
     type: "text-match",
   },
   LINK,
 ];
-let u_ = "external-markdown-value";
+let externalMarkdownValue = "external-markdown-value";
 import "./CanvasParts/DraftSync.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 import "./CanvasParts/EditorRefView.jsx";
@@ -317,7 +335,7 @@ var HeadlessuiReact = HeadlessuiReactImport;
 var HeadlessuiReact2 = HeadlessuiReactImport2;
 import "./CanvasParts/LoadingOnRewriteView.jsx";
 import "./CanvasParts/OnSubmitOnCancelView.jsx";
-function BoldIcon(e) {
+function BoldIcon(props) {
   return (
     <svg
       width="20"
@@ -329,13 +347,13 @@ function BoldIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="M6 3h6a4 4 0 0 1 0 8H6zM6 11h7a5 5 0 0 1 0 10H6z" />
     </svg>
   );
 }
-function ItalicIcon(e) {
+function ItalicIcon(props) {
   return (
     <svg
       width="20"
@@ -347,13 +365,13 @@ function ItalicIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="M10 3h10M4 21h10M15 3 9 21" />
     </svg>
   );
 }
-function UnderlineIcon(e) {
+function UnderlineIcon(props) {
   return (
     <svg
       width="20"
@@ -365,13 +383,13 @@ function UnderlineIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="M6 3v8a6 6 0 0 0 12 0V3M4 21h16" />
     </svg>
   );
 }
-function StrikethroughIcon(e) {
+function StrikethroughIcon(props) {
   return (
     <svg
       width="20"
@@ -383,13 +401,13 @@ function StrikethroughIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="M17 5c-1-2-3-2-5-2-3 0-5 2-5 4 0 2 2 3 5 4M7 19c1 2 3 2 5 2 3 0 5-2 5-4 0-1-.5-2-1.5-2.5M3 12h18" />
     </svg>
   );
 }
-function NumberedListIcon(e) {
+function NumberedListIcon(props) {
   return (
     <svg
       width="20"
@@ -401,7 +419,7 @@ function NumberedListIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="M10 5h11M10 12h11M10 19h11M3 3h1v5M3 8h3M3 12c0-2 3-2 3 0 0 1-3 3-3 3h3M3 18c2-1 3 0 3 1l-2 1c2 0 3 3-1 2" />
     </svg>
@@ -411,7 +429,7 @@ function WidthHeightView({
   className = "",
   width = "18px",
   height = "18px",
-  ...i
+  ...rest
 }) {
   return (
     <svg
@@ -420,7 +438,7 @@ function WidthHeightView({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g
         fill="none"
@@ -439,7 +457,7 @@ function WidthHeightView({
     </svg>
   );
 }
-function BlockQuoteIcon(e) {
+function BlockQuoteIcon(props) {
   return (
     <svg
       width="20"
@@ -451,13 +469,13 @@ function BlockQuoteIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="M4 3v18M10 5h11M10 12h8M10 19h11" />
     </svg>
   );
 }
-function CodeBlockIcon(e) {
+function CodeBlockIcon(props) {
   return (
     <svg
       width="20"
@@ -469,7 +487,7 @@ function CodeBlockIcon(e) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...e}
+      {...props}
     >
       <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M14 3l-3 4 3 4M19 3l3 4-3 4M7 16h7" />
     </svg>
@@ -484,7 +502,7 @@ function LabelActiveView({ label, active, disabled, onClick, children }) {
       disabled={disabled}
       data-tooltip-id="global"
       data-tooltip-content={label}
-      onMouseDown={(e) => e.preventDefault()}
+      onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
       className={joinClassNames(
         "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50",
@@ -545,8 +563,8 @@ import "./CanvasParts/EditorToolbar.jsx";
 let emptyCustomBlockData = [];
 import { createCustomBlockNode } from "./CanvasParts/CustomBlockNode.jsx";
 const CustomBlockNode = createCustomBlockNode();
-function $createCustomBlockNode(e = emptyCustomBlockData) {
-  return $applyNodeReplacement(new CustomBlockNode(e));
+function $createCustomBlockNode(value = emptyCustomBlockData) {
+  return $applyNodeReplacement(new CustomBlockNode(value));
 }
 let editorTheme = {
   text: {
@@ -596,8 +614,8 @@ let editorTheme = {
     inserted: "token inserted",
   },
 };
-function logEditorError(e) {
-  console.error(e);
+function logEditorError(value) {
+  console.error(value);
 }
 import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
 let useCanvasPrompts = LocalState("useCanvasPrompts");
@@ -614,8 +632,8 @@ const Canvas = ({
         fullRewrite = "Rewrite the entire previous message.  Reply strictly with the rewritten text and nothing else. Do not include any additional commentary or explanations.",
       },
     ] = useCanvasPrompts({}),
-    u = async ({ prompt, selectedText, content }) => {
-      let l = await onGetAIResponse({
+    helper = async ({ prompt, selectedText, content }) => {
+      let onGetAIResponseResult = await onGetAIResponse({
         content,
         prompt: [
           selectedText
@@ -626,7 +644,8 @@ const Canvas = ({
           .filter(Boolean)
           .join(" "),
       });
-      if (l?.content) return getMessageText(l.content);
+      if (onGetAIResponseResult?.content)
+        return getMessageText(onGetAIResponseResult.content);
       throw Error("Failed to get AI response");
     };
   return (
@@ -636,7 +655,7 @@ const Canvas = ({
         maxLength={maxLength}
         onChange={onMessageContentUpdate}
         toolbarProps={{
-          onRewrite: onGetAIResponse ? u : void 0,
+          onRewrite: onGetAIResponse ? helper : void 0,
           onClose,
         }}
         className="h-full max-h-screen p-4 py-0 overflow-auto"
@@ -657,7 +676,7 @@ export {
   canvasMarkdownTransformers,
   $convertFromMarkdownString,
   $setSelection,
-  u_,
+  externalMarkdownValue,
   $restoreEditorState,
   $getSelection,
   $isRangeSelection,

@@ -9,27 +9,30 @@ import {
 let useLayoutEffect = React.useLayoutEffect;
 function ActivePromotionHook() {
   let { i18n } = useLingui(),
-    [r, a] = React.useState(null);
+    [state, setState] = React.useState(null);
   useLayoutEffect(() => {
-    a(Date.now());
+    setState(Date.now());
   }, []);
   React.useEffect(() => {
-    if (null === r) return;
-    let e = getNextPromotionChangeTime(r);
-    if (!e) return;
-    let t = setTimeout(() => a(Date.now()), Math.min(e - r, 864e5));
-    return () => clearTimeout(t);
-  }, [r]);
+    if (null === state) return;
+    let nextPromotionChangeTime = getNextPromotionChangeTime(state);
+    if (!nextPromotionChangeTime) return;
+    let setTimeoutResult = setTimeout(
+      () => setState(Date.now()),
+      Math.min(nextPromotionChangeTime - state, 864e5),
+    );
+    return () => clearTimeout(setTimeoutResult);
+  }, [state]);
   return React.useMemo(() => {
-    if (null === r) return null;
-    let t = getActivePromotion(r);
-    if (!t.phase) return null;
-    let date = new Date(getPromotionEnd(t, r));
+    if (null === state) return null;
+    let activePromotion = getActivePromotion(state);
+    if (!activePromotion.phase) return null;
+    let date = new Date(getPromotionEnd(activePromotion, state));
     return {
-      promotionId: t.id,
-      isCyberMonday: t.phase.id === CYBER_MONDAY_PHASE_ID,
-      percentOff: t.premium.percentOff,
-      code: t.premium.paddleDiscountCode,
+      promotionId: activePromotion.id,
+      isCyberMonday: activePromotion.phase.id === CYBER_MONDAY_PHASE_ID,
+      percentOff: activePromotion.premium.percentOff,
+      code: activePromotion.premium.paddleDiscountCode,
       endDate: i18n.date(date, {
         month: "long",
         day: "numeric",
@@ -39,6 +42,6 @@ function ActivePromotionHook() {
         day: "numeric",
       }),
     };
-  }, [r, i18n]);
+  }, [state, i18n]);
 }
 export { ActivePromotionHook };

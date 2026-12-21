@@ -16,7 +16,7 @@ export function LandingHero({
   benefits,
   onBuyLicense,
 }) {
-  let { i18n, _: l } = useLingui();
+  let { i18n, _: _ } = useLingui();
   return (
     <section className="relative isolate px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-24 sm:pb-32">
       <div
@@ -31,7 +31,7 @@ export function LandingHero({
         <div className="mx-auto flex w-fit items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur">
           <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
           {intro ||
-            l({
+            _({
               id: "8rNn0K",
             })}
         </div>
@@ -74,7 +74,7 @@ export function LandingHero({
             className="group w-full sm:w-auto !h-14 !px-8 !text-lg !rounded-2xl shadow-lg shadow-blue-600/25"
           >
             {ctaText ||
-              l({
+              _({
                 id: "Wc4YZZ",
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -92,7 +92,7 @@ export function LandingHero({
           <img
             decoding="async"
             src="/assets/landing-page/user-avatars.webp"
-            alt={l({
+            alt={_({
               id: "rQ9ctm",
             })}
             className="w-[180px] aspect-[628/143] mix-blend-multiply"
@@ -108,16 +108,21 @@ export function LandingHero({
         </div>
       </div>
       <ul className="mx-auto mt-14 sm:mt-16 grid max-w-6xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl bg-slate-200 ring-1 ring-slate-200 shadow-sm">
-        {(benefits || landingBenefitMessages.map((e) => i18n._(e))).map((e) => (
+        {(
+          benefits ||
+          landingBenefitMessages.map((landingBenefitMessage) =>
+            i18n._(landingBenefitMessage),
+          )
+        ).map((item) => (
           <li
             className="flex items-start gap-3 bg-white p-4 sm:p-5 text-start"
-            key={e}
+            key={item}
           >
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100">
               <CheckIcon thick={true} className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-6 font-medium text-slate-700">
-              {e}
+              {item}
             </span>
           </li>
         ))}

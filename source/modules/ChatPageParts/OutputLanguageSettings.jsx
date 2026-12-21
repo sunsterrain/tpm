@@ -1,41 +1,37 @@
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Column1Y } from "../components/layout/Column.jsx";
+import { OutputLanguageSettingTitle } from "../components/forms/OutputLanguageSettingTitle.jsx";
+import { OrangeDot } from "../components/surfaces/Dots.jsx";
+import { LinkButtonSmall } from "../components/buttons/TextButtons.jsx";
+import { RoundedSelect } from "../components/forms/Selects.jsx";
 export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
   return (
-    <div
-      data-element-id="output-language-setting-container"
-      className="flex flex-col gap-y-1"
-    >
-      <label
-        data-element-id="output-language-setting-title"
-        htmlFor="name"
-        className="text-slate-900 dark:text-white text-base font-semibold leading-normal flex items-center justify-start gap-2"
-      >
+    <Column1Y data-element-id="output-language-setting-container">
+      <OutputLanguageSettingTitle htmlFor="name">
         <span>
           <Trans id="vXIe7J" />
         </span>
         {"" !== outputLanguage ? (
           <ReactJsxRuntime.Fragment>
-            <span className="bg-orange-500 w-2 h-2 rounded-full inline-block" />
-            <button
+            <OrangeDot />
+            <LinkButtonSmall
               data-element-id="output-language-setting-reset-button"
               onClick={() => {
                 setOutputLanguage("");
               }}
-              className="text-blue-500 font-semibold hover:underline text-sm"
             >
               Reset
-            </button>
+            </LinkButtonSmall>
           </ReactJsxRuntime.Fragment>
         ) : null}
-      </label>
-      <select
+      </OutputLanguageSettingTitle>
+      <RoundedSelect
         data-element-id="output-language-setting-options"
         value={outputLanguage}
-        onChange={(e) => {
-          setOutputLanguage(e.target.value);
+        onChange={(event) => {
+          setOutputLanguage(event.target.value);
         }}
-        className="dark:bg-slate-950 focus:outline-blue-600 focus:outline-offset-0 text-slate-900 dark:text-white text-base font-normal leading-normal py-2 ps-4 pe-2 bg-slate-100 rounded-xl border-0"
       >
         <option value={""}>
           <Trans id="ovBPCi" />
@@ -146,7 +142,7 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
         <option value="Chinese">中文</option>
         <option value="Traditional Chinese">繁體中文</option>
         <option value="Japanese">日本語</option>
-      </select>
-    </div>
+      </RoundedSelect>
+    </Column1Y>
   );
 }

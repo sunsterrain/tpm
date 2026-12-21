@@ -13,75 +13,76 @@ export const handleMessagesCacheController = async ({
 }) => {
   let { totalSizeInMB } = summarizeAttachmentSizes(messages),
     _ = pdfSupported && totalSizeInMB <= 50,
-    b = async (o) => {
-      let u;
-      if (o.metadata?.localBlobID) {
+    callback = async (value) => {
+      let url;
+      if (value.metadata?.localBlobID) {
         if (!blobStorageController)
           throw Error(
             "Blob file found but blobStorageController is not provided",
           );
         if (
-          !(u = await blobStorageController.getBlobBase64(
-            o.metadata.localBlobID,
+          !(url = await blobStorageController.getBlobBase64(
+            value.metadata.localBlobID,
             {
-              metadata: o.metadata,
+              metadata: value.metadata,
             },
           ))
         )
           throw Error(
-            `Unable to access the attachment "${o.metadata.name || ""}". Please try again or check your attachments.`,
+            `Unable to access the attachment "${value.metadata.name || ""}". Please try again or check your attachments.`,
           );
-      } else if (!externalImageURLSupported && o.sync?.url) {
-        let { base64 } = await parseAttachmentWithCache(o, {
+      } else if (!externalImageURLSupported && value.sync?.url) {
+        let { base64 } = await parseAttachmentWithCache(value, {
           cacheController,
           blobStorageController,
         });
-        u = base64;
-      } else u = o.sync?.url || o.metadata.base64;
+        url = base64;
+      } else url = value.sync?.url || value.metadata.base64;
       return {
         type: "image_url",
         image_url: {
-          url: u,
+          url: url,
           detail: "high",
         },
       };
     };
   return await Promise.all(
-    messages.map(async (o) => {
-      if (!Array.isArray(o.content)) return o;
-      if (["user", "tool"].includes(o.role)) {
-        let u = (
+    messages.map(async (message) => {
+      if (!Array.isArray(message.content)) return message;
+      if (["user", "tool"].includes(message.role)) {
+        let filtered = (
           await Promise.all(
-            o.content.map(async (u) => {
-              let d = g(u);
-              if (d) return d;
-              if ("tm_image_file" === u.type) return await b(u);
-              if (["tm_text_file", "tm_blob_file"].includes(u.type)) {
+            message.content.map(async (item) => {
+              let value = g(item);
+              if (value) return value;
+              if ("tm_image_file" === item.type) return await callback(item);
+              if (["tm_text_file", "tm_blob_file"].includes(item.type)) {
                 if (
                   _ &&
-                  "user" === o.role &&
-                  u.metadata?.fileFormat === "pdf" &&
-                  u.metadata?.size < 0x3200000
+                  "user" === message.role &&
+                  item.metadata?.fileFormat === "pdf" &&
+                  item.metadata?.size < 0x3200000
                 ) {
-                  let o;
-                  if (externalPDFURLSupported && u.sync?.url) o = u.sync.url;
+                  let url;
+                  if (externalPDFURLSupported && item.sync?.url)
+                    url = item.sync.url;
                   else {
-                    let { base64 } = await parseAttachmentWithCache(u, {
+                    let { base64 } = await parseAttachmentWithCache(item, {
                       rawPDF: true,
                       cacheController,
                       blobStorageController,
                     });
-                    o = base64;
+                    url = base64;
                   }
                   return {
                     type: "file",
                     file: {
-                      filename: u.metadata?.name || "file.pdf",
-                      file_data: o,
+                      filename: item.metadata?.name || "file.pdf",
+                      file_data: url,
                     },
                   };
                 }
-                let { text } = await parseAttachmentWithCache(u, {
+                let { text } = await parseAttachmentWithCache(item, {
                   cacheController,
                   blobStorageController,
                 });
@@ -92,31 +93,36 @@ export const handleMessagesCacheController = async ({
                     }
                   : {
                       type: "text",
-                      text: formatAttachmentDescription(u),
+                      text: formatAttachmentDescription(item),
                     };
               }
-              return u;
+              return item;
             }),
           )
-        ).filter((o) => "string" != typeof o.text || "" !== o.text.trim());
+        ).filter(
+          (item) => "string" != typeof item.text || "" !== item.text.trim(),
+        );
         return {
-          ...o,
-          content: joinTextParts(u),
+          ...message,
+          content: joinTextParts(filtered),
         };
       }
-      if ("assistant" === o.role) {
-        let s = await Promise.all(
-          o.content.map(async (o) => {
-            let s = g(o);
-            return s || ("tm_image_file" === o.type ? await b(o) : o);
+      if ("assistant" === message.role) {
+        let value = await Promise.all(
+          message.content.map(async (item) => {
+            let value2 = g(item);
+            return (
+              value2 ||
+              ("tm_image_file" === item.type ? await callback(item) : item)
+            );
           }),
         );
         return {
-          ...o,
-          content: s,
+          ...message,
+          content: value,
         };
       }
-      return o;
+      return message;
     }),
   );
 };

@@ -2,22 +2,22 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateUserCharacters = async () => {
-  let e = tryParseJson(getLocalStorage().getItem("TM_useUserCharacters"));
-  if (!e || !Array.isArray(e)) return;
-  let t = [...e],
-    r = 0;
-  t = t.map((e) =>
-    "system" === e.type
-      ? ((r += 1),
+  let value = tryParseJson(getLocalStorage().getItem("TM_useUserCharacters"));
+  if (!value || !Array.isArray(value)) return;
+  let value2 = [...value],
+    number = 0;
+  value2 = value2.map((item) =>
+    "system" === item.type
+      ? ((number += 1),
         {
-          ...e,
+          ...item,
           id: "character-" + uuidv4(),
           type: void 0,
         })
-      : e,
+      : item,
   );
-  if (r > 0) {
-    console.log("Migrated characters", t.length);
-    getLocalStorage().setItem("TM_useUserCharacters", JSON.stringify(t));
+  if (number > 0) {
+    console.log("Migrated characters", value2.length);
+    getLocalStorage().setItem("TM_useUserCharacters", JSON.stringify(value2));
   }
 };

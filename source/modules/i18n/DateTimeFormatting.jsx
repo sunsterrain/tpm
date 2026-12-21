@@ -1,5 +1,5 @@
 import { resolveLocaleAlias } from "../Localization.jsx";
-let s = [
+let items = [
   "Jan",
   "Feb",
   "Mar",
@@ -13,54 +13,54 @@ let s = [
   "Nov",
   "Dec",
 ];
-function n(e, t = false, r = false) {
-  let i = e.getDate(),
-    a = s[e.getMonth()],
-    l = e.getFullYear(),
-    d = e.getHours(),
-    o = e.getMinutes();
-  return (o < 10 && (o = `0${o}`), t)
-    ? `${t} at ${d}:${o}`
-    : r
-      ? `${i} ${a} at ${d}:${o}`
-      : `${i} ${a} ${l}. at ${d}:${o}`;
+function callback(value, value2 = false, value3 = false) {
+  let value4 = value.getDate(),
+    item = items[value.getMonth()],
+    value5 = value.getFullYear(),
+    value6 = value.getHours(),
+    value7 = value.getMinutes();
+  return (value7 < 10 && (value7 = `0${value7}`), value2)
+    ? `${value2} at ${value6}:${value7}`
+    : value3
+      ? `${value4} ${item} at ${value6}:${value7}`
+      : `${value4} ${item} ${value5}. at ${value6}:${value7}`;
 }
-let r = new Map();
-function i({ Formatter, locale, options }) {
-  let n = `${Formatter.name}:${locale}:${JSON.stringify(options)}`;
-  r.has(n) || r.set(n, new Formatter([locale, "en"], options));
-  return r.get(n);
+let map = new Map();
+function callback2({ Formatter, locale, options }) {
+  let text = `${Formatter.name}:${locale}:${JSON.stringify(options)}`;
+  map.has(text) || map.set(text, new Formatter([locale, "en"], options));
+  return map.get(text);
 }
-function DateTimeFormatting(e, s) {
-  if (!e) return null;
-  let r = s?.format,
-    a = "object" == typeof e ? e : new Date(e),
+function DateTimeFormatting(props, value) {
+  if (!props) return null;
+  let format = value?.format,
+    value2 = "object" == typeof props ? props : new Date(props),
     date = new Date(),
     date2 = new Date(date - 864e5),
-    o = Math.round((date - a) / 1e3),
-    c = Math.round(o / 60),
-    u = Math.floor(c / 60),
-    m = Math.floor(u / 24),
-    x = Math.floor(m / 7),
-    f = Math.floor(x / 52),
-    h = date.toDateString() === a.toDateString(),
-    p = date2.toDateString() === a.toDateString(),
-    j = date.getFullYear() === a.getFullYear();
-  if ("short" === r)
-    if (o <= 60) return "1m";
-    else if (c < 60) return `${c}m`;
-    else if (u < 24) return `${u}h`;
-    else if (m < 7) return `${m}d`;
-    else if (m < 14) return "1w";
-    else if (m < 21) return `${x}w`;
-    else if (x < 52) return `${x}w`;
-    else if (f < 2) return "1y";
-    else return `${f}y`;
-  let g = resolveLocaleAlias(s?.locale),
-    b = !Number.isNaN(a.getTime());
-  if ("en" !== g && b)
-    return (function ({ locale, date: t, elapsed }) {
-      let n = i({
+    value3 = Math.round((date - value2) / 1e3),
+    value4 = Math.round(value3 / 60),
+    value5 = Math.floor(value4 / 60),
+    value6 = Math.floor(value5 / 24),
+    value7 = Math.floor(value6 / 7),
+    value8 = Math.floor(value7 / 52),
+    matches = date.toDateString() === value2.toDateString(),
+    matches2 = date2.toDateString() === value2.toDateString(),
+    matches3 = date.getFullYear() === value2.getFullYear();
+  if ("short" === format)
+    if (value3 <= 60) return "1m";
+    else if (value4 < 60) return `${value4}m`;
+    else if (value5 < 24) return `${value5}h`;
+    else if (value6 < 7) return `${value6}d`;
+    else if (value6 < 14) return "1w";
+    else if (value6 < 21) return `${value7}w`;
+    else if (value7 < 52) return `${value7}w`;
+    else if (value8 < 2) return "1y";
+    else return `${value8}y`;
+  let localeAlias = resolveLocaleAlias(value?.locale),
+    isMissing = !Number.isNaN(value2.getTime());
+  if ("en" !== localeAlias && isMissing)
+    return (function ({ locale, date: date3, elapsed }) {
+      let callback2Result = callback2({
           Formatter: Intl.RelativeTimeFormat,
           locale,
           options: {
@@ -68,23 +68,23 @@ function DateTimeFormatting(e, s) {
           },
         }),
         { seconds, minutes, isToday, isYesterday, isThisYear } = elapsed;
-      if (seconds < 5) return n.format(0, "second");
-      if (seconds < 60) return n.format(-seconds, "second");
-      if (seconds < 90) return n.format(-1, "minute");
-      if (minutes < 60) return n.format(-minutes, "minute");
-      let c = i({
+      if (seconds < 5) return callback2Result.format(0, "second");
+      if (seconds < 60) return callback2Result.format(-seconds, "second");
+      if (seconds < 90) return callback2Result.format(-1, "minute");
+      if (minutes < 60) return callback2Result.format(-minutes, "minute");
+      let value9 = callback2({
         Formatter: Intl.DateTimeFormat,
         locale,
         options: {
           hour: "numeric",
           minute: "2-digit",
         },
-      }).format(t);
+      }).format(date3);
       return isToday
-        ? `${n.format(0, "day")} ${c}`
+        ? `${callback2Result.format(0, "day")} ${value9}`
         : isYesterday
-          ? `${n.format(-1, "day")} ${c}`
-          : i({
+          ? `${callback2Result.format(-1, "day")} ${value9}`
+          : callback2({
               Formatter: Intl.DateTimeFormat,
               locale,
               options: {
@@ -98,25 +98,25 @@ function DateTimeFormatting(e, s) {
                 hour: "numeric",
                 minute: "2-digit",
               },
-            }).format(t);
+            }).format(date3);
     })({
-      locale: g,
-      date: a,
+      locale: localeAlias,
+      date: value2,
       elapsed: {
-        seconds: o,
-        minutes: c,
-        isToday: h,
-        isYesterday: p,
-        isThisYear: j,
+        seconds: value3,
+        minutes: value4,
+        isToday: matches,
+        isYesterday: matches2,
+        isThisYear: matches3,
       },
     });
-  if (o < 5) return "now";
-  if (o < 60) return `${o} seconds ago`;
-  if (o < 90) return "about a minute ago";
-  if (c < 60) return `${c} minutes ago`;
-  if (h) return n(a, "Today");
-  else if (p) return n(a, "Yesterday");
-  else if (j) return n(a, false, true);
-  return n(a);
+  if (value3 < 5) return "now";
+  if (value3 < 60) return `${value3} seconds ago`;
+  if (value3 < 90) return "about a minute ago";
+  if (value4 < 60) return `${value4} minutes ago`;
+  if (matches) return callback(value2, "Today");
+  else if (matches2) return callback(value2, "Yesterday");
+  else if (matches3) return callback(value2, false, true);
+  return callback(value2);
 }
 export { DateTimeFormatting };

@@ -17,6 +17,8 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
+import { MultiResponseTitleButton } from "../components/buttons/MultiResponseTitleButton.jsx";
+import { MultiResponseInfoButton } from "../components/buttons/MultiResponseInfoButton.jsx";
 export function ResponseItem({
   className,
   isPrimary,
@@ -40,7 +42,7 @@ export function ResponseItem({
   showMultiResponseInfo,
   readOnly = false,
 }) {
-  let { _: k } = useLingui(),
+  let { _: _ } = useLingui(),
     [deltaMessage, setDeltaMessage] = React.useState(null),
     [loading, setLoading] = React.useState(
       !!generator && !generator.isClosed(),
@@ -52,24 +54,24 @@ export function ResponseItem({
       setDeltaMessage(null);
       return;
     }
-    let e = (e) => {
-        setDeltaMessage(e);
+    let helper = (deltaMessage2) => {
+        setDeltaMessage(deltaMessage2);
       },
-      t = () => {
+      helper2 = () => {
         setLoading(false);
         setDeltaMessage(null);
       },
-      s = (e) => {
-        setInputQueue(e);
+      helper3 = (inputQueue2) => {
+        setInputQueue(inputQueue2);
       };
     setLoading(true);
-    generator.on("streamTextChunk", e);
-    generator.on("closed", t);
-    generator.on("queuedMessagesChanged", s);
+    generator.on("streamTextChunk", helper);
+    generator.on("closed", helper2);
+    generator.on("queuedMessagesChanged", helper3);
     return () => {
-      generator.off("streamTextChunk", e);
-      generator.off("closed", t);
-      generator.off("queuedMessagesChanged", s);
+      generator.off("streamTextChunk", helper);
+      generator.off("closed", helper2);
+      generator.off("queuedMessagesChanged", helper3);
     };
   }, [generator, response]);
   return (
@@ -91,11 +93,7 @@ export function ResponseItem({
         )}
       >
         <div className="flex items-center justify-between mb-2">
-          <button
-            data-element-id="multi-response-title-button"
-            onClick={onTitleClick}
-            className="flex items-center gap-2 hover:bg-gray-100 rounded-lg p-2 transition-colors active:bg-gray-200 dark:hover:bg-white/10"
-          >
+          <MultiResponseTitleButton onClick={onTitleClick}>
             <span className="relative">
               {response.combined ? (
                 <span className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
@@ -121,12 +119,12 @@ export function ResponseItem({
             </span>
             <span className="text-gray-500 font-semibold text-xs">
               {response.combined
-                ? k({
+                ? _({
                     id: "C5ATQG",
                   })
                 : modelInfo?.title}
             </span>
-          </button>
+          </MultiResponseTitleButton>
           <div className=" flex items-center justify-end gap-1">
             <button
               data-element-id="multi-response-width-button"
@@ -135,7 +133,7 @@ export function ResponseItem({
                 "dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md p-1.5 transition-colors h-9 w-9 flex items-center justify-center text-gray-400 hover:text-gray-500 ",
               )}
               data-tooltip-id="global"
-              data-tooltip-content={k({
+              data-tooltip-content={_({
                 id: "GIuupZ",
               })}
             >
@@ -156,7 +154,7 @@ export function ResponseItem({
                     : "text-gray-400 hover:text-gray-500 ",
                 )}
                 data-tooltip-id="global"
-                data-tooltip-content={k(
+                data-tooltip-content={_(
                   isPrimary
                     ? {
                         id: "Td1yRL",
@@ -184,7 +182,7 @@ export function ResponseItem({
                 )}
                 className="text-gray-400 hover:text-gray-500 dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md px-2 transition-colors h-9 flex items-center justify-center"
                 data-tooltip-id="global"
-                data-tooltip-content={k({
+                data-tooltip-content={_({
                   id: "BMEj6I",
                 })}
               >
@@ -192,20 +190,18 @@ export function ResponseItem({
               </ConfirmationButton>
             )}
             {!readOnly && showMultiResponseInfo ? (
-              <button
-                data-element-id="multi-response-info-button"
+              <MultiResponseInfoButton
                 onClick={onShowResponseInfo}
-                className="dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md p-1.5 transition-colors h-9 w-9 flex items-center justify-center text-gray-400 hover:text-gray-500"
                 data-tooltip-id="global"
-                data-tooltip-content={k({
+                data-tooltip-content={_({
                   id: "ZCKc3z",
                 })}
-                aria-label={k({
+                aria-label={_({
                   id: "ZCKc3z",
                 })}
               >
                 <InfoCircleIcon className="w-5 h-5" />
-              </button>
+              </MultiResponseInfoButton>
             ) : null}
           </div>
         </div>

@@ -1,8 +1,8 @@
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = [
+const exports = options.exports;
+options.exports = [
   {
     id: "character-6955ae93-a0b4-48e1-9f83-934edc9a5bbb",
     color: "#fff",
@@ -214,5 +214,5 @@ t.exports = [
     categories: ["Tech"],
   },
 ];
-const TechnologyAgents = t.exports;
+const TechnologyAgents = options.exports;
 export { TechnologyAgents as default };

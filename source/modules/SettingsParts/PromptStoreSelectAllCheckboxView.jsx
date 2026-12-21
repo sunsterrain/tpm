@@ -9,126 +9,130 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { TagFilterMenuButtonView } from "./TagFilterMenuButtonView.jsx";
+import { PromptStoreClearSelectionButton } from "../components/buttons/PromptStoreClearSelectionButton.jsx";
+import { PromptStoreAddSelectedButton } from "../components/buttons/PromptStoreAddSelectedButton.jsx";
+import { PromptStoreCancelSelectionButton } from "../components/buttons/PromptStoreCancelSelectionButton.jsx";
+import { PromptStoreSelectMultipleButton } from "../components/buttons/PromptStoreSelectMultipleButton.jsx";
+import { PromptStoreSearchInput } from "../components/forms/PromptStoreSearchInput.jsx";
+import { Column4 } from "../components/layout/Column.jsx";
+import { PromptStorePromptAddButton } from "../components/buttons/PromptStorePromptAddButton.jsx";
 export function PromptStoreSelectAllCheckboxView({ onSelected }) {
   let { i18n } = useLingui(),
-    s = React.useMemo(() => getLocalePromptStore(i18n.locale), [i18n.locale]),
-    [n, r] = React.useState(""),
-    l = useDebouncedValue(n, 300),
+    items = React.useMemo(
+      () => getLocalePromptStore(i18n.locale),
+      [i18n.locale],
+    ),
+    [value, setValue] = React.useState(""),
+    debouncedValue = useDebouncedValue(value, 300),
     [tagsForFilter, setTagsForFilter] = React.useState([]),
-    p = React.useMemo(() => {
-      let e = new Map();
-      s.forEach((t) => {
-        let a = t.tag;
-        a &&
-          e.set(a, {
-            id: a,
-            name: a,
+    allTags = React.useMemo(() => {
+      let map = new Map();
+      items.forEach((item) => {
+        let tag = item.tag;
+        tag &&
+          map.set(tag, {
+            id: tag,
+            name: tag,
           });
       });
-      return Array.from(e.values()).sort((e, t) =>
-        e.name.localeCompare(t.name),
+      return Array.from(map.values()).sort((left, right) =>
+        left.name.localeCompare(right.name),
       );
-    }, [s]),
-    h = React.useMemo(() => {
-      let e = filterAgentsBySearch(s, l);
+    }, [items]),
+    items2 = React.useMemo(() => {
+      let items3 = filterAgentsBySearch(items, debouncedValue);
       tagsForFilter.length > 0 &&
-        (e = e.filter((e) => tagsForFilter.some((t) => t.id === e.tag)));
-      return e;
-    }, [l, s, tagsForFilter]),
-    [m, g] = React.useState([]),
-    [f, w] = React.useState(false);
+        (items3 = items3.filter((item) =>
+          tagsForFilter.some((item2) => item2.id === item.tag),
+        ));
+      return items3;
+    }, [debouncedValue, items, tagsForFilter]),
+    [items4, setItems4] = React.useState([]),
+    [flag, setFlag] = React.useState(false);
   return (
     <div className="space-y-6 min-h-[450px]">
-      {f ? (
+      {flag ? (
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center justify-center gap-4 flex-shrink-0">
             <LabeledCheckbox
               data-element-id="prompt-store-select-all-checkbox"
-              checked={m?.length === h?.length}
+              checked={items4?.length === items2?.length}
               onChange={() =>
-                g(m?.length === h?.length ? [] : h.map((e) => e.id))
+                setItems4(
+                  items4?.length === items2?.length
+                    ? []
+                    : items2.map((item) => item.id),
+                )
               }
               label={CoreI18n._({
                 id: "mCB6Je",
               })}
             />
-            {m.length ? (
-              <button
-                data-element-id="prompt-store-clear-selection-button"
+            {items4.length ? (
+              <PromptStoreClearSelectionButton
                 onClick={() => {
-                  g([]);
+                  setItems4([]);
                 }}
-                className="text-blue-600 dark:text-blue-500 font-semibold hover:underline"
               >
                 <Trans
                   id="UK3fsk"
                   values={{
-                    0: m.length,
+                    0: items4.length,
                   }}
                 />
-              </button>
+              </PromptStoreClearSelectionButton>
             ) : null}
           </div>
           <div className=" flex items-center justify-center gap-2 whitespace-nowrap">
-            <button
-              data-element-id="prompt-store-add-selected-button"
+            <PromptStoreAddSelectedButton
               onClick={() => {
-                onSelected(m);
-                g([]);
-                w(false);
+                onSelected(items4);
+                setItems4([]);
+                setFlag(false);
               }}
               type="button"
-              className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
-              disabled={0 === m.length}
+              disabled={0 === items4.length}
             >
               →
               <span>
                 <Trans id="UCDdDm" />
                 {" ("}
-                {m.length})
+                {items4.length})
               </span>
-            </button>
-            <button
-              data-element-id="prompt-store-cancel-selection-button"
+            </PromptStoreAddSelectedButton>
+            <PromptStoreCancelSelectionButton
               onClick={() => {
-                g([]);
-                w(false);
+                setItems4([]);
+                setFlag(false);
               }}
               type="button"
-              className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
             >
               <span>
                 <Trans id="OfhWJH" />
               </span>
-            </button>
+            </PromptStoreCancelSelectionButton>
           </div>
         </div>
       ) : (
         <div className="flex sm:items-center sm:justify-between gap-3 sm:gap-2 flex-col sm:flex-row">
-          <button
-            data-element-id="prompt-store-select-multiple-button"
-            onClick={() => w(true)}
-            className="w-fit text-blue-600 dark:text-blue-500 font-semibold hover:underline flex items-center justify-center gap-2"
-          >
+          <PromptStoreSelectMultipleButton onClick={() => setFlag(true)}>
             <ChecklistIcon className="w-4 h-4" />
             <Trans id="MZXtNc" />
-          </button>
+          </PromptStoreSelectMultipleButton>
           <div className="w-full sm:w-fit flex items-center justify-center gap-2">
             <div className="w-full antialiased rounded-xl relative h-11 flex items-center">
-              <input
-                data-element-id="prompt-store-search-input"
+              <PromptStoreSearchInput
                 type="search"
-                className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
                 placeholder={CoreI18n._({
                   id: "z-mgCt",
                 })}
-                value={n}
-                onChange={(e) => r(e.target.value)}
+                value={value}
+                onChange={(event) => setValue(event.target.value)}
               />
               <SearchIcon className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
             </div>
             <TagFilterMenuButtonView
-              allTags={p}
+              allTags={allTags}
               tagsForFilter={tagsForFilter}
               setTagsForFilter={setTagsForFilter}
               panelClassName="!w-64"
@@ -137,22 +141,22 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
         </div>
       )}
       <div className="overflow-auto my-2 @container">
-        {n && 0 === h.length ? (
+        {value && 0 === items2.length ? (
           <div className="text-center text-slate-600 dark:text-slate-400 text-base">
             <Trans id="KaEIDi" />
           </div>
         ) : null}
         <div className="grid @[750px]:grid-cols-2 gap-4">
-          {h.map((o) => {
-            let { tag } = o;
+          {items2.map((item) => {
+            let { tag } = item;
             return (
               <div
                 className="p-4 border border-gray-200 dark:border-gray-600 rounded-xl flex items-center gap-4 h-full w-full"
-                key={o.id}
+                key={item.id}
               >
-                <div className="flex flex-col gap-4">
+                <Column4>
                   <h3 className="line-clamp-1 leading-5 text-lg font-semibold">
-                    {o.title}
+                    {item.title}
                   </h3>
                   <p
                     style={{
@@ -160,7 +164,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                     }}
                     className="line-clamp-1"
                   >
-                    {o.prompt}
+                    {item.prompt}
                   </p>
                   <div className="flex flex-wrap items-center gap-1 text-slate-600 dark:text-slate-400 text-xs leading-5">
                     <Trans
@@ -170,34 +174,37 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                       }}
                     />
                   </div>
-                </div>
-                {f ? (
+                </Column4>
+                {flag ? (
                   <LabeledCheckbox
                     data-element-id="prompt-store-prompt-checkbox"
-                    data-element-key={o.id}
-                    checked={m.includes(o.id)}
+                    data-element-key={item.id}
+                    checked={items4.includes(item.id)}
                     onChange={() => {
-                      m.includes(o.id)
-                        ? g((e) => e.filter((e) => e !== o.id))
-                        : g((e) => [...e, o.id]);
+                      items4.includes(item.id)
+                        ? setItems4((previousItems4) =>
+                            previousItems4.filter((item2) => item2 !== item.id),
+                          )
+                        : setItems4((previousItems4) => [
+                            ...previousItems4,
+                            item.id,
+                          ]);
                     }}
                   />
                 ) : (
-                  <button
-                    data-element-id="prompt-store-prompt-add-button"
-                    data-element-key={o.id}
+                  <PromptStorePromptAddButton
+                    data-element-key={item.id}
                     onClick={() => {
-                      onSelected([o.id]);
-                      g([]);
+                      onSelected([item.id]);
+                      setItems4([]);
                     }}
                     data-tooltip-id="global"
                     data-tooltip-content={CoreI18n._({
                       id: "m16xKo",
                     })}
-                    className="h-fit inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-600/80 active:bg-green-600/75 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 disabled:bg-gray-400 gap-2"
                   >
                     <PlusIcon />
-                  </button>
+                  </PromptStorePromptAddButton>
                 )}
               </div>
             );

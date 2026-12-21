@@ -1,14 +1,14 @@
 import catalogData from "../catalogs/DutchTranslations.json";
-const n = {
+const options = {
   exports: {},
 };
-const exports = n.exports;
-n.exports = {
+const exports = options.exports;
+options.exports = {
   messages: catalogData,
 };
-const DutchTranslations = n.exports;
+const DutchTranslations = options.exports;
 const DutchTranslationsApi = {
-  ...n.exports,
+  ...options.exports,
   default: DutchTranslations,
 };
 export { DutchTranslationsApi };

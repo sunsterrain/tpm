@@ -3,32 +3,45 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import { CloudFilledIcon } from "../icons/CloudFilledIcon.jsx";
-import { ef, ep, resolveI18nLocale, eh, RocketIcon } from "../Account.jsx";
+import {
+  messageWR9573,
+  messageB5sUkO,
+  resolveI18nLocale,
+  messageFWsBTs2,
+  RocketIcon,
+} from "../Account.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { resolveApiOrigin, joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
+import { CloudStorageTitleButton } from "../components/text/CloudStorageTitleButton.jsx";
+import { Column2 } from "../components/layout/Column.jsx";
+import { RowStart2 } from "../components/layout/Row.jsx";
+import { CloudStoragePlanCheckbox } from "../components/forms/CloudStoragePlanCheckbox.jsx";
+import { SemiboldText } from "../components/text/Text.jsx";
+import { CloudStorageShowMoreButton } from "../components/buttons/CloudStorageShowMoreButton.jsx";
+import { CloudStorageBuyButton } from "../components/buttons/CloudStorageBuyButton.jsx";
 export function CloudStorageTitleButtonView({ showExpandControl = true }) {
   let { i18n } = useLingui(),
-    [i, r] = React.useState("YEARLY"),
-    [n, d] = React.useState(false),
-    [o, c] = React.useState(""),
-    [x, m] = React.useState(false),
-    [h, f] = React.useState(!showExpandControl),
-    [p, b] = React.useState(true),
-    g = async () => {
-      d(true);
-      c("");
+    [text, setText] = React.useState("YEARLY"),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [text2, setText2] = React.useState(""),
+    [flag, setFlag] = React.useState(false),
+    [isOpen, setIsOpen] = React.useState(!showExpandControl),
+    [flag2, setFlag2] = React.useState(true),
+    handleClick = async () => {
+      setIsDisabled(true);
+      setText2("");
       try {
-        let e = await fetch(
+        let response = await fetch(
           resolveApiOrigin() + "/api/cloud/storage/buy-more",
           {
             body: JSON.stringify({
-              storage: i,
+              storage: text,
               redirect: window.location.href,
-              usePaddle: p,
+              usePaddle: flag2,
             }),
             headers: {
               "Content-Type": "application/json",
@@ -38,57 +51,61 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             method: "POST",
           },
         );
-        if (e.status >= 400) {
-          let t = await e.json();
-          c(
-            ((e) => {
-              if (e?.errorCode === "stripe_subscription_renewing")
-                return i18n._(ef);
-              if (e?.errorCode === "stripe_subscription_ending") {
-                let t = e.stripeSubscriptionEndsAt
-                  ? new Date(e.stripeSubscriptionEndsAt)
+        if (response.status >= 400) {
+          let data = await response.json();
+          setText2(
+            ((value) => {
+              if (value?.errorCode === "stripe_subscription_renewing")
+                return i18n._(messageWR9573);
+              if (value?.errorCode === "stripe_subscription_ending") {
+                let value2 = value.stripeSubscriptionEndsAt
+                  ? new Date(value.stripeSubscriptionEndsAt)
                   : null;
-                if (!t || Number.isNaN(t.getTime())) return i18n._(ep);
-                let s = t.toLocaleDateString(resolveI18nLocale(i18n), {
-                  dateStyle: "long",
-                });
+                if (!value2 || Number.isNaN(value2.getTime()))
+                  return i18n._(messageB5sUkO);
+                let value3 = value2.toLocaleDateString(
+                  resolveI18nLocale(i18n),
+                  {
+                    dateStyle: "long",
+                  },
+                );
                 return i18n._({
                   id: "KgVhl3",
                   values: {
-                    stripeEndDate: s,
+                    stripeEndDate: value3,
                   },
                 });
               }
               return (
                 handleI18nMessage({
                   i18n,
-                  message: e?.userMessage,
-                }) || i18n._(eh)
+                  message: value?.userMessage,
+                }) || i18n._(messageFWsBTs2)
               );
-            })(t),
+            })(data),
           );
-          d(false);
+          setIsDisabled(false);
           return;
         }
-        if (!e.ok) {
-          c(i18n._(eh));
-          d(false);
+        if (!response.ok) {
+          setText2(i18n._(messageFWsBTs2));
+          setIsDisabled(false);
           return;
         }
-        let t = await e.json();
-        if (!t || !t.url) {
-          c(i18n._(eh));
-          d(false);
+        let data2 = await response.json();
+        if (!data2 || !data2.url) {
+          setText2(i18n._(messageFWsBTs2));
+          setIsDisabled(false);
           return;
         }
-        window.location.href = t.url;
+        window.location.href = data2.url;
       } catch (error) {
-        c(i18n._(eh));
+        setText2(i18n._(messageFWsBTs2));
         console.error(error);
       }
-      d(false);
+      setIsDisabled(false);
     },
-    j = (
+    value4 = (
       <div
         className={joinClassNames(
           "flex flex-col gap-5",
@@ -96,37 +113,35 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
         )}
       >
         <div className="text-white p-4 bg-gradient-to-br from-blue-700 to-blue-600 h-full relative flex items-center justify-between flex-col gap-4 rounded-2xl">
-          <p
-            data-element-id="cloud-storage-title-button"
+          <CloudStorageTitleButton
             onClick={() => {
               window.__DEBUG_COUNTER = (window.__DEBUG_COUNTER || 0) + 1;
-              window.__DEBUG_COUNTER >= 5 && b(false);
+              window.__DEBUG_COUNTER >= 5 && setFlag2(false);
             }}
-            className="antialiased text-xl font-semibold tracking-tight flex items-center justify-start gap-2"
           >
             <CloudFilledIcon className="w-8 h-8" />
             <span>TypingMind Cloud</span>
-          </p>
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-start gap-2">
+          </CloudStorageTitleButton>
+          <Column2>
+            <RowStart2>
               <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
               <span>
                 <Trans id="2UeFj9" />
               </span>
-            </div>
-            <div className="flex items-center justify-start gap-2">
+            </RowStart2>
+            <RowStart2>
               <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
               <span>
                 <Trans id="RQg3Qq" />
               </span>
-            </div>
-            <div className="flex items-center justify-start gap-2">
+            </RowStart2>
+            <RowStart2>
               <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
               <span>
                 <Trans id="bbwmyn" />
               </span>
-            </div>
-          </div>
+            </RowStart2>
+          </Column2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
@@ -220,24 +235,24 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
               ],
             },
           ]
-            .filter((e) => !!x || !e.more)
-            .map((e) => (
+            .filter((item) => !!flag || !item.more)
+            .map((item) => (
               <label
                 data-element-id="cloud-storage-plan-item"
-                data-element-key={e.label}
+                data-element-key={item.label}
                 className={joinClassNames(
                   "relative flex flex-col gap-4 p-4 rounded-xl border",
-                  e.label === i
+                  item.label === text
                     ? "border-blue-600 ring-1 ring-blue-600"
                     : "border-slate-200 dark:border-white/10",
-                  e?.isRecommended
+                  item?.isRecommended
                     ? "bg-blue-50 dark:bg-blue-500/20"
                     : "bg-white dark:bg-white/10",
                 )}
-                aria-selected={e.label === i}
-                key={e.label}
+                aria-selected={item.label === text}
+                key={item.label}
               >
-                {e?.isRecommended ? (
+                {item?.isRecommended ? (
                   <span className="bg-blue-600 text-white px-2 py-0.5 rounded-md absolute -translate-x-1/2 left-1/2 -top-2.5 text-xs font-medium">
                     <Trans id="WEYdDv" />
                   </span>
@@ -245,44 +260,45 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                 <span
                   className={joinClassNames(
                     "flex items-center justify-center absolute top-4 start-4 w-5 h-5 rounded-full ring-1 ring-inset",
-                    e.label === i
+                    item.label === text
                       ? "bg-blue-600 ring-blue-700 dark:bg-blue-400 dark:ring-blue-500"
                       : "bg-white ring-slate-400",
                   )}
                 >
-                  {e.label === i ? (
+                  {item.label === text ? (
                     <CheckIcon className="w-4 h-4 text-white inline align-middle" />
                   ) : null}
                 </span>
-                <input
-                  data-element-id="cloud-storage-plan-checkbox"
+                <CloudStoragePlanCheckbox
                   type="radio"
                   name="cloudStorage"
-                  checked={e.label === i}
-                  value={e.label}
-                  onChange={(e) => {
-                    r(e.target.value);
+                  checked={item.label === text}
+                  value={item.label}
+                  onChange={(event) => {
+                    setText(event.target.value);
                   }}
-                  className="absolute top-0 start-0 w-full h-full opacity-0"
                 />
                 <span className="ms-7 flex items-center justify-between gap-2">
-                  <span className="font-semibold">{e.description}</span>
+                  <SemiboldText>{item.description}</SemiboldText>
                   <span className="ms-auto text-slate-600 dark:text-slate-400">
-                    {e.price}
+                    {item.price}
                   </span>
                 </span>
                 <span className="flex flex-col gap-2">
-                  {e.features.map((e) => (
-                    <span className="flex items-center gap-2" key={e.name}>
+                  {item.features.map((feature) => (
+                    <span
+                      className="flex items-center gap-2"
+                      key={feature.name}
+                    >
                       <CheckIcon className="dark:text-green-400 w-4 h-4 text-green-600 inline align-middle" />
                       <span
                         className={joinClassNames(
-                          e.isHighlighted
+                          feature.isHighlighted
                             ? "text-green-600 dark:text-green-400"
                             : "text-slate-900 dark:text-white",
                         )}
                       >
-                        {e.name}
+                        {feature.name}
                       </span>
                     </span>
                   ))}
@@ -291,34 +307,32 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             ))}
         </div>
         <div className="flex flex-row items-center justify-between gap-2">
-          {x ? null : (
-            <button
-              data-element-id="cloud-storage-show-more-button"
-              onClick={() => m(true)}
-              className="w-fit flex items-center gap-1 justify-center text-blue-600 dark:text-blue-400 hover:underline"
-            >
+          {flag ? null : (
+            <CloudStorageShowMoreButton onClick={() => setFlag(true)}>
               <Trans id="i5gfd6" />
-            </button>
+            </CloudStorageShowMoreButton>
           )}
-          <button
-            data-element-id="cloud-storage-buy-button"
+          <CloudStorageBuyButton
             type="button"
-            className="ms-auto gap-2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-blue-600 text-white justify-center items-center inline-flex focus-visible:outline-blue-600 focus-visible:outline-offset-2 overflow-hidden relative"
-            onClick={g}
-            disabled={n}
+            onClick={handleClick}
+            disabled={isDisabled}
           >
-            {n ? <LoadingSpinner /> : <RocketIcon className="w-4 h-4" />}
+            {isDisabled ? (
+              <LoadingSpinner />
+            ) : (
+              <RocketIcon className="w-4 h-4" />
+            )}
             <span>
               <Trans id="IURrEe" />
             </span>
-          </button>
+          </CloudStorageBuyButton>
         </div>
-        {o ? (
+        {text2 ? (
           <div
             role="alert"
             className="text-sm text-red-600 dark:text-red-400 text-center text-balance"
           >
-            {o}
+            {text2}
           </div>
         ) : null}
         <div className="text-start text-xs text-slate-500 dark:text-slate-300">
@@ -349,8 +363,8 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
   return showExpandControl ? (
     <details
       id="buy-more-cloud-storage"
-      open={h}
-      onToggle={(e) => f(e.target.open)}
+      open={isOpen}
+      onToggle={(event) => setIsOpen(event.target.open)}
       className="no-marker group scroll-mt-20 gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl w-full"
     >
       <summary className="cursor-pointer -mb-4 px-4 py-4 flex flex-row items-center justify-between gap-2">
@@ -359,9 +373,9 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
         </span>
         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
       </summary>
-      {j}
+      {value4}
     </details>
   ) : (
-    j
+    value4
   );
 }

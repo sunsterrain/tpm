@@ -4,29 +4,32 @@ import * as React from "react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { PublicChatSessionGate } from "../components/layout/PublicChatSessionGate.jsx";
+import { PublicChatSessionMemberLoginButton } from "../components/buttons/PublicChatSessionMemberLoginButton.jsx";
+import { PublicChatVerifyFrame } from "../components/media/PublicChatVerifyFrame.jsx";
 export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
-  let [a, n] = React.useState(false),
-    [i, r] = React.useState(false),
-    [l, o] = React.useState(""),
-    [d, c] = React.useState(0),
-    u = React.useCallback(async (e) => {
+  let [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [count, setCount] = React.useState(0),
+    callback = React.useCallback(async (value) => {
       try {
-        let t = await fetch("/api/hosted-users/public-session", {
+        let response = await fetch("/api/hosted-users/public-session", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(
-            e
+            value
               ? {
-                  pass: e,
+                  pass: value,
                 }
               : {},
           ),
         });
-        if (t.ok) return void n(true);
-        o(
-          403 === t.status
+        if (response.ok) return void setFlag(true);
+        setText(
+          403 === response.status
             ? i18n._({
                 id: "3i1D2L",
               })
@@ -35,7 +38,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
               }),
         );
       } catch {
-        o(
+        setText(
           i18n._({
             id: "Na5tbm",
           }),
@@ -43,26 +46,26 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       }
     }, []);
   return (React.useEffect(() => {
-    if (!verifyURL) return void u(null);
+    if (!verifyURL) return void callback(null);
     let origin = new URL(verifyURL).origin,
-      s = (e) => {
-        if (e.origin === origin) {
-          if (e.data?.type === "typingmind-public-chat-pass") {
-            clearTimeout(a);
-            u(e.data.pass);
+      handleMessage = (value) => {
+        if (value.origin === origin) {
+          if (value.data?.type === "typingmind-public-chat-pass") {
+            clearTimeout(setTimeoutResult);
+            callback(value.data.pass);
           } else
-            e.data?.type === "typingmind-public-chat-pass-error" &&
-              o(
+            value.data?.type === "typingmind-public-chat-pass-error" &&
+              setText(
                 i18n._({
                   id: "3i1D2L",
                 }),
               );
         }
       };
-    window.addEventListener("message", s);
-    let a = setTimeout(
+    window.addEventListener("message", handleMessage);
+    let setTimeoutResult = setTimeout(
       () =>
-        o(
+        setText(
           i18n._({
             id: "X9iU0j",
           }),
@@ -70,27 +73,24 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       6e4,
     );
     return () => {
-      window.removeEventListener("message", s);
-      clearTimeout(a);
+      window.removeEventListener("message", handleMessage);
+      clearTimeout(setTimeoutResult);
     };
-  }, [verifyURL, u, d]),
-  a || i) ? (
+  }, [verifyURL, callback, count]),
+  flag || flag2) ? (
     children
   ) : (
-    <main
-      data-element-id="public-chat-session-gate"
-      className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-white px-6 text-center"
-    >
-      {l ? (
+    <PublicChatSessionGate>
+      {text ? (
         <ReactJsxRuntime.Fragment>
           <p role="alert" className="max-w-sm text-sm text-red-600">
-            {l}
+            {text}
           </p>
           <ThemedButton
             data-element-id="public-chat-session-retry-button"
             onClick={() => {
-              o("");
-              c((e) => e + 1);
+              setText("");
+              setCount((previousCount) => previousCount + 1);
             }}
             className="!text-sm"
           >
@@ -107,26 +107,22 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
         </div>
       )}
       {allowMemberLogin ? (
-        <button
+        <PublicChatSessionMemberLoginButton
           type="button"
-          data-element-id="public-chat-session-member-login-button"
-          onClick={() => r(true)}
-          className="text-sm text-slate-600 underline hover:text-slate-900"
+          onClick={() => setFlag2(true)}
         >
           <Trans id="oiVyaD" />
-        </button>
+        </PublicChatSessionMemberLoginButton>
       ) : null}
-      {verifyURL && !l ? (
-        <iframe
-          data-element-id="public-chat-verify-frame"
+      {verifyURL && !text ? (
+        <PublicChatVerifyFrame
           title={i18n._({
             id: "yHrk88",
           })}
           src={verifyURL}
-          className="h-20 w-[320px] border-0"
-          key={d}
+          key={count}
         />
       ) : null}
-    </main>
+    </PublicChatSessionGate>
   );
 }

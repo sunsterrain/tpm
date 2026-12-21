@@ -14,6 +14,8 @@ import {
 } from "../ui/AccountFormStyles.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { WrappingRow2 } from "../components/layout/Row.jsx";
 export function PluginsOauthDocsLinkView({
   oauthConfig,
   onUpdated,
@@ -22,32 +24,33 @@ export function PluginsOauthDocsLinkView({
   sharedOAuthConnections,
   isAdmin,
 }) {
-  let { i18n, _: m } = useLingui(),
-    [g, f] = React.useState(sharedOAuthConnectionID),
-    [j, b] = React.useState(oauthConfig?.scopes || ""),
-    [v, w] = React.useState(oauthConfig?.contentType || "json"),
-    [k, y] = React.useState(oauthConfig?.tokenURL || ""),
-    [N, _] = React.useState(oauthConfig?.authorizationURL || ""),
-    [O, C] = React.useState(oauthConfig?.accessType || "offline"),
-    [T, A] = React.useState(oauthConfig?.prompt || ""),
-    E = null === g,
-    L = !E,
-    I = React.useMemo(() => {
-      null !== g && sharedOAuthConnections?.find((e) => e.id === g);
-    }, [g, sharedOAuthConnections]);
+  let { i18n, _: _10 } = useLingui(),
+    [state, setState] = React.useState(sharedOAuthConnectionID),
+    [value, setValue] = React.useState(oauthConfig?.scopes || ""),
+    [value2, setValue2] = React.useState(oauthConfig?.contentType || "json"),
+    [value3, setValue3] = React.useState(oauthConfig?.tokenURL || ""),
+    [value4, setValue4] = React.useState(oauthConfig?.authorizationURL || ""),
+    [value5, setValue5] = React.useState(oauthConfig?.accessType || "offline"),
+    [value6, setValue6] = React.useState(oauthConfig?.prompt || ""),
+    matches = null === state,
+    isDisabled = !matches,
+    value7 = React.useMemo(() => {
+      null !== state &&
+        sharedOAuthConnections?.find((value8) => value8.id === state);
+    }, [state, sharedOAuthConnections]);
   React.useEffect(() => {
-    if (I) {
-      b(I.oauthConfig?.scopes || "");
-      w(I.oauthConfig?.contentType || "json");
-      y(I.oauthConfig?.tokenURL || "");
-      _(I.oauthConfig?.authorizationURL || "");
+    if (value7) {
+      setValue(value7.oauthConfig?.scopes || "");
+      setValue2(value7.oauthConfig?.contentType || "json");
+      setValue3(value7.oauthConfig?.tokenURL || "");
+      setValue4(value7.oauthConfig?.authorizationURL || "");
     } else {
-      b(oauthConfig?.scopes || "");
-      w(oauthConfig?.contentType || "json");
-      y(oauthConfig?.tokenURL || "");
-      _(oauthConfig?.authorizationURL || "");
+      setValue(oauthConfig?.scopes || "");
+      setValue2(oauthConfig?.contentType || "json");
+      setValue3(oauthConfig?.tokenURL || "");
+      setValue4(oauthConfig?.authorizationURL || "");
     }
-  }, [I, oauthConfig]);
+  }, [value7, oauthConfig]);
   return (
     <div className={JoinClassNames(CARD_BORDER_CLASS, "p-4 space-y-4")}>
       {sharedOAuthConnections?.length > 0 ? (
@@ -60,7 +63,7 @@ export function PluginsOauthDocsLinkView({
           />
         </div>
       ) : null}
-      {E ? (
+      {matches ? (
         <div className={MUTED_TEXT_CLASS}>
           <Trans
             id="s5AiGM"
@@ -84,30 +87,30 @@ export function PluginsOauthDocsLinkView({
         </div>
       ) : null}
       {sharedOAuthConnections?.length > 0 ? (
-        <div className="space-y-2">
+        <Stack2>
           <label className={FIELD_LABEL_CLASS}>
             <Trans id="8rcG6m" />
           </label>
           <PrefixedSelect
             data-element-id="plugins-oauth-source-select"
-            value={g || ""}
-            onChange={(e) => f(e.target.value || null)}
+            value={state || ""}
+            onChange={(event) => setState(event.target.value || null)}
             options={[
               {
                 value: "",
-                label: m({
+                label: _10({
                   id: "Y3v3wr",
                 }),
               },
-              ...sharedOAuthConnections.map((e) => ({
-                value: e.id,
-                label: e.title,
+              ...sharedOAuthConnections.map((sharedOAuthConnection) => ({
+                value: sharedOAuthConnection.id,
+                label: sharedOAuthConnection.title,
               })),
             ]}
           />
-        </div>
+        </Stack2>
       ) : null}
-      <div className="space-y-4">
+      <Stack4>
         <label className="block space-y-2">
           <span className="block">
             <span className={FIELD_LABEL_CLASS}>
@@ -120,9 +123,9 @@ export function PluginsOauthDocsLinkView({
           <StyledTextInput
             data-element-id="plugins-oauth-authorization-url-input"
             placeholder="https://example.com/oauth/authorize"
-            disabled={L}
-            value={N}
-            onChange={(e) => _(e.target.value)}
+            disabled={isDisabled}
+            value={value4}
+            onChange={(event) => setValue4(event.target.value)}
           />
         </label>
         <label className="block space-y-2">
@@ -154,9 +157,9 @@ export function PluginsOauthDocsLinkView({
           <StyledTextInput
             data-element-id="plugins-oauth-token-url-input"
             placeholder="https://example.com/oauth/token"
-            disabled={L}
-            value={k}
-            onChange={(e) => y(e.target.value)}
+            disabled={isDisabled}
+            value={value3}
+            onChange={(event) => setValue3(event.target.value)}
           />
         </label>
         <label className="block space-y-2">
@@ -170,12 +173,12 @@ export function PluginsOauthDocsLinkView({
           </span>
           <PrefixedSelect
             data-element-id="plugins-oauth-content-type-select"
-            disabled={L}
-            value={v}
-            onChange={(e) => w(e.target.value)}
-            options={oauthBodyFormatOptions.map(({ labelMsg, ...t }) => ({
-              ...t,
-              label: labelMsg ? i18n._(labelMsg) : t.label,
+            disabled={isDisabled}
+            value={value2}
+            onChange={(event) => setValue2(event.target.value)}
+            options={oauthBodyFormatOptions.map(({ labelMsg, ...rest }) => ({
+              ...rest,
+              label: labelMsg ? i18n._(labelMsg) : rest.label,
             }))}
           />
         </label>
@@ -191,9 +194,9 @@ export function PluginsOauthDocsLinkView({
           <StyledTextInput
             data-element-id="plugins-oauth-scope-input"
             placeholder="openid email profile"
-            disabled={L}
-            value={j}
-            onChange={(e) => b(e.target.value)}
+            disabled={isDisabled}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
           />
         </label>
         <label className="block space-y-2">
@@ -208,9 +211,9 @@ export function PluginsOauthDocsLinkView({
           <StyledTextInput
             data-element-id="plugins-oauth-access-type-input"
             placeholder="offline"
-            value={O}
-            onChange={(e) => C(e.target.value)}
-            disabled={L}
+            value={value5}
+            onChange={(event) => setValue5(event.target.value)}
+            disabled={isDisabled}
           />
         </label>
         <label className="block space-y-2">
@@ -225,34 +228,34 @@ export function PluginsOauthDocsLinkView({
           <StyledTextInput
             data-element-id="plugins-oauth-prompt-input"
             placeholder="consent"
-            value={T}
-            onChange={(e) => A(e.target.value)}
-            disabled={L}
+            value={value6}
+            onChange={(event) => setValue6(event.target.value)}
+            disabled={isDisabled}
           />
         </label>
-      </div>
-      {sharedOAuthConnectionID !== g ||
-      (E &&
-        (j !== oauthConfig?.scopes ||
-          v !== oauthConfig?.contentType ||
-          k !== oauthConfig?.tokenURL ||
-          N !== oauthConfig?.authorizationURL ||
-          O !== oauthConfig?.accessType ||
-          T !== oauthConfig?.prompt)) ? (
-        <div className="flex flex-wrap items-center gap-2">
+      </Stack4>
+      {sharedOAuthConnectionID !== state ||
+      (matches &&
+        (value !== oauthConfig?.scopes ||
+          value2 !== oauthConfig?.contentType ||
+          value3 !== oauthConfig?.tokenURL ||
+          value4 !== oauthConfig?.authorizationURL ||
+          value5 !== oauthConfig?.accessType ||
+          value6 !== oauthConfig?.prompt)) ? (
+        <WrappingRow2>
           <ThemedButton
             data-element-id="plugins-oauth-save-button"
             onClick={() => {
               onUpdated(
                 {
-                  scopes: j,
-                  contentType: v,
-                  tokenURL: k,
-                  authorizationURL: N,
-                  accessType: O,
-                  prompt: T,
+                  scopes: value,
+                  contentType: value2,
+                  tokenURL: value3,
+                  authorizationURL: value4,
+                  accessType: value5,
+                  prompt: value6,
                 },
-                g,
+                state,
               );
             }}
             type="submit"
@@ -267,13 +270,13 @@ export function PluginsOauthDocsLinkView({
             data-element-id="plugins-oauth-discard-button"
             theme="light-slate"
             onClick={() => {
-              f(sharedOAuthConnectionID);
-              b(oauthConfig?.scopes || "");
-              w(oauthConfig?.contentType || "json");
-              y(oauthConfig?.tokenURL || "");
-              _(oauthConfig?.authorizationURL || "");
-              A(oauthConfig?.prompt || "");
-              C(oauthConfig?.accessType || "offline");
+              setState(sharedOAuthConnectionID);
+              setValue(oauthConfig?.scopes || "");
+              setValue2(oauthConfig?.contentType || "json");
+              setValue3(oauthConfig?.tokenURL || "");
+              setValue4(oauthConfig?.authorizationURL || "");
+              setValue6(oauthConfig?.prompt || "");
+              setValue5(oauthConfig?.accessType || "offline");
             }}
             type="submit"
             className="!text-sm"
@@ -283,7 +286,7 @@ export function PluginsOauthDocsLinkView({
               <Trans id="3EbjfR" />
             </span>
           </ThemedButton>
-        </div>
+        </WrappingRow2>
       ) : null}
     </div>
   );

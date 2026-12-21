@@ -7,11 +7,13 @@ export const handleMessagesCacheController2 = async ({
   cacheController,
   blobStorageController,
 }) => {
-  let c = async (o) => {
-    let s = o.metaBlobs?.find((s) => s.id === o.reasoning_details.metaBlobID);
-    if (!s) return null;
+  let callback = async (value) => {
+    let found = value.metaBlobs?.find(
+      (value2) => value2.id === value.reasoning_details.metaBlobID,
+    );
+    if (!found) return null;
     try {
-      let { rawText } = await parseAttachmentWithCache(s, {
+      let { rawText } = await parseAttachmentWithCache(found, {
         cacheController,
         blobStorageController,
       });
@@ -25,21 +27,21 @@ export const handleMessagesCacheController2 = async ({
     }
   };
   return await Promise.all(
-    messages.map(async (o) => {
+    messages.map(async (message) => {
       if (
-        !o.reasoning_details ||
-        Array.isArray(o.reasoning_details) ||
-        "object" != typeof o.reasoning_details ||
-        !o.reasoning_details.metaBlobID
+        !message.reasoning_details ||
+        Array.isArray(message.reasoning_details) ||
+        "object" != typeof message.reasoning_details ||
+        !message.reasoning_details.metaBlobID
       )
-        return o;
-      let l = await c(o);
-      return l
+        return message;
+      let callbackResult = await callback(message);
+      return callbackResult
         ? {
-            ...o,
-            reasoning_details: l,
+            ...message,
+            reasoning_details: callbackResult,
           }
-        : Lodash.default.omit(o, "reasoning_details");
+        : Lodash.default.omit(message, "reasoning_details");
     }),
   );
 };

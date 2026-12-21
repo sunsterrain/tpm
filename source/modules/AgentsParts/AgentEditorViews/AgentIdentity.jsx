@@ -10,33 +10,43 @@ import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { Trans } from "@lingui/react";
 import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { Stack2, Stack3 } from "../../components/layout/Stack.jsx";
+import { AiCharactersTitle } from "../../components/layout/AiCharactersTitle.jsx";
+import { RedText } from "../../components/text/Text.jsx";
+import { AiCharactersTitleInput } from "../../components/forms/AiCharactersTitleInput.jsx";
+import { AiCharactersDescription } from "../../components/layout/AiCharactersDescription.jsx";
+import { GrayCaptionBlock } from "../../components/text/Muted.jsx";
+import { AgentsEditorAvatarRotateMenuItem } from "../../components/buttons/AgentsEditorAvatarRotateMenuItem.jsx";
+import { AiCharactersPictureurl } from "../../components/layout/AiCharactersPictureurl.jsx";
+import { AiCharactersPictureurlInput } from "../../components/forms/AiCharactersPictureurlInput.jsx";
+import { AiCharactersSystemInstructionInput } from "../../components/forms/AiCharactersSystemInstructionInput.jsx";
 export function renderAgentIdentity({
-  se,
+  se: se2,
   inputRef,
-  D,
-  tZ,
-  F,
-  U,
-  en,
+  D: D10,
+  tZ: tZ2,
+  F: F10,
+  U: U10,
+  en: en2,
   isUpdating,
-  t6,
-  Q,
-  W,
+  t6: callback,
+  Q: Q10,
+  W: W10,
   tags,
   setTags,
-  t4,
-  H,
-  ec,
-  tS,
-  tC,
-  V,
-  eu,
+  t4: value,
+  H: H10,
+  ec: ec2,
+  tS: tS2,
+  tC: tC2,
+  V: V10,
+  eu: eu2,
   uploadAvatarAsPublic,
   textareaRef,
-  Y,
-  t3,
+  Y: Y10,
+  t3: callback2,
   showOrgUserVisibilityLabel,
-  K,
+  K: K10,
   isOrgAdmin,
   enabled,
   setEnabled,
@@ -44,74 +54,63 @@ export function renderAgentIdentity({
   return (
     <section className="h-full py-3">
       <div className="mx-3">
-        {se({
+        {se2({
           sectionCode: "general-information",
           autoFocusedRef: inputRef,
-          title: D({
+          title: D10({
             id: "a-arkZ",
           }),
           isOpenByDefault: true,
           children: (
             <ReactJsxRuntime.Fragment>
-              <div className="space-y-2">
-                <div
-                  data-element-id="ai-characters-title"
-                  className="font-medium"
-                >
-                  <Trans id="6YtxFj" /> <span className="text-red-500">*</span>
-                </div>
-                <input
-                  data-element-id="ai-characters-title-input"
-                  onKeyDown={tZ}
+              <Stack2>
+                <AiCharactersTitle>
+                  <Trans id="6YtxFj" /> <RedText>*</RedText>
+                </AiCharactersTitle>
+                <AiCharactersTitleInput
+                  onKeyDown={tZ2}
                   ref={inputRef}
                   type="text"
-                  placeholder={D({
+                  placeholder={D10({
                     id: "TzYT6y",
                   })}
-                  className="w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
-                  value={F}
-                  onChange={(e) => U(e.target.value)}
-                  disabled={en || isUpdating}
+                  value={F10}
+                  onChange={(event) => U10(event.target.value)}
+                  disabled={en2 || isUpdating}
                 />
-              </div>
-              <div className="space-y-2">
+              </Stack2>
+              <Stack2>
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div
-                      data-element-id="ai-characters-description"
-                      className="font-medium"
-                    >
+                    <AiCharactersDescription>
                       <Trans id="Nu4oKW" />
-                    </div>
-                    <div className="text-xs text-gray-500">
+                    </AiCharactersDescription>
+                    <GrayCaptionBlock>
                       <Trans id="w3qvqD" />
-                    </div>
+                    </GrayCaptionBlock>
                   </div>
-                  <div>{t6("description")}</div>
+                  <div>{callback("description")}</div>
                 </div>
                 <ReactTextareaAutosizeReactTextareaAutosize
                   data-element-id="ai-characters-description-input"
-                  disabled={en || isUpdating}
+                  disabled={en2 || isUpdating}
                   className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                   rows={2}
-                  placeholder={D({
+                  placeholder={D10({
                     id: "XBquZG",
                   })}
-                  value={Q}
-                  onChange={(e) => W(e.target.value)}
+                  value={Q10}
+                  onChange={(event) => W10(event.target.value)}
                 />
-              </div>
-              <div className="space-y-2">
+              </Stack2>
+              <Stack2>
                 <div>
-                  <div
-                    data-element-id="ai-characters-description"
-                    className="font-medium"
-                  >
+                  <AiCharactersDescription>
                     <Trans id="vweTgW" />
-                  </div>
-                  <div className="text-xs text-gray-500">
+                  </AiCharactersDescription>
+                  <GrayCaptionBlock>
                     <Trans id="Hb1otQ" />
-                  </div>
+                  </GrayCaptionBlock>
                 </div>
                 <div>
                   <PromptTagsInput
@@ -119,24 +118,24 @@ export function renderAgentIdentity({
                     tags={tags}
                     setTags={setTags}
                     allowNew={true}
-                    newTagText={D({
+                    newTagText={D10({
                       id: "Z3mBOA",
                     })}
-                    suggestions={t4}
-                    placeholder={D({
+                    suggestions={value}
+                    placeholder={D10({
                       id: "17SKb6",
                     })}
                   />
                 </div>
-              </div>
+              </Stack2>
               <div className="flex items-center justify-start gap-2 w-full">
                 <div className="relative group/avatar w-20 h-20 shrink-0">
                   <ResolvedImageAndCharacterAvatar
                     character={{
-                      avatarURL: H,
+                      avatarURL: H10,
                     }}
                   />
-                  {ec || tS ? (
+                  {ec2 || tS2 ? (
                     <span className="bg-white/60 flex items-center justify-center w-full h-full absolute top-0 start-0">
                       <RadialSpinnerIcon className="w-5 h-5" />
                     </span>
@@ -144,7 +143,7 @@ export function renderAgentIdentity({
                   <Menu>
                     <MenuButton
                       data-element-id="agents-editor-avatar-button"
-                      disabled={tS || ec || en || isUpdating}
+                      disabled={tS2 || ec2 || en2 || isUpdating}
                       className="text-slate-900 disabled:hover:bg-gray-200 disabled:text-neutral-400 dark:disabled:text-neutral-500 -me-1 -mb-1.5 absolute bottom-0 end-0 p-1.5 rounded-full bg-slate-200 hover:bg-slate-300 transition-colors flex items-center justify-center"
                     >
                       <PencilLineIcon className="w-5 h-5" />
@@ -159,18 +158,16 @@ export function renderAgentIdentity({
                     >
                       <div>
                         <MenuItem>
-                          <button
-                            data-element-id="agents-editor-avatar-rotate-menu-item"
+                          <AgentsEditorAvatarRotateMenuItem
                             onClick={() => {
-                              tC(true);
-                              V(pickRandomAvatarUrl());
-                              setTimeout(() => tC(false), 200);
+                              tC2(true);
+                              V10(pickRandomAvatarUrl());
+                              setTimeout(() => tC2(false), 200);
                             }}
-                            className="data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center gap-2 px-2 py-2.5 sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                           >
                             <ShuffleIcon className="w-5 h-5" />
                             <Trans id="inqLC_" />
-                          </button>
+                          </AgentsEditorAvatarRotateMenuItem>
                         </MenuItem>
                       </div>
                     </MenuItems>
@@ -178,36 +175,31 @@ export function renderAgentIdentity({
                 </div>
                 <div className="w-full space-y-2">
                   <div>
-                    <div
-                      data-element-id="ai-characters-pictureurl"
-                      className="font-medium"
-                    >
+                    <AiCharactersPictureurl>
                       <Trans id="Szskbr" />
-                    </div>
-                    <div className="text-xs text-gray-500">
+                    </AiCharactersPictureurl>
+                    <GrayCaptionBlock>
                       <Trans id="DLjqVh" />
-                    </div>
+                    </GrayCaptionBlock>
                   </div>
                   <div className="flex items-center justify-center w-full gap-2">
-                    <input
+                    <AiCharactersPictureurlInput
                       dir="ltr"
-                      data-element-id="ai-characters-pictureurl-input"
-                      disabled={en || isUpdating || ec || tS}
-                      className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 w-full border border-gray-300 dark:border-gray-500 focus:ring-1 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none dark:focus:ring-blue-500 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                      disabled={en2 || isUpdating || ec2 || tS2}
                       rows={2}
-                      placeholder={D({
+                      placeholder={D10({
                         id: "vXtlks",
                       })}
                       value={
-                        H?.startsWith("/assets/ai-characters")
-                          ? window.location.origin + H
-                          : H
+                        H10?.startsWith("/assets/ai-characters")
+                          ? window.location.origin + H10
+                          : H10
                       }
-                      onChange={(e) => V(e.target.value)}
+                      onChange={(event) => V10(event.target.value)}
                     />
                     <ImageUploader
-                      onLoadingStateChanged={eu}
-                      onUploaded={(e) => V(e)}
+                      onLoadingStateChanged={eu2}
+                      onUploaded={(event) => V10(event)}
                       isPublic={uploadAvatarAsPublic}
                     />
                   </div>
@@ -216,84 +208,82 @@ export function renderAgentIdentity({
             </ReactJsxRuntime.Fragment>
           ),
         })}
-        {se({
+        {se2({
           sectionCode: "system-instruction",
           autoFocusedRef: textareaRef,
-          title: D({
+          title: D10({
             id: "WUMeSt",
           }),
           isRequiredSection: true,
           isOpenByDefault: true,
           indicator: () => {
-            if (Y?.length > 0)
-              return t3(
-                D({
+            if (Y10?.length > 0)
+              return callback2(
+                D10({
                   id: "G16TnL",
                   values: {
-                    instructionLength: Y.length,
+                    instructionLength: Y10.length,
                   },
                 }),
               );
           },
           children: (
-            <div className="space-y-3">
-              <div className="space-y-2">
+            <Stack3>
+              <Stack2>
                 <div className="flex items-center gap-5 w-full justify-between">
                   <div className="flex flex-wrap gap-1">
-                    <div className="text-xs text-gray-500">
+                    <GrayCaptionBlock>
                       <Trans id="BHoBQr" />
-                    </div>
+                    </GrayCaptionBlock>
                     {showOrgUserVisibilityLabel ? (
                       <div className="text-xs text-orange-500">
                         <Trans id="t03RMp" />
                       </div>
                     ) : null}
                   </div>
-                  {t6("system-instruction")}
+                  {callback("system-instruction")}
                 </div>
-                <textarea
+                <AiCharactersSystemInstructionInput
                   ref={textareaRef}
-                  data-element-id="ai-characters-system-instruction-input"
-                  disabled={en || isUpdating}
-                  className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                  disabled={en2 || isUpdating}
                   rows={10}
-                  placeholder={D({
+                  placeholder={D10({
                     id: "mLbNlk",
                   })}
-                  value={Y}
-                  onChange={(e) => K(e.target.value)}
-                  onKeyDown={tZ}
+                  value={Y10}
+                  onChange={(event) => K10(event.target.value)}
+                  onKeyDown={tZ2}
                 />
-                {Y ? (
+                {Y10 ? (
                   <div className="text-xs text-gray-500 mt-1 text-end">
                     <Trans
                       id="bVQ97w"
                       values={{
-                        0: Y.length?.toLocaleString(),
+                        0: Y10.length?.toLocaleString(),
                       }}
                     />
                   </div>
                 ) : null}
-              </div>
+              </Stack2>
               <LabeledToggleSwitch
                 data-element-id="agents-editor-override-instructions-checkbox"
                 className="text-gray-200"
-                label={D({
+                label={D10({
                   id: "kzRPrD",
                 })}
                 description={
                   isOrgAdmin
-                    ? D({
+                    ? D10({
                         id: "DkI3Vf",
                       })
-                    : D({
+                    : D10({
                         id: "nn8KcR",
                       })
                 }
                 enabled={enabled}
                 setEnabled={setEnabled}
               />
-            </div>
+            </Stack3>
           ),
         })}
       </div>

@@ -12,8 +12,8 @@ import {
   classifyPreviewFormat,
   getFileTypeLabel,
 } from "./FileFormatAndMimeUtilities.jsx";
-let d = ["ZIP", "GZ", "TAR", "RAR", "7Z"],
-  u = {
+let items = ["ZIP", "GZ", "TAR", "RAR", "7Z"],
+  options = {
     [FILE_FORMAT.VIDEO]: VideoCameraIcon,
     [FILE_FORMAT.AUDIO]: MicrophoneIcon,
     [FILE_FORMAT.SPREADSHEET]: TableIcon,
@@ -21,11 +21,12 @@ let d = ["ZIP", "GZ", "TAR", "RAR", "7Z"],
     [FILE_FORMAT.HTML]: CodeFileIcon,
   };
 function AttachmentTypeIcon({ attachment, className }) {
-  let _Viewi = (function (e) {
-    if (isImageAttachment(e)) return ImageIcon;
-    let t = u[classifyPreviewFormat(e)];
+  let _Viewi = (function (value) {
+    if (isImageAttachment(value)) return ImageIcon;
+    let option = options[classifyPreviewFormat(value)];
     return (
-      t || (d.includes(getFileTypeLabel(e)) ? ArchiveBoxIcon : DocumentIcon)
+      option ||
+      (items.includes(getFileTypeLabel(value)) ? ArchiveBoxIcon : DocumentIcon)
     );
   })(attachment);
   return <_Viewi className={className} />;

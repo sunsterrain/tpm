@@ -7,7 +7,7 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
-  let a = useServerHostConfig(),
+  let serverHostConfig = useServerHostConfig(),
     { logout } = useHostedUser();
   return (
     <AppDialog
@@ -37,7 +37,7 @@ export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
         <OrganizationLogin
           defaultEmail={email}
           allowChangeEmail={!email}
-          hostConfig={a}
+          hostConfig={serverHostConfig}
           onLoggedIn={() => {
             window.location.reload();
           }}
@@ -45,7 +45,7 @@ export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
         <ThemedButton
           data-element-id="admin-session-expired-switch-account-button"
           theme="red"
-          onClick={(e) => {
+          onClick={(event) => {
             if (
               window.confirm(
                 i18n._({
@@ -53,7 +53,7 @@ export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
                 }),
               )
             ) {
-              e.target.setAttribute("disabled", "true");
+              event.target.setAttribute("disabled", "true");
               logout();
             }
           }}

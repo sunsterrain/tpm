@@ -1,116 +1,122 @@
 import { PluginVariableInterpolationApi as PluginVariableInterpolationApiImport } from "./PluginVariableInterpolation.jsx";
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
+  exports = options.exports;
 let { PLUGIN_VARIABLES_REGEX } =
   PluginVariableInterpolationApiImport.default ??
   PluginVariableInterpolationApiImport;
-class r extends Error {
-  constructor(e) {
-    super(e);
+class value extends Error {
+  constructor(value2) {
+    super(value2);
     this.name = "PluginFunctionValidationError";
   }
 }
-let n =
+let text =
     "^https://github.com/([^\\s\\/\\?]+)/([^\\s\\/\\?]+)((/[^\\s\\/\\?]+)*)/?(\\?[^\\s]*)?$",
-  i = new RegExp(n),
-  l = RegExp(`https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${n})`),
-  o = async (e, t) => {
-    let s = i.test(e) ? e.replace(i, "$1/$2") : e;
-    i.lastIndex = 0;
-    let [, , , a, , r] = i.exec(e) || [],
-      n =
-        a.startsWith("/tree") && !a.startsWith("/tree/main")
-          ? a.replace("/tree", "")
+  regExp = new RegExp(text),
+  RegExpResult = RegExp(`https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${text})`),
+  helper = async (text2, value2) => {
+    let value3 = regExp.test(text2) ? text2.replace(regExp, "$1/$2") : text2;
+    regExp.lastIndex = 0;
+    let [, , , text3, , value4] = regExp.exec(text2) || [],
+      text4 =
+        text3.startsWith("/tree") && !text3.startsWith("/tree/main")
+          ? text3.replace("/tree", "")
           : "/main",
-      l = new URLSearchParams(r).get("token"),
-      o = async (e) =>
-        l
+      value5 = new URLSearchParams(value4).get("token"),
+      callback = async (value6) =>
+        value5
           ? fetch(
-              `https://api.github.com/repos/${s}/contents/${e}?ref=${encodeURIComponent(n.slice(1))}&time=${Date.now()}`,
+              `https://api.github.com/repos/${value3}/contents/${value6}?ref=${encodeURIComponent(text4.slice(1))}&time=${Date.now()}`,
               {
                 headers: {
-                  Authorization: `Bearer ${l}`,
+                  Authorization: `Bearer ${value5}`,
                 },
               },
-            ).then(async (t) => {
-              let s = await t.json();
-              if (!s.download_url) throw Error(`Failed to fetch ${e}`);
-              return s.download_url;
+            ).then(async (result) => {
+              let data = await result.json();
+              if (!data.download_url) throw Error(`Failed to fetch ${value6}`);
+              return data.download_url;
             })
-          : `https://raw.githubusercontent.com/${s}${n}/${e}?time=${Date.now()}`,
-      [d, c, u] = await Promise.all([
-        fetch(await o("plugin.json")).then(async (e) => {
+          : `https://raw.githubusercontent.com/${value3}${text4}/${value6}?time=${Date.now()}`,
+      [value7, value8, value9] = await Promise.all([
+        fetch(await callback("plugin.json")).then(async (result) => {
           try {
-            return await e.json();
+            return await result.json();
           } catch (error) {
-            console.error("Failed to parse plugin.json from", s, error);
+            console.error("Failed to parse plugin.json from", value3, error);
           }
         }),
-        fetch(await o("README.md")).then(async (e) => e.text()),
-        fetch(await o("implementation.js"))
-          .then((e) => {
-            if (404 === e.status)
+        fetch(await callback("README.md")).then(async (result) =>
+          result.text(),
+        ),
+        fetch(await callback("implementation.js"))
+          .then((result) => {
+            if (404 === result.status)
               return {
                 text: () => "",
               };
-            if (!e.ok)
-              throw Error("Failed to fetch implementation file at " + s);
-            return e;
+            if (!result.ok)
+              throw Error("Failed to fetch implementation file at " + value3);
+            return result;
           })
-          .then((e) => e.text())
+          .then((result) => result.text())
           .catch(() => ""),
       ]);
-    if (!d.uuid || !d.title) {
+    if (!value7.uuid || !value7.title) {
       console.error("Missing UUID");
       throw Error("Invalid plugin");
     }
-    d.pluginFunctions &&
-      (d.pluginFunctions = await Promise.all(
-        d.pluginFunctions.map(async (e) => {
-          if ("javascript" !== e.implementationType || !e.codeFile) return e;
-          let { codeFile, ...s } = e,
-            a = await fetch(await o(codeFile));
-          if (!a.ok)
+    value7.pluginFunctions &&
+      (value7.pluginFunctions = await Promise.all(
+        value7.pluginFunctions.map(async (pluginFunction) => {
+          if (
+            "javascript" !== pluginFunction.implementationType ||
+            !pluginFunction.codeFile
+          )
+            return pluginFunction;
+          let { codeFile, ...value6 } = pluginFunction,
+            response = await fetch(await callback(codeFile));
+          if (!response.ok)
             throw Error(`Failed to fetch plugin function file: ${codeFile}`);
           return {
-            ...s,
-            code: await a.text(),
+            ...value6,
+            code: await response.text(),
           };
         }),
       ));
     return {
-      ...d,
-      id: d.openaiSpec?.name || d.id || d.uuid,
-      overviewMarkdown: c,
-      ...(d.implementationType
+      ...value7,
+      id: value7.openaiSpec?.name || value7.id || value7.uuid,
+      overviewMarkdown: value8,
+      ...(value7.implementationType
         ? {
-            code: u,
+            code: value9,
           }
         : {}),
-      githubURL: `https://github.com/${s}${a}`,
+      githubURL: `https://github.com/${value3}${text3}`,
       system: false,
       org: null,
-      ...t,
+      ...value2,
     };
   },
-  d = (e, t) => {
-    let s = [];
-    if (e)
+  callback2 = (object, object2) => {
+    let items = [];
+    if (object)
       try {
-        let t = "object" == typeof e ? e : JSON.parse(e);
-        s.push(...Object.keys(t.parameters.properties));
+        let value2 = "object" == typeof object ? object : JSON.parse(object);
+        items.push(...Object.keys(value2.parameters.properties));
       } catch (error) {}
-    if (t)
+    if (object2)
       try {
-        let e = "object" == typeof t ? t : JSON.parse(t);
-        s.push(...e.map((e) => e.name));
+        let items2 = "object" == typeof object2 ? object2 : JSON.parse(object2);
+        items.push(...items2.map((item) => item.name));
       } catch (error) {}
-    return s;
+    return items;
   },
-  c = (e) => {
-    let { url, method } = e;
+  callback3 = (value2) => {
+    let { url, method } = value2;
     if (!url || !url.length) throw Error("URL is required.");
     if (
       !url.startsWith("http://") &&
@@ -121,54 +127,63 @@ let n =
     if (!["GET", "POST", "PUT", "DELETE", "PATCH"].includes(method))
       throw Error("Method must be one of GET, POST, PUT, DELETE.");
   };
-t.exports = {
-  SHARED_PLUGIN_LINK_REGEX: l,
-  GITHUB_PLUGIN_REGEX: i,
-  fetchPluginFromGithub: o,
-  parsedVariablesFromSpec: d,
-  validateHTTPAction: c,
+options.exports = {
+  SHARED_PLUGIN_LINK_REGEX: RegExpResult,
+  GITHUB_PLUGIN_REGEX: regExp,
+  fetchPluginFromGithub: helper,
+  parsedVariablesFromSpec: callback2,
+  validateHTTPAction: callback3,
   PLUGIN_VARIABLES_REGEX,
-  validatePluginFunction: function (e) {
-    if (void 0 !== e.networkAccess && "boolean" != typeof e.networkAccess)
-      throw new r("networkAccess must be a boolean.");
+  validatePluginFunction: function (value2) {
     if (
-      "javascript" === e.implementationType ||
-      "http" === e.implementationType
+      void 0 !== value2.networkAccess &&
+      "boolean" != typeof value2.networkAccess
+    )
+      throw new value("networkAccess must be a boolean.");
+    if (
+      "javascript" === value2.implementationType ||
+      "http" === value2.implementationType
     ) {
-      if (!e.openaiSpec) throw new r("OpenAI Function Spec is required.");
-      if (!e.openaiSpec.name || !e.openaiSpec.name.length)
-        throw new r('OpenAI Function Spec must have a "name" property.');
-      if (!e.openaiSpec.description || !e.openaiSpec.description.length)
-        throw new r('OpenAI Function Spec must have a "description" property.');
+      if (!value2.openaiSpec)
+        throw new value("OpenAI Function Spec is required.");
+      if (!value2.openaiSpec.name || !value2.openaiSpec.name.length)
+        throw new value('OpenAI Function Spec must have a "name" property.');
+      if (
+        !value2.openaiSpec.description ||
+        !value2.openaiSpec.description.length
+      )
+        throw new value(
+          'OpenAI Function Spec must have a "description" property.',
+        );
     }
     if (
-      d(e.openaiSpec)
-        .map((e) => `{${e}}`)
-        .some((e) => !e.match(PLUGIN_VARIABLES_REGEX))
+      callback2(value2.openaiSpec)
+        .map((item) => `{${item}}`)
+        .some((item) => !item.match(PLUGIN_VARIABLES_REGEX))
     )
-      throw new r(
+      throw new value(
         "Variable names in the OpenAI Function Spec must consist of only letters and numbers, without spaces or special characters.",
       );
-    if ("javascript" === e.implementationType && !e.code)
-      throw new r("Code implementation is required.");
+    if ("javascript" === value2.implementationType && !value2.code)
+      throw new value("Code implementation is required.");
     if (
-      "javascript" === e.implementationType &&
-      !e.code.includes(e.openaiSpec.name)
+      "javascript" === value2.implementationType &&
+      !value2.code.includes(value2.openaiSpec.name)
     )
-      throw new r(
-        `Function name: ${e.openaiSpec.name} is not defined in your code. Please check your code.`,
+      throw new value(
+        `Function name: ${value2.openaiSpec.name} is not defined in your code. Please check your code.`,
       );
-    if ("http" === e.implementationType)
+    if ("http" === value2.implementationType)
       try {
-        c(e.httpAction);
+        callback3(value2.httpAction);
       } catch (error) {
         console.error("http action validation error:", error);
-        throw new r("Invalid HTTP Action: " + error.message);
+        throw new value("Invalid HTTP Action: " + error.message);
       }
-    if ("mcp" === e.implementationType && !e.mcpDetails)
-      throw new r("MCP server configuration is required.");
+    if ("mcp" === value2.implementationType && !value2.mcpDetails)
+      throw new value("MCP server configuration is required.");
   },
-  PluginFunctionValidationError: r,
+  PluginFunctionValidationError: value,
 };
-const PluginImportAndValidation = t.exports;
+const PluginImportAndValidation = options.exports;
 export { PluginImportAndValidation as default };

@@ -16,6 +16,10 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { OptionMenuButton } from "../components/buttons/MenuButtons.jsx";
+import { FaintSlateText } from "../components/text/Text.jsx";
+import { ProjectInfoMemoryList } from "../components/layout/ProjectInfoMemoryList.jsx";
+import { ProjectInfoMemoryButton } from "../components/buttons/ProjectInfoMemoryButton.jsx";
 export function ProjectInfo({
   folder,
   onEditFolderName,
@@ -25,34 +29,42 @@ export function ProjectInfo({
   showMemories = false,
 }) {
   let { getModelInfo } = InstalledModelsHook(),
-    l = useChatRuntimeContext(),
-    o = isChatFeatureEnabled("modelSettings", l.serverHostConfig?.chatFeatures),
+    chatRuntimeContext = useChatRuntimeContext(),
+    isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "modelSettings",
+      chatRuntimeContext.serverHostConfig?.chatFeatures,
+    ),
     { getMemoriesByEntity } = useUserMemories(),
     [memory, setMemory] = React.useState(null),
-    m = React.useMemo(
+    value = React.useMemo(
       () =>
         showMemories
           ? getMemoriesByEntity({
               entity: "project",
               entityID: folder?.id,
-            }).map((e) => ({
-              memory: e,
-              metadata: getMemoryTitleAndDescription(e),
+            }).map((item) => ({
+              memory: item,
+              metadata: getMemoryTitleAndDescription(item),
             }))
           : [],
       [folder?.id, getMemoriesByEntity, showMemories],
     ),
-    x = folder.settings || {},
-    p = x.systemMessage || "",
-    b = o ? x.model : null,
-    assignedAgentID = x.assignedAgentID,
-    v = x.files || [],
-    w = x.dynamicContextEndpoints || [],
-    y = b ? getModelInfo(b) : null,
-    k = assignedAgentID ? findCharacterByID(assignedAgentID) : null,
-    N = p || b || assignedAgentID || v.length > 0 || w.length > 0,
-    C = showMemories ? m : [],
-    _ = N || C.length > 0;
+    settings = folder.settings || {},
+    systemMessage = settings.systemMessage || "",
+    model = isChatFeatureEnabledResult ? settings.model : null,
+    assignedAgentID = settings.assignedAgentID,
+    files = settings.files || [],
+    dynamicContextEndpoints = settings.dynamicContextEndpoints || [],
+    value2 = model ? getModelInfo(model) : null,
+    character = assignedAgentID ? findCharacterByID(assignedAgentID) : null,
+    value3 =
+      systemMessage ||
+      model ||
+      assignedAgentID ||
+      files.length > 0 ||
+      dynamicContextEndpoints.length > 0,
+    items = showMemories ? value : [],
+    _ = value3 || items.length > 0;
   return (
     <ReactJsxRuntime.Fragment>
       <Popover className="relative">
@@ -87,9 +99,8 @@ export function ProjectInfo({
             >
               <div className="flex flex-col justify-center">
                 {showSettingsAndDetails ? (
-                  <button
+                  <OptionMenuButton
                     data-element-id="project-info-settings-button"
-                    className="text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
@@ -99,11 +110,10 @@ export function ProjectInfo({
                     <span>
                       <Trans id="jXsah0" />
                     </span>
-                  </button>
+                  </OptionMenuButton>
                 ) : null}
-                <button
+                <OptionMenuButton
                   data-element-id="project-info-new-chat-button"
-                  className="text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
@@ -113,7 +123,7 @@ export function ProjectInfo({
                   <span>
                     <Trans id="j7PcTp" />
                   </span>
-                </button>
+                </OptionMenuButton>
               </div>
               {showSettingsAndDetails ? (
                 <ReactJsxRuntime.Fragment>
@@ -123,40 +133,44 @@ export function ProjectInfo({
                   </p>
                   {_ ? (
                     <div className="flex flex-col gap-3 p-2">
-                      {p ? (
+                      {systemMessage ? (
                         <div className="cursor-default flex flex-col gap-1.5">
                           <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                             <Trans id="XC1WDF" />
                           </span>
                           <div className="text-slate-700 dark:text-slate-300 text-xs bg-slate-100 dark:bg-white/15 rounded-lg p-2">
-                            <span className="line-clamp-3">{p}</span>
+                            <span className="line-clamp-3">
+                              {systemMessage}
+                            </span>
                           </div>
                         </div>
                       ) : null}
-                      {b ? (
+                      {model ? (
                         <div className="flex flex-col gap-1.5">
                           <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                             <Trans id="473JrP" />
                           </span>
                           <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
-                            <ModelAndProviderIcons model={b} size="size4" />
-                            <span className="truncate">{y?.title || b}</span>
+                            <ModelAndProviderIcons model={model} size="size4" />
+                            <span className="truncate">
+                              {value2?.title || model}
+                            </span>
                           </div>
                         </div>
                       ) : null}
-                      {k ? (
+                      {character ? (
                         <div className="flex flex-col gap-1.5">
                           <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                             <Trans id="c8gY9W" />
                           </span>
                           <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
                             <ResolvedImageAndCharacterAvatar
-                              character={k}
+                              character={character}
                               size="size4"
                             />
                             <span className="truncate">
-                              {k.title ||
-                                k.name ||
+                              {character.title ||
+                                character.name ||
                                 i18n._({
                                   id: "NXcIL1",
                                 })}
@@ -164,96 +178,89 @@ export function ProjectInfo({
                           </div>
                         </div>
                       ) : null}
-                      {v.length > 0 ? (
+                      {files.length > 0 ? (
                         <div>
                           <div className="flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                               <Trans id="IK1rrU" />
                             </span>
-                            <span className="text-slate-400 dark:text-slate-500">
-                              ({v.length})
-                            </span>
+                            <FaintSlateText>({files.length})</FaintSlateText>
                           </div>
                           <div className="flex flex-wrap gap-1">
-                            {v.slice(0, 3).map((e, t) => (
+                            {files.slice(0, 3).map((item, index) => (
                               <span
                                 className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-600 dark:text-slate-400 truncate max-w-[285px]"
-                                key={e.id || t}
+                                key={item.id || index}
                               >
-                                {e.metadata?.name ||
-                                  e.title ||
+                                {item.metadata?.name ||
+                                  item.title ||
                                   i18n._({
                                     id: "9RmWt0",
                                   })}
                               </span>
                             ))}
-                            {v.length > 3 ? (
+                            {files.length > 3 ? (
                               <span className="inline-flex items-center px-1 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-500 dark:text-slate-400">
-                                +{v.length - 3}
+                                +{files.length - 3}
                               </span>
                             ) : null}
                           </div>
                         </div>
                       ) : null}
-                      {C.length > 0 ? (
+                      {items.length > 0 ? (
                         <div>
                           <div className="flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                             <span>
                               <Trans id="QCEzof" />
                             </span>
-                            <span className="text-slate-400 dark:text-slate-500">
-                              ({C.length})
-                            </span>
+                            <FaintSlateText>({items.length})</FaintSlateText>
                           </div>
-                          <ul
-                            data-element-id="project-info-memory-list"
-                            className="custom-scrollbar max-h-[7.5rem] overflow-y-auto"
-                          >
-                            {C.map(({ memory: e, metadata }) => (
+                          <ProjectInfoMemoryList>
+                            {items.map(({ memory: memory2, metadata }) => (
                               <li
                                 data-element-id="project-info-memory-item"
-                                data-element-key={e.id}
-                                key={e.id}
+                                data-element-key={memory2.id}
+                                key={memory2.id}
                               >
-                                <button
-                                  data-element-id="project-info-memory-button"
+                                <ProjectInfoMemoryButton
                                   type="button"
                                   title={metadata.title}
-                                  onClick={() => setMemory(e)}
-                                  className="block w-full cursor-pointer truncate rounded-md px-2 py-1 text-start text-xs leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
+                                  onClick={() => setMemory(memory2)}
                                 >
                                   {metadata.title}
-                                </button>
+                                </ProjectInfoMemoryButton>
                               </li>
                             ))}
-                          </ul>
+                          </ProjectInfoMemoryList>
                         </div>
                       ) : null}
-                      {w.length > 0 ? (
+                      {dynamicContextEndpoints.length > 0 ? (
                         <div>
                           <div className="flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                               <Trans id="tonI3H" />
                             </span>
-                            <span className="text-slate-400 dark:text-slate-500">
-                              ({w.length})
-                            </span>
+                            <FaintSlateText>
+                              ({dynamicContextEndpoints.length})
+                            </FaintSlateText>
                           </div>
                           <div className="flex flex-wrap gap-1">
-                            {w.slice(0, 3).map((e, t) => (
-                              <span
-                                className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-600 dark:text-slate-400 truncate max-w-[285px]"
-                                key={e.id || t}
-                              >
-                                {e.name ||
-                                  i18n._({
-                                    id: "mz1DOd",
-                                  })}
-                              </span>
-                            ))}
-                            {w.length > 3 ? (
+                            {dynamicContextEndpoints
+                              .slice(0, 3)
+                              .map((item, index) => (
+                                <span
+                                  className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-600 dark:text-slate-400 truncate max-w-[285px]"
+                                  key={item.id || index}
+                                >
+                                  {item.name ||
+                                    i18n._({
+                                      id: "mz1DOd",
+                                    })}
+                                </span>
+                              ))}
+                            {dynamicContextEndpoints.length > 3 ? (
                               <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-500 dark:text-slate-400">
-                                +{w.length - 3}
+                                +{dynamicContextEndpoints.length - 3}
                               </span>
                             ) : null}
                           </div>
@@ -274,8 +281,8 @@ export function ProjectInfo({
       <MemoryDetailDialog
         memory={memory}
         open={!!memory}
-        setOpen={(e) => {
-          e || setMemory(null);
+        setOpen={(value4) => {
+          value4 || setMemory(null);
         }}
       />
     </ReactJsxRuntime.Fragment>

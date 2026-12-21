@@ -1,7 +1,7 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import {
-  tE,
+  messageFWsBTs2,
   resetEmptyExcludeRule,
   ADD_NEW_LIMIT_GROUP_OPTION,
   handleTagsOrgUserGroups,
@@ -20,6 +20,11 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AdminLimitsRulesetFormView } from "./AdminLimitsRulesetFormView.jsx";
+import { Stack4 } from "../components/layout/Stack.jsx";
+import { AdminLimitsAssignedLimitItem } from "../components/layout/AdminLimitsAssignedLimitItem.jsx";
+import { AdminLimitsAssignedLimitRulesetSelect } from "../components/forms/AdminLimitsAssignedLimitRulesetSelect.jsx";
+import { AdminLimitsAssignedLimitTargetSelect } from "../components/forms/AdminLimitsAssignedLimitTargetSelect.jsx";
+import { AdminLimitsAssignedLimitAddButton } from "../components/buttons/AdminLimitsAssignedLimitAddButton.jsx";
 export function AdminLimitsAssignedLimitItemView({
   limits,
   setLimits,
@@ -31,83 +36,83 @@ export function AdminLimitsAssignedLimitItemView({
   onLimitsFetching,
   onLimitsFetched,
 }) {
-  let { i18n, _: m } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     [group, setGroup] = React.useState(false),
-    [g, f] = React.useState([]),
-    [b, v] = React.useState(false),
-    [j, y] = React.useState(false),
-    [N, w] = React.useState(""),
-    k = React.useCallback(async () => {
+    [items, setItems] = React.useState([]),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [text, setText] = React.useState(""),
+    callback = React.useCallback(async () => {
       try {
-        v(true);
-        w("");
-        let e = await fetch("/api/hosted/limit-groups").then((e) => e.json());
-        f(e);
+        setFlag(true);
+        setText("");
+        let items2 = await fetch("/api/hosted/limit-groups").then((result) =>
+          result.json(),
+        );
+        setItems(items2);
       } catch (error) {
-        w(tE);
+        setText(messageFWsBTs2);
       } finally {
-        v(false);
+        setFlag(false);
       }
     }, []),
-    O = React.useCallback(async () => {
+    callback2 = React.useCallback(async () => {
       try {
         onLimitsFetching?.();
-        y(true);
-        w("");
+        setFlag2(true);
+        setText("");
         let uRLSearchParams = new URLSearchParams({
             entity: entity || "",
             entityID: entityID || "",
           }),
-          s = (
+          mapped = (
             await fetch(
               `/api/hosted/entity-limits?${uRLSearchParams.toString()}`,
-            ).then((e) => e.json())
+            ).then((result) => result.json())
           ).map(resetEmptyExcludeRule);
-        setLimits(s);
-        onLimitsFetched?.(s);
+        setLimits(mapped);
+        onLimitsFetched?.(mapped);
       } catch (error) {
-        w(tE);
+        setText(messageFWsBTs2);
       } finally {
-        y(false);
+        setFlag2(false);
       }
     }, []),
-    S = React.useCallback(
-      (e) => {
-        setLimits((t) => [
-          ...t,
+    callback3 = React.useCallback(
+      (value) => {
+        setLimits((previousLimits) => [
+          ...previousLimits,
           {
             id: uuidv4(),
-            limitGroupID: e || g.find(isNamedLimitGroup).id,
+            limitGroupID: value || items.find(isNamedLimitGroup).id,
             appliedRule: "all",
             userTags: [],
           },
         ]);
       },
-      [g],
+      [items],
     );
   React.useEffect(() => {
-    k();
-    isNewEntity || O();
-  }, [k]);
+    callback();
+    isNewEntity || callback2();
+  }, [callback]);
   return (
     <ReactJsxRuntime.Fragment>
       <div>
-        {N ? (
-          <p className="mt-2 text-sm text-red-500"> {i18n._(N)}</p>
-        ) : j ? (
+        {text ? (
+          <p className="mt-2 text-sm text-red-500"> {i18n._(text)}</p>
+        ) : flag2 ? (
           <div className="mt-2">
             <LoadingSpinner />
           </div>
         ) : (
-          <div className="space-y-4">
+          <Stack4>
             {limits.length > 0 && (
-              <div className="space-y-4">
-                {limits.map((e, a) => (
-                  <div
-                    data-element-id="admin-limits-assigned-limit-item"
-                    data-element-key={e.id}
-                    className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-zinc-700 rounded-md p-4 shadow"
-                    key={e.id}
+              <Stack4>
+                {limits.map((limit, index) => (
+                  <AdminLimitsAssignedLimitItem
+                    data-element-key={limit.id}
+                    key={limit.id}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
@@ -115,42 +120,45 @@ export function AdminLimitsAssignedLimitItemView({
                           <Trans
                             id="8j0gVU"
                             values={{
-                              limitNumber: a + 1,
+                              limitNumber: index + 1,
                             }}
                           />
                           :
                         </div>
                         <ConfirmationButton
                           data-element-id="admin-limits-assigned-limit-delete-button"
-                          disabled={b || disabled}
+                          disabled={flag || disabled}
                           onConfirmed={() => {
-                            setLimits((t) => t.filter((t) => t.id !== e.id));
+                            setLimits((previousLimits) =>
+                              previousLimits.filter(
+                                (previousLimit) =>
+                                  previousLimit.id !== limit.id,
+                              ),
+                            );
                           }}
                           className="text-red-500 font-semibold hover:underline"
                         >
                           <Trans id="t_YqKh" />
                         </ConfirmationButton>
                       </div>
-                      <select
-                        data-element-id="admin-limits-assigned-limit-ruleset-select"
-                        disabled={b || disabled}
-                        className="w-full border border-gray-300 rounded-md shadow-sm py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
-                        value={e.limitGroupID}
-                        onChange={(s) => {
-                          let value = s.target.value;
+                      <AdminLimitsAssignedLimitRulesetSelect
+                        disabled={flag || disabled}
+                        value={limit.limitGroupID}
+                        onChange={(event) => {
+                          let value = event.target.value;
                           if (value) {
                             if (value === ADD_NEW_LIMIT_GROUP_OPTION)
                               return void setGroup({
-                                name: getNextRulesetName(g),
+                                name: getNextRulesetName(items),
                                 rules: [],
-                                forLimitID: e.id,
+                                forLimitID: limit.id,
                               });
-                            setLimits((t) =>
-                              t.map((t) =>
-                                t.id !== e.id
-                                  ? t
+                            setLimits((previousLimits) =>
+                              previousLimits.map((previousLimit) =>
+                                previousLimit.id !== limit.id
+                                  ? previousLimit
                                   : {
-                                      ...t,
+                                      ...previousLimit,
                                       limitGroupID: value,
                                     },
                               ),
@@ -159,61 +167,62 @@ export function AdminLimitsAssignedLimitItemView({
                         }}
                       >
                         {buildLimitGroupOptions({
-                          limitGroups: g,
-                          limit: e,
+                          limitGroups: items,
+                          limit: limit,
                           i18n,
-                        }).map((e) => (
-                          <option value={e.value} key={e.value}>
-                            {e.label}
+                        }).map((item) => (
+                          <option value={item.value} key={item.value}>
+                            {item.label}
                           </option>
                         ))}
                         <option value={ADD_NEW_LIMIT_GROUP_OPTION}>
-                          {m({
+                          {_({
                             id: "VuFyIA",
                           })}
                         </option>
-                      </select>
+                      </AdminLimitsAssignedLimitRulesetSelect>
                     </div>
                     <div className="font-semibold mb-1 mt-4">
                       <Trans id="LAoKgo" />
                     </div>
-                    <select
-                      data-element-id="admin-limits-assigned-limit-target-select"
-                      disabled={b || disabled}
-                      className="w-full border border-gray-300 rounded-md shadow-sm py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
-                      value={e.appliedRule}
-                      onChange={(s) => {
-                        let value = s.target.value;
-                        setLimits((t) =>
-                          t.map((t) =>
-                            t.id !== e.id
-                              ? t
+                    <AdminLimitsAssignedLimitTargetSelect
+                      disabled={flag || disabled}
+                      value={limit.appliedRule}
+                      onChange={(event) => {
+                        let value = event.target.value;
+                        setLimits((previousLimits) =>
+                          previousLimits.map((previousLimit) =>
+                            previousLimit.id !== limit.id
+                              ? previousLimit
                               : {
-                                  ...t,
+                                  ...previousLimit,
                                   appliedRule: value,
-                                  userTags: "all" === value ? [] : t.userTags,
+                                  userTags:
+                                    "all" === value
+                                      ? []
+                                      : previousLimit.userTags,
                                 },
                           ),
                         );
                       }}
                     >
                       <option value="all">
-                        {m({
+                        {_({
                           id: "UBpkWM",
                         })}
                       </option>
                       <option value="include">
-                        {m({
+                        {_({
                           id: "CgnWAt",
                         })}
                       </option>
                       <option value="exclude">
-                        {m({
+                        {_({
                           id: "sH3H9t",
                         })}
                       </option>
-                    </select>
-                    {"all" !== e.appliedRule && (
+                    </AdminLimitsAssignedLimitTargetSelect>
+                    {"all" !== limit.appliedRule && (
                       <ReactJsxRuntime.Fragment>
                         <div className="font-semibold mb-1 mt-4">
                           <Trans id="or5TTa" />
@@ -221,29 +230,29 @@ export function AdminLimitsAssignedLimitItemView({
                         <div className="relative z-10">
                           <PromptTagsInput
                             data-element-id="admin-limits-assigned-limit-user-groups-input"
-                            disabled={b || disabled}
+                            disabled={flag || disabled}
                             tags={handleTagsOrgUserGroups({
-                              tags: e.userTags,
+                              tags: limit.userTags,
                               orgUserGroups,
                             })}
-                            setTags={(s) => {
-                              setLimits((t) =>
-                                t.map((t) =>
-                                  t.id !== e.id
-                                    ? t
+                            setTags={(value) => {
+                              setLimits((previousLimits) =>
+                                previousLimits.map((previousLimit) =>
+                                  previousLimit.id !== limit.id
+                                    ? previousLimit
                                     : {
-                                        ...t,
-                                        userTags: s,
+                                        ...previousLimit,
+                                        userTags: value,
                                       },
                                 ),
                               );
                             }}
                             allowNew={false}
-                            suggestions={orgUserGroups?.map((e) => ({
-                              id: e.id,
-                              name: e.title,
+                            suggestions={orgUserGroups?.map((value) => ({
+                              id: value.id,
+                              name: value.title,
                             }))}
-                            placeholder={m({
+                            placeholder={_({
                               id: "k8Mebo",
                             })}
                           />
@@ -253,38 +262,36 @@ export function AdminLimitsAssignedLimitItemView({
                             <Trans id="tn6Mst" />
                           </p>
                         )}
-                        {isRuleMissingUserTags(e) ? (
+                        {isRuleMissingUserTags(limit) ? (
                           <p className="text-sm text-red-600 dark:text-red-400 mt-1">
                             <Trans id="qX6B6e" />
                           </p>
                         ) : null}
                       </ReactJsxRuntime.Fragment>
                     )}
-                  </div>
+                  </AdminLimitsAssignedLimitItem>
                 ))}
-              </div>
+              </Stack4>
             )}
             <div>
-              <button
-                data-element-id="admin-limits-assigned-limit-add-button"
-                disabled={b || disabled}
+              <AdminLimitsAssignedLimitAddButton
+                disabled={flag || disabled}
                 onClick={() => {
-                  g.some(isNamedLimitGroup)
-                    ? S()
+                  items.some(isNamedLimitGroup)
+                    ? callback3()
                     : setGroup({
-                        name: getNextRulesetName(g),
+                        name: getNextRulesetName(items),
                         rules: [],
                       });
                 }}
-                className="text-blue-500 font-semibold flex items-center justify-center gap-1 hover:underline"
               >
                 <PlusIcon className="w-4 h-4" />
                 <span>
                   <Trans id="qtYf-J" />
                 </span>
-              </button>
+              </AdminLimitsAssignedLimitAddButton>
             </div>
-          </div>
+          </Stack4>
         )}
       </div>
       <AppDialog
@@ -299,21 +306,21 @@ export function AdminLimitsAssignedLimitItemView({
         {group && (
           <AdminLimitsRulesetFormView
             group={group}
-            onSaved={(e) => {
-              k();
+            onSaved={(event) => {
+              callback();
               setGroup(null);
               group.forLimitID
-                ? setLimits((t) =>
-                    t.map((t) =>
-                      t.id !== group.forLimitID
-                        ? t
+                ? setLimits((previousLimits) =>
+                    previousLimits.map((previousLimit) =>
+                      previousLimit.id !== group.forLimitID
+                        ? previousLimit
                         : {
-                            ...t,
-                            limitGroupID: e.id,
+                            ...previousLimit,
+                            limitGroupID: event.id,
                           },
                     ),
                   )
-                : S(e.id);
+                : callback3(event.id);
             }}
             onCancel={() => {
               setGroup(null);

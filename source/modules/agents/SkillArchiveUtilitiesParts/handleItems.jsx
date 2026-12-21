@@ -3,26 +3,27 @@ import { handleFile2 } from "./handleFile2.jsx";
 import { handleMetadataSourceUUID2 } from "./handleMetadataSourceUUID2.jsx";
 export const handleItems = async ({ items }) => {
   if (!Array.isArray(items) || 0 === items.length) return [];
-  let t = items.map((e) => e.sourceURL),
-    r = await handleUrls({
-      urls: t,
+  let mapped = items.map((item) => item.sourceURL),
+    handleUrlsResult = await handleUrls({
+      urls: mapped,
     }),
-    n = await handleFile2({
-      file: r,
+    items2 = await handleFile2({
+      file: handleUrlsResult,
     }),
-    l = new Map();
-  for (let e of n) {
-    let t = e.catalogueEntry?.skill?.sourceURL;
-    t && l.set(t, e);
+    map = new Map();
+  for (let item of items2) {
+    let sourceURL = item.catalogueEntry?.skill?.sourceURL;
+    sourceURL && map.set(sourceURL, item);
   }
   return Promise.all(
-    items.map((e) => {
-      let t = l.get(e.sourceURL);
-      if (!t) throw Error(`Server did not return a skill for ${e.sourceURL}.`);
+    items.map((item) => {
+      let value = map.get(item.sourceURL);
+      if (!value)
+        throw Error(`Server did not return a skill for ${item.sourceURL}.`);
       return handleMetadataSourceUUID2({
-        metadata: t.catalogueEntry,
-        prebuiltZip: t.repackagedBlob,
-        sourceUUID: e.sourceUUID,
+        metadata: value.catalogueEntry,
+        prebuiltZip: value.repackagedBlob,
+        sourceUUID: item.sourceUUID,
       });
     }),
   );

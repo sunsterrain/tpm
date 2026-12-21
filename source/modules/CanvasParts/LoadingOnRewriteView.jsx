@@ -20,13 +20,13 @@ export const LoadingOnRewriteView = ({
   actions,
   variant = "default",
 }) => {
-  let s = "black" === variant;
+  let matches = "black" === variant;
   return (
     <ReactJsxRuntime.Fragment>
       <fieldset
         className={joinClassNames(
           "flex h-7 shrink-0 rounded-md border disabled:opacity-50",
-          s
+          matches
             ? "border-slate-900 bg-slate-900 text-white shadow-sm dark:border-white/20"
             : "border-gray-200 bg-white text-gray-700 dark:border-gray-500 dark:bg-zinc-900 dark:text-gray-200",
         )}
@@ -34,11 +34,11 @@ export const LoadingOnRewriteView = ({
       >
         <button
           type="button"
-          onMouseDown={(e) => e.preventDefault()}
+          onMouseDown={(event) => event.preventDefault()}
           onClick={() => onRewrite()}
           className={joinClassNames(
             "relative flex items-center gap-1.5 whitespace-nowrap rounded-s-md px-2 text-xs font-medium focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600",
-            s
+            matches
               ? "enabled:hover:bg-white/10"
               : "enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700",
           )}
@@ -54,7 +54,7 @@ export const LoadingOnRewriteView = ({
             })}
             className={joinClassNames(
               "relative flex w-6 items-center justify-center rounded-e-md border-s focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600",
-              s
+              matches
                 ? "border-white/20 enabled:hover:bg-white/10 data-[open]:bg-white/10"
                 : "border-gray-200 dark:border-gray-500 enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 data-[open]:bg-gray-100 dark:data-[open]:bg-zinc-700",
             )}
@@ -77,11 +77,11 @@ export const LoadingOnRewriteView = ({
               className="z-[80] mt-1 w-52 origin-top-right overflow-hidden rounded-md bg-white p-1 dark:bg-zinc-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
             >
               <div>
-                {actions.map((e) => (
-                  <MenuItem key={e.prompt}>
+                {actions.map((action) => (
+                  <MenuItem key={action.prompt}>
                     <button
                       onClick={() => {
-                        onRewrite(e.prompt);
+                        onRewrite(action.prompt);
                       }}
                       className={joinClassNames(
                         "flex w-full items-center justify-between rounded px-2 py-1.5 text-sm font-normal cursor-pointer gap-2",
@@ -89,7 +89,7 @@ export const LoadingOnRewriteView = ({
                         "whitespace-nowrap text-start",
                       )}
                     >
-                      <span>{e.label}</span>
+                      <span>{action.label}</span>
                     </button>
                   </MenuItem>
                 ))}

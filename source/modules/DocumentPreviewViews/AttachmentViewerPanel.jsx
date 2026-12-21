@@ -18,55 +18,56 @@ import {
 } from "../ui/TabButtonStyles.jsx";
 import { FILE_FORMAT } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentTypeIcon } from "../attachments/AttachmentTypeIcon.jsx";
+import { AttachmentViewerPanel } from "../components/layout/AttachmentViewerPanel.jsx";
+import { AttachmentViewerAudio } from "../components/media/AttachmentViewerAudio.jsx";
+import { AttachmentViewerVideo } from "../components/media/AttachmentViewerVideo.jsx";
 export function renderAttachmentViewerPanel({
   el,
-  ea,
-  et,
-  es,
-  Q,
-  er,
-  ee,
-  V,
-  W,
+  ea: ea2,
+  et: et2,
+  es: es2,
+  Q: Q10,
+  er: er2,
+  ee: ee2,
+  V: V10,
+  W: W10,
   _ViewxRef,
-  eu,
-  I,
-  G,
-  Y,
+  eu: eu2,
+  I: I10,
+  G: G10,
+  Y: Y10,
   href,
-  en,
-  ev,
-  q,
+  en: en2,
+  ev: ev2,
+  q: value,
   onClose,
-  B,
+  B: B10,
   loading,
-  ed,
-  c,
-  ei,
-  H,
-  $,
-  ew,
-  eh,
+  ed: ed2,
+  c: value2,
+  ei: ei2,
+  H: H10,
+  $: $10,
+  ew: ew2,
+  eh: eh2,
   blob,
-  ex,
-  eb,
-  eg,
-  ef,
+  ex: ex2,
+  eb: eb2,
+  eg: eg2,
+  ef: ef2,
   BlobNameView,
-  eo,
-  h,
+  eo: eo2,
+  h: value3,
   DocumentPreviewView,
-  ep,
-  X,
+  ep: ep2,
+  X: X10,
   attachment,
 }) {
   return (
-    <section
-      data-element-id="attachment-viewer-panel"
+    <AttachmentViewerPanel
       aria-label={i18n._({
         id: "di2vMr",
       })}
-      className="flex h-full min-h-0 flex-col border-s border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
     >
       <div className="flex shrink-0 items-center gap-1 border-b border-slate-200 dark:border-slate-700 px-3 py-1 pt-safe-offset-1">
         <div className="flex min-w-0 flex-1 items-baseline gap-2.5">
@@ -74,60 +75,60 @@ export function renderAttachmentViewerPanel({
             {el}
           </h2>
           <p className="max-w-[45%] shrink-0 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {ea ||
-              (et
+            {ea2 ||
+              (et2
                 ? i18n._({
                     id: "hG89Ed",
                   })
                 : i18n._({
                     id: "J2eKUI",
                   }))}
-            {null != es.size ? (
+            {null != es2.size ? (
               <ReactJsxRuntime.Fragment>
                 {" · "}
-                {formatBytes(es.size)}
+                {formatBytes(es2.size)}
               </ReactJsxRuntime.Fragment>
             ) : null}
-            {Q && er ? (
+            {Q10 && er2 ? (
               <ReactJsxRuntime.Fragment>
                 {" "}
                 {"· "}
                 <Trans
                   id="NsP772"
                   values={{
-                    totalPages: er,
+                    totalPages: er2,
                   }}
                 />
               </ReactJsxRuntime.Fragment>
             ) : null}
-            {ee && V ? (
+            {ee2 && V10 ? (
               <ReactJsxRuntime.Fragment>
                 {" "}
                 {"· "}
                 <Trans
                   id="o5Fxma"
                   values={{
-                    pageCount: V,
+                    pageCount: V10,
                   }}
                 />
               </ReactJsxRuntime.Fragment>
             ) : null}
-            {et && es.width && es.height ? (
+            {et2 && es2.width && es2.height ? (
               <ReactJsxRuntime.Fragment>
                 {" "}
                 {"· "}
-                {es.width}
+                {es2.width}
                 {" × "}
-                {es.height}
+                {es2.height}
               </ReactJsxRuntime.Fragment>
             ) : null}
           </p>
         </div>
-        {V ? (
+        {V10 ? (
           <div
             role="group"
             aria-label={
-              ee
+              ee2
                 ? i18n._({
                     id: "h_BvdS",
                   })
@@ -141,7 +142,7 @@ export function renderAttachmentViewerPanel({
               data-element-id="attachment-viewer-previous-page-button"
               type="button"
               aria-label={
-                ee
+                ee2
                   ? i18n._({
                       id: "Bi9a68",
                     })
@@ -149,8 +150,8 @@ export function renderAttachmentViewerPanel({
                       id: "aHKcKc",
                     })
               }
-              disabled={1 === W}
-              onClick={() => _ViewxRef.current?.scrollToPage(W - 1)}
+              disabled={1 === W10}
+              onClick={() => _ViewxRef.current?.scrollToPage(W10 - 1)}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 TAB_BUTTON_HOVER_CLASS,
@@ -162,33 +163,33 @@ export function renderAttachmentViewerPanel({
             <span
               aria-live="polite"
               aria-label={
-                ee
+                ee2
                   ? i18n._({
                       id: "SDtLi0",
                       values: {
-                        pageNumber: W,
-                        pageCount: V,
+                        pageNumber: W10,
+                        pageCount: V10,
                       },
                     })
                   : i18n._({
                       id: "h8AO0f",
                       values: {
-                        pageNumber: W,
-                        pageCount: V,
+                        pageNumber: W10,
+                        pageCount: V10,
                       },
                     })
               }
               className="whitespace-nowrap tabular-nums px-1"
             >
-              {W}
+              {W10}
               {" / "}
-              {V}
+              {V10}
             </span>
             <button
               data-element-id="attachment-viewer-next-page-button"
               type="button"
               aria-label={
-                ee
+                ee2
                   ? i18n._({
                       id: "78JEJ2",
                     })
@@ -196,8 +197,8 @@ export function renderAttachmentViewerPanel({
                       id: "_dqduX",
                     })
               }
-              disabled={W === V}
-              onClick={() => _ViewxRef.current?.scrollToPage(W + 1)}
+              disabled={W10 === V10}
+              onClick={() => _ViewxRef.current?.scrollToPage(W10 + 1)}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 TAB_BUTTON_HOVER_CLASS,
@@ -208,14 +209,14 @@ export function renderAttachmentViewerPanel({
             </button>
           </div>
         ) : null}
-        {eu && "error" !== I ? (
+        {eu2 && "error" !== I10 ? (
           <button
             data-element-id="attachment-viewer-source-toggle-button"
             type="button"
-            onClick={() => G((e) => !e)}
-            aria-pressed={Y}
+            onClick={() => G10((value4) => !value4)}
+            aria-pressed={Y10}
             aria-label={
-              Y
+              Y10
                 ? i18n._({
                     id: "fsyAH8",
                   })
@@ -225,7 +226,7 @@ export function renderAttachmentViewerPanel({
             }
             data-tooltip-id="global"
             data-tooltip-content={
-              Y
+              Y10
                 ? i18n._({
                     id: "fsyAH8",
                   })
@@ -239,7 +240,7 @@ export function renderAttachmentViewerPanel({
               "w-9 shrink-0",
             )}
           >
-            {Y ? (
+            {Y10 ? (
               <EyeIcon className="h-4 w-4" />
             ) : (
               <CodeFileIcon className="h-4 w-4" />
@@ -270,12 +271,12 @@ export function renderAttachmentViewerPanel({
             </a>
           </ReactJsxRuntime.Fragment>
         ) : null}
-        {en ? (
+        {en2 ? (
           <button
             data-element-id="attachment-viewer-download-button"
             type="button"
-            onClick={ev}
-            disabled={q}
+            onClick={ev2}
+            disabled={value}
             aria-label={i18n._({
               id: "ueLv9s",
             })}
@@ -289,7 +290,7 @@ export function renderAttachmentViewerPanel({
               "w-9 shrink-0 disabled:opacity-50",
             )}
           >
-            {q ? (
+            {value ? (
               <LoadingSpinner className="h-4 w-4" />
             ) : (
               <DownloadIcon className="h-4 w-4" />
@@ -312,7 +313,7 @@ export function renderAttachmentViewerPanel({
           <CloseIcon className="h-5 w-5" />
         </button>
       </div>
-      {B ? (
+      {B10 ? (
         <div
           role="alert"
           className="px-4 py-3 text-sm text-red-600 dark:text-red-400"
@@ -328,56 +329,52 @@ export function renderAttachmentViewerPanel({
           <LoadingSpinner />
           <Trans id="nSgEqx" />
         </div>
-      ) : en && "error" !== I && (et || ed ? c : ei) ? (
-        et ? (
+      ) : en2 && "error" !== I10 && (et2 || ed2 ? value2 : ei2) ? (
+        et2 ? (
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-slate-100 p-4 dark:bg-zinc-800">
             <img
-              src={c}
-              alt={es.alt || el}
-              onError={() => H(true)}
+              src={value2}
+              alt={es2.alt || el}
+              onError={() => H10(true)}
               className="max-h-full max-w-full rounded-lg object-contain"
             />
           </div>
-        ) : ed ? (
+        ) : ed2 ? (
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-slate-100 p-4 dark:bg-zinc-800">
-            {$ === FILE_FORMAT.AUDIO ? (
-              <audio
-                data-element-id="attachment-viewer-audio"
+            {$10 === FILE_FORMAT.AUDIO ? (
+              <AttachmentViewerAudio
                 controls={true}
-                src={c}
-                onError={ew}
-                className="w-full max-w-md"
+                src={value2}
+                onError={ew2}
               />
             ) : (
-              <video
-                data-element-id="attachment-viewer-video"
+              <AttachmentViewerVideo
                 controls={true}
                 playsInline={true}
-                src={c}
-                onError={ew}
-                className="max-h-full max-w-full rounded-lg bg-black"
+                src={value2}
+                onError={ew2}
               />
             )}
           </div>
         ) : (
           <div className="relative flex min-h-0 flex-1 flex-col bg-slate-100 dark:bg-zinc-800">
-            {eh && blob ? (
+            {eh2 && blob ? (
               <BlobIsMarkdownView
                 blob={blob}
-                isMarkdown={ex}
-                language={eb}
-                onLoad={eg}
-                onError={ew}
-                key={eb || (ex ? "markdown" : "text")}
+                isMarkdown={ex2}
+                language={eb2}
+                onLoad={eg2}
+                onError={ew2}
+                key={eb2 || (ex2 ? "markdown" : "text")}
               />
             ) : null}
-            {ef && blob ? (
-              <BlobNameView blob={blob} name={el} onLoad={eg} />
+            {ef2 && blob ? (
+              <BlobNameView blob={blob} name={el} onLoad={eg2} />
             ) : null}
-            {eo && h ? (
+            {eo2 && value3 ? (
               <DocumentPreviewView
                 ref={_ViewxRef}
-                src={h}
+                src={value3}
                 title={i18n._({
                   id: "KmmyNb",
                   values: {
@@ -385,13 +382,13 @@ export function renderAttachmentViewerPanel({
                   },
                 })}
                 blob={blob}
-                onLoad={ep}
-                onPageChange={X}
-                onError={ew}
-                key={h}
+                onLoad={ep2}
+                onPageChange={X10}
+                onError={ew2}
+                key={value3}
               />
             ) : null}
-            {"loading" === I ? (
+            {"loading" === I10 ? (
               <div
                 role="status"
                 className="absolute inset-0 flex items-center justify-center gap-2 bg-slate-100 text-sm dark:bg-zinc-800"
@@ -410,20 +407,20 @@ export function renderAttachmentViewerPanel({
             </div>
             <h3 className="break-words text-base font-semibold">{el}</h3>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              {ea ||
+              {ea2 ||
                 i18n._({
                   id: "J2eKUI",
                 })}
-              {null != es.size ? (
+              {null != es2.size ? (
                 <ReactJsxRuntime.Fragment>
                   {" · "}
-                  {formatBytes(es.size)}
+                  {formatBytes(es2.size)}
                 </ReactJsxRuntime.Fragment>
               ) : null}
             </p>
             <p className="mt-5 text-sm leading-6 text-slate-500 dark:text-slate-400">
-              {en ? (
-                "error" === I ? (
+              {en2 ? (
+                "error" === I10 ? (
                   <Trans id="PCZK5_" />
                 ) : (
                   <Trans id="9K48yf" />
@@ -432,15 +429,15 @@ export function renderAttachmentViewerPanel({
                 <Trans id="qbtVHf" />
               )}
             </p>
-            {en ? (
+            {en2 ? (
               <ThemedButton
                 data-element-id="attachment-viewer-fallback-download-button"
                 className="mt-5 w-full"
                 theme="light-slate"
-                onClick={ev}
-                disabled={q}
+                onClick={ev2}
+                disabled={value}
               >
-                {q ? (
+                {value ? (
                   <LoadingSpinner className="h-4 w-4" />
                 ) : (
                   <DownloadIcon className="h-4 w-4" />
@@ -451,6 +448,6 @@ export function renderAttachmentViewerPanel({
           </div>
         </div>
       )}
-    </section>
+    </AttachmentViewerPanel>
   );
 }

@@ -54,14 +54,14 @@ const DynamicContextManager = createDynamicContextManager();
 var UuidUtilitiesApiBinding = UuidUtilitiesApiImport;
 var SharedEnvironmentApiBinding = SharedEnvironmentApiImport;
 class MCPSessionTerminatedError extends Error {
-  constructor(o) {
-    super(o);
+  constructor(value) {
+    super(value);
     this.name = "MCPSessionTerminatedError";
   }
 }
 class AuthenticationRequiredError extends Error {
-  constructor(o, { responseHeaders, responseBodyText }) {
-    super(o);
+  constructor(value, { responseHeaders, responseBodyText }) {
+    super(value);
     this.responseHeaders = responseHeaders;
     this.responseBodyText = responseBodyText;
     this.name = "AuthenticationRequiredError";
@@ -76,27 +76,27 @@ var PublicNetworkAddressValidationApiBinding =
   PublicNetworkAddressValidationApiImport;
 var undefinedBinding = ToolboxPayloadsSection1Binding;
 let MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 0xa00000;
-let readServerResponseTextWithinLimit = async (o) => {
-  if (!o.body) return "";
-  let s = o.body.getReader(),
+let readServerResponseTextWithinLimit = async (value2) => {
+  if (!value2.body) return "";
+  let reader = value2.body.getReader(),
     textDecoder = new TextDecoder(),
-    u = "",
-    c = 0;
+    text = "",
+    number = 0;
   for (;;) {
-    let { done, value } = await s.read();
-    if (done) return u + textDecoder.decode();
-    if ((c += value.byteLength) > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
-      s.cancel().catch(() => {});
+    let { done, value } = await reader.read();
+    if (done) return text + textDecoder.decode();
+    if ((number += value.byteLength) > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
+      reader.cancel().catch(() => {});
       throw Error(
         `The HTTP response is larger than ${MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES} bytes, the limit for a plugin's HTTP action.`,
       );
     }
-    u += textDecoder.decode(value, {
+    text += textDecoder.decode(value, {
       stream: true,
     });
   }
 };
-let readResponseText = async (o) => await o.text();
+let readResponseText = async (value) => await value.text();
 import { runHTTPAction } from "./ModelResponseParts/runHTTPAction.jsx";
 var undefinedBinding2 = PluginVariableInterpolationApiBinding;
 var ChatUtilitiesApiBinding = ChatUtilitiesApiImport;
@@ -127,86 +127,88 @@ import "./ModelResponseParts/refreshOAuthAccessToken.jsx";
 import { getPluginOAuthAccessToken } from "./ModelResponseParts/getPluginOAuthAccessToken.jsx";
 let REDACTED_PLACEHOLDER = "[REDACTED]";
 let SENSITIVE_BODY_KEYS = ["client_secret", "clientSecret"];
-let redactBodyObject = (o) => {
-  let s = {
-    ...o,
+let redactBodyObject = (value) => {
+  let result = {
+    ...value,
   };
-  for (let o of SENSITIVE_BODY_KEYS) o in s && (s[o] = REDACTED_PLACEHOLDER);
-  return s;
+  for (let item of SENSITIVE_BODY_KEYS)
+    item in result && (result[item] = REDACTED_PLACEHOLDER);
+  return result;
 };
 import { redactRequestBody } from "./ModelResponseParts/redactRequestBody.jsx";
-let redactOAuthRequestParams = (o) => {
-  if (!o || "object" != typeof o) return o;
-  let s = {
-    ...o,
+let redactOAuthRequestParams = (object) => {
+  if (!object || "object" != typeof object) return object;
+  let result = {
+    ...object,
   };
-  if (s.headers && "object" == typeof s.headers) {
-    let o = {
-      ...s.headers,
+  if (result.headers && "object" == typeof result.headers) {
+    let record = {
+      ...result.headers,
     };
-    for (let s of Object.keys(o)) {
-      let l = s.toLowerCase();
-      ("authorization" === l || "proxy-authorization" === l) &&
-        (o[s] = REDACTED_PLACEHOLDER);
+    for (let item of Object.keys(record)) {
+      let lowerCased = item.toLowerCase();
+      ("authorization" === lowerCased ||
+        "proxy-authorization" === lowerCased) &&
+        (record[item] = REDACTED_PLACEHOLDER);
     }
-    s.headers = o;
+    result.headers = record;
   }
-  "body" in s && (s.body = redactRequestBody(s.body));
-  return s;
+  "body" in result && (result.body = redactRequestBody(result.body));
+  return result;
 };
-let getOAuthStorageKey = (o) => `client_oauth_state_${o}`;
+let getOAuthStorageKey = (value) => `client_oauth_state_${value}`;
 import { initiateOAuthAndWaitForCallback } from "./ModelResponseParts/initiateOAuthAndWaitForCallback.jsx";
 var AttachmentTextExtractionApiBinding = AttachmentTextExtractionApiImport;
-let toPluginAuthRequiredDescriptor = (o) =>
-  o
+let toPluginAuthRequiredDescriptor = (value) =>
+  value
     ? {
-        id: o.id,
-        uuid: o.uuid,
-        title: o.title,
-        iconURL: o.iconURL,
-        emoji: o.emoji,
-        pluginType: o.pluginType,
-        authenticationType: o.authenticationType,
-        isServerPlugin: !!o.isServerPlugin,
-        ...(o.mcpDetails?.generated
+        id: value.id,
+        uuid: value.uuid,
+        title: value.title,
+        iconURL: value.iconURL,
+        emoji: value.emoji,
+        pluginType: value.pluginType,
+        authenticationType: value.authenticationType,
+        isServerPlugin: !!value.isServerPlugin,
+        ...(value.mcpDetails?.generated
           ? {
               mcpDetails: {
                 generated: true,
               },
             }
           : {}),
-        ...(!o.isServerPlugin && o.oauthConfig
+        ...(!value.isServerPlugin && value.oauthConfig
           ? {
-              oauthConfig: o.oauthConfig,
+              oauthConfig: value.oauthConfig,
             }
           : {}),
       }
-    : o;
+    : value;
 var ProviderCatalogApiBinding = ProviderCatalogApiImport;
 class PollAbortedError extends Error {
-  constructor(o) {
-    super(o);
+  constructor(value) {
+    super(value);
     this.name = "PollAbortedError";
   }
 }
-let wait = (o, s) =>
-  new Promise((l, u) => {
-    let c = setTimeout(() => {
-        s?.removeEventListener("abort", d);
-        l();
-      }, o),
-      d = () => {
-        clearTimeout(c);
-        u(new PollAbortedError("Poll aborted during wait"));
+let wait = (value, element) =>
+  new Promise((resolve, reject) => {
+    let setTimeoutResult = setTimeout(() => {
+        element?.removeEventListener("abort", helper);
+        resolve();
+      }, value),
+      helper = () => {
+        clearTimeout(setTimeoutResult);
+        reject(new PollAbortedError("Poll aborted during wait"));
       };
-    s?.addEventListener("abort", d, {
+    element?.addEventListener("abort", helper, {
       once: true,
     });
   });
 import "./ModelResponseParts/pollBackgroundMessage.jsx";
 class NoMCPConnectorError extends Error {
-  constructor(o) {
-    super(o);
+  constructor(value) {
+    super(value);
     this.name = "NoMCPConnectorError";
   }
 }
@@ -227,31 +229,37 @@ var undefinedBinding8 = ChatUtilitiesSection1Binding;
 var MemoryCommandRuntimeApiBinding = MemoryCommandRuntimeApiImport;
 var MemoryCommandRuntimeSection3Binding = MemoryCommandRuntimeSection3Import;
 var undefinedBinding9 = ChatUtilitiesApiBinding;
-let estimateFileAttachmentCharacters = (o) => {
-  let { metadata = {} } = o;
-  return metadata?.characters || metadata?.size || o?.text?.length || 0;
+let estimateFileAttachmentCharacters = (value) => {
+  let { metadata = {} } = value;
+  return metadata?.characters || metadata?.size || value?.text?.length || 0;
 };
-let getFileAttachmentsCharacterLength = (o) =>
-  o && Array.isArray(o)
-    ? o
+let getFileAttachmentsCharacterLength = (value) =>
+  value && Array.isArray(value)
+    ? value
         .filter(
-          (o) =>
-            !!o &&
-            "object" == typeof o &&
-            ["tm_text_file", "tm_blob_file"].includes(o.type),
+          (item) =>
+            !!item &&
+            "object" == typeof item &&
+            ["tm_text_file", "tm_blob_file"].includes(item.type),
         )
-        .reduce((o, s) => o + estimateFileAttachmentCharacters(s), 0)
+        .reduce(
+          (accumulator, item) =>
+            accumulator + estimateFileAttachmentCharacters(item),
+          0,
+        )
     : 0;
-let getLastHumanMessage = (o = []) => {
-  let s = o.filter((o) => "user" === o.role).slice(-1)[0],
-    l = (0, undefinedBinding9.il)((0, undefinedBinding9.BU)(s?.content));
+let getLastHumanMessage = (items = []) => {
+  let value = items.filter((item) => "user" === item.role).slice(-1)[0],
+    value2 = (0, undefinedBinding9.il)(
+      (0, undefinedBinding9.BU)(value?.content),
+    );
   return {
-    message: s,
-    text: l,
+    message: value,
+    text: value2,
   };
 };
-let getLastHumanMessageCharacterLength = (o = []) => {
-  let { message, text } = getLastHumanMessage(o);
+let getLastHumanMessageCharacterLength = (value = []) => {
+  let { message, text } = getLastHumanMessage(value);
   return (
     (text?.length || 0) + getFileAttachmentsCharacterLength(message?.content)
   );
@@ -263,66 +271,82 @@ let resolveEffectiveAgentAndModel = async ({
   getAgentByID,
   getModelByID,
 }) => {
-  let d = lastUserMessage?.inlineCharacterInfo,
-    p = d ? await getAgentByID(d.id) : agent,
-    m = p?.isEnforceDefaultModel ? await getModelByID(p.defaultModel) : null;
+  let inlineCharacterInfo = lastUserMessage?.inlineCharacterInfo,
+    value = inlineCharacterInfo
+      ? await getAgentByID(inlineCharacterInfo.id)
+      : agent,
+    value2 = value?.isEnforceDefaultModel
+      ? await getModelByID(value.defaultModel)
+      : null;
   return {
-    effectiveAgent: p,
-    effectiveModelInfo: m || modelInfo,
-    agentEnforcedModelInfo: m,
+    effectiveAgent: value,
+    effectiveModelInfo: value2 || modelInfo,
+    agentEnforcedModelInfo: value2,
   };
 };
 var undefinedBinding10 = ProviderCatalogApiBinding;
 let MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
-function normalizeJSONValue(o, s) {
-  o && "function" == typeof o.toJSON && (o = o.toJSON(s));
-  if (void 0 !== o && "function" != typeof o && "symbol" != typeof o)
-    return "number" != typeof o || Number.isFinite(o) ? o : null;
+function normalizeJSONValue(callback, value) {
+  callback &&
+    "function" == typeof callback.toJSON &&
+    (callback = callback.toJSON(value));
+  if (
+    void 0 !== callback &&
+    "function" != typeof callback &&
+    "symbol" != typeof callback
+  )
+    return "number" != typeof callback || Number.isFinite(callback)
+      ? callback
+      : null;
 }
 import { diffValues } from "./ModelResponseParts/diffValues.jsx";
 import { applyOperation } from "./ModelResponseParts/applyOperation.jsx";
 function completesStream({ event: event2, data }) {
-  return "messagesAdded" === event2 && data.some((o) => "assistant" === o.role);
+  return (
+    "messagesAdded" === event2 && data.some((item) => "assistant" === item.role)
+  );
 }
-function encodeFinalMessage(o, s) {
-  return null === s ||
-    "messagesAdded" !== o.event ||
-    1 !== o.data.length ||
-    "assistant" !== o.data[0].role
-    ? o
+function encodeFinalMessage(value, value2) {
+  return null === value2 ||
+    "messagesAdded" !== value.event ||
+    1 !== value.data.length ||
+    "assistant" !== value.data[0].role
+    ? value
     : {
         event: "f",
         data: diffValues({
-          previous: s,
-          next: normalizeJSONValue(o.data[0], "0"),
+          previous: value2,
+          next: normalizeJSONValue(value.data[0], "0"),
         }),
       };
 }
-function toModelResponseStreamWireEvent(o) {
-  return "d" === o.event || "f" === o.event ? [o.event, o.data] : o;
+function toModelResponseStreamWireEvent(value) {
+  return "d" === value.event || "f" === value.event
+    ? [value.event, value.data]
+    : value;
 }
 function createModelResponseStreamEncoder() {
-  let o = null;
-  return (s) => {
-    if (completesStream(s)) {
-      let l = encodeFinalMessage(s, o);
-      o = null;
-      return l;
+  let value = null;
+  return (value2) => {
+    if (completesStream(value2)) {
+      let encodeFinalMessageResult = encodeFinalMessage(value2, value);
+      value = null;
+      return encodeFinalMessageResult;
     }
-    if ("streamTextChunk" !== s.event) return s;
-    if (null === s.data) {
-      o = null;
-      return s;
+    if ("streamTextChunk" !== value2.event) return value2;
+    if (null === value2.data) {
+      value = null;
+      return value2;
     }
-    let l = normalizeJSONValue(s.data, ""),
-      u = diffValues({
-        previous: o,
-        next: l,
+    let jSONValue = normalizeJSONValue(value2.data, ""),
+      items = diffValues({
+        previous: value,
+        next: jSONValue,
       });
-    o = u.reduce(applyOperation, o);
+    value = items.reduce(applyOperation, value);
     return {
       event: "d",
-      data: u,
+      data: items,
     };
   };
 }
@@ -333,27 +357,27 @@ let CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD = 0.7;
 let INTERNAL_MESSAGES_ADDED = Symbol("messagesAdded");
 class PluginTimeoutError extends Error {}
 class PluginAuthRequiredError extends Error {
-  constructor(o) {
+  constructor(value) {
     super("Plugin authentication required");
-    this.plugin = o;
+    this.plugin = value;
   }
 }
 class PluginMCPConnectionError extends Error {}
 class PluginOutputUploadError extends Error {}
 class BackgroundRequestTimeoutError extends Error {}
 class UnsupportedPluginModelError extends Error {}
-let getCreatedFileRefs = (o) =>
-  Array.isArray(o)
-    ? o
-        .filter((o) => o?.type === ATTACHMENT_REF_TYPE)
-        .map(({ type, id: s }) => ({
+let getCreatedFileRefs = (value) =>
+  Array.isArray(value)
+    ? value
+        .filter((item) => item?.type === ATTACHMENT_REF_TYPE)
+        .map(({ type, id: id }) => ({
           type,
-          id: s,
+          id: id,
         }))
     : [];
-let parseContentBlocksHTTPResponse = (o) => {
+let parseContentBlocksHTTPResponse = (json) => {
   try {
-    return JSON.parse(o);
+    return JSON.parse(json);
   } catch {
     throw Error(
       "The plugin is set to give text and files to the AI, but its HTTP response is not JSON. It must be a JSON object with a content array of blocks.",
@@ -367,8 +391,8 @@ var undefinedBinding12 = UuidUtilitiesApiBinding;
 let BLOB_CACHE = {};
 import { createRemoteModelResponseGenerator } from "./ModelResponseParts/RemoteModelResponseGenerator.jsx";
 const RemoteModelResponseGenerator = createRemoteModelResponseGenerator();
-function getPluginSandboxCSP(o) {
-  return o
+function getPluginSandboxCSP(value) {
+  return value
     ? ""
     : "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; img-src blob: data:; connect-src blob:; base-uri 'none'; form-action 'none'\">";
 }
@@ -399,96 +423,101 @@ function executionBootstrap() {
   });
 }
 import { wrapperBootstrap } from "./ModelResponseParts/wrapperBootstrap.jsx";
-function sandboxError(o) {
-  let s = Error(o);
-  s.code = "SESSION_TERMINATED";
-  return s;
+function sandboxError(value) {
+  let ErrorResult = Error(value);
+  ErrorResult.code = "SESSION_TERMINATED";
+  return ErrorResult;
 }
 function getWrapper() {
-  let o, s;
+  let callback, callback2;
   if (sharedWrapper?.iframe.isConnected) return sharedWrapper;
   sharedWrapper?.destroy();
-  let l = document.createElement("iframe");
-  l.id = "plugins-sandbox-wrapper";
-  l.name = "TypingMind Plugin Sandbox";
-  l.title = l.name;
-  l.sandbox = "allow-scripts allow-modals";
-  l.style.display = "none";
-  let u = new Set(),
-    c = new Promise((l, u) => {
-      o = l;
-      s = u;
+  let element = document.createElement("iframe");
+  element.id = "plugins-sandbox-wrapper";
+  element.name = "TypingMind Plugin Sandbox";
+  element.title = element.name;
+  element.sandbox = "allow-scripts allow-modals";
+  element.style.display = "none";
+  let set = new Set(),
+    promise = new Promise((resolve, reject) => {
+      callback = resolve;
+      callback2 = reject;
     }),
-    d = false,
-    p = {
-      iframe: l,
-      ready: c,
-      clients: u,
+    flag = false,
+    result = {
+      iframe: element,
+      ready: promise,
+      clients: set,
       destroy() {
-        let o = sandboxError("Plugin sandbox wrapper was removed or reloaded.");
-        for (let c of (m.disconnect(),
-        (l.onload = null),
-        (l.onerror = null),
-        s(o),
-        [...u]))
-          c.fail(o);
-        l.remove();
-        sharedWrapper === p && (sharedWrapper = null);
+        let sandboxErrorResult = sandboxError(
+          "Plugin sandbox wrapper was removed or reloaded.",
+        );
+        for (let item of (mutationObserver.disconnect(),
+        (element.onload = null),
+        (element.onerror = null),
+        callback2(sandboxErrorResult),
+        [...set]))
+          item.fail(sandboxErrorResult);
+        element.remove();
+        sharedWrapper === result && (sharedWrapper = null);
       },
     },
-    m = new MutationObserver(() => {
-      l.isConnected || p.destroy();
+    mutationObserver = new MutationObserver(() => {
+      element.isConnected || result.destroy();
     });
-  l.onload = () => {
-    if (d) p.destroy();
+  element.onload = () => {
+    if (flag) result.destroy();
     else {
-      d = true;
-      o();
+      flag = true;
+      callback();
     }
   };
-  l.onerror = () => p.destroy();
-  l.srcdoc = `<!doctype html><html><head>
+  element.onerror = () => result.destroy();
+  element.srcdoc = `<!doctype html><html><head>
 <meta http-equiv="Content-Security-Policy" content="frame-src 'none'; base-uri 'none'; form-action 'none'">
 </head><body><script>(${wrapperBootstrap.toString()})();</script></body></html>`;
-  sharedWrapper = p;
-  document.body.appendChild(l);
-  m.observe(document.documentElement, {
+  sharedWrapper = result;
+  document.body.appendChild(element);
+  mutationObserver.observe(document.documentElement, {
     childList: true,
     subtree: true,
   });
-  return p;
+  return result;
 }
 import "./ModelResponseParts/createPluginSandbox.jsx";
-function getSandboxParamsExpression(o) {
-  let s = "string" == typeof o ? o : JSON.stringify(o ?? {});
-  return `JSON.parse(${JSON.stringify(s.trim() || "{}")})`;
+function getSandboxParamsExpression(text) {
+  let text2 = "string" == typeof text ? text : JSON.stringify(text ?? {});
+  return `JSON.parse(${JSON.stringify(text2.trim() || "{}")})`;
 }
 let SESSION_IDLE_TIMEOUT = 36e5;
 let MAX_SESSIONS = 10;
 let sessions = new Map();
 function unavailableSessionError() {
-  let o = Error(
+  let ErrorResult = Error(
     "This session expired, was closed to free capacity, or is no longer available. Omit session_id to start a new session, reload the required attachments, and recreate any saved variables.",
   );
-  o.code = "SESSION_UNAVAILABLE";
-  o.executionStarted = false;
-  return o;
+  ErrorResult.code = "SESSION_UNAVAILABLE";
+  ErrorResult.executionStarted = false;
+  return ErrorResult;
 }
-function destroySession(o) {
-  sessions.delete(o.id);
-  clearTimeout(o.expirationTimer);
-  o.sandbox.destroy();
+function destroySession(value) {
+  sessions.delete(value.id);
+  clearTimeout(value.expirationTimer);
+  value.sandbox.destroy();
 }
-function scheduleExpiration(o) {
-  clearTimeout(o.expirationTimer);
-  o.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
-  o.expirationTimer = setTimeout(() => destroySession(o), SESSION_IDLE_TIMEOUT);
+function scheduleExpiration(value) {
+  clearTimeout(value.expirationTimer);
+  value.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
+  value.expirationTimer = setTimeout(
+    () => destroySession(value),
+    SESSION_IDLE_TIMEOUT,
+  );
 }
 import "./ModelResponseParts/createSession.jsx";
-async function executeInSession({ session, id: s, untrustedCode, timeout }) {
+async function executeInSession({ session, id: id, untrustedCode, timeout }) {
   try {
     return await session.sandbox.execute({
-      id: s,
+      id: id,
       untrustedCode,
       timeout,
     });
@@ -510,46 +539,46 @@ var undefinedBinding20 = ChatUtilitiesSection1Binding;
 var undefinedBinding21 = ChatUtilitiesApiBinding;
 let INSTALLED_PLUGINS_STORAGE_KEY = "TM_useInstalledPlugins";
 let PLUGINS_UPDATED_EVENT = "update-user-installed-plugins";
-let skillPluginNeedsBlobHydration = async (o) => {
-  if (!(0, undefinedBinding20.Z)(o)) return false;
-  let s = o?.skill?.sync;
-  if (!s?.url) return false;
-  let l = o.skill?.localBlobID;
-  return !l || !(await (0, undefinedBinding18.W)(l));
+let skillPluginNeedsBlobHydration = async (value) => {
+  if (!(0, undefinedBinding20.Z)(value)) return false;
+  let sync = value?.skill?.sync;
+  if (!sync?.url) return false;
+  let localBlobID = value.skill?.localBlobID;
+  return !localBlobID || !(await (0, undefinedBinding18.W)(localBlobID));
 };
-let getFetchableSkillSyncUrl = async (o) => {
-  if (!o?.url) return o?.url || null;
+let getFetchableSkillSyncUrl = async (value) => {
+  if (!value?.url) return value?.url || null;
   try {
-    if (new URL(o.url).origin === window.location.origin) return o.url;
-    let s = await getBlobPresignTokens([o]);
-    return s?.[0]?.url || null;
+    if (new URL(value.url).origin === window.location.origin) return value.url;
+    let blobPresignTokens = await getBlobPresignTokens([value]);
+    return blobPresignTokens?.[0]?.url || null;
   } catch (error2) {
     console.error("Failed to resolve skill sync URL for fetch:", error2);
     return null;
   }
 };
-let hydrateSkillPluginBlob = async (o) => {
-  if (!(await skillPluginNeedsBlobHydration(o))) return o;
-  let s = await getFetchableSkillSyncUrl(o.skill.sync);
-  if (!s) {
-    console.warn("Skipping skill blob hydration: no fetchable URL", o.uuid);
-    return o;
+let hydrateSkillPluginBlob = async (value) => {
+  if (!(await skillPluginNeedsBlobHydration(value))) return value;
+  let fetchableSkillSyncUrl = await getFetchableSkillSyncUrl(value.skill.sync);
+  if (!fetchableSkillSyncUrl) {
+    console.warn("Skipping skill blob hydration: no fetchable URL", value.uuid);
+    return value;
   }
-  let l = await (0, undefinedBinding19.p)(s);
-  if (!l?.size) {
-    console.warn("Skipping skill blob hydration: empty download", o.uuid);
-    return o;
+  let value2 = await (0, undefinedBinding19.p)(fetchableSkillSyncUrl);
+  if (!value2?.size) {
+    console.warn("Skipping skill blob hydration: empty download", value.uuid);
+    return value;
   }
-  let u = (0, undefinedBinding16.f)();
+  let value3 = (0, undefinedBinding16.f)();
   await (0, undefinedBinding18.y)({
-    id: u,
-    blob: l,
+    id: value3,
+    blob: value2,
   });
   return {
-    ...o,
+    ...value,
     skill: {
-      ...o.skill,
-      localBlobID: u,
+      ...value.skill,
+      localBlobID: value3,
     },
   };
 };
@@ -559,30 +588,30 @@ let deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
   Array.isArray(plugins) &&
     0 !== plugins.length &&
     (await Promise.all(
-      plugins.filter(undefinedBinding20.Z).map((o) =>
+      plugins.filter(undefinedBinding20.Z).map((item) =>
         deleteSkillPluginBlobs({
-          plugin: o,
+          plugin: item,
         }),
       ),
     ));
 };
 let persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
-  let l = (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [],
-    u = false,
-    c = l.map((l) =>
-      l.uuid !== pluginUUID || l?.skill?.localBlobID === localBlobID
-        ? l
-        : ((u = true),
+  let items = (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [],
+    flag = false,
+    mapped = items.map((item) =>
+      item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID
+        ? item
+        : ((flag = true),
           {
-            ...l,
+            ...item,
             skill: {
-              ...l.skill,
+              ...item.skill,
               localBlobID,
             },
           }),
     );
-  if (u) {
-    await getAppStorage().set(INSTALLED_PLUGINS_STORAGE_KEY, c);
+  if (flag) {
+    await getAppStorage().set(INSTALLED_PLUGINS_STORAGE_KEY, mapped);
     window.dispatchEvent(new Event(PLUGINS_UPDATED_EVENT));
   }
 };
@@ -592,30 +621,35 @@ let skillResourceCache = createSkillResourceCache({
 });
 import { ensureSkillPluginBlobHydrated } from "./ModelResponseParts/ensureSkillPluginBlobHydrated.jsx";
 let loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
-  let l = skillPlugin?.skill || {},
-    u = l.name || skillPlugin?.id || "unknown";
-  if (0 === (Array.isArray(l.resourcesIndex) ? l.resourcesIndex : []).length)
-    throw Error(`Skill "${u}" has no bundled resources to read.`);
-  let c = await ensureSkillPluginBlobHydrated(skillPlugin),
-    localBlobID = (c?.skill || {}).localBlobID;
+  let skill = skillPlugin?.skill || {},
+    name = skill.name || skillPlugin?.id || "unknown";
+  if (
+    0 ===
+    (Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : []).length
+  )
+    throw Error(`Skill "${name}" has no bundled resources to read.`);
+  let ensureSkillPluginBlobHydratedResult =
+      await ensureSkillPluginBlobHydrated(skillPlugin),
+    localBlobID = (ensureSkillPluginBlobHydratedResult?.skill || {})
+      .localBlobID;
   if (!localBlobID)
     throw Error(
-      `Skill "${u}" is not fully installed on this device (missing local resource bundle). Reinstall the skill from the Plugins panel and try again.`,
+      `Skill "${name}" is not fully installed on this device (missing local resource bundle). Reinstall the skill from the Plugins panel and try again.`,
     );
-  let p = `${localBlobID}:${path}`;
-  skillResourceCache.has(p) ||
+  let text = `${localBlobID}:${path}`;
+  skillResourceCache.has(text) ||
     skillResourceCache.set(
-      p,
+      text,
       (async () => {
-        let o = await (0, undefinedBinding18.W)(localBlobID);
-        if (!o) throw Error("Skill resource bundle is empty.");
+        let value = await (0, undefinedBinding18.W)(localBlobID);
+        if (!value) throw Error("Skill resource bundle is empty.");
         return await (0, undefinedBinding20.q)({
-          zipSource: o,
+          zipSource: value,
           path,
         });
       })(),
     );
-  return await skillResourceCache.get(p);
+  return await skillResourceCache.get(text);
 };
 var undefinedBinding22 = ChatUtilitiesApiBinding;
 var undefinedBinding23 = ChatRuntimeContextApiBinding;

@@ -4,7 +4,7 @@ export function ConnectedSquaresIcon({
   width = "18px",
   height = "18px",
   thick,
-  ...i
+  ...rest
 }) {
   return (
     <svg
@@ -13,7 +13,7 @@ export function ConnectedSquaresIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill="currentColor">
         <rect

@@ -1,9 +1,9 @@
 let CYBER_MONDAY_PHASE_ID = "cyber-monday",
-  i = ({ originalPrice, percentOff }) =>
+  callback = ({ originalPrice, percentOff }) =>
     Math.round(originalPrice * (100 - percentOff)) / 100,
-  n = (e) => (e ? new Date(e).getTime() : null),
+  callback2 = (value) => (value ? new Date(value).getTime() : null),
   handleStartsAtEndsAt = ({
-    id: e,
+    id: id,
     startsAt,
     endsAt,
     advertisedEndDate = null,
@@ -11,34 +11,34 @@ let CYBER_MONDAY_PHASE_ID = "cyber-monday",
     upgrade = {},
     phases = [],
   }) => ({
-    id: e,
+    id: id,
     advertisedEndDate,
-    startsAt: n(startsAt),
-    endsAt: n(endsAt),
-    phases: phases.map((e) => ({
-      ...e,
-      startsAt: n(e.startsAt),
-      endsAt: n(e.endsAt),
+    startsAt: callback2(startsAt),
+    endsAt: callback2(endsAt),
+    phases: phases.map((phase) => ({
+      ...phase,
+      startsAt: callback2(phase.startsAt),
+      endsAt: callback2(phase.endsAt),
     })),
     premium: {
       ...premium,
       originalPrice: 198,
-      price: i({
+      price: callback({
         originalPrice: 198,
         percentOff: premium.percentOff,
       }),
     },
     upgrade: Object.fromEntries(
-      Object.entries(upgrade).map(([e, t]) => [
-        e,
+      Object.entries(upgrade).map(([value, value2]) => [
+        value,
         {
-          ...t,
-          price: i(t),
+          ...value2,
+          price: callback(value2),
         },
       ]),
     ),
   }),
-  r = [
+  mapped = [
     {
       id: "black-friday-2026",
       startsAt: "2026-11-18T00:00:00-08:00",
@@ -76,7 +76,7 @@ let CYBER_MONDAY_PHASE_ID = "cyber-monday",
       ],
     },
   ].map(handleStartsAtEndsAt),
-  a = handleStartsAtEndsAt({
+  handleStartsAtEndsAtResult = handleStartsAtEndsAt({
     id: "weekly",
     startsAt: null,
     endsAt: null,
@@ -85,61 +85,67 @@ let CYBER_MONDAY_PHASE_ID = "cyber-monday",
       paddleDiscountCode: "PREMIUM50",
     },
   }),
-  getActivePromotion = (e = Date.now()) => {
-    let t = r.find((t) =>
-      (({ startsAt, endsAt }, i) => startsAt <= i && i <= endsAt)(t, e),
+  getActivePromotion = (value = Date.now()) => {
+    let found = mapped.find((item) =>
+      (({ startsAt, endsAt }, value2) =>
+        startsAt <= value2 && value2 <= endsAt)(item, value),
     );
-    if (!t)
+    if (!found)
       return {
-        ...a,
+        ...handleStartsAtEndsAtResult,
         phase: null,
       };
-    let i = t.phases.filter((t) => t.startsAt <= e),
-      n = i[i.length - 1] || null;
+    let filtered = found.phases.filter((phase) => phase.startsAt <= value),
+      filteredEntry = filtered[filtered.length - 1] || null;
     return {
-      ...t,
-      phase: n,
+      ...found,
+      phase: filteredEntry,
     };
   },
-  o = (e) =>
+  callback3 = (value) =>
     new Date(
-      e.getFullYear(),
-      e.getMonth(),
-      e.getDate(),
+      value.getFullYear(),
+      value.getMonth(),
+      value.getDate(),
       23,
       59,
       59,
       999,
     ).getTime(),
-  getPromotionEnd = (e, t = Date.now()) => {
-    if (!e.endsAt) return null;
-    if (!e.advertisedEndDate) return e.endsAt;
-    let i = ((e) => {
-      let [t, i, n] = e.split("-").map(Number);
-      return o(new Date(t, i - 1, n));
-    })(e.advertisedEndDate);
-    return Math.min(t > i ? o(new Date(t)) : i, e.endsAt);
+  getPromotionEnd = (value, value2 = Date.now()) => {
+    if (!value.endsAt) return null;
+    if (!value.advertisedEndDate) return value.endsAt;
+    let value3 = ((text) => {
+      let [value4, value5, value6] = text.split("-").map(Number);
+      return callback3(new Date(value4, value5 - 1, value6));
+    })(value.advertisedEndDate);
+    return Math.min(
+      value2 > value3 ? callback3(new Date(value2)) : value3,
+      value.endsAt,
+    );
   };
-const formatPrice = (e) => (Number.isInteger(e) ? String(e) : e.toFixed(2));
-const getNextPromotionChangeTime = (e = Date.now()) => {
-  let t = getActivePromotion(e),
-    i = r.flatMap((e) => [
-      e.startsAt,
-      e.endsAt + 1,
-      ...e.phases.map((e) => e.startsAt),
+const formatPrice = (value) =>
+  Number.isInteger(value) ? String(value) : value.toFixed(2);
+const getNextPromotionChangeTime = (value = Date.now()) => {
+  let activePromotion = getActivePromotion(value),
+    items = mapped.flatMap((item) => [
+      item.startsAt,
+      item.endsAt + 1,
+      ...item.phases.map((phase) => phase.startsAt),
     ]);
-  t.endsAt && i.push(getPromotionEnd(t, e) + 1);
-  let n = i.filter((t) => t > e);
-  return n.length ? Math.min(...n) : null;
+  activePromotion.endsAt &&
+    items.push(getPromotionEnd(activePromotion, value) + 1);
+  let filtered = items.filter((item) => item > value);
+  return filtered.length ? Math.min(...filtered) : null;
 };
 const getPromotionUpgradePrice = ({ promotion, plan }) =>
   promotion.upgrade[plan] || null;
-const getNextWeeklyPromotionDate = (e = Date.now()) => {
-  let date = new Date(e),
+const getNextWeeklyPromotionDate = (value = Date.now()) => {
+  let date = new Date(value),
     date2 = new Date(date.getFullYear(), date.getMonth(), date.getDate()),
-    n = 0 === date2.getDay(),
-    s = (8 - date2.getDay()) % 7 || 7;
-  date2.setDate(date2.getDate() + s + +!!n);
+    matches = 0 === date2.getDay(),
+    amount = (8 - date2.getDay()) % 7 || 7;
+  date2.setDate(date2.getDate() + amount + +!!matches);
   return date2;
 };
 export {

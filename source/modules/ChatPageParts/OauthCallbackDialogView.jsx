@@ -5,41 +5,42 @@ import { AppDialog } from "../Dialog.jsx";
 import { getOAuthStorageKey } from "../ModelResponse.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
+import { PrimaryButtonSmall } from "../components/buttons/PrimaryButtons.jsx";
 export function OauthCallbackDialogView() {
-  let e = (0, NextRouter.useRouter)(),
-    [t, s] = React.useState(false),
-    [a, n] = React.useState(null),
-    query = e.query;
+  let value = (0, NextRouter.useRouter)(),
+    [isOpen, setIsOpen] = React.useState(false),
+    [state, setState] = React.useState(null),
+    query = value.query;
   React.useEffect(() => {
     if (query.state)
       try {
-        let e = {
+        let value2 = {
             ...query,
             timestamp: Date.now(),
           },
-          t = getOAuthStorageKey(query.state);
-        localStorage.setItem(t, JSON.stringify(e));
-        s(true);
+          oAuthStorageKey = getOAuthStorageKey(query.state);
+        localStorage.setItem(oAuthStorageKey, JSON.stringify(value2));
+        setIsOpen(true);
       } catch (error) {
         console.error("Failed to save OAuth callback params", error);
-        n(
+        setState(
           i18n._({
             id: "3bFjpl",
           }),
         );
-        s(true);
+        setIsOpen(true);
       }
   }, [query]);
   return (
     <AppDialog
       data-element-id="oauth-callback-dialog"
-      open={t}
+      open={isOpen}
       setOpen={() => {}}
       showCloseButton={false}
     >
       <div className="p-4 flex items-center justify-center flex-col gap-2">
         <div className="text-center">
-          {a ? (
+          {state ? (
             <div className="text-xl font-semibold">
               <Trans id="htuqBH" />
             </div>
@@ -51,19 +52,18 @@ export function OauthCallbackDialogView() {
           <div className="my-2">
             <Trans id="acFGPW" />
           </div>
-          <button
+          <PrimaryButtonSmall
             data-element-id="oauth-callback-close-button"
             onClick={() => {
               window.close();
             }}
-            className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
           >
             <span>
               <Trans id="aRI3Om" />
             </span>
-          </button>
+          </PrimaryButtonSmall>
         </div>
-        {a ? <div className="text-red-500">{a}</div> : null}
+        {state ? <div className="text-red-500">{state}</div> : null}
       </div>
     </AppDialog>
   );

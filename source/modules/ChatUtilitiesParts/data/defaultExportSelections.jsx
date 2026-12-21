@@ -1,0 +1,15 @@
+export let defaultExportSelections = {
+  chats: true,
+  prompts: true,
+  characters: true,
+  plugins: true,
+  profile: true,
+  preferences: true,
+  modelSettings: true,
+  keyboardShortcuts: true,
+  customModels: true,
+  latestSeenUpdate: true,
+  pluginSettings: true,
+  attachments: true,
+  apiKeys: true,
+};

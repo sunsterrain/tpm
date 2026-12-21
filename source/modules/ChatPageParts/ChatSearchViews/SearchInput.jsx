@@ -16,40 +16,48 @@ import {
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Stack1, Stack4 } from "../../components/layout/Stack.jsx";
+import { StickyListHeader } from "../../components/surfaces/Lists.jsx";
+import { OrangeDot } from "../../components/surfaces/Dots.jsx";
+import { SearchActionPinButton } from "../../components/buttons/SearchActionPinButton.jsx";
+import { SearchToggleActionItem } from "../../components/layout/SearchToggleActionItem.jsx";
+import { ScreenReaderOnly } from "../../components/text/Text.jsx";
+import { SearchToggleActionPinButton } from "../../components/buttons/SearchToggleActionPinButton.jsx";
+import { KeyboardKey } from "../../components/surfaces/Cards.jsx";
 export function renderSearchInput({
-  G,
+  G: G10,
   onSelected,
-  N,
-  C,
-  k,
+  N: N10,
+  C: C10,
+  k: callback,
   chatFeatures,
-  S,
-  z,
-  q,
-  R,
-  W,
+  S: S10,
+  z: value,
+  q: value2,
+  R: R10,
+  W: W10,
   i18n,
   hasOutputEffect,
   renderShortcut,
   hiddenInputActions,
   setHiddenInputActions,
-  H,
+  H: H10,
   toggleActions,
   showFooter,
 }) {
   return (
     <Combobox
-      onChange={(e) => {
-        if (e) {
-          G();
+      onChange={(event) => {
+        if (event) {
+          G10();
           setTimeout(() => {
-            onSelected(e, N);
+            onSelected(event, N10);
           }, 10);
-          C("");
-          e?.isFromOrg &&
-            ["prompt"].includes(e.type) &&
-            k({
-              promptID: e.id,
+          C10("");
+          event?.isFromOrg &&
+            ["prompt"].includes(event.type) &&
+            callback({
+              promptID: event.id,
             });
         }
       }}
@@ -62,21 +70,21 @@ export function renderSearchInput({
                 data-element-id="search-input"
                 className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
                 type="search"
-                onChange={(e) => {
-                  C(e.target.value);
+                onChange={(event) => {
+                  C10(event.target.value);
                 }}
                 placeholder={CoreI18n._({
                   id: "sAePxr",
                 })}
-                onKeyDownCapture={(e) => {
-                  "Escape" === e.key && G();
-                  "Backspace" === e.key &&
-                    0 === N.length &&
-                    G({
+                onKeyDownCapture={(event) => {
+                  "Escape" === event.key && G10();
+                  "Backspace" === event.key &&
+                    0 === N10.length &&
+                    G10({
                       reset: true,
                     });
                 }}
-                ref={S}
+                ref={S10}
               />
               <SearchIcon className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
             </div>
@@ -88,147 +96,153 @@ export function renderSearchInput({
               static={true}
               className="w-full text-base focus:outline-none sm:text-sm"
             >
-              {N.length >= 1 ? (
+              {N10.length >= 1 ? (
                 <div className="h-[300px] mt-2">
-                  {N.length < 2 ? (
+                  {N10.length < 2 ? (
                     <p className="text-center text-slate-500 dark:text-slate-400">
                       <Trans id="4elSI1" />
                     </p>
-                  ) : z.filteredChats?.length ||
-                    q.prompts?.length ||
-                    q.characters?.length ||
-                    R.length ? (
-                    <div className="space-y-4">
-                      {R.length > 0 && (
+                  ) : value.filteredChats?.length ||
+                    value2.prompts?.length ||
+                    value2.characters?.length ||
+                    R10.length ? (
+                    <Stack4>
+                      {R10.length > 0 && (
                         <div>
-                          <p className="pb-2 sticky top-0 bg-white dark:bg-[--main-dark-popup-color] z-10 px-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-semibold">
+                          <StickyListHeader>
                             <Trans id="__nm2_" />
-                          </p>
-                          <div className="space-y-1">
-                            {R.map((e) => (
-                              <div key={e.id}>
+                          </StickyListHeader>
+                          <Stack1>
+                            {R10.map((item) => (
+                              <div key={item.id}>
                                 <ComboboxOption
                                   data-element-id="search-model-option"
-                                  data-element-key={e.id}
+                                  data-element-key={item.id}
                                   as="div"
                                   className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-                                  value={e}
+                                  value={item}
                                 >
                                   <DescriptionActiveView
                                     title={CoreI18n._({
                                       id: "1-P9RR",
                                       values: {
-                                        0: e.title,
+                                        0: item.title,
                                       },
                                     })}
                                   />
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </div>
+                          </Stack1>
                         </div>
                       )}
-                      {q.prompts?.length > 0 && (
+                      {value2.prompts?.length > 0 && (
                         <div>
-                          <p className="pb-2 sticky top-0 bg-white dark:bg-[--main-dark-popup-color] z-10 px-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-semibold">
+                          <StickyListHeader>
                             <Trans id="Qmr3jO" />
-                          </p>
-                          <div className="space-y-1">
-                            {q.prompts.map((e) => (
-                              <div key={e.id}>
+                          </StickyListHeader>
+                          <Stack1>
+                            {value2.prompts.map((prompt) => (
+                              <div key={prompt.id}>
                                 <ComboboxOption
                                   data-element-id="search-prompt-option"
-                                  data-element-key={e.id}
+                                  data-element-key={prompt.id}
                                   as="div"
                                   className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                                   value={{
-                                    ...e,
+                                    ...prompt,
                                     type: "prompt",
                                   }}
                                 >
                                   <DescriptionActiveView
                                     title={
-                                      q.highlighted[e.id]?.title || e.title
+                                      value2.highlighted[prompt.id]?.title ||
+                                      prompt.title
                                     }
                                     description={
-                                      q.highlighted[e.id]?.description ||
-                                      e.description?.substring(0, 50)
+                                      value2.highlighted[prompt.id]
+                                        ?.description ||
+                                      prompt.description?.substring(0, 50)
                                     }
                                   />
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </div>
+                          </Stack1>
                         </div>
                       )}
-                      {q.characters?.length > 0 && (
+                      {value2.characters?.length > 0 && (
                         <div>
-                          <p className="pb-2 sticky top-0 bg-white dark:bg-[--main-dark-popup-color] z-10 px-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-semibold">
+                          <StickyListHeader>
                             <Trans id="uHkL3b" />
-                          </p>
-                          <div className="space-y-1">
-                            {q.characters.map((e) => (
-                              <div key={e.id}>
+                          </StickyListHeader>
+                          <Stack1>
+                            {value2.characters.map((character) => (
+                              <div key={character.id}>
                                 <ComboboxOption
                                   data-element-id="search-agent-option"
-                                  data-element-key={e.id}
+                                  data-element-key={character.id}
                                   as="div"
                                   className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                                   value={{
-                                    ...e,
+                                    ...character,
                                     type: "character",
                                   }}
                                 >
                                   <DescriptionActiveView
                                     title={
-                                      q.highlighted[e.id]?.title || e.title
+                                      value2.highlighted[character.id]?.title ||
+                                      character.title
                                     }
                                     description={
-                                      q.highlighted[e.id]?.description ||
-                                      e.description?.substring(0, 50)
+                                      value2.highlighted[character.id]
+                                        ?.description ||
+                                      character.description?.substring(0, 50)
                                     }
                                   />
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </div>
+                          </Stack1>
                         </div>
                       )}
-                      {z.filteredChats?.length > 0 && (
+                      {value.filteredChats?.length > 0 && (
                         <div>
-                          <p className="pb-2 sticky top-0 bg-white dark:bg-[--main-dark-popup-color] z-10 px-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-semibold">
+                          <StickyListHeader>
                             <Trans id="8Q-lLG" />
-                          </p>
-                          <div className="space-y-1">
-                            {z.filteredChats.map((e) => (
-                              <div key={e.id}>
+                          </StickyListHeader>
+                          <Stack1>
+                            {value.filteredChats.map((filteredChat) => (
+                              <div key={filteredChat.id}>
                                 <ComboboxOption
                                   data-element-id="search-chat-option"
-                                  data-element-key={e.id}
+                                  data-element-key={filteredChat.id}
                                   as="div"
                                   className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-                                  value={e}
+                                  value={filteredChat}
                                 >
                                   <DescriptionActiveView
                                     title={
-                                      z.highlighted[e.id]?.title ||
-                                      e.title ||
+                                      value.highlighted[filteredChat.id]
+                                        ?.title ||
+                                      filteredChat.title ||
                                       CoreI18n._({
                                         id: "q2-WzE",
                                       })
                                     }
                                     description={
-                                      z.highlighted[e.id]?.preview ||
-                                      e.preview?.substring(0, 50)
+                                      value.highlighted[filteredChat.id]
+                                        ?.preview ||
+                                      filteredChat.preview?.substring(0, 50)
                                     }
                                   />
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </div>
+                          </Stack1>
                         </div>
                       )}
-                    </div>
+                    </Stack4>
                   ) : (
                     <p className="text-center text-slate-500 dark:text-slate-400">
                       <Trans id="ow3fug" />
@@ -236,39 +250,38 @@ export function renderSearchInput({
                   )}
                 </div>
               ) : null}
-              {N.length >= 1 ? null : (
+              {N10.length >= 1 ? null : (
                 <ReactJsxRuntime.Fragment>
-                  {W?.length > 0 ? (
+                  {W10?.length > 0 ? (
                     <div>
-                      {W.map((e) => (
+                      {W10.map((item) => (
                         <ComboboxOption
-                          data-element-key={e.id}
-                          data-element-id={`search-action-${e.id}`}
+                          data-element-key={item.id}
+                          data-element-id={`search-action-${item.id}`}
                           as="div"
                           className="data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                           value={{
-                            action: e.id,
+                            action: item.id,
                           }}
-                          key={e.id}
+                          key={item.id}
                         >
                           <span className="px-2 py-2.5 gap-2 flex items-center text-start flex-1 text-sm font-normal antialiased">
-                            <e.icon className="w-[18px] h-[18px] shrink-0" />
-                            <span>{i18n._(e.titleMsg)}</span>
-                            {"open-output-settings" === e.id &&
+                            <item.icon className="w-[18px] h-[18px] shrink-0" />
+                            <span>{i18n._(item.titleMsg)}</span>
+                            {"open-output-settings" === item.id &&
                             hasOutputEffect ? (
-                              <span className="bg-orange-500 w-2 h-2 rounded-full inline-block" />
+                              <OrangeDot />
                             ) : null}
-                            {renderShortcut && e.shortcutID ? (
+                            {renderShortcut && item.shortcutID ? (
                               <span className="font-normal text-slate-500 dark:text-slate-400 text-xs">
-                                {renderShortcut(e.shortcutID)}
+                                {renderShortcut(item.shortcutID)}
                               </span>
                             ) : null}
                           </span>
                           <div className="px-1 py-1 w-fit">
-                            <button
-                              data-element-id="search-action-pin-button"
+                            <SearchActionPinButton
                               aria-label={
-                                hiddenInputActions.includes(e.id)
+                                hiddenInputActions.includes(item.id)
                                   ? CoreI18n._({
                                       id: "aujoz6",
                                     })
@@ -276,98 +289,103 @@ export function renderSearchInput({
                                       id: "paxBjh",
                                     })
                               }
-                              onPointerDown={(t) => {
-                                t.stopPropagation();
-                                t.preventDefault();
-                                setHiddenInputActions((t) =>
-                                  t.includes(e.id)
-                                    ? t.filter((t) => t !== e.id)
-                                    : [...t, e.id],
+                              onPointerDown={(event) => {
+                                event.stopPropagation();
+                                event.preventDefault();
+                                setHiddenInputActions(
+                                  (previousHiddenInputActions) =>
+                                    previousHiddenInputActions.includes(item.id)
+                                      ? previousHiddenInputActions.filter(
+                                          (previousHiddenInputAction) =>
+                                            previousHiddenInputAction !==
+                                            item.id,
+                                        )
+                                      : [
+                                          ...previousHiddenInputActions,
+                                          item.id,
+                                        ],
                                 );
                               }}
-                              onClick={(e) => {
-                                e.stopPropagation();
+                              onClick={(event) => {
+                                event.stopPropagation();
                               }}
-                              className="transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white p-2 rounded-lg inline-flex justify-center items-center"
                             >
-                              {hiddenInputActions.includes(e.id) ? (
+                              {hiddenInputActions.includes(item.id) ? (
                                 <PinOutlineIcon className="w-[18px] h-[18px] shrink-0" />
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </button>
+                            </SearchActionPinButton>
                           </div>
                         </ComboboxOption>
                       ))}
                     </div>
                   ) : null}
-                  {W?.length > 0 && H?.length > 0 ? (
+                  {W10?.length > 0 && H10?.length > 0 ? (
                     <span
                       aria-hidden="true"
                       className="border-t border-slate-200 dark:border-slate-700 my-2 block"
                     />
                   ) : null}
-                  {H?.length > 0 ? (
+                  {H10?.length > 0 ? (
                     <div>
-                      {H.map((e) => (
-                        <div
-                          data-element-id="search-toggle-action-item"
-                          data-element-key={e.id}
-                          className="gap-1 flex items-center justify-between cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] sm:text-sm font-normal text-base active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-                          key={e.id}
+                      {H10.map((item) => (
+                        <SearchToggleActionItem
+                          data-element-key={item.id}
+                          key={item.id}
                         >
                           <Field className="flex-1 flex items-center flex-shrink-0 gap-x-2">
                             <Label className="px-2 py-2.5 gap-2 flex items-center text-start flex-1 text-sm font-normal antialiased">
-                              <e.icon className="w-[18px] h-[18px] shrink-0" />
-                              <span>{i18n._(e.titleMsg)}</span>
-                              {e?.note ? (
+                              <item.icon className="w-[18px] h-[18px] shrink-0" />
+                              <span>{i18n._(item.titleMsg)}</span>
+                              {item?.note ? (
                                 <InfoCircleIcon
                                   data-tooltip-id="global"
-                                  data-tooltip-content={i18n._(e.note)}
-                                  aria-label={i18n._(e.note)}
+                                  data-tooltip-content={i18n._(item.note)}
+                                  aria-label={i18n._(item.note)}
                                   className="hidden sm:block w-[18px] h-[18px] text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-100"
                                 />
                               ) : null}
-                              {renderShortcut && e.shortcutID ? (
+                              {renderShortcut && item.shortcutID ? (
                                 <span className="font-normal text-slate-500 dark:text-slate-400 text-xs">
-                                  {renderShortcut(e.shortcutID)}
+                                  {renderShortcut(item.shortcutID)}
                                 </span>
                               ) : null}
                             </Label>
                             <Switch
-                              checked={toggleActions[e.id].enabled}
-                              onChange={toggleActions[e.id].setEnabled}
+                              checked={toggleActions[item.id].enabled}
+                              onChange={toggleActions[item.id].setEnabled}
                               className={joinClassNames(
-                                toggleActions[e.id].enabled
+                                toggleActions[item.id].enabled
                                   ? "bg-blue-600 border-transparent"
                                   : "bg-slate-100 border-slate-400 dark:bg-slate-950 dark:border-slate-600",
                                 "focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 h-6 w-10 group cursor-pointer relative inline-flex items-center flex-shrink-0 rounded-full border transition-all duration-200 ease-in-out",
                               )}
                               data-element-id={
-                                toggleActions[e.id].enabled
+                                toggleActions[item.id].enabled
                                   ? "plugins-switch-enabled"
                                   : "plugins-switch-disabled"
                               }
                             >
-                              <span className="sr-only">
-                                {toggleActions[e.id].enabled
+                              <ScreenReaderOnly>
+                                {toggleActions[item.id].enabled
                                   ? CoreI18n._({
                                       id: "cO9-2L",
                                     })
                                   : CoreI18n._({
                                       id: "PaQ3df",
                                     })}{" "}
-                                {i18n._(e.titleMsg)}
-                              </span>
+                                {i18n._(item.titleMsg)}
+                              </ScreenReaderOnly>
                               <span
                                 aria-hidden="true"
                                 style={{
-                                  transform: toggleActions[e.id].enabled
+                                  transform: toggleActions[item.id].enabled
                                     ? "translateX(19px)"
                                     : "translateX(3px)",
                                 }}
                                 className={joinClassNames(
-                                  toggleActions[e.id].enabled
+                                  toggleActions[item.id].enabled
                                     ? "bg-white"
                                     : "bg-slate-600 dark:bg-slate-400",
                                   "h-4 w-4 pointer-events-none inline-block transition-all transform rounded-full ring-0 duration-200 ease-in-out",
@@ -376,10 +394,9 @@ export function renderSearchInput({
                             </Switch>
                           </Field>
                           <div className="px-1 py-1 w-fit">
-                            <button
-                              data-element-id="search-toggle-action-pin-button"
+                            <SearchToggleActionPinButton
                               aria-label={
-                                hiddenInputActions.includes(e.id)
+                                hiddenInputActions.includes(item.id)
                                   ? CoreI18n._({
                                       id: "aujoz6",
                                     })
@@ -387,28 +404,35 @@ export function renderSearchInput({
                                       id: "paxBjh",
                                     })
                               }
-                              onPointerDown={(t) => {
-                                t.stopPropagation();
-                                t.preventDefault();
-                                setHiddenInputActions((t) =>
-                                  t.includes(e.id)
-                                    ? t.filter((t) => t !== e.id)
-                                    : [...t, e.id],
+                              onPointerDown={(event) => {
+                                event.stopPropagation();
+                                event.preventDefault();
+                                setHiddenInputActions(
+                                  (previousHiddenInputActions) =>
+                                    previousHiddenInputActions.includes(item.id)
+                                      ? previousHiddenInputActions.filter(
+                                          (previousHiddenInputAction) =>
+                                            previousHiddenInputAction !==
+                                            item.id,
+                                        )
+                                      : [
+                                          ...previousHiddenInputActions,
+                                          item.id,
+                                        ],
                                 );
                               }}
-                              onClick={(e) => {
-                                e.stopPropagation();
+                              onClick={(event) => {
+                                event.stopPropagation();
                               }}
-                              className="w-fit transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white p-2 rounded-lg inline-flex justify-center items-center"
                             >
-                              {hiddenInputActions.includes(e.id) ? (
+                              {hiddenInputActions.includes(item.id) ? (
                                 <PinOutlineIcon className="w-[18px] h-[18px] shrink-0" />
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </button>
+                            </SearchToggleActionPinButton>
                           </div>
-                        </div>
+                        </SearchToggleActionItem>
                       ))}
                     </div>
                   ) : null}
@@ -419,28 +443,20 @@ export function renderSearchInput({
           {showFooter && (
             <div className="hidden md:flex mt-4 text-xs items-center p-4 space-x-4 border-t border-gray-300 dark:border-gray-700">
               <div className="space-x-1">
-                <kbd className="text-white rounded-md bg-gray-700 py-0.5 px-2">
-                  Esc
-                </kbd>
+                <KeyboardKey>Esc</KeyboardKey>
                 <span>
                   <Trans id="UbVgIu" />
                 </span>
               </div>
               <div className="space-x-1">
-                <kbd className="text-white rounded-md bg-gray-700 py-0.5 px-2">
-                  ⬆
-                </kbd>
-                <kbd className="text-white rounded-md bg-gray-700 py-0.5 px-2">
-                  ⬇
-                </kbd>
+                <KeyboardKey>⬆</KeyboardKey>
+                <KeyboardKey>⬇</KeyboardKey>
                 <span>
                   <Trans id="S0fQBK" />
                 </span>
               </div>
               <div className="space-x-1">
-                <kbd className="text-white rounded-md bg-gray-700 py-0.5 px-2">
-                  Enter
-                </kbd>
+                <KeyboardKey>Enter</KeyboardKey>
                 <span>
                   <Trans
                     id="3fpIq1"

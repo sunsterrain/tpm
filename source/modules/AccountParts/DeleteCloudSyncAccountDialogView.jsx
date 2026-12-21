@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { eT, AccountView } from "../Account.jsx";
+import { messageFWsBTs5, AccountView } from "../Account.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { resolveApiOrigin, joinClassNames } from "../ChatUtilities.jsx";
@@ -10,27 +10,29 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { DeleteCloudSyncAccountConfirmInput } from "../components/forms/DeleteCloudSyncAccountConfirmInput.jsx";
+import { DeleteCloudSyncAccountCancelButton } from "../components/buttons/DeleteCloudSyncAccountCancelButton.jsx";
 export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
   let { i18n } = useLingui(),
-    [n, d] = React.useState(false),
-    [o, c] = React.useState(null),
-    [u, x] = React.useState(""),
-    m = React.useMemo(
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [value, setValue] = React.useState(""),
+    value2 = React.useMemo(
       () => cloudUser?.email || cloudUser?.externalUserID || "",
       [cloudUser?.email, cloudUser?.externalUserID],
     );
   React.useEffect(() => {
     if (open) {
-      x("");
-      c(null);
-      d(false);
+      setValue("");
+      setState(null);
+      setIsDisabled(false);
     }
   }, [open]);
-  let h = async () => {
-    d(true);
-    c("");
+  let handleClick = async () => {
+    setIsDisabled(true);
+    setState("");
     try {
-      let e = await fetch(resolveApiOrigin() + "/api/cloud/account", {
+      let response = await fetch(resolveApiOrigin() + "/api/cloud/account", {
         headers: {
           "Content-Type": "application/json",
           Authorization:
@@ -38,20 +40,20 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
         },
         method: "DELETE",
       });
-      if (e.status >= 400) {
-        let t = await e.json();
-        c(
+      if (response.status >= 400) {
+        let data = await response.json();
+        setState(
           handleI18nMessage({
             i18n,
-            message: t.userMessage,
-          }) || i18n._(eT),
+            message: data.userMessage,
+          }) || i18n._(messageFWsBTs5),
         );
-        d(false);
+        setIsDisabled(false);
         return;
       }
-      if (!e.ok) {
-        c(i18n._(eT));
-        d(false);
+      if (!response.ok) {
+        setState(i18n._(messageFWsBTs5));
+        setIsDisabled(false);
         return;
       }
       JsCookieJsCookie.remove("typingmindcloud_token");
@@ -61,11 +63,11 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
           id: "P5e3Xu",
         }),
       );
-      d(false);
+      setIsDisabled(false);
       setOpen(false);
     } catch (error) {
-      c(i18n._(eT));
-      d(false);
+      setState(i18n._(messageFWsBTs5));
+      setIsDisabled(false);
       console.error(error);
       captureException(error);
     }
@@ -100,33 +102,33 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
           <Trans
             id="uFBYYg"
             values={{
-              confirmationValue: m,
+              confirmationValue: value2,
             }}
           />
         </p>
-        <input
-          data-element-id="delete-cloud-sync-account-confirm-input"
-          disabled={n}
+        <DeleteCloudSyncAccountConfirmInput
+          disabled={isDisabled}
           type="text"
-          className="max-w-[400px] mx-auto relative block w-full rounded-md border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:py-1.5 sm:text-sm sm:leading-6 min-h-[36px] max-h-[500px] resize-none dark:bg-zinc-600 dark:text-white dark:ring-gray-500 dark:focus:ring-blue-500"
-          value={u}
-          onChange={(e) => {
-            x(e.target.value);
+          value={value}
+          onChange={(event) => {
+            setValue(event.target.value);
           }}
         />
       </div>
-      {o ? <p className="my-6 text-sm text-red-500 text-center"> {o}</p> : null}
+      {state ? (
+        <p className="my-6 text-sm text-red-500 text-center"> {state}</p>
+      ) : null}
       <div className="mt-8 text-center gap-2 flex items-center justify-center flex-col">
         <button
           data-element-id="delete-cloud-sync-account-confirm-button"
-          onClick={h}
-          disabled={n || !m || u !== m}
+          onClick={handleClick}
+          disabled={isDisabled || !value2 || value !== value2}
           className={joinClassNames(
             "inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-2",
             "bg-red-600 hover:bg-red-700 focus:ring-red-500",
           )}
         >
-          {n ? (
+          {isDisabled ? (
             <ReactJsxRuntime.Fragment>
               <LoadingSpinner />
               <span>
@@ -139,14 +141,12 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
             </span>
           )}
         </button>
-        <button
-          data-element-id="delete-cloud-sync-account-cancel-button"
+        <DeleteCloudSyncAccountCancelButton
           onClick={() => setOpen(false)}
-          disabled={n}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-1 dark:text-gray-200 disabled:text-white"
+          disabled={isDisabled}
         >
           <Trans id="dEgA5A" />
-        </button>
+        </DeleteCloudSyncAccountCancelButton>
       </div>
     </AppDialog>
   );

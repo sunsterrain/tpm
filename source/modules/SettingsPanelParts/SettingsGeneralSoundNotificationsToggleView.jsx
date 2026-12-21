@@ -12,6 +12,9 @@ import { DEFAULT_QUEUE_DELAY_SECONDS } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { Stack4 } from "../components/layout/Stack.jsx";
+import { FilledSelect } from "../components/forms/Selects.jsx";
+import { SettingsGeneralQueueDelayInput } from "../components/forms/SettingsGeneralQueueDelayInput.jsx";
 export function SettingsGeneralSoundNotificationsToggleView({
   showSuggestKeywords = true,
 }) {
@@ -31,7 +34,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
   );
   return (
     <div>
-      <div className="space-y-4">
+      <Stack4>
         <ConfigurableToggleSwitch
           data-element-id="settings-general-sound-notifications-toggle"
           labelOrder="last"
@@ -44,8 +47,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
             id: "47jGM_",
           })}
           enabled={soundMode}
-          setEnabled={(e) => {
-            setSoundMode(e);
+          setEnabled={(soundMode2) => {
+            setSoundMode(soundMode2);
           }}
         />
         <ConfigurableToggleSwitch
@@ -60,8 +63,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
             id: "RU4eGq",
           })}
           enabled={enterToSend}
-          setEnabled={(e) => {
-            setEnterToSend(e);
+          setEnabled={(enterToSend2) => {
+            setEnterToSend(enterToSend2);
           }}
         />
         <ConfigurableToggleSwitch
@@ -76,8 +79,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
             id: "NL1iX0",
           })}
           enabled={reopenPreviousChat}
-          setEnabled={(e) => {
-            setReopenPreviousChat(e);
+          setEnabled={(reopenPreviousChat2) => {
+            setReopenPreviousChat(reopenPreviousChat2);
           }}
         />
         <ConfigurableToggleSwitch
@@ -92,8 +95,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
             id: "4iqlgG",
           })}
           enabled={!!autoArchiveOldChats}
-          setEnabled={(e) => {
-            setAutoArchiveOldChats(e ? 24 : "");
+          setEnabled={(value) => {
+            setAutoArchiveOldChats(value ? 24 : "");
           }}
         />
         {autoArchiveOldChats ? (
@@ -101,12 +104,11 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="WAOQ5J" />
             </div>
-            <select
+            <FilledSelect
               data-element-id="settings-general-auto-archive-select"
-              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
               value={autoArchiveOldChats}
-              onChange={(e) => {
-                setAutoArchiveOldChats(Number(e.target.value));
+              onChange={(event) => {
+                setAutoArchiveOldChats(Number(event.target.value));
               }}
             >
               <option value={24}>
@@ -136,7 +138,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </select>
+            </FilledSelect>
           </div>
         ) : null}
         <ConfigurableToggleSwitch
@@ -151,8 +153,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
             id: "OSt5XJ",
           })}
           enabled={!!autoDeleteArchivedChats}
-          setEnabled={(e) => {
-            setAutoDeleteArchivedChats(e ? 24 : "");
+          setEnabled={(value) => {
+            setAutoDeleteArchivedChats(value ? 24 : "");
           }}
         />
         {autoDeleteArchivedChats ? (
@@ -160,12 +162,11 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="tN5-68" />
             </div>
-            <select
+            <FilledSelect
               data-element-id="settings-general-auto-delete-select"
-              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
               value={autoDeleteArchivedChats}
-              onChange={(e) => {
-                setAutoDeleteArchivedChats(Number(e.target.value));
+              onChange={(event) => {
+                setAutoDeleteArchivedChats(Number(event.target.value));
               }}
             >
               <option value={24}>
@@ -195,7 +196,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </select>
+            </FilledSelect>
           </div>
         ) : null}
         <ConfigurableToggleSwitch
@@ -210,8 +211,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
             id: "K1zjJf",
           })}
           enabled={!!parseInt(queueDelaySeconds)}
-          setEnabled={(e) => {
-            setQueueDelaySeconds(e ? DEFAULT_QUEUE_DELAY_SECONDS : 0);
+          setEnabled={(value) => {
+            setQueueDelaySeconds(value ? DEFAULT_QUEUE_DELAY_SECONDS : 0);
           }}
         />
         {parseInt(queueDelaySeconds) ? (
@@ -219,20 +220,18 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="Lw8BDY" />
             </div>
-            <input
-              data-element-id="settings-general-queue-delay-input"
+            <SettingsGeneralQueueDelayInput
               type="number"
               min={1}
               max={120}
-              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
               value={queueDelaySeconds}
-              onChange={(e) => {
-                setQueueDelaySeconds(e.target.value);
+              onChange={(event) => {
+                setQueueDelaySeconds(event.target.value);
               }}
             />
           </div>
         ) : null}
-      </div>
+      </Stack4>
     </div>
   );
 }

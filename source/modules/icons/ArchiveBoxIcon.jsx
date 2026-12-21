@@ -3,7 +3,7 @@ export function ArchiveBoxIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...n
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ export function ArchiveBoxIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...n}
+      {...rest}
     >
       <g fill="currentColor">
         <path

@@ -5,290 +5,310 @@ let WebCryptoUtilitiesSection4;
 let WebCryptoUtilitiesSection3;
 let WebCryptoUtilitiesSection2;
 let WebCryptoUtilitiesSection1;
-let t = crypto;
-const isCryptoKey = (e) => e instanceof CryptoKey;
+let value = crypto;
+const isCryptoKey = (value2) => value2 instanceof CryptoKey;
 WebCryptoUtilitiesSection7 = {
-  U: t,
+  U: value,
   L: isCryptoKey,
 };
-let r = async (e, r) => {
-  let o = `SHA-${e.slice(-3)}`;
-  return new Uint8Array(await t.subtle.digest(o, r));
+let callback = async (value2, value3) => {
+  let text = `SHA-${value2.slice(-3)}`;
+  return new Uint8Array(await value.subtle.digest(text, value3));
 };
 WebCryptoUtilitiesSection6 = {
-  f: r,
+  f: callback,
 };
 let textEncoder = new TextEncoder(),
   textDecoder = new TextDecoder();
-function n(...e) {
-  let t = new Uint8Array(e.reduce((e, { length }) => e + length, 0)),
-    r = 0;
-  for (let o of e) {
-    t.set(o, r);
-    r += o.length;
+function callback2(...args) {
+  let uint8Array = new Uint8Array(
+      args.reduce((accumulator, { length }) => accumulator + length, 0),
+    ),
+    number = 0;
+  for (let arg of args) {
+    uint8Array.set(arg, number);
+    number += arg.length;
   }
-  return t;
+  return uint8Array;
 }
-function i(e, t, r) {
-  if (t < 0 || t >= 0x100000000)
-    throw RangeError(`value must be >= 0 and <= 4294967295. Received ${t}`);
-  e.set([t >>> 24, t >>> 16, t >>> 8, 255 & t], r);
+function callback3(value2, value3, value4) {
+  if (value3 < 0 || value3 >= 0x100000000)
+    throw RangeError(
+      `value must be >= 0 and <= 4294967295. Received ${value3}`,
+    );
+  value2.set(
+    [value3 >>> 24, value3 >>> 16, value3 >>> 8, 255 & value3],
+    value4,
+  );
 }
-function p(e) {
-  let t = new Uint8Array(4);
-  i(t, e);
-  return t;
+function callback4(value2) {
+  let uint8Array = new Uint8Array(4);
+  callback3(uint8Array, value2);
+  return uint8Array;
 }
-async function s(e, t, o) {
-  let a = Math.ceil((t >> 3) / 32),
-    n = new Uint8Array(32 * a);
-  for (let t = 0; t < a; t++) {
-    let a = new Uint8Array(4 + e.length + o.length);
-    a.set(p(t + 1));
-    a.set(e, 4);
-    a.set(o, 4 + e.length);
-    n.set(await r("sha256", a), 32 * t);
+async function helper(list, value2, list2) {
+  let value3 = Math.ceil((value2 >> 3) / 32),
+    uint8Array = new Uint8Array(32 * value3);
+  for (let index = 0; index < value3; index++) {
+    let uint8Array2 = new Uint8Array(4 + list.length + list2.length);
+    uint8Array2.set(callback4(index + 1));
+    uint8Array2.set(list, 4);
+    uint8Array2.set(list2, 4 + list.length);
+    uint8Array.set(await callback("sha256", uint8Array2), 32 * index);
   }
-  return n.slice(0, t >> 3);
+  return uint8Array.slice(0, value2 >> 3);
 }
-function lengthPrefixed(e) {
-  return n(p(e.length), e);
+function lengthPrefixed(list) {
+  return callback2(callback4(list.length), list);
 }
-function joinLabelAndBytes(e, t) {
-  return n(textEncoder.encode(e), new Uint8Array([0]), t);
+function joinLabelAndBytes(value2, value3) {
+  return callback2(textEncoder.encode(value2), new Uint8Array([0]), value3);
 }
-function encodeUint64BE(e) {
-  let t = Math.floor(e / 0x100000000),
-    r = new Uint8Array(8);
-  i(r, t, 0);
-  i(r, e % 0x100000000, 4);
-  return r;
+function encodeUint64BE(value2) {
+  let value3 = Math.floor(value2 / 0x100000000),
+    uint8Array = new Uint8Array(8);
+  callback3(uint8Array, value3, 0);
+  callback3(uint8Array, value2 % 0x100000000, 4);
+  return uint8Array;
 }
 WebCryptoUtilitiesSection5 = {
-  w: n,
-  p: s,
+  w: callback2,
+  p: helper,
   P: textDecoder,
   h: textEncoder,
   F: lengthPrefixed,
   r: joinLabelAndBytes,
-  T: p,
+  T: callback4,
   U: encodeUint64BE,
 };
-let u = (e) => {
-    let t = e;
-    "string" == typeof t && (t = textEncoder.encode(t));
-    let r = [];
-    for (let e = 0; e < t.length; e += 32768)
-      r.push(String.fromCharCode.apply(null, t.subarray(e, e + 32768)));
-    return btoa(r.join(""));
+let callback5 = (value2) => {
+    let text = value2;
+    "string" == typeof text && (text = textEncoder.encode(text));
+    let items = [];
+    for (let index = 0; index < text.length; index += 32768)
+      items.push(
+        String.fromCharCode.apply(null, text.subarray(index, index + 32768)),
+      );
+    return btoa(items.join(""));
   },
-  d = (e) => u(e).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_"),
-  l = (e) => {
-    let t = atob(e),
-      r = new Uint8Array(t.length);
-    for (let e = 0; e < t.length; e++) r[e] = t.charCodeAt(e);
-    return r;
+  helper2 = (value2) =>
+    callback5(value2).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_"),
+  callback6 = (text) => {
+    let text2 = atob(text),
+      uint8Array = new Uint8Array(text2.length);
+    for (let index = 0; index < text2.length; index++)
+      uint8Array[index] = text2.charCodeAt(index);
+    return uint8Array;
   },
-  c = (e) => {
-    let t = e;
-    t instanceof Uint8Array && (t = textDecoder.decode(t));
-    t = t.replace(/-/g, "+").replace(/_/g, "/").replace(/\s/g, "");
+  callback7 = (value2) => {
+    let text = value2;
+    text instanceof Uint8Array && (text = textDecoder.decode(text));
+    text = text.replace(/-/g, "+").replace(/_/g, "/").replace(/\s/g, "");
     try {
-      return l(t);
+      return callback6(text);
     } catch {
       throw TypeError("The input to be decoded is not correctly encoded.");
     }
   };
-function m(e) {
+function callback8(object) {
   if (
-    "object" != typeof e ||
-    null === e ||
-    "[object Object]" !== Object.prototype.toString.call(e)
+    "object" != typeof object ||
+    null === object ||
+    "[object Object]" !== Object.prototype.toString.call(object)
   )
     return false;
-  if (null === Object.getPrototypeOf(e)) return true;
-  let t = e;
-  for (; null !== Object.getPrototypeOf(t); ) t = Object.getPrototypeOf(t);
-  return Object.getPrototypeOf(e) === t;
+  if (null === Object.getPrototypeOf(object)) return true;
+  let value2 = object;
+  for (; null !== Object.getPrototypeOf(value2); )
+    value2 = Object.getPrototypeOf(value2);
+  return Object.getPrototypeOf(object) === value2;
 }
 WebCryptoUtilitiesSection4 = {
-  G: c,
-  F: l,
-  q: d,
-  Y: u,
+  G: callback7,
+  F: callback6,
+  q: helper2,
+  Y: callback5,
 };
 WebCryptoUtilitiesSection3 = {
-  decode: c,
-  encode: d,
+  decode: callback7,
+  encode: helper2,
 };
 WebCryptoUtilitiesSection2 = {
-  f: m,
+  f: callback8,
 };
-class g extends Error {
-  constructor(e, t) {
-    super(e, t);
+class value5 extends Error {
+  constructor(value2, value3) {
+    super(value2, value3);
     this.code = "ERR_JOSE_GENERIC";
     this.name = this.constructor.name;
     Error.captureStackTrace?.(this, this.constructor);
   }
 }
-g.code = "ERR_JOSE_GENERIC";
-class h extends g {
-  constructor(e, t, r = "unspecified", o = "unspecified") {
-    super(e, {
+value5.code = "ERR_JOSE_GENERIC";
+class value6 extends value5 {
+  constructor(value2, value3, value4 = "unspecified", value7 = "unspecified") {
+    super(value2, {
       cause: {
-        claim: r,
-        reason: o,
-        payload: t,
+        claim: value4,
+        reason: value7,
+        payload: value3,
       },
     });
     this.code = "ERR_JWT_CLAIM_VALIDATION_FAILED";
-    this.claim = r;
-    this.reason = o;
-    this.payload = t;
+    this.claim = value4;
+    this.reason = value7;
+    this.payload = value3;
   }
 }
-h.code = "ERR_JWT_CLAIM_VALIDATION_FAILED";
-class f extends g {
-  constructor(e, t, r = "unspecified", o = "unspecified") {
-    super(e, {
+value6.code = "ERR_JWT_CLAIM_VALIDATION_FAILED";
+class value8 extends value5 {
+  constructor(value2, value3, value4 = "unspecified", value7 = "unspecified") {
+    super(value2, {
       cause: {
-        claim: r,
-        reason: o,
-        payload: t,
+        claim: value4,
+        reason: value7,
+        payload: value3,
       },
     });
     this.code = "ERR_JWT_EXPIRED";
-    this.claim = r;
-    this.reason = o;
-    this.payload = t;
+    this.claim = value4;
+    this.reason = value7;
+    this.payload = value3;
   }
 }
-f.code = "ERR_JWT_EXPIRED";
-class S extends g {
+value8.code = "ERR_JWT_EXPIRED";
+class value9 extends value5 {
   constructor() {
     super(...arguments);
     this.code = "ERR_JOSE_ALG_NOT_ALLOWED";
   }
 }
-S.code = "ERR_JOSE_ALG_NOT_ALLOWED";
-class y extends g {
+value9.code = "ERR_JOSE_ALG_NOT_ALLOWED";
+class value10 extends value5 {
   constructor() {
     super(...arguments);
     this.code = "ERR_JOSE_NOT_SUPPORTED";
   }
 }
-y.code = "ERR_JOSE_NOT_SUPPORTED";
-class v extends g {
-  constructor(e = "decryption operation failed", t) {
-    super(e, t);
+value10.code = "ERR_JOSE_NOT_SUPPORTED";
+class value11 extends value5 {
+  constructor(value2 = "decryption operation failed", value3) {
+    super(value2, value3);
     this.code = "ERR_JWE_DECRYPTION_FAILED";
   }
 }
-v.code = "ERR_JWE_DECRYPTION_FAILED";
-class x extends g {
+value11.code = "ERR_JWE_DECRYPTION_FAILED";
+class value12 extends value5 {
   constructor() {
     super(...arguments);
     this.code = "ERR_JWE_INVALID";
   }
 }
-x.code = "ERR_JWE_INVALID";
-class k extends g {
+value12.code = "ERR_JWE_INVALID";
+class value13 extends value5 {
   constructor() {
     super(...arguments);
     this.code = "ERR_JWS_INVALID";
   }
 }
-k.code = "ERR_JWS_INVALID";
-class w extends g {
+value13.code = "ERR_JWS_INVALID";
+class value14 extends value5 {
   constructor() {
     super(...arguments);
     this.code = "ERR_JWT_INVALID";
   }
 }
-w.code = "ERR_JWT_INVALID";
-class D extends g {
+value14.code = "ERR_JWT_INVALID";
+class value15 extends value5 {
   constructor() {
     super(...arguments);
     this.code = "ERR_JWK_INVALID";
   }
 }
-D.code = "ERR_JWK_INVALID";
-class b extends g {
+value15.code = "ERR_JWK_INVALID";
+class value16 extends value5 {
   constructor() {
     super(...arguments);
     this.code = "ERR_JWKS_INVALID";
   }
 }
-b.code = "ERR_JWKS_INVALID";
-class T extends g {
-  constructor(e = "no applicable key found in the JSON Web Key Set", t) {
-    super(e, t);
+value16.code = "ERR_JWKS_INVALID";
+class value17 extends value5 {
+  constructor(
+    value2 = "no applicable key found in the JSON Web Key Set",
+    value3,
+  ) {
+    super(value2, value3);
     this.code = "ERR_JWKS_NO_MATCHING_KEY";
   }
 }
-T.code = "ERR_JWKS_NO_MATCHING_KEY";
-class I extends g {
-  constructor(e = "multiple matching keys found in the JSON Web Key Set", t) {
-    super(e, t);
+value17.code = "ERR_JWKS_NO_MATCHING_KEY";
+class value18 extends value5 {
+  constructor(
+    value2 = "multiple matching keys found in the JSON Web Key Set",
+    value3,
+  ) {
+    super(value2, value3);
     this.code = "ERR_JWKS_MULTIPLE_MATCHING_KEYS";
   }
 }
-I.code = "ERR_JWKS_MULTIPLE_MATCHING_KEYS";
-class P extends g {
-  constructor(e = "request timed out", t) {
-    super(e, t);
+value18.code = "ERR_JWKS_MULTIPLE_MATCHING_KEYS";
+class value19 extends value5 {
+  constructor(value2 = "request timed out", value3) {
+    super(value2, value3);
     this.code = "ERR_JWKS_TIMEOUT";
   }
 }
-P.code = "ERR_JWKS_TIMEOUT";
-class R extends g {
-  constructor(e = "signature verification failed", t) {
-    super(e, t);
+value19.code = "ERR_JWKS_TIMEOUT";
+class value20 extends value5 {
+  constructor(value2 = "signature verification failed", value3) {
+    super(value2, value3);
     this.code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
   }
 }
-R.code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
+value20.code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
 WebCryptoUtilitiesSection1 = {
-  JOSEAlgNotAllowed: S,
-  JOSEError: g,
-  JOSENotSupported: y,
-  JWEDecryptionFailed: v,
-  JWEInvalid: x,
-  JWKInvalid: D,
-  JWKSInvalid: b,
-  JWKSMultipleMatchingKeys: I,
-  JWKSNoMatchingKey: T,
-  JWKSTimeout: P,
-  JWSInvalid: k,
-  JWSSignatureVerificationFailed: R,
-  JWTClaimValidationFailed: h,
-  JWTExpired: f,
-  JWTInvalid: w,
+  JOSEAlgNotAllowed: value9,
+  JOSEError: value5,
+  JOSENotSupported: value10,
+  JWEDecryptionFailed: value11,
+  JWEInvalid: value12,
+  JWKInvalid: value15,
+  JWKSInvalid: value16,
+  JWKSMultipleMatchingKeys: value18,
+  JWKSNoMatchingKey: value17,
+  JWKSTimeout: value19,
+  JWSInvalid: value13,
+  JWSSignatureVerificationFailed: value20,
+  JWTClaimValidationFailed: value6,
+  JWTExpired: value8,
+  JWTInvalid: value14,
 };
-function WebCryptoUtilities(e) {
-  let t, r;
-  if ("string" != typeof e)
-    throw new w(
+function WebCryptoUtilities(props) {
+  let callback7Result, object;
+  if ("string" != typeof props)
+    throw new value14(
       "JWTs must use Compact JWS serialization, JWT must be a string",
     );
-  let { 1: o, length } = e.split(".");
+  let { 1: value2, length } = props.split(".");
   if (5 === length)
-    throw new w("Only JWTs using Compact JWS serialization can be decoded");
-  if (3 !== length) throw new w("Invalid JWT");
-  if (!o) throw new w("JWTs must contain a payload");
+    throw new value14(
+      "Only JWTs using Compact JWS serialization can be decoded",
+    );
+  if (3 !== length) throw new value14("Invalid JWT");
+  if (!value2) throw new value14("JWTs must contain a payload");
   try {
-    t = c(o);
+    callback7Result = callback7(value2);
   } catch {
-    throw new w("Failed to base64url decode the payload");
+    throw new value14("Failed to base64url decode the payload");
   }
   try {
-    r = JSON.parse(textDecoder.decode(t));
+    object = JSON.parse(textDecoder.decode(callback7Result));
   } catch {
-    throw new w("Failed to parse the decoded payload as JSON");
+    throw new value14("Failed to parse the decoded payload as JSON");
   }
-  if (!m(r)) throw new w("Invalid JWT Claims Set");
-  return r;
+  if (!callback8(object)) throw new value14("Invalid JWT Claims Set");
+  return object;
 }
 export {
   WebCryptoUtilitiesSection1,

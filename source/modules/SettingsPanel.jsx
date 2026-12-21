@@ -134,7 +134,7 @@ import "./SettingsPanelParts/SettingsDisplayStreamToggleView.jsx";
 import "./SettingsPanelParts/SettingsNavigation.jsx";
 import "./SettingsPanelParts/StorageStatsReportToggleButtonView.jsx";
 var ReactHotToast = ReactHotToastImport;
-function eO(e) {
+function SettingsPanelIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -152,13 +152,13 @@ function eO(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 function DocumentSpeakerIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
@@ -167,7 +167,7 @@ function DocumentSpeakerIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -214,18 +214,16 @@ function DocumentSpeakerIcon({
     </svg>
   );
 }
-var eR = LinguiCore;
+var LinguiCoreAlias = LinguiCore;
 var DateFns = DateFnsImport;
 function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
   return (
     <div className="my-4">
-      <h3 className="text-xl font-bold">
+      <SectionHeading>
         <LinguiReact.O id="-Lpf4M" />
-      </h3>
-      <button
-        data-element-id="settings-archived-chats-view-button"
+      </SectionHeading>
+      <SettingsArchivedChatsViewButton
         type="button"
-        className="mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
         onClick={onViewArchivedChats}
       >
         <ArchiveIcon
@@ -235,100 +233,102 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
         <span>
           <LinguiReact.O id="f9_4E5" />
         </span>
-      </button>
+      </SettingsArchivedChatsViewButton>
     </div>
   );
 }
 class ZipBatchWriter {
-  constructor(e = {}) {
+  constructor(value = {}) {
     this.zip = new Jszip.default();
     this.pendingFiles = [];
     this.fileCount = 0;
-    this.batchSize = e.batchSize || 10;
-    this.filename = e.filename || `download_${Date.now()}.zip`;
+    this.batchSize = value.batchSize || 10;
+    this.filename = value.filename || `download_${Date.now()}.zip`;
     this.metadata = {};
-    this.includeMetadata = false !== e.includeMetadata;
+    this.includeMetadata = false !== value.includeMetadata;
   }
-  queueFile(e, t, s = {}) {
-    "string" != typeof t || e.includes(".") || (e = `${e}.txt`);
+  queueFile(value, text, value2 = {}) {
+    "string" != typeof text || value.includes(".") || (value = `${value}.txt`);
     this.pendingFiles.push({
-      path: e,
-      contentProvider: t,
-      options: s,
+      path: value,
+      contentProvider: text,
+      options: value2,
     });
     return this;
   }
   async _processBatch() {
-    let e = this.pendingFiles.splice(0, this.batchSize);
-    for (let t of e)
+    let items = this.pendingFiles.splice(0, this.batchSize);
+    for (let item of items)
       try {
-        let e =
-          "function" == typeof t.contentProvider
-            ? await t.contentProvider()
-            : t.contentProvider;
-        if (null == e) continue;
-        let s = t.options.mimeType || "application/octet-stream";
-        e instanceof Blob && (s = e.type || s);
-        let a = null;
-        e instanceof File && (a = e.lastModified);
-        this.metadata[t.path] = {
-          type: s,
-          size: e.size || ("string" == typeof e ? e.length : 0),
-          lastModified: a || Date.now(),
+        let text =
+          "function" == typeof item.contentProvider
+            ? await item.contentProvider()
+            : item.contentProvider;
+        if (null == text) continue;
+        let mimeType = item.options.mimeType || "application/octet-stream";
+        text instanceof Blob && (mimeType = text.type || mimeType);
+        let value = null;
+        text instanceof File && (value = text.lastModified);
+        this.metadata[item.path] = {
+          type: mimeType,
+          size: text.size || ("string" == typeof text ? text.length : 0),
+          lastModified: value || Date.now(),
         };
-        let l = t.path.split("/"),
-          i = l.pop(),
-          n = this.zip;
-        for (let e of l) e && (n = n.folder(e));
-        let r = {
-          compression: t.options.compression || "DEFLATE",
+        let parts = item.path.split("/"),
+          last = parts.pop(),
+          zip = this.zip;
+        for (let part of parts) part && (zip = zip.folder(part));
+        let options = {
+          compression: item.options.compression || "DEFLATE",
           compressionOptions: {
-            level: t.options.compressionLevel || 1,
+            level: item.options.compressionLevel || 1,
           },
         };
-        if ("string" == typeof e) {
-          r.binary = false;
-          t.options.compressionLevel || (r.compressionOptions.level = 6);
-          this.metadata[t.path].type = t.options.mimeType || "text/plain";
+        if ("string" == typeof text) {
+          options.binary = false;
+          item.options.compressionLevel ||
+            (options.compressionOptions.level = 6);
+          this.metadata[item.path].type = item.options.mimeType || "text/plain";
         } else if (
-          "object" != typeof e ||
-          e instanceof Blob ||
-          e instanceof ArrayBuffer
+          "object" != typeof text ||
+          text instanceof Blob ||
+          text instanceof ArrayBuffer
         ) {
-          if (e instanceof Blob) {
-            r.binary = true;
-            this._isCompressedType(s) && (r.compression = "STORE");
-          } else if (e instanceof ArrayBuffer || e instanceof Uint8Array)
-            r.binary = true;
+          if (text instanceof Blob) {
+            options.binary = true;
+            this._isCompressedType(mimeType) && (options.compression = "STORE");
+          } else if (text instanceof ArrayBuffer || text instanceof Uint8Array)
+            options.binary = true;
           else {
-            e = String(e);
-            r.binary = false;
-            this.metadata[t.path].type = "text/plain";
+            text = String(text);
+            options.binary = false;
+            this.metadata[item.path].type = "text/plain";
           }
         } else {
-          e = JSON.stringify(e, null, 2);
-          r.binary = false;
-          t.options.compressionLevel || (r.compressionOptions.level = 6);
-          this.metadata[t.path].type = "application/json";
+          text = JSON.stringify(text, null, 2);
+          options.binary = false;
+          item.options.compressionLevel ||
+            (options.compressionOptions.level = 6);
+          this.metadata[item.path].type = "application/json";
         }
-        n.file(i, e, r);
+        zip.file(last, text, options);
         this.fileCount++;
       } catch (error) {
-        console.error(`Error processing file ${t.path}:`, error);
+        console.error(`Error processing file ${item.path}:`, error);
       }
-    return e.length;
+    return items.length;
   }
-  async generateZipStreaming(e) {
-    let t = this.pendingFiles.length,
-      s = 0;
+  async generateZipStreaming(callback) {
+    let length = this.pendingFiles.length,
+      number = 0;
     for (; this.pendingFiles.length > 0; ) {
-      s += await this._processBatch();
-      e &&
-        e({
+      number += await this._processBatch();
+      callback &&
+        callback({
           phase: "processing",
-          processed: s,
-          total: t,
-          percentage: Math.round((s / t) * 100),
+          processed: number,
+          total: length,
+          percentage: Math.round((number / length) * 100),
         });
     }
     this.includeMetadata &&
@@ -339,8 +339,8 @@ class ZipBatchWriter {
           level: 6,
         },
       });
-    e &&
-      e({
+    callback &&
+      callback({
         phase: "generating",
         percentage: 0,
       });
@@ -353,27 +353,27 @@ class ZipBatchWriter {
         },
         streamFiles: true,
       },
-      (t) => {
-        e &&
-          e({
+      (value) => {
+        callback &&
+          callback({
             phase: "generating",
-            percentage: Math.round(t.percent),
+            percentage: Math.round(value.percent),
           });
       },
     );
   }
   async download({ filename, onProgress }) {
-    let s = await this.generateZipStreaming(onProgress),
-      a = URL.createObjectURL(s),
-      l = document.createElement("a");
-    l.href = a;
-    l.download = filename || this.filename;
-    document.body.appendChild(l);
-    l.click();
-    document.body.removeChild(l);
-    setTimeout(() => URL.revokeObjectURL(a), 1e3);
+    let blob = await this.generateZipStreaming(onProgress),
+      objectUrl = URL.createObjectURL(blob),
+      element = document.createElement("a");
+    element.href = objectUrl;
+    element.download = filename || this.filename;
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1e3);
   }
-  _isCompressedType(e) {
+  _isCompressedType(value) {
     return [
       "image/jpeg",
       "image/png",
@@ -384,7 +384,7 @@ class ZipBatchWriter {
       "audio/mpeg",
       "application/zip",
       "application/pdf",
-    ].includes(e);
+    ].includes(value);
   }
   getMetadata() {
     return {
@@ -394,7 +394,7 @@ class ZipBatchWriter {
 }
 var PresignedResourceFetchApi = PresignedResourceFetchApiImport;
 var ChatStorageSection8 = ChatStorageSection8Import;
-let e7 = {
+let message_nDSZq = {
   id: "_nDSZq",
 };
 let DELETE_ALL_CONFIRM_TEXT = "delete all";
@@ -530,81 +530,83 @@ let exportSectionDataGroups = [
     data: ["customModels"],
   },
 ];
-let collectBlobEntries = async (e) => {
-  let t = new Map(),
-    s = ({ blobID, metadata, sync, path: path2 }) => {
-      let i = t.get(blobID);
-      if (i) {
-        i.metadata = i.metadata || metadata;
-        i.sync = i.sync?.url ? i.sync : sync;
-        i.blobPaths.push(path2);
+let collectBlobEntries = async (value) => {
+  let map = new Map(),
+    callback = ({ blobID, metadata, sync, path: path2 }) => {
+      let value2 = map.get(blobID);
+      if (value2) {
+        value2.metadata = value2.metadata || metadata;
+        value2.sync = value2.sync?.url ? value2.sync : sync;
+        value2.blobPaths.push(path2);
         return;
       }
-      let n = {
+      let options = {
         localBlobID: uuidv4(),
         metadata,
         sync,
         blobPaths: [path2],
       };
-      t.set(blobID, n);
+      map.set(blobID, options);
     };
-  Array.isArray(e.chats) &&
-    e.chats.forEach((e, t) => {
-      collectSyncedBlobs(e).forEach((e) => {
-        let blobID = e.blobID;
-        s({
+  Array.isArray(value.chats) &&
+    value.chats.forEach((chat, index) => {
+      collectSyncedBlobs(chat).forEach((item) => {
+        let blobID = item.blobID;
+        callback({
           blobID,
-          metadata: e.metadata,
+          metadata: item.metadata,
           sync: {
             blobID,
-            url: e.url,
-            at: e.syncedAt,
+            url: item.url,
+            at: item.syncedAt,
           },
-          path: ["chats", t, ...e.path],
+          path: ["chats", index, ...item.path],
         });
       });
     });
-  Array.isArray(e.userCharacters) &&
-    e.userCharacters.forEach((e, t) => {
-      (e.trainingFiles || []).forEach((e, a) => {
-        e?.sync?.blobID &&
-          s({
-            blobID: e.sync.blobID,
-            metadata: e.metadata,
-            sync: e.sync,
-            path: ["userCharacters", t, "trainingFiles", a],
+  Array.isArray(value.userCharacters) &&
+    value.userCharacters.forEach((userCharacter, index) => {
+      (userCharacter.trainingFiles || []).forEach((item, index2) => {
+        item?.sync?.blobID &&
+          callback({
+            blobID: item.sync.blobID,
+            metadata: item.metadata,
+            sync: item.sync,
+            path: ["userCharacters", index, "trainingFiles", index2],
           });
       });
     });
-  Array.isArray(e.folders) &&
-    e.folders.forEach((e, t) => {
-      (e.settings?.files || []).forEach((e, a) => {
-        e?.sync?.blobID &&
-          s({
-            blobID: e.sync.blobID,
-            metadata: e.metadata,
-            sync: e.sync,
-            path: ["folders", t, "settings", "files", a],
+  Array.isArray(value.folders) &&
+    value.folders.forEach((folder, index) => {
+      (folder.settings?.files || []).forEach((item, index2) => {
+        item?.sync?.blobID &&
+          callback({
+            blobID: item.sync.blobID,
+            metadata: item.metadata,
+            sync: item.sync,
+            path: ["folders", index, "settings", "files", index2],
           });
       });
     });
-  let a = Array.from(t.values())
-      .map((e) => e.sync)
+  let filtered = Array.from(map.values())
+      .map((item) => item.sync)
       .filter(
-        (e) => e?.url && new URL(e.url).origin !== window.location.origin,
+        (item) =>
+          item?.url && new URL(item.url).origin !== window.location.origin,
       ),
-    l = new Map();
-  (await getBlobPresignTokens(a)).forEach((e) => {
-    l.set(e.blobID, e.url);
+    map2 = new Map();
+  (await getBlobPresignTokens(filtered)).forEach((item) => {
+    map2.set(item.blobID, item.url);
   });
-  return Array.from(t.values()).map((e) => ({
-    ...e,
+  return Array.from(map.values()).map((item) => ({
+    ...item,
     sync: {
-      ...e.sync,
+      ...item.sync,
       url:
-        e.sync?.url && new URL(e.sync.url).origin === window.location.origin
-          ? e.sync.url
-          : l.get(e.sync?.blobID),
+        item.sync?.url &&
+        new URL(item.sync.url).origin === window.location.origin
+          ? item.sync.url
+          : map2.get(item.sync?.blobID),
     },
   }));
 };
@@ -639,7 +641,7 @@ let KEYBOARD_SHORTCUT_LETTERS = [
   "Z",
 ];
 import "./SettingsPanelParts/SettingsShortcutsKeySelectView.jsx";
-let tS = {
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 var UsageLimitUtilitiesSection1 = UsageLimitUtilitiesSection1Import;
@@ -650,6 +652,8 @@ import "./SettingsPanelParts/EntityRuleView.jsx";
 import "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
 import "./SettingsPanelParts/UserIDView.jsx";
 import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
+import { SectionHeading } from "./components/text/Headings.jsx";
+import { SettingsArchivedChatsViewButton } from "./components/buttons/SettingsArchivedChatsViewButton.jsx";
 function SettingsPanel({
   hostConfig,
   onStartChangeApparanceSettings,
@@ -725,7 +729,7 @@ export {
   useCustomNumberMessagesToLoad,
   useEnableFloatingToolbar,
   useFloatingToolbarPosition,
-  eR,
+  LinguiCoreAlias,
   useFolderList,
   useKeyboardShortcuts,
   useDefaultModel,
@@ -747,7 +751,7 @@ export {
   usePromptSettings,
   useUserInstalledModelIDs,
   useExportSelections,
-  e7,
+  message_nDSZq,
   exportSectionOptions,
   exportSectionDataGroups,
   DateFns,
@@ -761,8 +765,8 @@ export {
   KEYBOARD_SHORTCUT_LETTERS,
   UsageLimitUtilitiesSection1,
   adminTableHeaderClasses,
-  tS,
+  messageFWsBTs,
   ReactHotToast,
   DocumentSpeakerIcon,
-  eO,
+  SettingsPanelIcon,
 };

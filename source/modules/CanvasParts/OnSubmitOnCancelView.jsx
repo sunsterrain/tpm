@@ -4,31 +4,31 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
-  let [i, l] = React.useState(""),
+  let [value, setValue] = React.useState(""),
     [lexicalComposerContext] = useLexicalComposerContext(),
     inputRef = React.useRef(null);
   React.useEffect(() => {
     inputRef.current?.focus();
-    return markSelection(lexicalComposerContext, (e) => {
-      e.forEach((e) => {
-        e.style.zIndex = 1;
-        e.classList.add("fake-highlight");
+    return markSelection(lexicalComposerContext, (items) => {
+      items.forEach((item) => {
+        item.style.zIndex = 1;
+        item.classList.add("fake-highlight");
       });
     });
   }, [lexicalComposerContext]);
   return (
     <form
-      onSubmit={(t) => {
-        t.preventDefault();
-        onSubmit(i);
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit(value);
       }}
       className="flex h-9 w-full min-w-0 gap-2"
     >
       <input
         ref={inputRef}
-        value={i}
+        value={value}
         type="text"
-        onChange={(e) => l(e.target.value)}
+        onChange={(event) => setValue(event.target.value)}
         className={joinClassNames(
           "relative p-0 px-2 block min-w-0 flex-1 rounded-md border-0 text-gray-900 placeholder:text-gray-400 resize-none bg-transparent dark:text-white main-chat-input focus:ring-0",
         )}

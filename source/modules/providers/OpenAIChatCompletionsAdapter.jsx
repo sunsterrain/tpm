@@ -11,21 +11,21 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import "../state/ApplicationConstants.jsx";
 import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
 import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "../attachments/AttachmentContentBuilders.jsx";
-let omitAnimatedGifImage = (o) => {
-  if (!["tm_image_file", "image_url"].includes(o.type)) return null;
-  let s = o.metadata || {},
-    l = s.type?.split(";")[0].trim().toLowerCase(),
-    u = o.image_url?.url || o.sync?.url || s.base64;
-  return "image/gif" === l ||
-    "gif" === getFileExtension(s.name) ||
-    ("string" == typeof u &&
-      (/^data:image\/gif[;,]/i.test(u) || /\.gif(?:[?#]|$)/i.test(u)))
+let omitAnimatedGifImage = (value) => {
+  if (!["tm_image_file", "image_url"].includes(value.type)) return null;
+  let metadata = value.metadata || {},
+    lowerCased = metadata.type?.split(";")[0].trim().toLowerCase(),
+    url = value.image_url?.url || value.sync?.url || metadata.base64;
+  return "image/gif" === lowerCased ||
+    "gif" === getFileExtension(metadata.name) ||
+    ("string" == typeof url &&
+      (/^data:image\/gif[;,]/i.test(url) || /\.gif(?:[?#]|$)/i.test(url)))
     ? {
         type: "text",
         text: `${formatAttachmentDescription({
-          ...o,
+          ...value,
           metadata: {
-            ...s,
+            ...metadata,
             type: "image/gif",
           },
         })}
@@ -66,34 +66,37 @@ import "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController2.jsx";
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
-let getToolNames = (o = []) =>
-  o
-    .map((o) => ("string" == typeof o ? o : o?.name ? o.name : null))
+let getToolNames = (items = []) =>
+  items
+    .map((item) =>
+      "string" == typeof item ? item : item?.name ? item.name : null,
+    )
     .filter(Boolean);
-let mergeByName = (...o) => {
-  let s = new Map();
-  o.flat()
-    .filter((o) => "object" == typeof o && null !== o)
-    .forEach((o) => {
-      s.set(o.name, o);
+let mergeByName = (...args) => {
+  let map = new Map();
+  args
+    .flat()
+    .filter((item) => "object" == typeof item && null !== item)
+    .forEach((item) => {
+      map.set(item.name, item);
     });
-  return Array.from(s.values());
+  return Array.from(map.values());
 };
 import { handleBodyModelParameters } from "./OpenAIChatCompletionsAdapterParts/handleBodyModelParameters.jsx";
-const pickAllowedParameters = (o = {}, s) => {
-  let l = {},
-    u = getToolNames(s);
-  Object.keys(o).forEach((s) => {
-    u.includes(s) && (l[s] = o[s]);
+const pickAllowedParameters = (record = {}, value) => {
+  let result = {},
+    toolNames = getToolNames(value);
+  Object.keys(record).forEach((item) => {
+    toolNames.includes(item) && (result[item] = record[item]);
   });
-  return l;
+  return result;
 };
-function OpenAIChatCompletionsAdapter(o) {
-  return o?.isEnforceDefaultModel && o?.isEnforceModelParameters
-    ? o?.modelParameters
+function OpenAIChatCompletionsAdapter(props) {
+  return props?.isEnforceDefaultModel && props?.isEnforceModelParameters
+    ? props?.modelParameters
     : null;
 }
-let P = {
+let options = {
   "openai-response-api": {
     PROVIDER_WEB_SEARCH: [
       {
@@ -153,12 +156,16 @@ let resolveProviderTools = ({
   apiType,
 }) =>
   Array.isArray(providerTools)
-    ? providerTools.flatMap((o) => {
-        let u = providerToolDefinitions?.find((s) => s.name === o);
-        return u?.definition ? u.definition : P[apiType]?.[o] || [];
+    ? providerTools.flatMap((providerTool) => {
+        let found = providerToolDefinitions?.find(
+          (value) => value.name === providerTool,
+        );
+        return found?.definition
+          ? found.definition
+          : options[apiType]?.[providerTool] || [];
       })
     : [];
-const hasProviderTools = (o) => !!P[o];
+const hasProviderTools = (value) => !!options[value];
 let openAIChatNetworkErrorMessage =
   "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
 let openAIChatParameterDefinitions = [
@@ -194,53 +201,53 @@ let openAIChatParameterDefinitions = [
     options: ["low", "medium", "high"],
   },
 ];
-function mergeImagesIntoContent(o) {
-  let s;
-  if (!o || !o.images || !o.images?.length) return o;
-  let images = o.images,
-    content = o.content;
+function mergeImagesIntoContent(value) {
+  let items;
+  if (!value || !value.images || !value.images?.length) return value;
+  let images = value.images,
+    content = value.content;
   if ("string" == typeof content) {
-    let o = content.trim();
-    s = o
+    let trimmed = content.trim();
+    items = trimmed
       ? [
           {
             type: "text",
-            text: o,
+            text: trimmed,
           },
         ]
       : [];
-  } else s = Array.isArray(content) ? [...content] : [];
-  for (let o of images)
-    if ("image_url" === o.type && o.image_url?.url) {
-      let l = o.image_url.url,
-        u = "image/png";
-      if (l.startsWith("data:"))
+  } else items = Array.isArray(content) ? [...content] : [];
+  for (let image of images)
+    if ("image_url" === image.type && image.image_url?.url) {
+      let url = image.image_url.url,
+        text = "image/png";
+      if (url.startsWith("data:"))
         try {
-          let { mimeType } = Base64DataUrlParser(l);
-          u = mimeType;
+          let { mimeType } = Base64DataUrlParser(url);
+          text = mimeType;
         } catch (error) {}
-      s.push({
+      items.push({
         id: uuidv4(),
         type: "tm_image_file",
         metadata: {
-          type: u,
-          base64: l,
+          type: text,
+          base64: url,
         },
       });
     }
-  o.content = s;
-  delete o.images;
-  return o;
+  value.content = items;
+  delete value.images;
+  return value;
 }
-function formatProviderError(o) {
-  let s = o?.message || "",
-    l = o?.metadata?.provider_name,
-    u = o?.metadata?.raw;
-  if (!u) return s;
-  let c = "string" == typeof u ? u : JSON.stringify(u),
-    d = c.length > 1e3 ? c.slice(0, 1e3) + "…" : c,
-    p = l ? `${l}: ${d}` : d;
-  return s ? `${s} (${p})` : p;
+function formatProviderError(value) {
+  let message = value?.message || "",
+    provider_name = value?.metadata?.provider_name,
+    raw = value?.metadata?.raw;
+  if (!raw) return message;
+  let value2 = "string" == typeof raw ? raw : JSON.stringify(raw),
+    text = value2.length > 1e3 ? value2.slice(0, 1e3) + "…" : value2,
+    text2 = provider_name ? `${provider_name}: ${text}` : text;
+  return message ? `${message} (${text2})` : text2;
 }
 import { requestOpenAICompletion } from "./OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx";
 export {

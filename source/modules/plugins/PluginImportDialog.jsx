@@ -17,31 +17,39 @@ import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
 import { InstalledPluginsHook } from "./InstalledPluginsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.jsx";
+import { BlueLink } from "../components/links/Links.jsx";
+import {
+  DangerButtonLarge,
+  PrimaryButtonLarge,
+} from "../components/buttons/PrimaryButtons.jsx";
 ReactHotToastImport;
 LocalStateApiImport;
-let p = {
+let message2sahWU = {
   id: "2sahWU",
 };
 function PluginImportDialog({
   open,
   setOpen,
-  id: f,
+  id: id,
   chatPlugins = [],
   onImport,
 }) {
-  let [b, j] = React.useState(false),
-    [v, y] = React.useState(null),
-    [w, k] = React.useState(null),
+  let [isDisabled, setIsDisabled] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [state2, setState2] = React.useState(null),
     _ = (0, NextRouter.useRouter)(),
-    [N, S] = InstalledPluginsHook(null),
+    [value, callback] = InstalledPluginsHook(null),
     { i18n } = useLingui(),
-    O = useChatRuntimeContext(),
-    I = React.useMemo(() => [...chatPlugins, ...(N || [])], [chatPlugins, N]);
+    chatRuntimeContext = useChatRuntimeContext(),
+    items = React.useMemo(
+      () => [...chatPlugins, ...(value || [])],
+      [chatPlugins, value],
+    );
   React.useEffect(() => {
     if (open) {
-      if (f) T(f);
+      if (id) callback2(id);
       else {
-        T(_?.query?.import_plugin);
+        callback2(_?.query?.import_plugin);
         _.replace(
           {
             pathname: "/",
@@ -52,38 +60,36 @@ function PluginImportDialog({
           },
         );
       }
-    } else y(null);
-  }, [open, f]);
-  let P = React.useMemo(
-      () => !!v && !!I.find((e) => e.id === v.data.id),
-      [v, I],
+    } else setState(null);
+  }, [open, id]);
+  let value2 = React.useMemo(
+      () => !!state && !!items.find((item) => item.id === state.data.id),
+      [state, items],
     ),
-    T = async (e) => {
-      if (e) {
-        j(true);
-        k("");
-        if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(e))
+    callback2 = async (value3) => {
+      if (value3) {
+        setIsDisabled(true);
+        setState2("");
+        if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(value3))
           try {
-            let t = await (0, PluginImportAndValidation.fetchPluginFromGithub)(
-              e,
-              {
-                uuid: uuidv4(),
-              },
-            );
-            y({
-              data: t,
+            let value4 = await (0,
+            PluginImportAndValidation.fetchPluginFromGithub)(value3, {
+              uuid: uuidv4(),
+            });
+            setState({
+              data: value4,
             });
           } catch (error) {
             console.error(error);
-            k(i18n._(p));
+            setState2(i18n._(message2sahWU));
           }
         else {
-          await new Promise((e) => setTimeout(e, 2e3));
+          await new Promise((resolve) => setTimeout(resolve, 2e3));
           try {
-            let t = await fetch(
-              getApiOrigin(O.serverHostConfig?.orgURL) +
+            let response = await fetch(
+              getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
                 "/api/shared_plugins/" +
-                e,
+                value3,
               {
                 headers: {
                   "Content-Type": "application/json",
@@ -91,25 +97,25 @@ function PluginImportDialog({
                 },
               },
             );
-            if (t.status >= 400) {
-              let e = await t.json();
-              k(e.userMessage || i18n._(p));
-              j(false);
+            if (response.status >= 400) {
+              let data = await response.json();
+              setState2(data.userMessage || i18n._(message2sahWU));
+              setIsDisabled(false);
               return;
             }
-            if (!t.ok) {
-              k(i18n._(p));
-              j(false);
+            if (!response.ok) {
+              setState2(i18n._(message2sahWU));
+              setIsDisabled(false);
               return;
             }
-            let s = await t.json();
-            y(s);
+            let data2 = await response.json();
+            setState(data2);
           } catch (error) {
-            k(i18n._(p));
+            setState2(i18n._(message2sahWU));
             console.error(error);
           }
         }
-        j(false);
+        setIsDisabled(false);
       }
     };
   return (
@@ -121,7 +127,7 @@ function PluginImportDialog({
       setOpen={setOpen}
     >
       <div className="p-4">
-        {b ? (
+        {isDisabled ? (
           <h2 className="text-lg text-center my-10 flex items-center justify-center gap-2">
             <LoadingSpinner />
             <span>
@@ -129,16 +135,16 @@ function PluginImportDialog({
             </span>
           </h2>
         ) : null}
-        {w ? (
-          <h2 className="text-lg text-red-500 text-center my-10">{w}</h2>
+        {state2 ? (
+          <h2 className="text-lg text-red-500 text-center my-10">{state2}</h2>
         ) : null}
-        {v ? (
+        {state ? (
           <div className="text-lg text-center">
             <div className="my-4 text-lg text-center">
               <Trans
                 id="zjeHGx"
                 values={{
-                  0: v?.data?.title,
+                  0: state?.data?.title,
                 }}
                 components={{
                   0: <b />,
@@ -146,26 +152,26 @@ function PluginImportDialog({
               />
             </div>
             <div className="mt-4 text-lg text-center">
-              <a
+              <BlueLink
                 data-element-id="plugins-import-source-link"
-                className="text-blue-500 hover:underline"
                 href={
-                  PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(f)
-                    ? v.data?.githubURL
-                    : getApiOrigin(O.serverHostConfig?.orgURL) +
-                      `/plugins/${v?.id}`
+                  PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)
+                    ? state.data?.githubURL
+                    : getApiOrigin(
+                        chatRuntimeContext.serverHostConfig?.orgURL,
+                      ) + `/plugins/${state?.id}`
                 }
                 target="_blank"
               >
                 <Trans id="SZw9tS" />
-              </a>
+              </BlueLink>
             </div>
-            {P && (
+            {value2 && (
               <span className="block mt-2 text-orange-500 text-sm">
                 <Trans
                   id="q1Iujb"
                   values={{
-                    0: v.data.id,
+                    0: state.data.id,
                   }}
                   components={{
                     0: <b />,
@@ -177,18 +183,18 @@ function PluginImportDialog({
               </span>
             )}
             <div className="mt-6 text-center flex items-center justify-center flex-wrap gap-2">
-              <button
+              <PrimaryButtonLarge
                 data-element-id="plugins-import-confirm-button"
                 onClick={() =>
                   void (onImport
                     ? onImport({
-                        ...v.data,
+                        ...state.data,
                         internalPlugin: void 0,
                       })
-                    : S((e = []) => [
-                        ...e.filter((e) => e.id !== v.data.id),
+                    : callback((items2 = []) => [
+                        ...items2.filter((item) => item.id !== state.data.id),
                         {
-                          ...v.data,
+                          ...state.data,
                           uuid: uuidv4(),
                           syncedAt: null,
                           createdAt: new Date(),
@@ -197,19 +203,17 @@ function PluginImportDialog({
                       ]),
                   setOpen(false))
                 }
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
-                disabled={b}
+                disabled={isDisabled}
               >
-                {P ? <Trans id="2iY5s_" /> : <Trans id="T_YuOx" />}
-              </button>
-              <button
+                {value2 ? <Trans id="2iY5s_" /> : <Trans id="T_YuOx" />}
+              </PrimaryButtonLarge>
+              <DangerButtonLarge
                 data-element-id="plugins-import-cancel-button"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
-                disabled={b}
+                disabled={isDisabled}
               >
                 <Trans id="dEgA5A" />
-              </button>
+              </DangerButtonLarge>
             </div>
           </div>
         ) : null}

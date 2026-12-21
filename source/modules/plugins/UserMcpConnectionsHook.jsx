@@ -2,27 +2,28 @@ import * as React from "react";
 import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
 LocalStateApiImport;
-const UserMcpConnectionsHook = (e = []) => {
-  let [i, n] = React.useState(e),
-    [s, o] = React.useState(false);
+const UserMcpConnectionsHook = (value = []) => {
+  let [state, setState] = React.useState(value),
+    [flag, setFlag] = React.useState(false);
   React.useEffect(() => {
-    let e = async () => {
-      n((await getAppStorage().get("TM_useUserMCPConnections")) || []);
-      o(true);
+    let callback = async () => {
+      setState((await getAppStorage().get("TM_useUserMCPConnections")) || []);
+      setFlag(true);
     };
-    e();
-    window.addEventListener("update-user-mcp-connections", e);
+    callback();
+    window.addEventListener("update-user-mcp-connections", callback);
     return () => {
-      window.removeEventListener("update-user-mcp-connections", e);
+      window.removeEventListener("update-user-mcp-connections", callback);
     };
   }, []);
   return [
-    i,
-    React.useCallback(async (e) => {
-      let t = (await getAppStorage().get("TM_useUserMCPConnections")) || [],
-        i = "function" == typeof e ? e(t) : e;
-      n(i);
-      await getAppStorage().set("TM_useUserMCPConnections", i);
+    state,
+    React.useCallback(async (callback) => {
+      let value2 =
+          (await getAppStorage().get("TM_useUserMCPConnections")) || [],
+        state2 = "function" == typeof callback ? callback(value2) : callback;
+      setState(state2);
+      await getAppStorage().set("TM_useUserMCPConnections", state2);
       window.dispatchEvent(new Event("update-user-mcp-connections"));
       window.dispatchEvent(
         new CustomEvent("async-storage-updated", {
@@ -32,7 +33,7 @@ const UserMcpConnectionsHook = (e = []) => {
         }),
       );
     }, []),
-    s,
+    flag,
     React.useCallback(
       async () => (await getAppStorage().get("TM_useUserMCPConnections")) || [],
       [],

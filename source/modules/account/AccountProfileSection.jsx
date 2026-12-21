@@ -14,88 +14,94 @@ import {
   ERROR_NOTICE_CLASS,
   FIELD_LABEL_CLASS,
 } from "../ui/AccountFormStyles.jsx";
-let m = {
+import { AccountProfileForm } from "../components/forms/AccountProfileForm.jsx";
+let messageE4hqYD = {
   id: "E4hqYD",
 };
-let h = ["firstName", "lastName", "aboutMe"];
-let f = (e) => ({
-  firstName: e?.firstName || "",
-  lastName: e?.lastName || "",
-  aboutMe: e?.aboutMe || "",
+let items = ["firstName", "lastName", "aboutMe"];
+let callback = (value) => ({
+  firstName: value?.firstName || "",
+  lastName: value?.lastName || "",
+  aboutMe: value?.aboutMe || "",
 });
 function AccountProfileSection() {
-  let { i18n, _: p } = useLingui(),
+  let { i18n, _: _10 } = useLingui(),
     { user, loadUser } = useHostedUser(),
-    [j, v] = React.useState(() => f(user?.profile)),
-    [y, w] = React.useState(false),
-    [k, N] = React.useState(null),
-    [C, O] = React.useState(false),
-    S = f(user?.profile),
-    _ = h.some((e) => j[e] !== S[e]),
-    L = !!j.firstName.trim() && !!j.lastName.trim(),
-    [A, E] = React.useState(false),
-    [R, T] = React.useState(false),
-    I = async () => {
-      E(false);
-      (await loadUser()) || E(true);
+    [state, setState] = React.useState(() => callback(user?.profile)),
+    [flag, setFlag] = React.useState(false),
+    [state2, setState2] = React.useState(null),
+    [flag2, setFlag2] = React.useState(false),
+    state3 = callback(user?.profile),
+    _ = items.some((item) => state[item] !== state3[item]),
+    isMissing = !!state.firstName.trim() && !!state.lastName.trim(),
+    [flag3, setFlag3] = React.useState(false),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    callback2 = async () => {
+      setFlag3(false);
+      (await loadUser()) || setFlag3(true);
     },
-    P = async () => {
-      T(true);
-      await I();
-      T(false);
+    handleClick = async () => {
+      setIsDisabled(true);
+      await callback2();
+      setIsDisabled(false);
     };
   React.useEffect(() => {
-    user || I();
+    user || callback2();
   }, []);
-  let B = !!user,
-    H = y || !B,
-    M = React.useRef(S);
+  let isMissing2 = !!user,
+    isDisabled2 = flag || !isMissing2,
+    ref = React.useRef(state3);
   React.useEffect(() => {
-    let e = M.current,
-      t = f(user?.profile);
-    M.current = t;
-    user && v((s) => (h.some((t) => s[t] !== e[t]) ? s : t));
+    let current = ref.current,
+      callbackResult = callback(user?.profile);
+    ref.current = callbackResult;
+    user &&
+      setState((previousState) =>
+        items.some((item) => previousState[item] !== current[item])
+          ? previousState
+          : callbackResult,
+      );
   }, [user, user?.profile]);
-  let D = (e) => {
-      v((t) => ({
-        ...t,
-        [e.target.name]: e.target.value,
+  let handleChange = (event) => {
+      setState((previousState) => ({
+        ...previousState,
+        [event.target.name]: event.target.value,
       }));
     },
-    U = async (t) => {
-      t.preventDefault();
-      if (_ && !H) {
-        if (!L) return void O(true);
-        O(false);
-        w(true);
-        N(null);
+    handleSubmit = async (event) => {
+      event.preventDefault();
+      if (_ && !isDisabled2) {
+        if (!isMissing) return void setFlag2(true);
+        setFlag2(false);
+        setFlag(true);
+        setState2(null);
         try {
-          let t = await fetch("/api/hosted-users/users/self", {
+          let response = await fetch("/api/hosted-users/users/self", {
             headers: {
               "Content-Type": "application/json",
             },
             method: "PUT",
             body: JSON.stringify({
               ...(user?.profile || {}),
-              ...j,
+              ...state,
             }),
           });
-          if (t.status >= 400) {
-            let s = await t.json().catch(() => null);
-            N(s?.userMessage || i18n._(m));
+          if (response.status >= 400) {
+            let value = await response.json().catch(() => null);
+            setState2(value?.userMessage || i18n._(messageE4hqYD));
             return;
           }
           await loadUser();
           toast.success(
-            p({
+            _10({
               id: "HwT181",
             }),
           );
         } catch (error) {
           console.error("Error on saving account information", error);
-          N(i18n._(m));
+          setState2(i18n._(messageE4hqYD));
         } finally {
-          w(false);
+          setFlag(false);
         }
       }
     };
@@ -107,7 +113,7 @@ function AccountProfileSection() {
       <h3 id="account-profile-title" className={FIELD_TITLE_CLASS}>
         <Trans id="vERlcd" />
       </h3>
-      {!user && A ? (
+      {!user && flag3 ? (
         <div
           role="alert"
           className={joinClassNames(
@@ -125,20 +131,16 @@ function AccountProfileSection() {
               className="mt-2"
               size="compact"
               theme="light-slate"
-              disabled={R}
-              onClick={P}
+              disabled={isDisabled}
+              onClick={handleClick}
             >
-              {R ? <LoadingSpinner /> : null}
+              {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="KDw4GX" />
             </ThemedButton>
           </div>
         </div>
       ) : null}
-      <form
-        data-element-id="account-profile-form"
-        className="mt-3 flex flex-col gap-5"
-        onSubmit={U}
-      >
+      <AccountProfileForm onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-2">
             <span className={FIELD_LABEL_CLASS}>
@@ -156,17 +158,17 @@ function AccountProfileSection() {
               name="firstName"
               autoComplete="given-name"
               aria-required="true"
-              aria-invalid={C && !j.firstName.trim()}
+              aria-invalid={flag2 && !state.firstName.trim()}
               aria-describedby={
-                C && !j.firstName.trim()
+                flag2 && !state.firstName.trim()
                   ? "account-profile-first-name-error"
                   : void 0
               }
-              value={j.firstName}
-              onChange={D}
-              disabled={H}
+              value={state.firstName}
+              onChange={handleChange}
+              disabled={isDisabled2}
             />
-            {C && !j.firstName.trim() ? (
+            {flag2 && !state.firstName.trim() ? (
               <span
                 id="account-profile-first-name-error"
                 role="alert"
@@ -192,17 +194,17 @@ function AccountProfileSection() {
               name="lastName"
               autoComplete="family-name"
               aria-required="true"
-              aria-invalid={C && !j.lastName.trim()}
+              aria-invalid={flag2 && !state.lastName.trim()}
               aria-describedby={
-                C && !j.lastName.trim()
+                flag2 && !state.lastName.trim()
                   ? "account-profile-last-name-error"
                   : void 0
               }
-              value={j.lastName}
-              onChange={D}
-              disabled={H}
+              value={state.lastName}
+              onChange={handleChange}
+              disabled={isDisabled2}
             />
-            {C && !j.lastName.trim() ? (
+            {flag2 && !state.lastName.trim() ? (
               <span
                 id="account-profile-last-name-error"
                 role="alert"
@@ -222,17 +224,17 @@ function AccountProfileSection() {
             name="aboutMe"
             rows={2}
             className="py-2.5"
-            placeholder={p({
+            placeholder={_10({
               id: "OkNqiK",
             })}
-            value={j.aboutMe}
-            onChange={D}
-            disabled={H}
+            value={state.aboutMe}
+            onChange={handleChange}
+            disabled={isDisabled2}
           />
         </label>
-        {k ? (
+        {state2 ? (
           <div role="alert" className={ERROR_NOTICE_CLASS}>
-            {k}
+            {state2}
           </div>
         ) : null}
         <div className="flex flex-wrap justify-end gap-2">
@@ -240,11 +242,11 @@ function AccountProfileSection() {
             <ThemedButton
               data-element-id="account-profile-discard-button"
               theme="light-slate"
-              disabled={H}
+              disabled={isDisabled2}
               onClick={() => {
-                N(null);
-                O(false);
-                v(S);
+                setState2(null);
+                setFlag2(false);
+                setState(state3);
               }}
             >
               <Trans id="3EbjfR" />
@@ -253,13 +255,13 @@ function AccountProfileSection() {
           <ThemedButton
             data-element-id="account-profile-save-button"
             type="submit"
-            disabled={y || !_}
+            disabled={flag || !_}
           >
-            {y ? <LoadingSpinner /> : null}
+            {flag ? <LoadingSpinner /> : null}
             <Trans id="j2PX0f" />
           </ThemedButton>
         </div>
-      </form>
+      </AccountProfileForm>
     </section>
   );
 }

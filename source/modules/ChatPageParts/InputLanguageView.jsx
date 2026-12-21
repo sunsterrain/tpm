@@ -4,13 +4,17 @@ import { Highlight } from "../ChatPage.jsx";
 import { ImageContentBlock } from "../chat/ImageContentBlock.jsx";
 import { Trans } from "@lingui/react";
 export function InputLanguageView({ input: input2, language }) {
-  let s = "python" === language ? input2.packages : input2.libraries,
-    a = Array.isArray(s) ? s.filter((e) => "string" == typeof e) : [],
-    n = Array.isArray(input2.attachmentIDs)
-      ? input2.attachmentIDs.filter((e) => "string" == typeof e)
+  let value = "python" === language ? input2.packages : input2.libraries,
+    items = Array.isArray(value)
+      ? value.filter((item) => "string" == typeof item)
       : [],
-    i = `${String(input2.code.split("\n").length).length + 2}ch`,
-    r = "text-gray-500 dark:text-gray-400";
+    items2 = Array.isArray(input2.attachmentIDs)
+      ? input2.attachmentIDs.filter(
+          (attachmentID) => "string" == typeof attachmentID,
+        )
+      : [],
+    text = `${String(input2.code.split("\n").length).length + 2}ch`,
+    text2 = "text-gray-500 dark:text-gray-400";
   return (
     <div className="min-w-0">
       <div className="space-y-3 px-4 py-3 text-xs">
@@ -21,21 +25,25 @@ export function InputLanguageView({ input: input2, language }) {
           </p>
         ) : null}
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2">
-          {n.length ? (
+          {items2.length ? (
             <ReactJsxRuntime.Fragment>
-              <dt className={r}>
+              <dt className={text2}>
                 <Trans id="sER-bs" />
               </dt>
               <dd className="flex min-w-0 flex-wrap gap-1.5">
-                {n.map((e) => (
-                  <ImageContentBlock attachmentID={e} inline={true} key={e} />
+                {items2.map((item) => (
+                  <ImageContentBlock
+                    attachmentID={item}
+                    inline={true}
+                    key={item}
+                  />
                 ))}
               </dd>
             </ReactJsxRuntime.Fragment>
           ) : null}
-          {a.length ? (
+          {items.length ? (
             <ReactJsxRuntime.Fragment>
-              <dt className={r}>
+              <dt className={text2}>
                 {"python" === language ? (
                   <Trans id="IzOaIb" />
                 ) : (
@@ -43,12 +51,12 @@ export function InputLanguageView({ input: input2, language }) {
                 )}
               </dt>
               <dd className="flex min-w-0 flex-wrap gap-1.5">
-                {a.map((e) => (
+                {items.map((item) => (
                   <code
                     className="max-w-full break-all rounded bg-gray-100 px-1.5 py-0.5 text-gray-700 dark:bg-gray-800 dark:text-gray-200"
-                    key={e}
+                    key={item}
                   >
-                    {e}
+                    {item}
                   </code>
                 ))}
               </dd>
@@ -56,7 +64,7 @@ export function InputLanguageView({ input: input2, language }) {
           ) : null}
           {"string" == typeof input2.session_id && input2.session_id ? (
             <ReactJsxRuntime.Fragment>
-              <dt className={r}>
+              <dt className={text2}>
                 <Trans id="CqO9qC" />
               </dt>
               <dd className="min-w-0 break-all font-mono text-gray-700 dark:text-gray-200">
@@ -81,14 +89,14 @@ export function InputLanguageView({ input: input2, language }) {
           showLineNumbers={true}
           wrapLongLines={true}
           lineNumberStyle={{
-            minWidth: i,
+            minWidth: text,
             textIndent: 0,
           }}
           lineProps={{
             style: {
               display: "block",
-              paddingLeft: i,
-              textIndent: `-${i}`,
+              paddingLeft: text,
+              textIndent: `-${text}`,
               overflowWrap: "anywhere",
             },
           }}

@@ -10,16 +10,16 @@ export const handleEndpointRequestID = async ({
   signal,
   headers = {},
 }) => {
-  let c;
+  let value;
   try {
-    let d = {
+    let options = {
       "Content-Type": "application/json",
       ...headers,
     };
-    c = await fetchUrl(`${endpoint}/${requestID}`, {
+    value = await fetchUrl(`${endpoint}/${requestID}`, {
       method: "GET",
       signal,
-      headers: d,
+      headers: options,
     });
   } catch (error) {
     if ("AbortError" === error.name)
@@ -29,26 +29,26 @@ export const handleEndpointRequestID = async ({
       };
     throw error;
   }
-  if (500 === c.status)
+  if (500 === value.status)
     return {
       status: "pending",
     };
-  let p = (o) => {
-    if ("access_denied" === o)
+  let callback = (value2) => {
+    if ("access_denied" === value2)
       return {
         status: "failed",
         error:
           "Access denied. Please try to reopen the app. If the issue persists, please contact support.",
       };
-    if (o?.type === "insufficient_quota")
+    if (value2?.type === "insufficient_quota")
       return {
         status: "failed",
         error:
           "Your OpenAI API key has run out of quota. Please go to your OpenAI Dashboard to fix this: https://platform.openai.com/account/billing/overview",
       };
-    if ("invalid_api_key" === o.code) {
-      let o = headers?.Authorization || headers?.authorization;
-      return o && o.includes("encrypted-")
+    if ("invalid_api_key" === value2.code) {
+      let Authorization = headers?.Authorization || headers?.authorization;
+      return Authorization && Authorization.includes("encrypted-")
         ? {
             status: "failed",
             error: "API Key is locked, please unlock it first.",
@@ -58,14 +58,14 @@ export const handleEndpointRequestID = async ({
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    if ("context_length_exceeded" === o.code)
+    if ("context_length_exceeded" === value2.code)
       return {
         status: "failed",
         code: "context_length_exceeded",
-        error: o?.message,
+        error: value2?.message,
       };
-    if (o.message) {
-      let message = o.message;
+    if (value2.message) {
+      let message = value2.message;
       message.match(/The model: `(.*)` does not exist/) &&
         (message += `. You are using ${model} model. Please change the model in the setting and try again.`);
       return {
@@ -75,103 +75,103 @@ export const handleEndpointRequestID = async ({
           message,
       };
     }
-    console.error("Unknown error from OpenAI API:", o);
-    captureException(o);
+    console.error("Unknown error from OpenAI API:", value2);
+    captureException(value2);
     return {
       status: "failed",
       error: geminiNetworkErrorMessage + " Technical details: Not OK.",
     };
   };
-  if (c.status >= 400) {
-    let o;
+  if (value.status >= 400) {
+    let value2;
     try {
-      o = await c.clone().json();
+      value2 = await value.clone().json();
     } catch (error) {
       console.error("Could not parse JSON response from OpenAI API", error);
-      console.error("Original error message:", await c.clone().text());
+      console.error("Original error message:", await value.clone().text());
       return {
         status: "failed",
         error:
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
-    return 429 === c.status
-      ? o.userMessage
+    return 429 === value.status
+      ? value2.userMessage
         ? {
             status: "failed",
-            error: o.userMessage,
+            error: value2.userMessage,
           }
         : {
             status: "failed",
             error:
               "OpenAI has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from OpenAI: " +
-              (o.error?.message || ""),
+              (value2.error?.message || ""),
           }
-      : o.userMessage
+      : value2.userMessage
         ? {
             status: "failed",
-            error: o.userMessage,
+            error: value2.userMessage,
           }
-        : "tm_not_authorized" === o.code
+        : "tm_not_authorized" === value2.code
           ? {
               status: "failed",
               error:
                 "Your session has expired. Please reload the app and try again.",
             }
-          : o.error
-            ? p(o.error)
+          : value2.error
+            ? callback(value2.error)
             : {
                 status: "failed",
                 error:
                   geminiNetworkErrorMessage +
                   " Technical details: " +
-                  JSON.stringify(o),
-                serverError: o,
+                  JSON.stringify(value2),
+                serverError: value2,
               };
   }
-  if (!c.ok)
+  if (!value.ok)
     return {
       status: "failed",
       error: geminiNetworkErrorMessage + " Technical details: Not OK.",
     };
-  let m = await c.json();
-  if (["queued", "in_progress"].includes(m.status))
+  let data = await value.json();
+  if (["queued", "in_progress"].includes(data.status))
     return {
       status: "pending",
     };
-  if (["failed", "cancelled"].includes(m.status))
-    return m.error
-      ? p(m.error)
-      : "cancelled" === m.status
+  if (["failed", "cancelled"].includes(data.status))
+    return data.error
+      ? callback(data.error)
+      : "cancelled" === data.status
         ? {
             status: "failed",
             error: "The request has been cancelled.",
           }
         : (console.error(
             "OpenAI API returned failed status without error message:",
-            m.id,
-            m.status,
-            m.incomplete_details,
+            data.id,
+            data.status,
+            data.incomplete_details,
           ),
           {
             status: "failed",
             error: geminiNetworkErrorMessage + " Technical details: Not OK.",
           });
-  if (m.error) return p(m.error);
-  let g = parseResponsesApiOutput(m),
-    f = {
+  if (data.error) return callback(data.error);
+  let responsesApiOutput = parseResponsesApiOutput(data),
+    options2 = {
       role: "assistant",
-      ...g,
+      ...responsesApiOutput,
     },
-    usage = g.usage;
-  f?.tool_calls &&
-    0 === f.tool_calls.length &&
-    f.content &&
-    delete f.tool_calls;
+    usage = responsesApiOutput.usage;
+  options2?.tool_calls &&
+    0 === options2.tool_calls.length &&
+    options2.content &&
+    delete options2.tool_calls;
   return {
     status: "completed",
     response: {
-      ...f,
+      ...options2,
       usage,
     },
   };

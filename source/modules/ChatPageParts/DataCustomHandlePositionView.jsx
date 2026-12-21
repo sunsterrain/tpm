@@ -1,16 +1,16 @@
 import { useDraggable } from "@dnd-kit/core";
 import * as React from "react";
 export function DataCustomHandlePositionView({
-  id: e,
+  id: id,
   data,
   children,
   customHandlePosition,
 }) {
   let { attributes, listeners, setNodeRef, isDragging } = useDraggable({
-      id: e,
+      id: id,
       data,
     }),
-    o = React.useMemo(
+    value = React.useMemo(
       () => ({
         listeners,
         isDragging,
@@ -29,7 +29,7 @@ export function DataCustomHandlePositionView({
       className="min-w-0 w-full"
     >
       <div className="select-none lg:select-auto touch-manipulation">
-        {customHandlePosition ? children(o) : children}
+        {customHandlePosition ? children(value) : children}
       </div>
     </div>
   );

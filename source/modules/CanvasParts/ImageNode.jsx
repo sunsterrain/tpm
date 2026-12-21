@@ -2,35 +2,35 @@ import { DecoratorNode, uc, convertMarkdownImage } from "../Canvas.jsx";
 import { ImageAltTextToggle } from "../chat/ImageAltTextToggle.jsx";
 export function createImageNode() {
   return class ImageNode extends DecoratorNode {
-    constructor(e, t, n) {
-      super(n);
-      this.__src = e;
-      this.__altText = t;
+    constructor(value, value2, value3) {
+      super(value3);
+      this.__src = value;
+      this.__altText = value2;
     }
     static getType() {
       return "image";
     }
-    static clone(e) {
-      return new ImageNode(e.__src, e.__altText, e.__key);
+    static clone(value) {
+      return new ImageNode(value.__src, value.__altText, value.__key);
     }
-    static importJSON(e) {
-      let { altText, src } = e;
+    static importJSON(value) {
+      let { altText, src } = value;
       return uc({
         altText,
         src,
       });
     }
     exportDOM() {
-      let e = document.createElement("img");
-      e.setAttribute("src", this.__src);
-      e.setAttribute("alt", this.__altText);
+      let element = document.createElement("img");
+      element.setAttribute("src", this.__src);
+      element.setAttribute("alt", this.__altText);
       return {
-        element: e,
+        element: element,
       };
     }
     static importDOM() {
       return {
-        img: (e) => ({
+        img: (value) => ({
           conversion: convertMarkdownImage,
           priority: 0,
         }),
@@ -44,11 +44,11 @@ export function createImageNode() {
         version: 1,
       };
     }
-    createDOM(e) {
-      let t = document.createElement("span"),
-        image = e.theme.image;
-      void 0 !== image && (t.className = image);
-      return t;
+    createDOM(value) {
+      let element = document.createElement("span"),
+        image = value.theme.image;
+      void 0 !== image && (element.className = image);
+      return element;
     }
     updateDOM() {
       return false;

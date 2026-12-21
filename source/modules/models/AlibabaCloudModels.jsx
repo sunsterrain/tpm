@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/AlibabaCloudModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const AlibabaCloudModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const AlibabaCloudModels = options.exports;
 export { AlibabaCloudModels as default };

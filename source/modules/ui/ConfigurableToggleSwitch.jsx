@@ -13,7 +13,7 @@ export function ConfigurableToggleSwitch({
   size = "medium",
   allowShrink = false,
   ariaLabel,
-  ...x
+  ...rest
 }) {
   return (
     <Field
@@ -25,7 +25,7 @@ export function ConfigurableToggleSwitch({
       style={{
         flexDirection: "first" === labelOrder ? "row" : "row-reverse",
       }}
-      {...x}
+      {...rest}
     >
       {label ? (
         <Label

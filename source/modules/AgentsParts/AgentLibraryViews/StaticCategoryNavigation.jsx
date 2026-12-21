@@ -23,69 +23,70 @@ import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
+import { StaticCategoryNavigation } from "../../components/layout/StaticCategoryNavigation.jsx";
+import { SortCharacters } from "../../components/forms/SortCharacters.jsx";
+import { Row } from "../../components/layout/Row.jsx";
+import { ChatWithAgentButton } from "../../components/buttons/ChatWithAgentButton.jsx";
 export function renderStaticCategoryNavigation({
-  em,
-  F,
-  ej,
-  eu,
+  em: em2,
+  F: F10,
+  ej: ej2,
+  eu: eu2,
   selectedCategory,
   setCharacterListLayout,
   characterListLayout,
   characterListSortBy,
   setCharacterListSortBy,
   setEditingCharacter,
-  eo,
-  ey,
-  S,
-  O,
+  eo: eo2,
+  ey: ey2,
+  S: S10,
+  O: O10,
   scheduleSync,
   onShare,
   setDeletedCharacterIDs,
   deleteAllCharacterVersions,
   characterSettings,
   setCharacterSettings,
-  eb,
+  eb: eb2,
   pinnedCharacterOrder,
   setPinnedCharacterOrder,
   onCharacterSelected,
   allowEditCreate,
-  k,
-  eh,
+  k: value,
+  eh: eh2,
   setShowAddCharacter,
 }) {
   return (
     <div className="relative flex w-full pt-2 pb-8">
-      {em || !F || 0 === ej.length ? null : (
+      {em2 || !F10 || 0 === ej2.length ? null : (
         <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
           <Root className="h-full w-full -ms-3 ps-1" type="hover">
             <Viewport className="h-full w-full">
-              <div
-                className="flex flex-col gap-0.5 min-h-[600px] pb-6"
-                data-element-id="static-category-navigation"
-              >
-                {ej.map((e) => (
+              <StaticCategoryNavigation>
+                {ej2.map((item) => (
                   <button
                     data-element-id="agents-category-nav-item"
-                    data-element-key={e.id}
-                    onClick={() => eu(e.id)}
+                    data-element-key={item.id}
+                    onClick={() => eu2(item.id)}
                     className={sx(
-                      selectedCategory === e.id
+                      selectedCategory === item.id
                         ? "bg-blue-100 dark:bg-gray-600/70"
                         : "hover:bg-gray-200",
                       "text-sm w-full truncate max-w-[180px] text-start font-medium cursor-default px-2 py-2 transition-all rounded-md dark:hover:bg-gray-600/70 focus-visible:outline-blue-500",
                     )}
-                    aria-current={selectedCategory === e.id || void 0}
-                    key={e.id}
+                    aria-current={selectedCategory === item.id || void 0}
+                    key={item.id}
                   >
                     <Trans
                       id="J_hVSQ"
                       values={{
-                        0: e.title,
+                        0: item.title,
                       }}
                     />
                   </button>
                 ))}
-              </div>
+              </StaticCategoryNavigation>
             </Viewport>
             <ScrollAreaScrollbar
               className="flex select-none p-0.5 transition-colors ease-out dark:hover:bg-gray-800 hover:bg-gray-50 data-[orientation=vertical]:w-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2"
@@ -97,9 +98,9 @@ export function renderStaticCategoryNavigation({
         </nav>
       )}
       <div className={sx("flex-grow lg:ps-48 lg:ms-5")}>
-        {F ? (
+        {F10 ? (
           <div className="@container px-6">
-            {ej?.length > 0 ? (
+            {ej2?.length > 0 ? (
               <ReactJsxRuntime.Fragment>
                 <div className="flex items-center justify-end space-x-4 mb-2">
                   <div className="text-gray-500 opacity-0 pointer-events-none @[640px]:pointer-events-auto @[640px]:opacity-100 hover:bg-gray-100 group flex sm:justify-center rounded transition-colors w-fit dark:hover:bg-zinc-700">
@@ -112,28 +113,28 @@ export function renderStaticCategoryNavigation({
                         id: "grid",
                         icon: GridIcon,
                       },
-                    ].map((e) => (
+                    ].map((item) => (
                       <button
                         data-element-id="agents-layout-button"
-                        data-element-key={e.id}
-                        onClick={() => setCharacterListLayout(e.id)}
+                        data-element-key={item.id}
+                        onClick={() => setCharacterListLayout(item.id)}
                         className={sx(
-                          characterListLayout === e.id
+                          characterListLayout === item.id
                             ? "bg-gray-200 text-gray-800 group-hover:bg-gray-300 transition-colors dark:bg-zinc-700 dark:group-hover:bg-zinc-600 dark:text-gray-300"
                             : "",
                           "px-2 py-1.5 rounded h-full",
                         )}
-                        key={e.id}
+                        key={item.id}
                       >
-                        <e.icon className="h-4 w-4 shrink-0" />
+                        <item.icon className="h-4 w-4 shrink-0" />
                       </button>
                     ))}
                   </div>
-                  <select
-                    data-element-id="sort-characters"
-                    className="block w-fit rounded-md py-1.5 ps-2 pe-8 text-gray-700 dark:text-white border border-gray-200 dark:border-zinc-600 dark:bg-zinc-800 text-sm focus:ring-0 focus:border-gray-200 dark:focus:border-zinc-600"
+                  <SortCharacters
                     value={characterListSortBy}
-                    onChange={(e) => setCharacterListSortBy(e.target.value)}
+                    onChange={(event) =>
+                      setCharacterListSortBy(event.target.value)
+                    }
                   >
                     <option value="title">
                       {"↓ "}
@@ -145,25 +146,27 @@ export function renderStaticCategoryNavigation({
                     <option value="createdAt">
                       <Trans id="JwWiPD" />
                     </option>
-                  </select>
+                  </SortCharacters>
                 </div>
                 <div className=" space-y-10 md:space-y-12">
-                  {ej.map((t, a) => (
+                  {ej2.map((item, index) => (
                     <div
                       className="scroll-mt-32 md:scroll-mt-[7.3rem]"
-                      id={t.id}
-                      key={t.id}
+                      id={item.id}
+                      key={item.id}
                     >
                       <div className="flex items-center group mb-4">
-                        <div className="text-2xl font-semibold">{t.title}</div>
+                        <div className="text-2xl font-semibold">
+                          {item.title}
+                        </div>
                       </div>
                       {((
-                        t,
+                        value2,
                         {
                           showButtons = ["clone", "edit", "remove", "share"],
                         } = {},
                       ) => {
-                        let a = sortAgents(t, characterListSortBy);
+                        let items = sortAgents(value2, characterListSortBy);
                         return (
                           <div
                             className={sx(
@@ -173,39 +176,41 @@ export function renderStaticCategoryNavigation({
                                 : "grid @[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4 grid-cols-1 gap-4",
                             )}
                           >
-                            {a.map((t) => {
-                              let a =
+                            {items.map((item2) => {
+                              let length =
                                 showButtons &&
                                 showButtons.length &&
-                                "org-system" !== t.type &&
-                                "system" !== t.type &&
+                                "org-system" !== item2.type &&
+                                "system" !== item2.type &&
                                 showButtons.includes("edit");
                               return (
                                 <div
                                   data-element-id="one-ai-character-block"
-                                  data-element-key={t.id}
+                                  data-element-key={item2.id}
                                   onClick={() => {
-                                    a && setEditingCharacter(t);
+                                    length && setEditingCharacter(item2);
                                   }}
                                   className={sx(
-                                    a ? "cursor-pointer" : "cursor-default",
+                                    length
+                                      ? "cursor-pointer"
+                                      : "cursor-default",
                                     "border w-full border-gray-200 rounded-xl overflow-hidden p-4 text-start flex flex-col items-start justify-between hover:shadow-md transition-all dark:border-gray-600",
                                   )}
-                                  key={t.id}
+                                  key={item2.id}
                                 >
                                   <div className="flex items-start justify-start gap-4 w-full">
                                     <div className="flex-shrink-0">
                                       <ResolvedImageAndCharacterAvatar
-                                        character={t}
+                                        character={item2}
                                         size="medium"
                                       />
                                     </div>
                                     <div className="flex items-start justify-start gap-1 flex-col">
                                       <div className="leading-5 text-lg font-semibold flex w-full items-center justify-between gap-x-2">
                                         <div className="line-clamp-1 [unicode-bidi:plaintext]">
-                                          {t.title}
+                                          {item2.title}
                                         </div>
-                                        {t.premium && !eo ? (
+                                        {item2.premium && !eo2 ? (
                                           <span
                                             data-tooltip-id="global"
                                             data-tooltip-content={i18n._({
@@ -218,32 +223,31 @@ export function renderStaticCategoryNavigation({
                                         ) : null}
                                       </div>
                                       <div className="text-xs text-gray-500 mb-auto whitespace-pre-line line-clamp-2">
-                                        {t.description}
+                                        {item2.description}
                                       </div>
                                     </div>
                                   </div>
                                   <div className="flex items-center justify-between gap-5 mt-5 pt-3.5 w-full border-t border-gray-100 dark:border-zinc-800">
                                     {showButtons && showButtons.length ? (
-                                      <div
+                                      <Row
                                         data-element-id="agents-card-actions-panel"
-                                        data-element-key={t.id}
-                                        className="flex items-center"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
+                                        data-element-key={item2.id}
+                                        onClick={(event) => {
+                                          event.stopPropagation();
                                         }}
                                       >
                                         {showButtons.includes("clone") &&
-                                        "org-system" !== t.type
-                                          ? ey({
+                                        "org-system" !== item2.type
+                                          ? ey2({
                                               icon: CopyIcon,
                                               tooltipContent: i18n._({
                                                 id: "9UQ730",
                                               }),
                                               onClick: () =>
-                                                ((e) => {
-                                                  let { title } = e,
-                                                    s = {
-                                                      ...cloneValue(e),
+                                                ((value3) => {
+                                                  let { title } = value3,
+                                                    options = {
+                                                      ...cloneValue(value3),
                                                       syncedAt: void 0,
                                                       title: i18n._({
                                                         id: "d3xB1J",
@@ -260,15 +264,18 @@ export function renderStaticCategoryNavigation({
                                                       id: "jrFXIj",
                                                     }),
                                                   );
-                                                  S([...(O || []), s]);
+                                                  S10([
+                                                    ...(O10 || []),
+                                                    options,
+                                                  ]);
                                                   scheduleSync();
-                                                })(t),
+                                                })(item2),
                                             })
                                           : null}
                                         {showButtons.includes("edit") &&
-                                        "org-system" !== t.type
-                                          ? ey({
-                                              disabled: "system" === t.type,
+                                        "org-system" !== item2.type
+                                          ? ey2({
+                                              disabled: "system" === item2.type,
                                               disabledContent: i18n._({
                                                 id: "EqTwmj",
                                               }),
@@ -277,13 +284,13 @@ export function renderStaticCategoryNavigation({
                                                 id: "ePK91l",
                                               }),
                                               onClick: () =>
-                                                setEditingCharacter(t),
+                                                setEditingCharacter(item2),
                                             })
                                           : null}
                                         {showButtons.includes("share") &&
-                                        "org-system" !== t.type
-                                          ? ey({
-                                              disabled: "system" === t.type,
+                                        "org-system" !== item2.type
+                                          ? ey2({
+                                              disabled: "system" === item2.type,
                                               disabledContent: i18n._({
                                                 id: "kgSpG5",
                                               }),
@@ -291,22 +298,29 @@ export function renderStaticCategoryNavigation({
                                               tooltipContent: i18n._({
                                                 id: "Z8lGw6",
                                               }),
-                                              onClick: () => onShare(t),
+                                              onClick: () => onShare(item2),
                                             })
                                           : null}
                                         {showButtons.includes("remove") &&
-                                        "org-system" !== t.type ? (
+                                        "org-system" !== item2.type ? (
                                           <ConfirmationButton
                                             data-element-id="agents-card-delete-button"
-                                            data-element-key={t.id}
+                                            data-element-key={item2.id}
                                             onConfirmed={() => {
-                                              S((e) =>
-                                                e.filter((e) => e.id !== t.id),
+                                              S10((items2) =>
+                                                items2.filter(
+                                                  (item3) =>
+                                                    item3.id !== item2.id,
+                                                ),
                                               );
-                                              setDeletedCharacterIDs((e) => [
-                                                ...e,
-                                                t.id,
-                                              ]);
+                                              setDeletedCharacterIDs(
+                                                (
+                                                  previousDeletedCharacterIDs,
+                                                ) => [
+                                                  ...previousDeletedCharacterIDs,
+                                                  item2.id,
+                                                ],
+                                              );
                                               scheduleSync();
                                               deleteAllCharacterVersions();
                                             }}
@@ -343,60 +357,69 @@ export function renderStaticCategoryNavigation({
                                         {showButtons?.includes("add") ? null : (
                                           <button
                                             data-element-id="agents-card-pin-button"
-                                            data-element-key={t.id}
+                                            data-element-key={item2.id}
                                             className={sx(
                                               isAgentPinned({
-                                                character: t,
+                                                character: item2,
                                                 characterSettings,
                                               })
                                                 ? "text-blue-500 opacity-100"
                                                 : "text-gray-400 hover:text-black dark:hover:text-white",
                                               "p-1.5 focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none",
                                             )}
-                                            id={`pin-character-${t.id}`}
-                                            onClick={(e) => {
-                                              let s;
-                                              e.stopPropagation();
+                                            id={`pin-character-${item2.id}`}
+                                            onClick={(event) => {
+                                              let isMissing;
+                                              event.stopPropagation();
                                               if (
-                                                "org-system" === t.type ||
-                                                "system" === t.type
+                                                "org-system" === item2.type ||
+                                                "system" === item2.type
                                               ) {
-                                                s = characterSettings[t.id]
-                                                  ? !characterSettings[t.id]
+                                                isMissing = characterSettings[
+                                                  item2.id
+                                                ]
+                                                  ? !characterSettings[item2.id]
                                                       ?.pinned
-                                                  : !t.pinned;
+                                                  : !item2.pinned;
                                                 setCharacterSettings({
                                                   ...characterSettings,
-                                                  [t.id]: {
+                                                  [item2.id]: {
                                                     ...(characterSettings[
-                                                      t.id
+                                                      item2.id
                                                     ] || {}),
-                                                    pinned: s,
+                                                    pinned: isMissing,
                                                   },
                                                 });
                                               } else {
-                                                s = !t.pinned;
-                                                eb({
-                                                  ...t,
-                                                  pinned: s,
+                                                isMissing = !item2.pinned;
+                                                eb2({
+                                                  ...item2,
+                                                  pinned: isMissing,
                                                 });
                                               }
                                               pinnedCharacterOrder &&
                                                 Array.isArray(
                                                   pinnedCharacterOrder,
                                                 ) &&
-                                                setPinnedCharacterOrder((e) =>
-                                                  s
-                                                    ? [...e, t.id]
-                                                    : e.filter(
-                                                        (e) => e !== t.id,
-                                                      ),
+                                                setPinnedCharacterOrder(
+                                                  (
+                                                    previousPinnedCharacterOrder,
+                                                  ) =>
+                                                    isMissing
+                                                      ? [
+                                                          ...previousPinnedCharacterOrder,
+                                                          item2.id,
+                                                        ]
+                                                      : previousPinnedCharacterOrder.filter(
+                                                          (item3) =>
+                                                            item3 !== item2.id,
+                                                        ),
                                                 );
                                             }}
                                             data-tooltip-id="global"
                                             data-tooltip-content={
                                               isAgentPinned({
-                                                character: t,
+                                                character: item2,
                                                 characterSettings,
                                               })
                                                 ? i18n._({
@@ -408,7 +431,7 @@ export function renderStaticCategoryNavigation({
                                             }
                                             aria-label={
                                               isAgentPinned({
-                                                character: t,
+                                                character: item2,
                                                 characterSettings,
                                               })
                                                 ? i18n._({
@@ -420,7 +443,7 @@ export function renderStaticCategoryNavigation({
                                             }
                                           >
                                             {isAgentPinned({
-                                              character: t,
+                                              character: item2,
                                               characterSettings,
                                             }) ? (
                                               <PinFilledIcon className="w-[18px] h-[18px]" />
@@ -429,40 +452,38 @@ export function renderStaticCategoryNavigation({
                                             )}
                                           </button>
                                         )}
-                                      </div>
+                                      </Row>
                                     ) : null}
-                                    <button
-                                      data-element-id="chat-with-agent-button"
+                                    <ChatWithAgentButton
                                       onClick={() => {
                                         setTimeout(() => {
-                                          S((e) =>
-                                            e.map((e) =>
-                                              e.id !== t.id
-                                                ? e
+                                          S10((items2) =>
+                                            items2.map((item3) =>
+                                              item3.id !== item2.id
+                                                ? item3
                                                 : {
-                                                    ...e,
+                                                    ...item3,
                                                     lastUsedAt: new Date(),
                                                   },
                                             ),
                                           );
                                         }, 1e3);
-                                        onCharacterSelected(t);
+                                        onCharacterSelected(item2);
                                       }}
                                       style={{
                                         boxShadow:
                                           "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
                                       }}
-                                      className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
                                     >
                                       <Trans id="Qy8_Ab" />
-                                    </button>
+                                    </ChatWithAgentButton>
                                   </div>
                                 </div>
                               );
                             })}
                           </div>
                         );
-                      })(t.data, {
+                      })(item.data, {
                         showButtons: allowEditCreate
                           ? ["clone", "edit", "remove", "share"]
                           : [],
@@ -475,22 +496,22 @@ export function renderStaticCategoryNavigation({
           </div>
         ) : null}
       </div>
-      {F && ej?.length === 0 ? (
+      {F10 && ej2?.length === 0 ? (
         <div className="-ms-[50%] pt-10 w-full mx-auto flex flex-col items-center justify-center gap-2 text-gray-600 dark:text-gray-300">
-          {k ? (
+          {value ? (
             <ReactJsxRuntime.Fragment>
               <FolderSearchIcon className="h-10 w-10 text-gray-400" />
               <Trans
                 id="ypvWKm"
                 values={{
-                  debouncedSearch: k,
+                  debouncedSearch: value,
                 }}
               />
             </ReactJsxRuntime.Fragment>
           ) : (
             <div className="min-h-[70vh] py-8 flex items-center justify-center">
               <AgentsEmptyCreateButtonView
-                canAddNew={eh}
+                canAddNew={eh2}
                 onCreateClick={() => setShowAddCharacter(true)}
               />
             </div>

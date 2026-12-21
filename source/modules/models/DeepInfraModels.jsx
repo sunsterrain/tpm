@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/DeepInfraModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const DeepInfraModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const DeepInfraModels = options.exports;
 export { DeepInfraModels as default };

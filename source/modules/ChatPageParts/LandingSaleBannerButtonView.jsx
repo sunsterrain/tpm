@@ -7,21 +7,21 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export const LandingSaleBannerButtonView = ({ onClick }) => {
-  let t = ActivePromotionHook(),
-    { percentOff, endDate } = t || {},
-    [n, i] = React.useState(false),
+  let campaign = ActivePromotionHook(),
+    { percentOff, endDate } = campaign || {},
+    [flag, setFlag] = React.useState(false),
     divRef = React.useRef(null);
   React.useEffect(() => {
-    let e = new IntersectionObserver(
-      ([e]) => {
-        i(!e.isIntersecting);
+    let intersectionObserver = new IntersectionObserver(
+      ([value]) => {
+        setFlag(!value.isIntersecting);
       },
       {
         threshold: [1],
       },
     );
-    divRef.current && e.observe(divRef.current);
-    return () => e.disconnect();
+    divRef.current && intersectionObserver.observe(divRef.current);
+    return () => intersectionObserver.disconnect();
   }, []);
   return (
     <ReactJsxRuntime.Fragment>
@@ -34,14 +34,14 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
         onClick={onClick}
         className={joinClassNames(
           "sticky top-0 text-white px-4 py-2.5 text-center text-sm font-bold cursor-pointer z-[100] flex items-center justify-center gap-2",
-          t ? "bg-gradient-to-r from-pink-500 to-red-600" : "bg-red-700",
-          n ? "" : "rounded-t-2xl",
+          campaign ? "bg-gradient-to-r from-pink-500 to-red-600" : "bg-red-700",
+          flag ? "" : "rounded-t-2xl",
         )}
       >
-        {t ? (
+        {campaign ? (
           <span className="whitespace-nowrap">
             <span aria-hidden="true">{"🎉 "}</span>
-            <SaleCouponButton campaign={t} />
+            <SaleCouponButton campaign={campaign} />
             {" ·"}{" "}
             <Trans
               id="h6P_DK"

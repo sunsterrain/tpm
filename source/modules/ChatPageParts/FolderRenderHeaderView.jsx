@@ -7,42 +7,44 @@ export function FolderRenderHeaderView({ folder, renderHeader, children }) {
         type: "FOLDER",
       },
     }),
-    l = {
+    options = {
       folderID: folder.id,
       depth: folder.depth,
     },
-    o = useDroppable({
+    droppable = useDroppable({
       id: folder.id,
       data: {
-        ...l,
+        ...options,
         position: "inside",
       },
     }),
-    d = useDroppable({
+    droppable2 = useDroppable({
       id: `${folder.id}:before`,
       data: {
-        ...l,
+        ...options,
         position: "before",
       },
     }),
-    c = useDroppable({
+    droppable3 = useDroppable({
       id: `${folder.id}:after`,
       data: {
-        ...l,
+        ...options,
         position: "after",
       },
     }),
-    u = useDroppable({
+    droppable4 = useDroppable({
       id: `${folder.id}:after-content`,
       data: {
-        ...l,
+        ...options,
         position: "after",
       },
     });
   return (
     <div
-      ref={o.setNodeRef}
-      className={o.isOver ? "relative bg-blue-500/30 rounded-lg" : "relative"}
+      ref={droppable.setNodeRef}
+      className={
+        droppable.isOver ? "relative bg-blue-500/30 rounded-lg" : "relative"
+      }
       style={{
         opacity: isDragging ? 0.3 : void 0,
       }}
@@ -53,25 +55,25 @@ export function FolderRenderHeaderView({ folder, renderHeader, children }) {
           attributes,
         })}
         <div
-          ref={d.setNodeRef}
+          ref={droppable2.setNodeRef}
           className="absolute inset-x-0 top-0 h-1/4 pointer-events-none"
           aria-hidden="true"
         />
         <div
-          ref={c.setNodeRef}
+          ref={droppable3.setNodeRef}
           className="absolute inset-x-0 bottom-0 h-1/4 pointer-events-none"
           aria-hidden="true"
         />
       </div>
       {children}
       <div
-        ref={u.setNodeRef}
+        ref={droppable4.setNodeRef}
         className="absolute inset-x-0 bottom-0 h-3 pointer-events-none"
         aria-hidden="true"
       />
-      {d.isOver || c.isOver || u.isOver ? (
+      {droppable2.isOver || droppable3.isOver || droppable4.isOver ? (
         <div
-          className={`absolute inset-x-0 h-0.5 bg-blue-500 pointer-events-none ${d.isOver ? "top-0" : "bottom-0"}`}
+          className={`absolute inset-x-0 h-0.5 bg-blue-500 pointer-events-none ${droppable2.isOver ? "top-0" : "bottom-0"}`}
           style={{
             marginInlineStart: 16 * folder.depth,
           }}

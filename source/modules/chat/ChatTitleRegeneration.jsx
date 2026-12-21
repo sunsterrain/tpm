@@ -5,19 +5,20 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { RefreshIcon } from "../ChatStorage.jsx";
+import { ChatHeaderRegenerateTitleButton } from "../components/buttons/ChatHeaderRegenerateTitleButton.jsx";
 function ChatTitleRegeneration({
   chatTitle,
   onRegenerateTitleClicked,
   containerClassName,
 }) {
-  let [c, u] = React.useState(false),
-    g = async () => {
-      if (!c && onRegenerateTitleClicked) {
-        u(true);
+  let [flag, setFlag] = React.useState(false),
+    handleClick = async () => {
+      if (!flag && onRegenerateTitleClicked) {
+        setFlag(true);
         try {
           await onRegenerateTitleClicked();
         } finally {
-          u(false);
+          setFlag(false);
         }
       }
     };
@@ -31,7 +32,7 @@ function ChatTitleRegeneration({
       <span
         className={JoinClassNames(
           "[unicode-bidi:plaintext]",
-          c ? "opacity-50 animate-pulse" : "",
+          flag ? "opacity-50 animate-pulse" : "",
         )}
       >
         {chatTitle || (
@@ -40,8 +41,7 @@ function ChatTitleRegeneration({
           </i>
         )}
       </span>
-      <button
-        data-element-id="chat-header-regenerate-title-button"
+      <ChatHeaderRegenerateTitleButton
         aria-label={i18n._({
           id: "X6WaFo",
         })}
@@ -49,17 +49,16 @@ function ChatTitleRegeneration({
         data-tooltip-content={i18n._({
           id: "X6WaFo",
         })}
-        onClick={g}
-        disabled={c}
-        aria-busy={c}
-        className="disabled:bg-transparent disabled:opacity-50 disabled:cursor-not-allowed p-2 aspect-square rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15 transition-colors flex items-center justify-center gap-1.5"
+        onClick={handleClick}
+        disabled={flag}
+        aria-busy={flag}
       >
-        {c ? (
+        {flag ? (
           <LoadingSpinner className="w-4 h-4" />
         ) : (
           <RefreshIcon className="w-4 h-4" />
         )}
-      </button>
+      </ChatHeaderRegenerateTitleButton>
     </div>
   );
 }

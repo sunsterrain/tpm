@@ -12,38 +12,38 @@ export const handleContentEndpoint = async ({
   headers = {},
 }) => {
   if (!Array.isArray(content)) return [];
-  let u = [],
-    c = new Set();
-  for (let s of content.filter(
-    (o) =>
-      o?.type === "bash_code_execution_tool_result" ||
-      (o?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
-        o?.originalResult?.type === "bash_code_execution_tool_result"),
+  let items = [],
+    set = new Set();
+  for (let item of content.filter(
+    (item2) =>
+      item2?.type === "bash_code_execution_tool_result" ||
+      (item2?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
+        item2?.originalResult?.type === "bash_code_execution_tool_result"),
   ))
-    for (let o of (s?.type === PROVIDER_TOOL_CALL_RESULT_TYPE
-      ? s.originalResult?.content?.content
-      : s?.content?.content) || [])
+    for (let item2 of (item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE
+      ? item.originalResult?.content?.content
+      : item?.content?.content) || [])
       if (
-        o?.type === "bash_code_execution_output" &&
-        o?.file_id &&
-        !c.has(o.file_id)
+        item2?.type === "bash_code_execution_output" &&
+        item2?.file_id &&
+        !set.has(item2.file_id)
       ) {
-        c.add(o.file_id);
-        u.push({
-          file_id: o.file_id,
+        set.add(item2.file_id);
+        items.push({
+          file_id: item2.file_id,
         });
       }
-  if (0 === u.length) return [];
-  let d = [];
-  for (let o of u)
+  if (0 === items.length) return [];
+  let items2 = [];
+  for (let item of items)
     try {
-      let u,
-        c = buildClaudeFileContentUrl({
+      let value,
+        claudeFileContentUrl = buildClaudeFileContentUrl({
           endpoint,
-          fileID: o.file_id,
+          fileID: item.file_id,
         });
       try {
-        u = await fetchUrl(c, {
+        value = await fetchUrl(claudeFileContentUrl, {
           method: "GET",
           headers: {
             ...headers,
@@ -53,45 +53,46 @@ export const handleContentEndpoint = async ({
       } catch (error) {
         if ("TypeError" === error.name) {
           console.error(
-            `Network error while downloading file ${o.file_id}:`,
+            `Network error while downloading file ${item.file_id}:`,
             error,
           );
           continue;
         }
         throw error;
       }
-      if (!u.ok) {
+      if (!value.ok) {
         console.error(
-          `Failed to download file ${o.file_id}: ${u.status} ${u.statusText}`,
+          `Failed to download file ${item.file_id}: ${value.status} ${value.statusText}`,
         );
         continue;
       }
-      let p = u.headers.get("Content-Disposition"),
-        m = "file";
-      if (p) {
-        let o = p.match(/filename="?([^";\n]+)"?/);
-        o && (m = o[1]);
+      let text = value.headers.get("Content-Disposition"),
+        text2 = "file";
+      if (text) {
+        let match = text.match(/filename="?([^";\n]+)"?/);
+        match && (text2 = match[1]);
       }
-      let y = u.headers.get("Content-Type") || getMimeTypeFromExtension(m),
-        _ = await u.arrayBuffer(),
-        b = arrayBufferToBase64(_),
-        w = y?.startsWith("image/") ? "tm_image_file" : "tm_blob_file",
-        x = {
+      let text3 =
+          value.headers.get("Content-Type") || getMimeTypeFromExtension(text2),
+        _ = await value.arrayBuffer(),
+        arrayBufferToBase64Result = arrayBufferToBase64(_),
+        text4 = text3?.startsWith("image/") ? "tm_image_file" : "tm_blob_file",
+        options = {
           id: uuidv4(),
-          type: w,
-          text: `[File Attachment: ${m} (${y})]`,
+          type: text4,
+          text: `[File Attachment: ${text2} (${text3})]`,
           metadata: {
-            name: m,
+            name: text2,
             size: _.byteLength,
-            type: y,
-            base64: `data:${y};base64,${b}`,
+            type: text3,
+            base64: `data:${text3};base64,${arrayBufferToBase64Result}`,
             source: "anthropic_code_execution",
-            fileID: o.file_id,
+            fileID: item.file_id,
           },
         };
-      d.push(x);
+      items2.push(options);
     } catch (error) {
-      console.error(`Error downloading file ${o.file_id}:`, error);
+      console.error(`Error downloading file ${item.file_id}:`, error);
     }
-  return d;
+  return items2;
 };

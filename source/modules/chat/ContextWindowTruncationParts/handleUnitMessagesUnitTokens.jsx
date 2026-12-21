@@ -8,87 +8,98 @@ export const handleUnitMessagesUnitTokens = ({
   countUnitTokens,
   keepsShortTexts,
 }) => {
-  let h = unitMessages.map((o) => {
-      if (!shouldCutMessage(o)) return [];
-      let s = getTextParts(o).filter(
-        (o) => !keepsShortTexts || o.text.length > 256,
+  let mapped = unitMessages.map((unitMessage) => {
+      if (!shouldCutMessage(unitMessage)) return [];
+      let filtered = getTextParts(unitMessage).filter(
+        (item) => !keepsShortTexts || item.text.length > 256,
       );
-      return s.length &&
+      return filtered.length &&
         countUnitTokens([
           handleMessageSlots({
-            message: o,
-            slots: s,
-            keptLengths: s.map(() => 0),
+            message: unitMessage,
+            slots: filtered,
+            keptLengths: filtered.map(() => 0),
           }),
-        ]) < countUnitTokens([o])
-        ? s
+        ]) < countUnitTokens([unitMessage])
+        ? filtered
         : [];
     }),
-    g = h.flat().map((o) => o.text.length),
-    f = g.reduce((o, s) => o + s, 0);
-  if (0 === f) return unitMessages;
-  let y = (s) => {
-    let l = (({ lengths, totalBudget }) => {
-        let l = Array(lengths.length),
-          u = totalBudget,
-          c = lengths.map((o, s) => s).sort((s, l) => lengths[s] - lengths[l]);
-        c.forEach((s, d) => {
-          let p = Math.floor(u / (c.length - d)),
-            m = Math.min(lengths[s], p);
-          l[s] = m;
-          u -= m;
+    mapped2 = mapped.flat().map((item) => item.text.length),
+    total = mapped2.reduce((accumulator, item) => accumulator + item, 0);
+  if (0 === total) return unitMessages;
+  let callback = (value) => {
+    let value2 = (({ lengths, totalBudget }) => {
+        let ArrayResult = Array(lengths.length),
+          value3 = totalBudget,
+          sorted = lengths
+            .map((length, index) => index)
+            .sort((left, right) => lengths[left] - lengths[right]);
+        sorted.forEach((item, index) => {
+          let value4 = Math.floor(value3 / (sorted.length - index)),
+            value5 = Math.min(lengths[item], value4);
+          ArrayResult[item] = value5;
+          value3 -= value5;
         });
-        return l;
+        return ArrayResult;
       })({
-        lengths: g,
-        totalBudget: s,
+        lengths: mapped2,
+        totalBudget: value,
       }),
-      u = 0;
-    return unitMessages.map((o, s) => {
-      let c = h[s];
-      if (!c.length) return o;
-      let m = c.map((o) => {
-          let s = (({ text, maxCharacters }) => {
+      count = 0;
+    return unitMessages.map((unitMessage, index) => {
+      let items = mapped[index];
+      if (!items.length) return unitMessage;
+      let mapped3 = items.map((item) => {
+          let value3 = (({ text, maxCharacters }) => {
             if (text.length <= maxCharacters) return text.length;
-            let l = Math.max(0, maxCharacters),
-              u = text.charCodeAt(l - 1);
-            return l > 0 && u >= 55296 && u <= 56319 ? l - 1 : l;
+            let value4 = Math.max(0, maxCharacters),
+              value5 = text.charCodeAt(value4 - 1);
+            return value4 > 0 && value5 >= 55296 && value5 <= 56319
+              ? value4 - 1
+              : value4;
           })({
-            text: o.text,
-            maxCharacters: l[u],
+            text: item.text,
+            maxCharacters: value2[count],
           });
-          u++;
-          return s;
+          count++;
+          return value3;
         }),
-        g = handleMessageSlots({
-          message: o,
-          slots: c,
-          keptLengths: m,
+        handleMessageSlotsResult = handleMessageSlots({
+          message: unitMessage,
+          slots: items,
+          keptLengths: mapped3,
         });
-      return countUnitTokens([g]) < countUnitTokens([o]) ? g : o;
+      return countUnitTokens([handleMessageSlotsResult]) <
+        countUnitTokens([unitMessage])
+        ? handleMessageSlotsResult
+        : unitMessage;
     });
   };
-  if (tokenBudget <= 0) return y(0);
-  let _ = y(0),
-    b = countUnitTokens(_),
-    w = tokenBudget - b;
-  if (w <= 0) return _;
-  let S = f,
-    x = unitMessages,
-    v = unitTokens ?? countUnitTokens(x);
-  for (let o = 0; o < 8; o++) {
-    if (v <= tokenBudget || 0 === S) return x;
-    v = countUnitTokens(
-      (x = y(
-        (S = Math.max(
+  if (tokenBudget <= 0) return callback(0);
+  let _ = callback(0),
+    countUnitTokensResult = countUnitTokens(_),
+    amount = tokenBudget - countUnitTokensResult;
+  if (amount <= 0) return _;
+  let value6 = total,
+    value7 = unitMessages,
+    value8 = unitTokens ?? countUnitTokens(value7);
+  for (let index = 0; index < 8; index++) {
+    if (value8 <= tokenBudget || 0 === value6) return value7;
+    value8 = countUnitTokens(
+      (value7 = callback(
+        (value6 = Math.max(
           0,
           Math.min(
-            S - 1,
-            Math.floor((w / Math.max(1, v - b)) * S * (o < 4 ? 0.95 : 0.8)),
+            value6 - 1,
+            Math.floor(
+              (amount / Math.max(1, value8 - countUnitTokensResult)) *
+                value6 *
+                (index < 4 ? 0.95 : 0.8),
+            ),
           ),
         )),
       )),
     );
   }
-  return v <= tokenBudget ? x : _;
+  return value8 <= tokenBudget ? value7 : _;
 };

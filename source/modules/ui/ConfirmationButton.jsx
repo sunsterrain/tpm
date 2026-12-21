@@ -11,15 +11,15 @@ export function ConfirmationButton({
   defaultText,
   confirmText,
   loading,
-  ...x
+  ...rest
 } = {}) {
-  let { _: m } = useLingui(),
-    h =
+  let { _: _ } = useLingui(),
+    callback =
       confirmText ||
       (() => (
         <span
           data-tooltip-id="global"
-          data-tooltip-content={m({
+          data-tooltip-content={_({
             id: "GdhD7H",
           })}
           className="hover:underline font-semibold"
@@ -27,35 +27,35 @@ export function ConfirmationButton({
           <Trans id="Aqw8Kb" />
         </span>
       )),
-    [b, g] = React.useState(false),
-    p = React.useRef(null);
+    [flag, setFlag] = React.useState(false),
+    ref = React.useRef(null);
   React.useEffect(() => {
-    if (b) {
-      clearTimeout(p.current);
-      p.current = setTimeout(() => {
-        g(false);
+    if (flag) {
+      clearTimeout(ref.current);
+      ref.current = setTimeout(() => {
+        setFlag(false);
       }, 2e3);
     }
-    return () => clearTimeout(p.current);
-  }, [b]);
+    return () => clearTimeout(ref.current);
+  }, [flag]);
   return (
     <button
       type={type}
       disabled={disabled}
-      onClick={(e) => {
-        e.stopPropagation();
+      onClick={(event) => {
+        event.stopPropagation();
         if (!disabled) {
-          if (b) {
+          if (flag) {
             onConfirmed && onConfirmed();
-            g(false);
-          } else g(true);
+            setFlag(false);
+          } else setFlag(true);
         }
       }}
       className={className}
-      {...x}
+      {...rest}
     >
-      {b
-        ? h({
+      {flag
+        ? callback({
             disabled,
             loading,
           })
@@ -63,7 +63,7 @@ export function ConfirmationButton({
           (
             defaultText ||
             (() =>
-              m({
+              _({
                 id: "cnGeoo",
               }))
           )({

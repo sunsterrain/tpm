@@ -15,40 +15,45 @@ import {
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Stack6 } from "../../components/layout/Stack.jsx";
+import { Row2 } from "../../components/layout/Row.jsx";
+import { CustomModelHeaderItem } from "../../components/layout/CustomModelHeaderItem.jsx";
+import { CustomModelHeaderAddButton } from "../../components/buttons/CustomModelHeaderAddButton.jsx";
+import { CustomModelBodyParamItem } from "../../components/layout/CustomModelBodyParamItem.jsx";
+import { CustomModelBodyParamAddButton } from "../../components/buttons/CustomModelBodyParamAddButton.jsx";
+import { MutedCaptionParagraph } from "../../components/text/Muted.jsx";
 export function renderModelHeaders({
-  ek,
-  Z,
+  ek: ek2,
+  Z: Z10,
   locked,
-  eN,
-  eS,
-  eA,
+  eN: eN2,
+  eS: eS2,
+  eA: eA2,
   showProxyOptions,
   enabled,
   setEnabled,
-  eQ,
-  eX,
+  eQ: eQ2,
+  eX: eX2,
 }) {
   return (
-    <div className="space-y-6">
+    <Stack6>
       <section>
-        <div className="flex items-center gap-2">
+        <Row2>
           <h4 className={modelSectionHeadingClasses}>
             <Trans id="GnfGTT" />
           </h4>
-        </div>
+        </Row2>
         <div className="mt-3 space-y-2">
-          {ek.map((e, s) => (
-            <div
-              data-element-id="custom-model-header-item"
-              data-element-key={e.id}
-              className="grid grid-cols-[1fr_1fr_auto] items-center gap-2"
-              key={e.id || s}
+          {ek2.map((item, index) => (
+            <CustomModelHeaderItem
+              data-element-key={item.id}
+              key={item.id || index}
             >
               <input
                 dir="ltr"
                 data-element-id="custom-model-header-key-input"
                 type="text"
-                placeholder={Z({
+                placeholder={Z10({
                   id: "F6Go3M",
                 })}
                 className={joinClassNames(
@@ -57,27 +62,27 @@ export function renderModelHeaders({
                 )}
                 autoComplete="off"
                 disabled={locked}
-                value={e.key}
-                onChange={(e) => {
-                  let t = [...ek];
-                  t[s].key = e.target.value;
-                  eN(t);
+                value={item.key}
+                onChange={(event) => {
+                  let items = [...ek2];
+                  items[index].key = event.target.value;
+                  eN2(items);
                 }}
               />
               <div className="order-last col-span-3 sm:-order-none sm:col-span-1">
                 <SecretInput
                   data-element-id="custom-model-header-value-input"
                   type="text"
-                  placeholder={Z({
+                  placeholder={Z10({
                     id: "BCL8Ot",
                   })}
                   className={modelInputClasses}
                   disabled={locked}
-                  value={e.value}
-                  onChange={(e) => {
-                    let t = [...ek];
-                    t[s].value = e;
-                    eN(t);
+                  value={item.value}
+                  onChange={(event) => {
+                    let items = [...ek2];
+                    items[index].value = event;
+                    eN2(items);
                   }}
                 />
               </div>
@@ -85,21 +90,20 @@ export function renderModelHeaders({
                 data-element-id="custom-model-header-delete-button"
                 className="flex-shrink-0 h-11 w-11 inline-flex items-center justify-center rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-xs font-semibold"
                 onConfirmed={() => {
-                  let e = [...ek];
-                  e.splice(s, 1);
-                  eN(e);
+                  let items = [...ek2];
+                  items.splice(index, 1);
+                  eN2(items);
                 }}
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
-            </div>
+            </CustomModelHeaderItem>
           ))}
-          <button
-            data-element-id="custom-model-header-add-button"
+          <CustomModelHeaderAddButton
             type="button"
             onClick={() =>
-              eN((e) => [
-                ...e,
+              eN2((items) => [
+                ...items,
                 {
                   id: uuidv4(),
                   key: "",
@@ -107,11 +111,10 @@ export function renderModelHeaders({
                 },
               ])
             }
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-md transition-colors"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="IFU7Nm" />
-          </button>
+          </CustomModelHeaderAddButton>
         </div>
       </section>
       <section>
@@ -119,27 +122,25 @@ export function renderModelHeaders({
           <Trans id="pC7150" />
         </h4>
         <div className="mt-3 space-y-2">
-          {eS.map((e, s) => (
-            <div
-              data-element-id="custom-model-body-param-item"
-              data-element-key={e.id}
-              className="grid grid-cols-[1fr_1fr_auto] items-center gap-2"
-              key={e.id}
-            >
+          {eS2.map((item, index) => (
+            <CustomModelBodyParamItem data-element-key={item.id} key={item.id}>
               <div className="grid grid-cols-[120px_1fr] col-span-2 sm:col-span-1 gap-2">
                 <select
                   data-element-id="custom-model-body-param-type-select"
                   className={modelInputClasses}
-                  value={e.type}
-                  onChange={(e) => {
-                    let t = [...eS];
-                    t[s].type = e.target.value;
-                    eA(t);
+                  value={item.type}
+                  onChange={(event) => {
+                    let items = [...eS2];
+                    items[index].type = event.target.value;
+                    eA2(items);
                   }}
                 >
-                  {customParamTypeOptions.map((e) => (
-                    <option value={e} key={e}>
-                      {e}
+                  {customParamTypeOptions.map((customParamTypeOption) => (
+                    <option
+                      value={customParamTypeOption}
+                      key={customParamTypeOption}
+                    >
+                      {customParamTypeOption}
                     </option>
                   ))}
                 </select>
@@ -147,17 +148,17 @@ export function renderModelHeaders({
                   dir="ltr"
                   data-element-id="custom-model-body-param-key-input"
                   type="text"
-                  placeholder={Z({
+                  placeholder={Z10({
                     id: "8B-pY5",
                   })}
                   className={modelInputClasses}
                   autoComplete="off"
                   disabled={locked}
-                  value={e.key}
-                  onChange={(e) => {
-                    let t = [...eS];
-                    t[s].key = e.target.value;
-                    eA(t);
+                  value={item.key}
+                  onChange={(event) => {
+                    let items = [...eS2];
+                    items[index].key = event.target.value;
+                    eA2(items);
                   }}
                 />
               </div>
@@ -165,7 +166,7 @@ export function renderModelHeaders({
                 dir="ltr"
                 data-element-id="custom-model-body-param-value-input"
                 type="text"
-                placeholder={Z({
+                placeholder={Z10({
                   id: "i-CFi4",
                 })}
                 className={joinClassNames(
@@ -174,32 +175,31 @@ export function renderModelHeaders({
                 )}
                 autoComplete="off"
                 disabled={locked}
-                value={e.value}
-                onChange={(e) => {
-                  let t = [...eS];
-                  t[s].value = e.target.value;
-                  eA(t);
+                value={item.value}
+                onChange={(event) => {
+                  let items = [...eS2];
+                  items[index].value = event.target.value;
+                  eA2(items);
                 }}
               />
               <ConfirmationButton
                 data-element-id="custom-model-body-param-delete-button"
                 className="flex-shrink-0 h-11 w-11 inline-flex items-center justify-center rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-xs font-semibold"
                 onConfirmed={() => {
-                  let e = [...eS];
-                  e.splice(s, 1);
-                  eA(e);
+                  let items = [...eS2];
+                  items.splice(index, 1);
+                  eA2(items);
                 }}
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
-            </div>
+            </CustomModelBodyParamItem>
           ))}
-          <button
-            data-element-id="custom-model-body-param-add-button"
+          <CustomModelBodyParamAddButton
             type="button"
             onClick={() =>
-              eA((e) => [
-                ...e,
+              eA2((items) => [
+                ...items,
                 {
                   id: uuidv4(),
                   key: "",
@@ -208,11 +208,10 @@ export function renderModelHeaders({
                 },
               ])
             }
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-md transition-colors"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="2tuwGz" />
-          </button>
+          </CustomModelBodyParamAddButton>
         </div>
       </section>
       {showProxyOptions ? (
@@ -228,7 +227,7 @@ export function renderModelHeaders({
               data-element-id="custom-model-proxy-checkbox"
               enabled={enabled}
               setEnabled={setEnabled}
-              label={Z({
+              label={Z10({
                 id: "7aE5UL",
               })}
             />
@@ -244,22 +243,24 @@ export function renderModelHeaders({
                       modelInputClasses,
                       "!w-auto !pe-8",
                     )}
-                    value={null === eQ ? "never" : "custom"}
-                    onChange={(e) => eX("never" === e.target.value ? null : 24)}
+                    value={null === eQ2 ? "never" : "custom"}
+                    onChange={(event) =>
+                      eX2("never" === event.target.value ? null : 24)
+                    }
                     disabled={locked}
                   >
                     <option value="never">
-                      {Z({
+                      {Z10({
                         id: "O1Aswy",
                       })}
                     </option>
                     <option value="custom">
-                      {Z({
+                      {Z10({
                         id: "80MShm",
                       })}
                     </option>
                   </select>
-                  {null !== eQ ? (
+                  {null !== eQ2 ? (
                     <ReactJsxRuntime.Fragment>
                       <input
                         data-element-id="custom-model-proxy-expiration-hours-input"
@@ -267,12 +268,12 @@ export function renderModelHeaders({
                         min="1"
                         max="720"
                         className={joinClassNames(modelInputClasses, "!w-24")}
-                        value={eQ}
-                        onChange={(e) =>
-                          eX(
+                        value={eQ2}
+                        onChange={(event) =>
+                          eX2(
                             Math.max(
                               1,
-                              Math.min(720, Number(e.target.value) || 1),
+                              Math.min(720, Number(event.target.value) || 1),
                             ),
                           )
                         }
@@ -284,14 +285,14 @@ export function renderModelHeaders({
                     </ReactJsxRuntime.Fragment>
                   ) : null}
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {null !== eQ ? <Trans id="YRSh_F" /> : <Trans id="XwEYI2" />}
-                </p>
+                <MutedCaptionParagraph>
+                  {null !== eQ2 ? <Trans id="YRSh_F" /> : <Trans id="XwEYI2" />}
+                </MutedCaptionParagraph>
               </div>
             ) : null}
           </div>
         </section>
       ) : null}
-    </div>
+    </Stack6>
   );
 }

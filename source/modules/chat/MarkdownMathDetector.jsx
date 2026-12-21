@@ -1,11 +1,11 @@
 function MarkdownMathDetector({ onMath } = {}) {
-  return function t(n) {
-    let r = n.properties?.className;
-    "element" === n.type &&
-    Array.isArray(r) &&
-    (r.includes("math-inline") || r.includes("math-display"))
+  return function t(value) {
+    let className = value.properties?.className;
+    "element" === value.type &&
+    Array.isArray(className) &&
+    (className.includes("math-inline") || className.includes("math-display"))
       ? onMath?.()
-      : n.children?.forEach(t);
+      : value.children?.forEach(t);
   };
 }
 export { MarkdownMathDetector };

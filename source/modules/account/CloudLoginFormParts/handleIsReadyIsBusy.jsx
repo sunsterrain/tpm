@@ -5,40 +5,40 @@ import {
   LOGIN_EVENT_REQUEST,
 } from "../CloudLoginForm.jsx";
 export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
-  let [n, r] = React.useState(!1),
-    i = React.useRef(!1),
-    a = (e) => {
-      i.current = e;
-      r(e);
+  let [state, setState] = React.useState(!1),
+    ref = React.useRef(!1),
+    callback = (state2) => {
+      ref.current = state2;
+      setState(state2);
     },
-    d = React.useEffectEvent((n) => {
-      let r = handleIsQueuedIsReady({
-        isQueued: i.current,
+    callback2 = React.useEffectEvent((value) => {
+      let handleIsQueuedIsReadyResult = handleIsQueuedIsReady({
+        isQueued: ref.current,
         isReady,
         isBusy,
-        event: n,
+        event: value,
       });
-      a(r.isQueued);
-      r.shouldSend && send();
+      callback(handleIsQueuedIsReadyResult.isQueued);
+      handleIsQueuedIsReadyResult.shouldSend && send();
     });
   React.useEffect(() => {
-    d(LOGIN_EVENT_TOKEN_CHANGED);
+    callback2(LOGIN_EVENT_TOKEN_CHANGED);
   }, [isReady]);
   return {
-    isQueued: n,
+    isQueued: state,
     requestSend: () => {
-      let n = handleIsQueuedIsReady({
-        isQueued: i.current,
+      let handleIsQueuedIsReadyResult = handleIsQueuedIsReady({
+        isQueued: ref.current,
         isReady,
         isBusy,
         event: LOGIN_EVENT_REQUEST,
       });
-      a(n.isQueued);
-      n.shouldSend && send();
+      callback(handleIsQueuedIsReadyResult.isQueued);
+      handleIsQueuedIsReadyResult.shouldSend && send();
     },
     cancelQueuedSend: React.useCallback(() => {
-      i.current = !1;
-      r(!1);
+      ref.current = !1;
+      setState(!1);
     }, []),
   };
 }

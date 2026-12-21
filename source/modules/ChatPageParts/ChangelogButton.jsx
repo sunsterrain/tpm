@@ -30,132 +30,140 @@ export function ChangelogButton({
   small = false,
 }) {
   let { inlineEndPlace } = TextDirectionHook(),
-    [n] = SidebarThemeHook(FOLLOW_APP_THEME),
-    i = (function (e) {
-      let [t, s] = React.useState(false);
+    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    newVersionAvailable = (function (value2) {
+      let [flag, setFlag] = React.useState(false);
       React.useEffect(
         () =>
-          isStaleVersion() ? void s(true) : onStaleVersionBanner(() => s(true)),
+          isStaleVersion()
+            ? void setFlag(true)
+            : onStaleVersionBanner(() => setFlag(true)),
         [],
       );
       React.useEffect(() => {
-        if (!e) return;
-        let t = async () => {
-            let t = window.localStorage.getItem(LAST_VERSION_DATE_KEY),
-              a = new Date().toISOString().slice(0, 10);
-            if (t !== a)
+        if (!value2) return;
+        let callback = async () => {
+            let storedValue = window.localStorage.getItem(
+                LAST_VERSION_DATE_KEY,
+              ),
+              sliced = new Date().toISOString().slice(0, 10);
+            if (storedValue !== sliced)
               try {
-                let t = await fetch("/api/version");
-                if (!t.ok) throw Error("Failed to fetch version");
-                (await t.json()).vercelGitSHA !== e && s(true);
-                window.localStorage.setItem(LAST_VERSION_DATE_KEY, a);
-              } catch (e) {
-                console.error("Error checking new version:", e);
+                let response = await fetch("/api/version");
+                if (!response.ok) throw Error("Failed to fetch version");
+                (await response.json()).vercelGitSHA !== value2 &&
+                  setFlag(true);
+                window.localStorage.setItem(LAST_VERSION_DATE_KEY, sliced);
+              } catch (error2) {
+                console.error("Error checking new version:", error2);
               }
           },
-          a = () => {
-            "visible" === document.visibilityState && t();
+          handleVisibilitychange = () => {
+            "visible" === document.visibilityState && callback();
           };
-        document.addEventListener("visibilitychange", a);
+        document.addEventListener("visibilitychange", handleVisibilitychange);
         return () => {
-          document.removeEventListener("visibilitychange", a);
+          document.removeEventListener(
+            "visibilitychange",
+            handleVisibilitychange,
+          );
         };
-      }, [e]);
-      return t;
+      }, [value2]);
+      return flag;
     })(currentVersion),
     { i18n } = useLingui(),
     { updates, homeURL, loading, error, loadUpdates } = (function ({
       limit,
       locale,
     }) {
-      let [s, a] = React.useState([]),
-        [n, i] = React.useState(null),
-        [r, l] = React.useState(true),
-        [o, d] = React.useState(false),
-        c = React.useRef(null),
-        u = React.useRef(false),
-        m = React.useCallback(() => {
-          if (null !== c.current && c.current.locale === locale) return;
-          u.current = true;
-          l(true);
-          d(false);
-          let s = {
+      let [items, setItems] = React.useState([]),
+        [state, setState] = React.useState(null),
+        [flag, setFlag] = React.useState(true),
+        [flag2, setFlag2] = React.useState(false),
+        ref = React.useRef(null),
+        ref2 = React.useRef(false),
+        callback = React.useCallback(() => {
+          if (null !== ref.current && ref.current.locale === locale) return;
+          ref2.current = true;
+          setFlag(true);
+          setFlag2(false);
+          let options = {
             locale,
           };
-          c.current = s;
+          ref.current = options;
           fetchChangelogFeed({
             locale,
           }).then(
-            (n) => {
-              if (c.current === s) {
-                n.isFallback && (c.current = null);
-                a(n.updates.slice(0, limit));
-                i({
+            (result) => {
+              if (ref.current === options) {
+                result.isFallback && (ref.current = null);
+                setItems(result.updates.slice(0, limit));
+                setState({
                   locale,
-                  homeURL: n.homeURL,
+                  homeURL: result.homeURL,
                 });
-                l(false);
+                setFlag(false);
               }
             },
             () => {
-              if (c.current === s) {
-                c.current = null;
-                d(true);
-                l(false);
+              if (ref.current === options) {
+                ref.current = null;
+                setFlag2(true);
+                setFlag(false);
               }
             },
           );
         }, [limit, locale]);
       React.useEffect(() => {
-        u.current && m();
-      }, [m]);
-      let h = null !== n && n.locale === locale,
-        x = null;
-      h ? (x = n.homeURL) : o && (x = CHANGELOG_URL);
+        ref2.current && callback();
+      }, [callback]);
+      let matches = null !== state && state.locale === locale,
+        value2 = null;
+      matches ? (value2 = state.homeURL) : flag2 && (value2 = CHANGELOG_URL);
       return {
-        updates: s,
-        homeURL: x,
-        loading: r,
-        error: o,
-        loadUpdates: m,
+        updates: items,
+        homeURL: value2,
+        loading: flag,
+        error: flag2,
+        loadUpdates: callback,
       };
     })({
       limit: 5,
       locale: i18n.locale,
     });
-  if (!showChangelog && !i) return null;
-  let m = i
+  if (!showChangelog && !newVersionAvailable) return null;
+  let value3 = newVersionAvailable
       ? CoreI18n._({
           id: "XXMPw3",
         })
       : CoreI18n._({
           id: "3ePd3I",
         }),
-    x = showChangelog ? loadUpdates : void 0;
+    value4 = showChangelog ? loadUpdates : void 0;
   return (
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
         <ReactJsxRuntime.Fragment>
           <PopoverButton
-            aria-label={m}
+            aria-label={value3}
             data-element-id="workspace-changelog-button"
             data-tooltip-id="global"
-            data-tooltip-content={m}
+            data-tooltip-content={value3}
             data-tooltip-hidden={open}
             data-tooltip-place={inlineEndPlace}
-            onPointerEnter={x}
-            onFocus={x}
+            onPointerEnter={value4}
+            onFocus={value4}
             className={joinClassNames(
-              (({ sidebarTheme, open: t }) =>
+              (({ sidebarTheme, open: open2 }) =>
                 "always-dark" === sidebarTheme
-                  ? t
+                  ? open2
                     ? "text-white bg-white/20"
                     : "text-white/70 sm:hover:bg-white/20"
-                  : t
+                  : open2
                     ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
                     : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20")(
                 {
-                  sidebarTheme: n,
+                  sidebarTheme: value,
                   open,
                 },
               ),
@@ -163,7 +171,7 @@ export function ChangelogButton({
             )}
           >
             <RocketIcon className="h-[18px] w-[18px] shrink-0" />
-            {i ? (
+            {newVersionAvailable ? (
               <span className="absolute bottom-1.5 end-1.5 flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
@@ -172,7 +180,7 @@ export function ChangelogButton({
           </PopoverButton>
           <Transition
             as={React.Fragment}
-            beforeEnter={x}
+            beforeEnter={value4}
             enter="transition ease-out duration-200"
             enterFrom="opacity-0 translate-y-1"
             enterTo="opacity-100 translate-y-0"
@@ -195,7 +203,7 @@ export function ChangelogButton({
                   loading={loading}
                   error={error}
                   onRetry={loadUpdates}
-                  newVersionAvailable={i}
+                  newVersionAvailable={newVersionAvailable}
                 />
               ) : (
                 <div className="p-1.5">

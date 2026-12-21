@@ -18,56 +18,57 @@ import { VoiceInputButtonView } from "../VoiceInputButtonView.jsx";
 import { ToggleKbButtonView } from "../ToggleKbButtonView.jsx";
 import { ThinkingEffortButton } from "../ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../BackgroundModeButton.jsx";
+import { ScreenReaderOnly } from "../../components/text/Text.jsx";
 export function renderComposerActions({
   inert,
   edittingIndex,
-  rS,
-  dk,
-  sJ,
+  rS: rS2,
+  dk: dk2,
+  sJ: sJ2,
   systemCharacters,
   orgPrompts,
   orgModelSettings,
   systemModels,
-  rf,
+  rf: rf2,
   chatFeatures,
   orgForcedCharacter,
   allowChangeModel,
   fallbackCharacter,
   hiddenInputActions,
   buttonRef2,
-  sX,
+  sX: sX2,
   buttonRef,
-  av,
-  sr,
-  sC,
-  rr,
-  dj,
+  av: av2,
+  sr: sr2,
+  sC: sC2,
+  rr: rr2,
+  dj: dj2,
   messages,
-  az,
+  az: az2,
   content,
   voiceAutoSend,
   loading,
-  rt,
-  rw,
-  rL,
-  l1,
-  l9,
-  iy,
-  iw,
+  rt: rt2,
+  rw: rw2,
+  rL: rL2,
+  l1: callback,
+  l9: callback2,
+  iy: iy2,
+  iw: iw2,
   renderShortcut,
-  rA,
+  rA: rA2,
   enableKB,
-  d0,
-  lp,
-  nZ,
+  d0: value,
+  lp: lp2,
+  nZ: nZ2,
   modelParameters,
-  lx,
-  lg,
-  t_,
+  lx: lx2,
+  lg: lg2,
+  t_: t_2,
   enableBackgroundMode,
   setEnableBackgroundMode,
-  aV,
-  ng,
+  aV: aV2,
+  ng: ng2,
   setOpenEditorClicked,
   openEditorClicked,
   fallbackModel,
@@ -86,15 +87,15 @@ export function renderComposerActions({
         {-1 === edittingIndex ? (
           <SearchShortcutButtonView
             className={composerActionButtonClasses.default}
-            canUseCommunityPrompts={rS}
-            onSelected={dk}
+            canUseCommunityPrompts={rS2}
+            onSelected={dk2}
             controlled={true}
-            setOpen={sJ}
+            setOpen={sJ2}
             systemCharacters={systemCharacters}
             orgPrompts={orgPrompts}
             modelEnabledMap={orgModelSettings}
             systemModels={systemModels}
-            setModel={rf}
+            setModel={rf2}
             showPromptsLibrary={isChatFeatureEnabled(
               "promptLibrary",
               chatFeatures,
@@ -127,14 +128,14 @@ export function renderComposerActions({
               trackVercelEvent("pinned-input-actions", {
                 type: "ai-characters",
               });
-              sX((e) => !e);
+              sX2((value2) => !value2);
             }}
             className={composerActionButtonClasses.default}
           >
             <ChatbotIcon className="w-5 h-5" />
-            <span className="sr-only">
+            <ScreenReaderOnly>
               <Trans id="uHkL3b" />
-            </span>
+            </ScreenReaderOnly>
           </button>
         ) : null}
         {-1 === edittingIndex &&
@@ -151,7 +152,7 @@ export function renderComposerActions({
             })}
             data-tooltip-id="global"
             onClick={() => {
-              av((e) => !e);
+              av2((value2) => !value2);
               trackVercelEvent("pinned-input-actions", {
                 type: "prompt-library",
               });
@@ -159,9 +160,9 @@ export function renderComposerActions({
             className={composerActionButtonClasses.default}
           >
             <BookmarkBookIcon className="w-5 h-5" />
-            <span className="sr-only">
+            <ScreenReaderOnly>
               <Trans id="MqJtNb" />
-            </span>
+            </ScreenReaderOnly>
           </button>
         ) : null}
         {-1 === edittingIndex &&
@@ -177,7 +178,7 @@ export function renderComposerActions({
             })}
             data-tooltip-id="global"
             onClick={() => {
-              sr(true);
+              sr2(true);
               trackVercelEvent("pinned-input-actions", {
                 type: "output-settings",
               });
@@ -186,10 +187,10 @@ export function renderComposerActions({
           >
             <span className="relative">
               <MagicWandIcon className="w-5 h-5" />
-              <span className="sr-only">
+              <ScreenReaderOnly>
                 <Trans id="WKm6XW" />
-              </span>
-              {sC ? (
+              </ScreenReaderOnly>
+              {sC2 ? (
                 <span className="bg-orange-500 w-2 h-2 rounded-full inline-block absolute bottom-[0.9px] -end-[0.8px]" />
               ) : null}
             </span>
@@ -197,8 +198,8 @@ export function renderComposerActions({
         ) : null}
         {isChatFeatureEnabled("uploadDocument", chatFeatures) ? (
           <UploadDocumentButtonView
-            ref={rr}
-            onAttachmentsParsed={dj}
+            ref={rr2}
+            onAttachmentsParsed={dj2}
             className={joinClassNames4(
               -1 !== edittingIndex && messages[edittingIndex]?.role === "user"
                 ? null
@@ -216,23 +217,23 @@ export function renderComposerActions({
         ) : null}
         {isChatFeatureEnabled("voiceInput", chatFeatures) ? (
           <VoiceInputButtonView
-            onCompleted={(e, t) => {
-              if (!az.current && (e = (content || "") + e))
-                if (!voiceAutoSend || loading || t?.preventAutoSend) {
-                  rt(e);
+            onCompleted={(event, value2) => {
+              if (!az2.current && (event = (content || "") + event))
+                if (!voiceAutoSend || loading || value2?.preventAutoSend) {
+                  rt2(event);
                   setTimeout(() => {
-                    if (rw.current) {
-                      rL(true);
-                      rw.current.setSelectionRange(
-                        e.length,
-                        e.length,
+                    if (rw2.current) {
+                      rL2(true);
+                      rw2.current.setSelectionRange(
+                        event.length,
+                        event.length,
                         "forward",
                       );
                     }
                   }, 300);
                 } else {
-                  if (!l1()) return;
-                  l9(e);
+                  if (!callback()) return;
+                  callback2(event);
                 }
             }}
             className={joinClassNames4(
@@ -243,8 +244,8 @@ export function renderComposerActions({
                   : null,
               composerActionButtonClasses.default,
             )}
-            setOpen={iy}
-            open={iw}
+            setOpen={iy2}
+            open={iw2}
             shortcut={renderShortcut("openVoiceInput")}
             onTrack={() => {
               trackVercelEvent("pinned-input-actions", {
@@ -254,12 +255,12 @@ export function renderComposerActions({
           />
         ) : null}
         {-1 === edittingIndex &&
-        rA &&
+        rA2 &&
         !hiddenInputActions.includes("toggle-kb") ? (
           <div>
             <ToggleKbButtonView
               enableKB={enableKB}
-              setEnableKB={d0}
+              setEnableKB={value}
               onTrack={() => {
                 trackVercelEvent("pinned-input-actions", {
                   type: "toggle-kb",
@@ -270,15 +271,15 @@ export function renderComposerActions({
         ) : null}
         {-1 === edittingIndex &&
         !hiddenInputActions.includes("toggle-thinking") &&
-        lp ? (
+        lp2 ? (
           <div>
             <ThinkingEffortButton
               thinkingOptions={{
-                enabled: nZ?.enabled || false,
+                enabled: nZ2?.enabled || false,
                 reasoningEffort: modelParameters.reasoningEffort,
               }}
-              supportedReasoningEfforts={lx}
-              onUpdateThinkingOptions={lg}
+              supportedReasoningEfforts={lx2}
+              onUpdateThinkingOptions={lg2}
               onTrack={() => {
                 trackVercelEvent("pinned-input-actions", {
                   type: "toggle-thinking",
@@ -288,7 +289,7 @@ export function renderComposerActions({
           </div>
         ) : null}
         {-1 === edittingIndex &&
-        t_?.backgroundSupported &&
+        t_2?.backgroundSupported &&
         isChatFeatureEnabled("showBackgroundMode", chatFeatures) &&
         !hiddenInputActions.includes("toggle-background-mode") ? (
           <div>
@@ -303,7 +304,7 @@ export function renderComposerActions({
             />
           </div>
         ) : null}
-        {aV ||
+        {aV2 ||
         (-1 === edittingIndex &&
           !hiddenInputActions.includes("open-editor")) ? (
           <button
@@ -313,15 +314,15 @@ export function renderComposerActions({
               id: "-2KIdc",
             })}
             data-tooltip-content={
-              aV
+              aV2
                 ? void 0
                 : i18n._({
                     id: "-2KIdc",
                   })
             }
-            data-tooltip-id={aV ? void 0 : "global"}
+            data-tooltip-id={aV2 ? void 0 : "global"}
             onClick={() => {
-              ng();
+              ng2();
               setOpenEditorClicked(true);
               trackVercelEvent("pinned-input-actions", {
                 type: "open-editor",
@@ -329,13 +330,13 @@ export function renderComposerActions({
             }}
             className={joinClassNames4(
               composerActionButtonClasses.default,
-              aV
+              aV2
                 ? "!w-auto px-2 bg-white/70 ring-1 ring-inset ring-slate-900/10 dark:bg-white/5 dark:ring-white/15"
                 : "",
             )}
           >
             <PencilLineIcon className="w-5 h-5 shrink-0" />
-            {aV ? (
+            {aV2 ? (
               <span
                 className={joinClassNames4(
                   "text-sm whitespace-nowrap",
@@ -357,7 +358,7 @@ export function renderComposerActions({
             allowToShowCostEstimation &&
             showEstimatedCost2
           }
-          modelInfo={t_}
+          modelInfo={t_2}
         />
       ) : null}
     </div>

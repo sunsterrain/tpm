@@ -7,37 +7,39 @@ import {
 import { HelpCircleOutlineIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { Trans } from "@lingui/react";
+import { Stack4, Stack5 } from "../../components/layout/Stack.jsx";
+import { RedText } from "../../components/text/Text.jsx";
 export function renderModelApiOptions({
-  eg,
-  eM,
-  eI,
-  ef,
-  tc,
-  ti,
+  eg: eg2,
+  eM: eM2,
+  eI: eI2,
+  ef: ef2,
+  tc: tc2,
+  ti: ti2,
   locked,
   showClaudeBedrockOption,
-  G,
-  ec,
-  ep,
-  eC,
-  Z,
-  eO,
+  G: G10,
+  ec: ec2,
+  ep: ep2,
+  eC: eC2,
+  Z: Z10,
+  eO: eO2,
 }) {
   return (
-    <div className="space-y-5">
+    <Stack5>
       <div>
         <label className={formLabelClasses}>
-          <Trans id="KHn76P" /> <span className="text-red-500">*</span>
+          <Trans id="KHn76P" /> <RedText>*</RedText>
         </label>
         <select
           data-element-id="custom-model-api-type-select"
           className={modelInputClasses}
-          value={eg}
-          onChange={(e) => {
-            let value = e.target.value;
+          value={eg2}
+          onChange={(event) => {
+            let value = event.target.value;
             if ("bedrock-claude" === value) {
-              eM("aws-credentials");
-              eI([
+              eM2("aws-credentials");
+              eI2([
                 {
                   id: uuidv4(),
                   key: "awsAccessKey",
@@ -56,8 +58,8 @@ export function renderModelApiOptions({
               ]);
             }
             if ("gemini" === value) {
-              eM("api-key-header");
-              eI([
+              eM2("api-key-header");
+              eI2([
                 {
                   id: uuidv4(),
                   key: "apiKey",
@@ -65,8 +67,8 @@ export function renderModelApiOptions({
                 },
               ]);
             }
-            ef(value);
-            tc(ti(value));
+            ef2(value);
+            tc2(ti2(value));
           }}
           disabled={locked}
           required={true}
@@ -80,35 +82,35 @@ export function renderModelApiOptions({
           <option value="gemini">Gemini API</option>
         </select>
       </div>
-      {"bedrock-claude" !== eg ? (
+      {"bedrock-claude" !== eg2 ? (
         <div>
           <label className={formLabelClasses}>
-            <Trans id="T3juzf" /> <span className="text-red-500">*</span>
+            <Trans id="T3juzf" /> <RedText>*</RedText>
           </label>
           <input
             data-element-id="custom-model-endpoint-input"
             dir="ltr"
             type="text"
-            placeholder={G(
-              "gemini" === eg
+            placeholder={G10(
+              "gemini" === eg2
                 ? "https://generativelanguage.googleapis.com/v1beta/models"
                 : "http://localhost:8080/v1/completions",
             )}
             className={modelInputClasses}
-            value={ec}
+            value={ec2}
             autoComplete="off"
-            onChange={(e) => ep(e.target.value)}
+            onChange={(event) => ep2(event.target.value)}
             disabled={locked}
             required={true}
           />
-          {defaultApiEndpoints[eg] ? (
+          {defaultApiEndpoints[eg2] ? (
             <div className="mt-2 flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400">
               <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
               <p className="break-all">
                 <Trans
                   id="nE7Ohu"
                   values={{
-                    0: defaultApiEndpoints[eg],
+                    0: defaultApiEndpoints[eg2],
                   }}
                 />
               </p>
@@ -123,12 +125,12 @@ export function renderModelApiOptions({
         <select
           data-element-id="custom-model-auth-type-select"
           className={modelInputClasses}
-          value={eC}
-          onChange={(e) => {
-            let value = e.target.value;
-            eM(value);
+          value={eC2}
+          onChange={(event) => {
+            let value = event.target.value;
+            eM2(value);
             "api-key-header" === value
-              ? eI([
+              ? eI2([
                   {
                     id: uuidv4(),
                     key: "Authorization",
@@ -136,7 +138,7 @@ export function renderModelApiOptions({
                   },
                 ])
               : "aws-credentials" === value &&
-                eI([
+                eI2([
                   {
                     id: uuidv4(),
                     key: "awsAccessKey",
@@ -157,23 +159,23 @@ export function renderModelApiOptions({
           disabled={locked}
         >
           <option value="no-auth">
-            {Z({
+            {Z10({
               id: "TL52aU",
             })}
           </option>
           <option value="api-key-header">
-            {Z({
+            {Z10({
               id: "X9UlCG",
             })}
           </option>
           <option value="aws-credentials">
-            {Z({
+            {Z10({
               id: "McONsA",
             })}
           </option>
         </select>
       </div>
-      {"api-key-header" === eC ? (
+      {"api-key-header" === eC2 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className={formLabelClasses}>
@@ -183,22 +185,22 @@ export function renderModelApiOptions({
               dir="ltr"
               data-element-id="custom-model-auth-header-key-input"
               type="text"
-              placeholder={G("Authorization")}
+              placeholder={G10("Authorization")}
               className={modelInputClasses}
-              value={eO[0]?.key || ""}
-              onChange={(e) => {
-                let t = [...eO];
-                t[0]
-                  ? (t[0] = {
-                      ...t[0],
-                      key: e.target.value,
+              value={eO2[0]?.key || ""}
+              onChange={(event) => {
+                let items = [...eO2];
+                items[0]
+                  ? (items[0] = {
+                      ...items[0],
+                      key: event.target.value,
                     })
-                  : (t[0] = {
+                  : (items[0] = {
                       id: uuidv4(),
-                      key: e.target.value,
+                      key: event.target.value,
                       value: "",
                     });
-                eI(t);
+                eI2(items);
               }}
               disabled={locked}
             />
@@ -209,30 +211,30 @@ export function renderModelApiOptions({
             </label>
             <SecretInput
               data-element-id="custom-model-auth-header-value-input"
-              placeholder={G("Bearer sk-...")}
+              placeholder={G10("Bearer sk-...")}
               className={modelInputClasses}
-              value={eO[0]?.value}
-              onChange={(e) => {
-                let t = [...eO];
-                t[0]
-                  ? (t[0] = {
-                      ...t[0],
-                      value: e,
+              value={eO2[0]?.value}
+              onChange={(event) => {
+                let items = [...eO2];
+                items[0]
+                  ? (items[0] = {
+                      ...items[0],
+                      value: event,
                     })
-                  : (t[0] = {
+                  : (items[0] = {
                       id: uuidv4(),
                       key: "Authorization",
-                      value: e,
+                      value: event,
                     });
-                eI(t);
+                eI2(items);
               }}
               disabled={locked}
             />
           </div>
         </div>
       ) : null}
-      {"aws-credentials" === eC ? (
-        <div className="space-y-4">
+      {"aws-credentials" === eC2 ? (
+        <Stack4>
           <div>
             <label className={formLabelClasses}>
               <Trans id="J-3vI0" />
@@ -240,18 +242,18 @@ export function renderModelApiOptions({
             <SecretInput
               data-element-id="custom-model-aws-access-key-input"
               type="text"
-              placeholder={G("AKIAIOSFODNN7EXAMPLE")}
+              placeholder={G10("AKIAIOSFODNN7EXAMPLE")}
               className={modelInputClasses}
-              value={eO.find((e) => "awsAccessKey" === e.key)?.value}
-              onChange={(e) => {
-                eI(
-                  eO.map((t) =>
-                    "awsAccessKey" === t.key
+              value={eO2.find((item) => "awsAccessKey" === item.key)?.value}
+              onChange={(event) => {
+                eI2(
+                  eO2.map((item) =>
+                    "awsAccessKey" === item.key
                       ? {
-                          ...t,
-                          value: e,
+                          ...item,
+                          value: event,
                         }
-                      : t,
+                      : item,
                   ),
                 );
               }}
@@ -264,18 +266,18 @@ export function renderModelApiOptions({
             </label>
             <SecretInput
               data-element-id="custom-model-aws-secret-key-input"
-              placeholder={G("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
+              placeholder={G10("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
               className={modelInputClasses}
-              value={eO.find((e) => "awsSecretKey" === e.key)?.value}
-              onChange={(e) => {
-                eI(
-                  eO.map((t) =>
-                    "awsSecretKey" === t.key
+              value={eO2.find((item) => "awsSecretKey" === item.key)?.value}
+              onChange={(event) => {
+                eI2(
+                  eO2.map((item) =>
+                    "awsSecretKey" === item.key
                       ? {
-                          ...t,
-                          value: e,
+                          ...item,
+                          value: event,
                         }
-                      : t,
+                      : item,
                   ),
                 );
               }}
@@ -289,26 +291,26 @@ export function renderModelApiOptions({
             <SecretInput
               data-element-id="custom-model-aws-region-input"
               type="text"
-              placeholder={G("us-east-1")}
+              placeholder={G10("us-east-1")}
               className={modelInputClasses}
-              value={eO.find((e) => "awsRegion" === e.key)?.value}
-              onChange={(e) => {
-                eI(
-                  eO.map((t) =>
-                    "awsRegion" === t.key
+              value={eO2.find((item) => "awsRegion" === item.key)?.value}
+              onChange={(event) => {
+                eI2(
+                  eO2.map((item) =>
+                    "awsRegion" === item.key
                       ? {
-                          ...t,
-                          value: e,
+                          ...item,
+                          value: event,
                         }
-                      : t,
+                      : item,
                   ),
                 );
               }}
               disabled={locked}
             />
           </div>
-        </div>
+        </Stack4>
       ) : null}
-    </div>
+    </Stack5>
   );
 }

@@ -5,23 +5,24 @@ import { useMemorySettings } from "../Memories.jsx";
 import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { DEFAULT_MEMORY_SETTINGS } from "../agents/MemoryCommandRuntime.jsx";
 import { i18n } from "@lingui/core";
+import { Stack4 } from "../components/layout/Stack.jsx";
 export function SettingsMemoryGlobalToggleView() {
   let [memorySettings, setMemorySettings] = useMemorySettings({
       ...DEFAULT_MEMORY_SETTINGS,
     }),
-    m = {
+    options = {
       ...DEFAULT_MEMORY_SETTINGS,
       ...(memorySettings || {}),
     },
-    c = (e) => {
-      setMemorySettings((s) => ({
+    callback = (value) => {
+      setMemorySettings((previousMemorySettings) => ({
         ...DEFAULT_MEMORY_SETTINGS,
-        ...(s || {}),
-        ...e,
+        ...(previousMemorySettings || {}),
+        ...value,
       }));
     };
   return (
-    <div className="space-y-4">
+    <Stack4>
       <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
         <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
           <div className="min-w-0 self-start">
@@ -44,10 +45,10 @@ export function SettingsMemoryGlobalToggleView() {
                   </div>
                 </div>
               }
-              enabled={m.enableGlobal}
-              setEnabled={(e) =>
-                c({
-                  enableGlobal: e,
+              enabled={options.enableGlobal}
+              setEnabled={(value) =>
+                callback({
+                  enableGlobal: value,
                 })
               }
             />
@@ -89,10 +90,10 @@ export function SettingsMemoryGlobalToggleView() {
                   </div>
                 </div>
               }
-              enabled={m.enableAgent}
-              setEnabled={(e) =>
-                c({
-                  enableAgent: e,
+              enabled={options.enableAgent}
+              setEnabled={(value) =>
+                callback({
+                  enableAgent: value,
                 })
               }
             />
@@ -134,10 +135,10 @@ export function SettingsMemoryGlobalToggleView() {
                   </div>
                 </div>
               }
-              enabled={m.enableProject}
-              setEnabled={(e) =>
-                c({
-                  enableProject: e,
+              enabled={options.enableProject}
+              setEnabled={(value) =>
+                callback({
+                  enableProject: value,
                 })
               }
             />
@@ -157,6 +158,6 @@ export function SettingsMemoryGlobalToggleView() {
           </div>
         </div>
       </div>
-    </div>
+    </Stack4>
   );
 }

@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/MistralModels.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const MistralModels = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const MistralModels = options.exports;
 export { MistralModels as default };

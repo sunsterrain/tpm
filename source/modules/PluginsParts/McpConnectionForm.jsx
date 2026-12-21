@@ -10,120 +10,131 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { McpNewConnectionForm } from "../components/forms/McpNewConnectionForm.jsx";
+import { McpNewIconRemoveButton } from "../components/buttons/McpNewIconRemoveButton.jsx";
+import { BlockFieldLabel } from "../components/forms/Labels.jsx";
+import { FilledTextInput } from "../components/forms/Inputs.jsx";
+import { McpNewDescriptionTextarea } from "../components/forms/McpNewDescriptionTextarea.jsx";
+import { McpNewAdvancedToggleButton } from "../components/buttons/McpNewAdvancedToggleButton.jsx";
+import { Stack2, Stack3 } from "../components/layout/Stack.jsx";
+import { McpNewHeaderItem } from "../components/layout/McpNewHeaderItem.jsx";
+import { McpNewHeaderRemoveButton } from "../components/buttons/McpNewHeaderRemoveButton.jsx";
+import { McpNewHeaderAddButton } from "../components/buttons/McpNewHeaderAddButton.jsx";
+import { Row2 } from "../components/layout/Row.jsx";
 export function McpConnectionForm({
   onClose,
   onSubmit,
   connection,
   callbackURL,
 }) {
-  let { _: r } = useLingui(),
-    o = !!connection,
-    [c, u] = React.useState(""),
-    [m, x] = React.useState(""),
-    [p, h] = React.useState(""),
-    [g, f] = React.useState(""),
-    [j, b] = React.useState(false),
+  let { _: _10 } = useLingui(),
+    isMissing = !!connection,
+    [value, setValue] = React.useState(""),
+    [value2, setValue2] = React.useState(""),
+    [value3, setValue3] = React.useState(""),
+    [src, setSrc] = React.useState(""),
+    [flag, setFlag] = React.useState(false),
     [enabled, setEnabled] = React.useState(false),
     [enabled2, setEnabled2] = React.useState(false),
-    [N, _] = React.useState([
+    [items, setItems] = React.useState([
       {
         id: uuidv4(),
         key: "",
         value: "",
       },
     ]),
-    [O, C] = React.useState(""),
-    [S, P] = React.useState(""),
+    [value4, setValue4] = React.useState(""),
+    [value5, setValue5] = React.useState(""),
     [locked, setLocked] = React.useState(false),
-    [E, L] = React.useState("");
+    [text, setText] = React.useState("");
   React.useEffect(() => {
     if (connection) {
-      u(connection.url || "");
-      x(connection.name || "");
-      h(connection.description || "");
-      f(connection.iconURL || "");
-      let e = Object.entries(connection.userHeaders || {});
-      if (e.length > 0) {
-        _(
-          e.map(([e, t]) => ({
-            id: e,
-            key: e,
-            value: t,
+      setValue(connection.url || "");
+      setValue2(connection.name || "");
+      setValue3(connection.description || "");
+      setSrc(connection.iconURL || "");
+      let entries = Object.entries(connection.userHeaders || {});
+      if (entries.length > 0) {
+        setItems(
+          entries.map(([value6, value7]) => ({
+            id: value6,
+            key: value6,
+            value: value7,
           })),
         );
         setEnabled(true);
-        b(true);
+        setFlag(true);
       } else
-        _([
+        setItems([
           {
             id: uuidv4(),
             key: "",
             value: "",
           },
         ]);
-      let t = connection.userOauthClient || {};
-      if (t.clientID || t.clientSecret) {
-        C(t.clientID || "");
-        P(t.clientSecret || "");
+      let userOauthClient = connection.userOauthClient || {};
+      if (userOauthClient.clientID || userOauthClient.clientSecret) {
+        setValue4(userOauthClient.clientID || "");
+        setValue5(userOauthClient.clientSecret || "");
         setEnabled2(true);
-        b(true);
+        setFlag(true);
       }
     }
   }, [connection]);
-  let U = (e, t, s) => {
-      let a = [...N];
-      a[e][t] = s;
-      _(a);
+  let callback = (value6, value7, value8) => {
+      let items2 = [...items];
+      items2[value6][value7] = value8;
+      setItems(items2);
     },
-    D = async (e) => {
-      let t;
-      e.preventDefault();
-      L("");
-      if (!c.trim())
-        return void L(
-          r({
+    handleSubmit = async (event) => {
+      let options;
+      event.preventDefault();
+      setText("");
+      if (!value.trim())
+        return void setText(
+          _10({
             id: "HtrFfw",
           }),
         );
       try {
-        new URL(c);
+        new URL(value);
       } catch (error) {
-        L(
-          r({
+        setText(
+          _10({
             id: "dQP_IT",
           }),
         );
         return;
       }
-      let s =
-          enabled2 && (O.trim() || S.trim())
+      let options2 =
+          enabled2 && (value4.trim() || value5.trim())
             ? {
-                clientID: O.trim() || void 0,
-                clientSecret: S.trim() || void 0,
+                clientID: value4.trim() || void 0,
+                clientSecret: value5.trim() || void 0,
               }
             : void 0,
-        i = {
-          url: c.trim(),
+        options3 = {
+          url: value.trim(),
           userHeaders:
-            ((t = {}),
-            N.forEach((e) => {
-              e.key.trim() && (t[e.key.trim()] = e.value.trim());
+            ((options = {}),
+            items.forEach((item) => {
+              item.key.trim() && (options[item.key.trim()] = item.value.trim());
             }),
-            t),
-          userOauthClient: s,
-          name: m.trim() || c.trim() || void 0,
-          description: p.trim() || void 0,
-          iconURL: g || void 0,
+            options),
+          userOauthClient: options2,
+          name: value2.trim() || value.trim() || void 0,
+          description: value3.trim() || void 0,
+          iconURL: src || void 0,
         };
-      o && connection?.id && (i.id = connection.id);
+      isMissing && connection?.id && (options3.id = connection.id);
       if (onSubmit) {
         setLocked(true);
         try {
-          await onSubmit(i);
+          await onSubmit(options3);
         } catch (error) {
-          L(
+          setText(
             error.message ||
-              r({
+              _10({
                 id: "ub2JFW",
               }),
           );
@@ -135,30 +146,26 @@ export function McpConnectionForm({
   return (
     <div className="space-y-4 w-full max-w-xl mx-auto">
       <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-        {o
-          ? r({
+        {isMissing
+          ? _10({
               id: "d_pX-f",
             })
-          : r({
+          : _10({
               id: "V57Qz9",
             })}
       </h3>
-      {E ? (
+      {text ? (
         <p className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
-          {E}
+          {text}
         </p>
       ) : null}
-      <form
-        data-element-id="mcp-new-connection-form"
-        onSubmit={D}
-        className="space-y-4"
-      >
+      <McpNewConnectionForm onSubmit={handleSubmit}>
         <div className="flex flex-row gap-2 items-center">
           <div className="flex items-center gap-4">
-            {g ? (
+            {src ? (
               <img
-                src={g}
-                alt={r({
+                src={src}
+                alt={_10({
                   id: "pt2SOV",
                 })}
                 className="w-14 h-14 rounded-lg object-cover border border-slate-900/20 dark:border-white/20"
@@ -169,92 +176,81 @@ export function McpConnectionForm({
               </div>
             )}
             <ImageUploader
-              onUploaded={(e) => f(e)}
-              onLoadingStateChanged={(e) => {}}
+              onUploaded={(event) => setSrc(event)}
+              onLoadingStateChanged={(event) => {}}
             />
-            {g && (
-              <button
-                data-element-id="mcp-new-icon-remove-button"
+            {src && (
+              <McpNewIconRemoveButton
                 type="button"
-                onClick={() => f("")}
-                className="text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
+                onClick={() => setSrc("")}
                 disabled={locked}
               >
                 <Trans id="t_YqKh" />
-              </button>
+              </McpNewIconRemoveButton>
             )}
           </div>
         </div>
         <div>
-          <label htmlFor="mcp-url" className="block text-sm font-medium mb-1">
+          <BlockFieldLabel htmlFor="mcp-url">
             <Trans id="9rG25a" />
             {" *"}
-          </label>
-          <input
+          </BlockFieldLabel>
+          <FilledTextInput
             data-element-id="mcp-new-url-input"
             dir="ltr"
             id="mcp-url"
             type="url"
-            value={c}
-            onChange={(e) => u(e.target.value)}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
             placeholder="https://example.com/mcp"
-            className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
             required={true}
             disabled={locked}
           />
         </div>
         <div>
-          <label htmlFor="mcp-name" className="block text-sm font-medium mb-1">
+          <BlockFieldLabel htmlFor="mcp-name">
             <Trans id="JEoqaL" />
-          </label>
-          <input
+          </BlockFieldLabel>
+          <FilledTextInput
             data-element-id="mcp-new-name-input"
             id="mcp-name"
             type="text"
-            value={m}
-            onChange={(e) => x(e.target.value)}
-            placeholder={r({
+            value={value2}
+            onChange={(event) => setValue2(event.target.value)}
+            placeholder={_10({
               id: "JEoqaL",
             })}
-            className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
             disabled={locked}
           />
         </div>
         <div>
-          <label
-            htmlFor="mcp-description"
-            className="block text-sm font-medium mb-1"
-          >
+          <BlockFieldLabel htmlFor="mcp-description">
             <Trans id="m1x-M6" />
-          </label>
-          <textarea
-            data-element-id="mcp-new-description-textarea"
+          </BlockFieldLabel>
+          <McpNewDescriptionTextarea
             id="mcp-description"
-            value={p}
-            onChange={(e) => h(e.target.value)}
-            onKeyDown={(e) => {
-              if ("Enter" === e.key && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                let t = e.target.closest("form");
-                t && t.requestSubmit();
+            value={value3}
+            onChange={(event) => setValue3(event.target.value)}
+            onKeyDown={(event) => {
+              if ("Enter" === event.key && (event.metaKey || event.ctrlKey)) {
+                event.preventDefault();
+                let element = event.target.closest("form");
+                element && element.requestSubmit();
               }
             }}
-            placeholder={r({
+            placeholder={_10({
               id: "wDLneH",
             })}
             rows={4}
-            className="resize-y disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
             disabled={locked}
           />
         </div>
         <div>
-          <button
-            data-element-id="mcp-new-advanced-toggle-button"
+          <McpNewAdvancedToggleButton
             type="button"
-            onClick={() => b(!j)}
-            className="flex items-center gap-2 text-sm focus:outline-none"
+            onClick={() => setFlag(!flag)}
           >
-            {j ? (
+            {flag ? (
               <ChevronDownIcon className="w-3 h-3" />
             ) : (
               <ChevronRightIcon className="w-3 h-3" />
@@ -262,75 +258,75 @@ export function McpConnectionForm({
             <span>
               <Trans id="x4BdSX" />
             </span>
-          </button>
-          {j && (
+          </McpNewAdvancedToggleButton>
+          {flag && (
             <div className="mt-3 space-y-6 ps-7">
-              <div className="space-y-3">
+              <Stack3>
                 <ConfigurableToggleSwitch
                   data-element-id="mcp-new-headers-toggle"
                   enabled={enabled}
                   setEnabled={setEnabled}
-                  label={r({
+                  label={_10({
                     id: "rH18EA",
                   })}
-                  description={r({
+                  description={_10({
                     id: "OxTGZu",
                   })}
                   locked={locked}
                   labelOrder="last"
                 />
                 {enabled && (
-                  <div className="space-y-2">
-                    {N.map((e, a) => (
-                      <div
-                        data-element-id="mcp-new-header-item"
-                        data-element-key={e.id}
-                        className="flex flex-col sm:flex-row gap-2 sm:items-center"
-                        key={e.id}
+                  <Stack2>
+                    {items.map((item, index) => (
+                      <McpNewHeaderItem
+                        data-element-key={item.id}
+                        key={item.id}
                       >
-                        <input
+                        <FilledTextInput
                           data-element-id="mcp-new-header-name-input"
                           type="text"
-                          value={e.key}
-                          onChange={(e) => U(a, "key", e.target.value)}
-                          placeholder={r({
+                          value={item.key}
+                          onChange={(event) =>
+                            callback(index, "key", event.target.value)
+                          }
+                          placeholder={_10({
                             id: "HUk3sK",
                           })}
-                          className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
                           disabled={locked}
                         />
                         <SecretInput
                           data-element-id="mcp-new-header-value-input"
                           type="text"
-                          value={e.value}
-                          onChange={(e) => U(a, "value", e)}
-                          placeholder={r({
+                          value={item.value}
+                          onChange={(event) => callback(index, "value", event)}
+                          placeholder={_10({
                             id: "odaos8",
                           })}
                           className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
                           disabled={locked}
                         />
-                        {N.length > 1 && (
-                          <button
-                            data-element-id="mcp-new-header-remove-button"
+                        {items.length > 1 && (
+                          <McpNewHeaderRemoveButton
                             type="button"
                             onClick={() => {
-                              _(N.filter((e, t) => t !== a));
+                              setItems(
+                                items.filter(
+                                  (item2, index2) => index2 !== index,
+                                ),
+                              );
                             }}
-                            className="self-start sm:self-auto px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
                             disabled={locked}
                           >
                             <Trans id="t_YqKh" />
-                          </button>
+                          </McpNewHeaderRemoveButton>
                         )}
-                      </div>
+                      </McpNewHeaderItem>
                     ))}
-                    <button
-                      data-element-id="mcp-new-header-add-button"
+                    <McpNewHeaderAddButton
                       type="button"
                       onClick={() => {
-                        _([
-                          ...N,
+                        setItems([
+                          ...items,
                           {
                             id: uuidv4(),
                             key: "",
@@ -338,60 +334,55 @@ export function McpConnectionForm({
                           },
                         ]);
                       }}
-                      className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none"
                       disabled={locked}
                     >
                       <Trans id="zB4Ej1" />
-                    </button>
-                  </div>
+                    </McpNewHeaderAddButton>
+                  </Stack2>
                 )}
-              </div>
-              <div className="space-y-3">
+              </Stack3>
+              <Stack3>
                 <ConfigurableToggleSwitch
                   data-element-id="mcp-new-oauth-toggle"
                   enabled={enabled2}
                   setEnabled={setEnabled2}
-                  label={r({
+                  label={_10({
                     id: "UBjp3P",
                   })}
-                  description={r({
+                  description={_10({
                     id: "kSDYjO",
                   })}
                   locked={locked}
                   labelOrder="last"
                 />
                 {enabled2 && (
-                  <div className="space-y-3">
+                  <Stack3>
                     {callbackURL ? (
                       <ReactJsxRuntime.Fragment>
                         <p className="text-sm text-slate-600 dark:text-slate-400">
                           <Trans id="QXR8CD" />
                         </p>
-                        <div className="flex items-center gap-2">
+                        <Row2>
                           <span className="font-mono text-xs bg-gray-100 dark:bg-gray-700 dark:text-gray-200 px-3 py-2 rounded-md break-all flex-1">
                             {callbackURL}
                           </span>
                           <CopyContentButton content={callbackURL} />
-                        </div>
+                        </Row2>
                       </ReactJsxRuntime.Fragment>
                     ) : null}
                     <div>
-                      <label
-                        htmlFor="oauth-client-id"
-                        className="block text-sm font-medium mb-1"
-                      >
+                      <BlockFieldLabel htmlFor="oauth-client-id">
                         <Trans id="FHJMtd" />
-                      </label>
-                      <input
+                      </BlockFieldLabel>
+                      <FilledTextInput
                         data-element-id="mcp-new-oauth-client-id-input"
                         id="oauth-client-id"
                         type="text"
-                        value={O}
-                        onChange={(e) => C(e.target.value)}
-                        placeholder={r({
+                        value={value4}
+                        onChange={(event) => setValue4(event.target.value)}
+                        placeholder={_10({
                           id: "b9Y4up",
                         })}
-                        className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
                         disabled={locked}
                         data-1p-ignore={true}
                         data-lpignore="true"
@@ -399,27 +390,24 @@ export function McpConnectionForm({
                       />
                     </div>
                     <div>
-                      <label
-                        htmlFor="oauth-client-secret"
-                        className="block text-sm font-medium mb-1"
-                      >
+                      <BlockFieldLabel htmlFor="oauth-client-secret">
                         <Trans id="EAEmSC" />
-                      </label>
+                      </BlockFieldLabel>
                       <SecretInput
                         data-element-id="mcp-new-oauth-client-secret-input"
                         id="oauth-client-secret"
-                        value={S}
-                        onChange={P}
-                        placeholder={r({
+                        value={value5}
+                        onChange={setValue5}
+                        placeholder={_10({
                           id: "Bdj4LI",
                         })}
                         className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
                         disabled={locked}
                       />
                     </div>
-                  </div>
+                  </Stack3>
                 )}
-              </div>
+              </Stack3>
             </div>
           )}
         </div>
@@ -440,19 +428,19 @@ export function McpConnectionForm({
             theme="blue"
           >
             {locked ? (
-              o ? (
+              isMissing ? (
                 <Trans id="RXbEvi" />
               ) : (
                 <Trans id="HM56Bx" />
               )
-            ) : o ? (
+            ) : isMissing ? (
               <Trans id="O42pv9" />
             ) : (
               <Trans id="O7sXbf" />
             )}
           </ThemedButton>
         </div>
-      </form>
+      </McpNewConnectionForm>
     </div>
   );
 }

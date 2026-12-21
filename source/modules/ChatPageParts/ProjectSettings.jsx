@@ -31,116 +31,130 @@ import { toast } from "react-hot-toast";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
+import { Column2, Column4, Column4Y } from "../components/layout/Column.jsx";
+import { RowEnd2, RowStart2 } from "../components/layout/Row.jsx";
+import { ProjectSettingsTitleInput } from "../components/forms/ProjectSettingsTitleInput.jsx";
+import { ProjectSettingsTitleEditButton } from "../components/layout/ProjectSettingsTitleEditButton.jsx";
+import { NewSystemInstruction2 } from "../components/forms/NewSystemInstruction2.jsx";
 export function ProjectSettings({
   folder,
   onSaved,
   showDynamicContextSection = true,
   showMemorySection,
 }) {
-  let n = useChatRuntimeContext(),
+  let chatRuntimeContext = useChatRuntimeContext(),
     { scheduleSync, syncStats } = useSession(),
     [syncSettingsEnabledMap2] = useSyncSettingsEnabledMap2({}),
     { cloudTokenPayload } = useHostedUser(),
-    d = folder?.settings?.systemMessage || "",
-    c = folder?.settings?.model || null,
-    u = folder?.settings?.files || [],
-    m = folder?.settings?.assignedAgentID || null,
-    x = folder?.settings?.dynamicContextEndpoints || [],
-    p = !!folder?.settings?.memoryEnabled,
-    [b, j] = React.useState(d),
-    [model, setModel] = React.useState(c),
-    [y, k] = React.useState(u),
-    [selectedAgentID, setSelectedAgentID] = React.useState(m),
-    [dynamicContextEndpoints, setDynamicContextEndpoints] = React.useState(x),
-    [enabled, setEnabled] = React.useState(p),
-    [M, I] = React.useState(folder?.title || ""),
-    [A, P] = React.useState(false),
+    systemMessage = folder?.settings?.systemMessage || "",
+    model2 = folder?.settings?.model || null,
+    files2 = folder?.settings?.files || [],
+    assignedAgentID = folder?.settings?.assignedAgentID || null,
+    dynamicContextEndpoints2 = folder?.settings?.dynamicContextEndpoints || [],
+    enabled2 = !!folder?.settings?.memoryEnabled,
+    [value, setValue] = React.useState(systemMessage),
+    [model, setModel] = React.useState(model2),
+    [state, setState] = React.useState(files2),
+    [selectedAgentID, setSelectedAgentID] = React.useState(assignedAgentID),
+    [dynamicContextEndpoints, setDynamicContextEndpoints] = React.useState(
+      dynamicContextEndpoints2,
+    ),
+    [enabled, setEnabled] = React.useState(enabled2),
+    [value2, setValue2] = React.useState(folder?.title || ""),
+    [flag, setFlag] = React.useState(false),
     [memorySettings2] = useMemorySettings2({
       ...DEFAULT_MEMORY_SETTINGS,
     }),
-    D = memorySettings2?.enableProject ?? DEFAULT_MEMORY_SETTINGS.enableProject,
-    U = React.useEffectEvent(() => {
-      revokeBlobUrls(y);
+    enableProject =
+      memorySettings2?.enableProject ?? DEFAULT_MEMORY_SETTINGS.enableProject,
+    callback = React.useEffectEvent(() => {
+      revokeBlobUrls(state);
     });
   React.useEffect(
     () => () => {
-      U();
+      callback();
     },
     [],
   );
-  let R =
+  let forceUploadFile =
       syncStats?.apis?.blobv2 &&
       cloudTokenPayload &&
       (syncSettingsEnabledMap2.attachments ??
         defaultExportSelections.attachments),
-    z = isChatFeatureEnabled("modelSettings", n.serverHostConfig?.chatFeatures),
-    { installedModels } = InstalledModelsHook(),
-    [B] = UserCharactersHook(null),
-    q = React.useMemo(
-      () => n?.serverHostConfig?.systemCharacters || [],
-      [n?.serverHostConfig?.systemCharacters],
+    isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "modelSettings",
+      chatRuntimeContext.serverHostConfig?.chatFeatures,
     ),
-    G = React.useMemo(() => (B ? [...B, ...q] : q), [B, q]),
-    K = async () => {
-      let e = [];
+    { installedModels } = InstalledModelsHook(),
+    [items] = UserCharactersHook(null),
+    items2 = React.useMemo(
+      () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
+      [chatRuntimeContext?.serverHostConfig?.systemCharacters],
+    ),
+    items3 = React.useMemo(
+      () => (items ? [...items, ...items2] : items2),
+      [items, items2],
+    ),
+    callback2 = async () => {
+      let items4 = [];
       return {
         files: await Promise.all(
-          y.map(async (t) => {
-            let s,
-              a = t.metadata?.memoryBlobURL;
-            if (!a) return t;
-            let n = t.metadata?.localBlobID || t.id || uuidv4(),
-              i =
-                t.metadata?.name ||
+          state.map(async (item) => {
+            let value3,
+              memoryBlobURL = item.metadata?.memoryBlobURL;
+            if (!memoryBlobURL) return item;
+            let localBlobID = item.metadata?.localBlobID || item.id || uuidv4(),
+              name =
+                item.metadata?.name ||
                 i18n._({
                   id: "-K1Lj4",
                 });
-            if (!a.startsWith("blob:"))
+            if (!memoryBlobURL.startsWith("blob:"))
               throw {
                 userMessage: i18n._({
                   id: "e0KUgA",
                   values: {
-                    fileName: i,
+                    fileName: name,
                   },
                 }),
               };
             try {
-              let e = await fetch(a);
-              s = await e.blob();
+              let response = await fetch(memoryBlobURL);
+              value3 = await response.blob();
             } catch (error) {
               console.error("Failed to load memory blob:", error);
             }
-            if (!s || (t.metadata?.size > 0 && 0 === s.size))
+            if (!value3 || (item.metadata?.size > 0 && 0 === value3.size))
               throw {
                 userMessage: i18n._({
                   id: "e0KUgA",
                   values: {
-                    fileName: i,
+                    fileName: name,
                   },
                 }),
               };
             await saveBlob({
-              id: n,
-              blob: s,
+              id: localBlobID,
+              blob: value3,
             });
-            e.push(a);
+            items4.push(memoryBlobURL);
             return {
-              ...t,
+              ...item,
               metadata: {
-                ...t.metadata,
-                localBlobID: n,
+                ...item.metadata,
+                localBlobID: localBlobID,
                 memoryBlobURL: void 0,
               },
             };
           }),
         ),
-        memoryBlobURLs: e,
+        memoryBlobURLs: items4,
       };
     },
-    V = async () => {
+    handleClick = async () => {
       if (
         (dynamicContextEndpoints || []).some(
-          (e) => !e.name || (e?.source !== "static" && !e.url),
+          (item) => !item.name || (item?.source !== "static" && !item.url),
         )
       )
         return void toast.error(
@@ -149,12 +163,12 @@ export function ProjectSettings({
           }),
         );
       try {
-        let { files, memoryBlobURLs } = await K();
+        let { files, memoryBlobURLs } = await callback2();
         onSaved({
-          title: M,
+          title: value2,
           settings: {
-            systemMessage: b,
-            model: z ? model : c,
+            systemMessage: value,
+            model: isChatFeatureEnabledResult ? model : model2,
             files,
             assignedAgentID: selectedAgentID,
             dynamicContextEndpoints,
@@ -174,18 +188,19 @@ export function ProjectSettings({
         );
       }
     },
-    Y = (e) => e.map((e) => e.id).join(""),
-    J =
-      M !== (folder?.title || "") ||
-      b !== d ||
-      (z && model !== c) ||
-      selectedAgentID !== m ||
-      Y(y) !== Y(u) ||
-      JSON.stringify(dynamicContextEndpoints) !== JSON.stringify(x) ||
-      enabled !== p;
+    callback3 = (items4) => items4.map((item) => item.id).join(""),
+    matches =
+      value2 !== (folder?.title || "") ||
+      value !== systemMessage ||
+      (isChatFeatureEnabledResult && model !== model2) ||
+      selectedAgentID !== assignedAgentID ||
+      callback3(state) !== callback3(files2) ||
+      JSON.stringify(dynamicContextEndpoints) !==
+        JSON.stringify(dynamicContextEndpoints2) ||
+      enabled !== enabled2;
   if (!folder) return null;
-  let Z = !n.userCanUse("project"),
-    X = ({ title: title2, description }) => (
+  let isMissing = !chatRuntimeContext.userCanUse("project"),
+    callback4 = ({ title: title2, description }) => (
       <div className="flex flex-col gap-1 antialiased">
         <p className="text-sm font-semibold leading-6 text-slate-900 dark:text-white">
           {title2}
@@ -196,8 +211,8 @@ export function ProjectSettings({
       </div>
     );
   return (
-    <div className="flex flex-col gap-y-4">
-      <div className="flex items-center justify-start gap-2">
+    <Column4Y>
+      <RowStart2>
         <FolderOpenIcon
           className="text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"
           aria-hidden="true"
@@ -206,44 +221,40 @@ export function ProjectSettings({
           <div className="text-slate-600 dark:text-slate-400 text-xs">
             <Trans id="e0NrBM" />
           </div>
-          {A ? (
-            <input
-              data-element-id="project-settings-title-input"
+          {flag ? (
+            <ProjectSettingsTitleInput
               type="text"
-              value={M}
-              onChange={(e) => I(e.target.value)}
-              onBlur={() => P(false)}
-              onKeyDown={(t) => {
-                "Enter" === t.key && P(false);
-                if ("Escape" === t.key) {
-                  I(folder?.title || "");
-                  P(false);
+              value={value2}
+              onChange={(event) => setValue2(event.target.value)}
+              onBlur={() => setFlag(false)}
+              onKeyDown={(event) => {
+                "Enter" === event.key && setFlag(false);
+                if ("Escape" === event.key) {
+                  setValue2(folder?.title || "");
+                  setFlag(false);
                 }
               }}
               autoFocus={true}
-              className="px-2 py-0.5 text-base font-semibold text-slate-900 dark:text-white bg-transparent border-b border-blue-500 outline-none rounded-md w-full"
             />
           ) : (
-            <div
-              data-element-id="project-settings-title-edit-button"
-              className="text-base font-semibold text-slate-900 dark:text-white cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 group flex items-center gap-1"
-              onClick={() => !Z && P(true)}
+            <ProjectSettingsTitleEditButton
+              onClick={() => !isMissing && setFlag(true)}
             >
-              {M && M !== folder.title
-                ? M
+              {value2 && value2 !== folder.title
+                ? value2
                 : localizeExamplesFolderTitle(folder)}
               <EditPencilIcon className="w-4 h-4 text-slate-600 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-            </div>
+            </ProjectSettingsTitleEditButton>
           )}
         </div>
-      </div>
+      </RowStart2>
       <div className="text-slate-600 dark:text-slate-400">
         <Trans id="0_N6LP" />
       </div>
-      {Z ? <FeatureUpgradeNotice /> : null}
+      {isMissing ? <FeatureUpgradeNotice /> : null}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="flex flex-col gap-2">
-          {X({
+        <Column2>
+          {callback4({
             title: i18n._({
               id: "XC1WDF",
             }),
@@ -251,21 +262,19 @@ export function ProjectSettings({
               id: "g6OdIQ",
             }),
           })}
-          <textarea
-            data-element-id="new-system-instruction"
+          <NewSystemInstruction2
             placeholder={i18n._({
               id: "ktuiaA",
             })}
-            className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none w-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl p-2.5 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base sm:text-sm font-normal leading-normal mt-2 flex-grow min-h-[280px] max-h-[400px] block"
-            value={b}
-            onChange={(e) => j(e.target.value)}
-            disabled={Z}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            disabled={isMissing}
           />
-        </div>
-        <div className="flex flex-col gap-4">
-          {z ? (
-            <div className="flex flex-col gap-2">
-              {X({
+        </Column2>
+        <Column4>
+          {isChatFeatureEnabledResult ? (
+            <Column2>
+              {callback4({
                 title: i18n._({
                   id: "473JrP",
                 }),
@@ -275,10 +284,10 @@ export function ProjectSettings({
               })}
               <ModelSelector
                 size="small"
-                disabled={Z}
+                disabled={isMissing}
                 model={model}
-                setModel={(e) => {
-                  setModel(e);
+                setModel={(model3) => {
+                  setModel(model3);
                 }}
                 allModels={[
                   {
@@ -290,14 +299,14 @@ export function ProjectSettings({
                   ...installedModels,
                 ]}
               />
-            </div>
+            </Column2>
           ) : null}
-          <div className="flex flex-col gap-2">
-            {X({
+          <Column2>
+            {callback4({
               title: i18n._({
                 id: "c8gY9W",
               }),
-              description: z
+              description: isChatFeatureEnabledResult
                 ? i18n._({
                     id: "XYFDKq",
                   })
@@ -308,7 +317,7 @@ export function ProjectSettings({
             <AgentSelector
               selectedAgentID={selectedAgentID}
               setSelectedAgentID={setSelectedAgentID}
-              disabled={Z}
+              disabled={isMissing}
               allAgents={[
                 {
                   id: "",
@@ -316,14 +325,14 @@ export function ProjectSettings({
                     id: "GJ5Aft",
                   }),
                 },
-                ...G,
+                ...items3,
               ]}
               size="small"
             />
-          </div>
+          </Column2>
           {showMemorySection ? (
-            <div className="flex flex-col gap-2">
-              {X({
+            <Column2>
+              {callback4({
                 title: (
                   <span className="flex items-center gap-1">
                     <Trans id="v8o-Rn" />
@@ -344,17 +353,17 @@ export function ProjectSettings({
                 })}
                 enabled={enabled}
                 setEnabled={setEnabled}
-                locked={Z}
+                locked={isMissing}
               />
-              {D ? null : (
+              {enableProject ? null : (
                 <div className="rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
                   <Trans id="nQ0KdV" />
                 </div>
               )}
-            </div>
+            </Column2>
           ) : null}
-          <div className="flex flex-col gap-2">
-            {X({
+          <Column2>
+            {callback4({
               title: i18n._({
                 id: "IK1rrU",
               }),
@@ -364,70 +373,74 @@ export function ProjectSettings({
             })}
             <div className="text-start">
               <TrainingDataFileUploader
-                forceUploadFile={R}
-                storeAsMemoryBlob={!R}
-                disabled={Z}
-                onAttachmentsParsed={(e) => {
-                  k((t) => [
-                    ...t,
-                    ...e.map((e) => ({
+                forceUploadFile={forceUploadFile}
+                storeAsMemoryBlob={!forceUploadFile}
+                disabled={isMissing}
+                onAttachmentsParsed={(event) => {
+                  setState((previousState) => [
+                    ...previousState,
+                    ...event.map((item) => ({
                       id: uuidv4(),
-                      ...e,
+                      ...item,
                     })),
                   ]);
                 }}
               />
             </div>
-            {y.length > 0 ? (
+            {state.length > 0 ? (
               <div className="flex items-center justify-start gap-2 flex-wrap mt-2">
-                {y.map((e, t) => (
+                {state.map((item, index) => (
                   <AttachmentAndImageViewer
-                    attachmentFile={e}
+                    attachmentFile={item}
                     showDownload={true}
                     onRemove={() => {
-                      revokeBlobUrls([e]);
-                      k((e) => e.filter((e, s) => s !== t));
+                      revokeBlobUrls([item]);
+                      setState((previousState) =>
+                        previousState.filter(
+                          (item2, index2) => index2 !== index,
+                        ),
+                      );
                     }}
-                    key={e.id}
+                    key={item.id}
                   />
                 ))}
               </div>
             ) : null}
-          </div>
+          </Column2>
           {showDynamicContextSection ? (
             <div>
               <div className="text-sm font-semibold leading-6 text-slate-900 dark:text-white antialiased">
                 <Trans id="tonI3H" />
               </div>
               <DynamicContextEndpointEditor
-                disabled={Z}
+                disabled={isMissing}
                 dynamicContextEndpoints={dynamicContextEndpoints}
                 setDynamicContextEndpoints={setDynamicContextEndpoints}
                 hasCharacterIDVariable={false}
               />
             </div>
           ) : null}
-        </div>
+        </Column4>
       </div>
-      <div className="flex items-center justify-end gap-2">
-        {J ? (
+      <RowEnd2>
+        {matches ? (
           <div className="text-xs text-orange-600 dark:text-orange-500">
             <Trans id="TKppIR" />
           </div>
         ) : null}
-        {J ? (
+        {matches ? (
           <ConfirmationButton
             data-element-id="project-settings-discard-button"
             onConfirmed={() =>
-              void (revokeBlobUrls(y),
-              I(folder?.title || ""),
-              j(d),
-              setModel(c),
-              k(u),
-              setDynamicContextEndpoints(x),
-              setSelectedAgentID(m),
-              setEnabled(p),
-              P(false))
+              void (revokeBlobUrls(state),
+              setValue2(folder?.title || ""),
+              setValue(systemMessage),
+              setModel(model2),
+              setState(files2),
+              setDynamicContextEndpoints(dynamicContextEndpoints2),
+              setSelectedAgentID(assignedAgentID),
+              setEnabled(enabled2),
+              setFlag(false))
             }
             className="text-sm sm:text-base whitespace-nowrap antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
             confirmText={() => (
@@ -448,7 +461,7 @@ export function ProjectSettings({
         ) : null}
         <ThemedButton
           data-element-id="project-settings-save-button"
-          onClick={V}
+          onClick={handleClick}
           theme="slate"
           size="size10"
         >
@@ -456,7 +469,7 @@ export function ProjectSettings({
             <Trans id="tfDRzk" />
           </span>
         </ThemedButton>
-      </div>
-    </div>
+      </RowEnd2>
+    </Column4Y>
   );
 }

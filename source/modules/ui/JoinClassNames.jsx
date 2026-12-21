@@ -1,3 +1,3 @@
-export function JoinClassNames(...e) {
-  return e.filter(Boolean).join(" ");
+export function JoinClassNames(...args) {
+  return args.filter(Boolean).join(" ");
 }

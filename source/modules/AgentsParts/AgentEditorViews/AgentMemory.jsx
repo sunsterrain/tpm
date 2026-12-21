@@ -11,27 +11,35 @@ import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUplo
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Column1 } from "../../components/layout/Column.jsx";
+import { Stack3, Stack4, Stack5 } from "../../components/layout/Stack.jsx";
+import { GrayCaptionBlock } from "../../components/text/Muted.jsx";
+import { AgentsEditorTrainingDataAccessSelect } from "../../components/forms/AgentsEditorTrainingDataAccessSelect.jsx";
+import { BorderedCard } from "../../components/surfaces/Cards.jsx";
+import { AgentsEditorTrainingExampleUserTextarea } from "../../components/forms/AgentsEditorTrainingExampleUserTextarea.jsx";
+import { AgentsEditorTrainingExampleAssistantTextarea } from "../../components/forms/AgentsEditorTrainingExampleAssistantTextarea.jsx";
+import { AiCharactersAddTrainingExamples } from "../../components/buttons/AiCharactersAddTrainingExamples.jsx";
 export function renderAgentMemory({
   showMemorySection,
-  se,
-  D,
+  se: se2,
+  D: D10,
   enabled6,
-  t3,
+  t3: callback,
   setEnabled6,
   showMemoryDisabledWarning,
-  tW,
-  es,
+  tW: tW2,
+  es: es2,
   showOrgUserVisibilityLabel,
-  eb,
+  eb: eb2,
   enabled2,
   shouldSyncTrainingFiles,
-  t1,
-  ei,
-  tG,
+  t1: value,
+  ei: ei2,
+  tG: tG2,
   knowledgeBaseTags,
   showKnowledgeBaseSection,
-  tg,
-  tf,
+  tg: tg2,
+  tf: tf2,
   setTags2,
   tags2,
   showDynamicContextSection,
@@ -39,39 +47,39 @@ export function renderAgentMemory({
   setDynamicContextEndpoints,
   isUpdating,
   isOrgAdmin,
-  J,
-  Z,
-  en,
-  tZ,
+  J: J10,
+  Z: Z10,
+  en: en2,
+  tZ: tZ2,
 }) {
   return (
-    <div className="flex flex-col gap-1">
+    <Column1>
       <p className="px-2 text-sm cursor-default text-gray-500 font-semibold">
         <Trans id="Ev5qq2" />
       </p>
       {showMemorySection
-        ? se({
+        ? se2({
             sectionCode: "memory",
-            title: D({
+            title: D10({
               id: "v8o-Rn",
             }),
             indicator: () => {
               if (enabled6)
-                return t3(
-                  D({
+                return callback(
+                  D10({
                     id: "Z5HWHd",
                   }),
                 );
             },
             children: (
-              <div className="space-y-3">
+              <Stack3>
                 <LabeledToggleSwitch
                   data-element-id="agents-editor-memory-checkbox"
                   className="text-gray-200"
-                  label={D({
+                  label={D10({
                     id: "E-mN6o",
                   })}
-                  description={D({
+                  description={D10({
                     id: "wuBXUn",
                   })}
                   enabled={enabled6}
@@ -82,30 +90,30 @@ export function renderAgentMemory({
                     <Trans id="WPsZPS" />
                   </div>
                 ) : null}
-              </div>
+              </Stack3>
             ),
           })
         : null}
-      {tW
-        ? se({
+      {tW2
+        ? se2({
             sectionCode: "training-files",
-            title: D({
+            title: D10({
               id: "cy9hKy",
             }),
             indicator: () => {
-              if (es?.length > 0) return t3(es.length);
+              if (es2?.length > 0) return callback(es2.length);
             },
             children: (
               <div>
-                <div className="text-xs text-gray-500">
+                <GrayCaptionBlock>
                   <Trans id="-H4f9W" />{" "}
-                </div>
+                </GrayCaptionBlock>
                 {showOrgUserVisibilityLabel ? (
                   <div className="text-xs text-orange-500">
                     <Trans id="QOj7An" />
                   </div>
                 ) : null}
-                {eb && enabled2 ? null : (
+                {eb2 && enabled2 ? null : (
                   <div className="text-xs text-red-500 my-2">
                     <Trans id="9MA8Qv" />
                   </div>
@@ -114,55 +122,59 @@ export function renderAgentMemory({
                   <TrainingDataFileUploader
                     forceUploadFile={shouldSyncTrainingFiles}
                     storeAsMemoryBlob={!shouldSyncTrainingFiles}
-                    disabled={!eb || !enabled2}
-                    onAttachmentsParsed={(e) => {
-                      es.reduce(
-                        (e, t) => e + t.metadata?.estimatedTokens || 0,
+                    disabled={!eb2 || !enabled2}
+                    onAttachmentsParsed={(event) => {
+                      es2.reduce(
+                        (accumulator, item) =>
+                          accumulator + item.metadata?.estimatedTokens || 0,
                         0,
                       ) +
-                        e.reduce(
-                          (e, t) => e + t.metadata?.estimatedTokens || 0,
+                        event.reduce(
+                          (accumulator, item) =>
+                            accumulator + item.metadata?.estimatedTokens || 0,
                           0,
                         ) >
-                      t1
+                      value
                         ? toast.error(
-                            D({
+                            D10({
                               id: "vhyRqG",
                             }),
                           )
-                        : ei((t) => [
-                            ...t,
-                            ...e.map((e) => ({
+                        : ei2((items) => [
+                            ...items,
+                            ...event.map((item) => ({
                               id: uuidv4(),
-                              ...e,
+                              ...item,
                             })),
                           ]);
                     }}
                   />
-                  {es.length > 1 && (
+                  {es2.length > 1 && (
                     <ConfirmationButton
                       data-element-id="agents-editor-training-files-clear-button"
                       className="text-red-500 font-semibold hover:underline"
                       onConfirmed={() => {
-                        ei([]);
-                        tG(es);
+                        ei2([]);
+                        tG2(es2);
                       }}
                     >
                       <Trans id="yYxB17" />
                     </ConfirmationButton>
                   )}
                 </div>
-                {es.length > 0 ? (
+                {es2.length > 0 ? (
                   <div className="flex items-center justify-start gap-2 flex-wrap mt-2">
-                    {es.map((e, t) => (
+                    {es2.map((item, index) => (
                       <AttachmentAndImageViewer
-                        attachmentFile={e}
+                        attachmentFile={item}
                         showDownload={true}
                         onRemove={() => {
-                          ei((e) => e.filter((e, s) => s !== t));
-                          tG([e]);
+                          ei2((items) =>
+                            items.filter((item2, index2) => index2 !== index),
+                          );
+                          tG2([item]);
                         }}
-                        key={e.id}
+                        key={item.id}
                       />
                     ))}
                   </div>
@@ -172,37 +184,35 @@ export function renderAgentMemory({
           })
         : null}
       {knowledgeBaseTags && showKnowledgeBaseSection
-        ? se({
+        ? se2({
             sectionCode: "knowledge-base-access",
-            title: D({
+            title: D10({
               id: "P0InwF",
             }),
             indicator: () =>
-              t3(
-                "NONE" === tg
-                  ? D({
+              callback(
+                "NONE" === tg2
+                  ? D10({
                       id: "oPoLg-",
                     })
-                  : "WITH_TAGS" === tg
-                    ? D({
+                  : "WITH_TAGS" === tg2
+                    ? D10({
                         id: "7M6lLY",
                       })
-                    : "ALL" === tg || void 0 === tg
-                      ? D({
+                    : "ALL" === tg2 || void 0 === tg2
+                      ? D10({
                           id: "y24CQi",
                         })
                       : "?",
               ),
             children: (
-              <div className="space-y-5">
-                <select
-                  data-element-id="agents-editor-training-data-access-select"
-                  className="w-full border border-gray-300 rounded-md py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
-                  value={void 0 === tg ? "ALL" : tg}
-                  onChange={(e) => {
-                    tf(e.target.value);
-                    e.target.value !== TRAINING_DATA_ACCESSIBILITY.WITH_TAGS &&
-                      setTags2([]);
+              <Stack5>
+                <AgentsEditorTrainingDataAccessSelect
+                  value={void 0 === tg2 ? "ALL" : tg2}
+                  onChange={(event) => {
+                    tf2(event.target.value);
+                    event.target.value !==
+                      TRAINING_DATA_ACCESSIBILITY.WITH_TAGS && setTags2([]);
                   }}
                 >
                   <option value={TRAINING_DATA_ACCESSIBILITY.NONE}>
@@ -214,9 +224,9 @@ export function renderAgentMemory({
                   <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
                     <Trans id="TnJB0v" />
                   </option>
-                </select>
-                {tg === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
-                  <div className="space-y-3">
+                </AgentsEditorTrainingDataAccessSelect>
+                {tg2 === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
+                  <Stack3>
                     <div className="font-semibold">
                       <Trans id="eS4XLX" />
                     </div>
@@ -224,20 +234,20 @@ export function renderAgentMemory({
                       <PromptTagsInput
                         data-element-id="agents-editor-training-data-tags-input"
                         tags={tags2}
-                        setTags={(e) => {
-                          setTags2(e);
+                        setTags={(tags22) => {
+                          setTags2(tags22);
                         }}
                         allowNew={false}
-                        suggestions={knowledgeBaseTags?.data?.map((e) => ({
-                          id: e,
-                          name: e,
+                        suggestions={knowledgeBaseTags?.data?.map((value2) => ({
+                          id: value2,
+                          name: value2,
                         }))}
                         placeholder={
                           knowledgeBaseTags?.loading
-                            ? D({
+                            ? D10({
                                 id: "Z3FXyt",
                               })
-                            : D({
+                            : D10({
                                 id: "eCy9ZM",
                               })
                         }
@@ -252,21 +262,21 @@ export function renderAgentMemory({
                         </p>
                       )}
                     </div>
-                  </div>
+                  </Stack3>
                 ) : null}
-              </div>
+              </Stack5>
             ),
           })
         : null}
       {showDynamicContextSection
-        ? se({
+        ? se2({
             sectionCode: "dynamic-context",
-            title: D({
+            title: D10({
               id: "tonI3H",
             }),
             indicator: () => {
               if (dynamicContextEndpoints?.length > 0)
-                return t3(dynamicContextEndpoints.length);
+                return callback(dynamicContextEndpoints.length);
             },
             children: (
               <ReactJsxRuntime.Fragment>
@@ -287,33 +297,32 @@ export function renderAgentMemory({
             ),
           })
         : null}
-      {se({
+      {se2({
         sectionCode: "few-shot-prompting",
-        title: D({
+        title: D10({
           id: "ZFQJCK",
         }),
         indicator: () => {
-          if (J?.length > 0) return t3(J.length);
+          if (J10?.length > 0) return callback(J10.length);
         },
         children: (
           <ReactJsxRuntime.Fragment>
-            <div className="text-xs text-gray-500">
+            <GrayCaptionBlock>
               <Trans id="o_o9PY" />
               {showOrgUserVisibilityLabel ? (
                 <div className="text-xs text-orange-500">
                   <Trans id="81-Izy" />
                 </div>
               ) : null}
-            </div>
-            {J.length > 0 ? (
+            </GrayCaptionBlock>
+            {J10.length > 0 ? (
               <div>
-                <div className="space-y-4">
-                  {J.map((e, t) => (
-                    <div
+                <Stack4>
+                  {J10.map((item, index) => (
+                    <BorderedCard
                       data-element-id="one-training-example-block"
-                      data-element-key={e.id}
-                      className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-zinc-900 rounded-md p-4 shadow"
-                      key={e.id}
+                      data-element-key={item.id}
+                      key={item.id}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
@@ -322,31 +331,33 @@ export function renderAgentMemory({
                           </div>
                           <ConfirmationButton
                             data-element-id="agents-editor-training-example-delete-button"
-                            data-element-key={e.id}
+                            data-element-key={item.id}
                             onConfirmed={() => {
-                              Z((e) => e.filter((e, s) => s !== t));
+                              Z10((items) =>
+                                items.filter(
+                                  (item2, index2) => index2 !== index,
+                                ),
+                              );
                             }}
                             className="text-red-500 font-semibold hover:underline"
                           >
                             <Trans id="t_YqKh" />
                           </ConfirmationButton>
                         </div>
-                        <textarea
-                          data-element-id="agents-editor-training-example-user-textarea"
-                          data-element-key={e.id}
-                          disabled={en || isUpdating}
-                          className="w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                        <AgentsEditorTrainingExampleUserTextarea
+                          data-element-key={item.id}
+                          disabled={en2 || isUpdating}
                           rows={3}
-                          placeholder={D({
+                          placeholder={D10({
                             id: "QOqjv5",
                           })}
-                          onKeyDown={tZ}
-                          value={e.userText}
-                          onChange={(e) => {
-                            Z((s) => {
-                              let i = [...s];
-                              i[t].userText = e.target.value;
-                              return i;
+                          onKeyDown={tZ2}
+                          value={item.userText}
+                          onChange={(event) => {
+                            Z10((items) => {
+                              let items2 = [...items];
+                              items2[index].userText = event.target.value;
+                              return items2;
                             });
                           }}
                         />
@@ -355,37 +366,34 @@ export function renderAgentMemory({
                         <div className="font-semibold my-2">
                           <Trans id="fyOcj3" />
                         </div>
-                        <textarea
-                          data-element-id="agents-editor-training-example-assistant-textarea"
-                          data-element-key={e.id}
-                          disabled={en || isUpdating}
-                          className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                        <AgentsEditorTrainingExampleAssistantTextarea
+                          data-element-key={item.id}
+                          disabled={en2 || isUpdating}
                           rows={3}
-                          placeholder={D({
+                          placeholder={D10({
                             id: "4rpXj6",
                           })}
-                          onKeyDown={tZ}
-                          value={e.assistantText}
-                          onChange={(e) => {
-                            Z((s) => {
-                              let i = [...s];
-                              i[t].assistantText = e.target.value;
-                              return i;
+                          onKeyDown={tZ2}
+                          value={item.assistantText}
+                          onChange={(event) => {
+                            Z10((items) => {
+                              let items2 = [...items];
+                              items2[index].assistantText = event.target.value;
+                              return items2;
                             });
                           }}
                         />
                       </div>
-                    </div>
+                    </BorderedCard>
                   ))}
-                </div>
+                </Stack4>
               </div>
             ) : null}
             <div>
-              <button
-                data-element-id="ai-characters-add-training-examples"
+              <AiCharactersAddTrainingExamples
                 onClick={() => {
-                  Z((e) => [
-                    ...e,
+                  Z10((items) => [
+                    ...items,
                     {
                       id: uuidv4(),
                       userText: "",
@@ -393,17 +401,16 @@ export function renderAgentMemory({
                     },
                   ]);
                 }}
-                className="text-blue-500 font-semibold flex items-center justify-center gap-1 hover:underline"
               >
                 <PlusIcon className="w-4 h-4" />
                 <span>
                   <Trans id="N9WKcZ" />
                 </span>
-              </button>
+              </AiCharactersAddTrainingExamples>
             </div>
           </ReactJsxRuntime.Fragment>
         ),
       })}
-    </div>
+    </Column1>
   );
 }

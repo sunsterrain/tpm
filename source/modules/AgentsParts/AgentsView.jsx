@@ -1,6 +1,6 @@
 import * as React from "react";
 export function createAgentsView() {
-  return React.forwardRef(function ({ title, titleId, ...s }, i) {
+  return React.forwardRef(function ({ title, titleId, ...rest }, value) {
     return React.createElement(
       "svg",
       Object.assign(
@@ -10,10 +10,10 @@ export function createAgentsView() {
           fill: "currentColor",
           "aria-hidden": "true",
           "data-slot": "icon",
-          ref: i,
+          ref: value,
           "aria-labelledby": titleId,
         },
-        s,
+        rest,
       ),
       title
         ? React.createElement(

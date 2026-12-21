@@ -8,15 +8,15 @@ import {
   classifyCharCode,
 } from "../ContextWindowTruncation.jsx";
 export const handleTextStart = ({ text, start, end }) => {
-  let u = 0,
-    c = null,
-    d = 0,
-    p = !0,
-    m = () => {
-      c &&
-        (u +=
-          c === CHAR_SYMBOL && p
-            ? Math.ceil(d / 8)
+  let number = 0,
+    value = null,
+    count = 0,
+    isMissing = !0,
+    callback = () => {
+      value &&
+        (number +=
+          value === CHAR_SYMBOL && isMissing
+            ? Math.ceil(count / 8)
             : (({ segmentClass, length }) => {
                 switch (segmentClass) {
                   case CHAR_DIGIT:
@@ -35,23 +35,23 @@ export const handleTextStart = ({ text, start, end }) => {
                     return length / 2;
                 }
               })({
-                segmentClass: c,
-                length: d,
+                segmentClass: value,
+                length: count,
               }));
     };
-  for (let u = start; u < end; u++) {
-    let s = text.charCodeAt(u),
-      l = classifyCharCode(s);
-    if (l === c) {
-      d++;
-      p = p && s === text.charCodeAt(u - 1);
+  for (let index = start; index < end; index++) {
+    let value2 = text.charCodeAt(index),
+      classifyCharCodeResult = classifyCharCode(value2);
+    if (classifyCharCodeResult === value) {
+      count++;
+      isMissing = isMissing && value2 === text.charCodeAt(index - 1);
       continue;
     }
-    m();
-    c = l;
-    d = 1;
-    p = !0;
+    callback();
+    value = classifyCharCodeResult;
+    count = 1;
+    isMissing = !0;
   }
-  m();
-  return u;
+  callback();
+  return number;
 };

@@ -172,7 +172,7 @@ let ATTACHMENT_BLOCK_TYPES = [
   "image",
   "image_url",
 ];
-let m = [
+let items = [
   "https://api.openai.com/v1/models",
   "https://api.anthropic.com/v1/models",
   "https://generativelanguage.googleapis.com/v1beta/models",
@@ -272,8 +272,8 @@ let m = [
     "ap-southeast-6",
     "ap-southeast-7",
   ].map(
-    (e) =>
-      `https://bedrock-runtime.${e}.amazonaws.com/openai/v1/chat/completions`,
+    (item) =>
+      `https://bedrock-runtime.${item}.amazonaws.com/openai/v1/chat/completions`,
   ),
 ];
 let CONTEXT_LIMIT_SUMMARY_PROMPT = `[CONVERSATION_CONTEXT_LIMIT_REACHED]
@@ -489,15 +489,15 @@ const TYPINGMIND_ATTACHMENT_TYPE = "typingmind-attachment";
 const TM_ATTACHMENT_URL_PREFIX = "tm-attachment://";
 const SKILL_RESOURCE_TYPE = "tm_skill_resource";
 const TEMPLATE_VARIABLE_REGEX = /{{[^}\n]+}}/g;
-function isKnownProviderApiUrl(e) {
-  let t;
-  if (!e) return false;
+function isKnownProviderApiUrl(url) {
+  let text;
+  if (!url) return false;
   try {
-    t = new URL(e).href;
+    text = new URL(url).href;
   } catch {
     return false;
   }
-  return m.some((e) => t.startsWith(e));
+  return items.some((item) => text.startsWith(item));
 }
 export {
   CLOUD_STORAGE_1GB_PRODUCT_IDS,

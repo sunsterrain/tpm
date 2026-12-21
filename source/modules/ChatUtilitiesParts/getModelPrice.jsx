@@ -1,20 +1,21 @@
 import { e7 } from "../ChatUtilities.jsx";
 import { modelPricing } from "../ProviderCatalog.jsx";
-export const getModelPrice = (e) => {
-  let t = e.modelInfo?.pricePerMillionTokens?.prompt,
-    r = e.modelInfo?.pricePerMillionTokens?.completion,
-    o = e.modelInfo?.pricePerMillionTokens?.cache_creation,
-    a = e.modelInfo?.pricePerMillionTokens?.cache_read,
-    n = {
-      prompt: "number" != typeof t ? 0 : t / 1e3,
-      completion: "number" != typeof r ? 0 : r / 1e3,
-      cache_creation: "number" != typeof o ? 0 : o / 1e3,
-      cache_read: "number" != typeof a ? 0 : a / 1e3,
+export const getModelPrice = (value) => {
+  let prompt2 = value.modelInfo?.pricePerMillionTokens?.prompt,
+    completion2 = value.modelInfo?.pricePerMillionTokens?.completion,
+    cache_creation2 = value.modelInfo?.pricePerMillionTokens?.cache_creation,
+    cache_read2 = value.modelInfo?.pricePerMillionTokens?.cache_read,
+    options = {
+      prompt: "number" != typeof prompt2 ? 0 : prompt2 / 1e3,
+      completion: "number" != typeof completion2 ? 0 : completion2 / 1e3,
+      cache_creation:
+        "number" != typeof cache_creation2 ? 0 : cache_creation2 / 1e3,
+      cache_read: "number" != typeof cache_read2 ? 0 : cache_read2 / 1e3,
     },
-    i = 0,
-    p = 0,
-    s = 0,
-    u = 0,
+    number = 0,
+    number2 = 0,
+    number3 = 0,
+    number4 = 0,
     {
       completion_tokens = 0,
       prompt_tokens = 0,
@@ -22,32 +23,33 @@ export const getModelPrice = (e) => {
       extended_cache_creation_input_tokens = 0,
       cache_read_input_tokens = 0,
       thinking_tokens = 0,
-    } = e.usage || {},
-    f =
+    } = value.usage || {},
+    amount =
       completion_tokens +
       prompt_tokens +
       cache_creation_input_tokens +
       extended_cache_creation_input_tokens +
       cache_read_input_tokens +
       thinking_tokens,
-    S = (({
-      prompt_tokens: t,
-      completion_tokens: r,
-      cache_creation_input_tokens: o,
-      extended_cache_creation_input_tokens: a,
-      cache_read_input_tokens: i,
-      thinking_tokens: p,
+    value2 = (({
+      prompt_tokens: prompt_tokens2,
+      completion_tokens: completion_tokens2,
+      cache_creation_input_tokens: cache_creation_input_tokens2,
+      extended_cache_creation_input_tokens:
+        extended_cache_creation_input_tokens2,
+      cache_read_input_tokens: cache_read_input_tokens2,
+      thinking_tokens: thinking_tokens2,
     }) => {
-      if (modelPricing[e.model]?.costFunction)
-        return (0, modelPricing[e.model].costFunction)({
-          promptTokens: t,
-          completionTokens: r,
-          cacheCreationTokens: o,
-          extendedCacheCreationTokens: a,
-          cacheReadTokens: i,
-          thinkingTokens: p,
-          imageCompletionTokens: e.usage?.image_completion_tokens || 0,
-          model: e.model,
+      if (modelPricing[value.model]?.costFunction)
+        return (0, modelPricing[value.model].costFunction)({
+          promptTokens: prompt_tokens2,
+          completionTokens: completion_tokens2,
+          cacheCreationTokens: cache_creation_input_tokens2,
+          extendedCacheCreationTokens: extended_cache_creation_input_tokens2,
+          cacheReadTokens: cache_read_input_tokens2,
+          thinkingTokens: thinking_tokens2,
+          imageCompletionTokens: value.usage?.image_completion_tokens || 0,
+          model: value.model,
         });
       let {
         prompt,
@@ -55,13 +57,14 @@ export const getModelPrice = (e) => {
         cache_creation = 0,
         cache_read = 0,
         extended_cache_creation = 0,
-      } = modelPricing[e.model] || n;
+      } = modelPricing[value.model] || options;
       return (
-        (t * prompt) / 1e3 +
-        (r * completion) / 1e3 +
-        (o * cache_creation) / 1e3 +
-        (a * extended_cache_creation) / 1e3 +
-        (i * cache_read) / 1e3
+        (prompt_tokens2 * prompt) / 1e3 +
+        (completion_tokens2 * completion) / 1e3 +
+        (cache_creation_input_tokens2 * cache_creation) / 1e3 +
+        (extended_cache_creation_input_tokens2 * extended_cache_creation) /
+          1e3 +
+        (cache_read_input_tokens2 * cache_read) / 1e3
       );
     })({
       prompt_tokens,
@@ -71,22 +74,23 @@ export const getModelPrice = (e) => {
       cache_read_input_tokens,
       thinking_tokens,
     }),
-    y = e.usage?.completion_tokens_details?.reasoning_tokens || 0;
-  if ("message" === e.type) {
-    i += f;
-    p += S;
+    reasoning_tokens =
+      value.usage?.completion_tokens_details?.reasoning_tokens || 0;
+  if ("message" === value.type) {
+    number += amount;
+    number2 += value2;
   } else {
-    s += f;
-    u += S;
+    number3 += amount;
+    number4 += value2;
   }
   return e7({
-    totalCostUSD: S,
-    totalTokens: f,
+    totalCostUSD: value2,
+    totalTokens: amount,
     totalCachedTokens: cache_read_input_tokens,
-    enhancedTokens: s,
-    enhancedCostUSD: u,
-    messageTokens: i,
-    messageCostUSD: p,
-    totalReasoningTokens: y,
+    enhancedTokens: number3,
+    enhancedCostUSD: number4,
+    messageTokens: number,
+    messageCostUSD: number2,
+    totalReasoningTokens: reasoning_tokens,
   });
 };

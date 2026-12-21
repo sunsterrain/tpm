@@ -1,9 +1,9 @@
-const PendingCallDeduplication = ({ pendingCalls, key, fn: r }) => {
+const PendingCallDeduplication = ({ pendingCalls, key, fn: fn }) => {
   if (!pendingCalls.has(key)) {
-    let n = (async () => r())();
-    pendingCalls.set(key, n);
-    let i = () => pendingCalls.delete(key);
-    n.then(i, i);
+    let promise = (async () => fn())();
+    pendingCalls.set(key, promise);
+    let helper = () => pendingCalls.delete(key);
+    promise.then(helper, helper);
   }
   return pendingCalls.get(key);
 };

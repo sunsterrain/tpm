@@ -5,19 +5,21 @@ import { AppDialog } from "../Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { CustomLicenseBuyChangeKeyButton } from "../components/buttons/CustomLicenseBuyChangeKeyButton.jsx";
+import { CustomLicenseBuyAnotherButton } from "../components/buttons/CustomLicenseBuyAnotherButton.jsx";
 export function CustomLicenseBuyDialogView({
   open,
   licensePayload,
   setOpen,
   setOpenLicenseKey,
 }) {
-  let [n, i] = React.useState(false),
+  let [flag, setFlag] = React.useState(false),
     [licenseKey3, setLicenseKey3] = useLicenseKey3(""),
-    o = useChatRuntimeContext();
+    chatRuntimeContext = useChatRuntimeContext();
   React.useEffect(() => {
-    open && i(false);
+    open && setFlag(false);
   }, [open]);
-  let d = () => {
+  let handleClick = () => {
     setOpen(false);
     setTimeout(() => {
       setOpenLicenseKey(true);
@@ -32,7 +34,7 @@ export function CustomLicenseBuyDialogView({
       showCloseButton={false}
       customZ="z-[110]"
     >
-      {licenseKey3 && d && !n ? (
+      {licenseKey3 && handleClick && !flag ? (
         <div className="my-2 text-center">
           <div className="text-sm text-center my-2">
             <div className="text-green-500 font-bold">
@@ -48,13 +50,9 @@ export function CustomLicenseBuyDialogView({
                   0: <code />,
                 }}
               />
-              <button
-                data-element-id="custom-license-buy-change-key-button"
-                onClick={d}
-                className="text-blue-500 hover:underline inline-block"
-              >
+              <CustomLicenseBuyChangeKeyButton onClick={handleClick}>
                 (<Trans id="07FUrc" />)
-              </button>
+              </CustomLicenseBuyChangeKeyButton>
             </div>
             {licensePayload ? (
               <div>
@@ -73,23 +71,19 @@ export function CustomLicenseBuyDialogView({
             ) : null}
           </div>
           <div className="my-2 text-center">
-            <button
-              data-element-id="custom-license-buy-another-button"
-              onClick={() => i(true)}
-              className="inline-flex items-center px-3 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 hover:bg-green-500 transition-all group"
-            >
+            <CustomLicenseBuyAnotherButton onClick={() => setFlag(true)}>
               <span className="group-hover:scale-125 transition-all me-2">
                 →
               </span>{" "}
               <Trans id="lAkf2Q" />
-            </button>
+            </CustomLicenseBuyAnotherButton>
           </div>
         </div>
       ) : (
         <ReactJsxRuntime.Fragment>
-          {o.serverHostConfig?.customPricingEmbedURL ? (
+          {chatRuntimeContext.serverHostConfig?.customPricingEmbedURL ? (
             <iframe
-              src={o.serverHostConfig?.customPricingEmbedURL}
+              src={chatRuntimeContext.serverHostConfig?.customPricingEmbedURL}
               style={{
                 height: 600,
               }}

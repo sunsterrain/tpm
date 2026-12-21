@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-function ReactIconsPair(t) {
+function ReactIconsPair(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -21,9 +21,9 @@ function ReactIconsPair(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }
-function SyncIcon(t) {
+function SyncIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -38,6 +38,6 @@ function SyncIcon(t) {
         child: [],
       },
     ],
-  })(t);
+  })(props);
 }
 export { SyncIcon, ReactIconsPair };

@@ -6,19 +6,19 @@ import { captureException } from "@sentry/browser";
 import { AppCrashReloadButtonView } from "./AppCrashReloadButtonView.jsx";
 export function createStorageErrorNotice() {
   return class StorageErrorNotice extends ea.default.Component {
-    constructor(e) {
-      super(e);
+    constructor(value) {
+      super(value);
       this.state = {
         hasError: false,
         error: null,
         storageQuotaExceeded: false,
       };
     }
-    static getDerivedStateFromError(e) {
+    static getDerivedStateFromError(value) {
       return {
         hasError: true,
-        error: e,
-        storageQuotaExceeded: isStorageQuotaError(e),
+        error: value,
+        storageQuotaExceeded: isStorageQuotaError(value),
       };
     }
     componentDidMount() {
@@ -29,30 +29,30 @@ export function createStorageErrorNotice() {
     componentWillUnmount() {
       this.unsubscribeLocaleChange?.();
     }
-    componentDidCatch(e, t) {
-      console.error("App render error", e, t);
-      if (isStorageQuotaError(e)) {
-        let t = (() => {
+    componentDidCatch(value, value2) {
+      console.error("App render error", value, value2);
+      if (isStorageQuotaError(value)) {
+        let value3 = (() => {
           try {
-            let e = Object.keys(localStorage).map((e) => {
-              let size = new Blob([localStorage.getItem(e) || ""]).size;
+            let mapped = Object.keys(localStorage).map((item) => {
+              let size = new Blob([localStorage.getItem(item) || ""]).size;
               return {
-                key: e,
+                key: item,
                 sizeInBytes: size,
               };
             });
-            e.sort((e, t) => t.sizeInBytes - e.sizeInBytes);
-            return e.slice(0, 5);
+            mapped.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
+            return mapped.slice(0, 5);
           } catch {
             return [];
           }
         })();
-        captureException(e, {
+        captureException(value, {
           extra: {
-            top5LocalStorageKeys: t,
+            top5LocalStorageKeys: value3,
           },
         });
-      } else captureException(e);
+      } else captureException(value);
     }
     render() {
       return this.state.hasError ? (

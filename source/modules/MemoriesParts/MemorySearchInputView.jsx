@@ -26,154 +26,173 @@ import { i18n } from "@lingui/core";
 import { formatDistanceToNow } from "date-fns";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { Stack5 } from "../components/layout/Stack.jsx";
+import { MemoryItem } from "../components/layout/MemoryItem.jsx";
+import { MemoryItemOpenButton } from "../components/buttons/MemoryItemOpenButton.jsx";
+import { MutedCaptionText } from "../components/text/Muted.jsx";
 export function MemorySearchInputView() {
   let { userMemories, setUserMemories } = useUserMemories(),
-    [, i] = useDeletedMemoryIDs([]),
+    [, callback] = useDeletedMemoryIDs([]),
     { scheduleSync } = useSession(),
-    [d] = UserCharactersHook(null),
+    [value] = UserCharactersHook(null),
     [folderList] = useFolderList([]),
-    x = useChatRuntimeContext(),
-    [c, o] = React.useState("all"),
-    [A, H] = React.useState(""),
+    chatRuntimeContext = useChatRuntimeContext(),
+    [value2, setValue2] = React.useState("all"),
+    [value3, setValue3] = React.useState(""),
     [memory, setMemory] = React.useState(null),
-    E = React.useMemo(
-      () => x?.serverHostConfig?.systemCharacters || [],
-      [x?.serverHostConfig?.systemCharacters],
+    items = React.useMemo(
+      () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
+      [chatRuntimeContext?.serverHostConfig?.systemCharacters],
     ),
-    G = React.useMemo(() => {
-      let e = new Map();
-      for (let s of [...(d || []), ...E]) s?.id && e.set(s.id, s.title || s.id);
-      return e;
-    }, [d, E]),
-    P = React.useMemo(() => {
-      let e = new Map();
-      for (let s of folderList || [])
-        s?.id && e.set(s.id, localizeExamplesFolderTitle(s) || s.id);
-      return e;
+    value4 = React.useMemo(() => {
+      let map = new Map();
+      for (let item of [...(value || []), ...items])
+        item?.id && map.set(item.id, item.title || item.id);
+      return map;
+    }, [value, items]),
+    value5 = React.useMemo(() => {
+      let map = new Map();
+      for (let item of folderList || [])
+        item?.id &&
+          map.set(item.id, localizeExamplesFolderTitle(item) || item.id);
+      return map;
     }, [folderList]),
-    z = React.useMemo(
+    items2 = React.useMemo(
       () => (Array.isArray(userMemories) ? userMemories : EMPTY_MEMORIES),
       [userMemories],
     ),
-    K = React.useMemo(
-      () => new Map(z.map((e) => [e.id, getMemoryTitleAndDescription(e)])),
-      [z],
+    value6 = React.useMemo(
+      () =>
+        new Map(
+          items2.map((item) => [item.id, getMemoryTitleAndDescription(item)]),
+        ),
+      [items2],
     ),
-    Q = React.useMemo(
+    items3 = React.useMemo(
       () =>
         [
           ...new Set(
-            z
-              .filter((e) => "agent" === e.scope && e.entityID)
-              .map((e) => e.entityID),
+            items2
+              .filter((item) => "agent" === item.scope && item.entityID)
+              .map((item) => item.entityID),
           ),
-        ].sort((e, s) =>
-          (G.get(e) || e).localeCompare(G.get(s) || s, void 0, {
-            sensitivity: "base",
-          }),
+        ].sort((left, right) =>
+          (value4.get(left) || left).localeCompare(
+            value4.get(right) || right,
+            void 0,
+            {
+              sensitivity: "base",
+            },
+          ),
         ),
-      [z, G],
+      [items2, value4],
     ),
-    R = React.useMemo(
+    items4 = React.useMemo(
       () =>
         [
           ...new Set(
-            z
-              .filter((e) => "project" === e.scope && e.entityID)
-              .map((e) => e.entityID),
+            items2
+              .filter((item) => "project" === item.scope && item.entityID)
+              .map((item) => item.entityID),
           ),
-        ].sort((e, s) =>
-          (P.get(e) || e).localeCompare(P.get(s) || s, void 0, {
-            sensitivity: "base",
-          }),
+        ].sort((left, right) =>
+          (value5.get(left) || left).localeCompare(
+            value5.get(right) || right,
+            void 0,
+            {
+              sensitivity: "base",
+            },
+          ),
         ),
-      [z, P],
+      [items2, value5],
     ),
-    X = React.useMemo(
+    value7 = React.useMemo(
       () => [
         {
           scope: "global",
           entityID: null,
         },
-        ...Q.map((e) => ({
+        ...items3.map((item) => ({
           scope: "agent",
-          entityID: e,
+          entityID: item,
         })),
-        ...R.map((e) => ({
+        ...items4.map((item) => ({
           scope: "project",
-          entityID: e,
+          entityID: item,
         })),
       ],
-      [Q, R],
+      [items3, items4],
     ),
-    V = React.useMemo(
+    value8 = React.useMemo(
       () =>
-        "all" === c
-          ? X
-          : c === MEMORY_SCOPE_GLOBAL
+        "all" === value2
+          ? value7
+          : value2 === MEMORY_SCOPE_GLOBAL
             ? [
                 {
                   scope: "global",
                   entityID: null,
                 },
               ]
-            : c === MEMORY_SCOPE_AGENT
-              ? Q.map((e) => ({
+            : value2 === MEMORY_SCOPE_AGENT
+              ? items3.map((item) => ({
                   scope: "agent",
-                  entityID: e,
+                  entityID: item,
                 }))
-              : c === MEMORY_SCOPE_PROJECT
-                ? R.map((e) => ({
+              : value2 === MEMORY_SCOPE_PROJECT
+                ? items4.map((item) => ({
                     scope: "project",
-                    entityID: e,
+                    entityID: item,
                   }))
-                : X,
-      [c, X, Q, R],
+                : value7,
+      [value2, value7, items3, items4],
     ),
-    W = React.useCallback(
+    callback2 = React.useCallback(
       ({ scope, entityID }) =>
         "global" === scope
           ? i18n._({
               id: "2GT3Hf",
             })
           : "agent" === scope
-            ? G.get(entityID) ||
+            ? value4.get(entityID) ||
               i18n._({
                 id: "Ef7StM",
               })
             : "project" === scope
-              ? P.get(entityID) ||
+              ? value5.get(entityID) ||
                 i18n._({
                   id: "Ef7StM",
                 })
               : scope,
-      [G, P],
+      [value4, value5],
     ),
-    q = React.useMemo(() => {
-      let e = filterMemoriesByScopes({
-          store: z,
-          scopes: V,
-        }).sort((e, s) => new Date(s.updatedAt) - new Date(e.updatedAt)),
-        s = A.trim().toLowerCase();
-      return s
-        ? e.filter((e) =>
+    items5 = React.useMemo(() => {
+      let sorted = filterMemoriesByScopes({
+          store: items2,
+          scopes: value8,
+        }).sort(
+          (left, right) => new Date(right.updatedAt) - new Date(left.updatedAt),
+        ),
+        lowerCased = value3.trim().toLowerCase();
+      return lowerCased
+        ? sorted.filter((item) =>
             [
-              K.get(e.id).title,
-              e.detail,
-              getMemoryScopeLabel(e.scope),
-              W({
-                scope: e.scope,
-                entityID: e.entityID,
+              value6.get(item.id).title,
+              item.detail,
+              getMemoryScopeLabel(item.scope),
+              callback2({
+                scope: item.scope,
+                entityID: item.entityID,
               }),
             ]
               .filter(Boolean)
               .join(" ")
               .toLowerCase()
-              .includes(s),
+              .includes(lowerCased),
           )
-        : e;
-    }, [z, K, V, A, W]),
-    U = React.useMemo(
+        : sorted;
+    }, [items2, value6, value8, value3, callback2]),
+    options = React.useMemo(
       () => [
         {
           value: "all",
@@ -202,19 +221,19 @@ export function MemorySearchInputView() {
       ],
       [],
     ),
-    Y = async (e) => {
+    callback3 = async (value9) => {
       await setUserMemories(
-        (s) =>
+        (previousUserMemories) =>
           handleStore2({
-            store: s,
-            id: e.id,
+            store: previousUserMemories,
+            id: value9.id,
           }).store,
       );
-      i((s) => [...s, e.id]);
+      callback((items6) => [...items6, value9.id]);
       scheduleSync();
     },
-    $ =
-      0 === z.length
+    value10 =
+      0 === items2.length
         ? i18n._({
             id: "Tpp4Di",
           })
@@ -222,98 +241,92 @@ export function MemorySearchInputView() {
             id: "1EWoXy",
           });
   return (
-    <div className="space-y-5">
+    <Stack5>
       <div className="flex w-full min-w-0 items-center gap-2">
         <SearchInput
           data-element-id="memory-search-input"
           containerClassName="min-w-0 flex-1"
-          value={A}
-          onChange={(e) => H(e.target.value)}
+          value={value3}
+          onChange={(event) => setValue3(event.target.value)}
           placeholder={i18n._({
             id: "r99gSl",
           })}
         />
         <PrefixedSelect
           data-element-id="memory-scope-filter-select"
-          value={c}
-          onChange={(e) => o(e.target.value)}
-          options={U}
+          value={value2}
+          onChange={(event) => setValue2(event.target.value)}
+          options={options}
           containerClassName="!w-auto !min-w-0 !grow-0 shrink-0"
           className="!w-auto"
         />
       </div>
-      {0 === q.length ? (
+      {0 === items5.length ? (
         <div className="text-slate-500 dark:text-slate-400 text-sm w-full py-8 px-4 text-center border-2 border-slate-300 border-dashed rounded-xl dark:border-slate-600">
-          {$}
+          {value10}
         </div>
       ) : (
         <ul className="space-y-1">
-          {q.map((e) => {
-            let l =
-                "global" === e.scope
-                  ? getMemoryScopeLabel(e.scope)
-                  : W({
-                      scope: e.scope,
-                      entityID: e.entityID,
+          {items5.map((item) => {
+            let callback2Result =
+                "global" === item.scope
+                  ? getMemoryScopeLabel(item.scope)
+                  : callback2({
+                      scope: item.scope,
+                      entityID: item.entityID,
                     }),
-              a = ((e) => {
-                if (!e) return "";
-                let date = new Date(e);
+              value9 = ((value11) => {
+                if (!value11) return "";
+                let date = new Date(value11);
                 return Number.isNaN(date.getTime())
                   ? ""
                   : formatDistanceToNow(date, {
                       addSuffix: true,
                     });
-              })(e.updatedAt),
-              i = memoryScopeStyles[e.scope] || memoryScopeStyles.global,
-              _Viewr = i.Icon;
+              })(item.updatedAt),
+              memoryScopeStyle =
+                memoryScopeStyles[item.scope] || memoryScopeStyles.global,
+              _Viewr = memoryScopeStyle.Icon;
             return (
-              <li
-                data-element-id="memory-item"
-                data-element-key={e.id}
-                className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-slate-100 dark:hover:bg-white/10"
-                key={e.id}
-              >
-                <button
-                  data-element-id="memory-item-open-button"
+              <MemoryItem data-element-key={item.id} key={item.id}>
+                <MemoryItemOpenButton
                   type="button"
-                  onClick={() => setMemory(e)}
-                  className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 text-start"
+                  onClick={() => setMemory(item)}
                 >
                   <div
-                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${i.className}`}
+                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${memoryScopeStyle.className}`}
                   >
                     <_Viewr className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <div className="truncate font-semibold text-slate-900 dark:text-slate-100">
-                      {K.get(e.id).title}
+                      {value6.get(item.id).title}
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
-                        {l}
+                        {callback2Result}
                       </span>
-                      {a ? (
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                      {value9 ? (
+                        <MutedCaptionText>
                           <Trans
                             id="arb7Bd"
                             values={{
-                              updatedLabel: a,
+                              updatedLabel: value9,
                             }}
                           />
-                        </span>
+                        </MutedCaptionText>
                       ) : null}
                     </div>
                   </div>
-                </button>
+                </MemoryItemOpenButton>
                 <ConfirmationButton
                   data-element-id="memory-item-delete-button"
                   className="shrink-0 text-sm text-red-500 font-medium hover:underline"
-                  onConfirmed={() => Y(e)}
+                  onConfirmed={() => callback3(item)}
                 >
                   <Trans id="cnGeoo" />
                 </ConfirmationButton>
-              </li>
+              </MemoryItem>
             );
           })}
         </ul>
@@ -321,10 +334,10 @@ export function MemorySearchInputView() {
       <MemoryDetailDialog
         memory={memory}
         open={!!memory}
-        setOpen={(e) => {
-          e || setMemory(null);
+        setOpen={(value9) => {
+          value9 || setMemory(null);
         }}
       />
-    </div>
+    </Stack5>
   );
 }

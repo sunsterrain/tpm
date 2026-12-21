@@ -1,8 +1,8 @@
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
-t.exports = [
+  exports = options.exports;
+options.exports = [
   {
     id: "character-3f86685c-02b4-4dbf-ac5b-ca441913a76b",
     type: "system",
@@ -145,5 +145,5 @@ t.exports = [
     categories: ["Entertainment"],
   },
 ];
-const GeneralPurposeAgents = t.exports;
+const GeneralPurposeAgents = options.exports;
 export { GeneralPurposeAgents as default };

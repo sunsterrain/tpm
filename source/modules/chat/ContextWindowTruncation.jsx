@@ -1,21 +1,23 @@
-let isToolMessage = (o) => o?.role === "tool" || o?.role === "function";
-let l = (o) => "system" === o.role || "training-message" === o.type;
-let u = (o) =>
-  (o?.role === "assistant" &&
-    (o.tool_calls?.length > 0 || !!o.function_call)) ||
-  isToolMessage(o);
-let getTextParts = (o) =>
-  "string" == typeof o.content
+let isToolMessage = (value) =>
+  value?.role === "tool" || value?.role === "function";
+let callback = (value) =>
+  "system" === value.role || "training-message" === value.type;
+let callback2 = (value) =>
+  (value?.role === "assistant" &&
+    (value.tool_calls?.length > 0 || !!value.function_call)) ||
+  isToolMessage(value);
+let getTextParts = (value) =>
+  "string" == typeof value.content
     ? [
         {
-          text: o.content,
+          text: value.content,
         },
       ]
-    : Array.isArray(o.content)
-      ? o.content
-          .map((o, s) => ({
-            block: o,
-            blockIndex: s,
+    : Array.isArray(value.content)
+      ? value.content
+          .map((item, index) => ({
+            block: item,
+            blockIndex: index,
           }))
           .filter(({ block }) => block?.type === "text")
           .map(({ block, blockIndex }) => ({
@@ -25,56 +27,67 @@ let getTextParts = (o) =>
       : [];
 import "./ContextWindowTruncationParts/handleMessageSlots.jsx";
 import { handleUnitMessagesUnitTokens } from "./ContextWindowTruncationParts/handleUnitMessagesUnitTokens.jsx";
-let m = (o) => {
-  let { tokenBudget, countUnitTokens } = o,
-    u = handleUnitMessagesUnitTokens({
-      ...o,
+let callback3 = (value) => {
+  let { tokenBudget, countUnitTokens } = value,
+    handleUnitMessagesUnitTokensResult = handleUnitMessagesUnitTokens({
+      ...value,
       keepsShortTexts: true,
     }),
-    c = countUnitTokens(u);
-  if (c <= tokenBudget) return u;
-  let d = handleUnitMessagesUnitTokens({
-    ...o,
+    countUnitTokensResult = countUnitTokens(handleUnitMessagesUnitTokensResult);
+  if (countUnitTokensResult <= tokenBudget)
+    return handleUnitMessagesUnitTokensResult;
+  let handleUnitMessagesUnitTokensResult2 = handleUnitMessagesUnitTokens({
+    ...value,
     keepsShortTexts: false,
   });
-  return countUnitTokens(d) < c ? d : u;
+  return countUnitTokens(handleUnitMessagesUnitTokensResult2) <
+    countUnitTokensResult
+    ? handleUnitMessagesUnitTokensResult2
+    : handleUnitMessagesUnitTokensResult;
 };
-let h = (o) => o >= 48 && o <= 57;
-let g = (o) => (o >= 65 && o <= 90) || (o >= 97 && o <= 122);
-let f = (o) =>
-  h(o) || g(o) || 43 === o || 47 === o || 61 === o || 45 === o || 95 === o;
+let callback4 = (value) => value >= 48 && value <= 57;
+let callback5 = (value) =>
+  (value >= 65 && value <= 90) || (value >= 97 && value <= 122);
+let callback6 = (value) =>
+  callback4(value) ||
+  callback5(value) ||
+  43 === value ||
+  47 === value ||
+  61 === value ||
+  45 === value ||
+  95 === value;
 let CHAR_DIGIT = "digit";
 let _ = "letter";
 let CHAR_SYMBOL = "symbol";
 let CHAR_SPACE = "space";
 let CHAR_NEWLINE = "newline";
 let TOKEN_PER_CHARACTER = "tokenPerCharacter";
-let classifyCharCode = (o) =>
-  h(o)
+let classifyCharCode = (value) =>
+  callback4(value)
     ? CHAR_DIGIT
-    : g(o)
+    : callback5(value)
       ? _
-      : 10 === o || 13 === o
+      : 10 === value || 13 === value
         ? CHAR_NEWLINE
-        : o <= 32
+        : value <= 32
           ? CHAR_SPACE
-          : o < 128
+          : value < 128
             ? CHAR_SYMBOL
-            : (o >= 3584 && o <= 3711) ||
-                (o >= 4352 && o <= 4607) ||
-                (o >= 11904 && o <= 40959) ||
-                (o >= 43360 && o <= 43391) ||
-                (o >= 44032 && o <= 55215) ||
-                (o >= 55296 && o <= 57343) ||
-                (o >= 63744 && o <= 64255) ||
-                (o >= 65072 && o <= 65103) ||
-                (o >= 65280 && o <= 65519)
+            : (value >= 3584 && value <= 3711) ||
+                (value >= 4352 && value <= 4607) ||
+                (value >= 11904 && value <= 40959) ||
+                (value >= 43360 && value <= 43391) ||
+                (value >= 44032 && value <= 55215) ||
+                (value >= 55296 && value <= 57343) ||
+                (value >= 63744 && value <= 64255) ||
+                (value >= 65072 && value <= 65103) ||
+                (value >= 65280 && value <= 65519)
               ? TOKEN_PER_CHARACTER
               : "otherScript";
 import { handleTextStart } from "./ContextWindowTruncationParts/handleTextStart.jsx";
-const reserveContextHeadroom = (o) => {
-  let s = Math.min(0.15 * o, 2e3);
-  return o - s;
+const reserveContextHeadroom = (value) => {
+  let value2 = Math.min(0.15 * value, 2e3);
+  return value - value2;
 };
 const truncateMessagesToContext = ({
   messages,
@@ -86,276 +99,308 @@ const truncateMessagesToContext = ({
     getTextContent,
   },
 } = {}) => {
-  let b;
+  let items;
   if (!messages || !messages.length)
     return {
       skipped: 0,
       contextMessages: [],
     };
-  let w = new Set(messages),
-    S = ({ text, isCutCandidate }) =>
+  let set = new Set(messages),
+    callback7 = ({ text, isCutCandidate }) =>
       "string" == typeof text && text
         ? Math.max(
             (isCutCandidate ? getUncachedEstimatedTokens : getEstimatedTokens)(
               text,
             ),
-            ((o) => {
-              let s = 0,
-                l = 0,
-                u = -1,
-                c = false,
-                d = false,
-                p = (p) => {
-                  let m = p - u;
-                  if (m >= 32 && c && d) {
-                    s += handleTextStart({
-                      text: o,
-                      start: l,
-                      end: u,
+            ((text2) => {
+              let number = 0,
+                number2 = 0,
+                value = -1,
+                flag = false,
+                flag2 = false,
+                callback8 = (value2) => {
+                  let amount = value2 - value;
+                  if (amount >= 32 && flag && flag2) {
+                    number += handleTextStart({
+                      text: text2,
+                      start: number2,
+                      end: value,
                     });
-                    s += m / 1.4;
-                    l = p;
+                    number += amount / 1.4;
+                    number2 = value2;
                   }
-                  u = -1;
-                  c = false;
-                  d = false;
+                  value = -1;
+                  flag = false;
+                  flag2 = false;
                 };
-              for (let s = 0; s < o.length; s++) {
-                let l = o.charCodeAt(s);
-                if (f(l)) {
-                  -1 === u && (u = s);
-                  c = c || h(l);
-                  d = d || g(l);
-                } else -1 !== u && p(s);
+              for (let index = 0; index < text2.length; index++) {
+                let value2 = text2.charCodeAt(index);
+                if (callback6(value2)) {
+                  -1 === value && (value = index);
+                  flag = flag || callback4(value2);
+                  flag2 = flag2 || callback5(value2);
+                } else -1 !== value && callback8(index);
               }
-              -1 !== u && p(o.length);
+              -1 !== value && callback8(text2.length);
               return Math.ceil(
-                (s += handleTextStart({
-                  text: o,
-                  start: l,
-                  end: o.length,
+                (number += handleTextStart({
+                  text: text2,
+                  start: number2,
+                  end: text2.length,
                 })),
               );
             })(text),
           )
         : 0,
-    x = new WeakMap(),
-    v = (o) => {
-      x.has(o) ||
-        x.set(
-          o,
-          S({
-            text: getTextContent(o.content),
-            isCutCandidate: !w.has(o),
+    weakMap = new WeakMap(),
+    callback9 = (value) => {
+      weakMap.has(value) ||
+        weakMap.set(
+          value,
+          callback7({
+            text: getTextContent(value.content),
+            isCutCandidate: !set.has(value),
           }) +
-            S({
+            callback7({
               text: [
-                ...(o.tool_calls || []).map((o) => o?.function?.arguments),
-                o.function_call?.arguments,
+                ...(value.tool_calls || []).map(
+                  (item) => item?.function?.arguments,
+                ),
+                value.function_call?.arguments,
               ]
-                .filter((o) => "string" == typeof o)
+                .filter((item) => "string" == typeof item)
                 .join("\n"),
               isCutCandidate: false,
             }),
         );
-      return x.get(o);
+      return weakMap.get(value);
     },
-    A = (o) => o.reduce((o, s) => o + v(s), 0),
-    k =
-      ((b = []),
-      messages.forEach((o) => {
-        let l = b[b.length - 1];
-        isToolMessage(o) && l && u(l.messages[0])
-          ? l.messages.push(o)
-          : b.push({
-              messages: [o],
+    callback10 = (items2) =>
+      items2.reduce((accumulator, item) => accumulator + callback9(item), 0),
+    list =
+      ((items = []),
+      messages.forEach((message) => {
+        let item = items[items.length - 1];
+        isToolMessage(message) && item && callback2(item.messages[0])
+          ? item.messages.push(message)
+          : items.push({
+              messages: [message],
             });
       }),
-      b),
-    I = k[k.length - 1],
-    C = messages.length - I.messages.length,
-    T = (s) => {
-      for (let u = s - 1; u >= 0; u--)
-        if ("user" === messages[u].role && !l(messages[u])) return messages[u];
+      items),
+    listEntry = list[list.length - 1],
+    amount2 = messages.length - listEntry.messages.length,
+    callback11 = (value) => {
+      for (let index = value - 1; index >= 0; index--)
+        if ("user" === messages[index].role && !callback(messages[index]))
+          return messages[index];
       return null;
     },
-    messages2 = I.messages,
-    D = null,
-    O = false;
-  if (u(I.messages[0])) {
-    let s = A(messages.filter(l)),
-      c = T(C);
-    D = c;
-    let p = A(messages2),
-      h = c ? v(c) : 0;
-    if (s + h + p > allowedContextLength) {
-      if (c) {
-        let o = m({
+    messages2 = listEntry.messages,
+    value3 = null,
+    flag3 = false;
+  if (callback2(listEntry.messages[0])) {
+    let callback10Result = callback10(messages.filter(callback)),
+      value = callback11(amount2);
+    value3 = value;
+    let callback10Result2 = callback10(messages2),
+      callback9Result = value ? callback9(value) : 0;
+    if (
+      callback10Result + callback9Result + callback10Result2 >
+      allowedContextLength
+    ) {
+      if (value) {
+        let items2 = callback3({
             unitMessages: messages2,
             tokenBudget: 0,
-            shouldCutMessage: u,
-            countUnitTokens: A,
+            shouldCutMessage: callback2,
+            countUnitTokens: callback10,
           }),
-          l = allowedContextLength - s - A(o);
-        h > l &&
-          (D = m({
-            unitMessages: [c],
-            unitTokens: h,
-            tokenBudget: l,
+          amount = allowedContextLength - callback10Result - callback10(items2);
+        callback9Result > amount &&
+          (value3 = callback3({
+            unitMessages: [value],
+            unitTokens: callback9Result,
+            tokenBudget: amount,
             shouldCutMessage: () => true,
-            countUnitTokens: A,
+            countUnitTokens: callback10,
           })[0]);
       }
-      messages2 = m({
+      messages2 = callback3({
         unitMessages: messages2,
-        unitTokens: p,
-        tokenBudget: allowedContextLength - s - (D ? v(D) : 0),
-        shouldCutMessage: u,
-        countUnitTokens: A,
+        unitTokens: callback10Result2,
+        tokenBudget:
+          allowedContextLength -
+          callback10Result -
+          (value3 ? callback9(value3) : 0),
+        shouldCutMessage: callback2,
+        countUnitTokens: callback10,
       });
-      O = true;
+      flag3 = true;
     }
   }
-  let R = [...messages2],
-    M = A(messages2);
-  O && (R = [...messages.slice(0, C).filter(l), ...messages2]);
-  let U = C,
-    N = O ? -1 : k.length - 2;
-  for (let u = N; u >= 0; u--) {
-    let c = k[u];
-    U -= c.messages.length;
-    if ((M += A(c.messages)) > allowedContextLength) {
-      let u = U + c.messages.length - 1;
-      for (let s = u; s >= 0; s--) l(messages[s]) && R.unshift(messages[s]);
-      if ("assistant" === R[0].role || isToolMessage(R[0])) {
-        let o = messages2[0];
-        for (; R.length && R[0] !== o && R[0]?.role !== "user"; ) R.shift();
+  let items22 = [...messages2],
+    callback10Result3 = callback10(messages2);
+  flag3 &&
+    (items22 = [...messages.slice(0, amount2).filter(callback), ...messages2]);
+  let value4 = amount2,
+    amount3 = flag3 ? -1 : list.length - 2;
+  for (let index = amount3; index >= 0; index--) {
+    let listEntry2 = list[index];
+    value4 -= listEntry2.messages.length;
+    if (
+      (callback10Result3 += callback10(listEntry2.messages)) >
+      allowedContextLength
+    ) {
+      let amount = value4 + listEntry2.messages.length - 1;
+      for (let index2 = amount; index2 >= 0; index2--)
+        callback(messages[index2]) && items22.unshift(messages[index2]);
+      if ("assistant" === items22[0].role || isToolMessage(items22[0])) {
+        let messages2Entry = messages2[0];
+        for (
+          ;
+          items22.length &&
+          items22[0] !== messages2Entry &&
+          items22[0]?.role !== "user";
+
+        )
+          items22.shift();
       }
       break;
     }
-    R.unshift(...c.messages);
+    items22.unshift(...listEntry2.messages);
   }
   if (contextLimit > 0) {
-    let o = R.filter((o) => "system" === o.role).length,
-      l = R.slice(o),
-      u = Math.max(0, l.length - contextLimit);
-    for (; u > 0 && isToolMessage(l[u]); ) u--;
-    R = [...R.slice(0, o), ...l.slice(u)];
+    let length = items22.filter((item) => "system" === item.role).length,
+      sliced = items22.slice(length),
+      value = Math.max(0, sliced.length - contextLimit);
+    for (; value > 0 && isToolMessage(sliced[value]); ) value--;
+    items22 = [...items22.slice(0, length), ...sliced.slice(value)];
   }
-  let $ = () => R.findIndex((o) => !l(o)),
-    B = messages2[0],
-    L = R[$()];
-  if (u(L)) {
-    let l = messages.indexOf(L),
-      c = T(-1 === l ? C : l);
-    if (c) {
-      let o = v(c),
-        l = A(R),
-        p = () => l + o > allowedContextLength,
-        m = () => {
-          let o = $(),
-            u = 1;
-          for (; isToolMessage(R[o + u]); ) u++;
-          let c = R.splice(o, u);
-          l -= A(c);
+  let callback12 = () => items22.findIndex((item) => !callback(item)),
+    messages2Entry2 = messages2[0],
+    value5 = items22[callback12()];
+  if (callback2(value5)) {
+    let index = messages.indexOf(value5),
+      value = callback11(-1 === index ? amount2 : index);
+    if (value) {
+      let callback9Result = callback9(value),
+        callback10Result = callback10(items22),
+        callback8 = () =>
+          callback10Result + callback9Result > allowedContextLength,
+        callback13 = () => {
+          let callback12Result = callback12(),
+            count = 1;
+          for (; isToolMessage(items22[callback12Result + count]); ) count++;
+          let items2 = items22.splice(callback12Result, count);
+          callback10Result -= callback10(items2);
         },
-        h = false,
-        g = R[$()];
-      for (; g !== B; ) {
-        let o = u(g) && p(),
-          s = h && g?.role === "assistant" && !u(g);
-        if (!o && !s) break;
-        m();
-        h = true;
-        g = R[$()];
+        flag = false,
+        value2 = items22[callback12()];
+      for (; value2 !== messages2Entry2; ) {
+        let callback2Result = callback2(value2) && callback8(),
+          matches = flag && value2?.role === "assistant" && !callback2(value2);
+        if (!callback2Result && !matches) break;
+        callback13();
+        flag = true;
+        value2 = items22[callback12()];
       }
-      g === B && D ? R.splice($(), 0, D) : u(g) && !p() && R.splice($(), 0, c);
+      value2 === messages2Entry2 && value3
+        ? items22.splice(callback12(), 0, value3)
+        : callback2(value2) &&
+          !callback8() &&
+          items22.splice(callback12(), 0, value);
     }
   }
   return {
-    skipped: Math.max(0, messages.length - R.length),
-    contextMessages: R,
+    skipped: Math.max(0, messages.length - items22.length),
+    contextMessages: items22,
   };
 };
-let A = [": OPENROUTER PROCESSING"];
-const ContextWindowTruncation = (o, s, l, u) => {
-  let c;
-  if (s.trim())
+let items3 = [": OPENROUTER PROCESSING"];
+const ContextWindowTruncation = (props, json, callback7, callback8) => {
+  let value2;
+  if (json.trim())
     try {
-      if (A.includes(s.trim())) return;
-      if ((c = JSON.parse(s)).error) {
-        let o = "";
-        o =
-          "server_error" === c.error.type
+      if (items3.includes(json.trim())) return;
+      if ((value2 = JSON.parse(json)).error) {
+        let text = "";
+        text =
+          "server_error" === value2.error.type
             ? "OpenAI is currently experiencing a server error. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
-              c.error.message
-            : `Sorry, the provider of this model has rejected your request (Message: ${c.error.message || "(Unknown)"}). Please try again or contact support.`;
-        u(Error(o));
+              value2.error.message
+            : `Sorry, the provider of this model has rejected your request (Message: ${value2.error.message || "(Unknown)"}). Please try again or contact support.`;
+        callback8(Error(text));
         return;
       }
-      let d = c?.usage;
-      if (d)
-        for (let s in d) {
-          o.usage = o.usage || {};
-          o.usage[s] = c.usage[s];
+      let usage = value2?.usage;
+      if (usage)
+        for (let key in usage) {
+          props.usage = props.usage || {};
+          props.usage[key] = value2.usage[key];
         }
-      c?.citations && (o.citations = c?.citations);
-      if (!c.choices || !c.choices.length) return;
-      let p = c?.choices?.[0]?.delta;
-      if (!("string" != typeof p.reasoning || p.reasoning_content)) {
-        p.reasoning_content = p.reasoning;
-        delete p.reasoning;
+      value2?.citations && (props.citations = value2?.citations);
+      if (!value2.choices || !value2.choices.length) return;
+      let delta = value2?.choices?.[0]?.delta;
+      if (!("string" != typeof delta.reasoning || delta.reasoning_content)) {
+        delta.reasoning_content = delta.reasoning;
+        delete delta.reasoning;
       }
-      if (p?.annotations) {
-        o.citations = [...(o.citations || []), ...p.annotations];
-        delete p.annotations;
+      if (delta?.annotations) {
+        props.citations = [...(props.citations || []), ...delta.annotations];
+        delete delta.annotations;
       }
-      if (Array.isArray(p.images)) {
-        o.images = o.images || [];
-        let s = [];
-        for (let l of p.images) {
-          let u = l?.image_url?.url;
+      if (Array.isArray(delta.images)) {
+        props.images = props.images || [];
+        let items = [];
+        for (let item of delta.images) {
+          let url = item?.image_url?.url;
           if (
             !(
-              l &&
-              !("index" in l) &&
-              "string" == typeof u &&
-              u.startsWith("data:")
+              item &&
+              !("index" in item) &&
+              "string" == typeof url &&
+              url.startsWith("data:")
             )
           ) {
-            s.push(l);
+            items.push(item);
             continue;
           }
-          o.images.some((o) => o?.image_url?.url === u) || o.images.push(l);
+          props.images.some((image) => image?.image_url?.url === url) ||
+            props.images.push(item);
         }
-        s.length ? (p.images = s) : delete p.images;
+        items.length ? (delta.images = items) : delete delta.images;
       }
-      for (let s in ("reasoning_content" in p &&
-        null === p.reasoning_content &&
-        ("<think>" === p.content
-          ? ((o.reasoning_tag_convert_start = Date.now()), (p.content = ""))
-          : "</think>" === p.content
-            ? ((o.reasoning_tag_convert_finish = Date.now()), (p.content = ""))
-            : o.reasoning_tag_convert_start &&
-              !o.reasoning_tag_convert_finish &&
-              ((p.reasoning_content = p.content), (p.content = ""))),
-      p.content &&
-        "string" == typeof p.content &&
-        ("<think>\n" === p.content || "<think>" === p.content
-          ? ((o.thinking_tag_start = Date.now()), (p.content = ""))
-          : /^\n*<\/think>\n*$/.test(p.content)
-            ? ((o.thinking_tag_finish = Date.now()), (p.content = ""))
-            : o.thinking_tag_start &&
-              !o.thinking_tag_finish &&
-              ((p.reasoning_content = p.content), (p.content = ""))),
-      p.reasoning_content &&
-        !o._reasoning_start &&
-        (o._reasoning_start = Date.now()),
-      (p.content || p.tool_calls) &&
-        o.reasoning_content &&
-        !o._reasoning_finish &&
-        (o._reasoning_finish = Date.now()),
-      p))
+      for (let key2 in ("reasoning_content" in delta &&
+        null === delta.reasoning_content &&
+        ("<think>" === delta.content
+          ? ((props.reasoning_tag_convert_start = Date.now()),
+            (delta.content = ""))
+          : "</think>" === delta.content
+            ? ((props.reasoning_tag_convert_finish = Date.now()),
+              (delta.content = ""))
+            : props.reasoning_tag_convert_start &&
+              !props.reasoning_tag_convert_finish &&
+              ((delta.reasoning_content = delta.content),
+              (delta.content = ""))),
+      delta.content &&
+        "string" == typeof delta.content &&
+        ("<think>\n" === delta.content || "<think>" === delta.content
+          ? ((props.thinking_tag_start = Date.now()), (delta.content = ""))
+          : /^\n*<\/think>\n*$/.test(delta.content)
+            ? ((props.thinking_tag_finish = Date.now()), (delta.content = ""))
+            : props.thinking_tag_start &&
+              !props.thinking_tag_finish &&
+              ((delta.reasoning_content = delta.content),
+              (delta.content = ""))),
+      delta.reasoning_content &&
+        !props._reasoning_start &&
+        (props._reasoning_start = Date.now()),
+      (delta.content || delta.tool_calls) &&
+        props.reasoning_content &&
+        !props._reasoning_finish &&
+        (props._reasoning_finish = Date.now()),
+      delta))
         !(function o({ target, key, value, ignoreKeysIfExist = [] }) {
           if (
             (!ignoreKeysIfExist.includes(key) || !target[key]) &&
@@ -363,105 +408,112 @@ const ContextWindowTruncation = (o, s, l, u) => {
           )
             if ("string" == typeof value) {
               if ("content" === key && Array.isArray(target.content)) {
-                let o = target.content.findLast((o) => "text" === o.type);
-                if (!o) {
-                  o = {
+                let value3 = target.content.findLast(
+                  (item) => "text" === item.type,
+                );
+                if (!value3) {
+                  value3 = {
                     type: "text",
                     text: "",
                   };
-                  target.content.push(o);
+                  target.content.push(value3);
                 }
-                o.text = (o.text || "") + (value || "");
+                value3.text = (value3.text || "") + (value || "");
               } else target[key] = (target[key] || "") + (value || "");
             } else if (Array.isArray(value))
-              for (let d in ((target[key] = target[key] || []), value)) {
-                let p = value[d],
-                  index = p.index;
+              for (let key3 in ((target[key] = target[key] || []), value)) {
+                let object = value[key3],
+                  index = object.index;
                 for (
-                  ("object" == typeof p && ("index" in p)) ||
-                  (console.warn('Property "index" is missing in array item', p),
-                  (index = Number(d)));
-                  p?.type &&
+                  ("object" == typeof object && ("index" in object)) ||
+                  (console.warn(
+                    'Property "index" is missing in array item',
+                    object,
+                  ),
+                  (index = Number(key3)));
+                  object?.type &&
                   target[key][index]?.type &&
-                  target[key][index].type !== p.type;
+                  target[key][index].type !== object.type;
 
                 )
                   index += 1;
                 o({
                   target: target[key],
                   key: index,
-                  value: p,
+                  value: object,
                   ignoreKeysIfExist,
                 });
               }
             else if ("object" == typeof value)
-              for (let d in ((target[key] = target[key] || {}), value))
+              for (let key3 in ((target[key] = target[key] || {}), value))
                 o({
                   target: target[key],
-                  key: d,
-                  value: value[d],
+                  key: key3,
+                  value: value[key3],
                   ignoreKeysIfExist,
                 });
             else target[key] = value;
         })({
-          target: o,
-          key: s,
-          value: p[s],
+          target: props,
+          key: key2,
+          value: delta[key2],
           ignoreKeysIfExist: ["role", "id", "type", "format", "name"],
         });
-      if (l) {
-        o?.tool_calls?.length === 0 && o.content && delete o.tool_calls;
-        l(o);
+      if (callback7) {
+        props?.tool_calls?.length === 0 &&
+          props.content &&
+          delete props.tool_calls;
+        callback7(props);
       }
-      return c.choices[0]?.finish_reason || c.choices[0]?.finish;
+      return value2.choices[0]?.finish_reason || value2.choices[0]?.finish;
     } catch (error) {
       console.error("stream error", error);
     }
 };
 function mergeAdjacentTextParts(
-  o,
-  s = `
+  value,
+  value2 = `
 
 `,
 ) {
-  if (!o || !Array.isArray(o)) return o;
-  let l = [],
-    u = null;
-  for (let c of o)
-    if ("text" === c.type) {
-      if (u) {
-        let text = u.text,
-          text2 = c.text;
-        Object.assign(u, c);
+  if (!value || !Array.isArray(value)) return value;
+  let items = [],
+    target = null;
+  for (let item of value)
+    if ("text" === item.type) {
+      if (target) {
+        let text = target.text,
+          text2 = item.text;
+        Object.assign(target, item);
         "string" == typeof text2 && "" !== text2.trim()
-          ? (u.text = text + s + text2)
-          : (u.text = text);
+          ? (target.text = text + value2 + text2)
+          : (target.text = text);
       } else {
-        u = c;
-        l.push(u);
+        target = item;
+        items.push(target);
       }
     } else {
-      u = null;
-      l.push(c);
+      target = null;
+      items.push(item);
     }
-  return l;
+  return items;
 }
-function joinTextParts(o, s = "\n\n") {
-  if (!o || !Array.isArray(o)) return o;
-  let l = o.findIndex((o) => "text" === o.type),
-    u = o
-      .filter((o) => "text" === o.type)
-      .filter((o) => "string" == typeof o.text && "" !== o.text.trim())
-      .map((o) => o.text)
-      .join(s),
-    c = [...o.filter((o) => "text" !== o.type)];
-  l >= 0 &&
-    u &&
-    c.splice(l, 0, {
+function joinTextParts(value, value2 = "\n\n") {
+  if (!value || !Array.isArray(value)) return value;
+  let index = value.findIndex((item) => "text" === item.type),
+    joined = value
+      .filter((item) => "text" === item.type)
+      .filter((item) => "string" == typeof item.text && "" !== item.text.trim())
+      .map((item) => item.text)
+      .join(value2),
+    items = [...value.filter((item) => "text" !== item.type)];
+  index >= 0 &&
+    joined &&
+    items.splice(index, 0, {
       type: "text",
-      text: u,
+      text: joined,
     });
-  return c;
+  return items;
 }
 export {
   getTextParts,

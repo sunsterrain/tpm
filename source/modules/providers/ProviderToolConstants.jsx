@@ -5,10 +5,10 @@ const PROVIDER_TOOL_IDS = {
   GEMINI_CODE_EXECUTION: "gemini_code_execution",
 };
 const PROVIDER_TOOL_CALL_RESULT_TYPE = "tm_provider_tool_call_result";
-const hasProviderToolCalls = (o) =>
-  !!o?.webSearch?.calls?.some(Boolean) ||
-  (Array.isArray(o?.content) &&
-    o.content.some((o) => o.type === PROVIDER_TOOL_CALL_TYPE));
+const hasProviderToolCalls = (value) =>
+  !!value?.webSearch?.calls?.some(Boolean) ||
+  (Array.isArray(value?.content) &&
+    value.content.some((item) => item.type === PROVIDER_TOOL_CALL_TYPE));
 export {
   hasProviderToolCalls,
   PROVIDER_TOOL_CALL_TYPE,

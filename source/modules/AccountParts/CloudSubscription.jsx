@@ -2,7 +2,7 @@ import { renderCloudSyncPaddleSubscriptionItem } from "./CloudSubscriptionViews/
 import {
   resolveI18nLocale,
   handleI18nInterval,
-  ew,
+  messageFWsBTs3,
   formatPaddleAmount,
   billingIntervalLabels,
 } from "../Account.jsx";
@@ -15,51 +15,54 @@ import * as React from "react";
 import "react/jsx-runtime";
 export function CloudSubscription({ subscription }) {
   let { i18n } = useLingui(),
-    i = resolveI18nLocale(i18n),
-    [r, n] = React.useState(false),
-    [d, o] = React.useState(""),
-    [c, u] = React.useState(false),
-    [x, m] = React.useState("select"),
-    [h, f] = React.useState(null),
-    [p, b] = React.useState(false),
-    [g, j] = React.useState(""),
-    [v, y] = React.useState(null),
-    [w, N] = React.useState(false),
-    [C, O] = React.useState(""),
-    [_, I] = React.useState(1),
+    i18nLocale = resolveI18nLocale(i18n),
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    [text2, setText2] = React.useState("select"),
+    [state, setState] = React.useState(null),
+    [flag3, setFlag3] = React.useState(false),
+    [text3, setText3] = React.useState(""),
+    [state2, setState2] = React.useState(null),
+    [flag4, setFlag4] = React.useState(false),
+    [text4, setText4] = React.useState(""),
+    [_, callback] = React.useState(1),
     divRef = React.useRef(null),
-    [B, H] = React.useState(0),
-    [U, z] = React.useState(null),
-    W = subscription?.items || [],
-    G = W[0] || null,
-    q = G?.price?.id,
-    F = G?.quantity || 1,
-    K = subscription?.status,
-    Z = subscription?.scheduledChange?.action === "cancel",
-    V = "active" === K && !Z,
-    Q = "canceled" === K || Z,
-    $ = CLOUD_STORAGE_ADDON_OPTIONS.filter((e) => e.priceId),
-    J = h === q && _ === F,
-    Y = subscription?.billingCycle,
-    X = Y
+    [count2, setCount2] = React.useState(0),
+    [state3, setState3] = React.useState(null),
+    items = subscription?.items || [],
+    item = items[0] || null,
+    id = item?.price?.id,
+    quantity2 = item?.quantity || 1,
+    status = subscription?.status,
+    matches = subscription?.scheduledChange?.action === "cancel",
+    matches2 = "active" === status && !matches,
+    matches3 = "canceled" === status || matches,
+    filtered = CLOUD_STORAGE_ADDON_OPTIONS.filter((item2) => item2.priceId),
+    matches4 = state === id && _ === quantity2,
+    billingCycle = subscription?.billingCycle,
+    handleI18nIntervalResult = billingCycle
       ? handleI18nInterval({
           i18n,
-          interval: Y.interval,
-          count: Y.frequency,
+          interval: billingCycle.interval,
+          count: billingCycle.frequency,
         })
       : "",
-    ee = W.reduce(
-      (e, t) =>
-        e + Number(t?.price?.unitPrice?.amount || 0) * (t?.quantity || 1),
+    total = items.reduce(
+      (accumulator, item2) =>
+        accumulator +
+        Number(item2?.price?.unitPrice?.amount || 0) * (item2?.quantity || 1),
       0,
     ),
-    es =
-      subscription?.currencyCode || G?.price?.unitPrice?.currencyCode || "USD",
-    ea = async () => {
-      n(true);
-      o("");
+    currencyCode =
+      subscription?.currencyCode ||
+      item?.price?.unitPrice?.currencyCode ||
+      "USD",
+    helper = async () => {
+      setFlag(true);
+      setText("");
       try {
-        let t = await fetch(
+        let response = await fetch(
           resolveApiOrigin() + "/api/cloud/subscriptions/paddle-manage",
           {
             body: JSON.stringify({
@@ -73,41 +76,41 @@ export function CloudSubscription({ subscription }) {
             method: "POST",
           },
         );
-        if (t.status >= 400) {
-          let e = await t.json();
-          o(
+        if (response.status >= 400) {
+          let data = await response.json();
+          setText(
             handleI18nMessage({
               i18n,
-              message: e.userMessage,
-            }) || i18n._(ew),
+              message: data.userMessage,
+            }) || i18n._(messageFWsBTs3),
           );
-          n(false);
+          setFlag(false);
           return;
         }
-        if (!t.ok) {
-          o(i18n._(ew));
-          n(false);
+        if (!response.ok) {
+          setText(i18n._(messageFWsBTs3));
+          setFlag(false);
           return;
         }
-        let s = await t.json();
-        if (!s?.url) {
-          o(i18n._(ew));
-          n(false);
+        let data2 = await response.json();
+        if (!data2?.url) {
+          setText(i18n._(messageFWsBTs3));
+          setFlag(false);
           return;
         }
-        z(s.url);
+        setState3(data2.url);
       } catch (error) {
-        o(i18n._(ew));
+        setText(i18n._(messageFWsBTs3));
         console.error(error);
       }
-      n(false);
+      setFlag(false);
     },
     el = async ({ priceId, quantity }) => {
-      b(true);
-      j("");
-      y(null);
+      setFlag3(true);
+      setText3("");
+      setState2(null);
       try {
-        let a = await fetch(
+        let response = await fetch(
           resolveApiOrigin() + "/api/cloud/subscriptions/paddle-preview",
           {
             body: JSON.stringify({
@@ -123,53 +126,53 @@ export function CloudSubscription({ subscription }) {
             method: "POST",
           },
         );
-        if (a.status >= 400) {
-          let e = await a.json();
-          j(
+        if (response.status >= 400) {
+          let data = await response.json();
+          setText3(
             handleI18nMessage({
               i18n,
-              message: e.userMessage,
-            }) || i18n._(ew),
+              message: data.userMessage,
+            }) || i18n._(messageFWsBTs3),
           );
-          b(false);
+          setFlag3(false);
           return;
         }
-        if (!a.ok) {
-          j(i18n._(ew));
-          b(false);
+        if (!response.ok) {
+          setText3(i18n._(messageFWsBTs3));
+          setFlag3(false);
           return;
         }
-        let i = await a.json();
-        y(i);
+        let data2 = await response.json();
+        setState2(data2);
       } catch (error) {
-        j(i18n._(ew));
+        setText3(i18n._(messageFWsBTs3));
         console.error(error);
       }
-      b(false);
+      setFlag3(false);
     },
-    ei = (e) => {
-      I(e);
-      y(null);
-      j("");
+    helper2 = (value) => {
+      callback(value);
+      setState2(null);
+      setText3("");
     },
-    en = async () => {
+    helper3 = async () => {
       if (
-        h &&
+        state &&
         window.confirm(
           i18n._({
             id: "3VodGg",
           }),
         )
       ) {
-        N(true);
-        O("");
+        setFlag4(true);
+        setText4("");
         try {
-          let t = await fetch(
+          let response = await fetch(
             resolveApiOrigin() + "/api/cloud/subscriptions/paddle-change-plan",
             {
               body: JSON.stringify({
                 subscriptionId: subscription.id,
-                priceId: h,
+                priceId: state,
                 quantity: _,
               }),
               headers: {
@@ -180,46 +183,48 @@ export function CloudSubscription({ subscription }) {
               method: "POST",
             },
           );
-          if (t.status >= 400) {
-            let e = await t.json();
-            O(
+          if (response.status >= 400) {
+            let data = await response.json();
+            setText4(
               handleI18nMessage({
                 i18n,
-                message: e.userMessage,
-              }) || i18n._(ew),
+                message: data.userMessage,
+              }) || i18n._(messageFWsBTs3),
             );
-            N(false);
+            setFlag4(false);
             return;
           }
-          if (!t.ok) {
-            O(i18n._(ew));
-            N(false);
+          if (!response.ok) {
+            setText4(i18n._(messageFWsBTs3));
+            setFlag4(false);
             return;
           }
-          u(false);
-          f(null);
-          y(null);
+          setFlag2(false);
+          setState(null);
+          setState2(null);
           window.location.reload();
         } catch (error) {
-          O(i18n._(ew));
+          setText4(i18n._(messageFWsBTs3));
           console.error(error);
         }
-        N(false);
+        setFlag4(false);
       }
     },
-    ed = v?.updateSummary?.result
+    formatPaddleAmountResult = state2?.updateSummary?.result
       ? formatPaddleAmount(
-          v.updateSummary.result.amount,
-          v.updateSummary.result.currencyCode,
+          state2.updateSummary.result.amount,
+          state2.updateSummary.result.currencyCode,
         )
       : "",
-    eo = v?.recurringTransactionDetails?.totals,
-    ec = eo ? formatPaddleAmount(eo.total, eo.currencyCode) : "",
-    eu = v?.billingCycle
-      ? (function ({ i18n: e, interval, count = 1 }) {
-          let a = billingIntervalLabels[interval];
-          return a
-            ? e._(a, {
+    totals = state2?.recurringTransactionDetails?.totals,
+    formatPaddleAmountResult2 = totals
+      ? formatPaddleAmount(totals.total, totals.currencyCode)
+      : "",
+    text5 = state2?.billingCycle
+      ? (function ({ i18n: i18n2, interval, count = 1 }) {
+          let billingIntervalLabel = billingIntervalLabels[interval];
+          return billingIntervalLabel
+            ? i18n2._(billingIntervalLabel, {
                 count,
               })
             : 1 === count
@@ -227,31 +232,33 @@ export function CloudSubscription({ subscription }) {
               : `every ${count} ${interval}s`;
         })({
           i18n,
-          interval: v.billingCycle.interval,
-          count: v.billingCycle.frequency,
+          interval: state2.billingCycle.interval,
+          count: state2.billingCycle.frequency,
         })
       : "",
-    ex = v?.nextBilledAt ? new Date(v.nextBilledAt).toLocaleDateString(i) : "",
-    em = (
+    text6 = state2?.nextBilledAt
+      ? new Date(state2.nextBilledAt).toLocaleDateString(i18nLocale)
+      : "",
+    value2 = (
       <Trans
         id="UdJnCk"
         values={{
-          resultCharge: ed,
+          resultCharge: formatPaddleAmountResult,
         }}
         components={{
           0: <strong />,
         }}
       />
     );
-  eo && v?.billingCycle && ex
-    ? (em = (
+  totals && state2?.billingCycle && text6
+    ? (value2 = (
         <Trans
           id="ObsaEi"
           values={{
-            resultCharge: ed,
-            recurringCharge: ec,
-            recurringInterval: eu,
-            nextBilledDate: ex,
+            resultCharge: formatPaddleAmountResult,
+            recurringCharge: formatPaddleAmountResult2,
+            recurringInterval: text5,
+            nextBilledDate: text6,
           }}
           components={{
             0: <strong />,
@@ -260,15 +267,15 @@ export function CloudSubscription({ subscription }) {
           }}
         />
       ))
-    : eo &&
-      v?.billingCycle &&
-      (em = (
+    : totals &&
+      state2?.billingCycle &&
+      (value2 = (
         <Trans
           id="--pJcP"
           values={{
-            resultCharge: ed,
-            recurringCharge: ec,
-            recurringInterval: eu,
+            resultCharge: formatPaddleAmountResult,
+            recurringCharge: formatPaddleAmountResult2,
+            recurringInterval: text5,
           }}
           components={{
             0: <strong />,
@@ -278,46 +285,46 @@ export function CloudSubscription({ subscription }) {
       ));
   return renderCloudSyncPaddleSubscriptionItem({
     subscription,
-    Q,
-    V,
+    Q: matches3,
+    V: matches2,
     i18n,
-    K,
-    u,
-    m,
-    f,
-    I,
-    y,
-    j,
-    ea,
-    r,
-    W,
-    es,
-    ee,
-    X,
-    i,
-    c,
-    x,
+    K: status,
+    u: setFlag2,
+    m: setText2,
+    f: setState,
+    I: callback,
+    y: setState2,
+    j: setText3,
+    ea: helper,
+    r: flag,
+    W: items,
+    es: currencyCode,
+    ee: total,
+    X: handleI18nIntervalResult,
+    i: i18nLocale,
+    c: flag2,
+    x: text2,
     divRef,
-    $,
-    h,
-    O,
-    q,
-    F,
+    $: filtered,
+    h: state,
+    O: setText4,
+    q: id,
+    F: quantity2,
     _,
-    ei,
-    J,
-    H,
+    ei: helper2,
+    J: matches4,
+    H: setCount2,
     el,
-    p,
-    B,
-    g,
-    v,
-    em,
-    en,
-    w,
-    C,
-    d,
-    U,
-    z,
+    p: flag3,
+    B: count2,
+    g: text3,
+    v: state2,
+    em: value2,
+    en: helper3,
+    w: flag4,
+    C: text4,
+    d: text,
+    U: state3,
+    z: setState3,
   });
 }

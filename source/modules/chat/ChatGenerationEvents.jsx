@@ -1,27 +1,27 @@
 import { EventEmitter } from "../state/EventEmitterAdapter.jsx";
-let t = new EventEmitter(),
-  r = new Set(),
-  i = false;
-const hasActiveGenerations = () => r.size > 0;
-const isStaleVersion = () => i;
-const ChatGenerationEvents__ = (e) => {
-  t.on("generating", e);
-  return () => t.off("generating", e);
+let eventEmitter = new EventEmitter(),
+  set = new Set(),
+  flag = false;
+const hasActiveGenerations = () => set.size > 0;
+const isStaleVersion = () => flag;
+const ChatGenerationEvents__ = (props) => {
+  eventEmitter.on("generating", props);
+  return () => eventEmitter.off("generating", props);
 };
-const onStaleVersionBanner = (e) => {
-  t.on("staleVersionBanner", e);
-  return () => t.off("staleVersionBanner", e);
+const onStaleVersionBanner = (value) => {
+  eventEmitter.on("staleVersionBanner", value);
+  return () => eventEmitter.off("staleVersionBanner", value);
 };
 const setChatGenerating = ({ chatID, isGenerating }) => {
-  if (isGenerating !== r.has(chatID)) {
-    isGenerating ? r.add(chatID) : r.delete(chatID);
-    t.emit("generating");
+  if (isGenerating !== set.has(chatID)) {
+    isGenerating ? set.add(chatID) : set.delete(chatID);
+    eventEmitter.emit("generating");
   }
 };
 const emitStaleVersionBanner = () => {
-  if (!i) {
-    i = true;
-    t.emit("staleVersionBanner");
+  if (!flag) {
+    flag = true;
+    eventEmitter.emit("staleVersionBanner");
   }
 };
 export {

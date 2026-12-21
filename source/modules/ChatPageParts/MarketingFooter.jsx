@@ -3,7 +3,7 @@ import * as React from "react";
 import {
   LandingSpacer,
   socialLinks,
-  h3,
+  iconEntries,
   footerCompanyLinks,
   footerBlogLinks,
   footerLegalLinks,
@@ -27,43 +27,50 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
 import { MarketingLanguageSwitcherView } from "./MarketingLanguageSwitcherView.jsx";
+import { PageFooterNewsletterForm } from "../components/forms/PageFooterNewsletterForm.jsx";
+import { PageFooterNewsletterEmailInput } from "../components/forms/PageFooterNewsletterEmailInput.jsx";
+import { PageFooterNewsletterSubmitButton } from "../components/buttons/PageFooterNewsletterSubmitButton.jsx";
+import { Column2 } from "../components/layout/Column.jsx";
+import { PageFooterSocialLink } from "../components/links/PageFooterSocialLink.jsx";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { PageFooterStatusLink } from "../components/links/PageFooterStatusLink.jsx";
 export function MarketingFooter({
   handleBuyLicenseKey,
   handleTryForFree,
   showTeamAdCTA = true,
   showBuyCTA = true,
 }) {
-  let [n, i] = React.useState(""),
-    [r, l] = React.useState(false),
-    [o, d] = React.useState(""),
+  let [value, setValue] = React.useState(""),
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
     [refreshKey, setRefreshKey] = React.useState(0),
-    [m, x] = React.useState(false),
-    { i18n, _: f } = useLingui(),
+    [flag2, setFlag2] = React.useState(false),
+    { i18n, _: _ } = useLingui(),
     { localizeHref, rememberPageLocale } = SiteLocaleHook(),
-    v = async (e) => {
-      e.preventDefault();
-      if (!r && o)
+    handleSubmit = async (event) => {
+      event.preventDefault();
+      if (!flag && text)
         try {
-          l(true);
-          let e = await fetch("/api/subsystems/subscribe-newsletter", {
+          setFlag(true);
+          let response = await fetch("/api/subsystems/subscribe-newsletter", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              email: n,
-              cfToken: o,
+              email: value,
+              cfToken: text,
             }),
           });
-          if (!e.ok) {
-            l(false);
-            let t = await e.json();
+          if (!response.ok) {
+            setFlag(false);
+            let data = await response.json();
             toast.error(
               handleI18nMessage({
                 i18n,
-                message: t.userMessage,
+                message: data.userMessage,
               }) ||
-                f({
+                _({
                   id: "kXRNtI",
                 }),
               {
@@ -72,10 +79,10 @@ export function MarketingFooter({
             );
             return;
           }
-          l(false);
-          i("");
+          setFlag(false);
+          setValue("");
           toast.success(
-            f({
+            _({
               id: "hIaynT",
             }),
             {
@@ -84,9 +91,9 @@ export function MarketingFooter({
           );
         } catch (error) {
           console.error("Error subscribing to newsletter:", error);
-          l(false);
+          setFlag(false);
           toast.error(
-            f({
+            _({
               id: "kXRNtI",
             }),
             {
@@ -94,8 +101,8 @@ export function MarketingFooter({
             },
           );
         } finally {
-          d("");
-          setRefreshKey((e) => e + 1);
+          setText("");
+          setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
         }
     };
   return (
@@ -143,46 +150,38 @@ export function MarketingFooter({
                   <p className="text-start text-sm text-slate-200">
                     <Trans id="1eJWrj" />
                   </p>
-                  <form
-                    data-element-id="page-footer-newsletter-form"
-                    onSubmit={v}
-                    className="flex flex-wrap gap-2 items-center w-full"
-                  >
-                    <input
-                      data-element-id="page-footer-newsletter-email-input"
-                      className="w-full sm:flex-1 sm:min-w-0 placeholder:text-sm block rounded-lg bg-neutral-800 text-white px-3.5 py-2 shadow-sm border border-slate-600 placeholder:text-slate-300 focus:outline-blue-600 focus:outline-offset-0 focus:border-transparent focus:ring-0 sm:leading-6"
-                      placeholder={f({
+                  <PageFooterNewsletterForm onSubmit={handleSubmit}>
+                    <PageFooterNewsletterEmailInput
+                      placeholder={_({
                         id: "C3nD_1",
                       })}
                       type="email"
                       name="email"
                       id="email"
-                      value={n}
-                      onChange={(e) => i(e.target.value)}
-                      onFocus={() => x(true)}
+                      value={value}
+                      onChange={(event) => setValue(event.target.value)}
+                      onFocus={() => setFlag2(true)}
                       required={true}
                     />
-                    <button
-                      data-element-id="page-footer-newsletter-submit-button"
-                      className="whitespace-nowrap sm:w-fit w-full rounded-md bg-slate-50 text-slate-900 border border-transparent px-3.5 py-2.5 text-sm font-semibold hover:bg-slate-200 active:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    <PageFooterNewsletterSubmitButton
                       type="submit"
-                      disabled={r || (m && !o)}
+                      disabled={flag || (flag2 && !text)}
                     >
-                      {r
-                        ? f({
+                      {flag
+                        ? _({
                             id: "GDNcGc",
                           })
-                        : f({
+                        : _({
                             id: "qmm0gd",
                           })}
-                    </button>
-                    {m ? (
+                    </PageFooterNewsletterSubmitButton>
+                    {flag2 ? (
                       <OnVerifyRefreshKeyView
-                        onVerify={d}
+                        onVerify={setText}
                         refreshKey={refreshKey}
                       />
                     ) : null}
-                  </form>
+                  </PageFooterNewsletterForm>
                 </div>
               </div>
               <div className="absolute top-0 -end-10 md:-top-10">
@@ -202,7 +201,7 @@ export function MarketingFooter({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-4 xl:grid-cols-5 gap-8">
             <div className="col-span-1 gap-6 flex flex-col">
-              <div className="flex flex-col gap-2">
+              <Column2>
                 <div className="cursor-default flex items-center gap-2 px-2 py-1.5 text-xl font-semibold rounded-xl">
                   <div className="w-10 h-10 shrink-0 rounded-xl overflow-hidden">
                     <img
@@ -220,29 +219,27 @@ export function MarketingFooter({
                 <p className="text-start text-gray-300 text-sm">
                   <Trans id="Y5Q-jJ" />
                 </p>
-              </div>
+              </Column2>
               <ul className="relative z-10 flex flex-row items-center">
-                {socialLinks.map((e) => (
-                  <li className="-ms-2" key={e.name}>
-                    <a
-                      data-element-id="page-footer-social-link"
-                      data-element-key={e.link}
-                      href={e.link}
+                {socialLinks.map((socialLink) => (
+                  <li className="-ms-2" key={socialLink.name}>
+                    <PageFooterSocialLink
+                      data-element-key={socialLink.link}
+                      href={socialLink.link}
                       target="_blank"
-                      className="text-gray-400 p-2 block hover:text-blue-500 transition-all"
                     >
-                      <e.icon className="h-5 w-5" />
-                    </a>
-                    <span className="sr-only">{e.name}</span>
+                      <socialLink.icon className="h-5 w-5" />
+                    </PageFooterSocialLink>
+                    <ScreenReaderOnly>{socialLink.name}</ScreenReaderOnly>
                   </li>
                 ))}
               </ul>
               <ul className="flex items-center gap-2">
-                {COMPLIANCE_BADGES.map((e) => (
-                  <li className="h-14 w-14 aspect-square" key={e.name}>
+                {COMPLIANCE_BADGES.map((item) => (
+                  <li className="h-14 w-14 aspect-square" key={item.name}>
                     <SpriteImage
-                      alt={e.name}
-                      src={e.link}
+                      alt={item.name}
+                      src={item.link}
                       className="block h-14 w-14 aspect-square shrink-0"
                     />
                   </li>
@@ -251,8 +248,8 @@ export function MarketingFooter({
               <ul className="flex flex-col gap-4">
                 <li>
                   <span className="flex items-center justify-start text-yellow-400">
-                    {[...[, , , , ,].keys()].map((e) => (
-                      <StarIcon className="h-4 w-4 shrink-0" key={e} />
+                    {[...[, , , , ,].keys()].map((item) => (
+                      <StarIcon className="h-4 w-4 shrink-0" key={item} />
                     ))}
                   </span>
                 </li>
@@ -282,17 +279,17 @@ export function MarketingFooter({
             </div>
             <div className="col-span-3 xl:col-span-4 columns-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "N0qXpE",
                 }),
                 i18n,
                 localizeHref,
                 rememberPageLocale,
-                data: h3,
+                data: iconEntries,
               })}
               <br className="sm:hidden block" />
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "uyJsf6",
                 }),
                 i18n,
@@ -302,7 +299,7 @@ export function MarketingFooter({
               })}
               <br className="sm:hidden block" />
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "s-MGs7",
                 }),
                 i18n,
@@ -312,7 +309,7 @@ export function MarketingFooter({
               })}
               <br className="sm:hidden block" />
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "Q_eZYF",
                 }),
                 i18n,
@@ -322,7 +319,7 @@ export function MarketingFooter({
               })}
               <br className="sm:hidden block" />
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "FvET-4",
                 }),
                 i18n,
@@ -332,7 +329,7 @@ export function MarketingFooter({
               })}
               <br className="sm:hidden block" />
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "5xK1jE",
                 }),
                 i18n,
@@ -342,7 +339,7 @@ export function MarketingFooter({
               })}
               <br className="sm:hidden block" />
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "9d6Ymc",
                 }),
                 i18n,
@@ -352,7 +349,7 @@ export function MarketingFooter({
               })}
               <br className="sm:hidden block" />
               {PageFooterLinkView({
-                name: f({
+                name: _({
                   id: "KkOthv",
                 }),
                 i18n,
@@ -372,11 +369,9 @@ export function MarketingFooter({
                 }}
               />
             </p>
-            <a
-              data-element-id="page-footer-status-link"
+            <PageFooterStatusLink
               target="_blank"
               href="https://status.typingmind.ai/"
-              className="flex items-center gap-2"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -385,7 +380,7 @@ export function MarketingFooter({
               <span className="text-gray-300 text-sm">
                 <Trans id="UQbwrz" />
               </span>
-            </a>
+            </PageFooterStatusLink>
           </div>
         </div>
       </footer>

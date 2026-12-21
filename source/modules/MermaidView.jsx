@@ -7,7 +7,11 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ImageViewerDialog } from "./chat/AttachmentAndImageViewer.jsx";
 import { Theme } from "./Theme.jsx";
-let c = {
+import { ResponseCodeBlockPanel } from "./components/layout/ResponseCodeBlockPanel.jsx";
+import { ResponseCodeBlockCopyButton } from "./components/buttons/ResponseCodeBlockCopyButton.jsx";
+import { ResponseCodeBlockCodepenForm } from "./components/forms/ResponseCodeBlockCodepenForm.jsx";
+import { ResponseCodeBlockCodepenButton } from "./components/buttons/ResponseCodeBlockCodepenButton.jsx";
+let options = {
   js: "js",
   javascript: "js",
   ts: "js",
@@ -21,15 +25,11 @@ function MermaidView({
   language,
   showOpenInCodePen = true,
 }) {
-  let { _: d } = useLingui(),
-    [h, p] = React.useState(false),
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
     divRef = React.useRef(null);
   return (
-    <div
-      data-element-id="response-code-block-panel"
-      className="relative"
-      dir="ltr"
-    >
+    <ResponseCodeBlockPanel dir="ltr">
       <div
         ref={divRef}
         className={`sticky top-0 flex items-center bg-gray-200 dark:bg-gray-900 ps-[12px] pe-1 ${language ? "justify-between" : "justify-end"}`}
@@ -37,24 +37,22 @@ function MermaidView({
         {language ? (
           <span className="text-xs font-light">{language}</span>
         ) : null}
-        <button
-          data-element-id="response-code-block-copy-button"
+        <ResponseCodeBlockCopyButton
           onClick={() => {
             navigator.clipboard.writeText(code2);
-            p(true);
+            setFlag(true);
             setTimeout(() => {
-              p(false);
+              setFlag(false);
             }, 2e3);
           }}
-          className="rounded-full flex items-center gap-1 dark:bg-gray-900 dark:text-white py-1 px-2.5 text-xs font-light text-gray-900 font-sans select-none"
         >
-          {h ? (
+          {flag ? (
             <CheckIcon className="w-3 h-3" />
           ) : (
             <OverlappingSquaresIcon className="w-3 h-3" />
           )}
-          {d(
-            h
+          {_(
+            flag
               ? {
                   id: "PiH3UR",
                 }
@@ -62,14 +60,12 @@ function MermaidView({
                   id: "NmPNJJ",
                 },
           )}
-        </button>
+        </ResponseCodeBlockCopyButton>
       </div>
       <div>{children}</div>
       <div className="text-center space-x-2">
-        {showOpenInCodePen && language && c.hasOwnProperty(language) ? (
-          <form
-            data-element-id="response-code-block-codepen-form"
-            className="inline-block"
+        {showOpenInCodePen && language && options.hasOwnProperty(language) ? (
+          <ResponseCodeBlockCodepenForm
             action="https://codepen.io/pen/define"
             method="POST"
             target="_blank"
@@ -79,28 +75,24 @@ function MermaidView({
               name="data"
               value={JSON.stringify({
                 title: "Code",
-                [c[language]]: code2,
+                [options[language]]: code2,
               })}
             />
-            <button
-              data-element-id="response-code-block-codepen-button"
-              type="submit"
-              className="mb-2 sm:mb-0 flex items-center justify-center rounded-full py-1 px-2.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-inset ring-slate-400 dark:ring-slate-600 hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 font-sans transition-all"
-            >
+            <ResponseCodeBlockCodepenButton type="submit">
               <Trans id="jZlMgr" />{" "}
               <OpenInSquareIcon className="h-3 w-3 inline-block" />
-            </button>
-          </form>
+            </ResponseCodeBlockCodepenButton>
+          </ResponseCodeBlockCodepenForm>
         ) : null}
       </div>
-    </div>
+    </ResponseCodeBlockPanel>
   );
 }
 function ExpandDiagonalIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...a
+  ...rest
 }) {
   return (
     <svg
@@ -109,7 +101,7 @@ function ExpandDiagonalIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <path
         transform="translate(18 0) scale(-1 1)"
@@ -119,35 +111,40 @@ function ExpandDiagonalIcon({
     </svg>
   );
 }
-let h = Promise.resolve();
-let p = 0;
-let f =
+let promise = Promise.resolve();
+let count = 0;
+let text =
   "inline-flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white";
 function MermaidDiagram({ code: code2 }) {
-  let { _: o } = useLingui(),
+  let { _: _ } = useLingui(),
     { isDarkMode } = Theme(),
-    [c, m] = React.useState(null),
-    [A, g] = React.useState(false),
-    [N, E] = React.useState(0),
-    S = c?.code === code2 && c?.isDarkMode === isDarkMode ? c : null,
-    O = !!S?.error;
+    [state, setState] = React.useState(null),
+    [flag, setFlag] = React.useState(false),
+    [count2, setCount2] = React.useState(0),
+    value =
+      state?.code === code2 && state?.isDarkMode === isDarkMode ? state : null,
+    isMissing = !!value?.error;
   React.useEffect(() => {
-    let t,
+    let value2,
       abortController = new AbortController(),
-      r = setTimeout(async () => {
+      setTimeoutResult = setTimeout(async () => {
         try {
-          let r = await (function ({ source, isDarkMode: n, signal }) {
-            let a = h.then(async () => {
+          let value3 = await (function ({
+            source,
+            isDarkMode: isDarkMode2,
+            signal,
+          }) {
+            let list = promise.then(async () => {
               signal?.throwIfAborted();
               if (source.length > 5e4)
                 throw Error("Diagram source is too large.");
-              let { default: a } = await import("mermaid");
+              let { default: default2 } = await import("mermaid");
               signal?.throwIfAborted();
-              a.initialize({
+              default2.initialize({
                 startOnLoad: false,
                 securityLevel: "strict",
                 suppressErrorRendering: true,
-                theme: n ? "dark" : "default",
+                theme: isDarkMode2 ? "dark" : "default",
                 fontFamily: "Arial, sans-serif",
                 htmlLabels: false,
                 maxTextSize: 5e4,
@@ -165,16 +162,16 @@ function MermaidDiagram({ code: code2 }) {
                   "theme",
                 ],
               });
-              let o = document.createElement("div");
-              o.setAttribute("aria-hidden", "true");
-              o.style.cssText =
+              let element = document.createElement("div");
+              element.setAttribute("aria-hidden", "true");
+              element.style.cssText =
                 "position:fixed;left:-100000px;top:0;visibility:hidden;pointer-events:none;";
-              document.body.appendChild(o);
+              document.body.appendChild(element);
               try {
-                let { svg: svg2 } = await a.render(
-                  `tm-mermaid-${++p}`,
+                let { svg: svg2 } = await default2.render(
+                  `tm-mermaid-${++count}`,
                   source,
-                  o,
+                  element,
                 );
                 signal?.throwIfAborted();
                 let documentElement = new DOMParser().parseFromString(
@@ -183,43 +180,43 @@ function MermaidDiagram({ code: code2 }) {
                 ).documentElement;
                 if ("svg" !== documentElement.localName)
                   throw Error("Invalid diagram output.");
-                let i = documentElement
+                let mapped = documentElement
                   .getAttribute("viewBox")
                   ?.split(/[\s,]+/)
                   .map(Number);
-                if (i?.length === 4 && i.every(Number.isFinite)) {
-                  let [, , e, t] = i;
-                  if (e > 0 && t > 0) {
-                    documentElement.setAttribute("width", String(e));
-                    documentElement.setAttribute("height", String(t));
+                if (mapped?.length === 4 && mapped.every(Number.isFinite)) {
+                  let [, , value4, value5] = mapped;
+                  if (value4 > 0 && value5 > 0) {
+                    documentElement.setAttribute("width", String(value4));
+                    documentElement.setAttribute("height", String(value5));
                   }
                 }
                 return documentElement.outerHTML;
               } finally {
-                o.remove();
+                element.remove();
               }
             });
-            h = a.catch(() => {});
-            return a;
+            promise = list.catch(() => {});
+            return list;
           })({
             source: code2,
             isDarkMode,
             signal: abortController.signal,
           });
           if (abortController.signal.aborted) return;
-          t = URL.createObjectURL(
-            new Blob([r], {
+          value2 = URL.createObjectURL(
+            new Blob([value3], {
               type: "image/svg+xml",
             }),
           );
-          m({
+          setState({
             code: code2,
             isDarkMode,
-            url: t,
+            url: value2,
           });
         } catch {
           abortController.signal.aborted ||
-            m({
+            setState({
               code: code2,
               isDarkMode,
               error: true,
@@ -227,39 +224,39 @@ function MermaidDiagram({ code: code2 }) {
         }
       }, 300);
     return () => {
-      clearTimeout(r);
+      clearTimeout(setTimeoutResult);
       abortController.abort();
-      t && URL.revokeObjectURL(t);
+      value2 && URL.revokeObjectURL(value2);
     };
-  }, [code2, isDarkMode, N]);
+  }, [code2, isDarkMode, count2]);
   return (
     <div className="not-prose group/mermaid relative my-4 font-sans" dir="ltr">
       <div className="pointer-events-none absolute end-0 top-0 z-10 flex items-center gap-1 rounded-lg bg-white/95 p-1 opacity-0 shadow-sm transition-opacity empty:hidden group-hover/mermaid:pointer-events-auto group-hover/mermaid:opacity-100 group-focus-within/mermaid:pointer-events-auto group-focus-within/mermaid:opacity-100 dark:bg-slate-800/95 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
-        {O ? (
+        {isMissing ? (
           <button
             data-element-id="mermaid-block-retry-button"
             type="button"
-            className={f}
+            className={text}
             onClick={() => {
-              m(null);
-              E((e) => e + 1);
+              setState(null);
+              setCount2((previousCount2) => previousCount2 + 1);
             }}
           >
             <Trans id="6gRgw8" />
           </button>
         ) : null}
-        {S?.url ? (
+        {value?.url ? (
           <button
             data-element-id="mermaid-block-fullscreen-button"
             type="button"
-            onClick={() => g(true)}
-            className={f}
-            aria-label={o({
+            onClick={() => setFlag(true)}
+            className={text}
+            aria-label={_({
               id: "OwIqiD",
             })}
             aria-haspopup="dialog"
             data-tooltip-id="global"
-            data-tooltip-content={o({
+            data-tooltip-content={_({
               id: "OwIqiD",
             })}
           >
@@ -267,7 +264,7 @@ function MermaidDiagram({ code: code2 }) {
           </button>
         ) : null}
       </div>
-      {O ? (
+      {isMissing ? (
         <div
           role="status"
           className="px-3 pt-10 text-sm text-amber-700 dark:text-amber-300"
@@ -275,20 +272,20 @@ function MermaidDiagram({ code: code2 }) {
           <Trans id="wZpq0v" />
         </div>
       ) : null}
-      {O ? (
+      {isMissing ? (
         <pre className="m-0 max-h-96 overflow-auto whitespace-pre rounded-lg bg-slate-50 p-4 pt-12 text-xs leading-relaxed text-slate-800 dark:bg-slate-900/50 dark:text-slate-200">
           <code>{code2}</code>
         </pre>
-      ) : S?.url ? (
+      ) : value?.url ? (
         <div className="overflow-auto py-2 [@media(hover:none)]:pt-10">
           <img
-            src={S.url}
-            alt={o({
+            src={value.url}
+            alt={_({
               id: "8PifYj",
             })}
             className="mx-auto block h-auto max-w-full"
             onError={() =>
-              m({
+              setState({
                 code: code2,
                 isDarkMode,
                 error: true,
@@ -299,7 +296,7 @@ function MermaidDiagram({ code: code2 }) {
       ) : (
         <div
           role="status"
-          aria-label={o({
+          aria-label={_({
             id: "Q7XuGe",
           })}
           className="flex min-h-32 items-center justify-center text-slate-400"
@@ -307,16 +304,16 @@ function MermaidDiagram({ code: code2 }) {
           <LoadingSpinner />
         </div>
       )}
-      {A && S?.url ? (
+      {flag && value?.url ? (
         <ImageViewerDialog
-          src={S.url}
-          alt={o({
+          src={value.url}
+          alt={_({
             id: "8PifYj",
           })}
           name="diagram.svg"
           imageClassName={isDarkMode ? "bg-slate-900" : "bg-white"}
-          onClose={() => g(false)}
-          key={S.url}
+          onClose={() => setFlag(false)}
+          key={value.url}
         />
       ) : null}
     </div>

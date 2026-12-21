@@ -7,25 +7,25 @@ import {
   setMfaVerificationState,
 } from "../account/MfaVerificationForm.jsx";
 export function handleEnabled({ enabled }) {
-  let [t, s] = React.useState(MfaVerificationForm);
+  let [state, setState] = React.useState(MfaVerificationForm);
   React.useEffect(() => {
     if (!enabled) return;
-    let t = !1,
-      a = (e) => s(e.detail);
-    window.addEventListener(MFA_STATUS_CHANGED_EVENT, a);
+    let isMissing = !1,
+      helper = (value) => setState(value.detail);
+    window.addEventListener(MFA_STATUS_CHANGED_EVENT, helper);
     handlePathBody({
       path: "",
       method: "GET",
-    }).then(({ ok: e, json }) => {
-      if (!t && e) {
+    }).then(({ ok: ok, json }) => {
+      if (!isMissing && ok) {
         setMfaVerificationState(json);
-        s(json);
+        setState(json);
       }
     });
     return () => {
-      t = !0;
-      window.removeEventListener(MFA_STATUS_CHANGED_EVENT, a);
+      isMissing = !0;
+      window.removeEventListener(MFA_STATUS_CHANGED_EVENT, helper);
     };
   }, [enabled]);
-  return t;
+  return state;
 }

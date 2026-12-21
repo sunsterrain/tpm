@@ -1,37 +1,39 @@
 import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } from "./SiteLocaleAndPathUtilities.jsx";
 import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
-const t = {
+const options = {
     exports: {},
   },
-  exports = t.exports;
+  exports = options.exports;
 let { SITE_LOCALES } =
     SiteLocaleAndPathUtilities ?? SiteLocaleAndPathUtilitiesApiImport,
-  a = "typingmind.com",
-  n = {
+  text = "typingmind.com",
+  options2 = {
     dx: "de",
   },
-  i = (e) => {
-    if ("string" != typeof e) return;
-    let t = n[e] || e;
-    return SITE_LOCALES.includes(t) ? t : void 0;
+  callback = (text2) => {
+    if ("string" != typeof text2) return;
+    let options2Entry = options2[text2] || text2;
+    return SITE_LOCALES.includes(options2Entry) ? options2Entry : void 0;
   };
-t.exports = {
+options.exports = {
   SHARED_LOCALE_COOKIE: "tm_lang",
   SHARED_LOCALE_COOKIE_DAYS: 365,
   SHARED_LOCALE_COOKIE_DOMAIN: ".typingmind.com",
-  canWriteSharedLocale: (e) =>
-    "string" == typeof e && (e === a || e.endsWith(`.${a}`)),
+  canWriteSharedLocale: (text2) =>
+    "string" == typeof text2 && (text2 === text || text2.endsWith(`.${text}`)),
   resolveLocaleChoice: ({ sharedLocale, hostLocale }) => {
-    let r = i(sharedLocale),
-      o = i(hostLocale),
-      a = o ? hostLocale : void 0;
-    return r && o !== r ? r : a;
+    let callbackResult = callback(sharedLocale),
+      callbackResult2 = callback(hostLocale),
+      value = callbackResult2 ? hostLocale : void 0;
+    return callbackResult && callbackResult2 !== callbackResult
+      ? callbackResult
+      : value;
   },
-  toSharedLocale: i,
+  toSharedLocale: callback,
 };
-const SharedLocaleCookieUtilities = t.exports;
+const SharedLocaleCookieUtilities = options.exports;
 const SharedLocaleCookieUtilitiesApi = {
-  ...t.exports,
+  ...options.exports,
   default: SharedLocaleCookieUtilities,
 };
 export { SharedLocaleCookieUtilitiesApi };

@@ -19,12 +19,12 @@ export function MarketingLanguageSwitcherView({
   anchor = "bottom end",
   className,
 }) {
-  let { _: a } = useLingui(),
-    n = (0, NextRouter.useRouter)(),
+  let { _: _ } = useLingui(),
+    value = (0, NextRouter.useRouter)(),
     { pageLocale, isMarketingPage } = SiteLocaleHook(),
-    l =
+    found =
       SiteLocaleAndPathUtilities.SITE_LANGUAGES.find(
-        (e) => e.locale === pageLocale,
+        (item) => item.locale === pageLocale,
       ) || SiteLocaleAndPathUtilities.SITE_LANGUAGES[0];
   return isMarketingPage ? (
     <Popover
@@ -34,10 +34,10 @@ export function MarketingLanguageSwitcherView({
     >
       <PopoverButton
         data-element-id="marketing-language-switcher-button"
-        aria-label={a({
+        aria-label={_({
           id: "yIvxGy",
           values: {
-            0: l.nativeName,
+            0: found.nativeName,
           },
         })}
         className={joinClassNames(
@@ -45,12 +45,12 @@ export function MarketingLanguageSwitcherView({
           languageSwitcherToneClasses[tone],
         )}
       >
-        {getLocaleFlag(l.locale) ? (
-          <LocaleView locale={l.locale} size="small" />
+        {getLocaleFlag(found.locale) ? (
+          <LocaleView locale={found.locale} size="small" />
         ) : (
           <GlobeIcon className="h-4 w-4 shrink-0" />
         )}
-        <span>{l.nativeName}</span>
+        <span>{found.nativeName}</span>
         <ChevronDownIcon className="h-3 w-3 shrink-0 opacity-70" />
       </PopoverButton>
       <PopoverPanel
@@ -62,41 +62,41 @@ export function MarketingLanguageSwitcherView({
         )}
       >
         <ul
-          aria-label={a({
+          aria-label={_({
             id: "vXIe7J",
           })}
           className="grid grid-cols-2 gap-1"
         >
-          {SiteLocaleAndPathUtilities.SITE_LANGUAGES.map((e) => {
-            let t = e.locale === pageLocale;
+          {SiteLocaleAndPathUtilities.SITE_LANGUAGES.map((item) => {
+            let matches = item.locale === pageLocale;
             return (
-              <li key={e.locale}>
+              <li key={item.locale}>
                 <a
                   data-element-id="marketing-language-switcher-link"
-                  data-element-key={e.locale}
+                  data-element-key={item.locale}
                   href={(0, SiteLocaleAndPathUtilities.getLocalizedPath)(
-                    n.asPath,
-                    e.locale,
+                    value.asPath,
+                    item.locale,
                   )}
-                  hrefLang={e.locale}
-                  lang={e.locale}
-                  aria-current={t ? "page" : void 0}
+                  hrefLang={item.locale}
+                  lang={item.locale}
+                  aria-current={matches ? "page" : void 0}
                   className={joinClassNames(
                     "w-full rounded-lg px-2 py-2 flex items-center gap-2 text-sm text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-2 focus-visible:outline-slate-500",
-                    t ? "font-medium" : null,
+                    matches ? "font-medium" : null,
                   )}
-                  onClick={() => setLocaleCookies(e.locale)}
+                  onClick={() => setLocaleCookies(item.locale)}
                 >
                   <span
                     aria-hidden="true"
                     className="relative flex h-5 w-5 shrink-0 items-center justify-center"
                   >
-                    <LocaleView locale={e.locale} size="small" />
-                    {t ? (
+                    <LocaleView locale={item.locale} size="small" />
+                    {matches ? (
                       <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600" />
                     ) : null}
                   </span>
-                  <span className="truncate">{e.nativeName}</span>
+                  <span className="truncate">{item.nativeName}</span>
                 </a>
               </li>
             );

@@ -4283,6 +4283,8 @@ export function createBuiltInModels() {
       knowledgeCutoffDate: "2022-12-01",
       deprecated: !0,
     },
-    ...Object.fromEntries(providerModels.map((e) => [e.id, e])),
+    ...Object.fromEntries(
+      providerModels.map((providerModel) => [providerModel.id, providerModel]),
+    ),
   };
 }

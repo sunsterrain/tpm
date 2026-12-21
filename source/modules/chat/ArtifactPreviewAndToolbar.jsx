@@ -28,48 +28,50 @@ import {
 } from "../ui/TabButtonStyles.jsx";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "../ChatStorage.jsx";
 import { IS_TYPINGMIND_MAC_APP, joinClassNames } from "../ChatUtilities.jsx";
-let d = async (n) => {
-  let l = n.filter(
-      (n) => n.sync?.url && !n.sync.url.includes("presign_token="),
+let callback = async (items) => {
+  let filtered = items.filter(
+      (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
     ),
-    e = l.length
-      ? await getBlobPresignTokens(l.map((n) => n.sync)).catch((n) => {
-          console.error("Failed to presign HTML attachment URLs", n);
-          return [];
-        })
+    items2 = filtered.length
+      ? await getBlobPresignTokens(filtered.map((item) => item.sync)).catch(
+          (error) => {
+            console.error("Failed to presign HTML attachment URLs", error);
+            return [];
+          },
+        )
       : [];
   return Object.fromEntries(
     (
       await Promise.all(
-        n.map(async (n) => {
-          if (n.sync?.url) {
-            let l = n.sync.url.includes("presign_token=")
-              ? n.sync.url
-              : e.find((l) => l.blobID === n.sync.blobID)?.url;
-            return [n.id, l];
+        items.map(async (item) => {
+          if (item.sync?.url) {
+            let url = item.sync.url.includes("presign_token=")
+              ? item.sync.url
+              : items2.find((item2) => item2.blobID === item.sync.blobID)?.url;
+            return [item.id, url];
           }
-          if (n.metadata?.localBlobID) {
-            let l = await getBlobAsDataURL(n.metadata.localBlobID).catch(
-              (n) => {
-                console.error("Failed to read local HTML attachment", n);
+          if (item.metadata?.localBlobID) {
+            let value = await getBlobAsDataURL(item.metadata.localBlobID).catch(
+              (error) => {
+                console.error("Failed to read local HTML attachment", error);
                 return null;
               },
             );
-            return [n.id, l];
+            return [item.id, value];
           }
-          return n.metadata?.base64?.startsWith("data:")
-            ? [n.id, n.metadata.base64]
-            : [n.id, null];
+          return item.metadata?.base64?.startsWith("data:")
+            ? [item.id, item.metadata.base64]
+            : [item.id, null];
         }),
       )
-    ).filter(([, n]) => n),
+    ).filter(([, value]) => value),
   );
 };
 function WidthHeightView({
   className = "",
   width = "18px",
   height = "18px",
-  ...o
+  ...rest
 }) {
   return (
     <svg
@@ -78,7 +80,7 @@ function WidthHeightView({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <rect
@@ -114,7 +116,7 @@ function WidthHeightView2({
   className = "",
   width = "18px",
   height = "18px",
-  ...o
+  ...rest
 }) {
   return (
     <svg
@@ -123,7 +125,7 @@ function WidthHeightView2({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...o}
+      {...rest}
     >
       <g fill="currentColor">
         <line
@@ -154,15 +156,15 @@ function WidthHeightView2({
     </svg>
   );
 }
-let L = [
+let items3 = [
   "localhost:8151",
   "localhost:18151",
   "127.0.0.1:8151",
   "127.0.0.1:18151",
 ];
-let j = "typingcloud.local";
+let text = "typingcloud.local";
 var ChatStorageSection2 = ChatStorageSection2Import;
-let M = "disabled:opacity-50 disabled:cursor-not-allowed";
+let text2 = "disabled:opacity-50 disabled:cursor-not-allowed";
 function ArtifactPreviewAndToolbar({
   data,
   contentHeight,
@@ -173,94 +175,97 @@ function ArtifactPreviewAndToolbar({
   onShareArtifact,
   fillViewport,
 }) {
-  let { _: A } = useLingui(),
-    E = contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3),
-    [B, U] = React.useState(false),
-    [H, z] = React.useState(false),
-    W = !ChatStorageSection2.f,
+  let { _: _ } = useLingui(),
+    value =
+      contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    isMissing = !ChatStorageSection2.f,
     iframeRef = React.useRef(null),
-    { html, hasMissingAttachments } = (function (n) {
+    { html, hasMissingAttachments } = (function (value2) {
       let { attachmentRegistry } = useAttachmentViewer(),
-        e = React.useMemo(() => extractAttachmentRefIds(n), [n]),
-        t = e.filter((n) => attachmentRegistry?.[n]).join(","),
-        [o, r] = React.useState(null);
+        items = React.useMemo(() => extractAttachmentRefIds(value2), [value2]),
+        joined = items.filter((item) => attachmentRegistry?.[item]).join(","),
+        [state, setState] = React.useState(null);
       return (React.useEffect(() => {
-        if (!e.length) return;
-        let o = false;
-        d(e.map((n) => attachmentRegistry?.[n]).filter(Boolean)).then((l) => {
-          o ||
-            r({
-              source: n,
-              knownIDsKey: t,
+        if (!items.length) return;
+        let flag3 = false;
+        callback(
+          items.map((item) => attachmentRegistry?.[item]).filter(Boolean),
+        ).then((result) => {
+          flag3 ||
+            setState({
+              source: value2,
+              knownIDsKey: joined,
               html: replaceAttachmentReferences({
-                html: n,
-                urls: l,
+                html: value2,
+                urls: result,
               }),
-              hasMissingAttachments: e.some((n) => !l[n]),
+              hasMissingAttachments: items.some((item) => !result[item]),
             });
         });
         return () => {
-          o = true;
+          flag3 = true;
         };
-      }, [n, t]),
-      e.length)
-        ? o?.source === n && o.knownIDsKey === t
-          ? o
+      }, [value2, joined]),
+      items.length)
+        ? state?.source === value2 && state.knownIDsKey === joined
+          ? state
           : {
               html: null,
               hasMissingAttachments: false,
             }
         : {
-            html: n,
+            html: value2,
             hasMissingAttachments: false,
           };
     })(data.source);
   React.useEffect(() => {
     iframeRef.current &&
-      (H || null === html || (iframeRef.current.srcdoc = html));
-  }, [H, html]);
-  let K = [
+      (flag2 || null === html || (iframeRef.current.srcdoc = html));
+  }, [flag2, html]);
+  let items2 = [
       {
         key: "preview",
-        label: A({
+        label: _({
           id: "rdUucN",
         }),
         icon: <EyeIcon className="w-4 h-4 shrink-0" />,
-        selected: !H,
-        onClick: () => z(false),
+        selected: !flag2,
+        onClick: () => setFlag2(false),
       },
       {
         key: "code",
-        label: A({
+        label: _({
           id: "EWPtMO",
         }),
         icon: <CodeFileIcon className="w-4 h-4 shrink-0" />,
-        selected: H,
-        onClick: () => z(true),
+        selected: flag2,
+        onClick: () => setFlag2(true),
       },
     ],
-    X = [
+    filtered = [
       {
         key: "copy",
-        label: B
-          ? A({
+        label: flag
+          ? _({
               id: "PiH3UR",
             })
-          : A({
+          : _({
               id: "NmPNJJ",
             }),
-        icon: B ? (
+        icon: flag ? (
           <CheckIcon className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
         ) : (
           <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
         ),
         onClick: () => {
           if (null !== html) {
-            U(true);
-            setTimeout(() => U(false), 2e3);
+            setFlag(true);
+            setTimeout(() => setFlag(false), 2e3);
             navigator.clipboard.writeText(html);
             toast.success(
-              A({
+              _({
                 id: "PiH3UR",
               }),
             );
@@ -268,63 +273,76 @@ function ArtifactPreviewAndToolbar({
         },
         disabled: null === html,
       },
-      W
+      isMissing
         ? {
             key: "open-in-window",
-            label: A({
+            label: _({
               id: "N5skTB",
             }),
             icon: <ExternalLinkIcon className="w-4 h-4 shrink-0" />,
             onClick: () => {
               IS_TYPINGMIND_MAC_APP
                 ? window.alert(
-                    A({
+                    _({
                       id: "ZHXbHM",
                     }),
                   )
                 : (({ source }) => {
-                    let l = (({ host } = {}) => {
-                        let l, e;
-                        e = String(
-                          (l = String(
+                    let url = (({ host } = {}) => {
+                        let value2, text3;
+                        text3 = String(
+                          (value2 = String(
                             (host ?? window.location.host) || "",
                           ).toLowerCase()) || "",
                         )
                           .split(":")[0]
                           .toLowerCase();
-                        if (L.includes(l) || e === j || e.endsWith("." + j))
+                        if (
+                          items3.includes(value2) ||
+                          text3 === text ||
+                          text3.endsWith("." + text)
+                        )
                           return "http://localhost:8151/sandbox";
-                        let t = crypto
+                        let lowerCased = crypto
                           .randomUUID()
                           .replace(/-/g, "")
                           .slice(0, 16)
                           .toLowerCase();
-                        return `https://${t}.typing.link/sandbox`;
+                        return `https://${lowerCased}.typing.link/sandbox`;
                       })(),
-                      e = window.open(
-                        l,
+                      value3 = window.open(
+                        url,
                         "_blank",
                         `toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=${screen.availWidth},height=${screen.availHeight},left=0,top=0`,
                       );
-                    if (!e) return;
-                    e.moveTo(0, 0);
-                    e.resizeTo(screen.availWidth, screen.availHeight);
-                    let origin = new URL(l).origin,
-                      o = (l) => {
-                        if (!(l.source !== e || l.origin !== origin)) {
-                          if (l.data?.type === "tm-artifact-sandbox-ready") {
-                            e.postMessage(
+                    if (!value3) return;
+                    value3.moveTo(0, 0);
+                    value3.resizeTo(screen.availWidth, screen.availHeight);
+                    let origin = new URL(url).origin,
+                      handleMessage = (value2) => {
+                        if (
+                          !(
+                            value2.source !== value3 || value2.origin !== origin
+                          )
+                        ) {
+                          if (
+                            value2.data?.type === "tm-artifact-sandbox-ready"
+                          ) {
+                            value3.postMessage(
                               {
                                 type: "tm-artifact-html",
                                 source,
                               },
                               origin,
                             );
-                            window.removeEventListener("message", o);
+                            window.removeEventListener(
+                              "message",
+                              handleMessage,
+                            );
                           }
                         }
                       };
-                    return window.addEventListener("message", o);
+                    return window.addEventListener("message", handleMessage);
                   })({
                     source: html ?? data.source,
                   });
@@ -334,7 +352,7 @@ function ArtifactPreviewAndToolbar({
       onShareArtifact
         ? {
             key: "share",
-            label: A({
+            label: _({
               id: "P11XmC",
             }),
             icon: <LinkIcon className="w-4 h-4 shrink-0" />,
@@ -348,7 +366,7 @@ function ArtifactPreviewAndToolbar({
       onPinArtifact
         ? {
             key: "pin",
-            label: A({
+            label: _({
               id: "xgss0e",
             }),
             icon: <WidthHeightView2 className="w-4 h-4 shrink-0" />,
@@ -358,7 +376,7 @@ function ArtifactPreviewAndToolbar({
       onUnpinArtifacts
         ? {
             key: "unpin",
-            label: A({
+            label: _({
               id: "enkk1U",
             }),
             icon: (
@@ -398,55 +416,57 @@ function ArtifactPreviewAndToolbar({
           <WarningTriangleIcon
             role="img"
             tabIndex={0}
-            aria-label={A({
+            aria-label={_({
               id: "AbTaZu",
             })}
             data-tooltip-id="global"
-            data-tooltip-content={A({
+            data-tooltip-content={_({
               id: "KyRC1f",
             })}
             className="w-4 h-4 shrink-0 self-center cursor-help text-amber-700 dark:text-amber-400"
           />
         ) : null}
         <div className="ms-auto hidden gap-0.5 rounded-[9.5px] bg-slate-100 p-0.5 dark:bg-white/15 sm:inline-flex">
-          {K.map((n) => (
+          {items2.map((item) => (
             <button
               data-element-id="artifact-toolbar-view-button"
-              data-element-key={n.key}
+              data-element-key={item.key}
               type="button"
-              aria-pressed={n.selected}
+              aria-pressed={item.selected}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 "px-2.5",
-                n.selected ? TAB_BUTTON_ACTIVE_CLASS : TAB_BUTTON_HOVER_CLASS,
+                item.selected
+                  ? TAB_BUTTON_ACTIVE_CLASS
+                  : TAB_BUTTON_HOVER_CLASS,
               )}
-              onClick={n.onClick}
-              key={n.key}
+              onClick={item.onClick}
+              key={item.key}
             >
-              {n.icon}
-              <span>{n.label}</span>
+              {item.icon}
+              <span>{item.label}</span>
             </button>
           ))}
-          {X.map((n) => (
+          {filtered.map((item) => (
             <button
               data-element-id="artifact-toolbar-action-button"
-              data-element-key={n.key}
+              data-element-key={item.key}
               type="button"
-              aria-label={n.label}
-              disabled={n.disabled}
+              aria-label={item.label}
+              disabled={item.disabled}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 "w-9",
                 TAB_BUTTON_HOVER_CLASS,
-                M,
+                text2,
               )}
-              onClick={n.onClick}
+              onClick={item.onClick}
               data-tooltip-id="global"
-              data-tooltip-content={n.label}
+              data-tooltip-content={item.label}
               data-tooltip-place="top"
-              key={n.key}
+              key={item.key}
             >
-              {n.icon}
+              {item.icon}
             </button>
           ))}
           {navbarTrailingActions}
@@ -454,7 +474,7 @@ function ArtifactPreviewAndToolbar({
         <Menu as="div" className="ms-auto shrink-0 sm:hidden">
           <MenuButton
             data-element-id="artifact-toolbar-menu-button"
-            aria-label={A({
+            aria-label={_({
               id: "H6MWgV",
             })}
             className={joinClassNames(
@@ -477,37 +497,37 @@ function ArtifactPreviewAndToolbar({
             transition={true}
             className="z-[80] w-60 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 transition focus:outline-none [--anchor-gap:4px] data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:duration-100 data-[enter]:ease-out data-[leave]:duration-75 data-[leave]:ease-in dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
           >
-            {K.map((n) => (
-              <MenuItem key={n.key}>
+            {items2.map((item) => (
+              <MenuItem key={item.key}>
                 <button
                   data-element-id="artifact-toolbar-view-menu-item"
-                  data-element-key={n.key}
+                  data-element-key={item.key}
                   type="button"
-                  aria-current={n.selected ? "true" : void 0}
+                  aria-current={item.selected ? "true" : void 0}
                   className={MENU_ITEM_CLASS}
-                  onClick={n.onClick}
+                  onClick={item.onClick}
                 >
-                  {n.icon}
-                  <span className="flex-1 text-start">{n.label}</span>
-                  {n.selected ? (
+                  {item.icon}
+                  <span className="flex-1 text-start">{item.label}</span>
+                  {item.selected ? (
                     <CheckIcon className="w-4 h-4 shrink-0" />
                   ) : null}
                 </button>
               </MenuItem>
             ))}
             <div className="my-1 border-t border-slate-200 dark:border-white/[15%]" />
-            {X.map((n) => (
-              <MenuItem disabled={n.disabled} key={n.key}>
+            {filtered.map((item) => (
+              <MenuItem disabled={item.disabled} key={item.key}>
                 <button
                   data-element-id="artifact-toolbar-action-menu-item"
-                  data-element-key={n.key}
+                  data-element-key={item.key}
                   type="button"
-                  disabled={n.disabled}
-                  className={joinClassNames(MENU_ITEM_CLASS, M)}
-                  onClick={n.onClick}
+                  disabled={item.disabled}
+                  className={joinClassNames(MENU_ITEM_CLASS, text2)}
+                  onClick={item.onClick}
                 >
-                  {n.icon}
-                  <span className="flex-1 text-start">{n.label}</span>
+                  {item.icon}
+                  <span className="flex-1 text-start">{item.label}</span>
                 </button>
               </MenuItem>
             ))}
@@ -528,13 +548,13 @@ function ArtifactPreviewAndToolbar({
             <LoadingSpinner />
           </div>
         ) : null}
-        {H ? (
+        {flag2 ? (
           <DependencyHighlight
             customStyle={{
               lineHeight: "1.25em",
               fontSize: "0.875em",
-              height: fillViewport ? "100%" : E,
-              maxHeight: fillViewport ? "100%" : E,
+              height: fillViewport ? "100%" : value,
+              maxHeight: fillViewport ? "100%" : value,
               margin: 0,
               overflow: "auto",
               boxSizing: "border-box",
@@ -546,7 +566,7 @@ function ArtifactPreviewAndToolbar({
         ) : (
           <iframe
             style={{
-              height: fillViewport ? "100%" : E,
+              height: fillViewport ? "100%" : value,
             }}
             className={
               fillViewport
@@ -554,7 +574,7 @@ function ArtifactPreviewAndToolbar({
                 : "w-full rounded-md"
             }
             ref={iframeRef}
-            title={A({
+            title={_({
               id: "KJPQX4",
             })}
             sandbox="allow-scripts allow-modals"

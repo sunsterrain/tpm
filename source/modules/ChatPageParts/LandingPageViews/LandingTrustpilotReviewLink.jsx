@@ -12,7 +12,12 @@ import { ModelComparisonDemo } from "../ModelComparisonDemo.jsx";
 import { ConnectorSetupDemo } from "../ConnectorSetupDemo.jsx";
 import { AlternatingArrows } from "../AlternatingArrows.jsx";
 import { DeepResearchDemo } from "../DeepResearchDemo.jsx";
-export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
+import { Column4 } from "../../components/layout/Column.jsx";
+export function renderLandingTrustpilotReviewLink({
+  m: callback,
+  p: value,
+  ctaText,
+}) {
   return (
     <section className="space-y-10">
       <div
@@ -23,7 +28,7 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
         className="p-4 sm:p-8 rounded-[30px] space-y-10"
       >
         <div className="grid grid-cols-1 @[700px]:grid-cols-2 justify-between gap-10 max-w-6xl mx-auto">
-          <div className="flex flex-col gap-4">
+          <Column4>
             <h2 className="text-start text-5xl sm:text-6xl font-semibold">
               <Trans
                 id="4IY4DM"
@@ -42,7 +47,7 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
                 }}
               />
             </h2>
-          </div>
+          </Column4>
           <div className="cursor-default text-start flex flex-col gap-2">
             <span className="w-24 block shrink-0">
               <img
@@ -77,10 +82,10 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
         </div>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={callback({
               id: "G18e0q",
             })}
-            description={m({
+            description={callback({
               id: "njg-BX",
             })}
             className="@[1000px]:col-span-3"
@@ -89,10 +94,10 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
             <ModelComparisonDemo />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={callback({
               id: "ErPvAm",
             })}
-            description={m({
+            description={callback({
               id: "bToK0Y",
             })}
             className="@[1000px]:col-span-3"
@@ -101,10 +106,10 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
             <ConnectorSetupDemo />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={callback({
               id: "g0_9nA",
             })}
-            description={m({
+            description={callback({
               id: "Asmfs-",
             })}
             className="@[1000px]:col-span-2"
@@ -113,10 +118,10 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
             <ChatPageView3 />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={callback({
               id: "FhGCGH",
             })}
-            description={m({
+            description={callback({
               id: "17Rfx6",
             })}
             className="@[1000px]:col-span-2"
@@ -125,10 +130,10 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
             <ChatPageView2 />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={callback({
               id: "pksnXc",
             })}
-            description={m({
+            description={callback({
               id: "UUKw3Y",
             })}
             className="@[1000px]:col-span-2"
@@ -137,10 +142,10 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
             <AlternatingArrows />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={callback({
               id: "vRhbf9",
             })}
-            description={m({
+            description={callback({
               id: "FlJbjT",
             })}
             className="@[1000px]:col-span-3"
@@ -149,10 +154,10 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
             <ChatPageView />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={callback({
               id: "56hzfZ",
             })}
-            description={m({
+            description={callback({
               id: "nYtA-9",
             })}
             className="@[600px]:col-span-2 @[1000px]:col-span-3"
@@ -166,11 +171,11 @@ export function renderLandingTrustpilotReviewLink({ m, p, ctaText }) {
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="deep-research"
-          onClick={p}
+          onClick={value}
           className="group w-fit"
         >
           {ctaText ||
-            m({
+            callback({
               id: "6arQoE",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />

@@ -15,51 +15,58 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderFormField } from "./ProviderFormField.jsx";
+import { ApiKeysProviderOpenButton } from "../components/buttons/ApiKeysProviderOpenButton.jsx";
+import { ApiKeysProviderGetKeyLink } from "../components/links/ApiKeysProviderGetKeyLink.jsx";
+import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
+import { ApiKeysProviderCancelButton } from "../components/buttons/ApiKeysProviderCancelButton.jsx";
 export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   let { getProviderInfoByID, getProviderSettingsByID } = ProviderSettingsHook(),
     [autoFocus, setAutoFocus] = React.useState(false),
-    [r, l] = React.useState(""),
-    [o, d] = React.useState(false),
-    [c, u] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
     [draftSettings, setDraftSettings] = React.useState({}),
     { createGenerator } = useGenerator(),
-    b = getProviderInfoByID(providerID),
-    j = async () => {
+    providerInfoByID = getProviderInfoByID(providerID),
+    handleClick = async () => {
       setDraftSettings({});
-      l("");
+      setText("");
       setAutoFocus(true);
     },
     [providerSettings, setProviderSettings] = useProviderSettings({}),
-    y = async () => {
-      l("");
-      d(true);
+    callback = async () => {
+      setText("");
+      setIsDisabled(true);
       try {
-        let t = resolveProviderEndpoints({
-            providerInfo: b,
+        let providerEndpoints = resolveProviderEndpoints({
+            providerInfo: providerInfoByID,
             settingValues: getDefaultProviderSettings({
-              settingDefinitions: b.settingDefinitions,
+              settingDefinitions: providerInfoByID.settingDefinitions,
               settingsValues: {
                 ...(getProviderSettingsByID(providerID) || {}),
                 ...draftSettings,
               },
             }),
           }),
-          n = createGenerator({
-            getProviderWithSettingsByID: (n) => {
-              let i = n === providerID ? b : getProviderInfoByID(n);
-              if (!i) return null;
-              if (n === providerID) return t;
-              let r = getProviderSettingsByID(n) || {};
+          generator = createGenerator({
+            getProviderWithSettingsByID: (value) => {
+              let value2 =
+                value === providerID
+                  ? providerInfoByID
+                  : getProviderInfoByID(value);
+              if (!value2) return null;
+              if (value === providerID) return providerEndpoints;
+              let providerSettingsByID = getProviderSettingsByID(value) || {};
               return resolveProviderEndpoints({
-                providerInfo: i,
-                settingValues: r,
+                providerInfo: value2,
+                settingValues: providerSettingsByID,
               });
             },
           });
         await handleProviderInfoWithSettingsTestModel({
-          providerInfoWithSettings: t,
+          providerInfoWithSettings: providerEndpoints,
           testModel: ({ modelID }) =>
-            n.getFirstResponseMessage({
+            generator.getFirstResponseMessage({
               model: modelID,
               historyMessages: [
                 {
@@ -69,46 +76,46 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               ],
             }),
         });
-        d(false);
+        setIsDisabled(false);
         return true;
       } catch (error) {
-        l(
+        setText(
           error.message ||
             i18n._({
               id: "MLMCnb",
             }),
         );
         console.error(error);
-        d(false);
+        setIsDisabled(false);
         return false;
       }
     },
-    k = async (s) => {
-      s.preventDefault();
-      if (await y()) {
-        setProviderSettings((t = {}) => ({
-          ...t,
+    handleSubmit = async (event) => {
+      event.preventDefault();
+      if (await callback()) {
+        setProviderSettings((previousProviderSettings = {}) => ({
+          ...previousProviderSettings,
           [providerID]: {
-            ...t[providerID],
+            ...previousProviderSettings[providerID],
             ...draftSettings,
           },
         }));
         setAutoFocus(false);
-        u(true);
+        setFlag(true);
         setTimeout(() => {
-          u(false);
+          setFlag(false);
         }, 5e3);
         onCompleted && onCompleted();
       }
     },
-    N = () => {
+    helper = () => {
       setDraftSettings({});
       setAutoFocus(false);
-      l("");
+      setText("");
     };
-  return b ? (
+  return providerInfoByID ? (
     <ReactJsxRuntime.Fragment>
-      {c ? (
+      {flag ? (
         <div className="flex items-center justify-center ">
           <div className="text-green-500 text-sm font-semibold my-2">
             <Trans id="f0rbKh" />
@@ -116,26 +123,21 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           <ConfettiExplosion />
         </div>
       ) : null}
-      <button
-        data-element-id="api-keys-provider-open-button"
-        id="enter-api-key-btn"
-        className="hidden"
-        onClick={j}
-      />
+      <ApiKeysProviderOpenButton id="enter-api-key-btn" onClick={handleClick} />
       <AppDialog
         data-element-id="api-keys-provider-dialog"
         open={autoFocus}
-        setOpen={N}
+        setOpen={helper}
         showCloseButton={false}
       >
-        <form data-element-id="api-keys-provider-form" onSubmit={k}>
+        <form data-element-id="api-keys-provider-form" onSubmit={handleSubmit}>
           <h2 className="text-center text-xl font-bold flex items-center justify-center gap-2">
-            <ModelAndProviderIcons defaultURL={b.iconURL} />{" "}
+            <ModelAndProviderIcons defaultURL={providerInfoByID.iconURL} />{" "}
             <span>
               <Trans
                 id="GdTaUb"
                 values={{
-                  0: b.title,
+                  0: providerInfoByID.title,
                 }}
               />
               :
@@ -145,82 +147,81 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             <Trans
               id="7Ejg2r"
               values={{
-                0: b.title,
+                0: providerInfoByID.title,
               }}
             />
           </div>
           <div className="mt-4">
             <Trans id="yX4ZJX" />
           </div>
-          {b.guideURL ? (
+          {providerInfoByID.guideURL ? (
             <div className="mt-4">
-              <a
-                data-element-id="api-keys-provider-get-key-link"
-                className="text-blue-500 text-sm hover:underline"
+              <ApiKeysProviderGetKeyLink
                 target="_blank"
                 rel="noopener noreferrer"
-                href={b.guideURL}
+                href={providerInfoByID.guideURL}
               >
                 {"→ "}
                 <Trans id="MTb8vU" />
-              </a>
+              </ApiKeysProviderGetKeyLink>
             </div>
           ) : null}
           <div className="mt-8 space-y-2">
             <ProviderFormField
-              provider={b}
+              provider={providerInfoByID}
               settings={providerSettings[providerID] || {}}
               draftSettings={draftSettings}
-              onSettingFieldChange={(e, t) => {
-                null === t
-                  ? setDraftSettings((t) => {
-                      let s = {
-                        ...t,
+              onSettingFieldChange={(event, value) => {
+                null === value
+                  ? setDraftSettings((previousDraftSettings) => {
+                      let result = {
+                        ...previousDraftSettings,
                       };
-                      delete s[e];
-                      return s;
+                      delete result[event];
+                      return result;
                     })
-                  : setDraftSettings((s) => ({
-                      ...s,
-                      [e]: t,
+                  : setDraftSettings((previousDraftSettings) => ({
+                      ...previousDraftSettings,
+                      [event]: value,
                     }));
               }}
-              disabled={o}
+              disabled={isDisabled}
               showCancelEditButton={false}
               autoFocus={autoFocus}
             />
           </div>
-          {r ? (
-            <div className="mt-4 text-sm text-red-500 break-all">{r}</div>
+          {text ? (
+            <div className="mt-4 text-sm text-red-500 break-all">{text}</div>
           ) : null}
           <div className="mt-4 text-center space-x-2 flex items-center justify-center">
-            <button
+            <PrimaryButton
               data-element-id="api-keys-provider-save-button"
-              disabled={o}
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-400"
+              disabled={isDisabled}
             >
-              {o ? <LoadingSpinner /> : <CheckIcon className="w-4 h-4" />}
+              {isDisabled ? (
+                <LoadingSpinner />
+              ) : (
+                <CheckIcon className="w-4 h-4" />
+              )}
               <span>
                 <Trans id="S7g7Xb" />
               </span>
-            </button>
-            <button
-              data-element-id="api-keys-provider-cancel-button"
+            </PrimaryButton>
+            <ApiKeysProviderCancelButton
               type="button"
-              disabled={o}
-              onClick={N}
-              className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1"
+              disabled={isDisabled}
+              onClick={helper}
             >
               <span>
                 <Trans id="dEgA5A" />
               </span>
-            </button>
+            </ApiKeysProviderCancelButton>
           </div>
           <div className="mt-4 text-xs text-center">
             <Trans
               id="KpxJap"
               values={{
-                0: b.title,
+                0: providerInfoByID.title,
               }}
               components={{
                 0: <br />,

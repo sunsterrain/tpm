@@ -19,6 +19,10 @@ import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { OnboardingChecklistDocsLink } from "../components/links/OnboardingChecklistDocsLink.jsx";
+import { OnboardingChecklistDismissButton } from "../components/buttons/OnboardingChecklistDismissButton.jsx";
+import { RowCentered2 } from "../components/layout/Row.jsx";
+import { OnboardingChecklistStepButton } from "../components/buttons/OnboardingChecklistStepButton.jsx";
 export function OnboardingChecklist({
   setOpenAPIKeysPopup,
   setOpenCloudLoginPopup,
@@ -31,13 +35,13 @@ export function OnboardingChecklist({
     [dismissedOnboarding, setDismissedOnboarding] =
       useDismissedOnboarding(false),
     { cloudTokenPayload } = useHostedUser(),
-    [u, m] = React.useState(false),
-    [x] = SidebarThemeHook(FOLLOW_APP_THEME),
-    p = !!cloudTokenPayload?.user,
-    [b, j] = React.useState(false),
-    v = useIsFirstRender(),
-    w = Math.round(new Date("2024-09-03").getTime() / 1e3),
-    y = [
+    [flag, setFlag] = React.useState(false),
+    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    isMissing = !!cloudTokenPayload?.user,
+    [flag2, setFlag2] = React.useState(false),
+    isFirstRender = useIsFirstRender(),
+    value2 = Math.round(new Date("2024-09-03").getTime() / 1e3),
+    items = [
       {
         id: "API_KEY",
         value: hasValidActiveProvider,
@@ -49,7 +53,8 @@ export function OnboardingChecklist({
       {
         id: "FIRST_MESSAGE",
         value:
-          sentFirstMessage || (cloudTokenPayload && cloudTokenPayload.iat < w),
+          sentFirstMessage ||
+          (cloudTokenPayload && cloudTokenPayload.iat < value2),
         name: i18n._({
           id: "QEQlnV",
         }),
@@ -62,7 +67,7 @@ export function OnboardingChecklist({
       },
       {
         id: "LOGIN",
-        value: p,
+        value: isMissing,
         name: i18n._({
           id: "UjFbj1",
         }),
@@ -77,20 +82,22 @@ export function OnboardingChecklist({
         action: () => setOpenBuy(true),
       },
     ];
-  y.sort((e, t) => (e.value && !t.value ? -1 : !e.value && t.value ? 1 : 0));
-  let k = y.length + 1,
-    N = 1 + y.filter((e) => e.value).length;
+  items.sort((left, right) =>
+    left.value && !right.value ? -1 : !left.value && right.value ? 1 : 0,
+  );
+  let amount = items.length + 1,
+    amount2 = 1 + items.filter((item) => item.value).length;
   React.useEffect(() => {
-    if (!v) {
-      j(true);
+    if (!isFirstRender) {
+      setFlag2(true);
       setTimeout(() => {
-        j(false);
+        setFlag2(false);
       }, 4e3);
     }
-  }, [N]);
-  let C = Math.round((100 * N) / k),
-    _ = x === FOLLOW_APP_THEME;
-  return dismissedOnboarding ? null : C >= 100 ? (
+  }, [amount2]);
+  let value3 = Math.round((100 * amount2) / amount),
+    _ = value === FOLLOW_APP_THEME;
+  return dismissedOnboarding ? null : value3 >= 100 ? (
     <div className="p-2">
       <div
         className={joinClassNames5(
@@ -117,28 +124,24 @@ export function OnboardingChecklist({
           <Trans id="pcGj5q" />
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
-          <a
-            data-element-id="onboarding-checklist-docs-link"
+          <OnboardingChecklistDocsLink
             href="https://docs.typingmind.com"
             target="_blank"
             type="submit"
-            className="flex justify-center items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
           >
             <span>
               <Trans id="NgeSlx" />
             </span>
             ↗
-          </a>
-          <button
-            data-element-id="onboarding-checklist-dismiss-button"
+          </OnboardingChecklistDocsLink>
+          <OnboardingChecklistDismissButton
             onClick={() => setDismissedOnboarding(true)}
             type="submit"
-            className="cursor-default flex justify-center items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
           >
             <span>
               <Trans id="JmZ_-d" />
             </span>
-          </button>
+          </OnboardingChecklistDismissButton>
         </div>
       </div>
     </div>
@@ -146,14 +149,14 @@ export function OnboardingChecklist({
     <div className="p-2">
       <div
         className={joinClassNames5(
-          u ? "px-4 py-2" : "p-4",
+          flag ? "px-4 py-2" : "p-4",
           "rounded-xl p-4 space-y-4",
           _
             ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
             : "text-white bg-[--workspace-color]",
         )}
       >
-        {u ? null : (
+        {flag ? null : (
           <div className="w-full justify-between items-start gap-1 inline-flex overflow-visible">
             <div className="flex items-center justify-start gap-2 flex-shrink min-w-0">
               <div className="text-3xl flex-shrink-0">👋</div>
@@ -179,7 +182,7 @@ export function OnboardingChecklist({
             <div className="flex items-center justify-center gap-x-0.5 flex-shrink-0 overflow-visible">
               <SidebarThemedIconButton
                 data-element-id="onboarding-checklist-minimize-button"
-                onClick={() => m(!u)}
+                onClick={() => setFlag(!flag)}
                 icon={CollapseDiagonalIcon}
                 size="small"
                 aria-label={i18n._({
@@ -204,7 +207,7 @@ export function OnboardingChecklist({
             </div>
           </div>
         )}
-        <div className="flex items-center justify-center gap-2">
+        <RowCentered2>
           <div
             className={joinClassNames5(
               "rounded-full w-full h-2",
@@ -213,21 +216,21 @@ export function OnboardingChecklist({
           >
             <div
               style={{
-                width: `${C}%`,
+                width: `${value3}%`,
               }}
               className="bg-green-600 rounded-full h-2 transition-all duration-[4000ms]"
             >
-              {b ? (
+              {flag2 ? (
                 <div className="flex items-center justify-center w-full h-0">
                   <ConfettiExplosion zIndex="1000" />
                 </div>
               ) : null}
             </div>
           </div>
-          {u ? (
+          {flag ? (
             <SidebarThemedIconButton
               data-element-id="onboarding-checklist-expand-button"
-              onClick={() => m(!u)}
+              onClick={() => setFlag(!flag)}
               icon={MermaidView_WidthHeightView}
               size="small"
               aria-label={i18n._({
@@ -236,23 +239,21 @@ export function OnboardingChecklist({
               className="cursor-default"
             />
           ) : null}
-        </div>
-        {u ? null : (
+        </RowCentered2>
+        {flag ? null : (
           <div>
-            {y.map((e, t) => (
-              <button
-                data-element-id="onboarding-checklist-step-button"
-                data-element-key={e.id}
-                className="group cursor-default justify-start items-start gap-2 inline-flex w-full rounded-full transition focus:outline-0 text-start"
-                disabled={e.value}
-                onClick={e.action}
-                key={e.id}
+            {items.map((item, index) => (
+              <OnboardingChecklistStepButton
+                data-element-key={item.id}
+                disabled={item.value}
+                onClick={item.action}
+                key={item.id}
               >
                 <span className="self-stretch pb-0.5 flex-col justify-start items-center gap-0.5 inline-flex">
                   <span
                     className={joinClassNames5(
                       "h-[22px] p-1 rounded-full justify-start items-center inline-flex transition-colors",
-                      e.value
+                      item.value
                         ? "bg-green-600"
                         : _
                           ? "bg-slate-300 dark:bg-slate-950"
@@ -262,14 +263,14 @@ export function OnboardingChecklist({
                     <CheckIcon
                       className={joinClassNames5(
                         "w-3.5 h-3.5",
-                        e.value
+                        item.value
                           ? "text-white"
                           : _
                             ? "text-slate-900 dark:text-white"
                             : "text-slate-950",
                       )}
                       aria-label={
-                        e.value
+                        item.value
                           ? i18n._({
                               id: "qqWcBV",
                             })
@@ -279,7 +280,7 @@ export function OnboardingChecklist({
                       }
                     />
                   </span>
-                  {t === y.length - 1 ? null : (
+                  {index === items.length - 1 ? null : (
                     <span
                       className={joinClassNames5(
                         "w-px min-h-[14px] flex-grow origin-top-left",
@@ -290,7 +291,7 @@ export function OnboardingChecklist({
                 </span>
                 <span
                   className={joinClassNames5(
-                    t === y.length - 1 ? "" : "pb-5",
+                    index === items.length - 1 ? "" : "pb-5",
                     "transition-colors group-hover:opacity-65 text-sm font-normal leading-5",
                     _ ? "text-slate-900 dark:text-white" : "text-white",
                   )}
@@ -298,11 +299,11 @@ export function OnboardingChecklist({
                   <Trans
                     id="J_hVSQ"
                     values={{
-                      0: e.name,
+                      0: item.name,
                     }}
                   />
                 </span>
-              </button>
+              </OnboardingChecklistStepButton>
             ))}
           </div>
         )}

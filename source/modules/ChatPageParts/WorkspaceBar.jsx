@@ -32,6 +32,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
+import { BrandIcon2 } from "../components/media/BrandIcon2.jsx";
 export function WorkspaceBar({
   onNewChatRequested,
   expandedMode = true,
@@ -61,12 +62,15 @@ export function WorkspaceBar({
 }) {
   let { inlineEndPlace } = TextDirectionHook(),
     { i18n } = useLingui(),
-    M = workspaceTabTextOverrides[i18n.locale] || {},
-    I = isChatFeatureEnabled("useMemory", hostConfig.chatFeatures),
-    A = !hostConfig.hosted && !hostConfig.managed,
-    [P] = SidebarThemeHook(FOLLOW_APP_THEME),
+    workspaceTabTextOverride = workspaceTabTextOverrides[i18n.locale] || {},
+    isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "useMemory",
+      hostConfig.chatFeatures,
+    ),
+    showChangelog = !hostConfig.hosted && !hostConfig.managed,
+    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
     { isDarkMode } = Theme(),
-    T = ({
+    callback = ({
       icon: icon2,
       activeIcon,
       elementID,
@@ -85,7 +89,7 @@ export function WorkspaceBar({
         aria-label={expandedMode ? void 0 : label2}
         className={joinClassNames(
           className,
-          "always-dark" === P
+          "always-dark" === value
             ? active
               ? "text-white bg-white/20"
               : "text-white/70 sm:hover:bg-white/20"
@@ -110,7 +114,7 @@ export function WorkspaceBar({
           <span
             className={joinClassNames(
               active ? "font-semibold" : "font-normal",
-              M[elementID] || "text-xs",
+              workspaceTabTextOverride[elementID] || "text-xs",
               "mx-auto shrink-0 self-stretch text-center leading-4 whitespace-nowrap overflow-hidden text-ellipsis w-full md:w-[58px]",
             )}
           >
@@ -122,16 +126,16 @@ export function WorkspaceBar({
   return (
     <div
       data-element-id="workspace-bar"
-      onClick={(e) => {
-        let s = e.currentTarget.contains(e.target);
+      onClick={(event) => {
+        let value2 = event.currentTarget.contains(event.target);
         expandedMode ||
-          !s ||
-          e.target.closest("button") ||
-          e.target.closest('[role="button"]') ||
+          !value2 ||
+          event.target.closest("button") ||
+          event.target.closest('[role="button"]') ||
           onExpand?.();
       }}
       className={joinClassNames(
-        "always-dark" === P
+        "always-dark" === value
           ? "bg-[--workspace-color]"
           : expandedMode
             ? "bg-slate-100 dark:bg-[--workspace-color]"
@@ -162,7 +166,7 @@ export function WorkspaceBar({
                 "chat" !== currentTab ? onClickChat?.() : onOpenSidebar?.();
               }}
               className={joinClassNames(
-                "always-dark" === P
+                "always-dark" === value
                   ? "sm:hover:bg-white/20"
                   : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20",
                 "flex rounded-[10px] w-9 h-9 items-center justify-center mb-4 shrink-0 transition-colors cursor-default focus:outline-0",
@@ -171,15 +175,13 @@ export function WorkspaceBar({
               {"chat" === currentTab ? (
                 <span className="rounded-lg overflow-hidden w-7 h-7 flex-shrink-0 group-hover:hidden">
                   {hostConfig.logoURL ? (
-                    <img
+                    <BrandIcon2
                       src={
                         (isDarkMode && hostConfig.darkLogoURL) ||
                         hostConfig.logoURL ||
                         "/favicon-192x192.png"
                       }
                       alt={hostConfig.brand}
-                      data-element-id="brand-icon"
-                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <img
@@ -193,7 +195,7 @@ export function WorkspaceBar({
               {"chat" === currentTab ? (
                 <MirrorInRtlWidthView2
                   className={joinClassNames(
-                    "always-dark" === P
+                    "always-dark" === value
                       ? "text-white/70"
                       : "text-slate-900/70 dark:text-white/70",
                     "w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block",
@@ -202,7 +204,7 @@ export function WorkspaceBar({
               ) : (
                 <Account_FillSecondaryfillView
                   className={joinClassNames(
-                    "always-dark" === P
+                    "always-dark" === value
                       ? "text-white/70"
                       : "text-slate-900/70 dark:text-white/70",
                     "w-[18px] h-[18px] flex-shrink-0",
@@ -211,7 +213,7 @@ export function WorkspaceBar({
               )}
             </button>
           )}
-          {T({
+          {callback({
             icon: PlusIcon,
             label: CoreI18n._({
               id: "hIQkLb",
@@ -220,7 +222,7 @@ export function WorkspaceBar({
             elementID: "new-chat-button-in-side-bar",
             hidden: expandedMode,
           })}
-          {T({
+          {callback({
             icon: ChatBubbleIcon,
             label: CoreI18n._({
               id: "yMBvq0",
@@ -232,7 +234,7 @@ export function WorkspaceBar({
             elementID: "workspace-tab-search-chats",
             hidden: expandedMode,
           })}
-          {T({
+          {callback({
             icon: ChatBubbleIcon,
             activeIcon: ChatBubbleDotsIcon,
             label: CoreI18n._({
@@ -244,7 +246,7 @@ export function WorkspaceBar({
             hidden: !expandedMode,
           })}
           {showAgentsTab
-            ? T({
+            ? callback({
                 icon: ChatbotIcon,
                 activeIcon: RobotChatIcon,
                 label: CoreI18n._({
@@ -256,7 +258,7 @@ export function WorkspaceBar({
               })
             : null}
           {isChatFeatureEnabled("promptLibrary", hostConfig.chatFeatures)
-            ? T({
+            ? callback({
                 icon: ChatStorage_f,
                 activeIcon: BookmarkBookIcon,
                 label: CoreI18n._({
@@ -268,7 +270,7 @@ export function WorkspaceBar({
               })
             : null}
           {isChatFeatureEnabled("usePlugins", hostConfig.chatFeatures)
-            ? T({
+            ? callback({
                 icon: BlocksIcon,
                 activeIcon: ModularGridIcon,
                 label: CoreI18n._({
@@ -280,7 +282,7 @@ export function WorkspaceBar({
               })
             : null}
           {isChatFeatureEnabled("modelSettings", hostConfig.chatFeatures)
-            ? T({
+            ? callback({
                 icon: ChipIcon,
                 activeIcon: ProcessorChipIcon,
                 label: CoreI18n._({
@@ -293,7 +295,7 @@ export function WorkspaceBar({
             : null}
           {hostConfig.managed && !hostConfig.allowUserAPIKey
             ? null
-            : T({
+            : callback({
                 icon: FillSecondaryfillView,
                 activeIcon: FillSecondaryfillView9,
                 label: CoreI18n._({
@@ -302,8 +304,8 @@ export function WorkspaceBar({
                 onClick: onClickFiles,
                 active: "files" === currentTab,
               })}
-          {I
-            ? T({
+          {isChatFeatureEnabledResult
+            ? callback({
                 icon: BookIcon,
                 activeIcon: BookmarkRibbonIcon,
                 label: CoreI18n._({
@@ -315,7 +317,7 @@ export function WorkspaceBar({
             : null}
           {hostConfig.managed || hostConfig?.hosted
             ? null
-            : T({
+            : callback({
                 icon: UserGroupIcon,
                 activeIcon: WidthHeightView27,
                 label: CoreI18n._({
@@ -326,7 +328,7 @@ export function WorkspaceBar({
                 elementID: "workspace-tab-teams",
               })}
           {null}
-          {T({
+          {callback({
             icon: SettingsGearIcon,
             activeIcon: GearIcon,
             label: CoreI18n._({
@@ -340,7 +342,7 @@ export function WorkspaceBar({
       </div>
       <div className="flex shrink-0 items-center gap-1 md:flex-col">
         <ChangelogButton
-          showChangelog={A}
+          showChangelog={showChangelog}
           currentVersion={hostConfig.vercelGitSHA}
           small={!expandedMode}
         />

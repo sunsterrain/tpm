@@ -3,40 +3,45 @@ import { SearchInput } from "../ui/SearchInput.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { TableHeaderCell } from "../components/surfaces/Table.jsx";
+import { ModelsOpenrouterModelItem } from "../components/tables/ModelsOpenrouterModelItem.jsx";
+import { MutedCaptionBlock } from "../components/text/Muted.jsx";
 export function ModelsOpenrouterSearchInputView({
   models,
   selectedOrModels,
   setSelectedOrModels,
 }) {
-  let { _: i } = useLingui(),
-    [d, r] = React.useState(""),
-    n = React.useMemo(
+  let { _: _ } = useLingui(),
+    [value, setValue] = React.useState(""),
+    selectedOrModels2 = React.useMemo(
       () =>
-        "" === d
+        "" === value
           ? models
           : models.filter(
-              (e) =>
-                e?.title?.toLowerCase().includes(d.toLowerCase()) ||
-                e?.modelID?.toLowerCase().includes(d.toLowerCase()),
+              (model) =>
+                model?.title?.toLowerCase().includes(value.toLowerCase()) ||
+                model?.modelID?.toLowerCase().includes(value.toLowerCase()),
             ),
-      [models, d],
+      [models, value],
     ),
-    u = n.length > 0 && n.every((e) => selectedOrModels.includes(e));
+    isChecked =
+      selectedOrModels2.length > 0 &&
+      selectedOrModels2.every((item) => selectedOrModels.includes(item));
   return (
     <div className="w-full flex flex-col gap-3">
       <SearchInput
         data-element-id="models-openrouter-search-input"
-        placeholder={i({
+        placeholder={_({
           id: "cxgWdM",
         })}
-        value={d}
-        onChange={(e) => r(e.target.value)}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
       />
       <div className="text-xs text-slate-600 dark:text-slate-400">
         <Trans
           id="_-P8vA"
           values={{
-            0: n.length,
+            0: selectedOrModels2.length,
             1: models.length,
           }}
         />
@@ -45,75 +50,74 @@ export function ModelsOpenrouterSearchInputView({
         <table className="min-w-full bg-white dark:bg-slate-800">
           <thead className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white sticky top-0">
             <tr>
-              <th className="py-2 px-4 text-start font-semibold">
+              <TableHeaderCell>
                 <LabeledCheckbox
                   data-element-id="models-openrouter-select-all-checkbox"
-                  checked={u}
-                  onChange={(e) => {
-                    e.target.checked
-                      ? setSelectedOrModels(n)
+                  checked={isChecked}
+                  onChange={(event) => {
+                    event.target.checked
+                      ? setSelectedOrModels(selectedOrModels2)
                       : setSelectedOrModels([]);
                   }}
                 />
-              </th>
-              <th className="py-2 px-4 text-start font-semibold">
+              </TableHeaderCell>
+              <TableHeaderCell>
                 <Trans id="6YtxFj" />
-              </th>
-              <th className="py-2 px-4 text-start font-semibold">
+              </TableHeaderCell>
+              <TableHeaderCell>
                 <Trans id="wmnTZp" />
-              </th>
-              <th className="py-2 px-4 text-start font-semibold">
+              </TableHeaderCell>
+              <TableHeaderCell>
                 <Trans id="a7u1N9" />
-              </th>
+              </TableHeaderCell>
             </tr>
           </thead>
           <tbody className="overflow-y-auto">
-            {n.length > 0 ? (
-              n.map((e) => (
-                <tr
-                  data-element-id="models-openrouter-model-item"
-                  data-element-key={e.modelID}
-                  className="border-b border-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 dark:border-slate-600"
-                  key={e.modelID}
+            {selectedOrModels2.length > 0 ? (
+              selectedOrModels2.map((item) => (
+                <ModelsOpenrouterModelItem
+                  data-element-key={item.modelID}
+                  key={item.modelID}
                 >
                   <td className="py-2 px-4">
                     <LabeledCheckbox
                       data-element-id="models-openrouter-model-checkbox"
-                      checked={selectedOrModels.includes(e)}
-                      onChange={(t) => {
-                        t.target.checked
-                          ? setSelectedOrModels([...selectedOrModels, e])
+                      checked={selectedOrModels.includes(item)}
+                      onChange={(event) => {
+                        event.target.checked
+                          ? setSelectedOrModels([...selectedOrModels, item])
                           : setSelectedOrModels(
-                              selectedOrModels.filter((t) => t !== e),
+                              selectedOrModels.filter(
+                                (selectedOrModel) => selectedOrModel !== item,
+                              ),
                             );
                       }}
                     />
                   </td>
                   <td className="py-2 px-4">
                     <div className="font-medium text-slate-900 dark:text-white">
-                      {e.title}
+                      {item.title}
                     </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
-                      {e.modelID}
-                    </div>
+                    <MutedCaptionBlock>{item.modelID}</MutedCaptionBlock>
                   </td>
                   <td className="py-2 px-4 text-sm text-slate-700 dark:text-slate-300">
-                    <div>{(e.contextLength || 0).toLocaleString()}</div>
+                    <div>{(item.contextLength || 0).toLocaleString()}</div>
                   </td>
                   <td className="py-2 px-4 text-sm whitespace-nowrap text-slate-700 dark:text-slate-300">
-                    {e.pricePerMillionTokens ? (
-                      0 === e.pricePerMillionTokens.prompt &&
-                      0 === e.pricePerMillionTokens.completion ? (
+                    {item.pricePerMillionTokens ? (
+                      0 === item.pricePerMillionTokens.prompt &&
+                      0 === item.pricePerMillionTokens.completion ? (
                         <Trans id="2POOFK" />
                       ) : (
                         <ReactJsxRuntime.Fragment>
                           <p>
-                            ${e.pricePerMillionTokens.prompt.toLocaleString()}{" "}
+                            $
+                            {item.pricePerMillionTokens.prompt.toLocaleString()}{" "}
                             <Trans id="JpDzEJ" />
                           </p>
                           <p>
                             $
-                            {e.pricePerMillionTokens.completion.toLocaleString()}{" "}
+                            {item.pricePerMillionTokens.completion.toLocaleString()}{" "}
                             <Trans id="eUWcyZ" />
                           </p>
                         </ReactJsxRuntime.Fragment>
@@ -122,9 +126,9 @@ export function ModelsOpenrouterSearchInputView({
                       <Trans id="5ELsGs" />
                     )}
                   </td>
-                </tr>
+                </ModelsOpenrouterModelItem>
               ))
-            ) : d ? (
+            ) : value ? (
               <tr>
                 <td
                   colSpan={4}
@@ -133,7 +137,7 @@ export function ModelsOpenrouterSearchInputView({
                   <Trans
                     id="EjHlKW"
                     values={{
-                      query: d,
+                      query: value,
                     }}
                   />
                 </td>

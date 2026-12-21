@@ -12,27 +12,27 @@ export function ReverseDurationView({
   iconSize = 30,
   speed = 1,
   orbitClassName = "border-slate-300",
-  ...d
+  ...rest
 }) {
-  let c = duration / speed,
-    u = `w-[${2 * radius}px]`;
+  let amount = duration / speed,
+    text = `w-[${2 * radius}px]`;
   return (
     <ReactJsxRuntime.Fragment>
       <div
         className={joinClassNames(
-          u,
+          text,
           orbitClassName,
           "z-10 rounded-full border border-dashed absolute self-center mx-auto inset-x-0 aspect-square",
         )}
       />
-      {React.Children.map(children, (a, i) => {
-        let l = (360 / React.Children.count(children)) * i;
+      {React.Children.map(children, (value, value2) => {
+        let amount2 = (360 / React.Children.count(children)) * value2;
         return (
           <div
             style={{
-              "--duration": `${c}s`,
+              "--duration": `${amount}s`,
               "--radius": `${radius}px`,
-              "--angle": `${l}deg`,
+              "--angle": `${amount2}deg`,
               "--icon-size": `${iconSize}px`,
               animation: `orbit var(--duration) linear infinite ${reverse ? "reverse" : ""}`,
             }}
@@ -41,9 +41,9 @@ export function ReverseDurationView({
               "w-[var(--icon-size)] h-[var(--icon-size)]",
               className,
             )}
-            {...d}
+            {...rest}
           >
-            {a}
+            {value}
           </div>
         );
       })}

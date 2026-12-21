@@ -15,143 +15,173 @@ let useUserProfiles = LocalState("useUserProfiles"),
 const ProviderSettingsHook = () => {
   let [userProfiles, setUserProfiles] = useUserProfiles([]),
     [providerSettings, setProviderSettings] = useProviderSettings({}),
-    c = useChatRuntimeContext(),
-    p = useServerHostConfig(),
-    decryptPassword = c.decryptPassword,
-    h = React.useMemo(() => {
-      let e = p.managed && !p.allowUserAPIKey,
-        t = p.managed && p.allowUserAPIKey;
+    chatRuntimeContext = useChatRuntimeContext(),
+    serverHostConfig = useServerHostConfig(),
+    decryptPassword = chatRuntimeContext.decryptPassword,
+    items = React.useMemo(() => {
+      let managed =
+          serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
+        managed2 = serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
       return [
-        ...providers.map((t) => ({
-          ...t,
-          settingDefinitions: e ? [] : t.settingDefinitions || [],
+        ...providers.map((provider) => ({
+          ...provider,
+          settingDefinitions: managed ? [] : provider.settingDefinitions || [],
           system: true,
         })),
-        ...(e ? [] : t ? [SETAPP_PROVIDER] : []).map((e) => ({
-          ...e,
+        ...(managed ? [] : managed2 ? [SETAPP_PROVIDER] : []).map((item) => ({
+          ...item,
           system: true,
         })),
         CUSTOM_PROVIDER,
       ];
-    }, [p]),
-    y = React.useMemo(() => Object.fromEntries(h.map((e) => [e.id, e])), [h]),
-    m = React.useCallback(
-      (t) => {
-        let r = y[t]?.settingDefinitions || [],
-          i = userProfiles?.find?.((e) => e.isCurrent)?.providerSettings,
-          a = i?.[t] || {};
-        return i && r.every((e) => !e.required || !!a[e.name]) ? a : {};
-      },
-      [y, userProfiles],
+    }, [serverHostConfig]),
+    value = React.useMemo(
+      () => Object.fromEntries(items.map((item) => [item.id, item])),
+      [items],
     ),
-    v = React.useCallback((e) => Object.keys(m(e)).length > 0, [m]),
-    g = React.useCallback(
-      (e) => {
-        let t = y[e],
-          r = t?.settingDefinitions || [],
-          i = providerSettings[e] || {},
-          n = m(e),
-          o = Object.keys(n).length > 0,
-          l = r.some(
-            (e) => "useTypingMindProxy" === e.name && true !== e.defaultValue,
+    callback = React.useCallback(
+      (value2) => {
+        let settingDefinitions = value[value2]?.settingDefinitions || [],
+          providerSettings2 = userProfiles?.find?.(
+            (value3) => value3.isCurrent,
+          )?.providerSettings,
+          providerSettings2Entry = providerSettings2?.[value2] || {};
+        return providerSettings2 &&
+          settingDefinitions.every(
+            (settingDefinition) =>
+              !settingDefinition.required ||
+              !!providerSettings2Entry[settingDefinition.name],
+          )
+          ? providerSettings2Entry
+          : {};
+      },
+      [value, userProfiles],
+    ),
+    value4 = React.useCallback(
+      (value2) => Object.keys(callback(value2)).length > 0,
+      [callback],
+    ),
+    callback2 = React.useCallback(
+      (value2) => {
+        let valueEntry = value[value2],
+          settingDefinitions = valueEntry?.settingDefinitions || [],
+          providerSetting = providerSettings[value2] || {},
+          record = callback(value2),
+          matches = Object.keys(record).length > 0,
+          value3 = settingDefinitions.some(
+            (settingDefinition) =>
+              "useTypingMindProxy" === settingDefinition.name &&
+              true !== settingDefinition.defaultValue,
           ),
-          { useTypingMindProxy, ...c } = i,
-          p = Object.fromEntries(
+          { useTypingMindProxy, ...value5 } = providerSetting,
+          value6 = Object.fromEntries(
             Object.entries({
-              ...(o && l ? c : i),
-              ...n,
-            }).map(([e, t]) =>
-              t &&
-              "string" == typeof t &&
-              r.some((t) => t.name === e && "password" === t.type)
+              ...(matches && value3 ? value5 : providerSetting),
+              ...record,
+            }).map(([value7, text]) =>
+              text &&
+              "string" == typeof text &&
+              settingDefinitions.some(
+                (settingDefinition) =>
+                  settingDefinition.name === value7 &&
+                  "password" === settingDefinition.type,
+              )
                 ? [
-                    e,
-                    ((e, t) => {
-                      if (!e.startsWith("encrypted-") || !t) return e;
+                    value7,
+                    ((text2, value8) => {
+                      if (!text2.startsWith("encrypted-") || !value8)
+                        return text2;
                       try {
-                        return decryptPayload(e, t);
+                        return decryptPayload(text2, value8);
                       } catch (error) {
                         return null;
                       }
-                    })(t, decryptPassword),
+                    })(text, decryptPassword),
                   ]
-                : [e, t],
+                : [value7, text],
             ),
           );
         return getDefaultProviderSettings({
-          settingDefinitions: r,
-          settingsValues: p,
+          settingDefinitions: settingDefinitions,
+          settingsValues: value6,
         });
       },
-      [providerSettings, y, decryptPassword, m],
+      [providerSettings, value, decryptPassword, callback],
     ),
-    _ = React.useCallback((e) => y[e], [y]),
-    b = React.useCallback(
-      (e, t = {}) => {
-        let r = _(e);
-        if (!r) return null;
-        let i = g(e);
+    _ = React.useCallback((value2) => value[value2], [value]),
+    value9 = React.useCallback(
+      (value2, value3 = {}) => {
+        let value5 = _(value2);
+        if (!value5) return null;
+        let callback2Result = callback2(value2);
         return resolveProviderEndpoints({
-          providerInfo: r,
+          providerInfo: value5,
           settingValues: {
-            ...i,
-            ...t,
+            ...callback2Result,
+            ...value3,
           },
         });
       },
-      [_, g],
+      [_, callback2],
     ),
-    x = React.useCallback(
-      (e) => {
-        let t = y[e];
-        if (!t) return false;
-        let r = t.settingDefinitions || [],
-          i = g(e);
-        return r.every((e) => !e.required || !!i[e.name]);
+    callback3 = React.useCallback(
+      (value2) => {
+        let valueEntry = value[value2];
+        if (!valueEntry) return false;
+        let settingDefinitions = valueEntry.settingDefinitions || [],
+          callback2Result = callback2(value2);
+        return settingDefinitions.every(
+          (settingDefinition) =>
+            !settingDefinition.required ||
+            !!callback2Result[settingDefinition.name],
+        );
       },
-      [g, y],
+      [callback2, value],
     ),
-    T = React.useMemo(
-      () => h.some((e) => e.id !== CUSTOM_PROVIDER.id && x(e.id)),
-      [x, h],
+    value10 = React.useMemo(
+      () =>
+        items.some(
+          (item) => item.id !== CUSTOM_PROVIDER.id && callback3(item.id),
+        ),
+      [callback3, items],
     ),
-    S = React.useCallback(() => {
-      setProviderSettings((e = {}) => {
-        let t = {
-          ...e,
+    value11 = React.useCallback(() => {
+      setProviderSettings((previousProviderSettings = {}) => {
+        let result = {
+          ...previousProviderSettings,
         };
-        h.forEach((r) => {
-          let i = {
-              ...(e[r.id] || {}),
+        items.forEach((item) => {
+          let options = {
+              ...(previousProviderSettings[item.id] || {}),
             },
-            a = (r.settingDefinitions || [])
-              .filter((e) => "password" === e.type)
-              .map((e) => e.name);
-          if (a.length) {
-            a.forEach((e) => {
-              i[e] = "";
+            mapped = (item.settingDefinitions || [])
+              .filter((item2) => "password" === item2.type)
+              .map((item2) => item2.name);
+          if (mapped.length) {
+            mapped.forEach((item2) => {
+              options[item2] = "";
             });
-            t[r.id] = i;
+            result[item.id] = options;
           }
         });
-        return t;
+        return result;
       });
-      setUserProfiles((e) =>
-        e.map((e) => ({
-          ...e,
+      setUserProfiles((previousUserProfiles) =>
+        previousUserProfiles.map((previousUserProfile) => ({
+          ...previousUserProfile,
           providerSettings: null,
         })),
       );
-    }, [h, setProviderSettings, setUserProfiles]);
+    }, [items, setProviderSettings, setUserProfiles]);
   return {
-    providers: h,
+    providers: items,
     getProviderInfoByID: _,
-    getProviderSettingsByID: g,
-    checkProviderConfigured: x,
-    hasValidActiveProvider: T,
-    resetPasswordSettings: S,
-    getProviderWithSettingsByID: b,
-    isProviderOverriddenByProfile: v,
+    getProviderSettingsByID: callback2,
+    checkProviderConfigured: callback3,
+    hasValidActiveProvider: value10,
+    resetPasswordSettings: value11,
+    getProviderWithSettingsByID: value9,
+    isProviderOverriddenByProfile: value4,
   };
 };
 export { ProviderSettingsHook };

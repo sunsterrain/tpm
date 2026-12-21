@@ -12,13 +12,13 @@ export const readOVERRIDESYNCENDPOINT = () => {
       endpoint: "",
       canFallBack: false,
     };
-  let e =
+  let localStorage =
     (window.localStorage &&
       window.localStorage.getItem("__OVERRIDE_SYNC_ENDPOINT")) ||
     "";
-  if (e)
+  if (localStorage)
     return {
-      endpoint: e,
+      endpoint: localStorage,
       canFallBack: true,
     };
   if (SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_ENDPOINT)
@@ -26,11 +26,11 @@ export const readOVERRIDESYNCENDPOINT = () => {
       endpoint: SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_ENDPOINT,
       canFallBack: false,
     };
-  let t = (() => {
+  let value = (() => {
     if (ChatStorageSection2.f) return "";
-    let e = ((e) => {
+    let value2 = ((url) => {
       try {
-        let uRL = new URL(e);
+        let uRL = new URL(url);
         return "https:" === uRL.protocol || "http:" === uRL.protocol
           ? uRL.origin
           : null;
@@ -38,40 +38,41 @@ export const readOVERRIDESYNCENDPOINT = () => {
         return null;
       }
     })(SharedEnvironment.sharedEnv.NEXT_PUBLIC_DEDICATED_SYNC_ENDPOINT);
-    if (!e) return "";
-    let t = readCloudUserFromCookie("typingmindcloud_token");
-    if (!t) return "";
-    let r = ((e) => {
-      if (!e.orgID)
+    if (!value2) return "";
+    let cloudUserFromCookie = readCloudUserFromCookie("typingmindcloud_token");
+    if (!cloudUserFromCookie) return "";
+    let value3 = ((value4) => {
+      if (!value4.orgID)
         return window.location.origin === getIndividualAppUrl()
           ? clampPercent(
               SharedEnvironment.sharedEnv
                 .NEXT_PUBLIC_INDIVIDUAL_SYNC_ROLLOUT_PERCENT,
             )
           : 0;
-      let t = readCloudUserFromCookie("org_token");
-      return t && String(t.id) !== String(e.id)
+      let cloudUserFromCookie2 = readCloudUserFromCookie("org_token");
+      return cloudUserFromCookie2 &&
+        String(cloudUserFromCookie2.id) !== String(value4.id)
         ? 0
         : clampPercent(
             SharedEnvironment.sharedEnv.NEXT_PUBLIC_ORG_SYNC_ROLLOUT_PERCENT,
           );
-    })(t);
-    return r <= 0
+    })(cloudUserFromCookie);
+    return value3 <= 0
       ? ""
-      : ((e) => {
-            let t = "dedicated-sync:" + String(e),
-              r = 0x811c9dc5;
-            for (let e = 0; e < t.length; e++) {
-              r ^= t.charCodeAt(e);
-              r = Math.imul(r, 0x1000193);
+      : ((value4) => {
+            let text = "dedicated-sync:" + String(value4),
+              number = 0x811c9dc5;
+            for (let index = 0; index < text.length; index++) {
+              number ^= text.charCodeAt(index);
+              number = Math.imul(number, 0x1000193);
             }
-            return (r >>> 0) % 100;
-          })(t.id) < r
-        ? e
+            return (number >>> 0) % 100;
+          })(cloudUserFromCookie.id) < value3
+        ? value2
         : "";
   })();
   return {
-    endpoint: t,
-    canFallBack: !!t,
+    endpoint: value,
+    canFallBack: !!value,
   };
 };

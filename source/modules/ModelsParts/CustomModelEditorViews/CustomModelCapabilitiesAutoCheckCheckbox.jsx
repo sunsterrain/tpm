@@ -3,217 +3,222 @@ import { modelSectionHeadingClasses } from "../../Models.jsx";
 import { HelpCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
+import { Stack6 } from "../../components/layout/Stack.jsx";
+import { Row1, Row2, RowBetween } from "../../components/layout/Row.jsx";
 export function renderCustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,
   locked,
-  Z,
-  tD,
-  eR,
-  ez,
-  tu,
-  eB,
-  eW,
-  eT,
-  eD,
-  eP,
-  eE,
-  eL,
-  eU,
-  eK,
-  e_,
-  eY,
-  eF,
-  eH,
-  eV,
-  eJ,
-  eZ,
-  Q,
-  ti,
-  eg,
-  to,
-  tc,
+  Z: Z10,
+  tD: tD2,
+  eR: eR2,
+  ez: ez2,
+  tu: tu2,
+  eB: eB2,
+  eW: eW2,
+  eT: eT2,
+  eD: eD2,
+  eP: eP2,
+  eE: eE2,
+  eL: eL2,
+  eU: eU2,
+  eK: eK2,
+  e_: e_2,
+  eY: eY2,
+  eF: eF2,
+  eH: eH2,
+  eV: eV2,
+  eJ: eJ2,
+  eZ: eZ2,
+  Q: Q10,
+  ti: ti2,
+  eg: eg2,
+  to: to2,
+  tc: tc2,
 }) {
   return (
-    <div className="space-y-6">
+    <Stack6>
       <LabeledToggleSwitch
         data-element-id="custom-model-capabilities-auto-check-checkbox"
         enabled={enabled2}
-        setEnabled={(e) => setEnabled2(e)}
+        setEnabled={(enabled22) => setEnabled2(enabled22)}
         locked={locked}
-        label={Z({
+        label={Z10({
           id: "h4bebP",
         })}
-        description={Z({
+        description={Z10({
           id: "QNEYi_",
         })}
       />
-      <div className="space-y-6">
+      <Stack6>
         <div>
           <h4 className={modelSectionHeadingClasses}>
             <Trans id="PpZkda" />
           </h4>
           <div className="mt-3 space-y-3">
-            {tD({
+            {tD2({
               key: "systemMessageSupported",
-              enabled: eR,
-              setEnabled: ez,
-              label: Z({
+              enabled: eR2,
+              setEnabled: ez2,
+              label: Z10({
                 id: "0PIl7J",
               }),
-              description: Z({
+              description: Z10({
                 id: "gLOEtC",
               }),
-              checkValue: tu.result?.features?.systemMessageSupported,
+              checkValue: tu2.result?.features?.systemMessageSupported,
             })}
-            {tD({
+            {tD2({
               key: "streamOutputSupported",
-              enabled: eB,
-              setEnabled: eW,
-              label: Z({
+              enabled: eB2,
+              setEnabled: eW2,
+              label: Z10({
                 id: "BxntUw",
               }),
-              description: Z({
+              description: Z10({
                 id: "jdrKSV",
               }),
-              checkValue: tu.result?.features?.streamOutputSupported,
+              checkValue: tu2.result?.features?.streamOutputSupported,
             })}
-            {tD({
+            {tD2({
               key: "pluginSupported",
-              enabled: eT,
-              setEnabled: eD,
-              label: Z({
+              enabled: eT2,
+              setEnabled: eD2,
+              label: Z10({
                 id: "tPXGEg",
               }),
-              description: Z({
+              description: Z10({
                 id: "JU7IcQ",
               }),
-              checkValue: tu.result?.features?.pluginSupported,
+              checkValue: tu2.result?.features?.pluginSupported,
             })}
-            {tD({
+            {tD2({
               key: "visionSupported",
-              enabled: eP,
-              setEnabled: eE,
-              label: Z({
+              enabled: eP2,
+              setEnabled: eE2,
+              label: Z10({
                 id: "UfnV0Z",
               }),
-              description: Z({
+              description: Z10({
                 id: "oOoBur",
               }),
-              checkValue: tu.result?.features?.visionSupported,
+              checkValue: tu2.result?.features?.visionSupported,
             })}
-            {tD({
+            {tD2({
               key: "pdfSupported",
-              enabled: eL,
-              setEnabled: eU,
-              label: Z({
+              enabled: eL2,
+              setEnabled: eU2,
+              label: Z10({
                 id: "dFwe1M",
               }),
-              description: Z({
+              description: Z10({
                 id: "n3Q6KL",
               }),
-              checkValue: tu.result?.features?.pdfSupported,
+              checkValue: tu2.result?.features?.pdfSupported,
             })}
-            {tD({
+            {tD2({
               key: "externalImageURLSupported",
-              enabled: eK,
-              setEnabled: e_,
-              label: Z({
+              enabled: eK2,
+              setEnabled: e_2,
+              label: Z10({
                 id: "-CTlT4",
               }),
-              description: Z({
+              description: Z10({
                 id: "uNbXuf",
               }),
-              checkValue: tu.result?.features?.externalImageURLSupported,
+              checkValue: tu2.result?.features?.externalImageURLSupported,
             })}
-            {tD({
+            {tD2({
               key: "thinkingSupported",
-              enabled: eY,
-              setEnabled: eF,
-              label: Z({
+              enabled: eY2,
+              setEnabled: eF2,
+              label: Z10({
                 id: "UNtDNS",
               }),
-              description: Z({
+              description: Z10({
                 id: "RmQpTX",
               }),
-              checkValue: tu.result?.features?.thinkingSupported,
+              checkValue: tu2.result?.features?.thinkingSupported,
             })}
-            {tD({
+            {tD2({
               key: "promptCachingSupported",
-              enabled: eH,
-              setEnabled: eV,
-              label: Z({
+              enabled: eH2,
+              setEnabled: eV2,
+              label: Z10({
                 id: "VRXmOS",
               }),
-              description: Z({
+              description: Z10({
                 id: "7r867J",
               }),
-              checkValue: tu.result?.features?.promptCachingSupported,
+              checkValue: tu2.result?.features?.promptCachingSupported,
             })}
           </div>
         </div>
         <div className="pt-2">
-          <div className="flex items-center justify-between">
+          <RowBetween>
             <h4 className={modelSectionHeadingClasses}>
               <Trans id="auvYlS" />
             </h4>
-          </div>
+          </RowBetween>
           <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
             <Trans id="Gb8AS4" />
           </p>
           <div className="mt-3 space-y-3">
-            {providerToolDefinitions.map((e) =>
-              tD({
-                key: e.id,
-                enabled: eJ.includes(e.id),
+            {providerToolDefinitions.map((providerToolDefinition) =>
+              tD2({
+                key: providerToolDefinition.id,
+                enabled: eJ2.includes(providerToolDefinition.id),
                 setEnabled: () => {
-                  eZ((t) =>
-                    t.includes(e.id)
-                      ? t.filter((t) => t !== e.id)
-                      : [...t, e.id],
+                  eZ2((items) =>
+                    items.includes(providerToolDefinition.id)
+                      ? items.filter(
+                          (item) => item !== providerToolDefinition.id,
+                        )
+                      : [...items, providerToolDefinition.id],
                   );
                 },
-                label: e.name,
-                description: e.shortDescription,
-                checkValue: tu.result?.providerTools?.[e.id],
+                label: providerToolDefinition.name,
+                description: providerToolDefinition.shortDescription,
+                checkValue:
+                  tu2.result?.providerTools?.[providerToolDefinition.id],
               }),
             )}
           </div>
         </div>
         <div className="pt-2">
-          <div className="flex items-center gap-2">
+          <Row2>
             <h4 className={modelSectionHeadingClasses}>
               <Trans id="sl-bjT" />
             </h4>
-          </div>
+          </Row2>
           <div className="mt-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-            {Q.filter((e) => ti(eg).includes(e.id)).map((e) => (
-              <div className="flex items-center gap-1" key={e.id}>
-                {tD({
-                  key: e.id,
-                  enabled: to.includes(e.id),
+            {Q10.filter((item) => ti2(eg2).includes(item.id)).map((item) => (
+              <Row1 key={item.id}>
+                {tD2({
+                  key: item.id,
+                  enabled: to2.includes(item.id),
                   setEnabled: () => {
-                    tc((t) =>
-                      t.includes(e.id)
-                        ? t.filter((t) => t !== e.id)
-                        : [...t, e.id],
+                    tc2((items) =>
+                      items.includes(item.id)
+                        ? items.filter((item2) => item2 !== item.id)
+                        : [...items, item.id],
                     );
                   },
-                  label: e.title,
-                  checkValue: tu.result?.supportedParameters?.[e.id],
+                  label: item.title,
+                  checkValue: tu2.result?.supportedParameters?.[item.id],
                 })}
                 <span
                   data-tooltip-id="global"
-                  data-tooltip-content={e.description}
+                  data-tooltip-content={item.description}
                   data-tooltip-place="top"
                 >
                   <HelpCircleIcon className="text-gray-400" />
                 </span>
-              </div>
+              </Row1>
             ))}
           </div>
         </div>
-      </div>
-    </div>
+      </Stack6>
+    </Stack6>
   );
 }

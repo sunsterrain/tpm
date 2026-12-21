@@ -18,82 +18,91 @@ import * as React from "react";
 export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
   let { providers, getProviderSettingsByID, resetPasswordSettings } =
       ProviderSettingsHook(),
-    [r, l] = React.useState(""),
-    [o, d] = React.useState(""),
+    [value, setValue] = React.useState(""),
+    [text, setText] = React.useState(""),
     [userProfiles2] = useUserProfiles2([]),
-    u = React.useRef(),
-    m = React.useId(),
-    x = React.useMemo(
+    ref = React.useRef(),
+    value2 = React.useId(),
+    items = React.useMemo(
       () =>
-        providers.flatMap((e) => {
-          let t = e.settingDefinitions || [];
-          if (!t.length) return [];
-          let s = getProviderSettingsByID(e.id);
-          return s
-            ? t.filter((e) => "password" === e.type).map((e) => s[e.name] || "")
+        providers.flatMap((provider) => {
+          let settingDefinitions = provider.settingDefinitions || [];
+          if (!settingDefinitions.length) return [];
+          let providerSettingsByID = getProviderSettingsByID(provider.id);
+          return providerSettingsByID
+            ? settingDefinitions
+                .filter(
+                  (settingDefinition) => "password" === settingDefinition.type,
+                )
+                .map((item) => providerSettingsByID[item.name] || "")
             : [];
         }),
       [providers, getProviderSettingsByID],
     ),
-    p = React.useMemo(
+    items2 = React.useMemo(
       () =>
-        userProfiles2.flatMap((e) =>
-          e?.providerSettings
-            ? providers.flatMap((t) =>
-                (t.settingDefinitions || [])
-                  .filter((e) => "password" === e.type)
-                  .map((s) => e.providerSettings?.[t.id]?.[s.name] || ""),
+        userProfiles2.flatMap((item) =>
+          item?.providerSettings
+            ? providers.flatMap((provider) =>
+                (provider.settingDefinitions || [])
+                  .filter((item2) => "password" === item2.type)
+                  .map(
+                    (item2) =>
+                      item.providerSettings?.[provider.id]?.[item2.name] || "",
+                  ),
               )
             : [],
         ),
       [providers, userProfiles2],
     ),
-    b = React.useMemo(
+    value3 = React.useMemo(
       () =>
-        [...x, ...p].some(
-          (e) => "string" == typeof e && e.startsWith("encrypted-"),
+        [...items, ...items2].some(
+          (item) => "string" == typeof item && item.startsWith("encrypted-"),
         ),
-      [x, p],
+      [items, items2],
     );
   MountEffectHook(() => {
     setTimeout(() => {
-      b && setOpen(true);
+      value3 && setOpen(true);
     }, 500);
-  }, [b, setOpen]);
+  }, [value3, setOpen]);
   React.useEffect(() => {
     open &&
       setTimeout(() => {
-        u.current?.focus();
+        ref.current?.focus();
       }, 500);
   }, [open]);
-  let j = async () => {
+  let handleConfirmed = async () => {
       resetPasswordSettings();
       setTimeout(() => {
         window.location.reload();
       }, 500);
     },
-    v = async () => {
+    callback = async () => {
       try {
-        if (!r) return;
-        d("");
-        let e = false;
-        [...x, ...p]
-          .filter((e) => "string" == typeof e && e.startsWith("encrypted-"))
-          .forEach((t) => {
-            decryptPayload(t, r) && (e = true);
+        if (!value) return;
+        setText("");
+        let flag = false;
+        [...items, ...items2]
+          .filter(
+            (item) => "string" == typeof item && item.startsWith("encrypted-"),
+          )
+          .forEach((item) => {
+            decryptPayload(item, value) && (flag = true);
           });
-        if (e) {
-          setDecryptPassword(r);
+        if (flag) {
+          setDecryptPassword(value);
           setOpen(false);
         } else
-          d(
+          setText(
             i18n._({
               id: "jZxGf9",
             }),
           );
       } catch (error) {
         console.error(error);
-        d(
+        setText(
           i18n._({
             id: "jZxGf9",
           }),
@@ -109,13 +118,13 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
     >
       <form
         data-element-id="api-keys-decrypt-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          v();
+        onSubmit={(event) => {
+          event.preventDefault();
+          callback();
         }}
       >
         <h2
-          id={m}
+          id={value2}
           className="text-xl text-center font-semibold text-slate-900 dark:text-white"
         >
           <Trans id="f7sXvi" />
@@ -130,21 +139,21 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
             placeholder={i18n._({
               id: "f7sXvi",
             })}
-            value={r}
+            value={value}
             autoComplete="off"
-            aria-labelledby={m}
-            onChange={(e) => l(e.target.value)}
-            ref={u}
+            aria-labelledby={value2}
+            onChange={(event) => setValue(event.target.value)}
+            ref={ref}
           />
-          {o ? (
+          {text ? (
             <div role="alert" className={ERROR_NOTICE_CLASS}>
-              {o}
+              {text}
             </div>
           ) : null}
           <ThemedButton
             data-element-id="api-keys-decrypt-unlock-button"
             type="submit"
-            disabled={!r}
+            disabled={!value}
             className="w-full"
           >
             <LockIcon className="w-4 h-4" />
@@ -158,7 +167,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           <div className="flex justify-center">
             <ConfirmationButton
               data-element-id="api-keys-decrypt-reset-button"
-              onConfirmed={j}
+              onConfirmed={handleConfirmed}
               className={DANGER_BUTTON_CLASS}
               confirmText={() => (
                 <span>

@@ -2,51 +2,52 @@ import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { a_ } from "../ChatPage.jsx";
+import { genericErrorMessage } from "../ChatPage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { OrgLoginForceReloginHelpButton } from "../components/buttons/OrgLoginForceReloginHelpButton.jsx";
 export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
-  let { _: t } = useLingui(),
-    [s, a] = React.useState(false),
-    [n, i] = React.useState(null),
-    [r, l] = React.useState([]),
-    [o, d] = React.useState(false);
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [items, setItems] = React.useState([]),
+    [isChecked, setIsChecked] = React.useState(false);
   React.useEffect(() => {
-    c();
+    callback();
   }, []);
-  let c = async () => {
-    a(true);
-    i("");
+  let callback = async () => {
+    setFlag(true);
+    setState("");
     try {
-      let e = await fetch("/api/hosted/public-sso-connections", {
+      let response = await fetch("/api/hosted/public-sso-connections", {
         headers: {
           "Content-Type": "application/json",
         },
         method: "GET",
       });
-      if (e.status >= 400) {
-        let t = await e.json();
-        i(t.userMessage || a_);
-        a(false);
+      if (response.status >= 400) {
+        let data = await response.json();
+        setState(data.userMessage || genericErrorMessage);
+        setFlag(false);
         return;
       }
-      if (!e.ok) {
-        i(a_);
-        a(false);
+      if (!response.ok) {
+        setState(genericErrorMessage);
+        setFlag(false);
         return;
       }
-      let t = await e.json();
-      l(t.connections);
+      let data2 = await response.json();
+      setItems(data2.connections);
     } catch (error) {
-      i(a_);
+      setState(genericErrorMessage);
       console.error(error);
     }
-    a(false);
+    setFlag(false);
   };
   return (
     <div>
       <div className="max-w-3xl mx-auto">
-        {s ? (
+        {flag ? (
           <div className=" flex items-center justify-center p-4">
             <LoadingSpinner />
           </div>
@@ -55,58 +56,56 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
             <div className="text-sm font-semibold">
               <Trans id="AYyOBa" />
             </div>
-            {r?.length > 0 ? (
+            {items?.length > 0 ? (
               <div className="max-w-md mx-auto space-y-4">
-                {r.map((e) => (
+                {items.map((item) => (
                   <ThemedButton
                     data-element-id="org-login-sso-connection-button"
-                    data-element-key={e.clientID}
+                    data-element-key={item.clientID}
                     as="a"
                     className="!h-11 w-full !text-sm"
                     theme="outline"
                     href={
                       "/api/hosted/sso-login?clientID=" +
-                      e.clientID +
+                      item.clientID +
                       "&redirect_uri=" +
                       encodeURIComponent(window.location.pathname) +
-                      (o ? "&relogin=true" : "")
+                      (isChecked ? "&relogin=true" : "")
                     }
-                    onClick={(e) => {
-                      e.target.innerText = t({
+                    onClick={(event) => {
+                      event.target.innerText = _({
                         id: "Z3FXyt",
                       });
                     }}
-                    key={e.clientID}
+                    key={item.clientID}
                   >
-                    {e.name}
+                    {item.name}
                   </ThemedButton>
                 ))}
                 <div className="my-2 flex items-center justify-center gap-1.5">
                   <LabeledCheckbox
                     data-element-id="org-login-force-relogin-checkbox"
-                    checked={o}
-                    onChange={(e) => d(e.target.checked)}
-                    label={t({
+                    checked={isChecked}
+                    onChange={(event) => setIsChecked(event.target.checked)}
+                    label={_({
                       id: "WsEnIq",
                     })}
                     labelClassName="text-sm"
                     containerClassName="cursor-pointer"
                   />
-                  <button
-                    data-element-id="org-login-force-relogin-help-button"
+                  <OrgLoginForceReloginHelpButton
                     type="button"
-                    aria-label={t({
+                    aria-label={_({
                       id: "SIJ3KY",
                     })}
                     data-tooltip-id="global"
-                    data-tooltip-content={t({
+                    data-tooltip-content={_({
                       id: "Aq7VYs",
                     })}
                     data-tooltip-place="top"
-                    className="shrink-0 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300"
                   >
                     <InfoCircleIcon className="h-4 w-4" />
-                  </button>
+                  </OrgLoginForceReloginHelpButton>
                 </div>
               </div>
             ) : (
@@ -116,7 +115,7 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
             )}
           </div>
         )}
-        {n ? <div className="text-red-500 text-center">{n}</div> : null}
+        {state ? <div className="text-red-500 text-center">{state}</div> : null}
       </div>
     </div>
   );

@@ -15,6 +15,9 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { SearchInput } from "../components/forms/SearchInput.jsx";
+import { ChatMinimapContent } from "../components/layout/ChatMinimapContent.jsx";
+import { ChatMinimapMessageButton } from "../components/buttons/ChatMinimapMessageButton.jsx";
 export function ChatMinimap({
   chatTitle,
   messages,
@@ -26,78 +29,86 @@ export function ChatMinimap({
 }) {
   let { getModelInfo } = InstalledModelsHook(),
     divRef = React.useRef(null),
-    d = React.useRef(onClose),
-    [c, u] = React.useState(""),
-    m = DebouncedValueHook(c, 300, "");
+    ref = React.useRef(onClose),
+    [value, setValue] = React.useState(""),
+    text = DebouncedValueHook(value, 300, "");
   React.useEffect(() => {
-    d.current = onClose;
+    ref.current = onClose;
   }, [onClose]);
-  let x = React.useMemo(() => {
-    let e = (e) =>
-      ("tm_multi_responses" === e.type
+  let items = React.useMemo(() => {
+    let callback = (value2) =>
+      ("tm_multi_responses" === value2.type
         ? getMessageText(
-            e.responses.find(
-              (t) => t.id === (e.primaryResponseID || e.responses[0]?.id),
+            value2.responses.find(
+              (response) =>
+                response.id ===
+                (value2.primaryResponseID || value2.responses[0]?.id),
             )?.messages?.[0]?.content,
           )
-        : getMessageText(e.content)) || "";
+        : getMessageText(value2.content)) || "";
     return messages
       .filter(
-        (t) =>
-          !!t.role &&
-          "tool" !== t.role &&
-          !t.tool_calls &&
-          "character-welcome-message" !== t.type &&
-          "training-message" !== t.type &&
-          (!m || e(t)?.toLowerCase().includes(m.toLowerCase())),
+        (message) =>
+          !!message.role &&
+          "tool" !== message.role &&
+          !message.tool_calls &&
+          "character-welcome-message" !== message.type &&
+          "training-message" !== message.type &&
+          (!text ||
+            callback(message)?.toLowerCase().includes(text.toLowerCase())),
       )
-      .map((t) => {
-        let s,
-          a = e(t);
-        if (m) {
-          let e = Math.max(0, a.toLowerCase().indexOf(m.toLowerCase()) - 20),
-            t = Math.max(e + 50, e + m.length + 20);
-          s =
-            (e > 0 ? "... " : "") +
-            a.slice(e, t) +
-            (t < a.length ? " ..." : "");
-        } else s = a.length > 50 ? a.slice(0, 50) + "..." : a;
+      .map((item) => {
+        let amount,
+          text2 = callback(item);
+        if (text) {
+          let value2 = Math.max(
+              0,
+              text2.toLowerCase().indexOf(text.toLowerCase()) - 20,
+            ),
+            value3 = Math.max(value2 + 50, value2 + text.length + 20);
+          amount =
+            (value2 > 0 ? "... " : "") +
+            text2.slice(value2, value3) +
+            (value3 < text2.length ? " ..." : "");
+        } else amount = text2.length > 50 ? text2.slice(0, 50) + "..." : text2;
         return {
-          ...t,
-          content: s,
-          highlightedContent: ((e, t) => {
-            if (!t) return e || "";
-            let s = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            return e
-              .split(RegExp(`(${s})`, "gi"))
-              .map((e, s) =>
-                e.toLowerCase() === t.toLowerCase() ? (
-                  <mark key={s}>{e}</mark>
+          ...item,
+          content: amount,
+          highlightedContent: ((text3, text4) => {
+            if (!text4) return text3 || "";
+            let replaced = text4.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return text3
+              .split(RegExp(`(${replaced})`, "gi"))
+              .map((item2, index) =>
+                item2.toLowerCase() === text4.toLowerCase() ? (
+                  <mark key={index}>{item2}</mark>
                 ) : (
-                  <span key={s}>{e}</span>
+                  <span key={index}>{item2}</span>
                 ),
               );
-          })(s, m),
+          })(amount, text),
         };
       });
-  }, [messages, m]);
+  }, [messages, text]);
   React.useEffect(() => {
-    let e = (e) => {
-      (buttonRef.current && buttonRef.current.contains(e.target)) ||
-        (divRef.current && !divRef.current.contains(e.target) && d.current());
+    let handleMousedown = (event) => {
+      (buttonRef.current && buttonRef.current.contains(event.target)) ||
+        (divRef.current &&
+          !divRef.current.contains(event.target) &&
+          ref.current());
     };
-    document.addEventListener("mousedown", e);
+    document.addEventListener("mousedown", handleMousedown);
     return () => {
-      document.removeEventListener("mousedown", e);
+      document.removeEventListener("mousedown", handleMousedown);
     };
   }, [buttonRef]);
   React.useEffect(() => {
-    let e = (e) => {
-      "Escape" === e.key && d.current();
+    let handleKeydown = (event) => {
+      "Escape" === event.key && ref.current();
     };
-    document.addEventListener("keydown", e);
+    document.addEventListener("keydown", handleKeydown);
     return () => {
-      document.removeEventListener("keydown", e);
+      document.removeEventListener("keydown", handleKeydown);
     };
   }, []);
   return (
@@ -113,57 +124,51 @@ export function ChatMinimap({
           />
         </div>
         <div className="px-2 py-1">
-          <input
-            data-element-id="search-input"
-            className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-2 py-2 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 dark:bg-zinc-800 text-base md:text-sm"
+          <SearchInput
             type="search"
             placeholder={i18n._({
               id: "BWF1kC",
             })}
-            value={c}
-            onChange={(e) => u(e.target.value)}
-            onKeyDownCapture={(e) => {
-              if ("Escape" === e.key) {
-                if (c) {
-                  u("");
-                  e.stopPropagation();
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            onKeyDownCapture={(event) => {
+              if ("Escape" === event.key) {
+                if (value) {
+                  setValue("");
+                  event.stopPropagation();
                 } else onClose();
               }
             }}
             autoFocus={true}
           />
         </div>
-        <div
-          data-element-id="chat-minimap-content"
-          className="py-1 -mb-1 overflow-auto custom-scrollbar"
+        <ChatMinimapContent
           style={{
             maxHeight: "400px",
           }}
         >
-          {0 === x.length ? (
+          {0 === items.length ? (
             <div className="text-center text-slate-500 dark:text-slate-400 px-4 pb-4 pt-1 italic text-sm">
               <Trans id="NaaEPI" />{" "}
             </div>
           ) : (
-            x.map((e) => (
+            items.map((item) => (
               <LazyRenderContainer
-                disabled={x.length < 100}
+                disabled={items.length < 100}
                 minHeight={56}
-                key={e.uuid}
+                key={item.uuid}
               >
-                <button
-                  data-element-id="chat-minimap-message-button"
-                  data-element-key={e.uuid}
-                  className="text-slate-700 dark:text-slate-100 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25 rounded-[10px] gap-x-2 w-full text-start flex items-center p-2 text-sm cursor-pointer truncate"
+                <ChatMinimapMessageButton
+                  data-element-key={item.uuid}
                   onClick={() => {
-                    onMessageSelected(e.uuid);
+                    onMessageSelected(item.uuid);
                     window.matchMedia("(max-width: 640px)").matches &&
                       onClose();
                   }}
                   type="button"
                 >
                   <div className="flex items-center justify-center rounded-full overflow-hidden shrink-0 w-6 h-6 bg-slate-200 text-slate-500">
-                    {"user" === e.role ? (
+                    {"user" === item.role ? (
                       userProfilePicURL ? (
                         <img
                           className="w-6 h-6 user-avatar object-cover error-fallback-slate"
@@ -182,36 +187,37 @@ export function ChatMinimap({
                     ) : (
                       <ModelAndProviderIcons
                         size="size6"
-                        model={e.model}
+                        model={item.model}
                         defaultURL={
-                          getModelInfo(e.model)?.iconUrl || DEFAULT_FAVICON_URL
+                          getModelInfo(item.model)?.iconUrl ||
+                          DEFAULT_FAVICON_URL
                         }
                       />
                     )}
                   </div>
                   <p className="min-w-0 truncate grow">
-                    {e.highlightedContent}
+                    {item.highlightedContent}
                   </p>
-                  {e.updatedAt || e.createdAt ? (
+                  {item.updatedAt || item.createdAt ? (
                     <span
                       className="shrink-0 text-xs self-stretch flex items-center justify-center"
                       data-tooltip-id="global"
                       data-tooltip-content={formatLocalizedDate(
-                        new Date(e.updatedAt || e.createdAt),
+                        new Date(item.updatedAt || item.createdAt),
                         "dd MMM yyyy, HH:mm:ss",
                       )}
                     >
                       {formatLocalizedDate(
-                        new Date(e.updatedAt || e.createdAt),
+                        new Date(item.updatedAt || item.createdAt),
                         "HH:mm",
                       )}
                     </span>
                   ) : null}
-                </button>
+                </ChatMinimapMessageButton>
               </LazyRenderContainer>
             ))
           )}
-        </div>
+        </ChatMinimapContent>
       </div>
     </div>
   );

@@ -6,12 +6,12 @@ import * as React from "react";
 import { LocalState } from "../LocalState.jsx";
 import { v5 } from "uuid";
 import { tryParseJson } from "../ChatUtilities.jsx";
-let d = (0, React.createContext)(),
+let value = (0, React.createContext)(),
   useSavedMCPConnectorDetails = LocalState("useSavedMCPConnectorDetails"),
   useSavedMCPServersJSON = LocalState("useSavedMCPServersJSON");
 class McpConnectorClientNotInitializedError extends Error {
-  constructor(e) {
-    super(e);
+  constructor(value2) {
+    super(value2);
     this.name = "MCPConnectorClientNotInitializedError";
   }
 }
@@ -19,11 +19,11 @@ function McpConnectorProvider({ children }) {
   let [savedMCPConnectorDetails, setSavedMCPConnectorDetails] =
       useSavedMCPConnectorDetails(),
     [savedMCPServersJSON, setSavedMCPServersJSON] = useSavedMCPServersJSON(""),
-    [g, y] = React.useState([]);
+    [items, setItems] = React.useState([]);
   MountEffectHook(() => {
     _();
   });
-  let x = React.useCallback(
+  let callback = React.useCallback(
       () =>
         savedMCPConnectorDetails
           ? new McpConnectorClient({
@@ -33,55 +33,66 @@ function McpConnectorProvider({ children }) {
           : null,
       [savedMCPConnectorDetails],
     ),
-    b = async (e) => {
-      if (e || savedMCPServersJSON)
-        return await x().startServers(JSON.parse(e || savedMCPServersJSON));
+    helper = async (value2) => {
+      if (value2 || savedMCPServersJSON)
+        return await callback().startServers(
+          JSON.parse(value2 || savedMCPServersJSON),
+        );
     },
-    w = React.useCallback(async () => await x().getServers(), [x]),
-    v = React.useCallback(async (e) => await x().stopServer(e), [x]),
-    j = React.useCallback(
-      async (e, t) => {
-        let a = x();
-        if (!a)
+    callback2 = React.useCallback(
+      async () => await callback().getServers(),
+      [callback],
+    ),
+    value3 = React.useCallback(
+      async (value2) => await callback().stopServer(value2),
+      [callback],
+    ),
+    value4 = React.useCallback(
+      async (value2, value5) => {
+        let callbackResult = callback();
+        if (!callbackResult)
           throw new McpConnectorClientNotInitializedError(
             i18n._({
               id: "X6Z49I",
             }),
           );
-        return await a.fetch(e, t);
+        return await callbackResult.fetch(value2, value5);
       },
-      [x],
+      [callback],
     ),
-    k = async ({ serverID, name, params } = {}) =>
-      await x().callTool({
+    helper2 = async ({ serverID, name, params } = {}) =>
+      await callback().callTool({
         serverID,
         name,
         params,
       }),
-    N = async (e) =>
-      await x().getTools({
-        serverID: e,
+    helper3 = async (value2) =>
+      await callback().getTools({
+        serverID: value2,
       }),
     _ = React.useCallback(async () => {
       if (!savedMCPConnectorDetails) return [];
-      y(await w());
-    }, [w, savedMCPConnectorDetails]),
-    E = React.useCallback(async () => await x()?.ping(), [x]),
-    A = React.useMemo(
+      setItems(await callback2());
+    }, [callback2, savedMCPConnectorDetails]),
+    value6 = React.useCallback(
+      async () => await callback()?.ping(),
+      [callback],
+    ),
+    record = React.useMemo(
       () => tryParseJson(savedMCPServersJSON)?.mcpServers || {},
       [savedMCPServersJSON],
     ),
-    S = React.useMemo(
+    value7 = React.useMemo(
       () =>
-        Object.keys(A)
+        Object.keys(record)
           .sort()
-          .map((e) => {
-            let t = v5(e, "c06bebc2-234b-4987-9abc-914d9a042cbb"),
-              r = {
+          .map((item) => {
+            let value2 = v5(item, "c06bebc2-234b-4987-9abc-914d9a042cbb"),
+              options = {
                 implementationType: "mcp",
                 outputType: "respond_to_ai",
                 mcpDetails: {
-                  staticServerID: e,
+                  staticServerID: item,
                   generated: true,
                   connector: savedMCPConnectorDetails
                     ? {
@@ -89,50 +100,50 @@ function McpConnectorProvider({ children }) {
                         authToken: savedMCPConnectorDetails.token,
                       }
                     : null,
-                  serverConfig: A[e],
+                  serverConfig: record[item],
                 },
               };
             return {
-              id: t,
-              uuid: t,
-              title: e,
+              id: value2,
+              uuid: value2,
+              title: item,
               pluginFunctions: [
                 {
                   id: "LEGACY_DEFAULT_FUNCTION",
-                  name: e,
-                  ...r,
+                  name: item,
+                  ...options,
                 },
               ],
               pluginType: "PLUGIN_TYPE_MCP",
-              ...r,
+              ...options,
             };
           }),
-      [A, savedMCPConnectorDetails],
+      [record, savedMCPConnectorDetails],
     );
   return (
-    <d.Provider
+    <value.Provider
       value={{
         savedMCPConnectorDetails,
         setSavedMCPConnectorDetails,
-        mcpAsPlugins: S,
+        mcpAsPlugins: value7,
         savedMCPConnectorDetails,
-        callMCPTool: k,
-        getToolsByServer: N,
+        callMCPTool: helper2,
+        getToolsByServer: helper3,
         savedMCPServersJSON,
         setSavedMCPServersJSON,
-        startServers: b,
+        startServers: helper,
         loadServers: _,
-        mcpServers: g,
-        stopServer: v,
-        mcpConnectFetch: j,
-        getReadyStatus: E,
+        mcpServers: items,
+        stopServer: value3,
+        mcpConnectFetch: value4,
+        getReadyStatus: value6,
       }}
     >
       {children}
-    </d.Provider>
+    </value.Provider>
   );
 }
-const useMcpConnector = () => React.useContext(d);
+const useMcpConnector = () => React.useContext(value);
 export {
   McpConnectorProvider,
   useMcpConnector,

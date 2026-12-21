@@ -4,7 +4,7 @@ import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import * as React from "react";
-import { im } from "../ChatPage.jsx";
+import { messageFWsBTs3 } from "../ChatPage.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { readFileAsDataURL } from "../attachments/AttachmentContentBuilders.jsx";
 import { getBlobAsDataURL } from "../ChatStorage.jsx";
@@ -16,6 +16,13 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import JsCookieJsCookie from "js-cookie";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Stack3, Stack4 } from "../components/layout/Stack.jsx";
+import { ShareArtifactNameInput } from "../components/forms/ShareArtifactNameInput.jsx";
+import { ShareArtifactDescriptionTextarea } from "../components/forms/ShareArtifactDescriptionTextarea.jsx";
+import { ShareArtifactLinkInput } from "../components/forms/ShareArtifactLinkInput.jsx";
+import { ShareArtifactManageSharedLinksButton } from "../components/buttons/ShareArtifactManageSharedLinksButton.jsx";
+import { ShareArtifactError } from "../components/layout/ShareArtifactError.jsx";
+import { ShareArtifactErrorManageSharedLinksButton } from "../components/buttons/ShareArtifactErrorManageSharedLinksButton.jsx";
 export function ShareArtifact({
   source,
   inputParams,
@@ -23,70 +30,70 @@ export function ShareArtifact({
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  let [i, r] = React.useState(false),
-    [l, o] = React.useState(""),
-    [d, c] = React.useState(""),
-    [u, m] = React.useState(false),
+  let [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
+    [text2, setText2] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
     { i18n } = useLingui(),
-    p = useChatRuntimeContext(),
+    chatRuntimeContext = useChatRuntimeContext(),
     { attachmentRegistry } = useAttachmentViewer(),
-    [j, v] = React.useState(""),
-    [w, y] = React.useState(false),
-    [k, N] = React.useState(
+    [value, setValue] = React.useState(""),
+    [flag3, setFlag3] = React.useState(false),
+    [value2, setValue2] = React.useState(
       title2 ||
         CoreI18n._({
           id: "xdkqLV",
         }),
     ),
-    [C, _] = React.useState(""),
-    O = !p.userCanUse?.("share"),
-    S = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT),
-    L = () => {
-      navigator.clipboard?.writeText(j);
-      y(true);
-      setTimeout(() => y(false), 2e3);
+    [value3, setValue3] = React.useState(""),
+    isMissing = !chatRuntimeContext.userCanUse?.("share"),
+    handleClick = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT),
+    handleClick2 = () => {
+      navigator.clipboard?.writeText(value);
+      setFlag3(true);
+      setTimeout(() => setFlag3(false), 2e3);
     },
-    M = async () => {
-      r(true);
-      o("");
-      m(false);
-      c("");
+    handleClick3 = async () => {
+      setFlag(true);
+      setText("");
+      setFlag2(false);
+      setText2("");
       try {
-        let a = {};
-        for (let t of extractAttachmentRefIds(source)) {
-          let e,
-            s = attachmentRegistry[t],
-            n = {
-              name: s?.metadata?.name,
-              type: s?.metadata?.type,
-              size: s?.metadata?.size,
+        let options = {};
+        for (let item of extractAttachmentRefIds(source)) {
+          let options2,
+            attachmentRegistryEntry = attachmentRegistry[item],
+            options3 = {
+              name: attachmentRegistryEntry?.metadata?.name,
+              type: attachmentRegistryEntry?.metadata?.type,
+              size: attachmentRegistryEntry?.metadata?.size,
             };
-          if (s?.sync?.url) {
-            let uRL = new URL(s.sync.url);
+          if (attachmentRegistryEntry?.sync?.url) {
+            let uRL = new URL(attachmentRegistryEntry.sync.url);
             uRL.searchParams.delete("presign_token");
-            e = {
-              blobID: s.sync.blobID,
+            options2 = {
+              blobID: attachmentRegistryEntry.sync.blobID,
               url: uRL.toString(),
             };
           } else {
-            n.base64 = s?.metadata?.base64;
-            !n.base64 &&
-              s?.metadata?.localBlobID &&
-              (n.base64 = await getBlobAsDataURL(s.metadata.localBlobID).catch(
-                (e) => {
-                  console.error("Failed to read artifact attachment", e);
-                  return null;
-                },
-              ));
-            n.base64 ||
-              "string" != typeof s?.text ||
-              (n.base64 = await readFileAsDataURL(
-                new Blob([s.text], {
-                  type: n.type || "text/plain",
+            options3.base64 = attachmentRegistryEntry?.metadata?.base64;
+            !options3.base64 &&
+              attachmentRegistryEntry?.metadata?.localBlobID &&
+              (options3.base64 = await getBlobAsDataURL(
+                attachmentRegistryEntry.metadata.localBlobID,
+              ).catch((error) => {
+                console.error("Failed to read artifact attachment", error);
+                return null;
+              }));
+            options3.base64 ||
+              "string" != typeof attachmentRegistryEntry?.text ||
+              (options3.base64 = await readFileAsDataURL(
+                new Blob([attachmentRegistryEntry.text], {
+                  type: options3.type || "text/plain",
                 }),
               ));
-            if (!n.base64) {
-              c(
+            if (!options3.base64) {
+              setText2(
                 CoreI18n._({
                   id: "DmQp1t",
                 }),
@@ -94,23 +101,23 @@ export function ShareArtifact({
               continue;
             }
           }
-          a[t] = {
-            id: t,
-            type: s.type,
-            metadata: n,
-            sync: e,
+          options[item] = {
+            id: item,
+            type: attachmentRegistryEntry.type,
+            metadata: options3,
+            sync: options2,
           };
         }
-        let n = await fetch(
-          getApiOrigin(p.serverHostConfig?.orgURL) +
+        let response = await fetch(
+          getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
             "/api/cloud/shared_artifacts",
           {
             body: JSON.stringify({
               source,
-              attachmentRegistry: a,
+              attachmentRegistry: options,
               inputParams,
-              title: k.trim() || title2 || "Artifact",
-              description: C.trim(),
+              title: value2.trim() || title2 || "Artifact",
+              description: value3.trim(),
             }),
             headers: {
               "Content-Type": "application/json",
@@ -120,151 +127,148 @@ export function ShareArtifact({
             method: "POST",
           },
         );
-        if (413 === n.status)
-          return void o(
+        if (413 === response.status)
+          return void setText(
             CoreI18n._({
               id: "lt25TS",
             }),
           );
-        if (n.status >= 400) {
-          let e = await n.json(),
-            t = Number(e.maxShares);
-          if ("artifact_share_daily_limit" === e.error && t > 0)
-            return void o(
+        if (response.status >= 400) {
+          let data = await response.json(),
+            NumberResult = Number(data.maxShares);
+          if ("artifact_share_daily_limit" === data.error && NumberResult > 0)
+            return void setText(
               CoreI18n._({
                 id: "Uf_P20",
                 values: {
-                  maxShares: t,
+                  maxShares: NumberResult,
                 },
               }),
             );
-          if ("artifact_share_public_daily_limit" === e.error)
-            return void o(
+          if ("artifact_share_public_daily_limit" === data.error)
+            return void setText(
               CoreI18n._({
                 id: "g-1v0t",
               }),
             );
-          if ("artifact_share_public_storage_full" === e.error)
-            return void o(
+          if ("artifact_share_public_storage_full" === data.error)
+            return void setText(
               CoreI18n._({
                 id: "4zrChG",
               }),
             );
-          if ("artifact_share_busy" === e.error)
-            return void o(
+          if ("artifact_share_busy" === data.error)
+            return void setText(
               CoreI18n._({
                 id: "O8BEhj",
               }),
             );
-          "artifact_storage_limit" === e.error && m(true);
-          let s = Number(e.maxBytes);
-          if ("artifact_storage_limit" === e.error && s > 0) {
-            let e = formatBytes(s);
-            o(
+          "artifact_storage_limit" === data.error && setFlag2(true);
+          let NumberResult2 = Number(data.maxBytes);
+          if ("artifact_storage_limit" === data.error && NumberResult2 > 0) {
+            let formatBytesResult = formatBytes(NumberResult2);
+            setText(
               CoreI18n._({
                 id: "9Y8dnm",
                 values: {
-                  storageLimit: e,
+                  storageLimit: formatBytesResult,
                 },
               }),
             );
             return;
           }
-          o(e.userMessage || i18n._(im));
+          setText(data.userMessage || i18n._(messageFWsBTs3));
           return;
         }
-        if (!n.ok) return void o(i18n._(im));
-        let i = await n.json(),
-          r = getApiOrigin(p.serverHostConfig?.orgURL) + "/artifacts/" + i.id;
-        v(r);
+        if (!response.ok) return void setText(i18n._(messageFWsBTs3));
+        let data2 = await response.json(),
+          value4 =
+            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+            "/artifacts/" +
+            data2.id;
+        setValue(value4);
       } catch (error) {
-        o(i18n._(im));
+        setText(i18n._(messageFWsBTs3));
         console.error(error);
       } finally {
-        r(false);
+        setFlag(false);
       }
     };
   return (
-    <div className="space-y-4">
+    <Stack4>
       <div>
         <h2 className="flex items-center gap-2 text-lg font-semibold">
           <Trans id="P11XmC" />
-          {d ? (
+          {text2 ? (
             <WarningTriangleIcon
               role="img"
               tabIndex={0}
-              aria-label={d}
+              aria-label={text2}
               data-tooltip-id="global"
-              data-tooltip-content={d}
+              data-tooltip-content={text2}
               className="w-4 h-4 shrink-0 cursor-help text-amber-700 dark:text-amber-400"
             />
           ) : null}
         </h2>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {j ? <Trans id="zSQM3H" /> : <Trans id="aoLbaE" />}
+          {value ? <Trans id="zSQM3H" /> : <Trans id="aoLbaE" />}
         </p>
       </div>
-      {O ? <FeatureUpgradeNotice /> : null}
-      {j ? null : (
-        <div className="space-y-3">
+      {isMissing ? <FeatureUpgradeNotice /> : null}
+      {value ? null : (
+        <Stack3>
           <div>
             <label className="mb-1.5 block text-sm font-medium">
               <Trans id="6YtxFj" />
             </label>
-            <input
-              data-element-id="share-artifact-name-input"
+            <ShareArtifactNameInput
               type="text"
-              value={k}
-              onChange={(e) => N(e.target.value)}
+              value={value2}
+              onChange={(event) => setValue2(event.target.value)}
               maxLength={120}
-              disabled={i || O}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800"
+              disabled={flag || isMissing}
             />
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium">
               <Trans id="Nu4oKW" />
             </label>
-            <textarea
-              data-element-id="share-artifact-description-textarea"
-              value={C}
-              onChange={(e) => _(e.target.value)}
+            <ShareArtifactDescriptionTextarea
+              value={value3}
+              onChange={(event) => setValue3(event.target.value)}
               maxLength={500}
               rows={3}
-              disabled={i || O}
+              disabled={flag || isMissing}
               placeholder={CoreI18n._({
                 id: "IsDQOH",
               })}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 resize-y"
             />
           </div>
-        </div>
+        </Stack3>
       )}
-      {j ? (
-        <div className="space-y-4">
+      {value ? (
+        <Stack4>
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-sm font-medium">
                 <Trans id="UmPgGd" />
               </label>
-              {w ? (
+              {flag3 ? (
                 <span className="text-xs text-green-600 dark:text-green-400">
                   <Trans id="6V3Ea3" />
                 </span>
               ) : null}
             </div>
             <div className="flex gap-2">
-              <input
-                data-element-id="share-artifact-link-input"
-                onClick={L}
-                className="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 cursor-pointer"
-                value={j}
+              <ShareArtifactLinkInput
+                onClick={handleClick2}
+                value={value}
                 readOnly={true}
               />
               <ThemedButton
                 data-element-id="share-artifact-copy-button"
                 className="shrink-0 h-10"
-                onClick={L}
+                onClick={handleClick2}
               >
                 <CopyIcon className="w-4 h-4" width="16px" height="16px" />
                 <span>
@@ -279,32 +283,30 @@ export function ShareArtifact({
                 id="n6LZjg"
                 components={{
                   0: (
-                    <button
-                      data-element-id="share-artifact-manage-shared-links-button"
+                    <ShareArtifactManageSharedLinksButton
                       type="button"
-                      onClick={S}
-                      className="font-semibold text-blue-500 hover:underline"
+                      onClick={handleClick}
                     />
                   ),
                 }}
               />
             </p>
           ) : null}
-        </div>
+        </Stack4>
       ) : (
         <ThemedButton
           data-element-id="share-artifact-create-link-button"
           className="w-full"
-          disabled={i || O}
-          onClick={M}
+          disabled={flag || isMissing}
+          onClick={handleClick3}
         >
-          {i ? (
+          {flag ? (
             <LoadingSpinner />
           ) : (
             <LinkIcon className="w-4 h-4" width="16px" height="16px" />
           )}
           <span>
-            {i
+            {flag
               ? CoreI18n._({
                   id: "EFE1f0",
                 })
@@ -314,28 +316,22 @@ export function ShareArtifact({
           </span>
         </ThemedButton>
       )}
-      {l ? (
-        <div
-          role="alert"
-          data-element-id="share-artifact-error"
-          className="text-sm font-medium text-red-600 dark:text-red-400"
-        >
-          {l}
-          {u && showManageSharedLinks ? (
+      {text ? (
+        <ShareArtifactError role="alert">
+          {text}
+          {flag2 && showManageSharedLinks ? (
             <ReactJsxRuntime.Fragment>
               {" "}
-              <button
+              <ShareArtifactErrorManageSharedLinksButton
                 type="button"
-                data-element-id="share-artifact-error-manage-shared-links-button"
-                onClick={S}
-                className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                onClick={handleClick}
               >
                 <Trans id="2Q43sq" />
-              </button>
+              </ShareArtifactErrorManageSharedLinksButton>
             </ReactJsxRuntime.Fragment>
           ) : null}
-        </div>
+        </ShareArtifactError>
       ) : null}
-    </div>
+    </Stack4>
   );
 }

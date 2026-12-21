@@ -1,41 +1,51 @@
 import * as React from "react";
 import "react/jsx-runtime";
-function ScreenWakeLockAndIcon(e) {
+function ScreenWakeLockAndIcon(props) {
   React.useEffect(() => {
-    if (!e || !navigator.wakeLock) return;
-    let t = true,
-      n = false,
-      s = null,
-      a = async () => {
-        if (t && !n && !s && "visible" === document.visibilityState) {
-          n = true;
+    if (!props || !navigator.wakeLock) return;
+    let flag = true,
+      flag2 = false,
+      value = null,
+      callback = async () => {
+        if (
+          flag &&
+          !flag2 &&
+          !value &&
+          "visible" === document.visibilityState
+        ) {
+          flag2 = true;
           try {
-            let e = await navigator.wakeLock.request("screen");
-            if (!t) return void (await e.release());
-            s = e;
-            e.addEventListener("release", () => {
-              s === e && (s = null);
+            let element = await navigator.wakeLock.request("screen");
+            if (!flag) return void (await element.release());
+            value = element;
+            element.addEventListener("release", () => {
+              value === element && (value = null);
             });
           } catch {
           } finally {
-            n = false;
+            flag2 = false;
           }
         }
       },
-      i = () => {
-        "visible" === document.visibilityState && a();
+      handleVisibilitychange = () => {
+        "visible" === document.visibilityState && callback();
       };
-    a();
-    document.addEventListener("visibilitychange", i);
+    callback();
+    document.addEventListener("visibilitychange", handleVisibilitychange);
     return () => {
-      t = false;
-      document.removeEventListener("visibilitychange", i);
-      s?.release().catch(() => {});
-      s = null;
+      flag = false;
+      document.removeEventListener("visibilitychange", handleVisibilitychange);
+      value?.release().catch(() => {});
+      value = null;
     };
-  }, [e]);
+  }, [props]);
 }
-function BroomIcon({ className = "", width = "18px", height = "18px", ...a }) {
+function BroomIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -43,7 +53,7 @@ function BroomIcon({ className = "", width = "18px", height = "18px", ...a }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...a}
+      {...rest}
     >
       <g fill="currentColor">
         <path

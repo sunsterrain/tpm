@@ -3,59 +3,52 @@ import * as React from "react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Column1Y } from "../components/layout/Column.jsx";
+import { RowStart2 } from "../components/layout/Row.jsx";
+import { OutputCustomInstructionsSettingTitle } from "../components/forms/OutputCustomInstructionsSettingTitle.jsx";
+import { OrangeDot } from "../components/surfaces/Dots.jsx";
+import { OutputCustomInstructionsResetButton } from "../components/buttons/OutputCustomInstructionsResetButton.jsx";
 export function OutputCustomInstructionsSettingContainerView({
   outputCustomInstructions,
   setOutputCustomInstructions,
   maxLength,
 }) {
-  let a = React.useId(),
-    n = "" !== outputCustomInstructions.trim();
+  let value = React.useId(),
+    matches = "" !== outputCustomInstructions.trim();
   return (
-    <div
-      data-element-id="output-custom-instructions-setting-container"
-      className="flex flex-col gap-y-1"
-    >
-      <div
-        data-element-id="output-custom-instructions-setting-header"
-        className="flex items-center justify-start gap-2"
-      >
-        <label
-          data-element-id="output-custom-instructions-setting-title"
-          htmlFor={a}
-          className="text-slate-900 dark:text-white text-base font-semibold leading-normal"
-        >
+    <Column1Y data-element-id="output-custom-instructions-setting-container">
+      <RowStart2 data-element-id="output-custom-instructions-setting-header">
+        <OutputCustomInstructionsSettingTitle htmlFor={value}>
           <Trans id="FRVFFv" />
-        </label>
-        {n ? (
+        </OutputCustomInstructionsSettingTitle>
+        {matches ? (
           <ReactJsxRuntime.Fragment>
-            <span className="bg-orange-500 w-2 h-2 rounded-full inline-block" />
-            <button
+            <OrangeDot />
+            <OutputCustomInstructionsResetButton
               type="button"
-              data-element-id="output-custom-instructions-reset-button"
               onClick={() => {
                 setOutputCustomInstructions("");
               }}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline text-sm"
             >
               <Trans id="OfhWJH" />
-            </button>
+            </OutputCustomInstructionsResetButton>
           </ReactJsxRuntime.Fragment>
         ) : null}
-      </div>
+      </RowStart2>
       <StyledTextarea
-        id={a}
+        id={value}
         data-element-id="output-custom-instructions-setting-input"
         rows={3}
         maxLength={maxLength}
         value={outputCustomInstructions}
-        onChange={(e) => {
-          setOutputCustomInstructions(e.target.value);
+        onChange={(event) => {
+          setOutputCustomInstructions(event.target.value);
         }}
         placeholder={i18n._({
           id: "FvU5-c",
         })}
         className="py-2"
       />
-    </div>
+    </Column1Y>
   );
 }

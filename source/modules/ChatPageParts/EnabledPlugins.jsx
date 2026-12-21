@@ -21,6 +21,7 @@ import { PluginsNavPluginMenuItemView } from "./PluginsNavPluginMenuItemView.jsx
 import "react/jsx-runtime";
 import "./PluginPresetDialog.jsx";
 import "./PluginPresetMenuItemView.jsx";
+import { EnabledPluginsCount } from "../components/text/EnabledPluginsCount.jsx";
 export function EnabledPlugins({
   onOpenPluginSettings,
   allowModifyPlugins,
@@ -40,25 +41,33 @@ export function EnabledPlugins({
       enabledPluginsMap,
       setEnabledPluginsMap,
     } = SkillArchiveUtilities(),
-    [b, j] = React.useState(""),
-    [v, w] = React.useState(enabledPluginsMap),
-    y = React.useRef(null),
+    [text, setText] = React.useState(""),
+    [state, setState] = React.useState(enabledPluginsMap),
+    ref = React.useRef(null),
     [keyboardShortcuts5] = useKeyboardShortcuts5(keyboardShortcuts),
     [preset, setPreset] = React.useState(null),
     _ = React.useMemo(
       () =>
-        [...filterByTitleOrDescription(allPlugins, b)].sort(
-          (e, t) => Number(!!t.internalPlugin) - Number(!!e.internalPlugin),
+        [...filterByTitleOrDescription(allPlugins, text)].sort(
+          (left, right) =>
+            Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
         ),
-      [allPlugins, b],
+      [allPlugins, text],
     ),
-    O = React.useMemo(() => _.filter((e) => v[e.id]?.enabled), [_, v]),
-    S = React.useMemo(() => _.filter((e) => !v[e.id]?.enabled), [_, v]),
-    L = React.useMemo(
-      () => S.filter((e) => "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType),
-      [S],
+    value = React.useMemo(
+      () => _.filter((item) => state[item.id]?.enabled),
+      [_, state],
     ),
-    M = React.useMemo(
+    items = React.useMemo(
+      () => _.filter((item) => !state[item.id]?.enabled),
+      [_, state],
+    ),
+    value2 = React.useMemo(
+      () =>
+        items.filter((item) => "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType),
+      [items],
+    ),
+    value3 = React.useMemo(
       () =>
         new Set(
           Array.isArray(availableProviderToolIDs)
@@ -67,26 +76,26 @@ export function EnabledPlugins({
         ),
       [availableProviderToolIDs],
     ),
-    I = (e) =>
-      selectedMultimodelIDs?.length && getModelInfo && e
+    callback = (value4) =>
+      selectedMultimodelIDs?.length && getModelInfo && value4
         ? selectedMultimodelIDs
-            .map((e) => getModelInfo(e))
+            .map((selectedMultimodelID) => getModelInfo(selectedMultimodelID))
             .filter(Boolean)
             .filter(
-              (t) =>
+              (item) =>
                 !(
-                  Array.isArray(t.providerTools) ? t.providerTools : []
-                ).includes(e),
+                  Array.isArray(item.providerTools) ? item.providerTools : []
+                ).includes(value4),
             )
-            .map((e) => e.title || e.id)
+            .map((item) => item.title || item.id)
         : [],
-    A = allPlugins
+    mapped = allPlugins
       .filter(
-        (e) =>
-          "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType &&
-          I(e.providerToolID).length > 0,
+        (allPlugin) =>
+          "PLUGIN_TYPE_PROVIDER_TOOL" === allPlugin.pluginType &&
+          callback(allPlugin.providerToolID).length > 0,
       )
-      .map((e) => e.uuid),
+      .map((item) => item.uuid),
     {
       pluginPresets,
       enabledPluginUUIDs,
@@ -96,139 +105,160 @@ export function EnabledPlugins({
       applyPreset,
       disableAllPlugins,
       getPresetState,
-    } = (({ allPlugins: e = [], unavailablePluginUUIDs = [] } = {}) => {
-      let [s, setPluginPresets] = usePluginPresets([]),
-        [n, i] = useEnabledPluginsMap({}),
-        r = e.filter((e) => !unavailablePluginUUIDs.includes(e.uuid));
+    } = (({
+      allPlugins: allPlugins2 = [],
+      unavailablePluginUUIDs = [],
+    } = {}) => {
+      let [value4, setPluginPresets] = usePluginPresets([]),
+        [value5, callback2] = useEnabledPluginsMap({}),
+        filtered = allPlugins2.filter(
+          (item) => !unavailablePluginUUIDs.includes(item.uuid),
+        );
       return {
-        pluginPresets: s,
+        pluginPresets: value4,
         enabledPluginUUIDs: getEnabledPlugins({
-          allPlugins: e,
-          enabledPluginsMap: n,
-        }).map((e) => e.uuid),
-        nextPresetTitle: ((e) => {
-          let t = new Set(e.map((e) => e.title)),
-            s = e.length + 1;
-          for (; t.has(`Preset ${s}`); ) s += 1;
-          return `Preset ${s}`;
-        })(s),
-        savePreset: (e) => {
-          setPluginPresets((t) =>
-            t.some((t) => t.id === e.id)
-              ? t.map((t) => (t.id === e.id ? e : t))
-              : [...t, e],
+          allPlugins: allPlugins2,
+          enabledPluginsMap: value5,
+        }).map((item) => item.uuid),
+        nextPresetTitle: ((items2) => {
+          let set = new Set(items2.map((item) => item.title)),
+            amount = items2.length + 1;
+          for (; set.has(`Preset ${amount}`); ) amount += 1;
+          return `Preset ${amount}`;
+        })(value4),
+        savePreset: (value6) => {
+          setPluginPresets((previousPluginPresets) =>
+            previousPluginPresets.some(
+              (previousPluginPreset) => previousPluginPreset.id === value6.id,
+            )
+              ? previousPluginPresets.map((previousPluginPreset) =>
+                  previousPluginPreset.id === value6.id
+                    ? value6
+                    : previousPluginPreset,
+                )
+              : [...previousPluginPresets, value6],
           );
         },
-        deletePreset: (e) => {
-          setPluginPresets((t) => t.filter((t) => t.id !== e));
+        deletePreset: (value6) => {
+          setPluginPresets((previousPluginPresets) =>
+            previousPluginPresets.filter(
+              (previousPluginPreset) => previousPluginPreset.id !== value6,
+            ),
+          );
         },
-        applyPreset: (e) => {
-          let t = getPresetPlugins({
-            preset: e,
-            allPlugins: r,
-          }).map((e) => e.id);
-          i((e) =>
+        applyPreset: (value6) => {
+          let mapped2 = getPresetPlugins({
+            preset: value6,
+            allPlugins: filtered,
+          }).map((item) => item.id);
+          callback2((value7) =>
             handleEnabledPluginsMapPluginIDs({
-              enabledPluginsMap: e,
-              pluginIDs: t,
+              enabledPluginsMap: value7,
+              pluginIDs: mapped2,
             }),
           );
         },
         disableAllPlugins: () => {
-          i((e) =>
+          callback2((value6) =>
             handleEnabledPluginsMapPluginIDs({
-              enabledPluginsMap: e,
+              enabledPluginsMap: value6,
               pluginIDs: [],
             }),
           );
         },
-        getPresetState: (t) => {
-          let s = getPresetPlugins({
-              preset: t,
-              allPlugins: e,
+        getPresetState: (value6) => {
+          let presetPlugins = getPresetPlugins({
+              preset: value6,
+              allPlugins: allPlugins2,
             }),
-            a = getPresetPlugins({
-              preset: t,
-              allPlugins: r,
+            presetPlugins2 = getPresetPlugins({
+              preset: value6,
+              allPlugins: filtered,
             }),
-            i =
-              0 === s.length
+            value7 =
+              0 === presetPlugins.length
                 ? i18n._({
                     id: "CBTBO3",
                   })
-                : 0 === a.length
+                : 0 === presetPlugins2.length
                   ? i18n._({
                       id: "U0O0Es",
                     })
                   : null;
           return {
-            members: s,
-            disabledReason: i,
-            active: (({ preset: e, allPlugins: t, enabledPluginsMap: s }) => {
-              let a = getPresetPlugins({
-                  preset: e,
-                  allPlugins: t,
-                }).map((e) => e.uuid),
-                n = getEnabledPlugins({
-                  allPlugins: t,
-                  enabledPluginsMap: s,
-                }).map((e) => e.uuid);
+            members: presetPlugins,
+            disabledReason: value7,
+            active: (({
+              preset: preset2,
+              allPlugins: allPlugins3,
+              enabledPluginsMap: enabledPluginsMap2,
+            }) => {
+              let mapped2 = getPresetPlugins({
+                  preset: preset2,
+                  allPlugins: allPlugins3,
+                }).map((item) => item.uuid),
+                mapped3 = getEnabledPlugins({
+                  allPlugins: allPlugins3,
+                  enabledPluginsMap: enabledPluginsMap2,
+                }).map((item) => item.uuid);
               return (
-                a.length > 0 &&
-                a.length === n.length &&
-                a.every((e) => n.includes(e))
+                mapped2.length > 0 &&
+                mapped2.length === mapped3.length &&
+                mapped2.every((item) => mapped3.includes(item))
               );
             })({
-              preset: t,
-              allPlugins: r,
-              enabledPluginsMap: n,
+              preset: value6,
+              allPlugins: filtered,
+              enabledPluginsMap: value5,
             }),
           };
         },
       };
     })({
       allPlugins,
-      unavailablePluginUUIDs: A,
+      unavailablePluginUUIDs: mapped,
     }),
-    q = () =>
+    helper = () =>
       setPreset({
         title: nextPresetTitle,
         pluginUUIDs: enabledPluginUUIDs,
       }),
-    W = React.useMemo(() => {
-      let e = b.trim().toLowerCase();
-      return pluginPresets.filter((t) => t.title.toLowerCase().includes(e));
-    }, [pluginPresets, b]),
-    H = React.useMemo(
+    value8 = React.useMemo(() => {
+      let lowerCased = text.trim().toLowerCase();
+      return pluginPresets.filter((pluginPreset) =>
+        pluginPreset.title.toLowerCase().includes(lowerCased),
+      );
+    }, [pluginPresets, text]),
+    value9 = React.useMemo(
       () =>
-        S.filter(
-          (e) =>
-            "PLUGIN_TYPE_MCP" === e.pluginType ||
-            "PLUGIN_TYPE_MCP_HTTP" === e.pluginType,
+        items.filter(
+          (item) =>
+            "PLUGIN_TYPE_MCP" === item.pluginType ||
+            "PLUGIN_TYPE_MCP_HTTP" === item.pluginType,
         ),
-      [S],
+      [items],
     ),
-    G = React.useMemo(
-      () => S.filter((e) => e.pluginType === PLUGIN_TYPE_SKILL),
-      [S],
+    value10 = React.useMemo(
+      () => items.filter((item) => item.pluginType === PLUGIN_TYPE_SKILL),
+      [items],
     ),
-    K = React.useMemo(
+    value11 = React.useMemo(
       () =>
-        S.filter(
-          (e) =>
-            "PLUGIN_TYPE_PROVIDER_TOOL" !== e.pluginType &&
-            "PLUGIN_TYPE_MCP" !== e.pluginType &&
-            "PLUGIN_TYPE_MCP_HTTP" !== e.pluginType &&
-            e.pluginType !== PLUGIN_TYPE_SKILL,
+        items.filter(
+          (item) =>
+            "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType &&
+            "PLUGIN_TYPE_MCP" !== item.pluginType &&
+            "PLUGIN_TYPE_MCP_HTTP" !== item.pluginType &&
+            item.pluginType !== PLUGIN_TYPE_SKILL,
         ),
-      [S],
+      [items],
     ),
-    V = {
+    options = {
       ...keyboardShortcuts,
       ...keyboardShortcuts5,
     },
-    Y = (e) => {
-      let t = e.slice(0, 3).reverse();
+    Component = (props) => {
+      let reversed = props.slice(0, 3).reverse();
       return (
         <div
           data-element="enabled-plugins-indicator"
@@ -238,68 +268,65 @@ export function EnabledPlugins({
           )}
         >
           <div className="isolate flex -space-x-3">
-            {t.map((e) => {
-              let t =
-                "PLUGIN_TYPE_PROVIDER_TOOL" === e.pluginType &&
-                e.providerToolID &&
-                !M.has(e.providerToolID);
+            {reversed.map((item) => {
+              let matches =
+                "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType &&
+                item.providerToolID &&
+                !value3.has(item.providerToolID);
               return (
                 <div
                   data-element-id="enabled-plugin-icon"
-                  data-element-key={e.uuid}
+                  data-element-key={item.uuid}
                   className={joinClassNames(
                     "p-[3px] flex items-center justify-center rounded-full bg-slate-200 ring-1 ring-white dark:bg-slate-800 dark:ring-white/10 z-10",
-                    t ? "opacity-50" : "",
+                    matches ? "opacity-50" : "",
                   )}
-                  key={e.uuid}
+                  key={item.uuid}
                 >
-                  <PluginIcon plugin={e} size="extra-small" />
+                  <PluginIcon plugin={item} size="extra-small" />
                 </div>
               );
             })}
           </div>
-          {e.length > 3 && (
-            <span
-              data-element-id="enabled-plugins-count"
-              className="leading-none dark:text-white text-slate-900 text-sm"
-            >
-              +{e.length - 3}
-            </span>
+          {props.length > 3 && (
+            <EnabledPluginsCount>+{props.length - 3}</EnabledPluginsCount>
           )}
         </div>
       );
     },
-    J = (t) => {
-      let s =
-        "PLUGIN_TYPE_PROVIDER_TOOL" === t.pluginType ? I(t.providerToolID) : [];
+    Component2 = (props) => {
+      let items2 =
+        "PLUGIN_TYPE_PROVIDER_TOOL" === props.pluginType
+          ? callback(props.providerToolID)
+          : [];
       return (
         <PluginsNavPluginMenuItemView
-          plugin={t}
+          plugin={props}
           enabledPluginsMap={enabledPluginsMap}
           userPluginSettings={userPluginSettings}
           activatePlugins={activatePlugins}
           onOpenPluginSettings={onOpenPluginSettings}
           setEnabledPluginsMap={setEnabledPluginsMap}
-          disabled={s.length > 0}
+          disabled={items2.length > 0}
           disabledReason={
-            s.length > 0
+            items2.length > 0
               ? i18n._({
                   id: "bslhtr",
                   values: {
-                    0: s.join(", "),
+                    0: items2.join(", "),
                   },
                 })
               : ""
           }
-          key={t.uuid}
+          key={props.uuid}
         />
       );
     },
-    Z = (
+    filtered2 = (
       characterAssignedPlugins ? Object.values(characterAssignedPlugins) : []
     )
       .filter(Boolean)
-      .filter((e) => e.id);
+      .filter((item) => item.id);
   return renderPluginsNavMenuButton({
     hidePluginsOnMobile,
     preset,
@@ -308,32 +335,32 @@ export function EnabledPlugins({
     savePreset,
     deletePreset,
     activatePlugins,
-    Z,
-    Y,
+    Z: filtered2,
+    Y: Component,
     readyToUsePlugins,
-    w,
+    w: setState,
     enabledPluginsMap,
-    y,
+    y: ref,
     allowModifyPlugins,
-    b,
-    j,
+    b: text,
+    j: setText,
     enabledPluginUUIDs,
     disableAllPlugins,
-    q,
+    q: helper,
     pluginPresets,
-    W,
+    W: value8,
     getPresetState,
     applyPreset,
-    O,
-    J,
-    K,
-    H,
-    G,
-    L,
+    O: value,
+    J: Component2,
+    K: value11,
+    H: value9,
+    G: value10,
+    L: value2,
     _,
     inactive,
     onOpenPluginSettings,
-    V,
+    V: options,
     setActivatePlugins,
   });
 }

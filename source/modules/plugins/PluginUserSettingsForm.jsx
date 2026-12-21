@@ -6,8 +6,12 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { Column2, Column4 } from "../components/layout/Column.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { MutedCaptionBlock } from "../components/text/Muted.jsx";
+import { PluginsUserSettingsSelect } from "../components/forms/PluginsUserSettingsSelect.jsx";
 var ToolboxApi = ToolboxApiImport;
-let d =
+let text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 function PluginUserSettingsForm({
   userSettings,
@@ -16,139 +20,134 @@ function PluginUserSettingsForm({
   readOnly,
   showInput = true,
 }) {
-  let [x, f] = React.useState(entries),
-    [h, g] = React.useState(false),
-    b = async () => {
-      g(true);
+  let [state, setState] = React.useState(entries),
+    [flag, setFlag] = React.useState(false),
+    handleClick = async () => {
+      setFlag(true);
       try {
-        await onSave(x);
+        await onSave(state);
       } catch (error) {
         console.error(error);
       }
-      g(false);
+      setFlag(false);
     };
   React.useEffect(() => {
-    f(entries);
+    setState(entries);
   }, [entries]);
-  let j = Object.keys(x).some((e) => x[e] !== entries[e]);
+  let value = Object.keys(state).some((item) => state[item] !== entries[item]);
   return (
-    <div className="flex flex-col gap-4">
+    <Column4>
       {0 === (userSettings || []).length ? (
         <p className="text-center text-slate-500 dark:text-slate-400 p-4">
           <Trans id="saqKEO" />
         </p>
       ) : null}
-      <div className="space-y-2">
-        {(userSettings || []).map((e, a) => (
-          <div
+      <Stack2>
+        {(userSettings || []).map((item, index) => (
+          <Column2
             data-element-id="plugins-user-settings-item"
-            data-element-key={e.name}
-            className="flex flex-col gap-2"
-            key={a}
+            data-element-key={item.name}
+            key={index}
           >
             <div>
               <label
                 className={joinClassNames(
                   "block text-sm font-medium leading-6",
-                  e.required && !x[e.name]
+                  item.required && !state[item.name]
                     ? "text-red-600 dark:text-red-400"
                     : "",
                 )}
               >
-                {e.label}
-                {e.required ? " *" : ""}
+                {item.label}
+                {item.required ? " *" : ""}
               </label>
-              {e.description ? (
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {e.description}
-                </div>
+              {item.description ? (
+                <MutedCaptionBlock>{item.description}</MutedCaptionBlock>
               ) : null}
             </div>
             {showInput ? (
               <ReactJsxRuntime.Fragment>
-                {"enum" === e.type ? (
-                  <select
-                    data-element-id="plugins-user-settings-select"
+                {"enum" === item.type ? (
+                  <PluginsUserSettingsSelect
                     id="model"
-                    className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
-                    value={x[e.name]}
-                    onChange={(t) => {
-                      f((s) => ({
-                        ...s,
-                        [e.name]: t.target.value,
+                    value={state[item.name]}
+                    onChange={(event) => {
+                      setState((previousState) => ({
+                        ...previousState,
+                        [item.name]: event.target.value,
                       }));
                     }}
-                    disabled={h || readOnly}
+                    disabled={flag || readOnly}
                   >
                     <option value={""}>
                       <Trans id="nMAlk3" />
                     </option>
-                    {(e.values || []).map((s, a) => (
-                      <option value={s} key={a}>
-                        {e.valueLabels?.[s] ?? s}
+                    {(item.values || []).map((item2, index2) => (
+                      <option value={item2} key={index2}>
+                        {item.valueLabels?.[item2] ?? item2}
                       </option>
                     ))}
-                  </select>
-                ) : "password" === e.type ||
-                  (0, ToolboxApi.v)(entries[e.name]) ? (
+                  </PluginsUserSettingsSelect>
+                ) : "password" === item.type ||
+                  (0, ToolboxApi.v)(entries[item.name]) ? (
                   <SecretInput
                     data-element-id="plugins-user-settings-secret-input"
-                    type={e.type || "text"}
-                    placeholder={e.placeholder || e.label}
-                    className={d}
-                    value={x[e.name]}
-                    disabled={h || readOnly}
-                    onChange={(t) => {
-                      f((s) => ({
-                        ...s,
-                        [e.name]: t,
+                    type={item.type || "text"}
+                    placeholder={item.placeholder || item.label}
+                    className={text}
+                    value={state[item.name]}
+                    disabled={flag || readOnly}
+                    onChange={(event) => {
+                      setState((previousState) => ({
+                        ...previousState,
+                        [item.name]: event,
                       }));
                     }}
                   />
                 ) : (
                   <input
                     data-element-id="plugins-user-settings-input"
-                    type={e.type || "text"}
-                    placeholder={e.placeholder || e.label}
-                    className={d}
+                    type={item.type || "text"}
+                    placeholder={item.placeholder || item.label}
+                    className={text}
                     autoComplete="new-password"
                     data-1p-ignore={true}
                     data-lpignore="true"
-                    value={x[e.name] || ""}
-                    disabled={h || readOnly}
-                    onChange={(t) => {
-                      let s =
-                        "number" === e.type
-                          ? Number(t.target.value)
-                          : t.target.value;
-                      f((t) => ({
-                        ...t,
-                        [e.name]: s,
+                    value={state[item.name] || ""}
+                    disabled={flag || readOnly}
+                    onChange={(event) => {
+                      let NumberResult =
+                        "number" === item.type
+                          ? Number(event.target.value)
+                          : event.target.value;
+                      setState((previousState) => ({
+                        ...previousState,
+                        [item.name]: NumberResult,
                       }));
                     }}
                   />
                 )}
               </ReactJsxRuntime.Fragment>
             ) : null}
-          </div>
+          </Column2>
         ))}
-      </div>
+      </Stack2>
       {readOnly || 0 === (userSettings || []).length ? null : (
         <ThemedButton
           data-element-id="plugins-user-settings-save-button"
-          onClick={b}
-          disabled={!j || h || readOnly}
+          onClick={handleClick}
+          disabled={!value || flag || readOnly}
           type="submit"
           theme="blue"
           className="w-fit"
         >
-          {h ? <LoadingSpinner /> : null}
+          {flag ? <LoadingSpinner /> : null}
           <span>
             <Trans id="tfDRzk" />
           </span>
         </ThemedButton>
       )}
-    </div>
+    </Column4>
   );
 }
 export { PluginUserSettingsForm };

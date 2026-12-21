@@ -136,10 +136,10 @@ import "./icons/ReactIconsSevenGlyphPack.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
 import "./providers/InstalledModelsHook.jsx";
 let AgentsApi;
-let t;
-let s;
-let i;
-let a;
+let value;
+let value2;
+let value3;
+let value4;
 var LinguiReact = LinguiReactImport;
 var LinguiCore = LinguiCoreImport;
 var HeadlessuiReact = HeadlessuiReactImport;
@@ -160,7 +160,7 @@ var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 var DateFns = DateFnsImport;
 var ReactHotToast = ReactHotToastImport;
 var ReactIcons = ReactIconsImport;
-function AgentsView2(e) {
+function AgentsView2(props) {
   return (0, ReactIcons.f)({
     tag: "svg",
     attr: {
@@ -179,7 +179,7 @@ function AgentsView2(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 import "./AgentsParts/MagicWandIcon.jsx";
 var ReactTextareaAutosize = ReactTextareaAutosizeImport;
@@ -187,26 +187,27 @@ var UsageLimitUtilitiesSection1 = UsageLimitUtilitiesSection1Import;
 var ChatStorageSection8 = ChatStorageSection8Import;
 var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
 let handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
-  (tags || []).map((e) => {
-    let s =
-      "string" == typeof e
+  (tags || []).map((item) => {
+    let options =
+      "string" == typeof item
         ? {
-            id: e,
+            id: item,
           }
-        : e;
+        : item;
     return {
-      ...s,
+      ...options,
       name:
-        orgUserGroups?.find((e) => e.id === s.id)?.title || "(Deleted Group)",
+        orgUserGroups?.find((value5) => value5.id === options.id)?.title ||
+        "(Deleted Group)",
     };
   });
-let isRuleMissingUserTags = (e) =>
-  "all" !== e.appliedRule && !e.userTags?.length;
-let resetEmptyExcludeRule = (e) =>
-  "exclude" !== e.appliedRule || e.userTags?.length
-    ? e
+let isRuleMissingUserTags = (value5) =>
+  "all" !== value5.appliedRule && !value5.userTags?.length;
+let resetEmptyExcludeRule = (value5) =>
+  "exclude" !== value5.appliedRule || value5.userTags?.length
+    ? value5
     : {
-        ...e,
+        ...value5,
         appliedRule: "all",
       };
 new Intl.NumberFormat("en-US", {
@@ -256,12 +257,14 @@ var HeadlessuiReact8 = HeadlessuiReactImport4;
 function UsedByLimitsView({ usedByLimits }) {
   return (
     <ul className="ms-1.5 border-s border-slate-200 ps-4 space-y-2 text-sm text-slate-600 max-h-60 overflow-auto custom-scrollbar">
-      {usedByLimits.map((e) => (
-        <li className="min-w-0" key={e.id}>
+      {usedByLimits.map((usedByLimit) => (
+        <li className="min-w-0" key={usedByLimit.id}>
           <span className="font-semibold text-slate-900 dark:text-white">
-            {e.title}
+            {usedByLimit.title}
           </span>
-          {e.appliesToText ? ` \xb7 ${e.appliesToText}` : null}
+          {usedByLimit.appliesToText
+            ? ` \xb7 ${usedByLimit.appliesToText}`
+            : null}
         </li>
       ))}
     </ul>
@@ -312,28 +315,28 @@ let limitRuleTypeOptions = [
   },
 ];
 import "./AgentsParts/AdminLimitsRuleItemView.jsx";
-var tO = UsageLimitUtilitiesSection1;
-let tS = {
+var UsageLimitUtilitiesSectionAlias = UsageLimitUtilitiesSection1;
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 import "./AgentsParts/AdminLimitsRulesetFormView.jsx";
-let tE = {
+let messageFWsBTs2 = {
   id: "fWsBTs",
 };
 let ADD_NEW_LIMIT_GROUP_OPTION = "ADD_NEW_LIMIT_GROUP_OPTION";
 import "./AgentsParts/AdminLimitsAssignedLimitItemView.jsx";
 let useModelToAutoFillCharacter = LocalState("useModelToAutoFillCharacter");
-let tL = {
+let messageX2knav = {
   id: "x2knav",
 };
 function pickRandomAvatarUrl() {
-  let e =
+  let text =
     characterAvatarPaths[
       Math.floor(Math.random() * characterAvatarPaths.length)
     ];
-  return e && e.startsWith("/assets/ai-characters")
-    ? window.location.origin + e
-    : e;
+  return text && text.startsWith("/assets/ai-characters")
+    ? window.location.origin + text
+    : text;
 }
 let emptyAgentDefaults = {
   title: "",
@@ -368,7 +371,7 @@ function FolderSearchIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...i
+  ...rest
 }) {
   return (
     <svg
@@ -377,7 +380,7 @@ function FolderSearchIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g
         fill="none"
@@ -398,7 +401,7 @@ function LockFilledIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...i
+  ...rest
 }) {
   return (
     <svg
@@ -407,7 +410,7 @@ function LockFilledIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...i}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -436,8 +439,8 @@ function AgentsStoreDialogView({ open, setOpen, onSelected, installedIDs }) {
     >
       <AgentsStoreSelectAllCheckboxView
         installedIDs={installedIDs}
-        onSelected={(e) => {
-          onSelected(e);
+        onSelected={(event) => {
+          onSelected(event);
           setOpen(false);
         }}
       />
@@ -446,7 +449,12 @@ function AgentsStoreDialogView({ open, setOpen, onSelected, installedIDs }) {
 }
 let emptyCreateButtonOptions = [
   {
-    icon: function ({ className = "", width = "18px", height = "18px", ...i }) {
+    icon: function ({
+      className = "",
+      width = "18px",
+      height = "18px",
+      ...rest
+    }) {
       return (
         <svg
           className={className}
@@ -454,7 +462,7 @@ let emptyCreateButtonOptions = [
           height={height}
           viewBox="0 0 18 18"
           xmlns="http://www.w3.org/2000/svg"
-          {...i}
+          {...rest}
         >
           <g fill="currentColor">
             <path
@@ -489,7 +497,12 @@ let emptyCreateButtonOptions = [
     gradient: "from-emerald-500 to-teal-600",
   },
   {
-    icon: function ({ className = "", width = "18px", height = "18px", ...i }) {
+    icon: function ({
+      className = "",
+      width = "18px",
+      height = "18px",
+      ...rest
+    }) {
       return (
         <svg
           className={className}
@@ -497,7 +510,7 @@ let emptyCreateButtonOptions = [
           height={height}
           viewBox="0 0 18 18"
           xmlns="http://www.w3.org/2000/svg"
-          {...i}
+          {...rest}
         >
           <g fill="currentColor">
             <path
@@ -524,10 +537,10 @@ let useCharacterListLayout = LocalState("useCharacterListLayout");
 let useSyncSettingsEnabledMap = LocalState("useSyncSettingsEnabledMap");
 LocalState("useCustomModels");
 let useMemorySettings = LocalState("useMemorySettings");
-function sx(...e) {
-  return e.filter(Boolean).join(" ");
+function sx(...args) {
+  return args.filter(Boolean).join(" ");
 }
-let sh = {
+let messageFWsBTs3 = {
   id: "fWsBTs",
 };
 import { AgentLibrary } from "./AgentsParts/AgentLibrary.jsx";
@@ -562,14 +575,14 @@ export {
   PrefixedSelectApi,
   limitTimeUnits,
   UsageLimitUtilitiesSection1,
-  tO,
+  UsageLimitUtilitiesSectionAlias,
   UuidUtilitiesApi,
-  tS,
+  messageFWsBTs,
   ReactHotToast,
   HeadlessuiReact8,
   UsedByLimitsView,
   LoadingSpinnerApi,
-  tE,
+  messageFWsBTs2,
   resetEmptyExcludeRule,
   ADD_NEW_LIMIT_GROUP_OPTION,
   handleTagsOrgUserGroups,
@@ -579,7 +592,7 @@ export {
   ChatUtilitiesSection1,
   useModelToAutoFillCharacter,
   ChatStorageSection8,
-  tL,
+  messageX2knav,
   AgentsView,
   AgentsView2,
   AgentsView3,
@@ -598,7 +611,7 @@ export {
   useSyncSettingsEnabledMap,
   useMemorySettings,
   JsCookie,
-  sh,
+  messageFWsBTs3,
   HeroiconsReact24Outline,
   RadixUiReactScrollArea,
   sx,

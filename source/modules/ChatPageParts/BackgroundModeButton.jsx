@@ -2,6 +2,7 @@ import { ClockSearchAndUtilityIcons } from "../icons/ClockSearchAndUtilityIcons.
 import { ClockHistoryIcon } from "../icons/ClockHistoryIcon.jsx";
 import { useNewBackgroundBadgeClosed, tW } from "../ChatPage.jsx";
 import { i18n } from "@lingui/core";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
 export function BackgroundModeButton({
   enableBackgroundMode,
   setEnableBackgroundMode,
@@ -12,7 +13,9 @@ export function BackgroundModeButton({
   return (
     <button
       onClick={() => {
-        setEnableBackgroundMode((e) => !e);
+        setEnableBackgroundMode(
+          (previousEnableBackgroundMode) => !previousEnableBackgroundMode,
+        );
         setNewBackgroundBadgeClosed(true);
         onTrack?.();
       }}
@@ -38,7 +41,7 @@ export function BackgroundModeButton({
         id: "nP2rcq",
       })}
     >
-      <span className="sr-only">
+      <ScreenReaderOnly>
         {enableBackgroundMode
           ? i18n._({
               id: "ouEPKC",
@@ -46,7 +49,7 @@ export function BackgroundModeButton({
           : i18n._({
               id: "s6PV49",
             })}
-      </span>
+      </ScreenReaderOnly>
       {enableBackgroundMode ? (
         <ClockHistoryIcon className={tW("w-5 h-5 flex-shrink-0")} />
       ) : (

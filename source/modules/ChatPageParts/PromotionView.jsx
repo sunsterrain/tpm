@@ -7,37 +7,37 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 export function PromotionView({ className, promotion = null }) {
-  let s,
-    a,
-    { _: n } = useLingui(),
-    [i, r] = React.useState(null),
-    l = promotion?.endsAt,
-    o = promotion?.advertisedEndDate;
+  let value,
+    callback,
+    { _: _ } = useLingui(),
+    [state, setState] = React.useState(null),
+    endsAt = promotion?.endsAt,
+    advertisedEndDate = promotion?.advertisedEndDate;
   React.useEffect(() => {
-    let e = () =>
-      r(
-        (l
+    let interval = () =>
+      setState(
+        (endsAt
           ? new Date(
               getPromotionEnd({
-                endsAt: l,
-                advertisedEndDate: o,
+                endsAt: endsAt,
+                advertisedEndDate: advertisedEndDate,
               }),
             )
           : getNextWeeklyPromotionDate()
         ).getTime() - Date.now(),
       );
-    e();
-    let t = setInterval(e, 1e3);
-    return () => clearInterval(t);
-  }, [l, o]);
-  if (null === i) return null;
+    interval();
+    let setIntervalResult = setInterval(interval, 1e3);
+    return () => clearInterval(setIntervalResult);
+  }, [endsAt, advertisedEndDate]);
+  if (null === state) return null;
   let { days, hours, minutes, seconds } = {
-    days: Math.floor((s = Math.max(0, Math.floor(i / 1e3))) / 86400),
-    hours: (a = (e) => String(e).padStart(2, "0"))(
-      Math.floor((s % 86400) / 3600),
+    days: Math.floor((value = Math.max(0, Math.floor(state / 1e3))) / 86400),
+    hours: (callback = (value2) => String(value2).padStart(2, "0"))(
+      Math.floor((value % 86400) / 3600),
     ),
-    minutes: a(Math.floor((s % 3600) / 60)),
-    seconds: a(s % 60),
+    minutes: callback(Math.floor((value % 3600) / 60)),
+    seconds: callback(value % 60),
   };
   return (
     <div
@@ -48,7 +48,7 @@ export function PromotionView({ className, promotion = null }) {
     >
       <Trans id="NuXUDA" />{" "}
       <span className="font-semibold tabular-nums">
-        {n({
+        {_({
           id: "88vBQO",
           values: {
             days,

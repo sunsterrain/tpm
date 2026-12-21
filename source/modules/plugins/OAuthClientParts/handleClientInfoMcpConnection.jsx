@@ -12,29 +12,32 @@ export const handleClientInfoMcpConnection = async ({
   fetchFn,
   useNumericCommandID = false,
 }) => {
-  let c = new OAuthFlowClient({
+  let oAuthFlowClient = new OAuthFlowClient({
       fetchFn,
     }),
-    u = new MCPClient({
+    mCPClient = new MCPClient({
       connection: mcpConnection,
       fetchFn,
       clientInfo,
-      onSessionUpdated: async (e) => {
-        await saveSessionData(e);
+      onSessionUpdated: async (value) => {
+        await saveSessionData(value);
       },
       onDisconnect: async () => {},
       useNumericCommandID,
       getAccessToken: async () => {
-        let e = await getLatestMCPConnection(),
-          r = e?.tokenData;
-        if (!r?.access_token) return null;
-        let access_token = r.access_token;
+        let latestMCPConnection = await getLatestMCPConnection(),
+          tokenData = latestMCPConnection?.tokenData;
+        if (!tokenData?.access_token) return null;
+        let access_token = tokenData.access_token;
         if (
           !(() => {
-            let t = r.expires_in || 0;
-            if (t <= 0) return false;
-            if (!e.tokenCreatedAt) return true;
-            let date = new Date(new Date(e.tokenCreatedAt).getTime() + 1e3 * t);
+            let expires_in = tokenData.expires_in || 0;
+            if (expires_in <= 0) return false;
+            if (!latestMCPConnection.tokenCreatedAt) return true;
+            let date = new Date(
+              new Date(latestMCPConnection.tokenCreatedAt).getTime() +
+                1e3 * expires_in,
+            );
             return new Date().getTime() >= date.getTime() - 6e4;
           })()
         )
@@ -44,16 +47,19 @@ export const handleClientInfoMcpConnection = async ({
             pendingCalls: pendingOAuthCalls,
             key: mcpConnection.id,
             fn: async () => {
-              let t = await getLatestMCPConnection();
-              if (!t?.tokenData?.access_token) return null;
-              if (t.tokenCreatedAt !== e.tokenCreatedAt)
-                return t.tokenData.access_token;
-              let r = await c.getRefreshToken({
-                refreshToken: t.tokenData.refresh_token,
-                oauthConfig: t.lastUsedOauthConfig,
+              let latestMCPConnection2 = await getLatestMCPConnection();
+              if (!latestMCPConnection2?.tokenData?.access_token) return null;
+              if (
+                latestMCPConnection2.tokenCreatedAt !==
+                latestMCPConnection.tokenCreatedAt
+              )
+                return latestMCPConnection2.tokenData.access_token;
+              let value = await oAuthFlowClient.getRefreshToken({
+                refreshToken: latestMCPConnection2.tokenData.refresh_token,
+                oauthConfig: latestMCPConnection2.lastUsedOauthConfig,
               });
-              await onTokenRefreshed?.(r);
-              return r.access_token;
+              await onTokenRefreshed?.(value);
+              return value.access_token;
             },
           });
         } catch (error) {
@@ -67,7 +73,9 @@ export const handleClientInfoMcpConnection = async ({
         }
       },
     }),
-    m = await getSessionData();
-  m ? u.restoreSession(m) : await u.connect();
-  return u;
+    sessionData = await getSessionData();
+  sessionData
+    ? mCPClient.restoreSession(sessionData)
+    : await mCPClient.connect();
+  return mCPClient;
 };

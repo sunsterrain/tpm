@@ -8,7 +8,11 @@ import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { useUserProfiles5, mO, ProfileLeafIcon } from "../ChatPage.jsx";
+import {
+  useUserProfiles5,
+  messageMLMCnb,
+  ProfileLeafIcon,
+} from "../ChatPage.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { KeyVerticalIcon } from "../i18n/AccountLocaleAndAuthIcons.jsx";
@@ -37,80 +41,104 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { ProfileSettingTitle } from "../components/text/ProfileSettingTitle.jsx";
+import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { WrappingRow2 } from "../components/layout/Row.jsx";
+import { ProfileSettingProfileList } from "../components/layout/ProfileSettingProfileList.jsx";
+import { Column2 } from "../components/layout/Column.jsx";
+import { ProfileSettingDeselectProfileButton } from "../components/buttons/ProfileSettingDeselectProfileButton.jsx";
+import { ProfileSettingSelectProfileButton } from "../components/buttons/ProfileSettingSelectProfileButton.jsx";
+import { UserProfileImage } from "../components/media/UserProfileImage.jsx";
+import { ProfileSettingEditProfileButton } from "../components/buttons/ProfileSettingEditProfileButton.jsx";
+import { ProfileSettingAddProfileButton } from "../components/buttons/ProfileSettingAddProfileButton.jsx";
 export function ProfileSettings({ hostConfig, onDone }) {
   let { i18n } = useLingui(),
     [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
-    [i, r] = React.useState(false),
+    [flag, setFlag] = React.useState(false),
     { providers, getProviderInfoByID, getProviderWithSettingsByID } =
       ProviderSettingsHook(),
     { createGenerator } = useGenerator(),
-    u = React.useMemo(
+    providers2 = React.useMemo(
       () =>
-        providers.filter((e) => e.settingDefinitions?.some((e) => e.required)),
+        providers.filter((provider) =>
+          provider.settingDefinitions?.some((value) => value.required),
+        ),
       [providers],
     ),
-    m = (userProfiles5 || []).find((e) => e.isCurrent),
+    found = (userProfiles5 || []).find((item) => item.isCurrent),
     [selectedProfile, setSelectedProfile] = React.useState(null),
-    [b, j] = React.useState(false),
-    v = React.useRef(null),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    ref = React.useRef(null),
     divRef = React.useRef(null),
-    y = React.useId(),
-    k = React.useId(),
-    N = React.useId(),
-    C = selectedProfile?.id ?? null,
-    _ = React.useRef(C),
-    O = !!(
+    value2 = React.useId(),
+    value3 = React.useId(),
+    value4 = React.useId(),
+    id = selectedProfile?.id ?? null,
+    _ = React.useRef(id),
+    isMissing = !!(
       JsCookieJsCookie.get("typingmindcloud_token") ||
       JsCookieJsCookie.get("org_token")
     );
   React.useEffect(() => {
-    if (_.current === C) return;
-    let e = _.current;
-    _.current = C;
-    if (C) return void v.current?.focus();
-    if (!e) return;
-    let t = divRef.current?.querySelector(
-      `[data-profile-edit-id="${CSS.escape(e)}"]`,
+    if (_.current === id) return;
+    let current = _.current;
+    _.current = id;
+    if (id) return void ref.current?.focus();
+    if (!current) return;
+    let element = divRef.current?.querySelector(
+      `[data-profile-edit-id="${CSS.escape(current)}"]`,
     );
-    t ? t.focus() : divRef.current?.querySelector("button")?.focus();
-  }, [C]);
-  let S = (e, t) => {
-      setUserProfiles5((e) => (Array.isArray(e) ? e.map(t) : e));
-      setSelectedProfile((s) => (s && s.id === e ? t(s) : s));
+    element
+      ? element.focus()
+      : divRef.current?.querySelector("button")?.focus();
+  }, [id]);
+  let callback = (value, callback2) => {
+      setUserProfiles5((previousUserProfiles5) =>
+        Array.isArray(previousUserProfiles5)
+          ? previousUserProfiles5.map(callback2)
+          : previousUserProfiles5,
+      );
+      setSelectedProfile((previousSelectedProfile) =>
+        previousSelectedProfile && previousSelectedProfile.id === value
+          ? callback2(previousSelectedProfile)
+          : previousSelectedProfile,
+      );
     },
-    L = (e, t) => {
-      let s = selectedProfile?.id;
-      s &&
-        S(s, (a) =>
-          a.id !== s
-            ? a
+    callback3 = (value, value5) => {
+      let value6 = selectedProfile?.id;
+      value6 &&
+        callback(value6, (value7) =>
+          value7.id !== value6
+            ? value7
             : {
-                ...a,
-                [e]: t,
+                ...value7,
+                [value]: value5,
               },
         );
     },
-    M = async ({ providerID, settings = {} }) => {
+    handleTestSettings = async ({ providerID, settings = {} }) => {
       try {
-        let s = getProviderInfoByID(providerID),
-          a = resolveProviderEndpoints({
-            providerInfo: s,
+        let providerInfoByID = getProviderInfoByID(providerID),
+          providerEndpoints = resolveProviderEndpoints({
+            providerInfo: providerInfoByID,
             settingValues: getDefaultProviderSettings({
-              settingDefinitions: s.settingDefinitions,
+              settingDefinitions: providerInfoByID.settingDefinitions,
               settingsValues: {
                 ...(selectedProfile.providerSettings?.[providerID] || {}),
                 ...settings,
               },
             }),
           }),
-          n = createGenerator({
-            getProviderWithSettingsByID: (t) =>
-              t === providerID ? a : getProviderWithSettingsByID(t),
+          generator = createGenerator({
+            getProviderWithSettingsByID: (value) =>
+              value === providerID
+                ? providerEndpoints
+                : getProviderWithSettingsByID(value),
           });
         await handleProviderInfoWithSettingsTestModel({
-          providerInfoWithSettings: a,
+          providerInfoWithSettings: providerEndpoints,
           testModel: ({ modelID }) =>
-            n.getFirstResponseMessage({
+            generator.getFirstResponseMessage({
               model: modelID,
               historyMessages: [
                 {
@@ -125,53 +153,50 @@ export function ProfileSettings({ hostConfig, onDone }) {
           handleI18nMessage({
             i18n,
             message: error?.message,
-          }) || i18n._(mO),
+          }) || i18n._(messageMLMCnb),
         );
       }
     },
-    I = async ({ providerID, settings, shouldTest }) => {
+    handlePatchSettings = async ({ providerID, settings, shouldTest }) => {
       shouldTest &&
-        (await M({
+        (await handleTestSettings({
           providerID,
           settings,
         }));
-      let a = selectedProfile?.id;
-      a &&
-        S(a, (s) =>
-          s.id !== a
-            ? s
+      let value = selectedProfile?.id;
+      value &&
+        callback(value, (value5) =>
+          value5.id !== value
+            ? value5
             : {
-                ...s,
+                ...value5,
                 providerSettings: {
-                  ...(s.providerSettings || {}),
+                  ...(value5.providerSettings || {}),
                   [providerID]: {
-                    ...(s.providerSettings?.[providerID] || {}),
+                    ...(value5.providerSettings?.[providerID] || {}),
                     ...settings,
                   },
                 },
               },
         );
     },
-    A = (e) =>
-      Object.values(e.providerSettings || {}).some((e) =>
-        Object.values(e || {}).some(Boolean),
+    callback4 = (value) =>
+      Object.values(value.providerSettings || {}).some((item) =>
+        Object.values(item || {}).some(Boolean),
       ),
-    P = () => {
+    handleClick = () => {
       setUserProfiles5(
-        userProfiles5.map((e) => ({
-          ...e,
+        userProfiles5.map((item) => ({
+          ...item,
           isCurrent: void 0,
         })),
       );
     };
   return (
     <div className="antialiased">
-      <h2
-        data-element-id="profile-setting-title"
-        className="text-xl text-center font-semibold text-slate-900 dark:text-white"
-      >
+      <ProfileSettingTitle>
         {selectedProfile ? (
-          i ? (
+          flag ? (
             <Trans id="aoFVdB" />
           ) : (
             <Trans id="9OpVZg" />
@@ -179,7 +204,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
         ) : (
           <Trans id="rguv_K" />
         )}
-      </h2>
+      </ProfileSettingTitle>
       {selectedProfile ? (
         <ReactJsxRuntime.Fragment>
           <div
@@ -191,10 +216,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
           <div className="mt-4 space-y-4">
             <button
               data-element-id="profile-setting-back-button"
-              disabled={b}
+              disabled={isDisabled}
               onClick={() => {
                 setSelectedProfile(null);
-                r(false);
+                setFlag(false);
               }}
               className={joinClassNames(
                 LINK_BUTTON_CLASS,
@@ -206,26 +231,26 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 <Trans id="tgg7_2" />
               </span>
             </button>
-            <div className="space-y-2">
+            <Stack2>
               <label
                 data-element-id="profile-setting-name"
                 className={FIELD_LABEL_CLASS}
-                htmlFor={y}
+                htmlFor={value2}
               >
                 <Trans id="q8yluz" />
               </label>
               <StyledTextInput
                 data-element-id="profile-setting-name-input"
-                id={y}
-                ref={v}
+                id={value2}
+                ref={ref}
                 name="name"
                 value={selectedProfile.name || ""}
                 placeholder={CoreI18n._({
                   id: "Yo1JjQ",
                 })}
-                onChange={(e) => L("name", e.target.value)}
+                onChange={(event) => callback3("name", event.target.value)}
               />
-            </div>
+            </Stack2>
             <div className="flex items-start gap-4">
               <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
                 {selectedProfile.picURL ? (
@@ -245,41 +270,41 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 >
                   <Trans id="evVq27" />
                 </label>
-                <div className="flex flex-wrap items-center gap-2">
+                <WrappingRow2>
                   <ImageUploader
                     isPublic={true}
-                    disabled={!O}
-                    onLoadingStateChanged={j}
-                    onUploaded={(e) => L("picURL", e)}
+                    disabled={!isMissing}
+                    onLoadingStateChanged={setIsDisabled}
+                    onUploaded={(event) => callback3("picURL", event)}
                   />
                   {selectedProfile.picURL ? (
                     <button
                       data-element-id="profile-setting-remove-image-button"
                       type="button"
-                      disabled={b}
+                      disabled={isDisabled}
                       className={joinClassNames(
                         NEUTRAL_BUTTON_CLASS,
                         "disabled:text-neutral-400 disabled:hover:bg-transparent",
                       )}
-                      onClick={() => L("picURL", "")}
+                      onClick={() => callback3("picURL", "")}
                     >
                       <Trans id="t_YqKh" />
                     </button>
                   ) : null}
-                </div>
-                {O ? null : (
+                </WrappingRow2>
+                {isMissing ? null : (
                   <div className={WARNING_NOTICE_CLASS}>
                     <Trans id="H7F5bT" />
                   </div>
                 )}
               </div>
             </div>
-            <div className="space-y-2">
+            <Stack2>
               <div>
                 <label
                   data-element-id="profile-setting-information"
                   className={FIELD_LABEL_CLASS}
-                  htmlFor={k}
+                  htmlFor={value3}
                 >
                   <Trans id="4B4RQ4" />
                 </label>
@@ -289,22 +314,24 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </div>
               <StyledTextarea
                 data-element-id="profile-setting-information-input"
-                id={k}
+                id={value3}
                 rows={5}
                 name="information"
                 value={selectedProfile.information || ""}
                 placeholder={CoreI18n._({
                   id: "SO1bqa",
                 })}
-                onChange={(e) => L("information", e.target.value)}
+                onChange={(event) =>
+                  callback3("information", event.target.value)
+                }
               />
-            </div>
-            <div className="space-y-2">
+            </Stack2>
+            <Stack2>
               <div>
                 <label
                   data-element-id="profile-setting-custom-instruction"
                   className={FIELD_LABEL_CLASS}
-                  htmlFor={N}
+                  htmlFor={value4}
                 >
                   <Trans id="_VY1tU" />
                 </label>
@@ -314,18 +341,20 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </div>
               <StyledTextarea
                 data-element-id="profile-setting-custom-instruction-input"
-                id={N}
+                id={value4}
                 rows={3}
                 name="custom-instruction"
                 value={selectedProfile.customInstruction || ""}
                 placeholder={CoreI18n._({
                   id: "7VW6TH",
                 })}
-                onChange={(e) => L("customInstruction", e.target.value)}
+                onChange={(event) =>
+                  callback3("customInstruction", event.target.value)
+                }
               />
-            </div>
+            </Stack2>
             {!hostConfig.managed || hostConfig.allowUserAPIKey ? (
-              <div className="space-y-4" key={selectedProfile.id}>
+              <Stack4 key={selectedProfile.id}>
                 <ConfigurableToggleSwitch
                   data-element-id="profile-setting-assign-api-keys-toggle"
                   size="small"
@@ -339,43 +368,45 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   })}
                   enabled={!!selectedProfile.providerSettings}
                   setEnabled={() => {
-                    let e = selectedProfile?.id;
-                    e &&
-                      S(e, (t) =>
-                        t.id !== e
-                          ? t
+                    let value = selectedProfile?.id;
+                    value &&
+                      callback(value, (value5) =>
+                        value5.id !== value
+                          ? value5
                           : {
-                              ...t,
-                              providerSettings: t.providerSettings ? null : {},
+                              ...value5,
+                              providerSettings: value5.providerSettings
+                                ? null
+                                : {},
                             },
                       );
                   }}
                 />
                 {selectedProfile.providerSettings ? (
-                  <div className="space-y-4">
+                  <Stack4>
                     <ProvidersProviderSettingsView
-                      providers={u}
+                      providers={providers2}
                       providerSettings={selectedProfile.providerSettings}
-                      onPatchSettings={I}
-                      onTestSettings={M}
+                      onPatchSettings={handlePatchSettings}
+                      onTestSettings={handleTestSettings}
                     />
-                    {A(selectedProfile) ? (
+                    {callback4(selectedProfile) ? (
                       <ApiKeysEncryptCheckboxView
                         selectedProfile={selectedProfile}
                         setSelectedProfile={setSelectedProfile}
                       />
                     ) : null}
-                  </div>
+                  </Stack4>
                 ) : null}
-              </div>
+              </Stack4>
             ) : null}
             <div className="flex justify-end pt-2">
               <ThemedButton
                 data-element-id="profile-setting-save-button"
-                disabled={b}
+                disabled={isDisabled}
                 onClick={() => {
                   setSelectedProfile(null);
-                  r(false);
+                  setFlag(false);
                 }}
               >
                 <Trans id="DPfwMq" />
@@ -400,28 +431,22 @@ export function ProfileSettings({ hostConfig, onDone }) {
               )}
             </div>
           </div>
-          <div
-            data-element-id="profile-setting-profile-list"
-            ref={divRef}
-            className="mt-2 grid grid-cols-3 sm:grid-cols-4 gap-4"
-          >
-            {userProfiles5.map((e) => {
-              let s =
-                e.name ||
+          <ProfileSettingProfileList ref={divRef}>
+            {userProfiles5.map((item) => {
+              let name =
+                item.name ||
                 CoreI18n._({
                   id: "MEIAzV",
                 });
               return (
-                <div
+                <Column2
                   data-element-id="profile-setting-profile-item"
-                  data-element-key={e.id}
-                  className="flex flex-col gap-2"
-                  key={e.id}
+                  data-element-key={item.id}
+                  key={item.id}
                 >
                   <div className="relative">
-                    {m?.id === e.id ? (
-                      <button
-                        data-element-id="profile-setting-deselect-profile-button"
+                    {found?.id === item.id ? (
+                      <ProfileSettingDeselectProfileButton
                         type="button"
                         aria-label={CoreI18n._({
                           id: "kWdFj-",
@@ -430,38 +455,35 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         data-tooltip-content={CoreI18n._({
                           id: "8J70rq",
                         })}
-                        className="absolute top-2 end-2 z-10 -m-2 rounded-full p-2 text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 focus-visible:outline-blue-600"
-                        onClick={P}
+                        onClick={handleClick}
                       >
                         <CheckCircleFilledIcon className="h-5 w-5" />
-                      </button>
+                      </ProfileSettingDeselectProfileButton>
                     ) : null}
-                    <button
-                      data-element-id="profile-setting-select-profile-button"
+                    <ProfileSettingSelectProfileButton
                       type="button"
-                      aria-pressed={m?.id === e.id}
+                      aria-pressed={found?.id === item.id}
                       aria-label={CoreI18n._({
                         id: "xv2qIs",
                         values: {
-                          profileName: s,
+                          profileName: name,
                         },
                       })}
-                      className="border-slate-200 dark:border-slate-700 transition-all flex items-center justify-center w-full h-full aspect-square gap-2 rounded-xl border overflow-hidden group cursor-pointer hover:bg-slate-900/5 dark:hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                       onClick={() => {
                         setUserProfiles5(
-                          userProfiles5.map((t) => ({
-                            ...t,
-                            isCurrent: e.id === t.id,
+                          userProfiles5.map((item2) => ({
+                            ...item2,
+                            isCurrent: item.id === item2.id,
                           })),
                         );
                         onDone();
-                        e.id !== m?.id &&
-                          (e.name
+                        item.id !== found?.id &&
+                          (item.name
                             ? toast.success(
                                 CoreI18n._({
                                   id: "kW6uow",
                                   values: {
-                                    0: e.name,
+                                    0: item.name,
                                   },
                                 }),
                               )
@@ -472,24 +494,19 @@ export function ProfileSettings({ hostConfig, onDone }) {
                               ));
                       }}
                     >
-                      {e.picURL ? (
-                        <img
-                          src={e.picURL}
-                          alt={""}
-                          data-element-id="user-profile-image"
-                          className="w-full h-full object-cover error-fallback-gray"
-                        />
+                      {item.picURL ? (
+                        <UserProfileImage src={item.picURL} alt={""} />
                       ) : (
                         <ProfileLeafIcon
                           data-element-id="user-profile-symbol"
                           className="h-6 w-6"
                         />
                       )}
-                    </button>
+                    </ProfileSettingSelectProfileButton>
                   </div>
                   <div className="flex flex-col items-center gap-1">
                     <p className="flex w-full items-center justify-center gap-1 text-sm font-semibold text-slate-900 dark:text-white">
-                      {A(e) ? (
+                      {callback4(item) ? (
                         <span
                           role="img"
                           aria-label={CoreI18n._({
@@ -503,37 +520,37 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           <KeyVerticalIcon className="rotate-45 h-4 w-4 text-orange-600 dark:text-orange-400" />
                         </span>
                       ) : null}
-                      <span className="truncate">{s}</span>
+                      <span className="truncate">{name}</span>
                     </p>
                     <div className="flex items-center justify-center gap-1">
-                      <button
-                        data-element-id="profile-setting-edit-profile-button"
+                      <ProfileSettingEditProfileButton
                         type="button"
-                        data-profile-edit-id={e.id}
+                        data-profile-edit-id={item.id}
                         aria-label={CoreI18n._({
                           id: "mMR0o_",
                           values: {
-                            profileName: s,
+                            profileName: name,
                           },
                         })}
-                        className="h-9 aspect-square flex items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                         onClick={() => {
-                          setSelectedProfile(e);
+                          setSelectedProfile(item);
                         }}
                       >
                         <EditPencilIcon className="w-[18px] h-[18px]" />
-                      </button>
+                      </ProfileSettingEditProfileButton>
                       <ConfirmationButton
                         data-element-id="profile-setting-delete-profile-button"
                         aria-label={CoreI18n._({
                           id: "EB3Sdu",
                           values: {
-                            profileName: s,
+                            profileName: name,
                           },
                         })}
                         onConfirmed={() => {
                           setUserProfiles5(
-                            userProfiles5.filter((t) => t.id !== e.id),
+                            userProfiles5.filter(
+                              (item2) => item2.id !== item.id,
+                            ),
                           );
                         }}
                         className="h-9 px-2.5 flex items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
@@ -553,32 +570,30 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       </ConfirmationButton>
                     </div>
                   </div>
-                </div>
+                </Column2>
               );
             })}
             <div className="flex flex-col items-center gap-2">
-              <button
-                data-element-id="profile-setting-add-profile-button"
+              <ProfileSettingAddProfileButton
                 aria-label={CoreI18n._({
                   id: "aoFVdB",
                 })}
-                className="border-dashed border-blue-600 dark:border-blue-400 transition-all flex items-center justify-center w-full aspect-square gap-2 rounded-xl border group cursor-pointer hover:bg-slate-900/5 dark:hover:bg-white/5"
                 onClick={() => {
-                  let e = {
+                  let selectedProfile2 = {
                     id: uuidv4(),
                   };
-                  setUserProfiles5([...userProfiles5, e]);
-                  setSelectedProfile(e);
-                  r(true);
+                  setUserProfiles5([...userProfiles5, selectedProfile2]);
+                  setSelectedProfile(selectedProfile2);
+                  setFlag(true);
                 }}
               >
                 <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              </button>
+              </ProfileSettingAddProfileButton>
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
                 <Trans id="aoFVdB" />
               </p>
             </div>
-          </div>
+          </ProfileSettingProfileList>
           <div className="mt-6 flex justify-end">
             <ThemedButton
               data-element-id="profile-setting-save-button"

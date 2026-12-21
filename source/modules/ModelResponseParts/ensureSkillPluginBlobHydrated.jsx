@@ -5,36 +5,36 @@ import {
   persistHydratedBlobID,
 } from "../ModelResponse.jsx";
 import { captureException } from "@sentry/browser";
-export const ensureSkillPluginBlobHydrated = async (o) => {
-  if (!(await skillPluginNeedsBlobHydration(o))) return o;
-  if (!o?.uuid) return hydrateSkillPluginBlob(o);
-  let s = inflightHydrations.get(o.uuid);
-  if (s) return s;
-  let l = (async () => {
+export const ensureSkillPluginBlobHydrated = async (value) => {
+  if (!(await skillPluginNeedsBlobHydration(value))) return value;
+  if (!value?.uuid) return hydrateSkillPluginBlob(value);
+  let value2 = inflightHydrations.get(value.uuid);
+  if (value2) return value2;
+  let value3 = (async () => {
     try {
-      let s = await hydrateSkillPluginBlob(o),
-        l = s?.skill?.localBlobID;
-      l &&
-        l !== o?.skill?.localBlobID &&
+      let hydrateSkillPluginBlobResult = await hydrateSkillPluginBlob(value),
+        localBlobID = hydrateSkillPluginBlobResult?.skill?.localBlobID;
+      localBlobID &&
+        localBlobID !== value?.skill?.localBlobID &&
         (await persistHydratedBlobID({
-          pluginUUID: o.uuid,
-          localBlobID: l,
+          pluginUUID: value.uuid,
+          localBlobID: localBlobID,
         }));
-      return s;
+      return hydrateSkillPluginBlobResult;
     } catch (error2) {
-      console.error("Skill blob hydration failed", o?.uuid, error2);
+      console.error("Skill blob hydration failed", value?.uuid, error2);
       captureException(error2, {
         extra: {
           source: "skill-blob-hydration",
-          pluginUUID: o?.uuid,
-          skillName: o?.skill?.name,
+          pluginUUID: value?.uuid,
+          skillName: value?.skill?.name,
         },
       });
-      return o;
+      return value;
     }
   })().finally(() => {
-    inflightHydrations.delete(o.uuid);
+    inflightHydrations.delete(value.uuid);
   });
-  inflightHydrations.set(o.uuid, l);
-  return l;
+  inflightHydrations.set(value.uuid, value3);
+  return value3;
 };

@@ -33,6 +33,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
+import { ChatFolderToggleButton } from "../components/buttons/ChatFolderToggleButton.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -50,58 +51,61 @@ export const ChatFolder = ({
   setOpen,
   compactStyle,
 }) => {
-  let [b, j] = React.useState(false),
-    [v, w] = React.useState(
+  let [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(
       folder?.title ||
         i18n._({
           id: "-VXUp8",
         }),
     ),
-    y = React.useRef(null),
+    ref = React.useRef(null),
     spanRef = React.useRef(null),
-    N = React.useRef(false),
-    [C, _] = React.useState(false),
-    O = useChatRuntimeContext(),
-    S = isChatFeatureEnabled("modelSettings", O.serverHostConfig?.chatFeatures)
+    ref2 = React.useRef(false),
+    [flag2, setFlag2] = React.useState(false),
+    chatRuntimeContext = useChatRuntimeContext(),
+    model = isChatFeatureEnabled(
+      "modelSettings",
+      chatRuntimeContext.serverHostConfig?.chatFeatures,
+    )
       ? folder.settings?.model
       : null,
-    [L] = SidebarThemeHook(FOLLOW_APP_THEME),
-    M = () => {
+    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    handleClick = () => {
       onEdit({
         ...folder,
-        title: v,
+        title: state,
         updatedAt: new Date(),
         syncedAt: null,
       });
-      w(void 0);
-      j(false);
+      setState(void 0);
+      setFlag(false);
     },
-    I = () => {
-      w(void 0);
-      j(false);
+    handleClick2 = () => {
+      setState(void 0);
+      setFlag(false);
     },
-    A = React.useCallback(() => {
-      j(true);
-      w(folder.title);
+    callback = React.useCallback(() => {
+      setFlag(true);
+      setState(folder.title);
       setTimeout(() => {
-        y.current.focus();
-        y.current.setSelectionRange(0, folder.title?.length || 0);
+        ref.current.focus();
+        ref.current.setSelectionRange(0, folder.title?.length || 0);
       }, 100);
     }, [folder.title]);
   React.useEffect(() => {
-    if (!(!isNewlyCreated || N.current || b)) {
-      N.current = true;
-      A();
+    if (!(!isNewlyCreated || ref2.current || flag)) {
+      ref2.current = true;
+      callback();
       onEditStarted?.();
     }
-  }, [isNewlyCreated, b, onEditStarted, A]);
-  let P = localizeExamplesFolderTitle(folder);
+  }, [isNewlyCreated, flag, onEditStarted, callback]);
+  let localizeExamplesFolderTitleResult = localizeExamplesFolderTitle(folder);
   React.useEffect(() => {
     if (spanRef.current) {
-      let e = spanRef.current;
-      _(e.scrollWidth > e.clientWidth);
+      let current = spanRef.current;
+      setFlag2(current.scrollWidth > current.clientWidth);
     }
-  }, [P]);
+  }, [localizeExamplesFolderTitleResult]);
   return (
     <div
       data-element-id="chat-folder-item"
@@ -115,27 +119,25 @@ export const ChatFolder = ({
       <div
         data-element-id="chat-folder"
         className={joinClassNames(
-          "always-dark" === L
+          "always-dark" === value
             ? "text-white sm:hover:bg-white/10"
             : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
-          b
+          flag
             ? null
             : "select-none touch-manipulation [-webkit-touch-callout:none]",
           "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
         )}
-        {...(b
+        {...(flag
           ? void 0
           : {
               ...dragHandle?.attributes,
               ...dragHandle?.listeners,
             })}
       >
-        <button
-          data-element-id="chat-folder-toggle-button"
+        <ChatFolderToggleButton
           onClick={() => {
-            b || setOpen(!open);
+            flag || setOpen(!open);
           }}
-          className="ps-2 py-2 cursor-default flex items-center justify-start space-x-2 min-w-0 w-full text-sm"
         >
           {open ? (
             <FolderOpenIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
@@ -143,26 +145,26 @@ export const ChatFolder = ({
             <FolderFilledIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
           )}
           <span className="space-y-1 text-start w-full min-w-0 flex items-center justify-center">
-            {b ? (
+            {flag ? (
               <ReactTextareaAutosizeReactTextareaAutosize
                 data-element-id="chat-folder-title-textarea"
                 dir="auto"
                 type="text"
-                ref={y}
-                value={void 0 === v ? folder.title : v}
-                onKeyDown={(e) => {
-                  if ("Enter" === e.key) {
-                    e.preventDefault();
-                    M();
+                ref={ref}
+                value={void 0 === state ? folder.title : state}
+                onKeyDown={(event) => {
+                  if ("Enter" === event.key) {
+                    event.preventDefault();
+                    handleClick();
                   }
-                  if ("Escape" === e.key) {
-                    e.preventDefault();
-                    I();
+                  if ("Escape" === event.key) {
+                    event.preventDefault();
+                    handleClick2();
                   }
                 }}
-                onChange={(e) => w(e.target.value)}
+                onChange={(event) => setState(event.target.value)}
                 className={joinClassNames(
-                  "always-dark" === L
+                  "always-dark" === value
                     ? "text-white bg-gray-900"
                     : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
                   "text-base sm:text-sm font-medium rounded px-0.5 py-px border-0 ring-2 ring-blue-600 focus:ring-2 w-full",
@@ -173,25 +175,25 @@ export const ChatFolder = ({
                 <span
                   ref={spanRef}
                   className="truncate min-w-0 [unicode-bidi:plaintext]"
-                  {...(C
+                  {...(flag2
                     ? {
                         "data-tooltip-id": "global",
                         "data-tooltip-content":
-                          P ||
+                          localizeExamplesFolderTitleResult ||
                           i18n._({
                             id: "e43Ana",
                           }),
                       }
                     : {})}
                 >
-                  {P ||
+                  {localizeExamplesFolderTitleResult ||
                     i18n._({
                       id: "e43Ana",
                     })}
                 </span>
                 <span
                   className={joinClassNames(
-                    "always-dark" === L
+                    "always-dark" === value
                       ? "text-white/70 bg-white/10"
                       : "text-slate-900/70 bg-slate-900/10 dark:bg-white/10 dark:text-white/70",
                     "ms-1 whitespace-nowrap text-xs px-1 rounded-full flex items-center justify-center",
@@ -200,7 +202,7 @@ export const ChatFolder = ({
                   {folder.childrenCount ?? 0}
                 </span>
                 {folder.settings?.assignedAgentID ||
-                S ||
+                model ||
                 folder.settings?.systemMessage?.length ||
                 folder.settings?.files?.length ? (
                   <div className="flex items-center gap-0.5 ms-2 opacity-70">
@@ -212,8 +214,8 @@ export const ChatFolder = ({
                         size="size4"
                       />
                     ) : null}
-                    {S ? (
-                      <ModelAndProviderIcons model={S} size="extra-small" />
+                    {model ? (
+                      <ModelAndProviderIcons model={model} size="extra-small" />
                     ) : null}
                     {folder.settings?.systemMessage?.length ? (
                       <DocumentIcon
@@ -236,13 +238,13 @@ export const ChatFolder = ({
               </span>
             )}
           </span>
-        </button>
+        </ChatFolderToggleButton>
         <div>
-          {b ? (
+          {flag ? (
             <div className="flex items-center justify-center gap-x-0 sm:gap-x-0.5 pe-2">
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-confirm-button"
-                onClick={M}
+                onClick={handleClick}
                 icon={CheckIcon}
                 aria-label={i18n._({
                   id: "WADQsp",
@@ -251,7 +253,7 @@ export const ChatFolder = ({
               />
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-cancel-button"
-                onClick={I}
+                onClick={handleClick2}
                 icon={CloseIcon}
                 aria-label={i18n._({
                   id: "ifkrYE",
@@ -281,12 +283,12 @@ export const ChatFolder = ({
                 <MenuButton
                   data-element-id="chat-folder-menu-button"
                   className={joinClassNames(
-                    "always-dark" === L
+                    "always-dark" === value
                       ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                       : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                     "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all",
                   )}
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={(event) => event.stopPropagation()}
                 >
                   <MoreVerticalIcon className="w-4 h-4" />
                 </MenuButton>
@@ -308,8 +310,8 @@ export const ChatFolder = ({
                     <MenuItem>
                       <button
                         data-element-id="chat-folder-new-subfolder-menu-item"
-                        onClick={(e) => {
-                          e.stopPropagation();
+                        onClick={(event) => {
+                          event.stopPropagation();
                           onAddNewFolder();
                         }}
                         className={joinClassNames(
@@ -326,13 +328,13 @@ export const ChatFolder = ({
                     </MenuItem>
                     {isChatFeatureEnabled(
                       "useProjectSettings",
-                      O.serverHostConfig?.chatFeatures,
+                      chatRuntimeContext.serverHostConfig?.chatFeatures,
                     ) ? (
                       <MenuItem>
                         <button
                           data-element-id="chat-folder-project-settings-menu-item"
-                          onClick={(e) => {
-                            e.stopPropagation();
+                          onClick={(event) => {
+                            event.stopPropagation();
                             onProjectSettingsClick(folder.id);
                           }}
                           className={joinClassNames(
@@ -351,9 +353,9 @@ export const ChatFolder = ({
                     <MenuItem>
                       <button
                         data-element-id="chat-folder-rename-menu-item"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          A();
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          callback();
                         }}
                         className={joinClassNames(
                           "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
@@ -371,8 +373,8 @@ export const ChatFolder = ({
                       <MenuItem>
                         <button
                           data-element-id="chat-folder-move-menu-item"
-                          onClick={(e) => {
-                            e.stopPropagation();
+                          onClick={(event) => {
+                            event.stopPropagation();
                             onMoveToFolder(folder);
                           }}
                           className={joinClassNames(
@@ -391,8 +393,8 @@ export const ChatFolder = ({
                     <MenuItem>
                       <button
                         data-element-id="chat-folder-delete-menu-item"
-                        onClick={(e) => {
-                          e.stopPropagation();
+                        onClick={(event) => {
+                          event.stopPropagation();
                           onDeleteFolder?.(folder);
                         }}
                         className={joinClassNames(
@@ -425,7 +427,7 @@ export const ChatFolder = ({
           <DepthView depth={1} />
           <div
             className={joinClassNames(
-              "always-dark" === L
+              "always-dark" === value
                 ? "text-slate-400 border-slate-600"
                 : "text-slate-500 border-slate-900/30 dark:text-slate-400 dark:border-slate-600",
               "h-10 flex items-center justify-center mt-2 rounded-md border border-dashed p-2 text-sm font-normal leading-normal text-center mb-2",

@@ -37,13 +37,21 @@ import { FallbackSearchIcon } from "../FallbackSearchIcon.jsx";
 import { ApiKeyProviders } from "../ApiKeyProviders.jsx";
 import * as Lodash from "lodash";
 import { CorsErrorEnableProxyButtonView } from "../CorsErrorEnableProxyButtonView.jsx";
+import { ChatSpaceMiddlePart } from "../../components/layout/ChatSpaceMiddlePart.jsx";
+import { ChatPluginAuthDismissButton } from "../../components/buttons/ChatPluginAuthDismissButton.jsx";
+import { ChatSearchKeywordButton } from "../../components/buttons/ChatSearchKeywordButton.jsx";
+import { ChatStartNewChatButton } from "../../components/buttons/ChatStartNewChatButton.jsx";
+import { ChatErrorContinueButton } from "../../components/buttons/ChatErrorContinueButton.jsx";
+import { ChatErrorRemoveAgentButton } from "../../components/buttons/ChatErrorRemoveAgentButton.jsx";
+import { ChatErrorRegenerateButton } from "../../components/buttons/ChatErrorRegenerateButton.jsx";
+import { ChatErrorBuyLicenseButton } from "../../components/buttons/ChatErrorBuyLicenseButton.jsx";
 export function renderConversationBody({
   divRef3,
   isTemporaryChat,
   fallbackCharacter,
-  e3,
+  e3: value,
   customBrandSection,
-  td,
+  td: td2,
   welcomeMessage,
   showWelcomeMessage,
   contentWidth3,
@@ -52,33 +60,33 @@ export function renderConversationBody({
   systemCharacters,
   persisted,
   onNewChatRequested,
-  rp,
+  rp: rp2,
   setOpenCharacterList,
   messages,
   allowResetCharacter,
-  r_,
-  l2,
+  r_: r_2,
+  l2: callback,
   allPlugins,
-  dq,
-  i7,
+  dq: dq2,
+  i7: value2,
   setModel,
   fallbackModel,
   initialChatSystemMessage,
-  sI,
+  sI: sI2,
   results,
-  lA,
-  dM,
-  t_,
-  dH,
+  lA: lA2,
+  dM: dM2,
+  t_: t_2,
+  dH: dH2,
   dy,
   fontSize2,
-  iM,
+  iM: iM2,
   _ViewlSRef,
   loading,
   deltaMessage,
   installedModels,
   edittingIndex,
-  rz,
+  rz: rz2,
   searchTarget,
   showPlayButton,
   pinArtifacts,
@@ -88,66 +96,62 @@ export function renderConversationBody({
   selectMode,
   selectedMessageUUIDs,
   setSelectedMessageUUIDs,
-  iA,
-  dm,
-  dR,
+  iA: iA2,
+  dm: dm2,
+  dR: dR2,
   getModelInfo,
-  tc,
-  dL,
-  od,
-  op,
-  du,
-  dU,
-  dP,
-  dE,
-  dT,
-  dW,
+  tc: tc2,
+  dL: dL2,
+  od: od2,
+  op: op2,
+  du: du2,
+  dU: dU2,
+  dP: dP2,
+  dE: dE2,
+  dT: dT2,
+  dW: dW2,
   onSpeechSettingClick,
-  ou,
-  dD,
-  oh,
-  om,
-  dr,
-  dc,
-  dl,
-  iI,
-  dA,
+  ou: ou2,
+  dD: dD2,
+  oh: oh2,
+  om: om2,
+  dr: dr2,
+  dc: dc2,
+  dl: dl2,
+  iI: iI2,
+  dA: dA2,
   selectArtifact,
   setPinArtifacts,
-  ah,
-  dJ,
+  ah: ah2,
+  dJ: dJ2,
   divRef6,
   plugin,
   setPlugin,
-  lX,
+  lX: lX2,
   skippedMessagesCount,
   searchEngine,
-  dv,
+  dv: dv2,
   useClientSideModel,
-  dw,
-  dC,
-  d_,
-  l1,
-  l5,
-  rE,
-  l9,
-  eP,
-  l0,
-  aS,
-  rI,
-  i0,
-  eT,
+  dw: dw2,
+  dC: dC2,
+  d_: d_2,
+  l1: callback2,
+  l5: callback3,
+  rE: rE2,
+  l9: callback4,
+  eP: eP2,
+  l0: value3,
+  aS: aS2,
+  rI: rI2,
+  i0: value4,
+  eT: eT2,
   os,
-  oa,
+  oa: oa2,
   setOpenBuy,
-  aM,
+  aM: aM2,
 }) {
   return (
-    <div
-      ref={divRef3}
-      data-element-id="chat-space-middle-part"
-      className="flex-grow overflow-y-auto overflow-x-hidden w-full min-h-0 custom-scrollbar"
-    >
+    <ChatSpaceMiddlePart ref={divRef3}>
       <div className="p-4 relative dynamic-chat-content-container">
         {isTemporaryChat ? (
           <div className="mx-auto p-4 text-center">
@@ -160,14 +164,14 @@ export function renderConversationBody({
           </div>
         ) : (
           <ReactJsxRuntime.Fragment>
-            {fallbackCharacter || !e3 ? null : (
+            {fallbackCharacter || !value ? null : (
               <ReactJsxRuntime.Fragment>
                 {customBrandSection ? (
-                  customBrandSection(td)
+                  customBrandSection(td2)
                 ) : (
-                  <AlignView align={td} />
+                  <AlignView align={td2} />
                 )}
-                {welcomeMessage && e3 && showWelcomeMessage && (
+                {welcomeMessage && value && showWelcomeMessage && (
                   <div className="max-w-full flex justify-center">
                     <div
                       className="prose prose-sm dark:prose-invert px-10 mb-10 org-welcome-message text-center flex flex-col items-center"
@@ -189,18 +193,18 @@ export function renderConversationBody({
             )}
           </ReactJsxRuntime.Fragment>
         )}
-        {e3 &&
+        {value &&
         !fallbackCharacter &&
         isChatFeatureEnabled("pickCharacters", chatFeatures) &&
         !orgForcedCharacter ? (
           <PinnedCharacters
             systemCharacters={systemCharacters}
-            onCharacterSelected={(e) => {
-              e3 && !persisted
+            onCharacterSelected={(event) => {
+              value && !persisted
                 ? onNewChatRequested({
-                    character: e,
+                    character: event,
                   })
-                : e3 && persisted && rp(e);
+                : value && persisted && rp2(event);
             }}
             onOpen={() => setOpenCharacterList(true)}
             showDefaultCharacters={isChatFeatureEnabled(
@@ -217,15 +221,15 @@ export function renderConversationBody({
           <CurrentCharacter
             showResetButtons={0 === messages.length && allowResetCharacter}
             onReset={() => {
-              e3 && !persisted
+              value && !persisted
                 ? onNewChatRequested()
-                : e3 && persisted && rp(null);
+                : value && persisted && rp2(null);
               let uRL = new URL(window.location.href);
-              uRL.searchParams.has("agent") && r_.replace(uRL.pathname);
+              uRL.searchParams.has("agent") && r_2.replace(uRL.pathname);
             }}
             onChange={() => {
               setOpenCharacterList(true);
-              l2();
+              callback();
             }}
             allowChange={
               isChatFeatureEnabled("pickCharacters", chatFeatures) &&
@@ -233,9 +237,9 @@ export function renderConversationBody({
             }
             character={fallbackCharacter}
             installedPlugins={allPlugins}
-            responseModels={dq}
+            responseModels={dq2}
             showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)}
-            memories={i7}
+            memories={value2}
             compact={messages.length > 0}
             contentWidth={contentWidth3}
             onOpenDetails={() => setModel(fallbackModel || true)}
@@ -245,7 +249,7 @@ export function renderConversationBody({
           <div className="px-6 flex justify-center">
             <button
               data-element-id="chat-initial-context-button"
-              onClick={() => sI(true)}
+              onClick={() => sI2(true)}
               className={joinClassNames4(
                 "inline-flex items-center justify-start gap-2 bg-gray-100 hover:bg-gray-200 rounded-md p-2 text-gray-500 text-sm cursor-pointer dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-400",
               )}
@@ -267,30 +271,30 @@ export function renderConversationBody({
             <DynamicContextResultsExpandButtonView results={results} />
           </div>
         ) : null}
-        {0 === messages.length && lA().length
-          ? lA().map((e, t) => (
+        {0 === messages.length && lA2().length
+          ? lA2().map((item, index) => (
               <div
                 className={joinClassNames4("px-4 rounded-lg")}
-                key={"prefillMessage-" + e.type + "-" + t}
+                key={"prefillMessage-" + item.type + "-" + index}
               >
                 <ConversationMessages
                   defaultShowAudio={false}
-                  renderAvatar={dM}
-                  modelLabel={`${t_.title} (${t_.modelID})`}
+                  renderAvatar={dM2}
+                  modelLabel={`${t_2.title} (${t_2.modelID})`}
                   showActions={false}
                   message={{
                     role: "assistant",
                     model: fallbackModel,
-                    content: e.content,
-                    type: e.type,
-                    uuid: e.uuid,
+                    content: item.content,
+                    type: item.type,
+                    uuid: item.uuid,
                   }}
-                  onWebSearchSourcesClick={dH}
+                  onWebSearchSourcesClick={dH2}
                   animateCharacters={true}
                   audioEnabled={dy}
                   fontSize={fontSize2}
                   contentWidth={contentWidth3}
-                  showOpenInCodePen={iM}
+                  showOpenInCodePen={iM2}
                 />
               </div>
             ))
@@ -301,53 +305,53 @@ export function renderConversationBody({
           loading={loading}
           deltaMessage={deltaMessage}
           model={fallbackModel}
-          modelInfo={t_}
-          renderAvatar={dM}
+          modelInfo={t_2}
+          renderAvatar={dM2}
           character={fallbackCharacter}
           allPlugins={allPlugins}
           installedModels={installedModels}
           chatScrollerRef={divRef3}
           chatFeatures={chatFeatures}
           edittingIndex={edittingIndex}
-          highlightedMessageIndex={rz}
+          highlightedMessageIndex={rz2}
           matchedResponseID={searchTarget?.matchedResponseID}
           showPlayButton={showPlayButton}
           audioEnabled={dy}
           artifactsPinned={pinArtifacts}
           artifactVersions={artifactVersions}
           showKnowledgeBaseResults={showKnowledgeBaseResults}
-          showOpenInCodePen={iM}
+          showOpenInCodePen={iM2}
           assistantTitle={assistantTitle}
           selectMode={selectMode}
           selectedMessageUUIDs={selectedMessageUUIDs}
           setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-          onToggleSelectMode={iA ? dm : void 0}
-          getGeneratorByResponseID={dR}
+          onToggleSelectMode={iA2 ? dm2 : void 0}
+          getGeneratorByResponseID={dR2}
           getModelInfo={getModelInfo}
-          findCharacterByID={tc}
-          lookupPluginByCallParam={dL}
-          onDeleteMessage={od}
-          onEditMessage={op}
-          onPinMessage={du}
-          onDeleteResponseItem={dU}
-          onAddFinalizeResponseClicked={dP}
-          onAddNewResponseClicked={dE}
-          onResponseReplied={dT}
-          onWebSearchSourcesClick={dH}
-          onForkChat={dW}
+          findCharacterByID={tc2}
+          lookupPluginByCallParam={dL2}
+          onDeleteMessage={od2}
+          onEditMessage={op2}
+          onPinMessage={du2}
+          onDeleteResponseItem={dU2}
+          onAddFinalizeResponseClicked={dP2}
+          onAddNewResponseClicked={dE2}
+          onResponseReplied={dT2}
+          onWebSearchSourcesClick={dH2}
+          onForkChat={dW2}
           onSpeechSettingClick={onSpeechSettingClick}
-          onRegenerateMessage={ou}
-          onRegenerateResponseMessage={dD}
-          onSetMessageThreadIndex={oh}
-          onExcludeFromContext={om}
-          onToolCallClick={dr}
-          getToolResultMessage={dc}
-          onShowResponseInfo={dl}
-          showMultiResponseInfo={iI}
-          setPrimaryResponse={dA}
+          onRegenerateMessage={ou2}
+          onRegenerateResponseMessage={dD2}
+          onSetMessageThreadIndex={oh2}
+          onExcludeFromContext={om2}
+          onToolCallClick={dr2}
+          getToolResultMessage={dc2}
+          onShowResponseInfo={dl2}
+          showMultiResponseInfo={iI2}
+          setPrimaryResponse={dA2}
           selectArtifact={selectArtifact}
           setArtifactsPinned={setPinArtifacts}
-          onShareArtifact={ah ? void 0 : dJ}
+          onShareArtifact={ah2 ? void 0 : dJ2}
         />
       </div>
       <div
@@ -360,16 +364,14 @@ export function renderConversationBody({
         {plugin ? (
           <div className="px-4">
             <div className="relative p-4 text-sm rounded-md border border-gray-300 dark:border-gray-700 text-gray-500">
-              <button
-                data-element-id="chat-plugin-auth-dismiss-button"
-                className="absolute end-2 top-2"
+              <ChatPluginAuthDismissButton
                 aria-label={i18n._({
                   id: "UM7E_l",
                 })}
                 onClick={() => setPlugin(null)}
               >
                 <ReactIconsFiveGlyphPack_t className="w-6 h-6 text-gray-500 hover:opacity-50" />
-              </button>
+              </ChatPluginAuthDismissButton>
               <div className=" flex items-center justify-start gap-4 mb-2">
                 <PluginIcon size="regular" plugin={plugin} />
                 <div className="font-bold">
@@ -384,7 +386,7 @@ export function renderConversationBody({
               <PluginOAuthAuthentication
                 onAuthenticated={() => {
                   setPlugin(null);
-                  lX(messages);
+                  lX2(messages);
                 }}
                 plugin={plugin}
               />
@@ -397,13 +399,13 @@ export function renderConversationBody({
             model={fallbackModel}
           />
         ) : null}
-        {!loading && t_.isUsingFallbackModel ? (
+        {!loading && t_2.isUsingFallbackModel ? (
           <div className="text-xs text-orange-500 text-end italic pt-4 pe-4">
             <div>
               <Trans
                 id="CH5FaG"
                 values={{
-                  0: t_.title || t_.modelID,
+                  0: t_2.title || t_2.modelID,
                 }}
                 components={{
                   0: <b />,
@@ -418,78 +420,76 @@ export function renderConversationBody({
               <Trans id="50DcYA" />
             </div>
             <div className="flex items-start justify-center flex-wrap gap-2 px-4">
-              {messages[messages.length - 1]?.keywords?.map((e, t) => (
-                <button
-                  data-element-id="chat-search-keyword-button"
-                  data-element-key={e}
-                  onClick={(t) => {
-                    let uRL = new URL(
-                      "ddg" === searchEngine
-                        ? "https://duckduckgo.com"
-                        : "bing" === searchEngine
-                          ? "https://www.bing.com/search"
-                          : "brave" === searchEngine
-                            ? "https://search.brave.com/search"
-                            : "google" === searchEngine
-                              ? "https://www.google.com/search"
-                              : searchEngine,
-                    );
-                    uRL.searchParams.append("q", e);
-                    let screenX = t.screenX,
-                      screenY = t.screenY;
-                    window.open(
-                      uRL,
-                      "_blank",
-                      `width=800,height=600,left=${screenX},top=${screenY}`,
-                    );
-                  }}
-                  className="rounded-full px-3 py-2 text-xs border border-gray-300 hover:bg-gray-50 flex items-center justify-center gap-2 dark:border-gray-500 dark:hover:bg-zinc-700"
-                  key={t}
-                >
-                  {"google" === searchEngine ? (
-                    <GoogleSearchIcon className="w-4 h-4" />
-                  ) : "ddg" === searchEngine ? (
-                    <DuckDuckGoSearchIcon className="w-4 h-4" />
-                  ) : "bing" === searchEngine ? (
-                    <BingSearchIcon className="w-4 h-4" />
-                  ) : "brave" === searchEngine ? (
-                    <BraveSearchIcon className="w-4 h-4" />
-                  ) : (
-                    <FallbackSearchIcon className="w-4 h-4" />
-                  )}
-                  <span>{e}</span>
-                </button>
-              ))}
+              {messages[messages.length - 1]?.keywords?.map(
+                (value5, value6) => (
+                  <ChatSearchKeywordButton
+                    data-element-key={value5}
+                    onClick={(event) => {
+                      let uRL = new URL(
+                        "ddg" === searchEngine
+                          ? "https://duckduckgo.com"
+                          : "bing" === searchEngine
+                            ? "https://www.bing.com/search"
+                            : "brave" === searchEngine
+                              ? "https://search.brave.com/search"
+                              : "google" === searchEngine
+                                ? "https://www.google.com/search"
+                                : searchEngine,
+                      );
+                      uRL.searchParams.append("q", value5);
+                      let screenX = event.screenX,
+                        screenY = event.screenY;
+                      window.open(
+                        uRL,
+                        "_blank",
+                        `width=800,height=600,left=${screenX},top=${screenY}`,
+                      );
+                    }}
+                    key={value6}
+                  >
+                    {"google" === searchEngine ? (
+                      <GoogleSearchIcon className="w-4 h-4" />
+                    ) : "ddg" === searchEngine ? (
+                      <DuckDuckGoSearchIcon className="w-4 h-4" />
+                    ) : "bing" === searchEngine ? (
+                      <BingSearchIcon className="w-4 h-4" />
+                    ) : "brave" === searchEngine ? (
+                      <BraveSearchIcon className="w-4 h-4" />
+                    ) : (
+                      <FallbackSearchIcon className="w-4 h-4" />
+                    )}
+                    <span>{value5}</span>
+                  </ChatSearchKeywordButton>
+                ),
+              )}
             </div>
           </div>
         ) : null}
-        {dv() ? (
+        {dv2() ? (
           <div className="text-center my-8">
             <hr className="my-10" />
             <div className="text-sm text-gray-500">
               <Trans id="vBSaD3" />
             </div>
             <div className="text-center my-4">
-              <button
-                data-element-id="chat-start-new-chat-button"
+              <ChatStartNewChatButton
                 onClick={() => onNewChatRequested()}
                 type="submit"
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
               >
                 <span>→</span>
                 <span>
                   <Trans id="vPF04k" />
                 </span>
-              </button>
+              </ChatStartNewChatButton>
             </div>
           </div>
         ) : null}
-        {useClientSideModel && !dv() ? (
-          <ApiKeyProviders providerID={t_.providerID} onCompleted={dw} />
+        {useClientSideModel && !dv2() ? (
+          <ApiKeyProviders providerID={t_2.providerID} onCompleted={dw2} />
         ) : null}
         {messages.length &&
         !loading &&
-        !dC &&
+        !dC2 &&
         getToolCallsFromMessage(messages[messages.length - 1])?.length ? (
           <div className="ps-14 pe-4">
             <ThemedButton
@@ -497,7 +497,7 @@ export function renderConversationBody({
               theme="slate"
               size="size10"
               onClick={() => {
-                lX(messages);
+                lX2(messages);
               }}
               type="submit"
               className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
@@ -510,16 +510,16 @@ export function renderConversationBody({
             </ThemedButton>
           </div>
         ) : null}
-        {d_ ? (
+        {d_2 ? (
           <div className="ps-14 pe-4">
             <ThemedButton
               data-element-id="chat-continue-cutoff-button"
               theme="slate"
               size="size10"
               onClick={() => {
-                if (!l1() || !l5()) return;
-                let inlineCharacterInfo = rE.inlineCharacterInfo;
-                l9({
+                if (!callback2() || !callback3()) return;
+                let inlineCharacterInfo = rE2.inlineCharacterInfo;
+                callback4({
                   role: "user",
                   content: [
                     {
@@ -548,43 +548,39 @@ export function renderConversationBody({
             </ThemedButton>
           </div>
         ) : null}
-        {eP ? (
+        {eP2 ? (
           <div className="mt-4">
             <div className="text-red-500 text-center text-sm px-4 font-medium">
-              {eP}
+              {eP2}
             </div>
-            {messages.length && l0 && !aS ? (
+            {messages.length && value3 && !aS2 ? (
               <div className="text-center my-4">
-                {!rI && i0 ? (
+                {!rI2 && value4 ? (
                   <CorsErrorEnableProxyButtonView
-                    modelID={i0?.modelID}
-                    modelInfo={t_}
+                    modelID={value4?.modelID}
+                    modelInfo={t_2}
                   />
                 ) : null}
-                {"max_execution_reached" === eT ? (
-                  <button
-                    data-element-id="chat-error-continue-button"
+                {"max_execution_reached" === eT2 ? (
+                  <ChatErrorContinueButton
                     onClick={() => {
-                      lX(messages);
+                      lX2(messages);
                     }}
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
                     disabled={loading}
                   >
                     {"→ "}
                     <span>
                       <Trans id="xGVfLh" />
                     </span>
-                  </button>
-                ) : "agent_not_found" === eT ? (
-                  <button
-                    data-element-id="chat-error-remove-agent-button"
+                  </ChatErrorContinueButton>
+                ) : "agent_not_found" === eT2 ? (
+                  <ChatErrorRemoveAgentButton
                     onClick={() => {
-                      l2();
+                      callback();
                       os();
                     }}
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
                     disabled={loading}
                   >
                     <CloseIcon className="w-4 h-4" />
@@ -596,36 +592,32 @@ export function renderConversationBody({
                         }}
                       />
                     </span>
-                  </button>
+                  </ChatErrorRemoveAgentButton>
                 ) : (
-                  <button
-                    data-element-id="chat-error-regenerate-button"
-                    onClick={oa}
+                  <ChatErrorRegenerateButton
+                    onClick={oa2}
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
                     disabled={loading}
                   >
                     <RefreshIcon className="w-4 h-4" />
                     <span>
                       <Trans id="6exX-8" />
                     </span>
-                  </button>
+                  </ChatErrorRegenerateButton>
                 )}
               </div>
             ) : null}
-            {aS ? (
+            {aS2 ? (
               <div className="text-center my-4">
-                <button
-                  data-element-id="chat-error-buy-license-button"
+                <ChatErrorBuyLicenseButton
                   onClick={() => setOpenBuy(true)}
                   type="submit"
-                  className="inline-flex items-center px-5 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
                 >
                   <GiftIcon className="w-4 h-4" />
                   <span>
                     <Trans id="ldcOo7" />
                   </span>
-                </button>
+                </ChatErrorBuyLicenseButton>
               </div>
             ) : null}
           </div>
@@ -634,9 +626,9 @@ export function renderConversationBody({
       <div
         data-element-id="scroll-padding"
         style={{
-          paddingBottom: aM || "100vh",
+          paddingBottom: aM2 || "100vh",
         }}
       />
-    </div>
+    </ChatSpaceMiddlePart>
   );
 }

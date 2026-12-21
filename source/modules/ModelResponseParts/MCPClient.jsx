@@ -8,7 +8,7 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 export function createMCPClient() {
   return class MCPClient {
     constructor({
-      connection: { id: o, url, userHeaders },
+      connection: { id: id, url, userHeaders },
       fetchFn,
       clientInfo,
       onSessionUpdated,
@@ -16,7 +16,7 @@ export function createMCPClient() {
       getAccessToken,
       useNumericCommandID = false,
     }) {
-      this.id = o;
+      this.id = id;
       this.fetchFn = fetchFn;
       this.getAccessToken = getAccessToken;
       this.onDisconnect = onDisconnect;
@@ -75,24 +75,26 @@ export function createMCPClient() {
         throw Error(
           `MCP client is disconnected (tried to send notification: ${method})`,
         );
-      let l = await this._buildHeaders();
+      let value = await this._buildHeaders();
       this._log(`Sending MCP notification: ${method}`, JSON.stringify(params));
-      let u = "sse" === this.transport ? await this._getSSEURL() : this.url,
-        c = await this.fetchFn(u, {
+      let url = "sse" === this.transport ? await this._getSSEURL() : this.url,
+        value2 = await this.fetchFn(url, {
           method: "POST",
-          headers: l,
+          headers: value,
           body: JSON.stringify({
             jsonrpc: "2.0",
             method,
             params,
           }),
         });
-      if (!c.ok) {
-        if (404 === c.status && this.sessionID)
+      if (!value2.ok) {
+        if (404 === value2.status && this.sessionID)
           throw new MCPSessionTerminatedError(
             "MCP session terminated, please connect again.",
           );
-        throw Error(`MCP notification failed: ${c.status} ${c.statusText}`);
+        throw Error(
+          `MCP notification failed: ${value2.status} ${value2.statusText}`,
+        );
       }
     };
     _runCommand = async ({
@@ -105,48 +107,50 @@ export function createMCPClient() {
         throw Error(
           `MCP client is disconnected (tried to run method: ${method})`,
         );
-      let c = await this._buildHeaders(),
-        d = this._getCommandID(),
-        p = {
+      let value = await this._buildHeaders(),
+        value2 = this._getCommandID(),
+        value3 = {
           jsonrpc: "2.0",
-          id: d,
+          id: value2,
           method,
           params,
         };
       this._log(`Running MCP command: ${method}`, JSON.stringify(params));
       if ("sse" === this.transport) {
-        let o = await this._getSSEURL(),
-          s = this._waitForSSEResponse(d);
-        this._log("Sending MCP command via SSE endpoint", o);
-        let l = await this.fetchFn(o, {
+        let value4 = await this._getSSEURL(),
+          promise = this._waitForSSEResponse(value2);
+        this._log("Sending MCP command via SSE endpoint", value4);
+        let value5 = await this.fetchFn(value4, {
           method: "POST",
-          headers: c,
-          body: JSON.stringify(p),
+          headers: value,
+          body: JSON.stringify(value3),
         });
-        if (!l.ok) {
-          if (404 === l.status && this.sessionID)
+        if (!value5.ok) {
+          if (404 === value5.status && this.sessionID)
             throw new MCPSessionTerminatedError(
               "MCP session terminated, please connect again.",
             );
-          throw Error(`MCP command failed: ${l.status} ${l.statusText}`);
+          throw Error(
+            `MCP command failed: ${value5.status} ${value5.statusText}`,
+          );
         }
         return {
           headers: {},
-          result: (await s).result,
+          result: (await promise).result,
         };
       }
       this._log("Sending MCP command via HTTP", this.url);
-      let m = await this.fetchFn(this.url, {
+      let value6 = await this.fetchFn(this.url, {
           method: "POST",
-          headers: c,
-          body: JSON.stringify(p),
+          headers: value,
+          body: JSON.stringify(value3),
         }),
-        h = {};
-      m.headers.forEach((o, s) => {
-        h[s] = o;
+        options = {};
+      value6.headers.forEach((header, index) => {
+        options[index] = header;
       });
-      if (!m.ok) {
-        if (discoverSSE && 404 === m.status) {
+      if (!value6.ok) {
+        if (discoverSSE && 404 === value6.status) {
           this._updateTransport("sse");
           return await this._runCommand({
             method,
@@ -154,29 +158,32 @@ export function createMCPClient() {
             discoverSSE: false,
           });
         }
-        if (404 === m.status && this.sessionID)
+        if (404 === value6.status && this.sessionID)
           throw new MCPSessionTerminatedError(
             "MCP session terminated, please connect again.",
           );
-        if (401 === m.status) {
-          let o = await m.clone().text();
+        if (401 === value6.status) {
+          let text = await value6.clone().text();
           this.disconnect();
           throw new AuthenticationRequiredError(
-            "Authentication required. " + o,
+            "Authentication required. " + text,
             {
-              responseHeaders: h,
-              responseBodyText: o,
+              responseHeaders: options,
+              responseBodyText: text,
             },
           );
         }
-        let u = await m.clone().json();
-        if (u && u.userMessage) throw new MCPClientError(u.userMessage);
-        let c = await m.clone().text();
-        throw Error(`MCP command failed (${m.status}): ${c}`);
+        let data = await value6.clone().json();
+        if (data && data.userMessage)
+          throw new MCPClientError(data.userMessage);
+        let text2 = await value6.clone().text();
+        throw Error(`MCP command failed (${value6.status}): ${text2}`);
       }
-      if ((m.headers.get("Content-Type") || "").includes("text/event-stream")) {
+      if (
+        (value6.headers.get("Content-Type") || "").includes("text/event-stream")
+      ) {
         this._log("Received SSE response");
-        if (200 !== m.status) {
+        if (200 !== value6.status) {
           this._updateTransport("sse");
           reconnectOnTransportSwitch && (await this.connect());
           return await this._runCommand({
@@ -187,27 +194,28 @@ export function createMCPClient() {
           });
         }
         {
-          let l = m.body.getReader(),
-            c = null,
-            p = false;
-          await this._parseSSEStream(l, {
-            onEvent: (o, s, l) => {
-              if ("message" === o && s && s.id === d) c = s;
-              else if ("endpoint" === o) {
+          let reader = value6.body.getReader(),
+            value4 = null,
+            flag = false;
+          await this._parseSSEStream(reader, {
+            onEvent: (value5, value7, value8) => {
+              if ("message" === value5 && value7 && value7.id === value2)
+                value4 = value7;
+              else if ("endpoint" === value5) {
                 this._log(
                   "SSE endpoint event received in command response:",
-                  s,
+                  value7,
                 );
-                p = true;
+                flag = true;
               }
             },
             onDone: () => {},
-            onError: (o) => {
-              console.error("SSE stream parsing error:", o);
-              throw o;
+            onError: (value5) => {
+              console.error("SSE stream parsing error:", value5);
+              throw value5;
             },
           });
-          if (p) {
+          if (flag) {
             this._log("Switching to SSE transport as indicated by server");
             this._updateTransport("sse");
             reconnectOnTransportSwitch && (await this.connect());
@@ -218,23 +226,24 @@ export function createMCPClient() {
               reconnectOnTransportSwitch,
             });
           }
-          if (!c) throw Error("No response received for command");
-          if (c.error) throw Error(c.error.message || JSON.stringify(c.error));
-          this._log("Received command response", c);
+          if (!value4) throw Error("No response received for command");
+          if (value4.error)
+            throw Error(value4.error.message || JSON.stringify(value4.error));
+          this._log("Received command response", value4);
           return {
-            headers: h,
-            result: c.result,
+            headers: options,
+            result: value4.result,
           };
         }
       }
       this._log("Received JSON response");
       return {
-        headers: h,
-        result: (await m.json()).result,
+        headers: options,
+        result: (await value6.json()).result,
       };
     };
-    disconnect = (o = "") => {
-      this._log("disconnect", o);
+    disconnect = (value = "") => {
+      this._log("disconnect", value);
       this._stopSSEReconnect();
       if (this.sseReader) {
         try {
@@ -246,130 +255,138 @@ export function createMCPClient() {
       this.sessionID = null;
       this.sseSessionEndpoint = "";
       this.lastEventID = null;
-      let s = Error("MCP client disconnected");
-      for (let [o, l] of this.pendingSSEResponses.entries()) {
-        this.pendingSSEResponses.delete(o);
-        l.reject(s);
+      let ErrorResult = Error("MCP client disconnected");
+      for (let [value2, value3] of this.pendingSSEResponses.entries()) {
+        this.pendingSSEResponses.delete(value2);
+        value3.reject(ErrorResult);
       }
       this.onDisconnect?.();
     };
-    _parseSSEStream = async (o, { onEvent, onDone, onError }) => {
+    _parseSSEStream = async (value2, { onEvent, onDone, onError }) => {
       let textDecoder = new TextDecoder(),
-        d = "",
-        p = "message",
-        m = [],
-        h = null,
-        g = (o) => {
-          let l, u;
-          if ("" === o)
+        text = "",
+        text2 = "message",
+        items = [],
+        value3 = null,
+        callback = (text3) => {
+          let value, text4;
+          if ("" === text3)
             return void (() => {
-              if (m.length > 0) {
-                let o = m.join("\n");
+              if (items.length > 0) {
+                let joined = items.join("\n");
                 try {
-                  let l = JSON.parse(o);
-                  onEvent(p, l, h);
+                  let parsed = JSON.parse(joined);
+                  onEvent(text2, parsed, value3);
                 } catch (error2) {
-                  onEvent(p, o, h);
+                  onEvent(text2, joined, value3);
                 }
               }
-              p = "message";
-              m = [];
-              h = null;
+              text2 = "message";
+              items = [];
+              value3 = null;
             })();
-          if (o.startsWith(":")) return;
-          let c = o.indexOf(":");
+          if (text3.startsWith(":")) return;
+          let index = text3.indexOf(":");
           switch (
-            (-1 === c
-              ? ((l = o), (u = ""))
-              : ((l = o.slice(0, c)),
-                (u = o.slice(c + 1)).startsWith(" ") && (u = u.slice(1))),
-            l)
+            (-1 === index
+              ? ((value = text3), (text4 = ""))
+              : ((value = text3.slice(0, index)),
+                (text4 = text3.slice(index + 1)).startsWith(" ") &&
+                  (text4 = text4.slice(1))),
+            value)
           ) {
             case "event":
-              p = u;
+              text2 = text4;
               break;
             case "data":
-              m.push(u);
+              items.push(text4);
               break;
             case "id":
-              h = "" === u ? null : u;
+              value3 = "" === text4 ? null : text4;
           }
         };
       try {
         for (;;) {
-          let { done, value } = await o.read();
+          let { done, value } = await value2.read();
           if (done) {
             onDone?.();
             break;
           }
-          let p = (d += textDecoder.decode(value, {
+          let parts = (text += textDecoder.decode(value, {
             stream: true,
           })).split(/\r\n|\r|\n/);
-          for (let o of ((d = p.pop() || ""), p)) g(o);
+          for (let item of ((text = parts.pop() || ""), parts)) callback(item);
         }
       } catch (error2) {
         if (onError) onError(error2);
         else throw error2;
       } finally {
         try {
-          o.releaseLock();
+          value2.releaseLock();
         } catch (error2) {}
       }
     };
-    _onSSEEvent = (o, s, l) => {
-      null != l
-        ? (this.lastEventID = l)
-        : null === l && (this.lastEventID = null);
-      if ("endpoint" === o) this.sseSessionEndpoint = s;
-      else if ("message" === o) {
-        if (s && s.id) {
-          let o = this.pendingSSEResponses.get(s.id);
-          if (o) {
-            this.pendingSSEResponses.delete(s.id);
-            s.error
-              ? o.reject(Error(s.error.message || JSON.stringify(s.error)))
-              : o.resolve({
-                  result: s.result,
+    _onSSEEvent = (value, object, value2) => {
+      null != value2
+        ? (this.lastEventID = value2)
+        : null === value2 && (this.lastEventID = null);
+      if ("endpoint" === value) this.sseSessionEndpoint = object;
+      else if ("message" === value) {
+        if (object && object.id) {
+          let value3 = this.pendingSSEResponses.get(object.id);
+          if (value3) {
+            this.pendingSSEResponses.delete(object.id);
+            object.error
+              ? value3.reject(
+                  Error(object.error.message || JSON.stringify(object.error)),
+                )
+              : value3.resolve({
+                  result: object.result,
                 });
           }
         }
-      } else if ("error" === o) {
-        let o = "SSE stream error";
-        if (s instanceof Error) o = s.message || o;
-        else if (s && "object" == typeof s) {
-          if (s.id) {
-            let l = this.pendingSSEResponses.get(s.id);
-            if (l) {
-              this.pendingSSEResponses.delete(s.id);
-              o = s.message || s.error?.message || JSON.stringify(s);
-              l.reject(Error(o));
+      } else if ("error" === value) {
+        let text = "SSE stream error";
+        if (object instanceof Error) text = object.message || text;
+        else if (object && "object" == typeof object) {
+          if (object.id) {
+            let value3 = this.pendingSSEResponses.get(object.id);
+            if (value3) {
+              this.pendingSSEResponses.delete(object.id);
+              text =
+                object.message ||
+                object.error?.message ||
+                JSON.stringify(object);
+              value3.reject(Error(text));
               return;
             }
-          } else o = s.message || s.error?.message || JSON.stringify(s);
-        } else "string" == typeof s && (o = s);
-        let l = Error(o);
-        for (let [o, s] of this.pendingSSEResponses.entries()) {
-          this.pendingSSEResponses.delete(o);
-          s.reject(l);
+          } else
+            text =
+              object.message || object.error?.message || JSON.stringify(object);
+        } else "string" == typeof object && (text = object);
+        let ErrorResult = Error(text);
+        for (let [value3, value4] of this.pendingSSEResponses.entries()) {
+          this.pendingSSEResponses.delete(value3);
+          value4.reject(ErrorResult);
         }
       }
     };
-    _waitForSSEResponse = (o) =>
-      new Promise((s, l) => {
-        let u = setTimeout(() => {
-          if (this.pendingSSEResponses.has(o)) {
-            this.pendingSSEResponses.delete(o);
-            l(Error(`SSE response timeout for command ${o}`));
+    _waitForSSEResponse = (value) =>
+      new Promise((resolve, reject) => {
+        let setTimeoutResult = setTimeout(() => {
+          if (this.pendingSSEResponses.has(value)) {
+            this.pendingSSEResponses.delete(value);
+            reject(Error(`SSE response timeout for command ${value}`));
           }
         }, 6e4);
-        this.pendingSSEResponses.set(o, {
-          resolve: (o) => {
-            clearTimeout(u);
-            s(o);
+        this.pendingSSEResponses.set(value, {
+          resolve: (value2) => {
+            clearTimeout(setTimeoutResult);
+            resolve(value2);
           },
-          reject: (o) => {
-            clearTimeout(u);
-            l(o);
+          reject: (value2) => {
+            clearTimeout(setTimeoutResult);
+            reject(value2);
           },
         });
       });
@@ -379,11 +396,11 @@ export function createMCPClient() {
       this.transport = transport;
     };
     _waitForSSESession = () =>
-      new Promise((o) => {
-        let s = setInterval(() => {
+      new Promise((resolve) => {
+        let setIntervalResult = setInterval(() => {
           if (this.sseSessionEndpoint) {
-            clearInterval(s);
-            o();
+            clearInterval(setIntervalResult);
+            resolve();
           }
         }, 100);
       });
@@ -398,7 +415,7 @@ export function createMCPClient() {
       }
       this.sseReconnecting = true;
       this.sseReconnectAttempts++;
-      let o = Math.min(
+      let value = Math.min(
         this.sseReconnectDelay * Math.pow(2, this.sseReconnectAttempts - 1),
         3e4,
       );
@@ -414,7 +431,7 @@ export function createMCPClient() {
           this.sseReconnecting = false;
           this._reconnectSSE();
         }
-      }, o);
+      }, value);
     };
     _stopSSEReconnect = () => {
       this.sseShouldReconnect = false;
@@ -427,7 +444,7 @@ export function createMCPClient() {
       if (this.sseReader) return;
       this.cachedAccessToken =
         this.cachedAccessToken || (await this.getAccessToken());
-      let o = {
+      let options = {
           Accept: "text/event-stream",
           ...(this.userHeaders || {}),
           ...(this.cachedAccessToken
@@ -441,28 +458,28 @@ export function createMCPClient() {
               }
             : {}),
         },
-        s = await this.fetchFn(this.url, {
+        value = await this.fetchFn(this.url, {
           method: "GET",
-          headers: o,
+          headers: options,
         });
-      if (!s.ok) {
-        console.error("SSE stream failed:", s.status);
-        this._onSSEEvent("error", Error(`Failed: ${s.status}`));
+      if (!value.ok) {
+        console.error("SSE stream failed:", value.status);
+        this._onSSEEvent("error", Error(`Failed: ${value.status}`));
         this._reconnectSSE();
         return;
       }
       this._log("SSE stream ready. Now reading stream...");
-      let l = s.body.getReader();
-      this.sseReader = l;
+      let reader = value.body.getReader();
+      this.sseReader = reader;
       this.sseReconnectAttempts = 0;
       this.sseReconnectDelay = 1e3;
       this.sseReconnecting = false;
       this.sseShouldReconnect = true;
       try {
-        await this._parseSSEStream(l, {
-          onEvent: (o, s, l) => {
-            this._log("SSE event received:", o, s);
-            this._onSSEEvent(o, s, l);
+        await this._parseSSEStream(reader, {
+          onEvent: (value2, value3, value4) => {
+            this._log("SSE event received:", value2, value3);
+            this._onSSEEvent(value2, value3, value4);
           },
           onDone: () => {
             this._log("SSE event closed");
@@ -472,10 +489,10 @@ export function createMCPClient() {
               this.sseShouldReconnect &&
               this._reconnectSSE();
           },
-          onError: (o) => {
-            this._log("SSE event error", o);
-            console.error("SSE stream error:", o);
-            this._onSSEEvent("error", o);
+          onError: (value2) => {
+            this._log("SSE event error", value2);
+            console.error("SSE stream error:", value2);
+            this._onSSEEvent("error", value2);
             this.sseReader = null;
             "sse" === this.transport &&
               this.sseShouldReconnect &&
@@ -486,9 +503,9 @@ export function createMCPClient() {
         this.sseReader = null;
       }
     };
-    _log = (...o) => {
+    _log = (...args) => {
       SharedEnvironment.sharedEnv.MCP_LOG &&
-        console.log("[❇️ MCPClient]", this.id, ...o);
+        console.log("[❇️ MCPClient]", this.id, ...args);
     };
     connect = async () => {
       this._log("Connect", this.url);
@@ -531,14 +548,14 @@ export function createMCPClient() {
       sessionID: this.sessionID,
       transport: this.transport,
     });
-    _updateSessionID = async (o) => {
-      this._log("Updating session ID to", o);
-      this.sessionID = o;
+    _updateSessionID = async (value) => {
+      this._log("Updating session ID to", value);
+      this.sessionID = value;
       await this.onSessionUpdated?.(this._getSessionData());
     };
-    _updateTransport = async (o) => {
-      this._log("Updating transport to", o);
-      this.transport = o;
+    _updateTransport = async (value) => {
+      this._log("Updating transport to", value);
+      this.transport = value;
       await this.onSessionUpdated?.(this._getSessionData());
     };
     getTools = async () => {

@@ -24,6 +24,8 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { WrappingRow2 } from "../../components/layout/Row.jsx";
+import { Stack2, Stack4 } from "../../components/layout/Stack.jsx";
 export function EndpointList({
   onDelete,
   onFieldChange,
@@ -34,18 +36,18 @@ export function EndpointList({
   disabled = false,
   additionalVariables,
 }) {
-  let { _: T } = useLingui(),
-    [S, E] = React.useState(false),
-    [H, D] = React.useState(false),
-    [R, L] = React.useState(null);
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [state, setState] = React.useState(null);
   MountEffectHook(() => {
-    endpoint.name || E(true);
+    endpoint.name || setFlag(true);
   });
-  let B = async () => {
-      D(true);
-      L(null);
+  let callback = async () => {
+      setFlag2(true);
+      setState(null);
       try {
-        let e = await testFunction({
+        let testFunctionResult = await testFunction({
           endpoint,
           variables: {
             chatID: "test-chat-id",
@@ -54,19 +56,19 @@ export function EndpointList({
             lastUserMessage: "This is a test message for Dynamic Context",
           },
         });
-        L({
+        setState({
           error: "",
-          text: e,
+          text: testFunctionResult,
         });
       } catch (error) {
         console.log("endpoint error", error);
-        L({
+        setState({
           error: error?.message,
         });
       }
-      D(false);
+      setFlag2(false);
     },
-    I = () => (
+    callback2 = () => (
       <div className={MUTED_TEXT_CLASS}>
         <Trans id="TJCWpw" />
         {":"}{" "}
@@ -76,15 +78,15 @@ export function EndpointList({
           ...(hasCharacterIDVariable ? ["characterID"] : []),
           ...(hasUserIDVariable ? ["userID"] : []),
           ...(additionalVariables || []),
-        ].map((e) => (
+        ].map((item) => (
           <code
             className={JoinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
-            key={e}
-          >{`{${e}}`}</code>
+            key={item}
+          >{`{${item}}`}</code>
         ))}
       </div>
     );
-  return S ? (
+  return flag ? (
     <div
       data-element-id="dynamic-context-endpoint-item"
       data-element-key={endpoint.id}
@@ -97,7 +99,7 @@ export function EndpointList({
             className="dark:bg-white/10 dark:text-white"
           >
             {"static" === endpoint.source
-              ? T({
+              ? _({
                   id: "xeiujy",
                 })
               : endpoint.method}
@@ -106,12 +108,12 @@ export function EndpointList({
             {endpoint.name}
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <WrappingRow2>
           <button
             data-element-id="dynamic-context-endpoint-collapse-button"
             type="button"
             onClick={() => {
-              E(false);
+              setFlag(false);
             }}
             className={NEUTRAL_BUTTON_CLASS}
           >
@@ -142,69 +144,69 @@ export function EndpointList({
               </span>
             </ConfirmationButton>
           )}
-        </div>
+        </WrappingRow2>
       </div>
-      <div className="space-y-2">
+      <Stack2>
         <div className={FIELD_LABEL_CLASS}>
           <Trans id="tbb3wK" />
         </div>
         <StyledTextInput
           data-element-id="dynamic-context-endpoint-name-input"
-          placeholder={T({
+          placeholder={_({
             id: "L61QFT",
           })}
           value={endpoint.name}
-          onChange={(e) => {
-            onFieldChange("name", e.target.value);
+          onChange={(event) => {
+            onFieldChange("name", event.target.value);
           }}
-          disabled={H || disabled}
+          disabled={flag2 || disabled}
         />
-      </div>
-      <div className="space-y-2">
+      </Stack2>
+      <Stack2>
         <div className={FIELD_LABEL_CLASS}>
           <Trans id="rLpb3A" />
         </div>
         <PrefixedSelect
           data-element-id="dynamic-context-endpoint-source-select"
-          disabled={H || disabled}
+          disabled={flag2 || disabled}
           value={endpoint.source}
-          onChange={(e) => {
-            onFieldChange("source", e.target.value);
+          onChange={(event) => {
+            onFieldChange("source", event.target.value);
           }}
           options={[
             {
               value: "http",
-              label: T({
+              label: _({
                 id: "TUtaJT",
               }),
             },
             {
               value: "static",
-              label: T({
+              label: _({
                 id: "rj0ayr",
               }),
             },
           ]}
         />
-      </div>
+      </Stack2>
       {"static" === endpoint.source ? (
-        <div className="space-y-2">
-          {I()}
+        <Stack2>
+          {callback2()}
           <StyledTextarea
             data-element-id="dynamic-context-endpoint-static-content-textarea"
-            placeholder={T({
+            placeholder={_({
               id: "ZMHXQC",
             })}
             rows={3}
             value={endpoint.staticContent}
-            onChange={(e) => {
-              onFieldChange("staticContent", e.target.value);
+            onChange={(event) => {
+              onFieldChange("staticContent", event.target.value);
             }}
-            disabled={H || disabled}
+            disabled={flag2 || disabled}
           />
-        </div>
+        </Stack2>
       ) : (
-        <div className="space-y-4">
+        <Stack4>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
             <div className="shrink-0 w-full sm:w-40 space-y-2">
               <div className={FIELD_LABEL_CLASS}>
@@ -212,10 +214,10 @@ export function EndpointList({
               </div>
               <PrefixedSelect
                 data-element-id="dynamic-context-endpoint-method-select"
-                disabled={H || disabled}
+                disabled={flag2 || disabled}
                 value={endpoint.method}
-                onChange={(e) => {
-                  onFieldChange("method", e.target.value);
+                onChange={(event) => {
+                  onFieldChange("method", event.target.value);
                 }}
                 options={endpointMethodOptions}
               />
@@ -228,32 +230,32 @@ export function EndpointList({
                 data-element-id="dynamic-context-endpoint-url-input"
                 placeholder="https://yourapi.example.com/last-10-tweets.json"
                 value={endpoint.url}
-                onChange={(e) => {
-                  onFieldChange("url", e.target.value);
+                onChange={(event) => {
+                  onFieldChange("url", event.target.value);
                 }}
-                disabled={H || disabled}
+                disabled={flag2 || disabled}
               />
             </div>
           </div>
-          <div className="space-y-4">
+          <Stack4>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <LabeledCheckbox
                 data-element-id="dynamic-context-endpoint-cache-checkbox"
                 checked={!!endpoint.enableCache}
-                onChange={(e) => {
-                  onFieldChange("enableCache", e.target.checked);
+                onChange={(event) => {
+                  onFieldChange("enableCache", event.target.checked);
                 }}
-                disabled={H || disabled}
+                disabled={flag2 || disabled}
                 labelClassName="text-sm"
                 label={<Trans id="7PDSeD" />}
               />
               <LabeledCheckbox
                 data-element-id="dynamic-context-endpoint-headers-checkbox"
                 checked={!!endpoint.hasHeaders}
-                onChange={(e) => {
-                  onFieldChange("hasHeaders", e.target.checked);
+                onChange={(event) => {
+                  onFieldChange("hasHeaders", event.target.checked);
                 }}
-                disabled={H || disabled}
+                disabled={flag2 || disabled}
                 labelClassName="text-sm"
                 label={<Trans id="Ghn0ZA" />}
               />
@@ -261,21 +263,21 @@ export function EndpointList({
                 <LabeledCheckbox
                   data-element-id="dynamic-context-endpoint-body-checkbox"
                   checked={!!endpoint.hasBody}
-                  onChange={(e) => {
-                    onFieldChange("hasBody", e.target.checked);
+                  onChange={(event) => {
+                    onFieldChange("hasBody", event.target.checked);
                   }}
-                  disabled={H || disabled}
+                  disabled={flag2 || disabled}
                   labelClassName="text-sm"
                   label={<Trans id="KVJGUP" />}
                 />
               ) : null}
             </div>
             {"POST" === endpoint.method && endpoint.hasBody ? (
-              <div className="space-y-2">
+              <Stack2>
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="yWOswz" />
                 </div>
-                {I()}
+                {callback2()}
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-body-textarea"
                   placeholder={`{
@@ -283,19 +285,19 @@ export function EndpointList({
 }`}
                   rows={3}
                   value={endpoint.requestBody}
-                  onChange={(e) => {
-                    onFieldChange("requestBody", e.target.value);
+                  onChange={(event) => {
+                    onFieldChange("requestBody", event.target.value);
                   }}
-                  disabled={H || disabled}
+                  disabled={flag2 || disabled}
                 />
-              </div>
+              </Stack2>
             ) : null}
             {endpoint.hasHeaders ? (
-              <div className="space-y-2">
+              <Stack2>
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="ArNNAV" />
                 </div>
-                {I()}
+                {callback2()}
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-headers-textarea"
                   placeholder={`{
@@ -303,14 +305,14 @@ export function EndpointList({
 }`}
                   rows={3}
                   value={endpoint.requestHeaders}
-                  onChange={(e) => {
-                    onFieldChange("requestHeaders", e.target.value);
+                  onChange={(event) => {
+                    onFieldChange("requestHeaders", event.target.value);
                   }}
-                  disabled={H || disabled}
+                  disabled={flag2 || disabled}
                 />
-              </div>
+              </Stack2>
             ) : null}
-          </div>
+          </Stack4>
           {endpoint.enableCache ? (
             <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
               <div className="w-full min-w-0 space-y-2">
@@ -319,27 +321,27 @@ export function EndpointList({
                 </div>
                 <PrefixedSelect
                   data-element-id="dynamic-context-endpoint-cache-policy-select"
-                  disabled={H || disabled}
+                  disabled={flag2 || disabled}
                   value={endpoint.cacheRefreshPolicy}
-                  onChange={(e) => {
-                    onFieldChange("cacheRefreshPolicy", e.target.value);
+                  onChange={(event) => {
+                    onFieldChange("cacheRefreshPolicy", event.target.value);
                   }}
                   options={[
                     {
                       value: "REFRESH_NEVER",
-                      label: T({
+                      label: _({
                         id: "PPDN8S",
                       }),
                     },
                     {
                       value: "REFRESH_PER_CHAT",
-                      label: T({
+                      label: _({
                         id: "PjpB64",
                       }),
                     },
                     {
                       value: "REFRESH_PER_MESSAGE",
-                      label: T({
+                      label: _({
                         id: "rC5mbl",
                       }),
                     },
@@ -352,19 +354,22 @@ export function EndpointList({
                 </div>
                 <PrefixedSelect
                   data-element-id="dynamic-context-endpoint-cache-duration-select"
-                  disabled={H || disabled}
+                  disabled={flag2 || disabled}
                   value={endpoint.cacheDurationHours}
-                  onChange={(e) => {
-                    onFieldChange("cacheDurationHours", Number(e.target.value));
+                  onChange={(event) => {
+                    onFieldChange(
+                      "cacheDurationHours",
+                      Number(event.target.value),
+                    );
                   }}
                   options={Array.from({
                     length: 24,
-                  }).map((e, t) => ({
-                    value: t + 1,
-                    label: T({
+                  }).map((item, index) => ({
+                    value: index + 1,
+                    label: _({
                       id: "M4fjIB",
                       values: {
-                        0: t + 1,
+                        0: index + 1,
                       },
                     }),
                   }))}
@@ -376,13 +381,13 @@ export function EndpointList({
             <ThemedButton
               data-element-id="dynamic-context-endpoint-test-button"
               onClick={() => {
-                B();
+                callback();
               }}
               type="submit"
               className="!text-sm"
-              disabled={H || disabled}
+              disabled={flag2 || disabled}
             >
-              {H ? (
+              {flag2 ? (
                 <LoadingSpinner className="w-4 h-4" />
               ) : (
                 <ArrowRightIcon className="w-4 h-4" />
@@ -392,9 +397,9 @@ export function EndpointList({
               </span>
             </ThemedButton>
           </div>
-          {R ? (
-            <div className="space-y-2">
-              {R.error ? (
+          {state ? (
+            <Stack2>
+              {state.error ? (
                 <div className="text-sm font-semibold text-red-600 dark:text-red-400">
                   <Trans id="sCG3Yu" />
                 </div>
@@ -406,7 +411,7 @@ export function EndpointList({
                     <Trans
                       id="IPXOXm"
                       values={{
-                        0: R.text?.length || 0,
+                        0: state.text?.length || 0,
                       }}
                     />
                     )
@@ -416,31 +421,31 @@ export function EndpointList({
                   </div>
                 </ReactJsxRuntime.Fragment>
               )}
-              {R.error ? (
+              {state.error ? (
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-test-error-textarea"
                   rows={3}
-                  value={R?.error}
+                  value={state?.error}
                   readOnly={true}
                 />
               ) : (
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-test-result-textarea"
                   rows={3}
-                  value={R?.text}
+                  value={state?.text}
                   readOnly={true}
                 />
               )}
-            </div>
+            </Stack2>
           ) : null}
-        </div>
+        </Stack4>
       )}
     </div>
   ) : (
     <button
       data-element-id="dynamic-context-endpoint-edit-button"
       data-element-key={endpoint.id}
-      onClick={() => E(true)}
+      onClick={() => setFlag(true)}
       className={JoinClassNames(
         CARD_BORDER_CLASS,
         "w-full px-4 py-3 flex items-center gap-3 text-start hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors",

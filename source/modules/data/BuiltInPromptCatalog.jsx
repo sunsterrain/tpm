@@ -1,8 +1,8 @@
 import catalogData from "../catalogs/BuiltInPromptCatalog.json";
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = catalogData;
-const BuiltInPromptCatalog = t.exports;
+const exports = options.exports;
+options.exports = catalogData;
+const BuiltInPromptCatalog = options.exports;
 export { BuiltInPromptCatalog as default };

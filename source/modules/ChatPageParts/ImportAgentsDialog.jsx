@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { dG } from "../ChatPage.jsx";
+import { messageM9_tAq } from "../ChatPage.jsx";
 import { SaveIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
@@ -17,17 +17,20 @@ import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import * as NextRouter from "next/router";
 import { CurrentCharacter } from "./CurrentCharacter.jsx";
+import { BlueLink } from "../components/links/Links.jsx";
+import { AgentsImportUseButton } from "../components/buttons/AgentsImportUseButton.jsx";
+import { PrimaryButtonLarge } from "../components/buttons/PrimaryButtons.jsx";
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
-  let [a, n] = UserCharactersHook(null),
-    [i, r] = React.useState(false),
-    [l, o] = React.useState(false),
-    [d, c] = React.useState(null),
-    [u, m] = React.useState(null),
-    x = (0, NextRouter.useRouter)(),
-    p = useChatRuntimeContext(),
+  let [value, callback] = UserCharactersHook(null),
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [state, setState] = React.useState(null),
+    [state2, setState2] = React.useState(null),
+    text = (0, NextRouter.useRouter)(),
+    chatRuntimeContext = useChatRuntimeContext(),
     { i18n } = useLingui(),
-    j = () => {
-      x.replace(
+    callback2 = () => {
+      text.replace(
         {
           pathname: "/",
         },
@@ -39,42 +42,42 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     };
   React.useEffect(() => {
     open &&
-      (x?.query?.import_character
-        ? y(x?.query?.import_character)
-        : x?.query?.character && y(x?.query?.character));
+      (text?.query?.import_character
+        ? callback5(text?.query?.import_character)
+        : text?.query?.character && callback5(text?.query?.character));
   }, [open]);
-  let v = async (e = []) => {
-      let t = [];
-      for (let s of e) {
-        let e = await uploadAttachment(s);
-        if (!e)
+  let callback3 = async (items = []) => {
+      let items2 = [];
+      for (let item of items) {
+        let uploadAttachmentResult = await uploadAttachment(item);
+        if (!uploadAttachmentResult)
           throw {
             userMessage: CoreI18n._({
               id: "Q_XZU2",
               values: {
-                0: s.metadata?.name,
+                0: item.metadata?.name,
               },
             }),
           };
-        t.push(e);
+        items2.push(uploadAttachmentResult);
       }
-      return t;
+      return items2;
     },
-    w = async ({ saveForLater }) => {
-      if (l || !d?.data) return;
-      o(true);
-      let a = toast.loading(
+    callback4 = async ({ saveForLater }) => {
+      if (flag2 || !state?.data) return;
+      setFlag2(true);
+      let value2 = toast.loading(
         CoreI18n._({
           id: "hdsaJo",
         }),
       );
       try {
-        let data = d.data,
-          i = await v(data.trainingFiles || []);
-        data.trainingFiles = i;
+        let data = state.data,
+          callback3Result = await callback3(data.trainingFiles || []);
+        data.trainingFiles = callback3Result;
         data.lastUsedAt = new Date();
         if (saveForLater) {
-          n((e) => [data, ...(e || [])]);
+          callback((value3) => [data, ...(value3 || [])]);
           toast.success(
             CoreI18n._({
               id: "bzDRB4",
@@ -82,25 +85,25 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
           );
         } else selectCharacter(data);
         setOpen(false);
-        j();
+        callback2();
       } catch (error) {
         console.error("Failed to import AI agent from popup", error);
-        toast.error(error?.userMessage || i18n._(dG));
+        toast.error(error?.userMessage || i18n._(messageM9_tAq));
       } finally {
-        o(false);
-        toast.dismiss(a);
+        setFlag2(false);
+        toast.dismiss(value2);
       }
     },
-    y = async (e) => {
-      if (e) {
-        r(true);
-        m("");
-        await new Promise((e) => setTimeout(e, 2e3));
+    callback5 = async (value2) => {
+      if (value2) {
+        setFlag(true);
+        setState2("");
+        await new Promise((resolve) => setTimeout(resolve, 2e3));
         try {
-          let t = await fetch(
-            getApiOrigin(p.serverHostConfig?.orgURL) +
+          let response = await fetch(
+            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
               "/api/shared_characters/" +
-              e,
+              value2,
             {
               headers: {
                 "Content-Type": "application/json",
@@ -108,29 +111,29 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
               },
             },
           );
-          if (t.status >= 400) {
-            let e = await t.json();
-            m(
+          if (response.status >= 400) {
+            let data = await response.json();
+            setState2(
               handleI18nMessage({
                 i18n,
-                message: e.userMessage,
-              }) || i18n._(dG),
+                message: data.userMessage,
+              }) || i18n._(messageM9_tAq),
             );
-            r(false);
+            setFlag(false);
             return;
           }
-          if (!t.ok) {
-            m(i18n._(dG));
-            r(false);
+          if (!response.ok) {
+            setState2(i18n._(messageM9_tAq));
+            setFlag(false);
             return;
           }
-          let s = await t.json();
-          c(s);
+          let data2 = await response.json();
+          setState(data2);
         } catch (error) {
-          m(i18n._(dG));
+          setState2(i18n._(messageM9_tAq));
           console.error(error);
         }
-        r(false);
+        setFlag(false);
       }
     };
   return (
@@ -139,13 +142,13 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
       wide={true}
       showCloseButton={false}
       open={open}
-      setOpen={(e) => {
-        setOpen(e);
-        e || j();
+      setOpen={(open2) => {
+        setOpen(open2);
+        open2 || callback2();
       }}
     >
       <div className="p-4">
-        {i ? (
+        {flag ? (
           <h2 className="text-lg text-center my-10 flex items-center justify-center gap-2">
             <LoadingSpinner />
             <span>
@@ -153,62 +156,58 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             </span>
           </h2>
         ) : null}
-        {u ? (
-          <h2 className="text-lg text-red-500 text-center my-10">{u}</h2>
+        {state2 ? (
+          <h2 className="text-lg text-red-500 text-center my-10">{state2}</h2>
         ) : null}
-        {d ? (
+        {state ? (
           <div className="text-lg text-center">
             <CurrentCharacter
-              character={d?.data}
+              character={state?.data}
               showResetButtons={false}
               allowChange={false}
               checkPluginsAvailable={false}
               showPlugins={isChatFeatureEnabled(
                 "usePlugins",
-                p.serverHostConfig?.chatFeatures,
+                chatRuntimeContext.serverHostConfig?.chatFeatures,
               )}
             />
             <div className="my-4 text-sm text-center">
-              <a
+              <BlueLink
                 data-element-id="agents-import-view-link"
-                className="text-blue-500 hover:underline"
                 href={
-                  getApiOrigin(p.serverHostConfig?.orgURL) +
-                  `/characters/${d?.id}`
+                  getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+                  `/characters/${state?.id}`
                 }
                 target="_blank"
               >
                 <Trans id="SZw9tS" />
-              </a>
+              </BlueLink>
             </div>
             <div className="text-center flex items-center justify-center flex-wrap gap-2">
-              <button
-                data-element-id="agents-import-use-button"
+              <AgentsImportUseButton
                 onClick={() =>
-                  w({
+                  callback4({
                     saveForLater: false,
                   })
                 }
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
-                disabled={i || l}
+                disabled={flag || flag2}
               >
                 <Trans id="a_CfFR" />
-              </button>
-              <button
+              </AgentsImportUseButton>
+              <PrimaryButtonLarge
                 data-element-id="agents-import-save-button"
                 onClick={() =>
-                  w({
+                  callback4({
                     saveForLater: true,
                   })
                 }
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
-                disabled={i || l}
+                disabled={flag || flag2}
               >
                 <SaveIcon className="w-4 h-4" />
                 <span>
                   <Trans id="n89h5a" />
                 </span>
-              </button>
+              </PrimaryButtonLarge>
             </div>
           </div>
         ) : null}

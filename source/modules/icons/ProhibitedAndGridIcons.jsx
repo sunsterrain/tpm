@@ -4,7 +4,7 @@ export function ProhibitedAndGridIcons({
   width = "18px",
   height = "18px",
   thick,
-  ...n
+  ...rest
 }) {
   return (
     <svg
@@ -13,7 +13,7 @@ export function ProhibitedAndGridIcons({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...n}
+      {...rest}
     >
       <g fill="currentColor">
         <line
@@ -41,7 +41,12 @@ export function ProhibitedAndGridIcons({
     </svg>
   );
 }
-function AppsIcon({ className = "", width = "18px", height = "18px", ...l }) {
+function AppsIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -49,7 +54,7 @@ function AppsIcon({ className = "", width = "18px", height = "18px", ...l }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...l}
+      {...rest}
     >
       <g
         fill="none"

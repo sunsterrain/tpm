@@ -3,7 +3,7 @@ function VideoCameraIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...n
+  ...rest
 }) {
   return (
     <svg
@@ -12,7 +12,7 @@ function VideoCameraIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...n}
+      {...rest}
     >
       <g fill="currentColor">
         <path
@@ -42,7 +42,12 @@ function VideoCameraIcon({
   );
 }
 export { VideoCameraIcon };
-function TableIcon({ className = "", width = "18px", height = "18px", ...n }) {
+function TableIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
   return (
     <svg
       className={className}
@@ -50,7 +55,7 @@ function TableIcon({ className = "", width = "18px", height = "18px", ...n }) {
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...n}
+      {...rest}
     >
       <g
         fill="none"

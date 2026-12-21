@@ -13,42 +13,54 @@ import {
 } from "../providers/UsageLimitUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { WrappingRow2 } from "../components/layout/Row.jsx";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { AdminLimitsRuleRemoveButton } from "../components/buttons/AdminLimitsRuleRemoveButton.jsx";
 export function AdminLimitsRuleItemView({
   rules,
   setRules,
   supportedLimitTypes,
   disabled,
 }) {
-  let { i18n, _: r } = useLingui(),
-    d = limitRuleTypeOptions.filter((e) =>
-      supportedLimitTypes.includes(e.limitBy),
+  let { i18n, _: _ } = useLingui(),
+    filtered = limitRuleTypeOptions.filter((limitRuleTypeOption) =>
+      supportedLimitTypes.includes(limitRuleTypeOption.limitBy),
     ),
-    o = rules.filter((e) => supportedLimitTypes.includes(e.limitBy)),
-    c = d.find((t) => !rules.some((e) => e.limitBy === t.limitBy)) || d[0],
-    u = (e) => {
-      setRules((t) => t.map((t) => (t.id === e.id ? e : t)));
+    filtered2 = rules.filter((rule) =>
+      supportedLimitTypes.includes(rule.limitBy),
+    ),
+    found =
+      filtered.find(
+        (item) => !rules.some((rule) => rule.limitBy === item.limitBy),
+      ) || filtered[0],
+    callback = (value) => {
+      setRules((previousRules) =>
+        previousRules.map((previousRule) =>
+          previousRule.id === value.id ? value : previousRule,
+        ),
+      );
     };
   return (
-    <div className="space-y-2">
-      {o.map((e) => (
-        <div
+    <Stack2>
+      {filtered2.map((item) => (
+        <WrappingRow2
           data-element-id="admin-limits-rule-item"
-          data-element-key={e.id}
-          className="flex flex-wrap items-center gap-2"
-          key={e.id}
+          data-element-key={item.id}
+          key={item.id}
         >
           <div className="w-28 shrink-0">
             <StyledTextInput
               data-element-id="admin-limits-rule-quantity-input"
               type="number"
-              aria-label={r({
+              aria-label={_({
                 id: "VbWX2u",
               })}
-              value={e.quantity}
-              onChange={(t) =>
-                u({
-                  ...e,
-                  quantity: t.target.value,
+              value={item.quantity}
+              onChange={(event) =>
+                callback({
+                  ...item,
+                  quantity: event.target.value,
                 })
               }
               disabled={disabled}
@@ -57,36 +69,37 @@ export function AdminLimitsRuleItemView({
             />
           </div>
           <label className="grow min-w-0 w-36">
-            <span className="sr-only">
+            <ScreenReaderOnly>
               <Trans id="CgohER" />
-            </span>
+            </ScreenReaderOnly>
             <PrefixedSelect
               data-element-id="admin-limits-rule-type-select"
-              value={e.limitBy}
-              onChange={(t) =>
+              value={item.limitBy}
+              onChange={(event) =>
                 (({ rule, limitBy }) => {
-                  let s = limitRuleTypeOptions.find(
-                    (e) => e.limitBy === limitBy,
+                  let found2 = limitRuleTypeOptions.find(
+                    (limitRuleTypeOption) =>
+                      limitRuleTypeOption.limitBy === limitBy,
                   );
-                  u({
+                  callback({
                     ...rule,
                     limitBy,
-                    limitCheckIn: s.limitCheckIn,
+                    limitCheckIn: found2.limitCheckIn,
                     timeUnit: rule.timeUnit || limitTimeUnits[0],
                   });
                 })({
-                  rule: e,
-                  limitBy: t.target.value,
+                  rule: item,
+                  limitBy: event.target.value,
                 })
               }
               disabled={disabled}
-              options={d.map((e) => ({
-                value: e.limitBy,
-                label: i18n._(e.label),
+              options={filtered.map((item2) => ({
+                value: item2.limitBy,
+                label: i18n._(item2.label),
               }))}
             />
           </label>
-          {e.limitCheckIn === LIMIT_CHECK_IN.PERIOD ? (
+          {item.limitCheckIn === LIMIT_CHECK_IN.PERIOD ? (
             <ReactJsxRuntime.Fragment>
               <span className="text-sm text-slate-600">
                 <Trans id="m8lilg" />
@@ -95,113 +108,118 @@ export function AdminLimitsRuleItemView({
                 <StyledTextInput
                   data-element-id="admin-limits-rule-period-input"
                   type="number"
-                  aria-label={r({
+                  aria-label={_({
                     id: "W9ltLT",
                   })}
-                  value={e.timeValue}
-                  onChange={(t) =>
-                    u({
-                      ...e,
-                      timeValue: t.target.value,
+                  value={item.timeValue}
+                  onChange={(event) =>
+                    callback({
+                      ...item,
+                      timeValue: event.target.value,
                     })
                   }
                   disabled={disabled}
                   required={true}
                   min={1}
-                  max={MAX_TIME_VALUE_BY_UNIT[e.timeUnit]}
+                  max={MAX_TIME_VALUE_BY_UNIT[item.timeUnit]}
                 />
               </div>
               <label className="w-28 shrink-0">
-                <span className="sr-only">
+                <ScreenReaderOnly>
                   <Trans id="D6Omt7" />
-                </span>
+                </ScreenReaderOnly>
                 <PrefixedSelect
                   data-element-id="admin-limits-rule-period-unit-select"
-                  value={e.timeUnit}
-                  onChange={(t) =>
-                    u({
-                      ...e,
-                      timeUnit: t.target.value,
+                  value={item.timeUnit}
+                  onChange={(event) =>
+                    callback({
+                      ...item,
+                      timeUnit: event.target.value,
                     })
                   }
                   disabled={disabled}
-                  options={limitTimeUnits.map((t) => ({
-                    value: t,
+                  options={limitTimeUnits.map((limitTimeUnit) => ({
+                    value: limitTimeUnit,
                     label: (({ unit, timeValue }) => {
-                      let s = Number(timeValue);
+                      let NumberResult = Number(timeValue);
                       return unit === LIMIT_TIME_UNIT.HOUR
-                        ? r({
+                        ? _({
                             id: "wlYdUk",
                             values: {
-                              count: s,
+                              count: NumberResult,
                             },
                           })
                         : unit === LIMIT_TIME_UNIT.DAY
-                          ? r({
+                          ? _({
                               id: "Vmvp5H",
                               values: {
-                                count: s,
+                                count: NumberResult,
                               },
                             })
                           : unit === LIMIT_TIME_UNIT.MONTH
-                            ? r({
+                            ? _({
                                 id: "pyg9p5",
                                 values: {
-                                  count: s,
+                                  count: NumberResult,
                                 },
                               })
                             : unit;
                     })({
-                      unit: t,
-                      timeValue: e.timeValue,
+                      unit: limitTimeUnit,
+                      timeValue: item.timeValue,
                     }),
                   }))}
                 />
               </label>
             </ReactJsxRuntime.Fragment>
           ) : null}
-          <button
-            data-element-id="admin-limits-rule-remove-button"
+          <AdminLimitsRuleRemoveButton
             type="button"
             disabled={disabled}
-            onClick={() => setRules((t) => t.filter((t) => t.id !== e.id))}
-            className="h-11 min-w-11 px-2 rounded-xl flex justify-center items-center shrink-0 text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
+            onClick={() =>
+              setRules((previousRules) =>
+                previousRules.filter(
+                  (previousRule) => previousRule.id !== item.id,
+                ),
+              )
+            }
             data-tooltip-id="global"
-            data-tooltip-content={r({
+            data-tooltip-content={_({
               id: "cnGeoo",
             })}
           >
             <TrashIcon className="w-5 h-5" aria-hidden="true" />
-            <span className="sr-only">
+            <ScreenReaderOnly>
               <Trans id="cnGeoo" />
-            </span>
-          </button>
-        </div>
+            </ScreenReaderOnly>
+          </AdminLimitsRuleRemoveButton>
+        </WrappingRow2>
       ))}
       <button
         data-element-id="admin-limits-rule-add-button"
         type="button"
         disabled={disabled}
         onClick={() => {
-          setRules((e) => [
-            ...e,
+          setRules((previousRules) => [
+            ...previousRules,
             createLimitRule({
-              limitBy: c.limitBy,
-              limitCheckIn: c.limitCheckIn,
-              timeUnit: (({ rules: e, limitBy }) => {
-                let s = e
-                  .filter((e) => e.limitBy === limitBy)
-                  .map((e) => e.timeUnit);
+              limitBy: found.limitBy,
+              limitCheckIn: found.limitCheckIn,
+              timeUnit: (({ rules: rules2, limitBy }) => {
+                let mapped = rules2
+                  .filter((item) => item.limitBy === limitBy)
+                  .map((item) => item.timeUnit);
                 return (
-                  limitTimeUnits.find((e) => !s.includes(e)) ||
-                  limitTimeUnits[0]
+                  limitTimeUnits.find(
+                    (limitTimeUnit) => !mapped.includes(limitTimeUnit),
+                  ) || limitTimeUnits[0]
                 );
               })({
-                rules: e,
-                limitBy: c.limitBy,
+                rules: previousRules,
+                limitBy: found.limitBy,
               }),
-              timeValue: c.defaultTimeValue,
-              quantity: c.defaultQuantity,
+              timeValue: found.defaultTimeValue,
+              quantity: found.defaultQuantity,
             }),
           ]);
         }}
@@ -215,6 +233,6 @@ export function AdminLimitsRuleItemView({
           <Trans id="O8tK4v" />
         </span>
       </button>
-    </div>
+    </Stack2>
   );
 }

@@ -3,40 +3,48 @@ import { chatStorage } from "../ChatStorage.jsx";
 import { MODEL_CATALOG, builtInModels } from "../ProviderCatalog.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateInstalledModelIds = async () => {
-  let e = await rY(),
-    t =
+  let value = await rY(),
+    list =
       tryParseJson(getLocalStorage().getItem("TM_useUserInstalledModelIDs")) ||
       [];
-  if (!e || t.length) return;
-  let r = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel")),
-    o = tryParseJson(getLocalStorage().getItem("TM_useHiddenModelIDs")) || [],
-    a =
+  if (!value || list.length) return;
+  let value2 = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel")),
+    tryParseJsonResult =
+      tryParseJson(getLocalStorage().getItem("TM_useHiddenModelIDs")) || [],
+    tryParseJsonResult2 =
       tryParseJson(getLocalStorage().getItem("TM_useModelIDsOrder")) ||
-      MODEL_CATALOG.map((e) => e.id),
-    n = r ? (Array.isArray(r) ? r : [r]) : [],
-    i = [...n];
-  for (let e of await chatStorage.getAllChatIDs()) {
-    let t = await chatStorage.getChatData(e);
-    if (!t) continue;
-    let r = t.selectedMultimodelIDs || [t.model];
-    i.push(...r);
+      MODEL_CATALOG.map((item) => item.id),
+    items = value2 ? (Array.isArray(value2) ? value2 : [value2]) : [],
+    items2 = [...items];
+  for (let item of await chatStorage.getAllChatIDs()) {
+    let value3 = await chatStorage.getChatData(item);
+    if (!value3) continue;
+    let selectedMultimodelIDs = value3.selectedMultimodelIDs || [value3.model];
+    items2.push(...selectedMultimodelIDs);
   }
-  if (i.length > 0) {
-    let e = Array.from(new Set(i))
-      .filter((e) => e && (n.includes(e) || !o.includes(e)))
-      .sort((e, t) => {
-        let r = builtInModels[e],
-          o = builtInModels[t];
-        return r?.new !== o?.new
-          ? r?.new
+  if (items2.length > 0) {
+    let sorted = Array.from(new Set(items2))
+      .filter(
+        (item) =>
+          item && (items.includes(item) || !tryParseJsonResult.includes(item)),
+      )
+      .sort((left, right) => {
+        let builtInModel = builtInModels[left],
+          builtInModel2 = builtInModels[right];
+        return builtInModel?.new !== builtInModel2?.new
+          ? builtInModel?.new
             ? -1
             : 1
-          : (a.indexOf(e) + 1 || 1e4) - (a.indexOf(t) + 1 || 1e4);
+          : (tryParseJsonResult2.indexOf(left) + 1 || 1e4) -
+              (tryParseJsonResult2.indexOf(right) + 1 || 1e4);
       });
-    getLocalStorage().setItem("TM_useUserInstalledModelIDs", JSON.stringify(e));
-    let t = new Event("storage");
-    t.key = "TM_useUserInstalledModelIDs";
-    t.newValue = JSON.stringify(e);
-    window.dispatchEvent(t);
+    getLocalStorage().setItem(
+      "TM_useUserInstalledModelIDs",
+      JSON.stringify(sorted),
+    );
+    let event = new Event("storage");
+    event.key = "TM_useUserInstalledModelIDs";
+    event.newValue = JSON.stringify(sorted);
+    window.dispatchEvent(event);
   }
 };

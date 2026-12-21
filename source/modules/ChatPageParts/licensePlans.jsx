@@ -13,7 +13,12 @@ export function createLicensePlans() {
         id: "qbgW-C",
       },
       icon: (0, ReactJsxRuntime.jsx)(
-        function ({ className = "", width = "18px", height = "18px", ...a }) {
+        function ({
+          className = "",
+          width = "18px",
+          height = "18px",
+          ...rest
+        }) {
           return (
             <svg
               className={className}
@@ -21,7 +26,7 @@ export function createLicensePlans() {
               height={height}
               viewBox="0 0 18 18"
               xmlns="http://www.w3.org/2000/svg"
-              {...a}
+              {...rest}
             >
               <g fill="currentColor">
                 <polygon
@@ -90,7 +95,12 @@ export function createLicensePlans() {
         id: "rlIAuV",
       },
       icon: (0, ReactJsxRuntime.jsx)(
-        function ({ className = "", width = "18px", height = "18px", ...a }) {
+        function ({
+          className = "",
+          width = "18px",
+          height = "18px",
+          ...rest
+        }) {
           return (
             <svg
               className={className}
@@ -98,7 +108,7 @@ export function createLicensePlans() {
               height={height}
               viewBox="0 0 18 18"
               xmlns="http://www.w3.org/2000/svg"
-              {...a}
+              {...rest}
             >
               <g fill="currentColor">
                 <polygon
@@ -185,7 +195,12 @@ export function createLicensePlans() {
         id: "Uawwp7",
       },
       icon: (0, ReactJsxRuntime.jsx)(
-        function ({ className = "", width = "18px", height = "18px", ...a }) {
+        function ({
+          className = "",
+          width = "18px",
+          height = "18px",
+          ...rest
+        }) {
           return (
             <svg
               className={className}
@@ -193,7 +208,7 @@ export function createLicensePlans() {
               height={height}
               viewBox="0 0 18 18"
               xmlns="http://www.w3.org/2000/svg"
-              {...a}
+              {...rest}
             >
               <g fill="currentColor">
                 <path

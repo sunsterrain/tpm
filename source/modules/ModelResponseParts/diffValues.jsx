@@ -16,42 +16,42 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
     "object" != typeof next ||
     Array.isArray(previous) !== Array.isArray(next)
   ) {
-    let o =
+    let value =
       null !== next && "object" == typeof next
         ? JSON.parse(JSON.stringify(next))
         : next;
-    operations.push(["s", path, o]);
+    operations.push(["s", path, value]);
     return operations;
   }
-  let c = Array.isArray(next),
-    d = c
+  let value2 = Array.isArray(next),
+    items = value2
       ? Array.from(
           {
             length: next.length,
           },
-          (o, s) => String(s),
+          (item, index) => String(index),
         )
       : Object.keys(next),
-    p = new Set();
-  for (let m of d) {
-    let d = normalizeJSONValue(next[m], m);
-    if (void 0 === d) {
-      if (!c) continue;
-      d = null;
+    set = new Set();
+  for (let item of items) {
+    let jSONValue = normalizeJSONValue(next[item], item);
+    if (void 0 === jSONValue) {
+      if (!value2) continue;
+      jSONValue = null;
     }
-    p.add(m);
+    set.add(item);
     diffValues({
-      previous: Object.hasOwn(previous, m) ? previous[m] : void 0,
-      next: d,
-      path: [...path, m],
+      previous: Object.hasOwn(previous, item) ? previous[item] : void 0,
+      next: jSONValue,
+      path: [...path, item],
       operations,
     });
   }
-  if (c)
+  if (value2)
     previous.length > next.length &&
       operations.push(["s", [...path, "length"], next.length]);
   else
-    for (let s of Object.keys(previous))
-      p.has(s) || operations.push(["r", [...path, s]]);
+    for (let item of Object.keys(previous))
+      set.has(item) || operations.push(["r", [...path, item]]);
   return operations;
 }

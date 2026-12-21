@@ -6,34 +6,36 @@ import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
+import { ExitIntentEmailInput } from "../components/forms/ExitIntentEmailInput.jsx";
+import { ExitIntentSubscribeButton } from "../components/buttons/ExitIntentSubscribeButton.jsx";
 export function ExitIntentDialogView({ open, setOpen }) {
-  let [s, a] = React.useState(""),
-    [n, i] = React.useState(false),
-    [r, l] = React.useState(""),
+  let [value, setValue] = React.useState(""),
+    [flag, setFlag] = React.useState(false),
+    [text, setText] = React.useState(""),
     [refreshKey, setRefreshKey] = React.useState(0),
-    [c, u] = React.useState(false),
-    m = async (e) => {
-      e.preventDefault();
-      if (!n && r)
+    [flag2, setFlag2] = React.useState(false),
+    handleSubmit = async (event) => {
+      event.preventDefault();
+      if (!flag && text)
         try {
-          i(true);
-          let e = await fetch("/api/subsystems/subscribe-newsletter", {
+          setFlag(true);
+          let response = await fetch("/api/subsystems/subscribe-newsletter", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              email: s,
-              cfToken: r,
+              email: value,
+              cfToken: text,
             }),
           });
-          if (!e.ok) {
-            i(false);
-            let t = await e.json();
+          if (!response.ok) {
+            setFlag(false);
+            let data = await response.json();
             toast.error(
               handleI18nMessage({
                 i18n,
-                message: t.userMessage,
+                message: data.userMessage,
               }) ||
                 i18n._({
                   id: "kXRNtI",
@@ -44,8 +46,8 @@ export function ExitIntentDialogView({ open, setOpen }) {
             );
             return;
           }
-          i(false);
-          a("");
+          setFlag(false);
+          setValue("");
           setOpen(false);
           toast.success(
             i18n._({
@@ -57,7 +59,7 @@ export function ExitIntentDialogView({ open, setOpen }) {
           );
         } catch (error) {
           console.error("Error subscribing to newsletter:", error);
-          i(false);
+          setFlag(false);
           toast.error(
             i18n._({
               id: "kXRNtI",
@@ -67,8 +69,8 @@ export function ExitIntentDialogView({ open, setOpen }) {
             },
           );
         } finally {
-          l("");
-          setRefreshKey((e) => e + 1);
+          setText("");
+          setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
         }
     };
   return (
@@ -97,34 +99,36 @@ export function ExitIntentDialogView({ open, setOpen }) {
           }}
         />
       </div>
-      <form data-element-id="exit-intent-newsletter-form" onSubmit={m}>
+      <form
+        data-element-id="exit-intent-newsletter-form"
+        onSubmit={handleSubmit}
+      >
         <div>
-          <input
-            data-element-id="exit-intent-email-input"
-            className="w-full px-4 py-2 mt-4 text-base font-semibold text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-gray-900"
+          <ExitIntentEmailInput
             placeholder={i18n._({
               id: "C3nD_1",
             })}
             type="email"
             name="email"
             id="email"
-            value={s}
-            onChange={(e) => a(e.target.value)}
-            onFocus={() => u(true)}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            onFocus={() => setFlag2(true)}
             required={true}
           />
         </div>
-        <button
-          data-element-id="exit-intent-subscribe-button"
-          className="w-full px-4 py-2 mt-4 text-base font-semibold text-center text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        <ExitIntentSubscribeButton
           type="submit"
-          disabled={n || (c && !r)}
+          disabled={flag || (flag2 && !text)}
         >
-          {n ? <Trans id="GDNcGc" /> : <Trans id="qmm0gd" />}
-        </button>
-        {open && c ? (
+          {flag ? <Trans id="GDNcGc" /> : <Trans id="qmm0gd" />}
+        </ExitIntentSubscribeButton>
+        {open && flag2 ? (
           <div className="mt-4">
-            <OnVerifyRefreshKeyView onVerify={l} refreshKey={refreshKey} />
+            <OnVerifyRefreshKeyView
+              onVerify={setText}
+              refreshKey={refreshKey}
+            />
           </div>
         ) : null}
       </form>

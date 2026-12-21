@@ -11,6 +11,7 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { UserPanel } from "./UserPanel.jsx";
+import { ScreenReaderOnly } from "../components/text/Text.jsx";
 export function WorkspaceProfileButtonView({
   hostConfig,
   setOpenBackupSync,
@@ -25,12 +26,14 @@ export function WorkspaceProfileButtonView({
 }) {
   let { syncError, syncLoading, syncStats } = useSession(),
     { cloudTokenPayload } = useHostedUser(),
-    p = hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp",
-    b = syncStats?.lastSyncAt
+    value = hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp",
+    amount = syncStats?.lastSyncAt
       ? (Date.now() - new Date(syncStats.lastSyncAt).getTime()) / 6e4
       : null,
-    j = p && (!cloudTokenPayload?.user || (!syncLoading && syncError && b > 5)),
-    [v] = SidebarThemeHook(FOLLOW_APP_THEME);
+    isMissing =
+      value &&
+      (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5)),
+    [value2] = SidebarThemeHook(FOLLOW_APP_THEME);
   return (
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
@@ -42,21 +45,21 @@ export function WorkspaceProfileButtonView({
             data-element-id="workspace-profile-button"
             className={joinClassNames(
               open ? "bg-white/10" : "",
-              "always-dark" === v
+              "always-dark" === value2
                 ? "hover:bg-white/20 focus:bg-white/20"
                 : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
               "shrink-0 p-1 cursor-default aspect-square rounded-xl flex-col justify-center items-center gap-1.5 inline-flex focus:ring-0 focus:outline-0 transition-colors",
             )}
           >
-            {j ? (
+            {isMissing ? (
               <div className="text-white text-xs font-semibold bg-red-700 rounded-sm px-0.5 py-0.5 cursor-default hover:bg-red-600 transition-colors flex items-center justify-center gap-1 truncate absolute top-1 md:top-0 end-0">
                 <WarningTriangleIcon className="w-3 h-3 inline" />
               </div>
             ) : null}
             <UserProfileImageView className={small ? "h-9 w-9 shrink-0" : ""} />
-            <span className="sr-only">
+            <ScreenReaderOnly>
               <Trans id="WzMCru" />
-            </span>
+            </ScreenReaderOnly>
             <div
               className={joinClassNames(
                 "absolute bottom-1",

@@ -11,17 +11,17 @@ export function createCustomBlockNode() {
     static getType() {
       return "mark";
     }
-    static clone(e) {
-      return new CustomBlockNode(e.__ids, e.__key);
+    static clone(value) {
+      return new CustomBlockNode(value.__ids, value.__key);
     }
     static importDOM() {
       return null;
     }
-    static importJSON(e) {
-      return $createCustomBlockNode().updateFromJSON(e);
+    static importJSON(value) {
+      return $createCustomBlockNode().updateFromJSON(value);
     }
-    updateFromJSON(e) {
-      return super.updateFromJSON(e).setIDs(e.ids);
+    updateFromJSON(value) {
+      return super.updateFromJSON(value).setIDs(value.ids);
     }
     exportJSON() {
       return {
@@ -29,55 +29,58 @@ export function createCustomBlockNode() {
         ids: this.getIDs(),
       };
     }
-    constructor(e = emptyCustomBlockData, t) {
-      super(t);
-      this.__ids = e;
+    constructor(value = emptyCustomBlockData, value2) {
+      super(value2);
+      this.__ids = value;
     }
-    createDOM(e) {
-      let t = document.createElement("mark");
-      addClassNamesToElement(t, e.theme.mark);
-      this.__ids.length > 1 && addClassNamesToElement(t, e.theme.markOverlap);
-      return t;
+    createDOM(value) {
+      let element = document.createElement("mark");
+      addClassNamesToElement(element, value.theme.mark);
+      this.__ids.length > 1 &&
+        addClassNamesToElement(element, value.theme.markOverlap);
+      return element;
     }
-    updateDOM(e, t, n) {
-      let __ids = e.__ids,
+    updateDOM(value, value2, value3) {
+      let __ids = value.__ids,
         __ids2 = this.__ids,
-        l = __ids.length,
-        o = __ids2.length,
-        markOverlap = n.theme.markOverlap;
-      l !== o &&
-        (1 === l
-          ? 2 === o && addClassNamesToElement(t, markOverlap)
-          : 1 === o && removeClassNamesFromElement(t, markOverlap));
+        length = __ids.length,
+        length2 = __ids2.length,
+        markOverlap = value3.theme.markOverlap;
+      length !== length2 &&
+        (1 === length
+          ? 2 === length2 && addClassNamesToElement(value2, markOverlap)
+          : 1 === length2 && removeClassNamesFromElement(value2, markOverlap));
       return !1;
     }
-    hasID(e) {
-      return this.getIDs().includes(e);
+    hasID(value) {
+      return this.getIDs().includes(value);
     }
     getIDs() {
       return Array.from(this.getLatest().__ids);
     }
-    setIDs(e) {
-      let t = this.getWritable();
-      t.__ids = e;
-      return t;
+    setIDs(value) {
+      let value2 = this.getWritable();
+      value2.__ids = value;
+      return value2;
     }
-    addID(e) {
-      let t = this.getWritable();
-      return t.__ids.includes(e) ? t : t.setIDs([...t.__ids, e]);
+    addID(value) {
+      let value2 = this.getWritable();
+      return value2.__ids.includes(value)
+        ? value2
+        : value2.setIDs([...value2.__ids, value]);
     }
-    deleteID(e) {
-      let t = this.getWritable(),
-        n = t.__ids.indexOf(e);
-      if (-1 === n) return t;
-      let r = Array.from(t.__ids);
-      r.splice(n, 1);
-      return t.setIDs(r);
+    deleteID(value) {
+      let value2 = this.getWritable(),
+        index = value2.__ids.indexOf(value);
+      if (-1 === index) return value2;
+      let array = Array.from(value2.__ids);
+      array.splice(index, 1);
+      return value2.setIDs(array);
     }
-    insertNewAfter(e, t = !0) {
-      let n = $createCustomBlockNode(this.__ids);
-      this.insertAfter(n, t);
-      return n;
+    insertNewAfter(value, value2 = !0) {
+      let $createCustomBlockNodeResult = $createCustomBlockNode(this.__ids);
+      this.insertAfter($createCustomBlockNodeResult, value2);
+      return $createCustomBlockNodeResult;
     }
     canInsertTextBefore() {
       return !1;
@@ -91,23 +94,23 @@ export function createCustomBlockNode() {
     isInline() {
       return !0;
     }
-    extractWithChild(e, t, n) {
-      if (!$isRangeSelection(t) || "html" === n) return !1;
-      let anchor = t.anchor,
-        focus = t.focus,
-        l = anchor.getNode(),
-        o = focus.getNode(),
-        s = t.isBackward()
+    extractWithChild(value, element, value2) {
+      if (!$isRangeSelection(element) || "html" === value2) return !1;
+      let anchor = element.anchor,
+        focus = element.focus,
+        value3 = anchor.getNode(),
+        value4 = focus.getNode(),
+        amount = element.isBackward()
           ? anchor.offset - focus.offset
           : focus.offset - anchor.offset;
       return (
-        this.isParentOf(l) &&
-        this.isParentOf(o) &&
-        this.getTextContent().length === s
+        this.isParentOf(value3) &&
+        this.isParentOf(value4) &&
+        this.getTextContent().length === amount
       );
     }
-    excludeFromCopy(e) {
-      return "clone" !== e;
+    excludeFromCopy(value) {
+      return "clone" !== value;
     }
   };
 }

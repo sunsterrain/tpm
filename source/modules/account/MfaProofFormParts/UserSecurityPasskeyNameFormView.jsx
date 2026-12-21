@@ -12,6 +12,7 @@ import {
 } from "../../ui/AccountFormStyles.jsx";
 import { PASSKEY_NAME_MAX_LENGTH } from "../MfaVerificationForm.jsx";
 import { Trans } from "@lingui/react";
+import { UserSecurityPasskeyNameForm } from "../../components/forms/UserSecurityPasskeyNameForm.jsx";
 export function UserSecurityPasskeyNameFormView({
   initialName,
   submitLabel,
@@ -21,53 +22,51 @@ export function UserSecurityPasskeyNameFormView({
   loading,
   error,
 }) {
-  let [g, j] = React.useState(initialName || ""),
-    v = React.useRef(null),
-    y = React.useId(),
-    w = React.useId(),
-    k = React.useId(),
-    N = g.trim(),
-    C = N.length > 0 && N.length <= PASSKEY_NAME_MAX_LENGTH;
+  let [value, setValue] = React.useState(initialName || ""),
+    ref = React.useRef(null),
+    value2 = React.useId(),
+    value3 = React.useId(),
+    value4 = React.useId(),
+    trimmed = value.trim(),
+    matches = trimmed.length > 0 && trimmed.length <= PASSKEY_NAME_MAX_LENGTH;
   React.useEffect(() => {
-    v.current?.focus();
-    v.current?.select();
+    ref.current?.focus();
+    ref.current?.select();
   }, [error]);
   return (
-    <form
-      data-element-id="user-security-passkey-name-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        C &&
+    <UserSecurityPasskeyNameForm
+      onSubmit={(event) => {
+        event.preventDefault();
+        matches &&
           !loading &&
           onSubmit({
-            name: N,
+            name: trimmed,
           });
       }}
       noValidate={true}
-      className="flex flex-col gap-2"
     >
-      <label htmlFor={y} className={FIELD_LABEL_CLASS}>
+      <label htmlFor={value2} className={FIELD_LABEL_CLASS}>
         <Trans id="6YtxFj" />
       </label>
-      <div id={w} className={MUTED_TEXT_CLASS}>
+      <div id={value3} className={MUTED_TEXT_CLASS}>
         <Trans id="J2UgiK" />
       </div>
       <StyledTextInput
         data-element-id="user-security-passkey-name-input"
-        ref={v}
-        id={y}
+        ref={ref}
+        id={value2}
         maxLength={PASSKEY_NAME_MAX_LENGTH}
         autoComplete="off"
-        aria-describedby={error ? `${w} ${k}` : w}
+        aria-describedby={error ? `${value3} ${value4}` : value3}
         aria-invalid={!!error || void 0}
         className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full text-base"
-        value={g}
+        value={value}
         readOnly={loading}
-        onChange={(e) => j(e.target.value)}
+        onChange={(event) => setValue(event.target.value)}
       />
       {error ? (
         <div
-          id={k}
+          id={value4}
           role="alert"
           className={joinClassNames(
             ERROR_NOTICE_CLASS,
@@ -92,12 +91,12 @@ export function UserSecurityPasskeyNameFormView({
         <ThemedButton
           data-element-id="user-security-passkey-name-save-button"
           type="submit"
-          disabled={loading || !C}
+          disabled={loading || !matches}
         >
           {loading ? <LoadingSpinner /> : null}
           {submitLabel}
         </ThemedButton>
       </div>
-    </form>
+    </UserSecurityPasskeyNameForm>
   );
 }

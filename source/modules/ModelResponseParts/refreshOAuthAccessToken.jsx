@@ -7,19 +7,19 @@ export const refreshOAuthAccessToken = async ({
 }) => {
   if (oauthCredentials && oauthConfig)
     try {
-      let u = {
+      let value = {
           client_id: oauthCredentials?.clientID,
           client_secret: oauthCredentials?.clientSecret,
           grant_type: "refresh_token",
           refresh_token: refreshToken,
         },
-        c =
+        value2 =
           "urlencoded" === oauthConfig.contentType
-            ? new URLSearchParams(u)
+            ? new URLSearchParams(value)
             : "json" === oauthConfig.contentType
-              ? JSON.stringify(u)
+              ? JSON.stringify(value)
               : null,
-        d = await (0, undefinedBinding5.C)(oauthConfig.tokenURL, {
+        value3 = await (0, undefinedBinding5.C)(oauthConfig.tokenURL, {
           method: "POST",
           headers: {
             ...("json" === oauthConfig.contentType
@@ -34,10 +34,10 @@ export const refreshOAuthAccessToken = async ({
                 : {}),
             Accept: "application/json",
           },
-          body: c,
+          body: value2,
         });
-      if (!d.ok) return;
-      return await d.json();
+      if (!value3.ok) return;
+      return await value3.json();
     } catch (error2) {
       console.error("Failed to refresh oauth access token", error2);
       captureException(error2);

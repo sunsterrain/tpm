@@ -18,19 +18,22 @@ import {
   MenuItem,
   Transition,
 } from "@headlessui/react";
+import { TextSelectionPanel } from "../components/layout/TextSelectionPanel.jsx";
+import { TextSelectionQuoteButton } from "../components/buttons/TextSelectionQuoteButton.jsx";
+import { TextSelectionAskButton } from "../components/buttons/TextSelectionAskButton.jsx";
 export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
-  let [a, n] = React.useState(false),
-    [i, r] = React.useState({
+  let [flag, setFlag] = React.useState(false),
+    [record, setRecord] = React.useState({
       x: 0,
       y: 0,
     }),
-    [l, o] = React.useState(""),
+    [text, setText] = React.useState(""),
     [floatingToolbarPosition] = useFloatingToolbarPosition("top"),
-    [, c] = useEnableFloatingToolbar(true),
+    [, callback] = useEnableFloatingToolbar(true),
     divRef = React.useRef(null),
-    m = () => {
-      c(false);
-      n(false);
+    handleClick = () => {
+      callback(false);
+      setFlag(false);
       window.getSelection().removeAllRanges();
       toast.success(
         i18n._({
@@ -39,95 +42,99 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
       );
     };
   return (React.useEffect(() => {
-    let t = async (t) => {
+    let helper = async (event) => {
       setTimeout(() => {
-        let s = window.getSelection();
-        if (s.toString().trim().length > 0 && s.rangeCount > 0) {
-          let target = t.target,
-            i = false;
+        let value = window.getSelection();
+        if (value.toString().trim().length > 0 && value.rangeCount > 0) {
+          let target = event.target,
+            flag2 = false;
           for (; target; ) {
             if (target.matches && target.matches(cssSelector)) {
-              i = true;
+              flag2 = true;
               break;
             }
             target = target.parentElement;
           }
-          if (!i) return;
-          let l = s.getRangeAt(0).getBoundingClientRect(),
-            c =
+          if (!flag2) return;
+          let rect = value.getRangeAt(0).getBoundingClientRect(),
+            amount =
               "bottom" === floatingToolbarPosition
-                ? l.bottom + window.scrollY + 10
-                : l.top + window.scrollY - 40 - 10;
-          o(
-            (function (e) {
-              let t,
-                s,
-                a = e.toString();
-              if (0 === e.rangeCount) return a;
-              let n = e.getRangeAt(0).cloneRange(),
-                i = closestKatexElement(n.startContainer);
-              i && n.setStartBefore(i);
-              let r = closestKatexElement(n.endContainer);
-              r && n.setEndAfter(r);
-              let l = n.cloneContents(),
-                o = l.querySelectorAll(".katex");
-              return 0 === o.length
-                ? a
-                : (o.forEach((e) => {
-                    let t = e.querySelector(
+                ? rect.bottom + window.scrollY + 10
+                : rect.top + window.scrollY - 40 - 10;
+          setText(
+            (function (value2) {
+              let element,
+                innerText,
+                value3 = value2.toString();
+              if (0 === value2.rangeCount) return value3;
+              let value4 = value2.getRangeAt(0).cloneRange(),
+                closestKatexElementResult = closestKatexElement(
+                  value4.startContainer,
+                );
+              closestKatexElementResult &&
+                value4.setStartBefore(closestKatexElementResult);
+              let closestKatexElementResult2 = closestKatexElement(
+                value4.endContainer,
+              );
+              closestKatexElementResult2 &&
+                value4.setEndAfter(closestKatexElementResult2);
+              let element2 = value4.cloneContents(),
+                elements = element2.querySelectorAll(".katex");
+              return 0 === elements.length
+                ? value3
+                : (elements.forEach((element3) => {
+                    let textContent = element3.querySelector(
                       'annotation[encoding="application/x-tex"]',
                     )?.textContent;
-                    if (null == t) return;
-                    let s = e.closest(".katex-display"),
-                      a = document.createElement(s ? "div" : "span");
-                    a.style.whiteSpace = "pre";
-                    a.textContent = `$$${t.trim()}$$`;
-                    (s || e).replaceWith(a);
+                    if (null == textContent) return;
+                    let element4 = element3.closest(".katex-display"),
+                      element5 = document.createElement(
+                        element4 ? "div" : "span",
+                      );
+                    element5.style.whiteSpace = "pre";
+                    element5.textContent = `$$${textContent.trim()}$$`;
+                    (element4 || element3).replaceWith(element5);
                   }),
-                  ((t = document.createElement("div")).style.position =
+                  ((element = document.createElement("div")).style.position =
                     "fixed"),
-                  (t.style.left = "-100000px"),
-                  (t.style.top = "0"),
-                  t.append(l),
-                  document.body.append(t),
-                  (s = t.innerText),
-                  t.remove(),
-                  s);
-            })(s).trim(),
+                  (element.style.left = "-100000px"),
+                  (element.style.top = "0"),
+                  element.append(element2),
+                  document.body.append(element),
+                  (innerText = element.innerText),
+                  element.remove(),
+                  innerText);
+            })(value).trim(),
           );
-          r({
-            x: Math.min(l.left + l.width / 2, window.innerWidth - 200),
-            y: c,
+          setRecord({
+            x: Math.min(rect.left + rect.width / 2, window.innerWidth - 200),
+            y: amount,
           });
-          n(true);
-        } else n(false);
+          setFlag(true);
+        } else setFlag(false);
       }, 20);
     };
-    document.addEventListener("mouseup", t);
-    document.addEventListener("touchend", t);
+    document.addEventListener("mouseup", helper);
+    document.addEventListener("touchend", helper);
     return () => {
-      document.removeEventListener("mouseup", t);
-      document.removeEventListener("touchend", t);
+      document.removeEventListener("mouseup", helper);
+      document.removeEventListener("touchend", helper);
     };
   }, [cssSelector, floatingToolbarPosition]),
-  a) ? (
-    <div
-      data-element-id="text-selection-panel"
+  flag) ? (
+    <TextSelectionPanel
       ref={divRef}
-      className="fixed z-[300] animate-in fade-in slide-in-from-bottom-2 duration-200"
       style={{
-        left: `${i.x}px`,
-        top: `${i.y}px`,
+        left: `${record.x}px`,
+        top: `${record.y}px`,
         transform: "translateX(-50%)",
       }}
     >
       <div className="flex items-center gap-0.5 rounded-xl bg-white p-1 text-slate-900 shadow-lg ring-1 ring-slate-200 dark:bg-[--main-dark-popup-color] dark:text-white dark:ring-white/[15%]">
-        <button
-          data-element-id="text-selection-quote-button"
-          className="flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"
+        <TextSelectionQuoteButton
           onClick={() => {
-            onQuote(l);
-            n(false);
+            onQuote(text);
+            setFlag(false);
             window.getSelection().removeAllRanges();
           }}
         >
@@ -139,16 +146,14 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           <span className="text-sm whitespace-nowrap">
             <Trans id="ZhhOwV" />
           </span>
-        </button>
-        <button
-          data-element-id="text-selection-ask-button"
-          className="flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"
+        </TextSelectionQuoteButton>
+        <TextSelectionAskButton
           onClick={() => {
             onAsk({
-              selectedText: l,
-              position: i,
+              selectedText: text,
+              position: record,
             });
-            n(false);
+            setFlag(false);
             window.getSelection().removeAllRanges();
           }}
         >
@@ -156,7 +161,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           <span className="text-sm whitespace-nowrap">
             <Trans id="EaH0Xm" />
           </span>
-        </button>
+        </TextSelectionAskButton>
         <div className="h-4 w-px shrink-0 bg-slate-200 dark:bg-white/15" />
         <Menu as="div" className="relative">
           <MenuButton
@@ -186,7 +191,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                   {({ focus }) => (
                     <button
                       data-element-id="text-selection-hide-menu-item"
-                      onClick={m}
+                      onClick={handleClick}
                       className={`${focus ? "bg-slate-900/10 dark:bg-white/10" : ""} group flex min-h-8 w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm whitespace-nowrap transition-colors`}
                     >
                       <EyeOffIcon
@@ -203,6 +208,6 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           </Transition>
         </Menu>
       </div>
-    </div>
+    </TextSelectionPanel>
   ) : null;
 }

@@ -24,74 +24,76 @@ export function PageMetadata({
   canonicalURL,
   darkMode = null,
 }) {
-  let { _: l } = useLingui(),
+  let { _: _ } = useLingui(),
     { isDarkMode } = Theme(),
-    d = (0, NextRouter.useRouter)(),
-    c = useSiteLocale(),
-    u =
-      c && !hostConfig
-        ? (({ path: path2, canonicalURL: t, siteLocale }) => {
-            var a;
-            let n =
-                t ||
+    value = (0, NextRouter.useRouter)(),
+    siteLocale2 = useSiteLocale(),
+    value2 =
+      siteLocale2 && !hostConfig
+        ? (({ path: path2, canonicalURL: canonicalURL2, siteLocale }) => {
+            var value3;
+            let value4 =
+                canonicalURL2 ||
                 PublicSiteRouting.FIRST_PARTY_URL +
-                  ((e) => {
+                  ((url) => {
                     let { pathname, searchParams } = new URL(
-                        e,
+                        url,
                         PublicSiteRouting.FIRST_PARTY_URL,
                       ),
-                      a = Number(searchParams.get("page"));
-                    return a > 1 ? `${pathname}?page=${a}` : pathname;
+                      NumberResult = Number(searchParams.get("page"));
+                    return NumberResult > 1
+                      ? `${pathname}?page=${NumberResult}`
+                      : pathname;
                   })(path2),
-              i = buildLocalizedUrl(n, siteLocale),
-              r =
-                (a = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(
-                  path2,
-                )) &&
-                guidePagePatterns.some((e) =>
-                  (function ({ route, path: t }) {
-                    let s = splitRouteSegments(route),
-                      a = splitRouteSegments(t);
+              localizedUrl = buildLocalizedUrl(value4, siteLocale),
+              items =
+                (value3 = (0,
+                SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(path2)) &&
+                guidePagePatterns.some((guidePagePattern) =>
+                  (function ({ route, path: path }) {
+                    let items2 = splitRouteSegments(route),
+                      list = splitRouteSegments(path);
                     return (
-                      s.length === a.length &&
-                      s.every(
-                        (e, t) =>
-                          e === a[t] || DYNAMIC_ROUTE_SEGMENT_PATTERN.test(e),
+                      items2.length === list.length &&
+                      items2.every(
+                        (item, index) =>
+                          item === list[index] ||
+                          DYNAMIC_ROUTE_SEGMENT_PATTERN.test(item),
                       )
                     );
                   })({
-                    route: e,
-                    path: a,
+                    route: guidePagePattern,
+                    path: value3,
                   }),
                 )
                   ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(
-                      (e) =>
-                        e === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
+                      (item) =>
+                        item === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
                     )
                   : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES,
-              l = r.map((e) => (
+              mapped = items.map((item) => (
                 <link
                   rel="alternate"
-                  hrefLang={e}
-                  href={buildLocalizedUrl(i, e)}
-                  key={`alternate-${e}`}
+                  hrefLang={item}
+                  href={buildLocalizedUrl(localizedUrl, item)}
+                  key={`alternate-${item}`}
                 />
               ));
             return {
-              selfURL: i,
+              selfURL: localizedUrl,
               tags: [
-                <link rel="canonical" href={i} key="canonical" />,
-                ...l,
+                <link rel="canonical" href={localizedUrl} key="canonical" />,
+                ...mapped,
                 <link
                   rel="alternate"
                   hrefLang="x-default"
                   href={buildLocalizedUrl(
-                    i,
+                    localizedUrl,
                     SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
                   )}
                   key="alternate-x-default"
                 />,
-                r.includes(siteLocale) ? null : (
+                items.includes(siteLocale) ? null : (
                   <meta
                     name="robots"
                     content="noindex, follow"
@@ -101,99 +103,101 @@ export function PageMetadata({
               ],
             };
           })({
-            path: d.asPath,
+            path: value.asPath,
             canonicalURL,
-            siteLocale: c,
+            siteLocale: siteLocale2,
           })
         : null,
-    m = hostConfig
+    amount = hostConfig
       ? hostConfig.brand +
         " – " +
         (hostConfig.tagline ||
-          l({
+          _({
             id: "w5Zke5",
           }))
-      : l({
+      : _({
           id: "dHGVsO",
         }),
-    x = (showNotification ? "(*) " : "") + (title2 || m),
-    p = hostConfig
+    content = (showNotification ? "(*) " : "") + (title2 || amount),
+    content2 = hostConfig
       ? hostConfig.hostname
         ? "https://" + hostConfig.hostname + "/"
         : `https://${hostConfig.subdomain}.${getInstanceBaseHostname()}/`
-      : u?.selfURL || "https://www.typingmind.com",
-    f =
+      : value2?.selfURL || "https://www.typingmind.com",
+    text =
       hostConfig &&
-      `${p}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`,
-    b =
+      `${content2}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`,
+    content3 =
       overridePosterURL ||
       hostConfig?.posterURL ||
-      f ||
+      text ||
       "https://image.social/get?url=typingmind.com",
-    j = l({
+    value5 = _({
       id: "_hh0en",
     }),
-    v = hostConfig?.description || (void 0 === description ? j : description),
-    w = hostConfig ? "/api/manifest" : "/manifest.json",
-    y = hostConfig?.logoURL;
+    description2 =
+      hostConfig?.description ||
+      (void 0 === description ? value5 : description),
+    href = hostConfig ? "/api/manifest" : "/manifest.json",
+    logoURL = hostConfig?.logoURL;
   return (
     <NextHead.default>
-      <title>{x}</title>
-      <meta name="title" content={x} />
-      <meta name="description" content={v} />
+      <title>{content}</title>
+      <meta name="title" content={content} />
+      <meta name="description" content={description2} />
       <meta property="og:type" content="website" />
-      <meta property="og:url" content={p} key="og:url" />
-      <meta property="og:title" content={x} />
-      <meta property="og:description" content={v} />
-      <meta property="og:image" content={b} />
+      <meta property="og:url" content={content2} key="og:url" />
+      <meta property="og:title" content={content} />
+      <meta property="og:description" content={description2} />
+      <meta property="og:image" content={content3} />
       <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content={p} />
-      <meta property="twitter:title" content={x} />
-      <meta property="twitter:description" content={v} />
-      <meta property="twitter:image" content={b} />
+      <meta property="twitter:url" content={content2} />
+      <meta property="twitter:title" content={content} />
+      <meta property="twitter:description" content={description2} />
+      <meta property="twitter:image" content={content3} />
       <meta name="viewport" content="initial-scale=1, viewport-fit=cover" />
-      {u ? u.tags : null}
+      {value2 ? value2.tags : null}
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black" />
       <link
         rel="apple-touch-icon"
         sizes="152x152"
-        href={y || "/apple-icon-152x152.png"}
+        href={logoURL || "/apple-icon-152x152.png"}
       />
       <link
         rel="apple-touch-icon"
         sizes="180x180"
-        href={y || "/apple-icon-180x180.png"}
+        href={logoURL || "/apple-icon-180x180.png"}
       />
       <link
         rel="icon"
         type="image/png"
         sizes="192x192"
-        href={y || "/android-icon-192x192.png"}
+        href={logoURL || "/android-icon-192x192.png"}
       />
       <link
         rel="icon"
         type="image/png"
         sizes="32x32"
-        href={y || "/favicon-32x32.png"}
+        href={logoURL || "/favicon-32x32.png"}
       />
       <link
         rel="icon"
         type="image/png"
         sizes="96x96"
-        href={y || "/favicon-96x96.png"}
+        href={logoURL || "/favicon-96x96.png"}
       />
       <link
         rel="icon"
         type="image/png"
         sizes="16x16"
-        href={y || "/favicon-16x16.png"}
+        href={logoURL || "/favicon-16x16.png"}
       />
-      <link rel="manifest" href={w} />
+      <link rel="manifest" href={href} />
       <meta
         name="msapplication-TileImage"
-        content={y || "/ms-icon-144x144.png"}
+        content={logoURL || "/ms-icon-144x144.png"}
       />
       {hostConfig?.hosted ? null : (
         <ReactJsxRuntime.Fragment>
@@ -428,58 +432,58 @@ export function PageMetadata({
       {hostConfig?.themeSettings ? (
         <style>
           {"custom" !== hostConfig.themeSettings.selected
-            ? (function (e) {
-                if (!e || "default" === e) return "";
-                if (["green", "purple"].includes(e)) {
-                  let t = "#190728",
-                    s = "#160E1F",
-                    a = "#373244",
-                    n = "#8c63f7",
-                    i = "#9067f812",
-                    r = "rgb(126, 34, 206)",
-                    l = "#2f2e33",
-                    o = "#84838d",
-                    d = "#260840",
-                    c = "rgb(168, 85, 247)",
-                    u = "#795bc7",
-                    m = "#f8f6fb",
-                    h = "#e59dfe",
-                    x = "#5b02cd",
-                    p = "rgba(117, 89, 197, 0.6)";
-                  if ("green" === e) {
-                    t = "#1C2C0B";
-                    s = "#131B09";
-                    a = "#37402f";
-                    n = "#7fba02";
-                    i = "#9dfb5514";
-                    r = "#66950A";
-                    l = "#2f2e33";
-                    o = "#84838d";
-                    d = "#263B0C";
-                    c = "rgb(101 163 13)";
-                    u = "#6EAF41";
-                    m = "#f8f6fb";
-                    h = "#FBD46B";
-                    x = "#43672D";
-                    p = "rgba(125, 200, 69, 0.35)";
+            ? (function (value3) {
+                if (!value3 || "default" === value3) return "";
+                if (["green", "purple"].includes(value3)) {
+                  let text2 = "#190728",
+                    text3 = "#160E1F",
+                    text4 = "#373244",
+                    text5 = "#8c63f7",
+                    text6 = "#9067f812",
+                    text7 = "rgb(126, 34, 206)",
+                    text8 = "#2f2e33",
+                    text9 = "#84838d",
+                    text10 = "#260840",
+                    text11 = "rgb(168, 85, 247)",
+                    text12 = "#795bc7",
+                    text13 = "#f8f6fb",
+                    text14 = "#e59dfe",
+                    text15 = "#5b02cd",
+                    text16 = "rgba(117, 89, 197, 0.6)";
+                  if ("green" === value3) {
+                    text2 = "#1C2C0B";
+                    text3 = "#131B09";
+                    text4 = "#37402f";
+                    text5 = "#7fba02";
+                    text6 = "#9dfb5514";
+                    text7 = "#66950A";
+                    text8 = "#2f2e33";
+                    text9 = "#84838d";
+                    text10 = "#263B0C";
+                    text11 = "rgb(101 163 13)";
+                    text12 = "#6EAF41";
+                    text13 = "#f8f6fb";
+                    text14 = "#FBD46B";
+                    text15 = "#43672D";
+                    text16 = "rgba(125, 200, 69, 0.35)";
                   }
                   return `:root {
-    --dark-bg-workspace: ${t};
-    --dark-bg: ${s};
-    --dark-hover: ${a};
-    --hover-overlay: ${i};
-    --border-outline: ${r};
-    --text-dark: ${l};
-    --text-light: ${o};
-    --side-bar-bg: ${d};
-    --side-bar-btn: ${c};
-    --side-bar-hover: ${u};
-    --placeholder-text: ${m};
-    --gradient-stop-1: ${h};
-    --gradient-stop-2: ${x};
-    --chat-item-bg: ${p};
+    --dark-bg-workspace: ${text2};
+    --dark-bg: ${text3};
+    --dark-hover: ${text4};
+    --hover-overlay: ${text6};
+    --border-outline: ${text7};
+    --text-dark: ${text8};
+    --text-light: ${text9};
+    --side-bar-bg: ${text10};
+    --side-bar-btn: ${text11};
+    --side-bar-hover: ${text12};
+    --placeholder-text: ${text13};
+    --gradient-stop-1: ${text14};
+    --gradient-stop-2: ${text15};
+    --chat-item-bg: ${text16};
     --dark-btn-bg: rgb(24 24 27);
-    --light-bg: ${n + "40"}
+    --light-bg: ${text5 + "40"}
   }
     .dark body {
     background: var(--dark-bg) !important;
@@ -1293,7 +1297,7 @@ color: var(--side-bar-btn);
 }
   `;
                 }
-                if ("citrus-sunset" === e)
+                if ("citrus-sunset" === value3)
                   return `:root {
         --light-bg: #f2f2fc;
         --border-color: #d1d5db;

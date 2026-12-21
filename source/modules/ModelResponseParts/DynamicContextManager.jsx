@@ -9,14 +9,14 @@ export function createDynamicContextManager() {
       this.signal = signal;
     }
     upsertToList({ source, status, details = {} }) {
-      let u = this.list.findIndex((s) => s.source.id === source.id);
-      -1 === u
+      let index = this.list.findIndex((item) => item.source.id === source.id);
+      -1 === index
         ? this.list.push({
             source,
             status,
             details,
           })
-        : (this.list[u] = {
+        : (this.list[index] = {
             source,
             status,
             details,
@@ -29,7 +29,7 @@ export function createDynamicContextManager() {
           source,
           status: "pending",
         });
-        let u = await EndpointsVariablesView({
+        let EndpointsVariablesViewResult = await EndpointsVariablesView({
           endpoints,
           variables,
           withCache: this.withCache,
@@ -39,10 +39,10 @@ export function createDynamicContextManager() {
           source,
           status: "done",
           details: {
-            result: u,
+            result: EndpointsVariablesViewResult,
           },
         });
-        return u;
+        return EndpointsVariablesViewResult;
       } catch (error2) {
         this.upsertToList({
           source,
@@ -57,8 +57,8 @@ export function createDynamicContextManager() {
     clearCallbacks() {
       this.onContextChangeCallback = () => {};
     }
-    onEndpointsChange(o) {
-      this.onContextChangeCallback = o;
+    onEndpointsChange(value) {
+      this.onContextChangeCallback = value;
     }
   };
 }

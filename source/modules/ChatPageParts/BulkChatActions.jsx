@@ -20,6 +20,12 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
+import { Row2 } from "../components/layout/Row.jsx";
+import {
+  DesktopOnlyText,
+  MobileOnlyText,
+  SemiboldText,
+} from "../components/text/Text.jsx";
 export function BulkChatActions({
   selectedCount,
   contentWidth,
@@ -43,7 +49,7 @@ export function BulkChatActions({
         }}
       >
         <div className="flex items-center justify-between gap-4 pb-4">
-          <div className="flex items-center gap-2">
+          <Row2>
             <Menu as="div" className="relative">
               <MenuButton
                 data-element-id="chat-select-mode-selection-menu-button"
@@ -127,8 +133,8 @@ export function BulkChatActions({
                 </MenuItems>
               </Transition>
             </Menu>
-          </div>
-          <div className="flex items-center gap-2">
+          </Row2>
+          <Row2>
             <Menu as="div" className="relative">
               <MenuButton
                 data-element-id="chat-select-mode-bulk-menu-button"
@@ -140,12 +146,12 @@ export function BulkChatActions({
                 )}
                 disabled={0 === selectedCount}
               >
-                <span className="hidden sm:inline">
+                <DesktopOnlyText>
                   <Trans id="PwAfFX" />
-                </span>
-                <span className="sm:hidden">
+                </DesktopOnlyText>
+                <MobileOnlyText>
                   <Trans id="r1LXoG" />
-                </span>
+                </MobileOnlyText>
                 <ChevronDownIcon className="w-4 h-4" />
               </MenuButton>
               <Transition
@@ -215,9 +221,9 @@ export function BulkChatActions({
                         "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
                       )}
                       confirmText={() => (
-                        <span className="font-semibold">
+                        <SemiboldText>
                           <Trans id="Aqw8Kb" />
-                        </span>
+                        </SemiboldText>
                       )}
                     >
                       <TrashIcon className="w-4 h-4" />
@@ -236,7 +242,7 @@ export function BulkChatActions({
               <CloseIcon className="w-4 h-4" />
               <Trans id="ydzS9x" />
             </ThemedButton>
-          </div>
+          </Row2>
         </div>
       </div>
     </div>

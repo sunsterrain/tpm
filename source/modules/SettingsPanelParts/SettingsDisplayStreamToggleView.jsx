@@ -9,6 +9,9 @@ import {
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
+import { Stack4 } from "../components/layout/Stack.jsx";
+import { SettingsDisplayMessagesToLoadInput } from "../components/forms/SettingsDisplayMessagesToLoadInput.jsx";
+import { FilledSelect } from "../components/forms/Selects.jsx";
 export function SettingsDisplayStreamToggleView() {
   let [streaming, setStreaming] = useStreaming(true),
     [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true),
@@ -20,7 +23,7 @@ export function SettingsDisplayStreamToggleView() {
       useFloatingToolbarPosition("top");
   return (
     <div>
-      <div className="space-y-4">
+      <Stack4>
         <ConfigurableToggleSwitch
           data-element-id="settings-display-stream-toggle"
           labelOrder="last"
@@ -33,8 +36,8 @@ export function SettingsDisplayStreamToggleView() {
             id: "bW1s55",
           })}
           enabled={streaming}
-          setEnabled={(e) => {
-            setStreaming(e);
+          setEnabled={(streaming2) => {
+            setStreaming(streaming2);
           }}
         />
         <ConfigurableToggleSwitch
@@ -49,8 +52,8 @@ export function SettingsDisplayStreamToggleView() {
             id: "9fh6AG",
           })}
           enabled={enhancedRendering}
-          setEnabled={(e) => {
-            setEnhancedRendering(e);
+          setEnabled={(enhancedRendering2) => {
+            setEnhancedRendering(enhancedRendering2);
           }}
         />
         <ConfigurableToggleSwitch
@@ -65,9 +68,9 @@ export function SettingsDisplayStreamToggleView() {
             id: "vYFkPp",
           })}
           enabled={!!parseInt(customNumberMessagesToLoad)}
-          setEnabled={(e) => {
+          setEnabled={(value) => {
             setCustomNumberMessagesToLoad(
-              e ? DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD : 0,
+              value ? DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD : 0,
             );
           }}
         />
@@ -76,14 +79,12 @@ export function SettingsDisplayStreamToggleView() {
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="50-Rqx" />
             </div>
-            <input
-              data-element-id="settings-display-messages-to-load-input"
+            <SettingsDisplayMessagesToLoadInput
               type="number"
               min={1}
-              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
               value={customNumberMessagesToLoad}
-              onChange={(e) => {
-                setCustomNumberMessagesToLoad(e.target.value);
+              onChange={(event) => {
+                setCustomNumberMessagesToLoad(event.target.value);
               }}
             />
           </div>
@@ -100,8 +101,8 @@ export function SettingsDisplayStreamToggleView() {
             id: "vxMixG",
           })}
           enabled={enableFloatingToolbar}
-          setEnabled={(e) => {
-            setEnableFloatingToolbar(e);
+          setEnabled={(enableFloatingToolbar2) => {
+            setEnableFloatingToolbar(enableFloatingToolbar2);
           }}
         />
         {enableFloatingToolbar ? (
@@ -109,12 +110,11 @@ export function SettingsDisplayStreamToggleView() {
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="aVHK3q" />
             </div>
-            <select
+            <FilledSelect
               data-element-id="settings-display-floating-toolbar-position-select"
-              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
               value={floatingToolbarPosition}
-              onChange={(e) => {
-                setFloatingToolbarPosition(e.target.value);
+              onChange={(event) => {
+                setFloatingToolbarPosition(event.target.value);
               }}
             >
               <option value="top">
@@ -123,10 +123,10 @@ export function SettingsDisplayStreamToggleView() {
               <option value="bottom">
                 <Trans id="zsiX7I" />
               </option>
-            </select>
+            </FilledSelect>
           </div>
         ) : null}
-      </div>
+      </Stack4>
     </div>
   );
 }

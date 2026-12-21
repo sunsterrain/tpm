@@ -4,43 +4,47 @@ export const handleGroundingMetadataTextContent = ({
 }) => {
   try {
     if (!groundingMetadata || "object" != typeof groundingMetadata) return null;
-    let l = Array.isArray(groundingMetadata.groundingSupports)
+    let items = Array.isArray(groundingMetadata.groundingSupports)
       ? groundingMetadata.groundingSupports
       : [];
-    if (!l.length) return null;
-    let u = Array.isArray(groundingMetadata.groundingChunks)
+    if (!items.length) return null;
+    let groundingChunks = Array.isArray(groundingMetadata.groundingChunks)
       ? groundingMetadata.groundingChunks
       : [];
-    return l.map((o) => {
-      let l =
+    return items.map((item) => {
+      let matches =
           textContent.substring(
-            o.segment?.startIndex || 0,
-            o.segment?.endIndex || 0,
-          ) === o.segment?.text,
-        c = l
-          ? o.segment?.startIndex || 0
-          : textContent.indexOf(o.segment?.text),
-        d = l ? o.segment?.endIndex || 0 : c + o.segment?.text.length;
+            item.segment?.startIndex || 0,
+            item.segment?.endIndex || 0,
+          ) === item.segment?.text,
+        startIndex = matches
+          ? item.segment?.startIndex || 0
+          : textContent.indexOf(item.segment?.text),
+        endIndex = matches
+          ? item.segment?.endIndex || 0
+          : startIndex + item.segment?.text.length;
       return {
         type: "tm_web_search_source",
         apiType: "gemini",
-        startIndex: c,
-        endIndex: d,
-        sources: o.groundingChunkIndices.map((o) => ({
-          url: u[o]?.web?.uri || "",
-          title: u[o]?.web?.title || "",
+        startIndex: startIndex,
+        endIndex: endIndex,
+        sources: item.groundingChunkIndices.map((groundingChunkIndice) => ({
+          url: groundingChunks[groundingChunkIndice]?.web?.uri || "",
+          title: groundingChunks[groundingChunkIndice]?.web?.title || "",
           faviconDomain:
-            ((o) => {
-              if (o)
+            ((value) => {
+              if (value)
                 try {
-                  return new URL(o.includes("://") ? o : `https://${o}`)
-                    .hostname;
+                  return new URL(
+                    value.includes("://") ? value : `https://${value}`,
+                  ).hostname;
                 } catch {
                   return;
                 }
-            })(u[o]?.web?.title) || u[o]?.web?.uri,
+            })(groundingChunks[groundingChunkIndice]?.web?.title) ||
+            groundingChunks[groundingChunkIndice]?.web?.uri,
         })),
-        originalAnnotation: o,
+        originalAnnotation: item,
       };
     });
   } catch (error) {

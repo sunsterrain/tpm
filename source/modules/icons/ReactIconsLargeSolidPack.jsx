@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-function ArchiveIcon(c) {
+function ArchiveIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -14,9 +14,9 @@ function ArchiveIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function CircleSolidIcon(c) {
+function CircleSolidIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -31,9 +31,9 @@ function CircleSolidIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function CloudIcon(c) {
+function CloudIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -48,9 +48,9 @@ function CloudIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function CopyIcon(c) {
+function CopyIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -65,9 +65,9 @@ function CopyIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function DatabaseIcon(c) {
+function DatabaseIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -82,9 +82,9 @@ function DatabaseIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function DownloadTrayIcon(c) {
+function DownloadTrayIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -99,9 +99,9 @@ function DownloadTrayIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function FacebookIcon(c) {
+function FacebookIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -116,9 +116,9 @@ function FacebookIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function DocumentTextIcon(c) {
+function DocumentTextIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -133,9 +133,9 @@ function DocumentTextIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function PdfFileIcon(c) {
+function PdfFileIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -150,9 +150,9 @@ function PdfFileIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function GitHubIcon(c) {
+function GitHubIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -167,9 +167,9 @@ function GitHubIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function ReactIconsLargeSolidPack__(c) {
+function ReactIconsLargeSolidPack__(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -184,9 +184,9 @@ function ReactIconsLargeSolidPack__(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function LinkedInIcon(c) {
+function LinkedInIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -201,9 +201,9 @@ function LinkedInIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function MicrophoneIcon(c) {
+function MicrophoneIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -218,9 +218,9 @@ function MicrophoneIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function PauseIcon(c) {
+function PauseIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -235,9 +235,9 @@ function PauseIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function PlayIcon(c) {
+function PlayIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -252,9 +252,9 @@ function PlayIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function PlusIcon(c) {
+function PlusIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -269,9 +269,9 @@ function PlusIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function PowerIcon(c) {
+function PowerIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -286,9 +286,9 @@ function PowerIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function HelpCircleOutlineIcon(c) {
+function HelpCircleOutlineIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -303,9 +303,9 @@ function HelpCircleOutlineIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function SaveIcon(c) {
+function SaveIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -320,9 +320,9 @@ function SaveIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function ShieldHalfIcon(c) {
+function ShieldHalfIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -337,9 +337,9 @@ function ShieldHalfIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function StopSquareIcon(c) {
+function StopSquareIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -354,9 +354,9 @@ function StopSquareIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function StarIcon(c) {
+function StarIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -371,9 +371,9 @@ function StarIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function SquareSolidIcon(c) {
+function SquareSolidIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -388,9 +388,9 @@ function SquareSolidIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function CloseBoldIcon(c) {
+function CloseBoldIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -405,9 +405,9 @@ function CloseBoldIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function TrashIcon(c) {
+function TrashIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -422,9 +422,9 @@ function TrashIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function UnlockIcon(c) {
+function UnlockIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -439,9 +439,9 @@ function UnlockIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function AccountIcon(c) {
+function AccountIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -456,9 +456,9 @@ function AccountIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function UserIcon(c) {
+function UserIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -473,9 +473,9 @@ function UserIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
-function UserEditIcon(c) {
+function UserEditIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -490,7 +490,7 @@ function UserEditIcon(c) {
         child: [],
       },
     ],
-  })(c);
+  })(props);
 }
 export {
   LinkedInIcon,

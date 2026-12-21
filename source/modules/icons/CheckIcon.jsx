@@ -4,7 +4,7 @@ export function CheckIcon({
   width = "18px",
   height = "18px",
   thick,
-  ...r
+  ...rest
 }) {
   return (
     <svg
@@ -13,7 +13,7 @@ export function CheckIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...r}
+      {...rest}
     >
       <g fill="currentColor">
         <path

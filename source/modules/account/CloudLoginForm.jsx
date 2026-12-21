@@ -30,7 +30,14 @@ let LOGIN_EVENT_REQUEST = "request";
 let LOGIN_EVENT_TOKEN_CHANGED = "tokenChanged";
 import "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
 import { handleIsReadyIsBusy } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
-let O = {
+import { LoginCodeInput } from "../components/forms/LoginCodeInput.jsx";
+import { LoginAlternativeMethodButton } from "../components/buttons/LoginAlternativeMethodButton.jsx";
+import { LoginVerifyCodeButton } from "../components/buttons/LoginVerifyCodeButton.jsx";
+import { LoginCancelCodeButton } from "../components/buttons/LoginCancelCodeButton.jsx";
+import { LoginEmailInput } from "../components/forms/LoginEmailInput.jsx";
+import { LoginSendEmailButton } from "../components/buttons/LoginSendEmailButton.jsx";
+import { LoginPasskeyButton } from "../components/buttons/LoginPasskeyButton.jsx";
+let messageFWsBTs = {
   id: "fWsBTs",
 };
 function CloudLoginForm({
@@ -42,186 +49,186 @@ function CloudLoginForm({
 }) {
   let { i18n } = useLingui(),
     { notifyTokenChanged } = CloudTokenHook(),
-    [_, L] = React.useState(null),
-    [T, $] = React.useState(defaultEmail),
-    [E, M] = React.useState(false),
-    [D, R] = React.useState(""),
-    [z, A] = React.useState(false),
-    [P, B] = React.useState(false),
-    [Q, U] = React.useState("email"),
-    [F, J] = React.useState(false),
-    W = React.useRef(false),
-    [I, q] = React.useState(""),
-    [H, V] = React.useState(false),
+    [_, callback] = React.useState(null),
+    [value, setValue] = React.useState(defaultEmail),
+    [flag, setFlag] = React.useState(false),
+    [value2, setValue2] = React.useState(""),
+    [isDisabled, setIsDisabled] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    [text, setText] = React.useState("email"),
+    [flag3, setFlag3] = React.useState(false),
+    ref = React.useRef(false),
+    [text2, setText2] = React.useState(""),
+    [flag4, setFlag4] = React.useState(false),
     [refreshKey, setRefreshKey] = React.useState(0),
-    [Y, Z] = React.useState(false),
-    G = React.useCallback(() => V(true), []),
-    ee = React.useCallback((e) => {
-      q(e);
-      e && Z(false);
+    [flag5, setFlag5] = React.useState(false),
+    handleOff = React.useCallback(() => setFlag4(true), []),
+    handleVerify = React.useCallback((text22) => {
+      setText2(text22);
+      text22 && setFlag5(false);
     }, []),
-    et = H || !!I,
-    es = () => {
-      Z(false);
-      setRefreshKey((e) => e + 1);
+    value3 = flag4 || !!text2,
+    callback2 = () => {
+      setFlag5(false);
+      setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
     },
     inputRef = React.useRef(null),
     inputRef2 = React.useRef(null),
-    ei = () => {
-      if (W.current) {
-        W.current = false;
+    handleClick = () => {
+      if (ref.current) {
+        ref.current = false;
         notifyTokenChanged?.();
         onLoggedIn?.();
       }
     },
-    ea = React.useEffectEvent(() => {
-      ei();
+    callback3 = React.useEffectEvent(() => {
+      handleClick();
     });
   React.useEffect(
     () => () => {
-      ea();
+      callback3();
     },
     [],
   );
   React.useEffect(() => {
-    $(defaultEmail);
+    setValue(defaultEmail);
   }, [defaultEmail]);
   MountEffectHook(() => {
-    $(defaultEmail);
-    M(false);
-    R("");
-    L(null);
+    setValue(defaultEmail);
+    setFlag(false);
+    setValue2("");
+    callback(null);
     setTimeout(() => {
       inputRef.current?.focus();
     }, 300);
   });
   let el = async () => {
-      if (et && T) {
+      if (value3 && value) {
         try {
-          U("email");
-          A(true);
-          L("");
-          let e = await fetch(resolveApiOrigin() + "/api/login", {
+          setText("email");
+          setIsDisabled(true);
+          callback("");
+          let response = await fetch(resolveApiOrigin() + "/api/login", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              email: T,
-              useAltLogin: P,
-              cfToken: I,
+              email: value,
+              useAltLogin: flag2,
+              cfToken: text2,
             }),
           });
-          if (e.status >= 400) {
-            let t = await e.json();
-            L(
+          if (response.status >= 400) {
+            let data = await response.json();
+            callback(
               handleI18nMessage({
                 i18n,
-                message: t.userMessage,
-              }) || i18n._(O),
+                message: data.userMessage,
+              }) || i18n._(messageFWsBTs),
             );
-            es();
-            A(false);
+            callback2();
+            setIsDisabled(false);
             return;
           }
-          if (!e.ok) {
-            L(i18n._(O));
-            es();
-            A(false);
+          if (!response.ok) {
+            callback(i18n._(messageFWsBTs));
+            callback2();
+            setIsDisabled(false);
             return;
           }
-          M(true);
-          q("");
+          setFlag(true);
+          setText2("");
           setTimeout(() => {
             inputRef2.current.focus();
           }, 100);
         } catch (error) {
           console.error(error);
-          L(i18n._(O));
+          callback(i18n._(messageFWsBTs));
         }
-        es();
-        A(false);
+        callback2();
+        setIsDisabled(false);
       }
     },
-    ed = React.useRef(""),
+    ref2 = React.useRef(""),
     { isQueued, requestSend, cancelQueuedSend } = handleIsReadyIsBusy({
-      isReady: et,
-      isBusy: z || Y,
+      isReady: value3,
+      isBusy: isDisabled || flag5,
       send: () => {
-        T === ed.current && el();
+        value === ref2.current && el();
       },
     }),
-    em = () => {
-      ed.current = T;
+    handleClick2 = () => {
+      ref2.current = value;
       requestSend();
     },
-    ex = React.useCallback(() => {
-      Z(true);
+    handleError = React.useCallback(() => {
+      setFlag5(true);
       cancelQueuedSend();
     }, [cancelQueuedSend]),
-    ef = async () => {
+    handleClick3 = async () => {
       try {
-        A(true);
-        L("");
-        let e = getAttributionParams(),
-          t = Object.keys(e).length > 0,
-          s = await fetch(resolveApiOrigin() + "/api/verify", {
+        setIsDisabled(true);
+        callback("");
+        let attributionParams = getAttributionParams(),
+          matches = Object.keys(attributionParams).length > 0,
+          response = await fetch(resolveApiOrigin() + "/api/verify", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              email: T,
-              code: D,
-              ...(t
+              email: value,
+              code: value2,
+              ...(matches
                 ? {
-                    attribution: e,
+                    attribution: attributionParams,
                   }
                 : {}),
             }),
           });
-        if (s.status >= 400) {
-          let e = await s.json();
-          L(
+        if (response.status >= 400) {
+          let data = await response.json();
+          callback(
             handleI18nMessage({
               i18n,
-              message: e.userMessage,
-            }) || i18n._(O),
+              message: data.userMessage,
+            }) || i18n._(messageFWsBTs),
           );
-          A(false);
+          setIsDisabled(false);
           return;
         }
-        if (!s.ok) {
-          L(i18n._(O));
-          A(false);
+        if (!response.ok) {
+          callback(i18n._(messageFWsBTs));
+          setIsDisabled(false);
           return;
         }
-        let n = await s.json();
-        JsCookieJsCookie.set("typingmindcloud_token", n.token, {
+        let data2 = await response.json();
+        JsCookieJsCookie.set("typingmindcloud_token", data2.token, {
           expires: 180,
           sameSite: "lax",
           secure: true,
         });
-        await changeLocale(n.locale);
-        W.current = true;
-        if (n.suggestPasskey) {
-          J(true);
-          A(false);
+        await changeLocale(data2.locale);
+        ref.current = true;
+        if (data2.suggestPasskey) {
+          setFlag3(true);
+          setIsDisabled(false);
           return;
         }
-        ei();
+        handleClick();
       } catch (error) {
         console.error(error);
-        L(i18n._(O));
+        callback(i18n._(messageFWsBTs));
       }
-      A(false);
+      setIsDisabled(false);
     },
-    eh = async () => {
+    callback4 = async () => {
       try {
-        let t;
-        U("passkey");
-        A(true);
-        let i = await fetch(
+        let startAuthenticationResult;
+        setText("passkey");
+        setIsDisabled(true);
+        let response = await fetch(
           resolveApiOrigin() + "/api/cloud/account/passkeys/login",
           {
             method: "POST",
@@ -232,23 +239,23 @@ function CloudLoginForm({
             },
           },
         );
-        if (!i.ok) {
+        if (!response.ok) {
           toast.error(
             CoreI18n._({
               id: "ayDRyv",
             }),
           );
-          A(false);
+          setIsDisabled(false);
           return;
         }
-        let l = await i.json();
+        let data = await response.json();
         try {
-          t = await startAuthentication({
-            optionsJSON: l,
+          startAuthenticationResult = await startAuthentication({
+            optionsJSON: data,
           });
         } catch (error) {
           console.error("passkey login failed", error.name);
-          A(false);
+          setIsDisabled(false);
           if ("InvalidStateError" === error.name)
             toast.error(
               CoreI18n._({
@@ -265,7 +272,7 @@ function CloudLoginForm({
           }
           return;
         }
-        let c = await fetch(
+        let response2 = await fetch(
             resolveApiOrigin() + "/api/cloud/account/passkeys/verify-login",
             {
               method: "POST",
@@ -275,31 +282,31 @@ function CloudLoginForm({
                   "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
               },
               body: JSON.stringify({
-                credential: t,
-                challenge: l.challenge,
+                credential: startAuthenticationResult,
+                challenge: data.challenge,
               }),
             },
           ),
-          m = await c.json();
-        if (!c.ok) {
+          data2 = await response2.json();
+        if (!response2.ok) {
           toast.error(
             handleI18nMessage({
               i18n,
-              message: m.userMessage,
+              message: data2.userMessage,
             }) ||
               CoreI18n._({
                 id: "ajVxC-",
               }),
           );
-          A(false);
+          setIsDisabled(false);
           return;
         }
-        JsCookieJsCookie.set("typingmindcloud_token", m.token, {
+        JsCookieJsCookie.set("typingmindcloud_token", data2.token, {
           expires: 180,
           sameSite: "lax",
           secure: true,
         });
-        await changeLocale(m.locale);
+        await changeLocale(data2.locale);
         onLoggedIn?.();
       } catch (error) {
         toast.error(
@@ -307,21 +314,21 @@ function CloudLoginForm({
             id: "ajVxC-",
           }),
         );
-        A(false);
+        setIsDisabled(false);
         captureException(error);
       }
     },
-    ep = async () => {
+    handleClick4 = async () => {
       try {
-        A(true);
+        setIsDisabled(true);
         await registerPasskey();
-        A(false);
+        setIsDisabled(false);
         toast.success(
           CoreI18n._({
             id: "6S1Z-G",
           }),
         );
-        ei();
+        handleClick();
       } catch (error) {
         console.log("error", error);
         toast.error(
@@ -333,12 +340,12 @@ function CloudLoginForm({
               id: "a5ufwY",
             }),
         );
-        A(false);
+        setIsDisabled(false);
       }
     };
   return (
     <div>
-      {F ? (
+      {flag3 ? (
         <div>
           <div className="text-xl font-semibold text-center my-4">
             <Trans id="zCP5Au" />
@@ -352,8 +359,8 @@ function CloudLoginForm({
           <div className="text-center flex items-center justify-center gap-2">
             <ThemedButton
               data-element-id="login-add-passkey-button"
-              onClick={ep}
-              disabled={z}
+              onClick={handleClick4}
+              disabled={isDisabled}
             >
               <KeyVerticalIcon />
               <span>
@@ -362,55 +369,51 @@ function CloudLoginForm({
             </ThemedButton>
             <ThemedButton
               data-element-id="login-skip-passkey-button"
-              onClick={ei}
+              onClick={handleClick}
               theme="transparent"
-              disabled={z}
+              disabled={isDisabled}
             >
               <Trans id="Dd7YLj" />
             </ThemedButton>
           </div>
         </div>
-      ) : E ? (
+      ) : flag ? (
         <div>
           <div className="my-4">
             <div>
               <Trans id="oVltH4" />
             </div>
             <div className="font-semibold text-lg p-2 text-center bg-gray-100 my-2 rounded-md dark:bg-gray-700">
-              {T}
+              {value}
             </div>
             <div className="my-1 font-semibold">
               <Trans id="B9mcRt" />
             </div>
-            <input
-              data-element-id="login-code-input"
+            <LoginCodeInput
               ref={inputRef2}
               type="text"
-              disabled={z}
+              disabled={isDisabled}
               placeholder="XXXXXXXX"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700 text-xl text-center"
-              value={D}
-              onChange={(e) => R(e.target.value)}
-              onKeyDown={(e) => {
-                if ("Enter" === e.key) {
-                  e.preventDefault();
-                  ef();
+              value={value2}
+              onChange={(event) => setValue2(event.target.value)}
+              onKeyDown={(event) => {
+                if ("Enter" === event.key) {
+                  event.preventDefault();
+                  handleClick3();
                 }
               }}
             />
           </div>
-          {P ? null : (
+          {flag2 ? null : (
             <div className="text-xs">
               <Trans
                 id="4-9ATe"
                 components={{
                   0: (
-                    <button
-                      data-element-id="login-alternative-method-button"
-                      className="text-blue-500 font-medium hover:underline"
+                    <LoginAlternativeMethodButton
                       onClick={() => {
-                        B(true);
-                        M(false);
+                        setFlag2(true);
+                        setFlag(false);
                       }}
                     />
                   ),
@@ -424,23 +427,19 @@ function CloudLoginForm({
             </div>
           )}
           <div className="my-4 flex items-center justify-center gap-2">
-            <button
-              data-element-id="login-verify-code-button"
-              onClick={ef}
-              disabled={z || !D}
-              className="flex items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
+            <LoginVerifyCodeButton
+              onClick={handleClick3}
+              disabled={isDisabled || !value2}
             >
-              {z ? <LoadingSpinner /> : null}
+              {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="hQRttt" />
-            </button>
-            <button
-              data-element-id="login-cancel-code-button"
-              onClick={() => M(false)}
-              disabled={z}
-              className="flex items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-black focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2 disabled:text-white dark:text-white"
+            </LoginVerifyCodeButton>
+            <LoginCancelCodeButton
+              onClick={() => setFlag(false)}
+              disabled={isDisabled}
             >
               <Trans id="dEgA5A" />
-            </button>
+            </LoginCancelCodeButton>
           </div>
         </div>
       ) : (
@@ -449,10 +448,12 @@ function CloudLoginForm({
             className={joinClassNames(
               "my-4",
               "transition-opacity",
-              z && "passkey" === Q ? "opacity-0 pointer-events-none" : "",
+              isDisabled && "passkey" === text
+                ? "opacity-0 pointer-events-none"
+                : "",
             )}
           >
-            {P ? (
+            {flag2 ? (
               <div className="text-orange-500 text-sm font-semibold my-2">
                 <Trans id="UQfGo_" />
               </div>
@@ -464,22 +465,20 @@ function CloudLoginForm({
                 </span>
               )}
             </div>
-            <input
-              data-element-id="login-email-input"
+            <LoginEmailInput
               ref={inputRef}
               type="email"
-              disabled={z || !allowChangeEmail}
+              disabled={isDisabled || !allowChangeEmail}
               placeholder="example@gmail.com"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 disabled:text-gray-500 dark:border-zinc-500"
-              value={T}
-              onChange={(e) => {
-                $(e.target.value);
+              value={value}
+              onChange={(event) => {
+                setValue(event.target.value);
                 cancelQueuedSend();
               }}
-              onKeyDown={(e) => {
-                if ("Enter" === e.key && T) {
-                  e.preventDefault();
-                  em();
+              onKeyDown={(event) => {
+                if ("Enter" === event.key && value) {
+                  event.preventDefault();
+                  handleClick2();
                 }
               }}
             />
@@ -490,9 +489,9 @@ function CloudLoginForm({
             ) : null}
             <div className="mt-2">
               <CloudLoginCaptchaView
-                onVerify={ee}
-                onOff={G}
-                onError={ex}
+                onVerify={handleVerify}
+                onOff={handleOff}
+                onError={handleError}
                 refreshKey={refreshKey}
               />
             </div>
@@ -501,21 +500,19 @@ function CloudLoginForm({
                 {_}
               </div>
             )}
-            {z && "passkey" === Q ? null : (
+            {isDisabled && "passkey" === text ? null : (
               <div className="my-4 flex items-center justify-center gap-2">
-                <button
-                  data-element-id="login-send-email-button"
-                  onClick={em}
-                  disabled={z || isQueued || Y || !T}
-                  className="flex w-full items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
+                <LoginSendEmailButton
+                  onClick={handleClick2}
+                  disabled={isDisabled || isQueued || flag5 || !value}
                 >
-                  {z || isQueued ? (
+                  {isDisabled || isQueued ? (
                     <LoadingSpinner />
                   ) : (
                     <AccountLocaleAndAuthIcons />
                   )}
                   {isQueued ? <Trans id="QOq-NN" /> : <Trans id="7xHXyX" />}
-                </button>
+                </LoginSendEmailButton>
               </div>
             )}
           </div>
@@ -523,23 +520,23 @@ function CloudLoginForm({
             <div
               className={joinClassNames(
                 "transition-opacity",
-                z && "email" === Q ? "opacity-0 pointer-events-none" : "",
+                isDisabled && "email" === text
+                  ? "opacity-0 pointer-events-none"
+                  : "",
               )}
             >
               <hr className="my-4" />
               <div className="my-4 flex items-center justify-center gap-2">
-                <button
-                  data-element-id="login-passkey-button"
+                <LoginPasskeyButton
                   onClick={() => {
                     cancelQueuedSend();
-                    eh();
+                    callback4();
                   }}
-                  disabled={z}
-                  className="flex w-full items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
+                  disabled={isDisabled}
                 >
-                  {z ? <LoadingSpinner /> : <KeyVerticalIcon />}
+                  {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
                   <Trans id="91gK4_" />
-                </button>
+                </LoginPasskeyButton>
               </div>
             </div>
           ) : null}

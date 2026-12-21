@@ -29,15 +29,15 @@ export function OutputSettingsDialogView({
   React.useEffect(() => {
     open && setOutputCustomInstructions2(outputCustomInstructions);
   }, [open, outputCustomInstructions]);
-  let b = (e) => {
-    e || setOutputCustomInstructions(outputCustomInstructions2.trim());
-    setOpen(e);
+  let setOpen2 = (open2) => {
+    open2 || setOutputCustomInstructions(outputCustomInstructions2.trim());
+    setOpen(open2);
   };
   return (
     <AppDialog
       data-element-id="output-settings-dialog"
       open={open}
-      setOpen={b}
+      setOpen={setOpen2}
       title={i18n._({
         id: "WKm6XW",
       })}
@@ -83,7 +83,7 @@ export function OutputSettingsDialogView({
         <ThemedButton
           data-element-id="output-settings-done-button"
           className="w-full"
-          onClick={() => b(false)}
+          onClick={() => setOpen2(false)}
         >
           <Trans id="DPfwMq" />
         </ThemedButton>

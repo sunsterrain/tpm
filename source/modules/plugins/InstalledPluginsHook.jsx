@@ -7,53 +7,60 @@ import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx
 import { createSerialQueue } from "../ChatUtilities.jsx";
 LocalStateApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let s = "TM_useInstalledPlugins",
-  a = "update-user-installed-plugins",
-  l = createSerialQueue();
-const InstalledPluginsHook = (e = []) => {
-  let [c, d] = React.useState(e),
-    [u, p] = React.useState(false);
+let text = "TM_useInstalledPlugins",
+  text2 = "update-user-installed-plugins",
+  serialQueue = createSerialQueue();
+const InstalledPluginsHook = (value = []) => {
+  let [state, setState] = React.useState(value),
+    [flag, setFlag] = React.useState(false);
   React.useEffect(() => {
-    let e = Object.fromEntries(BuiltInPluginCatalog.map((e) => [e.uuid, e])),
-      t = () =>
-        l(async () => {
-          let t = await getAppStorage().get(s),
-            n =
-              t?.map((t) => {
-                if (isSkillPlugin(t)) return t;
-                let r = e[t.sourceUUID || t.uuid];
-                return r
+    let value2 = Object.fromEntries(
+        BuiltInPluginCatalog.map((item) => [item.uuid, item]),
+      ),
+      callback = () =>
+        serialQueue(async () => {
+          let items = await getAppStorage().get(text),
+            mapped =
+              items?.map((value3) => {
+                if (isSkillPlugin(value3)) return value3;
+                let value2Entry = value2[value3.sourceUUID || value3.uuid];
+                return value2Entry
                   ? {
-                      ...t,
-                      ...r,
-                      uuid: t.uuid,
-                      createdAt: t.createdAt,
+                      ...value3,
+                      ...value2Entry,
+                      uuid: value3.uuid,
+                      createdAt: value3.createdAt,
                     }
-                  : t;
+                  : value3;
               }) || [];
-          d((e) => ((0, ChatUtilitiesApi.aj)(e, n) ? e : n));
-          p(true);
+          setState((previousState) =>
+            (0, ChatUtilitiesApi.aj)(previousState, mapped)
+              ? previousState
+              : mapped,
+          );
+          setFlag(true);
         });
-    t();
-    window.addEventListener(a, t);
+    callback();
+    window.addEventListener(text2, callback);
     return () => {
-      window.removeEventListener(a, t);
+      window.removeEventListener(text2, callback);
     };
   }, []);
   return [
-    c,
+    state,
     React.useCallback(
-      (e) =>
-        l(async () => {
-          let t = (await getAppStorage().get(s)) || [],
-            n = "function" == typeof e ? e(t) : e;
-          d(n);
-          await getAppStorage().set(s, n);
-          window.dispatchEvent(new Event(a));
+      (callback) =>
+        serialQueue(async () => {
+          let value2 = (await getAppStorage().get(text)) || [],
+            state2 =
+              "function" == typeof callback ? callback(value2) : callback;
+          setState(state2);
+          await getAppStorage().set(text, state2);
+          window.dispatchEvent(new Event(text2));
         }),
       [],
     ),
-    u,
+    flag,
   ];
 };
 export { InstalledPluginsHook };

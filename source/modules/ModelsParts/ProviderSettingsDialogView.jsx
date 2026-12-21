@@ -11,6 +11,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
+import { Column4 } from "../components/layout/Column.jsx";
 export const ProviderSettingsDialogView = ({
   provider,
   settings,
@@ -19,7 +20,7 @@ export const ProviderSettingsDialogView = ({
   open,
   onClose,
 }) => {
-  let { i18n, _: c } = useLingui(),
+  let { i18n, _: _ } = useLingui(),
     [loading, setLoading] = React.useState(false),
     [error, setError] = React.useState(""),
     [draftSettings, setDraftSettings] = React.useState({});
@@ -29,71 +30,71 @@ export const ProviderSettingsDialogView = ({
       setError("");
     }
   }, [open]);
-  let j = Object.keys(draftSettings).length > 0,
-    b = normalizeDraftSettings({
+  let editing = Object.keys(draftSettings).length > 0,
+    draftSettings2 = normalizeDraftSettings({
       provider,
       draftSettings,
     }),
-    v =
+    shouldTest =
       !!(provider?.testModelID || provider?.testAPIKeyEndpoint) &&
-      Object.values(b).some(Boolean),
-    y = React.useCallback((e, t) => {
+      Object.values(draftSettings2).some(Boolean),
+    handleSettingFieldChange = React.useCallback((value, value2) => {
       setError("");
-      null === t
-        ? setDraftSettings((t) => {
-            let s = {
-              ...t,
+      null === value2
+        ? setDraftSettings((previousDraftSettings) => {
+            let result = {
+              ...previousDraftSettings,
             };
-            delete s[e];
-            return s;
+            delete result[value];
+            return result;
           })
-        : setDraftSettings((s) => ({
-            ...s,
-            [e]: t,
+        : setDraftSettings((previousDraftSettings) => ({
+            ...previousDraftSettings,
+            [value]: value2,
           }));
     }, []),
-    w = async (t) => {
-      t.preventDefault();
+    handleSubmit = async (event) => {
+      event.preventDefault();
       setError("");
-      let s = getProvidedRequiredSettings({
+      let value = getProvidedRequiredSettings({
         provider,
         draftSettings,
       })[0];
-      if (s)
+      if (value)
         return void setError(
-          c({
+          _({
             id: "qz0KKG",
             values: {
               0: handleI18nText({
                 i18n,
-                text: s.label,
+                text: value.label,
               }),
             },
           }),
         );
-      if (!Object.keys(b).length)
+      if (!Object.keys(draftSettings2).length)
         return void setError(
-          c({
+          _({
             id: "uqMh5_",
           }),
         );
       setLoading(true);
       try {
         await onPatchSettings({
-          settings: b,
-          shouldTest: v,
+          settings: draftSettings2,
+          shouldTest: shouldTest,
         });
         setDraftSettings({});
         toast.success(
-          c({
+          _({
             id: "oqLZ23",
           }),
         );
         onClose();
-      } catch (e) {
+      } catch (error2) {
         setError(
-          e?.message ||
-            c({
+          error2?.message ||
+            _({
               id: "m-zVUp",
             }),
         );
@@ -101,27 +102,27 @@ export const ProviderSettingsDialogView = ({
         setLoading(false);
       }
     },
-    k = async () => {
+    handleClearSettings = async () => {
       setError("");
       setLoading(true);
       try {
-        let t = Object.fromEntries(
-          (provider.settingDefinitions || []).map((e) => [e.name, ""]),
+        let value = Object.fromEntries(
+          (provider.settingDefinitions || []).map((item) => [item.name, ""]),
         );
         await onPatchSettings({
-          settings: t,
+          settings: value,
           shouldTest: false,
         });
         toast.success(
-          c({
+          _({
             id: "KESN48",
           }),
         );
         onClose();
-      } catch (e) {
+      } catch (error2) {
         setError(
-          e?.message ||
-            c({
+          error2?.message ||
+            _({
               id: "m-zVUp",
             }),
         );
@@ -129,22 +130,22 @@ export const ProviderSettingsDialogView = ({
         setLoading(false);
       }
     },
-    N = async () => {
+    helper = async () => {
       setError("");
       setLoading(true);
       try {
         await onTestSettings({
-          settings: b,
+          settings: draftSettings2,
         });
         toast.success(
-          c({
+          _({
             id: "7U78Tk",
           }),
         );
-      } catch (e) {
+      } catch (error2) {
         setError(
-          e?.message ||
-            c({
+          error2?.message ||
+            _({
               id: "7zzUYe",
             }),
         );
@@ -162,10 +163,10 @@ export const ProviderSettingsDialogView = ({
       wide2={true}
       showCloseButton={false}
     >
-      <div className="flex flex-col gap-4">
+      <Column4>
         <h2 className="text-base text-center sm:text-xl font-semibold shrink-0">
           {provider?.title}{" "}
-          {c({
+          {_({
             id: "ywFj2D",
           })}
         </h2>
@@ -176,24 +177,24 @@ export const ProviderSettingsDialogView = ({
             draftSettings={draftSettings}
             requiredSettings={requiredSettings}
             optionalSettings={optionalSettings}
-            editing={j}
+            editing={editing}
             loading={loading}
-            shouldTest={v}
+            shouldTest={shouldTest}
             error={error}
             variant="popup"
             autoFocus={open}
-            onSettingFieldChange={y}
-            onSubmit={w}
+            onSettingFieldChange={handleSettingFieldChange}
+            onSubmit={handleSubmit}
             onCancel={() => {
               setDraftSettings({});
               setError("");
             }}
-            onClearSettings={k}
-            onTestConnection={onTestSettings ? N : void 0}
+            onClearSettings={handleClearSettings}
+            onTestConnection={onTestSettings ? helper : void 0}
             key={provider.id}
           />
         ) : null}
-        {j ? null : (
+        {editing ? null : (
           <div className="flex justify-end">
             <ThemedButton
               data-element-id="provider-settings-close-button"
@@ -207,7 +208,7 @@ export const ProviderSettingsDialogView = ({
             </ThemedButton>
           </div>
         )}
-      </div>
+      </Column4>
     </AppDialog>
   );
 };

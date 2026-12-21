@@ -1,5 +1,5 @@
 import { GenIcon } from "react-icons";
-function SmallCloseIcon(e) {
+function SmallCloseIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -14,9 +14,9 @@ function SmallCloseIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function YouTubeIcon(e) {
+function YouTubeIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -31,9 +31,9 @@ function YouTubeIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function CloseIcon(e) {
+function CloseIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -48,9 +48,9 @@ function CloseIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function InfoCircleIcon(e) {
+function InfoCircleIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -65,9 +65,9 @@ function InfoCircleIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
-function WarningTriangleIcon(e) {
+function WarningTriangleIcon(props) {
   return GenIcon({
     tag: "svg",
     attr: {
@@ -82,7 +82,7 @@ function WarningTriangleIcon(e) {
         child: [],
       },
     ],
-  })(e);
+  })(props);
 }
 export {
   YouTubeIcon,

@@ -50,20 +50,20 @@ export const DataSettings = ({
   allowImportFromOpenAI,
   onViewArchivedChats,
 }) => {
-  let d = useChatRuntimeContext(),
+  let chatRuntimeContext = useChatRuntimeContext(),
     { i18n } = useLingui(),
-    [c, u] = SyncResponseParser([]),
-    [x, m] = React.useState(null),
-    [p, g] = React.useState(false),
-    [b, j] = React.useState({
+    [list, value] = SyncResponseParser([]),
+    [state, setState] = React.useState(null),
+    [flag, setFlag] = React.useState(false),
+    [record, setRecord] = React.useState({
       chats: [],
       folders: [],
       userPrompts: [],
       userCharacters: [],
     }),
-    [v, y] = UserCharactersHook(null),
+    [list2, value2] = UserCharactersHook(null),
     [folderList, setFolderList] = useFolderList([]),
-    [k, O] = InstalledPluginsHook(null),
+    [list3, value3] = InstalledPluginsHook(null),
     [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
       ChatUtilities_keyboardShortcuts,
     ),
@@ -90,8 +90,8 @@ export const DataSettings = ({
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
     [promptSettings, setPromptSettings] = usePromptSettings({}),
     [userInstalledModelIDs] = useUserInstalledModelIDs(suggestedModelIds),
-    [ec, eu] = React.useState(false),
-    [ex, em] = React.useState(""),
+    [flag2, setFlag2] = React.useState(false),
+    [text, setText] = React.useState(""),
     [exportSelections, setExportSelections] = useExportSelections({
       chats: true,
       folders: true,
@@ -99,25 +99,25 @@ export const DataSettings = ({
       prompts: true,
       attachments: true,
     }),
-    [ef, eg] = React.useState(false),
-    [eb, ej] = React.useState(false),
-    [ev, ew] = React.useState(null),
-    [ek, eO] = React.useState(false),
-    [eC, eS] = React.useState(false),
-    [e_, eA] = React.useState([]),
-    [eE, eM] = React.useState(""),
-    [eL, eI] = React.useState(""),
+    [flag3, setFlag3] = React.useState(false),
+    [flag4, setFlag4] = React.useState(false),
+    [state2, setState2] = React.useState(null),
+    [flag5, setFlag5] = React.useState(false),
+    [flag6, setFlag6] = React.useState(false),
+    [items, setItems] = React.useState([]),
+    [text2, setText2] = React.useState(""),
+    [text3, setText3] = React.useState(""),
     { clearAllLocalData } = useHostedUser(),
-    eT = async () => {
-      let t = await userDataStoreRef.current.getAllChats({
+    callback = async () => {
+      let items2 = await userDataStoreRef.current.getAllChats({
         withArchived: true,
       });
       return {
-        chats: await chatStorage.getChatsByIDs(t.map((e) => e.id)),
+        chats: await chatStorage.getChatsByIDs(items2.map((item) => item.id)),
         folders: folderList,
-        userPrompts: c,
-        userCharacters: v,
-        installedPlugins: k,
+        userPrompts: list,
+        userCharacters: list2,
+        installedPlugins: list3,
         keyboardShortcuts,
         defaultModel,
         defaultSystemMessage,
@@ -140,33 +140,36 @@ export const DataSettings = ({
         userInstalledModelIDs,
       };
     },
-    eD = async () => {
-      j(await eT());
-      m(true);
-      g(false);
+    helper = async () => {
+      setRecord(await callback());
+      setState(true);
+      setFlag(false);
     },
-    eF = b.chats.reduce((e, t) => e + (t?.messages?.length || 0), 0),
-    eP = [];
-  c.length > 0 &&
-    eP.push(
+    total = record.chats.reduce(
+      (accumulator, item) => accumulator + (item?.messages?.length || 0),
+      0,
+    ),
+    items3 = [];
+  list.length > 0 &&
+    items3.push(
       `<b>${CoreI18n._({
         id: "YVY9Iw",
         values: {
-          0: c.length,
+          0: list.length,
         },
       })}</b>`,
     );
-  k?.length > 0 &&
-    eP.push(
+  list3?.length > 0 &&
+    items3.push(
       `<b>${CoreI18n._({
         id: "yxF19Y",
         values: {
-          0: k.length,
+          0: list3.length,
         },
       })}</b>`,
     );
   customModels.length > 0 &&
-    eP.push(
+    items3.push(
       `<b>${CoreI18n._({
         id: "ao4ihU",
         values: {
@@ -174,17 +177,17 @@ export const DataSettings = ({
         },
       })}</b>`,
     );
-  v?.length > 0 &&
-    eP.push(
+  list2?.length > 0 &&
+    items3.push(
       `<b>${CoreI18n._({
         id: "WOnzNW",
         values: {
-          0: v.length,
+          0: list2.length,
         },
       })}</b>`,
     );
   folderList.length > 0 &&
-    eP.push(
+    items3.push(
       `<b>${CoreI18n._({
         id: "Ftz_t9",
         values: {
@@ -192,51 +195,51 @@ export const DataSettings = ({
         },
       })}</b>`,
     );
-  eP.push(
+  items3.push(
     CoreI18n._({
       id: "FFdlNU",
       values: {
-        0: b.chats.length,
-        1: b.chats.filter((e) => e.archivedAt).length,
-        messagesCount: eF,
+        0: record.chats.length,
+        1: record.chats.filter((chat) => chat.archivedAt).length,
+        messagesCount: total,
       },
     }),
   );
   return renderSettingsDataCalculateButton({
     title,
-    x,
-    eP,
-    g,
-    eD,
-    p,
-    eg,
-    eC,
-    eS,
-    eM,
+    x: state,
+    eP: items3,
+    g: setFlag,
+    eD: helper,
+    p: flag,
+    eg: setFlag3,
+    eC: flag6,
+    eS: setFlag6,
+    eM: setText2,
     onImportData,
     i18n,
-    eu,
+    eu: setFlag2,
     allowImportFromOpenAI,
-    ej,
-    eb,
-    eL,
-    ef,
+    ej: setFlag4,
+    eb: flag4,
+    eL: text3,
+    ef: flag3,
     exportSelections,
     setExportSelections,
-    eA,
-    eI,
-    eT,
-    ew,
-    d,
-    ev,
-    eO,
-    ek,
-    e_,
-    ec,
-    ex,
-    em,
+    eA: setItems,
+    eI: setText3,
+    eT: callback,
+    ew: setState2,
+    d: chatRuntimeContext,
+    ev: state2,
+    eO: setFlag5,
+    ek: flag5,
+    e_: items,
+    ec: flag2,
+    ex: text,
+    em: setText,
     clearAllLocalData,
-    eE,
+    eE: text2,
     onViewArchivedChats,
   });
 };

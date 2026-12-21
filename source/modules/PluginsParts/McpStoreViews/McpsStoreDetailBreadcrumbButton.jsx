@@ -8,20 +8,31 @@ import { getPluginIconUrl } from "../../Plugins.jsx";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { SubtleTextButton } from "../../components/buttons/TextButtons.jsx";
+import { Stack4 } from "../../components/layout/Stack.jsx";
+import { BlueLink } from "../../components/links/Links.jsx";
+import { FaintGrayText, MediumText } from "../../components/text/Text.jsx";
+import { McpsStoreDetailWarningToggleButton } from "../../components/buttons/McpsStoreDetailWarningToggleButton.jsx";
+import { Row2 } from "../../components/layout/Row.jsx";
+import { McpsStoreDetailWarningDocsLink } from "../../components/links/McpsStoreDetailWarningDocsLink.jsx";
+import { McpsStoreDetailWarningSupportLink } from "../../components/links/McpsStoreDetailWarningSupportLink.jsx";
+import { McpsStoreDetailWarningAuthorLink } from "../../components/links/McpsStoreDetailWarningAuthorLink.jsx";
+import { McpsStoreDetailUrlLink } from "../../components/links/McpsStoreDetailUrlLink.jsx";
+import { McpsStoreDetailShowAllToolsButton } from "../../components/buttons/McpsStoreDetailShowAllToolsButton.jsx";
 export function renderMcpsStoreDetailBreadcrumbButton({
   headerLeading,
-  k,
+  k: callback,
   onDetailChange,
-  O,
-  w,
-  F,
-  y,
-  S,
-  C,
+  O: O10,
+  w: value,
+  F: F10,
+  y: value2,
+  S: S10,
+  C: C10,
   name,
   oauthCallbackURL,
-  f,
-  l,
+  f: callback2,
+  l: value3,
   _,
 }) {
   return (
@@ -32,46 +43,49 @@ export function renderMcpsStoreDetailBreadcrumbButton({
           headerLeading ? "pt-4" : "",
         )}
       >
-        <button
+        <SubtleTextButton
           data-element-id="mcps-store-detail-breadcrumb-button"
           onClick={() => {
-            k(null);
+            callback(null);
             onDetailChange?.(false);
-            O(false);
+            O10(false);
           }}
-          className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline"
         >
           <Trans id="-45XiS" />
-        </button>
+        </SubtleTextButton>
         <span className="text-slate-600 dark:text-slate-400">/</span>
-        <p className="text-slate-900 font-semibold dark:text-white">{w.name}</p>
+        <p className="text-slate-900 font-semibold dark:text-white">
+          {value.name}
+        </p>
       </div>
       <div className="flex-1 overflow-y-auto min-h-0 custom-scrollbar mb-8">
         <div className="flex items-start justify-between gap-4 mb-6 flex-wrap">
           <div className="flex items-start gap-3 flex-1">
-            {getPluginIconUrl(w) ? (
+            {getPluginIconUrl(value) ? (
               <img
-                src={getPluginIconUrl(w)}
-                alt={w.name}
+                src={getPluginIconUrl(value)}
+                alt={value.name}
                 className="w-12 h-12 rounded-lg object-contain flex-shrink-0"
-                onError={(e) => {
-                  e.target.style.display = "none";
+                onError={(event) => {
+                  event.target.style.display = "none";
                 }}
               />
             ) : null}
             <div className="flex-1">
-              <h3 className="text-xl font-semibold mb-1">{w.name}</h3>
-              <p className="text-gray-600 dark:text-gray-400">{w.oneLiner}</p>
+              <h3 className="text-xl font-semibold mb-1">{value.name}</h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                {value.oneLiner}
+              </p>
             </div>
           </div>
           <ThemedButton
             data-element-id="mcps-store-detail-install-button"
-            onClick={() => F(w)}
-            disabled={y}
+            onClick={() => F10(value)}
+            disabled={value2}
             theme="slate"
             className="flex-shrink-0"
           >
-            {y ? (
+            {value2 ? (
               <LoadingSpinner className="w-4 h-4 shrink-0" />
             ) : (
               <PlusIcon className="w-4 h-4 shrink-0" />
@@ -81,88 +95,85 @@ export function renderMcpsStoreDetailBreadcrumbButton({
         </div>
         <hr className="my-6" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm">
-          <div className="space-y-4">
+          <Stack4>
             <div>
               <h4 className="font-semibold mb-2">
                 <Trans id="Nu4oKW" />
               </h4>
               <p className="text-gray-700 dark:text-gray-300">
-                {w.description}
+                {value.description}
               </p>
             </div>
-            {w.author || w.documentation || w.support || w.privacyPolicy ? (
+            {value.author ||
+            value.documentation ||
+            value.support ||
+            value.privacyPolicy ? (
               <div>
                 <h4 className="font-semibold mb-1">
                   <Trans id="NCIYDF" />
                 </h4>
                 <div className="text-gray-700 dark:text-gray-300 flex flex-wrap items-center gap-2">
-                  {w.author ? (
+                  {value.author ? (
                     <ReactJsxRuntime.Fragment>
-                      {w.author.url ? (
-                        <a
+                      {value.author.url ? (
+                        <BlueLink
                           data-element-id="mcps-store-detail-author-link"
-                          href={w.author.url}
+                          href={value.author.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-blue-500 hover:underline"
                         >
-                          {w.author.name}
-                        </a>
+                          {value.author.name}
+                        </BlueLink>
                       ) : (
-                        <span>{w.author.name}</span>
+                        <span>{value.author.name}</span>
                       )}
                     </ReactJsxRuntime.Fragment>
                   ) : null}
-                  {(w.documentation || w.support || w.privacyPolicy) &&
-                  w.author ? (
-                    <span className="text-gray-400 dark:text-gray-500">•</span>
+                  {(value.documentation ||
+                    value.support ||
+                    value.privacyPolicy) &&
+                  value.author ? (
+                    <FaintGrayText>•</FaintGrayText>
                   ) : null}
-                  {w.documentation ? (
+                  {value.documentation ? (
                     <ReactJsxRuntime.Fragment>
-                      <a
+                      <BlueLink
                         data-element-id="mcps-store-detail-docs-link"
-                        href={w.documentation}
+                        href={value.documentation}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-500 hover:underline"
                       >
                         <Trans id="TvY_XA" />
-                      </a>
-                      {(w.support || w.privacyPolicy) && (
-                        <span className="text-gray-400 dark:text-gray-500">
-                          •
-                        </span>
+                      </BlueLink>
+                      {(value.support || value.privacyPolicy) && (
+                        <FaintGrayText>•</FaintGrayText>
                       )}
                     </ReactJsxRuntime.Fragment>
                   ) : null}
-                  {w.support ? (
+                  {value.support ? (
                     <ReactJsxRuntime.Fragment>
-                      <a
+                      <BlueLink
                         data-element-id="mcps-store-detail-support-link"
-                        href={(w.support.startsWith("mailto:"), w.support)}
+                        href={
+                          (value.support.startsWith("mailto:"), value.support)
+                        }
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-500 hover:underline"
                       >
                         <Trans id="XYLcNv" />
-                      </a>
-                      {w.privacyPolicy && (
-                        <span className="text-gray-400 dark:text-gray-500">
-                          •
-                        </span>
-                      )}
+                      </BlueLink>
+                      {value.privacyPolicy && <FaintGrayText>•</FaintGrayText>}
                     </ReactJsxRuntime.Fragment>
                   ) : null}
-                  {w.privacyPolicy ? (
-                    <a
+                  {value.privacyPolicy ? (
+                    <BlueLink
                       data-element-id="mcps-store-detail-privacy-link"
-                      href={w.privacyPolicy}
+                      href={value.privacyPolicy}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-500 hover:underline"
                     >
                       <Trans id="LcET2C" />
-                    </a>
+                    </BlueLink>
                   ) : null}
                 </div>
               </div>
@@ -170,14 +181,10 @@ export function renderMcpsStoreDetailBreadcrumbButton({
             <p className="px-3 py-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-md text-amber-800 dark:text-amber-300 text-sm font-medium">
               <Trans id="EJnRVT" />
             </p>
-            {w.approvedClientsOnly ? (
+            {value.approvedClientsOnly ? (
               <div className="px-3 py-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-md">
-                <button
-                  data-element-id="mcps-store-detail-warning-toggle-button"
-                  onClick={() => S(!C)}
-                  className="w-full flex items-center gap-2 text-start"
-                >
-                  {C ? (
+                <McpsStoreDetailWarningToggleButton onClick={() => S10(!C10)}>
+                  {C10 ? (
                     <ChevronDownIcon className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" />
                   ) : (
                     <ChevronRightIcon className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" />
@@ -190,8 +197,8 @@ export function renderMcpsStoreDetailBreadcrumbButton({
                       }}
                     />
                   </span>
-                </button>
-                {C ? (
+                </McpsStoreDetailWarningToggleButton>
+                {C10 ? (
                   <div className="mt-3 pt-3 border-t border-red-200 dark:border-red-600">
                     <p className="text-red-800 dark:text-red-300 text-sm font-medium mb-3">
                       <Trans
@@ -206,76 +213,73 @@ export function renderMcpsStoreDetailBreadcrumbButton({
                         <p className="text-red-800 dark:text-red-300 text-sm font-medium mb-1">
                           <Trans id="xYbbJs" />
                         </p>
-                        <div className="flex items-center gap-2">
+                        <Row2>
                           <code className="flex-1 px-2 py-1 bg-white dark:bg-gray-800 border border-red-200 dark:border-red-600 rounded text-xs text-red-900 dark:text-red-100 break-all">
                             {oauthCallbackURL}
                           </code>
                           <CopyContentButton content={oauthCallbackURL} />
-                        </div>
+                        </Row2>
                       </div>
                     ) : null}
-                    {w.documentation || w.support || w.author?.url ? (
+                    {value.documentation ||
+                    value.support ||
+                    value.author?.url ? (
                       <div className="text-red-800 dark:text-red-300 text-sm">
-                        <span className="font-medium">
+                        <MediumText>
                           <Trans
                             id="4NtIm6"
                             values={{
                               connectorName: name,
                             }}
                           />{" "}
-                        </span>
+                        </MediumText>
                         <div className="flex flex-wrap items-center gap-2 mt-1">
-                          {w.documentation ? (
+                          {value.documentation ? (
                             <ReactJsxRuntime.Fragment>
-                              <a
-                                data-element-id="mcps-store-detail-warning-docs-link"
-                                href={w.documentation}
+                              <McpsStoreDetailWarningDocsLink
+                                href={value.documentation}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-red-600 dark:text-red-400 hover:underline"
                               >
                                 <Trans id="TvY_XA" />
-                              </a>
-                              {(w.support || w.author?.url) && (
+                              </McpsStoreDetailWarningDocsLink>
+                              {(value.support || value.author?.url) && (
                                 <span className="text-red-400 dark:text-red-500">
                                   •
                                 </span>
                               )}
                             </ReactJsxRuntime.Fragment>
                           ) : null}
-                          {w.support ? (
+                          {value.support ? (
                             <ReactJsxRuntime.Fragment>
-                              <a
-                                data-element-id="mcps-store-detail-warning-support-link"
+                              <McpsStoreDetailWarningSupportLink
                                 href={
-                                  (w.support.startsWith("mailto:"), w.support)
+                                  (value.support.startsWith("mailto:"),
+                                  value.support)
                                 }
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-red-600 dark:text-red-400 hover:underline"
                               >
                                 <Trans id="XYLcNv" />
-                              </a>
-                              {w.author?.url && (
+                              </McpsStoreDetailWarningSupportLink>
+                              {value.author?.url && (
                                 <span className="text-red-400 dark:text-red-500">
                                   •
                                 </span>
                               )}
                             </ReactJsxRuntime.Fragment>
                           ) : null}
-                          {w.author?.url ? (
-                            <a
-                              data-element-id="mcps-store-detail-warning-author-link"
-                              href={w.author.url}
+                          {value.author?.url ? (
+                            <McpsStoreDetailWarningAuthorLink
+                              href={value.author.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-red-600 dark:text-red-400 hover:underline"
                             >
-                              {w.author.name ||
-                                f({
+                              {value.author.name ||
+                                callback2({
                                   id: "VbeIOx",
                                 })}
-                            </a>
+                            </McpsStoreDetailWarningAuthorLink>
                           ) : null}
                         </div>
                       </div>
@@ -284,63 +288,61 @@ export function renderMcpsStoreDetailBreadcrumbButton({
                 ) : null}
               </div>
             ) : null}
-          </div>
-          <div className="space-y-4">
-            {w.url ? (
+          </Stack4>
+          <Stack4>
+            {value.url ? (
               <div>
                 <h4 className="font-semibold mb-1">
                   <Trans id="drkIWs" />
                 </h4>
                 <div className="text-gray-700 dark:text-gray-300">
-                  <a
-                    data-element-id="mcps-store-detail-url-link"
-                    href={w.url}
+                  <McpsStoreDetailUrlLink
+                    href={value.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-500 hover:underline break-all"
                   >
-                    {w.url}
-                  </a>
+                    {value.url}
+                  </McpsStoreDetailUrlLink>
                 </div>
               </div>
             ) : null}
-            {w.toolNames && w.toolNames.length > 0 ? (
+            {value.toolNames && value.toolNames.length > 0 ? (
               <div>
                 <h4 className="font-semibold mb-2">
                   <Trans
                     id="zBszy4"
                     values={{
-                      toolCount: l,
+                      toolCount: value3,
                     }}
                   />
                 </h4>
                 <div className="flex flex-wrap gap-2">
-                  {(_ ? w.toolNames : w.toolNames.slice(0, 20)).map((e) => (
-                    <span
-                      className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-sm"
-                      key={e}
-                    >
-                      {e}
-                    </span>
-                  ))}
-                  {w.toolNames.length > 20 && !_ && (
-                    <button
-                      data-element-id="mcps-store-detail-show-all-tools-button"
-                      onClick={() => O(true)}
-                      className="px-2 py-1 text-gray-500 dark:text-gray-400 text-sm hover:text-blue-500 dark:hover:text-blue-400 hover:underline cursor-pointer"
+                  {(_ ? value.toolNames : value.toolNames.slice(0, 20)).map(
+                    (item) => (
+                      <span
+                        className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-sm"
+                        key={item}
+                      >
+                        {item}
+                      </span>
+                    ),
+                  )}
+                  {value.toolNames.length > 20 && !_ && (
+                    <McpsStoreDetailShowAllToolsButton
+                      onClick={() => O10(true)}
                     >
                       <Trans
                         id="EuqigI"
                         values={{
-                          hiddenToolCount: l - 20,
+                          hiddenToolCount: value3 - 20,
                         }}
                       />
-                    </button>
+                    </McpsStoreDetailShowAllToolsButton>
                   )}
                 </div>
               </div>
             ) : null}
-          </div>
+          </Stack4>
         </div>
       </div>
     </div>

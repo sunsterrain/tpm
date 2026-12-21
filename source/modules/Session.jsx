@@ -6,7 +6,7 @@ import { chatStorage, withChatLock } from "./ChatStorage.jsx";
 import { ToolboxSection4 as ToolboxSection4Import } from "./Toolbox.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as Lodash from "lodash";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import "fast-json-stable-stringify";
 import { captureException, metrics } from "@sentry/browser";
 import * as React from "react";
 import {
@@ -67,108 +67,88 @@ var SyncResponseParserSection2 = SyncResponseParserSection2Import;
 import "./SessionParts/handleRemoteResponsesLocalResponses.jsx";
 import { handleRemoteMessagesLocalMessages } from "./SessionParts/handleRemoteMessagesLocalMessages.jsx";
 MemoryCommandRuntimeApiImport;
-let B = "TM_useUserMemories";
-let F = "update-user-memories";
-let x = createSerialQueue();
-let useUserMemories = (e = EMPTY_MEMORIES) => {
-  let [t, s] = React.useState(e),
-    [r, a] = React.useState(false);
+let serialQueue = createSerialQueue();
+let useUserMemories = (value = EMPTY_MEMORIES) => {
+  let [state, setState] = React.useState(value),
+    [flag, setFlag] = React.useState(false);
   React.useEffect(() => {
-    let e = () =>
-      x(async () => {
-        let e = await getAppStorage().get(B);
-        s(Array.isArray(e) ? e : EMPTY_MEMORIES);
-        a(true);
+    let callback = () =>
+      serialQueue(async () => {
+        let value2 = await getAppStorage().get(text);
+        setState(Array.isArray(value2) ? value2 : EMPTY_MEMORIES);
+        setFlag(true);
       });
-    e();
-    window.addEventListener(F, e);
+    callback();
+    window.addEventListener(text2, callback);
     return () => {
-      window.removeEventListener(F, e);
+      window.removeEventListener(text2, callback);
     };
   }, []);
-  let n = React.useCallback(
-      (e) =>
-        x(async () => {
-          let t = await getAppStorage().get(B),
-            r = Array.isArray(t) ? t : EMPTY_MEMORIES,
-            a = "function" == typeof e ? e(r) : e;
-          s(a);
-          await getAppStorage().set(B, a);
-          window.dispatchEvent(new Event(F));
+  let value3 = React.useCallback(
+      (callback) =>
+        serialQueue(async () => {
+          let value2 = await getAppStorage().get(text),
+            value4 = Array.isArray(value2) ? value2 : EMPTY_MEMORIES,
+            state2 =
+              "function" == typeof callback ? callback(value4) : callback;
+          setState(state2);
+          await getAppStorage().set(text, state2);
+          window.dispatchEvent(new Event(text2));
         }),
       [],
     ),
-    o = React.useCallback(
+    value5 = React.useCallback(
       () =>
-        x(async () => {
-          let e = await getAppStorage().get(B);
-          return Array.isArray(e) ? e : EMPTY_MEMORIES;
+        serialQueue(async () => {
+          let value2 = await getAppStorage().get(text);
+          return Array.isArray(value2) ? value2 : EMPTY_MEMORIES;
         }),
       [],
     ),
-    l = React.useCallback(
+    value6 = React.useCallback(
       ({ entity, entityID }) => {
-        let r = Array.isArray(t) ? t : EMPTY_MEMORIES;
+        let value2 = Array.isArray(state) ? state : EMPTY_MEMORIES;
         return filterMemoriesByScopes({
-          store: r,
+          store: value2,
           scopes: [
             {
               scope: entity,
               entityID,
             },
           ],
-        }).sort((e, t) => new Date(t.updatedAt) - new Date(e.updatedAt));
+        }).sort(
+          (left, right) => new Date(right.updatedAt) - new Date(left.updatedAt),
+        );
       },
-      [t],
+      [state],
     );
   return {
-    userMemories: t,
-    setUserMemories: n,
-    loaded: r,
-    getLatestUserMemories: o,
-    getMemoriesByEntity: l,
+    userMemories: state,
+    setUserMemories: value3,
+    loaded: flag,
+    getLatestUserMemories: value5,
+    getMemoriesByEntity: value6,
   };
 };
 ObjectSizeofImport;
 import { handleSyncQueueRefRerunRequestedRef } from "./SessionParts/handleSyncQueueRefRerunRequestedRef.jsx";
 var ChatStorageSection5 = ChatStorageSection5Import;
-let getChatId = (e) => e.chatID || e.id;
-let handleUploadsPatchesEnabled = ({ uploads, patchesEnabled }) =>
-  patchesEnabled
-    ? {
-        chats: uploads.filter((e) => !e.patch).map((e) => e.chat),
-        chatPatches: uploads.filter((e) => e.patch).map((e) => e.patch),
-        chatRevisions: Object.fromEntries(
-          uploads.filter((e) => !e.patch).map((e) => [e.chatID, e.revision]),
-        ),
-      }
-    : {
-        chats: uploads.map((e) => e.chat),
-      };
 import { handleChatsEpoch } from "./SessionParts/handleChatsEpoch.jsx";
-let getUnackedPatchChatIds = ({ chatUploads, ackedChatIDs, retryChatIDs }) =>
-  chatUploads.uploads
-    .filter(
-      (e) =>
-        e.patch && !ackedChatIDs.has(e.chatID) && !retryChatIDs.has(e.chatID),
-    )
-    .map((e) => e.chatID);
 import { handleChatUploadsAckedChatIDs } from "./SessionParts/handleChatUploadsAckedChatIDs.jsx";
 import { handleEpochUpdatedChats } from "./SessionParts/handleEpochUpdatedChats.jsx";
-let W = async () => {
-  try {
-    await chatStorage.deleteAllSyncBases();
-  } catch (error) {
-    console.error("Failed to drop the chats sync bases", error);
-  }
-};
-let G = {
-  id: "hzceqz",
-};
-let J = {
-  id: "Z8x6z3",
-};
-let V = (0, React.createContext)();
+import { text } from "./SessionParts/data/text.jsx";
+import { text2 } from "./SessionParts/data/text2.jsx";
+import { callback2 } from "./SessionParts/helpers/callback2.jsx";
+import { handleUploadsPatchesEnabled } from "./SessionParts/helpers/handleUploadsPatchesEnabled.jsx";
+import { messageZ8x6z3 } from "./SessionParts/data/messageZ8x6z3.jsx";
+import { messageHzceqz } from "./SessionParts/data/messageHzceqz.jsx";
+import { getUnackedPatchChatIds } from "./SessionParts/helpers/getUnackedPatchChatIds.jsx";
+import { callback5 } from "./SessionParts/helpers/callback5.jsx";
+import { callback6 } from "./SessionParts/helpers/callback6.jsx";
+export { getChatId } from "./SessionParts/helpers/getChatId.jsx";
+export { handleUploadsPatchesEnabled } from "./SessionParts/helpers/handleUploadsPatchesEnabled.jsx";
+export { getUnackedPatchChatIds } from "./SessionParts/helpers/getUnackedPatchChatIds.jsx";
+let value7 = (0, React.createContext)();
 let useSyncStats = LocalState("useSyncStats");
 let useFolderList = LocalState("useFolderList");
 let useDeletedFolderIDs = LocalState("useDeletedFolderIDs");
@@ -217,7 +197,7 @@ let useReopenPreviousChat = LocalState("useReopenPreviousChat");
 let useAutoArchiveOldChats = LocalState("useAutoArchiveOldChats");
 let useAutoDeleteArchivedChats = LocalState("useAutoDeleteArchivedChats");
 let useCustomNumberMessagesToLoad = LocalState("useCustomNumberMessagesToLoad");
-let e$ = LocalState("useQueueDelaySeconds");
+let callback3 = LocalState("useQueueDelaySeconds");
 let useSidebarColorHue = LocalState("useSidebarColorHue");
 let useCompactSidebarLine = LocalState("useCompactSidebarLine");
 let useSidebarWidth = LocalState("useSidebarWidth");
@@ -227,63 +207,40 @@ let useUserInstalledModelIDs = LocalState("useUserInstalledModelIDs");
 let useDismissedNewModelIDs = LocalState("useDismissedNewModelIDs");
 let useModelPresets = LocalState("useModelPresets");
 let useMemorySettings = LocalState("useMemorySettings");
-function e1(e, t) {
-  if ("number" == typeof t) {
-    let e = t.toString();
-    if (e.includes(".")) {
-      let [t, s] = e.split(".");
-      if (s.length > 10) return Number(`${t}.${s.substring(0, 10)}`);
-    }
-  }
-  return t;
-}
-let e2 = (e) => ({
-  ...JSON.parse(JSON.stringify(e, e1)),
-  syncedAt: null,
-  deletedAt: null,
-});
-let e6 = (e, t) => ({
-  equal:
-    (0, FastJsonStableStringify.default)(e2(e)) ===
-    (0, FastJsonStableStringify.default)(e2(t)),
-});
-let e5 = async (e, t) => {
-  console.debug("Chat conflict detected and resolved", e.id);
-};
-class e7 extends Error {}
-class e8 extends Error {}
+class value8 extends Error {}
+class value9 extends Error {}
 function SessionProvider({ children }) {
-  let d = useServerHostConfig(),
+  let serverHostConfig = useServerHostConfig(),
     [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
       useSyncInitiatedOnDevice(false),
     [syncStats, setSyncStats] = useSyncStats(null),
-    [F, x] = React.useState(false),
-    [z, N] = React.useState(null),
+    [flag, setFlag] = React.useState(false),
+    [state, setState] = React.useState(null),
     [folderList, setFolderList] = useFolderList([]),
     [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]),
     [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]),
-    [tt, ts] = React.useState("init"),
-    [tr, ta] = React.useState({}),
-    [tn, to] = SyncResponseParser_SyncResponseParser_f([]),
+    [text3, setText3] = React.useState("init"),
+    [record, setRecord] = React.useState({}),
+    [value, callback] = SyncResponseParser_SyncResponseParser_f([]),
     [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
-    [td, tu] = UserCharactersHook(null),
+    [value2, callback7] = UserCharactersHook(null),
     [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs([]),
     [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null),
     [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
     [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]),
     [deletedMemoryIDs, setDeletedMemoryIDs] = useDeletedMemoryIDs([]),
-    [tb, tM] = InstalledPluginsHook(null),
-    [tD, tI] = UserMcpConnectionsHook(),
+    [value3, callback8] = InstalledPluginsHook(null),
+    [value4, callback9] = UserMcpConnectionsHook(),
     { setUserMemories } = useUserMemories(EMPTY_MEMORIES),
     [memorySettings, setMemorySettings] = useMemorySettings(
       DEFAULT_MEMORY_SETTINGS,
     ),
-    t_ = React.useRef(null),
-    tv = React.useRef(null),
-    tP = React.useRef(false),
+    ref = React.useRef(null),
+    ref2 = React.useRef(null),
+    ref3 = React.useRef(false),
     { i18n } = useLingui(),
-    tU = React.useRef({}),
-    tK = React.useRef(null),
+    ref4 = React.useRef({}),
+    ref5 = React.useRef(null),
     [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
       ChatUtilities_keyboardShortcuts,
     ),
@@ -348,7 +305,7 @@ function SessionProvider({ children }) {
       useAutoDeleteArchivedChats(""),
     [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] =
       useCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD),
-    [sY, sW] = e$(DEFAULT_QUEUE_DELAY_SECONDS),
+    [value5, callback10] = callback3(DEFAULT_QUEUE_DELAY_SECONDS),
     [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(
       DEFAULT_SIDEBAR_COLOR_HUE,
     ),
@@ -360,9 +317,9 @@ function SessionProvider({ children }) {
       [],
     ),
     [modelPresets, setModelPresets] = useModelPresets([]),
-    { exampleChats } = d || {},
-    s9 = React.useRef(new EventEmitter()),
-    re = React.useMemo(
+    { exampleChats } = serverHostConfig || {},
+    ref6 = React.useRef(new EventEmitter()),
+    value6 = React.useMemo(
       () => ({
         fontSize: {
           updater: setFontSize,
@@ -380,9 +337,10 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_useActionButtonsLabel",
         },
         userProfiles: {
-          updater: (e) => {
-            let { userProfiles: t } = migrateUserProfileAPIKeys(e);
-            setUserProfiles(t);
+          updater: (value10) => {
+            let { userProfiles: userProfiles2 } =
+              migrateUserProfileAPIKeys(value10);
+            setUserProfiles(userProfiles2);
           },
           section: "profile",
           localStorageKey: "TM_useUserProfiles",
@@ -443,10 +401,10 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_useDefaultSystemMessage",
         },
         defaultModelParameters: {
-          updater: (e) =>
-            setDefaultModelParameters((t) => ({
-              ...t,
-              ...e,
+          updater: (value10) =>
+            setDefaultModelParameters((previousDefaultModelParameters) => ({
+              ...previousDefaultModelParameters,
+              ...value10,
             })),
           section: "modelSettings",
           localStorageKey: "TM_useDefaultModelParameters",
@@ -457,10 +415,10 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_useUserInstalledModelIDs",
         },
         modelsSettings: {
-          updater: (e) =>
-            setModelsSettings((t) => ({
-              ...t,
-              ...e,
+          updater: (value10) =>
+            setModelsSettings((previousModelsSettings) => ({
+              ...previousModelsSettings,
+              ...value10,
             })),
           section: "modelSettings",
           localStorageKey: "TM_useModelsSettings",
@@ -501,10 +459,10 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_useCustomSearchAPIKey",
         },
         userPluginSettings: {
-          updater: (e) =>
-            setUserPluginSettings((t) => ({
-              ...t,
-              ...e,
+          updater: (value10) =>
+            setUserPluginSettings((previousUserPluginSettings) => ({
+              ...previousUserPluginSettings,
+              ...value10,
             })),
           section: "pluginSettings",
           localStorageKey: "TM_useUserPluginSettings",
@@ -515,10 +473,10 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_usePluginPresets",
         },
         characterSettings: {
-          updater: (e) =>
-            setCharacterSettings((t) => ({
-              ...t,
-              ...e,
+          updater: (value10) =>
+            setCharacterSettings((previousCharacterSettings) => ({
+              ...previousCharacterSettings,
+              ...value10,
             })),
           section: "characters",
           localStorageKey: "TM_useCharacterSettings",
@@ -534,10 +492,10 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_usePinnedCharacterLayout",
         },
         promptSettings: {
-          updater: (e) =>
-            setPromptSettings((t) => ({
-              ...t,
-              ...e,
+          updater: (value10) =>
+            setPromptSettings((previousPromptSettings) => ({
+              ...previousPromptSettings,
+              ...value10,
             })),
           section: "prompts",
           localStorageKey: "TM_usePromptSettings",
@@ -553,8 +511,8 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_useProviderSettings",
         },
         licenseKey: {
-          updater: (e) => {
-            e && setLicenseKey(e);
+          updater: (licenseKey2) => {
+            licenseKey2 && setLicenseKey(licenseKey2);
           },
           section: "apiKeys",
           localStorageKey: "TM_useLicenseKey",
@@ -595,7 +553,7 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_useCustomNumberMessagesToLoad",
         },
         queueDelaySeconds: {
-          updater: sW,
+          updater: callback10,
           section: "preferences",
           localStorageKey: "TM_useQueueDelaySeconds",
         },
@@ -620,7 +578,7 @@ function SessionProvider({ children }) {
           localStorageKey: "TM_useContentWidth",
         },
         userMCPConnections: {
-          updater: tI,
+          updater: callback9,
           section: "pluginSettings",
           indexDBStorageKey: "TM_useUserMCPConnections",
         },
@@ -667,12 +625,12 @@ function SessionProvider({ children }) {
         setAutoArchiveOldChats,
         setAutoDeleteArchivedChats,
         setCustomNumberMessagesToLoad,
-        sW,
+        callback10,
         setSidebarColorHue,
         setCompactSidebarLine,
         setSidebarWidth,
         setContentWidth,
-        tI,
+        callback9,
         setPluginPresets,
         setMemorySettings,
         setModelsSettings,
@@ -681,177 +639,181 @@ function SessionProvider({ children }) {
         setModelPresets,
       ],
     ),
-    rt = ({ key }) => {
-      let t = key.split("TM_use")[1],
-        s = t ? t[0].toLowerCase() + t.slice(1) : "";
-      if (tU.current[s]) {
-        tU.current[s] = false;
+    callback11 = ({ key }) => {
+      let value10 = key.split("TM_use")[1],
+        amount = value10 ? value10[0].toLowerCase() + value10.slice(1) : "";
+      if (ref4.current[amount]) {
+        ref4.current[amount] = false;
         return;
       }
-      if (re[s]) {
-        if (tv.current) {
-          tK.current = {
-            ...(tK.current || {}),
-            [s]: true,
+      if (value6[amount]) {
+        if (ref2.current) {
+          ref5.current = {
+            ...(ref5.current || {}),
+            [amount]: true,
           };
           return;
         }
-        setStateUpdateHistory((e) => ({
-          ...e,
-          [s]: new Date().toISOString(),
+        setStateUpdateHistory((previousStateUpdateHistory) => ({
+          ...previousStateUpdateHistory,
+          [amount]: new Date().toISOString(),
         }));
-        rs();
+        callback12();
       }
     };
-  (0, SyncResponseParserSection2.f)("local-storage", rt);
+  (0, SyncResponseParserSection2.f)("local-storage", callback11);
   React.useEffect(() => {
-    let e = (e) => {
-      rt({
-        key: e.detail.name,
+    let helper2 = (value10) => {
+      callback11({
+        key: value10.detail.name,
       });
     };
-    window.addEventListener("async-storage-updated", e);
+    window.addEventListener("async-storage-updated", helper2);
     return () => {
-      window.removeEventListener("async-storage-updated", e);
+      window.removeEventListener("async-storage-updated", helper2);
     };
   }, []);
   React.useEffect(
     () => () => {
-      clearTimeout(t_.current);
+      clearTimeout(ref.current);
     },
     [],
   );
-  let rs = React.useCallback(
+  let callback12 = React.useCallback(
       ({ debounceMs = 3e3 } = {}) => {
         if (JsCookieJsCookie.get("typingmindcloud_token")) {
-          t_.current && clearTimeout(t_.current);
-          t_.current = setTimeout(() => {
+          ref.current && clearTimeout(ref.current);
+          ref.current = setTimeout(() => {
             handleSyncQueueRefRerunRequestedRef({
-              syncQueueRef: tv,
-              rerunRequestedRef: tP,
+              syncQueueRef: ref2,
+              rerunRequestedRef: ref3,
               runSync: () => window.__SYNC_WITH_LATEST_VALUES(),
               onSettled: ({ rerunRequested }) => {
-                if (tK.current) {
-                  setStateUpdateHistory((e) => {
-                    let t = Object.keys(tK.current).reduce(
-                      (e, t) => ({
-                        ...e,
-                        [t]: new Date().toISOString(),
+                if (ref5.current) {
+                  setStateUpdateHistory((previousStateUpdateHistory) => {
+                    let total = Object.keys(ref5.current).reduce(
+                      (accumulator, item) => ({
+                        ...accumulator,
+                        [item]: new Date().toISOString(),
                       }),
-                      e,
+                      previousStateUpdateHistory,
                     );
-                    tK.current = null;
-                    return t;
+                    ref5.current = null;
+                    return total;
                   });
-                  rs();
+                  callback12();
                   return;
                 }
-                rerunRequested && rs();
+                rerunRequested && callback12();
               },
             }) ||
               console.debug(
                 "Sync already in progress, will run again after it",
               );
           }, debounceMs || 3e3);
-          ts("scheduled");
+          setText3("scheduled");
         }
       },
       [setStateUpdateHistory],
     ),
-    rr = React.useCallback(async () => {
-      let e,
-        t = 0,
-        s = 0,
-        o = "";
+    callback13 = React.useCallback(async () => {
+      let value10,
+        number = 0,
+        number2 = 0,
+        text4 = "";
       try {
-        let l =
+        let folderList2 =
             tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [],
-          i = [];
-        await chatStorage.scanAllLocalBlobs(async (e) => {
-          i.push(e);
+          items = [];
+        await chatStorage.scanAllLocalBlobs(async (value11) => {
+          items.push(value11);
         });
-        let d = new AsyncPriorityQueue({
+        let asyncPriorityQueue = new AsyncPriorityQueue({
             concurrency: 2,
           }),
-          c = 1 / 0,
-          p = false;
-        d.on("error", (e) => {
-          console.error("upload queue error:", e);
-          captureException(e);
+          number3 = 1 / 0,
+          flag2 = false;
+        asyncPriorityQueue.on("error", (value11) => {
+          console.error("upload queue error:", value11);
+          captureException(value11);
         });
-        i.forEach((r) => {
-          d.add(async () => {
+        items.forEach((item) => {
+          asyncPriorityQueue.add(async () => {
             try {
-              let localBlobID = r.localBlobID;
+              let localBlobID = item.localBlobID;
               if (
-                "blob_source_draft" === r.source ||
-                ("blob_source_skill" === r.source &&
-                  r.plugin?.skill?.sync?.blobID)
+                "blob_source_draft" === item.source ||
+                ("blob_source_skill" === item.source &&
+                  item.plugin?.skill?.sync?.blobID)
               )
                 return;
-              let o = await getBlob(localBlobID);
-              if (!o) return;
-              let i = new File([o], r.metadata?.name || `file_${localBlobID}`, {
-                type: o.type,
-              });
-              if (!i.size)
+              let blob = await getBlob(localBlobID);
+              if (!blob) return;
+              let file = new File(
+                [blob],
+                item.metadata?.name || `file_${localBlobID}`,
+                {
+                  type: blob.type,
+                },
+              );
+              if (!file.size)
                 return void console.warn(
                   "Found empty file, skip upload",
-                  r.metadata,
+                  item.metadata,
                 );
-              t += 1;
-              let d = i.size >= c;
-              if (p || d) return;
+              number += 1;
+              let matches = file.size >= number3;
+              if (flag2 || matches) return;
               let { blobURL, error, errorMessage, blobID } =
                 await uploadChatFile({
-                  file: i,
+                  file: file,
                 });
               if (errorMessage) {
                 "storage_limit_exceeded" === error
-                  ? (c = Math.min(c, i.size))
-                  : "upload_rate_limited" === error && (p = true);
-                if (error) throw new e7(errorMessage);
-                throw new e8("Unexpected upload error: " + errorMessage);
+                  ? (number3 = Math.min(number3, file.size))
+                  : "upload_rate_limited" === error && (flag2 = true);
+                if (error) throw new value8(errorMessage);
+                throw new value9("Unexpected upload error: " + errorMessage);
               }
-              s += 1;
-              if ("blob_source_chat" === r.source) {
-                let t = r.chat.id || r.chat.chatID;
+              number2 += 1;
+              if ("blob_source_chat" === item.source) {
+                let id = item.chat.id || item.chat.chatID;
                 await chatStorage.bulkUpdateChatFields({
-                  [t]: (s) => {
-                    let a = {
-                      ...s,
+                  [id]: (value11) => {
+                    let result = {
+                      ...value11,
                     };
                     if (
                       !recordBlobUploadOnChat({
-                        chat: a,
+                        chat: result,
                         localBlobID,
-                        blobPath: r.path,
-                        duplicateBlobPath: r.duplicatePath,
+                        blobPath: item.path,
+                        duplicateBlobPath: item.duplicatePath,
                         blobID,
                         blobURL,
                       })
                     )
-                      throw new e7(
-                        `Content not found for the blob source in plugin data, blobID: ${localBlobID}, chatID: ${t} `,
+                      throw new value8(
+                        `Content not found for the blob source in plugin data, blobID: ${localBlobID}, chatID: ${id} `,
                       );
-                    a.syncedAt = null;
-                    return a;
+                    result.syncedAt = null;
+                    return result;
                   },
                 });
-                "attachmentRegistry" === r.path[0] &&
-                  s9.current?.emit("syncChatAttachmentRegistryUpdated", t);
-              } else if ("blob_source_agent" === r.source) {
-                let agent = r.agent,
-                  s = (agent.trainingFiles || []).find(
-                    (t) => t.metadata?.localBlobID === localBlobID,
+                "attachmentRegistry" === item.path[0] &&
+                  ref6.current?.emit("syncChatAttachmentRegistryUpdated", id);
+              } else if ("blob_source_agent" === item.source) {
+                let agent = item.agent,
+                  found = (agent.trainingFiles || []).find(
+                    (item2) => item2.metadata?.localBlobID === localBlobID,
                   );
-                if (!s)
-                  throw new e7(
+                if (!found)
+                  throw new value8(
                     "Training file not found for the blob source: " +
                       localBlobID,
                   );
-                s.metadata.localBlobID = void 0;
-                s.sync = {
+                found.metadata.localBlobID = void 0;
+                found.sync = {
                   at: new Date(),
                   blobID,
                   url: blobURL,
@@ -860,35 +822,37 @@ function SessionProvider({ children }) {
                 await chatStorage.bulkUpdateAgents({
                   [agent.id]: agent,
                 });
-              } else if ("blob_source_project" === r.source) {
-                let t = l.find((e) => e.id === r.project?.id),
-                  s = (t?.settings?.files || []).find(
-                    (t) => t.metadata?.localBlobID === localBlobID,
+              } else if ("blob_source_project" === item.source) {
+                let found = folderList2.find(
+                    (item2) => item2.id === item.project?.id,
+                  ),
+                  found2 = (found?.settings?.files || []).find(
+                    (item2) => item2.metadata?.localBlobID === localBlobID,
                   );
-                if (!s)
-                  throw new e7(
+                if (!found2)
+                  throw new value8(
                     "File not found for the blob source: " + localBlobID,
                   );
-                s.metadata.localBlobID = void 0;
-                s.sync = {
+                found2.metadata.localBlobID = void 0;
+                found2.sync = {
                   at: new Date(),
                   blobID,
                   url: blobURL,
                 };
-                t.syncedAt = null;
-                t.updatedAt = new Date();
-                setFolderList(l);
-              } else if ("blob_source_skill" === r.source) {
-                let t = r.plugin?.uuid,
-                  s = r.plugin?.skill;
-                if (!t || !s || s.localBlobID !== localBlobID)
-                  throw new e7(
+                found.syncedAt = null;
+                found.updatedAt = new Date();
+                setFolderList(folderList2);
+              } else if ("blob_source_skill" === item.source) {
+                let uuid = item.plugin?.uuid,
+                  skill = item.plugin?.skill;
+                if (!uuid || !skill || skill.localBlobID !== localBlobID)
+                  throw new value8(
                     `Skill resource bundle not found for blob: ${localBlobID}`,
                   );
                 await chatStorage.bulkUpdateInstalledPlugins({
-                  [t]: {
+                  [uuid]: {
                     skill: {
-                      ...s,
+                      ...skill,
                       sync: {
                         at: new Date(),
                         blobID,
@@ -903,20 +867,20 @@ function SessionProvider({ children }) {
                   Error("Unhandled blob source during sync upload"),
                   {
                     extra: {
-                      source: r.source,
+                      source: item.source,
                       localBlobID,
-                      blobLocationDescription: r.blobLocationDescription,
+                      blobLocationDescription: item.blobLocationDescription,
                     },
                   },
                 );
-                throw new e7(
-                  `Unsupported blob source "${r.source}" — blob was uploaded but not linked.`,
+                throw new value8(
+                  `Unsupported blob source "${item.source}" — blob was uploaded but not linked.`,
                 );
               }
             } catch (error) {
-              e = error;
-              o = r.blobLocationDescription;
-              if (!(error instanceof e7)) {
+              value10 = error;
+              text4 = item.blobLocationDescription;
+              if (!(error instanceof value8)) {
                 console.error("upload blob error", error);
                 captureException(error, {
                   extra: {
@@ -927,66 +891,74 @@ function SessionProvider({ children }) {
             }
           });
         });
-        await d.onIdle();
+        await asyncPriorityQueue.onIdle();
       } catch (error) {
         console.error("general upload blob error", error);
-        e = error;
+        value10 = error;
       }
       return {
-        pending: t - s,
-        total: t,
-        uploaded: s,
-        error: e,
-        blobLocationDescription: o,
+        pending: number - number2,
+        total: number,
+        uploaded: number2,
+        error: value10,
+        blobLocationDescription: text4,
       };
     }, [setFolderList]),
-    ra = React.useCallback(
-      async (e, { resync = false, lastSyncBySections } = {}) => {
-        let r,
-          a = JsCookieJsCookie.get("typingmindcloud_token");
-        if (!a) return;
+    callback14 = React.useCallback(
+      async (value10, { resync = false, lastSyncBySections } = {}) => {
+        let value11,
+          text4 = JsCookieJsCookie.get("typingmindcloud_token");
+        if (!text4) return;
         try {
-          r = (0, ToolboxSection4.f)(a);
+          value11 = (0, ToolboxSection4.f)(text4);
         } catch (error) {
           console.error("Failed to parse token", error);
           captureException(error, {
             extra: {
               source: "sync-decode-token",
-              partsCount: a.split(".").length,
+              partsCount: text4.split(".").length,
             },
           });
           return;
         }
-        ts("started");
-        s9.current?.emit("syncStarted");
-        let p = createSyncProgressReporter({
-            onProgress: (e) => s9.current?.emit("syncProgress", e),
+        setText3("started");
+        ref6.current?.emit("syncStarted");
+        let syncProgressReporter = createSyncProgressReporter({
+            onProgress: (value12) =>
+              ref6.current?.emit("syncProgress", value12),
           }),
-          S = 0 === new Date(e).getTime(),
-          b = {
+          matches = 0 === new Date(value10).getTime(),
+          options = {
             ...defaultExportSelections,
             ...syncSettingsEnabledMap,
           };
         try {
-          let a, o;
-          x(true);
-          N("");
-          let m = null,
-            A = exceedsStorageAllowance(syncStats || {});
-          b.attachments && !A && (m = await rr());
+          let options2, text5;
+          setFlag(true);
+          setState("");
+          let value12 = null,
+            exceedsStorageAllowanceResult = exceedsStorageAllowance(
+              syncStats || {},
+            );
+          options.attachments &&
+            !exceedsStorageAllowanceResult &&
+            (value12 = await callback13());
           try {
-            a = await buildSyncChangeSet({
+            options2 = await buildSyncChangeSet({
               resync,
-              settingsEnabledMap: b,
-              lastSyncAt: e,
-              userSettings: re,
+              settingsEnabledMap: options,
+              lastSyncAt: value10,
+              userSettings: value6,
               lastSyncBySections,
-              checkIsExampleChat: (e) =>
+              checkIsExampleChat: (value13) =>
                 (exampleChats?.length ? exampleChats : ExampleChatData.chats)
-                  .map((e) => e.chatID)
-                  .includes(e),
-              skipAPIKeys: d?.managed && !d?.allowGuests && !d?.allowUserAPIKey,
-              skipChatUploads: A,
+                  .map((item) => item.chatID)
+                  .includes(value13),
+              skipAPIKeys:
+                serverHostConfig?.managed &&
+                !serverHostConfig?.allowGuests &&
+                !serverHostConfig?.allowUserAPIKey,
+              skipChatUploads: exceedsStorageAllowanceResult,
             });
           } catch (error) {
             console.error("fail to get sync data", error);
@@ -995,112 +967,119 @@ function SessionProvider({ children }) {
                 source: "sync-get-dataerror",
               },
             });
-            N(
+            setState(
               CoreI18n._({
                 id: "rl6b8I",
               }),
             );
-            ts("error");
+            setText3("error");
             return;
           }
-          resync && (await W());
-          let T = await handleChatsEpoch({
-            chats: a.chats || [],
+          resync && (await callback2());
+          let handleChatsEpochResult = await handleChatsEpoch({
+            chats: options2.chats || [],
             epoch: syncStats?.apis?.chatPatch,
             resync,
           });
-          a.chats &&
-            (a = {
-              ...a,
-              ...T.requestFields,
+          options2.chats &&
+            (options2 = {
+              ...options2,
+              ...handleChatsEpochResult.requestFields,
             });
-          a.supportsUploadAck = true;
-          a.supportsSubscriptionsEndpoint = true;
-          S && (a.includeChatsToDownload = true);
-          ta((e) => ({
-            unsyncedChats: e.unsyncedChats,
-            pendingChangesCount: a.changesCount,
-            blobUploadStatus: m,
+          options2.supportsUploadAck = true;
+          options2.supportsSubscriptionsEndpoint = true;
+          matches && (options2.includeChatsToDownload = true);
+          setRecord((previousRecord) => ({
+            unsyncedChats: previousRecord.unsyncedChats,
+            pendingChangesCount: options2.changesCount,
+            blobUploadStatus: value12,
           }));
-          let P = d?.maxSyncPayloadSize || 4e6,
-            E = syncStats?.apis?.gzipUpload && "u" > typeof CompressionStream,
-            U =
+          let maxSyncPayloadSize = serverHostConfig?.maxSyncPayloadSize || 4e6,
+            gzipUpload =
+              syncStats?.apis?.gzipUpload && "u" > typeof CompressionStream,
+            gzipSyncBuffer =
               syncStats?.apis?.gzipSyncBuffer && "u" > typeof CompressionStream,
-            K = (e) =>
+            callback15 = (value13) =>
               new Response(
-                new Blob([e])
+                new Blob([value13])
                   .stream()
                   .pipeThrough(new CompressionStream("gzip")),
               ).blob(),
-            F = async (e) => (E ? K(e) : e);
-          async function D() {
-            let e = JSON.stringify({
-                chats: a.chats,
-                folders: a.folders,
-                userPrompts: a.userPrompts,
-                userCharacters: a.userCharacters,
-                plugins: a.plugins,
-                userMemories: a.userMemories,
+            callback16 = async (value13) =>
+              gzipUpload ? callback15(value13) : value13;
+          async function callback17() {
+            let json = JSON.stringify({
+                chats: options2.chats,
+                folders: options2.folders,
+                userPrompts: options2.userPrompts,
+                userCharacters: options2.userCharacters,
+                plugins: options2.plugins,
+                userMemories: options2.userMemories,
               }),
-              t = U
-                ? new File([await K(e)], "buffer-data.json.gz", {
+              value13 = gzipSyncBuffer
+                ? new File([await callback15(json)], "buffer-data.json.gz", {
                     type: "application/gzip",
                   })
-                : new File([e], "buffer-data.json", {
+                : new File([json], "buffer-data.json", {
                     type: "application/json",
                   }),
               { blobKey, error, errorMessage } = await uploadChatFile({
-                file: t,
+                file: value13,
                 saveToUser: false,
                 temporary: true,
               });
             if (errorMessage)
-              if (error) throw new e7(errorMessage);
-              else throw new e8("Unexpected error: " + errorMessage);
+              if (error) throw new value8(errorMessage);
+              else throw new value9("Unexpected error: " + errorMessage);
             return "BLOB_BUFFER/" + blobKey;
           }
-          let R = await F(
+          let callback16Result = await callback16(
             JSON.stringify({
-              allData: a,
-              lastSyncAt: e,
+              allData: options2,
+              lastSyncAt: value10,
             }),
           );
-          o = R;
-          if (("string" == typeof o ? o.length : o.size) > P) {
-            if (a.chatPatches?.length) {
-              var I;
-              let t;
-              t = (I = T).uploads.map((e) => ({
-                ...e,
-                patch: null,
-                messageHashes: void 0,
-                baseUploadsSinceFull: 0,
-              }));
-              T = {
-                ...I,
-                uploads: t,
+          text5 = callback16Result;
+          if (
+            ("string" == typeof text5 ? text5.length : text5.size) >
+            maxSyncPayloadSize
+          ) {
+            if (options2.chatPatches?.length) {
+              var value14;
+              let value13;
+              value13 = (value14 = handleChatsEpochResult).uploads.map(
+                (upload) => ({
+                  ...upload,
+                  patch: null,
+                  messageHashes: void 0,
+                  baseUploadsSinceFull: 0,
+                }),
+              );
+              handleChatsEpochResult = {
+                ...value14,
+                uploads: value13,
                 requestFields: handleUploadsPatchesEnabled({
-                  uploads: t,
-                  patchesEnabled: I.patchesEnabled,
+                  uploads: value13,
+                  patchesEnabled: value14.patchesEnabled,
                 }),
               };
-              a = {
-                ...a,
-                ...T.requestFields,
+              options2 = {
+                ...options2,
+                ...handleChatsEpochResult.requestFields,
               };
-              R = await F(
+              callback16Result = await callback16(
                 JSON.stringify({
-                  allData: a,
-                  lastSyncAt: e,
+                  allData: options2,
+                  lastSyncAt: value10,
                 }),
               );
             }
             try {
-              let t = await D();
-              R = await F(
+              let callback17Result = await callback17();
+              callback16Result = await callback16(
                 JSON.stringify({
                   allData: {
-                    ...a,
+                    ...options2,
                     chats: [],
                     folders: [],
                     userPrompts: [],
@@ -1108,28 +1087,28 @@ function SessionProvider({ children }) {
                     plugins: [],
                     userMemories: [],
                   },
-                  syncBufferID: t,
-                  lastSyncAt: e,
+                  syncBufferID: callback17Result,
+                  lastSyncAt: value10,
                 }),
               );
             } catch (error) {
-              if (error instanceof e7) {
-                N(error.message);
-                ts("error");
+              if (error instanceof value8) {
+                setState(error.message);
+                setText3("error");
                 setSyncInitiatedOnDevice(true);
-                x(false);
+                setFlag(false);
                 return;
               }
               console.error("failed to send buffer", error);
               captureException(error, {
                 extra: {
                   source: "sync-send-buffer",
-                  userID: r?.user?.id,
+                  userID: value11?.user?.id,
                 },
               });
             }
           }
-          let O = await handlePathInit2({
+          let handlePathInit2Result = await handlePathInit2({
             path: "/api/sync-v2/sync",
             init: {
               method: "POST",
@@ -1137,45 +1116,45 @@ function SessionProvider({ children }) {
                 "Content-Type": "application/json",
                 Authorization:
                   "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-                ...(E
+                ...(gzipUpload
                   ? {
                       [SYNC_CONTENT_ENCODING_HEADER]: "gzip",
                       "Content-Encoding": "gzip",
                     }
                   : {}),
               },
-              body: R,
+              body: callback16Result,
             },
           });
-          if (O.status >= 400) {
-            let e;
-            if (503 === O.status) {
-              N(
+          if (handlePathInit2Result.status >= 400) {
+            let value13;
+            if (503 === handlePathInit2Result.status) {
+              setState(
                 "Sorry, cloud sync is temporarily disabled. We will resume cloud sync service as soon as possible. Sorry for the inconvenience.",
               );
-              ts("error");
+              setText3("error");
               setSyncInitiatedOnDevice(true);
-              x(false);
+              setFlag(false);
               return;
             }
             try {
-              e = await O.clone().json();
+              value13 = await handlePathInit2Result.clone().json();
             } catch (error) {
               try {
-                let e = await O.clone().text();
-                console.error("failed to parse json, text=", e);
+                let text6 = await handlePathInit2Result.clone().text();
+                console.error("failed to parse json, text=", text6);
                 captureException(Error("Sync Response Error"), {
                   extra: {
                     source: "sync-error-response",
-                    responseText: e,
-                    userID: r?.user?.id,
+                    responseText: text6,
+                    userID: value11?.user?.id,
                   },
                 });
-              } catch (e) {
-                console.error("failed to parse response as text", e);
+              } catch (error2) {
+                console.error("failed to parse response as text", error2);
               }
             }
-            if (e?.code === "session_revoked_delete_all_data") {
+            if (value13?.code === "session_revoked_delete_all_data") {
               JsCookieJsCookie.remove("org_token");
               JsCookieJsCookie.remove("typingmindcloud_token");
               window.localStorage.clear();
@@ -1184,42 +1163,43 @@ function SessionProvider({ children }) {
               window.location.reload();
               return;
             }
-            413 === O.status || e?.error === "sync_payload_too_large"
-              ? N(i18n._(J))
-              : N(e?.userMessage || i18n._(G));
-            ts("error");
+            413 === handlePathInit2Result.status ||
+            value13?.error === "sync_payload_too_large"
+              ? setState(i18n._(messageZ8x6z3))
+              : setState(value13?.userMessage || i18n._(messageHzceqz));
+            setText3("error");
             setSyncInitiatedOnDevice(true);
-            x(false);
-            e?.syncStats &&
+            setFlag(false);
+            value13?.syncStats &&
               setSyncStats({
-                ...e.syncStats,
+                ...value13.syncStats,
                 lastSyncAt: syncStats?.lastSyncAt,
                 lastSyncBySections: syncStats?.lastSyncBySections,
               });
             return;
           }
-          if (!O.ok) {
-            N(i18n._(G));
-            ts("error");
+          if (!handlePathInit2Result.ok) {
+            setState(i18n._(messageHzceqz));
+            setText3("error");
             setSyncInitiatedOnDevice(true);
-            x(false);
+            setFlag(false);
             return;
           }
-          let L = await parseSyncResponse(O, {
-            onItem: p.onItemReceived,
+          let syncResponse = await parseSyncResponse(handlePathInit2Result, {
+            onItem: syncProgressReporter.onItemReceived,
           });
-          if (!L.lastSyncAt) {
+          if (!syncResponse.lastSyncAt) {
             console.error(
               "lastSyncAt is missing, probably due to interupted request",
-              L,
+              syncResponse,
             );
-            N("Sync request is interrupted, please try again.");
-            ts("error");
+            setState("Sync request is interrupted, please try again.");
+            setText3("error");
             setSyncInitiatedOnDevice(true);
-            x(false);
+            setFlag(false);
             return;
           }
-          for (let [e, t, s] of [
+          for (let [value13, value15, callback18] of [
             ["deletedChatIDs", "TM_useDeletedChatIDs", setDeletedChatIDs],
             ["deletedFolderIDs", "TM_useDeletedFolderIDs", setDeletedFolderIDs],
             ["deletedPromptIDs", "TM_useDeletedPromptIDs", setDeletedPromptIDs],
@@ -1231,12 +1211,12 @@ function SessionProvider({ children }) {
             ["deletedPluginIDs", "TM_useDeletedPluginIDs", setDeletedPluginIDs],
             ["deletedMemoryIDs", "TM_useDeletedMemoryIDs", setDeletedMemoryIDs],
           ]) {
-            let r = a[e];
-            r?.length &&
-              s(() =>
+            let list = options2[value13];
+            list?.length &&
+              callback18(() =>
                 Lodash.default.difference(
-                  tryParseJson(getLocalStorage().getItem(t)) || [],
-                  r,
+                  tryParseJson(getLocalStorage().getItem(value15)) || [],
+                  list,
                 ),
               );
           }
@@ -1253,48 +1233,55 @@ function SessionProvider({ children }) {
               updatedHistory,
               checksumMatched,
               checksumServerDiff,
-            } = L,
+            } = syncResponse,
             el = new Map([
-              ...[...(a.failedChatIDs || []), ...(L.failedChatIDs || [])].map(
-                (e) => [e, "save_failed"],
-              ),
-              ...[...(a.ignoredChatIDs || []), ...(L.ignoredChatIDs || [])].map(
-                (e) => [e, "too_large"],
-              ),
+              ...[
+                ...(options2.failedChatIDs || []),
+                ...(syncResponse.failedChatIDs || []),
+              ].map((item) => [item, "save_failed"]),
+              ...[
+                ...(options2.ignoredChatIDs || []),
+                ...(syncResponse.ignoredChatIDs || []),
+              ].map((item) => [item, "too_large"]),
             ]),
-            ei = new Map(
-              (updatedChats || []).map((e) => [
-                e.data?.chatID || e.data?.id,
-                e,
+            map = new Map(
+              (updatedChats || []).map((item) => [
+                item.data?.chatID || item.data?.id,
+                item,
               ]),
             ),
-            ed = new Set(processedChatIDs || []),
-            eu = new Set(L.retryChatIDs || []),
-            ec = [],
-            ep = T.uploads.map((e) => e.chat),
-            ef = new Set(
+            set = new Set(processedChatIDs || []),
+            set2 = new Set(syncResponse.retryChatIDs || []),
+            items = [],
+            mapped = handleChatsEpochResult.uploads.map(
+              (upload) => upload.chat,
+            ),
+            set3 = new Set(
               getUnackedPatchChatIds({
-                chatUploads: T,
-                ackedChatIDs: ed,
-                retryChatIDs: eu,
+                chatUploads: handleChatsEpochResult,
+                ackedChatIDs: set,
+                retryChatIDs: set2,
               }),
             );
-          for (let e of ep) {
-            let t = e.chatID || e.id,
-              s = ei.get(t);
-            if (!(s?.deletedAt || ed.has(t) || ef.has(t))) {
-              ec.push(t);
-              el.has(t) || eu.has(t) || el.set(t, "save_failed");
+          for (let item of mapped) {
+            let chatID = item.chatID || item.id,
+              value13 = map.get(chatID);
+            if (!(value13?.deletedAt || set.has(chatID) || set3.has(chatID))) {
+              items.push(chatID);
+              el.has(chatID) ||
+                set2.has(chatID) ||
+                el.set(chatID, "save_failed");
             }
           }
-          for (let [e, t] of ei) t.deletedAt && el.delete(e);
-          let ey = new Set([...el.keys(), ...eu, ...ef]);
-          if (ec.length) {
+          for (let [value13, value15] of map)
+            value15.deletedAt && el.delete(value13);
+          let set4 = new Set([...el.keys(), ...set2, ...set3]);
+          if (items.length) {
             console.warn(
               "Some chats were not processed by the server during sync.",
-              ec,
+              items,
             );
-            metrics.count("unprocessed_chats_sync", ec.length);
+            metrics.count("unprocessed_chats_sync", items.length);
           }
           newToken &&
             JsCookieJsCookie.set("typingmindcloud_token", newToken, {
@@ -1302,42 +1289,44 @@ function SessionProvider({ children }) {
               sameSite: "lax",
               secure: true,
             });
-          p.onSavingStarted({
+          syncProgressReporter.onSavingStarted({
             chatsCount: updatedChats?.length || 0,
           });
           await handleEpochUpdatedChats({
-            epoch: L.apis?.chatPatch,
+            epoch: syncResponse.apis?.chatPatch,
             updatedChats,
           });
           if (updatedChats && updatedChats.length) {
-            let e,
-              t = updatedChats.map((e) => ({
-                ...e.data,
-                deletedAt: e.deletedAt,
+            let callback18,
+              mapped2 = updatedChats.map((updatedChat) => ({
+                ...updatedChat.data,
+                deletedAt: updatedChat.deletedAt,
               }));
             await Promise.all(
-              ((e = async (e) => {
-                let t = "CHAT_" + e.chatID;
-                if (e.deletedAt) return void (await getAppStorage().del(t));
-                if (ey.has(e.chatID || e.id)) return;
-                let s = await getAppStorage().get(t);
-                if (!s) return void (await getAppStorage().set(t, e));
-                let r = null === s.syncedAt;
-                if (r) {
-                  void 0 === s.folderID &&
-                    void 0 !== e.folderID &&
-                    (s.folderID = e.folderID);
-                  e.tokenUsage = roundTokenUsage(e.tokenUsage);
-                  s.tokenUsage = roundTokenUsage(s.tokenUsage);
+              ((callback18 = async (value13) => {
+                let text6 = "CHAT_" + value13.chatID;
+                if (value13.deletedAt)
+                  return void (await getAppStorage().del(text6));
+                if (set4.has(value13.chatID || value13.id)) return;
+                let value15 = await getAppStorage().get(text6);
+                if (!value15)
+                  return void (await getAppStorage().set(text6, value13));
+                let matches2 = null === value15.syncedAt;
+                if (matches2) {
+                  void 0 === value15.folderID &&
+                    void 0 !== value13.folderID &&
+                    (value15.folderID = value13.folderID);
+                  value13.tokenUsage = roundTokenUsage(value13.tokenUsage);
+                  value15.tokenUsage = roundTokenUsage(value15.tokenUsage);
                 }
-                let a = (({ remoteChat, localChat }) => {
-                    let s = null === localChat.syncedAt,
-                      r = s ? localChat : remoteChat,
-                      a = s ? remoteChat : localChat,
-                      n = {
-                        ...r,
+                let value16 = (({ remoteChat, localChat }) => {
+                    let matches3 = null === localChat.syncedAt,
+                      value17 = matches3 ? localChat : remoteChat,
+                      value18 = matches3 ? remoteChat : localChat,
+                      result = {
+                        ...value17,
                       };
-                    if (!s) {
+                    if (!matches3) {
                       let { resolvedMessages } =
                         handleRemoteMessagesLocalMessages({
                           remoteMessages: remoteChat.messages || [],
@@ -1347,62 +1336,66 @@ function SessionProvider({ children }) {
                           deletedResponseIDs:
                             remoteChat.syncMetadata?.deletedResponseIDs || [],
                         });
-                      n.messages = resolvedMessages;
+                      result.messages = resolvedMessages;
                     }
-                    let o = new Set([
-                      ...(r.syncMetadata?.deletedAttachmentIDs || []),
-                      ...(a.syncMetadata?.deletedAttachmentIDs || []),
+                    let set5 = new Set([
+                      ...(value17.syncMetadata?.deletedAttachmentIDs || []),
+                      ...(value18.syncMetadata?.deletedAttachmentIDs || []),
                     ]);
-                    if (r.attachmentRegistry || a.attachmentRegistry) {
-                      let e = {
-                        ...a.attachmentRegistry,
+                    if (
+                      value17.attachmentRegistry ||
+                      value18.attachmentRegistry
+                    ) {
+                      let options3 = {
+                        ...value18.attachmentRegistry,
                       };
-                      for (let [t, s] of Object.entries(
-                        r.attachmentRegistry || {},
+                      for (let [value19, value20] of Object.entries(
+                        value17.attachmentRegistry || {},
                       ))
-                        (!e[t]?.sync || s.sync) && (e[t] = s);
-                      for (let t of o) delete e[t];
-                      n.attachmentRegistry = e;
+                        (!options3[value19]?.sync || value20.sync) &&
+                          (options3[value19] = value20);
+                      for (let item of set5) delete options3[item];
+                      result.attachmentRegistry = options3;
                     }
-                    o.size &&
-                      (n.syncMetadata = {
-                        ...r.syncMetadata,
-                        deletedAttachmentIDs: [...o].slice(-100),
+                    set5.size &&
+                      (result.syncMetadata = {
+                        ...value17.syncMetadata,
+                        deletedAttachmentIDs: [...set5].slice(-100),
                       });
-                    return n;
+                    return result;
                   })({
-                    remoteChat: e,
-                    localChat: s,
+                    remoteChat: value13,
+                    localChat: value15,
                   }),
-                  { equal } = e6(e, a);
-                equal || e5(e, a).catch(console.error);
-                await getAppStorage().set(t, {
-                  ...a,
-                  syncedAt: equal ? e.syncedAt : null,
+                  { equal } = callback5(value13, value16);
+                equal || callback6(value13, value16).catch(console.error);
+                await getAppStorage().set(text6, {
+                  ...value16,
+                  syncedAt: equal ? value13.syncedAt : null,
                 });
-                r || s9.current?.emit("syncChatUpdated", e.id);
+                matches2 || ref6.current?.emit("syncChatUpdated", value13.id);
               }),
-              t.map((t) => withChatLock(t.chatID, () => e(t)))).map((e) =>
-                e.then(p.onChatSaved),
-              ),
+              mapped2.map((item) =>
+                withChatLock(item.chatID, () => callback18(item)),
+              )).map((item) => item.then(syncProgressReporter.onChatSaved)),
             );
           }
-          let eg = ep.filter(
-            (e) =>
-              ed.has(e.chatID || e.id) &&
-              !ey.has(e.chatID || e.id) &&
-              !ei.has(e.chatID || e.id),
+          let filtered = mapped.filter(
+            (item) =>
+              set.has(item.chatID || item.id) &&
+              !set4.has(item.chatID || item.id) &&
+              !map.has(item.chatID || item.id),
           );
-          eg.length &&
+          filtered.length &&
             (await chatStorage.bulkUpdateChatFields(
               Object.fromEntries(
-                eg.map((e) => [
-                  e.chatID || e.id,
-                  (t) => {
-                    let { equal } = e6(e, t);
+                filtered.map((item) => [
+                  item.chatID || item.id,
+                  (value13) => {
+                    let { equal } = callback5(item, value13);
                     return equal
                       ? {
-                          syncedAt: L.lastSyncAt,
+                          syncedAt: syncResponse.lastSyncAt,
                         }
                       : {
                           syncedAt: null,
@@ -1412,335 +1405,379 @@ function SessionProvider({ children }) {
               ),
             ));
           let { droppedBasesDeleted } = await handleChatUploadsAckedChatIDs({
-            chatUploads: T,
-            ackedChatIDs: ed,
-            retryChatIDs: eu,
+            chatUploads: handleChatsEpochResult,
+            ackedChatIDs: set,
+            retryChatIDs: set2,
             resync,
           });
           if (updatedFolders && updatedFolders.length) {
-            let e =
+            let items2 =
                 tryParseJson(getLocalStorage().getItem("TM_useFolderList")) ||
                 [],
-              t = [
-                ...updatedFolders.map((e) => ({
-                  ...e.data,
-                  deletedAt: e.deletedAt,
+              items3 = [
+                ...updatedFolders.map((updatedFolder) => ({
+                  ...updatedFolder.data,
+                  deletedAt: updatedFolder.deletedAt,
                 })),
-                ...e,
+                ...items2,
               ],
-              s =
+              tryParseJsonResult =
                 tryParseJson(
                   getLocalStorage().getItem("TM_useDeletedFolderIDs"),
                 ) || [],
-              r = t
-                .filter((e, t, s) => t === s.findIndex((t) => t.id === e.id))
-                .filter((e) => !e.deletedAt)
-                .filter((e) => -1 === s.indexOf(e.id))
-                .map((e) => ({
-                  ...e,
+              mapped2 = items3
+                .filter(
+                  (item, index, list) =>
+                    index === list.findIndex((item2) => item2.id === item.id),
+                )
+                .filter((item) => !item.deletedAt)
+                .filter((item) => -1 === tryParseJsonResult.indexOf(item.id))
+                .map((item) => ({
+                  ...item,
                   chatIDs: void 0,
                 }));
-            r.sort((e, t) => e.order - t.order);
-            setFolderList(r);
+            mapped2.sort((left, right) => left.order - right.order);
+            setFolderList(mapped2);
           }
           updatedPrompts &&
             updatedPrompts.length &&
-            (await to((e) =>
+            (await callback((items2) =>
               [
-                ...updatedPrompts.map((e) => ({
-                  ...e.data,
-                  deletedAt: e.deletedAt,
+                ...updatedPrompts.map((updatedPrompt) => ({
+                  ...updatedPrompt.data,
+                  deletedAt: updatedPrompt.deletedAt,
                 })),
-                ...e,
+                ...items2,
               ]
-                .filter((e, t, s) => t === s.findIndex((t) => t.id === e.id))
-                .filter((e) => !e.deletedAt)
-                .filter((e) => -1 === deletedPromptIDs.indexOf(e.id)),
+                .filter(
+                  (item, index, list) =>
+                    index === list.findIndex((item2) => item2.id === item.id),
+                )
+                .filter((item) => !item.deletedAt)
+                .filter((item) => -1 === deletedPromptIDs.indexOf(item.id)),
             ));
           updatedCharacters &&
             updatedCharacters.length &&
-            (await tu((e) =>
+            (await callback7((items2) =>
               [
-                ...updatedCharacters.map((e) => ({
-                  ...e.data,
-                  deletedAt: e.deletedAt,
+                ...updatedCharacters.map((updatedCharacter) => ({
+                  ...updatedCharacter.data,
+                  deletedAt: updatedCharacter.deletedAt,
                 })),
-                ...e,
+                ...items2,
               ]
-                .filter((e, t, s) => t === s.findIndex((t) => t.id === e.id))
-                .filter((e) => !e.deletedAt)
-                .filter((e) => -1 === deletedCharacterIDs.indexOf(e.id)),
+                .filter(
+                  (item, index, list) =>
+                    index === list.findIndex((item2) => item2.id === item.id),
+                )
+                .filter((item) => !item.deletedAt)
+                .filter((item) => -1 === deletedCharacterIDs.indexOf(item.id)),
             ));
           updatedPlugins &&
             updatedPlugins.length &&
-            (await tM((e) =>
+            (await callback8((items2) =>
               [
-                ...updatedPlugins.map((e) => ({
-                  ...e.data,
-                  deletedAt: e.deletedAt,
+                ...updatedPlugins.map((updatedPlugin) => ({
+                  ...updatedPlugin.data,
+                  deletedAt: updatedPlugin.deletedAt,
                 })),
-                ...e,
+                ...items2,
               ]
                 .filter(
-                  (e, t, s) => t === s.findIndex((t) => t.uuid === e.uuid),
+                  (item, index, list) =>
+                    index ===
+                    list.findIndex((item2) => item2.uuid === item.uuid),
                 )
-                .filter((e) => !e.deletedAt)
-                .filter((e) => -1 === deletedPluginIDs.indexOf(e.uuid)),
+                .filter((item) => !item.deletedAt)
+                .filter((item) => -1 === deletedPluginIDs.indexOf(item.uuid)),
             ));
           updatedMemories &&
             updatedMemories.length &&
-            (await setUserMemories((e) => {
-              let t = Array.isArray(e) ? e : [];
+            (await setUserMemories((previousUserMemories) => {
+              let items2 = Array.isArray(previousUserMemories)
+                ? previousUserMemories
+                : [];
               return [
-                ...updatedMemories.map((e) => ({
-                  ...e.data,
-                  deletedAt: e.deletedAt,
+                ...updatedMemories.map((updatedMemory) => ({
+                  ...updatedMemory.data,
+                  deletedAt: updatedMemory.deletedAt,
                 })),
-                ...t,
+                ...items2,
               ]
-                .filter((e, t, s) => t === s.findIndex((t) => t.id === e.id))
-                .filter((e) => !e.deletedAt)
-                .filter((e) => -1 === deletedMemoryIDs.indexOf(e.id));
+                .filter(
+                  (item, index, list) =>
+                    index === list.findIndex((item2) => item2.id === item.id),
+                )
+                .filter((item) => !item.deletedAt)
+                .filter((item) => -1 === deletedMemoryIDs.indexOf(item.id));
             }));
           if (updatedUserSettings) {
-            let e = ({ providerID, updates }) => {
-                setProviderSettings((s = {}) => ({
-                  ...s,
+            let callback18 = ({ providerID, updates }) => {
+                setProviderSettings((previousProviderSettings = {}) => ({
+                  ...previousProviderSettings,
                   [providerID]: {
-                    ...(s?.[providerID] || {}),
+                    ...(previousProviderSettings?.[providerID] || {}),
                     ...updates,
                   },
                 }));
               },
-              t = {
-                temperature: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    temperature: e,
-                  }));
+              options3 = {
+                temperature: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      temperature: value13,
+                    }),
+                  );
                 },
-                presencePenalty: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    presencePenalty: e,
-                  }));
+                presencePenalty: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      presencePenalty: value13,
+                    }),
+                  );
                 },
-                frequencyPenalty: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    frequencyPenalty: e,
-                  }));
+                frequencyPenalty: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      frequencyPenalty: value13,
+                    }),
+                  );
                 },
-                topP: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    topP: e,
-                  }));
+                topP: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      topP: value13,
+                    }),
+                  );
                 },
-                topK: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    topK: e,
-                  }));
+                topK: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      topK: value13,
+                    }),
+                  );
                 },
-                maxTokens: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    maxTokens: e,
-                  }));
+                maxTokens: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      maxTokens: value13,
+                    }),
+                  );
                 },
-                safetySettings: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    safetySettings: e,
-                  }));
+                safetySettings: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      safetySettings: value13,
+                    }),
+                  );
                 },
-                promptCachingEnabled: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    promptCachingEnabled: e,
-                  }));
+                promptCachingEnabled: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      promptCachingEnabled: value13,
+                    }),
+                  );
                 },
-                reasoningEffort: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    reasoningEffort: e,
-                  }));
+                reasoningEffort: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      reasoningEffort: value13,
+                    }),
+                  );
                 },
-                contextLimit: (e) => {
-                  tU.current.defaultModelParameters = true;
-                  setDefaultModelParameters((t) => ({
-                    ...t,
-                    contextLimit: e,
-                  }));
+                contextLimit: (value13) => {
+                  ref4.current.defaultModelParameters = true;
+                  setDefaultModelParameters(
+                    (previousDefaultModelParameters) => ({
+                      ...previousDefaultModelParameters,
+                      contextLimit: value13,
+                    }),
+                  );
                 },
-                openAIAPIKey: (t) => {
-                  tU.current.providerSettings = true;
-                  e({
+                openAIAPIKey: (value13) => {
+                  ref4.current.providerSettings = true;
+                  callback18({
                     providerID: "openai",
                     updates: {
-                      apiKey: t,
+                      apiKey: value13,
                     },
                   });
                 },
-                openAIOrgID: (t) => {
-                  tU.current.providerSettings = true;
-                  e({
+                openAIOrgID: (value13) => {
+                  ref4.current.providerSettings = true;
+                  callback18({
                     providerID: "openai",
                     updates: {
-                      openAIOrgID: t,
+                      openAIOrgID: value13,
                     },
                   });
                 },
-                currentCompletionEndpoint: (t) => {
-                  tU.current.providerSettings = true;
-                  e({
+                currentCompletionEndpoint: (value13) => {
+                  ref4.current.providerSettings = true;
+                  callback18({
                     providerID: "openai",
                     updates: {
-                      endpoint: t,
+                      endpoint: value13,
                     },
                   });
                 },
-                anthropicAPIKey: (t) => {
-                  tU.current.providerSettings = true;
-                  e({
+                anthropicAPIKey: (value13) => {
+                  ref4.current.providerSettings = true;
+                  callback18({
                     providerID: "anthropic",
                     updates: {
-                      apiKey: t,
+                      apiKey: value13,
                     },
                   });
                 },
-                currentAnthropicEndpoint: (t) => {
-                  tU.current.providerSettings = true;
-                  e({
+                currentAnthropicEndpoint: (value13) => {
+                  ref4.current.providerSettings = true;
+                  callback18({
                     providerID: "anthropic",
                     updates: {
-                      endpoint: t,
+                      endpoint: value13,
                     },
                   });
                 },
-                geminiAPIKey: (t) => {
-                  tU.current.providerSettings = true;
-                  e({
+                geminiAPIKey: (value13) => {
+                  ref4.current.providerSettings = true;
+                  callback18({
                     providerID: "google",
                     updates: {
-                      apiKey: t,
+                      apiKey: value13,
                     },
                   });
                 },
-                modelIDsOrder: (e) => {
-                  if (Array.isArray(e)) {
-                    tU.current.userInstalledModelIDs = true;
-                    setUserInstalledModelIDs((t) =>
-                      [...t].sort(
-                        (t, s) =>
-                          (e.indexOf(t) + 1 || 1e4) - (e.indexOf(s) + 1 || 1e4),
+                modelIDsOrder: (value13) => {
+                  if (Array.isArray(value13)) {
+                    ref4.current.userInstalledModelIDs = true;
+                    setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
+                      [...previousUserInstalledModelIDs].sort(
+                        (left, right) =>
+                          (value13.indexOf(left) + 1 || 1e4) -
+                          (value13.indexOf(right) + 1 || 1e4),
                       ),
                     );
                   }
                 },
-                hiddenModelIDs: (e) => {
-                  if (Array.isArray(e)) {
-                    tU.current.userInstalledModelIDs = true;
-                    setUserInstalledModelIDs((t) => {
-                      let s = new Set(t);
-                      e.forEach((e) => s.delete(e));
-                      return Array.from(s);
-                    });
+                hiddenModelIDs: (value13) => {
+                  if (Array.isArray(value13)) {
+                    ref4.current.userInstalledModelIDs = true;
+                    setUserInstalledModelIDs(
+                      (previousUserInstalledModelIDs) => {
+                        let set5 = new Set(previousUserInstalledModelIDs);
+                        value13.forEach((item) => set5.delete(item));
+                        return Array.from(set5);
+                      },
+                    );
                   }
                 },
               };
-            Object.keys(updatedUserSettings).forEach((e) => {
-              let s =
-                re[e]?.updater ||
-                t[e] ||
+            Object.keys(updatedUserSettings).forEach((item) => {
+              let updater =
+                value6[item]?.updater ||
+                options3[item] ||
                 function () {
                   console.error(
                     "Updater for this setting not found",
-                    e,
+                    item,
                     updatedUserSettings,
                   );
                 };
-              t[e] && metrics.count("legacy_sync_updater_" + e, 1);
-              if (b[re[e]?.section]) {
-                tU.current[e] = true;
-                s(updatedUserSettings[e]);
+              options3[item] && metrics.count("legacy_sync_updater_" + item, 1);
+              if (options[value6[item]?.section]) {
+                ref4.current[item] = true;
+                updater(updatedUserSettings[item]);
               }
             });
-            setStateUpdateHistory((e) => {
-              let t = {
-                ...e,
+            setStateUpdateHistory((previousStateUpdateHistory) => {
+              let result = {
+                ...previousStateUpdateHistory,
               };
-              Object.keys(updatedUserSettings).forEach((e) => {
-                t[e] = updatedHistory[e];
+              Object.keys(updatedUserSettings).forEach((item) => {
+                result[item] = updatedHistory[item];
               });
-              return t;
+              return result;
             });
           }
-          let em = Array.from(el, ([e, t]) => ({
-            chatID: e,
-            reason: t,
+          let array = Array.from(el, ([value13, value15]) => ({
+            chatID: value13,
+            reason: value15,
           }));
           resync &&
-            ey.size &&
+            set4.size &&
             (await chatStorage.bulkUpdateChatFields(
               Object.fromEntries(
-                Array.from(ey, (e) => [
-                  e,
+                Array.from(set4, (item) => [
+                  item,
                   {
                     syncedAt: null,
                   },
                 ]),
               ),
             ));
-          ta((e) => ({
-            unsyncedChats: Lodash.default.isEqual(e.unsyncedChats, em)
-              ? e.unsyncedChats
-              : em,
-            blobUploadStatus: m,
+          setRecord((previousRecord) => ({
+            unsyncedChats: Lodash.default.isEqual(
+              previousRecord.unsyncedChats,
+              array,
+            )
+              ? previousRecord.unsyncedChats
+              : array,
+            blobUploadStatus: value12,
           }));
           setSyncStats({
-            lastSyncAt: L.lastSyncAt,
-            totalUsageBytes: L.totalUsageBytes,
-            totalKBUsageBytes: L.totalKBUsageBytes,
-            limitUsageBytes: L.limitUsageBytes,
-            isPaid: L.isPaid,
-            apis: L.apis,
-            storageBreakdown: L.storageBreakdown,
+            lastSyncAt: syncResponse.lastSyncAt,
+            totalUsageBytes: syncResponse.totalUsageBytes,
+            totalKBUsageBytes: syncResponse.totalKBUsageBytes,
+            limitUsageBytes: syncResponse.limitUsageBytes,
+            isPaid: syncResponse.isPaid,
+            apis: syncResponse.apis,
+            storageBreakdown: syncResponse.storageBreakdown,
             lastSyncBySections: SYNC_SECTIONS.reduce(
-              (e, t) => ({
-                ...e,
-                [t]: b[t]
+              (accumulator, item) => ({
+                ...accumulator,
+                [item]: options[item]
                   ? syncStats?.lastSyncAt
                   : syncStats?.lastSyncBySections
-                    ? syncStats?.lastSyncBySections[t]
+                    ? syncStats?.lastSyncBySections[item]
                     : null,
               }),
               {},
             ),
           });
-          p.onFinished();
-          ts("ready");
+          syncProgressReporter.onFinished();
+          setText3("ready");
           setSyncInitiatedOnDevice(true);
-          let eS = A && !exceedsStorageAllowance(L),
-            ew = ef.size > 0 && droppedBasesDeleted;
-          (eS || ew) && rs();
-          let eb = !!updatedChats?.length || eg.length > 0;
+          let isMissing =
+              exceedsStorageAllowanceResult &&
+              !exceedsStorageAllowance(syncResponse),
+            matches4 = set3.size > 0 && droppedBasesDeleted;
+          (isMissing || matches4) && callback12();
+          let isMissing2 = !!updatedChats?.length || filtered.length > 0;
           setTimeout(() => {
-            s9.current?.emit("syncCompleted", {
-              chatsChanged: eb,
+            ref6.current?.emit("syncCompleted", {
+              chatsChanged: isMissing2,
             });
           }, 100);
-          let eM =
+          let amount =
             (updatedFolders?.length || 0) +
             (updatedPrompts?.length || 0) +
             (updatedChats?.length || 0) +
@@ -1748,8 +1785,8 @@ function SessionProvider({ children }) {
             (updatedPlugins?.length || 0) +
             (updatedMemories?.length || 0);
           if (
-            0 === eM &&
-            0 === a.changesCount &&
+            0 === amount &&
+            0 === options2.changesCount &&
             false === checksumMatched &&
             checksumServerDiff
           ) {
@@ -1757,117 +1794,124 @@ function SessionProvider({ children }) {
               "Inconsistent server/client data detected!",
               checksumServerDiff,
             );
-            let e = await collectMatchingResourceIds(
+            let matchingResourceIds = await collectMatchingResourceIds(
               checksumServerDiff.missing,
             );
-            for (let t of (console.debug("server missing items", e), e))
-              "chat" === t.type
+            for (let item of (console.debug(
+              "server missing items",
+              matchingResourceIds,
+            ),
+            matchingResourceIds))
+              "chat" === item.type
                 ? await chatStorage.bulkUpdateChatFields({
-                    [t.id]: {
+                    [item.id]: {
                       syncedAt: null,
                     },
                   })
-                : "folder" === t.type
-                  ? setFolderList((e) =>
-                      e.map((e) =>
-                        e.id === t.id
+                : "folder" === item.type
+                  ? setFolderList((previousFolderList) =>
+                      previousFolderList.map((item2) =>
+                        item2.id === item.id
                           ? {
-                              ...e,
+                              ...item2,
                               syncedAt: null,
                             }
-                          : e,
+                          : item2,
                       ),
                     )
-                  : "prompt" === t.type
-                    ? await to((e) =>
-                        e.map((e) =>
-                          e.id === t.id
+                  : "prompt" === item.type
+                    ? await callback((items2) =>
+                        items2.map((item2) =>
+                          item2.id === item.id
                             ? {
-                                ...e,
+                                ...item2,
                                 syncedAt: null,
                               }
-                            : e,
+                            : item2,
                         ),
                       )
-                    : "character" === t.type
-                      ? await tu((e) =>
-                          e.map((e) =>
-                            e.id === t.id
+                    : "character" === item.type
+                      ? await callback7((items2) =>
+                          items2.map((item2) =>
+                            item2.id === item.id
                               ? {
-                                  ...e,
+                                  ...item2,
                                   syncedAt: null,
                                 }
-                              : e,
+                              : item2,
                           ),
                         )
-                      : "plugin" === t.type
-                        ? await tM((e) =>
-                            e.map((e) =>
-                              e.uuid === t.id
+                      : "plugin" === item.type
+                        ? await callback8((items2) =>
+                            items2.map((item2) =>
+                              item2.uuid === item.id
                                 ? {
-                                    ...e,
+                                    ...item2,
                                     syncedAt: null,
                                   }
-                                : e,
+                                : item2,
                             ),
                           )
-                        : "memory" === t.type &&
-                          (await setUserMemories((e) =>
-                            (Array.isArray(e) ? e : []).map((e) =>
-                              e.id === t.id
+                        : "memory" === item.type &&
+                          (await setUserMemories((previousUserMemories) =>
+                            (Array.isArray(previousUserMemories)
+                              ? previousUserMemories
+                              : []
+                            ).map((item2) =>
+                              item2.id === item.id
                                 ? {
-                                    ...e,
+                                    ...item2,
                                     syncedAt: null,
                                   }
-                                : e,
+                                : item2,
                             ),
                           ));
           }
         } catch (error) {
-          if (error instanceof e7) {
-            N(error.message);
-            ts("error");
+          if (error instanceof value8) {
+            setState(error.message);
+            setText3("error");
             setSyncInitiatedOnDevice(true);
-            x(false);
+            setFlag(false);
             return;
           }
           console.error("sync error", error);
           captureException(error, {
             extra: {
               source: "sync-error",
-              userID: r?.user?.id,
+              userID: value11?.user?.id,
             },
           });
-          N(
+          setState(
             CoreI18n._({
               id: "cNnfG2",
             }),
           );
-          ts("error");
+          setText3("error");
         }
-        x(false);
+        setFlag(false);
       },
       [
         setSyncStats,
         setFolderList,
         setDeletedFolderIDs,
         setDeletedChatIDs,
-        tM,
+        callback8,
         setDeletedPluginIDs,
         setDeletedMemoryIDs,
-        tu,
-        to,
-        d,
-        N,
-        ts,
-        ta,
+        callback7,
+        callback,
+        serverHostConfig,
+        setState,
+        setText3,
+        setRecord,
         setSyncInitiatedOnDevice,
-        x,
+        setFlag,
         setDeletedCharacterIDs,
         setDeletedPromptIDs,
         setStateUpdateHistory,
         setUserMemories,
-        re,
+        value6,
         deletedPluginIDs,
         deletedMemoryIDs,
         deletedCharacterIDs,
@@ -1876,38 +1920,38 @@ function SessionProvider({ children }) {
         exampleChats,
         syncStats,
         syncSettingsEnabledMap,
-        rr,
+        callback13,
         setDefaultModelParameters,
         setUserInstalledModelIDs,
         setProviderSettings,
-        rs,
+        callback12,
       ],
     ),
-    rn = React.useCallback(
+    value21 = React.useCallback(
       () =>
         handleSyncQueueRefRerunRequestedRef({
-          syncQueueRef: tv,
-          rerunRequestedRef: tP,
+          syncQueueRef: ref2,
+          rerunRequestedRef: ref3,
           runSync: () =>
-            ra(new Date(0), {
+            callback14(new Date(0), {
               resync: true,
             }),
           onSettled: ({ rerunRequested }) => {
             console.debug("Resync finished");
-            rerunRequested && rs();
+            rerunRequested && callback12();
           },
           startEvenIfRunning: true,
         }),
-      [ra, rs],
+      [callback14, callback12],
     ),
-    ro = React.useCallback(
+    value22 = React.useCallback(
       () =>
-        ra(syncStats?.lastSyncAt || new Date(0), {
+        callback14(syncStats?.lastSyncAt || new Date(0), {
           lastSyncBySections: syncStats?.lastSyncBySections,
         }),
-      [syncStats, ra],
+      [syncStats, callback14],
     ),
-    rl = React.useCallback(async () => {
+    value23 = React.useCallback(async () => {
       setFontSize("small");
       setHiddenButtons(defaultUnpinnedActions);
       setActionButtonsLabel(true);
@@ -1959,12 +2003,12 @@ function SessionProvider({ children }) {
       setAutoArchiveOldChats("");
       setAutoDeleteArchivedChats("");
       setCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD);
-      sW(DEFAULT_QUEUE_DELAY_SECONDS);
+      callback10(DEFAULT_QUEUE_DELAY_SECONDS);
       setSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
       setCompactSidebarLine(false);
       setSidebarWidth("");
       setContentWidth(DEFAULT_CONTENT_WIDTH);
-      tI([]);
+      callback9([]);
       setDefaultModelParameters(defaultModelParameters);
     }, [
       setFontSize,
@@ -2009,54 +2053,49 @@ function SessionProvider({ children }) {
       setAutoArchiveOldChats,
       setAutoDeleteArchivedChats,
       setCustomNumberMessagesToLoad,
-      sW,
+      callback10,
       setSidebarColorHue,
       setCompactSidebarLine,
       setSidebarWidth,
       setContentWidth,
-      tI,
+      callback9,
     ]);
   React.useEffect(() => {
-    window.__SYNC_WITH_LATEST_VALUES = ro;
-  }, [ro]);
-  let ri = React.useMemo(
+    window.__SYNC_WITH_LATEST_VALUES = value22;
+  }, [value22]);
+  let value24 = React.useMemo(
     () => ({
-      syncLoading: F,
-      syncError: z,
+      syncLoading: flag,
+      syncError: state,
       syncStats,
       setSyncStats,
-      sync: ro,
-      reSyncEverything: rn,
-      scheduleSync: rs,
-      syncStatus: tt,
-      syncDetails: tr,
+      sync: value22,
+      reSyncEverything: value21,
+      scheduleSync: callback12,
+      syncStatus: text3,
+      syncDetails: record,
       lastVerifiedToken,
-      syncEventRef: s9,
-      resetUserSettings: rl,
+      syncEventRef: ref6,
+      resetUserSettings: value23,
     }),
     [
-      F,
-      z,
+      flag,
+      state,
       syncStats,
       setSyncStats,
-      ro,
-      rn,
-      rs,
-      tt,
-      tr,
+      value22,
+      value21,
+      callback12,
+      text3,
+      record,
       lastVerifiedToken,
-      s9,
-      rl,
+      ref6,
+      value23,
     ],
   );
-  return <V.Provider value={ri}>{children}</V.Provider>;
+  return <value7.Provider value={value24}>{children}</value7.Provider>;
 }
-const useSession = () => React.useContext(V);
-export {
-  ChatStorageSection5,
-  getChatId,
-  handleUploadsPatchesEnabled,
-  getUnackedPatchChatIds,
-};
+const useSession = () => React.useContext(value7);
+export { ChatStorageSection5 };
 export { useUserMemories };
 export { SessionProvider, useSession };

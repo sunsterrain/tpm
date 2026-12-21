@@ -14,6 +14,9 @@ import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import { SkillsZipFileInputView } from "./SkillsZipFileInputView.jsx";
+import { SkillsAddSourceForm } from "../../components/forms/SkillsAddSourceForm.jsx";
+import { SkillsAddFormatDocsLink } from "../../components/links/SkillsAddFormatDocsLink.jsx";
+import { SkillsAddSignInNotice } from "../../components/layout/SkillsAddSignInNotice.jsx";
 export function SkillsAddDialogView({
   open,
   setOpen,
@@ -23,9 +26,9 @@ export function SkillsAddDialogView({
   signInSessionKey,
   onSignIn,
 }) {
-  let { i18n, _: S } = useLingui(),
-    [C, O] = React.useState(SOURCE_GITHUB),
-    [I, P] = React.useState(""),
+  let { i18n, _: _ } = useLingui(),
+    [state, setState] = React.useState(SOURCE_GITHUB),
+    [url, setUrl] = React.useState(""),
     [file, setFile] = React.useState(null),
     [previews, setPreviews] = React.useState([]),
     [selectedNames, setSelectedNames] = React.useState(() => new Set()),
@@ -35,12 +38,12 @@ export function SkillsAddDialogView({
     [completedNames, setCompletedNames] = React.useState(() => new Set()),
     [failedName, setFailedName] = React.useState(null),
     [message, setMessage] = React.useState(""),
-    [J, X] = React.useState(false);
+    [flag, setFlag] = React.useState(false);
   React.useEffect(() => {
     if (!open) {
-      X(false);
-      O(SOURCE_GITHUB);
-      P("");
+      setFlag(false);
+      setState(SOURCE_GITHUB);
+      setUrl("");
       setFile(null);
       setPreviews([]);
       setSelectedNames(new Set());
@@ -52,26 +55,32 @@ export function SkillsAddDialogView({
       setFailedName(null);
     }
   }, [open]);
-  let Y = () => {
+  let callback = () => {
       setPreviews([]);
       setSelectedNames(new Set());
       setInstallingName(null);
       setCompletedNames(new Set());
       setFailedName(null);
       setMessage("");
-      X(false);
+      setFlag(false);
     },
-    Z =
-      !validating && !installing && (C === SOURCE_GITHUB ? !!I.trim() : !!file),
-    Q = async (e, { githubUrl = I } = {}) => {
-      e?.preventDefault?.();
-      let s = C === SOURCE_GITHUB;
-      if (!validating && !installing && (s ? !!githubUrl.trim() : !!file)) {
+    canSubmit =
+      !validating &&
+      !installing &&
+      (state === SOURCE_GITHUB ? !!url.trim() : !!file),
+    handleSubmit = async (value, { githubUrl = url } = {}) => {
+      value?.preventDefault?.();
+      let matches = state === SOURCE_GITHUB;
+      if (
+        !validating &&
+        !installing &&
+        (matches ? !!githubUrl.trim() : !!file)
+      ) {
         setMessage("");
-        X(false);
+        setFlag(false);
         setValidating(true);
         try {
-          let e = s
+          let previews2 = matches
             ? await onFetchFromGithub(githubUrl.trim())
             : "SKILL.md" === file.name
               ? [
@@ -82,18 +91,20 @@ export function SkillsAddDialogView({
               : await handleFile2({
                   file,
                 });
-          if (!e?.length)
+          if (!previews2?.length)
             throw Error(
-              S({
+              _({
                 id: "jNFnXk",
               }),
             );
           setCompletedNames(new Set());
           setFailedName(null);
-          setPreviews(e);
+          setPreviews(previews2);
           setSelectedNames(
             new Set(
-              e.map((e) => e.catalogueEntry?.skill?.name).filter(Boolean),
+              previews2
+                .map((item) => item.catalogueEntry?.skill?.name)
+                .filter(Boolean),
             ),
           );
         } catch (error) {
@@ -103,14 +114,14 @@ export function SkillsAddDialogView({
             error?.code === SIGN_IN_REQUIRED_CODE &&
             "function" == typeof onSignIn
           )
-            return void X(true);
+            return void setFlag(true);
           console.error("Skill validation failed", error);
           setMessage(
             handleI18nMessage({
               i18n,
               message: error?.message,
             }) ||
-              S({
+              _({
                 id: "k53LCJ",
               }),
           );
@@ -119,90 +130,94 @@ export function SkillsAddDialogView({
         }
       }
     },
-    ee = React.useRef(Q);
-  ee.current = Q;
+    ref = React.useRef(handleSubmit);
+  ref.current = handleSubmit;
   React.useEffect(() => {
     if (open && initialGithubUrl) {
-      O(SOURCE_GITHUB);
-      P(initialGithubUrl);
-      ee.current(null, {
+      setState(SOURCE_GITHUB);
+      setUrl(initialGithubUrl);
+      ref.current(null, {
         githubUrl: initialGithubUrl,
       });
     }
   }, [open, initialGithubUrl]);
-  let et = React.useRef(signInSessionKey);
+  let ref2 = React.useRef(signInSessionKey);
   React.useEffect(() => {
-    let t = !!signInSessionKey && signInSessionKey !== et.current;
-    et.current = signInSessionKey;
-    open && J && t && ee.current();
-  }, [open, J, signInSessionKey]);
-  let es = React.useMemo(
+    let isMissing = !!signInSessionKey && signInSessionKey !== ref2.current;
+    ref2.current = signInSessionKey;
+    open && flag && isMissing && ref.current();
+  }, [open, flag, signInSessionKey]);
+  let items = React.useMemo(
       () =>
-        previews.filter((e) =>
-          selectedNames.has(e.catalogueEntry?.skill?.name),
+        previews.filter((preview) =>
+          selectedNames.has(preview.catalogueEntry?.skill?.name),
         ),
       [previews, selectedNames],
     ),
-    ea = async () => {
-      let e = es.filter(
-        (e) => !completedNames.has(e.catalogueEntry?.skill?.name),
+    handleInstall = async () => {
+      let filtered = items.filter(
+        (item) => !completedNames.has(item.catalogueEntry?.skill?.name),
       );
-      if (!e.length) return;
+      if (!filtered.length) return;
       setInstalling(true);
       setInstallingName(null);
       setFailedName(null);
       setMessage("");
-      let t = 0;
+      let number = 0;
       try {
-        for (let s of e) {
-          let e = s.catalogueEntry?.skill?.name;
-          setInstallingName(e || null);
+        for (let item of filtered) {
+          let name = item.catalogueEntry?.skill?.name;
+          setInstallingName(name || null);
           try {
-            await onInstallSkill(s);
-            t += 1;
-            e && setCompletedNames((t) => new Set([...t, e]));
+            await onInstallSkill(item);
+            number += 1;
+            name &&
+              setCompletedNames(
+                (previousCompletedNames) =>
+                  new Set([...previousCompletedNames, name]),
+              );
           } catch (error) {
             console.error("Skill install failed", error);
-            e && setFailedName(e);
-            let a =
-                s.catalogueEntry?.title ||
-                e ||
-                S({
+            name && setFailedName(name);
+            let title =
+                item.catalogueEntry?.title ||
+                name ||
+                _({
                   id: "xFUrXM",
                 }),
-              r =
+              handleI18nMessageResult =
                 handleI18nMessage({
                   i18n,
                   message: error?.message,
                 }) ||
-                S({
+                _({
                   id: "ruPS0I",
                 });
             setMessage(
-              t > 0
-                ? S({
+              number > 0
+                ? _({
                     id: "927RVk",
                     values: {
-                      installedCount: t,
-                      0: es.length,
-                      failedTitle: a,
-                      baseMessage: r,
+                      installedCount: number,
+                      0: items.length,
+                      failedTitle: title,
+                      baseMessage: handleI18nMessageResult,
                     },
                   })
-                : r,
+                : handleI18nMessageResult,
             );
             return;
           }
         }
         toast.success(
-          1 === t
-            ? S({
+          1 === number
+            ? _({
                 id: "eoMfA7",
               })
-            : S({
+            : _({
                 id: "ijWJPx",
                 values: {
-                  installedCount: t,
+                  installedCount: number,
                 },
               }),
         );
@@ -212,22 +227,22 @@ export function SkillsAddDialogView({
         setInstalling(false);
       }
     },
-    er = [
+    tabList = [
       {
         id: SOURCE_GITHUB,
-        label: S({
+        label: _({
           id: "n2u5gi",
         }),
       },
       {
         id: "zip",
-        label: S({
+        label: _({
           id: "mAfZit",
         }),
       },
     ],
-    en = er.find((e) => e.id === C) || er[0],
-    ei = previews.length > 0;
+    found = tabList.find((item) => item.id === state) || tabList[0],
+    hasPreviews = previews.length > 0;
   return (
     <AppDialog
       data-element-id="skills-add-dialog"
@@ -236,16 +251,14 @@ export function SkillsAddDialogView({
       setOpen={() => {
         installing || setOpen(false);
       }}
-      title={S({
+      title={_({
         id: "StFqiS",
       })}
       showCloseButton={false}
     >
-      <form
-        data-element-id="skills-add-source-form"
-        onSubmit={Q}
-        className="flex flex-col gap-5 mt-2"
-        aria-label={S({
+      <SkillsAddSourceForm
+        onSubmit={handleSubmit}
+        aria-label={_({
           id: "7sJZG3",
         })}
       >
@@ -254,12 +267,10 @@ export function SkillsAddDialogView({
             id="F_LM96"
             components={{
               0: (
-                <a
-                  data-element-id="skills-add-format-docs-link"
+                <SkillsAddFormatDocsLink
                   href="https://agentskills.io"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 dark:text-blue-400 hover:underline"
                 />
               ),
             }}
@@ -267,46 +278,43 @@ export function SkillsAddDialogView({
         </p>
         <TabBar
           data-element-id="skills-add-source-tab"
-          tabList={er}
-          selectedTab={en}
-          setSelectedTab={(e) => {
-            O(e.id);
-            Y();
+          tabList={tabList}
+          selectedTab={found}
+          setSelectedTab={(value) => {
+            setState(value.id);
+            callback();
           }}
           disabled={validating || installing}
         />
-        {C === SOURCE_GITHUB ? (
+        {state === SOURCE_GITHUB ? (
           <SkillUrlInput
-            url={I}
-            setUrl={(e) => {
-              P(e);
-              Y();
+            url={url}
+            setUrl={(url2) => {
+              setUrl(url2);
+              callback();
             }}
             disabled={validating || installing}
           />
         ) : (
           <SkillsZipFileInputView
             file={file}
-            setFile={(e) => {
-              setFile(e);
-              Y();
+            setFile={(file2) => {
+              setFile(file2);
+              callback();
             }}
             disabled={validating || installing}
           />
         )}
-        {J ? (
-          <div
-            data-element-id="skills-add-sign-in-notice"
-            className="flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-blue-500/10 px-3 py-2 text-sm text-blue-700 dark:text-blue-400"
-          >
+        {flag ? (
+          <SkillsAddSignInNotice>
             <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
               <Trans id="EMlHLP" />
             </p>
-          </div>
+          </SkillsAddSignInNotice>
         ) : null}
         {message ? <InlineErrorMessage message={message} /> : null}
-        {ei ? (
+        {hasPreviews ? (
           1 === previews.length ? (
             <SkillPreview preview={previews[0]} />
           ) : (
@@ -322,18 +330,18 @@ export function SkillsAddDialogView({
           )
         ) : null}
         <SkillInstallationDialog
-          hasPreviews={ei}
-          canSubmit={Z}
+          hasPreviews={hasPreviews}
+          canSubmit={canSubmit}
           validating={validating}
           installing={installing}
-          installCount={es.length}
+          installCount={items.length}
           totalCount={previews.length}
           completedCount={completedNames.size}
           onCancel={() => setOpen(false)}
-          onInstall={ea}
-          onSignIn={J ? onSignIn : null}
+          onInstall={handleInstall}
+          onSignIn={flag ? onSignIn : null}
         />
-      </form>
+      </SkillsAddSourceForm>
     </AppDialog>
   );
 }

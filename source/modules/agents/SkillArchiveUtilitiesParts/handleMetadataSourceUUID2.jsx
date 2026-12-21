@@ -23,17 +23,17 @@ export const handleMetadataSourceUUID2 = async ({
     throw Error(
       "installSkill: missing prebuiltZip for skill with bundled resources.",
     );
-  let n =
+  let value =
       prebuiltZip && "function" == typeof prebuiltZip.arrayBuffer
         ? prebuiltZip
         : new Blob([prebuiltZip], {
             type: "application/zip",
           }),
-    l = await indexResourcesFromZipBlob(n);
+    indexResourcesFromZipBlobResult = await indexResourcesFromZipBlob(value);
   return handleMetadataSourceUUID({
     metadata,
     sourceUUID,
-    localBlobID: await saveBlobAndGetID(n),
-    resourcesIndex: l,
+    localBlobID: await saveBlobAndGetID(value),
+    resourcesIndex: indexResourcesFromZipBlobResult,
   });
 };

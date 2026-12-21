@@ -2,24 +2,31 @@ import JsCookieJsCookie from "js-cookie";
 import SiteLocaleAndPathUtilities from "./i18n/SiteLocaleAndPathUtilities.jsx";
 import SharedLocaleCookieUtilities from "./i18n/SharedLocaleCookieUtilities.jsx";
 import { isOwnAppUrl } from "./state/RuntimeEnvironment.jsx";
-let n = () => isOwnAppUrl(window.location.origin),
-  syncSiteLocaleCookie = (e) => {
-    let a = JsCookieJsCookie.get(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE);
-    (a === e || (0, SharedLocaleCookieUtilities.toSharedLocale)(a) !== e) &&
-      JsCookieJsCookie.set(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE, e, {
-        expires: SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE_DAYS,
-      });
+let callback = () => isOwnAppUrl(window.location.origin),
+  syncSiteLocaleCookie = (value) => {
+    let value2 = JsCookieJsCookie.get(
+      SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE,
+    );
+    (value2 === value ||
+      (0, SharedLocaleCookieUtilities.toSharedLocale)(value2) !== value) &&
+      JsCookieJsCookie.set(
+        SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE,
+        value,
+        {
+          expires: SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE_DAYS,
+        },
+      );
   },
-  setSharedLocaleCookie = (e) => {
-    let r = (0, SharedLocaleCookieUtilities.toSharedLocale)(e);
-    r &&
-      n() &&
+  setSharedLocaleCookie = (value) => {
+    let value2 = (0, SharedLocaleCookieUtilities.toSharedLocale)(value);
+    value2 &&
+      callback() &&
       (0, SharedLocaleCookieUtilities.canWriteSharedLocale)(
         window.location.hostname,
       ) &&
       JsCookieJsCookie.set(
         SharedLocaleCookieUtilities.SHARED_LOCALE_COOKIE,
-        r,
+        value2,
         {
           expires: SharedLocaleCookieUtilities.SHARED_LOCALE_COOKIE_DAYS,
           domain: SharedLocaleCookieUtilities.SHARED_LOCALE_COOKIE_DOMAIN,
@@ -29,40 +36,42 @@ let n = () => isOwnAppUrl(window.location.origin),
         },
       );
   },
-  s = (e) => {
-    let t = e.toLowerCase(),
-      o = SiteLocaleAndPathUtilities.SITE_LOCALES.find(
-        (e) => e.toLowerCase() === t,
+  callback2 = (text) => {
+    let lowerCased = text.toLowerCase(),
+      found = SiteLocaleAndPathUtilities.SITE_LOCALES.find(
+        (item) => item.toLowerCase() === lowerCased,
       );
-    if (o) return o;
-    let [a] = t.split("-");
+    if (found) return found;
+    let [value] = lowerCased.split("-");
     return SiteLocaleAndPathUtilities.SITE_LOCALES.find(
-      (e) => e.toLowerCase().split("-")[0] === a,
+      (item) => item.toLowerCase().split("-")[0] === value,
     );
   };
 const detectBrowserLocale = () => {
-  for (let e of navigator.languages?.length > 0
+  for (let item of navigator.languages?.length > 0
     ? navigator.languages
     : [navigator.language].filter(Boolean)) {
-    let t = s(e);
-    if (t) return t;
+    let callback2Result = callback2(item);
+    if (callback2Result) return callback2Result;
   }
   return SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
 };
 const resolveStoredLocale = () => {
-  let e = JsCookieJsCookie.get(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE);
-  return n()
+  let value = JsCookieJsCookie.get(
+    SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE,
+  );
+  return callback()
     ? (0, SharedLocaleCookieUtilities.resolveLocaleChoice)({
         sharedLocale: JsCookieJsCookie.get(
           SharedLocaleCookieUtilities.SHARED_LOCALE_COOKIE,
         ),
-        hostLocale: e,
+        hostLocale: value,
       })
-    : e;
+    : value;
 };
-const setLocaleCookies = (e) => {
-  syncSiteLocaleCookie(e);
-  setSharedLocaleCookie(e);
+const setLocaleCookies = (value) => {
+  syncSiteLocaleCookie(value);
+  setSharedLocaleCookie(value);
 };
 export {
   resolveStoredLocale,

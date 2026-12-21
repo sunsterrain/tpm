@@ -29,37 +29,37 @@ function SkillArchiveUploader({
   signInSessionKey,
   onSignIn,
 }) {
-  let [o, d] = InstalledPluginsHook(null),
+  let [value, callback] = InstalledPluginsHook(null),
     { scheduleSync } = useSession(),
-    u = async (e) => {
-      let t = await handleUrls({
-        urls: [e],
+    handleFetchFromGithub = async (value2) => {
+      let handleUrlsResult = await handleUrls({
+        urls: [value2],
       });
       return handleFile2({
-        file: t,
+        file: handleUrlsResult,
       });
     },
-    m = async (e) => {
-      let t = await handleMetadataSourceUUID2({
-        metadata: e.catalogueEntry,
-        prebuiltZip: e.repackagedBlob,
+    handleInstallSkill = async (value2) => {
+      let handleMetadataSourceUUID2Result = await handleMetadataSourceUUID2({
+        metadata: value2.catalogueEntry,
+        prebuiltZip: value2.repackagedBlob,
       });
-      if (!t)
+      if (!handleMetadataSourceUUID2Result)
         throw Error(
           i18n._({
             id: "ruPS0I",
           }),
         );
-      d((e = []) => [...e, t]);
+      callback((items = []) => [...items, handleMetadataSourceUUID2Result]);
       scheduleSync();
-      onInstalled?.(t);
+      onInstalled?.(handleMetadataSourceUUID2Result);
     };
   return (
     <SkillsAddDialogView
       open={open}
       setOpen={setOpen}
-      onFetchFromGithub={u}
-      onInstallSkill={m}
+      onFetchFromGithub={handleFetchFromGithub}
+      onInstallSkill={handleInstallSkill}
       initialGithubUrl={initialGithubUrl}
       signInSessionKey={signInSessionKey}
       onSignIn={onSignIn}

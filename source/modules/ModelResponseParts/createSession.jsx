@@ -6,18 +6,19 @@ import {
 } from "../ModelResponse.jsx";
 import { createPluginSandbox } from "./createPluginSandbox.jsx";
 export function createSession({ runtime, name, networkAccess }) {
-  for (let o of sessions.values())
-    (!o.sandbox.isConnected() || (!o.pending && o.expiresAt <= Date.now())) &&
-      destroySession(o);
+  for (let item of sessions.values())
+    (!item.sandbox.isConnected() ||
+      (!item.pending && item.expiresAt <= Date.now())) &&
+      destroySession(item);
   sessions.size >= MAX_SESSIONS &&
     destroySession(
-      [...sessions.values()].reduce((o, s) =>
-        s.lastUsedAt < o.lastUsedAt ? s : o,
+      [...sessions.values()].reduce((accumulator, item) =>
+        item.lastUsedAt < accumulator.lastUsedAt ? item : accumulator,
       ),
     );
-  let u = crypto.randomUUID(),
-    c = {
-      id: u,
+  let value = crypto.randomUUID(),
+    result = {
+      id: value,
       runtime,
       name,
       networkAccess,
@@ -25,12 +26,12 @@ export function createSession({ runtime, name, networkAccess }) {
       pending: 0,
       queue: Promise.resolve(),
     };
-  c.sandbox = createPluginSandbox({
-    name: `${name} — session ${u.slice(0, 8)}`,
+  result.sandbox = createPluginSandbox({
+    name: `${name} — session ${value.slice(0, 8)}`,
     networkAccess,
-    onClose: () => destroySession(c),
+    onClose: () => destroySession(result),
   });
-  sessions.set(u, c);
-  scheduleExpiration(c);
-  return c;
+  sessions.set(value, result);
+  scheduleExpiration(result);
+  return result;
 }

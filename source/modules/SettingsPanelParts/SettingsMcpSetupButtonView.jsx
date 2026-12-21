@@ -9,7 +9,7 @@ import * as React from "react";
 import { McpServersSetupConnectorButtonView } from "./McpServersSetupConnectorButtonView.jsx";
 export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
   let { savedMCPConnectorDetails } = useMcpConnector(),
-    [l, i] = React.useState(false);
+    [isOpen, setIsOpen] = React.useState(false);
   return (
     <div className="h-full flex items-start justify-start flex-col gap-4">
       <div className="text-gray-500 text-sm">
@@ -18,7 +18,7 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
       {savedMCPConnectorDetails ? (
         <div className="w-full">
           <McpServersSetupConnectorButtonView
-            onSetupConnector={() => i(true)}
+            onSetupConnector={() => setIsOpen(true)}
             onPluginShortcutClick={onPluginShortcutClick}
           />
         </div>
@@ -27,7 +27,7 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
           <ThemedButton
             data-element-id="settings-mcp-setup-button"
             onClick={() => {
-              i(true);
+              setIsOpen(true);
             }}
           >
             <WifiIcon className="w-4 h-4" />
@@ -40,13 +40,13 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
       <AppDialog
         data-element-id="settings-mcp-setup-dialog"
         wide2={true}
-        open={l}
-        setOpen={i}
+        open={isOpen}
+        setOpen={setIsOpen}
         showCloseButton={false}
       >
         <McpSetupPanel
           onDoneClick={() => {
-            i(false);
+            setIsOpen(false);
           }}
         />
       </AppDialog>

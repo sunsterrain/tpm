@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { j } from "../PluginOAuthAuthentication.jsx";
+import { messageLkE00_ } from "../PluginOAuthAuthentication.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { PluginsOauthDisconnectButtonView } from "./PluginsOauthDisconnectButtonView.jsx";
@@ -8,11 +8,11 @@ export function PluginUUIDOnAuthenticatedView({ pluginUUID, onAuthenticated }) {
     [loading, setLoading] = React.useState(true),
     [error, setError] = React.useState(null),
     [authenticated, setAuthenticated] = React.useState(false),
-    p = async () => {
+    callback = async () => {
       setLoading(true);
       setError("");
       try {
-        let t = await fetch(
+        let response = await fetch(
           `/api/hosted-users/plugins/${pluginUUID}/oauth-connection`,
           {
             headers: {
@@ -21,31 +21,31 @@ export function PluginUUIDOnAuthenticatedView({ pluginUUID, onAuthenticated }) {
             method: "GET",
           },
         );
-        if (t.status >= 400) {
-          let e = await t.json();
-          setError(e.userMessage || i18n._(j));
+        if (response.status >= 400) {
+          let data = await response.json();
+          setError(data.userMessage || i18n._(messageLkE00_));
           setLoading(false);
           return;
         }
-        if (!t.ok) {
-          setError(i18n._(j));
+        if (!response.ok) {
+          setError(i18n._(messageLkE00_));
           setLoading(false);
           return;
         }
-        let r = await t.json();
-        setAuthenticated(r?.authenticated);
-        r?.authenticated && onAuthenticated?.();
-      } catch (e) {
-        setError(i18n._(j));
-        console.error(e);
+        let data2 = await response.json();
+        setAuthenticated(data2?.authenticated);
+        data2?.authenticated && onAuthenticated?.();
+      } catch (error2) {
+        setError(i18n._(messageLkE00_));
+        console.error(error2);
       }
       setLoading(false);
     },
-    x = async () => {
+    handleDisconnect = async () => {
       setLoading(true);
       setError("");
       try {
-        let t = await fetch(
+        let response = await fetch(
           `/api/hosted-users/plugins/${pluginUUID}/oauth-connection`,
           {
             headers: {
@@ -54,27 +54,27 @@ export function PluginUUIDOnAuthenticatedView({ pluginUUID, onAuthenticated }) {
             method: "DELETE",
           },
         );
-        if (t.status >= 400) {
-          let e = await t.json();
-          setError(e.userMessage || i18n._(j));
+        if (response.status >= 400) {
+          let data = await response.json();
+          setError(data.userMessage || i18n._(messageLkE00_));
           setLoading(false);
           return;
         }
-        if (!t.ok) {
-          setError(i18n._(j));
+        if (!response.ok) {
+          setError(i18n._(messageLkE00_));
           setLoading(false);
           return;
         }
-        let s = await t.json();
-        setAuthenticated(s?.authenticated);
-      } catch (e) {
-        setError(i18n._(j));
-        console.error(e);
+        let data2 = await response.json();
+        setAuthenticated(data2?.authenticated);
+      } catch (error2) {
+        setError(i18n._(messageLkE00_));
+        console.error(error2);
       }
       setLoading(false);
     };
   MountEffectHook(() => {
-    p();
+    callback();
   });
   return (
     <PluginsOauthDisconnectButtonView
@@ -82,27 +82,27 @@ export function PluginUUIDOnAuthenticatedView({ pluginUUID, onAuthenticated }) {
       authenticated={authenticated}
       error={error}
       onAuthenticate={() => {
-        let t = window.open(
+        let value = window.open(
             `/api/hosted-users/plugins/${pluginUUID}/redirect-authorize-oauth`,
             "plugin_oauth",
             `width=600,height=600,left=${window.screen.width / 2 - 300},top=${window.screen.height / 2 - 300}`,
           ),
-          s = (e) => {
+          handleMessage = (value2) => {
             if (
-              e.origin === window.location.origin &&
-              "plugin_oauth_success" === e.data
+              value2.origin === window.location.origin &&
+              "plugin_oauth_success" === value2.data
             ) {
               console.log("Plugin OAuth Success");
-              p();
-              window.removeEventListener("message", s);
+              callback();
+              window.removeEventListener("message", handleMessage);
               setTimeout(() => {
-                t.close();
+                value.close();
               }, 5e3);
             }
           };
-        window.addEventListener("message", s);
+        window.addEventListener("message", handleMessage);
       }}
-      onDisconnect={x}
+      onDisconnect={handleDisconnect}
     />
   );
 }

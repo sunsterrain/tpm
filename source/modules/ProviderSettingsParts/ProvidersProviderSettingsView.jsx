@@ -1,4 +1,4 @@
-import { U } from "../ProviderSettings.jsx";
+import { messageM_zVUp } from "../ProviderSettings.jsx";
 import {
   getProvidedRequiredSettings,
   normalizeDraftSettings,
@@ -18,49 +18,49 @@ export function ProvidersProviderSettingsView({
   onCompleted,
   showActionsMenu = true,
 }) {
-  let { i18n, _: u } = useLingui(),
-    [c, h] = React.useState({}),
-    [f, p] = React.useState({}),
-    [g, m] = React.useState({}),
-    y = React.useMemo(
+  let { i18n, _: _ } = useLingui(),
+    [record, setRecord] = React.useState({}),
+    [record2, setRecord2] = React.useState({}),
+    [record3, setRecord3] = React.useState({}),
+    items = React.useMemo(
       () =>
-        (providers || []).filter((e) =>
-          e.settingDefinitions?.some((e) => e.required),
+        (providers || []).filter((item) =>
+          item.settingDefinitions?.some((value) => value.required),
         ),
       [providers],
     ),
-    b = ({ providerID, loading }) => {
-      h((n) => ({
-        ...n,
+    callback = ({ providerID, loading }) => {
+      setRecord((previousRecord) => ({
+        ...previousRecord,
         [providerID]: loading,
       }));
     },
-    w = ({ providerID, error }) => {
-      p((n) => ({
-        ...n,
+    callback2 = ({ providerID, error }) => {
+      setRecord2((previousRecord2) => ({
+        ...previousRecord2,
         [providerID]: error,
       }));
     },
-    k = (e) => {
-      m((t) => {
-        let n = {
-          ...t,
+    callback3 = (value) => {
+      setRecord3((previousRecord3) => {
+        let result = {
+          ...previousRecord3,
         };
-        delete n[e];
-        return n;
+        delete result[value];
+        return result;
       });
     },
-    j = ({ provider, settings }) =>
+    callback4 = ({ provider, settings }) =>
       !!(provider.testModelID || provider.testAPIKeyEndpoint) &&
       Object.values(settings).some(Boolean),
-    C = async ({ provider, settings, shouldTest, successMessage }) => {
-      if (c[provider.id]) return false;
-      w({
+    callback5 = async ({ provider, settings, shouldTest, successMessage }) => {
+      if (record[provider.id]) return false;
+      callback2({
         providerID: provider.id,
         error: "",
       });
       try {
-        b({
+        callback({
           providerID: provider.id,
           loading: true,
         });
@@ -70,103 +70,103 @@ export function ProvidersProviderSettingsView({
           shouldTest,
         });
         toast.success(successMessage);
-        k(provider.id);
+        callback3(provider.id);
         return true;
       } catch (error) {
-        w({
+        callback2({
           providerID: provider.id,
           error:
             handleI18nMessage({
               i18n,
               message: error?.message,
-            }) || i18n._(U),
+            }) || i18n._(messageM_zVUp),
         });
         return false;
       } finally {
-        b({
+        callback({
           providerID: provider.id,
           loading: false,
         });
       }
     },
-    D = async ({ event, provider }) => {
+    callback6 = async ({ event, provider }) => {
       event.preventDefault();
-      let n = g[provider.id] || {},
-        r = getProvidedRequiredSettings({
+      let record3Entry = record3[provider.id] || {},
+        value = getProvidedRequiredSettings({
           provider,
-          draftSettings: n,
+          draftSettings: record3Entry,
         })[0];
-      if (r)
-        return void w({
+      if (value)
+        return void callback2({
           providerID: provider.id,
-          error: u({
+          error: _({
             id: "qz0KKG",
             values: {
               0: handleI18nText({
                 i18n,
-                text: r.label,
+                text: value.label,
               }),
             },
           }),
         });
-      let i = normalizeDraftSettings({
+      let draftSettings = normalizeDraftSettings({
         provider,
-        draftSettings: n,
+        draftSettings: record3Entry,
       });
-      Object.keys(i).length
-        ? (await C({
+      Object.keys(draftSettings).length
+        ? (await callback5({
             provider,
-            settings: i,
-            shouldTest: j({
+            settings: draftSettings,
+            shouldTest: callback4({
               provider,
-              settings: i,
+              settings: draftSettings,
             }),
-            successMessage: u({
+            successMessage: _({
               id: "seU89R",
             }),
           })) && onCompleted?.()
-        : w({
+        : callback2({
             providerID: provider.id,
-            error: u({
+            error: _({
               id: "uqMh5_",
             }),
           });
     },
-    E = async (e) => {
-      if (!c[e.id]) {
-        w({
-          providerID: e.id,
+    callback7 = async (value) => {
+      if (!record[value.id]) {
+        callback2({
+          providerID: value.id,
           error: "",
         });
         try {
-          b({
-            providerID: e.id,
+          callback({
+            providerID: value.id,
             loading: true,
           });
           await onTestSettings({
-            providerID: e.id,
+            providerID: value.id,
             settings: normalizeDraftSettings({
-              provider: e,
-              draftSettings: g[e.id] || {},
+              provider: value,
+              draftSettings: record3[value.id] || {},
             }),
           });
           toast.success(
-            u({
+            _({
               id: "7U78Tk",
             }),
           );
         } catch (error) {
-          w({
-            providerID: e.id,
+          callback2({
+            providerID: value.id,
             error:
               handleI18nMessage({
                 i18n,
                 message: error?.message,
-              }) || i18n._(U),
+              }) || i18n._(messageM_zVUp),
           });
         } finally {
-          b({
-            providerID: e.id,
+          callback({
+            providerID: value.id,
             loading: false,
           });
         }
@@ -174,77 +174,80 @@ export function ProvidersProviderSettingsView({
     };
   return (
     <div className="mt-6 space-y-3">
-      {y.map((e) => {
-        let n = g[e.id] || {},
-          i = normalizeDraftSettings({
-            provider: e,
-            draftSettings: n,
+      {items.map((item) => {
+        let draftSettings = record3[item.id] || {},
+          draftSettings2 = normalizeDraftSettings({
+            provider: item,
+            draftSettings: draftSettings,
           }),
-          { optionalSettings, requiredSettings } = splitProviderSettings(e);
+          { optionalSettings, requiredSettings } = splitProviderSettings(item);
         return (
           <ProviderSettingsCardEditButtonView
-            provider={e}
-            settings={providerSettings?.[e.id]}
-            draftSettings={n}
+            provider={item}
+            settings={providerSettings?.[item.id]}
+            draftSettings={draftSettings}
             requiredSettings={requiredSettings}
             optionalSettings={optionalSettings}
-            editing={Object.keys(n).length > 0}
-            loading={!!c[e.id]}
-            shouldTest={j({
-              provider: e,
-              settings: i,
+            editing={Object.keys(draftSettings).length > 0}
+            loading={!!record[item.id]}
+            shouldTest={callback4({
+              provider: item,
+              settings: draftSettings2,
             })}
-            error={f[e.id]}
+            error={record2[item.id]}
             showActionsMenu={showActionsMenu}
-            onSettingFieldChange={(t, n) => {
+            onSettingFieldChange={(event, value2) => {
               (({ providerID, field, value }) => {
-                w({
+                callback2({
                   providerID,
                   error: "",
                 });
-                m((r) => ({
-                  ...r,
+                setRecord3((previousRecord3) => ({
+                  ...previousRecord3,
                   [providerID]: {
-                    ...(r[providerID] || {}),
+                    ...(previousRecord3[providerID] || {}),
                     [field]: value,
                   },
                 }));
               })({
-                providerID: e.id,
-                field: t,
-                value: n,
+                providerID: item.id,
+                field: event,
+                value: value2,
               });
             }}
-            onSubmit={(t) =>
-              D({
-                event: t,
-                provider: e,
+            onSubmit={(event) =>
+              callback6({
+                event: event,
+                provider: item,
               })
             }
             onCancel={() => {
-              var t;
-              w({
-                providerID: (t = e.id),
+              var value;
+              callback2({
+                providerID: (value = item.id),
                 error: "",
               });
-              k(t);
+              callback3(value);
             }}
             onClearSettings={() => {
-              let t;
-              t = Object.fromEntries(
-                (e.settingDefinitions || []).map((e) => [e.name, ""]),
+              let value;
+              value = Object.fromEntries(
+                (item.settingDefinitions || []).map((item2) => [
+                  item2.name,
+                  "",
+                ]),
               );
-              return void C({
-                provider: e,
-                settings: t,
+              return void callback5({
+                provider: item,
+                settings: value,
                 shouldTest: false,
-                successMessage: u({
+                successMessage: _({
                   id: "KESN48",
                 }),
               });
             }}
-            onTestConnection={onTestSettings ? () => E(e) : void 0}
-            key={e.id}
+            onTestConnection={onTestSettings ? () => callback7(item) : void 0}
+            key={item.id}
           />
         );
       })}

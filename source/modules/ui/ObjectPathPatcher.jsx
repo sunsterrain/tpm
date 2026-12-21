@@ -1,37 +1,38 @@
-class t extends Error {}
+class value extends Error {}
 const patchObjectAtPath = ({ object, path, patch }) => {
-  let l;
+  let value2;
   if (!object || !path?.length || "function" != typeof patch) return false;
-  let i = path[path.length - 1],
-    r = path.slice(0, path.length - 1);
+  let pathEntry = path[path.length - 1],
+    sliced = path.slice(0, path.length - 1);
   try {
-    l = ((e, s) => {
-      let a = e;
-      for (let e = 0; e < s.length; e++) {
-        let l = s[e];
-        if (!a?.[l])
-          throw new t(
-            "Invalid path, cannot resolve: " + s.slice(0, e + 1).join("."),
+    value2 = ((value3, value4) => {
+      let value5 = value3;
+      for (let index = 0; index < value4.length; index++) {
+        let value4Entry = value4[index];
+        if (!value5?.[value4Entry])
+          throw new value(
+            "Invalid path, cannot resolve: " +
+              value4.slice(0, index + 1).join("."),
           );
-        a = a[l];
+        value5 = value5[value4Entry];
       }
-      return a;
-    })(object, r);
+      return value5;
+    })(object, sliced);
   } catch (error) {
-    if (error instanceof t) {
-      console.error(error.message, r);
-      l = null;
+    if (error instanceof value) {
+      console.error(error.message, sliced);
+      value2 = null;
     } else throw error;
   }
-  if (!l) {
-    console.error("Invalid property path at path:", r);
+  if (!value2) {
+    console.error("Invalid property path at path:", sliced);
     return false;
   }
-  let n = l[i],
-    d = patch(n) || {};
-  l[i] = {
-    ...n,
-    ...d,
+  let value2Entry = value2[pathEntry],
+    patchResult = patch(value2Entry) || {};
+  value2[pathEntry] = {
+    ...value2Entry,
+    ...patchResult,
   };
   return true;
 };

@@ -3,14 +3,14 @@ export function SettingsGearIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...l
+  ...rest
 }) {
   return (
     <svg
       className={className}
       width={width}
       height={height}
-      {...l}
+      {...rest}
       viewBox="0 0 18 18"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

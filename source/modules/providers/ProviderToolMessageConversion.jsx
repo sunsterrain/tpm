@@ -21,7 +21,7 @@ var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
 var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 let _ = ["bash_code_execution", "text_editor_code_execution"];
-let b = [
+let items = [
   "bash_code_execution_tool_result",
   "text_editor_code_execution_tool_result",
 ];
@@ -36,52 +36,52 @@ let getAnthropicCodeExecutionOriginalCall = ({ block }) =>
         : block
     : block;
 let buildClaudeFileContentUrl = ({ endpoint, fileID }) => {
-  let l =
+  let replaced =
       endpoint?.replace(/\/messages$/, "") || "https://api.anthropic.com/v1",
-    u = `${l}/files/${fileID}/content`;
-  return u.startsWith("https://api.anthropic.com/")
+    text = `${replaced}/files/${fileID}/content`;
+  return text.startsWith("https://api.anthropic.com/")
     ? resolveApiOrigin() + `/api/claude/v1/files/${fileID}/content`
-    : u;
+    : text;
 };
 import { handleContentEndpoint } from "./ProviderToolMessageConversionParts/handleContentEndpoint.jsx";
 const convertAnthropicCodeExecutionContent = ({ content }) =>
   Array.isArray(content)
-    ? content.map((o) => {
-        if (o?.type === "server_tool_use" && _.includes(o?.name))
+    ? content.map((item) => {
+        if (item?.type === "server_tool_use" && _.includes(item?.name))
           return {
             type: PROVIDER_TOOL_CALL_TYPE,
-            id: o.id,
+            id: item.id,
             name: PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION,
             input: {
-              code: ((o) => {
-                let s = o?.name,
-                  l = o?.input;
-                if ("bash_code_execution" === s) return l?.command || "";
-                if ("text_editor_code_execution" === s) {
-                  if (l?.file_text) return l.file_text;
-                  let o = l?.command || "",
-                    s = l?.path || "";
-                  return `${o} ${s}`.trim();
+              code: ((value) => {
+                let name = value?.name,
+                  input = value?.input;
+                if ("bash_code_execution" === name) return input?.command || "";
+                if ("text_editor_code_execution" === name) {
+                  if (input?.file_text) return input.file_text;
+                  let command = input?.command || "",
+                    path = input?.path || "";
+                  return `${command} ${path}`.trim();
                 }
                 return "";
-              })(o),
+              })(item),
             },
-            originalCall: o,
+            originalCall: item,
           };
-        if (b.includes(o?.type)) {
-          let s = {
-            stdout: o.content?.stdout || "",
-            stderr: o.content?.stderr || "",
+        if (items.includes(item?.type)) {
+          let options = {
+            stdout: item.content?.stdout || "",
+            stderr: item.content?.stderr || "",
           };
           return {
             type: PROVIDER_TOOL_CALL_RESULT_TYPE,
-            callID: o.tool_use_id,
+            callID: item.tool_use_id,
             name: PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION,
-            output: s,
-            originalResult: o,
+            output: options,
+            originalResult: item,
           };
         }
-        return o;
+        return item;
       })
     : content;
 let claudeMessageFields = {
@@ -89,7 +89,7 @@ let claudeMessageFields = {
   assistant: ["role", "content"],
   system: ["role", "content"],
 };
-let A = {
+let options2 = {
   text: ["type", "text", "cache_control", "citations"],
   image: ["type", "source", "cache_control"],
   document: [
@@ -150,152 +150,159 @@ let A = {
   mid_conv_system: ["type", "content", "cache_control"],
   tool_reference: ["type", "tool_name", "cache_control"],
 };
-let k = {
+let options3 = {
   base64: ["type", "media_type", "data"],
   url: ["type", "url"],
   text: ["type", "media_type", "data"],
   content: ["type", "content"],
 };
-let I = {
+let options4 = {
   direct: ["type"],
   code_execution_20250825: ["type", "tool_id"],
   code_execution_20260120: ["type", "tool_id"],
 };
-let sanitizeClaudeContentBlocks = (o = [], { role } = {}) =>
-  o
-    .map((o) =>
-      (({ block, role: l }) => {
-        var u, c;
+let sanitizeClaudeContentBlocks = (items2 = [], { role } = {}) =>
+  items2
+    .map((item) =>
+      (({ block, role: role2 }) => {
+        var cache_control, object;
         if (
-          ("assistant" === l && block?.type === "image") ||
+          ("assistant" === role2 && block?.type === "image") ||
           (block?.type === "text" &&
             "string" == typeof block.text &&
             !block.text.trim())
         )
           return null;
-        let d = A[block?.type];
-        if (!d) return null;
-        let p = Lodash.default.pickBy(
-          Lodash.default.pick(block, d),
-          (o) => null != o,
+        let options2Entry = options2[block?.type];
+        if (!options2Entry) return null;
+        let value = Lodash.default.pickBy(
+          Lodash.default.pick(block, options2Entry),
+          (value2) => null != value2,
         );
-        p.cache_control &&
-          (p.cache_control = (u = p.cache_control)
+        value.cache_control &&
+          (value.cache_control = (cache_control = value.cache_control)
             ? Lodash.default.pickBy(
-                Lodash.default.pick(u, ["type", "ttl"]),
-                (o) => null != o,
+                Lodash.default.pick(cache_control, ["type", "ttl"]),
+                (value2) => null != value2,
               )
-            : u);
-        p.source &&
-          (p.source = ((o) => {
-            if (!o || "object" != typeof o) return o;
-            let l = Lodash.default.pickBy(
-              Lodash.default.pick(o, k[o.type] || []),
-              (o) => null != o,
+            : cache_control);
+        value.source &&
+          (value.source = ((object2) => {
+            if (!object2 || "object" != typeof object2) return object2;
+            let value2 = Lodash.default.pickBy(
+              Lodash.default.pick(object2, options3[object2.type] || []),
+              (value3) => null != value3,
             );
-            Array.isArray(l.content) &&
-              (l.content = sanitizeClaudeContentBlocks(l.content));
-            return l;
-          })(p.source));
-        p.caller &&
-          (p.caller =
-            (c = p.caller) && "object" == typeof c
+            Array.isArray(value2.content) &&
+              (value2.content = sanitizeClaudeContentBlocks(value2.content));
+            return value2;
+          })(value.source));
+        value.caller &&
+          (value.caller =
+            (object = value.caller) && "object" == typeof object
               ? Lodash.default.pickBy(
-                  Lodash.default.pick(c, I[c.type] || []),
-                  (o) => null != o,
+                  Lodash.default.pick(object, options4[object.type] || []),
+                  (value2) => null != value2,
                 )
-              : c);
-        Array.isArray(p.content) &&
+              : object);
+        Array.isArray(value.content) &&
           "web_search_tool_result" !== block.type &&
-          (p.content = sanitizeClaudeContentBlocks(p.content));
-        return p;
+          (value.content = sanitizeClaudeContentBlocks(value.content));
+        return value;
       })({
-        block: o,
+        block: item,
         role,
       }),
     )
     .filter(Boolean);
 import "./ProviderToolMessageConversionParts/handleBlockCacheController.jsx";
 import { handleMessagesCacheController } from "./ProviderToolMessageConversionParts/handleMessagesCacheController.jsx";
-let D = [": OPENROUTER PROCESSING"];
-const ProviderToolMessageConversion = (o, s, l, u, c) => {
-  let d;
-  if (l.trim())
+let items3 = [": OPENROUTER PROCESSING"];
+const ProviderToolMessageConversion = (
+  props,
+  value,
+  json,
+  callback,
+  callback2,
+) => {
+  let value2;
+  if (json.trim())
     try {
-      if (D.includes(l.trim())) return;
-      if ((d = JSON.parse(l)).error) {
-        let o = "";
-        o =
-          "server_error" === d.error.type
+      if (items3.includes(json.trim())) return;
+      if ((value2 = JSON.parse(json)).error) {
+        let text = "";
+        text =
+          "server_error" === value2.error.type
             ? "Claude is currently experiencing a server error. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
-              d.error.message
+              value2.error.message
             : "Claude is currently experiencing a problem. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
-              d.error.message;
-        c(Error(o));
+              value2.error.message;
+        callback2(Error(text));
         return;
       }
-      if ("message_start" === o) {
-        let message = d.message;
-        for (let l in message) s[l] = message[l];
-      } else if ("message_delta" === o) {
-        let o = d?.delta;
-        for (let l in o) s[l] = o[l];
-        for (let o in d.usage) {
-          s.usage = s.usage || {};
-          s.usage[o] = d.usage[o];
+      if ("message_start" === props) {
+        let message = value2.message;
+        for (let key in message) value[key] = message[key];
+      } else if ("message_delta" === props) {
+        let delta = value2?.delta;
+        for (let key in delta) value[key] = delta[key];
+        for (let key in value2.usage) {
+          value.usage = value.usage || {};
+          value.usage[key] = value2.usage[key];
         }
-      } else if ("content_block_delta" === o) {
-        let o = d?.delta;
-        if (o?.type === "text_delta") {
-          if ("string" == typeof s.content) s.content += o.text;
+      } else if ("content_block_delta" === props) {
+        let delta = value2?.delta;
+        if (delta?.type === "text_delta") {
+          if ("string" == typeof value.content) value.content += delta.text;
           else {
-            let l = s.content[s.content.length - 1];
-            l.text += o.text;
+            let value3 = value.content[value.content.length - 1];
+            value3.text += delta.text;
           }
-        } else if (o?.type === "citations_delta") {
-          if ("string" == typeof s.content);
+        } else if (delta?.type === "citations_delta") {
+          if ("string" == typeof value.content);
           else {
-            let l = s.content[s.content.length - 1];
-            Array.isArray(l.citations) || (l.citations = []);
-            o.citation && l.citations.push(o.citation);
+            let value3 = value.content[value.content.length - 1];
+            Array.isArray(value3.citations) || (value3.citations = []);
+            delta.citation && value3.citations.push(delta.citation);
           }
-        } else if (o?.type === "input_json_delta") {
-          let l = s.content[s.content.length - 1];
-          l.input_json_string = l.input_json_string || "";
-          l.input_json_string += o.partial_json;
-        } else if (o?.type === "thinking_delta") {
-          let l = s.content[s.content.length - 1];
-          l.thinking += o.thinking || "";
-          l._reasoning_start || (l._reasoning_start = Date.now());
-        } else if (o?.type === "signature_delta") {
-          let l = s.content[s.content.length - 1];
-          l.signature += o.signature || "";
+        } else if (delta?.type === "input_json_delta") {
+          let value3 = value.content[value.content.length - 1];
+          value3.input_json_string = value3.input_json_string || "";
+          value3.input_json_string += delta.partial_json;
+        } else if (delta?.type === "thinking_delta") {
+          let value3 = value.content[value.content.length - 1];
+          value3.thinking += delta.thinking || "";
+          value3._reasoning_start || (value3._reasoning_start = Date.now());
+        } else if (delta?.type === "signature_delta") {
+          let value3 = value.content[value.content.length - 1];
+          value3.signature += delta.signature || "";
         }
-      } else if ("content_block_start" === o) {
-        let content_block = d.content_block;
-        s.content = s.content || [];
+      } else if ("content_block_start" === props) {
+        let content_block = value2.content_block;
+        value.content = value.content || [];
         content_block?.type === "thinking" &&
           (content_block._reasoning_start = Date.now());
         content_block &&
           "text" === content_block.type &&
           !Array.isArray(content_block.citations) &&
           (content_block.citations = []);
-        s.content.push(content_block);
-      } else if ("content_block_stop" === o) {
-        let o = s.content[s.content.length - 1];
-        if ("string" == typeof o.input_json_string)
+        value.content.push(content_block);
+      } else if ("content_block_stop" === props) {
+        let value3 = value.content[value.content.length - 1];
+        if ("string" == typeof value3.input_json_string)
           try {
-            o.input_json_string && (o.input = JSON.parse(o.input_json_string));
-            delete o.input_json_string;
+            value3.input_json_string &&
+              (value3.input = JSON.parse(value3.input_json_string));
+            delete value3.input_json_string;
           } catch (error) {
             console.error("error parsing input_json_string", error);
           }
-        o._reasoning_start &&
-          !o._reasoning_finish &&
-          (o._reasoning_finish = Date.now());
+        value3._reasoning_start &&
+          !value3._reasoning_finish &&
+          (value3._reasoning_finish = Date.now());
       }
-      u(s);
-      return s?.stop_reason;
+      callback(value);
+      return value?.stop_reason;
     } catch (error) {
       console.error("stream error", error);
     }

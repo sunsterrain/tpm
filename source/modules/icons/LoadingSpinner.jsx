@@ -1,7 +1,7 @@
 import "react/jsx-runtime";
 import { joinClassNames } from "../ChatUtilities.jsx";
 let LoadingSpinnerApi;
-export function LoadingSpinner(e) {
+export function LoadingSpinner(props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -9,8 +9,8 @@ export function LoadingSpinner(e) {
       viewBox="0 0 24 24"
       width={20}
       height={20}
-      {...e}
-      className={joinClassNames("animate-spin", e.className)}
+      {...props}
+      className={joinClassNames("animate-spin", props.className)}
     >
       <circle
         className="opacity-25"

@@ -64,7 +64,7 @@ import { LocalState } from "./LocalState.jsx";
 import "./ui/ConfirmationButton.jsx";
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let L = [
+let items = [
   "edit",
   "delete",
   "copy",
@@ -97,39 +97,39 @@ let MessageItem = React.memo(function ({
   onForkChat,
   showTimestamp,
   pinMessageToUrl,
-  onlyShowActions = L,
+  onlyShowActions = items,
   showRegenerate = false,
   changeExcludeContextStatus,
   onRegenerateMessage,
   selectMode = false,
   onToggleSelectMode,
 }) {
-  let { _: J } = useLingui(),
+  let { _: _ } = useLingui(),
     { inlineStartPlace } = TextDirectionHook(),
     { chatFeatures } = useChatRuntimeContext().serverHostConfig || {},
-    [ee, et] = React.useState(false),
-    [en, es] = React.useState(false);
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false);
   React.useEffect(() => {
-    let e;
-    if (en) {
-      e = setTimeout(() => {
-        es(false);
+    let setTimeoutResult;
+    if (flag2) {
+      setTimeoutResult = setTimeout(() => {
+        setFlag2(false);
       }, 2e3);
       return () => {
-        clearTimeout(e);
+        clearTimeout(setTimeoutResult);
       };
     }
-  }, [en]);
+  }, [flag2]);
   React.useEffect(() => {
-    if (ee) {
-      let e = setTimeout(() => {
-        et(false);
+    if (flag) {
+      let setTimeoutResult = setTimeout(() => {
+        setFlag(false);
       }, 2e3);
-      return () => clearTimeout(e);
+      return () => clearTimeout(setTimeoutResult);
     }
-  }, [ee]);
+  }, [flag]);
   if (!isChatFeatureEnabled("messageActions", chatFeatures)) return null;
-  let ea = [
+  let filtered = [
       isChatFeatureEnabled("messageActions.pin", chatFeatures) &&
       showPin &&
       onlyShowActions.includes("pin")
@@ -138,10 +138,10 @@ let MessageItem = React.memo(function ({
             onClick: () => onPin(index),
             id: "pin-message-button",
             label: pinned
-              ? J({
+              ? _({
                   id: "nWMRxa",
                 })
-              : J({
+              : _({
                   id: "qVkGWK",
                 }),
           }
@@ -152,8 +152,8 @@ let MessageItem = React.memo(function ({
         ? {
             Icon: TrashIcon,
             id: "delete-message-button",
-            onClick: (e) => {
-              if (en)
+            onClick: (event) => {
+              if (flag2)
                 message.uuid
                   ? onDelete(message.uuid)
                   : console.error(
@@ -161,18 +161,18 @@ let MessageItem = React.memo(function ({
                       message,
                     );
               else {
-                e.stopPropagation();
-                es(true);
+                event.stopPropagation();
+                setFlag2(true);
               }
             },
-            label: en
-              ? J({
+            label: flag2
+              ? _({
                   id: "Aqw8Kb",
                 })
-              : J({
+              : _({
                   id: "cnGeoo",
                 }),
-            className: en && "!bg-red-500 text-white",
+            className: flag2 && "!bg-red-500 text-white",
           }
         : null,
       isChatFeatureEnabled("messageActions.show-raw", chatFeatures) &&
@@ -183,10 +183,10 @@ let MessageItem = React.memo(function ({
             onClick: () => setShowRaw(!showRaw),
             id: "show-raw-message-button",
             label: showRaw
-              ? J({
+              ? _({
                   id: "2PtsU5",
                 })
-              : J({
+              : _({
                   id: "rlNC9x",
                 }),
           }
@@ -198,7 +198,7 @@ let MessageItem = React.memo(function ({
             Icon: PlayIcon,
             onClick: () => onPlay(index),
             id: "play-message-button",
-            label: J({
+            label: _({
               id: "T91vKp",
             }),
           }
@@ -210,7 +210,7 @@ let MessageItem = React.memo(function ({
             Icon: BranchSplitIcon,
             onClick: () => onForkChat(index),
             id: "fork-chat-message-button",
-            label: J({
+            label: _({
               id: "uNHU5d",
             }),
           }
@@ -222,32 +222,32 @@ let MessageItem = React.memo(function ({
             Icon: ClipboardCheckIcon,
             id: "copy-with-formatting-button",
             onClick: () => {
-              let e = "";
+              let list = "";
               document
                 .querySelectorAll(
-                  `[data-element-id='ai-response'][data-message-uuid='${message.uuid}'] > *:not(${["thinking-block", "citations-block", "additional-actions-of-response-container"].map((e) => `[data-element-id='${e}']`).join(",")})`,
+                  `[data-element-id='ai-response'][data-message-uuid='${message.uuid}'] > *:not(${["thinking-block", "citations-block", "additional-actions-of-response-container"].map((item) => `[data-element-id='${item}']`).join(",")})`,
                 )
-                .forEach((t) => {
-                  e += t.outerHTML;
+                .forEach((item) => {
+                  list += item.outerHTML;
                 });
-              let t = new Blob([e], {
+              let blob = new Blob([list], {
                   type: "text/html",
                 }),
-                n = new Blob([textContent], {
+                blob2 = new Blob([textContent], {
                   type: "text/plain",
                 });
               navigator.clipboard.write([
                 new ClipboardItem({
-                  ...(e.length
+                  ...(list.length
                     ? {
-                        "text/html": t,
+                        "text/html": blob,
                       }
                     : {}),
-                  "text/plain": n,
+                  "text/plain": blob2,
                 }),
               ]);
             },
-            label: J({
+            label: _({
               id: "6SPXYg",
             }),
           }
@@ -263,17 +263,17 @@ let MessageItem = React.memo(function ({
                 exclude: !message.contextClearedAt,
               }),
             label: message.contextClearedAt
-              ? J({
+              ? _({
                   id: "8W_ZNi",
                 })
-              : J({
+              : _({
                   id: "9q4vMl",
                 }),
             tooltip: message.contextClearedAt
-              ? J({
+              ? _({
                   id: "G9scfG",
                 })
-              : J({
+              : _({
                   id: "ljqaqs",
                 }),
           }
@@ -284,16 +284,16 @@ let MessageItem = React.memo(function ({
             id: "toggle-select-mode-button",
             onClick: () => onToggleSelectMode(message.uuid),
             label: selectMode
-              ? J({
+              ? _({
                   id: "fA6s7G",
                 })
-              : J({
+              : _({
                   id: "XZ1uwK",
                 }),
           }
         : null,
     ].filter(Boolean),
-    ei =
+    formatLocalizedDateResult =
       showTimestamp && message.createdAt
         ? formatLocalizedDate(
             new Date(message.createdAt),
@@ -308,10 +308,10 @@ let MessageItem = React.memo(function ({
           )
         : null;
   return renderResponseTimestampButton({
-    J,
+    J: _,
     showTimestamp,
     message,
-    ei,
+    ei: formatLocalizedDateResult,
     el,
     pinMessageToUrl,
     chatFeatures,
@@ -323,10 +323,10 @@ let MessageItem = React.memo(function ({
     onEditMessage,
     index,
     showCopy,
-    ee,
+    ee: flag,
     textContent,
-    et,
-    ea,
+    et: setFlag,
+    ea: filtered,
     inlineStartPlace,
   });
 });
@@ -355,59 +355,62 @@ var MemoryCommandRuntimeSection5 = MemoryCommandRuntimeSection5Import;
 import "./MessageContentParts/ToolUseDetailsButtonView.jsx";
 import "./MessageContentParts/UserMessageView.jsx";
 import "./MessageContentParts/WebsearchCallsBlockView.jsx";
-function joinClassNames(...e) {
-  return e.filter(Boolean).join(" ");
+function joinClassNames(...args) {
+  return args.filter(Boolean).join(" ");
 }
 import "./MessageContentParts/WebsearchSourcesButtonView.jsx";
 let createPrefixedUrlKey = ({ prefix, url }) =>
   url && "string" == typeof url ? `${prefix}_${md5Hash(url)}` : null;
-let getToolCalls = (e) => {
-  let t = Array.isArray(e?.tool_calls) ? e.tool_calls.filter(Boolean) : [];
-  return t.length > 0
-    ? t
-    : e?.function_call
+let getToolCalls = (value) => {
+  let list = Array.isArray(value?.tool_calls)
+    ? value.tool_calls.filter(Boolean)
+    : [];
+  return list.length > 0
+    ? list
+    : value?.function_call
       ? [
           {
-            function: e.function_call,
+            function: value.function_call,
           },
         ]
       : [];
 };
-let hasTextContent = (e) => {
-  let t = e?.content;
-  return "string" == typeof t
-    ? !!t.trim()
-    : !!Array.isArray(t) &&
-        t.some((e) => e?.type === "text" && !!e.text?.trim());
+let hasTextContent = (value) => {
+  let content = value?.content;
+  return "string" == typeof content
+    ? !!content.trim()
+    : !!Array.isArray(content) &&
+        content.some((item) => item?.type === "text" && !!item.text?.trim());
 };
-let hasReasoningContent = (e) =>
-  !!e?.reasoning_content ||
-  (!!Array.isArray(e?.content) &&
-    e.content.some((e) => "thinking" === e.type && e.thinking));
-let getTruncationReason = (e) =>
-  e?.finish === "model_context_window_exceeded"
+let hasReasoningContent = (value) =>
+  !!value?.reasoning_content ||
+  (!!Array.isArray(value?.content) &&
+    value.content.some((item) => "thinking" === item.type && item.thinking));
+let getTruncationReason = (value) =>
+  value?.finish === "model_context_window_exceeded"
     ? "context-window"
-    : e?.finish !== "length"
+    : value?.finish !== "length"
       ? null
-      : hasVisibleContent(e) ||
-          hasProviderToolCalls(e) ||
-          getToolCalls(e).length > 0
+      : hasVisibleContent(value) ||
+          hasProviderToolCalls(value) ||
+          getToolCalls(value).length > 0
         ? "answer"
-        : e?.reasoning_content ||
-            (Array.isArray(e?.content) &&
-              e.content.some(
-                (e) =>
-                  e?.type === "thinking" || e?.type === "redacted_thinking",
+        : value?.reasoning_content ||
+            (Array.isArray(value?.content) &&
+              value.content.some(
+                (item) =>
+                  item?.type === "thinking" ||
+                  item?.type === "redacted_thinking",
               ))
           ? "thinking"
           : "no-answer";
-let isMessageIncomplete = (e) =>
-  "incomplete" === e.finish || !!getTruncationReason(e);
-let hasVisibleContent = (e) =>
-  !!hasTextContent(e) ||
-  (Array.isArray(e.content) &&
-    e.content.some(
-      (e) =>
+let isMessageIncomplete = (value) =>
+  "incomplete" === value.finish || !!getTruncationReason(value);
+let hasVisibleContent = (value) =>
+  !!hasTextContent(value) ||
+  (Array.isArray(value.content) &&
+    value.content.some(
+      (item) =>
         ![
           "text",
           "thinking",
@@ -420,9 +423,9 @@ let hasVisibleContent = (e) =>
           "text_editor_code_execution_tool_result",
           "bash_code_execution_tool_result",
           "redacted_thinking",
-        ].includes(e.type),
+        ].includes(item.type),
     ));
-let ev = ({ activityGroup, startedAt, finishedAt }) => {
+let callback = ({ activityGroup, startedAt, finishedAt }) => {
   if (
     Number.isFinite(startedAt) &&
     Number.isFinite(finishedAt) &&
@@ -438,120 +441,127 @@ let ev = ({ activityGroup, startedAt, finishedAt }) => {
     );
   }
 };
-let ew = (e, t) => {
-  if (!e.currentActivityGroup) {
-    let n = {
+let callback2 = (value, value2) => {
+  if (!value.currentActivityGroup) {
+    let options = {
       kind: "activity-group",
       active: false,
-      id: `activity-${e.activityGroupAnchor}`,
-      index: t.index,
+      id: `activity-${value.activityGroupAnchor}`,
+      index: value2.index,
       startedAt: void 0,
       finishedAt: void 0,
       parts: [],
     };
-    e.currentActivityGroup = n;
-    e.displayPlan.push(n);
+    value.currentActivityGroup = options;
+    value.displayPlan.push(options);
   }
-  let currentActivityGroup = e.currentActivityGroup,
-    { message } = t;
+  let currentActivityGroup = value.currentActivityGroup,
+    { message } = value2;
   ("tool" === message.role || "function" === message.role) &&
-    ev({
+    callback({
       activityGroup: currentActivityGroup,
       ...message.toolExecution,
     });
-  "provider-tools" === t.renderOnly &&
-    ev({
+  "provider-tools" === value2.renderOnly &&
+    callback({
       activityGroup: currentActivityGroup,
       ...message.providerToolTiming,
     });
   if (
-    "thinking" === t.renderOnly &&
+    "thinking" === value2.renderOnly &&
     (message.reasoning_content &&
-      ev({
+      callback({
         activityGroup: currentActivityGroup,
         startedAt: message._reasoning_start,
         finishedAt: message._reasoning_finish,
       }),
     Array.isArray(message.content))
   )
-    for (let e of message.content)
-      "thinking" === e.type &&
-        e.thinking &&
-        ev({
+    for (let item of message.content)
+      "thinking" === item.type &&
+        item.thinking &&
+        callback({
           activityGroup: currentActivityGroup,
-          startedAt: e._reasoning_start,
-          finishedAt: e._reasoning_finish,
+          startedAt: item._reasoning_start,
+          finishedAt: item._reasoning_finish,
         });
-  currentActivityGroup.parts.push(t);
+  currentActivityGroup.parts.push(value2);
 };
-let ek = (e, t) => {
-  e.currentActivityGroup = null;
-  e.displayPlan.push({
-    ...t,
+let callback3 = (value, value2) => {
+  value.currentActivityGroup = null;
+  value.displayPlan.push({
+    ...value2,
     kind: "message",
     renderOnly: "content",
   });
-  e.activityGroupAnchor += ":content";
+  value.activityGroupAnchor += ":content";
 };
-let eN = (e, t) => {
-  let { message } = t,
-    s = t.streaming ? "assistant" : message.role,
-    a = ["clear-context", "tm_context_summary", "tm_multi_responses"].includes(
-      message.type,
-    ),
-    i = ["assistant", "tool", "function"].includes(s);
-  if (a || !i) {
-    e.currentActivityGroup = null;
-    e.displayPlan.push({
-      ...t,
+let callback4 = (value, value2) => {
+  let { message } = value2,
+    text = value2.streaming ? "assistant" : message.role,
+    value3 = [
+      "clear-context",
+      "tm_context_summary",
+      "tm_multi_responses",
+    ].includes(message.type),
+    value4 = ["assistant", "tool", "function"].includes(text);
+  if (value3 || !value4) {
+    value.currentActivityGroup = null;
+    value.displayPlan.push({
+      ...value2,
       kind: "message",
     });
     return;
   }
-  if ("tool" === s || "function" === s) return void ew(e, t);
-  let l = hasReasoningContent(message),
-    r = getToolCalls(message).length > 0,
-    o = hasProviderToolCalls(message),
-    d = hasVisibleContent(message) || (!l && !r && !o);
-  l &&
-    ew(e, {
-      ...t,
+  if ("tool" === text || "function" === text)
+    return void callback2(value, value2);
+  let hasReasoningContentResult = hasReasoningContent(message),
+    matches = getToolCalls(message).length > 0,
+    hasProviderToolCallsResult = hasProviderToolCalls(message),
+    hasVisibleContentResult =
+      hasVisibleContent(message) ||
+      (!hasReasoningContentResult && !matches && !hasProviderToolCallsResult);
+  hasReasoningContentResult &&
+    callback2(value, {
+      ...value2,
       renderOnly: "thinking",
     });
-  o &&
-    ew(e, {
-      ...t,
+  hasProviderToolCallsResult &&
+    callback2(value, {
+      ...value2,
       renderOnly: "provider-tools",
     });
-  d && ek(e, t);
-  r &&
-    ew(e, {
-      ...t,
+  hasVisibleContentResult && callback3(value, value2);
+  matches &&
+    callback2(value, {
+      ...value2,
       renderOnly: "tools",
     });
-  !d && isMessageIncomplete(message) && ek(e, t);
+  !hasVisibleContentResult &&
+    isMessageIncomplete(message) &&
+    callback3(value, value2);
 };
 const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
   if (!loading) return displayPlan;
-  let s = displayPlan.at(-1),
-    a = s?.kind === "activity-group",
-    i = a ? s.parts.at(-1) : s;
-  if (i?.message.type === "tm_multi_responses") return displayPlan;
-  let l = (i?.index ?? -1) + 1,
-    r = i ? `message-${i.index}` : "new",
-    o = i?.message.uuid || r,
-    d = {
+  let entry = displayPlan.at(-1),
+    matches = entry?.kind === "activity-group",
+    value = matches ? entry.parts.at(-1) : entry;
+  if (value?.message.type === "tm_multi_responses") return displayPlan;
+  let amount = (value?.index ?? -1) + 1,
+    text = value ? `message-${value.index}` : "new",
+    uuid = value?.message.uuid || text,
+    value2 = {
       displayPlan: [...displayPlan],
       currentActivityGroup: null,
-      activityGroupAnchor: o,
+      activityGroupAnchor: uuid,
     };
-  if (a) {
-    let e = {
-      ...s,
-      parts: [...s.parts],
+  if (matches) {
+    let options = {
+      ...entry,
+      parts: [...entry.parts],
     };
-    d.displayPlan[d.displayPlan.length - 1] = e;
-    d.currentActivityGroup = e;
+    value2.displayPlan[value2.displayPlan.length - 1] = options;
+    value2.currentActivityGroup = options;
   }
   deltaMessage &&
     (hasVisibleContent(deltaMessage) ||
@@ -559,55 +569,55 @@ const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
       hasReasoningContent(deltaMessage) ||
       hasProviderToolCalls(deltaMessage) ||
       getToolCalls(deltaMessage).length > 0) &&
-    eN(d, {
+    callback4(value2, {
       message: deltaMessage,
-      index: l,
+      index: amount,
       streaming: true,
     });
-  let currentActivityGroup = d.currentActivityGroup,
-    u = d.displayPlan.length > displayPlan.length,
-    m = s?.kind === "message" && "content" === s.renderOnly;
+  let currentActivityGroup = value2.currentActivityGroup,
+    matches2 = value2.displayPlan.length > displayPlan.length,
+    matches3 = entry?.kind === "message" && "content" === entry.renderOnly;
   if (currentActivityGroup) {
     currentActivityGroup.active = true;
     currentActivityGroup.finishedAt = void 0;
   } else
-    u ||
-      m ||
-      d.displayPlan.push({
+    matches2 ||
+      matches3 ||
+      value2.displayPlan.push({
         kind: "activity-group",
-        id: `activity-${o}`,
-        index: l,
+        id: `activity-${uuid}`,
+        index: amount,
         parts: [],
         active: true,
       });
-  return d.displayPlan;
+  return value2.displayPlan;
 };
 const MessageContent__ = ({ messages }) => {
-  let t = {
+  let value = {
     displayPlan: [],
     currentActivityGroup: null,
   };
-  messages.forEach((n, s) => {
-    let a = s - 1,
-      i = messages[a],
-      l = s > 0 ? `message-${a}` : "new";
-    t.activityGroupAnchor = i?.uuid || l;
-    eN(t, {
-      message: n,
-      index: s,
+  messages.forEach((message, index) => {
+    let amount = index - 1,
+      message2 = messages[amount],
+      text = index > 0 ? `message-${amount}` : "new";
+    value.activityGroupAnchor = message2?.uuid || text;
+    callback4(value, {
+      message: message,
+      index: index,
     });
   });
-  return t.displayPlan;
+  return value.displayPlan;
 };
-let e_ = /^[ \t]*(`{3,}|~{3,})(.*)$/;
-let eA = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
-let eC = /(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
-let eO = /\\\[(\s*[\s\S]*?)\\\]/g;
-let eS = /\\\((\s*[\s\S]*?)\\\)/g;
-function eT(e) {
-  return e
-    .replace(eO, (e, t) => "$$" + t + "$$")
-    .replace(eS, (e, t) => "$$" + t + "$$");
+let value5 = /^[ \t]*(`{3,}|~{3,})(.*)$/;
+let value6 = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
+let value7 = /(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
+let value8 = /\\\[(\s*[\s\S]*?)\\\]/g;
+let value9 = /\\\((\s*[\s\S]*?)\\\)/g;
+function callback5(text) {
+  return text
+    .replace(value8, (value, value2) => "$$" + value2 + "$$")
+    .replace(value9, (value, value2) => "$$" + value2 + "$$");
 }
 import "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
 function MessageContentView() {
@@ -624,85 +634,87 @@ function MessageContentView() {
   );
 }
 let usePluginOAuthTokens = LocalState("usePluginOAuthTokens");
-let ez = {
+let messageLkE00_ = {
   id: "lkE00_",
 };
 import "./MessageContentParts/PluginOauthDisconnectButtonView.jsx";
-function joinClassNames2(...e) {
-  return e.filter(Boolean).join(" ");
+function joinClassNames2(...args) {
+  return args.filter(Boolean).join(" ");
 }
-function wrapJsonInCodeFence(e) {
-  let t = e || "";
+function wrapJsonInCodeFence(value) {
+  let json = value || "";
   try {
-    let e = JSON.parse(t);
-    ("object" == typeof e || Array.isArray(e)) &&
-      (t = `\`\`\`json
-${t}
+    let parsed = JSON.parse(json);
+    ("object" == typeof parsed || Array.isArray(parsed)) &&
+      (json = `\`\`\`json
+${json}
 \`\`\``);
   } catch (error) {}
-  return (function (e) {
-    let t = [],
-      n = e.split(/(?<=\n)/),
-      s = "",
-      a = null,
-      i = (e) => {
-        s &&
-          t.push({
-            text: s,
-            isCode: e,
+  return (function (text) {
+    let items2 = [],
+      parts = text.split(/(?<=\n)/),
+      text2 = "",
+      value2 = null,
+      callback6 = (value3) => {
+        text2 &&
+          items2.push({
+            text: text2,
+            isCode: value3,
           });
-        s = "";
+        text2 = "";
       };
-    for (let e of n) {
-      if (a) {
-        s += e;
+    for (let part of parts) {
+      if (value2) {
+        text2 += part;
         if (
           (function ({ line, openFence }) {
-            let n = line.replace(/\r?\n$/, "").match(eA);
-            if (!n) return false;
-            let [, s] = n;
-            return s[0] === openFence.char && s.length >= openFence.length;
+            let match = line.replace(/\r?\n$/, "").match(value6);
+            if (!match) return false;
+            let [, list] = match;
+            return (
+              list[0] === openFence.char && list.length >= openFence.length
+            );
           })({
-            line: e,
-            openFence: a,
+            line: part,
+            openFence: value2,
           })
         ) {
-          i(true);
-          a = null;
+          callback6(true);
+          value2 = null;
         }
         continue;
       }
-      let t = (function (e) {
-        let t = e.replace(/\r?\n$/, "").match(e_);
-        if (!t) return null;
-        let [, n, s] = t;
-        return "`" === n[0] && s.includes("`")
+      let value3 = (function (text3) {
+        let match = text3.replace(/\r?\n$/, "").match(value5);
+        if (!match) return null;
+        let [, list, value4] = match;
+        return "`" === list[0] && value4.includes("`")
           ? null
           : {
-              char: n[0],
-              length: n.length,
+              char: list[0],
+              length: list.length,
             };
-      })(e);
-      if (t) {
-        i(false);
-        a = t;
+      })(part);
+      if (value3) {
+        callback6(false);
+        value2 = value3;
       }
-      s += e;
+      text2 += part;
     }
-    i(null !== a);
-    return t;
-  })(t || "")
-    .map((e) => {
-      if (e.isCode) return e.text;
-      var text = e.text;
-      let n = "",
-        s = 0;
-      for (let e of text.matchAll(eC)) {
-        n += eT(text.slice(s, e.index));
-        n += e[0];
-        s = e.index + e[0].length;
+    callback6(null !== value2);
+    return items2;
+  })(json || "")
+    .map((item) => {
+      if (item.isCode) return item.text;
+      var text = item.text;
+      let text2 = "",
+        number = 0;
+      for (let item2 of text.matchAll(value7)) {
+        text2 += callback5(text.slice(number, item2.index));
+        text2 += item2[0];
+        number = item2.index + item2[0].length;
       }
-      return n + eT(text.slice(s));
+      return text2 + callback5(text.slice(number));
     })
     .join("");
 }
@@ -713,7 +725,7 @@ export {
   MemoryCommandRuntimeSection5,
   joinClassNames,
   usePluginOAuthTokens,
-  ez,
+  messageLkE00_,
   isMessageIncomplete as eb,
   getTruncationReason,
   createPrefixedUrlKey,

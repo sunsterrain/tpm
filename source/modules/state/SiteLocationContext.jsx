@@ -2,28 +2,31 @@ import "react/jsx-runtime";
 import * as React from "react";
 import PublicSiteRouting from "../i18n/PublicSiteRouting.jsx";
 import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.jsx";
-let i = (0, React.createContext)(null),
-  useSiteLocale = () => React.useContext(i);
+let value2 = (0, React.createContext)(null),
+  useSiteLocale = () => React.useContext(value2);
 function SiteLocationProvider({ children, value }) {
-  return <i.Provider value={value || null}>{children}</i.Provider>;
+  return <value2.Provider value={value || null}>{children}</value2.Provider>;
 }
-const buildLocalizedUrl = (e, t) => {
+const buildLocalizedUrl = (url, value) => {
   let { origin, pathname, search, hash } = new URL(
-    e,
+    url,
     PublicSiteRouting.FIRST_PARTY_URL,
   );
   return (
     origin +
-    (0, SiteLocaleAndPathUtilities.getLocalizedPath)(pathname, t) +
+    (0, SiteLocaleAndPathUtilities.getLocalizedPath)(pathname, value) +
     search +
     hash
   );
 };
 const useLocalizedPath = () => {
-  let e = useSiteLocale();
+  let siteLocale = useSiteLocale();
   return React.useCallback(
-    (t) => (e ? (0, SiteLocaleAndPathUtilities.getLocalizedPath)(t, e) : t),
-    [e],
+    (value) =>
+      siteLocale
+        ? (0, SiteLocaleAndPathUtilities.getLocalizedPath)(value, siteLocale)
+        : value,
+    [siteLocale],
   );
 };
 export {

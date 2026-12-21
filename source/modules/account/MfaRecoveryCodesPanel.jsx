@@ -22,6 +22,10 @@ import { MfaCodeForm } from "./MfaVerificationForm.jsx";
 import { MfaProofCancelButtonView } from "./MfaProofForm.jsx";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { PlainColumn } from "../components/layout/Column.jsx";
+import { MfaRecoveryCodesList } from "../components/layout/MfaRecoveryCodesList.jsx";
+import { MfaRecoveryCodeItem } from "../components/layout/MfaRecoveryCodeItem.jsx";
+import { MfaSetupKey } from "../components/text/MfaSetupKey.jsx";
 function MfaRecoveryCodesPanel({
   codes,
   entryName,
@@ -29,30 +33,30 @@ function MfaRecoveryCodesPanel({
   finishing = false,
   inDialog = false,
 }) {
-  let { _: f } = useLingui(),
-    p = formatRecoveryCodesText({
+  let { _: _ } = useLingui(),
+    formatRecoveryCodesTextResult = formatRecoveryCodesText({
       entryName,
       codes,
     }),
-    b = async () => {
+    handleClick = async () => {
       try {
-        await navigator.clipboard.writeText(p);
+        await navigator.clipboard.writeText(formatRecoveryCodesTextResult);
         toast.success(
-          f({
+          _({
             id: "4bDV-F",
           }),
         );
       } catch (error) {
         console.error(error);
         toast.error(
-          f({
+          _({
             id: "O7fbjc",
           }),
         );
       }
     };
   return (
-    <div data-element-id="mfa-recovery-codes-panel" className="flex flex-col">
+    <PlainColumn data-element-id="mfa-recovery-codes-panel">
       <div className="space-y-0.5 mb-5">
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="LFV6Vh" />
@@ -61,24 +65,17 @@ function MfaRecoveryCodesPanel({
           <Trans id="Atj50G" />
         </p>
       </div>
-      <ol
-        data-element-id="mfa-recovery-codes-list"
-        aria-label={f({
+      <MfaRecoveryCodesList
+        aria-label={_({
           id: "x5rgeJ",
         })}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 rounded-xl bg-slate-50 dark:bg-white/5 p-4 font-mono text-sm text-slate-900 dark:text-white"
       >
-        {codes.map((e) => (
-          <li
-            data-element-id="mfa-recovery-code-item"
-            data-element-key={e}
-            className="break-all"
-            key={e}
-          >
-            {e}
-          </li>
+        {codes.map((code) => (
+          <MfaRecoveryCodeItem data-element-key={code} key={code}>
+            {code}
+          </MfaRecoveryCodeItem>
         ))}
-      </ol>
+      </MfaRecoveryCodesList>
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex gap-2">
           <ThemedButton
@@ -86,24 +83,24 @@ function MfaRecoveryCodesPanel({
             theme="light-slate"
             className="grow sm:grow-0"
             onClick={() => {
-              let e = new Blob([p], {
+              let blob = new Blob([formatRecoveryCodesTextResult], {
                   type: "text/plain",
                 }),
-                t = URL.createObjectURL(e),
-                s = document.createElement("a");
-              s.href = t;
-              let a = (entryName || "")
+                objectUrl = URL.createObjectURL(blob),
+                element = document.createElement("a");
+              element.href = objectUrl;
+              let replaced = (entryName || "")
                 .replace(/^TypingMind \((.*)\)$/, "$1")
                 .toLowerCase()
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-|-$/g, "");
-              s.download = a
-                ? `typingmind-${a}-recovery-codes.txt`
+              element.download = replaced
+                ? `typingmind-${replaced}-recovery-codes.txt`
                 : "typingmind-recovery-codes.txt";
-              document.body.appendChild(s);
-              s.click();
-              s.remove();
-              URL.revokeObjectURL(t);
+              document.body.appendChild(element);
+              element.click();
+              element.remove();
+              URL.revokeObjectURL(objectUrl);
             }}
           >
             <DownloadIcon className="h-4 w-4 shrink-0" />
@@ -113,7 +110,7 @@ function MfaRecoveryCodesPanel({
             data-element-id="mfa-recovery-codes-copy-button"
             theme="light-slate"
             className="grow sm:grow-0"
-            onClick={b}
+            onClick={handleClick}
           >
             <ClipboardIcon className="h-4 w-4 shrink-0" />
             <Trans id="he3ygx" />
@@ -129,7 +126,7 @@ function MfaRecoveryCodesPanel({
           <Trans id="fPORJ6" />
         </ThemedButton>
       </div>
-    </div>
+    </PlainColumn>
   );
 }
 function MfaRecoveryCodesSetupPanel({
@@ -141,168 +138,168 @@ function MfaRecoveryCodesSetupPanel({
   needsProof = false,
   canUsePasskeyProof = false,
 }) {
-  var k;
-  let { _: N } = useLingui(),
-    [C, O] = React.useState(needsProof ? "proof" : "scan"),
+  var text;
+  let { _: _ } = useLingui(),
+    [state, setState] = React.useState(needsProof ? "proof" : "scan"),
     [loading, setLoading] = React.useState(false),
     [error, setError] = React.useState(null),
-    [E, R] = React.useState(null),
-    [T, I] = React.useState(null),
-    [P, B] = React.useState(!needsProof),
-    [H, M] = React.useState(null),
-    [D, U] = React.useState(false),
+    [state2, setState2] = React.useState(null),
+    [src, setSrc] = React.useState(null),
+    [state3, setState3] = React.useState(!needsProof),
+    [state4, setState4] = React.useState(null),
+    [flag, setFlag] = React.useState(false),
     [error2, setError2] = React.useState(null),
-    [G, q] = React.useState(false),
-    [F, K] = React.useState(false),
-    Z = async (e) => {
-      if (needsProof && !e) {
-        O("proof");
+    [flag2, setFlag2] = React.useState(false),
+    [flag3, setFlag3] = React.useState(false),
+    callback = async (value) => {
+      if (needsProof && !value) {
+        setState("proof");
         setError(null);
         return;
       }
-      B(true);
-      M(null);
+      setState3(true);
+      setState4(null);
       setError2(null);
-      q(false);
-      I(null);
-      K(false);
-      let { ok: t, json } = await handlePathBody({
+      setFlag2(false);
+      setSrc(null);
+      setFlag3(false);
+      let { ok: ok, json } = await handlePathBody({
         path: "/totp/setup",
-        body: e || void 0,
+        body: value || void 0,
       });
-      return t
-        ? (R(json), O("scan"), B(false), true)
-        : (e
+      return ok
+        ? (setState2(json), setState("scan"), setState3(false), true)
+        : (value
             ? setError(
                 getMfaErrorMessage({
                   json,
-                  method: e.method,
+                  method: value.method,
                 }),
               )
             : json?.error === "code_required"
-              ? O("proof")
-              : M(
+              ? setState("proof")
+              : setState4(
                   getMfaErrorMessage({
                     json,
                   }),
                 ),
-          B(false),
+          setState3(false),
           false);
     },
-    V = async (e) => {
+    handleSubmit = async (value) => {
       setLoading(true);
       setError(null);
-      await Z(e);
+      await callback(value);
       setLoading(false);
     };
   MountEffectHook(() => {
-    needsProof || Z();
+    needsProof || callback();
   });
   React.useEffect(() => {
-    if (!E?.otpauthURL) return;
-    let t = false;
+    if (!state2?.otpauthURL) return;
+    let flag4 = false;
     import("qrcode")
-      .then(({ default: e }) =>
-        e.toDataURL(E.otpauthURL, {
+      .then(({ default: default2 }) =>
+        default2.toDataURL(state2.otpauthURL, {
           errorCorrectionLevel: "M",
           margin: 2,
           width: 320,
         }),
       )
-      .then((e) => {
-        t || I(e);
+      .then((result) => {
+        flag4 || setSrc(result);
       })
-      .catch((e) => {
-        console.error(e);
-        t || K(true);
+      .catch((error3) => {
+        console.error(error3);
+        flag4 || setFlag3(true);
       });
     return () => {
-      t = true;
+      flag4 = true;
     };
-  }, [E?.otpauthURL]);
-  let Q = (e) => {
-      U(e);
-      onConfirmingChange?.(e);
+  }, [state2?.otpauthURL]);
+  let callback2 = (flag4) => {
+      setFlag(flag4);
+      onConfirmingChange?.(flag4);
     },
-    $ = async ({ code: code2 }) => {
-      Q(true);
+    handleSubmit2 = async ({ code: code2 }) => {
+      callback2(true);
       setError2(null);
-      let { ok: t, json } = await handlePathBody({
+      let { ok: ok, json } = await handlePathBody({
         path: "/totp/confirm",
         body: {
           code: code2,
         },
       });
-      if (!t) {
+      if (!ok) {
         setError2(
           getMfaErrorMessage({
             json,
             method: "totp",
           }),
         );
-        q(json?.error === "setup_expired");
-        Q(false);
+        setFlag2(json?.error === "setup_expired");
+        callback2(false);
         return;
       }
       onConfirmed({
         recoveryCodes: json.recoveryCodes || null,
-        entryName: (function (e) {
+        entryName: (function (url) {
           try {
             return (
               decodeURIComponent(
-                new URL(e).pathname
+                new URL(url).pathname
                   .replace(/^\/+totp\//, "")
                   .replace(/^\//, ""),
               ).split(":")[0] || null
             );
-          } catch (e) {
+          } catch (error3) {
             return null;
           }
-        })(E.otpauthURL),
+        })(state2.otpauthURL),
       });
     },
-    J = async () => {
+    handleClick = async () => {
       try {
-        await navigator.clipboard.writeText(E.secret);
+        await navigator.clipboard.writeText(state2.secret);
         toast.success(
-          N({
+          _({
             id: "D7ndAq",
           }),
         );
-      } catch (e) {
-        console.error(e);
+      } catch (error3) {
+        console.error(error3);
         toast.error(
-          N({
+          _({
             id: "jmfGSu",
           }),
         );
       }
     };
   return (
-    <div data-element-id="mfa-setup-panel" className="flex flex-col">
+    <PlainColumn data-element-id="mfa-setup-panel">
       <div className="space-y-0.5 mb-5">
         <DialogSectionHeading inDialog={inDialog}>
           {isSecondFactor ? <Trans id="ULm7Fz" /> : <Trans id="gHXLSB" />}
         </DialogSectionHeading>
         <p className={MUTED_TEXT_CLASS}>
-          {"proof" === C ? <Trans id="bQXkWP" /> : <Trans id="T2RepC" />}
+          {"proof" === state ? <Trans id="bQXkWP" /> : <Trans id="T2RepC" />}
         </p>
       </div>
-      {"proof" === C ? (
+      {"proof" === state ? (
         <MfaProofCancelButtonView
           data-element-id="mfa-setup-proof-form"
-          submitLabel={N({
+          submitLabel={_({
             id: "xGVfLh",
           })}
           hasAuthenticator={false}
           canUsePasskey={canUsePasskeyProof}
-          onSubmit={V}
+          onSubmit={handleSubmit}
           onCancel={onCancel}
           loading={loading}
           error={error}
         />
       ) : null}
-      {"proof" === C ? null : H ? (
+      {"proof" === state ? null : state4 ? (
         <div
           role="alert"
           className={joinClassNames(
@@ -312,13 +309,13 @@ function MfaRecoveryCodesSetupPanel({
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="min-w-0 flex-1">
-            <div>{H}</div>
+            <div>{state4}</div>
             <div className="mt-2 flex gap-2">
               <ThemedButton
                 data-element-id="mfa-setup-retry-button"
                 size="compact"
                 theme="light-slate"
-                onClick={() => Z()}
+                onClick={() => callback()}
               >
                 <Trans id="KDw4GX" />
               </ThemedButton>
@@ -337,15 +334,15 @@ function MfaRecoveryCodesSetupPanel({
         <ReactJsxRuntime.Fragment>
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start sm:gap-5">
             <div className="flex h-40 w-40 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10">
-              {T && !P ? (
+              {src && !state3 ? (
                 <img
-                  src={T}
-                  alt={N({
+                  src={src}
+                  alt={_({
                     id: "fx_ldP",
                   })}
                   className="h-full w-full"
                 />
-              ) : F ? (
+              ) : flag3 ? (
                 <p className="px-2 text-center text-xs text-slate-600">
                   <Trans id="BO_nbg" />
                 </p>
@@ -362,25 +359,22 @@ function MfaRecoveryCodesSetupPanel({
                   <Trans id="SaiVRo" />
                 </p>
                 <div className="mt-1.5 flex items-center gap-2 rounded-xl bg-slate-100 py-1 ps-3 pe-1 dark:bg-white/10">
-                  <code
-                    data-element-id="mfa-setup-key"
-                    className="min-h-[2.5rem] min-w-0 flex-1 break-words font-mono text-sm text-slate-900 dark:text-white"
-                  >
-                    {E?.secret
-                      ? ((k = E.secret),
-                        k
+                  <MfaSetupKey>
+                    {state2?.secret
+                      ? ((text = state2.secret),
+                        text
                           .replace(/\s/g, "")
                           .match(/.{1,4}/g)
-                          ?.join(" ") || k)
+                          ?.join(" ") || text)
                       : " "}
-                  </code>
+                  </MfaSetupKey>
                   <ThemedButton
                     data-element-id="mfa-setup-copy-key-button"
                     size="compact"
                     theme="transparent"
-                    onClick={J}
-                    disabled={!E?.secret}
-                    aria-label={N({
+                    onClick={handleClick}
+                    disabled={!state2?.secret}
+                    aria-label={_({
                       id: "PeJVpn",
                     })}
                   >
@@ -396,35 +390,35 @@ function MfaRecoveryCodesSetupPanel({
               allowRecoveryCode={false}
               submitLabel={
                 isSecondFactor
-                  ? N({
+                  ? _({
                       id: "axoxGF",
                     })
-                  : N({
+                  : _({
                       id: "Mdgmj2",
                     })
               }
-              onSubmit={$}
+              onSubmit={handleSubmit2}
               onCancel={onCancel}
-              loading={D || P}
+              loading={flag || state3}
               error={error2}
               errorAction={
-                G ? (
+                flag2 ? (
                   <ThemedButton
                     data-element-id="mfa-setup-restart-button"
                     size="compact"
                     theme="light-slate"
-                    onClick={() => Z()}
+                    onClick={() => callback()}
                   >
                     <Trans id="i88wdJ" />
                   </ThemedButton>
                 ) : null
               }
-              key={E?.secret || "loading"}
+              key={state2?.secret || "loading"}
             />
           </div>
         </ReactJsxRuntime.Fragment>
       )}
-    </div>
+    </PlainColumn>
   );
 }
 export { MfaRecoveryCodesPanel };

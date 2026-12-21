@@ -1,8 +1,8 @@
-const t = {
+const options = {
   exports: {},
 };
-const exports = t.exports;
-t.exports = [
+const exports = options.exports;
+options.exports = [
   {
     id: "character-abb42fcf-8600-483f-9380-38a9c56bf6ad",
     color: "#fff",
@@ -181,5 +181,5 @@ t.exports = [
     categories: ["Entertainment"],
   },
 ];
-const FictionalCharacterAgents = t.exports;
+const FictionalCharacterAgents = options.exports;
 export { FictionalCharacterAgents as default };

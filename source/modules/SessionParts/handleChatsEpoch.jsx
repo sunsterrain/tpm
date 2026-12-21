@@ -12,42 +12,42 @@ import {
   buildChatPatch,
 } from "../ChatStorage.jsx";
 export const handleChatsEpoch = async ({ chats, epoch, resync }) => {
-  let r = (0, ChatStorageSection5.O)(epoch);
-  if (!r) {
-    let t = chats.map((e) => ({
-      chat: e,
-      chatID: getChatId(e),
+  let value = (0, ChatStorageSection5.O)(epoch);
+  if (!value) {
+    let mapped = chats.map((chat) => ({
+      chat: chat,
+      chatID: getChatId(chat),
       revision: null,
       patch: null,
       baseUploadsSinceFull: 0,
     }));
     return {
-      uploads: t,
-      patchesEnabled: r,
+      uploads: mapped,
+      patchesEnabled: value,
       requestFields: handleUploadsPatchesEnabled({
-        uploads: t,
-        patchesEnabled: r,
+        uploads: mapped,
+        patchesEnabled: value,
       }),
     };
   }
-  let a = resync
+  let options = resync
       ? {}
-      : await chatStorage.getSyncBases(chats.map(getChatId)).catch((e) => {
-          console.error("Failed to read the chats sync bases", e);
+      : await chatStorage.getSyncBases(chats.map(getChatId)).catch((error) => {
+          console.error("Failed to read the chats sync bases", error);
           return {};
         }),
-    o = 0,
-    l = chats.map((e) => {
-      let s = getChatId(e),
-        r = a[s],
-        n = appendRandomHexSuffix(epoch),
-        l =
-          o < MAX_PATCHES_PER_EPOCH
-            ? (({ chat, base, epoch: s, revision }) => {
+    count = 0,
+    mapped2 = chats.map((chat2) => {
+      let chatId = getChatId(chat2),
+        option = options[chatId],
+        appendRandomHexSuffixResult = appendRandomHexSuffix(epoch),
+        value2 =
+          count < MAX_PATCHES_PER_EPOCH
+            ? (({ chat, base, epoch: epoch2, revision }) => {
                 if (
                   !(
                     base &&
-                    isRevisionDerivedFrom(base.revision, s) &&
+                    isRevisionDerivedFrom(base.revision, epoch2) &&
                     Array.isArray(base.messageHashes) &&
                     Number.isInteger(base.uploadsSinceFull) &&
                     base.uploadsSinceFull < MAX_DELTA_UPLOADS_BEFORE_FULL &&
@@ -77,28 +77,28 @@ export const handleChatsEpoch = async ({ chats, epoch, resync }) => {
                   return null;
                 }
               })({
-                chat: e,
-                base: r,
+                chat: chat2,
+                base: option,
                 epoch,
-                revision: n,
+                revision: appendRandomHexSuffixResult,
               })
             : null;
-      l && o++;
+      value2 && count++;
       return {
-        chat: e,
-        chatID: s,
-        revision: n,
-        patch: l?.patch || null,
-        messageHashes: l?.messageHashes,
-        baseUploadsSinceFull: l ? r.uploadsSinceFull : 0,
+        chat: chat2,
+        chatID: chatId,
+        revision: appendRandomHexSuffixResult,
+        patch: value2?.patch || null,
+        messageHashes: value2?.messageHashes,
+        baseUploadsSinceFull: value2 ? option.uploadsSinceFull : 0,
       };
     });
   return {
-    uploads: l,
-    patchesEnabled: r,
+    uploads: mapped2,
+    patchesEnabled: value,
     requestFields: handleUploadsPatchesEnabled({
-      uploads: l,
-      patchesEnabled: r,
+      uploads: mapped2,
+      patchesEnabled: value,
     }),
   };
 };

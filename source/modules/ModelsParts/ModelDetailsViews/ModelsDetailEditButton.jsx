@@ -18,32 +18,37 @@ import { Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Row1, Row2, RowStart2 } from "../../components/layout/Row.jsx";
+import { ScreenReaderOnly } from "../../components/text/Text.jsx";
+import { Column4 } from "../../components/layout/Column.jsx";
+import { ModelsDetailJsonToggleButton } from "../../components/buttons/ModelsDetailJsonToggleButton.jsx";
+import { ModelsDetailCopyJsonButton } from "../../components/buttons/ModelsDetailCopyJsonButton.jsx";
 export function renderModelsDetailEditButton({
   modelInfo,
   isDefault,
   onEdit,
-  b,
-  O,
+  b: callback,
+  O: O10,
   updateModelSettingLoading,
-  T,
+  T: T10,
   onDelete,
-  U,
+  U: U10,
   onSetDefault,
   showAddMultipleModelsAsDefault,
   multiModelsSelected,
   onToggleMultiDefault,
-  v,
+  v: value,
   selectedTab,
   setSelectedTab,
   showModelPricing,
-  D,
-  P,
-  E,
-  L,
-  M,
-  A,
-  S,
-  N,
+  D: D10,
+  P: P10,
+  E: E10,
+  L: L10,
+  M: M10,
+  A: A10,
+  S: S10,
+  N: N10,
   extraTabs,
 }) {
   return (
@@ -54,13 +59,13 @@ export function renderModelsDetailEditButton({
             "flex justify-between gap-4 flex-wrap items-center",
           )}
         >
-          <div className="flex items-center justify-start gap-2">
+          <RowStart2>
             <ModelAndProviderIcons
               model={modelInfo.id}
               defaultURL={modelInfo.iconUrl}
               size="rounded-small"
             />
-            <div className="flex items-center gap-2">
+            <Row2>
               <span className="text-sm sm:text-base font-semibold">
                 {modelInfo.title}
               </span>
@@ -72,31 +77,31 @@ export function renderModelsDetailEditButton({
                   </span>
                 </div>
               ) : null}
-            </div>
-          </div>
-          <div className="flex items-center gap-1">
+            </Row2>
+          </RowStart2>
+          <Row1>
             {modelInfo.source || modelInfo.system ? null : (
-              <div className="flex items-center gap-1">
+              <Row1>
                 <button
                   data-element-id="models-detail-edit-button"
                   onClick={onEdit}
                   type="submit"
                   className={joinClassNames("w-10", detailEditButtonClasses)}
                   data-tooltip-id="global"
-                  data-tooltip-content={b({
+                  data-tooltip-content={callback({
                     id: "ePK91l",
                   })}
-                  disabled={O || updateModelSettingLoading}
+                  disabled={O10 || updateModelSettingLoading}
                 >
                   <EditPencilIcon className="w-5 h-5" />
                 </button>
                 <button
                   data-element-id="models-detail-duplicate-button"
-                  disabled={O || updateModelSettingLoading}
-                  onClick={T}
+                  disabled={O10 || updateModelSettingLoading}
+                  onClick={T10}
                   className={joinClassNames("w-10", detailEditButtonClasses)}
                   data-tooltip-id="global"
-                  data-tooltip-content={b({
+                  data-tooltip-content={callback({
                     id: "euc6Ns",
                   })}
                 >
@@ -108,17 +113,17 @@ export function renderModelsDetailEditButton({
                   type="submit"
                   className={joinClassNames("px-2.5", detailEditButtonClasses)}
                   data-tooltip-id="global"
-                  data-tooltip-content={b({
+                  data-tooltip-content={callback({
                     id: "cnGeoo",
                   })}
-                  disabled={O || updateModelSettingLoading}
+                  disabled={O10 || updateModelSettingLoading}
                 >
                   <TrashIcon className="w-5 h-5" />
                 </ConfirmationButton>
-              </div>
+              </Row1>
             )}
             <div className="flex">
-              {U ? (
+              {U10 ? (
                 <ThemedButton
                   data-element-id="models-detail-set-default-button"
                   onClick={onSetDefault}
@@ -130,9 +135,9 @@ export function renderModelsDetailEditButton({
                       ? "!rounded-e-none !px-3"
                       : "",
                   )}
-                  disabled={O || updateModelSettingLoading}
+                  disabled={O10 || updateModelSettingLoading}
                   data-tooltip-id="global"
-                  data-tooltip-content={b({
+                  data-tooltip-content={callback({
                     id: "5ofznM",
                   })}
                 >
@@ -144,7 +149,7 @@ export function renderModelsDetailEditButton({
                   )}
                 </ThemedButton>
               ) : null}
-              {U && showAddMultipleModelsAsDefault ? (
+              {U10 && showAddMultipleModelsAsDefault ? (
                 <Menu
                   data-element-id="models-detail-multi-default-menu"
                   as="div"
@@ -156,14 +161,14 @@ export function renderModelsDetailEditButton({
                   >
                     <ThemedButton
                       data-element-id="models-detail-multi-default-menu-button"
-                      disabled={O || updateModelSettingLoading}
+                      disabled={O10 || updateModelSettingLoading}
                       theme="slate"
                       size="size10"
                       className="w-fit whitespace-nowrap rounded-s-none !px-3"
                     >
-                      <span className="sr-only">
+                      <ScreenReaderOnly>
                         <Trans id="2Tlx3a" />
-                      </span>
+                      </ScreenReaderOnly>
                       <ChevronDownIcon className="w-5 h-5" />
                     </ThemedButton>
                   </MenuButton>
@@ -202,45 +207,45 @@ export function renderModelsDetailEditButton({
                 </Menu>
               ) : null}
             </div>
-          </div>
+          </Row1>
         </div>
         <TabBar
           data-element-id="models-detail-tab-list"
-          tabList={v}
+          tabList={value}
           selectedTab={selectedTab}
           setSelectedTab={setSelectedTab}
-          disabled={O || updateModelSettingLoading}
+          disabled={O10 || updateModelSettingLoading}
         />
       </div>
       <div className="px-4 pb-6 flex-1 overflow-y-auto custom-scrollbar">
         {selectedTab?.id === "overview" ? (
-          <div className="flex flex-col gap-4">
+          <Column4>
             {modelInfo.details ? (
               <div className="text-sm text-slate-600 dark:text-slate-400">
                 {modelInfo.details}
               </div>
             ) : null}
             <div className="text-sm">
-              <div className="flex flex-col gap-4">
+              <Column4>
                 {[
                   {
-                    label: b({
+                    label: callback({
                       id: "IzB3v0",
                     }),
                     value: modelInfo.modelID,
                   },
                   {
-                    label: b({
+                    label: callback({
                       id: "aemBRq",
                     }),
                     value:
                       modelInfo.source ||
-                      b({
+                      callback({
                         id: "8Tg_JR",
                       }),
                   },
                   {
-                    label: b({
+                    label: callback({
                       id: "KVpqIC",
                     }),
                     value: modelInfo.contextLength
@@ -248,7 +253,7 @@ export function renderModelsDetailEditButton({
                       : "?",
                   },
                   {
-                    label: b({
+                    label: callback({
                       id: "FWZpK9",
                     }),
                     value: modelInfo.apiType,
@@ -256,7 +261,7 @@ export function renderModelsDetailEditButton({
                   ...(modelInfo.releaseDate
                     ? [
                         {
-                          label: b({
+                          label: callback({
                             id: "-yA1gj",
                           }),
                           value: modelInfo.releaseDate,
@@ -266,7 +271,7 @@ export function renderModelsDetailEditButton({
                   ...(modelInfo.knowledgeCutoffDate
                     ? [
                         {
-                          label: b({
+                          label: callback({
                             id: "t1kI6Z",
                           }),
                           value: modelInfo.knowledgeCutoffDate,
@@ -276,24 +281,24 @@ export function renderModelsDetailEditButton({
                   ...(modelInfo.endpoint && !modelInfo.system
                     ? [
                         {
-                          label: b({
+                          label: callback({
                             id: "RrAETR",
                           }),
                           value: modelInfo.endpoint,
                         },
                       ]
                     : []),
-                ].map((e) => (
+                ].map((item) => (
                   <div
                     className="w-full max-w-md grid grid-cols-3 gap-4"
-                    key={e.label}
+                    key={item.label}
                   >
                     <p className="text-slate-600 dark:text-slate-400 col-span-1">
-                      {e.label}
+                      {item.label}
                     </p>
                     <div className="col-span-2">
                       <p className="font-medium text-slate-900 dark:text-white break-words sm:break-normal">
-                        {e.value}
+                        {item.value}
                       </p>
                     </div>
                   </div>
@@ -311,47 +316,51 @@ export function renderModelsDetailEditButton({
                     </p>
                     <div className="font-medium text-slate-900 dark:text-white">
                       {modelInfo?.source ? (
-                        D?.prompt || D?.completion ? (
+                        D10?.prompt || D10?.completion ? (
                           <div className="flex items-center gap-4">
-                            {D?.prompt
-                              ? P({
-                                  price: (1e3 * D.prompt).toLocaleString(),
-                                  label: b({
+                            {D10?.prompt
+                              ? P10({
+                                  price: (1e3 * D10.prompt).toLocaleString(),
+                                  label: callback({
                                     id: "jEYe4x",
                                   }),
-                                  tooltip: D?.prompt_tooltip,
+                                  tooltip: D10?.prompt_tooltip,
                                   id: "input_price",
                                 })
                               : null}
-                            {D?.completion
-                              ? P({
-                                  price: (1e3 * D.completion).toLocaleString(),
-                                  label: b({
+                            {D10?.completion
+                              ? P10({
+                                  price: (
+                                    1e3 * D10.completion
+                                  ).toLocaleString(),
+                                  label: callback({
                                     id: "EgVu-4",
                                   }),
-                                  tooltip: D?.completion_tooltip,
+                                  tooltip: D10?.completion_tooltip,
                                   id: "output_price",
                                 })
                               : null}
-                            {D?.cache_creation
-                              ? P({
+                            {D10?.cache_creation
+                              ? P10({
                                   price: (
-                                    1e3 * D.cache_creation
+                                    1e3 * D10.cache_creation
                                   ).toLocaleString(),
-                                  label: b({
+                                  label: callback({
                                     id: "apmNUd",
                                   }),
-                                  tooltip: D?.cache_creation_tooltip,
+                                  tooltip: D10?.cache_creation_tooltip,
                                   id: "cache_creation_price",
                                 })
                               : null}
-                            {D?.cache_read
-                              ? P({
-                                  price: (1e3 * D.cache_read).toLocaleString(),
-                                  label: b({
+                            {D10?.cache_read
+                              ? P10({
+                                  price: (
+                                    1e3 * D10.cache_read
+                                  ).toLocaleString(),
+                                  label: callback({
                                     id: "YCXpaX",
                                   }),
-                                  tooltip: D?.cache_read_tooltip,
+                                  tooltip: D10?.cache_read_tooltip,
                                   id: "cache_read_price",
                                 })
                               : null}
@@ -368,20 +377,20 @@ export function renderModelsDetailEditButton({
                             modelInfo?.pricePerMillionTokens?.completion ? (
                             <div className="flex items-center gap-4">
                               {modelInfo?.pricePerMillionTokens?.prompt
-                                ? P({
+                                ? P10({
                                     price:
                                       modelInfo?.pricePerMillionTokens.prompt?.toLocaleString(),
-                                    label: b({
+                                    label: callback({
                                       id: "jEYe4x",
                                     }),
                                     id: "input_price",
                                   })
                                 : null}
                               {modelInfo?.pricePerMillionTokens?.completion
-                                ? P({
+                                ? P10({
                                     price:
                                       modelInfo.pricePerMillionTokens.completion?.toLocaleString(),
-                                    label: b({
+                                    label: callback({
                                       id: "EgVu-4",
                                     }),
                                     id: "output_price",
@@ -401,31 +410,31 @@ export function renderModelsDetailEditButton({
                     <Trans id="PpZkda" />
                   </p>
                   <div className="grid grid-cols-2 @[550px]:grid-cols-3 gap-2">
-                    {E.map((e) => {
-                      let _Views = e.icon;
+                    {E10.map((item) => {
+                      let _Views = item.icon;
                       return (
                         <div
                           className="flex items-center gap-2 cursor-default"
-                          key={e.label}
+                          key={item.label}
                         >
                           <span
                             className={joinClassNames(
                               "p-1 rounded-md",
-                              e.isSupported
+                              item.isSupported
                                 ? "bg-blue-100 text-blue-600 dark:bg-blue-800 dark:text-blue-200"
                                 : "bg-neutral-200 text-neutral-400 dark:bg-neutral-600",
                             )}
                             aria-label={
-                              e.isSupported
-                                ? b({
+                              item.isSupported
+                                ? callback({
                                     id: "LLMkAZ",
                                   })
-                                : b({
+                                : callback({
                                     id: "Q6cB11",
                                   })
                             }
                           >
-                            {e.isSupported ? (
+                            {item.isSupported ? (
                               <_Views className="w-3.5 h-3.5" />
                             ) : (
                               <CloseIcon className="w-3.5 h-3.5" />
@@ -434,38 +443,38 @@ export function renderModelsDetailEditButton({
                           <span
                             className={joinClassNames(
                               "text-sm",
-                              e.isSupported
+                              item.isSupported
                                 ? "text-slate-900 dark:text-white"
                                 : "text-neutral-400 dark:text-neutral-500",
                             )}
                           >
-                            {e.label}
+                            {item.label}
                           </span>
                         </div>
                       );
                     })}
                   </div>
                 </div>
-                {L.length > 0 ? (
+                {L10.length > 0 ? (
                   <div className="flex gap-4">
                     <p className="text-slate-600 dark:text-slate-400 w-[139px]">
                       <Trans id="7rAV9D" />
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {L.map((e) => (
+                      {L10.map((item) => (
                         <div
                           className="flex items-center gap-2 cursor-default"
-                          key={e.id}
+                          key={item.id}
                         >
                           <span className="p-1 rounded-md bg-green-100 dark:bg-green-800">
                             <img
-                              src={e.iconURL}
-                              alt={e.name}
+                              src={item.iconURL}
+                              alt={item.name}
                               className="w-3.5 h-3.5 dark:invert"
                             />
                           </span>
                           <span className="text-sm text-slate-900 dark:text-white">
-                            {e.name}
+                            {item.name}
                           </span>
                         </div>
                       ))}
@@ -478,51 +487,47 @@ export function renderModelsDetailEditButton({
                       <Trans id="XDMosx" />
                     </p>
                     <div className="col-span-2">
-                      <button
-                        data-element-id="models-detail-json-toggle-button"
-                        onClick={() => M(!A)}
-                        className="text-blue-600 hover:underline font-semibold dark:text-blue-500"
-                      >
-                        {A ? <Trans id="OSyEAt" /> : <Trans id="Y6SK9K" />}
-                      </button>
+                      <ModelsDetailJsonToggleButton onClick={() => M10(!A10)}>
+                        {A10 ? <Trans id="OSyEAt" /> : <Trans id="Y6SK9K" />}
+                      </ModelsDetailJsonToggleButton>
                     </div>
                   </div>
                 )}
-              </div>
-              {A ? (
+              </Column4>
+              {A10 ? (
                 <div className="mt-2 relative">
-                  <button
-                    data-element-id="models-detail-copy-json-button"
+                  <ModelsDetailCopyJsonButton
                     onClick={() => {
-                      var e;
-                      e = JSON.stringify(modelInfo, null, 2);
-                      return void (navigator.clipboard.writeText(e),
-                      S(true),
+                      var value2;
+                      value2 = JSON.stringify(modelInfo, null, 2);
+                      return void (navigator.clipboard.writeText(value2),
+                      S10(true),
                       setTimeout(() => {
-                        S(false);
+                        S10(false);
                       }, 2e3));
                     }}
-                    className="absolute top-2 end-2"
-                    aria-label={b({
+                    aria-label={callback({
                       id: "kjMqSj",
                     })}
                   >
-                    {N ? (
+                    {N10 ? (
                       <ClipboardCheckIcon className="w-5 h-5 text-green-600 dark:text-green-500" />
                     ) : (
                       <ClipboardIcon className="w-5 h-5" />
                     )}
-                  </button>
+                  </ModelsDetailCopyJsonButton>
                   <pre className="text-xs p-3 bg-slate-900/10 dark:bg-white/10 rounded-xl whitespace-pre-wrap w-full overflow-auto">
                     {JSON.stringify(modelInfo, null, 2)}
                   </pre>
                 </div>
               ) : null}
             </div>
-          </div>
+          </Column4>
         ) : null}
-        {extraTabs.map((e) =>
-          selectedTab?.id === e.id ? <div key={e.id}>{e.content}</div> : null,
+        {extraTabs.map((extraTab) =>
+          selectedTab?.id === extraTab.id ? (
+            <div key={extraTab.id}>{extraTab.content}</div>
+          ) : null,
         )}
       </div>
     </div>

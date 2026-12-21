@@ -12,50 +12,54 @@ import {
   hasActiveGenerations,
   ChatGenerationEvents__,
 } from "../chat/ChatGenerationEvents.jsx";
+import { PlainColumn } from "../components/layout/Column.jsx";
 let StaleVersionReloadDialogApi;
-let c = (e) => "string" == typeof e && "" !== e && "DEV" !== e;
-let b = (e) => {
-  if ("number" != typeof e && "string" != typeof e) return null;
-  let t = Number(e);
-  return Number.isFinite(t) && t > 0 ? t : null;
+let callback = (text) =>
+  "string" == typeof text && "" !== text && "DEV" !== text;
+let callback2 = (number) => {
+  if ("number" != typeof number && "string" != typeof number) return null;
+  let NumberResult = Number(number);
+  return Number.isFinite(NumberResult) && NumberResult > 0
+    ? NumberResult
+    : null;
 };
-let f = (e) => `TM_FORCED_RELOAD_${e}`;
-let v = () => {};
+let callback3 = (value) => `TM_FORCED_RELOAD_${value}`;
+let setOpen = () => {};
 function StaleVersionReloadDialog() {
-  let e = useServerHostConfig(),
+  let serverHostConfig = useServerHostConfig(),
     { mustReload, reloadToLatestVersion } = (function ({
       isFirstParty,
       loadedSHA,
     }) {
-      let [r, i] = React.useState(null),
-        n = React.useRef(false),
-        a = React.useRef(false),
-        l = React.useCallback(async () => {
-          if (!n.current && !a.current) {
-            a.current = true;
+      let [state, setState] = React.useState(null),
+        ref = React.useRef(false),
+        ref2 = React.useRef(false),
+        callback4 = React.useCallback(async () => {
+          if (!ref.current && !ref2.current) {
+            ref2.current = true;
             try {
-              let r = await fetch("/api/version", {
+              let response = await fetch("/api/version", {
                 cache: "no-store",
               });
-              if (!r.ok) return;
-              let { vercelGitSHA, buildTime } = await r.json(),
-                s = (function ({
-                  isFirstParty: e,
-                  loadedSHA: t,
+              if (!response.ok) return;
+              let { vercelGitSHA, buildTime } = await response.json(),
+                value = (function ({
+                  isFirstParty: isFirstParty2,
+                  loadedSHA: loadedSHA2,
                   loadedBuildTime,
                   serverSHA,
                   serverBuildTime,
                 }) {
-                  let a = b(loadedBuildTime),
-                    l = b(serverBuildTime);
+                  let callback2Result = callback2(loadedBuildTime),
+                    callback2Result2 = callback2(serverBuildTime);
                   return (
-                    !!e &&
-                    !!c(t) &&
-                    !!c(serverSHA) &&
-                    null !== a &&
-                    null !== l &&
-                    serverSHA !== t &&
-                    l - a > 12096e5
+                    !!isFirstParty2 &&
+                    !!callback(loadedSHA2) &&
+                    !!callback(serverSHA) &&
+                    null !== callback2Result &&
+                    null !== callback2Result2 &&
+                    serverSHA !== loadedSHA2 &&
+                    callback2Result2 - callback2Result > 12096e5
                   );
                 })({
                   isFirstParty,
@@ -65,165 +69,179 @@ function StaleVersionReloadDialog() {
                   serverSHA: vercelGitSHA,
                   serverBuildTime: buildTime,
                 }),
-                o = (function ({ isStale, hasForcedReloadForSHA }) {
+                value2 = (function ({ isStale, hasForcedReloadForSHA }) {
                   return isStale
                     ? hasForcedReloadForSHA
                       ? "banner"
                       : "force-reload"
                     : "none";
                 })({
-                  isStale: s,
+                  isStale: value,
                   hasForcedReloadForSHA:
-                    s &&
-                    ((e) => {
+                    value &&
+                    ((value3) => {
                       try {
-                        return "1" === window.sessionStorage.getItem(f(e));
+                        return (
+                          "1" ===
+                          window.sessionStorage.getItem(callback3(value3))
+                        );
                       } catch {
                         return true;
                       }
                     })(vercelGitSHA),
                 });
-              if ("none" === o) return;
-              n.current = true;
-              if ("banner" === o) return void emitStaleVersionBanner();
-              i(vercelGitSHA);
+              if ("none" === value2) return;
+              ref.current = true;
+              if ("banner" === value2) return void emitStaleVersionBanner();
+              setState(vercelGitSHA);
             } catch (error) {
               console.error("Error checking the app version:", error);
             } finally {
-              a.current = false;
+              ref2.current = false;
             }
           }
         }, [isFirstParty, loadedSHA]);
       React.useEffect(() => {
-        let t;
+        let value;
         if (!isFirstParty) return;
-        if ((t = new URL(window.location.href)).searchParams.has("v")) {
-          t.searchParams.delete("v");
-          window.history.replaceState(window.history.state, "", t.toString());
+        if ((value = new URL(window.location.href)).searchParams.has("v")) {
+          value.searchParams.delete("v");
+          window.history.replaceState(
+            window.history.state,
+            "",
+            value.toString(),
+          );
         }
-        l();
-        let r = null,
-          i = () => {
-            window.clearInterval(r);
-            r = null;
+        callback4();
+        let value2 = null,
+          callback5 = () => {
+            window.clearInterval(value2);
+            value2 = null;
           },
-          n = () => {
-            null === r && (r = window.setInterval(l, 36e5));
+          callback6 = () => {
+            null === value2 && (value2 = window.setInterval(callback4, 36e5));
           },
-          a = () => {
+          handleVisibilitychange = () => {
             if ("visible" === document.visibilityState) {
-              l();
-              n();
-            } else i();
+              callback4();
+              callback6();
+            } else callback5();
           };
-        "visible" === document.visibilityState && n();
-        document.addEventListener("visibilitychange", a);
+        "visible" === document.visibilityState && callback6();
+        document.addEventListener("visibilitychange", handleVisibilitychange);
         return () => {
-          i();
-          document.removeEventListener("visibilitychange", a);
+          callback5();
+          document.removeEventListener(
+            "visibilitychange",
+            handleVisibilitychange,
+          );
         };
-      }, [isFirstParty, l]);
-      let s = React.useCallback(() => {
-        if (!r) return;
+      }, [isFirstParty, callback4]);
+      let value4 = React.useCallback(() => {
+        if (!state) return;
         if (
-          !((e) => {
+          !((value) => {
             try {
-              window.sessionStorage.setItem(f(e), "1");
+              window.sessionStorage.setItem(callback3(value), "1");
               return true;
             } catch {
               return false;
             }
-          })(r)
+          })(state)
         ) {
-          i(null);
+          setState(null);
           emitStaleVersionBanner();
           return;
         }
         let uRL = new URL(window.location.href);
-        uRL.searchParams.set("v", r);
+        uRL.searchParams.set("v", state);
         window.location.assign(uRL.toString());
-      }, [r]);
+      }, [state]);
       return {
-        mustReload: !!r,
-        reloadToLatestVersion: s,
+        mustReload: !!state,
+        reloadToLatestVersion: value4,
       };
     })({
-      isFirstParty: !!e?.firstParty,
-      loadedSHA: e?.vercelGitSHA,
+      isFirstParty: !!serverHostConfig?.firstParty,
+      loadedSHA: serverHostConfig?.vercelGitSHA,
     }),
-    [m, x] = React.useState(false),
-    [k, p] = React.useState(false),
-    y = React.useRef(null),
-    [E, j] = React.useState(null),
-    S = mustReload && !m && !k;
+    [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
+    ref3 = React.useRef(null),
+    [state2, setState2] = React.useState(null),
+    isMissing = mustReload && !flag && !flag2;
   React.useEffect(() => {
-    S && y.current?.focus();
-  }, [S]);
+    isMissing && ref3.current?.focus();
+  }, [isMissing]);
   React.useEffect(() => {
-    let e = E?.closest('[data-element-id="pop-up-modal"]');
-    if (!mustReload || !e) return;
-    let t = new Set(),
-      r = [];
-    for (let t = e; t.parentElement && t !== document.body; t = t.parentElement)
-      r.push(t);
-    let i = () => {
-        r.forEach((e) => {
-          [...e.parentElement.children]
-            .filter((t) => t !== e && !t.inert)
-            .forEach((e) => {
-              e.inert = true;
-              t.add(e);
+    let element = state2?.closest('[data-element-id="pop-up-modal"]');
+    if (!mustReload || !element) return;
+    let set = new Set(),
+      items = [];
+    for (
+      let index = element;
+      index.parentElement && index !== document.body;
+      index = index.parentElement
+    )
+      items.push(index);
+    let callback4 = () => {
+        items.forEach((item) => {
+          [...item.parentElement.children]
+            .filter((item2) => item2 !== item && !item2.inert)
+            .forEach((item2) => {
+              item2.inert = true;
+              set.add(item2);
             });
         });
       },
-      n = () => {
-        (r.forEach((e) => {
-          e.inert = false;
+      callback5 = () => {
+        (items.forEach((item) => {
+          item.inert = false;
         }),
-        y.current && !y.current.disabled)
-          ? y.current.focus()
-          : E.focus();
+        ref3.current && !ref3.current.disabled)
+          ? ref3.current.focus()
+          : state2.focus();
       };
-    i();
-    n();
-    let a = new MutationObserver(() => {
-      i();
-      e.contains(document.activeElement) || n();
+    callback4();
+    callback5();
+    let mutationObserver = new MutationObserver(() => {
+      callback4();
+      element.contains(document.activeElement) || callback5();
     });
-    r.forEach((e) => {
-      a.observe(e.parentElement, {
+    items.forEach((item) => {
+      mutationObserver.observe(item.parentElement, {
         childList: true,
       });
-      a.observe(e, {
+      mutationObserver.observe(item, {
         attributeFilter: ["inert"],
       });
     });
-    let l = (t) => {
-      if ("Tab" === t.key) {
-        t.preventDefault();
-        n();
+    let handleKeydown = (event) => {
+      if ("Tab" === event.key) {
+        event.preventDefault();
+        callback5();
         return;
       }
-      if (!e.contains(t.target)) {
-        t.stopImmediatePropagation();
-        t.preventDefault();
-        n();
+      if (!element.contains(event.target)) {
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        callback5();
       }
     };
-    window.addEventListener("keydown", l, true);
+    window.addEventListener("keydown", handleKeydown, true);
     return () => {
-      a.disconnect();
-      window.removeEventListener("keydown", l, true);
-      t.forEach((e) => {
-        e.inert = false;
+      mutationObserver.disconnect();
+      window.removeEventListener("keydown", handleKeydown, true);
+      set.forEach((item) => {
+        item.inert = false;
       });
     };
-  }, [mustReload, E]);
+  }, [mustReload, state2]);
   React.useEffect(() => {
     if (mustReload) {
-      x(hasActiveGenerations());
+      setFlag(hasActiveGenerations());
       return ChatGenerationEvents__(() =>
-        queueMicrotask(() => x(hasActiveGenerations())),
+        queueMicrotask(() => setFlag(hasActiveGenerations())),
       );
     }
   }, [mustReload]);
@@ -231,12 +249,12 @@ function StaleVersionReloadDialog() {
     <AppDialog
       data-element-id="stale-version-reload-dialog"
       open={mustReload}
-      setOpen={v}
+      setOpen={setOpen}
       showCloseButton={false}
       customZ="z-[400]"
     >
       <div
-        ref={j}
+        ref={setState2}
         tabIndex={-1}
         className="mb-5 space-y-0.5 text-center outline-none"
       >
@@ -251,27 +269,27 @@ function StaleVersionReloadDialog() {
             <Trans id="dFIPb8" />
           </span>
           <span className="block" aria-live="polite">
-            {m ? <Trans id="zdoxn9" /> : <Trans id="vBdqsN" />}
+            {flag ? <Trans id="zdoxn9" /> : <Trans id="vBdqsN" />}
           </span>
         </Description>
       </div>
-      <div className="flex flex-col">
+      <PlainColumn>
         <ThemedButton
-          ref={y}
+          ref={ref3}
           data-element-id="stale-version-reload-button"
           type="button"
-          disabled={m || k}
+          disabled={flag || flag2}
           onClick={() => {
-            p(true);
+            setFlag2(true);
             reloadToLatestVersion();
           }}
         >
-          {m || k ? (
+          {flag || flag2 ? (
             <LoadingSpinner className="h-4 w-4" aria-hidden="true" />
           ) : null}
-          {k ? <Trans id="zfx4nP" /> : <Trans id="tF5Smn" />}
+          {flag2 ? <Trans id="zfx4nP" /> : <Trans id="tF5Smn" />}
         </ThemedButton>
-      </div>
+      </PlainColumn>
     </AppDialog>
   );
 }

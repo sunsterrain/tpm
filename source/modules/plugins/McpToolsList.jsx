@@ -3,60 +3,61 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { McpToolsItem } from "../components/layout/McpToolsItem.jsx";
+import { McpToolsItemShowMoreButton } from "../components/buttons/McpToolsItemShowMoreButton.jsx";
+import { McpToolsItemShowLessButton } from "../components/buttons/McpToolsItemShowLessButton.jsx";
 function McpToolsList({
   tools,
   disabledToolNames = [],
   disabled = false,
   onChange,
 }) {
-  let [d, c] = React.useState(new Set());
+  let [state, setState] = React.useState(new Set());
   if (!tools || 0 === tools.length) return null;
-  let u = tools.length;
+  let length = tools.length;
   return (
     <div>
       <h5 className="font-semibold text-slate-900 dark:text-white mb-3">
         <Trans
           id="RcbSmw"
           values={{
-            toolsCount: u,
+            toolsCount: length,
           }}
         />
       </h5>
-      <div className="space-y-2">
-        {tools.map((e, a) => {
-          let u = `${e.name || a}`,
-            m = d.has(u),
-            p = !disabledToolNames.includes(e.name);
+      <Stack2>
+        {tools.map((tool, index) => {
+          let text = `${tool.name || index}`,
+            value = state.has(text),
+            enabled = !disabledToolNames.includes(tool.name);
           return (
-            <div
-              data-element-id="mcp-tools-item"
-              data-element-key={e.name}
-              className="flex-1 min-w-0 flex items-start gap-2 bg-slate-50 dark:bg-white/5 p-3 rounded-xl overflow-hidden"
-              key={e.name || a}
-            >
+            <McpToolsItem data-element-key={tool.name} key={tool.name || index}>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-2">
                   <ConfigurableToggleSwitch
                     data-element-id="mcp-tools-item-toggle"
-                    enabled={p}
-                    setEnabled={(t) => {
-                      var s;
-                      let a, r;
-                      s = e.name;
-                      a = disabledToolNames || [];
-                      r = t ? a.filter((e) => e !== s) : [...a, s];
-                      return void onChange?.(r);
+                    enabled={enabled}
+                    setEnabled={(value2) => {
+                      var name;
+                      let items, items2;
+                      name = tool.name;
+                      items = disabledToolNames || [];
+                      items2 = value2
+                        ? items.filter((item) => item !== name)
+                        : [...items, name];
+                      return void onChange?.(items2);
                     }}
                     locked={disabled}
                     label={
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span>{e.annotations?.title || e.name}</span>
-                        {e.annotations?.readOnlyHint && (
+                        <span>{tool.annotations?.title || tool.name}</span>
+                        {tool.annotations?.readOnlyHint && (
                           <span className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-md">
                             <Trans id="6pSHJ5" />
                           </span>
                         )}
-                        {e.annotations?.destructiveHint && (
+                        {tool.annotations?.destructiveHint && (
                           <span className="text-xs px-2 py-0.5 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded-md">
                             <Trans id="MmvxuN" />
                           </span>
@@ -67,65 +68,61 @@ function McpToolsList({
                     size="small"
                   />
                 </div>
-                {e.description && (
+                {tool.description && (
                   <div className="mt-1">
-                    {e.description.length > 100 && !m ? (
+                    {tool.description.length > 100 && !value ? (
                       <div className="relative">
                         <p
                           className={joinClassNames(
                             "text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words whitespace-normal",
                           )}
                         >
-                          {e.description}
+                          {tool.description}
                         </p>
-                        <button
-                          data-element-id="mcp-tools-item-show-more-button"
+                        <McpToolsItemShowMoreButton
                           onClick={() => {
-                            c((e) => {
-                              let t = new Set(e);
-                              t.add(u);
-                              return t;
+                            setState((previousState) => {
+                              let set = new Set(previousState);
+                              set.add(text);
+                              return set;
                             });
                           }}
-                          className="absolute end-0 bottom-0 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline bg-gray-50 dark:bg-gray-800 ps-1 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500 [box-shadow:-4px_0_4px_4px_rgba(249,250,251,1)] dark:[box-shadow:-4px_0_4px_4px_rgba(31,41,55,1)]"
                         >
                           <Trans id="fMPkxb" />
-                        </button>
+                        </McpToolsItemShowMoreButton>
                       </div>
                     ) : (
                       <ReactJsxRuntime.Fragment>
                         <p
                           className={joinClassNames(
                             "text-xs text-slate-600 dark:text-slate-400 break-words whitespace-pre-wrap",
-                            !m && "line-clamp-2",
+                            !value && "line-clamp-2",
                           )}
                         >
-                          {e.description}
+                          {tool.description}
                         </p>
-                        {e.description.length > 100 && m && (
-                          <button
-                            data-element-id="mcp-tools-item-show-less-button"
+                        {tool.description.length > 100 && value && (
+                          <McpToolsItemShowLessButton
                             onClick={() => {
-                              c((e) => {
-                                let t = new Set(e);
-                                t.delete(u);
-                                return t;
+                              setState((previousState) => {
+                                let set = new Set(previousState);
+                                set.delete(text);
+                                return set;
                               });
                             }}
-                            className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline mt-1 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500"
                           >
                             <Trans id="6lGV3K" />
-                          </button>
+                          </McpToolsItemShowLessButton>
                         )}
                       </ReactJsxRuntime.Fragment>
                     )}
                   </div>
                 )}
               </div>
-            </div>
+            </McpToolsItem>
           );
         })}
-      </div>
+      </Stack2>
     </div>
   );
 }

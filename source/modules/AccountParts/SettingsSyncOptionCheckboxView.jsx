@@ -7,6 +7,7 @@ import {
 import { defaultExportSelections, joinClassNames } from "../ChatUtilities.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
+import { SettingsSyncOptionCheckbox } from "../components/forms/SettingsSyncOptionCheckbox.jsx";
 export function SettingsSyncOptionCheckboxView() {
   let [syncSettingsEnabledMap, setSyncSettingsEnabledMap] =
       useSyncSettingsEnabledMap({}),
@@ -28,31 +29,31 @@ export function SettingsSyncOptionCheckboxView() {
         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
       </summary>
       <div className="mx-4 pb-4 w-full max-w-max xs:max-w-[700px] grid grid-cols-1 xs:grid-cols-2 gap-x-6 gap-y-2 text-start">
-        {syncOptionSections.map((s) => {
-          let l = syncSettingsEnabledMap[s.id] ?? defaultExportSelections[s.id];
+        {syncOptionSections.map((syncOptionSection) => {
+          let isChecked =
+            syncSettingsEnabledMap[syncOptionSection.id] ??
+            defaultExportSelections[syncOptionSection.id];
           return (
             <label
               className={joinClassNames(
                 "flex items-center gap-x-2",
-                s.fullWidth && "xs:col-span-2",
+                syncOptionSection.fullWidth && "xs:col-span-2",
               )}
-              key={s.id}
+              key={syncOptionSection.id}
             >
-              <input
-                data-element-id="settings-sync-option-checkbox"
-                data-element-key={s.id}
+              <SettingsSyncOptionCheckbox
+                data-element-key={syncOptionSection.id}
                 type="checkbox"
-                className="w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
-                checked={l}
+                checked={isChecked}
                 onChange={() => {
                   setSyncSettingsEnabledMap({
                     ...syncSettingsEnabledMap,
-                    [s.id]: !l,
+                    [syncOptionSection.id]: !isChecked,
                   });
                   scheduleSync();
                 }}
               />
-              <span>{i18n._(s.label)}</span>
+              <span>{i18n._(syncOptionSection.label)}</span>
             </label>
           );
         })}

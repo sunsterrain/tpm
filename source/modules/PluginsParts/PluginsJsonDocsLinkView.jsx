@@ -20,37 +20,37 @@ export function PluginsJsonDocsLinkView({
   testFunction,
   extraHTTPActionVariables,
 }) {
-  let { _: u } = useLingui(),
+  let { _: _ } = useLingui(),
     { serverHostConfig } = useChatRuntimeContext() || {},
-    [p, g] = React.useState(false),
+    [isChecked, setIsChecked] = React.useState(false),
     [httpAction, setHttpAction] = React.useState(null),
-    b = React.useMemo(
+    value2 = React.useMemo(
       () => /"implementationType":\s*"http"/g.test(value),
       [value],
     ),
     [variables, setVariables] = React.useState([]);
   React.useEffect(() => {
-    if (b && p)
+    if (value2 && isChecked)
       try {
-        let t = JSON.parse(value);
+        let parsed = JSON.parse(value);
         setError("");
-        setHttpAction(t.httpAction);
+        setHttpAction(parsed.httpAction);
         setVariables([
           ...(0, PluginImportAndValidation.parsedVariablesFromSpec)(
-            t.openaiSpec,
-            t.userSettings,
+            parsed.openaiSpec,
+            parsed.userSettings,
           ),
           ...extraHTTPActionVariables,
         ]);
-      } catch (e) {
+      } catch (error2) {
         setError(
-          u({
+          _({
             id: "JGKNhD",
           }),
         );
       }
-  }, [value, b, p]);
-  let [C, S] = React.useState(false);
+  }, [value, value2, isChecked]);
+  let [flag, setFlag] = React.useState(false);
   return (
     <div className="w-full">
       <div>
@@ -79,18 +79,18 @@ export function PluginsJsonDocsLinkView({
           data-element-id="plugins-json-github-import-button"
           theme="light-slate"
           onClick={() => {
-            S((e) => !e);
+            setFlag((previousFlag) => !previousFlag);
           }}
         >
           <span>
             <Trans id="dSVyu4" />
           </span>
         </ThemedButton>
-        {C ? (
+        {flag ? (
           <PluginsGithubImportFormView
-            onSuccess={(e) => {
-              setValue(JSON.stringify(e, null, 4));
-              S(false);
+            onSuccess={(event) => {
+              setValue(JSON.stringify(event, null, 4));
+              setFlag(false);
             }}
           />
         ) : null}
@@ -100,37 +100,37 @@ export function PluginsJsonDocsLinkView({
           dir="ltr"
           data-element-id="plugins-json-textarea"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(event) => setValue(event.target.value)}
           name="json-file"
           id="json-file"
           className="font-mono min-h-[700px]"
-          placeholder={u({
+          placeholder={_({
             id: "rcutoA",
           })}
           rows={10}
         />
       </div>
-      {b ? (
+      {value2 ? (
         <div className="mt-4">
           <LabeledCheckbox
             data-element-id="plugins-json-test-http-action-checkbox"
-            label={u({
+            label={_({
               id: "KCpMQB",
             })}
             labelClassName="text-sm"
-            checked={p}
-            onChange={(e) => {
-              let checked = e.target.checked;
+            checked={isChecked}
+            onChange={(event) => {
+              let checked = event.target.checked;
               if (!checked) {
                 setError(false);
                 setHttpAction(void 0);
               }
-              g(checked);
+              setIsChecked(checked);
             }}
           />
         </div>
       ) : null}
-      {b && p && httpAction && !error ? (
+      {value2 && isChecked && httpAction && !error ? (
         <div className="mt-4">
           <PluginsActionVariablesDocsLinkView
             hideDetails={true}

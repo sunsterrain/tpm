@@ -6,35 +6,35 @@ import {
 } from "../ProviderSettings.jsx";
 export function handleI18nText({ i18n, text }) {
   if ("string" != typeof text) return text;
-  let n = apiSettingTextMessages.get(text);
-  if (n) return i18n._(n);
-  let r = text.match(API_KEY_USED_FOR_PATTERN);
-  if (r) {
-    let [, t] = r;
+  let value = apiSettingTextMessages.get(text);
+  if (value) return i18n._(value);
+  let match = text.match(API_KEY_USED_FOR_PATTERN);
+  if (match) {
+    let [, value2] = match;
     return i18n._({
       id: "py22SY",
       values: {
-        service: t,
+        service: value2,
       },
     });
   }
-  let i = text.match(API_ENDPOINT_USED_FOR_PATTERN);
-  if (i) {
-    let [, t] = i;
+  let match2 = text.match(API_ENDPOINT_USED_FOR_PATTERN);
+  if (match2) {
+    let [, value2] = match2;
     return i18n._({
       id: "5GTzet",
       values: {
-        service: t,
+        service: value2,
       },
     });
   }
-  let l = text.match(ROUTE_THROUGH_TYPINGMIND_PATTERN);
-  if (l) {
-    let [, t] = l;
+  let match3 = text.match(ROUTE_THROUGH_TYPINGMIND_PATTERN);
+  if (match3) {
+    let [, value2] = match3;
     return i18n._({
       id: "D7tACg",
       values: {
-        providerName: t,
+        providerName: value2,
       },
     });
   }

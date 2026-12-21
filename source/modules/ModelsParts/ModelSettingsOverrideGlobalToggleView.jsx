@@ -10,20 +10,23 @@ import {
 } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { Column2 } from "../components/layout/Column.jsx";
+import { ModelSettingsSystemInstructionResetButton } from "../components/buttons/ModelSettingsSystemInstructionResetButton.jsx";
+import { NewSystemInstruction } from "../components/forms/NewSystemInstruction.jsx";
 export function ModelSettingsOverrideGlobalToggleView({
   modelInfo,
   modelSettings,
   onUpdate,
   overrideGlobalParamsMessage,
 }) {
-  let { _: d } = useLingui(),
+  let { _: _ } = useLingui(),
     [enabled, setEnabled] = React.useState(
       modelSettings?.overrideGlobalParams ?? false,
     ),
     [modelParameters, setModelParameters] = React.useReducer(
-      (e, t) => ({
-        ...e,
-        ...t,
+      (value, value2) => ({
+        ...value,
+        ...value2,
       }),
       {
         ...defaultModelParameters,
@@ -32,17 +35,17 @@ export function ModelSettingsOverrideGlobalToggleView({
         ...modelSettings?.modelParameters,
       },
     ),
-    m = useIsFirstRender();
+    isFirstRender = useIsFirstRender();
   return (React.useEffect(() => {
-    if (m) return;
-    let e = setTimeout(() => {
+    if (isFirstRender) return;
+    let setTimeoutResult = setTimeout(() => {
       onUpdate({
         modelParameters,
         overrideGlobalParams: enabled,
       });
     }, 100);
     return () => {
-      clearTimeout(e);
+      clearTimeout(setTimeoutResult);
     };
   }, [modelParameters, enabled]),
   modelInfo) ? (
@@ -53,7 +56,7 @@ export function ModelSettingsOverrideGlobalToggleView({
           label={overrideGlobalParamsMessage || <Trans id="ulC6II" />}
           labelOrder="last"
           enabled={enabled}
-          setEnabled={(e) => setEnabled(e)}
+          setEnabled={(enabled2) => setEnabled(enabled2)}
         />
       </div>
       <div
@@ -62,51 +65,47 @@ export function ModelSettingsOverrideGlobalToggleView({
           !enabled && "opacity-30 pointer-events-none",
         )}
       >
-        <div className="flex flex-col gap-2">
+        <Column2>
           <div className="flex items-center justify-between flex-wrap">
             <div className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
               <Trans id="WUMeSt" />{" "}
-              <button
-                data-element-id="model-settings-system-instruction-reset-button"
+              <ModelSettingsSystemInstructionResetButton
                 onClick={() =>
                   setModelParameters({
                     systemMessage: defaultSystemPrompt,
                   })
                 }
-                className="text-blue-600 dark:text-blue-500 hover:underline text-xs"
               >
                 (<Trans id="L-rMC9" />)
-              </button>
+              </ModelSettingsSystemInstructionResetButton>
             </div>
           </div>
-          <textarea
-            data-element-id="new-system-instruction"
-            placeholder={d({
+          <NewSystemInstruction
+            placeholder={_({
               id: "rHUldn",
             })}
-            className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none w-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2.5 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base sm:text-sm font-normal leading-normal"
             value={modelParameters.systemMessage}
-            onChange={(e) =>
+            onChange={(event) =>
               setModelParameters({
-                systemMessage: e.target.value,
+                systemMessage: event.target.value,
               })
             }
             rows={3}
           />
-        </div>
+        </Column2>
         <ConfigurableToggleSwitch
           data-element-id="model-settings-streaming-toggle"
           labelOrder="last"
-          label={d({
+          label={_({
             id: "c7CCr7",
           })}
-          description={d({
+          description={_({
             id: "bW1s55",
           })}
           enabled={modelParameters.streaming}
-          setEnabled={(e) =>
+          setEnabled={(value) =>
             setModelParameters({
-              streaming: e,
+              streaming: value,
             })
           }
         />

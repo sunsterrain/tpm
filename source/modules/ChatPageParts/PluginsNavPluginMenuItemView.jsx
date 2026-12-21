@@ -17,7 +17,7 @@ export function PluginsNavPluginMenuItemView({
   disabled = false,
   disabledReason,
 }) {
-  let o = enabledPluginsMap[plugin.id]?.enabled || false;
+  let enabled = enabledPluginsMap[plugin.id]?.enabled || false;
   return (
     <MenuItem>
       <div
@@ -40,7 +40,7 @@ export function PluginsNavPluginMenuItemView({
             <PluginIcon plugin={plugin} size="size6" />
             <div className="truncate">{plugin.title}</div>
             {getPluginFunctions(plugin).find(
-              (e) => "mcp" === e.implementationType,
+              (item) => "mcp" === item.implementationType,
             ) ? (
               <span className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full">
                 MCP
@@ -57,13 +57,13 @@ export function PluginsNavPluginMenuItemView({
           <ConfigurableToggleSwitch
             data-element-id="plugins-nav-plugin-toggle"
             locked={!activatePlugins || disabled}
-            enabled={o}
-            setEnabled={(t) => {
+            enabled={enabled}
+            setEnabled={(value) => {
               disabled ||
-                setEnabledPluginsMap((s) => ({
-                  ...s,
+                setEnabledPluginsMap((previousEnabledPluginsMap) => ({
+                  ...previousEnabledPluginsMap,
                   [plugin.id]: {
-                    enabled: t,
+                    enabled: value,
                   },
                 }));
             }}

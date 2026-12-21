@@ -9,7 +9,7 @@ import {
   useAzureWhisperAPIKey,
   useAzureWhisperEndpoint,
   useAzureWhisperPrompt,
-  j,
+  messageFWsBTs,
   RecordingView,
 } from "../Recording.jsx";
 import { DownloadIcon } from "../Dialog.jsx";
@@ -29,6 +29,14 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { WhisperRecorderDownloadLink } from "../components/links/WhisperRecorderDownloadLink.jsx";
+import {
+  DangerButtonLarge,
+  PrimaryButtonLarge,
+} from "../components/buttons/PrimaryButtons.jsx";
+import { WhisperRecorderCancelButton } from "../components/buttons/WhisperRecorderCancelButton.jsx";
+import { WhisperRecorderUploadButton } from "../components/buttons/WhisperRecorderUploadButton.jsx";
+import { HiddenInput } from "../components/forms/Inputs.jsx";
 export function WhisperRecorderDownloadLinkView({
   onTextAvailable,
   onCancel,
@@ -36,23 +44,23 @@ export function WhisperRecorderDownloadLinkView({
   startRecordOnMount,
   transcribeService,
 }) {
-  let [x, m] = React.useState(false),
-    [L, A] = React.useState(false),
+  let [flag, setFlag] = React.useState(false),
+    [flag2, setFlag2] = React.useState(false),
     [href, setHref] = React.useState(null),
-    [T, I] = React.useState(""),
-    [P, B] = React.useState(null),
+    [text, setText] = React.useState(""),
+    [state, setState] = React.useState(null),
     { i18n } = useLingui(),
-    M = React.useRef(null),
-    D = React.useRef(null),
-    U = React.useRef(true),
+    ref = React.useRef(null),
+    ref2 = React.useRef(null),
+    ref3 = React.useRef(true),
     inputRef = React.useRef(null),
-    W = useChatRuntimeContext(),
+    chatRuntimeContext = useChatRuntimeContext(),
     { getProviderSettingsByID } = ProviderSettingsHook(),
     [groqAPIKey] = useGroqAPIKey(),
     [whisperPrompt] = useWhisperPrompt(""),
     [groqWhisperPrompt] = useGroqWhisperPrompt(""),
     [groqWhisperModel] = useGroqWhisperModel("whisper-large-v3"),
-    V =
+    whisperEndpoint =
       getProviderSettingsByID("openai")?.whisperEndpoint ||
       "https://api.openai.com/v1/audio/transcriptions",
     [azureWhisperAPIKey, setAzureWhisperAPIKey] = useAzureWhisperAPIKey(""),
@@ -60,62 +68,63 @@ export function WhisperRecorderDownloadLinkView({
       useAzureWhisperEndpoint(""),
     [azureWhisperPrompt, setAzureWhisperPrompt] = useAzureWhisperPrompt("");
   React.useEffect(() => {
-    U.current = true;
+    ref3.current = true;
     return () => {
-      U.current = false;
+      ref3.current = false;
     };
   }, []);
   MountEffectHook(() => {
     (async () => {
-      await et();
-      startRecordOnMount && es();
+      await callback();
+      startRecordOnMount && callback2();
     })();
   });
   React.useEffect(
     () => () => {
-      ea();
+      callback3();
     },
     [],
   );
-  let et = async () => {
+  let callback = async () => {
     await import("../Recorder.js");
   };
-  function es() {
-    B("");
+  function callback2() {
+    setState("");
     if (
       transcribeService !== speechRecognitionProviders.OPENAI_WHISPER ||
       openAIAPIKey ||
-      (W.serverHostConfig?.managed &&
-        W.serverHostConfig?.externalAuthConfig?.type !== "setapp")
+      (chatRuntimeContext.serverHostConfig?.managed &&
+        chatRuntimeContext.serverHostConfig?.externalAuthConfig?.type !==
+          "setapp")
     ) {
       if (window.navigator.mediaDevices) {
-        m(true);
+        setFlag(true);
         window.navigator.mediaDevices
           .getUserMedia({
             audio: true,
             video: false,
           })
-          .then(function (e) {
-            let t = new AudioContext();
-            D.current = e;
-            let s = t.createMediaStreamSource(e);
-            M.current = new window.WebAudioRecorder(s, {
+          .then(function (result) {
+            let audioContext = new AudioContext();
+            ref2.current = result;
+            let value = audioContext.createMediaStreamSource(result);
+            ref.current = new window.WebAudioRecorder(value, {
               workerDir: "/lib/audio-recorder/js/",
               encoding: "mp3",
               numChannels: 2,
-              onEncoderLoading: function (e, t) {
-                console.log("Loading " + t + " encoder...");
+              onEncoderLoading: function (value2, value3) {
+                console.log("Loading " + value3 + " encoder...");
               },
-              onEncoderLoaded: function (e, t) {
-                console.log(t + " encoder loaded");
+              onEncoderLoaded: function (value2, value3) {
+                console.log(value3 + " encoder loaded");
               },
             });
-            M.current.onComplete = function (e, t) {
-              (console.log("Encoding complete"), U.current)
-                ? el(t, M.current.encoding)
+            ref.current.onComplete = function (value2, value3) {
+              (console.log("Encoding complete"), ref3.current)
+                ? el(value3, ref.current.encoding)
                 : console.log("not mounted, canceling");
             };
-            M.current.setOptions({
+            ref.current.setOptions({
               timeLimit: 120,
               encodeAfterRecord: true,
               ogg: {
@@ -125,83 +134,83 @@ export function WhisperRecorderDownloadLinkView({
                 bitRate: 160,
               },
             });
-            M.current.startRecording();
+            ref.current.startRecording();
             console.log("Recording started");
           })
-          .catch(function (e) {
-            console.log(e);
+          .catch(function (error) {
+            console.log(error);
           });
       } else
-        B(
+        setState(
           CoreI18n._({
             id: "-IoUcJ",
           }),
         );
     } else
-      B(
+      setState(
         CoreI18n._({
           id: "1H-Sc2",
         }),
       );
   }
-  function ea() {
-    if (!D.current) {
-      B(
+  function callback3() {
+    if (!ref2.current) {
+      setState(
         CoreI18n._({
           id: "fWsBTs",
         }),
       );
-      m(false);
+      setFlag(false);
       return;
     }
-    D.current.getAudioTracks()[0].stop();
-    M.current.finishRecording();
-    m(false);
+    ref2.current.getAudioTracks()[0].stop();
+    ref.current.finishRecording();
+    setFlag(false);
   }
-  async function el(e, t, s) {
-    A(true);
-    let l =
+  async function el(blob, value, value2) {
+    setFlag2(true);
+    let text2 =
         transcribeService === speechRecognitionProviders.GROQ_WHISPER
           ? groqWhisperModel
           : "whisper-1",
-      r =
+      value3 =
         transcribeService === speechRecognitionProviders.OPENAI_WHISPER
           ? whisperPrompt
           : transcribeService === speechRecognitionProviders.GROQ_WHISPER
             ? groqWhisperPrompt
             : azureWhisperPrompt;
     try {
-      let d;
+      let fetchResult;
       if (
         (transcribeService === speechRecognitionProviders.OPENAI_WHISPER &&
           isChatFeatureEnabled(
             "useOpenAIWhisper",
-            W.serverHostConfig?.chatFeatures,
+            chatRuntimeContext.serverHostConfig?.chatFeatures,
           ) &&
-          !W.serverHostConfig?.requireLicenseKey) ||
+          !chatRuntimeContext.serverHostConfig?.requireLicenseKey) ||
         (transcribeService === speechRecognitionProviders.GROQ_WHISPER &&
-          W.serverHostConfig?.hasGroqAPIKey) ||
+          chatRuntimeContext.serverHostConfig?.hasGroqAPIKey) ||
         (transcribeService === speechRecognitionProviders.AZURE_WHISPER &&
-          W.serverHostConfig?.hasAzureWhisperAPIKey)
+          chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey)
       ) {
-        let s =
-            e instanceof File
-              ? e
-              : new File([e], `input.${t || "mp3"}`, {
-                  type: e?.type || "audio/mpeg",
+        let value4 =
+            blob instanceof File
+              ? blob
+              : new File([blob], `input.${value || "mp3"}`, {
+                  type: blob?.type || "audio/mpeg",
                 }),
           { errorMessage, blobKey } = await uploadChatFile({
-            file: s,
+            file: value4,
             temporary: true,
           });
         if (!blobKey || errorMessage) {
-          B(errorMessage || i18n._(j));
-          A(false);
-          let t = URL.createObjectURL(e);
-          setHref(t);
+          setState(errorMessage || i18n._(messageFWsBTs));
+          setFlag2(false);
+          let objectUrl = URL.createObjectURL(blob);
+          setHref(objectUrl);
           return;
         }
-        d = await fetch("/api/hosted-users/audio", {
+        fetchResult = await fetch("/api/hosted-users/audio", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -209,16 +218,16 @@ export function WhisperRecorderDownloadLinkView({
           body: JSON.stringify({
             transcribeService,
             blobKey,
-            model: l,
-            prompt: r,
+            model: text2,
+            prompt: value3,
           }),
         });
       } else {
         let formData = new FormData();
-        formData.append("file", e, e.name || "input.mp3");
+        formData.append("file", blob, blob.name || "input.mp3");
         transcribeService !== speechRecognitionProviders.AZURE_WHISPER &&
-          formData.append("model", l);
-        r && formData.append("prompt", r);
+          formData.append("model", text2);
+        value3 && formData.append("prompt", value3);
         if (transcribeService === speechRecognitionProviders.AZURE_WHISPER) {
           if (!azureWhisperEndpoint || !azureWhisperAPIKey)
             throw Error(
@@ -232,7 +241,7 @@ export function WhisperRecorderDownloadLinkView({
                 id: "cTxEen",
               }),
             );
-          d = await fetch(azureWhisperEndpoint, {
+          fetchResult = await fetch(azureWhisperEndpoint, {
             method: "POST",
             headers: {
               "api-key": azureWhisperAPIKey,
@@ -240,10 +249,10 @@ export function WhisperRecorderDownloadLinkView({
             body: formData,
           });
         } else
-          d = await fetch(
+          fetchResult = await fetch(
             transcribeService === speechRecognitionProviders.GROQ_WHISPER
               ? "https://api.groq.com/openai/v1/audio/transcriptions"
-              : V,
+              : whisperEndpoint,
             {
               method: "POST",
               headers: {
@@ -253,37 +262,39 @@ export function WhisperRecorderDownloadLinkView({
             },
           );
       }
-      if (d.status >= 400) {
-        let t = await d.json();
-        B(t.userMessage || t.error?.message || i18n._(j));
-        A(false);
-        let s = URL.createObjectURL(e);
-        setHref(s);
+      if (fetchResult.status >= 400) {
+        let data = await fetchResult.json();
+        setState(
+          data.userMessage || data.error?.message || i18n._(messageFWsBTs),
+        );
+        setFlag2(false);
+        let objectUrl = URL.createObjectURL(blob);
+        setHref(objectUrl);
         return;
       }
-      if (!d.ok) {
-        B(i18n._(j));
-        A(false);
-        let t = URL.createObjectURL(e);
-        setHref(t);
+      if (!fetchResult.ok) {
+        setState(i18n._(messageFWsBTs));
+        setFlag2(false);
+        let objectUrl = URL.createObjectURL(blob);
+        setHref(objectUrl);
         return;
       }
-      let o = await d.json();
-      if (onTextAvailable) onTextAvailable(o.text, s);
+      let data2 = await fetchResult.json();
+      if (onTextAvailable) onTextAvailable(data2.text, value2);
       else {
-        I(o.text);
-        A(false);
+        setText(data2.text);
+        setFlag2(false);
       }
     } catch (error) {
       console.error(error);
-      B(i18n._(j));
-      A(false);
-      setHref(URL.createObjectURL(e));
+      setState(i18n._(messageFWsBTs));
+      setFlag2(false);
+      setHref(URL.createObjectURL(blob));
     }
   }
   return (
     <div className="p-2 w-full flex items-center justify-center flex-col gap-4">
-      {L || T ? null : x ? (
+      {flag2 || text ? null : flag ? (
         <div className="text-gray-500 text-lg font-light p-4">
           <div className="text-center my-2 relative isolate p-1">
             <svg
@@ -328,7 +339,7 @@ export function WhisperRecorderDownloadLinkView({
           )}
         </div>
       )}
-      {L ? (
+      {flag2 ? (
         <div className="text-gray-500 text-lg font-light p-4 flex items-center justify-center gap-2">
           <LoadingSpinner />
           <span>
@@ -336,33 +347,27 @@ export function WhisperRecorderDownloadLinkView({
           </span>
         </div>
       ) : null}
-      {T ? (
+      {text ? (
         <div className="text-start py-2 px-4 bg-gray-100 rounded-md max-w-lg">
-          {T}
+          {text}
         </div>
       ) : null}
-      {P ? <div className="text-red-500 text-sm">{P}</div> : null}
+      {state ? <div className="text-red-500 text-sm">{state}</div> : null}
       {href && (
-        <a
-          data-element-id="whisper-recorder-download-link"
-          href={href}
-          download={true}
-          className="text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default flex items-center space-x-1"
-        >
+        <WhisperRecorderDownloadLink href={href} download={true}>
           <DownloadIcon size={16} />
           <span>
             <Trans id="uOcnoU" />
           </span>
-        </a>
+        </WhisperRecorderDownloadLink>
       )}
       <div className="flex items-center justify-center gap-2 flex-wrap">
-        {x ? (
+        {flag ? (
           <ReactJsxRuntime.Fragment>
-            <button
+            <DangerButtonLarge
               data-element-id="whisper-recorder-finish-button"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
               onClick={() => {
-                ea();
+                callback3();
               }}
               autoFocus={true}
               data-autofocus={true}
@@ -371,33 +376,28 @@ export function WhisperRecorderDownloadLinkView({
               <span>
                 <Trans id="JmZ_-d" />
               </span>
-            </button>
-            <button
-              data-element-id="whisper-recorder-cancel-button"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:bg-gray-400 gap-2"
-              onClick={onCancel}
-            >
+            </DangerButtonLarge>
+            <WhisperRecorderCancelButton onClick={onCancel}>
               <TrashIcon className="w-4 h-4" />
               <span>
                 <Trans id="dEgA5A" />
               </span>
-            </button>
+            </WhisperRecorderCancelButton>
           </ReactJsxRuntime.Fragment>
-        ) : L ? null : (
-          <button
+        ) : flag2 ? null : (
+          <PrimaryButtonLarge
             data-element-id="whisper-recorder-start-button"
-            className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
             onClick={() => {
-              I("");
+              setText("");
               setHref(null);
-              es();
+              callback2();
             }}
             autoFocus={true}
             data-autofocus={true}
           >
             <CircleSolidIcon className="w-4 h-4" />
             <span>
-              {T || href
+              {text || href
                 ? CoreI18n._({
                     id: "GyaNUA",
                   })
@@ -405,40 +405,37 @@ export function WhisperRecorderDownloadLinkView({
                     id: "w80YWM",
                   })}
             </span>
-          </button>
+          </PrimaryButtonLarge>
         )}
       </div>
-      {!L && !x && (
+      {!flag2 && !flag && (
         <div>
           <Trans
             id="mp5yqd"
             components={{
               0: (
-                <button
-                  data-element-id="whisper-recorder-upload-button"
-                  className="text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default"
+                <WhisperRecorderUploadButton
                   onClick={() => inputRef.current?.click()}
-                  disabled={x || L}
+                  disabled={flag || flag2}
                 />
               ),
             }}
           />
-          <input
+          <HiddenInput
             data-element-id="whisper-recorder-file-input"
             ref={inputRef}
             type="file"
             accept=".flac,.mp3,.mp4,.mpeg,.mpga,.m4a,.ogg,.wav,.webm"
-            className="hidden"
-            onChange={(e) => {
-              B("");
+            onChange={(event) => {
+              setState("");
               try {
-                let t = e.target.files[0];
-                el(t, null, {
+                let blob = event.target.files[0];
+                el(blob, null, {
                   preventAutoSend: true,
                 });
               } catch (error) {
                 console.error(error);
-                B(i18n._(j));
+                setState(i18n._(messageFWsBTs));
               }
             }}
           />

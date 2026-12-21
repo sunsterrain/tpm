@@ -8,11 +8,11 @@ import {
 } from "../state/RuntimeEnvironment.jsx";
 import { getAppStorage } from "../Storage.jsx";
 export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
-  let r = asNewDevice ? null : await getAppStorage().get("INSTANCE_ID");
+  let value = asNewDevice ? null : await getAppStorage().get("INSTANCE_ID");
   try {
-    let t = getIndividualAppBaseUrl(),
-      o = await (0, ChatStorageSection3.q)(
-        t + "/api/license",
+    let individualAppBaseUrl = getIndividualAppBaseUrl(),
+      value2 = await (0, ChatStorageSection3.q)(
+        individualAppBaseUrl + "/api/license",
         {
           method: "POST",
           headers: {
@@ -20,9 +20,9 @@ export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
           },
           body: JSON.stringify({
             key,
-            ...(r
+            ...(value
               ? {
-                  instanceID: r,
+                  instanceID: value,
                 }
               : {
                   instanceName: getDeviceInstanceName(),
@@ -31,7 +31,7 @@ export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
         },
         15e3,
       );
-    if (o.ok || [400, 429].includes(o.status)) return o;
+    if (value2.ok || [400, 429].includes(value2.status)) return value2;
   } catch (error) {
     console.error("checking license failed on the first try", error);
   }
@@ -44,9 +44,9 @@ export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
       },
       body: JSON.stringify({
         key,
-        ...(r
+        ...(value
           ? {
-              instanceID: r,
+              instanceID: value,
             }
           : {
               instanceName: getDeviceInstanceName(),

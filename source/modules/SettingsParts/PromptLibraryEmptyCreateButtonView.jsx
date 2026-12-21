@@ -39,18 +39,18 @@ export function PromptLibraryEmptyCreateButtonView({
         </div>
       ) : null}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-20">
-        {promptLibraryEmptyActions.map((e, a) => (
+        {promptLibraryEmptyActions.map((promptLibraryEmptyAction, index) => (
           <div
             className="bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-gray-100 dark:border-zinc-700 px-3 py-2.5 flex items-center gap-2"
-            key={a}
+            key={index}
           >
             <div
-              className={`w-7 h-7 rounded-lg bg-gradient-to-br ${e.gradient} flex items-center justify-center flex-shrink-0`}
+              className={`w-7 h-7 rounded-lg bg-gradient-to-br ${promptLibraryEmptyAction.gradient} flex items-center justify-center flex-shrink-0`}
             >
-              <e.icon className="w-3.5 h-3.5 text-white" />
+              <promptLibraryEmptyAction.icon className="w-3.5 h-3.5 text-white" />
             </div>
             <span className="font-medium text-gray-700 dark:text-gray-200 text-sm">
-              {e.label}
+              {promptLibraryEmptyAction.label}
             </span>
           </div>
         ))}

@@ -84,6 +84,14 @@ step("tidy", "source/modules");
 // then one formatting pass over the whole tree (prettier keeps JSX whitespace meaning).
 step("statements", "source/modules");
 step("jsx-natural", "source/modules");
+step("components", "source/modules");
+// Local names: renamed only where the code names them; alpha-check proves nothing but names changed.
+fs.cpSync(path.join(cwd, "source/modules"), path.join(cwd, "pre-locals"), { recursive: true });
+step("locals", "source/modules");
+step("alpha-check", "pre-locals", "source/modules");
+fs.rmSync(path.join(cwd, "pre-locals"), { recursive: true, force: true });
+// Big modules lose their self-contained declarations to files of their own (see scripts/split.mjs).
+step("split", "source/modules");
 run(
   "node_modules/prettier/bin/prettier.cjs",
   "--write",

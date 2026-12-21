@@ -2,193 +2,194 @@ import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { ReversePauseOnHoverView } from "./ReversePauseOnHoverView.jsx";
+import { Row3 } from "../components/layout/Row.jsx";
 export function WebSearchDemo() {
-  let { _: e } = useLingui(),
-    t = [
+  let { _: _ } = useLingui(),
+    items = [
       {
-        name: e({
+        name: _({
           id: "LnnVIT",
         }),
-        description: e({
+        description: _({
           id: "DhXN18",
         }),
         imageSrc: "/assets/landing-page/plugins/web-search-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "KixH8l",
         }),
-        description: e({
+        description: _({
           id: "QXEuV6",
         }),
         imageSrc:
           "/assets/landing-page/plugins/powerpoint-generator-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "MQN1pB",
         }),
-        description: e({
+        description: _({
           id: "a2FAMn",
         }),
         imageSrc: "/assets/landing-page/plugins/mermaid-diagram-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "qaf-cR",
         }),
-        description: e({
+        description: _({
           id: "QQFW8t",
         }),
         imageSrc: "/assets/landing-page/plugins/dalle-3-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "Qyt9x1",
         }),
-        description: e({
+        description: _({
           id: "WHOKtc",
         }),
         imageSrc: "/assets/landing-page/plugins/azure-ai-search-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "90Pp3Z",
         }),
-        description: e({
+        description: _({
           id: "mU5amz",
         }),
         imageSrc: "/assets/landing-page/plugins/image-search-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "eariPy",
         }),
-        description: e({
+        description: _({
           id: "VcVejF",
         }),
         imageSrc:
           "/assets/landing-page/plugins/slack-message-notifier-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "NApPg7",
         }),
-        description: e({
+        description: _({
           id: "b-KyQz",
         }),
         imageSrc: "/assets/landing-page/plugins/word-generator-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "6WlJcj",
         }),
-        description: e({
+        description: _({
           id: "1TBFSY",
         }),
         imageSrc:
           "/assets/landing-page/plugins/firecrawl-web-page-reader-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "E4gAiu",
         }),
-        description: e({
+        description: _({
           id: "45k5b0",
         }),
         imageSrc: "/assets/landing-page/plugins/web-page-reader-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "tkM_Jc",
         }),
-        description: e({
+        description: _({
           id: "hex81-",
         }),
         imageSrc: "/assets/landing-page/plugins/perplexity-search-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "PqTtnG",
         }),
-        description: e({
+        description: _({
           id: "Y4U3FB",
         }),
         imageSrc: "/assets/landing-page/plugins/interactive-canvas.webp",
       },
       {
-        name: e({
+        name: _({
           id: "VPxKsy",
         }),
-        description: e({
+        description: _({
           id: "-xxU3L",
         }),
         imageSrc: "/assets/landing-page/plugins/render-chart-plugin.webp",
       },
       {
         name: "Stable Diffusion",
-        description: e({
+        description: _({
           id: "TgN39l",
         }),
         imageSrc: "/assets/landing-page/plugins/stable-diffusion-plugin.webp",
       },
       {
         name: "Zapier",
-        description: e({
+        description: _({
           id: "QepGip",
         }),
         imageSrc: "/assets/landing-page/plugins/zapier-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "1T4fqI",
         }),
-        description: e({
+        description: _({
           id: "fw6IyX",
         }),
         imageSrc: "/assets/landing-page/plugins/google-search-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "EY1LPw",
         }),
-        description: e({
+        description: _({
           id: "rM5Spv",
         }),
         imageSrc: "/assets/landing-page/plugins/simple-calculator-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "qpT0lM",
         }),
-        description: e({
+        description: _({
           id: "79Sypu",
         }),
         imageSrc: "/assets/landing-page/plugins/market-news-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "MeLQRw",
         }),
-        description: e({
+        description: _({
           id: "Pk_lo7",
         }),
         imageSrc:
           "/assets/landing-page/plugins/javascript-interpreter-plugin.webp",
       },
       {
-        name: e({
+        name: _({
           id: "oQf8X_",
         }),
-        description: e({
+        description: _({
           id: "wNVjrV",
         }),
         imageSrc: "/assets/landing-page/plugins/render-html-plugin.webp",
       },
     ],
-    s = ({ plugin }) => (
+    callback = ({ plugin }) => (
       <div className="cursor-default w-full max-w-xs p-4 rounded-2xl bg-slate-100">
-        <div className="flex items-center gap-3">
+        <Row3>
           <div className="ring-1 ring-slate-200 w-12 h-12 flex items-center justify-center rounded-full overflow-hidden bg-white shrink-0">
             <SpriteImage
               src={plugin.imageSrc}
@@ -202,7 +203,7 @@ export function WebSearchDemo() {
               {plugin.description}
             </p>
           </div>
-        </div>
+        </Row3>
       </div>
     );
   return (
@@ -226,10 +227,10 @@ export function WebSearchDemo() {
         className="bg-white rounded-lg"
       >
         <div className="flex items-center gap-x-4">
-          {t.slice(0, 10).map((e) => (
-            <div className="flex justify-center items-center" key={e.name}>
-              {s({
-                plugin: e,
+          {items.slice(0, 10).map((item) => (
+            <div className="flex justify-center items-center" key={item.name}>
+              {callback({
+                plugin: item,
               })}
             </div>
           ))}
@@ -241,10 +242,10 @@ export function WebSearchDemo() {
         className="bg-white rounded-lg"
       >
         <div className="flex items-center gap-x-4">
-          {t.slice(10, 20).map((e) => (
-            <div className="flex justify-center items-center" key={e.name}>
-              {s({
-                plugin: e,
+          {items.slice(10, 20).map((item) => (
+            <div className="flex justify-center items-center" key={item.name}>
+              {callback({
+                plugin: item,
               })}
             </div>
           ))}

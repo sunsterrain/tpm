@@ -16,41 +16,43 @@ export function AccountDialogView({
   showSecurity = true,
   opensAfterLogin = false,
 }) {
-  let { _: n } = useLingui(),
-    [i, r] = React.useState(false),
+  let { _: _ } = useLingui(),
+    [flag, setFlag] = React.useState(false),
     { user } = useHostedUser(),
-    o = !!user && "anonymous" !== user.externalUserID;
+    isMissing = !!user && "anonymous" !== user.externalUserID;
   handleEnabled({
-    enabled: showSecurity && o,
+    enabled: showSecurity && isMissing,
   });
-  let d = !!target,
-    [c, u] = React.useState(target),
-    [m, x] = React.useState(0),
-    [p, f] = React.useState(d);
-  if (d !== p) {
-    f(d);
-    d && x((e) => e + 1);
+  let isOpen = !!target,
+    [state, setState] = React.useState(target),
+    [count, setCount] = React.useState(0),
+    [state2, setState2] = React.useState(isOpen);
+  if (isOpen !== state2) {
+    setState2(isOpen);
+    isOpen && setCount((previousCount) => previousCount + 1);
   }
-  target && target !== c && u(target);
+  target && target !== state && setState(target);
   MountEffectHook(() => {
     if (!opensAfterLogin) return;
-    let e = window.sessionStorage.getItem(MFA_OPEN_SECURITY_SESSION_KEY);
-    if (e) {
+    let storedValue = window.sessionStorage.getItem(
+      MFA_OPEN_SECURITY_SESSION_KEY,
+    );
+    if (storedValue) {
       window.sessionStorage.removeItem(MFA_OPEN_SECURITY_SESSION_KEY);
-      setTarget("newCodes" === e ? "newCodes" : "security");
+      setTarget("newCodes" === storedValue ? "newCodes" : "security");
     }
   });
-  let b = () => {
-      i || setTarget(null);
+  let helper = () => {
+      flag || setTarget(null);
     },
-    j = React.useCallback((e) => r(e), []);
+    handleBusyChange = React.useCallback((flag2) => setFlag(flag2), []);
   return (
     <AppDialog
       data-element-id="account-dialog"
       wide={true}
       position="top"
-      open={d}
-      setOpen={b}
+      open={isOpen}
+      setOpen={helper}
       showCloseButton={false}
     >
       <div className="mb-5 flex items-center justify-between gap-3">
@@ -60,28 +62,28 @@ export function AccountDialogView({
         >
           <Trans id="AeXO77" />
         </DialogTitle>
-        {i ? null : (
+        {flag ? null : (
           <ThemedButton
             data-element-id="account-dialog-close-button"
             theme="transparent"
             size="compact"
             className="-me-2"
-            aria-label={n({
+            aria-label={_({
               id: "000hAO",
             })}
-            onClick={b}
+            onClick={helper}
           >
             <CloseIcon className="h-5 w-5" aria-hidden="true" />
           </ThemedButton>
         )}
       </div>
-      {c ? (
+      {state ? (
         <AccountSecuritySection
           showSecurity={showSecurity}
-          focusSection={"profile" === c ? "profile" : "security"}
-          initialSecurityView={"newCodes" === c ? "newCodes" : "overview"}
-          onBusyChange={j}
-          key={`${m}-${user?.id || ""}`}
+          focusSection={"profile" === state ? "profile" : "security"}
+          initialSecurityView={"newCodes" === state ? "newCodes" : "overview"}
+          onBusyChange={handleBusyChange}
+          key={`${count}-${user?.id || ""}`}
         />
       ) : null}
     </AppDialog>

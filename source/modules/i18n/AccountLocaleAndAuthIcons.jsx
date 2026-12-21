@@ -6,28 +6,28 @@ import { LocalizationApi as LocalizationApiImport } from "../Localization.jsx";
 import "react/jsx-runtime";
 import "react";
 var LocalizationApi = LocalizationApiImport;
-let a = new Set(SupportedLocaleCatalog.map(({ locale }) => locale));
-function setLocaleCookie(e) {
-  JsCookieJsCookie.set("locale", e, {
+let set = new Set(SupportedLocaleCatalog.map(({ locale }) => locale));
+function setLocaleCookie(sharedLocaleCookie) {
+  JsCookieJsCookie.set("locale", sharedLocaleCookie, {
     expires: 365,
   });
-  setSharedLocaleCookie(e);
+  setSharedLocaleCookie(sharedLocaleCookie);
 }
-async function d(e) {
-  let s = JsCookieJsCookie.get("org_token"),
-    n = JsCookieJsCookie.get("typingmindcloud_token");
-  if (!s && !n) return;
-  let i = {
+async function saveAccountLocale(value) {
+  let value2 = JsCookieJsCookie.get("org_token"),
+    value3 = JsCookieJsCookie.get("typingmindcloud_token");
+  if (!value2 && !value3) return;
+  let options = {
     "Content-Type": "application/json",
   };
-  s || (i.Authorization = "Bearer " + n);
-  let a = s ? "" : resolveApiOrigin();
+  value2 || (options.Authorization = "Bearer " + value3);
+  let text = value2 ? "" : resolveApiOrigin();
   try {
-    await fetch(a + "/api/account/locale", {
+    await fetch(text + "/api/account/locale", {
       method: "POST",
-      headers: i,
+      headers: options,
       body: JSON.stringify({
-        locale: e,
+        locale: value,
       }),
       keepalive: true,
     });
@@ -35,10 +35,10 @@ async function d(e) {
     console.error("Failed to save the account language", error);
   }
 }
-async function changeLocale(e) {
-  if ("string" == typeof e && a.has(e)) {
-    setLocaleCookie(e);
-    await (0, LocalizationApi.f)(e);
+async function changeLocale(text) {
+  if ("string" == typeof text && set.has(text)) {
+    setLocaleCookie(text);
+    await (0, LocalizationApi.f)(text);
   }
 }
 function AccountLocaleAndAuthIcons({
@@ -46,7 +46,7 @@ function AccountLocaleAndAuthIcons({
   secondaryfill,
   width = "1em",
   height = "1em",
-  ...r
+  ...rest
 }) {
   secondaryfill = secondaryfill || fill;
   return (
@@ -55,7 +55,7 @@ function AccountLocaleAndAuthIcons({
       width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...r}
+      {...rest}
     >
       <g fill={fill}>
         <path
@@ -98,7 +98,7 @@ function KeyVerticalIcon({
   className = "",
   width = "18px",
   height = "18px",
-  ...n
+  ...rest
 }) {
   return (
     <svg
@@ -107,7 +107,7 @@ function KeyVerticalIcon({
       height={height}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...n}
+      {...rest}
     >
       <g
         fill="none"
@@ -129,6 +129,6 @@ function KeyVerticalIcon({
     </svg>
   );
 }
-export { setLocaleCookie, d as _, changeLocale };
+export { setLocaleCookie, saveAccountLocale as _, changeLocale };
 export { AccountLocaleAndAuthIcons };
 export { KeyVerticalIcon };

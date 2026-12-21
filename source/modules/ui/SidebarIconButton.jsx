@@ -3,26 +3,26 @@ import "react/jsx-runtime";
 import "react";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-export function SidebarIconButton(e) {
-  let r = e.fill || "currentColor",
-    n = e.secondaryfill || r,
-    l = e.width || "1em",
-    o = e.height || "1em";
+export function SidebarIconButton(props) {
+  let fill = props.fill || "currentColor",
+    secondaryfill = props.secondaryfill || fill,
+    width = props.width || "1em",
+    height = props.height || "1em";
   return (
     <svg
-      height={o}
-      width={l}
+      height={height}
+      width={width}
       viewBox="0 0 18 18"
       xmlns="http://www.w3.org/2000/svg"
-      {...e}
+      {...props}
     >
-      <g fill={r}>
+      <g fill={fill}>
         <circle
           cx="9"
           cy="9"
           fill="none"
           r="7.25"
-          stroke={r}
+          stroke={fill}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -30,7 +30,7 @@ export function SidebarIconButton(e) {
         <polyline
           fill="none"
           points="5.75 9.25 8 11.75 12.25 6.25"
-          stroke={n}
+          stroke={secondaryfill}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -47,19 +47,19 @@ function SidebarThemedIconButton({
   tooltipContent,
   iconClassName,
   followSidebarTheme = true,
-  ...c
+  ...rest
 }) {
-  let [f] = SidebarThemeHook(FOLLOW_APP_THEME);
+  let [value] = SidebarThemeHook(FOLLOW_APP_THEME);
   return (
     <button
       {...(tooltipContent && {
         "data-tooltip-id": "global",
         "data-tooltip-content": tooltipContent,
       })}
-      {...c}
+      {...rest}
       onClick={onClick}
       className={JoinClassNames(
-        followSidebarTheme && "always-dark" === f
+        followSidebarTheme && "always-dark" === value
           ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
           : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500",
         "small" === size

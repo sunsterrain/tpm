@@ -1,9 +1,9 @@
-function Base64DataUrlParser(e) {
-  let t = e.match(/data:([^;]+);base64,(.*)/);
-  if (t && 3 === t.length)
+function Base64DataUrlParser(props) {
+  let match = props.match(/data:([^;]+);base64,(.*)/);
+  if (match && 3 === match.length)
     return {
-      mimeType: t[1],
-      data: t[2],
+      mimeType: match[1],
+      data: match[2],
     };
   throw Error("Invalid Base64");
 }

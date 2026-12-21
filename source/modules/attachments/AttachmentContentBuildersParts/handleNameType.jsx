@@ -1,7 +1,7 @@
 import "../AttachmentContentBuilders.jsx";
 import { uuidv4 } from "../../state/UuidUtilities.jsx";
 export const handleNameType = ({
-  id: t,
+  id: id,
   name,
   type,
   size,
@@ -9,9 +9,9 @@ export const handleNameType = ({
   localBlobID,
   fileFormat,
   includeFullText,
-  ...l
+  ...rest
 }) => ({
-  id: t || uuidv4(),
+  id: id || uuidv4(),
   type: "tm_blob_file",
   includeFullText,
   text: `[File Attachment: ${name} (${type || "Unknown Type"})]`,
@@ -26,6 +26,6 @@ export const handleNameType = ({
           fileFormat,
         }
       : {}),
-    ...l,
+    ...rest,
   },
 });

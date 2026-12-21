@@ -1,30 +1,30 @@
 import { EventEmitter } from "./EventEmitterAdapter.jsx";
-let r = /(?:^|\n+)data: ([\s\S]*?)\n\n/,
-  n = {
+let value2 = /(?:^|\n+)data: ([\s\S]*?)\n\n/,
+  options = {
     "{": "}",
     "[": "]",
     '"': '"',
   },
-  i = (e) => {
-    let t =
-      n[
-        ((e) => {
-          for (let t of e) {
-            let e = t.trimStart();
-            if (e) return e[0];
+  callback = (value) => {
+    let option =
+      options[
+        ((items) => {
+          for (let item of items) {
+            let value3 = item.trimStart();
+            if (value3) return value3[0];
           }
           return "";
-        })(e)
+        })(value)
       ];
     return (
-      !t ||
-      ((e) => {
-        for (let t = e.length - 1; t >= 0; t--) {
-          let r = e[t].trimEnd();
-          if (r) return r[r.length - 1];
+      !option ||
+      ((list) => {
+        for (let index = list.length - 1; index >= 0; index--) {
+          let list2 = list[index].trimEnd();
+          if (list2) return list2[list2.length - 1];
         }
         return "";
-      })(e) === t
+      })(value) === option
     );
   };
 class EventStreamParser extends EventEmitter {
@@ -55,15 +55,16 @@ class EventStreamParser extends EventEmitter {
     this.started = true;
     if (!this.aborted)
       try {
-        let e = this.response.body
+        let reader = this.response.body
           .pipeThrough(new TextDecoderStream())
           .getReader();
         for (;;) {
-          let { value, done } = await e.read();
+          let { value, done } = await reader.read();
           if (done) {
             if (this.buffer) {
-              let e = this._parseOrNull(this.buffer);
-              if (null !== e) return void this.emit("fast-response", e);
+              let value3 = this._parseOrNull(this.buffer);
+              if (null !== value3)
+                return void this.emit("fast-response", value3);
             }
             if (this.pendingLineParts.length || this.buffer.trim())
               throw Error("Incomplete JSON data at end of stream");
@@ -79,37 +80,40 @@ class EventStreamParser extends EventEmitter {
       }
   }
   _processBuffer() {
-    let e = this.buffer.match(r);
-    for (; e; ) {
-      let [t, ...n] = e[1].split("\n"),
+    let match = this.buffer.match(value2);
+    for (; match; ) {
+      let [value, ...items] = match[1].split("\n"),
         pendingLineParts = this.pendingLineParts;
-      pendingLineParts.push(t);
+      pendingLineParts.push(value);
       this.pendingLineParts = [];
-      let s = [pendingLineParts, ...n.map((e) => [e])].filter((e) =>
-        e.some((e) => "" !== e.trim()),
+      let filtered = [pendingLineParts, ...items.map((item) => [item])].filter(
+        (item) => item.some((item2) => "" !== item2.trim()),
       );
-      for (let e = 0; e < s.length; e++) {
-        let t = s[e],
-          r = e === s.length - 1,
-          n = !r || i(t) ? this._parseOrNull(t.join("")) : null;
-        if (null !== n) this.emit("data", n);
-        else if (r) this.pendingLineParts = t;
+      for (let index = 0; index < filtered.length; index++) {
+        let value3 = filtered[index],
+          matches = index === filtered.length - 1,
+          value4 =
+            !matches || callback(value3)
+              ? this._parseOrNull(value3.join(""))
+              : null;
+        if (null !== value4) this.emit("data", value4);
+        else if (matches) this.pendingLineParts = value3;
         else {
           console.error(
             "Failed to parse item:",
-            `${t.join("").length} characters`,
+            `${value3.join("").length} characters`,
           );
           throw Error("Failed to parse sync stream item");
         }
       }
-      this.buffer = this.buffer.substring(e[0].length);
-      e = this.buffer.match(r);
+      this.buffer = this.buffer.substring(match[0].length);
+      match = this.buffer.match(value2);
     }
   }
-  _parseOrNull(e) {
-    if (!e || "" === e.trim()) return null;
+  _parseOrNull(text) {
+    if (!text || "" === text.trim()) return null;
     try {
-      return JSON.parse(e.trim());
+      return JSON.parse(text.trim());
     } catch (error) {
       return null;
     }

@@ -12,48 +12,49 @@ import * as React from "react";
 export function InitializeDefaultPlugins() {
   let [enabledPluginsMap3, setEnabledPluginsMap3] = useEnabledPluginsMap3({}),
     [pluginsFilled, setPluginsFilled] = usePluginsFilled(false),
-    [n, i, r] = InstalledPluginsHook(null),
+    [value, callback, value2] = InstalledPluginsHook(null),
     [userPluginSettings2, setUserPluginSettings2] = useUserPluginSettings2({}),
     { managed } = useChatRuntimeContext().serverHostConfig;
   React.useEffect(() => {
-    if (!managed && r && null !== n)
+    if (!managed && value2 && null !== value)
       try {
-        setEnabledPluginsMap3((e = {}) => {
-          let t = {},
-            s = getProviderTools().find(
-              (e) => "PROVIDER_WEB_SEARCH" === e.providerToolID,
+        setEnabledPluginsMap3((previousEnabledPluginsMap3 = {}) => {
+          let record = {},
+            found = getProviderTools().find(
+              (item) => "PROVIDER_WEB_SEARCH" === item.providerToolID,
             );
-          return (s &&
-            void 0 === e[s.id] &&
-            (t[s.id] = {
+          return (found &&
+            void 0 === previousEnabledPluginsMap3[found.id] &&
+            (record[found.id] = {
               enabled: true,
             }),
           ToolboxSection6.f.turnedOnByDefault &&
-            void 0 === e[ToolboxSection6.f.id] &&
-            (t[ToolboxSection6.f.id] = {
+            void 0 === previousEnabledPluginsMap3[ToolboxSection6.f.id] &&
+            (record[ToolboxSection6.f.id] = {
               enabled: true,
             }),
-          Object.keys(t).length)
+          Object.keys(record).length)
             ? {
-                ...e,
-                ...t,
+                ...previousEnabledPluginsMap3,
+                ...record,
               }
-            : e;
+            : previousEnabledPluginsMap3;
         });
         if (pluginsFilled) return;
-        let e = Object.keys(userPluginSettings2 || {}),
-          n = BuiltInPluginCatalog.filter(
-            (t) => t.preInstalled || e.includes(t.id),
+        let keys = Object.keys(userPluginSettings2 || {}),
+          filtered = BuiltInPluginCatalog.filter(
+            (item) => item.preInstalled || keys.includes(item.id),
           );
-        i((e) =>
-          [...n, ...e].filter(
-            (e, t, s) => s.findIndex((t) => t.uuid === e.uuid) === t,
+        callback((items) =>
+          [...filtered, ...items].filter(
+            (item, index, list) =>
+              list.findIndex((item2) => item2.uuid === item.uuid) === index,
           ),
         );
         setPluginsFilled(true);
       } catch (error) {
         console.error(error);
       }
-  }, [n, r, userPluginSettings2]);
+  }, [value, value2, userPluginSettings2]);
   return null;
 }

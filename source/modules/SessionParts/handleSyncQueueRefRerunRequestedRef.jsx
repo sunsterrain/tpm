@@ -9,23 +9,23 @@ export const handleSyncQueueRefRerunRequestedRef = ({
     rerunRequestedRef.current = !0;
     return null;
   }
-  let n = () => {
-      syncQueueRef.current === o && (syncQueueRef.current = null);
+  let callback = () => {
+      syncQueueRef.current === value && (syncQueueRef.current = null);
     },
-    o = runSync().then(
+    value = runSync().then(
       () => {
-        n();
-        let e = rerunRequestedRef.current;
+        callback();
+        let current = rerunRequestedRef.current;
         rerunRequestedRef.current = !1;
         onSettled({
-          rerunRequested: e,
+          rerunRequested: current,
         });
       },
-      (e) => {
-        n();
-        throw e;
+      (value2) => {
+        callback();
+        throw value2;
       },
     );
-  syncQueueRef.current = o;
-  return o;
+  syncQueueRef.current = value;
+  return value;
 };

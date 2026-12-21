@@ -48,6 +48,12 @@ import "./DeepResearchDemo.jsx";
 import { WebSearchDemo } from "./WebSearchDemo.jsx";
 import { TestimonialsCarousel } from "./TestimonialsCarousel.jsx";
 import { MarketingFooter } from "./MarketingFooter.jsx";
+import { LandingTeamSolutionLink } from "../components/links/LandingTeamSolutionLink.jsx";
+import { LandingTryFreeButton } from "../components/buttons/LandingTryFreeButton.jsx";
+import { PillBadge } from "../components/surfaces/Cards.jsx";
+import { GradientDot } from "../components/surfaces/Dots.jsx";
+import { Stack2 } from "../components/layout/Stack.jsx";
+import { LandingCloseButton } from "../components/buttons/LandingCloseButton.jsx";
 export function LandingPage({
   open,
   setOpen,
@@ -62,14 +68,14 @@ export function LandingPage({
   showFooter = true,
   ctaText,
 }) {
-  let { _: m } = useLingui(),
+  let { _: _ } = useLingui(),
     { localizeHref } = SiteLocaleHook(),
-    p = () => {
+    helper = () => {
       trackVercelEvent("landing-get-lifetime-license-clicked");
       setOpenBuy(true);
     };
   function _Viewf({ title: title2, items, className, showImageFirst = false }) {
-    let [n, i] = React.useState(0);
+    let [count, setCount] = React.useState(0);
     return (
       <div className="space-y-10 max-w-6xl mx-auto">
         <h2 className="mx-auto text-center text-5xl sm:text-6xl font-semibold">
@@ -87,44 +93,44 @@ export function LandingPage({
               "flex flex-col gap-y-2",
             )}
           >
-            {items.map((e, t) => (
-              <div className="relative group" key={t}>
+            {items.map((item, index) => (
+              <div className="relative group" key={index}>
                 <details
-                  open={n === t}
+                  open={count === index}
                   className={joinClassNames("group no-marker")}
                 >
                   <summary
                     data-element-id="landing-feature-tab"
-                    data-element-key={e.id}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      i(t);
+                    data-element-key={item.id}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setCount(index);
                     }}
                     className={joinClassNames(
                       "text-xl w-full py-2 text-start transition-colors cursor-pointer list-none",
-                      n === t
+                      count === index
                         ? "font-semibold text-slate-900"
                         : "font-medium text-slate-600 border-b border-slate-200",
                     )}
                   >
-                    {e.text}
+                    {item.text}
                   </summary>
                   <div
                     className={joinClassNames(
-                      n === t ? "border-b-2 border-slate-900" : "",
+                      count === index ? "border-b-2 border-slate-900" : "",
                       "text-start pb-2 text-slate-600 transition-all duration-300",
-                      n === t
+                      count === index
                         ? "opacity-100 max-h-40"
                         : "opacity-0 max-h-0 overflow-hidden",
                     )}
                   >
-                    {e.description}
+                    {item.description}
                   </div>
                   <div className="@[1000px]:hidden block relative w-full h-full max-w-xl mx-auto my-4 aspect-[1420/1080]">
                     <div
                       className={joinClassNames(
                         "bg-slate-200 rounded-2xl overflow-hidden aspect-[1420/1080] mx-auto absolute inset-0 transition-opacity duration-300",
-                        n === t
+                        count === index
                           ? "opacity-100"
                           : "opacity-0 pointer-events-none",
                       )}
@@ -135,8 +141,8 @@ export function LandingPage({
                           <img
                             loading="lazy"
                             decoding="async"
-                            src={e.image}
-                            alt={e.text}
+                            src={item.image}
+                            alt={item.text}
                             className="w-full aspect-[1420/1080]"
                           />
                         </div>
@@ -144,7 +150,7 @@ export function LandingPage({
                     </div>
                   </div>
                 </details>
-                {n !== t && (
+                {count !== index && (
                   <div className="absolute bottom-0 start-0 w-full h-[2px] overflow-hidden">
                     <div className="w-full h-full bg-slate-900 -translate-x-full group-hover:translate-x-0 rtl:translate-x-full transition-transform duration-300 ease-out" />
                   </div>
@@ -158,13 +164,15 @@ export function LandingPage({
               "@[1000px]:block hidden relative w-full h-full min-h-[300px] aspect-[1420/1080]",
             )}
           >
-            {items.map((e, t) => (
+            {items.map((item, index) => (
               <div
                 className={joinClassNames(
                   "bg-slate-200 rounded-2xl overflow-hidden aspect-[1420/1080] mx-auto absolute inset-0 transition-opacity duration-300",
-                  n === t ? "opacity-100" : "opacity-0 pointer-events-none",
+                  count === index
+                    ? "opacity-100"
+                    : "opacity-0 pointer-events-none",
                 )}
-                key={t}
+                key={index}
               >
                 <div className="relative w-full h-full p-2">
                   <div className="bg-white/20 inset-0 w-full h-full absolute -z-0 aspect-[1420/1080]" />
@@ -172,8 +180,8 @@ export function LandingPage({
                     <img
                       loading="lazy"
                       decoding="async"
-                      src={e.image}
-                      alt={e.text}
+                      src={item.image}
+                      alt={item.text}
                       className="w-full aspect-[1420/1080]"
                     />
                   </div>
@@ -186,11 +194,11 @@ export function LandingPage({
           <ThemedButton
             data-element-id="landing-buy-license-button"
             data-element-key="feature-showcase"
-            onClick={p}
+            onClick={helper}
             className="group w-fit"
           >
             {ctaText ||
-              m({
+              _({
                 id: "6arQoE",
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -200,7 +208,7 @@ export function LandingPage({
     );
   }
   function _Viewb() {
-    let { i18n, _: t } = useLingui();
+    let { i18n, _: _10 } = useLingui();
     return (
       <section className="relative bg-neutral-900 px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10 sm:space-y-16 text-white overflow-hidden">
         <h2 className="text-center text-4xl sm:text-5xl font-semibold">
@@ -215,16 +223,22 @@ export function LandingPage({
           className="max-w-6xl mx-auto overflow-x-auto"
         >
           <ul className="mx-auto w-[1600px] @[970px]:max-w-[950px] columns-6 @[970px]:columns-3 cursor-default">
-            {featureGroups.map((t, s) => (
+            {featureGroups.map((featureGroup, index) => (
               <li
                 className={joinClassNames(
-                  t?.type === "group" ? "text-base font-semibold" : "text-sm",
-                  t?.type === "group" ? (0 === s ? "" : "mt-5") : "",
+                  featureGroup?.type === "group"
+                    ? "text-base font-semibold"
+                    : "text-sm",
+                  featureGroup?.type === "group"
+                    ? 0 === index
+                      ? ""
+                      : "mt-5"
+                    : "",
                   "text-slate-100 transition-all  flex items-start mb-1",
                 )}
-                key={s}
+                key={index}
               >
-                {i18n._(t.name)}
+                {i18n._(featureGroup.name)}
               </li>
             ))}
           </ul>
@@ -232,11 +246,11 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="all-features"
-          onClick={p}
+          onClick={helper}
           className="group w-fit"
         >
           {ctaText ||
-            m({
+            _({
               id: "6arQoE",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -244,9 +258,9 @@ export function LandingPage({
       </section>
     );
   }
-  let j = () => (
+  let callback = () => (
     <ReactJsxRuntime.Fragment>
-      {withBanner ? <LandingSaleBannerButtonView onClick={p} /> : null}
+      {withBanner ? <LandingSaleBannerButtonView onClick={helper} /> : null}
       {withHero ? (
         <ReactJsxRuntime.Fragment>
           <div
@@ -274,20 +288,18 @@ export function LandingPage({
               {showFloatingTeamAd ? (
                 <ReactJsxRuntime.Fragment>
                   <div className="h-6 w-[2px] bg-gray-300" />
-                  <a
-                    data-element-id="landing-team-solution-link"
+                  <LandingTeamSolutionLink
                     target="_blank"
                     data-tooltip-id="global"
-                    data-tooltip-content={m({
+                    data-tooltip-content={_({
                       id: "VSZEwA",
                     })}
                     href={localizeHref(
                       "https://custom.typingmind.com/?ref=typingmind",
                     )}
-                    className="block text-sm md:text-lg text-gray-400 font-semibold hover:text-gray-600 transition hover:border-b-blue-500 border-gray-400 hover:border-solid border-transparent border-b -mb-[2px] group"
                   >
                     <Trans id="2OR4ny" />
-                  </a>
+                  </LandingTeamSolutionLink>
                 </ReactJsxRuntime.Fragment>
               ) : null}
             </div>
@@ -321,18 +333,17 @@ export function LandingPage({
                 <ThemedButton
                   data-element-id="landing-buy-license-button"
                   data-element-key="hero"
-                  onClick={p}
+                  onClick={helper}
                   className="group !h-12 !px-5 sm:!px-6"
                 >
                   {ctaText ||
-                    m({
+                    _({
                       id: "Wc4YZZ",
                     })}
                   <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
                 </ThemedButton>
                 {showTryFreeButton ? (
-                  <button
-                    data-element-id="landing-try-free-button"
+                  <LandingTryFreeButton
                     style={{
                       color: "#000",
                     }}
@@ -341,10 +352,9 @@ export function LandingPage({
                       onTryNow();
                     }}
                     theme="transparent"
-                    className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 focus-visible:outline-offset-2 transition-colors h-10 px-4 rounded-xl"
                   >
                     <Trans id="XjMylT" />
-                  </button>
+                  </LandingTryFreeButton>
                 ) : null}
               </div>
               <div className="flex items-center justify-center mx-auto gap-2 flex-col sm:flex-row">
@@ -353,7 +363,7 @@ export function LandingPage({
                     decoding="async"
                     src="/assets/landing-page/user-avatars.webp"
                     className="w-[200px] aspect-[628/143]"
-                    alt={m({
+                    alt={_({
                       id: "rQ9ctm",
                     })}
                   />
@@ -375,9 +385,9 @@ export function LandingPage({
         </ReactJsxRuntime.Fragment>
       ) : null}
       {renderLandingBuyLicenseButton({
-        p,
+        p: helper,
         ctaText,
-        m,
+        m: _,
       })}
       <LandingSectionSpacer />
       <section className="bg-neutral-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-16 text-white">
@@ -390,15 +400,15 @@ export function LandingPage({
           </p>
         </div>
         <div className="grid grid-cols-2 @[540px]:grid-cols-5 items-center justify-center mx-auto">
-          {landingCustomerLogos.map((e, t) => (
+          {landingCustomerLogos.map((landingCustomerLogo, index) => (
             <div
               className="flex items-center justify-center -m-2 md:-m-4"
-              key={t}
+              key={index}
             >
               <div className="w-24 sm:w-28 grayscale aspect-square">
                 <SpriteImage
-                  src={e.src}
-                  alt={e.name}
+                  src={landingCustomerLogo.src}
+                  alt={landingCustomerLogo.name}
                   className="block w-24 sm:w-28 aspect-square"
                 />
               </div>
@@ -408,11 +418,11 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="trusted-organizations"
-          onClick={p}
+          onClick={helper}
           className="group"
         >
           {ctaText ||
-            m({
+            _({
               id: "6arQoE",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -420,10 +430,10 @@ export function LandingPage({
       </section>
       <div className="py-32 bg-slate-50 px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
         <div className="gap-4 flex flex-col items-center justify-center">
-          <div className="w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">
-            <div className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
+          <PillBadge>
+            <GradientDot />
             <Trans id="I-dkiT" />
-          </div>
+          </PillBadge>
           <h2 className="text-4xl sm:text-6xl font-semibold">
             <Trans
               id="z2hWhS"
@@ -448,11 +458,11 @@ export function LandingPage({
         </div>
         <FeatureGrid className="@[1000px]:auto-rows-[7.2rem] !gap-6">
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={_({
               id: "4_xiC_",
             })}
             titleClassName="text-xl sm:text-2xl"
-            description={m({
+            description={_({
               id: "jAc9Ep",
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-4"
@@ -463,7 +473,7 @@ export function LandingPage({
                 loading="lazy"
                 decoding="async"
                 src="/assets/landing-page/use-llms-with-artifacts.webp"
-                alt={m({
+                alt={_({
                   id: "j6cF6m",
                 })}
               />
@@ -476,11 +486,11 @@ export function LandingPage({
             />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={_({
               id: "xS1NB0",
             })}
             titleClassName="text-xl sm:text-2xl"
-            description={m({
+            description={_({
               id: "UBfqYL",
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-4 @[1000px]:row-end-7"
@@ -490,7 +500,7 @@ export function LandingPage({
               <img
                 loading="lazy"
                 decoding="async"
-                alt={m({
+                alt={_({
                   id: "zw0oWl",
                 })}
                 src="/assets/landing-page/project-settings-claude-anthropic.webp"
@@ -504,11 +514,11 @@ export function LandingPage({
             />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={_({
               id: "AD2cb3",
             })}
             titleClassName="text-xl sm:text-2xl"
-            description={m({
+            description={_({
               id: "XVe84B",
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-3"
@@ -519,7 +529,7 @@ export function LandingPage({
                 loading="lazy"
                 decoding="async"
                 src="/assets/landing-page/using-web-search.webp"
-                alt={m({
+                alt={_({
                   id: "2cucmB",
                 })}
               />
@@ -532,11 +542,11 @@ export function LandingPage({
             />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={_({
               id: "S2nhz7",
             })}
             titleClassName="text-xl sm:text-2xl"
-            description={m({
+            description={_({
               id: "Mieyaz",
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-3 @[1000px]:row-end-5"
@@ -546,7 +556,7 @@ export function LandingPage({
               <img
                 loading="lazy"
                 decoding="async"
-                alt={m({
+                alt={_({
                   id: "_c9X-N",
                 })}
                 src="/assets/landing-page/voice-input-and-text-to-speech.webp"
@@ -560,11 +570,11 @@ export function LandingPage({
             />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={_({
               id: "y-PYsn",
             })}
             titleClassName="text-xl sm:text-2xl"
-            description={m({
+            description={_({
               id: "1B_wJd",
             })}
             className="group @[600px]:col-span-2 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-1 @[1000px]:row-end-4"
@@ -578,7 +588,7 @@ export function LandingPage({
               />
             </div>
             <TextColorsView
-              text={m({
+              text={_({
                 id: "Zty_IJ",
               })}
               className="text-transparent absolute inset-0 self-center"
@@ -591,11 +601,11 @@ export function LandingPage({
             />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={_({
               id: "bXZ7F0",
             })}
             titleClassName="text-xl sm:text-2xl"
-            description={m({
+            description={_({
               id: "jJmaRb",
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-4 @[1000px]:row-end-7"
@@ -605,7 +615,7 @@ export function LandingPage({
               <img
                 loading="lazy"
                 decoding="async"
-                alt={m({
+                alt={_({
                   id: "R56-t9",
                 })}
                 src="/assets/landing-page/chat-with-documents.webp"
@@ -619,11 +629,11 @@ export function LandingPage({
             />
           </ContentSectionClassNameTitleSectionClassNameView>
           <ContentSectionClassNameTitleSectionClassNameView
-            title={m({
+            title={_({
               id: "vHBIc1",
             })}
             titleClassName="text-xl sm:text-2xl"
-            description={m({
+            description={_({
               id: "Plp849",
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-5 @[1000px]:row-end-7"
@@ -633,7 +643,7 @@ export function LandingPage({
               <img
                 loading="lazy"
                 decoding="async"
-                alt={m({
+                alt={_({
                   id: "ar-Mg5",
                 })}
                 src="/assets/landing-page/easily-manage-chats.webp"
@@ -650,11 +660,11 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="chat-management"
-          onClick={p}
+          onClick={helper}
           className="group w-fit"
         >
           {ctaText ||
-            m({
+            _({
               id: "6arQoE",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -662,14 +672,14 @@ export function LandingPage({
       </div>
       <LandingSectionSpacer />
       {renderLandingTrustpilotReviewLink({
-        m,
-        p,
+        m: _,
+        p: helper,
         ctaText,
       })}
       <LandingSectionSpacer />
       <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-8">
         <div className="mx-auto w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">
-          <div className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
+          <GradientDot />
           <Trans id="qbgW-C" />
         </div>
         <_Viewf
@@ -685,66 +695,66 @@ export function LandingPage({
           }
           items={[
             {
-              text: m({
+              text: _({
                 id: "P3gmzM",
               }),
-              description: m({
+              description: _({
                 id: "dOgvOP",
               }),
               image: "/assets/landing-page/upload-documents-for-ai-agents.webp",
             },
             {
-              text: m({
+              text: _({
                 id: "2j50A2",
               }),
-              description: m({
+              description: _({
                 id: "h9jyeu",
               }),
               image:
                 "/assets/landing-page/fetch-real-time-data-with-dynamic-context-via-api-for-ai-agents.webp",
             },
             {
-              text: m({
+              text: _({
                 id: "xbmN3R",
               }),
-              description: m({
+              description: _({
                 id: "l2gLAg",
               }),
               image: "/assets/landing-page/connect-plugins-for-ai-agents.webp",
             },
             {
-              text: m({
+              text: _({
                 id: "1gfkzT",
               }),
-              description: m({
+              description: _({
                 id: "MECeFr",
               }),
               image: "/assets/landing-page/assign-any-llms-for-ai-agents.webp",
             },
             {
-              text: m({
+              text: _({
                 id: "W8qt-x",
               }),
-              description: m({
+              description: _({
                 id: "RErmq8",
               }),
               image: "/assets/landing-page/ai-agents-promt-chaining.webp",
             },
             {
-              text: m({
+              text: _({
                 id: "c3nIan",
               }),
-              description: m({
+              description: _({
                 id: "7yyLtw",
               }),
               image:
                 "/assets/landing-page/add-text-to-speech-to-ai-agents.webp",
             },
             {
-              text: m({
+              text: _({
                 id: "iQILYA",
               }),
-              description: m({
+              description: _({
                 id: "-WzXb6",
               }),
               image: "/assets/landing-page/over-50-pre-built-agents.webp",
@@ -766,49 +776,49 @@ export function LandingPage({
           <ul className="mx-auto w-fit sm:mx-0 sm:w-full grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               {
-                text: m({
+                text: _({
                   id: "dftmgu",
                 }),
-                shorterText: m({
+                shorterText: _({
                   id: "B94Hx2",
                 }),
                 icon: WidgetsIcon,
               },
               {
-                text: m({
+                text: _({
                   id: "65XUfL",
                 }),
-                shorterText: m({
+                shorterText: _({
                   id: "65XUfL",
                 }),
                 icon: WidthHeightView16,
               },
               {
-                text: m({
+                text: _({
                   id: "gJ_REq",
                 }),
-                shorterText: m({
+                shorterText: _({
                   id: "40XiIe",
                 }),
                 icon: SparkleQuillIcon,
               },
               {
-                text: m({
+                text: _({
                   id: "1D-V-f",
                 }),
-                shorterText: m({
+                shorterText: _({
                   id: "LG2e24",
                 }),
                 icon: ShareIcon,
               },
-            ].map((e, t) => (
+            ].map((item, index) => (
               <li
                 className="text-start md:text-center flex md:items-center md:justify-center gap-2 text-sm font-medium"
-                key={t}
+                key={index}
               >
-                <e.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
-                <span className="sm:block hidden">{e.text}</span>
-                <span className="block sm:hidden">{e.shorterText}</span>
+                <item.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
+                <span className="sm:block hidden">{item.text}</span>
+                <span className="block sm:hidden">{item.shorterText}</span>
               </li>
             ))}
           </ul>
@@ -817,11 +827,11 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="plugins"
-          onClick={p}
+          onClick={helper}
           className="group w-fit"
         >
           {ctaText ||
-            m({
+            _({
               id: "6arQoE",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -831,10 +841,10 @@ export function LandingPage({
       <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl">
         <div className="grid grid-cols-1 @[860px]:grid-cols-2 gap-10 sm:gap-16">
           <div className="gap-4 flex flex-col">
-            <div className="w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">
-              <div className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
+            <PillBadge>
+              <GradientDot />
               <Trans id="nKiOIS" />
-            </div>
+            </PillBadge>
             <h2 className="text-start text-5xl sm:text-6xl font-semibold">
               <Trans
                 id="WydMIq"
@@ -854,37 +864,39 @@ export function LandingPage({
           <div className="flex flex-col gap-8 @[860px]:mt-16">
             {[
               {
-                title: m({
+                title: _({
                   id: "kS-qp0",
                 }),
                 icon: DatabaseKeyIcon,
-                description: m({
+                description: _({
                   id: "91xk7U",
                 }),
               },
               {
-                title: m({
+                title: _({
                   id: "lNEINd",
                 }),
                 icon: DocumentBlockedIcon,
-                description: m({
+                description: _({
                   id: "oi9JHD",
                 }),
               },
               {
-                title: m({
+                title: _({
                   id: "J4n8Y4",
                 }),
                 icon: PasswordFieldIcon,
-                description: m({
+                description: _({
                   id: "DeOuPK",
                 }),
               },
-            ].map((e, t) => (
-              <div className="text-start flex flex-col gap-1" key={t}>
-                <e.icon className="text-slate-500 w-5 h-5 shrink-0" />
-                <h5 className="text-2xl sm:text-3xl font-medium">{e.title}</h5>
-                <p className="text-slate-600">{e.description}</p>
+            ].map((item, index) => (
+              <div className="text-start flex flex-col gap-1" key={index}>
+                <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
+                <h5 className="text-2xl sm:text-3xl font-medium">
+                  {item.title}
+                </h5>
+                <p className="text-slate-600">{item.description}</p>
               </div>
             ))}
           </div>
@@ -892,11 +904,11 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="security"
-          onClick={p}
+          onClick={helper}
           className="w-fit mx-auto group"
         >
           {ctaText ||
-            m({
+            _({
               id: "6arQoE",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -908,19 +920,19 @@ export function LandingPage({
         className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl"
       >
         <div className="text-start gap-4 flex flex-col">
-          <div className="w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">
-            <div className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
+          <PillBadge>
+            <GradientDot />
             <Trans id="VUZDlr" />
-          </div>
+          </PillBadge>
           <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-between gap-5 md:gap-10">
-            <div className="space-y-2">
+            <Stack2>
               <h2 className="text-5xl sm:text-6xl font-semibold">
                 <Trans id="43OfE5" />
               </h2>
               <p className="text-slate-700 text-base">
                 <Trans id="xigP7E" />
               </p>
-            </div>
+            </Stack2>
             <IncludeDarkModeView size="small" />
           </div>
         </div>
@@ -928,11 +940,11 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="testimonials"
-          onClick={p}
+          onClick={helper}
           className="w-fit mx-auto group"
         >
           {ctaText ||
-            m({
+            _({
               id: "6arQoE",
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -942,7 +954,7 @@ export function LandingPage({
       <_Viewb />
       {showFooter ? (
         <MarketingFooter
-          handleBuyLicenseKey={p}
+          handleBuyLicenseKey={helper}
           handleTryForFree={() => setOpen(false)}
         />
       ) : null}
@@ -985,15 +997,11 @@ export function LandingPage({
                       data-element-id="landing-dialog-panel"
                       className="@container relative transform rounded-t-2xl sm:rounded-t-[45px] h-full bg-white transition-all max-w-6xl 0 mt-16 sm:mt-8 sm:mx-6 lg:mx-16 xl:mx-auto"
                     >
-                      {j()}
+                      {callback()}
                     </DialogPanel>
-                    <button
-                      data-element-id="landing-close-button"
-                      className="fixed end-0 lg:end-8 xl:end-20 top-6 p-1 sm:p-0.5 sm:top-8 text-slate-50 z-10 text-sm bg-gray-900 rounded-s-lg sm:rounded-lg"
-                      onClick={() => setOpen(false)}
-                    >
+                    <LandingCloseButton onClick={() => setOpen(false)}>
                       <SmallCloseIcon className="w-6 h-6 shrink-0" />
-                    </button>
+                    </LandingCloseButton>
                   </Viewport>
                   <ScrollAreaScrollbar
                     className="flex touch-none p-0.5 rounded-full bg-gray-100 transition-colors duration-150 ease-out hover:bg-gray-200 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2.5 dark:bg-transparent"
@@ -1009,6 +1017,6 @@ export function LandingPage({
       </Transition>
     </ReactJsxRuntime.Fragment>
   ) : (
-    j()
+    callback()
   );
 }

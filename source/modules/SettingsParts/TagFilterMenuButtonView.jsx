@@ -5,26 +5,30 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { Menu, MenuButton, MenuItems } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
+import { TagFilterSearchInput } from "../components/forms/TagFilterSearchInput.jsx";
+import { TagFilterTagMenuItem } from "../components/layout/TagFilterTagMenuItem.jsx";
+import { TagFilterTagCheckbox } from "../components/forms/TagFilterTagCheckbox.jsx";
+import { TagFilterClearButton } from "../components/buttons/TagFilterClearButton.jsx";
 export function TagFilterMenuButtonView({
   allTags,
   tagsForFilter,
   setTagsForFilter,
   panelClassName,
 }) {
-  let l = React.useMemo(() => {
-      let e = new Map();
-      tagsForFilter.forEach((t) => e.set(t.id, true));
-      return e;
+  let value = React.useMemo(() => {
+      let map = new Map();
+      tagsForFilter.forEach((item) => map.set(item.id, true));
+      return map;
     }, [tagsForFilter]),
-    [d, u] = React.useState(""),
-    p = React.useMemo(
+    [value2, setValue2] = React.useState(""),
+    items = React.useMemo(
       () =>
-        d.trim()
-          ? allTags.filter((e) =>
-              e.name.toLowerCase().includes(d.toLowerCase()),
+        value2.trim()
+          ? allTags.filter((allTag) =>
+              allTag.name.toLowerCase().includes(value2.toLowerCase()),
             )
           : allTags,
-      [allTags, d],
+      [allTags, value2],
     );
   return (
     <Menu
@@ -54,38 +58,36 @@ export function TagFilterMenuButtonView({
         )}
       >
         <div className="p-2 max-h-[300px] w-full flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar h-fit space-y-1">
-          <input
-            data-element-id="tag-filter-search-input"
+          <TagFilterSearchInput
             type="search"
-            className="placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600 border-none bg-slate-100 dark:bg-white/10 w-full px-2 py-1.5 text-base sm:text-sm rounded-lg text-slate-900 dark:text-white"
             placeholder={i18n._({
               id: "PTtf3y",
             })}
-            value={d}
-            onChange={(e) => u(e.target.value)}
+            value={value2}
+            onChange={(event) => setValue2(event.target.value)}
           />
-          {p?.length > 0 ? (
-            p.map((e) => (
-              <div
-                data-element-id="tag-filter-tag-menu-item"
-                data-element-key={e.id}
-                className="relative cursor-default flex items-center p-2 rounded-lg transition-all hover:bg-slate-100 dark:hover:bg-white/20"
+          {items?.length > 0 ? (
+            items.map((item) => (
+              <TagFilterTagMenuItem
+                data-element-key={item.id}
                 onClick={() => {
-                  setTagsForFilter((t) =>
-                    l.has(e.id) ? t.filter((t) => t.id !== e.id) : [...t, e],
+                  setTagsForFilter((previousTagsForFilter) =>
+                    value.has(item.id)
+                      ? previousTagsForFilter.filter(
+                          (item2) => item2.id !== item.id,
+                        )
+                      : [...previousTagsForFilter, item],
                   );
                 }}
-                key={e.id}
+                key={item.id}
               >
-                <input
-                  data-element-id="tag-filter-tag-checkbox"
+                <TagFilterTagCheckbox
                   type="checkbox"
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 me-2"
-                  checked={l.has(e.id)}
+                  checked={value.has(item.id)}
                   readOnly={true}
                 />
-                <span className="text-sm truncate">{e.name}</span>
-              </div>
+                <span className="text-sm truncate">{item.name}</span>
+              </TagFilterTagMenuItem>
             ))
           ) : (
             <p className="py-2 text-sm text-gray-500 dark:text-gray-400 text-center">
@@ -93,17 +95,16 @@ export function TagFilterMenuButtonView({
             </p>
           )}
         </div>
-        {tagsForFilter.length > 0 && ("" === d.trim() || p.length > 0) ? (
+        {tagsForFilter.length > 0 &&
+        ("" === value2.trim() || items.length > 0) ? (
           <div className="px-2 py-1 border-t border-gray-200 dark:border-gray-700 w-full">
-            <button
-              data-element-id="tag-filter-clear-button"
+            <TagFilterClearButton
               onClick={() => {
                 setTagsForFilter([]);
               }}
-              className="w-full py-1.5 px-2 text-sm text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
             >
               <Trans id="Sje86b" />
-            </button>
+            </TagFilterClearButton>
           </div>
         ) : null}
       </MenuItems>
