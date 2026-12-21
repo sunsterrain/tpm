@@ -20,4 +20,4 @@ Read the [current runbook](HANDOFF.md) for the source map, reference distributio
 
 - Normal builds do not require recovery. Use `npm run audit-source` for the active module tree and `npm test` for local Chromium comparison with the original export.
 - Test startup with `npm run test-start` while the app is running on port 3000.
-- Recovery requires an explicit input and a fresh external destination. It creates a candidate and does not promote it. The December 21 generator was run three times, compared, and promoted (digest `c9cbd468…bd4`). See section 10 of the handoff for results, fixes and open items.
+- Recovery requires an explicit input and a fresh external destination. It creates a candidate and does not promote it. The December 21 generator was run three times, compared, and promoted (digest `c9cbd468…bd4`), and a naming pass was promoted after it (digest `3c983228…b1c`). See sections 10 and 11 of the handoff and `docs/EVIDENCE.md` for results, fixes and open items. `npm run test-unit` runs the unit fixtures. xlsx comes from `cdn.sheetjs.com`, so installs need that host reachable.

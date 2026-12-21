@@ -2,7 +2,7 @@ import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { renderPricingPlanItem } from "./LicensePricingViews/PricingPlanItem.jsx";
-import { Translation, SiteLocaleHookApi, useLicenseKey2, PromotionPricingRulesApi, licensePlans, ActivePromotionHookApi, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, Locale, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, RuntimeEnvironmentApi, es, tM, ChatUtilitiesApi, discountPercentage, NameAltView, WidthHeightView4, customerReviews, licensePrice, pricingSections, PricingTooltip } from "../ChatPage.jsx";
+import { Translation, SiteLocaleHookApi, useLicenseKey2, PromotionPricingRulesApi, licensePlans, ActivePromotionHookApi, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, Locale, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, RuntimeEnvironmentApi, es, tM, ChatUtilitiesApi, discountPercentage, NameAltView, WidthHeightView3, customerReviews, licensePrice, pricingSections, PricingTooltip } from "../ChatPage.jsx";
 import * as React from "react";
 import { UpgradeLicenseButtonView } from "./UpgradeLicenseButtonView.jsx";
 import "./PricingSaleHeadlinePanelView.jsx";
@@ -12,7 +12,7 @@ import "./PlansRenderBuyButtonView.jsx";
 import { ReviewRatings } from "./ReviewRatings.jsx";
 import { TestimonialShowSourceView } from "./TestimonialShowSourceView.jsx";
 import { LicenseCostComparison } from "./LicenseCostComparison.jsx";
-import { WidthHeightView6 } from "./WidthHeightView6.jsx";
+import { ApiKeyIcon } from "./ApiKeyIcon.jsx";
 import { ShowTitleView } from "./ShowTitleView.jsx";
 export function LicensePricing({
   onChangeLicenseKey,
@@ -160,7 +160,7 @@ export function LicensePricing({
                         </div>}
                     </div>, customerReviews.length > 8 ? <div className={"mt-4 relative z-10 flex justify-center"}>
                         {<ThemedButton data-element-id={"pricing-testimonials-toggle-button"} theme={"transparent"} className={"!text-sm"} aria-expanded={x} onClick={() => p(e => !e)}>
-                            {[x ? <Translation.O id={"6lGV3K"} /> : <Translation.O id={"EBL9TK"} />, <WidthHeightView4 className={(0, ChatUtilitiesApi.joinClassNames)(x ? "rotate-180" : "", "w-4 h-4 transition-transform")} />]}
+                            {[x ? <Translation.O id={"6lGV3K"} /> : <Translation.O id={"EBL9TK"} />, <WidthHeightView3 className={(0, ChatUtilitiesApi.joinClassNames)(x ? "rotate-180" : "", "w-4 h-4 transition-transform")} />]}
                           </ThemedButton>}
                       </div> : null]}
                 </div>]}
@@ -172,7 +172,7 @@ export function LicensePricing({
               {[<div className={"p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 sm:flex sm:flex-row sm:items-center sm:justify-between sm:gap-4"}>
                   {[<div className={"contents sm:block sm:space-y-2"}>
                       {[<div className={"flex flex-col gap-2"}>
-                          {[<WidthHeightView6 className={"w-5 h-5 text-green-600 dark:text-green-400"} />, <h3 className={"text-lg sm:text-xl font-semibold whitespace-nowrap sm:whitespace-normal"}>
+                          {[<ApiKeyIcon className={"w-5 h-5 text-green-600 dark:text-green-400"} />, <h3 className={"text-lg sm:text-xl font-semibold whitespace-nowrap sm:whitespace-normal"}>
                               {<Translation.O id={"HttmMg"} />}
                             </h3>]}
                         </div>, <div className={"col-span-2 row-start-2 sm:col-auto sm:row-auto text-sm text-slate-600 dark:text-slate-300"}>

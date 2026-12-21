@@ -1,6 +1,6 @@
 import { CloudOffAndGridIcons } from "../icons/CloudOffAndGridIcons.jsx";
 import * as React from "react";
-import { Translation, WidthHeightView26, ChatUtilitiesApi, WidthHeightView27, NewVersionAlertView } from "../ChatPage.jsx";
+import { Translation, WidthHeightView23, ChatUtilitiesApi, WidthHeightView24, NewVersionAlertView } from "../ChatPage.jsx";
 import { VisibleView } from "./VisibleView.jsx";
 import { WorkspaceChangelogUpdateLinkView } from "./WorkspaceChangelogUpdateLinkView.jsx";
 export function WorkspaceUpdates({
@@ -15,7 +15,7 @@ export function WorkspaceUpdates({
     l = updates.length > 0,
     o = loading && !l,
     d = <a data-element-id={"workspace-changelog-all-updates-link"} href={homeURL ?? void 0} aria-disabled={homeURL ? void 0 : "true"} target={"_blank"} rel={"noopener noreferrer"} className={"group inline-flex items-center gap-1 rounded-md text-sm font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-blue-500 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"}>
-        {[<Translation.O id={"z7oe7-"} />, <WidthHeightView26 aria-hidden={"true"} className={"h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"} />]}
+        {[<Translation.O id={"z7oe7-"} />, <WidthHeightView23 aria-hidden={"true"} className={"h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"} />]}
       </a>;
   return <div className={"flex min-h-0 flex-col"}>
       {[<div className={"shrink-0 px-4 pb-2 pt-3.5"}>
@@ -43,7 +43,7 @@ export function WorkspaceUpdates({
                         </button>]}
                     </div> : <div className={"flex flex-1 flex-col items-center justify-center px-6 text-center"}>
                       {[<span className={"flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/5 text-slate-500 dark:bg-white/10 dark:text-slate-400"}>
-                          {<WidthHeightView27 className={"h-5 w-5"} aria-hidden={"true"} />}
+                          {<WidthHeightView24 className={"h-5 w-5"} aria-hidden={"true"} />}
                         </span>, <p className={"mt-3 text-sm text-slate-500 dark:text-slate-400"}>
                           {<Translation.O id={"xwh17S"} />}
                         </p>]}

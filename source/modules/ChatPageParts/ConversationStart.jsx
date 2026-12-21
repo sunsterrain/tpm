@@ -3,7 +3,7 @@ import { PinOutlineIcon } from "../icons/PinOutlineIcon.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import * as React from "react";
-import { ne, nt, useKeyboardShortcuts2, ChatUtilitiesApi, useHiddenButtons, ChatRuntimeContextApi, useShowEstimatedCost, useShowContextLengthIndicator, aJ, Translation, ContextUsageCalculatorApi, nr, AccountSection1, Locale, WidthHeightView14, FillSecondaryfillView2, WidthHeightView15, WidthHeightView12, WidthHeightView13, a2, HeadlessuiReact, HeadlessuiReact5, PlatformShortcut } from "../ChatPage.jsx";
+import { ne, nt, useKeyboardShortcuts2, ChatUtilitiesApi, useHiddenButtons, ChatRuntimeContextApi, useShowEstimatedCost, useShowContextLengthIndicator, aJ, Translation, ContextUsageCalculatorApi, nr, AccountSection1, Locale, WidthHeightView11, FillSecondaryfillView2, WidthHeightView12, WidthHeightView9, WidthHeightView10, a2, HeadlessuiReact, HeadlessuiReact5, PlatformShortcut } from "../ChatPage.jsx";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { HostConfigSmallView } from "./HostConfigSmallView.jsx";
@@ -131,13 +131,13 @@ export function createConversationStart() {
           }) : null} disabled={!G} className={(0, ChatUtilitiesApi.joinClassNames)("gap-2 text-sm relative inline-flex items-center justify-center rounded-lg h-9 transition-all group font-semibold disabled:cursor-default focus-visible:outline-offset-2 focus-visible:outline-slate-500", G ? "hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25" : "", isTemporaryChat ? "px-2 text-slate-900 dark:text-white bg-slate-900/20 dark:bg-white/20" : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white")} onClick={() => {
             G && setIsTemporaryChat(!isTemporaryChat);
           }}>
-                      {[isTemporaryChat ? <WidthHeightView14 className={"w-[18px] h-[18px] shrink-0"} /> : <FillSecondaryfillView2 className={"w-[18px] h-[18px] shrink-0"} />, isTemporaryChat ? <span className={"hidden sm:inline-block"}>
+                      {[isTemporaryChat ? <WidthHeightView11 className={"w-[18px] h-[18px] shrink-0"} /> : <FillSecondaryfillView2 className={"w-[18px] h-[18px] shrink-0"} />, isTemporaryChat ? <span className={"hidden sm:inline-block"}>
                             {<Translation.O id={"P_2ChW"} />}
                           </span> : null]}
                     </button> : null, pinnedMessages.length > 0 && <button data-element-id={"chat-header-pinned-messages-button"} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
             id: "6dGmJN"
           })} onClick={onOpenPinnedMessages} className={"relative inline-flex items-center justify-center rounded-lg h-9 transition-all group font-semibold text-xs w-9 aspect-square dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white"}>
-                      {[<WidthHeightView15 className={"w-[18px] h-[18px] shrink-0"} />, <span className={"font-normal text-xs bg-slate-500 text-white rounded-full w-4 h-4 -bottom-0.5 -end-0.5 absolute"}>
+                      {[<WidthHeightView12 className={"w-[18px] h-[18px] shrink-0"} />, <span className={"font-normal text-xs bg-slate-500 text-white rounded-full w-4 h-4 -bottom-0.5 -end-0.5 absolute"}>
                           {pinnedMessages.length}
                         </span>]}
                     </button>, Y.length > 0 && messages?.length > 0 ? <ReactJsxRuntime.Fragment>
@@ -150,9 +150,9 @@ export function createConversationStart() {
                 backgroundImage: contextLengthImage
               }} className={"bg-slate-400 dark:bg-slate-500 relative inline-flex items-center justify-center rounded-full w-5 h-5 transition-all group font-semibold text-xs aspect-square"}>
                                     {<span className={"w-3.5 h-3.5 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center"}>
-                                        {<WidthHeightView12 className={"w-3 h-3"} />}
+                                        {<WidthHeightView9 className={"w-3 h-3"} />}
                                       </span>}
-                                  </span> : <WidthHeightView13 className={"w-[18px] h-[18px] shrink-0"} />]}
+                                  </span> : <WidthHeightView10 className={"w-[18px] h-[18px] shrink-0"} />]}
                             </button> : <button ref={"minimap" === e.id ? B : null} onClick={t => J(e.id, t)} data-element-key={e.id} data-element-id={e.dataElementID || e.id} className={"w-9 justify-center dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white inline-flex items-center rounded-lg h-9 transition-all group font-semibold text-xs"} data-tooltip-id={"global"} data-tooltip-content={i18n._(a2[e.label]) + (F[Z[e.id]] ? ` (${renderShortcut(Z[e.id])})` : "")} key={e.id}>
                               {<e.icon className={"w-[18px] h-[18px]"} />}
                             </button>), <HeadlessuiReact.k>

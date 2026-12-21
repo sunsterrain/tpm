@@ -3,7 +3,7 @@ import { SettingsGearIcon } from "../../icons/SettingsGearIcon.jsx";
 import { SearchInput } from "../../ui/SearchInput.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ModularGridIcon } from "../../icons/ModularGridIcon.jsx";
-import { HeadlessuiReact, ChatUtilitiesApi, Locale, HeadlessuiReact5, WidthHeightView2, WidthHeightView19, Translation, HeadlessuiReact9, HeroiconsReact24Outline, PlatformShortcut } from "../../ChatPage.jsx";
+import { HeadlessuiReact, ChatUtilitiesApi, Locale, HeadlessuiReact5, WidthHeightView2, WidthHeightView16, Translation, HeadlessuiReact9, HeroiconsReact24Outline, PlatformShortcut } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
@@ -82,7 +82,7 @@ export function renderPluginsNavMenuButton({
                 })} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
                   id: "dMVx8s"
                 })} className={"flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20"} onClick={q}>
-                                    {<WidthHeightView19 className={"w-5 h-5"} />}
+                                    {<WidthHeightView16 className={"w-5 h-5"} />}
                                   </button>]}
                               </div>, 0 === allPlugins.length ? <div className={"text-sm text-center text-slate-600 dark:text-slate-400 py-2"}>
                                   {<Translation.O id={"Eo6Lg5"} />}

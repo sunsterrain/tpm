@@ -3,9 +3,9 @@ import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
 import { BookIcon } from "../icons/BookIcon.jsx";
 import { ModularGridIcon } from "../icons/ModularGridIcon.jsx";
 import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
-import { TextDirectionHookApi, Translation, hw, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, ThemeApi, MirrorInRtlWidthView2, AccountSection7, ChatStorageSection13, Locale, AccountSection10, AccountSection11, ChatStorageApi, AccountSection9, WidthHeightView28, ModelAndProviderIconsSection1, WidthHeightView29, FillSecondaryfillView, FillSecondaryfillView9, BookmarkRibbonIconSection1, WidthHeightView30, TrainingDataFileUploaderSection1 } from "../ChatPage.jsx";
+import { TextDirectionHookApi, Translation, hw, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, ThemeApi, MirrorInRtlWidthView2, AccountSection7, ChatStorageSection13, Locale, AccountSection10, AccountSection11, ChatStorageApi, AccountSection9, WidthHeightView25, ModelAndProviderIconsSection1, WidthHeightView26, FillSecondaryfillView, FillSecondaryfillView9, BookmarkRibbonIconSection1, WidthHeightView27, TrainingDataFileUploaderSection1 } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { WidthHeightView7 } from "./WidthHeightView7.jsx";
+import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
 export function WorkspaceBar({
@@ -89,7 +89,7 @@ export function WorkspaceBar({
           elementID: "new-chat-button-in-side-bar",
           hidden: expandedMode
         }), T({
-          icon: WidthHeightView7,
+          icon: ChatBubbleIcon,
           label: Locale.f._({
             id: "yMBvq0"
           }),
@@ -99,7 +99,7 @@ export function WorkspaceBar({
           elementID: "workspace-tab-search-chats",
           hidden: expandedMode
         }), T({
-          icon: WidthHeightView7,
+          icon: ChatBubbleIcon,
           activeIcon: AccountSection10.f,
           label: Locale.f._({
             id: "yMBvq0"
@@ -127,7 +127,7 @@ export function WorkspaceBar({
           active: "prompts" === currentTab,
           elementID: "workspace-tab-prompts"
         }) : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("usePlugins", hostConfig.chatFeatures) ? T({
-          icon: WidthHeightView28,
+          icon: WidthHeightView25,
           activeIcon: ModularGridIcon,
           label: Locale.f._({
             id: "LsrvRK"
@@ -137,7 +137,7 @@ export function WorkspaceBar({
           elementID: "workspace-tab-plugins"
         }) : null, (0, ChatUtilitiesApi.isChatFeatureEnabled)("modelSettings", hostConfig.chatFeatures) ? T({
           icon: ModelAndProviderIconsSection1.f,
-          activeIcon: WidthHeightView29,
+          activeIcon: WidthHeightView26,
           label: Locale.f._({
             id: "7ztXIW"
           }),
@@ -162,7 +162,7 @@ export function WorkspaceBar({
           active: "memories" === currentTab
         }) : null, hostConfig.managed || hostConfig?.hosted ? null : T({
           icon: UserGroupIcon,
-          activeIcon: WidthHeightView30,
+          activeIcon: WidthHeightView27,
           label: Locale.f._({
             id: "h7XMSb"
           }),

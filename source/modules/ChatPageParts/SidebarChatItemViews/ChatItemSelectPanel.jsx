@@ -10,7 +10,7 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ReactTextareaAutosize, Locale, AccountSection8, SidebarIconButtonSection1, HeadlessuiReact, HeadlessuiReact5, Translation, WidthHeightView22, SkillInstallationDialogSection1, WidthHeightView18, ClockSearchAndUtilityIconsSection6, DateTimeFormattingApi } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ReactTextareaAutosize, Locale, AccountSection8, SidebarIconButtonSection1, HeadlessuiReact, HeadlessuiReact5, Translation, WidthHeightView19, SkillInstallationDialogSection1, WidthHeightView15, ClockSearchAndUtilityIconsSection6, DateTimeFormattingApi } from "../../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderChatItemSelectPanel({
@@ -139,7 +139,7 @@ export function renderChatItemSelectPanel({
                                                           {<button data-element-id={"move-to-folder-button"} className={(0, ChatUtilitiesApi.joinClassNames)("cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md px-2 py-2 text-sm", "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white")} onClick={() => {
                           onMoveToFolder?.(chat);
                         }}>
-                                                              {[<WidthHeightView22 className={"w-4 h-4"} />, <span>
+                                                              {[<WidthHeightView19 className={"w-4 h-4"} />, <span>
                                                                   {<Translation.O id={"_DMBqC"} />}
                                                                 </span>]}
                                                             </button>}
@@ -158,7 +158,7 @@ export function renderChatItemSelectPanel({
                                                         </HeadlessuiReact.d>]}
                                                     </ReactJsxRuntime.Fragment>, <HeadlessuiReact.d>
                                                     {<button data-element-id={"export-chat-button"} className={(0, ChatUtilitiesApi.joinClassNames)("cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md px-2 py-2 text-sm", "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white")} onClick={() => onExport(chat.id)}>
-                                                        {[<WidthHeightView18 className={"w-4 h-4"} />, <span>
+                                                        {[<WidthHeightView15 className={"w-4 h-4"} />, <span>
                                                             {<Translation.O id={"GS-Mus"} />}
                                                           </span>]}
                                                       </button>}

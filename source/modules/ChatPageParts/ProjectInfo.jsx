@@ -1,5 +1,5 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { InstalledModelsHookApi, ChatRuntimeContextApi, ChatUtilitiesApi, SessionSection1, MemoryCommandRuntimeSection4, HeadlessuiReact4, WidthHeightView16, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, Locale, Translation, ChatStorageSection13, ModelAndProviderIconsApi, ResolvedImageAndCharacterAvatarApi, MemoryDetailDialogApi } from "../ChatPage.jsx";
+import { InstalledModelsHookApi, ChatRuntimeContextApi, ChatUtilitiesApi, SessionSection1, MemoryCommandRuntimeSection4, HeadlessuiReact4, WidthHeightView13, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, Locale, Translation, ChatStorageSection13, ModelAndProviderIconsApi, ResolvedImageAndCharacterAvatarApi, MemoryDetailDialogApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ProjectInfo({
@@ -44,7 +44,7 @@ export function ProjectInfo({
         close
       }) => <ReactJsxRuntime.Fragment>
               {[<HeadlessuiReact4.J data-element-id={"project-info-button"} className={"dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/10 active:bg-slate-900/15 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors"}>
-                  {[open ? <WidthHeightView16 className={"dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"} aria-hidden={"true"} /> : <MemoryDetailDialogSection1.f className={"dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"} aria-hidden={"true"} />, <span className={"dark:text-white text-slate-900 text-sm truncate max-w-[200px] [unicode-bidi:plaintext]"}>
+                  {[open ? <WidthHeightView13 className={"dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"} aria-hidden={"true"} /> : <MemoryDetailDialogSection1.f className={"dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"} aria-hidden={"true"} />, <span className={"dark:text-white text-slate-900 text-sm truncate max-w-[200px] [unicode-bidi:plaintext]"}>
                       {(0, ExamplesFolderLocalizationApi.b)(folder) || Locale.f._({
               id: "-8C1tw"
             })}

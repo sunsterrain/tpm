@@ -27,8 +27,8 @@ import { SunIcon } from "../icons/SunIcon.jsx";
 import { SlidersIcon } from "../icons/SlidersIcon.jsx";
 import { ShuffleIcon } from "../icons/ShuffleIcon.jsx";
 import { FillSecondaryfillView, ChatStorageSection14, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, EditChatAndExternalLinkIconsSection1, ChatStorageSection10 } from "../ChatPage.jsx";
-import { WidthHeightView7 } from "./WidthHeightView7.jsx";
-import { WidthHeightView3 } from "./WidthHeightView3.jsx";
+import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
+import { CoinsIcon } from "./CoinsIcon.jsx";
 export function createPricingSections() {
   return [{
     title: {
@@ -383,7 +383,7 @@ export function createPricingSections() {
         id: "LrKaMn"
       }
     }, {
-      icon: WidthHeightView7,
+      icon: ChatBubbleIcon,
       label: {
         id: "NOyBlS"
       }
@@ -687,7 +687,7 @@ export function createPricingSections() {
         id: "7wr5Q2"
       }
     }, {
-      icon: WidthHeightView3,
+      icon: CoinsIcon,
       label: {
         id: "AaJQ3n"
       }

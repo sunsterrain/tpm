@@ -5,7 +5,7 @@ import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
 import { OrgLoginSsoConnectionButtonView } from "../OrgLoginSsoConnectionButtonView.jsx";
 import { OrgLoginGoogleButtonView } from "../OrgLoginGoogleButtonView.jsx";
-import { Translation, AccountFormStylesApi, AccountSection3, ChatUtilitiesApi, WidthHeightView11, CloudLoginFormSection2, WidthHeightView5, LoginOauthButtonView } from "../../ChatPage.jsx";
+import { Translation, AccountFormStylesApi, AccountSection3, ChatUtilitiesApi, WidthHeightView8, CloudLoginFormSection2, WidthHeightView4, LoginOauthButtonView } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function renderOrgLoginPanel({
   b,
@@ -87,7 +87,7 @@ export function renderOrgLoginPanel({
                         </div>]}
                     </div> : <div>
                       {[p ? <div className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.E, "my-2 flex items-start gap-2")}>
-                            {[<WidthHeightView11 className={"mt-0.5 h-4 w-4 shrink-0"} />, <span>{<Translation.O id={"UQfGo_"} />}</span>]}
+                            {[<WidthHeightView8 className={"mt-0.5 h-4 w-4 shrink-0"} />, <span>{<Translation.O id={"UQfGo_"} />}</span>]}
                           </div> : null, <div className={"my-4"}>
                           {[<div className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.P, "mb-2")}>
                               {<Translation.O id={"C3nD_1"} />}
@@ -126,7 +126,7 @@ export function renderOrgLoginPanel({
                             {<ThemedButton data-element-id={"org-login-passkey-button"} className={"!h-11 w-full !text-sm"} theme={"outline"} onClick={() => {
               cancelQueuedSend(), ec.signInWithPasskey();
             }} disabled={eg || N}>
-                                {[ec.signingIn ? <LoadingSpinner /> : <WidthHeightView5 className={"h-4 w-4 shrink-0"} />, <span>
+                                {[ec.signingIn ? <LoadingSpinner /> : <WidthHeightView4 className={"h-4 w-4 shrink-0"} />, <span>
                                     {<Translation.O id={"WaqaCM"} />}
                                   </span>]}
                               </ThemedButton>}

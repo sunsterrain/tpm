@@ -7,7 +7,7 @@ import { renderAgentsEditorAssignPluginsCheckbox } from "./AgentEditorViews/Agen
 import { renderAgentMemory } from "./AgentEditorViews/AgentMemory.jsx";
 import { LinguiReact, ModelResponseApi, tR, tM, ChatUtilitiesSection1, ChatUtilitiesApi, useModelToAutoFillCharacter, ChatRuntimeContextApi, UuidUtilitiesApi, ChatStorageSection8, ReactHotToast, e8, tL, ApplicationConstantsApi, ReactIconsStrokePackApi, DynamicContextEndpointEditorSection1, AgentsView, PluginIconApi, AgentsView2, ReactIconsLargeSolidPackApi, ReactTextareaAutosize, PromptTagsInputApi, ModelParametersEditorApi, handleTagsOrgUserGroups, UsageLimitUtilitiesSection1 } from "../Agents.jsx";
 import * as React from "react";
-import { AgentsView3 } from "./AgentsView3.jsx";
+import { MagicWandIcon } from "./MagicWandIcon.jsx";
 import * as HeadlessuiReact2 from "@headlessui/react";
 import * as HeadlessuiReact5 from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -361,7 +361,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
     })),
     t6 = e => <fieldset data-element-id={"agents-editor-auto-fill-panel"} data-element-key={e} className={"inline-flex items-center rounded-lg disabled:opacity-50"} disabled={!F.trim() || en}>
         {[<button data-element-id={"agents-editor-auto-fill-button"} onClick={() => t$(e)} className={(0, ChatUtilitiesApi.joinClassNames)("whitespace-nowrap h-fit relative flex gap-1 items-center rounded-s-md bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900", allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md")}>
-            {[en ? <ReactIconsStrokePackApi.Q className={"h-4 w-4 animate-spin"} /> : <AgentsView3 className={"h-4 w-4"} />, <span>
+            {[en ? <ReactIconsStrokePackApi.Q className={"h-4 w-4 animate-spin"} /> : <MagicWandIcon className={"h-4 w-4"} />, <span>
                 {[<LinguiReact.O id={"xBo-m8"} />, tQ ? null : <span className={"ms-1"}>{"🔒"}</span>]}
               </span>]}
           </button>, allowSelectModelAutoFill ? <HeadlessuiReact2 value={tF} onChange={setModelToAutoFillCharacter}>

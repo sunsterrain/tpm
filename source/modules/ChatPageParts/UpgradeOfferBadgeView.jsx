@@ -1,5 +1,5 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { Translation, ActivePromotionHookApi, useDismissedUpgradeOfferPromotionIDs, RuntimeEnvironmentApi, PromotionPricingRulesApi, ChatStorageSection2, WidthHeightView23 } from "../ChatPage.jsx";
+import { Translation, ActivePromotionHookApi, useDismissedUpgradeOfferPromotionIDs, RuntimeEnvironmentApi, PromotionPricingRulesApi, ChatStorageSection2, WidthHeightView20 } from "../ChatPage.jsx";
 import * as React from "react";
 export function UpgradeOfferBadgeView({
   hostConfig,
@@ -28,7 +28,7 @@ export function UpgradeOfferBadgeView({
   return <div className={"relative p-2"} data-element-id={"upgrade-offer-badge"}>
       {[<button type={"button"} data-element-id={"upgrade-offer-badge-open"} onClick={() => setOpenBuy(true)} className={"flex w-full items-center gap-2 rounded-lg border border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 py-2 ps-2 pe-9 text-start text-sm text-white shadow-lg shadow-red-500/25 transition-colors hover:from-pink-800 hover:to-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"}>
           {[<span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25"}>
-              {<WidthHeightView23 className={"h-5 w-5"} aria-hidden={"true"} />}
+              {<WidthHeightView20 className={"h-5 w-5"} aria-hidden={"true"} />}
             </span>, <span className={"min-w-0"} dir={"auto"}>
               {[<span className={"block font-semibold"}>
                   {<Translation.O id={"XZFk-E"} />}

@@ -117,7 +117,12 @@
     "_Viewm": "SystemThemeIcon",
     "_Viewxc": "LandingStatusIcon",
     "_ViewxU": "FeatureGrid",
-    "_Viewx$": "SharedLinkSortIcon"
+    "_Viewx$": "SharedLinkSortIcon",
+    "e$": "CoinsIcon",
+    "_Viewe2": "ApiKeyIcon",
+    "te": "ChatBubbleIcon",
+    "_ViewtH": "BackgroundModeButton",
+    "_ViewiT": "ThinkingEffortButton"
   },
   "ChatUtilities": {
     "ej": "createSerialQueue",
@@ -154,7 +159,8 @@
   "Agents": {
     "_Viewt_": "AgentEditor",
     "_Viewsa": "TrainingExamples",
-    "_Viewsp": "AgentLibrary"
+    "_Viewsp": "AgentLibrary",
+    "_VieweG": "MagicWandIcon"
   },
   "Models": {
     "K": "CustomModelEditor",
@@ -216,5 +222,8 @@
   "AppProviders": {
     "J": "localeLoaders",
     "_Viewed": "StorageErrorNotice"
+  },
+  "ModelAndProviderIcons": {
+    "_Viewr": "ChipIcon"
   }
 }

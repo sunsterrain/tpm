@@ -2,7 +2,7 @@ import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { ChatRuntimeContextApi, HeadlessuiReact, Translation, HeadlessuiReact5, ChatUtilitiesApi, ClockSearchAndUtilityIconsSection6, WidthHeightView18 } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, HeadlessuiReact, Translation, HeadlessuiReact5, ChatUtilitiesApi, ClockSearchAndUtilityIconsSection6, WidthHeightView15 } from "../ChatPage.jsx";
 import * as React from "react";
 export function ChatTitleMenuContainerView({
   chatTitle,
@@ -38,7 +38,7 @@ export function ChatTitleMenuContainerView({
                   {<button data-element-id={"chat-title-export-menu-item"} onClick={() => {
             onExportChat?.();
           }} className={"text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"}>
-                      {[<WidthHeightView18 className={"w-[18px] h-[18px]"} />, <span>{<Translation.O id={"GS-Mus"} />}</span>]}
+                      {[<WidthHeightView15 className={"w-[18px] h-[18px]"} />, <span>{<Translation.O id={"GS-Mus"} />}</span>]}
                     </button>}
                 </HeadlessuiReact.d>, <div className={"my-2 border-t border-slate-200 dark:border-slate-700"} />, <HeadlessuiReact.d as={"div"}>
                   {<ConfirmationButton data-element-id={"chat-title-delete-menu-item"} onConfirmed={e => {

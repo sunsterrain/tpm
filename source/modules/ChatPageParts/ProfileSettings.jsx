@@ -8,7 +8,7 @@ import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { Translation, useUserProfiles5, ProviderSettingsHookApi, ModelResponseApi, JsCookie, ProviderCatalogApi, ApiErrorTranslationsApi, mO, ChatUtilitiesApi, AccountFormStylesApi, Locale, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, ReactHotToast, WidthHeightView25, AccountLocaleAndAuthIconsSection1, UuidUtilitiesApi, ChatStorageSection13 } from "../ChatPage.jsx";
+import { Translation, useUserProfiles5, ProviderSettingsHookApi, ModelResponseApi, JsCookie, ProviderCatalogApi, ApiErrorTranslationsApi, mO, ChatUtilitiesApi, AccountFormStylesApi, Locale, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, ReactHotToast, WidthHeightView22, AccountLocaleAndAuthIconsSection1, UuidUtilitiesApi, ChatStorageSection13 } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function ProfileSettings({
@@ -233,7 +233,7 @@ export function ProfileSettings({
                   id: "qzMmix"
                 })));
               }}>
-                                {e.picURL ? <img src={e.picURL} alt={""} data-element-id={"user-profile-image"} className={"w-full h-full object-cover error-fallback-gray"} /> : <WidthHeightView25 data-element-id={"user-profile-symbol"} className={"h-6 w-6"} />}
+                                {e.picURL ? <img src={e.picURL} alt={""} data-element-id={"user-profile-image"} className={"w-full h-full object-cover error-fallback-gray"} /> : <WidthHeightView22 data-element-id={"user-profile-symbol"} className={"h-6 w-6"} />}
                               </button>]}
                           </div>, <div className={"flex flex-col items-center gap-1"}>
                             {[<p className={"flex w-full items-center justify-center gap-1 text-sm font-semibold text-slate-900 dark:text-white"}>

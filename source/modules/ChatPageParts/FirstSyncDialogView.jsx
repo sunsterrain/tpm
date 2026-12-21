@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { SessionApi, DialogApi, Translation, WidthHeightView4 } from "../ChatPage.jsx";
+import { SessionApi, DialogApi, Translation, WidthHeightView3 } from "../ChatPage.jsx";
 import { InitialSync } from "./InitialSync.jsx";
 export function FirstSyncDialogView({
   open,
@@ -15,7 +15,7 @@ export function FirstSyncDialogView({
                     {<Translation.O id={"yz7wBu"} />}
                   </ThemedButton> : <div className={"mt-8 border-t border-gray-100 pt-5 text-center dark:border-gray-800"}>
                     {[<ThemedButton data-element-id={"first-sync-background-button"} theme={"light-slate"} className={"w-full"} onClick={onPutToBackground}>
-                        {[<WidthHeightView4 />, <span>{<Translation.O id={"4bZkAM"} />}</span>]}
+                        {[<WidthHeightView3 />, <span>{<Translation.O id={"4bZkAM"} />}</span>]}
                       </ThemedButton>, <p className={"mt-2 text-xs text-gray-500 dark:text-gray-400"}>
                         {<Translation.O id={"OafbM3"} />}
                       </p>]}

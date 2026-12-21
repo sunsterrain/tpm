@@ -2,8 +2,8 @@ import { ChatbotIcon } from "../../icons/ChatbotIcon.jsx";
 import { ow, SearchShortcutButtonView, ds, ChatUtilitiesApi, ChatStorageSection13, Locale, AccountSection1, Translation, ChatStorageApi, ChatStorageSection10, DocumentUploadAndTextInputSection1, ChatStorageSection14, ContentModelView } from "../../ChatPage.jsx";
 import { VoiceInputButtonView } from "../VoiceInputButtonView.jsx";
 import { ToggleKbButtonView } from "../ToggleKbButtonView.jsx";
-import { ToggleThinkingButtonView2 } from "../ToggleThinkingButtonView2.jsx";
-import { ToggleThinkingButtonView } from "../ToggleThinkingButtonView.jsx";
+import { ThinkingEffortButton } from "../ThinkingEffortButton.jsx";
+import { BackgroundModeButton } from "../BackgroundModeButton.jsx";
 export function renderComposerActions({
   inert,
   edittingIndex,
@@ -124,7 +124,7 @@ export function renderComposerActions({
           });
         }} />}
                                                     </div> : null, -1 === edittingIndex && !hiddenInputActions.includes("toggle-thinking") && lp ? <div>
-                                                      {<ToggleThinkingButtonView2 thinkingOptions={{
+                                                      {<ThinkingEffortButton thinkingOptions={{
           enabled: nZ?.enabled || false,
           reasoningEffort: modelParameters.reasoningEffort
         }} supportedReasoningEfforts={lx} onUpdateThinkingOptions={lg} onTrack={() => {
@@ -133,7 +133,7 @@ export function renderComposerActions({
           });
         }} />}
                                                     </div> : null, -1 === edittingIndex && t_?.backgroundSupported && (0, ChatUtilitiesApi.isChatFeatureEnabled)("showBackgroundMode", chatFeatures) && !hiddenInputActions.includes("toggle-background-mode") ? <div>
-                                                      {<ToggleThinkingButtonView enableBackgroundMode={enableBackgroundMode} setEnableBackgroundMode={setEnableBackgroundMode} onTrack={() => {
+                                                      {<BackgroundModeButton enableBackgroundMode={enableBackgroundMode} setEnableBackgroundMode={setEnableBackgroundMode} onTrack={() => {
           (0, AccountSection1.f)("pinned-input-actions", {
             type: "toggle-background-mode"
           });

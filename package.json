@@ -6,6 +6,7 @@
     "build": "next build source",
     "start": "node scripts/start.mjs",
     "test": "node scripts/parity.mjs",
+    "test-unit": "node --test tests/*.test.mjs",
     "dev": "next dev source",
     "recover": "node scripts/regenerate.mjs",
     "audit-source": "node scripts/check-tree.mjs",
@@ -88,9 +89,10 @@
     "tinycolor2": "^1.6.0",
     "ua-parser-js": "^1.0.42",
     "uuid": "^9.0.1",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
+    "@xmldom/xmldom": "^0.8.15",
     "@babel/generator": "^7.29.20",
     "@babel/parser": "^7.29.20",
     "@babel/traverse": "^7.29.20",

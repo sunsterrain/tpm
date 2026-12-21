@@ -11,7 +11,7 @@ The objective is an independent, editable Next.js app, not a wrapper or a decomp
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
-| Active application | `source/` | 857 JSX modules, 862 files in the audited tree, 0 audit issues. Promoted from candidate `c` (digest `c9cbd46875b4e63661e549df8378f4b16a49cb592bb76449272e294a3b417bd4`). |
+| Active application | `source/` | 857 JSX modules, 862 files in the audited tree, 0 audit issues. Promoted from candidate `e` (digest `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c`; `c` was `c9cbd468…bd4`). |
 | Verified candidate | none pending | Candidate `c` is now the active source. Earlier `pass1` is superseded. |
 | Latest tools | `scripts/` | New role names, auth-header mapping and the extended tidy step are all used by the active source. |
 
@@ -108,7 +108,7 @@ The digest covers sorted relative paths and bytes of modules, pages, public asse
 
 No automatic promotion exists. Before promotion, stop the local server and preserve a fresh copy of the active source, scripts and package files. Verify both candidate markers and inspect changes including manual edits, pages, public payloads and styles. Reconcile manual changes in the generator inputs or explicitly port them. Test the reviewed tree in isolation before switching. Keep modules and their matching recovery.json together. Do not replace the package directory wholesale or copy the candidate's src symlink over the reference export.
 
-Keep the old source on the same filesystem so it can be restored by rename. After switching, rerun audit-source, build, test, start and test-start. On failure move the rejected tree aside, restore the saved source and matching configuration, rebuild and check localhost again. A failed staging run left active modules unchanged; a controlled post-promotion rollback rehearsal remains outstanding.
+Keep the old source on the same filesystem so it can be restored by rename. After switching, rerun audit-source, build, test, start and test-start. On failure move the rejected tree aside, restore the saved source and matching configuration, rebuild and check localhost again. A failed staging run left active modules unchanged. The rollback was rehearsed on 2026-12-21 (section 11).
 
 ## 9. Remaining work in priority order
 
@@ -117,7 +117,7 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 3. **Improve maintainability without changing behavior.** Split initialization, composer state, shared formatting, controller and model generation methods only when ownership is clear. Replace alias chains with named imports after checking lazy routes and cycles. Avoid moving React hooks across component boundaries, losing focus, changing key order or duplicating stores. Format in small batches with a build; blanket formatting previously exposed a compiler issue in an embedded date helper.
 4. **Expand tests.** Compare chat switching, raw Markdown, undo/redo, locale switching, search, model/agent/plugin settings, attachments, mocked streaming replies, cancellation and failures. Check screenshots with deterministic animation and first-run state. Test redirects with queries and deep paths. Assert actual production missing-route status separately from direct `/404.html` loading.
 5. **Review dependencies and deployment.** Validate package substitutions, licenses, executable toolbox resources, offline fallback and missing desktop assets. Test remote integrations only with authorization and isolated test credentials. Never put secrets in fixtures, traces or this guide.
-6. **After reviewed promotion**, run a clean locked install and an independent build without `../src` or `legacy-wrapper/`. Update this file and the README with candidate hashes, test results, known deviations and the promotion date.
+6. **(Done for candidate c; repeated for the final commit, see section 11.)** **After reviewed promotion**, run a clean locked install and an independent build without `../src` or `legacy-wrapper/`. Update this file and the README with candidate hashes, test results, known deviations and the promotion date.
 
 ## 10. Promotion record, 2026-12-21
 
@@ -147,3 +147,17 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 **Rollback.** The pre-promotion modules and recovery.json are kept in `/home/user/backup` on the sandbox and in git commit `a761f57`. To restore: `git checkout a761f57 -- source/modules source/recovery.json`, then audit, build and test. The dependency addition (`auth-header`) can stay.
 
 **Still open:** dependency versions versus the original bundle (react-markdown 9.0.3 vs ^7.1.2, xlsx 0.20.3 vs ^0.18.5, react-draggable 4.4.6 vs ^5.0.0, idb-keyval 6.2.1 vs ^6.3.0, react-tooltip and the remark and rehype plugins); remaining generic names; alias chains and the `Api` object bindings; the extended test list in section 9 item 4; `test-start`; clean install without `../src`.
+
+## 11. Plan execution record, 2026-12-21 (evening)
+
+Full evidence, with matched, mismatched and unverified items kept apart, is in `docs/EVIDENCE.md`. Summary:
+
+- **Reproducibility.** A fourth run (`d2`) reproduced `c` byte for byte. After naming the generic views (`scripts/roles.json`) candidate `e` was generated, built, audited (862 files, 0 issues) and parity-tested, then promoted. Digest `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c`. Against `c` only identifiers and file names differ (normalised line multisets are identical).
+- **Parity test made stable.** `scripts/parity.mjs` waits for the same controls on both sides and checks that dark mode is applied before measuring. `scripts/startup.mjs` accepts `PORT`.
+- **New scripts.** `scripts/digest.mjs <source dir>` (content digest), `scripts/ledger.mjs` (module ledger into `docs/`), `scripts/inventory-payloads.mjs` (payload inventory into `docs/PAYLOADS.md`). `scripts/check-tree.mjs` now checks default and namespace imports, re-exports, dynamic imports, package imports and cycles.
+- **Tests.** `npm run test-unit` runs `tests/*.test.mjs`: auth-header, xlsx attachment text, regenerate guards, tidy fixtures, auditor fixtures and adapter fixtures (PowerPoint, PdfWorker, Font, MathStyles).
+- **xlsx.** Now `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` (the version in the bundle; 0.18.5 has advisories and 0.20.3 is not on npm). Installs need access to cdn.sheetjs.com. `@xmldom/xmldom` was added as a dev dependency for the PowerPoint fixture.
+- **Rollback rehearsal.** Done: `git checkout a761f57 -- source/modules source/recovery.json` gave digest `5071cf96…`; restoring gave `3c983228…`. The old tree was not rebuilt.
+- **Clean install** without `../src` passed earlier on candidate `c` (build, start, smoke test, dev edit). The committed tree `e` was then cloned fresh and re-checked: install, build, start, 49 landing buttons, audit 0 issues, unit tests 26 passed and 4 skipped (they need `../src`).
+- **Not done.** Splitting `ChatPage`, `ChatComposer`, `ChatUtilities`, `ModelResponseGenerator` and `ChatWorkspace` by ownership. Reasons are in `docs/EVIDENCE.md`. Naming of the other generic `WidthHeightView*`, `View#` files and the Account/Models local icons remains. The toolbox payloads are kept as assets pending an owner decision.
+- **Open dependency checks.** react-draggable and idb-keyval versions, and live-service behaviour, are unverified.

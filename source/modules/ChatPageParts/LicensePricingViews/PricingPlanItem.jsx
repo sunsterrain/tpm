@@ -1,7 +1,7 @@
 import { CheckCircleFilledIcon } from "../../icons/CheckCircleFilledIcon.jsx";
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { ChatUtilitiesApi, Translation, SiteLocaleHookSection1, PercentView, discountPercentage, PromotionPricingRulesApi, tN, NameAltView, LocalizedLink, LicenseGuarantees, WidthHeightView5, WidthHeightView4 } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, Translation, SiteLocaleHookSection1, PercentView, discountPercentage, PromotionPricingRulesApi, tN, NameAltView, LocalizedLink, LicenseGuarantees, WidthHeightView4, WidthHeightView3 } from "../../ChatPage.jsx";
 import { PricingSaleHeadlinePanelView } from "../PricingSaleHeadlinePanelView.jsx";
 import { PromotionView } from "../PromotionView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
@@ -110,9 +110,9 @@ export function renderPricingPlanItem({
               </div>, <div className={"w-full text-center space-y-4"}>
                 {[<div className={"flex flex-wrap items-center justify-center gap-2"}>
                     {[onChangeLicenseKey ? <ThemedButton data-element-id={"pricing-have-license-key-button"} onClick={() => onChangeLicenseKey()} className={"!text-sm"} theme={"transparent"}>
-                          {[<WidthHeightView5 className={"w-3.5 h-3.5"} />, <Translation.O id={"aysBZ6"} />]}
+                          {[<WidthHeightView4 className={"w-3.5 h-3.5"} />, <Translation.O id={"aysBZ6"} />]}
                         </ThemedButton> : null, <ThemedButton data-element-id={"pricing-compare-plans-button"} className={"!text-sm group"} theme={"transparent"} aria-expanded={u} onClick={() => m(e => !e)}>
-                        {[<WidthHeightView4 className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform duration-300", u ? "rotate-180" : "group-hover:translate-y-0.5 duration-200")} />, <Translation.O id={"qCo0Wf"} />]}
+                        {[<WidthHeightView3 className={(0, ChatUtilitiesApi.joinClassNames)("w-4 h-4 transition-transform duration-300", u ? "rotate-180" : "group-hover:translate-y-0.5 duration-200")} />, <Translation.O id={"qCo0Wf"} />]}
                       </ThemedButton>]}
                   </div>, u ? <PlansRenderBuyButtonView plans={v} renderBuyButton={e => {
         let t = e?.isPopular ? "blue" : "slate";

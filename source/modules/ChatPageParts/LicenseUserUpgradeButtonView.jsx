@@ -1,4 +1,4 @@
-import { Translation, WidthHeightView23, Locale, ReactIconsThreeGlyphPackApi } from "../ChatPage.jsx";
+import { Translation, WidthHeightView20, Locale, ReactIconsThreeGlyphPackApi } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function LicenseUserUpgradeButtonView({
   licensePayload,
@@ -14,8 +14,8 @@ export function LicenseUserUpgradeButtonView({
                       </span>, " ", <Translation.O id={"GdgCoi"} />, " "]}
                   </div> : <div>{<Translation.O id={"O1wAlQ"} />}</div>, licensePayload?.payload?.plan ? <ReactJsxRuntime.Fragment>
                     {licensePayload?.payload?.plan !== "premium" ? <button data-element-id={"license-user-upgrade-button"} onClick={onUpgradeClick} className={"text-xs font-semibold bg-green-700 rounded-md px-2 py-0.5 cursor-default hover:bg-green-600 transition-colors flex items-center justify-center gap-1"}>
-                        {[<WidthHeightView23 className={"w-3.5 h-3.5 inline -ms-1"} />, <span>{<Translation.O id={"kwkhPe"} />}</span>]}
-                      </button> : <WidthHeightView23 className={"w-3.5 h-3.5 inline text-green-500 -ms-1"} />}
+                        {[<WidthHeightView20 className={"w-3.5 h-3.5 inline -ms-1"} />, <span>{<Translation.O id={"kwkhPe"} />}</span>]}
+                      </button> : <WidthHeightView20 className={"w-3.5 h-3.5 inline text-green-500 -ms-1"} />}
                   </ReactJsxRuntime.Fragment> : null]}
             </div>, cloudTokenPayload?.user ? null : <div data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
         id: "F9qZ24"

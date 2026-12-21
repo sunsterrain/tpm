@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+const port = Number(process.env.PORT || 3000);
 const browser = await chromium.launch();
 try {
   for (const host of ["127.0.0.1", "localhost"]) {
@@ -11,7 +12,7 @@ try {
         ? r.continue()
         : r.abort(),
     );
-    await page.goto(`http://${host}:3000/`, { waitUntil: "networkidle" });
+    await page.goto(`http://${host}:${port}/`, { waitUntil: "networkidle" });
     const text = await page.locator("body").innerText();
     console.log(host, page.url(), text.slice(0, 142), errors);
     if (process.argv.includes("--verify")) {

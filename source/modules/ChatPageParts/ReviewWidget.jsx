@@ -1,5 +1,5 @@
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import { ChatRuntimeContextApi, useReviewMetrics, ServerHostConfigContextApi, ChatUtilitiesApi, HeadlessuiReact5, Translation, AccountSection1, ReactIconsMediumPackApi, WidthHeightView36 } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, useReviewMetrics, ServerHostConfigContextApi, ChatUtilitiesApi, HeadlessuiReact5, Translation, AccountSection1, ReactIconsMediumPackApi, WidthHeightView33 } from "../ChatPage.jsx";
 import * as React from "react";
 export const ReviewWidget = ({
   requestShowTip
@@ -86,7 +86,7 @@ export const ReviewWidget = ({
                 snoozedAt: new Date().toISOString()
               })), i(null), (0, AccountSection1.f)("snooze-review-widget");
             }} type={"button"} className={"p-2 text-white/80 hover:text-white flex items-center gap-1"}>
-                              {[<WidthHeightView36 />, <span>{<Translation.O id={"y_AqEB"} />}</span>]}
+                              {[<WidthHeightView33 />, <span>{<Translation.O id={"y_AqEB"} />}</span>]}
                             </button>}
                         </div>]}
                   </div>, o || c ? null : <div className={"text-center"}>

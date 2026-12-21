@@ -79,6 +79,7 @@ rename("source/modules/index.json", "source/recovery.json");
 run("node_modules/next/dist/bin/next", "build", "source");
 step("parity");
 const hash = createHash("sha256");
+// .DS_Store is OS metadata and is excluded (see scripts/digest.mjs).
 for (const rel of [
   "modules",
   "pages",
@@ -93,7 +94,7 @@ for (const rel of [
     : [""];
   for (const name of names) {
     const f = path.join(folder, name);
-    if (fs.statSync(f).isFile())
+    if (path.basename(name) !== ".DS_Store" && fs.statSync(f).isFile())
       hash.update(rel + "/" + name + "\0").update(fs.readFileSync(f));
   }
 }

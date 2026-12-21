@@ -1,5 +1,5 @@
 import { UserFilledIcon } from "../icons/UserFilledIcon.jsx";
-import { Translation, WidthHeightView10, ResolvedImageAndCharacterAvatarApi, PluginIconApi, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, ApplicationConstantsApi } from "../ChatPage.jsx";
+import { Translation, WidthHeightView7, ResolvedImageAndCharacterAvatarApi, PluginIconApi, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, ApplicationConstantsApi } from "../ChatPage.jsx";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export function MessageUserAvatarButtonView({
@@ -27,7 +27,7 @@ export function MessageUserAvatarButtonView({
         {[userProfilePicURL ? <img className={"w-8 h-8 user-avatar object-cover error-fallback-gray"} src={userProfilePicURL} alt={m({
         id: "fVja9T"
       })} /> : <ReactJsxRuntime.Fragment>
-              {[<UserFilledIcon className={(0, Classnames.default)("w-4 h-4 inline-block", onUserProfileClick ? "group-hover:hidden" : "")} />, <WidthHeightView10 className={(0, Classnames.default)("w-4 h-4 hidden", onUserProfileClick ? "group-hover:inline-block" : "")} />]}
+              {[<UserFilledIcon className={(0, Classnames.default)("w-4 h-4 inline-block", onUserProfileClick ? "group-hover:hidden" : "")} />, <WidthHeightView7 className={(0, Classnames.default)("w-4 h-4 hidden", onUserProfileClick ? "group-hover:inline-block" : "")} />]}
             </ReactJsxRuntime.Fragment>, void 0 !== e ? <div className={"absolute -bottom-1 -end-1 w-5 h-5 rounded-full flex items-center justify-center overflow-hidden"}>
               {<ResolvedImageAndCharacterAvatarApi.f size={"small"} character={{
           avatarURL: e

@@ -8,7 +8,7 @@ import { DataCustomHandlePositionView } from "./DataCustomHandlePositionView.jsx
 import { ChatFolder } from "./ChatFolder.jsx";
 import { FolderRenderHeaderView } from "./FolderRenderHeaderView.jsx";
 import "./IconIconPositionView.jsx";
-import "./WidthHeightView7.jsx";
+import "./ChatBubbleIcon.jsx";
 import "./UserProfileImageView.jsx";
 import "./ChatFilterSort.jsx";
 import "./SetFolderOpenStateSetFolderListView.jsx";

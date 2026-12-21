@@ -2,6 +2,23 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 const browser = await chromium.launch();
+// Late hydration can add or remove controls after "networkidle", so read the
+// list until it has stopped changing for several consecutive samples.
+async function stableControls(page) {
+  const read = () => page.locator("button:visible").allTextContents();
+  let last = JSON.stringify(await read());
+  let same = 0;
+  const deadline = Date.now() + 20000;
+  while (same < 4) {
+    if (Date.now() > deadline)
+      throw Error("Visible controls never settled within 20s");
+    await page.waitForTimeout(400);
+    const now = JSON.stringify(await read());
+    same = now === last ? same + 1 : 0;
+    last = now;
+  }
+  return JSON.parse(last);
+}
 async function inspect(root) {
   const server = createServer({ root, cache: -1 });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
@@ -34,7 +51,7 @@ async function inspect(root) {
       .first();
     await button.waitFor({ timeout: 20000 });
     await page.waitForLoadState("networkidle");
-    const landing = await page.locator("button:visible").allTextContents();
+    const landing = await stableControls(page);
     await button.click();
     await page
       .locator("#headlessui-portal-root")
@@ -47,7 +64,7 @@ async function inspect(root) {
     await input.waitFor();
     await page.waitForLoadState("networkidle");
     const text = await page.locator("body").innerText();
-    const controls = await page.locator("button:visible").allTextContents();
+    const controls = await stableControls(page);
     await input.fill("Local composer check");
     assert.equal(
       await input.evaluate((el) => el.value ?? el.innerText),
@@ -81,7 +98,9 @@ async function inspect(root) {
     const restored=await input.evaluate(el=>el.value??el.innerText);
     await page.setViewportSize({width:390,height:844});
     await page.emulateMedia({colorScheme:'dark'});
-    await page.waitForFunction(()=>document.documentElement.classList.contains('dark')||document.body.classList.contains('dark'),null,{timeout:5000}).catch(()=>{});
+    const darkApplied = await page
+      .waitForFunction(()=>document.documentElement.classList.contains('dark')||document.body.classList.contains('dark'),null,{timeout:5000})
+      .then(() => true, () => false);
     const mobile=await input.evaluate(el=>({visible:el.getBoundingClientRect().width>0,dark:!!el.closest('.dark'),fits:el.getBoundingClientRect().right<=innerWidth+1}));
     const response=await page.goto(origin+'/404.html',{waitUntil:'networkidle'});
     const notFound={status:response.status(),text:(await page.locator('body').innerText()).trim()};
@@ -89,7 +108,7 @@ async function inspect(root) {
     console.log('Reload, mobile and 404:',JSON.stringify({restored,mobile,notFound}));
     assert.deepEqual(errors, []);
     console.log(root, landing.length, controls.length, text.length, draft);
-    return { landing, controls, text, draft, hasEditor, canvas, restored, mobile, notFound };
+    return { landing, controls, text, draft, hasEditor, canvas, restored, mobile, darkApplied, notFound };
   } finally {
     await context.close();
     server.close();

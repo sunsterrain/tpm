@@ -1,4 +1,4 @@
-import { WidthHeightView26 } from "../ChatPage.jsx";
+import { WidthHeightView23 } from "../ChatPage.jsx";
 export const PageFooterLinkView = ({
   name,
   data,
@@ -39,7 +39,7 @@ export const PageFooterLinkView = ({
           })({
             i18n,
             item: e
-          }), e.newTab ? <WidthHeightView26 className={"absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4"} /> : null]}
+          }), e.newTab ? <WidthHeightView23 className={"absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4"} /> : null]}
                   </a>}
               </li>)}
           </ul>]}

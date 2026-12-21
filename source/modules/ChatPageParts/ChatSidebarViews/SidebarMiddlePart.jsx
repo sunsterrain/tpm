@@ -2,7 +2,7 @@ import { MoreVerticalIcon } from "../../icons/MoreVerticalIcon.jsx";
 import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ChevronLeftIcon } from "../../icons/ChevronLeftIcon.jsx";
-import { ChatUtilitiesApi, SidebarThemeContainer, Translation, SidebarIconButtonSection1, UuidUtilitiesApi, Locale, WidthHeightView21, HeadlessuiReact, HeadlessuiReact5, FillSecondaryfillView7, FillSecondaryfillView8, DataView } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, SidebarThemeContainer, Translation, SidebarIconButtonSection1, UuidUtilitiesApi, Locale, WidthHeightView18, HeadlessuiReact, HeadlessuiReact5, FillSecondaryfillView7, FillSecondaryfillView8, DataView } from "../../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
@@ -67,7 +67,7 @@ export function renderSidebarMiddlePart({
             }), setFolderCategoryExpanded(true), eg(e => new Set([...e, t]));
           }} data-element-id={"create-new-folder"} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
             id: "LVG0PJ"
-          })} icon={WidthHeightView21} size={"small"} aria-label={Locale.f._({
+          })} icon={WidthHeightView18} size={"small"} aria-label={Locale.f._({
             id: "LVG0PJ"
           })} />, <HeadlessuiReact.k as={"div"} className={"relative inline-block text-start"}>
                                       {[<HeadlessuiReact.b data-element-id={"sidebar-folders-menu-button"} aria-label={Locale.f._({

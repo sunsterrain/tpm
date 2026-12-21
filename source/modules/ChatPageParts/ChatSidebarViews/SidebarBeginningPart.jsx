@@ -3,9 +3,9 @@ import { ArchiveBoxIcon } from "../../icons/ArchiveBoxIcon.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { ChatUtilitiesApi, Locale, Translation, SidebarIconButtonSection1, MirrorInRtlWidthView, ClockSearchAndUtilityIconsSection1, AccountSection1, ReactIconsMediumPackApi, HeadlessuiReact, HeadlessuiReact5, WidthHeightView22, SkillInstallationDialogSection1, WidthHeightView18 } from "../../ChatPage.jsx";
+import { ChatUtilitiesApi, Locale, Translation, SidebarIconButtonSection1, MirrorInRtlWidthView, ClockSearchAndUtilityIconsSection1, AccountSection1, ReactIconsMediumPackApi, HeadlessuiReact, HeadlessuiReact5, WidthHeightView19, SkillInstallationDialogSection1, WidthHeightView15 } from "../../ChatPage.jsx";
 import { IconIconPositionView } from "../IconIconPositionView.jsx";
-import { WidthHeightView7 } from "../WidthHeightView7.jsx";
+import { ChatBubbleIcon } from "../ChatBubbleIcon.jsx";
 import { UserProfileImageView } from "../UserProfileImageView.jsx";
 import { ChatFilterSort } from "../ChatFilterSort.jsx";
 import * as React from "react";
@@ -47,7 +47,7 @@ export function renderSidebarBeginningPart({
                         {[<div className={"jsx-7078ffb922cb3c38 flex items-center justify-center gap-x-2 @container"}>
                             {[<IconIconPositionView onClick={eJ} data-element-id={"new-chat-button-in-side-bar"} text={Locale.f._({
           id: "hIQkLb"
-        })} icon={WidthHeightView7} iconPosition={"first"} size={"medium"} className={"w-full !px-2 @[250px]:!ps-3 @[250px]:!pe-4"} textClassName={"hidden @[250px]:inline"} style={{
+        })} icon={ChatBubbleIcon} iconPosition={"first"} size={"medium"} className={"w-full !px-2 @[250px]:!ps-3 @[250px]:!pe-4"} textClassName={"hidden @[250px]:inline"} style={{
           backgroundColor: (0, ChatUtilitiesApi.f7)({
             hue: ev
           })
@@ -124,7 +124,7 @@ export function renderSidebarBeginningPart({
                       }
                     });
                   }} className={"jsx-7078ffb922cb3c38 " + ((0, ChatUtilitiesApi.joinClassNames)("cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md px-2 py-2 text-sm", "data-[focus]:bg-blue-600 data-[focus]:text-white text-gray-900") || "")}>
-                                                      {[<WidthHeightView22 className={"w-4 h-4"} aria-hidden={"true"} />, <span className={"jsx-7078ffb922cb3c38"}>
+                                                      {[<WidthHeightView19 className={"w-4 h-4"} aria-hidden={"true"} />, <span className={"jsx-7078ffb922cb3c38"}>
                                                           {<Translation.O id={"_DMBqC"} />}
                                                         </span>]}
                                                     </button>}
@@ -148,7 +148,7 @@ export function renderSidebarBeginningPart({
                                                   {<button data-element-id={"sidebar-bulk-export-menu-item"} onClick={() => {
                     onExportChats(eq);
                   }} className={"jsx-7078ffb922cb3c38 " + ((0, ChatUtilitiesApi.joinClassNames)("cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md px-2 py-2 text-sm", "data-[focus]:bg-blue-600 data-[focus]:text-white text-gray-900") || "")}>
-                                                      {[<WidthHeightView18 className={"w-4 h-4"} aria-hidden={"true"} />, <span className={"jsx-7078ffb922cb3c38"}>
+                                                      {[<WidthHeightView15 className={"w-4 h-4"} aria-hidden={"true"} />, <span className={"jsx-7078ffb922cb3c38"}>
                                                           {<Translation.O id={"GS-Mus"} />}
                                                         </span>]}
                                                     </button>}

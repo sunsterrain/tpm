@@ -3,7 +3,7 @@ import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import { renderImportDataDialog } from "./ImportDataDialogViews/ImportDataDialog.jsx";
 import * as React from "react";
-import { Translation, SyncResponseParserSection1, UserCharactersHookApi, useFolderList3, InstalledPluginsHookApi, useKeyboardShortcuts7, ChatUtilitiesApi, useDefaultModel2, useDefaultSystemMessage2, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, UuidUtilitiesApi, BuiltInPluginCatalogApi, ChatStorageSection6, ApplicationConstantsApi, ChatUtilitiesSection2, ChatStorageSection8, StorageApi, Locale, cm, dQ, ch, WidthHeightView20, ChatStorageSection15, ChatStorageApi, cu } from "../ChatPage.jsx";
+import { Translation, SyncResponseParserSection1, UserCharactersHookApi, useFolderList3, InstalledPluginsHookApi, useKeyboardShortcuts7, ChatUtilitiesApi, useDefaultModel2, useDefaultSystemMessage2, DefaultModelParametersHookApi, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, UuidUtilitiesApi, BuiltInPluginCatalogApi, ChatStorageSection6, ApplicationConstantsApi, ChatUtilitiesSection2, ChatStorageSection8, StorageApi, Locale, cm, dQ, ch, WidthHeightView17, ChatStorageSection15, ChatStorageApi, cu } from "../ChatPage.jsx";
 export function ImportDataDialog({
   open,
   setOpen,
@@ -403,7 +403,7 @@ export function ImportDataDialog({
           l = t.folders?.length || 0,
           o = [{
             key: "chats",
-            icon: WidthHeightView20,
+            icon: WidthHeightView17,
             count: a,
             label: Locale.f._({
               id: "TW0x6g",

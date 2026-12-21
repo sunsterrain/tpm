@@ -5,7 +5,7 @@ import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { PuzzlePieceIcon } from "../icons/PuzzlePieceIcon.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import * as React from "react";
-import { Locale, ResolvedImageAndCharacterAvatarApi, AccountSection8, ChatUtilitiesApi, si, PluginIconApi, ReactTooltip, Translation, ModelAndProviderIconsSection1, ProviderSettingsSection6, WidthHeightView9, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView8 } from "../ChatPage.jsx";
+import { Locale, ResolvedImageAndCharacterAvatarApi, AccountSection8, ChatUtilitiesApi, si, PluginIconApi, ReactTooltip, Translation, ModelAndProviderIconsSection1, ProviderSettingsSection6, WidthHeightView6, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView5 } from "../ChatPage.jsx";
 import { AgentMemoriesPopoverView } from "./AgentMemoriesPopoverView.jsx";
 export function CurrentCharacter({
   character,
@@ -161,7 +161,7 @@ export function CurrentCharacter({
       }, {
         id: "voice",
         isVisible: N,
-        icon: WidthHeightView9,
+        icon: WidthHeightView6,
         label: Locale.f._({
           id: "KAXSwC"
         }),
@@ -225,7 +225,7 @@ export function CurrentCharacter({
               })} aria-label={Locale.f._({
                 id: "RRTUOA"
               })} onClick={onChange} className={sr}>
-                                  {<WidthHeightView8 className={"w-5 h-5 md:w-4 md:h-4"} />}
+                                  {<WidthHeightView5 className={"w-5 h-5 md:w-4 md:h-4"} />}
                                 </button> : null, <button type={"button"} data-element-id={"reset-character-button"} data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
                 id: "OfhWJH"
               })} aria-label={Locale.f._({
@@ -241,7 +241,7 @@ export function CurrentCharacter({
                   {[y, N ? <div data-tooltip-id={"global"} data-tooltip-content={Locale.f._({
             id: "k5Es8x"
           })} className={(0, ChatUtilitiesApi.joinClassNames)(si, "text-slate-900 dark:text-white cursor-default")}>
-                        {[<WidthHeightView9 className={"w-4 h-4"} />, <span>{<Translation.O id={"KAXSwC"} />}</span>]}
+                        {[<WidthHeightView6 className={"w-4 h-4"} />, <span>{<Translation.O id={"KAXSwC"} />}</span>]}
                       </div> : null, j > 0 ? <AgentMemoriesPopoverView memories={memories} showCount={true} /> : null]}
                 </div>]}
             </div>]}

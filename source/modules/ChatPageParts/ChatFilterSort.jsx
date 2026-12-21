@@ -3,7 +3,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { TabBar } from "../ui/TabBar.jsx";
-import { useChatUniqeTags, Translation, InteractionHooksApi, uc, SidebarThemeHookApi, ApplicationConstantsApi, Locale, HeadlessuiReact4, AccountSection1, ChatUtilitiesApi, WidthHeightView24, HeadlessuiReact5, HeadlessuiReact9, uf, ModelAndProviderIconsApi, up, ux, ug } from "../ChatPage.jsx";
+import { useChatUniqeTags, Translation, InteractionHooksApi, uc, SidebarThemeHookApi, ApplicationConstantsApi, Locale, HeadlessuiReact4, AccountSection1, ChatUtilitiesApi, WidthHeightView21, HeadlessuiReact5, HeadlessuiReact9, uf, ModelAndProviderIconsApi, up, ux, ug } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 export const ChatFilterSort = ({
@@ -59,7 +59,7 @@ export const ChatFilterSort = ({
         id: "QrWSOW"
       })} className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === L ? "text-white sm:hover:bg-white/20" : "text-slate-900 sm:hover:bg-slate-900/20 dark:text-white sm:dark:hover:bg-white/20", "always-dark" === L ? open ? "bg-white/25" : "" : open ? "bg-slate-900/25 dark:bg-white/25" : "", "relative p-2 rounded-lg justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 aspect-square transition-colors")}>
                 {[<div className={"relative flex items-center justify-center"}>
-                    {<WidthHeightView24 className={"w-5 h-5 flex-shrink-0"} />}
+                    {<WidthHeightView21 className={"w-5 h-5 flex-shrink-0"} />}
                   </div>, S && <span className={"absolute bottom-2 end-2 w-2 h-2 rounded-full bg-orange-500"} />]}
               </HeadlessuiReact4.J>, <HeadlessuiReact5.I as={React.Fragment} enter={"transition ease-out duration-100"} enterFrom={"transform opacity-0 scale-95"} enterTo={"transform opacity-100 scale-100"} leave={"transition ease-in duration-75"} leaveFrom={"transform opacity-100 scale-100"} leaveTo={"transform opacity-0 scale-95"}>
                 {<HeadlessuiReact4.P data-element-id={"chat-filter-sort-menu"} anchor={"bottom end"} className={"antialiased [--anchor-padding:1rem] [--anchor-gap:4px] z-[60] w-[calc(100vw-2rem)] sm:w-[320px] p-2 ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none"}>

@@ -3,7 +3,7 @@ import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { renderLandingBuyLicenseButton } from "./LandingPageViews/LandingBuyLicenseButton.jsx";
 import { renderLandingTrustpilotReviewLink } from "./LandingPageViews/LandingTrustpilotReviewLink.jsx";
-import { Translation, SiteLocaleHookApi, AccountSection1, ChatUtilitiesApi, featureGroups, GradientBackdrop, LandingSectionSpacer, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, SiteLocaleHookSection1, xP, CloudOffAndGridIconsSection1, WidthHeightView19, WidthHeightView32, WidthHeightView31, WidthHeightView33, WidthHeightView34, HeadlessuiReact5, HeadlessuiReact3, RadixUiReactScrollArea, ReactIconsFiveGlyphPackApi } from "../ChatPage.jsx";
+import { Translation, SiteLocaleHookApi, AccountSection1, ChatUtilitiesApi, featureGroups, GradientBackdrop, LandingSectionSpacer, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, SiteLocaleHookSection1, xP, CloudOffAndGridIconsSection1, WidthHeightView16, WidthHeightView29, WidthHeightView28, WidthHeightView30, WidthHeightView31, HeadlessuiReact5, HeadlessuiReact3, RadixUiReactScrollArea, ReactIconsFiveGlyphPackApi } from "../ChatPage.jsx";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LandingSaleBannerButtonView } from "./LandingSaleBannerButtonView.jsx";
@@ -377,7 +377,7 @@ export function LandingPage({
             shorterText: m({
               id: "65XUfL"
             }),
-            icon: WidthHeightView19
+            icon: WidthHeightView16
           }, {
             text: m({
               id: "gJ_REq"
@@ -385,7 +385,7 @@ export function LandingPage({
             shorterText: m({
               id: "40XiIe"
             }),
-            icon: WidthHeightView32
+            icon: WidthHeightView29
           }, {
             text: m({
               id: "1D-V-f"
@@ -422,7 +422,7 @@ export function LandingPage({
             title: m({
               id: "kS-qp0"
             }),
-            icon: WidthHeightView31,
+            icon: WidthHeightView28,
             description: m({
               id: "91xk7U"
             })
@@ -430,7 +430,7 @@ export function LandingPage({
             title: m({
               id: "lNEINd"
             }),
-            icon: WidthHeightView33,
+            icon: WidthHeightView30,
             description: m({
               id: "oi9JHD"
             })
@@ -438,7 +438,7 @@ export function LandingPage({
             title: m({
               id: "J4n8Y4"
             }),
-            icon: WidthHeightView34,
+            icon: WidthHeightView31,
             description: m({
               id: "DeOuPK"
             })

@@ -6,7 +6,7 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import * as React from "react";
-import { Locale, ChatRuntimeContextApi, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, ExamplesFolderLocalizationApi, DepthView, WidthHeightView16, MemoryDetailDialogSection1, ReactTextareaAutosize, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ChatStorageSection15, SidebarIconButtonSection1, ChatStorageSection13, HeadlessuiReact, HeadlessuiReact5, WidthHeightView21, Translation, WidthHeightView22 } from "../ChatPage.jsx";
+import { Locale, ChatRuntimeContextApi, ChatUtilitiesApi, SidebarThemeHookApi, ApplicationConstantsApi, ExamplesFolderLocalizationApi, DepthView, WidthHeightView13, MemoryDetailDialogSection1, ReactTextareaAutosize, ResolvedImageAndCharacterAvatarApi, ModelAndProviderIconsApi, ChatStorageSection15, SidebarIconButtonSection1, ChatStorageSection13, HeadlessuiReact, HeadlessuiReact5, WidthHeightView18, Translation, WidthHeightView19 } from "../ChatPage.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -70,7 +70,7 @@ export const ChatFolder = ({
             {[<button data-element-id={"chat-folder-toggle-button"} onClick={() => {
         b || setOpen(!open);
       }} className={"ps-2 py-2 cursor-default flex items-center justify-start space-x-2 min-w-0 w-full text-sm"}>
-                {[open ? <WidthHeightView16 className={"text-slate-400 h-6 w-6 flex-shrink-0"} /> : <MemoryDetailDialogSection1.f className={"text-slate-400 h-6 w-6 flex-shrink-0"} />, <span className={"space-y-1 text-start w-full min-w-0 flex items-center justify-center"}>
+                {[open ? <WidthHeightView13 className={"text-slate-400 h-6 w-6 flex-shrink-0"} /> : <MemoryDetailDialogSection1.f className={"text-slate-400 h-6 w-6 flex-shrink-0"} />, <span className={"space-y-1 text-start w-full min-w-0 flex items-center justify-center"}>
                     {b ? <ReactTextareaAutosize.f data-element-id={"chat-folder-title-textarea"} dir={"auto"} type={"text"} ref={y} value={void 0 === v ? folder.title : v} onKeyDown={e => {
             "Enter" === e.key && (e.preventDefault(), M()), "Escape" === e.key && (e.preventDefault(), I());
           }} onChange={e => w(e.target.value)} className={(0, ChatUtilitiesApi.joinClassNames)("always-dark" === L ? "text-white bg-gray-900" : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900", "text-base sm:text-sm font-medium rounded px-0.5 py-px border-0 ring-2 ring-blue-600 focus:ring-2 w-full")} /> : <span className={"text-sm font-medium w-full flex items-center"}>
@@ -117,7 +117,7 @@ export const ChatFolder = ({
                                     {<button data-element-id={"chat-folder-new-subfolder-menu-item"} onClick={e => {
                     e.stopPropagation(), onAddNewFolder();
                   }} className={(0, ChatUtilitiesApi.joinClassNames)("data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white", "group flex w-full items-center rounded-md px-2 py-2 text-sm")}>
-                                        {[<WidthHeightView21 className={"me-2 h-4 w-4"} aria-hidden={"true"} />, <Translation.O id={"cD8LMQ"} />]}
+                                        {[<WidthHeightView18 className={"me-2 h-4 w-4"} aria-hidden={"true"} />, <Translation.O id={"cD8LMQ"} />]}
                                       </button>}
                                   </HeadlessuiReact.d>, (0, ChatUtilitiesApi.isChatFeatureEnabled)("useProjectSettings", O.serverHostConfig?.chatFeatures) ? <HeadlessuiReact.d>
                                       {<button data-element-id={"chat-folder-project-settings-menu-item"} onClick={e => {
@@ -135,7 +135,7 @@ export const ChatFolder = ({
                                       {<button data-element-id={"chat-folder-move-menu-item"} onClick={e => {
                     e.stopPropagation(), onMoveToFolder(folder);
                   }} className={(0, ChatUtilitiesApi.joinClassNames)("data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white", "group flex w-full items-center rounded-md px-2 py-2 text-sm")}>
-                                          {[<WidthHeightView22 className={"me-2 h-4 w-4"} aria-hidden={"true"} />, <Translation.O id={"_DMBqC"} />]}
+                                          {[<WidthHeightView19 className={"me-2 h-4 w-4"} aria-hidden={"true"} />, <Translation.O id={"_DMBqC"} />]}
                                         </button>}
                                     </HeadlessuiReact.d> : null, <HeadlessuiReact.d>
                                     {<button data-element-id={"chat-folder-delete-menu-item"} onClick={e => {

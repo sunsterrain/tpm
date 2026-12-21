@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { PinOutlineIcon } from "../../icons/PinOutlineIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
-import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, AgentsView4, LinguiReact, HeadlessuiReact, ReactIconsLargeSolidPackApi, HeadlessuiReact7, DateFns, ReactIconsFiveGlyphPackApi } from "../../Agents.jsx";
+import { ChatUtilitiesApi, ResolvedImageAndCharacterAvatarApi, AgentsView3, LinguiReact, HeadlessuiReact, ReactIconsLargeSolidPackApi, HeadlessuiReact7, DateFns, ReactIconsFiveGlyphPackApi } from "../../Agents.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 export function renderAgentHeader({
@@ -29,7 +29,7 @@ export function renderAgentHeader({
                   {[<div className={(0, ChatUtilitiesApi.joinClassNames)(H ? "border-gray-200 dark:border-zinc-700" : "border-dashed border-gray-400 dark:border-zinc-600", "w-10 h-10 border flex items-center justify-center rounded-md")}>
                       {H ? <ResolvedImageAndCharacterAvatarApi.f character={{
           avatarURL: H
-        }} size={"medium"} /> : <AgentsView4 />}
+        }} size={"medium"} /> : <AgentsView3 />}
                     </div>, <div>
                       {[<div className={"truncate max-w-[130px] sm:max-w-sm lg:max-w-md w-full flex items-center gap-1 font-medium dark:text-white cursor-default"}>
                           {[<span className={"truncate"}>

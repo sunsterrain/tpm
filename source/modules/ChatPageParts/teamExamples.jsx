@@ -1,6 +1,6 @@
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
 import { ClockSearchAndUtilityIconsSection3 } from "../ChatPage.jsx";
-import { WidthHeightView3 } from "./WidthHeightView3.jsx";
+import { CoinsIcon } from "./CoinsIcon.jsx";
 export function createTeamExamples() {
   return [{
     name: "Engineering",
@@ -22,7 +22,7 @@ export function createTeamExamples() {
       id: "mUv9U4"
     },
     link: "https://custom.typingmind.com/use-cases/sales",
-    icon: WidthHeightView3
+    icon: CoinsIcon
   }, {
     name: "Operations",
     nameMsg: {

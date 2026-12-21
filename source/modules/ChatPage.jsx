@@ -798,9 +798,9 @@ function WidthHeightView2({
 var ClockHistoryIconApi = ClockHistoryIconApiImport;
 var CloudOutlineIconApi = CloudOutlineIconApiImport;
 var CodeFileIconApi = CodeFileIconApiImport;
-import "./ChatPageParts/WidthHeightView3.jsx";
+import "./ChatPageParts/CoinsIcon.jsx";
 var CommandKeyIconApi = CommandKeyIconApiImport;
-function WidthHeightView4({
+function WidthHeightView3({
   className = "",
   width = "18px",
   height = "18px",
@@ -820,7 +820,7 @@ var GlobeIconApi = GlobeIconApiImport;
 var SparkleHexagonIconApi = SparkleHexagonIconApiImport;
 var ImageIconApi = ImageIconApiImport;
 var ImportIconApi = ImportIconApiImport;
-function WidthHeightView5({
+function WidthHeightView4({
   className = "",
   width = "18px",
   height = "18px",
@@ -832,11 +832,11 @@ function WidthHeightView5({
         </g>}
     </svg>;
 }
-import "./ChatPageParts/WidthHeightView6.jsx";
+import "./ChatPageParts/ApiKeyIcon.jsx";
 var ClockSearchAndUtilityIconsSection3 = ClockSearchAndUtilityIconsSection3Import;
 var ClockSearchAndUtilityIconsSection1 = ClockSearchAndUtilityIconsSection1Import;
 var PlayIconApi = PlayIconApiImport;
-import "./ChatPageParts/WidthHeightView7.jsx";
+import "./ChatPageParts/ChatBubbleIcon.jsx";
 let FillSecondaryfillView = function ({
   fill = "currentColor",
   secondaryfill,
@@ -1028,7 +1028,7 @@ let useNewBackgroundBadgeClosed = (0, LocalState.f)("useNewBackgroundBadgeClosed
 function tW(...e) {
   return e.filter(Boolean).join(" ");
 }
-import "./ChatPageParts/ToggleThinkingButtonView.jsx";
+import "./ChatPageParts/BackgroundModeButton.jsx";
 import "./ChatPageParts/BingSearchIcon.jsx";
 function BraveSearchIcon({
   className
@@ -1053,7 +1053,7 @@ var MemoryCommandRuntimeSection4 = MemoryCommandRuntimeSection4Import;
 import "./ChatPageParts/AgentMemoriesPopoverView.jsx";
 var PluginIconApi = PluginIconApiImport;
 var HistoryRefreshIconApi = HistoryRefreshIconApiImport;
-function WidthHeightView8({
+function WidthHeightView5({
   className = "",
   width = "18px",
   height = "18px",
@@ -1084,7 +1084,7 @@ let FillSecondaryfillView2 = function ({
 var DisconnectedPlugIconApi = DisconnectedPlugIconApiImport;
 var PuzzlePieceIconApi = PuzzlePieceIconApiImport;
 var WarningTriangleIconApi = WarningTriangleIconApiImport;
-function WidthHeightView9({
+function WidthHeightView6({
   className = "",
   width = "18px",
   height = "18px",
@@ -1115,7 +1115,7 @@ var Highlight = HighlightImport;
 import "./ChatPageParts/InputLanguageView.jsx";
 import "./ChatPageParts/ToolCallDetails.jsx";
 var Classnames = ClassnamesImport;
-function WidthHeightView10({
+function WidthHeightView7({
   className = "",
   width = "18px",
   height = "18px",
@@ -1340,7 +1340,7 @@ function aT(e) {
   return e?.name === "NotAllowedError" || e?.name === "AbortError";
 }
 var CloudLoginFormSection1 = CloudLoginFormSection1Import;
-function WidthHeightView11({
+function WidthHeightView8({
   className = "",
   width = "18px",
   height = "18px",
@@ -1404,7 +1404,7 @@ function aJ() {
     }
   };
 }
-function WidthHeightView12({
+function WidthHeightView9({
   className = "",
   width = "18px",
   height = "18px",
@@ -1416,7 +1416,7 @@ function WidthHeightView12({
         </g>}
     </svg>;
 }
-function WidthHeightView13({
+function WidthHeightView10({
   className = "",
   width = "18px",
   height = "18px",
@@ -1428,7 +1428,7 @@ function WidthHeightView13({
         </g>}
     </svg>;
 }
-function WidthHeightView14({
+function WidthHeightView11({
   className = "",
   width = "18px",
   height = "18px",
@@ -1440,7 +1440,7 @@ function WidthHeightView14({
         </g>, <path d={"M5.25 9 L7.75 11.5 L12.75 6.5"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} strokeLinecap={"round"} strokeLinejoin={"round"} />]}
     </svg>;
 }
-function WidthHeightView15({
+function WidthHeightView12({
   className = "",
   width = "18px",
   height = "18px",
@@ -1513,7 +1513,7 @@ let ni = ["minimap", "share", "reset-chat", "clear-context", "select-mode"];
 let nr = ChatUtilitiesApi.messageActions.filter(e => ni.includes(e.id)).concat({
   id: "chat-info",
   label: "About this chat",
-  icon: WidthHeightView13,
+  icon: WidthHeightView10,
   dataElementID: "chat-info-button"
 });
 import { createConversationStart } from "./ChatPageParts/ConversationStart.jsx";
@@ -1663,7 +1663,7 @@ import "./ChatPageParts/OutputSettingsDialogView.jsx";
 var PluginOAuthAuthenticationApi = PluginOAuthAuthenticationApiImport;
 var SessionSection1 = SessionSection1Import;
 var MemoryDetailDialogSection1 = MemoryDetailDialogSection1Import;
-function WidthHeightView16({
+function WidthHeightView13({
   className = "",
   width = "18px",
   height = "18px",
@@ -1822,7 +1822,7 @@ function CountIconView({
     </span>;
 }
 import "./ChatPageParts/EffortView.jsx";
-import "./ChatPageParts/ToggleThinkingButtonView2.jsx";
+import "./ChatPageParts/ThinkingEffortButton.jsx";
 import "./ChatPageParts/DelayEnterView.jsx";
 var DocumentUploadAndTextInputSection1 = DocumentUploadAndTextInputSection1Import;
 var RecordingApi = RecordingApiImport;
@@ -1892,7 +1892,7 @@ let FillSecondaryfillView6 = function ({
       </svg>;
 };
 var ChatStorageApi = ChatStorageApiImport;
-function WidthHeightView17({
+function WidthHeightView14({
   className = "",
   width = "18px",
   height = "18px",
@@ -1952,7 +1952,7 @@ var ProviderSettingsSection3 = ProviderSettingsSection3Import;
 let useModelsSettings = (0, LocalState.f)("useModelsSettings");
 import "./ChatPageParts/CorsErrorEnableProxyButtonView.jsx";
 var ClockSearchAndUtilityIconsSection6 = ClockSearchAndUtilityIconsSection6Import;
-function WidthHeightView18({
+function WidthHeightView15({
   className = "",
   width = "18px",
   height = "18px",
@@ -2060,7 +2060,7 @@ let handleEnabledPluginsMapPluginIDs = ({
 let usePluginPresets = (0, LocalState.f)("usePluginPresets");
 let useEnabledPluginsMap = (0, LocalState.f)("useEnabledPluginsMap");
 var ModularGridIconApi = ModularGridIconApiImport;
-function WidthHeightView19({
+function WidthHeightView16({
   className = "",
   width = "18px",
   height = "18px",
@@ -2328,7 +2328,7 @@ var ChatUtilitiesSection2 = ChatUtilitiesSection2Import;
 var ChatStorageSection6 = ChatStorageSection6Import;
 var ObjectPathPatcherApi = ObjectPathPatcherApiImport;
 var ImageUploaderSection1 = ImageUploaderSection1Import;
-function WidthHeightView20({
+function WidthHeightView17({
   className = "",
   width = "18px",
   height = "18px",
@@ -2466,7 +2466,7 @@ let cP = e => {
   }));
 };
 var SidebarIconButtonSection1 = SidebarIconButtonSection1Import;
-function WidthHeightView21({
+function WidthHeightView18({
   className = "",
   width = "18px",
   height = "18px",
@@ -2478,7 +2478,7 @@ function WidthHeightView21({
         </g>}
     </svg>;
 }
-function WidthHeightView22({
+function WidthHeightView19({
   className = "",
   width = "18px",
   height = "18px",
@@ -2537,7 +2537,7 @@ function DataView({
       {children}
     </div>;
 }
-function WidthHeightView23({
+function WidthHeightView20({
   className = "",
   width = "18px",
   height = "18px",
@@ -2608,7 +2608,7 @@ let FillSecondaryfillView8 = function ({
 var RadialSpinnerIconApi = RadialSpinnerIconApiImport;
 import "./ChatPageParts/IconIconPositionView.jsx";
 var TabBarApi = TabBarApiImport;
-function WidthHeightView24({
+function WidthHeightView21({
   className = "",
   width = "18px",
   height = "18px",
@@ -2793,7 +2793,7 @@ import "./ChatPageParts/SyncErrorDialogView.jsx";
 let useInstallMobileTipDismissed = (0, LocalState.f)("useInstallMobileTipDismissed");
 import "./ChatPageParts/MobileAppTipDismissButtonView.jsx";
 var AccountLocaleAndAuthIconsSection1 = AccountLocaleAndAuthIconsSection1Import;
-function WidthHeightView25({
+function WidthHeightView22({
   className = "",
   width = "18px",
   height = "18px",
@@ -2872,7 +2872,7 @@ let mP = [{
   summaryWidth: "w-4/5"
 }];
 import "./ChatPageParts/VisibleView.jsx";
-function WidthHeightView26({
+function WidthHeightView23({
   className = "",
   width = "18px",
   height = "18px",
@@ -2885,7 +2885,7 @@ function WidthHeightView26({
     </svg>;
 }
 var CloudOffAndGridIconsApi = CloudOffAndGridIconsApiImport;
-function WidthHeightView27({
+function WidthHeightView24({
   className = "",
   width = "18px",
   height = "18px",
@@ -3114,7 +3114,7 @@ function WorkspaceQuickSyncButtonView() {
 }
 import "./ChatPageParts/UserPanel.jsx";
 import "./ChatPageParts/WorkspaceProfileButtonView.jsx";
-function WidthHeightView28({
+function WidthHeightView25({
   className = "",
   width = "18px",
   height = "18px",
@@ -3142,7 +3142,7 @@ function MirrorInRtlWidthView2({
         </g>}
     </svg>;
 }
-function WidthHeightView29({
+function WidthHeightView26({
   className = "",
   width = "18px",
   height = "18px",
@@ -3169,7 +3169,7 @@ let FillSecondaryfillView9 = function ({
       </svg>;
 };
 var AccountSection9 = AccountSection9Import;
-function WidthHeightView30({
+function WidthHeightView27({
   className = "",
   width = "18px",
   height = "18px",
@@ -3420,7 +3420,7 @@ let h9 = [{
     id: "astDB-"
   },
   link: "/blog",
-  icon: WidthHeightView27
+  icon: WidthHeightView24
 }, {
   name: "Changelog",
   nameMsg: {
@@ -3626,7 +3626,7 @@ let xl = new Date().getFullYear();
 import "./ChatPageParts/PageFooterLinkView.jsx";
 import "./ChatPageParts/MarketingFooter.jsx";
 import { LandingStatusIcon } from "./ChatPageParts/LandingStatusIcon.jsx";
-function WidthHeightView31({
+function WidthHeightView28({
   className = "",
   width = "18px",
   height = "18px",
@@ -3638,7 +3638,7 @@ function WidthHeightView31({
         </g>}
     </svg>;
 }
-function WidthHeightView32({
+function WidthHeightView29({
   className = "",
   width = "18px",
   height = "18px",
@@ -3650,7 +3650,7 @@ function WidthHeightView32({
         </g>}
     </svg>;
 }
-function WidthHeightView33({
+function WidthHeightView30({
   className = "",
   width = "18px",
   height = "18px",
@@ -3663,7 +3663,7 @@ function WidthHeightView33({
     </svg>;
 }
 var CloudOffAndGridIconsSection1 = CloudOffAndGridIconsSection1Import;
-function WidthHeightView34({
+function WidthHeightView31({
   className = "",
   width = "18px",
   height = "18px",
@@ -3675,7 +3675,7 @@ function WidthHeightView34({
         </g>}
     </svg>;
 }
-function WidthHeightView35({
+function WidthHeightView32({
   className = "",
   width = "18px",
   height = "18px",
@@ -3847,7 +3847,7 @@ let XYView = ({
   animation: `sparkle 0.8s infinite ${delay}s`,
   transform: `scale(${scale}) rotate(75deg)`
 }} key={e}>
-    {<WidthHeightView35 className={"w-5 h-5"} style={{
+    {<WidthHeightView32 className={"w-5 h-5"} style={{
     color
   }} />}
   </div>;
@@ -3874,7 +3874,7 @@ var AccountSecuritySectionApi = AccountSecuritySectionApiImport;
 import "./ChatPageParts/AccountDialogView.jsx";
 var AccountSecuritySectionSection1 = AccountSecuritySectionSection1Import;
 import "./ChatPageParts/MfaRequiredBannerView.jsx";
-function WidthHeightView36({
+function WidthHeightView33({
   className = "",
   width = "18px",
   height = "18px",
@@ -4054,7 +4054,7 @@ function ForAdminView({
   forAdmin = false
 }) {
   return <div role={"alert"} className={(0, ChatUtilitiesApi.joinClassNames)(AccountFormStylesApi.w, "flex items-start gap-2")}>
-      {[<WidthHeightView11 className={"mt-0.5 h-4 w-4 shrink-0"} />, <span>
+      {[<WidthHeightView8 className={"mt-0.5 h-4 w-4 shrink-0"} />, <span>
           {forAdmin ? <Translation.O id={"5v-u56"} /> : <Translation.O id={"1KZwxJ"} />}
         </span>]}
     </div>;
@@ -4092,4 +4092,4 @@ if (typeof window !== "undefined") (() => {
   } catch {}
 }(), (0, ChatUtilitiesApi.K$)();
 export { ChatWorkspace, PublicChatGate, SuspendedOrganization };
-export { SessionApi, useDontShowStorageLimitPopup, Locale, DialogApi, ChevronLeftIconApi, Translation, AccountSection5, AccountSection8, ChatUtilitiesApi, AccountSection12, ThemedButtonApi, SiteLocationContextApi, SiteLocaleHookApi, PublicSiteRoutingApi, er, MirroredView, SiteLocaleHookSection1, RatingView, PromotionPricingRulesApi, SaleCouponButtonApi, SaleCouponButtonSection1, frequentlyAskedQuestions, ChevronDownIconApi, useLicenseKey, ApiErrorTranslationsApi, eO, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, RuntimeEnvironmentApi, LoadingSpinnerApi, ArrowRightIconApi, eA, HandleAltView, eP, eI, ShuffleIconApi, SlidersIconApi, SunIconApi, BookIconApi, CodeFileIconApi, SparkleHexagonIconApi, ShareIconApi, GlobeIconApi, FillSecondaryfillView, EyeIconApi, ScrollIconApi, ChatStorageSection14, ImageIconApi, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, FolderIconApi, TagIconApi, EditChatAndExternalLinkIconsSection1, PinOutlineIconApi, ArchiveBoxIconApi, ChatStorageSection10, ImportIconApi, DownloadDocumentIconApi, CloudOutlineIconApi, ClockHistoryIconApi, PaletteIconApi, SidebarLayoutIconApi, CommandKeyIconApi, PlayIconApi, EditChatAndExternalLinkIconsApi, ClockSearchAndUtilityIconsApi, UserOutlineIconApi, AlertCircleIconApi, ShieldIconApi, useLicenseKey2, licensePlans, ActivePromotionHookApi, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, es, tM, PercentView, discountPercentage, tN, CheckCircleFilledIconApi, NameAltView, LocalizedLink, LicenseGuarantees, WidthHeightView5, WidthHeightView4, customerReviews, licensePrice, UserGroupIconApi, pricingSections, PricingTooltip, WidthHeightView2, tS, renderFeatureDescription, planFeatures, useNewBackgroundBadgeClosed, tW, UserCharactersHookApi, InteractionHooksApi, ChatRuntimeContextApi, HeadlessuiReact2, ResolvedImageAndCharacterAvatarApi, MemoryCommandRuntimeSection4, HeadlessuiReact4, MemoryDetailDialogApi, si, PluginIconApi, WarningTriangleIconApi, ReactTooltip, ModelAndProviderIconsSection1, ProviderSettingsSection6, PuzzlePieceIconApi, DocumentIconApi, DisconnectedPlugIconApi, WidthHeightView9, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView8, HistoryRefreshIconApi, useChatRightPanelWidth, HeadlessuiReact5, RightToLeftLayoutUtilitiesApi, ImageContentBlockApi, CopyContentButtonApi, Highlight, ChatStorageSection1, ApplicationConstantsApi, AttachmentReferenceResolverApi, ToolboxSection6, CheckIconApi, MessageContentSection2, UserFilledIconApi, WidthHeightView10, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, MessageContentSection1, ChevronRightIconApi, sE, useFinalizeResponseSettings, ServerHostConfigContextApi, EditPencilIconApi, AssistantTypingIcon, AnimatedEllipsis, FillSecondaryfillView3, NarrowResponseIcon, WidenResponseIcon, SidebarIconButtonApi, ConfirmationButtonApi, TrashIconApi, InfoCircleIconApi, PromptView, MultiResponseReplyButtonView, InputQueueView, useWidenMultiResponse, useContentWidth, ChatStorageSection13, InstalledModelsHookApi, BuiltInPluginCatalogApi, AttachmentAndImageViewerSection4, MessageContentApi, JsCookie, ToolboxSection3, SnapshotErrorTranslationsApi, ar, ChatStorageSection12, CloseIconApi, ah, handlePathBody, AccountFormStylesApi, StyledTextInputApi, MountEffectHookApi, MfaVerificationFormSection1, av, SimplewebauthnBrowser, MfaVerificationFormApi, ak, ay, a_, LabeledCheckboxApi, HostedUserProviderApi, aF, az, aE, SimplewebauthnBrowser3, aP, aT, SimplewebauthnBrowser2, CloudLoginFormSection1, AccountSection3, WidthHeightView11, CloudLoginFormSection2, LoginOauthButtonView, ReactIconsLargeSolidPackApi, HeadlessuiReact, DialogSection1, aV, DebouncedValueHookApi, ChatTitleRegenerationApi, LazyRenderContainerApi, ne, nt, useKeyboardShortcuts2, useHiddenButtons, useShowEstimatedCost, useShowContextLengthIndicator, aJ, ContextUsageCalculatorApi, nr, WidthHeightView14, WidthHeightView15, WidthHeightView12, WidthHeightView13, a2, PlatformShortcut, PinFilledIconApi, nu, ResultView, np, ClockSearchAndUtilityIconsSection4, useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, LayoutSwitcherOptionButtonView, Dragging2, DndKitSortable, SortableItemApi, Dragging, ModelSelectorApi, LabeledToggleSwitchApi, ModelParametersEditorApi, ReactIconsMediumPackApi, nR, StyledTextareaApi, ClearOutputSettingsButtonView, SessionSection1, WidthHeightView16, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, OrganizationUsageMetricsHookApi, SyncResponseParserSection1, useCustomModels, DescriptionActiveView, HeadlessuiReact6, HeadlessuiReact7, HeadlessuiReact8, TextDirectionHookApi, EyeOffIconApi, AttachmentReferenceResolverSection1, ChatStorageSection8, AttachmentContentBuildersApi, im, FeatureUpgradeNoticeApi, CopyIconApi, LinkIconApi, EmbeddedChatApi, FillSecondaryfillView4, useFloatingToolbarPosition, useEnableFloatingToolbar, ReactHotToast, iy, QuotationAndChatIconsApi, QuotationAndChatIconsSection1, MoreVerticalIconApi, ProviderSettingsSection4, FillSecondaryfillView5, ChevronUpIconApi, iA, JoinClassNamesApi, RadialIndicatorIconApi, CountIconView, MicrophoneIconApi, RecordingApi, AsyncPriorityQueueApi, r5, PresignedResourceFetchApi, useModelsSettings, ProviderSettingsHookApi, ProviderCatalogApi, EndpointReachabilityCheckApi, ProviderSettingsSection3, ClockSearchAndUtilityIconsSection6, WidthHeightView18, UsageLimitUtilitiesSection1, IntersectionObserverUtilitiesApi, useFontSize, useContentWidth2, useCustomNumberMessagesToLoad, ReactIconsSevenGlyphPackApi, ArtifactCardsAndSearchSourcesSection5, ConfigurableToggleSwitchApi, ExternalLinkIconApi, ModelResponseApi, useProviderSettings, ConfettiExplosion, useKeyboardShortcuts4, lJ, l9, useDismissedNewModelIDs, useModelPresets, ModelCapabilityIndicatorsApi, MinusIconApi, ModelPickerSearchInputView, SettingsGearIconApi, ConnectedSquaresIconApi, UuidUtilitiesApi, SearchInputApi, SkillArchiveUtilitiesApi, useKeyboardShortcuts5, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs, ChatUtilitiesSection1, ModularGridIconApi, WidthHeightView19, HeadlessuiReact9, HeroiconsReact24Outline, usePromptSettings, useDraftContent, o8, useFolderList, useDefaultModel, useDefaultSystemMessage, useCustomModels2, useCharacterSettings2, DefaultModelParametersHookApi, useStreaming, useModelsSettings2, useThinkingOptions, OpenAIChatCompletionsAdapterSection2, useUserProfiles, useEnterToSend, useSoundMode, useVoiceAutoSend, useAutomaticTitle, useContextSummarySettings, useEnhancedRendering, useFinalizeResponseSettings2, useSearchEngine, useKeyboardShortcuts6, useShowPlayButton, useAutoSpeech, useEnabledPluginsMap2, useActivatePlugins, useUserPluginSettings, useFontSize2, de, useOpenEditorClicked, useSyncSettingsEnabledMap, useShowEstimatedCost2, usePinArtifacts, iK, FileFormatAndMimeUtilitiesApi, PluginIdentityApi, ChatUploads, usePluginOAuthTokens, useTitleGenerationSettings, o$, useEnableBackgroundMode, useEnableKB, useMemorySettings, MemoryCommandRuntimeSection5, useContentWidth3, useCustomNumberMessagesToLoad2, useQueueDelaySeconds, OAuthClientApi, useHiddenInputActions, useEnableFloatingToolbar2, dt, useDropzone, lo, MemoryCommandRuntimeSection3, ModelResponseSection5, ClientCacheApi, ModelResponseSection2, ModelResponseSection3, SyncBlobPresigningApi, ModelResponseSection4, oy, ChatStorageSection7, LocaleCookieApi, SupportedLocaleCatalogApi, ExampleChatDataApi, MemoryCommandRuntimeSection1, handleMessagesMessageUUID, ow, MirrorInRtlWidthView, AccountSection2, ConversationStart, AlignView, MathRendererApi, MessageRenderingApi, MemoizedMessageHistory, ReactIconsFiveGlyphPackApi, PluginOAuthAuthenticationApi, GoogleSearchIcon, DuckDuckGoSearchIcon, BraveSearchIcon, AttachmentAndImageViewerApi, ModelPicker, ConversationActions, WidthHeightView17, ReactTextareaAutosize, TextRangeExtractorSection1, SearchShortcutButtonView, ds, ChatbotIconApi, ChatStorageApi, DocumentUploadAndTextInputSection1, ContentModelView, FillSecondaryfillView6, LazyCanvas, LazyDocumentPreview, LazyArtifactsPanel, LazyChatFilesPanel, WebSearchSourcesDialogView, AttachmentAndImageViewerSection2, InstalledPluginsHookApi, ChatStorageSection16, useLicenseKey3, ReactIconsThreeGlyphPackApi, HeadlessuiReact10, DataModeSelectionIcon, CloudLoginFormApi, useUserProfiles2, LockIconApi, DynamicImportReloadButtonView, dj, NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY, dC, useEnabledPluginsMap3, usePluginsFilled, useUserPluginSettings2, useExampleFilled, useFolderList2, StorageApi, dD, SyncResponseParserSection3, dU, dR, ModelResponseSection7, dG, useFolderList3, useKeyboardShortcuts7, useDefaultModel2, useDefaultSystemMessage2, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, ChatStorageSection6, ObjectPathPatcherApi, ChatUtilitiesSection2, cm, dQ, ch, WidthHeightView20, ChatStorageSection15, cu, ImageUploaderSection1, cN, useSavedSidebarWidth, useKeyboardShortcuts8, c_, SidebarThemeHookApi, DepthView, SidebarIconButtonSection1, WidthHeightView21, WidthHeightView22, StarFilledIconApi, StarOutlineIconApi, OverlappingSquaresIconApi, SkillInstallationDialogSection1, DateTimeFormattingApi, cP, SidebarChatItem, cA, DndKitCore, c$, PromptTagsInputApi, useUserProfiles4, useDismissedUpgradeOfferPromotionIDs, ChatStorageSection2, WidthHeightView23, useSentFirstMessage, useDismissedOnboarding, c9, AttachmentAndImageViewerSection3, MermaidViewSection2, RadialSpinnerIconApi, useChatUniqeTags, uc, WidthHeightView24, TabBarApi, uf, up, ux, ug, FolderOptionIcon, useLastRemindedUnsyncedChats, useFolderCategoryExpanded, useFolderList4, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, useSidebarColorHue, uE, uT, ListLayoutIconApi, SidebarThemeContainer, FillSecondaryfillView7, FillSecondaryfillView8, DataView, NavSecuritySectionView, useEnabledPluginsMap4, PluginOAuthCredentialsFormSection1, SkillResourcesTreeApi, PluginDetailsAndSettingsApi, ModelSelectorSection1, uV, useSyncSettingsEnabledMap2, useMemorySettings2, uX, TrainingDataFileUploaderApi, DynamicContextEndpointEditorApi, useFolderList5, AccountSection4, useReferralModalState, UsageLimitUtilitiesApi, useRemindBackupDone, useLastReminded, mn, PublicShareLinkPanelApi, DynamicContextEndpointEditorSection1, ThemeApi, SiteLocaleAndPathUtilitiesApi, ml, md, mo, useSidebarColorHue2, ReactColor, useLastDismissedSyncErrorAt, useInstallMobileTipDismissed, useUserProfiles5, mO, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, WidthHeightView25, AccountLocaleAndAuthIconsSection1, mI, mM, mP, WidthHeightView26, CloudOffAndGridIconsApi, WidthHeightView27, NewVersionAlertView, ChatGenerationEventsApi, mZ, mY, mz, AccountSection6, ReactIcons, LocaleView, hn, AccountLocaleAndAuthIconsApi, m8, UserView, ReactIconsStrokePackApi, CloudFilledIconApi, WorkspaceQuickSyncButtonView, SyncStatusIndicator, AdminSupportButtonView, SendFeedbackButtonView, DarkModeButtonView, hw, MirrorInRtlWidthView2, AccountSection7, AccountSection10, AccountSection11, AccountSection9, WidthHeightView28, WidthHeightView29, FillSecondaryfillView9, BookmarkRibbonIconSection1, WidthHeightView30, TrainingDataFileUploaderSection1, EventEmitterAdapterApi, hH, useLastRemindedUnsyncedChats2, ChatStorageSection17, ArrowUpIconApi, h1, h2, OpenBookIconApi, TeamPromotionPanelApi, LandingSpacer, xa, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl, testimonials, WifiIconApi, featureGroups, GradientBackdrop, LandingSectionSpacer, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, DelayView, xP, ChatPageView3, ChatPageView2, ChatPageView, CloudOffAndGridIconsSection1, WidthHeightView32, WidthHeightView31, WidthHeightView33, WidthHeightView34, RadixUiReactScrollArea, XYView, xW, xH, xK, xG, xY, SharedLinkSortIcon, MfaMethodChooserApi, MfaRecoveryCodesPanelSection1, MfaProofFormApi, MfaRecoveryCodesPanelApi, MfaProofFormSection2, AccountSecuritySectionApi, AccountSecuritySectionSection1, useReviewMetrics, WidthHeightView36, pl, ProviderToolConstantsApi, pd, useUserProfiles6, LazyShareChatHtml, pp, pf, py, pw, ThankYouLicenseLinkNotFoundView, hK, useLastOpenedChatID, useReopenPreviousChat, useLicenseKey4, useDeletedChatIDs, useLastVerifiedToken, ScreenWakeLockAndIconApi, useDeletedMemoryIDs, defineProperties, hq, hE, getOwnPropertyDescriptors, hM, h_, hS, hP, hA, hI, hL, useEnabledPluginsMap5, useActivatePlugins2, useChatUniqeTags2, useExtensionURLs, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useRemindBackupDone2, useSyncInitiatedOnDevice, useSentFirstMessage2, p$, useResetOpenAIProxyAt, useCurrentCompletionEndpoint, cg, cj, cv, cw, ToolboxSection4, LocalizationApi, DateFns, ReloadAfterDelay, DescriptionIntroView, ChatSidebar, CustomBrandSectionContainerView, ChatController, LazyAgents, LazyModels, LazyPlugins, LazyFiles, LazyMemories, LazyTeams, LazyTestPanel, LazySettingsPanel, LazySettings, BuyLicenseDialogView, LinkedDeviceManagementApi, BackupSyncDialogView, SpeechSettingsDialogView, SkillArchiveUploaderApi, PluginImportDialogApi, ProviderSettingsApi, ShareChatDialogView, KbWelcomeDialogView, U };
+export { SessionApi, useDontShowStorageLimitPopup, Locale, DialogApi, ChevronLeftIconApi, Translation, AccountSection5, AccountSection8, ChatUtilitiesApi, AccountSection12, ThemedButtonApi, SiteLocationContextApi, SiteLocaleHookApi, PublicSiteRoutingApi, er, MirroredView, SiteLocaleHookSection1, RatingView, PromotionPricingRulesApi, SaleCouponButtonApi, SaleCouponButtonSection1, frequentlyAskedQuestions, ChevronDownIconApi, useLicenseKey, ApiErrorTranslationsApi, eO, initializePaddle, RuntimeEnvironmentSection1, SharedEnvironmentApi, RuntimeEnvironmentApi, LoadingSpinnerApi, ArrowRightIconApi, eA, HandleAltView, eP, eI, ShuffleIconApi, SlidersIconApi, SunIconApi, BookIconApi, CodeFileIconApi, SparkleHexagonIconApi, ShareIconApi, GlobeIconApi, FillSecondaryfillView, EyeIconApi, ScrollIconApi, ChatStorageSection14, ImageIconApi, ClockSearchAndUtilityIconsSection3, ClockSearchAndUtilityIconsSection1, FolderIconApi, TagIconApi, EditChatAndExternalLinkIconsSection1, PinOutlineIconApi, ArchiveBoxIconApi, ChatStorageSection10, ImportIconApi, DownloadDocumentIconApi, CloudOutlineIconApi, ClockHistoryIconApi, PaletteIconApi, SidebarLayoutIconApi, CommandKeyIconApi, PlayIconApi, EditChatAndExternalLinkIconsApi, ClockSearchAndUtilityIconsApi, UserOutlineIconApi, AlertCircleIconApi, ShieldIconApi, useLicenseKey2, licensePlans, ActivePromotionHookApi, tA, SentryBrowser, LocalizationSection1, AccountSection1, tf, tb, tg, tj, es, tM, PercentView, discountPercentage, tN, CheckCircleFilledIconApi, NameAltView, LocalizedLink, LicenseGuarantees, WidthHeightView4, WidthHeightView3, customerReviews, licensePrice, UserGroupIconApi, pricingSections, PricingTooltip, WidthHeightView2, tS, renderFeatureDescription, planFeatures, useNewBackgroundBadgeClosed, tW, UserCharactersHookApi, InteractionHooksApi, ChatRuntimeContextApi, HeadlessuiReact2, ResolvedImageAndCharacterAvatarApi, MemoryCommandRuntimeSection4, HeadlessuiReact4, MemoryDetailDialogApi, si, PluginIconApi, WarningTriangleIconApi, ReactTooltip, ModelAndProviderIconsSection1, ProviderSettingsSection6, PuzzlePieceIconApi, DocumentIconApi, DisconnectedPlugIconApi, WidthHeightView6, FillSecondaryfillView2, HeadlessuiReact3, sr, WidthHeightView5, HistoryRefreshIconApi, useChatRightPanelWidth, HeadlessuiReact5, RightToLeftLayoutUtilitiesApi, ImageContentBlockApi, CopyContentButtonApi, Highlight, ChatStorageSection1, ApplicationConstantsApi, AttachmentReferenceResolverApi, ToolboxSection6, CheckIconApi, MessageContentSection2, UserFilledIconApi, WidthHeightView7, ResolvedImageAndCharacterAvatarSection1, ModelAndProviderIconsApi, MessageContentSection1, ChevronRightIconApi, sE, useFinalizeResponseSettings, ServerHostConfigContextApi, EditPencilIconApi, AssistantTypingIcon, AnimatedEllipsis, FillSecondaryfillView3, NarrowResponseIcon, WidenResponseIcon, SidebarIconButtonApi, ConfirmationButtonApi, TrashIconApi, InfoCircleIconApi, PromptView, MultiResponseReplyButtonView, InputQueueView, useWidenMultiResponse, useContentWidth, ChatStorageSection13, InstalledModelsHookApi, BuiltInPluginCatalogApi, AttachmentAndImageViewerSection4, MessageContentApi, JsCookie, ToolboxSection3, SnapshotErrorTranslationsApi, ar, ChatStorageSection12, CloseIconApi, ah, handlePathBody, AccountFormStylesApi, StyledTextInputApi, MountEffectHookApi, MfaVerificationFormSection1, av, SimplewebauthnBrowser, MfaVerificationFormApi, ak, ay, a_, LabeledCheckboxApi, HostedUserProviderApi, aF, az, aE, SimplewebauthnBrowser3, aP, aT, SimplewebauthnBrowser2, CloudLoginFormSection1, AccountSection3, WidthHeightView8, CloudLoginFormSection2, LoginOauthButtonView, ReactIconsLargeSolidPackApi, HeadlessuiReact, DialogSection1, aV, DebouncedValueHookApi, ChatTitleRegenerationApi, LazyRenderContainerApi, ne, nt, useKeyboardShortcuts2, useHiddenButtons, useShowEstimatedCost, useShowContextLengthIndicator, aJ, ContextUsageCalculatorApi, nr, WidthHeightView11, WidthHeightView12, WidthHeightView9, WidthHeightView10, a2, PlatformShortcut, PinFilledIconApi, nu, ResultView, np, ClockSearchAndUtilityIconsSection4, useCharacterSettings, usePinnedCharacterLayout, usePinnedCharacterOrder, LayoutSwitcherOptionButtonView, Dragging2, DndKitSortable, SortableItemApi, Dragging, ModelSelectorApi, LabeledToggleSwitchApi, ModelParametersEditorApi, ReactIconsMediumPackApi, nR, StyledTextareaApi, ClearOutputSettingsButtonView, SessionSection1, WidthHeightView13, MemoryDetailDialogSection1, ExamplesFolderLocalizationApi, OrganizationUsageMetricsHookApi, SyncResponseParserSection1, useCustomModels, DescriptionActiveView, HeadlessuiReact6, HeadlessuiReact7, HeadlessuiReact8, TextDirectionHookApi, EyeOffIconApi, AttachmentReferenceResolverSection1, ChatStorageSection8, AttachmentContentBuildersApi, im, FeatureUpgradeNoticeApi, CopyIconApi, LinkIconApi, EmbeddedChatApi, FillSecondaryfillView4, useFloatingToolbarPosition, useEnableFloatingToolbar, ReactHotToast, iy, QuotationAndChatIconsApi, QuotationAndChatIconsSection1, MoreVerticalIconApi, ProviderSettingsSection4, FillSecondaryfillView5, ChevronUpIconApi, iA, JoinClassNamesApi, RadialIndicatorIconApi, CountIconView, MicrophoneIconApi, RecordingApi, AsyncPriorityQueueApi, r5, PresignedResourceFetchApi, useModelsSettings, ProviderSettingsHookApi, ProviderCatalogApi, EndpointReachabilityCheckApi, ProviderSettingsSection3, ClockSearchAndUtilityIconsSection6, WidthHeightView15, UsageLimitUtilitiesSection1, IntersectionObserverUtilitiesApi, useFontSize, useContentWidth2, useCustomNumberMessagesToLoad, ReactIconsSevenGlyphPackApi, ArtifactCardsAndSearchSourcesSection5, ConfigurableToggleSwitchApi, ExternalLinkIconApi, ModelResponseApi, useProviderSettings, ConfettiExplosion, useKeyboardShortcuts4, lJ, l9, useDismissedNewModelIDs, useModelPresets, ModelCapabilityIndicatorsApi, MinusIconApi, ModelPickerSearchInputView, SettingsGearIconApi, ConnectedSquaresIconApi, UuidUtilitiesApi, SearchInputApi, SkillArchiveUtilitiesApi, useKeyboardShortcuts5, usePluginPresets, useEnabledPluginsMap, ol, or, handleEnabledPluginsMapPluginIDs, ChatUtilitiesSection1, ModularGridIconApi, WidthHeightView16, HeadlessuiReact9, HeroiconsReact24Outline, usePromptSettings, useDraftContent, o8, useFolderList, useDefaultModel, useDefaultSystemMessage, useCustomModels2, useCharacterSettings2, DefaultModelParametersHookApi, useStreaming, useModelsSettings2, useThinkingOptions, OpenAIChatCompletionsAdapterSection2, useUserProfiles, useEnterToSend, useSoundMode, useVoiceAutoSend, useAutomaticTitle, useContextSummarySettings, useEnhancedRendering, useFinalizeResponseSettings2, useSearchEngine, useKeyboardShortcuts6, useShowPlayButton, useAutoSpeech, useEnabledPluginsMap2, useActivatePlugins, useUserPluginSettings, useFontSize2, de, useOpenEditorClicked, useSyncSettingsEnabledMap, useShowEstimatedCost2, usePinArtifacts, iK, FileFormatAndMimeUtilitiesApi, PluginIdentityApi, ChatUploads, usePluginOAuthTokens, useTitleGenerationSettings, o$, useEnableBackgroundMode, useEnableKB, useMemorySettings, MemoryCommandRuntimeSection5, useContentWidth3, useCustomNumberMessagesToLoad2, useQueueDelaySeconds, OAuthClientApi, useHiddenInputActions, useEnableFloatingToolbar2, dt, useDropzone, lo, MemoryCommandRuntimeSection3, ModelResponseSection5, ClientCacheApi, ModelResponseSection2, ModelResponseSection3, SyncBlobPresigningApi, ModelResponseSection4, oy, ChatStorageSection7, LocaleCookieApi, SupportedLocaleCatalogApi, ExampleChatDataApi, MemoryCommandRuntimeSection1, handleMessagesMessageUUID, ow, MirrorInRtlWidthView, AccountSection2, ConversationStart, AlignView, MathRendererApi, MessageRenderingApi, MemoizedMessageHistory, ReactIconsFiveGlyphPackApi, PluginOAuthAuthenticationApi, GoogleSearchIcon, DuckDuckGoSearchIcon, BraveSearchIcon, AttachmentAndImageViewerApi, ModelPicker, ConversationActions, WidthHeightView14, ReactTextareaAutosize, TextRangeExtractorSection1, SearchShortcutButtonView, ds, ChatbotIconApi, ChatStorageApi, DocumentUploadAndTextInputSection1, ContentModelView, FillSecondaryfillView6, LazyCanvas, LazyDocumentPreview, LazyArtifactsPanel, LazyChatFilesPanel, WebSearchSourcesDialogView, AttachmentAndImageViewerSection2, InstalledPluginsHookApi, ChatStorageSection16, useLicenseKey3, ReactIconsThreeGlyphPackApi, HeadlessuiReact10, DataModeSelectionIcon, CloudLoginFormApi, useUserProfiles2, LockIconApi, DynamicImportReloadButtonView, dj, NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY, dC, useEnabledPluginsMap3, usePluginsFilled, useUserPluginSettings2, useExampleFilled, useFolderList2, StorageApi, dD, SyncResponseParserSection3, dU, dR, ModelResponseSection7, dG, useFolderList3, useKeyboardShortcuts7, useDefaultModel2, useDefaultSystemMessage2, useStreaming2, useAutomaticTitle2, useSuggestKeywords, useSearchEngine2, useUserProfiles3, useCustomModels3, useHiddenButtons2, useActionButtonsLabel, useCustomSearchEngineID, useCustomSearchAPIKey, useUserPluginSettings3, usePluginPresets2, useCharacterSettings3, usePromptSettings2, useUserInstalledModelIDs, cc, cd, ChatStorageSection6, ObjectPathPatcherApi, ChatUtilitiesSection2, cm, dQ, ch, WidthHeightView17, ChatStorageSection15, cu, ImageUploaderSection1, cN, useSavedSidebarWidth, useKeyboardShortcuts8, c_, SidebarThemeHookApi, DepthView, SidebarIconButtonSection1, WidthHeightView18, WidthHeightView19, StarFilledIconApi, StarOutlineIconApi, OverlappingSquaresIconApi, SkillInstallationDialogSection1, DateTimeFormattingApi, cP, SidebarChatItem, cA, DndKitCore, c$, PromptTagsInputApi, useUserProfiles4, useDismissedUpgradeOfferPromotionIDs, ChatStorageSection2, WidthHeightView20, useSentFirstMessage, useDismissedOnboarding, c9, AttachmentAndImageViewerSection3, MermaidViewSection2, RadialSpinnerIconApi, useChatUniqeTags, uc, WidthHeightView21, TabBarApi, uf, up, ux, ug, FolderOptionIcon, useLastRemindedUnsyncedChats, useFolderCategoryExpanded, useFolderList4, useDeletedFolderIDs, useCompactSidebarLine, useSavedFolderOpenState, useSelectedChatSortOption, useSidebarColorHue, uE, uT, ListLayoutIconApi, SidebarThemeContainer, FillSecondaryfillView7, FillSecondaryfillView8, DataView, NavSecuritySectionView, useEnabledPluginsMap4, PluginOAuthCredentialsFormSection1, SkillResourcesTreeApi, PluginDetailsAndSettingsApi, ModelSelectorSection1, uV, useSyncSettingsEnabledMap2, useMemorySettings2, uX, TrainingDataFileUploaderApi, DynamicContextEndpointEditorApi, useFolderList5, AccountSection4, useReferralModalState, UsageLimitUtilitiesApi, useRemindBackupDone, useLastReminded, mn, PublicShareLinkPanelApi, DynamicContextEndpointEditorSection1, ThemeApi, SiteLocaleAndPathUtilitiesApi, ml, md, mo, useSidebarColorHue2, ReactColor, useLastDismissedSyncErrorAt, useInstallMobileTipDismissed, useUserProfiles5, mO, ImageUploaderApi, ProviderSettingsSection1, ProviderSettingsSection5, WidthHeightView22, AccountLocaleAndAuthIconsSection1, mI, mM, mP, WidthHeightView23, CloudOffAndGridIconsApi, WidthHeightView24, NewVersionAlertView, ChatGenerationEventsApi, mZ, mY, mz, AccountSection6, ReactIcons, LocaleView, hn, AccountLocaleAndAuthIconsApi, m8, UserView, ReactIconsStrokePackApi, CloudFilledIconApi, WorkspaceQuickSyncButtonView, SyncStatusIndicator, AdminSupportButtonView, SendFeedbackButtonView, DarkModeButtonView, hw, MirrorInRtlWidthView2, AccountSection7, AccountSection10, AccountSection11, AccountSection9, WidthHeightView25, WidthHeightView26, FillSecondaryfillView9, BookmarkRibbonIconSection1, WidthHeightView27, TrainingDataFileUploaderSection1, EventEmitterAdapterApi, hH, useLastRemindedUnsyncedChats2, ChatStorageSection17, ArrowUpIconApi, h1, h2, OpenBookIconApi, TeamPromotionPanelApi, LandingSpacer, xa, h3, xn, h9, xi, teamExamples, industryExamples, xs, h8, guideLinks, xl, testimonials, WifiIconApi, featureGroups, GradientBackdrop, LandingSectionSpacer, FeatureGrid, ContentSectionClassNameTitleSectionClassNameView, DelayView, xP, ChatPageView3, ChatPageView2, ChatPageView, CloudOffAndGridIconsSection1, WidthHeightView29, WidthHeightView28, WidthHeightView30, WidthHeightView31, RadixUiReactScrollArea, XYView, xW, xH, xK, xG, xY, SharedLinkSortIcon, MfaMethodChooserApi, MfaRecoveryCodesPanelSection1, MfaProofFormApi, MfaRecoveryCodesPanelApi, MfaProofFormSection2, AccountSecuritySectionApi, AccountSecuritySectionSection1, useReviewMetrics, WidthHeightView33, pl, ProviderToolConstantsApi, pd, useUserProfiles6, LazyShareChatHtml, pp, pf, py, pw, ThankYouLicenseLinkNotFoundView, hK, useLastOpenedChatID, useReopenPreviousChat, useLicenseKey4, useDeletedChatIDs, useLastVerifiedToken, ScreenWakeLockAndIconApi, useDeletedMemoryIDs, defineProperties, hq, hE, getOwnPropertyDescriptors, hM, h_, hS, hP, hA, hI, hL, useEnabledPluginsMap5, useActivatePlugins2, useChatUniqeTags2, useExtensionURLs, useAutoArchiveOldChats, useAutoDeleteArchivedChats, useRemindBackupDone2, useSyncInitiatedOnDevice, useSentFirstMessage2, p$, useResetOpenAIProxyAt, useCurrentCompletionEndpoint, cg, cj, cv, cw, ToolboxSection4, LocalizationApi, DateFns, ReloadAfterDelay, DescriptionIntroView, ChatSidebar, CustomBrandSectionContainerView, ChatController, LazyAgents, LazyModels, LazyPlugins, LazyFiles, LazyMemories, LazyTeams, LazyTestPanel, LazySettingsPanel, LazySettings, BuyLicenseDialogView, LinkedDeviceManagementApi, BackupSyncDialogView, SpeechSettingsDialogView, SkillArchiveUploaderApi, PluginImportDialogApi, ProviderSettingsApi, ShareChatDialogView, KbWelcomeDialogView, U };

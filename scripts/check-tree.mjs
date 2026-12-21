@@ -1,68 +1,193 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { parse } from "@babel/parser";
 import traverse from "@babel/traverse";
 const dir = process.argv[2] || "source/modules";
+const requireFrom = createRequire(path.resolve("package.json"));
+const pkgJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const declared = new Set([
+  ...Object.keys(pkgJson.dependencies || {}),
+  ...Object.keys(pkgJson.devDependencies || {}),
+]);
 const files = fs
   .readdirSync(dir, { recursive: true })
-  .filter((x) => /\.jsx?$/.test(x));
-let imports = [],
-  exports = {},
-  errors = [];
-for (let f of files) {
+  .filter((x) => /\.jsx?$/.test(x))
+  .sort();
+const fileSet = new Set(files);
+const errors = [];
+const info = { defaultImports: 0, namespaceImports: 0, reExports: 0, dynamicImports: 0, packageImports: 0, cycles: 0 };
+
+// Case-sensitive, extension-aware resolution. Returns the real file or null.
+const lower = new Map();
+for (const f of files) {
+  const k = f.toLowerCase();
+  if (lower.has(k)) errors.push(["case-collision", lower.get(k), f]);
+  lower.set(k, f);
+}
+function resolveLocal(from, spec) {
+  const base = path.normalize(path.join(path.dirname(from), spec));
+  for (const cand of [base, base + ".jsx", base + ".js", base + "/index.jsx", base + "/index.js"])
+    if (fileSet.has(cand)) return cand;
+  if (spec.endsWith(".json") && fs.existsSync(path.join(dir, base))) return { json: base };
+  return null;
+}
+function exactCase(file) {
+  // The requested spelling must match the on-disk spelling.
+  let cur = dir;
+  for (const part of file.split("/")) {
+    if (!fs.readdirSync(cur).includes(part)) return false;
+    cur = path.join(cur, part);
+  }
+  return true;
+}
+const pkgCache = new Map();
+function checkPackage(from, spec) {
+  info.packageImports++;
+  const root = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
+  if (!declared.has(root)) errors.push([from, "undeclared package", spec]);
+  if (pkgCache.has(spec)) return;
+  let ok = true;
+  try {
+    requireFrom.resolve(spec);
+  } catch (e) {
+    // ESM-only exports maps reject require(): fall back to the import condition.
+    try {
+      import.meta.resolve(spec);
+    } catch {
+      ok = false;
+    }
+    if (!ok) {
+      try {
+        const base = path.dirname(requireFrom.resolve(root + "/package.json"));
+        ok = !!base;
+      } catch {
+        ok = false;
+      }
+    }
+  }
+  pkgCache.set(spec, ok);
+  if (!ok) errors.push([from, "package not resolvable", spec]);
+}
+
+const meta = {}; // file -> { names:Set, stars:[files], hasDefault, deps:Set }
+const pending = [];
+for (const f of files) {
   let ast;
   try {
-    ast = parse(fs.readFileSync(dir + "/" + f, "utf8"), {
-      sourceType: "module",
-      plugins: ["jsx"],
-    });
+    ast = parse(fs.readFileSync(path.join(dir, f), "utf8"), { sourceType: "module", plugins: ["jsx"] });
   } catch (e) {
     errors.push([f, e.message]);
     continue;
   }
-  const names = (exports[f] = new Set());
-  for (let node of ast.program.body) {
-    if (node.type === "ImportDeclaration" && node.source.value.startsWith("."))
-      imports.push([
-        f,
-        path.join(path.dirname(f), node.source.value),
-        node.specifiers.map((s) => s.imported?.name).filter(Boolean),
-      ]);
-    if (node.type === "ExportNamedDeclaration") {
-      node.specifiers.forEach((s) => names.add(s.exported.name));
-      if (node.declaration) {
-        names.add(node.declaration.id?.name);
-        node.declaration.declarations?.forEach((d) => names.add(d.id.name));
+  const m = (meta[f] = { names: new Set(), stars: [], deps: new Set(), starSpecs: [] });
+  const add = (n, node) => {
+    if (!n) return;
+    if (m.names.has(n)) errors.push([f, "duplicate export", n]);
+    m.names.add(n);
+  };
+  const patternNames = (p, out = []) => {
+    if (!p) return out;
+    if (p.type === "Identifier") out.push(p.name);
+    else if (p.type === "ObjectPattern") p.properties.forEach((q) => patternNames(q.value || q.argument, out));
+    else if (p.type === "ArrayPattern") p.elements.forEach((q) => patternNames(q, out));
+    else if (p.type === "AssignmentPattern") patternNames(p.left, out);
+    else if (p.type === "RestElement") patternNames(p.argument, out);
+    return out;
+  };
+  for (const node of ast.program.body) {
+    if (node.type === "ImportDeclaration") {
+      const spec = node.source.value;
+      if (spec.startsWith(".")) {
+        const wants = node.specifiers.map((s) =>
+          s.type === "ImportDefaultSpecifier" ? "default" : s.type === "ImportNamespaceSpecifier" ? "*" : s.imported.name ?? s.imported.value);
+        info.defaultImports += wants.filter((w) => w === "default").length;
+        info.namespaceImports += wants.filter((w) => w === "*").length;
+        pending.push({ from: f, spec, wants, kind: "import" });
+      } else checkPackage(f, spec);
+    } else if (node.type === "ExportNamedDeclaration") {
+      if (node.source) {
+        info.reExports++;
+        const spec = node.source.value;
+        if (spec.startsWith(".")) pending.push({ from: f, spec, wants: node.specifiers.map((s) => s.local.name), kind: "re-export" });
+        else checkPackage(f, spec);
       }
+      node.specifiers.forEach((s) => add(s.exported.name ?? s.exported.value));
+      const d = node.declaration;
+      if (d) {
+        if (d.id) add(d.id.name);
+        d.declarations?.forEach((x) => patternNames(x.id).forEach((n) => add(n)));
+      }
+    } else if (node.type === "ExportDefaultDeclaration") add("default");
+    else if (node.type === "ExportAllDeclaration") {
+      info.reExports++;
+      const spec = node.source.value;
+      if (spec.startsWith(".")) {
+        pending.push({ from: f, spec, wants: [], kind: "export-all" });
+        m.starSpecs.push(spec);
+      } else checkPackage(f, spec);
     }
   }
   traverse.default(ast, {
     Program(p) {
-      let missing = Object.keys(p.scope.globals).filter(
+      const missing = Object.keys(p.scope.globals).filter(
         (n) =>
           n.length < 3 ||
           n.startsWith("_View") ||
           n.startsWith("dep") ||
-          (/Api\d*$|Import\d*$|View\d*$/.test(n) &&
-            !["DataView", "ArrayBufferView"].includes(n)),
+          (/Api\d*$|Import\d*$|View\d*$/.test(n) && !["DataView", "ArrayBufferView"].includes(n)),
       );
       if (missing.length) errors.push([f, missing]);
-      p.stop();
+    },
+    CallExpression(p) {
+      if (p.node.callee.type !== "Import") return;
+      const a = p.node.arguments[0];
+      info.dynamicImports++;
+      if (a?.type === "StringLiteral" || (a?.type === "TemplateLiteral" && a.expressions.length === 0)) {
+        const spec = a.value ?? a.quasis[0].value.cooked;
+        if (spec.startsWith(".")) pending.push({ from: f, spec, wants: [], kind: "dynamic-import" });
+        else checkPackage(f, spec);
+      }
     },
   });
 }
-for (const [from, file, keys] of imports) {
-  let names = exports[file] || exports[file + ".jsx"] || exports[file + ".js"];
-  if (!names && file.endsWith(".json") && fs.existsSync(dir + "/" + file))
-    continue;
-  if (!names || keys.some((k) => !names.has(k)))
-    errors.push([from, file, keys.filter((k) => !names?.has(k))]);
+function exportsOf(file, seen = new Set()) {
+  if (seen.has(file)) return new Set();
+  seen.add(file);
+  const m = meta[file];
+  const out = new Set(m?.names);
+  for (const s of m?.starSpecs || []) {
+    const t = resolveLocal(file, s);
+    if (typeof t === "string") for (const n of exportsOf(t, seen)) if (n !== "default") out.add(n);
+  }
+  return out;
 }
-console.log(
-  files.length,
-  "files",
-  errors.length,
-  "issues",
-  errors.slice(0, 14),
-);
+const edges = new Map();
+for (const { from, spec, wants, kind } of pending) {
+  const target = resolveLocal(from, spec);
+  if (!target) {
+    errors.push([from, kind, spec, "unresolved"]);
+    continue;
+  }
+  if (typeof target === "object") continue; // JSON file exists
+  const resolvedSpelling = target;
+  if (!exactCase(resolvedSpelling)) errors.push([from, "case mismatch", resolvedSpelling]);
+  const names = exportsOf(target);
+  const bad = wants.filter((w) => w !== "*" && !names.has(w));
+  if (bad.length) errors.push([from, spec, bad]);
+  if (kind !== "dynamic-import") (edges.get(from) || edges.set(from, new Set()).get(from)).add(target);
+}
+// Import cycles are informational: the storage modules legitimately cycle.
+const color = new Map();
+function dfs(n) {
+  color.set(n, 1);
+  for (const t of edges.get(n) || []) {
+    if (color.get(t) === 1) info.cycles++;
+    else if (!color.has(t)) dfs(t);
+  }
+  color.set(n, 2);
+}
+for (const f of files) if (!color.has(f)) dfs(f);
+console.log(files.length, "files", errors.length, "issues", errors.slice(0, 14));
+console.log("checked:", JSON.stringify(info));
 if (errors.length) process.exitCode = 1;

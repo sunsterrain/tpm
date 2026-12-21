@@ -2,7 +2,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { ChatRuntimeContextApi, SessionApi, useSyncSettingsEnabledMap2, HostedUserProviderApi, useMemorySettings2, MemoryCommandRuntimeSection5, uX, ChatUtilitiesApi, InstalledModelsHookApi, UserCharactersHookApi, UuidUtilitiesApi, Locale, ChatStorageSection8, ReactHotToast, WidthHeightView16, Translation, ExamplesFolderLocalizationApi, FeatureUpgradeNoticeApi, ModelSelectorApi, TrainingDataFileUploaderApi, AttachmentAndImageViewerApi, DynamicContextEndpointEditorApi } from "../ChatPage.jsx";
+import { ChatRuntimeContextApi, SessionApi, useSyncSettingsEnabledMap2, HostedUserProviderApi, useMemorySettings2, MemoryCommandRuntimeSection5, uX, ChatUtilitiesApi, InstalledModelsHookApi, UserCharactersHookApi, UuidUtilitiesApi, Locale, ChatStorageSection8, ReactHotToast, WidthHeightView13, Translation, ExamplesFolderLocalizationApi, FeatureUpgradeNoticeApi, ModelSelectorApi, TrainingDataFileUploaderApi, AttachmentAndImageViewerApi, DynamicContextEndpointEditorApi } from "../ChatPage.jsx";
 import * as React from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
 export function ProjectSettings({
@@ -140,7 +140,7 @@ export function ProjectSettings({
       </div>;
   return <div className={"flex flex-col gap-y-4"}>
       {[<div className={"flex items-center justify-start gap-2"}>
-          {[<WidthHeightView16 className={"text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"} aria-hidden={"true"} />, <div className={"flex-1 min-w-0"}>
+          {[<WidthHeightView13 className={"text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"} aria-hidden={"true"} />, <div className={"flex-1 min-w-0"}>
               {[<div className={"text-slate-600 dark:text-slate-400 text-xs"}>
                   {<Translation.O id={"e0NrBM"} />}
                 </div>, A ? <input data-element-id={"project-settings-title-input"} type={"text"} value={M} onChange={e => I(e.target.value)} onBlur={() => P(false)} onKeyDown={t => {
